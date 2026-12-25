@@ -5,21 +5,24 @@ status: draft
 title: Leave out one end of the interval
 gist: The point that seems superfluous keeps the two ends together.
 body: |-
-  Let $e:[0,1]\to S^1$ be the map $e(t)=(\cos2\pi t,\sin2\pi t)$, which is a quotient map by [[top.built.eg-circle]]. Let $A=[0,1)$. Then $e(A)=S^1$, and $e$ is injective on $A$. Let $V=e([0,\frac12))$. The inverse image of $V$ in $A$ is $[0,\frac12)$, which is open in $A$. But $V$ is not open in $S^1$. It contains $e(0)$, and the points $e(1-\frac1n)$ with $n\ge3$ tend to $e(0)$ and do not lie in $V$. So $e|_A$ is not a quotient map.
+  Let $e_0:[0,1]\to S^1$ be the map $e_0(t)=(\cos2\pi t,\sin2\pi t)$, which is a quotient map by [[top.built.eg-circle]]. Let $A=[0,1)$. Then $e_0(A)=S^1$, and $e_0$ is injective on $A$. Let $V=e_0([0,\frac12))$. The inverse image of $V$ in $A$ is $[0,\frac12)$, which is open in $A$. But $V$ is not open in $S^1$. It contains $e_0(0)$, and the points $e_0(1-\frac1n)$ with $n\ge3$ tend to $e_0(0)$ and do not lie in $V$, since $1-\frac1n\ge\frac12$ and $e_0$ is injective on $A$. So $e_0|_A$ is not a quotient map.
 
   *Where the argument breaks*
 
-  The set $q^{-1}(V)$ may fail to be open at a point that does not belong to $A$. Here $e^{-1}(V)=[0,\frac12)\cup\{1\}$ is not open in $[0,1]$, and the reason is the point $1$.
+  The set $q^{-1}(V)$ may fail to be open at a point that does not belong to $A$. Here $e_0^{-1}(V)=[0,\frac12)\cup\{1\}$ is not open in $[0,1]$, and the reason is the point $1$.
 
   *What is true*
 
-  If $q$ is an open map and $A$ is open in $X$, then $q|_A:A\to q(A)$ is an open map, and so it is a quotient map.
+  If $q$ is an open map and $A$ is open in $X$, then $q|_A:A\to q(A)$ is an open map. It is also continuous and surjective, so it is a quotient map by [[top.built.quotient-map]] (d).
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 refutes: top.built.false-restricted-quotient
 requires:
+- atom: top.built.quotient-map
+  capability: apply
+  reason: A continuous open surjection is a quotient map.
 - atom: top.built.false-restricted-quotient
   capability: read
   reason: Find a quotient map with a superfluous point.
@@ -31,3 +34,11 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/RestrictedQuotient.lean
+  declaration: Arche.Lessons.First.W4Topology.RestrictedQuotient.false_restricted_quotient
+  scope: 'The map e of [0,1] onto the circle in the plane is a quotient map by the criterion for compact and Hausdorff
+    spaces, and its restriction to [0,1) is not, shown with V = e([0,1/2)) and the points e(1-1/n), n ≥ 3, as in
+    the text. Also proved: the inverse image of V in [0,1] is [0,1/2) ∪ {1} and is a neighbourhood of each of its
+    points except 1, and the restriction of an open quotient map to an open set A is an open map and a quotient
+    map onto q(A).'

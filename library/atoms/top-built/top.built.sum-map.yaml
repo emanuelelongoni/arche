@@ -12,12 +12,15 @@ body: |-
 
   (b) Let $Z$ be a topological space. A function $k:S\to Z$ is continuous if and only if $k\circ i_j$ is continuous for every $j$. So continuous maps $k_j:X_j\to Z$, one for each $j$, come from exactly one continuous map $k:S\to Z$ with $k\circ i_j=k_j$.
 
-  (c) Let a space $X$ be the union of open subsets $A_j$ with $A_j\cap A_k=\varnothing$ for $j\ne k$. Then $(j,x)\mapsto x$ is a homeomorphism from $\bigsqcup_jA_j$ to $X$.
+  (c) Let a space $X$ be the union of open subsets $A_j$ with $A_j\cap A_k=\varnothing$ for $j\ne k$, each with the subspace topology. Then $(j,x)\mapsto x$ is a homeomorphism from $\bigsqcup_jA_j$ to $X$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 requires:
+- atom: top.built.subspace
+  capability: read
+  reason: In part (c) the pieces are subspaces.
 - atom: top.built.sum
   capability: read
   reason: Know the open sets of a disjoint union.

@@ -5,7 +5,7 @@ status: draft
 title: The square with opposite sides glued
 gist: Gluing both pairs of opposite sides of a square gives the product of two circles.
 body: |-
-  Let $Q=[0,1]\times[0,1]$. Glue $(0,y)$ with $(1,y)$ for each $y$, and $(x,0)$ with $(x,1)$ for each $x$. That is, take the smallest equivalence relation $\sim$ for which these points are equivalent. A point in the interior is equivalent only to itself, a point on a side that is no corner to the opposite point as well, and the four corners are equivalent.
+  Let $Q=[0,1]\times[0,1]$. Glue $(0,y)$ with $(1,y)$ for each $y$, and $(x,0)$ with $(x,1)$ for each $x$. That is, take the smallest equivalence relation $\sim$ for which these points are equivalent.
 
   *The claim*
 
@@ -13,7 +13,9 @@ body: |-
 
   *The argument*
 
-  Let $e(t)=(\cos2\pi t,\sin2\pi t)$ and $f:Q\to S^1\times S^1$ with $f(x,y)=(e(x),e(y))$. Both coordinates are continuous, so $f$ is continuous, and it is surjective. We have $f(x,y)=f(x',y')$ if and only if $x$ and $x'$ are equal or the two ends $0,1$, and the same holds for $y$ and $y'$. This is the relation $\sim$. The square is compact as a product of compact spaces. Two different points of $S^1\times S^1$ differ in one coordinate. Disjoint open sets around the two values of this coordinate have disjoint open inverse images under the projection. So $S^1\times S^1$ is a Hausdorff space. The claim follows from [[top.built.recognise]].
+  Let $e(t)=(\cos2\pi t,\sin2\pi t)$ and $f:Q\to S^1\times S^1$ with $f(x,y)=(e(x),e(y))$. Both coordinates are continuous, so $f$ is continuous, and it is surjective. We have $f(x,y)=f(x',y')$ if and only if $x$ and $x'$ are equal or the two ends $0,1$, and the same holds for $y$ and $y'$. We show that this is the relation $\sim$. It is an equivalence relation and holds for the glued points, so it contains $\sim$. Conversely, if $f(x,y)=f(x',y')$, then $(x,y)\sim(x',y)\sim(x',y')$, since in each step the two points are equal or glued. So a point inside the square is equivalent only to itself. A point on a side that is not a corner is equivalent to itself and to the point opposite to it. The four corners are equivalent to each other.
+
+   The square is compact as a product of compact spaces. Two different points of $S^1\times S^1$ differ in one coordinate. Disjoint open sets around the two values of this coordinate have disjoint open inverse images under the projection. So $S^1\times S^1$ is a Hausdorff space. The claim follows from [[top.built.recognise]].
 
   *Another gluing*
 
@@ -42,3 +44,10 @@ parts:
   title: The argument
 - id: another-gluing
   title: Another gluing
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/GluedTorus.lean
+  declaration: Arche.Lessons.First.W4Topology.GluedTorus.torus
+  scope: The relation is the smallest equivalence relation that contains the two gluings; its classes are the ones
+    described in the text, it is the relation f(p)=f(p'), and f induces a homeomorphism from the glued square to
+    the product of two circles. The proof that the product is a Hausdorff space is the one of the prose; compactness
+    of the square is Mathlib's instance for products. The closing remark, which names the Möbius band, is not formalised.

@@ -2,11 +2,12 @@ id: top.limits.attachment
 kind: construction
 cluster: top-limits
 status: draft
-body: |-
-  Attach a disc D to X along a continuous map f from its boundary S to X.
-  Let i include S in D. Form Q by identifying f(z) with i(z) in the disjoint
-  union, taking the equivalence relation these pairs generate and the quotient
-  topology. Its continuous class maps j from X and k from D satisfy j ∘ f = k ∘ i.
+title: Attach a disc along its boundary
+gist: The boundary of a disc is laid on a space by a continuous map, and the points that meet are glued.
+body: Let $D$ be a disc, $S$ its boundary with the subspace topology and $i:S\to D$ the inclusion. Let $f:S\to X$ be
+  a continuous map to a topological space. The space $Q$ that arises from $X$ when $D$ is *attached along* $f$ is the
+  pushout of $f$ and $i$. So in the disjoint union of $X$ and $D$ each boundary point $z$ of the disc is glued to the
+  point $f(z)$ of $X$. The maps $j:X\to Q$ and $k:D\to Q$ to the classes are continuous, and $j\circ f=k\circ i$.
 source:
   path: library/sources/B.p083-086.attachment.json
   part: attachment
@@ -19,7 +20,7 @@ requires:
 lean:
   declaration: Arche.TopologyTests.pushSquare
   path: lean/Arche/Lessons/TopologyTests.lean
-  scope: Instantiate with the given continuous attaching map and boundary inclusion. Commutation and continuity
-    of both legs and paths. No geometric property of a disc is asserted.
+  scope: Instantiate with the given continuous attaching map and boundary inclusion. Commutation and continuity of both
+    legs and paths. No geometric property of a disc is asserted.
 details:
   assumes: Disc with its boundary as a subspace and the continuous inclusion. Only these data are used.

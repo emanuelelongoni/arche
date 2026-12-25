@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* If $f$ and $g$ agree on a dense set $D$, then $f=g$. The set where they agree is closed and contains $D$. A closed set that contains a dense set is the whole space, since its complement is open and contains no point of $D$.
 
-  *Step 4.* The maps in the answer are continuous, they agree on the dense set $\mathbb Q$, and they are different. Every function into an indiscrete space is continuous. The maps differ at $\sqrt2$. $\blacksquare$
+  *Step 4.* The maps in the answer are continuous, they agree on the dense set $\mathbb Q$, and they are different. The only open set of $X$ that contains $0$ is $X$ itself, and it contains $1$. So $X$ is not a Hausdorff space. Every function into an indiscrete space is continuous. The maps differ at $\sqrt2$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -48,3 +48,9 @@ steps:
   output: If $f$ and $g$ agree on a dense set $D$, then $f=g$.
 - id: s4
   output: The maps in the answer are continuous, they agree on the dense set $\mathbb Q$, and they are different.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Diagonals.lean
+  declaration: Arche.Lessons.First.W4Topology.Diagonals.diagonals
+  scope: Parts (a), (b) and (c) in the four steps of the prose, with density stated by nonempty open sets. In (c)
+    it is also proved that the indiscrete space with two points is not a Hausdorff space, which the prose does not
+    say, and that the rational numbers are dense, from the existence of a rational number between two real numbers.

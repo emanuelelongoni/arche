@@ -8,7 +8,7 @@ gist: Maps into a part are tested in the whole, closed sets and closures are tra
 body: |-
   Let $A$ be a subspace of a topological space $X$ with the inclusion $i:A\to X$.
 
-  (a) The subspace topology is a topology on $A$, and $i$ is continuous.
+  (a) The sets $U\cap A$ with $U$ open in $X$ form a topology on $A$, and $i$ is continuous for it.
 
   (b) Let $W$ be a topological space. A function $f:W\to A$ is continuous if and only if $i\circ f:W\to X$ is continuous.
 
@@ -24,6 +24,9 @@ source:
   original: true
 references: []
 requires:
+- atom: top.nearness.metric-topology
+  capability: read
+  reason: Part (f) compares two metric topologies.
 - atom: top.built.subspace
   capability: read
   reason: Know the open sets of a part.

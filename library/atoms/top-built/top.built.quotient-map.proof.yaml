@@ -3,11 +3,11 @@ kind: proof
 cluster: top-built
 status: draft
 title: Pull back twice
-gist: Everything follows because an inverse image under a composite is taken in two steps.
+gist: Most parts follow because an inverse image under a composite is taken in two steps.
 body: |-
   *The argument*
 
-  *Step 1.* The sets $V$ with $q^{-1}(V)$ open form a topology, and it is the finest one for which $q$ is continuous. Inverse images respect unions and intersections, $q^{-1}(\varnothing)=\varnothing$ and $q^{-1}(S)=X$. If $q$ is continuous for some topology on $S$, each of its open sets $V$ has an open inverse image, so it is open in the quotient topology.
+  *Step 1.* The sets $V$ with $q^{-1}(V)$ open form a topology, and it is the finest one for which $q$ is continuous. Inverse images respect unions and intersections, $q^{-1}(\varnothing)=\varnothing$ and $q^{-1}(S)=X$. By definition $q$ is continuous for it. If $q$ is continuous for some topology on $S$, each of its open sets $V$ has an open inverse image, so it is open in the quotient topology.
 
   *Step 2.* For a quotient map $q$ a function $g$ is continuous if and only if $g\circ q$ is. For an open $W\subseteq Z$ the set $g^{-1}(W)$ is open exactly if $q^{-1}(g^{-1}(W))=(g\circ q)^{-1}(W)$ is open.
 
@@ -50,8 +50,17 @@ steps:
   output: If $q:X\to Y$ and $r:Y\to Z$ are quotient maps, so is $r\circ q$.
   title: Composites
 hypotheses:
-- hypothesis: q is surjective
+- hypothesis: The quotient maps are surjective
   used_in:
   - s3
+  - s5
+  note: Otherwise the function g would not be determined at the points that q misses.
+- hypothesis: The map f in part (d) is surjective
+  used_in:
   - s4
-  note: Without surjectivity the function in Step 3 would not be determined.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Quotients.lean
+  declaration: Arche.Lessons.First.W4Topology.Quotients.quotient_map
+  scope: Parts (a) to (e) for arbitrary spaces. The quotient topology is built by hand from the inverse images,
+    quotient maps are defined as in the atom and not by Mathlib's notion, and the five steps follow the prose; the
+    continuity of q for the quotient topology, which the prose does not mention, is proved too.

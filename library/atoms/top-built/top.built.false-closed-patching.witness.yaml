@@ -9,7 +9,7 @@ body: |-
 
   *Where the argument breaks*
 
-  The inverse image of a closed set is a union of closed sets, one for each piece. A union of infinitely many closed sets need not be closed. Here $f^{-1}(\{0\})=(-\infty,0)$ is the union of the closed sets $\{x\}$ with $x<0$.
+  The inverse image of a closed set is a union of closed sets, one for each piece. A union of infinitely many closed sets need not be closed. Here $f^{-1}(\{0\})=(-\infty,0)$ is the union of the closed sets $\{x\}$ with $x<0$. It is not closed, because its complement $[0,\infty)$ is not open.
 
   *What is true*
 
@@ -31,3 +31,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Patching.lean
+  declaration: Arche.Lessons.First.W4Topology.Patching.false_closed_patching
+  scope: The line as the union of its points, the continuity of every restriction to a point, the jump at 0 with
+    the inverse image [0,∞) of (1/2,2), and the refutation of the claim read with continuous restrictions. Also
+    the inverse image (−∞,0) of {0} as a union of points that is not closed, and the section "What is true" for
+    finitely many closed or any number of open pieces.

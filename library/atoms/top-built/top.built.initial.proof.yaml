@@ -13,13 +13,16 @@ body: |-
 
   *Step 3.* A topology $\tau$ on $X$ with the property (b) is the initial topology $\sigma$. The identity from $(X,\tau)$ to $(X,\tau)$ is continuous. By (b) for $\tau$ all $f_i$ are continuous for $\tau$, so $\tau$ contains $\sigma$ by Step 1. All $f_i$ are continuous for $\sigma$. So by (b) for $\tau$, the identity from $(X,\sigma)$ to $(X,\tau)$ is continuous, and $\sigma$ contains $\tau$.
 
-  *Step 4.* The subspace topology and the product topology are initial. For an inclusion $i:A\to X$ the sets $i^{-1}(U)=U\cap A$ already form a topology, so they are all the sets that they generate. For the projections the generating sets are those in the definition of the product topology. $\blacksquare$
+  *Step 4.* The subspace topology and the product topology are initial. For an inclusion $i:A\to X$ the sets $i^{-1}(U)=U\cap A$ already form a topology by [[top.built.subspace-map]] (a), so they are all the sets that they generate. For the projections the generating sets are those in the definition of the product topology. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: top.built.initial
 requires:
+- atom: top.built.subspace-map
+  capability: apply
+  reason: The traces of open sets on a part form a topology.
 - atom: top.nearness.generated
   capability: apply
   reason: The generated topology is the coarsest one, and maps are tested on the generating sets.
@@ -41,3 +44,10 @@ steps:
 - id: s4
   output: The subspace topology and the product topology are initial.
   title: Two cases
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/InitialFinal.lean
+  declaration: Arche.Lessons.First.W4Topology.InitialFinal.initial
+  scope: All three parts and the two cases of Step 4, for any index set, in the four steps of the prose. The initial
+    topology is the one with the finite intersections of the sets f_i^{-1}(U) as a base, and the two cited parts
+    of top.nearness.generated are taken from its certificate. The test spaces in (b) lie in an arbitrary universe;
+    in (c) the property is assumed only for test spaces in the universe of X.

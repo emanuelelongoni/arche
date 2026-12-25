@@ -3,7 +3,7 @@ kind: solution
 cluster: top-built
 status: draft
 title: Minus, zero and plus
-gist: The point zero cannot be separated from the other two, and this forces continuous functions to be constant.
+gist: The only open set around the point zero is the whole space, and this forces continuous functions to be constant.
 body: |-
   *The answer*
 
@@ -19,9 +19,9 @@ body: |-
 
   *Step 2.* The space $S$ is $T_0$ and not $T_1$. Each pair of different points contains $m$ or $p$, and $\{m\}$ and $\{p\}$ are open. So an open set contains exactly one of the two points. The only open set that contains $o$ is $S$. So there is no open set that contains $o$ and not $m$. This also shows $o\preceq m$ and $o\preceq p$. There are no other relations between different points, because $\{m\}$ and $\{p\}$ are open. A Hausdorff space is $T_1$.
 
-  *Step 3.* Every continuous function $k:S\to\mathbb R$ is constant. Suppose that $k(m)\ne k(o)$. The set of all $s\in S$ with $k(s)\ne k(m)$ is the inverse image of an open set, so it is open. It contains $o$, so it is $S$. But it does not contain $m$, a contradiction. In the same way $k(p)=k(o)$.
+  *Step 3.* Every continuous function $k:S\to\mathbb R$ is constant. (Constant functions are continuous.) Suppose that $k(m)\ne k(o)$. The set of all $s\in S$ with $k(s)\ne k(m)$ is the inverse image of an open set, so it is open. It contains $o$, so it is $S$. But it does not contain $m$, a contradiction. In the same way $k(p)=k(o)$.
 
-  *Step 4.* Every continuous $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$ is constant. It is constant on the orbits, so $f=k\circ q$ with a continuous function $k$ on $S$, where $q:\mathbb R\to S$ is the quotient map. Now use Step 3. $\blacksquare$
+  *Step 4.* Every continuous $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$ is constant, and constant functions have this property. It is constant on the orbits, so $f=k\circ q$ with a continuous function $k$ on $S$, where $q:\mathbb R\to S$ is the quotient map. Now use Step 3. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -50,4 +50,12 @@ steps:
 - id: s3
   output: Every continuous function $k:S\to\mathbb R$ is constant.
 - id: s4
-  output: Every continuous $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$ is constant.
+  output: Every continuous $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$ is constant, and constant functions
+    have this property.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Signs.lean
+  declaration: Arche.Lessons.First.W4Topology.Signs.signs
+  scope: Parts (a), (b) and (c) in the four steps of the prose. S is the set of orbits of the action of the positive
+    real numbers, with Mathlib's quotient topology. The three orbits, the five open sets and all relations of the
+    specialisation preorder are proved, and also that the constant functions are continuous and invariant. The drawing
+    asked for in (b) is not formalised.

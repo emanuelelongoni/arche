@@ -11,13 +11,13 @@ body: |-
 
   *Step 2.* A function $f:W\to A$ is continuous if and only if $i\circ f$ is continuous. For an open set $U$ of $X$ we have $f^{-1}(U\cap A)=(i\circ f)^{-1}(U)$. On the left are the inverse images of all open sets of $A$, on the right those of all open sets of $X$.
 
-  *Step 3.* The closed sets of $A$ are the sets $F\cap A$ with $F$ closed in $X$, and the closure of $B$ in $A$ is $\overline B\cap A$. The complement of $U\cap A$ in $A$ is $(X\setminus U)\cap A$. This gives the first claim. The set $\overline B\cap A$ is closed in $A$ and contains $B$. If $F\cap A$ is closed in $A$ and contains $B$, with $F$ closed in $X$, then $\overline B\subseteq F$, and so $\overline B\cap A\subseteq F\cap A$.
+  *Step 3.* The closed sets of $A$ are the sets $F\cap A$ with $F$ closed in $X$, and the closure of $B$ in $A$ is $\overline B\cap A$. The complement of $U\cap A$ in $A$ is $(X\setminus U)\cap A$. This gives the first claim. By [[top.nearness.touching]] $\overline B$ is the smallest closed set of $X$ that contains $B$. So $\overline B\cap A$ is closed in $A$ and contains $B$. If $F\cap A$ is closed in $A$ and contains $B$, with $F$ closed in $X$, then $\overline B\subseteq F$, and so $\overline B\cap A\subseteq F\cap A$.
 
   *Step 4.* If $A$ is open in $X$, the open sets of $A$ are the open sets of $X$ that lie in $A$, and the same holds with closed in place of open. If $A$ and $U$ are open, $U\cap A$ is open in $X$. Conversely, if $V\subseteq A$ is open in $X$, then $V=V\cap A$ is open in $A$. For closed sets use Step 3 in the same way.
 
   *Step 5.* A subset $B$ of $A$ gets the same topology from $A$ and from $X$. Its open sets are the sets $(U\cap A)\cap B=U\cap B$ in both cases.
 
-  *Step 6.* The restricted distance gives the subspace topology. The ball around $a\in A$ in the metric space $A$ is $B(a,r)\cap A$. If $U$ is open in $X$ and $a\in U\cap A$, then some $B(a,r)$ lies in $U$, so $B(a,r)\cap A\subseteq U\cap A$. Hence $U\cap A$ is open for the restricted distance. Conversely let $V\subseteq A$ be open for the restricted distance. For each $a\in V$ choose $r_a>0$ with $B(a,r_a)\cap A\subseteq V$. The union $U$ of the balls $B(a,r_a)$ is open in $X$, and $U\cap A=V$. $\blacksquare$
+  *Step 6.* The restricted distance gives the subspace topology. The ball around $a\in A$ in the metric space $A$ is $B(a,r)\cap A$. If $U$ is open in $X$ and $a\in U\cap A$, then some $B(a,r)$ lies in $U$, so $B(a,r)\cap A\subseteq U\cap A$. Hence $U\cap A$ is open for the restricted distance. Conversely let $V\subseteq A$ be open for the restricted distance. For each $a\in V$ choose $r_a>0$ with $B(a,r_a)\cap A\subseteq V$. The union $U$ of the balls $B(a,r_a)$ is open in $X$ by [[top.nearness.metric-topology]], and $U\cap A=V$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -72,3 +72,10 @@ hypotheses:
 - hypothesis: X is a metric space (in part f)
   used_in:
   - s6
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Subspaces.lean
+  declaration: Arche.Lessons.First.W4Topology.Subspaces.subspace_map
+  scope: Parts (a) to (f) along the six steps. The topology on A is built from the sets U ∩ A and shown to be Mathlib's
+    topology on the subtype; Mathlib's lemmas on induced topologies are not used. Part (e) compares the open sets
+    of B, as subsets of X, got from A and from X. Part (f) is stated for a distance function with the axioms of
+    a metric, and includes that the restricted distance is a metric.

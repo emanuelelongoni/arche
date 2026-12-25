@@ -7,13 +7,13 @@ gist: The inverse image under the whole map is the union of the inverse images u
 body: |-
   *The argument*
 
-  *Step 1.* If $f$ is continuous, so is each restriction. The restriction is the composite of $f$ with the inclusion of $A_j$.
+  *Step 1.* If $f$ is continuous, so is each restriction. The restriction is the composite of $f$ with the inclusion of $A_j$, which is continuous.
 
-  *Step 2.* If all $A_j$ are open and all restrictions are continuous, then $f$ is continuous. Let $V\subseteq Y$ be open. Since the pieces cover $X$, the set $f^{-1}(V)$ is the union of the sets $(f|_{A_j})^{-1}(V)$. Each of them is open in $A_j$, so it is open in $X$. Hence the union is open.
+  *Step 2.* If all $A_j$ are open and all restrictions are continuous, then $f$ is continuous. Let $V\subseteq Y$ be open. Since the pieces cover $X$, the set $f^{-1}(V)$ is the union of the sets $(f|_{A_j})^{-1}(V)$. Each of them is open in $A_j$. Since $A_j$ is open, it is open in $X$ by [[top.built.subspace-map]] (d). Hence the union is open.
 
-  *Step 3.* If there are finitely many $A_j$, all closed, and all restrictions are continuous, then $f$ is continuous. Let $C\subseteq Y$ be closed. The set $f^{-1}(C)$ is the union of the sets $(f|_{A_j})^{-1}(C)$. Each of them is closed in $A_j$, so it is closed in $X$. A union of finitely many closed sets is closed. By [[top.limits.closed-test]] $f$ is continuous.
+  *Step 3.* If there are finitely many $A_j$, all closed, and all restrictions are continuous, then $f$ is continuous. Let $C\subseteq Y$ be closed. The set $f^{-1}(C)$ is the union of the sets $(f|_{A_j})^{-1}(C)$. Each of them is closed in $A_j$ by [[top.limits.closed-test]]. Since $A_j$ is closed, it is closed in $X$ by [[top.built.subspace-map]] (d). A union of finitely many closed sets is closed. By the same test $f$ is continuous.
 
-  *Step 4.* Continuous maps $f_j$ that agree on the intersections come from exactly one function $f$, and $f$ is continuous. Each $x\in X$ lies in some $A_j$, and $f(x)$ has to be $f_j(x)$. This value does not depend on the choice of $j$. So there is exactly one such function, and it is continuous by Step 2 or Step 3. $\blacksquare$
+  *Step 4.* Continuous maps $f_j$ that agree on the intersections come from exactly one function $f$, and $f$ is continuous. Each $x\in X$ lies in some $A_j$, and $f(x)$ has to be $f_j(x)$. This value does not depend on the choice of $j$, because $f_j$ and $f_k$ agree on $A_j\cap A_k$. So there is exactly one such function. Its restrictions are the continuous maps $f_j$, so it is continuous by Step 2 or Step 3. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -55,6 +55,14 @@ hypotheses:
 - hypothesis: All pieces are open
   used_in:
   - s2
+  - s4
 - hypothesis: There are finitely many pieces and all are closed
   used_in:
   - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Patching.lean
+  declaration: Arche.Lessons.First.W4Topology.Patching.patching
+  scope: Parts (a) and (b) along the four steps, for a cover by open sets or by finitely many closed sets. Finiteness
+    is asked of the set of pieces, so infinitely many indices with repeated pieces are allowed. The test of continuity
+    with closed sets is taken from Mathlib, as the prose cites it; Mathlib's gluing lemmas are not used.

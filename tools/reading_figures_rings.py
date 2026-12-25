@@ -657,3 +657,140 @@ with Fig("end", 116) as f:
             v = vals[n] if n < len(vals) else 0
             f.dot(18 + 22 * n, y - 9 * v, "a" if v else "c", 3.4 if v else 2.6)
         f.text(238, y + 4, "…", "start")
+
+
+# ---------------------------------------------------------------- How many numbers have the square one?
+folder("dev.ring.cancel.square-roots.more-than-two")
+
+
+def on_clock(k, n, cx, cy, r):
+    """Hour k of n, clockwise, 0 at the top."""
+    return cx + r * math.sin(2 * math.pi * k / n), cy - r * math.cos(2 * math.pi * k / n)
+
+
+with Fig("eight", 210) as f:
+    P = [on_clock(k, 8, 128, 105, 70) for k in range(8)]
+    ones = [k for k in range(8) if k * k % 8 == 1]
+    assert ones == [1, 3, 5, 7]
+    for k in range(8):
+        if k * k % 8 != k:
+            f.arrow(*P[k], *P[k * k % 8], bend={3: -16, 5: 0, 7: 22, 2: 14, 6: -14, 4: 0}[k], k="l" if k in ones else "h", cut=(9, 9))
+    for k in range(8):
+        f.dot(*P[k], "a" if k in ones else "c", 5.4)
+        x, y = on_clock(k, 8, 128, 105, 91)
+        f.text(x, y + 5, str(k))
+
+with Fig("three", 226) as f:
+    def rows(y, n, a, x0, dx, wrap, name):
+        X = lambda k: x0 + dx * k
+        hit = {a * k % n if wrap else a * k for k in range(n)}
+        for k in range(n):
+            t = a * k % n if wrap else a * k
+            if t < n:
+                f.line(X(k), y + 5, X(t), y + 41)
+        for k in range(n):
+            f.dot(X(k), y, "a", 4); f.dot(X(k), y + 46, "b" if k in hit else "c", 4)
+        if not wrap:
+            f.text(X(n) - 6, y + 4, "…"); f.text(X(n) - 6, y + 50, "…")
+        f.text(22, y + 28, name)
+    rows(14, 8, 3, 58, 26, True, "3·")
+    rows(88, 7, 2, 58, 26, False, "2·")
+    rows(162, 8, 2, 58, 26, True, "2·")
+
+with Fig("bumps", 214) as f:
+    x0, W = 24, 208
+    def graph(y, fun, scale, k="l"):
+        f.path("M" + "L".join(f"{df.n1(x0 + W * i / 80)} {df.n1(y - scale * fun(i / 80))}" for i in range(81)), k)
+    f.path(f"M{x0} 86H{x0 + W}", "h")
+    bump = lambda c, d: (lambda x: max(0, (x - c) * (d - x)))
+    graph(86, bump(.08, .45), 1700); graph(86, bump(.55, .9), 1900)
+    f.text(x0 + W * .265, 20, "_f_"); f.text(x0 + W * .725, 20, "_g_")
+    f.path(f"M{x0} 162H{x0 + W}", "h")
+    graph(162, lambda x: x - .5, 80); f.dot(x0 + W / 2, 162, "x", 3.6)
+    f.text(x0 + W / 2 + 6, 182, "_½_".replace("_", ""), "start")
+    f.text(x0 + W - 6, 112, "_x_ − ½", "end")
+
+with Fig("cut", 128) as f:
+    s = [1, 1, -1, 1, -1, -1, -1, 1, -1]
+    e = [(1 + v) // 2 for v in s]
+    assert all(v * v == v for v in e)
+    X = lambda i: 52 + 23 * i
+    f.path("M44 36H244M44 108H244", "h")
+    for i in range(9):
+        f.dot(X(i), 36 - 18 * s[i], "a" if s[i] == 1 else "c"); f.dot(X(i), 108 - 18 * e[i], "a" if e[i] else "c")
+    f.text(20, 41, "_f_"); f.text(20, 104, "_e_")
+    f.text(36, 23, "1", "end", 11); f.text(36, 59, "−1", "end", 11); f.text(36, 94, "1", "end", 11); f.text(36, 113, "0", "end", 11)
+
+with Fig("signs", 134) as f:
+    X, Y = lambda b: 74 + 38 * b, lambda a: 40 + 34 * a
+    for n in range(15):
+        a, b = n % 3, n % 5
+        if n * n % 15 == 1:
+            assert a in (1, 2) and b in (1, 4)
+            f.box(X(b) - 14, Y(a) - 13, 28, 26, "wash", 13)
+        f.text(X(b), Y(a) + 5, str(n))
+    for b in range(5):
+        f.text(X(b), 14, str(b), size=11)
+    for a in range(3):
+        f.text(38, Y(a) + 4, str(a), size=11)
+    f.path("M54 24V124M54 24H244", "h")
+
+with Fig("mirror", 190) as f:
+    t, u, ox, oy = .5, 44, 128, 100
+    m = lambda p: (t * p[0] + (1 - t * t) * p[1], p[0] - t * p[1])
+    keep, turnd = (1 + t, 1), (t - 1, 1)
+    assert m(keep) == keep and m(turnd) == (1 - t, -1)
+    at = lambda p: (ox + u * p[0], oy - u * p[1])
+    f.path(f"M10 {oy}H246M{ox} 184V14", "h")
+    c = 1.62
+    f.raw(f'<path class="l" style="stroke-width:3" d="M{df.n1(at((-c * keep[0], -c * keep[1]))[0])} {df.n1(at((-c * keep[0], -c * keep[1]))[1])}L{df.n1(at((c * keep[0], c * keep[1]))[0])} {df.n1(at((c * keep[0], c * keep[1]))[1])}"/>')
+    for s, r in ((-1.1, .85), (.15, 1.05), (.95, .7)):
+        p = (s * keep[0] + r * turnd[0], s * keep[1] + r * turnd[1]); q = m(p)
+        f.line(*at(p), *at(q), "h"); f.arrow(*at(p), *at(q), cut=(8, 9)); f.dot(*at(p), "a"); f.dot(*at(q), "b")
+
+
+# ---------------------------------------------------------------- When does 1 + a + a^2 + ... have a meaning?
+folder("dev.ring.cancel.paths.a-sum-that-stops")
+
+ARROWS = [(1, 2), (1, 3), (2, 3), (2, 4), (3, 4)]
+with Fig("net", 150) as f:
+    P = {1: (28, 75), 2: (104, 26), 3: (152, 124), 4: (228, 75)}
+    for i, j in ARROWS:
+        f.arrow(*P[i], *P[j], cut=(9, 10))
+    for k, (x, y) in P.items():
+        f.dot(x, y, "a", 5.4)
+        f.text(x + {1: -15, 2: 0, 3: 0, 4: 15}[k], y + {1: 5, 2: -12, 3: 23, 4: 5}[k], str(k))
+
+with Fig("tele", 92) as f:
+    X = lambda k: 28 + 40 * k
+    f.box(X(1) - 17, 8, 114, 76, "wash", 14)
+    for k, s in enumerate(("1", "_a_", "_a_²", "_a_³")):
+        f.text(X(k), 34, s)
+    for k, s in enumerate(("−_a_", "−_a_²", "−_a_³", "−_a_⁴"), 1):
+        f.text(X(k), 70, s)
+    f.path("M10 46H222", "h")
+
+with Fig("powers", 92) as f:
+    A = [[int((i, j) in ARROWS) for j in range(1, 5)] for i in range(1, 5)]
+    prod = lambda S, T: [[sum(S[i][v] * T[v][j] for v in range(4)) for j in range(4)] for i in range(4)]
+    B = A
+    corner = []
+    for m in range(3):
+        x0 = 20 + 84 * m
+        corner.append(B[0][3])
+        for i in range(4):
+            for j in range(4):
+                f.text(x0 + 17 * j, 20 + 19 * i, str(B[i][j]) if B[i][j] else "·", size=14)
+        for x, s in ((x0 - 10, 1), (x0 + 61, -1)):
+            f.path(f"M{x + 4 * s} 4H{x}V84H{x + 4 * s}", "h")
+        B = prod(B, A)
+    assert corner == [0, 2, 1] and not any(map(any, B))
+
+with Fig("places", 150) as f:
+    for k in range(5):
+        for n in range(7):
+            f.dot(60 + 28 * n, 34 + 24 * k, "a" if (n >= k if k else n == 0) else "c", 4.6 if (n >= k if k else n == 0) else 2.6)
+        f.text(26, 39 + 24 * k, ("1", "_g_", "_g_²", "_g_³", "_g_⁴")[k])
+    for n in range(7):
+        f.text(60 + 28 * n, 16, ("1", "_x_", "_x_²", "_x_³", "_x_⁴", "_x_⁵", "_x_⁶")[n], size=13)
+    f.text(60, 146, "⋮"); f.text(144, 146, "⋮"); f.text(228, 146, "⋮")

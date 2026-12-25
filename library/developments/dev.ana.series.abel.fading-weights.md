@@ -38,20 +38,20 @@ Compare the terms at $z$ with those at $r$. What follows?
 $|c_nz^n| = |c_n|r^n \cdot \left(\frac{|z|}r\right)^n \le M \cdot \left(\frac{|z|}r\right)^n$. This is a term of a geometric sum with a factor less than $1$. So the power series [converges absolutely][^compare] at $z$.
 :::
 
-[^compare]: [By comparison.](/read/dev.ana.series.blocks.over-the-edge) Everything here holds for complex numbers $z$ and $c_n$ too, with $|z|$ as the distance from $0$.
+[^compare]: *Absolutely* means that the sizes $|c_nz^n|$ have a finite sum too. This follows [by comparison](/read/dev.ana.series.blocks.over-the-edge). Everything here holds for complex numbers $z$ and $c_n$ too, with $|z|$ as the distance from $0$.
 
-*Bounded* at one distance from $0$ means *absolutely convergent* everywhere further in. Between the two there is no room but the border itself. So let $R$ be the least upper bound of all $r$ for which the terms are bounded.
+*Bounded* at one distance from $0$ means *absolutely convergent* everywhere further in. Between the two there is no room but the border itself. So let $R$ be the least upper bound of all $r \ge 0$ for which the terms $c_nr^n$ are bounded.
 
 :::atom ana.series.radius | The circle of convergence
 The power series converges absolutely if $|z| < R$. If $|z| > R$, its terms are not even bounded, and it has no value. (Here $R$ may be $0$, or infinite.)
 :::
 
-In the plane of the complex numbers this is a circle around $0$, and $R$ is its *radius*. Inside all is well, outside nothing is. And on the circle? There the comparison says nothing. [Look at three series with the radius][^circles] $1$:
+If $R$ is neither $0$ nor infinite, this is a circle around $0$ in the plane of the complex numbers, and $R$ is its *radius*. Inside all is well, outside nothing is. And on the circle? There the comparison with a geometric sum says nothing. Look at three series with the radius $1$:
 
 $$\sum_{n \ge 1} z^n, \qquad \sum_{n \ge 1} \frac{z^n}n, \qquad \sum_{n \ge 1} \frac{z^n}{n^2} .$$
 
 [^circles]: ![circles]
-  The borders of the three series. A dark border: the series has a value there. A light border or a hole: it has none.
+  The borders of the three series, with their $c_n$ written underneath. A dark border: the series has a value there. A light border or a hole: it has none.
 
 :::pause
 What do they do for $|z| = 1$? Begin with $z = 1$ and $z = -1$.
@@ -63,7 +63,7 @@ The second passes every bound at $z = 1$, and at $z = -1$ it has a value, becaus
 
 [^rhythm]: They are $\frac{z - z^{n + 1}}{1 - z}$, so their size is at most $\frac2{|1 - z|}$. That this is enough was [an exercise on signs in any rhythm](/read/dev.ana.series.rearrangement.the-head-start). The proof there also works for [complex numbers](/atom/ana.series.dirichlet-test).
 
-So every border is a case of its own. But *if* the series has a value at a point of the border, it is not a stranger there. This is what we want to see.
+So [every border][^circles] is a case of its own. But *if* the series has a value at a point of the border, this value is tied to the values inside. This is what we want to see.
 
 ::drills circle
 
@@ -73,7 +73,7 @@ Back to the lamp. Its partial sums are $1, 0, 1, 0, \dots$ Take their averages: 
 
 $$1, \quad \frac12, \quad \frac23, \quad \frac12, \quad \frac35, \quad \frac12, \quad \cdots$$
 
-They go to $\frac12$. So this is one thing that $\frac12$ can mean: *the lamp is on half of the time*, if every step counts the same.
+They go to $\frac12$. So this is one thing that $\frac12$ can mean: *the lamp is on in half of the steps*.
 
 Can averages also do harm? If a sequence has a limit already, do its averages find the same one?
 
@@ -93,19 +93,19 @@ We look once more at what was used, because we shall need it three times. An ave
 - the weights add up to $1$,
 - every single term *loses its weight* in the course of time.
 
-Let us call such weights *fading*. The proof never asked for anything else. With fading weights the early terms are forgotten, and the late ones are all close to the limit.
+Let us call such weights *fading*. The proof asks for nothing else. The early terms are finitely many, and each loses its weight, so their share of the error goes to $0$. The late ones are all close to the limit. It does not even matter if *all* the infinitely many places have a weight. The $a_k$ are bounded, so the average still has a value.
 
 :::atom ana.tauberian.toeplitz | Fading weights
-Let $w_{n,k} \ge 0$ be numbers with $\sum_k w_{n,k} = 1$ for every $n$, and for every $k$ let $w_{n,k} \to 0$ if $n$ grows. If $a_1, a_2, a_3, \dots$ go to $a$, the weighted averages $\sum_k w_{n,k}\,a_k$ go to $a$ too.
+Let $w_{n,k} \ge 0$ be the weight of the term number $k$ in the average number $n$, with $\sum_k w_{n,k} = 1$ for every $n$, and for every $k$ let $w_{n,k} \to 0$ if $n$ grows. If $a_1, a_2, a_3, \dots$ go to $a$, the weighted averages $\sum_k w_{n,k}\,a_k$ go to $a$ too.
 :::
 
-The way back does not exist. $1, 0, 1, 0, \dots$ has averages with a limit, and has no limit itself. [Averages forgive][^false], and whoever forgives does not remember everything.
+In general there is no way back. $1, 0, 1, 0, \dots$ has averages with a limit, and has no limit itself. [Averages forgive][^false], and whoever forgives does not remember everything.
 
 [^false]: So it is false that [a sequence converges if its averages do](/atom/ana.series.false-cesaro).
 
 ::drills weights
 
-:::write quarter proof | One quarter
+:::write quarter proof | A wilder sum
 Take $1 - 2 + 3 - 4 + 5 - \cdots$
 
 1. What are the partial sums? Do their averages have a limit?
@@ -125,21 +125,22 @@ Now we go to the border. Let $a_0 + a_1 + a_2 + \cdots$ be a sum with the value 
 
 $$f(x) = a_0 + a_1x + a_2x^2 + \cdots \qquad (0 \le x < 1) .$$
 
-It has a value, because the $a_n$ are bounded. Does $f(x)$ go to $s$ if $x$ goes to $1$? In every term we may put $x = 1$. But [a limit in every term](/read/dev.ana.exchange.double-sum.coins-and-debts) may lose something, if there is no ceiling with a finite sum. And if $a_0 + a_1 + \cdots$ converges only by its signs, there is none.
+It has a value, because the $a_n$ are bounded. Does $f(x)$ go to $s$ if $x$ goes to $1$? In every term we may put $x = 1$. But [a limit in every term](/read/dev.ana.exchange.double-sum.coins-and-debts) may lose something, if there is no ceiling: numbers $M_n$ with a finite sum and $|a_nx^n| \le M_n$ for all $x$. And if $a_0 + a_1 + \cdots$ converges only by its signs, there is none.
 
 So let us not look at the terms, but at the partial sums. We have $a_n = s_n - s_{n - 1}$ (and $a_0 = s_0$).
 
 :::pause
 Express $f(x)$ by the $s_n$. Then look at the numbers with which they are multiplied.
 +++
+The $s_n$ have a limit, so they are bounded, and $s_0 + s_1x + s_2x^2 + \cdots$ converges absolutely. So we may split and sort:
 $$\begin{aligned} f(x) &= s_0 + (s_1 - s_0)x + (s_2 - s_1)x^2 + \cdots \\ &= s_0(1 - x) + s_1(x - x^2) + s_2(x^2 - x^3) + \cdots \\ &= (1 - x)\left(s_0 + s_1x + s_2x^2 + \cdots\right) . \end{aligned}$$
 The number $s_n$ has the weight $(1 - x)x^n$. No weight is negative. They add up to $(1 - x) \cdot \frac1{1 - x} = 1$. And if $x$ goes to $1$, every single one goes to $0$. They are fading weights!
 :::
 
 [^weights]: ![weights]
-  Weights for the numbers $s_0, s_1, s_2, \dots$ from left to right. In light green equal weights for the first ten. The lines are the weights $(1 - x)x^n$ for $x = 0.7$, $0.8$ and $0.9$. The closer $x$ is to $1$, the lower and the wider they are.
+  Weights for the numbers $s_0, s_1, s_2, \dots$ from left to right. In light green equal weights for the first ten. The lines are the weights $(1 - x)x^n$ for three values of $x$. The closer $x$ is to $1$, the lower and the wider they are.
 
-So [the value of a power series near $1$ is an average of all the partial sums][^weights]. The proof is already done.
+So [the value of a power series is an average of all the partial sums][^weights]. The proof is already done.
 
 :::atom ana.series.abel | Abel's theorem
 Let $a_0 + a_1 + a_2 + \cdots$ have the value $s$. Then $a_0 + a_1x + a_2x^2 + \cdots$ goes to $s$ if $x$ goes to $1$ from below.
@@ -147,22 +148,22 @@ Let $a_0 + a_1 + a_2 + \cdots$ have the value $s$. Then $a_0 + a_1x + a_2x^2 + \
 
 (In the statement on fading weights the averages were numbered. But if it holds for every sequence of numbers $x$ that goes to $1$, it holds for $x \to 1$.)
 
-At another point $z$ of the border the theorem says the same for the way along the radius: put $c_nz^n$ in the place of $a_n$.
+If the series has a value at another point $z$ of the border, the theorem says the same for the way along the radius: put $c_nz^n$ in the place of $a_n$.
 
-And now we know what the $\frac12$ of the lamp means. It is an average of $1, 0, 1, 0, \dots$ in which every single step loses its weight. The equal weights and the weights of the power series agree on it.
+And now we know what the $\frac12$ of the lamp means. Its partial sums are bounded too, so the power series is an average of $1, 0, 1, 0, \dots$, and $\frac12$ is the limit of these averages. The equal weights and the weights of the power series agree on it. (Other fading weights need not. Whoever counts only the steps at which the lamp is on finds $1$.)
 
 ## What the border gets from inside
 
 Inside the circle everything converges absolutely, and one can calculate as with finite sums. Abel's theorem carries the results to the border. Here is an old debt that it pays.
 
-We multiplied [two sums without end][^product] by going along the diagonals, $c_n = a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0$. If one of the two sums converges absolutely, the $c_n$ have the sum $AB$. If neither does, the $c_n$ may have no sum. But suppose that they have one. Could it be another number than $AB$?
+In an earlier reading we multiplied [two sums without end][^product], $a_0 + a_1 + \cdots$ with the value $A$ and $b_0 + b_1 + \cdots$ with the value $B$, by going along the diagonals: $c_n = a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0$. If one of the two converges absolutely, the $c_n$ have the sum $AB$. If neither does, the $c_n$ may have no sum. But suppose that they have one. Could it be another number than $AB$?
 
 [^product]: [May the terms of an infinite sum be moved?](/read/dev.ana.series.rearrangement.the-head-start) There $1 - \frac1{\sqrt2} + \frac1{\sqrt3} - \cdots$, multiplied by itself, gave a sum without a value.
 
 :::pause
 Let all three sums have values, $A$, $B$ and $C$. Show that $C = AB$.
 +++
-Put $x^n$ to the terms with the number $n$, for $0 \le x < 1$. Then all three converge absolutely, and so $c(x) = a(x) \cdot b(x)$. Now let $x$ go to $1$. By Abel's theorem, used three times, the left side goes to $C$, and the right side to $AB$.
+Multiply the terms number $n$ by $x^n$, for $0 \le x < 1$. Let $a(x)$, $b(x)$ and $c(x)$ be the three power series. All three converge absolutely, because their terms at $x = 1$ are bounded. So $c(x) = a(x) \cdot b(x)$. Now let $x$ go to $1$. By Abel's theorem, used three times, the left side goes to $C$, and the right side to $AB$.
 :::
 
 Nobody has moved a term on the border. We have gone inside, multiplied there, and come out again. In the same way one finds values. For example $x - \frac{x^2}2 + \frac{x^3}3 - \cdots$ is the logarithm $\ln(1 + x)$ for $0 \le x < 1$. (We only quote this.) At $x = 1$ the series has a value. By Abel's theorem it can only be $\ln 2$.
@@ -187,7 +188,7 @@ In the second sum let $N$ be so large that $n|a_n| < \varepsilon$ for all $n > N
 
 So $s_N - f\left(1 - \frac1N\right)$ goes to $0$, and $s_N$ goes to $s$. $\blacksquare$
 
-[^littlewood]: This is a theorem of [Littlewood](/atom/ana.tauberian.littlewood), and much harder. Such ways back, from an average to the thing itself, are called *Tauberian*. One of them leads to the number of primes.
+[^littlewood]: This is a theorem of [Littlewood](/atom/ana.tauberian.littlewood), and much harder. Such ways back, from an average to the thing itself, are called *Tauberian*. One of them leads to the theorem that says about how many primes there are up to a large number.
 
 It is even enough that the numbers $n\,a_n$ [stay bounded][^littlewood].
 
@@ -204,11 +205,11 @@ It is an average of the partial sums. Whether one takes the first $n$ with equal
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Inside its circle a power series converges absolutely, outside its terms are not bounded. On the circle everything can happen.
+- Inside its circle a power series converges absolutely, outside its terms are not bounded. On the circle it may have a value at all points, at some, or at none.
 - Weights that are not negative, add up to $1$ and fade find every limit that is already there.
 - $a_0 + a_1x + a_2x^2 + \cdots$ is an average of the partial sums, with the weights $(1 - x)x^n$.
 - So if a sum has a value, the power series goes to it. This is Abel's theorem.
-- Averages also give numbers to some sums without a value. To come back one must know that the terms are small.
+- Averages also give numbers to some sums without a value. To come back one needs a further reason. It is enough that $n\,a_n$ goes to $0$.
 :::
 
 ## Problems
@@ -221,24 +222,24 @@ Somebody pauses. The lamp is on for one step and off for two, again and again. A
 3. Find a rhythm for which the averages go to $\frac57$.
 4. Find a rhythm for which the averages have no limit.
 +++ hint
-For the last part let the lamp stay on for a very long time, then off for a much longer one.
+For the last part let the lamp stay on for a very long time, then off for a much longer one, and so on, longer each time.
 +++
 1. The partial sums are $1, 0, 0, 1, 0, 0, \dots$, and their averages go to $\frac13$. The power series is $(1 - x)(1 + x^3 + x^6 + \cdots) = \frac{1 - x}{1 - x^3} = \frac1{1 + x + x^2}$. It goes to $\frac13$ too.
-2. In a sum with a value one may. The partial sums are the same, some of them are only repeated, and their limit does not change. But an average counts how *often* each partial sum comes. If some are repeated, their weight grows. So the $\frac12$ belongs to the sum of Grandi together with its places, and not to the lamp.
+2. In a sum with a value one may. The partial sums are the same, some of them are only repeated, and their limit does not change. But an average counts how *often* each partial sum comes. If some are repeated more often than others, their weight grows. So the $\frac12$ belongs to the sum of Grandi together with its places, and not to the lamp.
 3. On for five steps, off for two, again and again. The partial sums are $1, 1, 1, 1, 1, 0, 0$ and so on.
-4. For example, let the lamp be on at the steps from $4^j$ to $2 \cdot 4^j - 1$ for $j = 0, 1, 2, \dots$, and off at the others. After the step $2 \cdot 4^j - 1$ it was on for $1 + 4 + \cdots + 4^j > 4^j$ steps, so the average is more than $\frac12$. After the step $4^{j + 1} - 1$ it was on for as many steps, $\frac{4^{j + 1} - 1}3$, and the average is exactly $\frac13$. So there is no limit.
+4. For example, let the lamp be on at the steps from $4^j$ to $2 \cdot 4^j - 1$ for $j = 0, 1, 2, \dots$, and off at the others. After the step $2 \cdot 4^j - 1$ it was on for $1 + 4 + \cdots + 4^j \ge 4^j$ of $2 \cdot 4^j - 1$ steps, so the average is more than $\frac12$. After the step $4^{j + 1} - 1$ it was on for as many steps, $\frac{4^{j + 1} - 1}3$, and the average is exactly $\frac13$. So there is no limit.
 :::
 
-:::write roots proof | A sum of roots
+:::write roots proof | A sum that grows like a root
 We want to know how large $1 + \frac1{\sqrt2} + \frac1{\sqrt3} + \cdots + \frac1{\sqrt n}$ is for a large $n$.
 
-1. Let $0 = b_0 < b_1 < b_2 < \cdots$ pass every bound. Show that $w_{n,k} = \frac{b_k - b_{k - 1}}{b_n}$ for $k \le n$, and $0$ for $k > n$, are fading weights.
+1. Let $0 = b_0 < b_1 < b_2 < \cdots$ pass every bound. Show that for $n \ge 1$ the numbers $w_{n,k} = \frac{b_k - b_{k - 1}}{b_n}$ for $1 \le k \le n$, and $0$ for $k > n$, are fading weights.
 2. Let $a_0 = 0$, and let $\frac{a_k - a_{k - 1}}{b_k - b_{k - 1}}$ go to $L$. What does the theorem on fading weights say about $\frac{a_n}{b_n}$?
-3. Compare the sum of the roots with $\sqrt n$.
+3. Compare the sum above with $\sqrt n$.
 +++ hint
 $\sqrt k - \sqrt{k - 1} = \frac1{\sqrt k + \sqrt{k - 1}}$.
 +++
 1. They are not negative. In their sum everything cancels but $\frac{b_n - b_0}{b_n} = 1$. And if $k$ stays the same, the numerator does too, while $b_n$ passes every bound.
 2. The weighted average of the quotients is $\sum_{k \le n} \frac{b_k - b_{k - 1}}{b_n} \cdot \frac{a_k - a_{k - 1}}{b_k - b_{k - 1}} = \sum_{k \le n} \frac{a_k - a_{k - 1}}{b_n} = \frac{a_n}{b_n}$. So $\frac{a_n}{b_n}$ goes to $L$. This is the [theorem of Stolz and Cesàro](/atom/ana.series.stolz).
-3. Let $a_n$ be the sum of the roots and $b_n = \sqrt n$. Then $\frac{a_k - a_{k - 1}}{b_k - b_{k - 1}} = \frac{\sqrt k + \sqrt{k - 1}}{\sqrt k} = 1 + \sqrt{1 - \frac1k}$, and this goes to $2$. So the sum, divided by $\sqrt n$, goes to $2$. For $n = 10\,000$ it is about $200$.
+3. Let $a_n$ be the sum above and $b_n = \sqrt n$. Then $\frac{a_k - a_{k - 1}}{b_k - b_{k - 1}} = \frac{\sqrt k + \sqrt{k - 1}}{\sqrt k} = 1 + \sqrt{1 - \frac1k}$, and this goes to $2$. So the sum, divided by $\sqrt n$, goes to $2$. For $n = 10\,000$ this suggests about $200$, and the sum is $198.5\dots$
 :::

@@ -1063,8 +1063,9 @@ with Fig("circles", 100) as f:
 
 # Equal weights for ten terms, and the weights (1-x)x^n for x = 0.7, 0.8, 0.9.
 with Fig("weights", 150) as f:
-    X, Y = (lambda k: 14 + 8 * k), (lambda w: 138 - 420 * w)
-    f.box(X(0) - 4, Y(0.1), 80, 42, "wash", r=0)
-    f.line(8, 138, 250, 138, "h")
+    X, Y = (lambda k: 54 + 6.7 * k), (lambda w: 138 - 420 * w)
+    f.box(X(-0.5), Y(0.1), 67, 42, "wash", r=0)
+    f.line(48, 138, 250, 138, "h")
     for x in (0.7, 0.8, 0.9):
         curve(f, lambda k: (1 - x) * x ** k, X, Y, 0, 29, "l", n=29)
+        f.text(X(0) - 7, Y(1 - x) + 4, f"_x_ = {x}", "end", 11)

@@ -46,9 +46,8 @@ piles:
     - 0
     - 2
     explanation: 'The radius $R$ is at least $3$ and at most $5$. So the series converges at $-2$ and has no value at $6$.
-      The point $-3$ may lie on the circle, and there everything can happen: $\sum \frac{(-1)^n}n \left(\frac z3\right)^n$
-      has a value at $3$, and none at $-3$ and $-5$. At $4$ the series has a value if $R$ is, for example, $5$, and none
-      if $R = 3$.'
+      The point $-3$ may lie on the circle: $\sum_{n \ge 1} \frac{(-1)^n}n \left(\frac z3\right)^n$ has a value at $3$,
+      and none at $-3$ and $-5$. At $4$ the series has a value if $R$ is, for example, $5$, and none if $R = 3$.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/FadingWeights.lean
@@ -58,14 +57,16 @@ piles:
   title: Averages
   show: 2
   place: after "does not remember everything"
-  note: '*What happens to a single place?* If the weight of every single place goes to $0$, the beginning is forgotten,
-    and a limit is kept. If one place keeps a share of the weight, it has its say for ever.'
+  note: '*What happens to a single place?* In an average no weight is negative, and all together are $1$. If the weight
+    of every single place goes to $0$, the beginning is forgotten, and a limit is kept. If one place keeps a share of the
+    weight, it has its say for ever.'
   items:
   - id: dev.ana.series.abel.fading-weights/average-in-the-end
     marks: {purpose: limit-of-averages, capability: apply, about: [ana.series.cesaro], needs: [], world: numbers, load: 2,
       belief: 'If a sequence jumps, its averages jump too.'}
     form: numbers
-    question: A sequence repeats the same block for ever. To which number do the averages of its first $n$ terms go?
+    question: A sequence repeats the same block for ever. To which number do the averages of its first $n$ terms go if $n$
+      grows?
     rows:
     - $9, 0, 0, 9, 0, 0, \dots$
     - $-3, 13, -3, 13, \dots$
@@ -73,8 +74,8 @@ piles:
     - 3
     - 5
     explanation: 'After every complete block the average is the average of the block: $\frac{9 + 0 + 0}3 = 3$ and $\frac{-3
-      + 13}2 = 5$. Between two complete blocks the sum differs only by a bounded amount, and divided by $n$ this goes to
-      $0$.'
+      + 13}2 = 5$. In between, the sum of the first $n$ terms differs from $3n$, or from $5n$, only by a bounded amount,
+      and divided by $n$ this goes to $0$.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/FadingWeights.lean
@@ -100,10 +101,10 @@ piles:
     - 0
     - 2
     - 3
-    explanation: In the first and in the last the weight of each single term goes to $0$, since it is $\frac1n$ or $\frac{2k}{n(n
-      + 1)}$, and the weights add up to $1$. In the third the weights lie on $a_n$ and $a_{n + 1}$ only, so every single
-      place is left behind. In the second $a_1$ always keeps half of the weight. For $1, 0, 0, 0, \dots$ it gives $\frac12$
-      for all $n \ge 2$.
+    explanation: In the first and in the last the weight of each single term $a_k$ goes to $0$, since for $n \ge k$ it is
+      $\frac1n$ or $\frac{2k}{n(n + 1)}$, and the weights add up to $1$. In the third the weights lie on $a_n$ and $a_{n
+      + 1}$ only, so every single place is left behind. In the second $a_1$ always keeps half of the weight. For $1, 0,
+      0, 0, \dots$ it gives $\frac12$ for all $n \ge 2$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/FadingWeights.lean

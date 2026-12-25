@@ -232,7 +232,7 @@ Nothing is missing, each time for a reason of its own: closed sheets lie inside 
 
 ::proofs what-is-used
 
-So how many theorems is one contraction? The question is badly put. There is one thought: two walkers come closer by one factor. What a walker is, what near means, and why there is ground under the last step, you say anew each time. An equation $x = T(x)$ determines $x$ if the right side depends on $x$ only a little and nothing is missing. And you may choose the sense of "a little".
+So how many theorems is one contraction? The question is badly put. There is one thought: two walkers come closer by one factor. What a walker is, what near means, and why there is ground under the last step, you say anew each time. An equation $x = T(x)$ determines $x$ if the right side depends on $x$ only a little, the step does not lead out of the space, and nothing is missing there. And you may choose the sense of "a little".
 
 :::note
 *Without looking back.* Bring the unknown to both sides, so that what stands on the right has a factor below $1$. Then let two walkers go.
@@ -255,7 +255,7 @@ Further $p - p' = \bigl(f(p) - f(p')\bigr) + \bigl(\varphi(p) - \varphi(p')\bigr
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- An unknown may stand on both sides of its own equation. If the right side depends on it only a little, and nothing is missing from the space, it is determined.
+- An unknown may stand on both sides of its own equation. If the right side depends on it only a little, the step does not lead out of the space, and nothing is missing there, it is determined.
 - To solve an equation, undo the part that you can undo. What is left over should have a factor below $1$.
 - Before you walk, ask whether there is room: is the first step at most $(1 - q)\,r$?
 - A point may be a picture, a function or a remainder. Ask what near means, and whether something is missing.

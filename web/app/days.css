@@ -556,7 +556,7 @@
   padding: 0;
   list-style: none;
 }
-.front :is(.ways, .were, .front__turned, .door, .dateline, .mine, .front__quiet) {
+.front :is(.ways, .front__turned, .door, .dateline, .mine, .front__quiet) {
   padding-inline: clamp(16px, 2.6vw, 36px);
 }
 .dateline {
@@ -709,6 +709,9 @@
 }
 .were {
   color: var(--ink-3);
+}
+.front__day > .were {
+  padding-inline: clamp(16px, 2.6vw, 36px);
 }
 .were a {
   font-style: italic;
@@ -1419,4 +1422,387 @@ html:is([data-door="work"], [data-door="only"]) .front:has(.front__mine) .front_
     gap: 8px;
     padding: 0 14px;
   }
+}
+
+/* ── For visitors: what this place is, shown by what is in it today ── */
+html[data-begun] .front:has(.front__day) :is(.welcome, .hello) {
+  display: none;
+}
+.welcome {
+  --side: clamp(20px, 5vw, 72px);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.welcome > * {
+  padding: clamp(52px, 7vw, 104px) var(--side);
+}
+.hello {
+  padding: clamp(52px, 6.5vw, 100px) clamp(20px, 5vw, 72px) clamp(34px, 4vw, 64px);
+  text-align: center;
+}
+.hello :is(h1, h2) {
+  max-width: 13em;
+  margin: 0 auto;
+  font: italic 400 clamp(40px, 6vw, 84px) / 1.03 var(--font-display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.hello p {
+  max-width: 33em;
+  margin: 26px auto 0;
+  font-size: clamp(19px, 1.6vw, 22px);
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+.welcome > .welcome__now {
+  margin: 0;
+  padding-bottom: 0;
+  font: italic 400 clamp(27px, 2.6vw, 36px) / 1.15 var(--font-display);
+  text-align: center;
+}
+.welcome section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 7vw, 110px);
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.welcome section:nth-of-type(even) > :first-child {
+  order: 1;
+}
+.welcome section:nth-of-type(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.welcome h3 {
+  margin: 0 0 14px;
+  font: italic 400 clamp(29px, 3vw, 42px) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.welcome section p {
+  margin: 0 0 0.8em;
+  text-wrap: pretty;
+}
+.welcome__card {
+  padding: clamp(22px, 3vw, 42px);
+  border-radius: 6px;
+  background: var(--sun-soft);
+}
+.welcome__card .drill {
+  margin: 0;
+}
+.welcome .welcome__from {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 17px;
+  color: var(--ink-3);
+}
+.welcome ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.welcome li a {
+  display: block;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule-strong);
+  color: inherit;
+  text-decoration: none;
+}
+.welcome li b {
+  display: block;
+  font: italic 400 22px/1.25 var(--font-display);
+}
+.welcome li span {
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+.welcome li a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.welcome__do,
+.yours__go {
+  display: inline-block;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--air);
+  text-decoration: none;
+}
+.welcome svg {
+  width: 100%;
+  overflow: visible;
+}
+.welcome svg path {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.6;
+}
+.welcome svg .welcome__had {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.welcome svg circle {
+  fill: var(--air);
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
+.welcome svg .is-had {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.welcome svg .is-now {
+  stroke: var(--canopy);
+  stroke-width: 4;
+}
+.welcome svg .is-goal {
+  fill: var(--fruit);
+  stroke: var(--fruit);
+}
+/* The one dark place: a way at night, with its end in sight. The band is as wide as the window, its words are not. */
+.welcome .welcome__path {
+  --ink-3: #b9c9b8;
+  max-width: none;
+  padding-inline: max(var(--side), calc((100vw - 1176px) / 2));
+  background: #14271d;
+  color: #f3f6ea;
+}
+.welcome .welcome__path h3 {
+  color: inherit;
+}
+.welcome .welcome__path p {
+  color: #dbe5d6;
+}
+.welcome .welcome__path .welcome__do {
+  background: var(--fruit);
+  color: #1c1204;
+}
+.welcome .welcome__path svg path {
+  stroke: #4c6654;
+}
+.welcome .welcome__path svg circle {
+  fill: #14271d;
+}
+.welcome .welcome__path svg .welcome__had {
+  stroke: #a9cf8d;
+}
+.welcome .welcome__path svg .is-had {
+  fill: #a9cf8d;
+  stroke: #a9cf8d;
+}
+.welcome .welcome__path svg .is-now {
+  stroke: #f3f6ea;
+}
+.welcome .welcome__path svg .is-goal {
+  fill: var(--fruit);
+}
+.welcome__hand {
+  padding: clamp(24px, 3vw, 44px);
+  background: repeating-linear-gradient(#fffef8 0 39px, #dfe8ee 39px 40px);
+  box-shadow: 0 18px 44px -22px rgba(21, 36, 27, 0.45), 0 0 0 1px rgba(21, 36, 27, 0.07);
+  font: 27px/1.5 var(--font-hand);
+  color: #28507a;
+  rotate: -1.6deg;
+}
+.welcome__hand p:nth-child(3) {
+  margin-left: 1.4em;
+}
+.welcome > footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.welcome > footer p {
+  margin: 0 0 14px;
+  color: var(--ink-3);
+  text-wrap: balance;
+}
+.welcome > footer p:first-child {
+  font: italic 400 clamp(24px, 2.5vw, 34px) / 1.3 var(--font-display);
+  color: var(--ink);
+}
+@media (max-width: 820px) {
+  .welcome section,
+  .welcome section:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .welcome section:nth-of-type(even) > :first-child {
+    order: 0;
+  }
+}
+
+/* ── For somebody who studies here: their own day, in sight under the picture ── */
+@media (min-width: 901px) {
+  html[data-begun] .front:has(.front__mine) .stage {
+    height: min(calc(100svh - 330px), 640px);
+    min-height: 500px;
+  }
+}
+.yours {
+  padding-inline: clamp(16px, 2.6vw, 36px);
+  border-bottom: var(--hairline) solid var(--rule-strong);
+}
+.yours__day {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 34px clamp(32px, 6vw, 96px);
+  min-height: 260px;
+  padding-block: clamp(30px, 3.6vw, 54px);
+}
+.yours small {
+  font-size: 16px;
+  font-style: normal;
+  color: var(--ink-3);
+}
+.yours h2 {
+  margin: 0 0 12px;
+  font-size: clamp(29px, 3vw, 42px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.yours h2 small {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+.yours h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.yours h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.yours p {
+  margin: 0 0 12px;
+  color: var(--ink-3);
+}
+.yours .yours__go {
+  margin-top: 8px;
+}
+.yours__way > p {
+  color: var(--ink);
+}
+.yours__way ul {
+  margin-bottom: 20px;
+}
+.yours__way ul li {
+  flex: none;
+  padding: 7px 0 7px 26px;
+}
+.yours__next--new {
+  grid-column: 1 / -1;
+  max-width: 36em;
+}
+.yours__way > p small {
+  display: block;
+}
+.yours__way ol {
+  display: flex;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.yours__way ol li {
+  --dot: 15px;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 40px 12px 0 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.yours__way ol li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 100%;
+  border-top: 1.5px solid var(--rule-strong);
+}
+.yours__way li[data-state="behind"]::before {
+  border-top: 3px solid var(--canopy);
+  top: 12px;
+}
+.yours__way ol li:last-child::before {
+  display: none;
+}
+.yours__way li::after {
+  content: "";
+  position: absolute;
+  top: calc(14px - var(--dot) / 2);
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+  background: var(--air);
+}
+.yours__way li[data-state="behind"]::after {
+  border-color: var(--canopy);
+  background: var(--canopy);
+}
+.yours__way li[data-state="now"] {
+  --dot: 26px;
+}
+.yours__way li[data-state="now"]::after {
+  border: 4px solid var(--canopy);
+}
+.yours__way li[data-goal]::after {
+  border-color: var(--fruit);
+  background: var(--fruit);
+}
+.yours__way li a {
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.yours__way li:is([data-state="now"], [data-goal]) a {
+  color: var(--ink);
+}
+.yours__way li a:hover {
+  text-decoration: underline;
+}
+.yours__way li small {
+  display: block;
+}
+@media (max-width: 900px) {
+  .yours__day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yours__way ol {
+    display: block;
+  }
+  .yours__way ol li {
+    min-height: 46px;
+    padding: 3px 0 0 42px;
+  }
+  .yours__way li::before,
+  .yours__way li[data-state="behind"]::before {
+    top: 14px;
+    left: 12px;
+    width: 0;
+    height: 100%;
+    border-top: 0;
+    border-left: 1.5px solid var(--rule-strong);
+  }
+  .yours__way li[data-state="behind"]::before {
+    border-left: 3px solid var(--canopy);
+  }
+  .yours__way li::after {
+    left: calc(13px - var(--dot) / 2);
+  }
+}
+.library p a + a {
+  margin-left: 22px;
 }

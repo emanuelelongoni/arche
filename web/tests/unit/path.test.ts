@@ -78,6 +78,7 @@ test("whatever one has, a path has at most nine stations, each with a reason, an
         const p = pathOf(d, b, [], said({ goal: g, way }), now)!;
         assert.ok(p.stations.length >= 1 && p.stations.length <= 9, `${g}: ${p.stations.length}`);
         assert.ok(p.stations.every((x) => x.why && x.title && x.href), g);
+        assert.equal(new Set(p.stations.map((x) => x.title)).size, p.stations.length, `${g}, ${way}: ${p.stations.map((x) => x.title)}`);
         if (p.reached) continue;
         assert.equal(p.stations.filter((x) => x.state === "now").length, 1, g);
         // What the page proposes to read now is where the path says one is.

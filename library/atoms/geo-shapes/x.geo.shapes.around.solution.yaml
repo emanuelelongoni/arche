@@ -1,0 +1,57 @@
+id: x.geo.shapes.around.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: One number read from two sides
+gist: The altitude is a sum of three projections of arrows, so it is at most the sum of their lengths, and at the
+  best point the arrows are perpendicular to the sides.
+body: |-
+  *The answer*
+
+  Each altitude is at most each sum of distances, and at the point of [[geo.plane.fermat]] the perpendiculars to the three roads form a triangle for which both are equal.
+
+  *The argument*
+
+  *Step 1.* If the side lines through $a$, $b$, $c$ have the unit vectors $u_a,u_b,u_c$ perpendicular to them and pointing out of the equilateral triangle, then for every point $p$ the altitude is $\langle a-p,u_a\rangle+\langle b-p,u_b\rangle+\langle c-p,u_c\rangle$. The three vectors make angles of $120^\circ$, so $u_a+u_b+u_c=0$, and the sum does not depend on $p$. The number $\langle a-p,u_a\rangle$ is the distance of $p$ from the line through $a$, if $p$ is inside the equilateral triangle or on its boundary. Take for $p$ a corner of the equilateral triangle: two of the distances are $0$ and the third is the altitude.
+
+  *Step 2.* The altitude is at most $|a-p|+|b-p|+|c-p|$ for every $p$. The inner product of a vector with a unit vector is at most the length of the vector. Use the first step.
+
+  *Step 3.* For the point $f$ with the smallest sum there is an equilateral triangle whose altitude is this sum. By [[geo.plane.fermat]] $f$ is not a corner, and the unit vectors from $f$ towards $a,b,c$ make angles of $120^\circ$. Take the lines through $a,b,c$ perpendicular to them. They form an equilateral triangle around $f$, and these vectors point out of it. By the first step with $p=f$ its altitude is $|a-f|+|b-f|+|c-f|$. By the second step no altitude is larger. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.around
+requires:
+- atom: geo.plane.fermat
+  capability: apply
+  reason: At the best point the unit vectors towards the corners have the sum zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the side lines through $a$, $b$, $c$ have the unit vectors $u_a,u_b,u_c$ perpendicular to them and
+    pointing out of the equilateral triangle, then for every point $p$ the altitude is $\langle a-p,u_a\rangle+\langle
+    b-p,u_b\rangle+\langle c-p,u_c\rangle$.
+  title: The altitude as a sum
+- id: s2
+  output: The altitude is at most $|a-p|+|b-p|+|c-p|$ for every $p$.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: For the point $f$ with the smallest sum there is an equilateral triangle whose altitude is this sum.
+  title: The bound is reached
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Well.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Well.around
+  scope: 'Parts (a) and (b), along the three steps: the largest altitude and the smallest sum exist and are equal.
+    The triangles have either orientation, their corners are named so that the line opposite x passes through a,
+    and the altitude is the distance of x from this line. That each inner product is a distance is proved only where
+    the solution uses it, at a corner, and not for every point inside the triangle.'

@@ -307,3 +307,4 @@ import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.OverTheEdge
 import Arche.Drills.Items.ThreePentagons
 import Arche.Drills.Items.TheHeadStart
+import Arche.Drills.Items.TheGenerousBank

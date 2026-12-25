@@ -8,8 +8,16 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim1.lean
     declaration: Arche.Developments.TheGenerousBank.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for all n, m ≥ 1. The inequality of the means is proved for any n ≥ 1 positive numbers,
+      with equality only if all are equal to the mean, and both x_n < x_(n+1) and y_(n+1) < y_n are derived from it with
+      the factors of the prose. Every x_n is less than every y_m, y_1 = 4, y_n - x_n = x_n/n < 4/n, and both sequences tend
+      to Real.exp 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The interest and its interest'''
   claim: >
@@ -19,8 +27,16 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim2.lean
     declaration: Arche.Developments.TheGenerousBank.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The expansion into heaps, the product formula for a heap (1 ≤ k ≤ n), the bounds 0 and
+      1/k! and the limit 1/k! for fixed k are proved, and from them x_n ≤ s_n, and that the first m + 1 heaps tend to s_m
+      and are at most x_n for n ≥ m. Every s_m is less than 3, by k! ≥ 2^(k-1). That a heap counts the choices of k payments
+      is the reading of the binomial coefficient and is left to the prose.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''The same number'''
   claim: >
@@ -29,8 +45,16 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim3.lean
     declaration: Arche.Developments.TheGenerousBank.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, by the argument of the prose: the sum of all 1/k! has a value of at most 3, no x_n (n
+      ≥ 1) is more than this value, and for every m and every number c < s_m all x_n from some place on are larger than
+      c. The limit follows from these two halves, without using that x_n rises. That the value is Real.exp 1 comes from
+      the exponential series in Mathlib.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''How little is missing'', and the numbers of the opening'
   claim: >
@@ -40,8 +64,16 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim4.lean
     declaration: Arche.Developments.TheGenerousBank.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, by the argument of the text: the rest is e minus the sum up to 1/m!, and it is compared
+      term by term with the geometric series of the text, whose value is 1/(m! m). It is also proved that less than 1/36000000
+      is missing after 1/10!. Truncated digits are stated as a lower and an upper bound; 2.7182818 is proved both for the
+      sum of the eleven terms and for e.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''Not a fraction'''
   claim: >
@@ -50,8 +82,15 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim5.lean
     declaration: Arche.Developments.TheGenerousBank.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, by the argument of the text. For every q >= 1, q! s_q is a whole number and q! e - q!
+      s_q is more than 0 and less than 1/q; if e were p/q, this difference would be a whole number. That e is irrational
+      is deduced from this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Exercise 'Other numbers, the same proof'
   claim: >
@@ -61,8 +100,16 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim6.lean
     declaration: Arche.Developments.TheGenerousBank.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The irrational values are found by the arguments of the exercise: one lemma for sums
+      of c_k/k! with c_k = -1, 0 or 1 gives the first two parts, and the bounds of the text give the last. The bounds for
+      the alternating series and for the number with the digits 0 and 1 are stated as well. That this number is not a root
+      of a polynomial with whole coefficients that are not all 0 is taken from Mathlib''s theorem on Liouville numbers.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''Other rates of interest'''
   claim: >
@@ -72,8 +119,15 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim7.lean
     declaration: Arche.Developments.TheGenerousBank.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The limit for x = p/q is found by the calculation of the text from the limit e for x
+      = 1. For x > 0 the strict rise is proved with the inequality of the means, and also 1 + x <= (1 + x/n)^n < e^x. The
+      limit and the series for every real x, and 1 + x <= e^x for every real x, are taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'The way back'
   claim: >
@@ -83,8 +137,17 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim8.lean
     declaration: Arche.Developments.TheGenerousBank.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for every n >= 1 and all positive a_1, ..., a_n. The inequality of the means and its
+      case of equality are deduced from 1 + x <= e^x and its case of equality, as in the text; that inequality itself is
+      taken from Mathlib for every real x. From the series alone it is deduced for x >= 0, and for x = -t with 0 < t < 1
+      by the argument of the text: the series of e^t is compared term by term with the geometric series, so e^t < 1/(1 -
+      t), and turned over 1 - t < e^(-t). The series of e^x and the value of the geometric series are taken from Mathlib.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'One win in a million'
   claim: >
@@ -94,5 +157,13 @@
   lean:
     path: lean/Arche/Developments/TheGenerousBank/Claim9.lean
     declaration: Arche.Developments.TheGenerousBank.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The two monotone sequences are treated with the inequality of the means, for every n
+      >= 2; it is also proved that to win exactly once is likelier than never to win. The limit for fixed k is Mathlib's
+      Poisson limit theorem. The digits of 1/e are stated as a lower and an upper bound. That the formulas are the chances
+      in the lottery is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

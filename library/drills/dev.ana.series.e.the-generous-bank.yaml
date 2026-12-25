@@ -4,8 +4,9 @@ piles:
   title: Paid more often
   show: 2
   place: after "nobody becomes as rich"
-  note: '*Make the factors equal.* Two products are easy to compare if they have the same number of factors and the same
-    sum. If one factor too few is there, put in a $1$. The product stays the same.'
+  note: '*Make the factors equal.* Two products of positive numbers are easy to compare if they have equally many factors
+    and the same sum, and in one of them all factors are equal. If one factor too few is there, put in a $1$. The product
+    stays the same.'
   items:
   - id: dev.ana.series.e.the-generous-bank/largest-product
     marks: {purpose: equal-factors, capability: apply, about: [ana.ineq.amgm], needs: [], world: numbers, load: 2, belief: The
@@ -22,10 +23,12 @@ piles:
       the mean $2$, so the product is at most $2^{10} = 1024$. Three numbers with the sum $12$ have the mean $4$, so it
       is at most $4^3 = 64$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.largest_product
-      scope: To be written.
+      scope: For every n ≥ 1 and all positive numbers a_1, ..., a_n with the sum T the product is at most (T/n)^n, with
+        equality exactly if all are equal to T/n. For ten positive numbers with the sum 20 the largest product is 1024,
+        for three with the sum 12 it is 64, and both are attained.
   - id: dev.ana.series.e.the-generous-bank/larger-than-e
     marks: {purpose: smaller-or-larger, capability: recognise, about: [ana.series.compound-interest], needs: [], world: numbers,
       load: 2, belief: 'If the factor is close to 1, the power is close to 1.'}
@@ -49,10 +52,12 @@ piles:
       + 1}$ fall to $e$ and stay larger. The third is of the first kind, with $n = 100$. The last is of the second kind,
       with $n = 99$, because $\frac{100}{99} = 1 + \frac1{99}$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.larger_than_e
-      scope: To be written.
+      scope: The second and the fourth number are larger than e, the first and the third are not. For all n ≥ 1 the powers
+        (1 + 1/n)^n rise strictly and stay below e, the powers (1 + 1/n)^(n+1) fall strictly and stay above e, and both
+        tend to e; 101/100 = 1 + 1/100 and 100/99 = 1 + 1/99.
 - name: heaps
   title: A limit in every term
   show: 2
@@ -74,10 +79,12 @@ piles:
     explanation: $\binom n4 = \frac{n(n - 1)(n - 2)(n - 3)}{24}$, and the product at the top divided by $n^4$ goes to $1$.
       So the first limit is $\frac1{24}$. The second expression is $\frac{n(n - 1)}{2 \cdot 4n^2}$ and goes to $\frac18$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.limit_of_a_heap
-      scope: To be written.
+      scope: The first expression tends to 1/N exactly for N = 24 and the second exactly for N = 8, among all real N. The
+        formula for the binomial coefficient, the limit 1 of the product divided by n^4, and the other form of the second
+        expression are proved as well.
   - id: dev.ana.series.e.the-generous-bank/nothing-gets-lost
     marks: {purpose: limit-in-every-term, capability: explain, about: [ana.series.e-limit], needs: [], world: numbers, load: 3,
       belief: 'If every term goes to 0, the sum does too.'}
@@ -104,10 +111,13 @@ piles:
       $100$ terms that go to $0$. For the other two take $a_{n,k} = \frac1n$. This is at most $\frac1k$, because $k \le
       n$, and it is at most $1$. But the sum is always $1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.nothing_gets_lost
-      scope: To be written.
+      scope: 'For all numbers a_(n,k) ≥ 0 with k = 1, ..., n that tend to 0 for each fixed k, the second and the fourth
+        condition are each enough for the sums to tend to 0. The first and the third are not: a_(n,k) = 1/n satisfies both,
+        and its sums are always 1. Under the second condition the terms after the place m are together at most 1/2^m, for
+        every n.'
 - name: missing
   title: What is missing
   show: 2
@@ -131,10 +141,12 @@ piles:
       and $8! \cdot 8 = 322\,560$, so for $\frac1{100\,000}$ one needs $m = 8$. From $m = 6$ to $m = 8$ there are only two
       more terms, and the bound becomes more than seventy times smaller.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.how_many_terms
-      scope: To be written.
+      scope: For every m ≥ 1 what is missing after the term 1/m! is more than 0 and less than 1/(m! m). The smallest m ≥
+        1 for which this bound is at most 1/1000 is 6, and for 1/100000 it is 8. From m = 6 to m = 8 the bound, and also
+        what is really missing, becomes more than seventy times smaller.
   - id: dev.ana.series.e.the-generous-bank/which-are-fractions
     marks: {purpose: fraction-or-not, capability: recognise, about: [nt.approx.e], needs: [], world: numbers, load: 2, belief: 'If
         factorials stand in the denominators, the value is not a fraction.'}
@@ -158,10 +170,12 @@ piles:
       be one too. In the second $\frac1{k(k + 1)} = \frac1k - \frac1{k + 1}$, in the third $\frac k{(k + 1)!} = \frac1{k!}
       - \frac1{(k + 1)!}$. In both sums everything cancels but the first $1$, and the value is $1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.which_are_fractions
-      scope: To be written.
+      scope: The first sum has the value 3(e - 1) and the last e - 1 - 1 - 1/2, and neither is a fraction of two whole numbers;
+        that e is none is proved in the file by the argument of the reading. The second and the third sum both have the
+        value 1, and the two splittings of their terms hold for every k ≥ 1.
 - name: rates
   title: Other rates
   show: 2
@@ -183,10 +197,12 @@ piles:
     explanation: The first is $\left(\left(1 + \frac1{2n}\right)^{2n}\right)^3$, and the inner power goes to $e$. In the
       second $\left(1 + \frac3n\right)^n$ goes to $e^3$, and its square goes to $e^6$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.which_power
-      scope: To be written.
+      scope: The first expression tends to e^N exactly for N = 3 and the second exactly for N = 6, among all real N. The
+        first is the third power of (1 + 1/(2n))^(2n), which tends to e, and the second is the square of (1 + 3/n)^n, which
+        tends to e^3.
   - id: dev.ana.series.e.the-generous-bank/for-every-number
     marks: {purpose: one-payment-is-less, capability: apply, about: [ana.ineq.exponential-tangent], needs: [], world: numbers,
       load: 2, belief: One may square both sides of an inequality.}
@@ -211,7 +227,9 @@ piles:
       1 + x \le e^x$. The second fails for $x = -3$: on the left stands $4$, on the right $e^{-6}$. From $a \le b$ follows
       $a^2 \le b^2$ if $a \ge 0$. If $a$ is negative, this can fail.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
       declaration: Arche.Drills.Items.TheGenerousBank.for_every_number
-      scope: To be written.
+      scope: 'The first, the third and the fourth inequality hold for every real x. The second does not: for x = -3 the
+        left side is 4 and the right side e^(-6) is smaller. The inequality 1 + t ≤ e^t for every real t is proved, and
+        that a ≤ b may be squared if a ≥ 0, but not always.'

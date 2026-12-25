@@ -95,7 +95,7 @@ So it looks as if $e$ were [the sum of all $\frac1{k!}$][^heap]. But be careful.
 $$e = 1 + \frac1{1!} + \frac1{2!} + \frac1{3!} + \frac1{4!} + \cdots$$
 :::
 
-This shows once more that the $x_n$ have a limit, and this time without the means. One can also compare neighbours by division, and use the [inequality of Bernoulli][^bernoulli].
+And if we had not known that the $x_n$ have a limit, we would know it now, and without the means: no $x_n$ is more than $s$, and for every number below $s$ all late $x_n$ are larger than it. One can also compare neighbours by division, and use the [inequality of Bernoulli][^bernoulli].
 
 [^bernoulli]: $(1 + x)^n \ge 1 + nx$ for $x \ge -1$. [This proof](/atom/ana.series.compound-interest.proof-by-bernoulli) needs no picture and no idea, only a calculation.
 
@@ -121,7 +121,7 @@ What is left over is $q!$ times what is missing after the term $\frac1{q!}$. As 
 The number $e$ is irrational.
 :::
 
-It is not the speed alone with which the sums come to $e$ that decides. The denominators grow too, and what is missing must be small *even after it has been multiplied by the denominator*. One could say: the sums come closer to $e$ than fractions with such denominators can come to a fraction to which they are not equal.
+It is not the speed alone with which the sums come to $e$ that decides. The denominators grow too, and what is missing must be small *even after it has been multiplied by the denominator*. Take any fixed fraction. In the end the sums come closer to $e$ than fractions with such denominators can come to that fraction, if they are not equal to it.
 
 ::proofs three-ways
 
@@ -149,11 +149,11 @@ Let the bank pay not $1$ but $x$ in a year, say $x = \frac12$ for fifty per cent
 
 $$\left(1 + \frac xn\right)^n = \left(1 + \frac1{qm}\right)^{pm} = \left(\left(1 + \frac1{qm}\right)^{qm}\right)^{\frac pq} \longrightarrow\ e^{\frac pq} .$$
 
-So $e$ knows all other rates of interest. (The limit is $e^x$ [for every real number $x$][^all].) And for $x > 0$ it is again always better to be paid more often, by the same thought with the means. So one payment, $1 + x$, gives less than payments at every moment. [For negative $x$ this is true as well][^tangent]. It is a small inequality, and one of the most useful of all.
+So $e$ knows all other rates of interest. (The limit is $e^x$ [for every real number $x$][^all].) And for $x > 0$ it is again always better to be paid more often, by the same thought with the means. So one payment, $1 + x$, gives less than payments at every moment. That $1 + x < e^x$ [is true for negative $x$ as well][^tangent]. It is a small inequality, and one of the most useful of all.
 
 [^all]: Also for negative ones, where the bank takes. In the heaps every $\frac1{k!}$ gets a factor $x^k$, and the limit is $1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$ [The proof](/atom/ana.exchange.eg-exponential) works for complex numbers, too. That this is the power $e^x$ for every real $x$ is taken for granted here.
 
-[^tangent]: [A proof for all $x$ at once](/atom/ana.ineq.exponential-tangent) uses the slope of $e^x$. The first problem at the end does it with the heaps.
+[^tangent]: [A proof for all $x$ at once](/atom/ana.ineq.exponential-tangent) uses the slope of $e^x$. For $x > -1$ the first problem at the end does it with the heaps. For $x \le -1$ the left side is not positive, but $e^x$ is.
 
 :::atom ana.ineq.exponential-tangent | One payment and all the payments
 For every real number $x$ we have $1 + x \le e^x$, with equality only for $x = 0$.
@@ -191,7 +191,7 @@ What is the sum of all exponents? In the third part put $x = -t$ and compare the
 +++
 1. We get $\frac{a_1}A \le e^{a_1/A - 1}$, and the same for the others. The left sides are positive, so we may multiply. On the left stands $\frac{a_1a_2 \cdots a_n}{A^n}$. On the right the exponents add up to $\frac{nA}A - n = 0$, so there stands $e^0 = 1$. Hence $a_1a_2 \cdots a_n \le A^n$. This is the inequality of the means.
 2. Only if equality holds in each of the $n$ inequalities, so if all $\frac{a_i}A - 1$ are $0$. Then all the numbers are equal to $A$. And if they are, both sides are $A^n$.
-3. If the only reason for $1 + x \le e^x$ were the inequality of the means, it would be a circle. But the heaps give it without the means. For $x \ge 0$ the first two heaps of $e^x$ are $1 + x$, and the others are not negative. For $x = -t$ with $0 < t < 1$ we have $e^t = 1 + t + \frac{t^2}{2!} + \cdots < 1 + t + t^2 + \cdots = \frac1{1 - t}$, and turned over $1 - t < e^{-t}$. We need no other $x$, because $\frac{a_i}A - 1$ is always larger than $-1$. So the way back is a real proof.
+3. If the only reason for $1 + x \le e^x$ were the inequality of the means, it would be a circle. But the heaps give it without the means. The first two heaps of $e^x$ are $1 + x$, and for $x > 0$ the others are positive. For $x = -t$ with $0 < t < 1$ we have $e^t = 1 + t + \frac{t^2}{2!} + \cdots < 1 + t + t^2 + \cdots = \frac1{1 - t}$, and turned over $1 - t < e^{-t}$. We need no other $x$, because $\frac{a_i}A - 1$ is always larger than $-1$. So the way back is a real proof.
 :::
 
 :::write lottery proof | One win in a million

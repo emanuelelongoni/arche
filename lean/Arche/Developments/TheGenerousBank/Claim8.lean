@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.SpecificLimits.Basic
 
 set_option autoImplicit false
 
@@ -58,6 +59,27 @@ lemma wayBack_of_tangent (h : Tangent) : WayBack := by
   · intro eq
     simp [eq]
 
+/-- The series of `e^x`. -/
+lemma hasSum_exp (x : ℝ) : HasSum (fun k : ℕ => x ^ k / k !) (Real.exp x) := by
+  have h := NormedSpace.expSeries_div_hasSum_exp x
+  rwa [← Real.exp_eq_exp_ℝ] at h
+
+/-- No term of the series of `e^t` is larger than the term of the geometric series. -/
+lemma term_le {t : ℝ} (h0 : 0 < t) (k : ℕ) : t ^ k / k ! ≤ t ^ k :=
+  div_le_self (by positivity) (by exact_mod_cast Nat.one_le_iff_ne_zero.2 k.factorial_ne_zero)
+
+/-- The comparison of the text: term by term with the geometric series, and strictly in the term
+with `k = 2`. -/
+lemma exp_lt {t : ℝ} (h0 : 0 < t) (h1 : t < 1) : Real.exp t < 1 / (1 - t) := by
+  rw [one_div]
+  refine hasSum_lt (i := 2) (term_le h0) ?_ (hasSum_exp t) (hasSum_geometric_of_lt_one h0.le h1)
+  exact div_lt_self (by positivity) (by norm_num [Nat.factorial])
+
+/-- The inequality of `exp_lt`, turned over. -/
+lemma one_sub_lt {t : ℝ} (h0 : 0 < t) (h1 : t < 1) : 1 - t < Real.exp (-t) := by
+  have h := one_div_lt_one_div_of_lt (Real.exp_pos t) (exp_lt h0 h1)
+  rwa [one_div_one_div, one_div, ← Real.exp_neg] at h
+
 /-- The claim `m8`. -/
 theorem certificate :
     -- the inequality of the means follows from `1 + x ≤ e^x`; both hold
@@ -66,16 +88,20 @@ theorem certificate :
     -- so `1 + x ≤ e^x`
     (∀ x : ℝ, 0 ≤ x → HasSum (fun k : ℕ => x ^ k / k !) (Real.exp x) ∧
       ∑ k ∈ range 2, x ^ k / k ! = 1 + x ∧ (∀ k : ℕ, 0 ≤ x ^ k / k !) ∧
-      1 + x ≤ Real.exp x) := by
+      1 + x ≤ Real.exp x) ∧
+    -- for `0 < t < 1` the series of `e^t` is compared term by term with the geometric one, so
+    -- `e^t < 1/(1 - t)`, and turned over `1 - t < e^(-t)`
+    (∀ t : ℝ, 0 < t → t < 1 → HasSum (fun k : ℕ => t ^ k / k !) (Real.exp t) ∧
+      HasSum (fun k : ℕ => t ^ k) (1 / (1 - t)) ∧ (∀ k : ℕ, t ^ k / k ! ≤ t ^ k) ∧
+      Real.exp t < 1 / (1 - t) ∧ 1 - t < Real.exp (-t)) := by
   have t : Tangent := fun x => ⟨by linarith [Real.add_one_le_exp x], fun h => by
     by_contra hx
     linarith [Real.add_one_lt_exp hx]⟩
-  refine ⟨wayBack_of_tangent, t, wayBack_of_tangent t, fun x hx => ?_⟩
-  have s : HasSum (fun k : ℕ => x ^ k / k !) (Real.exp x) := by
-    have h := NormedSpace.expSeries_div_hasSum_exp x
-    rwa [← Real.exp_eq_exp_ℝ] at h
+  refine ⟨wayBack_of_tangent, t, wayBack_of_tangent t, fun x hx => ?_, fun t h0 h1 =>
+    ⟨hasSum_exp t, one_div (1 - t) ▸ hasSum_geometric_of_lt_one h0.le h1, term_le h0,
+      exp_lt h0 h1, one_sub_lt h0 h1⟩⟩
   have two : ∑ k ∈ range 2, x ^ k / (k ! : ℝ) = 1 + x := by simp [sum_range_succ]
   have nn (k : ℕ) : 0 ≤ x ^ k / (k ! : ℝ) := by positivity
-  exact ⟨s, two, nn, two ▸ sum_le_hasSum _ (fun k _ => nn k) s⟩
+  exact ⟨hasSum_exp x, two, nn, two ▸ sum_le_hasSum _ (fun k _ => nn k) (hasSum_exp x)⟩
 
 end Arche.Developments.TheGenerousBank.Claim8

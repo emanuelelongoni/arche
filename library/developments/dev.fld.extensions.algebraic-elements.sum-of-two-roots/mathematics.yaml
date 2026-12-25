@@ -1,0 +1,126 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: 'For real s = √2+∛3: s³+6s-3 = √2(3s²+2) and s⁶-6s⁴-6s³+12s²-36s+1 = 0. If a, b are complex numbers with a⁵-a-1 = 0 and b⁷+b+1 = 0, then a+b, and
+    (a+b)/(1+ab) if 1+ab ≠ 0, are roots of nonzero polynomials over Q of degree at most 35.'
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim1.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim1.certificate
+    scope: All parts of the claim, with ∛3 as the real number 3^(1/3). It is also shown that 1+ab is never 0 for roots a, b of these two polynomials, so
+      the second number needs no condition. That the two polynomials have no roots expressible by radicals is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"No room to be independent"'
+  claim: Let L/K be an extension, a, b in L roots of polynomials over K of degree m ≥ 1 and n ≥ 1. The ring of all values f(a,b) of polynomials in two variables
+    over K is spanned over K by the products a^i b^j with i < m, j < n. It is the field K(a,b), of dimension at most mn, and every c in it is a root of
+    a nonzero polynomial over K of degree at most mn.
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim2.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim2.certificate
+    scope: 'All parts of the claim, for every extension L/K, with the argument of the reading: high powers fold back, a ring of finite dimension without
+      zero divisors is a field, and mn+1 powers are dependent. K(a,b) is the smallest field that contains K, a and b. That the products are independent
+      is not claimed.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Where every element has an equation"'
+  claim: '[Q(√2,∛3):Q] = 6, √2 is not in Q(∛3), Q(√2+∛3) = Q(√2,∛3), and the polynomial of degree 6 of the opening is the minimal polynomial of √2+∛3.'
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim3.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim3.certificate
+    scope: 'All parts of the claim, for the real numbers √2 and ∛3. Also shown: the degrees of √2 and ∛3 are 2 and 3, and the minimal polynomial of ∛3 is
+      X³-3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Finding the equation"'
+  claim: The table of the powers c⁰ to c⁴ of c = √2+√3 in the coordinates 1, √2, √3, √6 is right, and c⁴ = 10c²-1. The matrix of multiplication by c in
+    this basis is the one shown, with the characteristic polynomial X⁴-10X²+1. For a finite extension L/K and c in L with the characteristic polynomial
+    χ of multiplication by c, χ(c) = 0. For a rational q in an extension of degree 4 over Q, χ = (X-q)⁴.
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim4.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim4.certificate
+    scope: All parts of the claim. The rows of the table are the coordinates of the powers of c in the basis 1, √2, √3, √6 of Q(√2,√3). That χ(c) = 0 is
+      proved for every finite extension and every finite basis, and χ = (X-q)⁴ for every extension of Q of degree 4 and every basis.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Two proofs of one theorem"'
+  claim: Let a, b in a field L be roots of monic polynomials of degree m ≥ 1 and n ≥ 1 with coefficients in a subring S of L. Then there is a square matrix
+    R with mn rows and entries in S with (a+b)v = Rv for the column v of the products a^i b^j, v ≠ 0, and det((a+b)I-R) = 0. So a+b is a root of a monic
+    polynomial of degree mn with coefficients in S, in particular for S the integers.
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim5.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim5.certificate
+    scope: All parts of the claim, for every field L and every subring S of it, and also for polynomials with coefficients in Z in every field L. The monic
+      polynomial of degree mn is the characteristic polynomial of R. The products may be dependent. Only the sum a+b is treated, not the difference or the
+      product.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"When the coefficients are roots themselves"'
+  claim: 'If a is a complex root of X⁵-√2X+∛3, then a is a root of a nonzero polynomial over Q of degree at most 30. For a field L, the passage from a subfield
+    K to the set of the elements of L that are algebraic over K has the three properties of a closure: it contains K, a larger subfield gives a larger or
+    equal set, and doing it twice gives the same as once.'
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim6.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim6.certificate
+    scope: All parts of the claim. The bound 30 is found in the tower Q, Q(√2,∛3), and the field generated by a over it. The three properties of the closure
+      are proved for every field L and all its subfields. The other closures named in the margin (subgroups, spans, closed sets) are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Every element, and all together"'
+  claim: For n ≥ 0 let c_n be the positive real number with c_n^(2^n) = 2. The fields Q(c_n) increase, their union L is a field, each element of L is algebraic
+    over Q, Q(c_n) has degree 2^n, and L has no finite degree over Q.
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim7.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim7.certificate
+    scope: All parts of the claim, for the real numbers c_n, which are shown to exist and to be unique. Each is also shown to be the square root of the
+      one before.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "One degree"
+  claim: cos 1°, sin 1° and tan 1° are algebraic over Q. If z is a complex number that is algebraic over Q, so are its complex conjugate, its real part
+    and its absolute value.
+  lean:
+    path: lean/Arche/Developments/SumOfTwoRoots/Claim8.lean
+    declaration: Arche.Developments.SumOfTwoRoots.Claim8.certificate
+    scope: All parts of the claim, with 1° as the angle π/180. The proof is the one of the solution, with z³⁶⁰ = 1. It is also shown that cos 1° is not
+      0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

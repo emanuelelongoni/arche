@@ -1,0 +1,115 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "Three rules, and a fourth" and its margin note, and the pause on the distance of the pixels
+  claim: 'For an integer n call a set N of integers around n if it contains n-1, n and n+1. The only sets that are around
+    each of their elements are the empty set and the set of all integers. The families of sets around n satisfy: at least
+    one set is around n and each contains n; a set that contains a set around n is around n; the intersection of two sets
+    around n is around n. There is no topology on the integers for which the neighbourhoods of each n are the sets around
+    n. The set {-1,0,1} is around 0 and around no other integer; {2,3,4,5,6} is around exactly 3, 4, 5. For the distance
+    |m - n| on the integers every set is open.'
+  lean:
+    path: lean/Arche/Developments/AllAround/Claim1.lean
+    declaration: Arche.Developments.AllAround.Claim1.certificate
+    scope: The whole claim. The sets of integers that contain n - 1, n and n + 1 satisfy the first three rules and are the
+      neighbourhoods for no topology; only the empty set and the whole are around each of their elements; the two examples
+      are computed. For the distance |m - n| the ball of radius 1/2 is one pixel and every set is open.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"All around"'
+  claim: Let X be a space. A set is open if and only if it is a neighbourhood of each of its points (N is a neighbourhood
+    of x if some open U has x in U and U contained in N). On the real line [-1,1] is a neighbourhood of t if and only if
+    -1 < t < 1.
+  lean:
+    path: lean/Arche/Developments/AllAround/Claim2.lean
+    declaration: Arche.Developments.AllAround.Claim2.certificate
+    scope: 'The whole claim, for every topological space and for the usual topology of the real line. Proved as well is
+      the reason at the point 1: every open set around 1 contains a number greater than 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Three rules, and a fourth", the proof and its margin note'
+  claim: Let X be a set and for each x let a family of subsets, called around x, be given. If the first three rules hold
+    (at least one set is around x and each contains x; supersets; intersections of two), then the sets that are around each
+    of their points are the open sets of a topology. If the fourth rule holds as well (if N is around x there is M around
+    x such that N is around every point of M), then for each x and each N around x the set U of all y such that N is around
+    y is open in this topology, contains x and lies in N; the neighbourhoods of x are exactly the sets around x; and this
+    is the only topology with these neighbourhoods. In every space the neighbourhoods satisfy the four rules. If the neighbourhoods
+    of the points are given by a topology, the set of all points of which N is a neighbourhood is open.
+  lean:
+    path: lean/Arche/Developments/AllAround/Claim3.lean
+    declaration: Arche.Developments.AllAround.Claim3.certificate
+    scope: The whole claim, for every set X, the empty one included. The open set U of the proof is the set of all y such
+      that N is around y. It is also proved that the existence of an open set between x and N does not need the third rule
+      or that some set is around each point.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Where the room comes from" and its margin note on squares and discs'
+  claim: In a metric space, if d(y,x) < r and s = r - d(y,x), then s > 0 and the ball B(y,s) lies in B(x,r). Two metrics
+    d and e on a set give the same open sets if and only if for all x and r > 0 there is s > 0 with B_e(x,s) contained in
+    B_d(x,r), and there is t > 0 with B_d(x,t) contained in B_e(x,r). In the plane the usual distance and the larger one
+    of the absolute differences of the two coordinates give the same open sets.
+  lean:
+    path: lean/Arche/Developments/AllAround/Claim4.lean
+    declaration: Arche.Developments.AllAround.Claim4.certificate
+    scope: The whole claim, for every set with a distance and for any two distances on one set. In the plane, given as pairs
+      of real numbers, the square of radius r/2 lies in the disc of radius r, and this disc lies in the square of radius
+      r. The figure is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"One point at a time"'
+  claim: 'Let f be the function on the real line with f(x) = x for rational x and f(x) = 0 for irrational x. Then |f(x)|
+    <= |x|; f is continuous at 0 and at no other point. The set of all x with -1 < f(x) < 1 consists of the rational numbers
+    between -1 and 1 and all irrational numbers; it is a neighbourhood of 0, it contains the square root of 5, and it contains
+    no interval around it, so it is not open. For any spaces X and Y and any map f : X -> Y, f is continuous if and only
+    if for each x and each neighbourhood N of f(x) the set of points sent into N is a neighbourhood of x.'
+  lean:
+    path: lean/Arche/Developments/AllAround/Claim5.lean
+    declaration: Arche.Developments.AllAround.Claim5.certificate
+    scope: The whole claim. Continuity at a point is defined by neighbourhoods, as in the text, for the usual topology of
+      the real line. The last part holds for all spaces and all maps.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The three problems
+  claim: (1) Let G be a group and S a subset with e in S, and call a set around x if it contains xS. The first three rules
+    hold. The fourth holds if and only if S contains st for all s, t in S. If G is finite and the fourth rule holds, S is
+    a subgroup, and the sets that are around each of their points are exactly the unions of left cosets of S. (2) Let a
+    reflexive relation "x sees y" on X be given, and call a set around x if it contains S_x, the set of all y that x sees.
+    The first three rules hold; the fourth holds if and only if the relation is transitive; and then S_x is open and is
+    contained in every open set that contains x. (3) If d is a metric on X, then e(x,y) = min(d(x,y), 1) is a metric with
+    the same open sets.
+  lean:
+    path: lean/Arche/Developments/AllAround/Claim6.lean
+    declaration: Arche.Developments.AllAround.Claim6.certificate
+    scope: The whole claim, for every group, every reflexive relation and every distance. The pixels are shown to be the
+      case of the integers with S = {-1, 0, 1}. S_x is the smallest open set that contains x. For radii at most 1 the balls
+      of d and e are the same. The remark that open sets alone cannot say how large a space is is left to judgement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

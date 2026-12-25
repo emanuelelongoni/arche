@@ -2,10 +2,12 @@ id: cat.bidual.dual
 kind: definition
 cluster: cat-bidual
 status: draft
-title: The dual of a vector space
-gist: The linear functions from a space to its field form a vector space again.
+title: The dual space
+gist: The linear functionals on a space can be added and scaled, so they form a space themselves.
 body: |-
-  Let $V$ be a vector space over a field $K$. The *dual space* $V^*$ is the set of all linear maps $V\to K$, the *linear functionals* on $V$. It is a vector space over $K$, with sums and multiples formed from the values. The dual of $V^*$ is written $V^{**}$. No topology and no inner product is used.
+  Let $V$ be a vector space over a field $K$. The *dual space* $V^*$ is the set of all linear functionals $f\colon V\to K$, with the operations $(f+g)(v)=f(v)+g(v)$ and $(af)(v)=a\,f(v)$ for $f,g\in V^*$, $a\in K$ and $v\in V$. It is again a vector space over $K$.
+
+  So it has a dual space too, the *second dual* $V^{**}=(V^*)^*$. All linear functionals are meant. No topology and no inner product is used.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: dual

@@ -1,0 +1,23 @@
+id: lin.dual.combination
+kind: statement
+cluster: lin-dual
+status: draft
+title: When one equation follows from others
+gist: A homogeneous linear equation holds wherever some others hold only if it is a combination of them.
+body: |-
+  Let $V$ be a vector space over a field $K$, of any dimension, and let $f_1,\ldots,f_k$ and $f$ be linear functionals on $V$. The following are equivalent.
+
+  (a) Every $v\in V$ with $f_1(v)=\cdots=f_k(v)=0$ satisfies $f(v)=0$.
+
+  (b) There are $c_1,\ldots,c_k\in K$ with $f=c_1f_1+\cdots+c_kf_k$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.functional
+  capability: read
+  reason: Know what a linear functional is.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Know what a combination of functionals is.

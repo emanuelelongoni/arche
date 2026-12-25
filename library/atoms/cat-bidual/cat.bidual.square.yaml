@@ -2,12 +2,11 @@ id: cat.bidual.square
 kind: statement
 cluster: cat-bidual
 status: draft
-title: Evaluation is natural
-gist: A vector becomes a functional on functionals, and every linear map respects this.
+title: Evaluation fits every linear map
+gist: Evaluating first and mapping afterwards gives the same as mapping first and evaluating afterwards.
 body: |-
-  Let $K$ be a field. For a vector space $V$ over $K$ let $E_V:V\to V^{**}$ be the map with $E_V(v)(j)=j(v)$ for $v\in V$ and $j\in V^*$. For every linear map $f:V\to W$
-  $$E_W\circ f=f^{**}\circ E_V$$
-  as maps $V\to W^{**}$. The spaces may have infinite dimension.
+  Let $f\colon V\to W$ be a linear map between vector spaces over a field $K$, of any dimension, and let $f^{**}\colon V^{**}\to W^{**}$ be the dual map of $f^*\colon W^*\to V^*$. Then
+  $$E_W\circ f=f^{**}\circ E_V.$$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: square

@@ -1,0 +1,37 @@
+id: top.nearness.preorders
+kind: statement
+cluster: top-nearness
+status: draft
+title: Finite spaces are preorders
+gist: If intersections of any number of open sets are open, a topology is the same as a reflexive and transitive
+  relation, and continuous means monotone.
+body: |-
+  For a preorder $\le$ on a set $X$ an *up-set* is a set $U\subseteq X$ such that $x\in U$ and $x\le y$ imply $y\in U$. For a topology on $X$ write $x\preceq y$ if every open set that contains $x$ contains $y$. This is a preorder, the *specialisation preorder* of the space. It says that $x$ lies in the closure of $\{y\}$.
+
+  (a) Let $\le$ be a preorder on $X$. The up-sets form a topology in which the intersection of every family of open sets is open. Its specialisation preorder is $\le$.
+
+  (b) Let a topology on $X$ be given in which the intersection of every family of open sets is open. Then the open sets are exactly the up-sets of its specialisation preorder.
+
+  So preorders on $X$ correspond one to one to such topologies. If $X$ is finite, these are all topologies on $X$.
+
+  (c) A continuous map between any two spaces is monotone for the specialisation preorders. Between spaces as in (b) a map is continuous if and only if it is monotone.
+
+  (d) A space is $T_0$ if and only if its specialisation preorder is a partial order.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.examples.monotone-maps
+  capability: read
+  reason: Know preorders and monotone functions.
+- atom: top.sep.pairs
+  capability: read
+  reason: Know when a space is T₀.
+- atom: top.limits.continuity
+  capability: read
+  reason: Read the up-sets as the open sets of a topology.
+relations:
+- relation: equivalent-to
+  target: cat.examples.monotone-maps
+  reason: Preordered sets with monotone maps and these spaces with continuous maps are the same thing in two languages.

@@ -1,0 +1,76 @@
+id: top.nearness.preorders.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: The smallest open set around a point
+gist: If all intersections are allowed, each point has a smallest open set, and it consists of the points above
+  it.
+body: |-
+  *The argument*
+
+  *Step 1.* For every topology $\preceq$ is a preorder, and $x\preceq y$ holds if and only if $x\in\overline{\{y\}}$. Reflexivity is clear. If every open set around $x$ contains $y$, and every open set around $y$ contains $z$, then every open set around $x$ contains $z$. The second claim is the test for the closure, applied to the set $\{y\}$.
+
+  *Step 2.* The up-sets of a preorder $\le$ form a topology that is closed under all intersections, and its specialisation preorder is $\le$. If $x$ lies in a union or an intersection of up-sets and $x\le y$, then $y$ lies in every one of these up-sets that contains $x$, so in the union or the intersection. Also $\varnothing$ and $X$ are up-sets. If $x\le y$, each up-set that contains $x$ contains $y$, so $x\preceq y$. Conversely the set $\{z:x\le z\}$ is an up-set by transitivity, and it contains $x$ by reflexivity. If $x\preceq y$, it contains $y$, so $x\le y$.
+
+  *Step 3.* If all intersections of open sets are open, the open sets are the up-sets of $\preceq$. An open set is an up-set of $\preceq$ by the definition of $\preceq$, in every space. Let $U$ be an up-set and $x\in U$. The intersection $M_x$ of all open sets that contain $x$ is open. It consists of the points $y$ with $x\preceq y$, so $M_x\subseteq U$. Hence $U$ is the union of the open sets $M_x$ with $x\in U$. By Step 2 the two passages are inverse to each other. On a finite set there are only finitely many open sets, so every intersection of open sets is an intersection of finitely many.
+
+  *Step 4.* A continuous map is monotone, and between spaces with all intersections a monotone map is continuous. Let $f:X\to Y$ be continuous and $x\preceq y$. If $V$ is open and $f(x)\in V$, then $f^{-1}(V)$ is an open set that contains $x$, so it contains $y$, and $f(y)\in V$. Hence $f(x)\preceq f(y)$. Conversely let $f$ be monotone and $V\subseteq Y$ open, so an up-set. If $x\in f^{-1}(V)$ and $x\preceq y$, then $f(x)\preceq f(y)$, and $f(y)\in V$. So $f^{-1}(V)$ is an up-set, and it is open by Step 3.
+
+  *Step 5.* A space is $T_0$ if and only if $\preceq$ is antisymmetric. For points $x\ne y$ the relations $x\preceq y$ and $y\preceq x$ hold together exactly if no open set contains exactly one of the two points. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.preorders
+requires:
+- atom: cat.examples.monotone-maps
+  capability: apply
+  reason: Use reflexivity and transitivity for the set of points above a given one.
+- atom: top.nearness.touching
+  capability: apply
+  reason: A point lies in the closure of a one-point set if each open set around it contains that point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every topology $\preceq$ is a preorder, and $x\preceq y$ holds if and only if $x\in\overline{\{y\}}$.
+  title: The relation of a space
+- id: s2
+  output: The up-sets of a preorder $\le$ form a topology that is closed under all intersections, and its specialisation
+    preorder is $\le$.
+  title: From a preorder to a space and back
+  after:
+  - s1
+- id: s3
+  output: If all intersections of open sets are open, the open sets are the up-sets of $\preceq$.
+  title: From a space to a preorder and back
+  after:
+  - s1
+- id: s4
+  output: A continuous map is monotone, and between spaces with all intersections a monotone map is continuous.
+  title: Maps
+  after:
+  - s3
+- id: s5
+  output: A space is $T_0$ if and only if $\preceq$ is antisymmetric.
+  title: Points that open sets can tell apart
+  after:
+  - s1
+hypotheses:
+- hypothesis: Intersections of open sets are open (in part b)
+  used_in:
+  - s3
+  - s4
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: The intersection of all open sets around a point is the smallest one.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Preorders.lean
+  declaration: Arche.Lessons.First.W4Topology.Preorders.preorders
+  scope: Parts (a) to (d), the reading of the relation by closures of points, the bijection between preorders and
+    topologies closed under all intersections, and the remark on finite sets, for arbitrary sets. The up-set topology
+    and the smallest open sets are built by hand and the five steps follow the prose; Mathlib supplies topological
+    spaces, continuity, T₀, the closure test and finite intersections of open sets.

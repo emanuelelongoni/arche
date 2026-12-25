@@ -2,15 +2,20 @@ id: cat.bidual.detour.witness
 kind: witness
 cluster: cat-bidual
 status: draft
-title: The map that sends everything to zero
-gist: One linear map, zero on the line, already breaks the equation.
+title: The zero map fits no matching
+gist: A choice that fits a map makes the map injective, and the zero map of a line is not injective.
 body: |-
-  Let $V=W=\mathbb R$ and let $f$ be the linear map that sends everything to $0$. Whatever $\varphi_{\mathbb R}$ is chosen, the left side $f^*\circ\varphi_{\mathbb R}\circ f$ sends $1$ to $0$, because $f(1)=0$ and the other maps are linear. The equation therefore gives $\varphi_{\mathbb R}(1)=0$. But $\varphi_{\mathbb R}$ is an isomorphism, so $\varphi_{\mathbb R}(1)\ne0$.
+  Let $V=W=\mathbb R$ and let $f$ be the zero map. If the equation held, then by [[cat.bidual.split]] there would be a linear map $r\colon\mathbb R\to\mathbb R$ with $r(f(x))=x$ for all $x$. But $r(f(1))=r(0)=0\ne1$. So no choice of $\varphi_{\mathbb R}$ satisfies the equation for this one map.
+
+  *What is true*
+
+  For a single finite-dimensional space every basis gives an isomorphism with the dual [[cat.bidual.matching]]. For the second dual the evaluations fit all linear maps [[cat.bidual.square]].
 source:
   path: library/sources/S.p305-308.bidual.json
   part: detour.witness
 references:
 - arche.bidual.single.answer
+refutes: cat.bidual.detour
 requires:
 - atom: cat.bidual.split.proof
   capability: apply
@@ -21,7 +26,16 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Compare the composite with the identity at 1.
-refutes: cat.bidual.detour
+- atom: cat.bidual.split
+  capability: apply
+  reason: Conclude that a map compatible with the choice could be undone on one side.
+- atom: cat.bidual.matching
+  capability: read
+  reason: Know the isomorphism that a basis gives.
+relations:
+- relation: contrasts-with
+  target: cat.bidual.square
+  reason: The evaluations into the second dual fit all linear maps.
 steps:
 - id: zero
   output: Choose the zero endomorphism of ℝ.

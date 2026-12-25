@@ -1,0 +1,51 @@
+id: x.top.nearness.bases-of-the-line.solution
+kind: solution
+cluster: top-nearness
+status: draft
+title: Three topologies and their limits
+gist: Two of the families give the usual topology, one gives more open sets and one gives fewer.
+body: |-
+  *The answer*
+
+  (a) $\mathcal B_1$ and $\mathcal B_2$ give the usual topology. The topology of $\mathcal B_3$ is strictly finer, and that of $\mathcal B_4$ is strictly coarser.
+
+  (b) In the usual topology both sequences converge to $0$ only. For $\mathcal B_3$ the first sequence converges to $0$ only, and the second one has no limit. For $\mathcal B_4$ the limits of both sequences are all numbers $x\le0$.
+
+  *The argument*
+
+  Every real number lies in a member of each family. The intersection of two members of one family is empty or again a member of the family: $(a,b)\cap(a',b')$ is the interval from the larger left end to the smaller right end, and in the same way for $[a,b)$ and $[a',b')$, and $(a,\infty)\cap(a',\infty)=(\max(a,a'),\infty)$. So all families are bases of topologies.
+
+  The balls of the usual distance are the bounded open intervals, so $\mathcal B_1$ gives the usual topology. If $x\in(a,b)$, there are rational numbers $p,q$ with $a<p<x<q<b$. So each member of $\mathcal B_1$ is a union of members of $\mathcal B_2$, and $\mathcal B_2$ gives the same topology. Next, $(a,b)$ is the union of the intervals $[c,b)$ with $a<c<b$, so the usual open sets are open for $\mathcal B_3$. The set $[0,1)$ is open for $\mathcal B_3$ and not in the usual topology, because it contains no interval $(a,b)$ around $0$. The intervals $(a,\infty)$ are open in the usual topology. The nonempty open sets for $\mathcal B_4$ are $\mathbb R$ and the intervals $(a,\infty)$, since a union of such intervals is one of these. So $(0,1)$ is not open for $\mathcal B_4$.
+
+  In the usual topology both sequences converge to $0$. They converge to nothing else, since different points have disjoint balls around them.
+
+  For $\mathcal B_3$ a limit is also a limit in the usual topology, because each usual open set is open here. So only $0$ is possible. Every member $[a,b)$ that contains $0$ contains $[0,b)$ with $b>0$, and so it contains $\frac1n$ for all large $n$. The first sequence converges to $0$. The set $[0,1)$ contains $0$ and no term of the second sequence. So the second sequence has no limit.
+
+  For $\mathcal B_4$ let first $x\le0$. An open set that contains $x$ is $\mathbb R$ or $(a,\infty)$ with $a<x\le0$. It contains $\frac1n$ for all $n$, and $-\frac1n$ for all large $n$. So $x$ is a limit of both sequences. Now let $x>0$. The set $(\frac x2,\infty)$ contains $x$. It contains $\frac1n$ for finitely many $n$ only, and no $-\frac1n$. So $x$ is not a limit. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.nearness.bases-of-the-line
+requires:
+- atom: top.nearness.base-criterion
+  capability: apply
+  reason: Check the covering and the intersections for each family.
+- atom: ana.line.dense
+  capability: apply
+  reason: Between two real numbers there is a rational one.
+- atom: top.nearness.metric-topology
+  capability: recognise
+  reason: The open intervals around a point are the balls of the usual distance.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/BasesOfTheLine.lean
+  declaration: Arche.Lessons.First.W4Topology.BasesOfTheLine.bases_of_the_line
+  scope: (a) Each of the four families is a base of the topology that it generates; the first two topologies are
+    the usual one, the third is strictly finer and the fourth strictly coarser. (b) The exact sets of limits of
+    both sequences in all four topologies. The proof follows the prose, including the list of the open sets for
+    the fourth family (lemma open₄_iff).

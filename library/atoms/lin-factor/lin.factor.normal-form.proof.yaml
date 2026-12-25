@@ -1,0 +1,74 @@
+id: lin.factor.normal-form.proof
+kind: proof
+cluster: lin-factor
+status: draft
+title: Begin with the image
+gist: Originals of a basis of the image and a basis of the kernel together are a basis of the space.
+body: |-
+  *The idea*
+
+  Choose a basis of the image first, then vectors that are sent to it, and fill up with the kernel.
+
+  *The argument*
+
+  *Step 1.* There are bases $b$ of $V$ and $c$ of $Y$ with $T(b_i)=c_i$ for $i\le r$ and $T(b_i)=0$ for $i>r$. Let $c_1,\ldots,c_r$ be a basis of $\operatorname{im}T$, and complete it to a basis $c_1,\ldots,c_m$ of $Y$ [[lin.bases.finite-selection]]. Choose $b_1,\ldots,b_r$ with $T(b_i)=c_i$. By [[grp.linear.rank-nullity]] $\ker T$ has a basis of $n-r$ vectors, which we call $b_{r+1},\ldots,b_n$. Let $\sum_{i=1}^na_ib_i=0$. Applying $T$ gives $\sum_{i\le r}a_ic_i=0$, so $a_i=0$ for $i\le r$. Then also $a_i=0$ for $i>r$. So the $n$ vectors $b_i$ are independent, and they form a basis by [[lin.exchange.subspace]]. The $i$-th column of $[T]_{c,b}$ holds the coordinates of $T(b_i)$, so the matrix has the form in (a).
+
+  *Step 2.* There are isomorphisms $P$ and $Q$ with $S=Q\circ T\circ P$ if and only if $S$ and $T$ have the same rank. If $S=Q\circ T\circ P$, then $\operatorname{im}S=Q(\operatorname{im}T)$, because $P$ is surjective, and $Q$ sends a basis of $\operatorname{im}T$ to one of $\operatorname{im}S$. Conversely let both have rank $r$. Take $b$, $c$ for $T$ and $b'$, $c'$ for $S$ as in the first step. By [[lin.bases.map-on-basis]] there are isomorphisms $P$ with $P(b'_i)=b_i$ and $Q$ with $Q(c_i)=c'_i$. Then $Q(T(P(b'_i)))$ is $c'_i$ for $i\le r$ and $0$ for $i>r$. This is $S(b'_i)$.
+
+  *Step 3.* The rank of $T$ is the rank of $[T]_{c,b}$ for any bases $b$ and $c$. By [[lin.bases.matrix-laws]] taking coordinates in $c$ sends $\operatorname{im}T$ onto the image of the matrix. It is an isomorphism from $Y$ to $K^m$, so the two images have the same dimension. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.factor.normal-form
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Count the vectors of the basis that is built.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: Know that enough independent vectors form a basis.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: Complete a basis of the image to a basis of $Y$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Compare a map with its matrix through the coordinates.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Find an isomorphism that sends one basis to another.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are bases $b$ of $V$ and $c$ of $Y$ with $T(b_i)=c_i$ for $i\le r$ and $T(b_i)=0$ for $i>r$.
+  title: The two bases
+- id: s2
+  output: There are isomorphisms $P$ and $Q$ with $S=Q\circ T\circ P$ if and only if $S$ and $T$ have the same rank.
+  title: Maps of equal rank
+  after:
+  - s1
+- id: s3
+  output: The rank of $T$ is the rank of $[T]_{c,b}$ for any bases $b$ and $c$.
+  title: The rank of the matrix
+hypotheses:
+- hypothesis: $V$ and $Y$ have finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The scalars form a field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Rank/NormalForm.lean
+  declaration: Arche.Lessons.First.L1Rank.NormalForm.normal_form
+  scope: Parts (a), (b) and (c), with the rank as the dimension of the image and with the matrix in (a) written
+    out; indices start at 0. The bases are built as in the prose from a completed basis of the image, originals
+    of it and a basis of the kernel; (b) uses the isomorphisms between the bases, and (c) the coordinates in c.
+    Rank-nullity, the completion of an independent family and the count that makes n independent vectors a basis
+    are taken from Mathlib.

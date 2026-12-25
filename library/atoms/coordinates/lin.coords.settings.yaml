@@ -2,12 +2,14 @@ id: lin.coords.settings
 kind: representation
 cluster: coordinates
 status: draft
+title: Finite combinations of a family
+gist: A setting gives each member of a family a coefficient, and only finitely many of them are not zero.
 body: |-
-  Take a family bᵢ in a vector space V over a field K. A setting c assigns
-  a scalar cᵢ to each index. Only finitely many may be nonzero. Their indices
-  form the support. Write S(c) for the sum of cᵢbᵢ over this finite set,
-  taking an empty sum to be zero. Repeated terms at one label contribute
-  their total coefficient there. Different labels stay distinct.
+  Let $(b_i)_{i\in I}$ be a family of vectors in a vector space $V$ over a field $K$. The index set $I$ may be infinite. A *setting* $c$ assigns a scalar $c_i\in K$ to each index $i$, and only finitely many of these scalars are not zero. The set of the indices $i$ with $c_i\ne0$ is the *support* of $c$. We write
+  $$S(c)=\sum_{i\in I}c_ib_i,$$
+  where the sum runs over the support. So it is a finite sum. If the support is empty, the sum is the zero vector.
+
+  Different indices count as different even if the vectors are equal. If $b_i=b_j$ with $i\ne j$, then $c_i$ and $c_j$ are two separate coefficients.
 source:
   path: library/sources/L.p049-052.settings.json
   part: settings

@@ -2,10 +2,12 @@ id: cat.bidual.pull
 kind: definition
 cluster: cat-bidual
 status: draft
-title: Pulling back functionals
-gist: A linear map from V to W turns functionals on W into functionals on V.
+title: The dual map
+gist: 'A measurement on the target becomes a measurement on the source: first apply the map, then measure.'
 body: |-
-  Let $f:V\to W$ be a linear map between vector spaces over a field $K$. For a functional $k\in W^*$ put $f^*(k)=k\circ f$. This is a functional on $V$, so $f^*$ goes from $W^*$ to $V^*$. The map $f^{**}:V^{**}\to W^{**}$ is the same construction applied to $f^*$.
+  Let $f\colon V\to W$ be a linear map between vector spaces over a field $K$. The *dual map* $f^*\colon W^*\to V^*$ is defined by
+  $$f^*(k)=k\circ f\qquad\text{for }k\in W^*.$$
+  It is linear, and it goes in the opposite direction. The same construction for $f^*$ gives $f^{**}\colon V^{**}\to W^{**}$.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: pull

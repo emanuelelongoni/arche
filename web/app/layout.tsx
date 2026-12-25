@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, JetBrains_Mono, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../../design/tokens.css";
 import "../../design/base.css";
 import "katex/dist/katex.min.css";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Study />
+        <SpeedInsights />
       </body>
     </html>
   );

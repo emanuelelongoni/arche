@@ -1,0 +1,239 @@
+owner: dev.grp.foundations.cyclic-by-counting.counts
+piles:
+- name: orders
+  title: Elements of a given order
+  show: 1
+  place: after the sum over the divisors
+  note: '*First ask whether the order occurs.* In a cyclic group, for a divisor $d$ of the number of elements, count the
+    numbers up to $d$ that have no common divisor with $d$ except $1$. The size of the whole group no longer matters.'
+  items:
+  - id: dev.grp.foundations.cyclic-by-counting.counts/elements-of-an-order
+    marks: {purpose: elements-of-an-order, capability: apply, about: [grp.foundations.elements-of-order-d-in-cyclic], needs: [],
+      world: Z/n, load: 1, belief: There are $d$ elements of order $d$.}
+    form: numbers
+    question: How many residues modulo $18$ have the order given, under addition?
+    rows:
+    - order $6$
+    - order $9$
+    - order $18$
+    - order $4$
+    answer:
+    - 2
+    - 6
+    - 6
+    - 0
+    explanation: For a divisor $d$ of $18$ the number is $\varphi(d)$, the number of integers from $1$ to $d$ that have
+      no common divisor with $d$ except $1$. For $6$ these are $1, 5$. For $9$ they are $1, 2, 4, 5, 7, 8$. For $18$ they
+      are $1, 5, 7, 11, 13, 17$. As $4$ does not divide $18$, no element has this order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.elements_of_an_order
+      scope: Proves the four numbers for the residues modulo 18 under addition, and that for every divisor d of 18 the number
+        of elements of order d is the number of integers from 1 to d that have no common divisor with d except 1. The three
+        lists in the explanation are computed, and 4 does not divide 18.
+- name: blocks
+  title: Blocks of generators
+  show: 1
+  place: after the two groups that are not cyclic
+  note: '*Elements come in company.* With an element of order $d$ a finite group contains all other generators of the same
+    cyclic subgroup. How many are these? They cannot be split between two subgroups.'
+  items:
+  - id: dev.grp.foundations.cyclic-by-counting.counts/how-many-of-order-five
+    marks: {purpose: multiples-of-phi, capability: apply, about: [grp.foundations.elements-of-order-d-multiple-of-phi],
+      needs: [], world: any, load: 2, belief: The number of elements of order $5$ is a multiple of $5$.}
+    form: choice
+    many: true
+    question: Which of these numbers can be the number of elements of order $5$ in a finite group?
+    options:
+    - $0$
+    - $4$
+    - $5$
+    - $10$
+    - $24$
+    notes:
+    - ''
+    - ''
+    - How many generators has a group with $5$ elements?
+    - Is this a multiple of $4$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: A cyclic subgroup with $5$ elements has $4$ generators, and different such subgroups share none of them.
+      So the number is a multiple of $4$. The trivial group has none. The residues modulo $5$ under addition have $4$. The
+      pairs of residues modulo $5$ have $24$, since every pair except $(0, 0)$ has order $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.how_many_of_order_five
+      scope: Proves for every finite group that the number of elements of order 5 is 4 times the number of subgroups with
+        5 elements that are cyclic, so it is a multiple of 4 and neither 5 nor 10. The numbers 0, 4 and 24 are reached by
+        the trivial group, the residues modulo 5 and the pairs of residues modulo 5, where exactly the pairs other than
+        (0, 0) have order 5.
+- name: squeeze
+  title: What is left
+  show: 1
+  place: after the theorem that no block may be missing
+  note: '*Every element has one order.* So the numbers of elements of the different orders add up to the size of the group.
+    If you know all of them but one, you know the last one too.'
+  items:
+  - id: dev.grp.foundations.cyclic-by-counting.counts/what-is-left
+    marks: {purpose: what-is-left, capability: apply, about: [grp.foundations.cyclic-by-order-counts], needs: [], world: any,
+      load: 2, belief: There is always an element whose order is the size of the group.}
+    form: numbers
+    question: A group has the number of elements given, and among them those described. How many elements $g$ of the group
+      generate it, so that every element is a power of $g$?
+    rows:
+    - $15$ elements, among them $2$ of order $3$ and $4$ of order $5$, and no more of these orders
+    - $10$ elements, among them $5$ of order $2$ and $4$ of order $5$, and no more of these orders
+    - $8$ elements, among them $1$ of order $2$ and $2$ of order $4$, and no more of these orders
+    answer:
+    - 8
+    - 0
+    - 4
+    explanation: The order of an element divides the number of all elements, and $g$ generates the group exactly when the
+      two are equal. In each row the orders described and $1$ are all the smaller divisors. Subtract the identity and the
+      elements described. $15 - 1 - 2 - 4 = 8$, and $10 - 1 - 5 - 4 = 0$, and $8 - 1 - 1 - 2 = 4$. The first and the third
+      group are therefore cyclic, the second is not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.what_is_left
+      scope: 'Proves the three numbers of generators for every group with the size and the counts given, and that the first
+        and the third group are cyclic and the second is not. Groups with these counts exist: the residues modulo 15, the
+        symmetries of a regular pentagon, and the residues modulo 8.'
+- name: enough
+  title: Which counts are enough
+  show: 2
+  place: after one subgroup of each size
+  note: '*All divisors.* The squeeze needs a bound at every place of the sum. For each condition ask which places it controls,
+    and what may hide in the others. Try the quaternion group $Q_8$.'
+  items:
+  - id: dev.grp.foundations.cyclic-by-counting.counts/which-counts-force-cyclic
+    marks: {purpose: which-counts-force-cyclic, capability: recognise, about: [grp.foundations.cyclic-by-counting, grp.foundations.cyclic-iff-unique-subgroups,
+        grp.foundations.false-prime-exponents-suffice], needs: [], world: any, load: 3, belief: It is enough to look at
+        the prime numbers.}
+    form: choice
+    many: true
+    question: Let $G$ be a finite group with $n$ elements. Which conditions make sure that $G$ is cyclic?
+    options:
+    - For each divisor $d$ of $n$ there are at most $\varphi(d)$ elements of order $d$.
+    - For each prime $p$ the equation $x^p = e$ has at most $p$ solutions.
+    - For each divisor $d$ of $n$ there is at most one subgroup with $d$ elements.
+    - For each divisor $d$ of $n$ with $d < n$ there is an element of order $d$.
+    - Any two elements of the same order generate the same subgroup.
+    notes:
+    - ''
+    - Try the group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ of the quaternions.
+    - ''
+    - Try the six permutations of three things.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The number $n$ is the sum of all $\varphi(d)$ for the divisors $d$ of $n$. The first condition bounds every
+      place, so no place can be empty. By the third there is at most one cyclic subgroup with $d$ elements, and this is
+      just what the fifth says. Then all elements of order $d$ are among its $\varphi(d)$ generators, and the first condition
+      holds. In the quaternion group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ the equation $x^2 = 1$ has two solutions,
+      and $x^p = 1$ has one for each odd prime $p$. The permutations of three things have elements of the orders $1$, $2$
+      and $3$, but none of order $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.which_counts_force_cyclic
+      scope: Proves for every finite group that each of the three keyed conditions forces it to be cyclic, and that the
+        fifth condition says the same as at most one cyclic subgroup of each size. The two other conditions are refuted
+        by the quaternion group with eight elements, in Mathlib's presentation as QuaternionGroup 2, and by the permutations
+        of three things, with the numbers of solutions and the orders that the explanation names.
+  - id: dev.grp.foundations.cyclic-by-counting.counts/when-d-does-not-divide
+    marks: {purpose: solutions-in-a-cyclic-group, capability: apply, about: [grp.foundations.cyclic-by-counting], needs: [],
+      world: any cyclic, load: 2, belief: For other numbers $d$ there may be more solutions.}
+    form: yesno
+    question: Let $G$ be a cyclic group with $n$ elements. Has the equation $x^d = e$ at most $d$ solutions in $G$ also
+      for the numbers $d \ge 1$ that do not divide $n$?
+    answer: true
+    explanation: The order of a solution divides $d$ and $n$, and so it divides $\gcd(d, n)$. So the solutions are those
+      of $x^{\gcd(d, n)} = e$. There are exactly $\gcd(d, n)$ of them, and this is at most $d$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.when_d_does_not_divide
+      scope: Proves for every finite cyclic group with n elements and every d >= 1 that x^d = e has exactly gcd(d, n) solutions,
+        that they are the solutions of x^gcd(d, n) = e, and that this is at most d.
+- name: short-test
+  title: How little must be computed
+  show: 2
+  place: after the test modulo thirteen
+  note: '*Not every divisor.* If the order of $g$ is a proper divisor of $n$, it divides $\frac{n}{q}$ for some prime $q$
+    that divides $n$. And if $a$ divides $b$ and $g^b \neq e$, then also $g^a \neq e$.'
+  items:
+  - id: dev.grp.foundations.cyclic-by-counting.counts/which-powers
+    marks: {purpose: short-test-for-a-generator, capability: apply, about: [grp.foundations.generator-test], needs: [],
+      world: any, load: 2, belief: One has to test all divisors.}
+    form: choice
+    many: true
+    question: A group has $90$ elements, and $g$ is one of them. If you know of certain powers of $g$ whether they are the
+      identity $e$, you can decide whether $g$ generates the group. Choose the smallest set of powers that decides it for
+      every $g$.
+    options:
+    - $g^{45}$
+    - $g^{30}$
+    - $g^{10}$
+    - $g^{18}$
+    - $g^{9}$
+    notes:
+    - ''
+    - ''
+    - If $g^{10} = e$, what is $g^{30}$?
+    - ''
+    - If $g^9 = e$, what is $g^{18}$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The primes that divide $90 = 2 \cdot 3^2 \cdot 5$ are $2, 3, 5$. So one tests the exponents $45$, $30$
+      and $18$. If $g^{10}$ or $g^9$ were $e$, then $g^{30}$ or $g^{18}$ would be $e$ too. None of the three can be left
+      out. In a cyclic group with $90$ elements an element of order $45$ fails only the first test, one of order $30$ only
+      the second, and one of order $18$ only the third.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.which_powers
+      scope: Proves for every group with 90 elements that g generates it exactly when none of g^45, g^30, g^18 is the identity,
+        and that elements of order 45, 30 and 18 fail exactly one of the three tests. In a cyclic group with 90 elements
+        such elements exist. There a choice among the five exponents decides who is a generator, by which of the powers
+        are the identity, exactly when it contains 45, 30 and 18, and no set of fewer than three exponents of any kind does.
+  - id: dev.grp.foundations.cyclic-by-counting.counts/order-from-two-tests
+    marks: {purpose: order-from-failed-tests, capability: apply, about: [grp.foundations.generator-test], needs: [], world: any,
+      load: 2, belief: 'If a smaller power is not the identity, the order is the exponent that was given.'}
+    form: choice
+    many: true
+    question: An element $g$ of a group satisfies $g^{20} = e$ and $g^{10} \neq e$. Which numbers can be its order?
+    options:
+    - $2$
+    - $4$
+    - $5$
+    - $20$
+    - $40$
+    notes:
+    - Then $g^{10}$ would be $e$.
+    - ''
+    - Then $g^{10}$ would be $e$.
+    - ''
+    - The order divides each exponent $k$ with $g^k = e$.
+    answer:
+    - 1
+    - 3
+    explanation: 'The order divides $20$ but not $10$. The divisors of $20$ are $1, 2, 4, 5, 10, 20$, and only $4$ and $20$
+      do not divide $10$. Both occur among the residues modulo $20$ under addition: $5$ has order $4$, and $1$ has order
+      $20$. To exclude $4$ it is enough to test $g^4$ as well.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CyclicCounts.lean
+      declaration: Arche.Drills.Items.CyclicCounts.order_from_two_tests
+      scope: Proves for every group, infinite ones included, that an element with g^20 = e and g^10 not e has order 4 or
+        20, and that the order is 20 exactly when also g^4 is not e. Both orders occur among the residues modulo 20 under
+        addition, for 5 and for 1.

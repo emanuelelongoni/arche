@@ -1,0 +1,258 @@
+owner: dev.grp.actions.coset-action.every-transitive-action
+piles:
+- name: piles-move
+  title: Move the piles
+  show: 1
+  place: after the question what becomes of the piles
+  note: '*Multiply both.* Take the two elements of a pile one after the other. If they landed in different piles, the piles
+    would not be moved, they would be torn. Watch whether this happens.'
+  items:
+  - check: dev.grp.actions.coset-action.every-transitive-action.check-01
+    marks: {purpose: move-the-cosets, needs: [], world: S3, load: 2}
+- name: stabilisers
+  title: What carries a coset where?
+  show: 2
+  place: after a group moves its cosets
+  note: '*One element, or many?* It is easy to name one element that carries the first coset to the second. The question
+    is what freedom is left, and on which side of the product it stands.'
+  items:
+  - id: dev.grp.actions.coset-action.every-transitive-action/coset-to-coset
+    marks: {purpose: coset-to-coset, capability: apply, about: [grp.actions.left-coset-action-transitive, grp.actions.transporter-is-coset],
+      needs: [], world: any, load: 2, belief: The elements that carry one coset to another are found without the subgroup.}
+    form: choice
+    question: Let $H$ be a subgroup of a group $G$, and let $x$ and $y$ be elements of $G$. An element $g$ carries the left
+      coset $aH$ to $gaH$. Which set consists of all $g$ that carry $xH$ to $yH$?
+    options:
+    - $\lbrace yx^{-1} \rbrace$
+    - $yHx^{-1}$
+    - $xHy^{-1}$
+    - $yx^{-1}H$
+    notes:
+    - This element does it. Is it the only one?
+    - ''
+    - These carry $yH$ to $xH$.
+    - Multiply such an element $yx^{-1}h$ by $x$. Does $h$ stand where it can be swallowed by $H$?
+    answer: 1
+    explanation: We need $gxH = yH$. This says that $gx = yh$ for some $h$ in $H$, and so $g = yhx^{-1}$. All these $g$
+      do carry $xH$ to $yH$, for $yhx^{-1}xH = yhH = yH$. With $y = x$ one gets the stabiliser $xHx^{-1}$ of the coset $xH$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.coset_to_coset
+      scope: 'For every group G, subgroup H and elements x, y, the set of all g that carry the left coset xH to yH is yHx⁻¹.
+        In S₃ there is one choice of H, x and y for which each of the other three sets is wrong. Also proved: yx⁻¹ always
+        carries xH to yH and is the only such element exactly when H is trivial, xHy⁻¹ consists of the elements that carry
+        yH to xH, and the stabiliser of xH is xHx⁻¹.'
+  - id: dev.grp.actions.coset-action.every-transitive-action/two-cosets-one-stabiliser
+    marks: {purpose: stabilisers-of-cosets, capability: apply, about: [grp.actions.left-coset-action-transitive], needs: [],
+      world: any, load: 2, belief: Each point has a stabiliser of its own.}
+    form: yesno
+    question: A group $G$ moves the left cosets of a subgroup $H$ by multiplication on the left. Must two different cosets
+      have different stabilisers?
+    answer: false
+    explanation: The integers move the even numbers and the odd numbers by addition. An even number leaves both sets in
+      their places, and an odd number exchanges them. So both cosets have the same stabiliser, the even numbers. In general
+      the coset $xH$ has the stabiliser $xHx^{-1}$, and this may be equal to $H$ although $x$ does not lie in $H$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.two_cosets_one_stabiliser
+      scope: Refutes that different left cosets always have different stabilisers. For the integers it proves that an even
+        number leaves the set of even and the set of odd numbers in their places, that an odd number exchanges them, and
+        that both have the even numbers as stabiliser. In every group the stabiliser of xH is xHx⁻¹, and in an example this
+        is H although x is not in H.
+- name: respects
+  title: Does the map respect the movement?
+  show: 3
+  place: after the question on a face for each corner
+  note: '*Hold one point fixed.* Take something that leaves a point in its place, and look at the image of this point. If
+    the image moves, the map does not respect the movement. A single rotation can refute a rule. That one rotation does
+    no harm proves nothing.'
+  items:
+  - id: dev.grp.actions.coset-action.every-transitive-action/rules-for-edges
+    marks: {purpose: respects-the-movement, capability: recognise, about: [grp.actions.equivariant-map], needs: [], world: cube,
+      load: 2, belief: A choice can always be made in the same way for all points.}
+    form: choice
+    many: true
+    question: The $24$ rotations of a cube move its faces, its edges, its corners and its four long diagonals. Which of
+      the following rules can be chosen so that they respect all rotations?
+    options:
+    - send each edge to the edge opposite to it through the centre of the cube
+    - send each edge to one of its two ends
+    - send each long diagonal to one of its two ends
+    - send each face to the line that joins its centre to the centre of the opposite face
+    - send each face to the centre of the cube
+    notes:
+    - ''
+    - Turn the cube by a half turn about the line through the midpoint of the edge and the centre of the cube.
+    - Is there a rotation that exchanges the two ends?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: A rotation carries the opposite edge along with an edge, and the line through two opposite centres along
+      with either face. The centre of the cube stays where it is under every rotation, so it may be the image of all six
+      faces. But a half turn can exchange the two ends of an edge and leave the edge in its place. Another can exchange
+      the two ends of a long diagonal. So neither end can be chosen.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.rules_for_edges
+      scope: The rotations are the linear maps of real space with determinant 1 that keep inner products and carry the cube
+        with corners (±1, ±1, ±1) to itself; there are 24. Proves that the rules for the opposite edge, for the line through
+        two opposite centres and for the centre of the cube respect all rotations, and that no choice of an end of each
+        edge, or of each long diagonal, does. For every edge and every long diagonal there is a half turn that exchanges
+        the two ends. Edges and diagonals are given by their two ends; that this describes the cube of the drill is left
+        to judgement.
+  - id: dev.grp.actions.coset-action.every-transitive-action/constant-map
+    marks: {purpose: respects-the-movement, capability: apply, about: [grp.actions.equivariant-map], needs: [], world: any,
+      load: 1, belief: 'A constant map respects everything, since nothing happens.'}
+    form: choice
+    question: A group $G$ acts on a non-empty set $X$ and on a set $Y$. The map $f$ sends every point of $X$ to the same
+      point $y$ of $Y$. Which condition is necessary and sufficient for $f$ to be equivariant, that is, for $f(g \cdot x)
+      = g \cdot f(x)$ to hold for all $g$ and $x$?
+    options:
+    - 'There is no condition: every such map is equivariant.'
+    - $G$ leaves every point of $X$ in its place.
+    - Every element of $G$ leaves $y$ in its place.
+    - Some element of $G$ other than $e$ leaves $y$ in its place.
+    notes:
+    - Move $x$ first, then apply $f$. Then do it the other way round.
+    - The points of $X$ may move. What about $y$?
+    - ''
+    - The equation is asked for all $g$.
+    answer: 2
+    explanation: The left side is $y$ and the right side is $g \cdot y$. So $g \cdot y = y$ must hold for every $g$ in $G$.
+      It does not matter how $G$ moves the points of $X$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.constant_map
+      scope: For every group, every non-empty X and every Y, the constant map with value y is equivariant exactly when every
+        element of G leaves y in its place. Examples show that some constant maps are not equivariant, and that the conditions
+        of the second and the fourth option are each neither necessary nor sufficient.
+  - id: dev.grp.actions.coset-action.every-transitive-action/a-move-as-a-map
+    marks: {purpose: a-move-as-a-map, capability: recognise, about: [grp.actions.equivariant-map], needs: [], world: any,
+      load: 2, belief: The elements of the group act by maps that respect the action.}
+    form: choice
+    question: 'Let $c$ be an element of a group $G$. Which condition on $c$ is necessary and sufficient for the following:
+      in every action of $G$, the map $x \mapsto c \cdot x$ is equivariant?'
+    options:
+    - There is no condition on $c$.
+    - $c$ commutes with every element of $G$.
+    - $c = e$
+    - $c^2 = e$
+    notes:
+    - Let $S_3$ permute $1, 2, 3$, and compare $(1\,2)$ with $(1\,2\,3)$.
+    - ''
+    - Let $G$ be abelian, with more than one element.
+    - In $S_3$ take $c = (1\,2)$.
+    answer: 1
+    explanation: Equivariant means that $c \cdot (g \cdot x) = g \cdot (c \cdot x)$ for all $g$ and $x$, that is, $cg$ and
+      $gc$ move every point alike. This is so if $cg = gc$. And it has to be so for every action, also for that of $G$ on
+      itself by multiplication on the left. There $x = e$ gives $cg = gc$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.a_move_as_a_map
+      scope: For every group G and every c, the map x ↦ c · x is equivariant in every action of G exactly when c commutes
+        with every element of G; the action of G on itself by left multiplication alone already forces this. Examples show
+        that a condition is needed, that c = e is sufficient but not necessary, and that c² = e is neither.
+- name: names-for-points
+  title: Points and cosets
+  show: 2
+  place: after the three subgroups of the cube
+  note: '*Read the bijection both ways.* From an element one reads where it sends the chosen point. From a point one reads
+    the coset of all elements that carry the chosen point there.'
+  items:
+  - check: dev.grp.actions.coset-action.every-transitive-action.check-06
+    marks: {purpose: cosets-as-points, needs: [], world: D4, load: 2}
+  - id: dev.grp.actions.coset-action.every-transitive-action/same-point
+    marks: {purpose: action-from-a-stabiliser, capability: apply, about: [grp.actions.transitive-is-coset-action], needs: [],
+      world: S3, load: 2, belief: To know where an element carries a point one has to see the points.}
+    form: choice
+    question: The group $S_3$ of all permutations of $1, 2, 3$ acts transitively on some set $X$. All you know is that the
+      elements that leave a certain point $x$ of $X$ in its place are $e$ and $(1\,3)$. Products are read from right to
+      left. Which element carries $x$ to the same point as $(1\,2)$ does?
+    options:
+    - $(1\,3)$
+    - $(2\,3)$
+    - $(1\,2\,3)$
+    - $(1\,3\,2)$
+    - One cannot know this without knowing $X$.
+    notes:
+    - This one leaves $x$ in its place.
+    - Is $(1\,2)(2\,3)$ in the stabiliser of $x$?
+    - This is $(1\,3)(1\,2)$. On which side of $(1\,2)$ does the element of the stabiliser belong?
+    - ''
+    - Which $g$ satisfy $g \cdot x = (1\,2) \cdot x$?
+    answer: 3
+    explanation: The elements that carry $x$ to $(1\,2) \cdot x$ form the coset $(1\,2)\lbrace e, (1\,3) \rbrace$. Its second
+      element is $(1\,2)(1\,3)$. This sends $1$ to $3$, $3$ to $2$ and $2$ to $1$, so it is $(1\,3\,2)$. Nobody told us
+      what the points of $X$ are, and we did not need it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.same_point
+      scope: For every action of S₃ and every point x that only e and (1 3) leave in its place, the elements that carry
+        x to the same point as (1 2) are (1 2) and (1 3 2). So (1 3), (2 3) and (1 2 3) are wrong, and X need not be known.
+        Transitivity is not used. The action on 1, 2, 3 with x = 2 meets the hypotheses, and the products in the notes and
+        the explanation are checked.
+- name: find-the-subgroup
+  title: Find the subgroup
+  show: 1
+  place: after the advice to choose a point
+  note: '*Do not stop at the number.* If a finite group has a single orbit, the number of points gives the order of a stabiliser.
+    Several subgroups may have this order. Which one it is, only the point itself can say.'
+  items:
+  - check: dev.grp.actions.coset-action.every-transitive-action.check-07
+    marks: {purpose: find-the-stabiliser, needs: [], world: S4, load: 3}
+- name: columns
+  title: Count a stabiliser
+  show: 1
+  place: after the lines in a finite plane
+  note: '*Without writing a matrix.* If any point can be carried to any other, the order of a finite group and the number
+    of points give the order of the stabiliser. With several orbits the count fails.'
+  items:
+  - id: dev.grp.actions.coset-action.every-transitive-action/columns-and-lines
+    marks: {purpose: count-by-one-orbit, capability: apply, about: [grp.actions.eg-lines-in-the-plane, grp.actions.transitive-is-coset-action],
+      needs: [determinants], world: GL2, load: 2, belief: What keeps a line keeps its points.}
+    form: numbers
+    question: The invertible $2 \times 2$ matrices over the field with $p$ elements move the $p^2 - 1$ columns other than
+      $0$, and any such column can be carried to any other. For $p = 3$ there are $48$ of these matrices, for $p = 5$ there
+      are $480$. How many of them leave a given column $v \neq 0$ as it is? And how many carry the line of the multiples
+      of $v$ to itself?
+    rows:
+    - $p = 3$, the column $v$
+    - $p = 3$, the line of $v$
+    - $p = 5$, the column $v$
+    - $p = 5$, the line of $v$
+    answer:
+    - 6
+    - 12
+    - 20
+    - 80
+    explanation: 'For $p = 3$ there are $8$ columns, and $48/8 = 6$. For $p = 5$ there are $24$, and $480/24 = 20$. There
+      are $p + 1$ lines, and any of them can be carried to any other, since this holds for the columns. So $48/4 = 12$ and
+      $480/6 = 80$. A matrix that carries the line to itself multiplies $v$ by one of the $p - 1$ numbers other than $0$.
+      Each of these occurs equally often: multiply the matrices that leave $v$ as it is by the number. So the second count
+      is $p - 1$ times the first.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryTransitive.lean
+      declaration: Arche.Drills.Items.EveryTransitive.columns_and_lines
+      scope: For every column v ≠ 0 the four numbers are 6, 12, 20 and 80. Also proved are the numbers of matrices, columns
+        and lines in the text. Over every field any column other than 0 can be carried to any other, a matrix that carries
+        the line of v to itself multiplies v by a number other than 0, and each such number occurs for equally many matrices;
+        so over a field with q elements the second count is q − 1 times the first.
+- name: other-side
+  title: On the other side
+  show: 1
+  place: after the advice to write the element on the other side
+  note: '*Two things to test.* First, whether the result depends on the name of the coset. Then, whether to move by $k$
+    and then by $g$ is the same as to move by $gk$. A rule can pass one test and fail the other.'
+  items:
+  - check: dev.grp.actions.coset-action.every-transitive-action.check-09
+    marks: {purpose: rule-for-right-cosets, needs: [], world: any, load: 3}

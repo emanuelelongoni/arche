@@ -100,8 +100,9 @@ export function md(source: string, options: RenderOptions = {}): string {
     .replace(/<table>/g, '<div class="md-body__table-wrap"><table>')
     .replace(/<\/table>/g, "</table></div>")
     .replace(/<ul>(?=\s*<li>(?:<p>)?<span class="pl">)/g, '<ul class="items">');
-  return html.replace(/<p>\s*@@M(\d+)@@\s*<\/p>|@@M(\d+)@@([,.;:?!)]*)/g, (_, a?: string, b?: string, stop?: string) =>
+  return html.replace(/<p>\s*@@M(\d+)@@\s*<\/p>|@@M(\d+)@@(-(?=[A-Za-z])|[,.;:?!)]*)/g, (_, a?: string, b?: string, stop?: string) =>
     // A comma after a formula goes into its last box, so that it cannot begin the next line.
+    // So does the hyphen of "$p$-subgroup".
     stop ? math[Number(b)].replace(/(<\/span><\/span><\/span>)$/, `<span class="stop">${stop}</span>$1`) + (math[Number(b)].endsWith("</span></span></span>") ? "" : stop) : math[Number(a ?? b)],
   );
 }

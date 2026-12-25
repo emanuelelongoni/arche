@@ -5,7 +5,7 @@ piles:
   show: 3
   place: after the theorem on products
   note: '*Split the power of $p$.* The full power in the order of a group is the product of the full power in a normal subgroup
-    and the full power in the quotient. A Sylow subgroup splits in the same way.'
+    and the full power in the quotient. The order of a Sylow subgroup splits in the same way.'
   items:
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/orders-of-the-parts
     marks: {purpose: sylow-of-the-parts, capability: apply, about: [grp.sylow.sylow-of-normal-subgroup, grp.sylow.sylow-of-quotient],
@@ -27,10 +27,12 @@ piles:
       of $S$ has $8/4 = 2$. In the same way $T \cap N$ has $3$ elements, and the image of $T$ has $9/3 = 3$. These are the
       full powers in $360/12 = 30$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.orders_of_the_parts
-      scope: To be written.
+      scope: 'Proved for every group of order 360 with a normal subgroup N of order 12, a subgroup S of order 8 and one
+        T of order 9: the four numbers are 4, 2, 3 and 3, and G/N has order 30. In every group the order of a subgroup is
+        the order of its part in N times the order of its image. There is such a group.'
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/laws-for-the-numbers
     marks: {purpose: numbers-of-sylows, capability: recognise, about: [grp.sylow.sylow-of-normal-subgroup, grp.sylow.sylow-of-quotient],
       needs: [], world: any, load: 2, belief: The number for the group is the product of the numbers for the two parts.}
@@ -57,10 +59,13 @@ piles:
       of $1, 2, 3$ and the subgroup $N$ of order $3$ we have $n_2(N) = n_2(G/N) = 1$ and $n_2(G) = 3$. A Sylow subgroup
       $Q$ of $N$ lies in one of $G$, say $R$, and $Q = R \cap N$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.laws_for_the_numbers
-      scope: To be written.
+      scope: 'Proved for every finite group G, every prime p and every normal subgroup N: the first, the second and the
+        fourth line, and that over each Sylow subgroup of N, and over each one of G/N, there are equally many of G. The
+        third line fails for the permutations of three things with p = 2 and the subgroup of order 3, where the numbers
+        are 1, 1 and 3.'
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/count-in-products
     marks: {purpose: numbers-of-sylows, capability: apply, about: [grp.sylow.sylow-of-direct-product], needs: [permutations],
       world: permutations, load: 1, belief: In a product the numbers add.}
@@ -80,16 +85,18 @@ piles:
       order $3$. In a product the Sylow subgroups are the products of Sylow subgroups, and so the numbers multiply: $3 \cdot
       3$, $1 \cdot 1$, $3 \cdot 3$ and $4 \cdot 1$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.count_in_products
-      scope: To be written.
+      scope: 'Proved: the four numbers are 9, 1, 9 and 4. For all finite groups the Sylow subgroups of a product are exactly
+        the products of Sylow subgroups, and the numbers multiply. The permutations of three things have three subgroups
+        of order 2 and one of order 3, those of four things three of order 8 and four of order 3.'
 - name: any-subgroup
   title: Too small, or just right
   show: 2
   place: after the count in the even permutations
   note: '*Compare two numbers.* One is the order of the intersection. The other is the full power of the prime in the order
-    of the smaller group. The first divides the second, but may be less.'
+    of the subgroup $H$ with which one cuts. The first divides the second, but may be less.'
   items:
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/cut-the-square
     marks: {purpose: intersect-with-a-subgroup, capability: apply, about: [grp.sylow.sylow-of-subgroup], needs: [permutations],
@@ -116,14 +123,16 @@ piles:
     - 2
     - 3
     explanation: $(1\,3)$ is a reflection of the square, and $(1\,2)$ is no symmetry. The permutations that leave $4$ alone
-      are six in number, and $S$ contains $e$ and $(1\,3)$ of them, which is enough. The even permutations are a normal
-      subgroup, and $S$ contains four of them. In the last group $S$ contains only $e$ and $(1\,2)(3\,4)$, two elements
-      out of four.
+      are six in number, and $S$ contains $e$ and $(1\,3)$ of them. Two is the full power of $2$ in $6$. The even permutations
+      are a normal subgroup, and $S$ contains four of them. In the last group $S$ contains only $e$ and $(1\,2)(3\,4)$,
+      two elements out of four.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.cut_the_square
-      scope: To be written.
+      scope: 'Proved, with the symmetries of the square as the permutations that keep neighbouring corners neighbours: they
+        form a Sylow 2-subgroup S of order 8, and S ∩ H is a Sylow 2-subgroup of H for the first, the third and the fourth
+        group and not for the second and the last. The orders of the five groups and of the intersections are proved too.'
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/meets-in-something
     marks: {purpose: intersect-with-a-subgroup, capability: recognise, about: [grp.sylow.sylow-of-normal-subgroup], needs: [],
       world: any, load: 2, belief: Only some conjugate of $S$ need meet $H$.}
@@ -133,12 +142,14 @@ piles:
     answer: true
     explanation: 'For a normal subgroup $H$ the intersection $S \cap H$ is a Sylow $p$-subgroup of $H$, and so its order
       is divisible by $p$. For a subgroup that is not normal the answer may be no: among the permutations of $1, 2, 3$ take
-      the groups generated by $(1\,2)$ and by $(1\,3)$.'
+      $p = 2$, and let $S$ be generated by $(1\,2)$ and $H$ by $(1\,3)$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.meets_in_something
-      scope: To be written.
+      scope: 'Proved for every finite group, every prime p, every Sylow p-subgroup S and every normal subgroup H whose order
+        p divides: S ∩ H is a Sylow p-subgroup of H, its order is divisible by p, and it contains more than e. The example
+        of the explanation is proved: the two groups of order 2 share only e, and the second is not normal.'
 - name: matrices
   title: Count matrices
   show: 2
@@ -166,24 +177,29 @@ piles:
       = 8$ is the full power of $2$ in $168$. Modulo $3$ there are $8 \cdot 6 = 48$, and of the special kind $3$, the full
       power of $3$ in $48$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.count_matrices
-      scope: To be written.
+      scope: 'Proved: the four numbers are 168, 8, 48 and 3. For every prime p and every n the number of invertible matrices
+        with n rows and columns and entries modulo p is the product of the numbers pⁿ − pⁱ for i from 0 to n − 1. 8 is the
+        full power of 2 in 168, and 3 that of 3 in 48.'
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/which-orbit
     marks: {purpose: orbit-prime-to-p, capability: apply, about: [grp.sylow.sylow-descends-to-subgroup], needs: [], world: any,
       load: 2, belief: A stabiliser of this kind exists only if there is a fixed point.}
     form: yesno
-    question: A finite group $H$ acts on a set $X$ whose size is not divisible by the prime $p$. Must some point of $X$
-      have a stabiliser whose order is divisible by the full power of $p$ in the order of $H$?
+    question: A finite group $H$ acts on a finite set $X$ whose size is not divisible by the prime $p$. Must some point
+      of $X$ have a stabiliser whose order is divisible by the full power of $p$ in the order of $H$?
     answer: true
-    explanation: The orbits divide $X$, so $p$ does not divide the size of some orbit. For a point in this orbit the size
-      is the index of its stabiliser in $H$. So the whole power of $p$ is in the order of the stabiliser.
+    explanation: The orbits cut $X$ into parts, and their sizes add up to the size of $X$. So $p$ does not divide the size
+      of some orbit. For a point in this orbit the size is the index of its stabiliser in $H$. So the whole power of $p$
+      is in the order of the stabiliser.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.which_orbit
-      scope: To be written.
+      scope: 'Proved for every action of a finite group H on a finite set X whose size the prime p does not divide: p does
+        not divide the size of some orbit, the size of an orbit is the index of the stabiliser, and for every point in such
+        an orbit the order of the stabiliser is divisible by the full power of p in the order of H.'
 - name: shared
   title: What they share
   show: 2
@@ -210,10 +226,12 @@ piles:
       $3$, and three of order $2$ that share only $e$. The three subgroups of order $4$ among the symmetries of a hexagon
       share $e$ and the half turn. The even permutations of $1, 2, 3, 4$ have only one subgroup of order $4$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.largest_normal
-      scope: To be written.
+      scope: 'Proved: in every finite group the intersection of all Sylow p-subgroups is the largest normal subgroup whose
+        order is a power of p, and in the four rows it has 3, 1, 2 and 4 elements. The numbers of Sylow subgroups that the
+        explanation names are proved, and that those of the hexagon share exactly e and the half turn.'
   - id: dev.grp.sylow.sylow-of-subgroup.cut-and-divide/two-are-not-all
     marks: {purpose: intersection-of-all-sylows, capability: recognise, about: [grp.sylow.p-core, grp.sylow.false-sylow-intersection-is-normal],
       needs: [], world: any, load: 2, belief: 'What two Sylow subgroups share, all of them share.'}
@@ -224,7 +242,9 @@ piles:
       2, 3$, and $p = 2$. Let $A$, $B$ and $C$ be generated by $(1\,2)$, $(1\,3)$ and $(2\,3)$. Then $A \times B$ and $A
       \times C$ share $A \times \lbrace e \rbrace$, and this is not normal.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/CutAndDivide.lean
       declaration: Arche.Drills.Items.CutAndDivide.two_are_not_all
-      scope: To be written.
+      scope: 'Proved: in the pairs of permutations of three things A × B and A × C are two different Sylow 2-subgroups,
+        they share exactly A × {e}, and this is not normal. In every finite group the intersection of all Sylow p-subgroups
+        is normal.'

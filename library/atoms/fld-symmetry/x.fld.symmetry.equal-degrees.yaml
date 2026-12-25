@@ -1,0 +1,28 @@
+id: x.fld.symmetry.equal-degrees
+kind: problem
+cluster: fld-symmetry
+status: draft
+title: How an irreducible polynomial breaks over a normal extension
+gist: A problem on the degrees of the factors over a larger field.
+body: |-
+  Let $f\in K[X]$ be a monic irreducible polynomial, let $L/K$ be a finite extension, and let $f=g_1\cdots g_r$ with monic irreducible polynomials $g_i\in L[X]$.
+
+  (a) Suppose that $L/K$ is normal. Show that all $g_i$ have the same degree.
+
+  (b) Show by an example that this can be false if $L/K$ is not normal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.normal
+  capability: read
+  reason: The extension in the problem is normal.
+exercises:
+- atom: fld.symmetry.roots
+  capability: apply
+- atom: fld.embeddings.normal
+  capability: select
+cue: unnamed
+difficulty:
+- idea

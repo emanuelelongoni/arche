@@ -2,6 +2,8 @@ id: lin.channels.equal-norms
 kind: statement
 cluster: channels
 status: draft
+title: A normal operator and its adjoint give images of equal length
+gist: Moving the operator across the inner product turns one image into the other without changing any inner product.
 body: |-
   Let $V$ be a finite-dimensional inner product space over $\mathbb{R}$ or $\mathbb{C}$, with the inner product linear in the first slot. Let $T$ be a linear operator on $V$ with adjoint $T^*$, and suppose that $T$ is normal, that is, $T^*T = TT^*$. Then the following hold.
 
@@ -24,7 +26,7 @@ requires:
 - atom: lin.rail.length
   capability: read
   reason: Read ‖v‖ as the nonnegative square root of ⟨v,v⟩ in part 2.
-- atom: lin.channels.kernel
+- atom: lin.spaces.kernel-image
   capability: read
   reason: Read ker T as the set of vectors that T sends to 0 in part 3.
 relations:

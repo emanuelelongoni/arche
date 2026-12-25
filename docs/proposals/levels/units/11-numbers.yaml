@@ -3,6 +3,13 @@ title: Numbers
 shape: 'A delta fed by all the others: congruences, squares, sizes of primes, ideals, and the places where a number can be
   looked at.'
 treatises:
+  - id: first-numbers
+    title: First words
+    about: What the integers owe to division with remainder, which other numbers deserve to be called whole, and how a number is known from its approximations.
+    inquiries:
+      - id: division
+      - id: whole-numbers
+      - id: approximations
   - id: congruences
     title: Remainders
     about: What can be decided by finitely many cases.
@@ -582,6 +589,21 @@ treatises:
               - nt.units.dirichlet
               - nt.units.real-quadratic
               - nt.units.pell-fraction
+          - id: when-ideals-restore-factorisation
+            question: Which properties of a ring let ideals factor where numbers do not?
+            role: bridge
+            joins:
+              - unique-factorisation
+              - dedekind
+              - whole-numbers
+            atoms:
+              - ring.comm.dedekind
+              - ring.comm.ufd-closed
+              - nt.ideals.factorisation
+              - ring.valuations.extension
+              - nt.ideals.class-finite
+            note: >-
+              The same theorem twice: for quadratic fields by the norm of an ideal, and for every Dedekind domain. The page asks which of the three conditions the norm hides. The class group is what is lost on the way back to numbers.
       - id: cyclotomic
         question: What do the roots of unity teach?
         readings:
@@ -626,6 +648,21 @@ treatises:
               - kind: proof
                 what: Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones
                 why: nt.frobenius.density states it without proof; the cyclotomic case is proved.
+          - id: what-galois-group-know-modulo-p
+            question: What does the group of an equation know about its factors modulo a prime?
+            role: bridge
+            joins:
+              - group-of-equation
+              - galois
+              - whole-numbers
+            atoms:
+              - ring.valuations.galois
+              - nt.frobenius.element
+              - nt.frobenius.cycle-type
+              - nt.frobenius.density
+              - nt.frobenius.quadratic
+            note: >-
+              A bridge between fields and numbers. Begin with the cubic polynomial whose four kinds of factorisation close the inquiry on whole numbers: three of them are the three cycle types of the symmetric group on three roots, and the fourth occurs for the one ramified prime.
       - id: zeta-fields
         question: What does the zeta function of a field count?
         readings:

@@ -2,8 +2,14 @@ id: grp.linear.range-basis-from-kernel.proof-lift-a-relation
 kind: proof
 cluster: linear
 status: draft
+title: Lift a relation to the space
+gist: A relation between images gives a vector of the kernel.
 body: |-
-  *Idea.* $T$ erases exactly the span of $B_0$. Erasing it costs nothing when we span the image. And a relation among the images, carried back to $V$, says that a combination of added vectors lies in the span of $B_0$, which the independence of $B$ forbids unless every coefficient is zero.
+  *The idea*
+
+  $T$ erases exactly the span of $B_0$. Erasing it costs nothing when we span the image. And a relation among the images, carried back to $V$, says that a combination of added vectors lies in the span of $B_0$, which the independence of $B$ forbids unless every coefficient is zero.
+
+  *The argument*
 
   *Step 1: every image comes from the added vectors.* Let $v \in V$. Since $B$ spans $V$ and $B = B_0 \cup A$, collecting the terms of a combination of vectors of $B$ gives $v = n + u$ with $n \in \operatorname{span}(B_0)$ and $u \in \operatorname{span}(A)$. As $\operatorname{span}(B_0) = \ker T$, we get $T(v) = T(n) + T(u) = T(u)$.
 
@@ -19,27 +25,37 @@ body: |-
 
   *Step 6: the two extremes.* If $\ker T = 0$, every member of $B_0$ is $0$, and an independent set does not contain $0$, so $B_0 = \emptyset$. If $T = 0$ and $a \in A$, then $T(a) = 0$ would be a member of the independent set $T(A)$. So $A = \emptyset$. $\blacksquare$
 
-  *Where the hypotheses enter.* Steps 1 and 3 use the two inclusions of $\operatorname{span}(B_0) = \ker T$: vectors of $\operatorname{span}(B_0)$ are erased, and nothing else is. Spanning by $B$ is used in step 1 and independence of $B$ in step 3. No step counts, so the dimensions may be infinite.
+  *Remarks*
+
+  Steps 1 and 3 use the two inclusions of $\operatorname{span}(B_0) = \ker T$: vectors of $\operatorname{span}(B_0)$ are erased, and nothing else is. Spanning by $B$ is used in step 1 and independence of $B$ in step 3. No step counts, so the dimensions may be infinite.
 source:
   path: library/sources/L.p125-128.kernel-basis.json
   part: basis.proof
-proves: grp.linear.range-basis-from-kernel
 references:
 - L.p125-128.kernel-basis
 - arche.linear.range-basis
+proves: grp.linear.range-basis-from-kernel
 requires:
 - atom: grp.linear.vector-space-basis
   capability: apply
   reason: B spans V and is independent, and the conclusion needs both properties for T(A).
 - atom: grp.linear.linear-span
   capability: apply
-  reason: Split a combination of vectors of B into a part from B₀ and a part from A, and write a kernel vector as a combination of B₀.
+  reason: Split a combination of vectors of B into a part from B₀ and a part from A, and write a kernel vector as
+    a combination of B₀.
 - atom: grp.linear.linear-independence
   capability: apply
   reason: Make all coefficients zero in a relation among distinct vectors of B.
 - atom: lin.maps.linear
   capability: apply
   reason: Move T through a finite combination, in both directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: split
   output: Every v in V is n + u with n in span(B₀) = ker T and u in span(A), so T(v) = T(u).
@@ -55,7 +71,8 @@ steps:
   - spans
   - independent
 - id: ordered
-  output: For an ordered basis of V that ends with an ordered basis of ker T, the images of the earlier vectors form an ordered basis of im T.
+  output: For an ordered basis of V that ends with an ordered basis of ker T, the images of the earlier vectors
+    form an ordered basis of im T.
   after:
   - injective
 - id: extremes
@@ -65,8 +82,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Linear/RankNullity.lean
   declaration: Arche.Lessons.Linear.RankNullity.range_basis
-  scope: All clauses of the statement over any field, with independent universes and no finiteness hypothesis.
-    A basis is a set that is independent and spans the subspace (IsBasisOf). The lemmas split, spans, independent
-    and injective are steps 1 to 3 and the first half of step 4. Inside range_basis, the have basis completes
-    step 4, ordered is step 5 and extremes is step 6. The ordered form is stated for a joint family indexed by
-    Fin k and Fin r, with r = m - k.
+  scope: All clauses of the statement over any field, with independent universes and no finiteness hypothesis. A
+    basis is a set that is independent and spans the subspace (IsBasisOf). The lemmas split, spans, independent
+    and injective are steps 1 to 3 and the first half of step 4. Inside range_basis, the have basis completes step
+    4, ordered is step 5 and extremes is step 6. The ordered form is stated for a joint family indexed by Fin k
+    and Fin r, with r = m - k.

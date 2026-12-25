@@ -1,0 +1,37 @@
+id: ana.operators.bounded
+kind: definition
+cluster: ana-operators
+status: draft
+title: Bounded linear maps and their norm
+gist: The norm of a linear map is the least factor that is enough for all vectors.
+body: |-
+  Let $V$ and $W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$. A linear map $T:V\to W$ is *bounded* if there is a number $C\ge0$ with
+  $$\|Tx\|\le C\|x\|\qquad\text{for all }x\in V.$$
+
+  *The norm*
+
+  If $T$ is bounded, its *norm*, also called the *operator norm*, is
+  $$\|T\|=\sup\{\|Tx\|:x\in V,\ \|x\|\le1\}.$$
+  It is the least number $C$ with the property above. For $\|x\|\le1$ the property gives $\|Tx\|\le C$, so $\|T\|\le C$. And $\|Tx\|\le\|T\|\|x\|$ holds for every $x\ne0$, because $\frac x{\|x\|}$ has the length $1$ and $T$ is linear.
+
+  A bounded linear map $T\ne0$ is not a bounded function on $V$, since $\|T(tx)\|=|t|\|Tx\|$. The word means that it is bounded on the unit ball.
+
+  *Names*
+
+  The set of all bounded linear maps from $V$ to $W$ is written $L(V,W)$, and $L(V)$ if $W=V$. A linear map $V\to K$ is called a *functional*, whether it is bounded or not. The space $V^*=L(V,K)$ of all bounded functionals is the *dual space* of $V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: Both spaces have a norm.
+- atom: lin.maps.linear
+  capability: read
+  reason: The maps are linear.
+parts:
+- id: the-norm
+  title: The norm
+- id: names
+  title: Names

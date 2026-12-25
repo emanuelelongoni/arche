@@ -1,0 +1,36 @@
+id: x.top.nearness.bases-of-the-line
+kind: problem
+cluster: top-nearness
+status: draft
+title: Four families of intervals
+gist: Compare the topologies on the real line that four kinds of intervals give, and see which sequences converge.
+body: |-
+  Consider these families of subsets of $\mathbb R$:
+
+  - $\mathcal B_1$, all intervals $(a,b)$ with $a<b$,
+  - $\mathcal B_2$, all intervals $(a,b)$ with $a<b$ and $a,b$ rational,
+  - $\mathcal B_3$, all intervals $[a,b)$ with $a<b$,
+  - $\mathcal B_4$, all intervals $(a,\infty)$.
+
+  (a) Show that each family is a base of a topology on $\mathbb R$. Which of these topologies are equal, and which is finer than which?
+
+  (b) In each of the topologies find all limits of the sequence $1,\frac12,\frac13,\dots$ and of the sequence $-1,-\frac12,-\frac13,\dots$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.base-criterion
+  capability: read
+  reason: Decide which families are bases.
+- atom: top.infinity.tail
+  capability: read
+  reason: Know what convergence means in a space.
+exercises:
+- atom: top.nearness.base-criterion
+  capability: apply
+- atom: top.infinity.tail
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

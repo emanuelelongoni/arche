@@ -1,0 +1,44 @@
+id: geo.between.sides
+kind: definition
+cluster: geo-between
+status: draft
+title: The two sides of a hyperplane
+gist: A function that changes evenly along every line is positive on one side of a hyperplane and negative on the
+  other.
+body: |-
+  *Affine functions*
+
+  Let $X$ be an affine space over an ordered field $K$. An *affine function* on $X$ is an affine map $f:X\to K$. On $K^n$ these are the functions $f(x)=a_1x_1+\cdots+a_nx_n+c$.
+
+  *Sides*
+
+  Let $f$ be an affine function that is not constant. The set
+  $$H=\{P\in X:f(P)=0\}$$
+  is called a *hyperplane*. If $X$ has finite dimension, these are the hyperplanes in the earlier sense: the flats whose dimension is one less than that of $X$, by [[geo.affine.equations]]. Another function with the same zeros gives the same two sides, as [[geo.between.crossing]] shows. The two sets
+  $$\{P:f(P)>0\}\quad\text{and}\quad\{P:f(P)<0\}$$
+  are the two *open sides* of $H$, also called open half-spaces. Together with $H$ itself they are the *closed sides* $\{f\ge0\}$ and $\{f\le0\}$, or closed half-spaces.
+
+  Two sets $A$ and $B$ are *separated* by $H$ if $A$ lies in one closed side of $H$ and $B$ in the other. Both sets may contain points of $H$. A hyperplane that separates two sets is called a *wall* between them.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: The order of the field gives the signs.
+- atom: geo.affine.map
+  capability: read
+  reason: The functions that are used are the affine maps to the field.
+- atom: geo.affine.equations
+  capability: read
+  reason: In finite dimension every hyperplane is given by one equation.
+relations:
+- relation: illuminates
+  target: geo.between.crossing
+  reason: It shows that the two sides belong to the hyperplane and not to the function.
+parts:
+- id: affine-functions
+  title: Affine functions
+- id: sides
+  title: Sides

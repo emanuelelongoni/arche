@@ -2,8 +2,12 @@ id: lin.rail.move
 kind: statement
 cluster: rail
 status: draft
-body: Let P be linear with Px in S and x − Px orthogonal to S for every x. Then ⟨Px,y⟩ = ⟨Px,Py⟩
-  = ⟨x,Py⟩ for every x,y.
+title: An orthogonal projection moves across the inner product
+gist: Only the shadows of the two vectors matter, on either side.
+body: |-
+  Let $S$ be a subspace of an inner product space $V$, and let $P$ be a linear operator on $V$ for which $Px\in S$ and $x-Px$ is orthogonal to $S$, for every $x\in V$. Then for all $x,y\in V$
+  $$\langle Px,y\rangle=\langle Px,Py\rangle=\langle x,Py\rangle.$$
+  So $P$ is self-adjoint.
 source:
   path: library/sources/L.x6.14.json
   part: move

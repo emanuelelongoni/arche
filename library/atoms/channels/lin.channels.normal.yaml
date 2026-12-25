@@ -2,8 +2,12 @@ id: lin.channels.normal
 kind: definition
 cluster: channels
 status: draft
-body: On a finite-dimensional complex inner product space, an operator T is normal if T*T = TT*,
-  with T* the adjoint.
+title: Normal operators
+gist: An operator that commutes with its adjoint.
+body: |-
+  Let $V$ be an inner product space of finite dimension over $\mathbb R$ or $\mathbb C$, and let $T$ be an operator on $V$ with the adjoint $T^*$. The operator $T$ is *normal* if $T^*T=TT^*$.
+
+  Every self-adjoint operator is normal, because then both products are $T^2$. So is every operator with $T^*T=1$: it is injective, hence invertible, and $T^*$ is its inverse on both sides.
 source:
   path: library/sources/L.p310-313.normal.json
   part: normal
@@ -13,6 +17,3 @@ requires:
 - atom: lin.rail.adjoint
   capability: read
   reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.
-- atom: lin.turn.fields
-  capability: read
-  reason: Use complex entries including zero and the complex field operations.

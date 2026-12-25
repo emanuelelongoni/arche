@@ -73,6 +73,120 @@ A ring is a collection of additive maps that is closed under sums, negatives and
    - *Leads to* [What measures the failure to be free?](#k0): Counting modules when there is no basis to count.
    - *For the writer:* The field $R/P$ shows one aspect of the ring at a time. Passing to such fields returns as the passage from local to global, and the page can say so. The two theorems on maximal ideals and the theorem on surjective maps are shown as statements, with links to their proofs. The first proof uses Zorn's lemma for a general ring, and the second does not. Say what the lemma does, namely choose a largest member of a family of ideals. The picture is a row of basis vectors, coloured by even and odd, folded onto itself twice.
 
+<a id="polynomial-choices"></a>
+
+### What is a polynomial?
+
+A polynomial is an expression in an element of which nothing is known except that it commutes with the coefficients. So one may put any such element of any ring that receives the coefficients in its place, and every identity between polynomials then becomes an identity there. A polynomial is more than the function it defines. On a finite field all functions come from polynomials, and infinitely many polynomials give each of them. If one replaces the powers of $X$ by other things that can be multiplied, the same construction gives polynomials in several variables, Laurent polynomials and group rings.
+
+*What belongs here.* A reading belongs if it asks what polynomials are, what can be put into them, or what remains when the exponents are changed. How polynomials factor belongs with factorisation, and how one makes a ring in which a polynomial has a root belongs with imposed equations.
+
+1. **What can be put in place of X?** 2 atoms.
+   - *Answer:* Any element that commutes with the coefficients, in any ring that receives them. This is all there is to say about $X$, and it describes the ring of polynomials up to one isomorphism. That such a ring exists is seen by letting $X$ be the shift of a sequence by one place.
+   - *Opening:* Divide $X^{10}$ by $X^2-X-1$. The remainder is $55X+34$, two neighbours in the sequence of Fibonacci. This one division computes the tenth power of the golden ratio, of the matrix $\begin{pmatrix}1&1\\1&0\end{pmatrix}$ and of $4$ modulo $11$.
+   - *Afterwards the reader can* define a ring homomorphism out of a polynomial ring and prove that there is no other with the given values
+   - *Afterwards the reader can* carry an identity between polynomials to numbers, matrices, residues and operators
+   - *Afterwards the reader can* say which property makes substitution fail for matrices with matrix coefficients
+   - *Afterwards the reader can* prove from a universal property alone that two rings are isomorphic
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): Rings, their homomorphisms, and the ring of additive maps of a group.
+   - *Helped by* [When does a module have a basis?](#ring-actions): The images of a basis are free to choose, and so is the image of $X$ among the elements that commute with the coefficients.
+   - *Leads to* [How does one adjoin a root?](#kill): Impose the equation $X^2=X+1$ on the polynomials, and the powers of $X$ are computed as here.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): An operator is put in place of $X$. By [[mod.operator.structure]] this makes the vector space a module over the polynomials.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the problem of the page, and it is a theorem.
+   - *Leads to* [What is an end of a category?](categories.md#uniqueness): The same argument, there and back and then uniqueness, for all universal properties at once.
+   - *For the writer:* Name the universal property, and say that it was met before for free modules. The written page kill/polynomial-ring treats the commutative case for its own purpose, so here the weight lies on the existence of the ring and on the commuting. Definition ring.poly.degree also introduces the degree of $0$, which is needed only on the next page. The opening divides with remainder by a monic polynomial, as at school. The picture is a row of boxes that a shift moves one place to the right. The problem x.ring.free.substitutions closes the page. It uses that degrees add over a field (ring.poly.product-degree), which is shown on the next page, so give it in one line.
+2. **Do its values determine a polynomial?** 5 atoms.
+   - *Answer:* Over a field with infinitely many elements they do, since a nonzero polynomial has at most as many roots as its degree. Over a finite field with $q$ elements the values determine a polynomial only up to multiples of $X^q-X$, and every function is given by a polynomial. No other commutative ring with $1\ne0$ has this last property.
+   - *Opening:* On the numbers $0,1,2$ modulo $3$ there are $27$ functions. Each of them, however arbitrary, has a formula $aX^2+bX+c$. Modulo $4$ even the function that is $1$ at $0$ and $0$ elsewhere has no polynomial formula.
+   - *Afterwards the reader can* find the polynomial with given values, and all others with the same values
+   - *Afterwards the reader can* prove that a finite field is the only commutative ring with $1\ne0$ on which every function is a polynomial function
+   - *Afterwards the reader can* find polynomials that vanish on a given finite ring
+   - *Afterwards the reader can* tell integer values from integer coefficients
+   - *Needs* [What can be put in place of X?](#polynomial-choices): Substitution as a ring homomorphism.
+   - *Needs* [What can one element generate?](#ring-actions): The quotient of a ring by an ideal.
+   - *Helped by* [Why are the units modulo a prime cyclic?](groups.md#cyclic): There the number of roots decides the structure of the units modulo a prime.
+   - *Leads to* [Which values determine a polynomial?](#polynomials): Several variables, and points that suffice.
+   - *Leads to* [What do points say about polynomials?](#nullstellensatz): The same question for all ideals, over a field in which every nonconstant polynomial has a root.
+   - *Leads to* [Why is a finite division ring commutative?](fields.md#finite-fields): Another theorem that needs nothing but the number of elements.
+   - *For the writer:* The proof that a nonzero element divides $1$ is one line, and the reader should find it: write $p(a)=p(0)+a\cdot(\ldots)$. The product of all $X-a$ over a finite field is the picture, for $q=5$ as five points on a circle and the value $0$ at each. Do not draw a real curve, since the real product of $X-0,\dots,X-4$ agrees with $X^5-X$ only modulo $5$. In ring.interpolation.lagrange the points are called nodes, and uniqueness is part (c) of ring.free.roots. Quote division with remainder (ring.poly.division) and the order of an element in a finite group. The problem x.ring.free.integer-values closes the page. Its polynomials $\binom Xk$ count subsets, so it leads to combinatorics.
+3. **What can take the place of the exponents?** 2 atoms.
+   - *Answer:* Any monoid, a set with an associative product and a neutral element. Its elements become the monomials, and a map out of the ring is a map of the coefficients together with a map of the monoid, and the values of the one have to commute with those of the other. If the coefficients form a field and the exponents can be ordered so that multiplication respects the order, the highest terms cannot cancel and there are no zero divisors. In a group ring every element $g\ne1$ of finite order gives zero divisors.
+   - *Opening:* Among the additive maps of the plane take the identity $1$ and the reflection $g$ in a line through the origin. Multiply $1-g$ by $1+g$. As $g^2=1$, the product is $0$, though neither factor is. With $X$ in place of $g$ this cannot happen.
+   - *Afterwards the reader can* compute in the ring of a monoid and define maps out of it
+   - *Afterwards the reader can* recognise polynomials in several variables, Laurent polynomials and group rings as one construction
+   - *Afterwards the reader can* prove by highest terms that a ring has no zero divisors, and say which orders are allowed
+   - *Afterwards the reader can* translate a linear action of a group into a ring homomorphism from its group ring
+   - *Needs* [What can be put in place of X?](#polynomial-choices): The universal property for the powers of one element.
+   - *Helped by* [How little must one assume to have a group?](groups.md#group-laws): What a monoid is, and what a group has in addition.
+   - *Leads to* [When does a group algebra fall apart?](#semisimple): The ring of a finite group over a field, and when it is a product of matrix rings.
+   - *Leads to* [Which maps does a free group allow?](groups.md#free): Words again, now with inverses. The two universal properties are alike.
+   - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): Sets of letters, monoids and rings. The words in some letters are the free monoid, as [[cat.adjunction.eg-words]] explains, and the ring of a monoid is free in the same sense.
+   - *For the writer:* The picture is the exponents of a polynomial in two variables as points of the quarter plane, with the highest one marked in the order of a dictionary. Multiplying two polynomials adds the points of one to those of the other. Terms may cancel, but the highest one survives. Show the example of the five monoids before the theorem on highest terms. Whether the group ring over a field of a group without elements of finite order can have zero divisors is an old question of Kaplansky. Look up its present state before it is mentioned.
+
+<a id="ideal-points"></a>
+
+### Which ideals behave like points?
+
+The prime ideals. An element of a commutative ring has a value at a prime ideal $P$, its class in the smallest field that contains $R/P$, the field of fractions, and $P$ consists of the elements with the value $0$. For functions on a finite set with values in a field, and for continuous real functions on a closed bounded interval, the maximal ideals are exactly the points of the space. Making elements invertible removes the points at which they are zero, and if everything outside $P$ is made invertible, one sees the ring near $P$.
+
+*What belongs here.* A reading belongs if it treats elements of a commutative ring as functions and prime ideals as places. The topology on the prime ideals, and the points of a system of equations, come later in this tree. Ideals as equations belong with imposed equations, and prime elements with factorisation.
+
+1. **What is the value of a ring element at a point?** 7 atoms.
+   - *Answer:* Its image in a field, which may be a different field at each point. The elements that a homomorphism from a commutative ring to a field sends to zero form a prime ideal, and every prime ideal arises in this way. If the map is surjective, the ideal is maximal. Different maps with the same kernel give the same information, as the evaluations of real polynomials at a complex number and at its conjugate show.
+   - *Opening:* Let the number $60$ be a function whose value at the prime $p$ is $60$ modulo $p$. It is zero at $2$, $3$ and $5$ and nowhere else. Two integers whose values agree at infinitely many primes are equal, just as two polynomials over a field are equal if they agree at infinitely many elements.
+   - *Afterwards the reader can* decide whether an ideal is prime or maximal by looking at the quotient, and by finding a map to a field
+   - *Afterwards the reader can* compute the kernel of an evaluation and recognise when two evaluations have the same kernel
+   - *Afterwards the reader can* explain why prime ideals, and not only maximal ones, are taken as points
+   - *Needs* [What can one element generate?](#ring-actions): Ideals, quotient rings and kernels.
+   - *Needs* [What can be put in place of X?](#polynomial-choices): Evaluation as a homomorphism.
+   - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): Values of polynomials, and linear factors.
+   - *Leads to* [Why are maximal ideals points?](#nullstellensatz): For polynomials over the complex numbers the maximal ideals are the points of the space, by a theorem.
+   - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): The prime elements are the generators of those nonzero prime ideals that have a single generator.
+   - *Leads to* [Which primes stay prime?](#gaussian): The points of $\mathbb Z[i]$ over a prime number are found by counting the kernels of maps to fields.
+   - *For the writer:* The fraction field is met here as the field to which a domain belongs, and it is constructed two readings later in greater generality, so show its two statements and their use only, and say that $\frac ab=\frac cd$ means $ad=bc$. Say in one line that every ideal of $\mathbb Z$ consists of the multiples of one number, so that the picture shows all prime ideals. The picture is the line of primes with the graph of $60$ above it, zero over $2$, $3$ and $5$, with one more point for the ideal $\{0\}$ whose field is $\mathbb Q$. The problem x.ring.points.real-polynomials closes the page. Its picture is the complex plane folded along the real axis.
+2. **Can a space be found again in its ring of functions?** 4 atoms.
+   - *Answer:* In two cases its points are exactly the maximal ideals, for all functions from a finite set to a field, and for the continuous real functions on a closed bounded interval. In the first case an ideal is the set of functions that vanish on some set of points. In the second an ideal without a common zero contains a sum of squares that is positive everywhere, and compactness makes the sum finite. For all functions from an infinite set to a field there are maximal ideals that are not points.
+   - *Opening:* Someone has the ring of continuous real functions on a closed bounded interval, only its elements, sums and products, and not the interval. Can they find the points again? They can, and an algebraic word, maximal, is all they need.
+   - *Afterwards the reader can* find all ideals of the ring of functions from a finite set to a field
+   - *Afterwards the reader can* use compactness to pass from no common zero to an equation $\sum g_if_i=1$
+   - *Afterwards the reader can* find an ideal without a common zero when finiteness or compactness is missing
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): Maximal ideals as kernels of maps onto fields.
+   - *Needs* [How do local facts become finite ones?](topology.md#compact): From a cover by open sets finitely many suffice.
+   - *Helped by* [What inside a ring shows that it is a product?](#split-ring): The functions that are $1$ at one point and $0$ elsewhere.
+   - *Leads to* [When does an algebra come from functions?](analysis.md#operator-algebras): Gelfand's theorem finds a compact space in every commutative algebra of a certain kind. The case of the interval is the first instance.
+   - *Leads to* [How does an ultraproduct prove it again?](logic.md#compactness): The maximal ideals that are no points are the ultrafilters which are not given by one element.
+   - *Leads to* [What do open sets mean?](#spectrum): The same idea for every commutative ring.
+   - *For the writer:* Name the duality between spaces and rings of functions. Compactness is the statement of ana.line.heine-borel, that finitely many of the open sets that cover the interval suffice. A continuous map between spaces gives a ring homomorphism in the other direction, and this can be said in one sentence. Compactness is the passage from local to global, so say what is local here, one function for each point, and what is global, one equation. The existence of a maximal ideal above a given ideal is quoted (ring.maximal.above, by Zorn's lemma). The picture is three graphs over an interval without a common zero and the positive sum of their squares.
+3. **What may stand in a denominator?** 6 atoms.
+   - *Answer:* Any set of elements that contains $1$ and all products of its members. The ring of fractions is the most general commutative ring over the given one in which these elements become invertible, and whatever they kill becomes zero. If $0$ is among them, everything becomes zero. With one denominator $s$ and its powers, the same ring arises from the polynomials by the equation $sX=1$.
+   - *Opening:* What is one half modulo $6$? If $2$ has an inverse, then $3=\frac12\cdot2\cdot3=0$. So the question has an answer, but in the numbers modulo $3$. There one half is $2$.
+   - *Afterwards the reader can* define a homomorphism out of a ring of fractions
+   - *Afterwards the reader can* recognise a ring of fractions by three conditions
+   - *Afterwards the reader can* explain the additional factor in the definition of equal fractions by an example
+   - *Afterwards the reader can* describe all rings between the integers and the rational numbers
+   - *Needs* [What can be put in place of X?](#polynomial-choices): A universal property for polynomials, used for the equation $sX=1$.
+   - *Needs* [What can one element generate?](#ring-actions): Quotient rings.
+   - *Helped by* [Which maps leave a quotient, and which ideals does it have?](#kill): Another ring described by the maps out of it.
+   - *Helped by* [What is the value of a ring element at a point?](#ideal-points): Domains and their fields of fractions.
+   - *Leads to* [When is there a common multiple for every two denominators?](#ore): Fractions in rings that do not commute, where even the sum of two fractions needs a condition.
+   - *Leads to* [When does a functor have an adjoint?](categories.md#free-forget): The most general solution of a problem, as a subject of its own.
+   - *Leads to* [How does one adjoin a root?](#kill): The equation $sX=1$ is one of many that one can impose.
+   - *For the writer:* Name the universal property, known from free modules and polynomials. The older statements call the set of denominators $M$ and the new ones $S$, so use $S$ throughout. The picture is $\mathbb Z/6$ as functions on two points, one of which disappears when $2$ becomes invertible. The problem x.ring.points.between closes the page. The construction of the rational numbers from the integers is the case that everybody knows, and the page can begin its text with it.
+4. **What is left if one looks only near a prime ideal?** 3 atoms.
+   - *Answer:* A ring with one maximal ideal, whose prime ideals are the prime ideals inside the chosen one. Its quotient by the maximal ideal is the field in which the elements take their values. An element is zero if it is zero near every maximal ideal $P$, that is, if some element outside $P$ kills it. But a statement with an "or", such as "$a=0$ or $b=0$ whenever $ab=0$", may hold near every point and fail for the ring, since the choice may change from point to point.
+   - *Opening:* Which fractions have a value modulo $5$? All those whose denominator in lowest terms is not divisible by $5$. The value of $\frac12$ is $3$, since $2\cdot3=6$. They form a ring in which $5$ is the only prime number that is left, and $2$, $3$ and $7$ have become invertible.
+   - *Afterwards the reader can* find the prime ideals of a ring of fractions
+   - *Afterwards the reader can* show that a given ring of fractions has one maximal ideal, and compute its residue field
+   - *Afterwards the reader can* prove that an element is zero by looking at each maximal ideal
+   - *Afterwards the reader can* decide whether a property can be checked locally, or find a counterexample
+   - *Needs* [What may stand in a denominator?](#ideal-points): Rings of fractions and maps out of them.
+   - *Needs* [What is the value of a ring element at a point?](#ideal-points): Prime ideals and the fields that belong to them.
+   - *Helped by* [Can a space be found again in its ring of functions?](#ideal-points): Functions that do not vanish at a point.
+   - *Leads to* [Which properties can be checked at each point?](#local): The method carried to modules and exact sequences.
+   - *Leads to* [What do zeros of a vector field add up to?](topology.md#degree): Local numbers that add up to a global one. This is only alike, since no theorem is shared.
+   - *Leads to* [Which rings have this property?](#dedekind): Rings in which each prime ideal other than $\{0\}$ looks like the prime $5$ among the integers.
+   - *For the writer:* Name the passage from local to global, now for all prime ideals at once. In ring.comm.local-zero read the case $M=R$ of part (a) first. Step 1 of the proof is all it needs, and the other steps can be left to a fold. The picture is a magnifying glass over one point of the line of primes. The other primes leave the field of view, and the point of the ideal $\{0\}$ stays, because it is contained in $(5)$.
+
 ## Making, splitting, factoring
 
 The trunk: rings one can compute in.
@@ -203,6 +317,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 5. **Why are principal ideal domains factorial?** 6 atoms.
 6. **What fails with $\sqrt{-5}$?** 5 atoms.
 7. **Is there a principal ideal domain without division?** *(tangent)* 7 atoms.
+   - *Needs, traced:* [Which numbers can be reached from two?](numbers.md#division)
 8. **How much freedom is there in the size that makes division work?** *(tangent)* 13 atoms.
 9. **What do greatest common divisors do to ideals?** *(tangent)* 10 atoms.
    - *Needs, traced:* [When does a greatest common divisor exist?](#unique-factorisation)
@@ -220,13 +335,13 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 4. **When do two polynomials share a root?** 11 atoms.
    - *Needs, traced:* [What is a polynomial ring for?](#kill)
 5. **Which values determine a polynomial?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What can be said from one side only?](#first-rings) · [What is a polynomial ring for?](#kill) · [What can be divided when the coefficients form only a ring?](#polynomials)
+   - *Needs, traced:* [What can be said from one side only?](#first-rings) · [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials)
 6. **What can be divided when the coefficients form only a ring?** 8 atoms.
    - *Needs, traced:* [How does division with remainder make every ideal principal?](#unique-factorisation)
 7. **How is an integer polynomial factored by hand?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What is a polynomial ring for?](#kill) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
+   - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
 8. **How are repeated factors removed?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](#first-rings) · [When do two polynomials share a root?](#polynomials) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [What is the characteristic?](#first-rings) · [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When do two polynomials share a root?](#polynomials)
 
 <a id="gaussian"></a>
 
@@ -258,11 +373,10 @@ An ideal as a place and a ring as the functions there.
 ### What does a single point know about its surroundings?
 
 1. **What is a fraction?** 9 atoms.
-   - *Needs, traced:* [What is a fraction when there are zero divisors?](#local)
-2. **What is a fraction when there are zero divisors?** 8 atoms.
-3. **Which properties can be checked at each point?** 4 atoms.
-   - *Needs, traced:* [What are the modules over a principal ideal domain?](#pid-modules)
-4. **When do generators at one point generate?** 6 atoms.
+   - *Needs, traced:* [What may stand in a denominator?](#ideal-points) · [What is the value of a ring element at a point?](#ideal-points)
+2. **Which properties can be checked at each point?** 4 atoms.
+   - *Needs, traced:* [Can a space be found again in its ring of functions?](#ideal-points) · [What are the modules over a principal ideal domain?](#pid-modules)
+3. **When do generators at one point generate?** 6 atoms.
    - *Needs, traced:* [Which functions vanish everywhere?](#spectrum)
 
 <a id="noetherian"></a>
@@ -288,7 +402,7 @@ An ideal as a place and a ring as the functions there.
 1. **What is an integral element?** 3 atoms.
    - *Needs, traced:* [When do generators at one point generate?](#local)
 2. **Which primes lie over a given one?** 4 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What does a group of automorphisms fix?](fields.md#galois) · [What is an integral element?](#integral) · [When do generators at one point generate?](#local) · [Which properties can be checked at each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring)
+   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [When do generators at one point generate?](#local) · [Which properties can be checked at each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="nullstellensatz"></a>
 
@@ -311,7 +425,7 @@ An ideal as a place and a ring as the functions there.
 3. **How can algebra tell that a point is smooth?** 4 atoms.
    - *Needs, traced:* [What does Kähler's differential measure?](#dimension-ring) · [What does one equation do?](#dimension-ring) · [When do generators at one point generate?](#local) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian) · [Why are maximal ideals points?](#nullstellensatz) · [When is one element enough to generate an extension?](fields.md#separable)
 4. **What does Kähler's differential measure?** 7 atoms.
-   - *Needs, traced:* [What does the derivative detect?](fields.md#separable) · [When is one element enough to generate an extension?](fields.md#separable)
+   - *Needs, traced:* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When is one element enough to generate an extension?](fields.md#separable)
 
 <a id="completion"></a>
 
@@ -320,7 +434,7 @@ An ideal as a place and a ring as the functions there.
 1. **What is a completion?** 6 atoms.
    - *Needs, traced:* [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian)
 2. **When does a factorisation lift?** 5 atoms.
-   - *Needs, traced:* [What is a $p$-adic number?](numbers.md#hasse)
+   - *Needs, traced:* [What happens if the digits go on to the left?](numbers.md#approximations)
 3. **What does a power series look like near a zero?** 4 atoms.
    - *Needs, traced:* [What is a completion?](#completion) · [What rings do sequences form?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
@@ -348,11 +462,11 @@ Where elements fail to factor, ideals succeed.
 ### When is every ideal a product of primes?
 
 1. **Which rings have this property?** 4 atoms.
-   - *Needs, traced:* [What is a completion?](#completion) · [What is an integral element?](#integral) · [When do generators at one point generate?](#local) · [Which properties can be checked at each point?](#local)
+   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [What is an integral element?](#integral) · [When do generators at one point generate?](#local) · [Which properties can be checked at each point?](#local)
 2. **What do modules over such a ring look like?** 2 atoms.
    - *Needs, traced:* [Which rings have this property?](#dedekind)
 3. **How do primes split in a larger ring?** 3 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What does a group of automorphisms fix?](fields.md#galois) · [What are the integers of a field?](numbers.md#ideals) · [Which primes lie over a given one?](#integral) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring)
+   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [Which primes lie over a given one?](#integral) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
 
 <a id="valuations"></a>
 
@@ -459,7 +573,7 @@ A ring through its simple modules.
 ### What is left of a ring when its simple modules see nothing?
 
 1. **What is the Jacobson radical?** 4 atoms.
-   - *Needs, traced:* [What does Schur's lemma say of a ring?](#semisimple) · [Which functions vanish everywhere?](#spectrum)
+   - *Needs, traced:* [Can a space be found again in its ring of functions?](#ideal-points) · [What does Schur's lemma say of a ring?](#semisimple)
 2. **When does a law on powers force commutativity?** *(tangent)* 1 atoms.
 
 <a id="weyl"></a>

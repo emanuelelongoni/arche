@@ -1,0 +1,52 @@
+id: top.filters.uniformity
+kind: definition
+cluster: top-filters
+status: draft
+title: Uniform spaces
+gist: A uniform space says when two points are close to a given degree, and the same degree can be used everywhere
+  in the space.
+body: |-
+  For subsets $D,E$ of $X\times X$ let $E^{-1}=\{(y,x):(x,y)\in E\}$, and let $D\circ E$ be the set of all pairs $(x,z)$ for which there is some $y$ with $(x,y)\in D$ and $(y,z)\in E$.
+
+  A *uniformity* on a set $X$ is a filter $\mathcal E$ on $X\times X$ with three properties for every $E\in\mathcal E$.
+
+  (a) $(x,x)\in E$ for all $x\in X$.
+
+  (b) $E^{-1}\in\mathcal E$.
+
+  (c) There is $D\in\mathcal E$ with $D\circ D\subseteq E$.
+
+  A set with a uniformity is a *uniform space*, and the members of $\mathcal E$ are its *entourages*. If $(x,y)\in E$, one says that $x$ and $y$ are *$E$-close*.
+
+  *What the rules are for*
+
+  In a nonempty metric space the sets $E_r=\{(x,y):d(x,y)<r\}$ with $r>0$ generate a uniformity. The rules replace $d(x,x)=0$, the symmetry of the distance, and the triangle inequality in the form "half of $r$ twice".
+
+  *The topology*
+
+  For $x\in X$ let $E[x]=\{y:(x,y)\in E\}$. A set $U\subseteq X$ is *open* if for every $x\in U$ there is an entourage $E$ with $E[x]\subseteq U$. These sets form a topology by [[top.filters.uniform-topology]].
+
+  *Uniformly continuous maps*
+
+  A function $f:X\to Y$ between uniform spaces is *uniformly continuous* if for every entourage $E$ of $Y$ the set $\{(x,x'):(f(x),f(x'))\in E\}$ is an entourage of $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.base
+  capability: read
+  reason: Know what a filter base generates.
+- atom: top.net.filter
+  capability: read
+  reason: A uniformity is a filter of sets of pairs.
+- atom: ana.near.maps
+  capability: read
+  reason: Uniform continuity is known for metric spaces.
+parts:
+- id: what-the-rules-are-for
+  title: What the rules are for
+- id: the-topology
+  title: The topology
+- id: uniformly-continuous-maps
+  title: Uniformly continuous maps

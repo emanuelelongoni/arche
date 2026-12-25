@@ -1,0 +1,18 @@
+id: ana.exchange.false-double-sum
+kind: refuted-claim
+cluster: ana-exchange
+status: draft
+title: Do rows first and columns first give the same total?
+gist: Adding a finite table by rows or by columns gives the same number, and one may expect this of an infinite
+  one.
+body: For $j,k\ge1$ let $a_{jk}$ be real numbers. Suppose that every row sum $\sum_ka_{jk}$, every column sum $\sum_ja_{jk}$,
+  the sum of all row sums and the sum of all column sums exist. Then the sum of the row sums is the sum of the column
+  sums.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Rows and columns are infinite series.

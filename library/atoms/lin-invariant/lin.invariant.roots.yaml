@@ -1,0 +1,26 @@
+id: lin.invariant.roots
+kind: statement
+cluster: lin-invariant
+status: draft
+title: Four ways to recognise an eigenvalue
+gist: In finite dimension a number is an eigenvalue exactly when subtracting it from the operator destroys invertibility,
+  and a polynomial finds all these numbers.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension $n$ over a field $K$. For $\lambda\in K$ write $T-\lambda$ for the operator $v\mapsto Tv-\lambda v$.
+
+  (a) The matrices of $T$ in any two bases of $V$ have the same characteristic polynomial. It is called the characteristic polynomial of $T$ and written $\chi_T$.
+
+  (b) For $\lambda\in K$ the following are equivalent: $\lambda$ is an eigenvalue of $T$; the operator $T-\lambda$ is not injective; the operator $T-\lambda$ is not surjective; $\chi_T(\lambda)=0$.
+
+  (c) $T$ has at most $n$ different eigenvalues.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know what an eigenvalue of an operator is.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Know the characteristic polynomial of a matrix.

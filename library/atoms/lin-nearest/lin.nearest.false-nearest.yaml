@@ -1,0 +1,20 @@
+id: lin.nearest.false-nearest
+kind: refuted-claim
+cluster: lin-nearest
+status: draft
+title: Has every subspace a nearest point?
+gist: A subspace of infinite dimension can come as near as one likes to a point without a nearest point.
+body: Let $V$ be an inner product space over $\mathbb R$, $U$ a subspace and $v\in V$. Then there is a point $p\in
+  U$ with $\|v-p\|\le\|v-u\|$ for all $u\in U$, and $V=U\oplus U^\perp$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.nearest.projection
+  capability: read
+  reason: Compare with the theorem for subspaces of finite dimension.
+relations:
+- relation: contrasts-with
+  target: lin.nearest.projection
+  reason: There the subspace has finite dimension.

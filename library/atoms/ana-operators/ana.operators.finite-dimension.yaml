@@ -1,0 +1,24 @@
+id: ana.operators.finite-dimension
+kind: statement
+cluster: ana-operators
+status: draft
+title: Finite dimension is what makes all linear maps continuous
+gist: On a finite-dimensional space every linear map is bounded, and on every other normed space some functional
+  is not.
+body: |-
+  Let $V$ be a normed space over $K=\mathbb R$ or $\mathbb C$.
+
+  (a) If $V$ has finite dimension, every linear map from $V$ to a normed space is bounded.
+
+  (b) If $V$ has no finite basis, there is a linear map $V\to K$ that is not bounded.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: Bounded linear maps.
+- atom: lin.coords.basis
+  capability: read
+  reason: Bases of a vector space.

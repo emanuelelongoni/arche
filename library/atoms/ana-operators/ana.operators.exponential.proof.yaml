@@ -1,0 +1,91 @@
+id: ana.operators.exponential.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: Three exchanges of limits
+gist: Adding a double series by diagonals gives the product rule, and differentiating the series term by term gives
+  the equation.
+body: |-
+  *The idea*
+
+  Everything known about $e^a$ for a number $a$ follows from the series, if limits may be exchanged. The norm of $A^k$ is at most $\|A\|^k$, so the numerical series bounds the series of maps.
+
+  *The argument*
+
+  *Step 1.* The series for $\exp(A)$ converges absolutely, with $\|\exp(A)\|\le e^{\|A\|}$. For $k\ge1$ we have $\|A^k\|\le\|A\|^k$ by [[ana.operators.space]], and the identity has at most the norm $1$. So $\sum\|\frac{A^k}{k!}\|\le\sum\frac{\|A\|^k}{k!}=e^{\|A\|}$. The space $L(V)$ is complete.
+
+  *Step 2.* If $AB=BA$, then $\exp(A+B)=\exp(A)\exp(B)$. The maps $\frac{A^jB^k}{j!k!}$ with $j,k\ge0$ form a table, and every finite part of it has a total length of at most $e^{\|A\|}e^{\|B\|}$. By [[ana.exchange.double-sum]] all ways of adding it give the same result. Adding the rows first gives $\sum_j\frac{A^j}{j!}\exp(B)=\exp(A)\exp(B)$, since the product with a fixed map is continuous. Now list the pairs diagonal by diagonal, first the pairs with $j+k=0$, then those with $j+k=1$, and so on. The partial sums that end with a full diagonal give
+  $$\sum_n\sum_{j+k=n}\frac{A^jB^k}{j!k!}=\sum_n\frac{(A+B)^n}{n!}=\exp(A+B)$$
+  by the binomial theorem, which holds because $A$ and $B$ commute. For $B=-A$ the left side is $\exp(0)$, the identity.
+
+  *Step 3.* The function $t\mapsto\exp(tA)$ has the derivative $A\exp(tA)=\exp(tA)A$. Let $f_n(t)=\sum_{k=0}^n\frac{t^kA^k}{k!}$. Then $f_n'(t)=\sum_{k=1}^n\frac{t^{k-1}A^k}{(k-1)!}=Af_{n-1}(t)=f_{n-1}(t)A$. On an interval $|t|\le R$ the terms are bounded by $\frac{R^{k-1}\|A\|^k}{(k-1)!}$, so by [[ana.exchange.majorant]] the $f_n'$ converge uniformly there. The limit is $A\exp(tA)=\exp(tA)A$. Use [[ana.exchange.derivative]].
+
+  *Step 4.* The function $x(t)=\exp(tA)x_0$ solves the equation, and it is the only solution. The map $T\mapsto Tx_0$ from $L(V)$ to $V$ is linear and bounded, so $x$ is differentiable with $x'(t)=A\exp(tA)x_0=Ax(t)$, and $x(0)=x_0$. Let $y$ be another solution. Put $z(t)=\exp(-tA)y(t)$. The product rule holds here with the usual proof, because $\|Tv\|\le\|T\|\|v\|$. It gives $z'(t)=-\exp(-tA)Ay(t)+\exp(-tA)Ay(t)=0$. By [[ana.deriv.mean-inequality]] with $M=0$ the function $z$ is constant, so $\exp(-tA)y(t)=z(0)=x_0$. Apply $\exp(tA)$ and use Step 2 to get $y(t)=\exp(tA)x_0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.exponential
+requires:
+- atom: ana.operators.space
+  capability: apply
+  reason: The norm of a product is at most the product of the norms.
+- atom: ana.exchange.double-sum
+  capability: apply
+  reason: Add a double series by rows or by diagonals.
+- atom: ana.exchange.derivative
+  capability: apply
+  reason: Differentiate a series term by term.
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: The series of the derivatives converges uniformly on each bounded interval.
+- atom: ana.deriv.mean-inequality
+  capability: apply
+  reason: A function with the derivative zero is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series for $\exp(A)$ converges absolutely, with $\|\exp(A)\|\le e^{\|A\|}$.
+  title: The series converges
+- id: s2
+  output: If $AB=BA$, then $\exp(A+B)=\exp(A)\exp(B)$.
+  title: The product rule
+  after:
+  - s1
+- id: s3
+  output: The function $t\mapsto\exp(tA)$ has the derivative $A\exp(tA)=\exp(tA)A$.
+  title: The derivative
+  after:
+  - s1
+- id: s4
+  output: The function $x(t)=\exp(tA)x_0$ solves the equation, and it is the only solution.
+  title: Existence and uniqueness
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $V$ is complete
+  used_in:
+  - s1
+- hypothesis: $A$ is bounded
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $A$ and $B$ commute, in (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/Exponential.lean
+  declaration: Arche.Lessons.First.W5Operators.Exponential.exponential
+  scope: All four parts for a Banach space over ℝ or ℂ, with exp(A) defined as the sum of the series and along the
+    four steps of the prose; Mathlib's exponential in a Banach algebra is used only for the series of the number
+    e^r. The table is added by rows and by full diagonals with the certified lemmas behind ana.exchange.double-sum,
+    and the derivative comes from the certified ana.exchange.majorant and ana.exchange.derivative on |t| ≤ R. The
+    variable t is real, and V carries its real structure as a separate compatible one, which exists for ℝ and ℂ;
+    the product rule and the mean value inequality are Mathlib's.

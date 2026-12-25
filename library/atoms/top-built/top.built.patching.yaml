@@ -1,0 +1,28 @@
+id: top.built.patching
+kind: statement
+cluster: top-built
+status: draft
+title: Continuous pieces give a continuous map
+gist: A map whose restriction to each piece of a space is continuous is continuous itself if the pieces are open,
+  or if they are closed and finite in number.
+body: |-
+  Let $X$ and $Y$ be topological spaces, and let $X$ be the union of a family of subsets $A_j$. Suppose that all $A_j$ are open in $X$, or that there are only finitely many of them and all are closed in $X$.
+
+  (a) A function $f:X\to Y$ is continuous if and only if its restriction $f|_{A_j}:A_j\to Y$ is continuous for every $j$.
+
+  (b) Let continuous maps $f_j:A_j\to Y$ be given such that $f_j$ and $f_k$ agree on $A_j\cap A_k$ for all $j,k$. There is exactly one function $f:X\to Y$ with $f|_{A_j}=f_j$ for all $j$, and it is continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.subspace
+  capability: read
+  reason: The pieces are subspaces.
+- atom: top.limits.continuity
+  capability: read
+  reason: The conclusion is continuity on the whole space.
+relations:
+- relation: illuminates
+  target: top.sheaves.sheaf
+  reason: Applied to every open subset and its open covers, this says that continuous maps form a sheaf of sets.

@@ -1,0 +1,43 @@
+id: top.nearness.false-closed-ball.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: A distance that knows only 0 and 1
+gist: If all different points have the distance 1, a ball of radius 1 is a single point and is closed.
+body: |-
+  Let $X$ be a set with at least two points, with $d(x,y)=1$ for $x\ne y$ and $d(x,x)=0$. The ball $B(x,1)$ is $\{x\}$. For $y\ne x$ the ball $B(y,1)=\{y\}$ does not meet it, so $\overline{B(x,1)}=\{x\}$. But all points $y\in X$ satisfy $d(y,x)\le1$.
+
+  *Where the argument breaks*
+
+  One would like to move from a point $y$ with $d(y,x)=r$ a little towards $x$. In a general metric space there need not be any point between them.
+
+  *What is true*
+
+  The set $\{y\in X:d(y,x)\le r\}$ is always closed. If $d(z,x)>r$, the ball around $z$ with the radius $d(z,x)-r$ does not meet it, by the triangle inequality. So this set contains the closure of $B(x,r)$. In $\mathbb R^n$ with the usual distance the two are equal. Points with $|y-x|<r$ lie in the ball itself. If $|y-x|=r$, the points $x+t(y-x)$ with $0<t<1$ lie in $B(x,r)$, and their distance from $y$ is $(1-t)r$, which is as small as one likes.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-closed-ball
+requires:
+- atom: top.nearness.false-closed-ball
+  capability: read
+  reason: Find a metric space in which the rim lies apart.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Test with small balls which points belong to the closure.
+relations:
+- relation: uses
+  target: top.base.unit
+  reason: The distance here is the one that gives the discrete topology.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ClosureFailures.lean
+  declaration: Arche.Lessons.First.W4Topology.ClosureFailures.false_closed_ball
+  scope: 'The distance with values 0 and 1 on every set with two different points, the refutation of the general
+    claim, and the section "What is true": the set of points at distance at most r is closed and contains the closure
+    of the ball, with equality in ℝⁿ for r > 0 by the points x + t(y − x).'

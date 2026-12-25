@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. A family with the first three properties of an ultrafilter that contains $X$ is called a filter. All sets that contain a finite intersection of sets of $\mathcal F$ form a filter, where the empty intersection is $X$. The union of a chain of filters is a filter. By [[grp.order.zorn]] there is a maximal filter $\mathcal U$ that contains $\mathcal F$. Let $A\subseteq X$. If $A$ meets every set of $\mathcal U$, then the sets that contain some $A\cap U$ with $U\in\mathcal U$ form a filter that contains $\mathcal U$ and $A$. By maximality $A\in\mathcal U$. Otherwise $A\cap U=\varnothing$ for some $U\in\mathcal U$, so $U\subseteq X\setminus A$ and $X\setminus A\in\mathcal U$.
+  *Step 1.* Part (a) holds. A family with the first three properties of an ultrafilter that contains $X$ is a proper filter. All sets that contain a finite intersection of sets of $\mathcal F$ form a proper filter, where the empty intersection is $X$. The union of a nonempty chain of proper filters is a proper filter. By [[grp.order.zorn]] there is a maximal proper filter $\mathcal U$ that contains $\mathcal F$. Let $A\subseteq X$. If $A$ meets every set of $\mathcal U$, then the sets that contain some $A\cap U$ with $U\in\mathcal U$ form a proper filter that contains $\mathcal U$ and $A$. By maximality $A\in\mathcal U$. Otherwise $A\cap U=\varnothing$ for some $U\in\mathcal U$, so $U\subseteq X\setminus A$ and $X\setminus A\in\mathcal U$.
 
   *Step 2.* If $X$ is compact, every ultrafilter $\mathcal U$ converges. Otherwise every $x$ lies in an open set $U_x\notin\mathcal U$, and $X\setminus U_x\in\mathcal U$. Finitely many of the $U_x$ cover $X$. The intersection of their complements is empty and belongs to $\mathcal U$, a contradiction.
 
@@ -25,7 +25,7 @@ proves: top.compact.ultrafilter
 requires:
 - atom: grp.order.zorn
   capability: apply
-  reason: Find a maximal filter.
+  reason: Find a maximal proper filter.
 parts:
 - id: idea
   title: The idea

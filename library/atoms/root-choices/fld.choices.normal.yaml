@@ -2,8 +2,14 @@ id: fld.choices.normal
 kind: definition
 cluster: root-choices
 status: draft
-body: An algebraic extension E of K is normal if every irreducible polynomial over K with a root
-  in E splits there.
+title: Normal extensions
+gist: An extension is normal if an irreducible polynomial over the small field has all of its roots in the large field or none.
+body: |-
+  Let $E/K$ be an algebraic extension of fields [[fld.indets.algebraic]]. It is *normal* if every irreducible polynomial over $K$ that has a root in $E$ splits over $E$ [[fld.choices.splitting]], that is, if it is a product of factors of degree $1$ with coefficients in $E$.
+
+  So for each irreducible polynomial over $K$ the field $E$ contains all roots or none. The roots of such a polynomial cannot be told apart by equations over $K$. A normal extension does not break this equality by containing some of them only.
+
+  For example, $\mathbb Q(\sqrt2)/\mathbb Q$ is normal, and $\mathbb Q(\sqrt[3]2)/\mathbb Q$ is not: the polynomial $X^3-2$ is irreducible over $\mathbb Q$ and has one real and two other roots, and the field consists of real numbers.
 source:
   path: library/sources/F.p065-068.choices.json
   part: normal
@@ -13,3 +19,6 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Ask about the extension itself as target.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The definition is made for algebraic extensions.

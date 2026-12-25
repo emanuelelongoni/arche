@@ -1,0 +1,77 @@
+id: top.nearness.kuratowski.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: The sets that touch nothing outside
+gist: The closed sets have to be the sets that the operation leaves alone, and the four rules say that these are
+  the closed sets of a topology.
+body: |-
+  *The argument*
+
+  *Step 1.* In a topological space the closure satisfies (K1) to (K4). The empty set is closed, and (K2) and (K3) hold because $\overline A$ is the smallest closed set that contains $A$. For (K4) note that $\overline A\cup\overline B$ is closed and contains $A\cup B$. So it contains $\overline{A\cup B}$. Conversely $\overline{A\cup B}$ is closed and contains $A$ and $B$, so it contains $\overline A$ and $\overline B$.
+
+  *Step 2.* If $A\subseteq B$, then $c(A)\subseteq c(B)$. For $B=A\cup B$, and by (K4) $c(B)=c(A)\cup c(B)$.
+
+  *Step 3.* The complements of the sets $F$ with $c(F)=F$ form a topology. By (K1) the empty set is such a set, and by (K2) so is $X$. If $c(F)=F$ and $c(G)=G$, then $c(F\cup G)=F\cup G$ by (K4). Let $D$ be the intersection of a nonempty family of such sets $F_i$. By Step 2 we have $c(D)\subseteq c(F_i)=F_i$ for all $i$, so $c(D)\subseteq D$. With (K2) this gives $c(D)=D$. The complements therefore contain $X$ and $\varnothing$, and they are closed under intersections of two sets and under all unions.
+
+  *Step 4.* In this topology $\overline A=c(A)$ for all $A\subseteq X$. By (K2) and (K3) the set $c(A)$ is closed and contains $A$. If $F$ is closed and $A\subseteq F$, then $c(A)\subseteq c(F)=F$ by Step 2. So $c(A)$ is the smallest closed set that contains $A$.
+
+  *Step 5.* A topology is determined by its closures. A set $F$ is closed if and only if $\overline F=F$. So two topologies with the same closures have the same closed sets, and hence the same open sets. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.kuratowski
+requires:
+- atom: top.nearness.touching
+  capability: apply
+  reason: The closure is the smallest closed set around a set.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: A topology is known from its closed sets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a topological space the closure satisfies (K1) to (K4).
+  title: The rules hold in a space
+- id: s2
+  output: If $A\subseteq B$, then $c(A)\subseteq c(B)$.
+  title: The operation respects inclusion
+- id: s3
+  output: The complements of the sets $F$ with $c(F)=F$ form a topology.
+  title: The fixed sets are the closed sets of a topology
+  after:
+  - s2
+- id: s4
+  output: In this topology $\overline A=c(A)$ for all $A\subseteq X$.
+  title: The closure in this topology
+  after:
+  - s2
+  - s3
+- id: s5
+  output: A topology is determined by its closures.
+  title: There is only one such topology
+hypotheses:
+- hypothesis: Rule (K1)
+  used_in:
+  - s3
+- hypothesis: Rule (K2)
+  used_in:
+  - s3
+  - s4
+- hypothesis: Rule (K3)
+  used_in:
+  - s4
+- hypothesis: Rule (K4)
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Kuratowski.lean
+  declaration: Arche.Lessons.First.W4Topology.Kuratowski.kuratowski
+  scope: 'Both parts: closure satisfies (K1) to (K4), and for each operation with these rules there is exactly one
+    topology with this closure, whose closed sets are the fixed sets. The topology is built from the complements
+    of the fixed sets as in Step 3; that a closure is the smallest closed set is taken from Mathlib, as the prose
+    takes it from the atom on touching.'

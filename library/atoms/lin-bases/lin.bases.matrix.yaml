@@ -1,0 +1,25 @@
+id: lin.bases.matrix
+kind: definition
+cluster: lin-bases
+status: draft
+title: The matrix of a linear map
+gist: The columns say where the vectors of one basis go, in the coordinates of another.
+body: |-
+  Let $V$ and $Y$ be vector spaces over a field $K$ with finite bases $b=(b_1,\ldots,b_n)$ of $V$ and $c=(c_1,\ldots,c_m)$ of $Y$. For $v\in V$ write $[v]_b\in K^n$ for the column of the coordinates of $v$, so that $v=\sum_j([v]_b)_jb_j$.
+
+  The *matrix of a linear map* $T\colon V\to Y$ with respect to $b$ and $c$ is the $m$ by $n$ matrix whose $j$-th column is $[T(b_j)]_c$. It is written $[T]_{c,b}$. Its entries $a_{ij}$ are determined by
+  $$T(b_j)=\sum_{i=1}^ma_{ij}\,c_i\qquad(j=1,\ldots,n).$$
+  If $V=Y$ and $c=b$, one writes $[T]_b$.
+
+  The map belongs to the spaces. The matrix belongs to the map and to two bases.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know the coordinates of a vector in a basis.
+- atom: lin.maps.linear
+  capability: read
+  reason: Know the maps that are described.

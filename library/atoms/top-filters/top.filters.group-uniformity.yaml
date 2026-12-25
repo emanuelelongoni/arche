@@ -1,0 +1,28 @@
+id: top.filters.group-uniformity
+kind: statement
+cluster: top-filters
+status: draft
+title: Every topological group is a uniform space
+gist: In a group two points can be compared by their quotient, so a neighbourhood of the identity is a degree of
+  closeness everywhere.
+body: |-
+  Let $G$ be a topological group with the identity $1$. For a neighbourhood $U$ of $1$ let $E_U=\{(x,y)\in G\times G:x^{-1}y\in U\}$.
+
+  (a) The sets that contain some $E_U$ form a uniformity on $G$, and its topology is the topology of $G$.
+
+  (b) Every continuous homomorphism between topological groups is uniformly continuous for these uniformities.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.uniformity
+  capability: read
+  reason: Know what a uniformity is.
+- atom: top.groups.definition
+  capability: read
+  reason: Know topological groups.
+relations:
+- relation: uses
+  target: grp.actions.torsor
+  reason: Only the element that takes x to y is needed, so the same works on a torsor.

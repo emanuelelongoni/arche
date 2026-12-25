@@ -1,0 +1,43 @@
+id: lin.spectral.false-isometry.witness
+kind: witness
+cluster: lin-spectral
+status: draft
+title: Making room at the first place
+gist: Moving every term of a sequence one place to the right keeps lengths and leaves the first place empty.
+body: |-
+  Let $V$ be the space of all real sequences $x=(x_0,x_1,\ldots)$ with only finitely many terms different from $0$, with $\langle x,y\rangle=\sum_ix_iy_i$. Put
+  $$T(x_0,x_1,x_2,\ldots)=(0,x_0,x_1,\ldots).$$
+  Then $\|Tx\|^2=\sum_ix_i^2=\|x\|^2$. But $(1,0,0,\ldots)$ is not in the image of $T$.
+
+  *The adjoint*
+
+  The operator $S(x_0,x_1,x_2,\ldots)=(x_1,x_2,\ldots)$ is an adjoint of $T$, because $\langle Tx,y\rangle=\sum_ix_iy_{i+1}=\langle x,Sy\rangle$. We have $ST=1$. But $TS$ replaces $x_0$ by $0$, so $TS\ne1$.
+
+  *What is true*
+
+  An operator that keeps lengths is injective, in every dimension. In finite dimension it is therefore invertible, and $T^*T=1$ implies $TT^*=1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spectral.false-isometry
+requires:
+- atom: lin.spectral.false-isometry
+  capability: read
+  reason: 'Know the claim that this example refutes: is an operator that keeps lengths invertible?'
+- atom: lin.spectral.unitary
+  capability: read
+  reason: Compare with the case of finite dimension.
+parts:
+- id: the-adjoint
+  title: The adjoint
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Shift.lean
+  declaration: Arche.Lessons.First.L2Spectral.Shift.shift
+  scope: 'The space of real sequences with finitely many nonzero terms and the inner product ∑ x_i y_i is constructed,
+    and every displayed claim is proved: T keeps lengths, (1,0,0,…) is not in its image, S is an adjoint of T, ST
+    = 1, TS replaces x₀ by 0, and TS ≠ 1. So the claim is false. Also what is true, over ℝ and ℂ: an operator that
+    keeps lengths is injective in every dimension and invertible in finite dimension, where T*T = 1 implies TT*
+    = 1.'

@@ -1,0 +1,36 @@
+id: top.built.orbit-space
+kind: statement
+cluster: top-built
+status: draft
+title: The space of orbits
+gist: Dividing by a group of homeomorphisms gives an open map, and one can read from the orbits whether the quotient
+  separates points.
+body: |-
+  Let a group $G$ act on a topological space $X$ such that $x\mapsto gx$ is continuous for every $g\in G$. Let $X/G$ be the set of orbits with the quotient topology, and $q:X\to X/G$ the map that sends each point to its orbit.
+
+  (a) $q$ is an open map.
+
+  (b) $X/G$ is a Hausdorff space if and only if $E=\{(x,gx):x\in X,g\in G\}$ is closed in $X\times X$.
+
+  (c) If $G$ is finite and $X$ is a Hausdorff space, then $X/G$ is a Hausdorff space.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.quotient
+  capability: read
+  reason: The orbits are the classes of an equivalence relation.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: Know that orbits cut a set into classes.
+- atom: top.sep.pairs
+  capability: read
+  reason: Know what a Hausdorff space is.
+- atom: top.built.product
+  capability: read
+  reason: The criterion speaks of a set of pairs.
+relations:
+- relation: illuminates
+  target: top.coverings.free-quotient
+  reason: There the action moves small open sets off themselves, and the quotient map is a covering.

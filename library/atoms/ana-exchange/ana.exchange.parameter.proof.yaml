@@ -1,0 +1,69 @@
+id: ana.exchange.parameter.proof
+kind: proof
+cluster: ana-exchange
+status: draft
+title: The slopes come close at one pace
+gist: On a closed rectangle the derivative is uniformly continuous, so all difference quotients are close to it
+  for one small step.
+body: |-
+  *The idea*
+
+  The difference quotient of $F$ is the integral of the difference quotients of $f$. A limit passes through the integral if it is uniform in $x$. The mean value theorem turns each difference quotient into a value of $\partial_tf$ at a nearby point.
+
+  *The argument*
+
+  Fix $t\in J$. Choose a closed bounded interval $K\subseteq J$ with more than one point that contains all points of $J$ close to $t$.
+
+  *Step 1.* For every $\varepsilon>0$ there is $\delta>0$ such that
+  $$\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$$
+  for all $x\in[a,b]$ and all $h\ne0$ with $|h|<\delta$ and $t+h\in J$. The function $\partial_tf$ is continuous on the closed bounded set $K\times[a,b]$, so it is uniformly continuous there. Choose $\delta$ such that $|\partial_tf(t',x)-\partial_tf(t,x)|\le\varepsilon$ for all $x\in[a,b]$ and all $t'\in K$ with $|t'-t|<\delta$, and so small that $t+h\in K$ for all $h$ in question. By the mean value theorem the difference quotient is $\partial_tf(t',x)$ for some $t'$ between $t$ and $t+h$. This $t'$ may depend on $x$, but $|t'-t|<\delta$ holds for all of them.
+
+  *Step 2.* The function $F$ has the stated derivative at $t$. All functions of $x$ that occur are continuous, so they are integrable. For $h$ as in Step 1 the difference of $\frac{F(t+h)-F(t)}h$ and $\int_a^b\partial_tf(t,x)\,dx$ is the integral of the difference in Step 1. So it is at most $\varepsilon(b-a)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.exchange.parameter
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: A difference quotient is a value of the derivative.
+- atom: ana.contract.compact
+  capability: apply
+  reason: A continuous function on a closed bounded set is uniformly continuous.
+- atom: ana.integral.rules
+  capability: apply
+  reason: A bound for the integrand bounds the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is $\delta>0$ such that $\Bigl|\frac{f(t+h,x)-f(t,x)}h-\partial_tf(t,x)\Bigr|\le\varepsilon$.
+  title: One small step for all points
+- id: s2
+  output: The function $F$ has the stated derivative at $t$.
+  title: The integrals
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\partial_tf$ is continuous in both variables together
+  used_in:
+  - s1
+  - s2
+- hypothesis: The interval of integration is closed and bounded
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is continuous
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/Parameter.lean
+  declaration: Arche.Lessons.First.W5Exchange.Parameter.exchange_parameter
+  scope: 'The full statement for any interval J with more than one point and a < b, with derivatives within J. As
+    in the prose: a closed bounded interval K in J around t, uniform continuity on K × [a, b], the mean value theorem,
+    one δ for all x, and the bound ε(b - a) for the integral. The integral is Mathlib''s interval integral (Lebesgue),
+    which agrees with the Riemann integral for the continuous integrands that occur.'

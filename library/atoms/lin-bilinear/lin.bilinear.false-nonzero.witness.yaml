@@ -1,0 +1,48 @@
+id: lin.bilinear.false-nonzero.witness
+kind: witness
+cluster: lin-bilinear
+status: draft
+title: Two steps against three
+gist: An element that is killed by two and by three is zero.
+body: |-
+  In $\mathbb Z/2\otimes_{\mathbb Z}\mathbb Z/3$ we have for all $m$ and $n$
+  $$m\otimes n=3(m\otimes n)-2(m\otimes n)=m\otimes3n-2m\otimes n=m\otimes0-0\otimes n=0.$$
+  The products generate the group, so it is $0$. Here an abelian group is a module over $\mathbb Z$ by repeated addition, and so integers may cross the sign.
+
+  *A second example*
+
+  $\mathbb Q\otimes_{\mathbb Z}\mathbb Z/n=0$ for every $n\ge1$, because $x\otimes m=\frac xn\,n\otimes m=\frac xn\otimes nm=0$.
+
+  *What it means*
+
+  Every map from $\mathbb Z/2\times\mathbb Z/3$ to an abelian group that is additive in each argument is $0$.
+
+  *Where the argument fails*
+
+  Over a field each space has a basis, and the products of basis vectors are a basis of the tensor product. The group $\mathbb Z/2$ has no basis over $\mathbb Z$, since $2$ times each of its elements is $0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.bilinear.false-nonzero
+requires:
+- atom: lin.bilinear.false-nonzero
+  capability: read
+  reason: 'Know the claim that this example refutes: is a tensor product of nonzero groups different from zero?'
+- atom: mod.tensor.product
+  capability: apply
+  reason: Move integers across the sign.
+parts:
+- id: a-second-example
+  title: A second example
+- id: what-it-means
+  title: What it means
+- id: where-the-argument-fails
+  title: Where the argument fails
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/NonzeroGroups.lean
+  declaration: Arche.Lessons.First.L2Tensors.NonzeroGroups.witness
+  scope: 'With Mathlib''s TensorProduct over the integers: the displayed chain of equations, the vanishing of the
+    group, the refutation of the claim, the second example for every n at least 1, the statement on maps that are
+    additive in each argument, and that Z/2 has no basis over Z. That products of basis vectors are a basis over
+    a field is taken from Mathlib.'

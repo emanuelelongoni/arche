@@ -1,0 +1,31 @@
+id: geo.infinity.affine-maps
+kind: statement
+cluster: geo-infinity
+status: draft
+title: Affine maps are the projective maps that keep infinity
+gist: An affine map extends in one way to the points at infinity, and a projective map comes from an affine one
+  exactly if it leaves the points at infinity among themselves.
+body: |-
+  Let $X$ and $Y$ be affine spaces over a field $K$, and let $\overline X$ and $\overline Y$ be their projective completions.
+
+  (a) For every bijective affine map $f:X\to Y$ there is exactly one projective map $\overline f:\overline X\to\overline Y$ that agrees with $f$ on $X$. If $L$ is the linear part of $f$, it sends the point at infinity $Kv$ to the point at infinity $K\,L(v)$.
+
+  (b) If $g:\overline X\to\overline Y$ is a projective map that sends the hyperplane at infinity of $X$ onto that of $Y$, then $g=\overline f$ for a bijective affine map $f:X\to Y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.height
+  capability: read
+  reason: An affine space is a part of its projective completion.
+- atom: geo.infinity.map
+  capability: read
+  reason: It says what a projective map is.
+- atom: geo.affine.map
+  capability: read
+  reason: It says what an affine map and its linear part are.
+relations:
+- relation: illuminates
+  target: geo.affine.map
+  reason: An affine map is a projective map for which a hyperplane is kept.

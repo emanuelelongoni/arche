@@ -1,0 +1,23 @@
+id: lin.bilinear.curry
+kind: statement
+cluster: lin-bilinear
+status: draft
+title: Two arguments, one after the other
+gist: A linear map on a tensor product is the same as a linear map whose values are linear maps.
+body: |-
+  Let $U$, $V$ and $W$ be vector spaces over a field $K$, and let $\operatorname{Hom}(V,W)$ be the vector space of all linear maps $V\to W$. The map
+  $$\Psi\colon\operatorname{Hom}(U\otimes V,W)\to\operatorname{Hom}(U,\operatorname{Hom}(V,W)),\qquad\Psi(\sigma)(u)(v)=\sigma(u\otimes v),$$
+  is an isomorphism of vector spaces.
+
+  For $W=K$ it says that the linear maps $U\otimes V\to K$, that is, the bilinear maps $U\times V\to K$, are the same as the linear maps from $U$ to the dual space $V^*$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.bidual.dual
+  capability: read
+  reason: Know the dual space.
+- atom: lin.bilinear.exists
+  capability: read
+  reason: Know that bilinear maps become linear on the tensor product.

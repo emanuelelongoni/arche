@@ -1,0 +1,25 @@
+id: lin.factor.one-sided
+kind: statement
+cluster: lin-factor
+status: draft
+title: Injective and surjective linear maps can be undone on one side
+gist: What loses nothing can be reversed afterwards, and what reaches everything can be prepared beforehand.
+body: |-
+  Let $T\colon V\to Y$ be a linear map between vector spaces over a field, of any dimension.
+
+  (a) $T$ is injective if and only if there is a linear map $R\colon Y\to V$ with $R\circ T=\mathrm{id}_V$.
+
+  (b) $T$ is surjective if and only if there is a linear map $R\colon Y\to V$ with $T\circ R=\mathrm{id}_Y$.
+
+  (c) If $V$ and $Y$ have the same finite dimension, then each of the equations $R\circ T=\mathrm{id}_V$ and $T\circ R=\mathrm{id}_Y$ implies the other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.maps
+  capability: read
+  reason: Compose linear maps.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Know kernel and image.

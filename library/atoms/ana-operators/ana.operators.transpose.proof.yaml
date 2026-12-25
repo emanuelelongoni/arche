@@ -1,0 +1,60 @@
+id: ana.operators.transpose.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: Measure the image or measure through the map
+gist: Measuring the image of a vector is the same as measuring the vector with the composed functional.
+body: |-
+  *The idea*
+
+  The number $g(Tx)$ can be read in two ways, as $g$ applied to $Tx$ and as $T^*g$ applied to $x$.
+
+  *The argument*
+
+  *Step 1.* The map $T^*$ is linear and bounded, with $\|T^*\|\le\|T\|$. By [[ana.operators.space]] the composite $g\circ T$ is bounded with $\|g\circ T\|\le\|g\|\|T\|$. It depends linearly on $g$.
+
+  *Step 2.* We have $\|T\|\le\|T^*\|$. Let $x\in V$ with $Tx\ne0$. By [[ana.operators.dual-norm]] there is $g\in W^*$ with $\|g\|=1$ and $g(Tx)=\|Tx\|$. So $\|Tx\|=(T^*g)(x)\le\|T^*g\|\|x\|\le\|T^*\|\|x\|$.
+
+  *Step 3.* Parts (b) and (c) hold. We have $(T\circ S)^*g=g\circ T\circ S=S^*(T^*g)$ and $g\circ\mathrm{id}=g$, and $g\circ T$ depends linearly on $T$. For $x\in V$ and $g\in W^*$
+  $$(T^{**}(J_Vx))(g)=(J_Vx)(T^*g)=(T^*g)(x)=g(Tx)=(J_W(Tx))(g).$$
+  This is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.transpose
+requires:
+- atom: ana.operators.dual-norm
+  capability: apply
+  reason: A measurement of norm one shows the full length of an image.
+- atom: ana.operators.space
+  capability: apply
+  reason: The norm of a composition is at most the product of the norms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T^*$ is linear and bounded, with $\|T^*\|\le\|T\|$.
+  title: The norm does not grow
+- id: s2
+  output: We have $\|T\|\le\|T^*\|$.
+  title: The norm does not shrink
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Compositions and the second dual
+hypotheses:
+- hypothesis: $T$ is bounded
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/Transpose.lean
+  declaration: Arche.Lessons.First.W5Operators.Transpose.transpose_theorem
+  scope: All three parts over ℝ or ℂ, with T* constructed as the bounded linear map g ↦ g∘T. The two inequalities
+    of Steps 1 and 2 are proved separately, the second with the functional from the certificate of ana.operators.dual-norm,
+    and Step 3 is the computation of the prose. Nothing is left out.

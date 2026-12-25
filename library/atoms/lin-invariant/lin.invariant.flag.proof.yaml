@@ -1,0 +1,65 @@
+id: lin.invariant.flag.proof
+kind: proof
+cluster: lin-invariant
+status: draft
+title: One step down for each factor
+gist: Each factor pushes a vector into the next smaller subspace, and after n steps nothing is left.
+body: |-
+  *The argument*
+
+  *Step 1.* The matrix is upper triangular exactly when every $W_k$ is invariant. The column $k$ holds the coordinates of $Tv_k$, and it has no entries below the diagonal exactly when $Tv_k\in W_k$. If this holds for all $k$, then $T$ sends each of $v_1,\ldots,v_k$ into $W_k$, since $W_1\subseteq W_2\subseteq\cdots$. So $W_k$ is invariant. The converse is clear.
+
+  Now let the matrix be upper triangular.
+
+  *Step 2.* The operator $T-d_k$ maps $W_k$ into $W_{k-1}$. We have $Tv_k=d_kv_k+w$ with $w\in W_{k-1}$, so $(T-d_k)v_k\in W_{k-1}$. The vectors $v_1,\ldots,v_{k-1}$ lie in the invariant subspace $W_{k-1}$, so $T-d_k$ sends them into it as well.
+
+  *Step 3.* We have $(T-d_1)(T-d_2)\cdots(T-d_n)=0$. Let $v\in V=W_n$. The factor $T-d_n$ is applied first and gives a vector of $W_{n-1}$, then $T-d_{n-1}$ gives a vector of $W_{n-2}$, and so on. After all factors the vector lies in $W_0=\{0\}$.
+
+  *Step 4.* The characteristic polynomial is $(t-d_1)\cdots(t-d_n)$, and its roots are the eigenvalues. Use induction on $n$. For $n=0$ both sides are $1$. For $n\ge1$ the subspace $W_{n-1}$ is invariant, the restriction has the diagonal entries $d_1,\ldots,d_{n-1}$, and the induced operator on the line $V/W_{n-1}$ is multiplication by $d_n$. By [[lin.invariant.blocks]] the polynomials are multiplied. The eigenvalues are the roots by [[lin.invariant.roots]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.invariant.flag
+requires:
+- atom: lin.invariant.blocks
+  capability: apply
+  reason: Split off the last vector and multiply characteristic polynomials.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Read the eigenvalues as roots of the characteristic polynomial.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix is upper triangular exactly when every $W_k$ is invariant.
+  title: Triangular means invariant
+- id: s2
+  output: The operator $T-d_k$ maps $W_k$ into $W_{k-1}$.
+  title: One factor goes one step down
+  after:
+  - s1
+- id: s3
+  output: We have $(T-d_1)(T-d_2)\cdots(T-d_n)=0$.
+  title: All factors give zero
+  after:
+  - s2
+- id: s4
+  output: The characteristic polynomial is $(t-d_1)\cdots(t-d_n)$, and its roots are the eigenvalues.
+  title: The characteristic polynomial
+  after:
+  - s1
+hypotheses:
+- hypothesis: $v_1,\ldots,v_n$ is a basis of $V$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Flag.lean
+  declaration: Arche.Lessons.First.L2Invariant.Flag.flag
+  scope: Parts (a), (b) and (c) for a basis of n ≥ 0 vectors, numbered from 0 in Lean; the product T - d_1, …, T
+    - d_n is taken in the order of the statement. The proof follows the four steps, with the induction on n through
+    the restriction to W_(n-1) and the quotient line, by the certified lemmas behind lin.invariant.blocks and lin.invariant.roots.

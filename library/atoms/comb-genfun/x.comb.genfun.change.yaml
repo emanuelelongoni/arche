@@ -1,0 +1,31 @@
+id: x.comb.genfun.change
+kind: problem
+cluster: comb-genfun
+status: draft
+title: Small coins, in a heap or in a row
+gist: The same coins are counted once without and once with their order.
+body: |-
+  There are coins of $1$ cent and of $2$ cents, enough of both. Let $n\ge0$.
+
+  (a) In how many ways can one pay $n$ cents if only the number of coins of each kind matters? Which power series has these numbers as coefficients?
+
+  (b) In how many ways can one put coins with the total $n$ in a row, one after another? Which power series belongs to these numbers?
+
+  For $n=4$ the numbers are $3$ and $5$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.operations
+  capability: apply
+  reason: Heaps are pairs of sequences, and rows are sequences.
+exercises:
+- atom: comb.genfun.operations
+  capability: select
+- atom: comb.genfun.invertible
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

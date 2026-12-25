@@ -1,0 +1,59 @@
+id: ana.near.unit-ball.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: The sum of two vectors as an average
+gist: The sum of two vectors, divided by the sum of their lengths, is an average of two vectors of length one.
+body: |-
+  *The idea*
+
+  Divide $v$ and $w$ by their lengths. Both quotients lie in $B$. The sum $v+w$ points in the direction of a weighted average of the two, with weights in proportion to the lengths.
+
+  *The argument*
+
+  *Step 1.* If $N$ is a norm, then $B$ is convex. For $v,w\in B$ and $0\le s\le1$ we have $N((1-s)v+sw)\le(1-s)N(v)+sN(w)\le(1-s)+s=1$.
+
+  *Step 2.* If $B$ is convex, then $N(v+w)\le N(v)+N(w)$ for all $v,w\in V$. This is clear if $v=0$ or $w=0$. Otherwise $a=N(v)$ and $b=N(w)$ are positive. The vectors $\frac1av$ and $\frac1bw$ lie in $B$, because $N$ has the value $1$ at them. Therefore
+  $$\frac1{a+b}(v+w)=\frac a{a+b}\cdot\frac1av+\frac b{a+b}\cdot\frac1bw$$
+  lies in $B$, since the two weights are not negative and have the sum $1$. So $N\bigl(\frac1{a+b}(v+w)\bigr)\le1$, that is $N(v+w)\le a+b$. The other two laws of a norm were assumed, and (a) is proved.
+
+  *Step 3.* For $r>0$ we have $\frac1rv\in B$ if and only if $r\ge N(v)$, and this gives (b). Indeed $N(\frac1rv)=\frac1rN(v)$. The greatest lower bound of all $r>0$ with $r\ge N(v)$ is $N(v)$. This holds also for $v=0$, where it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.unit-ball
+requires:
+- atom: ana.near.norm
+  capability: apply
+  reason: Only the triangle inequality remains to be checked.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $N$ is a norm, then $B$ is convex.
+  title: A norm has a convex ball
+- id: s2
+  output: If $B$ is convex, then $N(v+w)\le N(v)+N(w)$ for all $v,w\in V$.
+  title: A convex ball gives the triangle inequality
+- id: s3
+  output: For $r>0$ we have $\frac1rv\in B$ if and only if $r\ge N(v)$, and this gives (b).
+  title: The ball determines the length
+hypotheses:
+- hypothesis: $N(v)=0$ only for $v=0$
+  used_in:
+  - s2
+- hypothesis: $N(tv)=|t|N(v)$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Near/UnitBall.lean
+  declaration: Arche.Lessons.First.W5Near.UnitBall.unitBall
+  scope: Parts (a) and (b) over ℝ or ℂ, for a function that is not negative, vanishes only at 0 and is absolutely
+    homogeneous. The triangle inequality comes from the average of v/N(v) and w/N(w) with the weights of Step 2,
+    and (b) from the equivalence of Step 3. Nothing is left out.

@@ -1,0 +1,44 @@
+id: ring.points.false-cross.witness
+kind: witness
+cluster: ring-points
+status: draft
+title: Three fractions modulo six
+gist: Modulo 6 the fractions 3/1 and 0/2 have equal cross products, and so have 0/2 and 0/1, but 3 is not 0.
+body: |-
+  Let $R=\mathbb Z/6$ and $S=\{1,2,4\}$. This set is multiplicative, since $2\cdot2=4$, $2\cdot4=2$ and $4\cdot4=4$. We have $(3,1)\sim(0,2)$, because $3\cdot2=0=0\cdot1$. We have $(0,2)\sim(0,1)$, because $0\cdot1=0\cdot2$. But $(3,1)\sim(0,1)$ would mean $3=0$. So the relation is not transitive.
+
+  *Where the argument breaks*
+
+  From $at=bs$ and $bu=ct$ one gets $aut=bus=cts$, that is, $t(au-cs)=0$. To conclude $au=cs$ one has to cancel $t$. In $\mathbb Z/6$ the element $2$ cannot be cancelled, as $2\cdot3=0$.
+
+  *What is true*
+
+  If no element of $S$ is $0$ or a zero divisor, one can cancel, and the claim holds. In general one calls $\frac as$ and $\frac bt$ equal if $u(at-bs)=0$ for some $u\in S$. By [[ring.localisation.relation]] this is an equivalence relation for every multiplicative set.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ring.points.false-cross
+requires:
+- atom: ring.points.false-cross
+  capability: read
+  reason: Test whether the relation is transitive.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Compute modulo 6.
+relations:
+- relation: illuminates
+  target: ring.localisation.relation
+  reason: It shows what the additional factor is for.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Fractions.lean
+  declaration: Arche.Lessons.First.W6Points.Fractions.false_cross
+  scope: The three pairs modulo 6 with S = {1, 2, 4} and the negation of the claim. Also the chain aut = bus = cts
+    with t(au - cs) = 0 in every commutative ring and 2·3 = 0 modulo 6, the claim when no element of S is 0 or a
+    zero divisor, and the relation with the additional factor for every multiplicative set, which is an equivalence
+    relation because it is the equality of classes in Mathlib's `Localization S`.

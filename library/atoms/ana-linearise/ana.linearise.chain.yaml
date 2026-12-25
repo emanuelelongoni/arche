@@ -1,0 +1,21 @@
+id: ana.linearise.chain
+kind: statement
+cluster: ana-linearise
+status: draft
+title: The chain rule for linear approximations
+gist: The best linear approximation of a composition is the composition of the best linear approximations.
+body: |-
+  Let $V,W,Z$ be normed spaces over $K=\mathbb R$ or $\mathbb C$, let $U\subseteq V$ and $U'\subseteq W$ be open, and let $f:U\to W$ and $g:U'\to Z$ be maps with $f(U)\subseteq U'$. If $f$ is differentiable at $a\in U$ and $g$ is differentiable at $f(a)$, then $g\circ f$ is differentiable at $a$, and
+  $$D(g\circ f)(a)=Dg(f(a))\circ Df(a).$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative between normed spaces.
+relations:
+- relation: generalises
+  target: ana.deriv.chain
+  reason: For one variable the linear maps are numbers, and composing them is multiplying them.

@@ -1,0 +1,29 @@
+id: lin.volume.trace
+kind: statement
+cluster: lin-volume
+status: draft
+title: The trace, one vector at a time
+gist: Applying a map to one argument after another and adding up multiplies every volume by the trace.
+body: |-
+  Let $R$ be a commutative ring, let $V$ be an $R$-module with a basis of $n$ elements, and let $T\colon V\to V$ be linear.
+
+  (a) There is exactly one $\tau\in R$ such that for every volume $f$ on $V$ and all $v_1,\ldots,v_n\in V$
+  $$f(Tv_1,v_2,\ldots,v_n)+f(v_1,Tv_2,\ldots,v_n)+\cdots+f(v_1,\ldots,v_{n-1},Tv_n)=\tau\,f(v_1,\ldots,v_n).$$
+
+  (b) For every basis of $V$ with $n$ elements, $\tau$ is the sum of the diagonal entries of the matrix of $T$ in this basis. It is called the *trace* of $T$ and written $\operatorname{tr}T$.
+
+  (c) The trace is linear in $T$, and $\operatorname{tr}(ST)=\operatorname{tr}(TS)$ for all linear maps $S,T\colon V\to V$.
+
+  For $n=0$ the sum is empty and the trace is $0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.volume
+  capability: read
+  reason: Know volumes on a module with a finite basis.
+relations:
+- relation: same-idea-as
+  target: lin.volume.scaling
+  reason: There all arguments are replaced at once, and here one at a time.

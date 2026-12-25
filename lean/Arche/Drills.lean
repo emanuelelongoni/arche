@@ -64,6 +64,9 @@ import Arche.Drills.Claims.EverydayChoices
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
+import Arche.Drills.Items.ReachedFromTwo
+import Arche.Drills.Euclid
+import Arche.Drills.Items.CountableLists
 import Arche.Drills.Items.WhatToCheck
 import Arche.Drills.Items.WhatYouCanReach
 import Arche.Drills.Items.JustBeforeEverything

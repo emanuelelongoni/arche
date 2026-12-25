@@ -70,7 +70,7 @@ Measure and time.
 
 1. **Which averages along an orbit converge?** 6 atoms.
 2. **Which digits are typical?** 4 atoms.
-   - *Needs, traced:* [Why does the average of coins converge?](probability.md#averages-settle) · [What does a continued fraction give?](numbers.md#continued) · [Which averages along an orbit converge?](#ergodic) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [How can every number be given a name in whole numbers?](numbers.md#approximations) · [Why does the average of coins converge?](probability.md#averages-settle) · [Which averages along an orbit converge?](#ergodic) · [What is length for a complicated set?](analysis.md#measure)
 3. **What is stronger than ergodic?** 2 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 

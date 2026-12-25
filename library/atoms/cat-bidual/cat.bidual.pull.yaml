@@ -2,8 +2,12 @@ id: cat.bidual.pull
 kind: definition
 cluster: cat-bidual
 status: draft
-body: For f ∶ V → W linear over one field K, define f*(k) = k ∘ f for k in W*. Write f** for
-  the same construction applied to f*.
+title: The dual map
+gist: 'A measurement on the target becomes a measurement on the source: first apply the map, then measure.'
+body: |-
+  Let $f\colon V\to W$ be a linear map between vector spaces over a field $K$. The *dual map* $f^*\colon W^*\to V^*$ is defined by
+  $$f^*(k)=k\circ f\qquad\text{for }k\in W^*.$$
+  It is linear, and it goes in the opposite direction. The same construction for $f^*$ gives $f^{**}\colon V^{**}\to W^{**}$.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: pull

@@ -1,0 +1,35 @@
+id: nt.whole.trace-form
+kind: statement
+cluster: nt-whole
+status: draft
+title: Four properties of the discriminant
+gist: The discriminant recognises bases, changes by a square, is the square of a determinant, and for the powers
+  of one number it is the discriminant of a polynomial.
+body: |-
+  Let $K$ be a number field of degree $n$ with the homomorphisms $\sigma_1,\ldots,\sigma_n$ to $\mathbb C$, and let $b_1,\ldots,b_n\in K$.
+
+  (a) $\operatorname{disc}(b_1,\ldots,b_n)\ne0$ if and only if $b_1,\ldots,b_n$ is a basis of $K$ over $\mathbb Q$.
+
+  (b) If $b_j'=\sum_ic_{ij}b_i$ with a rational $n$ by $n$ matrix $C=(c_{ij})$, then $\operatorname{disc}(b_1',\ldots,b_n')=\det(C)^2\operatorname{disc}(b_1,\ldots,b_n)$.
+
+  (c) $\operatorname{disc}(b_1,\ldots,b_n)=\det(\sigma_k(b_j))^2$. If all $b_j$ lie in $\mathcal O_K$, the discriminant is an integer.
+
+  (d) Let $K=\mathbb Q(\theta)$, and let $m$ be the minimal polynomial of $\theta$ over $\mathbb Q$. Then $\operatorname{disc}(1,\theta,\ldots,\theta^{n-1})$ is the discriminant of $m$, that is, $\prod_{i<j}(\sigma_i(\theta)-\sigma_j(\theta))^2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.discriminant
+  capability: read
+  reason: Know the discriminant of a list of numbers.
+- atom: nt.whole.conjugates
+  capability: read
+  reason: The trace is the sum of the images in the complex numbers.
+- atom: ring.roots.discriminant
+  capability: read
+  reason: Know the discriminant of a polynomial.
+relations:
+- relation: illuminates
+  target: nt.units.integers
+  reason: There the discriminant of a basis of the integers gives the volume of a lattice.

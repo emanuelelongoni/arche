@@ -1,0 +1,23 @@
+id: fld.symmetry.false-symmetric
+kind: refuted-claim
+cluster: fld-symmetry
+status: draft
+title: Can the roots of an irreducible polynomial be permuted freely?
+gist: The claim concludes from the fact that every root can go to every other that all permutations occur.
+body: Let $f\in\mathbb Q[X]$ be irreducible, and let $L$ be a splitting field of $f$ over $\mathbb Q$. Then every
+  permutation of the roots of $f$ is the restriction of an automorphism of $L$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: The claim is about the splitting field of $f$.
+- atom: ring.content.criteria
+  capability: read
+  reason: The polynomial is irreducible.
+relations:
+- relation: illuminates
+  target: fld.symmetry.roots
+  reason: Transitive is less than all permutations.

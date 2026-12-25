@@ -1,0 +1,58 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: sure-win
+  title: Is there a sure win?
+  question: |-
+    A race has finitely many possible outcomes, and you can take several bets. For each bet a table says what you win with each outcome, for one euro of stake. What you lose is written as a negative number. You may take any amount of each bet, also a negative amount, which means that you play the other side. A *sure win* is a choice of amounts with which you win something whatever happens.
+
+    1. Take two outcomes and two bets. Find a table with a sure win and a table without one, and draw both.
+    2. Suppose that one can give each outcome a probability such that each bet wins nothing on average. Show that there is no sure win.
+    3. Now show the converse: if there is no sure win, then there are such probabilities.
+    4. When are the probabilities determined by the table? What does it mean if there are several?
+    5. Say to somebody who has never heard of a convex set why a bookmaker who makes no mistake behaves as if they believed in probabilities.
+  good:
+    - "The two sets that a wall is to divide are named, and it is shown that they are convex and have no common point."
+    - "It is shown that the numbers that come from the wall are not negative, and that not all are zero."
+    - "The strict inequality in the words 'whatever happens' is taken seriously."
+    - "The last part uses no formula and is still true."
+  note: |-
+    Think of the result of a choice of amounts as one point: it has one coordinate for each outcome. Which points can you reach, and which would you like to reach?
+  why: |-
+    *A theorem of the form "either this or that".* Either somebody finds a sure win, or somebody finds probabilities, and each of them can show it to the other. A wall between two sets is behind many theorems of this form.
+- id: between-elsewhere
+  title: Between, where nothing is straight
+  question: |-
+    In a finite graph in which one can walk from every point to every other, let us say that $R$ is *between* $P$ and $Q$ if it lies on a shortest way from $P$ to $Q$. Call a set of points *convex* if it contains everything that is between two of its points.
+
+    1. Find all convex sets of a path, of a square and of a circle with five points.
+    2. In a tree, can one always divide the whole tree into two convex parts so that two given convex sets without a common point lie in different parts?
+    3. Find a graph in which this is not possible.
+    4. Take the proof for affine spaces, in which a segment enters a triangle. Where exactly does it break for your graph? Write down the property of "between" that it used, without numbers.
+    5. Find other graphs, or other worlds with a "between", that have this property.
+  good:
+    - "The counterexample is checked completely, and it is small."
+    - "The property in the fourth part is stated so that one can test it in a graph."
+    - "It is said whether the property is enough for the proof, and why."
+    - "Examples that failed are written down, too."
+  note: |-
+    For the third part try graphs with five points in which there are several shortest ways between the same two points.
+  why: |-
+    *What did the proof really use?* A theorem on real vectors may be a theorem on the word "between". Then it is true in places where nobody has drawn a line.
+- id: learn-the-wall
+  title: A machine that learns from its errors
+  question: |-
+    Finitely many vectors $m_1, \dots, m_k$ of $\mathbb R^n$ are given, and somebody promises that there is a vector $w$ with $w \cdot m_i > 0$ for all $i$. A machine looks for such a vector. It begins with $u = 0$. As long as there is an $m_i$ with $u \cdot m_i \le 0$, it takes one of them and replaces $u$ by $u + m_i$.
+
+    1. Try it by hand with three vectors of the plane. Then write a program.
+    2. What do the vectors $m_i$ have to do with red and blue points and a line that divides them? The line need not go through $0$.
+    3. Does the machine always come to an end? Find a bound for the number of its errors, and prove it.
+    4. What does the bound depend on? Does it depend on $k$ or on $n$? Build examples in which the machine needs very long.
+    5. What happens if the promise was false? Could the machine find out?
+  good:
+    - "The step from coloured points to vectors is written out."
+    - "The proof says which quantity grows fast and which grows slowly."
+    - "The bound is compared with what the program does."
+    - "The answer to the last part tells apart what is proved and what was only seen."
+  note: |-
+    Let $w$ have the length $1$, and look at $u \cdot w$ and at $|u|^2$ after each error. How fast does each of them grow?
+  why: |-
+    *From "there is" to "here it is".* The proof by the nearest point says that a wall exists. This machine is one of the first that were called learning machines, and it finds one.

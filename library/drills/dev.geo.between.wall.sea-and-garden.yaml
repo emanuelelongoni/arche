@@ -4,8 +4,8 @@ piles:
   title: Two convex colours
   show: 2
   place: after the cut
-  note: '*Test each colour alone.* Is there a point of the other colour between two points of it? If both colours pass,
-    ask where the border is, and whether each of its points has a colour that fits.'
+  note: '*Test each colour alone.* Is there a point of the other colour between two points of it? If a colour passes, go
+    on with the other: that one is convex says nothing about the other.'
   items:
   - id: dev.geo.between.wall.sea-and-garden/which-paintings
     marks: {purpose: divide-in-two, capability: recognise, about: [geo.between.convex, geo.between.partition], needs: [],
@@ -36,17 +36,20 @@ piles:
       blue is the whole plane, and red is the empty set, and both are convex. In the last case $(0, 0)$ and $(0, 1)$ are
       red, but $(0, \tfrac{1}{\sqrt 2})$ is blue.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SeaAndGarden.lean
       declaration: Arche.Drills.Items.SeaAndGarden.which_paintings
-      scope: To be written.
+      scope: Red and blue are both convex in the first, third and fourth case, and not in the other two. The disc is convex,
+        but the points outside of it are not a convex set. In the last case (0, 0) and (0, 1) are red, and (0, 1/√2) lies
+        between them and is blue.
   - id: dev.geo.between.wall.sea-and-garden/is-there-a-border
     marks: {purpose: divide-in-two, capability: apply, about: [geo.between.partition], needs: [], world: line, load: 1,
       belief: Between two neighbouring colours there is always a border point.}
     form: choice
-    question: All numbers of a line are painted red or blue. Both colours occur, no blue number lies between two red ones,
-      and no red number between two blue ones. When must there be a number $c$ of the line such that all smaller numbers
-      have one colour and all larger numbers the other?
+    question: Take the line of all rational numbers, or the line of all real numbers. All its numbers are painted red or
+      blue. Both colours occur, no blue number lies between two red ones, and no red number between two blue ones. For which
+      of the two lines is there always a number $c$ of the line such that all smaller numbers have one colour and all larger
+      numbers the other?
     options:
     - for the rational numbers and for the real numbers
     - for the real numbers, but not for the rational numbers
@@ -60,19 +63,21 @@ piles:
     answer: 1
     explanation: On the real line let red be on the left. The least upper bound of the red numbers is such a $c$. On the
       rational line let a number be red if it is negative or if its square is less than $2$, and blue otherwise. Then there
-      is no such rational number $c$, because next to each rational number there is a red number above it or a blue one
-      below it.
+      is no such rational number $c$, because for each rational number there is a larger red number or a smaller blue one.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SeaAndGarden.lean
       declaration: Arche.Drills.Items.SeaAndGarden.is_there_a_border
-      scope: To be written.
+      scope: 'On the real line every such painting has a border point, and on the rational line not every one has. If red
+        is on the left on the real line, the least upper bound of the red numbers is one. The rational painting with the
+        squares less than 2 is allowed and has none: as near as one likes to each rational number there is a red number
+        above it or a blue one below it.'
 - name: nearest
   title: Find the direction
   show: 2
   place: after the theorem on walls
-  note: '*First the direction, then the place.* Multiply every point by the direction. The numbers of the one set must not
-    be larger than those of the other. Then the wall can stand between the two lists.'
+  note: '*First the direction, then the place.* Take the scalar product of every point with the direction. No number of
+    the first set may be larger than one of the second. Then the wall can stand between the two lists.'
   items:
   - id: dev.geo.between.wall.sea-and-garden/which-directions
     marks: {purpose: find-a-wall, capability: apply, about: [geo.between.separation], needs: [], world: coordinates, load: 1,
@@ -100,10 +105,11 @@ piles:
       and $2, 5$. For $(1,0)$ they are $0, 1$ and $0, 3$, and $1 > 0$. For $(0,-1)$ they are $0, 0$ and $-2, -2$. For $(-1,1)$
       they are $0, -1$ and $2, -1$, and $0 > -1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SeaAndGarden.lean
       declaration: Arche.Drills.Items.SeaAndGarden.which_directions
-      scope: To be written.
+      scope: Of the five vectors exactly (0, 1) and (1, 1) have the property. All products that the explanation names are
+        computed.
   - id: dev.geo.between.wall.sea-and-garden/nearest-point
     marks: {purpose: find-a-wall, capability: apply, about: [geo.between.separation], needs: [], world: coordinates, load: 2,
       belief: The nearest point of a triangle is one of its corners.}
@@ -124,10 +130,13 @@ piles:
       the triangle. We have $p \cdot y = 2(y_1 + y_2)$, and its smallest value on $K$ is $8 = |p|^2$. So each line $2x +
       2y = c$ with $0 < c < 8$ keeps $(0, 0)$ and $K$ apart without touching them.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SeaAndGarden.lean
       declaration: Arche.Drills.Items.SeaAndGarden.nearest_point
-      scope: To be written.
+      scope: The point (2, 2) of the triangle is nearer to (0, 0) than every other point of it, and 8 is the smallest value
+        of p · y on the triangle. The points of the triangle with x + y = 4 are exactly those of the side between (3, 1)
+        and (1, 3), and all others have a larger sum. Each line 2x + 2y = c with 0 < c < 8 has (0, 0) on one side and the
+        triangle on the other, and touches neither.
 - name: assumptions
   title: Is there room?
   show: 2
@@ -158,16 +167,20 @@ piles:
     - 0
     - 2
     - 4
-    explanation: Between two parallel lines there is a third one. If one of the two sets is bounded, as a disc or a single
-      point is, there is always such a line. In the second case the height $e^x$ comes as close to $0$ as one likes for
-      negative $x$. A line that is not horizontal meets the line $y = 0$, and a horizontal line at a height $c > 0$ meets
-      the other set. In the fourth case both sets come as close as one likes to the line $x = 0$, the one from the left
-      and the other from the right. So only the line $x = 0$ could keep them apart, and it belongs to the first set.
+    explanation: Between two parallel lines there is a third one. If neither set is empty and one of them is bounded, as
+      a disc or a single point is, there is always such a line. In the second case the height $e^x$ comes as close to $0$
+      as one likes for negative $x$. A line that is not horizontal meets the line $y = 0$, and a horizontal line at a height
+      $c > 0$ meets the other set. A horizontal line below $y = 0$ has both sets on the same side. In the fourth case the
+      first set contains the whole line $x = 0$. So a line that does not touch it must be a line $x = c$ with $c > 0$. But
+      this line meets the second set at $(c, \tfrac1c)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SeaAndGarden.lean
       declaration: Arche.Drills.Items.SeaAndGarden.room_for_a_line
-      scope: To be written.
+      scope: In all five cases the sets are closed and convex and have no common point. There is such a line in the first
+        case, for every disc and every half-plane that do not meet, and for every point and every line that does not contain
+        it; in the second and the fourth case there is none. There is always one if neither set is empty and one of them
+        is bounded. In the fourth case x = 0 is the only line that has the sets on its two sides, even if it may touch them.
   - id: dev.geo.between.wall.sea-and-garden/red-and-blue
     marks: {purpose: assumptions-of-the-wall, capability: apply, about: [geo.between.separation, geo.between.hull], needs: [],
       world: plane, load: 1, belief: With so few points there is always a line.}
@@ -178,7 +191,9 @@ piles:
     explanation: The point $(1, 1)$ is an average of the red points, with the weights $\frac12, \frac14, \frac14$. An open
       side of a line is convex. So if it contains the three red points, it also contains $(1, 1)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SeaAndGarden.lean
       declaration: Arche.Drills.Items.SeaAndGarden.red_and_blue
-      scope: To be written.
+      scope: There is no line with the three red points on one side and the two blue points on the other. The point (1,
+        1) is the average of the red points with the weights 1/2, 1/4 and 1/4, both open sides of every line are convex,
+        and a convex set that contains the three red points contains (1, 1).

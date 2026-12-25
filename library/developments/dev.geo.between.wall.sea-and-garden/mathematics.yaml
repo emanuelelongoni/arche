@@ -4,12 +4,19 @@
   claim: >-
     In the real plane let A = {y <= 0} and B = {x > 0, y >= 1/x}. Both are closed and convex and have no common point. A line that is not horizontal meets A; a horizontal
     line y = c with c <= 0 lies in A; for c > 0 the point (2/c, c/2) of B is below the line y = c and the point (1/c, c) of B is on it. So no line touches neither
-    of the sets (with the two sets on different sides). The line y = 0 is a wall. A point and a circle around it (the border only) have no wall.
+    of the sets. The line y = 0 is a wall. A point and a circle around it (the border only) have no wall.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim1.lean
     declaration: Arche.Developments.SeaAndGarden.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in the real plane. It is shown that every line, given by a point and a direction, has a point in one of the two sets, and that
+      the zeros of an affine function that is not constant are always such a line. For the circle the statement is proved for every centre and every positive radius,
+      with the point on either side of the wall.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Paint every point", Zorn and the reason after the join'
   claim: >-
@@ -18,8 +25,14 @@
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim2.lean
     declaration: Arche.Developments.SeaAndGarden.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, over every ordered field and for affine spaces of every dimension. Maximal means that the set is convex, contains A, avoids B and
+      lies in no larger set of this kind. The second part holds for any sets A and B, convex or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The exercise "The rest is convex, too"
   claim: >-
@@ -28,8 +41,15 @@
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim3.lean
     declaration: Arche.Developments.SeaAndGarden.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, over every ordered field and for affine spaces of every dimension. The equation for Z is proved as an equation of shifts from every
+      origin O, which is what an average of points means. That s and t are not 1 is an assumption of the computation, and it is derived in the proof that the complement
+      is convex.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"A border that is not there"'
   claim: >-
@@ -39,8 +59,14 @@
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim4.lean
     declaration: Arche.Developments.SeaAndGarden.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. On the real line it is also proved that one of the two colours is always on the left, and that the least upper bound exists. Red
+      on the left means that every red number is smaller than every blue one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"All differences at once", first part and the pause'
   claim: >-
@@ -50,22 +76,36 @@
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim5.lean
     declaration: Arche.Developments.SeaAndGarden.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in the space of n real coordinates with its usual dot product and length, for every n. Beyond the claim it is proved that the condition
+      u . a <= u . b for all a and b is the same as u . m >= 0 for all differences m, and that c is the least upper bound of the numbers u . a. For the sea and the
+      garden all statements about M are proved for the sets of the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"All differences at once", the nearest point and the step to all differences'
   claim: >-
     In R^n: a non-empty closed set K has a point p nearest to 0; if K is convex and 0 not in K then p . m >= |p|^2 > 0 for all m in K, by the inequality of the page
-    for 0 < t <= 1. For finitely many points of a convex set M with 0 not in M the hull is compact, lies in M, and there is u of length 1 with u . m_i >= 0. If closed
-    subsets of the unit sphere have the finite intersection property they have a common point; so there is a u of length 1 with u . m >= 0 for all m in M. If A is
-    closed and B compact, M is closed.
+    for 0 < t <= 1. For finitely many points, at least one, of a convex set M with 0 not in M the hull is compact, lies in M, and there is u of length 1 with u .
+    m_i >= 0. If closed subsets of the unit sphere have the finite intersection property they have a common point; so if M is not empty there is a u of length 1 with
+    u . m >= 0 for all m in M. If A is closed and B compact, M is closed.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim6.lean
     declaration: Arche.Developments.SeaAndGarden.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in the space of n real coordinates with its usual dot product and length, for every n. The vector u of length 1 is obtained for
+      a list of at least one point and for a set M that is not empty, as on the page; in the space with n = 0 there would be no vector of length 1 otherwise. The
+      theorem about the sphere is proved for every family with at least one member, of any size.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: '"Take one thing away": the pause and the paragraph on hulls'
+  place: '"Take one thing away": the pause and the last line of the table, with part (b) of the problem on half-spaces'
   claim: >-
     No affine function on the real vector space of polynomials that is not constant has f(0) <= 0 and f >= 0 on the polynomials with positive leading coefficient,
     nor f(0) >= 0 and f <= 0 on them. That set is convex and does not contain 0. The hull of the line y = 0 and the point (0,1) is {0 <= y < 1} together with (0,1)
@@ -74,8 +114,15 @@
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim7.lean
     declaration: Arche.Developments.SeaAndGarden.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The signs are excluded for every affine function on the space of polynomials that is not constant, by the certificate of geo.between.false-every-dimension,
+      and the hulls are those of the certificate of geo.between.false-closed-hull. In addition: for every division of the space into a part with 0 and a rest that
+      contains the polynomials with a positive leading coefficient, no wall separates the two parts.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem "A machine that knows only one line"
   claim: >-
@@ -86,5 +133,13 @@
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim8.lean
     declaration: Arche.Developments.SeaAndGarden.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All four parts of the claim, in the space of n real coordinates for every n. A list of points is marked by marking its places. In part 3 it is also proved
+      that n + 1 points lie in no smaller flat exactly if they are affinely independent, and that the list of weights is unique. Part 4 is proved for any list of
+      n + 2 points, different or not, with the relation and the common point of the solution. The closing remark of the page, that n + 1 is the largest number of
+      points for which every marking can be learned, is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

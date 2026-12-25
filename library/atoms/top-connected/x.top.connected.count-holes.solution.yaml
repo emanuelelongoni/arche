@@ -3,19 +3,17 @@ kind: solution
 cluster: top-connected
 status: draft
 title: None, one, two, three, four, all
-gist: Interior points of a segment cut it, the free ends do not, and in the circle one needs two cuts.
+gist: Interior points of a segment cut it, the free ends do not, and no single point cuts a circle.
 body: |-
   *The answer*
 
-  There are $0$, $1$, $2$, $3$ and $4$ harmless points in $(0,1)$, $[0,1)$, $[0,1]$, Y and X, and in the circle all points are harmless. For (c) one removes two points.
+  There are $0$, $1$, $2$, $3$ and $4$ harmless points in $(0,1)$, $[0,1)$, $[0,1]$, Y and X, and in the circle all points are harmless.
 
   *The argument*
 
   *Step 1.* Part (a) holds. If $h:X\to Y$ is a homeomorphism, then its restriction to $X\setminus\{x\}$ is a homeomorphism to $Y\setminus\{h(x)\}$. So one of these spaces is connected exactly if the other is.
 
-  *Step 2.* The numbers are as stated. By [[top.connected.intervals]] an interval stays connected without an end, and not without an inner point. This gives $0$, $1$ and $2$. Let $x$ be a point of Y or X that is not a free end. If it is the common end, then the segments without this end are disjoint nonempty sets, and each is open in the rest of the figure, since the other segments are closed. If $x$ is an inner point of a segment, then the part of this segment beyond $x$ and the rest of the figure without $x$ are two disjoint nonempty open parts. So $x$ is not harmless. Without a free end any two points of the figure are still joined by a path through the common end. By [[top.trace.forward]] it is connected. So Y has $3$ harmless points and X has $4$. A circle without one point is the image of the interval $(0,1)$ under $t\mapsto c+r(\cos(\alpha+2\pi t),\sin(\alpha+2\pi t))$, where $c$ is the centre, $r$ the radius and $\alpha$ the direction of the removed point. So all its points are harmless, and they are infinitely many. By (a) two homeomorphic figures have equally many harmless points. So no two of the six figures are homeomorphic.
-
-  *Step 3.* Part (c) holds. By [[top.connected.countable-holes]] (a) the plane without one or two points is path connected, hence connected. So all its points are harmless. The circle without two points is the union of two disjoint nonempty open arcs, so it is not connected. A homeomorphism from the circle to the plane would give one from the circle without two points to the plane without two points. $\blacksquare$
+  *Step 2.* The numbers are as stated. By [[top.connected.intervals]] an interval stays connected without an end, and not without an inner point. This gives $0$, $1$ and $2$. Let $x$ be a point of Y or X that is not a free end. If it is the common end, then the segments without this end are disjoint nonempty sets, and each is open in the rest of the figure, since the other segments are closed. If $x$ is an inner point of a segment, then the part of this segment beyond $x$ and the rest of the figure without $x$ are two disjoint nonempty open parts. So $x$ is not harmless. Without a free end any two points of the figure are still joined by a path through the common end. By [[top.trace.forward]] it is connected. So Y has $3$ harmless points and X has $4$. A circle without one point is the image of the interval $(0,1)$ under $t\mapsto c+r(\cos(\alpha+2\pi t),\sin(\alpha+2\pi t))$, where $c$ is the centre, $r$ the radius and $\alpha$ the direction of the removed point. So all its points are harmless, and they are infinitely many. By (a) two homeomorphic figures have equally many harmless points. So no two of the six figures are homeomorphic. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -28,9 +26,6 @@ requires:
 - atom: top.trace.forward
   capability: apply
   reason: A figure in which any two points are joined by a path is connected.
-- atom: top.connected.countable-holes
-  capability: apply
-  reason: The plane is not cut by finitely many points.
 parts:
 - id: answer
   title: The answer
@@ -43,6 +38,14 @@ steps:
 - id: s2
   output: The numbers are as stated.
   title: The six numbers
-- id: s3
-  output: Part (c) holds.
-  title: Two points cut the circle but not the plane
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/CountHoles.lean
+  declaration: Arche.Lessons.Next.N4Pieces.CountHoles.count_holes
+  scope: Part (a) for all spaces; part (b) with the numbers 0, 1, 2, 3, 4 and infinity for the three intervals,
+    every letter Y and every letter X in the plane (three or four proper segments with one common end and no other
+    common points) and every circle of positive radius, and that no two of the six figures are homeomorphic; part
+    (c) for every circle. Same route, except that a cut is given by two closed sets that meet only in the removed
+    points, whose complements are the two open parts of the prose. A separate theorem, letters, shows that such
+    a Y and such an X exist. That a figure without a free end is connected is shown there by uniting segments with
+    a common point, where the prose joins two points by a path. The theorem also says that the circle is not homeomorphic
+    to the plane, which the prose leaves out.

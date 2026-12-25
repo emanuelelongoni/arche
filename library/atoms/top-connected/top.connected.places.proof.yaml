@@ -24,7 +24,7 @@ body: |-
 
   *Remarks*
 
-  Only the finiteness of the set of occupied places was used in Step 4. In $\mathbb R^m$ with $m\ge3$ the same proof works.
+  Step 4 uses only that the plane without finitely many points is path connected. This holds in $\mathbb R^m$ for every $m\ge2$, and there the same proof works.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -66,3 +66,12 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: In the plane
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/Places.lean
+  declaration: Arche.Lessons.Next.N4Pieces.Places.places
+  scope: For every n ≥ 1 the numbers n!, (n-1)! and 1 of components of the spaces of arrangements on the line, on
+    the circle and in the plane, which arrangements share a component, that every order occurs, and that the components
+    are open and path connected, along the four steps of the prose. The cyclic order is expressed by the angles
+    in [0, 2π) from the first point to the others; the case n = 1 on the circle is not treated apart; that the plane
+    without finitely many points is path connected is taken from Mathlib, as the prose cites another atom for it.
+    The remark on dimension m ≥ 3 is not formalised.

@@ -32,7 +32,14 @@ Three splittings can be rearranged in six ways, and [each of the six occurs][^si
 
 [^six]: The permutations $(1\,2)$ and $(2\,3)$ exchange two splittings each, and not the same two. From two different swaps of three things one can make all six rearrangements.
 
-And they multiply. If one permutes the four things by $b$ and then by $a$, the splittings are rearranged first by $b$ and then by $a$. So $aV$ times $bV$ is $abV$, and the six cosets multiply like the elements of $S_3$.
+And they multiply. If one permutes the four things by $b$ and then by $a$, the splittings are rearranged first by $b$ and then by $a$. So $aV$ times $bV$ is $abV$, and [the six cosets][^six-cosets] multiply like the elements of $S_3$.
+
+[^six-cosets]: ![six]
+  The $24$ elements of $S_4$. Each column is a coset of $V$, and $V$ is dark. The other even permutations are light, the odd ones hollow.
+
+:::write guess short | A guess
+Let $N$ be a normal subgroup of $G$. Suppose that you know $N$ as a group, and that you know how its cosets multiply. How much do you know about $G$? For instance, if $N$ is abelian and the cosets commute with each other, must $G$ be abelian?
+:::
 
 ## The group of cosets
 
@@ -64,17 +71,17 @@ The word *coset* now has two meanings that one has to hold together. In $G$ it i
 
 [^end]: So one can think of $G/N$ as the group $G$ in which every element of $N$ has been set equal to $e$.
 
-::check check-01
+::drills compute
 
 :::atom grp.cosets.eg-a4-s4-mod-v4 | The group we began with
 For the subgroup $V$ of the four permutations that leave all splittings alone, $S_4/V$ has order $24/4 = 6$. It is not abelian, and it is isomorphic to $S_3$.
 
-The even permutations alone give $A_4/V$, of order $12/4 = 3$. Its elements are $V$, $(1\,2\,3)V$ and $(1\,3\,2)V$.
+The group $V$ lies in the group $A_4$ of the twelve even permutations. So there is also $A_4/V$, of order $12/4 = 3$. Its elements are $V$, $(1\,2\,3)V$ and $(1\,3\,2)V$.
 :::
 
-What is left of a group depends on what one forgets. In the group of invertible matrices one may set all matrices of determinant $1$ equal to the identity. Two matrices then become equal exactly when they have the same determinant. That is all that a coset still knows.
+What is left of a group depends on what one forgets. In the group of invertible matrices one may set all matrices of determinant $1$ equal to the identity. Two matrices $A$ and $B$ then become equal exactly when they have the same determinant, since this says that $A^{-1}B$ has determinant $1$. That is all that a coset still knows.
 
-::check check-05
+::drills what-it-knows
 
 ## The order of a coset
 
@@ -86,7 +93,7 @@ Find the first power of $(1\,2\,3\,4)$ that does nothing to the splittings.
 The permutation itself exchanges two splittings. Its square is $(1\,3)(2\,4)$, which lies in $V$. So the coset has order two.
 :::
 
-This is how it always goes. The power $(gN)^k$ is $g^kN$, and this is the identity exactly when $g^k$ lies in $N$. So we wait for the powers of $g$, not until they reach $e$, but until they first fall into $N$.
+This is how it always goes. The power $(gN)^k$ is $g^kN$, and this is the identity exactly when $g^k$ lies in $N$. So we follow the powers of $g$, not until they reach $e$, but until [they first come back into $N$][^falls].
 
 :::atom grp.cosets.order-in-quotient | The order of a coset
 Let $N$ be a normal subgroup of $G$ and let $g$ be in $G$. The order of $gN$ is the least $k \ge 1$ for which $g^k$ lies in $N$. If there is none, the order is infinite.
@@ -95,13 +102,18 @@ Let $N$ be a normal subgroup of $G$ and let $g$ be in $G$. The order of $gN$ is 
 - If $N$ has finite index $n$, the order of $gN$ divides $n$. So $g^n$ lies in $N$ for every $g$.
 :::
 
-::check check-06
+[^falls]: ![falls]
+  The powers of an element $g$ of order twelve. The dark ones lie in $N$. The first of them after $e$ is $g^3$, so $gN$ has order three.
 
-That $g^n$ lies in $N$ can be used even where $G$ is infinite.
+:::pause yes
+Can $gN$ have finite order when $g$ has infinite order?
++++
+In $\mathbb{Z}$ the element $1$ has infinite order. Its coset in $\mathbb{Z}/2\mathbb{Z}$ has order two.
+:::
 
-::check check-07
+::drills orders
 
-Why does the order of $gN$ divide $n$? In a finite group the order of an element divides the order of the group. We used this in $G/N$, which has $n$ elements, and it told us something about $G$, which may have infinitely many. This is a first example of what quotient groups are good for.
+If $g^m = e$, then $(gN)^m$ is the identity. So the order of $gN$ divides that of $g$. Why does it divide $n$? In a finite group the order of an element divides the order of the group. We used this in $G/N$, which has $n$ elements, and it told us something about $G$, which may have infinitely many. This is a first example of what quotient groups are good for.
 
 ## What comes down
 
@@ -115,15 +127,17 @@ Let $N$ be a normal subgroup of $G$.
 - If $g^m = e$ for every $g$ in $G$, then the same holds in $G/N$.
 :::
 
-The condition for $G/N$ to be abelian is the equation $(aN)(bN) = (bN)(aN)$, with everything brought to one side.
+A product of elements goes to the product of their cosets. This gives the first point. The condition for $G/N$ to be abelian is the equation $(aN)(bN) = (bN)(aN)$, with everything brought to one side.
 
 :::pause
-In $S_4$, let $a = (1\,2)$ and $b = (1\,2\,3)$. What do they say about $S_4/V$, and what about $S_4/A_4$?
+In $S_4$, let $a = (1\,2)$ and $b = (1\,2\,3)$. Is $S_4/V$ abelian, and is $S_4/A_4$? Try these two elements first.
 +++
 One finds $aba^{-1} = (1\,3\,2)$. This times $b^{-1} = (1\,3\,2)$ is $(1\,2\,3)$, which is not in $V$. So $S_4/V$ is not abelian.
 
 It does lie in $A_4$. In fact $aba^{-1}b^{-1}$ is even for all $a$ and $b$, because each of the two occurs twice. So $S_4/A_4$ is abelian.
 :::
+
+::drills what-comes-down
 
 :::atom grp.cosets.quotient-of-cyclic | Quotients of cyclic groups
 For $n \ge 1$ the group $\mathbb{Z}/n\mathbb{Z}$ is cyclic of order $n$. Its elements are the cosets of $0, 1, \dots, n - 1$, and $1 + n\mathbb{Z}$ generates it.
@@ -142,20 +156,27 @@ In $S_3$ let $N$ be the subgroup of order three. It is abelian, and the quotient
 :::
 
 :::pause
-We know that the elements of $N$ commute with each other, and that the cosets commute. Which two elements of $S_3$ spoil the conclusion, and why does neither fact speak about them?
+We know that the elements of $N$ commute with each other, and that the cosets commute. Find an element of $N$ and one outside $N$ in $S_3$ that do not commute. Why does neither fact speak about them?
 +++
-For example $(1\,2)$ and $(1\,2\,3)$. One lies in $N$ and the other does not. That $N$ is abelian says nothing about $(1\,2)$. And in the quotient, $(1\,2\,3)$ has become the identity, which commutes with everything.
+For example $(1\,2\,3)$, which lies in $N$, and $(1\,2)$, which does not. That $N$ is abelian says nothing about $(1\,2)$. And in the quotient, $(1\,2\,3)$ has become the identity, which commutes with everything.
 :::
 
 Perhaps we have only asked about the wrong property. If two groups have the same $N$ and the same quotient, are they at least the same as each other?
 
 :::atom grp.cosets.false-same-pieces-same-group | The same pieces
-*"If $N \cong N'$ and $G/N \cong G'/N'$, then $G \cong G'$."*
+*"Let $N$ be normal in $G$ and $N'$ in $G'$. If $N \cong N'$ and $G/N \cong G'/N'$, then $G \cong G'$."*
 
 The groups $\mathbb{Z}/4$ and $\mathbb{Z}/2 \times \mathbb{Z}/2$ both have a subgroup of order two with a quotient of order two. Only the first is cyclic.
 :::
 
-Take in both groups an element outside the subgroup. Its square falls into the subgroup. In the second group it falls on the identity, and in the first group it does not. The quotient cannot see the difference, because it has forgotten where in $N$ things fall.
+Take in both groups an element outside the subgroup. [Its square][^fall] falls into the subgroup. In the second group it falls on the identity, and in the first group it does not. The quotient cannot see the difference, because it has forgotten where in $N$ things fall.
+
+[^fall]: ![fall]
+  On the left $\mathbb{Z}/4$, on the right $\mathbb{Z}/2 \times \mathbb{Z}/2$. The subgroup is dark. An arrow leads from each of the other elements to its square, which here is its double.
+
+:::recall guess
+What would you say now? Which two groups would you show to someone who thinks that $N$ and $G/N$ determine $G$?
+:::
 
 It even matters how $N$ lies in $G$, and not only what kind of group it is.
 
@@ -167,15 +188,29 @@ In $\mathbb{Z}/4 \times \mathbb{Z}/2$ let $N$ be generated by $(2, 0)$ and $M$ b
 
 One more hope. Perhaps the quotient can at least be found again inside $G$, as a subgroup. Sometimes this is so. In $S_4$ the permutations that leave $4$ in its place form a copy of $S_3$.
 
-::check check-08
+::drills back
 
-So one should think of $G/N$ as a new group made from $G$. If a copy of it lies in $G$, that is something special.
+So one should think of $G/N$ as a new group made from $G$. A copy of it may lie in $G$, as here, but it need not.
 
 ## What to take with you
 
 - To compute in a quotient, choose members, compute in $G$, and ask at the end whether the result lies in $N$.
-- An equation in $G/N$ is a membership in $G$. That $gN$ has order $k$ says that $g^k$ is the first power in $N$, and not that $g^k = e$.
+- An equation in $G/N$ is a membership in $G$. That $gN$ has order $k$ says that $k$ is the least exponent from $1$ on with $g^k$ in $N$, and not that $g^k = e$.
 - An equation that holds for all elements comes down from $G$ to $G/N$ for nothing. Before you carry something up from $G/N$, ask what became invisible when $N$ was set equal to $e$.
+
+:::write whole-proof proof | A proof from memory
+Let $N$ be a normal subgroup of a group $G$, and let $g$ be in $G$.
+
+(a) Prove that the order of $gN$ is the least $k \ge 1$ for which $g^k$ lies in $N$, and that it is infinite if there is no such $k$.
+
+(b) Let $N$ have finite index $n$. Prove that $g^n$ lies in $N$. The group $G$ may be infinite.
++++ hint
+What is $(gN)^k$? And in which finite group can you use Lagrange's theorem?
++++
+(a) For each $k \ge 1$ we have $(gN)^k = g^kN$, by the rule for multiplying cosets. The identity of $G/N$ is $N$. And $g^kN = N$ holds exactly when $g^k$ lies in $N$. The order of $gN$ is the least $k \ge 1$ for which $(gN)^k$ is the identity, and so the least $k \ge 1$ with $g^k$ in $N$. If there is none, no power of $gN$ with $k \ge 1$ is the identity, and the order is infinite.
+
+(b) The group $G/N$ has $n$ elements. By Lagrange's theorem the order of $gN$ divides $n$. So $(gN)^n$ is the identity. By the calculation in (a) this says that $g^n$ lies in $N$.
+:::
 
 ## Problems
 

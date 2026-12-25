@@ -1,0 +1,224 @@
+owner: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+piles:
+- name: how-many-blocks
+  title: One block or more?
+  show: 1
+  place: after the coloured tables
+  note: '*Take all members.* One product does not settle all the others. Let the first factor run through its block, and
+    then the second. Which of the two can move the product to another block?'
+  items:
+  - id: dev.grp.cosets.normal-subgroups.blocks-that-multiply/blocks-hit
+    marks: {purpose: how-many-blocks-are-hit, capability: apply, about: [grp.cosets.false-quotient-by-any-subgroup], needs: [],
+      world: permutations, load: 2, belief: The product of two cosets is always one coset.}
+    form: numbers
+    question: Let $H$ be a subgroup of the group $S_3$ of the permutations of $1, 2, 3$, and let $A$ and $B$ be left cosets
+      of $H$. Multiply every member of $A$ by every member of $B$. In how many left cosets of $H$ do the products $ab$ lie?
+      In a product the right factor moves first.
+    rows:
+    - $H = \lbrace e, (1\,3) \rbrace$, $A = B = (1\,2)H$
+    - $H = \lbrace e, (1\,3) \rbrace$, $A = (1\,2)H$, $B = H$
+    - $H = \lbrace e, (1\,3) \rbrace$, $A = H$, $B = (1\,2)H$
+    - $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, $A = B = (1\,3)H$
+    answer:
+    - 2
+    - 1
+    - 2
+    - 1
+    explanation: Write $A = aH$ and $B = bH$. The products are $ah \cdot bk$ with $h$ and $k$ in $H$. The factor $k$ at
+      the end never changes the left coset. So one has to compare the cosets of $ahb$ for the members $h$ of $H$. In the
+      first row $(1\,2)(1\,2) = e$ lies in $H$, but $(1\,2)(1\,3)(1\,2) = (2\,3)$ does not. In the second row $b = e$, so
+      $ahb = ah$ lies in $aH$. In the third row $e\,(1\,2)$ lies in $(1\,2)H$, and $(1\,3)(1\,2) = (1\,2\,3)$ lies in $(2\,3)H$.
+      In the last row each member of $A$ and of $B$ is a swap. A product of two swaps is even, and so lies in $H$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BlocksThatMultiply.lean
+      declaration: Arche.Drills.Items.BlocksThatMultiply.blocks_hit
+      scope: The four numbers of left cosets, in the group of the permutations of 1, 2, 3 with products read from right
+        to left, and the products that the explanation computes. In every group the products of the members of aH and bH
+        lie in the cosets of the elements ahb with h in H, and a factor from H at the end does not change the left coset.
+- name: other-names
+  title: Another name, the same answer?
+  show: 2
+  place: after the test for rules stated through a name
+  note: '*Two names for one thing.* Write down two different names, put both into the rule, and compare. One pair with different
+    answers settles the matter. That all pairs agree needs a proof.'
+  items:
+  - id: dev.grp.cosets.normal-subgroups.blocks-that-multiply/names-of-a-fraction
+    marks: {purpose: well-defined-or-not, capability: apply, about: [tech.check-well-definedness], needs: [], world: numbers,
+      load: 2, belief: A formula in p and q is a function of the fraction.}
+    form: choice
+    many: true
+    question: A rational number can be written as $\frac pq$ with integers $p$ and $q > 0$ in many ways. Which rules give
+      an answer that depends only on the number, and not on the way it is written?
+    options:
+    - $\frac pq \mapsto \frac{p^2}{q^2}$
+    - $\frac pq \mapsto p + q$
+    - $\frac pq \mapsto \frac{p + q}{q}$
+    - $\frac pq \mapsto \frac{p + 1}{q + 1}$
+    - $\frac pq \mapsto$ yes if $p > q$, otherwise no
+    notes:
+    - ''
+    - Try $\frac12$ and $\frac24$.
+    - ''
+    - Try $\frac12$ and $\frac24$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The first rule gives the square of the number $x = \frac pq$, the third gives $x + 1$, and the last says
+      whether $x > 1$. For the other two compare $\frac12$ with $\frac24$. The sum $p + q$ is $3$ and then $6$, and $\frac{p+1}{q+1}$
+      is $\frac23$ and then $\frac35$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BlocksThatMultiply.lean
+      declaration: Arche.Drills.Items.BlocksThatMultiply.names_of_a_fraction
+      scope: 'For all integers p and q > 0: the first, third and fifth rule depend only on the number x = p/q, and give
+        x², x + 1 and whether x > 1. The second and the fourth do not, because they give different answers for 1/2 and 2/4.'
+  - check: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-03
+    marks: {purpose: why-cosets-multiply, needs: [], world: any, load: 2}
+- name: carry
+  title: Carry it past
+  show: 1
+  place: after the same condition in other clothes
+  note: '*What comes out on the other side?* Let $n$ lie in a normal subgroup $N$. If $an = n'' a$, multiply by $a^{-1}$
+    on the right. This tells you what $n''$ is. That it lies in $N$ again is what normality promises.'
+  items:
+  - id: dev.grp.cosets.normal-subgroups.blocks-that-multiply/carry-past-a-swap
+    marks: {purpose: carry-past-a-normal-subgroup, capability: apply, about: [grp.cosets.move-past-normal], needs: [], world: permutations,
+      load: 2, belief: Elements commute with the elements of a normal subgroup.}
+    form: choice
+    question: In the group of the permutations of $1, 2, 3$ the set $N = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is a normal
+      subgroup. In a product the right factor moves first. For which $n$ in $N$ is $(1\,2)(1\,2\,3) = n\,(1\,2)$?
+    options:
+    - $n = (1\,2\,3)$
+    - $n = (1\,3\,2)$
+    - $n = e$
+    - for no $n$ in $N$
+    notes:
+    - Then $(1\,2)$ and $(1\,2\,3)$ would commute. Do they?
+    - ''
+    - Then $(1\,2\,3)$ would be $e$.
+    - $N$ is normal, so $(1\,2)(1\,2\,3)(1\,2)^{-1}$ lies in it.
+    answer: 1
+    explanation: Multiply by $(1\,2)$ on the right. Since $(1\,2)$ is its own inverse, $n = (1\,2)(1\,2\,3)(1\,2)$. This
+      sends $1$ to $3$, $3$ to $2$ and $2$ to $1$, so it is $(1\,3\,2)$. The element changed when it was carried past $(1\,2)$,
+      but it stayed in $N$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BlocksThatMultiply.lean
+      declaration: Arche.Drills.Items.BlocksThatMultiply.carry_past_a_swap
+      scope: The three permutations form a normal subgroup N, and (1 3 2) is the only n in N with (1 2)(1 2 3) = n(1 2).
+        The product (1 2)(1 2 3)(1 2) and its three values are as the explanation says.
+- name: forms
+  title: Which form fits?
+  show: 3
+  place: after the advice which form to use
+  note: '*Use what is given.* If you know that a product lies in $H$, look for conjugates of it. If you know the conjugates,
+    look whether $H$ contains them. To refute normality, one element of $H$ with one conjugate outside $H$ is enough.'
+  items:
+  - id: dev.grp.cosets.normal-subgroups.blocks-that-multiply/turn-a-product-round
+    marks: {purpose: turn-a-product-round, capability: apply, about: [grp.cosets.normal-subgroup-equivalences], needs: [],
+      world: any, load: 2, belief: In a normal subgroup the order of the factors does not matter.}
+    form: choice
+    many: true
+    question: $H$ is a normal subgroup of a group, and the product $abc$ lies in $H$. Which elements are sure to lie in
+      $H$ too?
+    options:
+    - $bca$
+    - $acb$
+    - $cab$
+    - $cba$
+    - $c^{-1}b^{-1}a^{-1}$
+    notes:
+    - ''
+    - Try $H = \lbrace e \rbrace$, two elements with $ab \ne ba$, and $c = (ab)^{-1}$.
+    - ''
+    - Try $H = \lbrace e \rbrace$, two elements with $ab \ne ba$, and $c = (ab)^{-1}$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: We have $bca = a^{-1}(abc)\,a$ and $cab = c\,(abc)\,c^{-1}$, which are conjugates of $abc$. And $c^{-1}b^{-1}a^{-1}$
+      is the inverse of $abc$. So one may turn the product round like a wheel. For the other two let $H = \lbrace e \rbrace$,
+      take $a$ and $b$ with $ab \ne ba$, and let $c = (ab)^{-1}$. Then $abc = e$. But $acb = ab^{-1}a^{-1}b$ and $cba =
+      b^{-1}a^{-1}ba$, and neither is $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BlocksThatMultiply.lean
+      declaration: Arche.Drills.Items.BlocksThatMultiply.turn_a_product_round
+      scope: For every normal subgroup H of any group, if abc lies in H, then so do bca, cab and c⁻¹b⁻¹a⁻¹. In every group
+        with ab ≠ ba, for H = {e} and c = (ab)⁻¹ the product abc lies in H, and acb and cba do not; such a and b exist.
+  - check: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-05
+    marks: {purpose: ways-to-say-normal, needs: [], world: any, load: 2}
+  - check: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-07
+    marks: {purpose: normal-or-not, needs: [], world: several, load: 3}
+- name: multiply-relations
+  title: Multiply by what?
+  show: 1
+  place: inside the proof on the block of the identity
+  note: '*Both sides at once.* Suppose that the blocks multiply. If two elements lie in one block, their products with the
+    same element, on the same side, lie in one block too. Ask what must disappear, and multiply by its inverse.'
+  items:
+  - check: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-08
+    marks: {purpose: multiply-a-relation, needs: [], world: any, load: 2}
+- name: cuts
+  title: Cuts that work
+  show: 2
+  place: after there are no other blocks
+  note: '*Look at the block of the identity.* If the blocks of a group multiply, it is a normal subgroup, and the other
+    blocks are its cosets. If you see at once that this is not so, look for two products that spoil the cut.'
+  items:
+  - id: dev.grp.cosets.normal-subgroups.blocks-that-multiply/which-cuts-multiply
+    marks: {purpose: which-cuts-multiply, capability: recognise, about: [grp.cosets.compatible-partition-is-normal-cosets],
+      needs: [], world: several, load: 2, belief: Any natural division into kinds can be multiplied.}
+    form: choice
+    many: true
+    question: Each group is cut into blocks. In which cases does the block of a product depend only on the blocks of the
+      two factors? (In the groups with addition the product is the sum.)
+    options:
+    - 'the integers under addition: the negative ones, $\lbrace 0 \rbrace$, the positive ones'
+    - 'the residues modulo $6$ under addition: $\lbrace 0, 3 \rbrace$, $\lbrace 1, 4 \rbrace$, $\lbrace 2, 5 \rbrace$'
+    - 'the residues modulo $6$ under addition: $\lbrace 0, 1 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 4, 5 \rbrace$'
+    - 'the real numbers other than $0$ under multiplication: the positive ones, the negative ones'
+    - 'the residues modulo $4$ under addition: $\lbrace 0 \rbrace$, $\lbrace 2 \rbrace$, $\lbrace 1, 3 \rbrace$'
+    notes:
+    - Add a negative number to a positive one.
+    - ''
+    - Is $\lbrace 0, 1 \rbrace$ a subgroup?
+    - ''
+    - Compare $1 + 1$ with $1 + 3$.
+    answer:
+    - 1
+    - 3
+    explanation: In a group this happens exactly when the blocks are the cosets of a normal subgroup. This is so for the
+      subgroup $\lbrace 0, 3 \rbrace$ modulo $6$, and for the positive numbers. In the other three it fails. For the integers,
+      $1 + (-1) = 0$ and $1 + (-2) = -1$. For the pairs modulo $6$, $0 + 1 = 1$ lies in the first block and $1 + 1 = 2$
+      in the second. Modulo $4$, $1 + 1 = 2$ and $1 + 3 = 0$. There $\lbrace 0 \rbrace$ is a subgroup, but $\lbrace 1, 3
+      \rbrace$ is none of its cosets.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BlocksThatMultiply.lean
+      declaration: Arche.Drills.Items.BlocksThatMultiply.which_cuts_multiply
+      scope: All five are cuts into blocks of the group named, and the block of a product depends only on the blocks of
+        the factors in the second and the fourth and in no other. In every group this holds for a cut exactly when the blocks
+        are the cosets of a normal subgroup; these are {0, 3} and the positive numbers. The sums that the explanation compares
+        are proved too.
+  - id: dev.grp.cosets.normal-subgroups.blocks-that-multiply/blocks-of-different-size
+    marks: {purpose: size-of-blocks-that-multiply, capability: apply, about: [grp.cosets.compatible-partition-is-normal-cosets],
+      needs: [], world: finite, load: 2, belief: Only the block of the identity is restricted.}
+    form: yesno
+    question: A finite group is cut into blocks in such a way that the block of a product depends only on the blocks of
+      the two factors. Can two of the blocks have different numbers of elements?
+    answer: false
+    explanation: Let $N$ be the block of $e$. If $n$ lies in $N$, then $an$ lies in the block of $ae = a$. And if $b$ lies
+      in the block of $a$, then $a^{-1}b$ lies in the block of $a^{-1}a = e$. So the block of $a$ is $aN$, and it has as
+      many elements as $N$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BlocksThatMultiply.lean
+      declaration: Arche.Drills.Items.BlocksThatMultiply.blocks_of_different_size
+      scope: For every finite group and every cut in which the block of a product depends only on the blocks of the two
+        factors, any two blocks have the same number of elements. In every group, finite or not, the block of a is then
+        aN with N the block of e, and any two blocks are in bijection. The cosets of every normal subgroup give such a cut.

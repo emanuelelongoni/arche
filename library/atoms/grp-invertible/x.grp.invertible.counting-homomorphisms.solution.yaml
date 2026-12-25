@@ -19,7 +19,7 @@ body: |-
 
   Leave the exceptional case aside. By [[grp.invertible.abelian-image]] every homomorphism is $g\mapsto\psi(\det g)$ for exactly one homomorphism $\psi\colon F^\ast\to\{1,-1\}$, and every such $\psi$ gives one. The group $F^\ast$ is cyclic of order $q-1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $\psi$ is known from the image $z$ of a generator, and every $z$ with $z^{q-1}=1$ is allowed. For odd $q$ both $1$ and $-1$ are. For even $q$ only $1$ is.
 
-  For $n=q=2$ the group $GL_2(F)$ permutes the three non-zero vectors in all six ways. A homomorphism to $\{1,-1\}$ sends conjugate elements to the same value, so it has one value on the three exchanges of two vectors. The exchanges generate the group. So there are at most two homomorphisms, and there are two, the constant one and the sign.
+  For $n=q=2$ the group $GL_2(F)$ has six elements, and it permutes the three non-zero vectors in all six ways, because a matrix is known from the images of $e_1$ and $e_2$. A homomorphism to $\{1,-1\}$ sends conjugate elements to the same value, so it has one value on the three exchanges of two vectors. The exchanges generate the group. So there are at most two homomorphisms, and there are two, the constant one and the sign.
 
   *Part (c)*
 
@@ -46,3 +46,13 @@ parts:
   title: Part (b)
 - id: part-c
   title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N11Invertible/CountingHomomorphisms.lean
+  declaration: Arche.Lessons.Next.N11Invertible.CountingHomomorphisms.countingHomomorphisms
+  scope: 'All three parts, for every finite field F with q elements and every n ≥ 1. (a) The four matrices of the
+    text are slides over the field with five elements and their product is diag(2, 3). (b) The number of homomorphisms
+    to {1, -1} is two for odd q, one for even q unless n = q = 2, and two for n = q = 2. (c) The number of homomorphisms
+    to the multiplicative group of F is q - 1. The route is that of the prose: the certified theorem on abelian
+    images, the image of a generator of the cyclic group, and in the exceptional case the conjugate exchanges that
+    generate the permutations of the three non-zero vectors. That all six permutations occur, which the prose states
+    without a reason, is proved from the injectivity of the action and the order 6 of GL_2(F), taken from Mathlib.'

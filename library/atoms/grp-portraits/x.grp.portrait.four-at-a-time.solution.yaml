@@ -20,7 +20,7 @@ body: |-
 
   *Part (c)*
 
-  It is divisible by $4$. Let $z$ be the map that belongs to $-1$. As $z^2=E$, the vector $u+zu$ is fixed by $z$ for every $u$. So it is $0$, and $z=-E$. Then the maps $I$ and $J$ that belong to $i$ and $j$ satisfy the equations of part (b).
+  It is divisible by $4$, and by part (b) every such $m$ occurs. Let $z$ be the map that belongs to $-1$. As $z^2=E$, the vector $u+zu$ is fixed by $z$ for every $u$. So it is $0$, and $z=-E$. Then the maps $I$ and $J$ that belong to $i$ and $j$ satisfy the equations of part (b), since $ji=(-1)ij$ in the group.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -37,3 +37,12 @@ parts:
   title: Part (b)
 - id: part-c
   title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/FourAtATime.lean
+  declaration: Arche.Lessons.Next.N11Portraits.FourAtATime.fourAtATime
+  scope: 'All three parts, for every natural number m: (a) a real m×m matrix with I² = -E exists exactly for even
+    m, by the determinant and by blocks along the diagonal; (b) matrices with I² = J² = -E and JI = -IJ exist exactly
+    if 4 divides m, by blocks of the two matrices in four dimensions and, conversely, by enlarging a closed subspace
+    by the span of v, Iv, Jv, Kv until it is the whole space; (c) if Q_8 acts linearly on ℝ^m and -1 fixes only
+    0, then 4 divides m, by z = -E and part (b). Q_8 is Mathlib''s QuaternionGroup 2, where -1 is a 2, i is a 1
+    and j is xa 0. That every multiple of 4 occurs in (c) is not stated in the prose and not formalised.'

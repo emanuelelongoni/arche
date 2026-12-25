@@ -1,0 +1,244 @@
+owner: dev.cat.iso.concrete.there-and-back
+piles:
+- name: round-trips
+  title: Round trips
+  show: 2
+  place: after "does not show that $B$ holds nothing more"
+  note: '*Start on the other side.* That one round trip ends well says something about the side where it began. For the
+    other side, take an element there that is not an image, if there is one, and send it round.'
+  items:
+  - id: dev.cat.iso.concrete.there-and-back/three-orders
+    marks: {purpose: way-back-is-a-condition, capability: apply, about: [cat.iso.isomorphic], needs: [], world: divisors,
+      load: 3, belief: 'If there is a map one way that respects the order, there is one back.'}
+    form: numbers
+    question: 'Order the positive divisors of a number by divisibility: $a$ comes before $b$ if $a$ divides $b$. Consider
+      maps that reach every element exactly once and respect this order, that is, if $a$ divides $b$, then the image of
+      $a$ divides the image of $b$.'
+    rows:
+    - How many such maps are there from the divisors of $6$ to those of $8$?
+    - From the divisors of $8$ to those of $6$?
+    - From the divisors of $30$ to themselves?
+    answer:
+    - 2
+    - 0
+    - 6
+    explanation: '$1$ divides all four divisors of $6$, so its image divides all divisors of $8$ and must be $1$. In the
+      same way $6$ goes to $8$. For $2$ and $3$ there are two choices, and both respect the order. From $8$ to $6$ there
+      is no such map: of $2$ and $4$ one divides the other, but they would have to go to $2$ and $3$, of which neither divides
+      the other. For $30$ the numbers $1$ and $30$ are fixed. Each of the primes $2, 3, 5$ divides four of the divisors,
+      so its image divides at least four, and is a prime again. The primes can be exchanged in $6$ ways. The product of
+      two of them must go to a common multiple of their images other than $30$, and there is only one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.three_orders
+      scope: There are 2, 0 and 6 such maps. The ones from the divisors of 6 to those of 8 are exactly the two that send
+        1 to 1, 6 to 8, and 2, 3 to 2, 4 or to 4, 2. For 30 every such map fixes 1 and exchanges 2, 3, 5, and for each way
+        to exchange them there is exactly one such map.
+  - id: dev.cat.iso.concrete.there-and-back/one-trip
+    marks: {purpose: one-round-trip, capability: explain, about: [cat.arrows.one-way], needs: [], world: any category, load: 2,
+      belief: One round trip that ends well makes an isomorphism.}
+    form: choice
+    many: true
+    question: 'In some category let $f : A \to B$ and $g : B \to A$ be arrows with $g \circ f = 1_A$. Which of these must
+      be true?'
+    options:
+    - $f \circ g = 1_B$
+    - $f$ is an isomorphism
+    - $(f \circ g) \circ (f \circ g) = f \circ g$
+    - $A$ and $B$ are isomorphic
+    notes:
+    - Try a set with one element and a set with two.
+    - Then $g$ would undo $f$ on both sides.
+    - ''
+    - There may be more in $B$ than in $A$.
+    answer:
+    - 2
+    explanation: Let $h = f \circ g$. Then $h \circ h = f \circ (g \circ f) \circ g = f \circ g = h$. The other statements
+      fail for sets, with $A = \{0\}$, $B = \{0, 1\}$ and $f(0) = 0$. Then $f \circ g$ sends $1$ to $0$, and there is no
+      bijection between $A$ and $B$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.one_trip
+      scope: In every category g∘f = 1_A gives (f∘g)∘(f∘g) = f∘g, and if f is an isomorphism then g undoes it on both sides.
+        The other three options fail for the sets {0} and {0,1} with f(0) = 0; there is no bijection between these sets.
+- name: halves
+  title: How many ways to undo?
+  show: 2
+  place: after "the same"
+  note: '*Count the choices.* To undo a map from one side one often has to choose something. As soon as the map can be undone
+    from the other side too, every choice disappears.'
+  items:
+  - id: dev.cat.iso.concrete.there-and-back/count-inverses
+    marks: {purpose: one-sided-inverses, capability: apply, about: [cat.iso.inverse-unique], needs: [], world: finite sets,
+      load: 2, belief: What can be undone can be undone in only one way.}
+    form: numbers
+    question: 'For a map $f : A \to B$ between sets, a map $l : B \to A$ with $l(f(a)) = a$ for all $a$ is called a left
+      inverse, and a map $r : B \to A$ with $f(r(b)) = b$ for all $b$ a right inverse.'
+    rows:
+    - $A$ has $2$ elements, $B$ has $4$, and $f$ is one-to-one. How many left inverses has $f$?
+    - $A$ has $5$ elements and $B$ has $2$. Two elements go to the first, three to the second. How many right inverses?
+    - How many left inverses in this second case?
+    answer:
+    - 4
+    - 6
+    - 0
+    explanation: 'In the first case $l$ is forced on the two images. The other two elements of $B$ may be sent anywhere:
+      $2 \cdot 2 = 4$ ways. In the second case $r$ has to choose, for each element of $B$, one of the elements that $f$
+      sends there: $2 \cdot 3 = 6$ ways. A left inverse would have to send one element of $B$ back to two different places.
+      So there is none.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.count_inverses
+      scope: For all sets with 2 and 4 elements every one-to-one map has exactly 4 left inverses, and exactly two elements
+        are not images. For all sets with 5 and 2 elements every map that sends two elements to one and three to the other
+        has exactly 6 right inverses and no left inverse. Such maps exist.
+  - id: dev.cat.iso.concrete.there-and-back/two-left-inverses
+    marks: {purpose: one-sided-inverses, capability: explain, about: [cat.iso.inverse-unique], needs: [], world: any category,
+      load: 2, belief: The proof that an inverse is unique works for inverses on one side.}
+    form: fault
+    question: 'Let $f : A \to B$ be an arrow of a category, and let $l$ and $k$ be arrows from $B$ to $A$ with $l \circ
+      f = 1_A$ and $k \circ f = 1_A$. Someone claims $l = k$. Which is the first line that does not follow?'
+    lines:
+    - $l = l \circ 1_B$, since $l$ begins at $B$.
+    - $1_B = f \circ k$, since $k$ undoes $f$.
+    - So $l = l \circ (f \circ k) = (l \circ f) \circ k$.
+    - And $(l \circ f) \circ k = 1_A \circ k = k$.
+    answer: 1
+    explanation: We know that $k \circ f = 1_A$, which is an equation at $A$. Nothing is known about $f \circ k$. For the
+      sets $A = \{0, 1\}$ and $B = \{0, 1, 2\}$ with $f(0) = 0$ and $f(1) = 1$, the maps $l$ and $k$ may send $2$ to different
+      places. If $f$ also has a right inverse $r$, then $l = r = k$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.two_left_inverses
+      scope: In every category line 0 holds, line 2 follows from line 1, and line 3 holds. Line 1 and the claim fail for
+        the sets {0,1} and {0,1,2} with the two maps that send 2 to 0 and to 1. If f also has a right inverse r, then l
+        = r = k.
+- name: way-back
+  title: Is the way back allowed?
+  show: 2
+  place: after "form an open set of the circle"
+  note: '*Operation or relation?* Read the condition on the maps. Does it speak of a result that always exists, or of something
+    that holds in some cases and not in others?'
+  items:
+  - id: dev.cat.iso.concrete.there-and-back/which-categories
+    marks: {purpose: when-bijection-suffices, capability: recognise, about: [cat.iso.concrete], needs: [], world: sets with
+        structure, load: 2, belief: A bijection that respects the structure can always be undone.}
+    form: choice
+    many: true
+    question: In which of these categories is every arrow that is a bijection an isomorphism?
+    options:
+    - Sets, with all maps
+    - Groups, with homomorphisms
+    - Ordered sets, with the maps $f$ such that $x \le y$ implies $f(x) \le f(y)$
+    - Sets of real numbers, with the maps $f$ such that $|f(x) - f(y)| \le |x - y|$
+    - Sets with an associative product and an identity $e$, with the maps $f$ such that $f(xy) = f(x)f(y)$ and $f(e) = e$
+    notes:
+    - ''
+    - ''
+    - Take two elements that are not comparable, and send them to two that are.
+    - What does the inverse of $x \mapsto \tfrac12x$ do to distances?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: For sets there is no condition. For groups and monoids the condition is about an operation, whose result
+      always exists. So a bijection that respects it also respects it on the way back. A bijection that keeps an order may
+      bring elements into an order in which they were not before. The map $x \mapsto \tfrac12x$ on the real numbers makes
+      distances no larger, but its inverse doubles them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.which_categories
+      scope: For all sets, groups and monoids an arrow is an isomorphism exactly when it is a bijection. For orders the
+        map 1, 2, 3, 6 to 1, 2, 4, 8 between the divisors of 6 and of 8, and for distances x to x/2 on the real numbers,
+        are bijective arrows that are no isomorphisms; every inverse of the second doubles all distances.
+  - id: dev.cat.iso.concrete.there-and-back/order-proof
+    marks: {purpose: when-bijection-suffices, capability: explain, about: [cat.iso.concrete], needs: [], world: ordered
+        sets, load: 2, belief: 'If a map keeps an order, one can conclude from the images to the elements.'}
+    form: fault
+    question: 'Let $P$ and $Q$ be ordered sets, and $f : P \to Q$ a bijection such that $x \le y$ implies $f(x) \le f(y)$.
+      Let $g$ be the inverse map. Someone claims: *$u \le v$ in $Q$ implies $g(u) \le g(v)$.* Which is the first line that
+      does not follow?'
+    lines:
+    - Let $u \le v$ in $Q$, and put $x = g(u)$ and $y = g(v)$.
+    - Then $f(x) = u$ and $f(y) = v$.
+    - So $f(x) \le f(y)$.
+    - Since $f$ keeps the order, $x \le y$, that is, $g(u) \le g(v)$.
+    answer: 3
+    explanation: That $f$ keeps the order leads from $x \le y$ to $f(x) \le f(y)$ and not back. Send the divisors $1, 2,
+      3, 6$ of $6$ to the divisors $1, 2, 4, 8$ of $8$, in this order, and let $\le$ mean "divides". Then $2$ divides $4$,
+      but $2$ does not divide $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.order_proof
+      scope: 'Lines 0, 1 and 2 hold for all ordered sets, all order-keeping bijections and their inverses. Line 3 fails
+        for the map from the divisors of 6 to those of 8: 2 divides 4, but 2 does not divide 3.'
+- name: for-whom
+  title: The same, for whom?
+  show: 2
+  place: after "neither is better than the other"
+  note: '*First the arrows, then the question.* Say what an arrow is and what its inverse would have to be. Only then count,
+    or look for one.'
+  items:
+  - id: dev.cat.iso.concrete.there-and-back/line-and-interval
+    marks: {purpose: same-depends-on-arrows, capability: apply, about: [cat.iso.isomorphic], needs: [], world: the real
+        line, load: 2, belief: 'Two sets are the same or they are not, whatever the arrows are.'}
+    form: choice
+    many: true
+    question: Let $L$ be the set of all real numbers, and $J$ the set of all real numbers between $-1$ and $1$, without
+      the ends. For which choices of arrows between sets of real numbers are $L$ and $J$ isomorphic?
+    options:
+    - All maps
+    - The continuous maps
+    - The maps with $f(x) \le f(y)$ whenever $x \le y$
+    - The maps with $|f(x) - f(y)| \le |x - y|$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What would the map and its inverse together do to the distance of two points?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The map $h(x) = \frac{x}{1 + |x|}$ goes from $L$ to $J$, and its inverse is $y \mapsto \frac{y}{1 - |y|}$.
+      Both are continuous, and both keep the order. In the last category an isomorphism would keep all distances, because
+      neither it nor its inverse can make them larger. But $L$ has points at the distance $5$, and $J$ has none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.line_and_interval
+      scope: L and J are isomorphic for all maps, for the continuous maps and for the order-keeping maps, by h and the stated
+        inverse, and not for the maps that make no distance larger. In the last category every isomorphism between any two
+        sets of real numbers keeps all distances; L has points at the distance 5 and J has none.
+  - id: dev.cat.iso.concrete.there-and-back/how-many-the-same
+    marks: {purpose: same-depends-on-arrows, capability: apply, about: [cat.order.antisymmetry], needs: [], world: integers,
+      load: 2, belief: 'Isomorphic objects are equal, or at least there are infinitely many of them.'}
+    form: numbers
+    question: The objects are all integers. How many integers are isomorphic to $6$, counting $6$ itself, if the arrows
+      are the following, and no others?
+    rows:
+    - One arrow from $a$ to $b$ if $a$ divides $b$
+    - One arrow from $a$ to $b$ if $a \le b$
+    - One arrow from $a$ to $b$ if $a$ has at most as many digits as $b$, where a minus sign is not counted
+    answer:
+    - 2
+    - 1
+    - 19
+    explanation: There is at most one arrow from one integer to another. So $a$ and $b$ are isomorphic as soon as there
+      are arrows both ways. If each of $a$ and $b$ divides the other, then $b = a$ or $b = -a$. If $a \le b$ and $b \le
+      a$, then $a = b$. In the last case $a$ and $b$ are isomorphic when they have equally many digits. The integers with
+      one digit are the $19$ from $-9$ to $9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThereAndBack.lean
+      declaration: Arche.Drills.Items.ThereAndBack.how_many_the_same
+      scope: 'The numbers are 2, 1 and 19, in the categories with one arrow from a to b if the condition holds and no others.
+        For all integers a and b: isomorphic means b = a or b = -a for divisibility, a = b for the order, and equally many
+        decimal digits in the last case, where 0 has one digit; the integers with one digit are those from -9 to 9.'

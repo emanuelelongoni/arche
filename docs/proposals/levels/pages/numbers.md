@@ -16,7 +16,7 @@ Far more than one expects of it. Repeated division finds the greatest common div
 
 *What belongs here.* A reading belongs if its statements are about the integers and its proofs come down to division with remainder, order and induction. The same theorems for other rings stand with the rings, and what remainders say about equations of higher degree has inquiries of its own.
 
-1. **Which numbers can be reached from two?** 5 atoms.
+1. **Which numbers can be reached from two?** **Exists:** `dev.nt.division.linear-equation.reached-from-two`. 5 atoms.
    - *Answer:* With steps of $a$ and $b$ in both directions, exactly the multiples of $\gcd(a,b)$. Euclid's algorithm finds this number without factorising anything, and going back through it one finds the steps. All ways to reach a number differ by the ways to return to 0. If one may only step forwards, some small numbers are missing, and for coprime $a$ and $b$ exactly half of those below a bound.
    - *Opening:* You have many coins of value 3 and 5, and nobody gives change. You cannot pay 1, 2, 4 or 7. Which other amounts can you not pay? None. And if the values are 97 and 101? Then 4800 amounts cannot be paid, and the largest is 9599. How can one know this without a list?
    - *Afterwards the reader can* find a greatest common divisor by division, and write it as a combination of the two numbers

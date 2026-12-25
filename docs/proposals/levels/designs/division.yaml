@@ -11,6 +11,7 @@ readings:
   - id: reached-from-two
     question: Which numbers can be reached from two?
     role: spine
+    exists: dev.nt.division.linear-equation.reached-from-two
     answer: >-
       With steps of $a$ and $b$ in both directions, exactly the multiples of $\gcd(a,b)$. Euclid's algorithm finds this number without factorising anything, and going back through it one finds the steps.
       All ways to reach a number differ by the ways to return to 0. If one may only step forwards, some small numbers are missing, and for coprime $a$ and $b$ exactly half of those below a bound.

@@ -10,6 +10,7 @@ import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
 import Arche.Drills.Claims.Eigenvalues
+import Arche.Drills.Claims.Equations
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -67,6 +68,7 @@ import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
+import Arche.Drills.Items.TimesT
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal

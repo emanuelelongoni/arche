@@ -2,6 +2,7 @@ import Arche.Lessons.Next.N14Fixed.CommonTime
 import Arche.Lessons.Next.N14Fixed.CosineKey
 import Arche.Lessons.Next.N14Fixed.DerivativeKept
 import Arche.Lessons.Next.N14Fixed.Eigenvalues
+import Arche.Lessons.Next.N14Fixed.Equilibrium
 import Arche.Lessons.Next.N14Fixed.EverySecondStep
 import Arche.Lessons.Next.N14Fixed.FalseCycle
 import Arche.Lessons.Next.N14Fixed.FalseOne
@@ -9,8 +10,10 @@ import Arche.Lessons.Next.N14Fixed.FindCurve
 import Arche.Lessons.Next.N14Fixed.FittingNorm
 import Arche.Lessons.Next.N14Fixed.FlowBySteps
 import Arche.Lessons.Next.N14Fixed.GuessCoordinate
+import Arche.Lessons.Next.N14Fixed.InStep
 import Arche.Lessons.Next.N14Fixed.LastYearsFood
 import Arche.Lessons.Next.N14Fixed.LineAttracts
+import Arche.Lessons.Next.N14Fixed.MoreFriction
 import Arche.Lessons.Next.N14Fixed.Multiplier
 import Arche.Lessons.Next.N14Fixed.OnceAround
 import Arche.Lessons.Next.N14Fixed.OneStep

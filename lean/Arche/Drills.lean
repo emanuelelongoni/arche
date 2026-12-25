@@ -108,6 +108,9 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.BlocksThatMultiply
+import Arche.Drills.Items.CosetsFormAGroup
+import Arche.Drills.Items.FewChecks
 import Arche.Drills.Items.NormalComplement
 import Arche.Drills.Items.InAndOut
 import Arche.Drills.Items.Switches

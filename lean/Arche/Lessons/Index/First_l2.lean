@@ -17,6 +17,15 @@ import Arche.Lessons.First.L2Nearest.PseudoInverse
 import Arche.Lessons.First.L2Nearest.Pythagoras
 import Arche.Lessons.First.L2Nearest.SelfPerp
 import Arche.Lessons.First.L2Nearest.Traces
+import Arche.Lessons.First.L2Spectral.Cayley
+import Arche.Lessons.First.L2Spectral.Decomposition
+import Arche.Lessons.First.L2Spectral.Isometry
+import Arche.Lessons.First.L2Spectral.NoAdjoint
+import Arche.Lessons.First.L2Spectral.Normal
+import Arche.Lessons.First.L2Spectral.Shift
+import Arche.Lessons.First.L2Spectral.Sines
+import Arche.Lessons.First.L2Spectral.Squares
+import Arche.Lessons.First.L2Spectral.SymmetricComplex
 import Arche.Lessons.First.L2Volume.Basics
 import Arche.Lessons.First.L2Volume.Division
 import Arche.Lessons.First.L2Volume.Examples

@@ -2,6 +2,8 @@ id: lin.channels.conjugate.proof
 kind: proof
 cluster: channels
 status: draft
+title: Shift the operator by a number
+gist: The shifted operator is normal again, and its kernel is the eigenspace.
 body: |-
   *Idea.* For $\lambda = 0$ the claim is that $T$ and $T^*$ have the same kernel, which holds for every normal operator. An eigenvector for $\lambda$ is a nonzero vector in the kernel of $T - \lambda I$. So it is enough to show that this shifted operator is again normal and to see what its adjoint is.
 
@@ -22,6 +24,8 @@ body: |-
   *Step 4: read off the equations.* The vector $v$ lies in the left-hand kernel exactly when $Tv = \lambda v$, and in the right-hand kernel exactly when $T^*v = \overline{\lambda}\, v$. This is part 1, in both directions at once.
 
   *Step 5: compare the spectra.* By part 2, $\ker(T - \lambda I)$ contains a nonzero vector if and only if $\ker(T^* - \overline{\lambda} I)$ does. So $\lambda \in \operatorname{Spec}(T)$ if and only if $\overline{\lambda} \in \operatorname{Spec}(T^*)$. Every scalar $\mu$ is the conjugate of $\lambda = \overline{\mu}$, so this accounts for every element of $\operatorname{Spec}(T^*)$ and gives part 3. $\blacksquare$
+
+  *Remarks*
 
   *Where the hypotheses enter.* Normality of $T$ is used in step 2 and reaches $v$ only through step 3. Nowhere is it assumed that $\lambda$ is an eigenvalue. If it is not, both kernels in part 2 are $0$ and part 1 says only that $v = 0$ satisfies both equations. Over $\mathbb{R}$ both spectra can be empty, and part 3 then equates two empty sets.
 source:
@@ -57,13 +61,12 @@ requires:
 lean:
   path: lean/Arche/Lessons/Linear/NormalEigenvectors.lean
   declaration: Arche.Lessons.Linear.NormalEigenvectors.conjugate
-  scope: All three parts of the statement, over ℝ or ℂ and in every finite dimension, zero included, for every
-    scalar λ and every vector v, with T*T = TT* as the only hypothesis on T. The spectrum is written out as
-    the set of scalars with a nonzero eigenvector. Mathlib's inner product is linear in the second slot, so
-    ⟨x,y⟩ is written there with its arguments exchanged. The haves shift, shifted, kernels, equations and spectra
-    are the five steps in order. Inside shift, identity is the display of step 1 and unique is the uniqueness
-    of the adjoint. Inside shifted, left and right are the two expansions of step 2. The have kernels applies
-    equalNorms to T − λI.
+  scope: All three parts of the statement, over ℝ or ℂ and in every finite dimension, zero included, for every scalar
+    λ and every vector v, with T*T = TT* as the only hypothesis on T. The spectrum is written out as the set of
+    scalars with a nonzero eigenvector. Mathlib's inner product is linear in the second slot, so ⟨x,y⟩ is written
+    there with its arguments exchanged. The haves shift, shifted, kernels, equations and spectra are the five steps
+    in order. Inside shift, identity is the display of step 1 and unique is the uniqueness of the adjoint. Inside
+    shifted, left and right are the two expansions of step 2. The have kernels applies equalNorms to T − λI.
 steps:
 - id: shift
   output: The adjoint of S = T − λI is T* − λ̄I.
@@ -87,6 +90,9 @@ steps:
 relations:
 - relation: contrasts-with
   target: lin.channels.adjoint.proof
-  reason: That proof starts from a vector v with Tv = λv, possibly zero, shows that the error T*v − λ̄v lies in the eigenspace
-    of T at λ, and pairs the error with itself. It gives the direction from T to T*. This one assumes
+  reason: That proof starts from a vector v with Tv = λv, possibly zero, shows that the error T*v − λ̄v lies in
+    the eigenspace of T at λ, and pairs the error with itself. It gives the direction from T to T*. This one assumes
     neither equation. It shifts T and compares two kernels, which gives both directions at once.
+parts:
+- id: remarks
+  title: Remarks

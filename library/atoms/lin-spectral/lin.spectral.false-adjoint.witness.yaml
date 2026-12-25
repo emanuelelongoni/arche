@@ -1,0 +1,50 @@
+id: lin.spectral.false-adjoint.witness
+kind: witness
+cluster: lin-spectral
+status: draft
+title: Adding up all terms of a sequence
+gist: The vector that the adjoint would need has infinitely many terms equal to one.
+body: |-
+  Let $V$ be the space of all real sequences $x=(x_0,x_1,\ldots)$ with only finitely many terms different from $0$, with $\langle x,y\rangle=\sum_ix_iy_i$. Let $e_i$ be the sequence with $1$ at place $i$ and $0$ elsewhere. Put
+  $$Tx=\Bigl(\sum_ix_i\Bigr)e_0.$$
+  This is a linear operator on $V$.
+
+  *No adjoint*
+
+  Suppose that $A$ is an adjoint. For every $i$ the term of $Ae_0$ at place $i$ is $\langle e_i,Ae_0\rangle=\langle Te_i,e_0\rangle=\langle e_0,e_0\rangle=1$. So all terms of $Ae_0$ are $1$. But a sequence in $V$ has only finitely many terms different from $0$.
+
+  *Where the argument for finite dimension fails*
+
+  There the adjoint is built from the vectors that represent linear maps to the numbers. Here the linear map $x\mapsto\sum_ix_i$ is not of the form $x\mapsto\langle x,w\rangle$, because $w$ would have to be the sequence $(1,1,1,\ldots)$.
+
+  *What is true*
+
+  In finite dimension every operator has an adjoint [[lin.spectral.adjoint]]. In the space $V$ some operators have one. The operator that moves every term one place to the right has as its adjoint the operator that removes the term at place $0$ and moves the others one place to the left.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spectral.false-adjoint
+requires:
+- atom: lin.spectral.false-adjoint
+  capability: read
+  reason: 'Know the claim that this example refutes: has every operator an adjoint?'
+- atom: lin.spectral.riesz
+  capability: read
+  reason: Compare with the case of finite dimension.
+parts:
+- id: no-adjoint
+  title: No adjoint
+- id: where-the-argument-for-finite-dimension-fails
+  title: Where the argument for finite dimension fails
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/NoAdjoint.lean
+  declaration: Arche.Lessons.First.L2Spectral.NoAdjoint.noAdjoint
+  scope: Every displayed claim, for the finitely supported real sequences with ⟨x,y⟩ = ∑ xᵢyᵢ, which is shown to
+    be an inner product. Any map A, linear or not, with ⟨Tx,y⟩ = ⟨x,Ay⟩ has all terms of Ae₀ equal to 1, by the
+    computation of the prose, so there is none; the refuted claim is negated for Mathlib's inner product spaces
+    too. Only (1,1,1,…) represents the sum of all terms, and the shift to the right has the shift to the left as
+    its adjoint. That operators in finite dimension have an adjoint is taken from Mathlib, as the prose cites it;
+    the remark on how that adjoint is built is not formalised.

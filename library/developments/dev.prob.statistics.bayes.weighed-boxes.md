@@ -1,0 +1,212 @@
+---
+id: dev.prob.statistics.bayes.weighed-boxes
+title: What should one believe after seeing the data?
+status: draft
+commission: the reading "what-should-one-believe-after" of the inquiry "statistics" in docs/proposals/levels (issue 1645)
+checks: dev.prob.statistics.bayes.weighed-boxes/checks/
+mathematics: dev.prob.statistics.bayes.weighed-boxes/mathematics.yaml
+assumes: []
+---
+
+A box holds tickets with the numbers $1, 2, \dots, N$, one of each. Four are drawn at random, without putting any back, and the largest is $30$. How likely is it that $N$ lies between $30$ and $61$?
+
+If nothing else is known, this question has no answer. The number $N$ is what it is, and no chance has been mentioned for it. But now you hear something more. The box comes from a printer who makes boxes with $30$ up to $100$ tickets, all these sizes equally often, and yours was picked at random.
+
+:::write guess line | A chance for the box
+Now there is an answer. Is the chance that $N \le 61$ about one half, about nine tenths, or in between? The sizes up to $61$ are $32$ of the $71$ sizes.
+:::
+
+## Weigh every box again
+
+Before the draw each size $N$ has [the same weight][^before] $\frac{1}{71}$. Now look how well each size explains what has happened. If the box holds $N$ tickets, a given set of four has the chance $1 : \binom N4$. For $N = 30$ this is $\frac{1}{27405}$, and for $N = 100$ it is $\frac{1}{3921225}$, which is $143$ times smaller. So a small box explains the draw much better.
+
+[^before]: ![before]
+  Above each size its weight: before the draw as a line, and after the draw as bars. The sum is $1$ both times.
+
+The chance that the size is $N$ *and* these four tickets come is the product
+
+$$\frac{1}{71} \cdot \frac{1}{\binom N4} .$$
+
+The draw has happened. So we keep these products and forget all the other things that might have happened. Their sum is not $1$, so we divide by it.
+
+:::pause
+Let $w(N)$ be the product above. Write down the chance that $N \le 61$, given the draw. Does the factor $\frac{1}{71}$ matter?
++++
+It is $\frac{w(30) + \dots + w(61)}{w(30) + \dots + w(100)}$. The factor $\frac{1}{71}$ is in every term and cancels. A computer, or a patient person, finds $0.919$. The mean of $N$ with the new weights is $41.0$.
+:::
+
+*New weight = old weight times the chance of the data, and then divide so that the sum is $1$.* This is the rule of Bayes. The old weights are called the *prior*, and the new ones the *posterior*.
+
+So the chance is $0.92$. The list from $30$ to $61$ is also what [a certain test][^list] with the level $0.95$ would give. But $0.95$ is a promise of that method for each fixed box, and $0.92$ is a chance for the box, given this draw and this printer. There is no reason why the two should agree.
+
+[^list]: See [What does ninety-five per cent refer to?](/read/dev.prob.evidence.duality.behind-a-curtain)
+
+And if the printer makes small boxes more often? Suppose that the old weight of the size $N$ is proportional to $\frac1N$. Then the chance of $N \le 61$ becomes $0.958$, and the mean $38.3$.
+
+## Is there a prior that says nothing?
+
+People like to take equal weights if they know nothing. It seems to be modest. But equal weights say a lot.
+
+:::pause no
+A square is cut from paper. All that you know is that its side is between $0$ and $1$ metre. You say: "I know nothing, so the side is spread evenly from $0$ to $1$." Your friend says: "I know nothing, so the *area* is spread evenly from $0$ to $1$." Do you agree with each other?
++++
+No. For you the side is at most $\frac12$ with the chance $\frac12$. For your friend a side of at most $\frac12$ is an area of at most $\frac14$, and this has the chance $\frac14$. Not knowing the side is the same as not knowing the area. So "even weights" cannot be the picture of not knowing.
+:::
+
+With the box one has to say how large it may be at most. If the printer makes the sizes from $30$ to $1000$ equally often, then the mean after the draw is $43.5$ in place of $41.0$. The difference is not large, because the draw makes the large boxes very light. But it is there. *The data say how the weights change, and never where they begin.*
+
+## A coin
+
+For a coin the calculation is so simple that one can do it in the head. Let $\theta$ be the unknown chance of heads, and spread its weight evenly from $0$ to $1$. A sequence of tosses with $k$ heads and $n - k$ tails has the chance $\theta^k(1-\theta)^{n-k}$. So [the new density][^beta] is a multiple of
+
+$$\theta^k(1-\theta)^{n-k} .$$
+
+[^beta]: ![beta]
+  The weights of $\theta$ after $3$ heads in $4$ tosses, and after $30$ heads in $40$ tosses. More data make a narrower hill.
+
+:::atom prob.statistics.bayes | Learning the chance of a coin
+For $a, b > 0$ the *Beta law* with the parameters $a, b$ has a density on $(0, 1)$ that is a multiple of $\theta^{a-1}(1-\theta)^{b-1}$. Its mean is $\frac{a}{a+b}$. If this is the prior for the chance $\theta$ of heads, and $n$ independent tosses show $k$ heads, then the posterior is the Beta law with the parameters $a + k$ and $b + n - k$. Its mean is
+$$\frac{a + k}{a + b + n} .$$
+:::
+
+The even weights are the case $a = b = 1$. The mean is then $\frac{k+1}{n+2}$. So a prior of this kind works [like tosses that were made before][^before2]: heads and tails are simply counted on. With $a = b = 100$ one begins with a strong belief that the coin is nearly fair, and a few tosses change little.
+
+[^before2]: One can count the even prior as two tosses, with one head and one tail. Then the mean is the share of heads in all tosses together.
+
+:::pause
+A bridge has carried a hundred lorries without damage. Suppose that they are independent with the same chance $\theta$ of damage, and take even weights for $\theta$. What is the mean of $\theta$ afterwards? What is the chance of damage under the next lorry?
++++
+With $k = 0$ and $n = 100$ the mean is $\frac{1}{102}$. And this is also the chance for the next lorry: given $\theta$ it is $\theta$, so one takes the mean over the weights of $\theta$. The answer is not $0$, although nothing ever happened.
+:::
+
+A remarkable thing is what the posterior does *not* contain. Somebody tosses until the third tail comes, and has nine heads. Somebody else wanted twelve tosses from the start, and has nine heads too. For the same tosses in the same order the chance is $\theta^9(1-\theta)^3$ both times. So the posterior is the same. The plan does not matter, only what was observed. A test that adds up the chances of more extreme results gives two different answers here.
+
+::drills weigh
+
+## Does the beginning matter in the end?
+
+Two people begin with different weights. Will they ever agree? Suppose that there are finitely many different laws, that one of them, with the parameter $\theta_0$, is the true one, and that the observations are independent.
+
+:::pause
+Let $\theta$ be a wrong parameter. By which factor does the quotient of the weights of $\theta$ and $\theta_0$ change after $n$ observations? What happens to this factor in the long run?
++++
+By the factor $R_n = \frac{p_\theta(X_1) \cdots p_\theta(X_n)}{p_{\theta_0}(X_1) \cdots p_{\theta_0}(X_n)}$. The sum by which one divides cancels. If the laws differ, then [$R_n$ tends to $0$][^root] with the chance $1$.
+:::
+
+[^root]: The mean of $\sqrt{R_n}$ is $\rho^n$ with a number $\rho < 1$. See [What do very many observations tell?](/read/dev.prob.statistics.glivenko.staircase)
+
+So each wrong law loses its duel with the true one, however the weights were at the beginning. There are only finitely many duels.
+
+:::atom prob.statistics.bayes-consistent | The posterior finds the truth
+Let finitely many laws be given. One of them is the true one, and all the others differ from it. If the true law has a positive weight at the beginning, then its weight after $n$ independent observations tends to $1$, with the chance $1$.
+:::
+
+There is one beginning that cannot be repaired. If the true law has the weight $0$, it has the weight $0$ for ever, since $0$ times something is $0$. *Whoever excludes a possibility at the start will not learn from any data that it is true.*
+
+## Somebody who does not believe in parameters
+
+What is the number $\theta$ of a coin? Nobody has ever seen it. One sees only heads and tails. A strict person might say: "I give chances only to things that can be observed. I know nothing about this coin except that the order of the results tells nothing. Heads, heads, tails is for me as likely as tails, heads, heads."
+
+A sequence of results $X_1, X_2, \dots$ with the values $1$ and $0$ is called *exchangeable* if each finite list of values has the same chance as every rearrangement of it. This is all that the strict person says. Independent tosses have this property, but it is much weaker.
+
+:::pause
+Let $M_n$ be the share of ones among the first $n$ results. Let $a$ be the mean of $X_1$ and $b$ the mean of $X_1X_2$. Calculate the mean of $(M_1 - M_2)^2$, and guess what the mean of $(M_m - M_n)^2$ is for $m \le n$.
++++
+$M_1 - M_2 = \frac{X_1 - X_2}{2}$. As $X_i^2 = X_i$, the mean of $(X_1 - X_2)^2$ is $2a - 2b$. So we get $\frac{a - b}{2}$. In general it is $(a - b)\left(\frac1m - \frac1n\right)$, and one finds it in the same way, by multiplying out.
+:::
+
+These numbers become small. So the shares $M_n$ [come closer and closer to each other][^cauchy], and they have a limit $Y$. Nobody has assumed a hidden chance, and here it is: *the limit of the shares*. It is a random number, and its law $\nu$ plays the role of the prior.
+
+[^cauchy]: In the space of random numbers with the distance "root of the mean of the squared difference", they form a Cauchy sequence, and this space is complete.
+
+:::atom prob.statistics.de-finetti | Exchangeable coin tosses
+Let $X_1, X_2, \dots$ be an *infinite* exchangeable sequence with the values $0$ and $1$. Then there is exactly one law $\nu$ on $[0, 1]$ such that for all $n$ and all lists $e_1, \dots, e_n$ of zeros and ones with the sum $k$
+$$P(X_1 = e_1, \dots, X_n = e_n) = \int_{[0,1]} p^k(1-p)^{n-k}\,d\nu(p) .$$
+:::
+
+So the strict person thinks exactly like somebody who believes in a coin with an unknown chance, and has weights for it. This is a theorem of Bruno de Finetti.
+
+The word "infinite" is needed. [An urn holds two balls][^urn], one with $1$ and one with $0$, and both are drawn. The two orders are equally likely. But if the first ball is $1$, then the second is certainly $0$. With a hidden coin a first $1$ never makes a second $1$ less likely.
+
+[^urn]: For a hidden chance $p$ with weights, the chance of two ones is the mean of $p^2$, and this is at least the square of the mean of $p$. In the urn it is $0$, and the mean is $\frac12$.
+
+::drills belief
+
+:::write whole-proof proof | The true law wins
+Let $p_0, \dots, p_r$ be different laws on a finite set. Let $\pi_0, \dots, \pi_r$ be weights with the sum $1$ and $\pi_0 > 0$. The observations $X_1, X_2, \dots$ are independent with the law $p_0$. Prove without looking back:
+
+(a) If $\rho = \sum_x \sqrt{p_0(x)p_1(x)}$, then $\rho < 1$.
+
+(b) With $R_n = \prod_{i \le n} \frac{p_1(X_i)}{p_0(X_i)}$ the mean of $\sqrt{R_n}$ is $\rho^n$, and for each $\varepsilon > 0$ the chance of $R_n \ge \varepsilon$ tends to $0$.
+
+(c) For each $\delta > 0$ the chance that the weight of $p_0$ after $n$ observations is less than $1 - \delta$ tends to $0$.
++++ hint
+(a) Multiply out $\sum\left(\sqrt{p_0} - \sqrt{p_1}\right)^2$. (c) Write the weight as $\frac{1}{1 + U_n}$.
++++
+(a) $0 < \sum_x\left(\sqrt{p_0(x)} - \sqrt{p_1(x)}\right)^2 = 2 - 2\rho$, since the laws are different.
+
+(b) With the chance $1$ all $p_0(X_i)$ are positive. The mean of $\sqrt{\frac{p_1(X_1)}{p_0(X_1)}}$ is the sum of $p_0(x)\sqrt{\frac{p_1(x)}{p_0(x)}} = \sqrt{p_0(x)p_1(x)}$ over all $x$ with $p_0(x) > 0$, so it is $\rho$. By independence the mean of the product is $\rho^n$. If $R_n \ge \varepsilon$, then $\sqrt{R_n} \ge \sqrt\varepsilon$. So the chance of this is at most $\frac{\rho^n}{\sqrt\varepsilon}$, and it tends to $0$.
+
+(c) Divide the numerator and the denominator of the new weight of $p_0$ by the numerator. The weight is $\frac{1}{1 + U_n}$, where $U_n$ is the sum of the numbers $\frac{\pi_j}{\pi_0}R_n^{(j)}$ for $j = 1, \dots, r$, with $R_n^{(j)}$ formed with $p_j$. If the weight is less than $1 - \delta$, with $\delta < 1$, then $U_n > \frac{\delta}{1 - \delta}$, so one of the $r$ terms is larger than $\frac{\delta}{r(1-\delta)}$. By (b) the chance of this tends to $0$ for each $j$ with $\pi_j > 0$, and for $\pi_j = 0$ the term is $0$. There are finitely many $j$. For $\delta \ge 1$ there is nothing to show.
+:::
+
+:::recall guess
+This was your guess about the box:
+:::
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- New weight is old weight times the chance of the data, divided by the sum.
+- Then the unknown law has chances, but only because it had chances before. No prior says nothing.
+- If the true law had a positive weight and there are finitely many different laws, its weight tends to $1$.
+- If only the order of an endless row of results tells nothing, then one thinks as if there were a hidden coin.
+:::
+
+## Problems
+
+:::write growing-urn proof | An urn that learns
+An urn holds one red and one white ball. One draws a ball at random, puts it back, and adds another ball of the same colour. This is repeated without end.
+
+(a) How likely is it that the first three balls are red, red, white, in this order? And white, red, red?
+
+(b) Find the chance of a given list of $n$ colours with $k$ times red.
+
+(c) Conclude that the sequence is exchangeable. Which law $\nu$ belongs to it?
+
+(d) How likely is it that exactly $k$ of the first $n$ balls are red? What does the share of red do in the long run?
++++ hint
+(b) What are the denominators, and what are the numerators of the red draws? (c) $\int_0^1 p^k(1-p)^{n-k}\,dp = \frac{k!(n-k)!}{(n+1)!}$.
++++
+(a) $\frac12 \cdot \frac23 \cdot \frac14 = \frac{1}{12}$, and $\frac12 \cdot \frac13 \cdot \frac24 = \frac{1}{12}$.
+
+(b) At the draw number $i$ there are $i + 1$ balls, so the denominators are $2, 3, \dots, n + 1$. The numerators of the red draws are $1, 2, \dots, k$, one after the other, and those of the white draws are $1, \dots, n - k$, wherever they stand in the list. So the chance is $\frac{k!(n-k)!}{(n+1)!}$.
+
+(c) The chance depends only on $n$ and $k$, so every rearrangement has the same chance. By the hint it is $\int_0^1 p^k(1-p)^{n-k}\,dp$, so $\nu$ is the even law on $[0, 1]$. *The urn behaves like a coin whose chance was chosen evenly at the beginning, though nobody has chosen anything.*
+
+(d) There are $\binom nk$ such lists, so the chance is $\frac{1}{n+1}$ for every $k$. The share has a limit with the chance $1$, and this limit is spread evenly from $0$ to $1$. Which number it is, is decided by the first draws, more and more firmly.
+:::
+
+:::write belief-is-a-torsor proof | Learning is a group action
+Let $\Theta$ be a finite set with $m$ elements, and let $B$ be the set of all laws on $\Theta$ with only positive weights. Let $G$ be the group of all functions $L$ from $\Theta$ to the positive numbers, with the multiplication of values.
+
+(a) For $\pi \in B$ and $L \in G$ let $L * \pi$ be the law with weights proportional to $L(\theta)\pi(\theta)$. Show that this is an action of $G$ on $B$.
+
+(b) What does (a) say about two independent observations, one after the other, and about their order?
+
+(c) Which $L$ leave a law fixed? Show that $G/C$, with the group $C$ of the constant functions, acts on $B$ so that for any two laws there is exactly one element that carries the first one to the second.
+
+(d) Say in words what such an element is. Is there a distinguished law in $B$, a natural beginning?
++++ hint
+For (c) compare the quotients $\frac{\pi'(\theta)}{\pi(\theta)}$.
++++
+(a) The weights $L(\theta)\pi(\theta)$ are positive, so one can divide by their sum. The function $1$ changes nothing. For $K, L \in G$ the weights of $K * (L * \pi)$ and of $(KL) * \pi$ are both proportional to $K(\theta)L(\theta)\pi(\theta)$, and both have the sum $1$. So they are equal.
+
+(b) If $L(\theta)$ and $K(\theta)$ are the chances of the two observations, both positive for all $\theta$, then one may use them one after the other, or their product at once. As $G$ is commutative, the order does not matter.
+
+(c) $L * \pi = \pi$ means that $L(\theta)\pi(\theta)$ is a constant multiple of $\pi(\theta)$, so $L$ is constant. This holds for each $\pi$. For $\pi, \pi' \in B$ the function $\frac{\pi'}{\pi}$ carries $\pi$ to $\pi'$. If $K$ and $L$ both do, then $L^{-1}K$ fixes $\pi$, so it is constant.
+
+(d) It is a piece of evidence: the chances of an observation for all $\theta$, up to a common factor. The difference between two beliefs is always exactly one such piece. The group acts freely and transitively, so no point of $B$ is distinguished by the action. *One can say what the data add. Where to begin, the group does not say.* The even law is singled out only if one also asks that the names of the parameters may be exchanged.
+:::

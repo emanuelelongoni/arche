@@ -59,7 +59,7 @@ The pair $0$ modulo $4$ and $1$ modulo $6$ does not occur, for such a number wou
 
 ::drills pairs-of-answers
 
-We have equality exactly when every pair of answers occurs, and this is the case exactly when $HK = G$. To check it one must know the elements of $HK$. Is there a test that uses only the two indices?
+We have equality exactly when every pair of answers occurs, and this is the case exactly when $HK = G$. To check it directly, one looks at $HK$ or at $H \cap K$. Is there a test that uses only the two indices?
 
 ## Coprime indices
 

@@ -1,0 +1,18 @@
+id: logic.finite.primes
+kind: statement
+cluster: logic-finite
+status: draft
+title: No finite memory knows the primes
+gist: The binary forms of the prime numbers are not a regular language.
+body: The set of all words over $\{0,1\}$ that begin with $1$ and are the binary form of a prime number is not regular.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know regular languages.
+- atom: nt.division.divides
+  capability: read
+  reason: Prime numbers and divisors.

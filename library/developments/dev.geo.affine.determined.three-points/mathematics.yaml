@@ -1,21 +1,24 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: The opening
+  place: The opening, and the caption of the figure at "And a fourth corner?"
   claim: >-
-    Let two lines in a real plane be given, and a direction parallel to neither. The projection from the first line to the second along this direction is affine;
-    so it sends midpoints to midpoints and a third of the way to a third of the way. The projection from a point need not send midpoints to midpoints: give an example
-    with two lines and a centre on neither.
+    Let two lines in a real plane be given, and a direction parallel to neither. The projection from the first line to the second along this direction is
+    affine; so it sends midpoints to midpoints and a third of the way to a third of the way. The projection from a point need not send midpoints to midpoints:
+    give an example with two lines and a centre on neither. A photograph from nearby: the camera is at (0, 0, 1), the floor is the plane z = 0 and the picture
+    plane is x = 1. For x not 0 the line through the camera and the point (x, y, 0) meets the picture plane only in (1, y/x, 1 - 1/x). The rectangle on
+    the floor with the corners (1, 0), (2, 0), (1, 1), (2, 1) has a picture whose four corners are not the corners of a parallelogram, in whatever order
+    they are taken.
   lean:
     path: lean/Arche/Developments/ThreePoints/Claim1.lean
     declaration: Arche.Developments.ThreePoints.Claim1.certificate
-    scope: All parts of the claim, in every real affine space of dimension 2. The projection is shown to be a bijection of the two lines, to be the restriction of
-      an affine map of the plane, and to respect all averages of finitely many points. The example has the centre (0, 0) and the lines through (1, 0), (1, 1) and
-      through (2, 0), (0, 2).
+    scope: All parts of the claim, in every real affine space of dimension 2. The projection is shown to be a bijection of the two lines, to be the restriction
+      of an affine map of the plane, and to respect all averages of finitely many points. The example has the centre (0, 0) and the lines through (1, 0),
+      (1, 1) and through (2, 0), (0, 2). The photograph from nearby is one example in R^3, with the camera, the floor and the picture plane of the claim.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"The same three weights", and the note on the linear part'
@@ -83,38 +86,42 @@
 - id: m6
   place: '"Every triangle is every other triangle", with the pause'
   claim: >-
-    Affine maps with an inverse send lines to lines and, over the real numbers, the midpoint of two points to the midpoint of the images. For the triangle with three
-    equal sides (choose one in the real plane) the reflection in one median keeps the triangle and that median and exchanges the other two medians, so the common
-    point of these two lies on the first. For any two ordered triangles of the plane there is exactly one affine map with an inverse that sends the first to the second.
-    It follows that in every triangle the three medians have a common point. In the real plane with its scalar product, there is an affine map with an inverse that
-    sends an equilateral triangle to a triangle such that the image of some altitude is not an altitude.
+    Affine maps with an inverse send lines to lines and, over the real numbers, the midpoint of two points to the midpoint of the images. For the triangle
+    with three equal sides (choose one in the real plane) the reflection in one median keeps the triangle and that median and exchanges the other two medians,
+    so the common point of these two lies on the first. For any two ordered triangles of the plane there is exactly one affine map with an inverse that
+    sends the first to the second. It follows that in every triangle the three medians have a common point. In the real plane with its scalar product, there
+    is an affine map with an inverse that sends an equilateral triangle to a triangle such that the image of some altitude is not an altitude. In the triangle
+    with three equal sides each altitude is the same line as the median from the same corner, and so the three altitudes have a common point.
   lean:
     path: lean/Arche/Developments/ThreePoints/Claim6.lean
     declaration: Arche.Developments.ThreePoints.Claim6.certificate
-    scope: All parts of the claim. The statements on lines and on the unique map hold over every field, the one on the medians in every real affine space of dimension
-      2. The triangle with equal sides has the corners (0, sqrt 3), (-1, 0), (1, 0) in the real plane with its usual scalar product, and the image of its altitude
-      from the first corner is shown to be none of the three altitudes of the image triangle.
+    scope: All parts of the claim. The statements on lines and on the unique map hold over every field, the one on the medians in every real affine space
+      of dimension 2. The triangle with equal sides has the corners (0, sqrt 3), (-1, 0), (1, 0) in the real plane with its usual scalar product, and the
+      image of its altitude from the first corner is shown to be none of the three altitudes of the image triangle. That the altitudes are the medians is
+      proved for this triangle. The theorem on the altitudes of every triangle is not proved here.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '"Split a map in two"'
   claim: >-
-    Let f be an affine map of an affine space to itself with linear part L, O a point. Then f is O + v to O + L(v), followed by the shift by f(O) - O, and this is
-    the only way to write f as a map of the form O + v to O + M(v) with M linear followed by a shift. For the quarter turn of the real plane about a point C the shift
-    f(O) - O is 0 if and only if O = C.
+    Let f be an affine map of an affine space to itself with linear part L, O a point. Then f is O + v to O + L(v), followed by the shift by f(O) - O, and
+    this is the only way to write f as a map of the form O + v to O + M(v) with M linear followed by a shift. For the quarter turn of the real plane about
+    a point C the shift f(O) - O is 0 if and only if O = C. For a map f of an affine space to itself the shift f(O) - O is the same for all points O if
+    and only if f is itself a shift.
   lean:
     path: lean/Arche/Developments/ThreePoints/Claim7.lean
     declaration: Arche.Developments.ThreePoints.Claim7.certificate
-    scope: All parts of the claim, the first over every field and in every dimension. The quarter turns are those of the real plane with coordinates, in both directions.
+    scope: All parts of the claim, the first over every field and in every dimension. The quarter turns are those of the real plane with coordinates, in
+      both directions. The sentence that f(O) - O is the same for all O exactly if f is a shift is proved for every map f, affine or not.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: '"Does any point stay?"'

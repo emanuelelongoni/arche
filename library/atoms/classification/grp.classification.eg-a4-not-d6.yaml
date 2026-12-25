@@ -9,9 +9,9 @@ body: |-
 
   *$A_4$ has no subgroup of order $6$.* Two proofs, with different ideas. Suppose $H \le A_4$ with $|H| = 6$.
 
-  *Proof A: squares fall into a subgroup of index $2$.* $H$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $A_4 / H$ is a group of order $2$. In a group of order $2$ every square is the identity, so for every $g \in A_4$ we have $(gH)^2 = H$, that is $g^2 \in H$. Now let $c$ be a $3$-cycle. Then $c^3 = e$, so $c = c^4 = (c^2)^2$ is the square of the element $c^2$, and so $c \in H$. Thus $H$ contains all eight $3$-cycles and $e$: nine elements, more than $6$. This is a contradiction.
+  *First proof: squares fall into a subgroup of index $2$.* $H$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $A_4 / H$ is a group of order $2$. In a group of order $2$ every square is the identity, so for every $g \in A_4$ we have $(gH)^2 = H$, that is $g^2 \in H$. Now let $c$ be a $3$-cycle. Then $c^3 = e$, so $c = c^4 = (c^2)^2$ is the square of the element $c^2$, and so $c \in H$. Thus $H$ contains all eight $3$-cycles and $e$: nine elements, more than $6$. This is a contradiction.
 
-  *Proof B: count elements of each order inside $H$.* Let $V$ be the set consisting of $e$ and the three products of two disjoint transpositions. It is a subgroup of order $4$: the product of any two different elements of order $2$ in $V$ is the third, and each squares to $e$. The set $HV = \lbrace hv : h \in H,\ v \in V \rbrace$ lies in $A_4$, so by [[grp.cosets.product-formula]]
+  *Second proof: count elements of each order inside $H$.* Let $V$ be the set consisting of $e$ and the three products of two disjoint transpositions. It is a subgroup of order $4$: the product of any two different elements of order $2$ in $V$ is the third, and each squares to $e$. The set $HV = \lbrace hv : h \in H,\ v \in V \rbrace$ lies in $A_4$, so by [[grp.cosets.product-formula]]
 
   $$12 \ge |HV| = \frac{|H| \cdot |V|}{|H \cap V|} = \frac{24}{|H \cap V|},$$
 
@@ -19,7 +19,7 @@ body: |-
 
   So $D_6 \not\cong A_4$ by [[grp.classification.standard-invariants]], part 4. Other invariants separate them too: $D_6$ has elements of order $6$ ($r$ and $r^5$) and $A_4$ has none, and $Z(D_6) = \lbrace e, r^3 \rbrace$ has order $2$ while $Z(A_4)$ is trivial.
 
-  *Comparing the two proofs.* Proof A uses only that a subgroup of index $2$ contains every square, so it shows more: a finite group in which the squares make up more than half the elements has no subgroup of index $2$. Proof B uses the orders of the elements and the size of a product of subgroups; it is the pattern of counting elements until no room is left, which returns when Sylow subgroups are counted. Neither uses the other's fact. The statement is [[grp.permutations.a4-no-subgroup-of-order-6]], and it shows that the converse of Lagrange's theorem fails. *Forward reference:* that $A_4$ is the smallest such witness rests on the list of the groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]); it is not used here.
+  *Comparing the two proofs.* The first proof uses only that a subgroup of index $2$ contains every square, so it shows more: a finite group in which the squares make up more than half the elements has no subgroup of index $2$. The second proof uses the orders of the elements and the size of a product of subgroups; it is the pattern of counting elements until no room is left, which returns when Sylow subgroups are counted. Neither uses the other's fact. The statement is [[grp.permutations.a4-no-subgroup-of-order-6]], and it shows that the converse of Lagrange's theorem fails. *Forward reference:* that $A_4$ is the smallest such witness rests on the list of the groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]); it is not used here.
 source:
   path: lessons/groups/classification/01-what-classifying-means.md
   first: 244

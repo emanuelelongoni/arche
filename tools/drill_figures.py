@@ -742,3 +742,57 @@ with Fig("kernellines", 222) as f:
     f.arrow(ox - 96, 178, ox - 96, 198, 0, cut=(0, 0)); f.text(ox - 88, 194, "_T_", "start")
     x, y = at(2.3, 4.6); f.text(x, y - 5, "ker _T_")
     f.text(at(6.6, 0)[0] + 2, at(6.6, 6.6 * c[1] / c[0])[1] - 6, "_C_", "end"); f.text(236, 192, "im _T_", "end")
+
+# Baskets of apples (to the right, one is 14 wide) and loaves (upwards, one is 34 high). A loaf is exchanged for 4 apples,
+# so baskets with the same x + 4y are worth the same.
+with Fig("fairlines", 190) as f:
+    ox, oy = 66, 130
+    at = lambda x, y: (ox + 14 * x, oy - 34 * y)
+    f.path("M8 130H248", "h"); f.path("M66 14V178", "h")
+    for w in (0, 4, 8, 12):
+        a, b = (-4 if w < 12 else -1), (min(12.5, w + 5))
+        f.line(*at(a, (w - a) / 4), *at(b, (w - b) / 4), "x" if w == 8 else "l" if w == 0 else "h")
+    for p in ((8, 0), (4, 1), (0, 2)):
+        f.dot(*at(*p), "a")
+    f.dot(*at(0, 0), "c")
+    f.text(at(8, 0)[0] + 6, at(8, 0)[1] - 9, "8 apples", "start", 12)
+    f.text(at(4, 1)[0] + 8, at(4, 1)[1] - 6, "4 apples, 1 loaf", "start", 12)
+    f.text(at(0, 2)[0] + 8, at(0, 2)[1] - 6, "2 loaves", "start", 12)
+    f.text(at(5, -1.25)[0] + 6, at(5, -1.25)[1] + 6, "_W_", "start")
+
+# Two cosets L and M of W, and two choices of a vector from each. Both sums lie on L + M.
+with Fig("twopairs", 190) as f:
+    O = (36, 168)
+    at = lambda a, k: (O[0] + a, O[1] - .28 * a - 34 * k)
+    for k, n, c in ((0, "_W_", "l"), (1, "_L_", "h"), (2, "_M_", "h"), (3, "_L_ + _M_", "x")):
+        f.line(*at(-24, k), *at(170, k), c); f.text(at(170, k)[0] + 6, at(170, k)[1] + 4, n, "start", 13)
+    f.dot(*at(0, 0), "c"); f.text(O[0], O[1] + 18, "0", size=13)
+    for a, b, c in ((20, 0, "a"), (84, 56, "b")):
+        p, q, r = at(a, 1), at(b, 2), at(a + b, 3)
+        f.line(*at(0, 0), *p, "h"); f.line(*at(0, 0), *q, "h"); f.line(*p, *r, "h"); f.line(*q, *r, "h")
+        for z in (p, q, r):
+            f.dot(*z, c, 4.2)
+
+# x = (1 - k) / ((1 - k)^2 - 4), the first coordinate of the solution of (A - k)v = (1, 0) for A = (1 2; 2 1).
+with Fig("knob", 200) as f:
+    px, py = lambda k: 128 + 26 * (k - 1), lambda x: 96 - 30 * x
+    f.path(f"M8 {py(0)}H248", "l")
+    for k in (-1, 3):
+        f.path(f"M{px(k)} 10V182", "h"); f.text(px(k), 196, "−1" if k < 0 else "3", size=13)
+    val = lambda k: (1 - k) / ((1 - k) ** 2 - 4)
+    for a, b in ((-3.5, -1), (-1, 3), (3, 5.5)):
+        ks = [a + (b - a) * i / 400 for i in range(401)]
+        pts = [(px(k), py(val(k))) for k in ks if abs((1 - k) ** 2 - 4) > 1e-9 and abs(val(k)) < 2.8]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "x")
+    f.dot(px(0), py(val(0)), "a", 4); f.text(px(0) - 2, py(val(0)) + 18, "0", size=13)
+    f.text(244, 88, "_λ_", "end")
+
+# The five complex numbers with the fifth power 1.
+with Fig("fiveroots", 176) as f:
+    ox, oy, R = 128, 88, 62
+    f.path("M34 88H222", "h"); f.path("M128 6V170", "h")
+    f.raw(f'<circle class="l" cx="{ox}" cy="{oy}" r="{R}" fill="none"/>')
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        f.dot(ox + R * math.cos(a), oy - R * math.sin(a), "b" if i == 0 else "a")
+    f.text(ox + R + 10, oy - 8, "1", "start", 13)

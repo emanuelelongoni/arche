@@ -1,0 +1,144 @@
+owner: dev.ana.tauberian.methods.doubling-for-ever
+piles:
+- name: rules
+  title: Only the rules
+  show: 2
+  place: after "What remains is"
+  note: '*Take away the first term.* Compare what is left with the whole series. Is it a multiple of it? Or does the whole,
+    added to what is left, give something that you know?'
+  items:
+  - id: dev.ana.tauberian.methods.doubling-for-ever/forced-value
+    marks: {purpose: what-the-rules-force, capability: apply, about: [ana.tauberian.methods], needs: [], world: numbers,
+      load: 2, belief: A series without a value can be given any number.}
+    form: numbers
+    question: A method gives numbers to some series. It respects sums and multiples, and it allows one to take away the
+      first term $a_0$ if one subtracts it from the number. Suppose that it gives the number $s$ to this series. What is
+      $s$?
+    rows:
+    - $2 + 6 + 18 + 54 + \cdots$
+    - $\frac92 - \frac94 + \frac98 - \frac9{16} + \cdots$
+    answer:
+    - -1
+    - 3
+    explanation: 'In the first the series without its first term is three times the whole: $s - 2 = 3s$, so $s = -1$. In
+      the second the series without its first term is $-\frac12$ times the whole, so $s - \frac92 = -\frac s2$ and $s =
+      3$. The second series also has the value $3$ in the usual sense.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.forced_value
+      scope: To be written.
+  - id: dev.ana.tauberian.methods.doubling-for-ever/no-number-at-all
+    marks: {purpose: when-no-number-exists, capability: recognise, about: [ana.tauberian.methods], needs: [], world: numbers,
+      load: 3, belief: Every series can be given a number.}
+    form: choice
+    many: true
+    question: A method gives numbers to some series. It respects sums and multiples, and one may take away a first term
+      $a_0$, or put one in front, if one subtracts or adds it. Which of these series can get no number from any such method?
+    options:
+    - $1 + 1 + 1 + 1 + \cdots$
+    - $1 - 1 + 1 - 1 + \cdots$
+    - $1 + 2 + 3 + 4 + \cdots$
+    - $1 + 2 + 4 + 8 + \cdots$
+    notes:
+    - ''
+    - Take the averages of the partial sums.
+    - ''
+    - The equation $s - 1 = 2s$ has a solution.
+    answer:
+    - 0
+    - 2
+    explanation: For the first $s = 1 + s$ would have to hold. If the third had a number, one could put a $0$ in front and
+      subtract, and $1 + 1 + 1 + \cdots$ would have one, too. The second gets $\frac12$ from the averages of its partial
+      sums. The fourth gets $-1$ from a very modest method, which knows only the multiples of this series, with finitely
+      many terms changed.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.no_number_at_all
+      scope: To be written.
+- name: tables
+  title: Tables that keep limits
+  show: 1
+  place: after "their sizes to"
+  note: '*Three questions for a row of weights.* Does every single place fade? Do the weights add up to nearly $1$? And
+    do their sizes, added up, stay below one bound for all rows?'
+  items:
+  - id: dev.ana.tauberian.methods.doubling-for-ever/tables-that-keep
+    marks: {purpose: does-the-table-keep-limits, capability: recognise, about: [ana.tauberian.toeplitz], needs: [], world: numbers,
+      load: 3, belief: Negative weights always spoil a limit.}
+    form: choice
+    many: true
+    question: From $x_1, x_2, x_3, \dots$ one makes $y_1, y_2, y_3, \dots$ In which cases does $y_n$ go to $x$ whenever
+      $x_n$ goes to $x$?
+    options:
+    - $y_n = 2x_n - x_{n + 1}$
+    - $y_n = n^2x_n - (n^2 - 1)x_{n + 1}$
+    - $y_n = \dfrac{x_1 + x_2 + \cdots + x_n}{n + 1}$
+    - $y_n = x_n - x_{n + 1}$
+    notes:
+    - ''
+    - Try $x_n = \frac{(-1)^n}n$.
+    - ''
+    - What happens to $1, 1, 1, \dots$?
+    answer:
+    - 0
+    - 2
+    explanation: 'In the first the weights $2$ and $-1$ add up to $1$, their sizes to $3$, and they move away. In the third
+      the weights add up to $\frac n{n + 1}$, and this goes to $1$. In the second the sizes $n^2$ and $n^2 - 1$ have no
+      common bound: for $x_n = \frac{(-1)^n}n$ the size of $y_n$ is at least $n$. In the last the weights add up to $0$,
+      so $y_n$ always goes to $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.tables_that_keep
+      scope: To be written.
+- name: reach
+  title: Who reaches what
+  show: 2
+  place: after "a first glance"
+  note: '*Look at the partial sums.* Do they balance around a number, or do they all run to one side? Averages can only
+    find what lies between the smallest and the largest of them.'
+  items:
+  - id: dev.ana.tauberian.methods.doubling-for-ever/averages-find
+    marks: {purpose: what-averages-reach, capability: recognise, about: [ana.tauberian.cesaro, ana.tauberian.false-converse],
+      needs: [], world: numbers, load: 2, belief: Averages give a number to every series.}
+    form: choice
+    many: true
+    question: For which series do the averages of the first $n$ partial sums have a limit?
+    options:
+    - $1 - 1 + 1 - 1 + \cdots$
+    - $1 - 2 + 3 - 4 + \cdots$
+    - $1 + 1 + 1 + 1 + \cdots$
+    - $1 - \frac12 + \frac14 - \frac18 + \cdots$
+    notes:
+    - ''
+    - What are the averages of $1, -1, 2, -2$?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The partial sums of the first are $1, 0, 1, 0, \dots$, and the averages go to $\frac12$. The last has
+      the value $\frac23$, and averages keep it. The partial sums of the second are $1, -1, 2, -2, \dots$: after an even
+      number of them the average is $0$, after an odd number it is more than $\frac12$. Those of the third are $1, 2, 3,
+      \dots$, and their averages pass every bound.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.averages_find
+      scope: To be written.
+  - id: dev.ana.tauberian.methods.doubling-for-ever/negative-from-positive
+    marks: {purpose: what-averages-cannot-do, capability: explain, about: [ana.tauberian.toeplitz], needs: [], world: numbers,
+      load: 2, belief: With good weights one can reach every number.}
+    form: yesno
+    question: All partial sums of a series are at least $1$. One takes averages of them, with weights that are not negative
+      and add up to $1$. Can the limit of such averages be $-1$?
+    answer: false
+    explanation: If all $s_k$ are at least $1$ and all weights $w_k$ are not negative, then $\sum w_ks_k \ge \sum w_k =
+      1$. So every average is at least $1$, and so is every limit of averages.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DoublingForEver.lean
+      declaration: Arche.Drills.Items.DoublingForEver.negative_from_positive
+      scope: To be written.

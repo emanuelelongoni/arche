@@ -9,7 +9,7 @@ body: |-
   *The argument*
 
   *Step 1.* For each $m\in\mathbb Z$ the number $\binom mk$ is an integer. For $m\ge k$ it is the number of subsets with $k$ elements in a set with $m$ elements. For $0\le m<k$ one of the factors $m,m-1,\ldots,m-k+1$ is $0$, so the value is $0$. For $m<0$ reverse the sign of all $k$ factors. This gives
-  $$\binom mk=(-1)^k\,\frac{(-m)(-m+1)\cdots(-m+k-1)}{k!}=(-1)^k\binom{k-m-1}k,$$
+  $$\begin{aligned}\binom mk&=(-1)^k\,\frac{(-m)(-m+1)\cdots(-m+k-1)}{k!}\\&=(-1)^k\binom{k-m-1}k,\end{aligned}$$
   and $k-m-1\ge k$, so this is an integer by the first case.
 
   *Step 2.* Each $f\in\mathbb Q[X]$ that is $0$ or has degree at most $n$ can be written as $f=\sum_{k=0}^nc_k\binom Xk$ with unique $c_k\in\mathbb Q$. The polynomial $\binom Xk$ has degree $k$ and the leading coefficient $\frac1{k!}\ne0$. So $c_n$ must be $n!$ times the coefficient of $X^n$ in $f$. Subtract $c_n\binom Xn$ and continue with the degree $n-1$. For $n=0$ the polynomial is a constant.
@@ -18,7 +18,7 @@ body: |-
   $$f(j)=c_j+\sum_{k<j}c_k\binom jk.$$
   So $c_0=f(0)$, and if $c_0,\ldots,c_{j-1}$ are integers, then so is $c_j$, since the numbers $\binom jk$ are integers by Step 1. Together with Step 2 this proves (b).
 
-  *Step 4.* If $f$ has degree at most $n$ and is integral at $a,a+1,\ldots,a+n$, then $f(m)\in\mathbb Z$ for all $m\in\mathbb Z$. The polynomial $g=f(X+a)$ has degree at most $n$ too, and $g(0),\ldots,g(n)$ are integers. By (b) $g$ is a sum of integer multiples of the $\binom Xk$, so by Step 1 it has integer values at all integers. Now $f(m)=g(m-a)$. $\blacksquare$
+  *Step 4.* If $f$ has degree at most $n$ and has integer values at the integers $a,a+1,\ldots,a+n$, then $f(m)\in\mathbb Z$ for all $m\in\mathbb Z$. The polynomial $g=f(X+a)$ has degree at most $n$ too, and $g(0),\ldots,g(n)$ are integers. By (b) $g$ is a sum of integer multiples of the $\binom Xk$, so by Step 1 it has integer values at all integers. Now $f(m)=g(m-a)$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -49,7 +49,7 @@ steps:
   - s1
   - s2
 - id: s4
-  output: If $f$ has degree at most $n$ and is integral at $a,a+1,\ldots,a+n$, then $f(m)\in\mathbb Z$ for all $m\in\mathbb
+  output: If $f$ has degree at most $n$ and has integer values at the integers $a,a+1,\ldots,a+n$, then $f(m)\in\mathbb Z$ for all $m\in\mathbb
     Z$.
   title: Consecutive integers
   after:

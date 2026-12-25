@@ -11,6 +11,7 @@ readings:
   - id: what-surrounds-a-point
     question: Which sets lie all around a point?
     role: spine
+    exists: dev.top.nearness.axioms.all-around
     answer: >-
       The neighbourhoods of the point, that is, the sets that contain an open set around it. Four rules describe them, and any families with these rules come from exactly one topology. The fourth
       rule says that a neighbourhood of a point is also a neighbourhood of all points close enough to it. For a distance it follows from the triangle inequality. With neighbourhoods one can ask for continuity at a single point.
@@ -31,6 +32,7 @@ readings:
       refutes: [top.nearness.false-three-axioms]
     leads:
       nearness/what-distances-say: Distances in their own right. By [[ana.near.same-limits]] two distances have the same limits exactly if they have the same open sets.
+      fibres/equal-cosets: In a finite group let the sets around $x$ be those that contain $xS$. The fourth rule holds exactly if $S$, which contains the identity, is a subgroup, and then the open sets are the unions of its cosets.
       sheaves/what-sheaf: What a function does near a point, on some neighbourhood or other, is called its germ there.
       infinite-galois/why-topology-needed: On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
       opens/what-replaces-sequences-when-sequences: The neighbourhoods of a point form a filter, by the first three rules.
@@ -41,6 +43,7 @@ readings:
   - id: what-a-set-touches
     question: Which points does a set touch?
     role: spine
+    exists: dev.top.nearness.touching.from-outside
     answer: >-
       The points of which every neighbourhood meets the set. Together they form its closure, the smallest closed set around it. Four rules for this operation describe the topology again, and a map is continuous exactly if it
       preserves touching. Closure respects the union of two sets, but not intersections and not infinite unions.

@@ -33,6 +33,8 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* tell what changes when the other point is the open one
    - *Afterwards the reader can* find a map to two points that detects a given failure of continuity
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): The space with two points, and the bijection.
+   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): A space can be restored from the continuous maps out of it to one space. A product is known by the maps into it.
+   - *Leads to* [Which points does a set touch?](#without-distance): Closed sets, here the zeros of a map, described by the points that touch them.
 3. **What do countable lists buy?** **Exists:** `dev.top.base.construct.countable-lists`. 6 atoms.
    - *Answer:* That sequences and countable choices are enough. In a space with a distance each point has a countable list of balls that suffices around it. For the whole space one countable list of open sets suffices exactly when some countable set of points comes near every point. Without a distance the two are no longer equivalent.
    - *Opening:* The open sets of the real line are more than anyone could list. But every one of them is a union of intervals with rational ends, and those can be listed.
@@ -40,6 +42,8 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* say which half of this needs no distance
    - *Afterwards the reader can* give a space with countable local lists and no countable list for the whole
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Open sets, and balls as a source of them.
+   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): What a distance gives beyond the countable list of balls around each point.
+   - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): A few vectors make all by sums and multiples, as a few open sets make all by unions. But a base of open sets may contain members that the others already make.
 4. **What replaces sequences when sequences are not enough?** **Exists:** `dev.top.net.recover.stages`. 6 atoms.
    - *Answer:* Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
    - *Opening:* Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a common larger one, and that is enough to say "from some stage on".
@@ -48,6 +52,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* show that a sequence has subnets that are not subsequences
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Convergence said with open sets only.
    - *Needs* [What do countable lists buy?](#opens): When sequences do suffice, so that one knows what is being repaired.
+   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): With a distance sequences are enough, and there the convergent sequences determine the open sets.
 5. **When are there enough opens to tell points apart?** **Exists:** `dev.top.separation.compact.enough-opens`. 9 atoms.
    - *Answer:* There is a ladder of answers. An open set may contain one of two points and not the other, or one may choose which, or the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. Points and closed sets, and two closed sets, can be asked about in the same way, and compactness lifts a space up the ladder.
    - *Opening:* In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the sets that leave out finitely many as open sets, a sequence of different numbers converges to every number.
@@ -56,6 +61,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* prove that compact Hausdorff spaces separate closed sets
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Spaces that no distance describes.
    - *Helped by* [What replaces sequences when sequences are not enough?](#opens): Uniqueness of limits, said in full generality.
+   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): With a distance two points always have disjoint balls, so limits are unique without a further condition.
 
 <a id="without-distance"></a>
 
@@ -65,7 +71,7 @@ A set together with a rule, subject to a few conditions, that says which sets li
 
 *What belongs here.* A reading belongs if it says in another way what a topology is, or when two spaces are the same. Why one keeps the open sets of a distance at all is the subject of *Open sets*, which comes first. New spaces made from old ones, and convergence beyond sequences, have inquiries of their own.
 
-1. **Which sets lie all around a point?** 3 atoms.
+1. **Which sets lie all around a point?** **Exists:** `dev.top.nearness.axioms.all-around`. 3 atoms.
    - *Answer:* The neighbourhoods of the point, that is, the sets that contain an open set around it. Four rules describe them, and any families with these rules come from exactly one topology. The fourth rule says that a neighbourhood of a point is also a neighbourhood of all points close enough to it. For a distance it follows from the triangle inequality. With neighbourhoods one can ask for continuity at a single point.
    - *Opening:* On an endless strip of pixels call a set a neighbourhood of a pixel if it contains this pixel and the two next to it. A near point of a near point need not be near, and by many small steps one gets everywhere. No topology has these neighbourhoods. Which rule is broken?
    - *Afterwards the reader can* decide whether a set is a neighbourhood of a given point
@@ -74,11 +80,12 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* decide at which points a function is continuous
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): What a topology and a continuous map are, and how a distance gives open sets.
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): Distances in their own right. By [[ana.near.same-limits]] two distances have the same limits exactly if they have the same open sets.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): In a finite group let the sets around $x$ be those that contain $xS$. The fourth rule holds exactly if $S$, which contains the identity, is a subgroup, and then the open sets are the unions of its cosets.
    - *Leads to* [What is a sheaf?](#sheaves): What a function does near a point, on some neighbourhood or other, is called its germ there.
    - *Leads to* [Why is a topology needed?](fields.md#infinite-galois): On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
    - *Leads to* [What replaces sequences when sequences are not enough?](#opens): The neighbourhoods of a point form a filter, by the first three rules.
    - *For the writer:* Say in the margin what a union and an intersection of a family are. The proof of the axioms has one idea, the set of points of which $N$ is a neighbourhood. Draw it as a blob with a smaller open blob inside. The picture for the opening is a strip of integers in which each one sees its two neighbours. In the example eg-one-point the irrational numbers are used, and that they lie in every interval is quoted from ana.line.dense.
-2. **Which points does a set touch?** 5 atoms.
+2. **Which points does a set touch?** **Exists:** `dev.top.nearness.touching.from-outside`. 5 atoms.
    - *Answer:* The points of which every neighbourhood meets the set. Together they form its closure, the smallest closed set around it. Four rules for this operation describe the topology again, and a map is continuous exactly if it preserves touching. Closure respects the union of two sets, but not intersections and not infinite unions.
    - *Opening:* Add to a set all points that it touches, then take the complement, then add again all points that it touches, and so on. How many different sets can one get? One expects that a complicated set gives infinitely many. The answer is that there are never more than fourteen.
    - *Afterwards the reader can* find closure, interior and boundary of a set on the line and in a finite space

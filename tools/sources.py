@@ -27,7 +27,8 @@ LONG = 6  # a quotation of so many words has to be in a record, or among the exa
 
 def plain(text):
     """The words alone, so that line breaks, italics, dashes and the kind of quotation marks do not matter."""
-    return " ".join(re.findall(r"\w+", re.sub(r"[*_]", "", text).casefold()))
+    text = re.sub(r"(?<=[^\W\d_])-\s+(?=[^\W\d_])", "", re.sub(r"[*_]", "", text))  # a word that was cut at the end of a line
+    return " ".join(re.findall(r"\w+", text.casefold()))
 
 
 def quotations(page):

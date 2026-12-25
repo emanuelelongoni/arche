@@ -2065,3 +2065,7 @@ import Arche.Developments.TwoWaysNotBald.Claim2
 import Arche.Developments.TwoWaysNotBald.Claim3
 import Arche.Developments.TwoWaysNotBald.Claim4
 import Arche.Developments.TwoWaysNotBald.Claim5
+import Arche.Developments.ThirtyThreePeople.Claim1
+import Arche.Developments.ThirtyThreePeople.Claim2
+import Arche.Developments.ThirtyThreePeople.Claim3
+import Arche.Developments.ThirtyThreePeople.Claim4

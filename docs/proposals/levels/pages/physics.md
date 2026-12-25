@@ -98,7 +98,7 @@ A law of force says how velocities change, and nothing about places or velocitie
    - *Leads to* [Why do planets move on ellipses?](#conserved): The distance from the sun moves on a line as well, under a hill of its own.
    - *Leads to* [Why does a symmetry conserve something?](#conserved): Why this number is kept - the law does not change with the time.
    - *For the writer:* The hill is a drawing of the energy and not a track in a landscape. A marble on a real track has another equation, since the speed belongs to the way along the track, and it rolls as well. Problems x.geo.mechanics.separatrix and x.phys.force.tunnel.
-3. **What does the air do to a falling body?** 1 atoms.
+3. **What does the air do to a falling body?** **Exists:** `dev.phys.force.drag.four-against-one`. 1 atoms.
    - *Answer:* It gives the fall a final speed, and with it a time and a length of its own. With a resistance in proportion to the square of the speed everything is decided by one length, the mass divided by the constant of the resistance. So four paper cases in one another fall in the end twice as fast as one.
    - *Opening:* Take five paper cases for small cakes. Put four of them into one another, and hold the fifth beside them. If you drop them together, the four win easily. Now hold the single one at half the height. Which arrives first?
    - *Afterwards the reader can* find the final speed without solving the equation

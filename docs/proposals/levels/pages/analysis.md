@@ -992,7 +992,7 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
    - *Leads to* [How does a system answer a sudden push?](#to-algebra): The weights are the answer to one sudden push.
    - *Leads to* [How does heat spread?](#heat-wave): The ground above a cellar is not one number. There every depth has its own lag.
    - *For the writer:* Experiment - a thermometer in a glass of water that is carried from a warm room to a cold one, and the times at which the gap has halved. A real cellar lies under soil, in which heat spreads, and then the lag can be more than a quarter of a year. Say so on the page. The problem on doses (x.ana.rates.doses) belongs here, and no advice on medicines may be read from them.
-3. **Why does nearly everything swing in the same way?** 2 atoms.
+3. **Why does nearly everything swing in the same way?** **Exists:** `dev.ana.rates.swing.the-shadow-of-a-wheel`. 2 atoms.
    - *Answer:* Near a lowest point only the second derivative of the energy counts, and then the pull is in proportion to the distance. Such a motion is the shadow of a point that goes round on a circle. So its period does not depend on the width, and the number 2π comes from the circle.
    - *Opening:* A car on its springs, a ship, a wine glass, keys on a thread. Push any of them a little, and it goes to and fro, twice as wide if you push twice as hard, but not more slowly. What do they have in common? And where does the 2π in the time of a swing come from, although nothing goes round?
    - *Afterwards the reader can* see a swing as the shadow of a rotation, and read width and beginning as an arrow

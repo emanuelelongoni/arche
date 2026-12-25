@@ -9,6 +9,7 @@ import { DECKS, Decks, type DecksState } from "./motion/Decks";
 import { BOAT, Boat, type BoatState } from "./motion/Boat";
 import { RULES_FIRST, Rules, type RulesState } from "./motion/Rules";
 import { RETURNS, Returns, type ReturnsState } from "./motion/Returns";
+import { CASES, Cases, type CasesState } from "./motion/Cases";
 import "./motion/motion.css";
 
 /** Things that compute, to be set in a reading, on a page or on a whiteboard. Each keeps its own state. */
@@ -68,6 +69,13 @@ export const OBJECTS: Record<string, { title: string; about: string; width: numb
     width: 460,
     first: RETURNS,
     show: (s, set) => <Returns state={s as ReturnsState} onChange={set} />,
+  },
+  cases: {
+    title: "A race of paper cases",
+    about: "Let paper cases fall from two heights, by different laws for the push of the air",
+    width: 460,
+    first: CASES,
+    show: (s, set) => <Cases state={s as CasesState} onChange={set} />,
   },
   boat: {
     title: "A collision from a boat",

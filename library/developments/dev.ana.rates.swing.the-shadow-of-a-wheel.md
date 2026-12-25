@@ -125,7 +125,7 @@ $V(\theta) = -\frac gl\cos\theta$, with $V''(0) = \frac gl$. So the time is near
 ## Is it really every lowest point?
 
 :::pause no
-Look for a hole in "every thing that rests at a lowest point has small swings that all take about the same time". Which condition did we need, that a lowest point need not satisfy?
+Does everything that rests at a lowest point have small swings that all take about the same time? Think of the conditions in the theorem before you answer.
 +++
 We needed $V''(0) > 0$, and that $V$ has a second derivative at all. For $V(x) = x^4$ the point $0$ is the lowest, but $V''(0) = 0$. There is no spring at the bottom. For $V(x) = |x|$ the landscape has a corner.
 :::
@@ -134,7 +134,7 @@ What do such things do? Let $x'' = -4x^3$, from the landscape $x^4$. If $x(t)$ i
 
 The landscape with a corner you know well. A ball that jumps on a hard floor falls into a corner, and there it is thrown back. If it loses nothing, a jump from the height $h$ takes the time $2\sqrt{2h/g}$, so a jump a quarter as high takes *half* the time. You can hear this with any ball: the lower it jumps, the faster the clicks.
 
-Here is a test, then, that you can do with your ears or your eyes. *Do wide and narrow swings keep time with each other?* If so, there is a parabola at the bottom.
+Here is a test, then, that you can do with your ears or your eyes. *Do wide and narrow swings keep time with each other?* If so, and if the landscape is smooth, there is a parabola at the bottom.
 
 ::live returns
 

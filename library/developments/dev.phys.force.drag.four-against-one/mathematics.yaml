@@ -1,0 +1,54 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A fall that comes to an end"'
+  claim: If a positive function f of d, v, ρ satisfies f(λd, λμ^(-1)v, νλ^(-3)ρ) = νλμ^(-2) f(d, v, ρ) for all positive numbers, then f(d, v, ρ) = C ρ d²
+    v² with C = f(1, 1, 1). For k, m, g > 0 the only v > 0 with kv² = mg is √(mg/k); with 4m it is twice as large.
+  lean:
+    path: lean/Arche/Developments/FourAgainstOne/Claim1.lean
+    declaration: Arche.Developments.FourAgainstOne.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"What happens at the beginning"'
+  claim: For 0 <= v < W the integral of W/(W² - s²) over [0, v] is (1/2) log((W + v)/(W - v)), and v = W (e^(2u) - 1)/(e^(2u) + 1) = W tanh u if u is this
+    number.
+  lean:
+    path: lean/Arche/Developments/FourAgainstOne/Claim2.lean
+    declaration: Arche.Developments.FourAgainstOne.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"One length decides"'
+  claim: √(1 - e^(-2)) lies between 0.92 and 0.94. For u >= 0 one has u²/2 - u⁴/12 <= log cosh u <= u²/2.
+  lean:
+    path: lean/Arche/Developments/FourAgainstOne/Claim3.lean
+    declaration: Arche.Developments.FourAgainstOne.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The pause on the race
+  claim: Let ℓ, g, h > 0, W = √(gℓ), τ = √(ℓ/g). Let t1(h) be the time at which ℓ log cosh(t/τ) = h and t4(h) the time at which 4ℓ log cosh(t/(2τ)) = 2h.
+    Then t4(h) - t1(h) tends to τ log 2 as h grows beyond every bound.
+  lean:
+    path: lean/Arche/Developments/FourAgainstOne/Claim4.lean
+    declaration: Arche.Developments.FourAgainstOne.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Longer up or longer down?"'
+  claim: Let the push of the air be a continuous function R(v) with R(v) v < 0 for v ≠ 0 and R(0) = 0, and let m v' = -mg + R(v), x' = v on an interval,
+    with x(0) = 0, v(0) > 0 and x(T) = 0 for the first time T > 0. Then there is exactly one time S in (0, T) with v(S) = 0, |v(T)| < v(0), and S < T -
+    S.
+  lean:
+    path: lean/Arche/Developments/FourAgainstOne/Claim5.lean
+    declaration: Arche.Developments.FourAgainstOne.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"If the air were only sticky"'
+  claim: For m, g, b > 0 the solution of m v' = mg - b v with v(0) = 0 is v(t) = W (1 - e^(-t/τ)) with W = mg/b, τ = m/b, and the way is W (t - τ (1 - e^(-t/τ))).
+  lean:
+    path: lean/Arche/Developments/FourAgainstOne/Claim6.lean
+    declaration: Arche.Developments.FourAgainstOne.Claim6.certificate
+    scope: To be written.
+    status: open

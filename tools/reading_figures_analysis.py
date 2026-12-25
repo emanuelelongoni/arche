@@ -924,3 +924,68 @@ with Fig("fade", 130) as f:
     for n in range(48):
         size = [1, .3, .8, .1][n % 4] * (1 + 1.9 * math.exp(-n / 9)) * (1 if n % 3 else -1)
         f.dot(X(n), Y(max(-2.6, min(2.6, size))), "a", 2)
+
+
+# ---------------------------------------------------------------- How can one see whether an infinite sum has a value?
+reading("dev.ana.series.blocks.over-the-edge")
+
+# Four books of length 1. The right end of the k-th from the top is 1/(2k) farther out than that of the next.
+with Fig("pile", 150) as f:
+    unit, edge, top, thick = 104, 132, 24, 17
+    end = [sum(1 / (2 * j) for j in range(k, 5)) for k in range(1, 5)]
+    for k, e in enumerate(end):
+        f.box(edge + unit * (e - 1), top + thick * k, unit, thick, "wash" if k == 0 else "l", r=2)
+        if k == 0:
+            f.box(edge + unit * (e - 1), top, unit, thick, "l", r=2)
+    y = top + 4 * thick
+    f.path(f"M4 {y}H{edge}V{y + 46}", "l")
+    f.line(edge, top - 14, edge, y, "h")
+
+# The terms 1/n as columns, and in each block of doubled length a rectangle of area 1/2.
+with Fig("blocks", 150) as f:
+    wide, high, x0, y0 = 15, 118, 8, 138
+    for k in range(4):
+        f.box(x0 + wide * 2 ** k, y0 - high / 2 ** (k + 1), wide * 2 ** k, high / 2 ** (k + 1), "wash", r=0)
+    for n in range(1, 17):
+        f.box(x0 + wide * (n - 1), y0 - high / n, wide, high / n, "l", r=0)
+
+
+# ---------------------------------------------------------------- May the terms of an infinite sum be moved?
+reading("dev.ana.series.rearrangement.the-head-start")
+
+# The partial sums of 1 - 1/2 + 1/3 - ... from top to bottom, with the value ln 2 as a pale line.
+with Fig("zigzag", 176) as f:
+    X, Y = lambda s: 18 + 220 * s, lambda k: 14 + 17 * k
+    f.line(X(math.log(2)), 4, X(math.log(2)), 172, "h")
+    s, old = 0, (X(0), Y(0))
+    for k in range(1, 10):
+        s += (-1) ** (k + 1) / k
+        new = (X(s), Y(k)); f.line(*old, *new); f.dot(*new, "a" if k % 2 else "b", 3); old = new
+    f.dot(X(0), Y(0), "c", 3.4); f.text(X(0), 34, "0", size=12); f.text(X(1), 18, "1", size=12)
+
+# Steering to 2: the partial sums, step by step.
+with Fig("steer", 150) as f:
+    plus, minus, s, sums = 1, 2, 0, [0]
+    for _ in range(40):
+        if s <= 2:
+            s += 1 / plus; plus += 2
+        else:
+            s -= 1 / minus; minus += 2
+        sums.append(s)
+    X, Y = lambda k: 10 + 236 * k / 40, lambda s: 142 - 57 * s
+    f.line(X(0), Y(2), X(40), Y(2), "h")
+    f.path("M" + "L".join(f"{n1(X(k))} {n1(Y(v))}" for k, v in enumerate(sums)), "l")
+    for k, v in enumerate(sums):
+        f.dot(X(k), Y(v), "a" if v <= 2 else "b", 2)
+
+# The table of products: a square, and in it the triangle of the diagonals.
+with Fig("table", 172) as f:
+    n, u, x0, y0 = 6, 24, 56, 14
+    for i in range(n):
+        for k in range(n):
+            f.box(x0 + u * i, y0 + u * k, u, u, "wash" if i + k < n else "h", r=0)
+    for m in range(n):
+        f.line(x0 + u * (m + .5), y0 + u * .5, x0 + u * .5, y0 + u * (m + .5), "h")
+        for i in range(m + 1):
+            f.dot(x0 + u * (i + .5), y0 + u * (m - i + .5), "a", 2)
+    f.box(x0, y0, u * n, u * n, "l", r=0)

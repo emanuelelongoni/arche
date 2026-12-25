@@ -1,0 +1,113 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "Ask for the way back"
+  claim: The map 1->1, 2->2, 3->4, 6->8 from the divisors of 6 to those of 8 is a bijection that respects divisibility;
+    its inverse does not (2 divides 4, 2 does not divide 3). Of any two divisors of 8 one divides the other; 2 and 3 are
+    divisors of 6 of which neither divides the other. There are 9 pairs (a,b) of divisors of 6 with a dividing b, and 10
+    for 8. The map 1->{}, 2->{2}, 3->{3}, 6->{2,3} from the divisors of 6 to the subsets of {2,3} is a bijection such that
+    a divides b if and only if the image of a is contained in the image of b; it takes greatest common divisors to intersections
+    and least common multiples to unions. There are exactly two such order isomorphisms.
+  lean:
+    path: lean/Arche/Developments/ThereAndBack/Claim1.lean
+    declaration: Arche.Developments.ThereAndBack.Claim1.certificate
+    scope: 'The whole claim: the map to the divisors of 8 is a bijection that respects divisibility, its inverse does not,
+      any two divisors of 8 are comparable and 2 and 3 are not, the numbers of pairs are 9 and 10. The map to the subsets
+      of {2,3} is an isomorphism of orders that takes gcd to intersection and lcm to union, and there are exactly two isomorphisms
+      of these orders.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The quoted sentence on relations and operations
+  claim: 'Let A and B be sets, each with a family of operations of the same finite arities, indexed by the same set, and
+    let f: A -> B be an injective map that respects all operations. If for elements a_1,...,a_n,c of A the operation gives
+    f(c) on f(a_1),...,f(a_n), then it gives c on a_1,...,a_n. If f is a bijection, its inverse respects all operations.
+    In particular this holds for monoids, rings and vector spaces over a field. For relations it fails: a bijection between
+    ordered sets that keeps the order need not have an inverse that does.'
+  lean:
+    path: lean/Arche/Developments/ThereAndBack/Claim2.lean
+    declaration: Arche.Developments.ThereAndBack.Claim2.certificate
+    scope: For all sets with any family of operations of finite arities, constants included, an injective map that respects
+      them reflects every result, and the inverse of a bijective one respects them. For every bijective homomorphism of
+      monoids, of rings and of vector spaces over a field there is an inverse homomorphism. For orders the map from the
+      divisors of 6 to those of 8 is the counterexample.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What does one gain from an isomorphism?"'
+  claim: 'Let f: A -> B be an isomorphism in a category and X any object. Then u -> f o u is a bijection from the arrows
+    X -> A to the arrows X -> B with inverse v -> f^{-1} o v, and w -> w o f is a bijection from the arrows B -> X to the
+    arrows A -> X.'
+  lean:
+    path: lean/Arche/Developments/ThereAndBack/Claim3.lean
+    declaration: Arche.Developments.ThereAndBack.Claim3.certificate
+    scope: In every category, for every isomorphism f from A to B and every object X, composing with f is a bijection from
+      the arrows X to A to the arrows X to B, with composing with the inverse as the way back, and a bijection from the
+      arrows B to X to the arrows A to X.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The answer to "A finite order and itself"
+  claim: 'For a finite partially ordered set P every bijection f: P -> P that keeps the order is an order isomorphism. This
+    is false for infinite P: on the pairs (n,i) with n an integer and i in {0,1}, ordered by (n,i) <= (m,j) iff (n,i) =
+    (m,j), or n = m >= 0, i = 0 and j = 1, which is a partial order, the shift n -> n+1 is a bijection that keeps the order
+    and whose inverse does not.'
+  lean:
+    path: lean/Arche/Developments/ThereAndBack/Claim4.lean
+    declaration: Arche.Developments.ThereAndBack.Claim4.certificate
+    scope: For every finite partially ordered set an order-keeping bijection to itself also reflects the order, and its
+      inverse keeps it; the proof counts pairs as the answer does. The infinite example is shown to be a partial order,
+      and the shift is a bijection that keeps it while its inverse does not, already at (0,0) and (0,1).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The answer to "Which relations can be undone?"
+  claim: 'Let R be a relation from A to B and S a relation from B to A with S o R the identity relation of A and R o S the
+    identity relation of B. Then there is a bijection h: A -> B such that (a,b) is in R iff h(a) = b, and (b,a) is in S
+    iff h(a) = b. Conversely the graph of a bijection is an isomorphism in the category of sets and relations.'
+  lean:
+    path: lean/Arche/Developments/ThereAndBack/Claim5.lean
+    declaration: Arche.Developments.ThereAndBack.Claim5.certificate
+    scope: Relations as sets of pairs with the stated composition satisfy the laws of a category. If R and S undo each other,
+      there is a bijection h such that (a,b) is in R, and (b,a) in S, exactly when h(a) = b; and the graph of every bijection
+      has an inverse relation.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"The same, for whom?"'
+  claim: In the category of positive whole numbers and real matrices (an arrow m -> n has n rows and m columns) an isomorphism
+    from m to n exists only if m = n, and the isomorphisms from n to n are the invertible matrices. In a category made from
+    a preorder, a and b are isomorphic iff a <= b and b <= a; for the integers and divisibility iff b = a or b = -a. In
+    the category of sets and maps an arrow is an isomorphism iff it is a bijection.
+  lean:
+    path: lean/Arche/Developments/ThereAndBack/Claim6.lean
+    declaration: Arche.Developments.ThereAndBack.Claim6.certificate
+    scope: In the category of the numbers 1, 2, 3, ... and real matrices isomorphic numbers are equal, and the isomorphisms
+      from n to n are the invertible matrices. In the category of any preorder a and b are isomorphic exactly when each
+      is at most the other, for integers and divisibility exactly when b = a or b = -a. For sets and maps the isomorphisms
+      are the bijections.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

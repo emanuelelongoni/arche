@@ -1,0 +1,107 @@
+id: grp.repairs.walks.proof
+kind: proof
+cluster: grp-repairs
+status: draft
+title: Carry the lifted word along the walk
+gist: Move the lifts one by one past the representatives, and let every step leave its error on the left.
+body: |-
+  *The idea*
+
+  The definition of a step says $s(x)\,u_j=d_j(x)\,s(xt_j)$. So if one multiplies the lifts in a word one after the other, a representative moves along with the place, and every step leaves its error on the left. If the walk is closed, the representative at the end is $1$, and only the errors are left.
+
+  *The argument*
+
+  *Step 1.* A lifted word is the total of the steps times the representative of its value. This holds for the empty word, since $s(1)=1$. Suppose that it holds for the first $i-1$ letters, with the total $\delta$ and the place $x_{i-1}$. If the next letter is $t_j$, then $\delta\,s(x_{i-1})\,u_j=\delta\,d_j(x_{i-1})\,s(x_i)$. If it is $t_j^{-1}$, then $x_{i-1}=x_it_j$, so $s(x_i)\,u_j=d_j(x_i)\,s(x_{i-1})$, and hence $\delta\,s(x_{i-1})\,u_j^{-1}=\delta\,d_j(x_i)^{-1}\,s(x_i)$. In both cases the claim holds for $i$ letters. This is (a).
+
+  *Step 2.* The normalised sections are the functions $c(x)\,s(x)$ with $c(1)=1$, and their steps are $c(x)\,d_j(x)\,c(xt_j)^{-1}$. If $s'$ is a normalised section, then $c(x)=s'(x)\,s(x)^{-1}$ lies in $N$ and $c(1)=1$. Conversely $c(x)\,s(x)$ lies over $x$. Its step is $c(x)\,s(x)\,u_j\,s(xt_j)^{-1}\,c(xt_j)^{-1}$. This is (b).
+
+  *Step 3.* If all steps of $s'=cs$ are $1$, then $s'$ is a homomorphism with $s'(t_j)=u_j$. Now $s'(xt_j)=s'(x)\,u_j$ for all $x$ and $j$. With $xt_j^{-1}$ in place of $x$ this gives $s'(xt_j^{-1})=s'(x)\,u_j^{-1}$. Let $y$ be the value of a word, and let $w$ be the product of the lifts in it. Then $s'(xy)=s'(x)\,w$ for every $x$. For $x=1$ this says $s'(y)=w$. So $s'(xy)=s'(x)\,s'(y)$. Every $y\in Q$ is the value of a word, because the $t_j$ generate $Q$. For $y=t_j$ we get $s'(t_j)=u_j$.
+
+  *Step 4.* If $\sigma$ is a homomorphism as in 3, the total along every closed word is $1$. By Step 1 the total is the product of the lifts $u_j^{\pm1}=\sigma(t_j)^{\pm1}$ in the word. This is the value of $\sigma$ at the value of the word, which is $1$.
+
+  *Step 5.* If the total along every closed word is $1$, there is exactly one $c$ for which all steps are $1$. Let two words have the same value $x$. One of them followed by the inverse of the other is closed, so by Step 1 the product of its lifts is $1$. Hence both words have the same product of lifts. Call it $\sigma(x)$. It lies over $x$, and $\sigma(1)=1$. Continuing a word by the letter $t_j$ gives $\sigma(xt_j)=\sigma(x)\,u_j$, so all steps of the section $\sigma$ are $1$. By Step 2 it has the form $c(x)\,s(x)$. If $c'(x)\,s(x)$ is another section with all steps $1$, then by Step 3 it is a homomorphism with the same values at the generators, so it is $\sigma$, and $c'=c$. With Steps 3 and 4 this proves (c). Step 3 also gives uniqueness of $\sigma$, since a homomorphism is known from its values at generators, and it shows $\sigma=cs$.
+
+  *Step 6.* If every relator gives the total $1$, then 3 holds. By Step 1 the product of the lifts along each relator is $1$. So by [[grp.free.von-dyck]] there is a homomorphism $\sigma\colon Q\to G$ with $\sigma(t_j)=u_j$. The homomorphisms $\pi\circ\sigma$ and the identity agree at the generators, so $\pi(\sigma(x))=x$. Conversely every relator is a closed word. A cyclic group of order $n$ is presented by $t$ and the relator $t^n$. This is (d).
+
+  *Step 7.* Under the hypotheses of (e) the steps are differences on a graph, and they come from heights if and only if they can all be made $1$. Since $t_j\ne1$, no vertex is joined to itself. Suppose that the ordered pair $(x,y)$ gets a value in two ways. If $y=xt_i=xt_j$, then $i=j$. If $y=xt_i$ and $x=yt_j$, then $t_it_j=1$, so $t_i=t_j^{-1}$. For $i\ne j$ this is excluded, and for $i=j$ it says $t_j^2=1$, which is excluded too. So every ordered pair of neighbours has exactly one value, and the two directions have inverse values. Written with $+$ for the group $N$, the steps are $1$ for the section $cs$ if and only if $c(x)+d_j(x)-c(xt_j)=0$, that is, $d_j(x)=c(xt_j)-c(x)$, for all $x$ and $j$. So $c$ is a function with these differences and with the neutral element as its value at $1$. If there are heights, one can subtract their value at the vertex $1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/cocycle.yaml
+  original: true
+references: []
+proves: grp.repairs.walks
+requires:
+- atom: grp.repairs.steps
+  capability: apply
+  reason: The definition of a step, solved for the product of a representative and a lift.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: For a presented group a homomorphism is determined by images of the generators that satisfy the relators.
+- atom: comb.heights.differences
+  capability: apply
+  reason: Part (e) compares with differences that come from heights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A lifted word is the total of the steps times the representative of its value.
+  title: A lifted word is its total times a representative
+- id: s2
+  output: The normalised sections are the functions $c(x)\,s(x)$ with $c(1)=1$, and their steps are $c(x)\,d_j(x)\,c(xt_j)^{-1}$.
+  title: Other sections
+- id: s3
+  output: If all steps of $s'=cs$ are $1$, then $s'$ is a homomorphism with $s'(t_j)=u_j$.
+  title: From a repair to a homomorphism
+  after:
+  - s2
+- id: s4
+  output: If $\sigma$ is a homomorphism as in 3, the total along every closed word is $1$.
+  title: From a homomorphism to closed words
+  after:
+  - s1
+- id: s5
+  output: If the total along every closed word is $1$, there is exactly one $c$ for which all steps are $1$.
+  title: From closed words to a repair
+  after:
+  - s1
+  - s2
+  - s3
+- id: s6
+  output: If every relator gives the total $1$, then 3 holds.
+  title: Relators are enough
+  after:
+  - s4
+  - s5
+- id: s7
+  output: Under the hypotheses of (e) the steps are differences on a graph, and they come from heights if and only
+    if they can all be made $1$.
+  title: The graph
+  after:
+  - s2
+  - s5
+hypotheses:
+- hypothesis: $N$ is normal.
+  used_in:
+  - s1
+  note: It makes $Q$ a group.
+- hypothesis: $N$ is abelian, in part (e).
+  used_in:
+  - s7
+- hypothesis: The $t_j$ generate $Q$.
+  used_in:
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/Repairs/Walks.lean
+  declaration: Arche.Lessons.Repairs.Walks.walks
+  scope: All parts (a) to (e), for any normal subgroup N of any group G, any index set J, elements t_j that generate
+    G/N and lifts u_j, by the seven steps of the prose; words are lists of letters t_j or their inverses, and places,
+    factors and totals are those of grp.repairs.steps (`Basic.lean`). In (d) "presented" means an isomorphism from
+    Mathlib's presented group that sends the generators to the t_j, the homomorphism comes from von Dyck's theorem,
+    and the presentation of a cyclic group of finite order n by the relator t^n is proved (`cyclic_presented`).
+    In (e), with N abelian and written additively, it is proved that every ordered pair of neighbours has exactly
+    one value, that the values are differences in the sense of comb.heights.differences, that they come from heights
+    if and only if a repair c exists, and that the heights with the neutral value at the vertex 1 are exactly the
+    repairs c.

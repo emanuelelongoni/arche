@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-71 atoms that the proposed readings need and the library does not hold: 53 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+69 atoms that the proposed readings need and the library does not hold: 51 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -19,14 +19,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 
-4 atoms.
+2 atoms.
 
 ### Groups in iteration 3
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Universal central extensions exist exactly for perfect groups, and the kernel is the Schur multiplier | Which groups cover a given group centrally? | The last reading stops at examples without it. |
-| statement | The formula of Hopf for the second homology of a group given by a presentation | Which groups cover a given group centrally? | Joins extensions to presentations; the bridge is drawn in the atlas and nothing carries it. |
 | definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
 | statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 

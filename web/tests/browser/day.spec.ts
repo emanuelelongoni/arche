@@ -126,9 +126,26 @@ test("the first day tells its story, and what can be tried in it works", async (
   await expect(page.locator(".ways a").first()).toHaveAttribute("href", /^\/read\//);
 });
 
+test("the story opens on a press, at its own address too, and closes again", async ({ page }) => {
+  await at(page, "2026-12-26T10:00:00");
+  await page.goto("/");
+  await expect(page.locator(".ways")).toBeVisible();
+  await expect(page.locator(".story")).toHaveCount(0);
+  await page.getByRole("link", { name: "Read the story" }).click();
+  await expect(page.locator(".story h2")).toBeInViewport();
+  await page.goBack();
+  await expect(page.locator(".story")).toHaveCount(0);
+  await page.goto("/day/2026-12-25#story");
+  await expect(page.locator(".story h2")).toBeInViewport();
+  await page.getByRole("button", { name: "Close the story" }).click();
+  await expect(page.locator(".story")).toHaveCount(0);
+  await expect(page).toHaveURL(/2026-12-25$/);
+  await expect(page.getByRole("link", { name: "Read the story" })).toBeFocused();
+});
 test("on the second day a key pressed often enough forgets where it began", async ({ page }) => {
   await at(page, "2026-12-26T10:00:00");
   await page.goto("/");
+  await page.getByRole("link", { name: "Read the story" }).click();
   const row = page.locator(".cosine li");
   for (const start of ["3", "-1987"]) {
     await page.getByLabel("Any number").fill(start);
@@ -142,6 +159,7 @@ test("on the second day a key pressed often enough forgets where it began", asyn
 test("on the third day seven lamps say which of them was switched", async ({ page }) => {
   await at(page, "2026-12-27T10:00:00");
   await page.goto("/");
+  await page.getByRole("link", { name: "Read the story" }).click();
   const figure = page.locator(".seven");
   await figure.getByRole("button", { name: "Lamp 2" }).click();
   await figure.getByRole("button", { name: "The message is written" }).click();

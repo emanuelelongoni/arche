@@ -178,7 +178,7 @@ Add up the notes along a closed walk.
 
 *In a tree* every choice of notes fits. For there is exactly one path from $o$ to $x$, and one may take the sum along it as $p(x)$. If $x$ and $y$ are neighbours, then the path from $o$ to one of them goes through the other. For if the path to $x$ does not visit $y$, then with the edge $xy$ it becomes the path to $y$. So the equation for $xy$ holds.
 
-In general take a spanning tree. Its $n - 1$ notes may be chosen freely, and they determine all differences. Each of the $m - n + 1$ other edges then gives one condition. So the number of holes is the number of [tests that the notes have to pass](/read/dev.lin.systems.obstruction.no-solution).
+In general take a spanning tree. Its $n - 1$ notes may be chosen freely, and they determine all differences. Each of the $m - n + 1$ other edges then gives one condition. So the number of holes is the number of [tests that the notes have to pass](/read/dev.lin.systems.obstruction.no-solution). Can they also tell [which note is wrong](/read/dev.comb.heights.loops.which-sign-is-wrong)?
 :::
 
 :::write rings proof | Which bottles are possible?

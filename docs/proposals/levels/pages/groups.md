@@ -858,7 +858,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [What does the twist of a semidirect product do?](#complements): The equation contains the action.
    - *Needs* [What makes a section a homomorphism?](#complements): Each $d$ corrects one section into another.
    - *Helped by* [How many conjugates has a subgroup or an element?](#orbit-counting): The number of conjugates is an index.
-   - *Leads to* [When may a better choice be made?](#cocycle): The same measure, taken of sections that are not homomorphisms.
+   - *Leads to* [When can the error be chosen away?](#cocycle): The same measure, taken of sections that are not homomorphisms.
    - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): If $N$ is abelian, the functions $d$ can be added, but no complement is singled out as zero. Points without an origin are in the same position, since only their differences can be added.
 5. **How does one show that a normal subgroup has no complement?** **Exists:** `dev.grp.products.complements.no-copy-inside`. 2 atoms.
    - *Answer:* By a subgroup that cannot be avoided, for instance. In $Q_8$ every nontrivial subgroup contains $-1$, so only the trivial subgroup and the whole group have complements. The cause can also be subtler, and then the order of an element or a count reveals it. A subgroup isomorphic to $G/N$ proves nothing by itself.
@@ -916,16 +916,132 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
 
 ### What does a choice of representatives leave behind when it is not a homomorphism?
 
-1. **What does a section fail by?** 10 atoms.
-   - *Needs, traced:* [What does an isomorphism keep?](#homs)
-2. **When may a better choice be made?** 5 atoms.
-3. **Why do coprime orders always split?** 6 atoms.
-   - *Needs, traced:* [Which subgroups does every symmetry keep?](#aut) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [How large is a product of two subgroups?](#fibres) · [What does the diamond of subgroups say?](#homs) · [Which subgroups does a quotient have?](#homs)
-4. **What does the group law of cohomology add up?** 7 atoms.
-5. **Which groups cover a given group centrally?** 8 atoms.
-   - *Needs, traced:* [What does a section fail by?](#cocycle) · [Why do coprime orders always split?](#cocycle) · [What can commute with an irreducible action?](#complete-reducibility) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does dividing out the kernel leave?](#homs) · [What do commutators measure?](#solvable)
-   - *Missing, statement:* Universal central extensions exist exactly for perfect groups, and the kernel is the Schur multiplier. The last reading stops at examples without it.
-   - *Missing, statement:* The formula of Hopf for the second homology of a group given by a presentation. Joins extensions to presentations; the bridge is drawn in the atlas and nothing carries it.
+An element of the normal subgroup for each pair of cosets. This table of errors is not arbitrary, because multiplication in the group is associative. If the normal subgroup is abelian and the action of the quotient on it is fixed, every table that passes this one test comes from a group, another choice changes the table in a known way, and what no choice can remove is a class. The classes for one fixed action can be added. The choice can be repaired exactly if the class is zero, and this is always so if the orders of the normal subgroup and the quotient are finite and coprime.
+
+*What belongs here.* A reading belongs if it chooses representatives of a quotient group and studies by how much they fail to multiply correctly. If there is a complement and the question is how many there are, it belongs with complements. Cohomology in all degrees, with its long sequence, is an inquiry of its own.
+
+1. **What does a section fail by?** 3 atoms.
+   - *Answer:* By $f(x,y)=s(x)\,s(y)\,s(xy)^{-1}$, an element of the normal subgroup $A$ for each pair. If $A$ is abelian, the two ways to bracket three factors force $x\cdot f(y,z)+f(x,yz)=f(x,y)+f(xy,z)$, and another choice of representatives adds $c(x)+x\cdot c(y)-c(xy)$ to $f$.
+   - *Opening:* The square root of $-1$ times itself is $-1$. But $(-1)(-1)=1$, and the square root of $1$ is $1$. On the unit circle halve the angle, taken greater than $-180$ and at most $180$ degrees. For two points in the right half, within less than $90$ degrees of $1$, the root of the product is the product of the roots. Where does it go wrong, and can one put it right?
+   - *Afterwards the reader can* write down the table of errors of a section, and check the equation that it satisfies
+   - *Afterwards the reader can* compute how the table changes with the choice
+   - *Afterwards the reader can* show that no choice of square roots on the unit circle respects all products
+   - *Afterwards the reader can* tell a table that is not zero from an extension that does not split
+   - *Needs* [What makes a section a homomorphism?](#complements): Sections, and that a homomorphic one is a complement.
+   - *Needs* [What does the twist of a semidirect product do?](#complements): How a representative conjugates the normal subgroup.
+   - *Helped by* [When do differences come from heights?](combinatorics.md#graph-means): There too every part is right and the whole need not be, and a value on pairs may come from a function of single places.
+   - *Leads to* [Which tables of errors come from a group?](#cocycle): The equation was forced on the table. Is it also enough?
+   - *Leads to* [What can be lifted?](topology.md#coverings): The squaring map of the circle is a covering with two sheets. The witness proves that no continuous choice of square roots exists, because a continuous choice with the value $1$ at $1$ would have to respect the product $(-1)(-1)$.
+   - *For the writer:* The wrong turn: blame the jump at $-1$ and move it to another place. The errors move too. The page must reach the point $(-1,-1)$ by itself: both roots of $-1$ have the square $-1$, so no choice helps there. Second trap: one wrong product does not show that there is no homomorphic section. On the dial with ten positions the choice $3$ is wrong and the choice $5$ is right. A finite version for the drills: the fourth roots of unity with the eighth roots over them; with half angles in $(-90,90]$ degrees four of the nine products of elements other than $1$ are wrong, $(i,-1)$, $(-1,i)$, $(-1,-1)$, $(-i,-i)$. The atoms write the kernel map as $i$; choose another letter on this page, where $i$ is a number. Do not open with the carry, since the reading on sequences of modules does. The last part of the witness needs the intermediate value theorem; it can stand as a tangent, and the claim itself can be told with angles alone. That conjugation by a lift does not depend on the lift has to be proved here, because the earlier page conjugated by a complement. Both examples so far have the trivial action. For another one take the maps $x\mapsto ax+b$ modulo $7$ with $a=1,2,4$ and the representatives $x$, $2x+1$, $4x$: the errors are $f(2,2)=3$, $f(2,4)=1$, $f(4,2)=4$, $f(4,4)=6$. On the dial the error of the choice $3$ is the position $6$; the atom writes it as $3$ in the group with five elements. Notation for all pages of this inquiry: the identity is $e$, and $0$ in additive examples; $A$ is a subgroup of $G$ without a name for the inclusion; one writes $+$ in tables and a product in $G$; $s$ is a section, $m$ a reflection, $t$ a generator of the quotient; another section is always $c(x)\,s(x)$.
+2. **Which tables of errors come from a group?** 3 atoms.
+   - *Answer:* Let $Q$ act on an abelian group $A$. A table $f$ with $f(1,y)=f(x,1)=0$ comes from a group exactly if it satisfies the equation of the last reading. The group consists of the pairs $(a,x)$ with the product $(a+x\cdot b+f(x,y),\,xy)$. Extensions with this action are the same, up to equivalence, exactly if their tables differ by a change of representatives.
+   - *Opening:* Take pairs of a remainder modulo $3$ and a bit. Multiply $(a,x)(b,y)=(a\pm b,\,x+y)$, with the minus sign if $x=1$, and add $1$ to the first entry if $x=y=1$. There is an identity, and in the table of products each element occurs once in each row and each column. But for $u=(0,1)$ the products $(uu)u$ and $u(uu)$ are different.
+   - *Afterwards the reader can* build a group from an action and a table, and find its inverses
+   - *Afterwards the reader can* reject a table with one triple
+   - *Afterwards the reader can* say when two extensions are equivalent, and why isomorphic groups can be inequivalent extensions
+   - *Needs* [What does a section fail by?](#cocycle): The equation, and the change by another choice.
+   - *Leads to* [When can the error be chosen away?](#cocycle): Among all tables, which are the changes of the zero table?
+   - *Leads to* [What happens if the digits go on to the left?](numbers.md#approximations): The remainders modulo $100$ are built from two copies of the remainders modulo $10$ with the carry as the table. This is a case of the theorem, and going on without end gives the numbers with infinitely many digits.
+   - *For the writer:* The wrong turn: count classes and believe that one has counted groups. For $C_3$ by $C_3$ with the trivial action there are three classes and two groups. Here show only that there are at least three: the cube of a lift does not depend on the lift. That there are no more comes with the reading on cyclic quotients. It breaks at the word "same": an equivalence is the identity on both ends, and on $\mathbb Z/9$ no multiplication $x\mapsto ux$ can be $1$ on the subgroup and $-1$ on the quotient. In the opening without the extra $1$ the group is $S_3$; without the sign it is cyclic of order $6$. The first has the action and the second the table; the opening has both, and they do not fit. In the opening write $1,t$ or $e,t$ for the bit, since $f(1,y)=0$ speaks of the identity. Modulo $4$ the extra entry $2$ does fit the sign, and gives the quaternion group. Say "class", and give the usual name of the group of classes in the margin.
+3. **When can the error be chosen away?** 2 atoms.
+   - *Answer:* Exactly if the class of the table is zero. In practice one lifts generators and tests relations. Representatives with the values $u_j$ at generators can be completed to a homomorphism exactly if each relation that holds between the generators holds for the $u_j$ too.
+   - *Opening:* In the symmetries of a square put each one together with its half turn. There is no complement, as we have seen. How nearly can one succeed? The quotient has four elements, and three of them are not the identity. Choose a representative for each of the three, and look at their nine products. There are eight ways to choose, and in each of them exactly four products are wrong.
+   - *Afterwards the reader can* decide by relations whether lifts of generators extend to a homomorphism
+   - *Afterwards the reader can* find a relation that no choice of lifts satisfies
+   - *Afterwards the reader can* tell an error that a better choice removes from one that stays
+   - *Needs* [Which tables of errors come from a group?](#cocycle): Classes of tables, and the zero class.
+   - *Needs* [What makes a section a homomorphism?](#complements): For a cyclic quotient one equation decided there.
+   - *Helped by* [When do differences come from heights?](combinatorics.md#graph-means): The test on closed walks is the one used here.
+   - *Leads to* [Which groups have a given cyclic quotient and a given abelian kernel?](#cocycle): With one generator there is one relation. How much can its failure be changed?
+   - *Leads to* [When do differences come from heights?](combinatorics.md#graph-means): This is a theorem and not only a likeness. Let the normal subgroup be abelian, and let no generator be the identity, its own inverse, another generator or the inverse of another generator. Then the errors along the generators are differences on a graph whose vertices are the elements of the quotient. They come from heights exactly if the choice can be repaired without changing the lifts of the generators.
+   - *Leads to* [How many solutions does a system of linear equations have?](linear.md#elimination): For an abelian normal subgroup the equation for the correction $c$ is additive. So its solutions are none, or one solution plus all solutions of the equation with zero on the right, as for linear equations.
+   - *For the writer:* The wrong turn: repair one product after the other. Each product except one can be made right by itself, and yet they are never all right. Problem: x.grp.repairs.nine-products. The page shows only the table of the eight choices and the number four, and must leave the reason, and which product it is, to the problem. In the opening every generator has order two, so the graph of part (e) does not exist there: a step and the step back add up to the half turn. Draw arrows instead of edges, and say so. The likeness to heights is shown on $\mathbb Z/12$ over $\{0,4,8\}$: with the representatives $0,1,2,3$ and the lift $1$ the four steps are $0,0,0,4$, and the lifts $1,5,9$ have the totals $4,8,0$. For the failure one needs only that homomorphisms keep relations. For a finite cyclic quotient prove on the page that $u^n=e$ is enough: the exponents in a closed word add up to a multiple of $n$. The general test on relators uses the theorem of von Dyck, which no finished page has; put it in the margin. In (b) of the theorem the lifts $u_j$ stay fixed. This is why the correction appears without the action.
+4. **Which groups have a given cyclic quotient and a given abelian kernel?** 2 atoms.
+   - *Answer:* Let $A$ be abelian, and let the quotient have finite order $n$ and the generator $t$. If $u$ lies over $t$, then $u^n$ is an element of $A$ that $t$ fixes. Changing $u$ by $b$ changes $u^n$ by $b+t\cdot b+\cdots+t^{n-1}\cdot b$. What remains of $u^n$ after all these changes decides the extension, and every fixed element occurs.
+   - *Opening:* The dihedral and the quaternion group of order $8$ both have a cyclic subgroup of order $4$, and in both every other element inverts it. Square one of the other elements. In one group the result is always $e$, in the other it is always $-1$. No choice changes that.
+   - *Afterwards the reader can* list the extensions of an abelian group by a finite cyclic group with a given action
+   - *Afterwards the reader can* find all groups with a cyclic subgroup of index two and small order
+   - *Afterwards the reader can* say how the answer depends on the action
+   - *Needs* [When can the error be chosen away?](#cocycle): One relation decides whether there is a homomorphic section.
+   - *Leads to* [How does one add two extensions?](#cocycle): What remains of $u^n$ can be added. What does this do to the groups?
+   - *Leads to* [What can be said about an element of norm one?](fields.md#kummer): For a field extension with a cyclic group the sum becomes a product, the norm, and the elements that are fixed form the smaller field.
+   - *For the writer:* The wrong turn: believe that the two groups $A$ and $Q$ decide the number of classes. For $C_8$ with a quotient of order two there are $2,1,1,2$ classes if $t$ acts as multiplication by $1,3,5,7$. For the four-group there are four if the action is trivial and one if two elements are exchanged. Write $N$ for the sum $b+t\cdot b+\cdots$ only here. Problem: x.grp.extensions.factor-sets.14, all groups of order $16$ with a cyclic subgroup of order $8$.
+5. **Why do coprime orders always split?** 4 atoms.
+   - *Answer:* Let $A$ be a finite abelian normal subgroup and let the quotient have finite order $n$. Add the equation for the table over its last variable: $n$ times the table is always a change of representatives. If $n$ is coprime to $|A|$, one can divide by $n$ in $A$, and the table itself can be chosen away. The same sum with one variable less shows that all complements are conjugate.
+   - *Opening:* From the remainders modulo $15$ choose $0,1,2,3,4$ as representatives modulo $5$. They are no subgroup, since $3+4=7$. Add up the errors in each row, find the multiple of $5$ that taken five times gives this sum, and subtract it. The new representatives are $0,6,12,3,9$.
+   - *Afterwards the reader can* repair a section by averaging, in a given example
+   - *Afterwards the reader can* prove that a finite group splits over an abelian normal subgroup of order coprime to its index
+   - *Afterwards the reader can* say where the proof uses finite, abelian and coprime
+   - *Needs* [When can the error be chosen away?](#cocycle): A class is zero exactly if there is a homomorphic section.
+   - *Needs* [What is a complement?](#complements): Two of three conditions make a complement.
+   - *Needs* [How many complements are there?](#complements): Complements differ by functions $d$, and conjugate ones by special functions.
+   - *Needs* [Why do all the cosets of a subgroup have the same size?](#fibres): The order of a subgroup divides the order of the group.
+   - *Leads to* [What if the normal subgroup is not abelian?](#cocycle): Which of the steps needed an abelian subgroup?
+   - *Leads to* [What does averaging buy?](#complete-reducibility): The same computation. A projection onto an invariant subspace fails to commute with a finite group by a function that satisfies the equation for $d$. If the order of the group is not zero in the field, one can divide, and an invariant complement appears.
+   - *For the writer:* The wrong turn: "$n$ times the table can be chosen away, so the table can". It breaks at the division: for $\{0,2\}$ in $\mathbb Z/4$ twice the table is zero, and nothing follows. Problem: x.grp.repairs.projection. In the opening the sums of the rows are $0,5,10,0,5$, and the corrections to subtract are $0,10,5,0,10$. An earlier page finds the representative $6$ at once, because the quotient is cyclic; so say that the sum works for every quotient, and show the maps $x\mapsto ax+b$ modulo $7$ too, where the corrected maps are $2x+2$ and $4x+6$, which both fix $5$. For the orders use "two of three conditions" from the reading on complements. The example in the alternating group depends on the order of composition; it fits a drill better.
+6. **How does one add two extensions?** 2 atoms.
+   - *Answer:* Take the pairs of elements that lie over the same element of $Q$, and identify $(a,0)$ with $(0,a)$ for $a\in A$. Both extensions must have the same action. The table of the result is the sum of the tables, so the classes of extensions with a given action form an abelian group. Its zero is the class of the split extension. The opposite of an extension has the same group and the same projection, but $a$ is sent to where $-a$ went before.
+   - *Opening:* The dihedral group and the quaternion group of order $8$ both contain a cyclic subgroup of order $4$ that every other element inverts. Add them as extensions, and the sum is the quaternion group. Add the quaternion group to itself, and the dihedral group comes out.
+   - *Afterwards the reader can* add two extensions by hand and recognise the sum
+   - *Afterwards the reader can* find the zero and the opposite of an extension
+   - *Afterwards the reader can* say why the two actions must agree
+   - *Needs* [Which groups have a given cyclic quotient and a given abelian kernel?](#cocycle): The classes for a cyclic quotient, by which one recognises the sum.
+   - *Needs* [What does a product receive, and what does it send?](#direct): Pairs of elements, and maps into a product.
+   - *Helped by* [Why do coprime orders always split?](#cocycle): The order of the quotient, if finite, times any class is zero.
+   - *Leads to* [What does a short sequence of modules give?](#higher-cohomology): The elements that the action fixes, the homomorphic sections of a split extension up to conjugation by $A$, and the classes of extensions are the first three of an endless list.
+   - *Leads to* [What does a pair of extensions add up to?](algebra.md#extensions-modules): For modules there is a sum of extensions with the same recipe. That the two agree where both make sense is not proved here, so for now this is a likeness.
+   - *For the writer:* The wrong turn: add the dihedral group and the cyclic group of order $8$ over their cyclic subgroups of order $4$. It breaks where one divides: the actions differ, and the subgroup of the $(a,-a)$ is not normal in the pairs.
+7. **Which groups cover a given group centrally?** 5 atoms.
+   - *Answer:* If $A$ is central, squares and commutators of lifts do not depend on much. For an abelian quotient the commutator of two lifts depends only on the elements below, and this gives a bilinear map. For $A$ of order $2$ and the four-group as quotient, the squares of the lifts give a quadratic form, and the form is the class. There are eight classes and four groups.
+   - *Opening:* Two matrices, $X$ which exchanges the coordinates and $Z$ which changes the sign of the second one. $XZ=-ZX$. Up to a factor they commute. Multiply $X$ and $Z$ by any numbers other than $0$ you like: they will never commute.
+   - *Afterwards the reader can* read from squares and commutators of lifts which of the four groups one has
+   - *Afterwards the reader can* show that a quotient that is abelian up to factors cannot always be made abelian by factors
+   - *Afterwards the reader can* list the central extensions by a finite cyclic group
+   - *Needs* [Which groups have a given cyclic quotient and a given abelian kernel?](#cocycle): The cyclic case, and squares of lifts.
+   - *Needs* [What are the groups of order up to fifteen?](#small-groups): The names of the groups of order $8$.
+   - *Leads to* [Is there one cover above all others?](#cocycle): Is there one central extension from which all others come?
+   - *For the writer:* The eight forms give the elementary abelian group once, $C_4\times C_2$ three times, $D_4$ three times and $Q_8$ once. The wrong turn: the commutator pairing alone should decide. It does not, since $D_4$ and $Q_8$ have the same one. Prove the two identities for commutators with a central value on the page; no finished reading has them. Of the last atom show parts (a) and (c); part (b) belongs to higher cohomology.
+8. **What if the normal subgroup is not abelian?** *(tangent)* 2 atoms.
+   - *Answer:* Then the average is in general not defined, since a product of errors can depend on their order. But if $N$ is a finite normal subgroup whose order is coprime to its finite index, there is still a complement. One goes down to smaller groups, by the normaliser of a Sylow subgroup and by dividing out its centre, until the kernel is abelian.
+   - *Opening:* The matrices with two rows, entries modulo $3$ and determinant $1$ form a group of order $24$ with a normal subgroup of order $8$, the quaternion group. The quotient has order $3$. Average the errors of a section as before. In which order does one multiply them? And yet there is a complement: the powers of the matrix with the rows $(1,1)$ and $(0,1)$.
+   - *Afterwards the reader can* say which two steps of the averaging fail
+   - *Afterwards the reader can* prove the existence of a complement by induction on the order
+   - *Afterwards the reader can* recognise a complement by its order alone
+   - *Needs* [Why do coprime orders always split?](#cocycle): The induction ends there.
+   - *Needs* [What does the normaliser of a Sylow subgroup contain?](#sylow): The argument of Frattini.
+   - *Needs* [Why is there a subgroup of the full power of $p$?](#sylow): Sylow subgroups of the kernel.
+   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): A nontrivial group of prime power order has a centre that is not trivial.
+   - *Needs* [Which subgroups does a quotient have?](#homs): One passes to quotients and back.
+   - *Needs* [What does the diamond of subgroups say?](#homs): It compares the quotient of the normaliser with that of the group.
+   - *Leads to* [How many groups have order $pq$?](#small-groups): In a group of order $pq$ with primes $p<q$ the normal subgroup of order $q$ has the index $p$. The two orders are coprime, so the splitting used there is a case of this theorem, already with an abelian kernel.
+   - *For the writer:* Used and not shown before: the centre of a normal subgroup is normal in the whole group. Prove it on the page in one line. Conjugation by a lift depends on the lift once $N$ is not abelian; this is the second step that fails.
+9. **Is there one cover above all others?** *(tangent)* 2 atoms.
+   - *Answer:* Exactly for perfect groups, those that are generated by commutators. The kernel of the universal central extension is then the second homology group. The formula of Hopf expresses this group by the generators and relations of any presentation.
+   - *Opening:* The dihedral and the quaternion group of order $8$ both lie centrally over the four-group. Look for one central extension of the four-group from which exactly one map leads to each of the others, where a map has to respect the projections to the four-group. Suppose that you have found it. Can you change one of its maps a little?
+   - *Afterwards the reader can* show that a group with a universal central extension is perfect
+   - *Afterwards the reader can* build the universal central extension of a perfect group from a presentation
+   - *Needs* [Which groups cover a given group centrally?](#cocycle): Central extensions and commutators of lifts.
+   - *Needs* [Which maps does a free group allow?](#free): Free groups and maps out of them.
+   - *Needs* [What do commutators measure?](#solvable): The subgroup of commutators.
+   - *Helped by* [Where is the best solution simply the first one?](categories.md#best-solution): The universal extension is a best solution in that sense.
+   - *Leads to* [How do coverings match subgroups?](topology.md#coverings): The universal covering of a space has a similar name and a similar property. No theorem here connects the two.
+   - *For the writer:* This reading waits for the readings on free groups and on commutators.
+
+<a id="higher-cohomology"></a>
+
+### What comes after fixed elements, homomorphic sections and classes of extensions?
+
+1. **What does a short sequence of modules give?** 3 atoms.
+   - *Needs, traced:* [Which groups have a given cyclic quotient and a given abelian kernel?](#cocycle) · [What does a subgroup know about the cohomology of the group?](#higher-cohomology)
+2. **What does a subgroup know about the cohomology of the group?** 3 atoms.
+   - *Needs, traced:* [What does the transfer map compute?](#fusion)
+
+<a id="centre-commutators"></a>
+
+### How far do the centre and the commutators determine each other?
+
+1. **When does a large centre leave few commutators?** 3 atoms.
+   - *Needs, traced:* [What can commute with an irreducible action?](#complete-reducibility) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [What do the subgroups look like as graphs?](#free) · [What does the transfer map compute?](#fusion) · [What does dividing out the kernel leave?](#homs) · [How do indices multiply and intersect?](#index) · [What do centralisers and normalisers hold?](#quotient-group) · [What do commutators measure?](#solvable)
 
 ## Taking apart
 

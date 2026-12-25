@@ -321,7 +321,7 @@ What a construction loses, and how to keep account of it.
 2. **What do Tor and Ext continue?** 6 atoms.
    - *Needs, traced:* [What does chasing a diagram really prove?](#exact)
 3. **What is common to extensions of modules and of groups?** *(bridge)* 5 atoms.
-   - *Needs, traced:* [What does a section fail by?](groups.md#cocycle)
+   - *Needs, traced:* [Which tables of errors come from a group?](groups.md#cocycle)
    - Joins: [What does a choice of representatives leave behind when it is not a homomorphism?](groups.md#cocycle)
    - *Missing, comparison:* The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used. The bridge's whole content.
 

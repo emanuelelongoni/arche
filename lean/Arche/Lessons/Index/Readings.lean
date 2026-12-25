@@ -13,5 +13,9 @@ import Arche.Lessons.Linear.SmallerIndex
 import Arche.Lessons.Linear.UniqueByPivots
 import Arche.Lessons.LinearSystems.RankCriterion
 import Arche.Lessons.LinearSystems.Rises
+import Arche.Lessons.Repairs.FalseNear
+import Arche.Lessons.Repairs.NineProducts
+import Arche.Lessons.Repairs.Projection
+import Arche.Lessons.Repairs.Walks
 
 -- Certificates of the entries that the readings needed.

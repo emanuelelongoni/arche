@@ -16,13 +16,13 @@ body: |-
 
   *Step 2.* We have $P=K$. Suppose that $P$ contains an element outside $K$. Among its iterated squares there is a last one outside $K$. Call it $b$. Then $b\notin K$ and $b^2\in K$. So $K(b)$ has degree $2$ over $K$ and $a$ has degree $2$ over $K(b)$. Let
   $$a^2+s'a+t'=0,\qquad s',t'\in K(b) .$$
-  Squaring gives $a^4+s'^2a^2+t'^2=0$. The square of an element $u+vb$ of $K(b)$ with $u,v\in K$ is $u^2+v^2b^2\in K$. So $X^4+s'^2X^2+t'^2$ is a polynomial over $K$ with the root $a$, of degree $4$ and with leading coefficient $1$. The minimal polynomial is the only one of this kind. So $s'^2=s$ and $t'^2=t$. Then $K(b)$, which has degree $2$, contains the square roots of $s$ and $t$. Together these have degree $4$ over $K$, a contradiction.
+  Squaring gives $a^4+s'^2a^2+t'^2=0$. The square of an element $u+vb$ of $K(b)$ with $u,v\in K$ is $u^2+v^2b^2\in K$. So $X^4+s'^2X^2+t'^2$ is a polynomial over $K$ with the root $a$, of degree $4$ and with leading coefficient $1$. The minimal polynomial is the only one of this kind. So $s'^2=s$ and $t'^2=t$. Then $K(b)$, which has degree $2$, contains square roots $s'$ of $s$ and $t'$ of $t$. But $K(s')=\mathbb F_2(s',t)$ is the field of rational functions in $s'$ and $t$, and $t$ is not a square in it. So $K(s',t')$ has degree $4$ over $K$, a contradiction.
 
   So $L$ is not separable over $P=K$. $\blacksquare$
 
   *Remarks*
 
-  The normal closure of $L$ over $K$ does contain square roots of elements of $K$. If $a$ and $a'$ are the two roots of $f$, then $a^2+a'^2=s$, so $a+a'$ is a square root of $s$.
+  The normal closure of $L$ over $K$ does contain square roots of elements of $K$. If $a$ and $a'$ are the two roots of $f$, then $a^2$ and $a'^2$ are the roots of $Y^2+sY+t$. So $(a+a')^2=s$ and $(aa')^2=t$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -48,3 +48,13 @@ steps:
   title: No element has its square in the base
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/FalseBelow.lean
+  declaration: Arche.Lessons.Next.N3Layers.FalseBelow.falseBelow
+  scope: 'For K = 𝔽₂(s)(t), built as an iterated field of rational functions: an L = K(a) with a⁴+sa²+t = 0 exists,
+    and each such L has degree 4, a is not separable, S = K(a²), there are two embeddings into every Ω over which
+    the polynomial splits, P = K, and L is not separable over P; the negation of the refuted claim is stated too.
+    The steps are those of the prose: irreducibility from degree 1 in t, and the squared quadratic equation of a
+    over K(b). The final contradiction is written as t ∉ K²(s) and s ∉ K², proved by comparing even and odd coefficients,
+    instead of naming the degree 4 of K(√s,√t). The remark (a+a'')² = s for two different roots is the separate
+    theorem `remark`; the sentence on the normal closure is not formalised.'

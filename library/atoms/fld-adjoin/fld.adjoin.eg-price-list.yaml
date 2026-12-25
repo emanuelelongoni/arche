@@ -7,7 +7,7 @@ gist: For three cubics the ring of all roots is a field, a product of two fields
 body: |-
   *A field*
 
-  Let $f=X^3-2$ over $\mathbb Q$. The splitting field $\mathbb Q(\sqrt[3]2,\omega)$ has degree $6=3!$. So $A$ has one maximal ideal and is a field. So every equation between the three roots with rational coefficients follows from the three equations that say that they are the roots of $f$.
+  Let $f=X^3-2$ over $\mathbb Q$. The splitting field $\mathbb Q(\sqrt[3]2,\omega)$ has degree $6=3!$, because the degrees $3$ of $\sqrt[3]2$ and $2$ of $\omega$ both divide it, and it is at most $6$. So $A$ has one maximal ideal and is a field. So every equation between the three roots with rational coefficients follows from the three equations that say that they are the roots of $f$.
 
   *Two fields*
 
@@ -29,7 +29,7 @@ requires:
 relations:
 - relation: illuminates
   target: fld.adjoin.all-roots-field
-  reason: Each case of the statement occurs for a cubic, and the last one has a double root.
+  reason: Each case of the statement occurs for a cubic, and the last one has a triple root.
 parts:
 - id: a-field
   title: A field
@@ -37,3 +37,12 @@ parts:
   title: Two fields
 - id: not-a-product-of-fields
   title: Not a product of fields
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/PriceList.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.PriceList.priceList
+  scope: 'All three examples: X³-2 (degree 6, one maximal ideal, a field, every rational equation between the roots
+    lies in the ideal), X³-3X+1 (irreducible, x²-2 is another root, degree 3, two copies of the splitting field,
+    two groups of three numberings with their equations), and X³ over any field (the only maximal ideal, dimension
+    6, x₁ is not 0 and has cube 0, no product of fields). The degree 6, which the prose only states, is taken from
+    the solution of the problem on prices; the closing sentence on part (c) of the theorem is a comment and is not
+    formalised.'

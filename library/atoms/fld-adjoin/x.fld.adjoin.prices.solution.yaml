@@ -3,8 +3,8 @@ kind: solution
 cluster: fld-adjoin
 status: draft
 title: Two coprime degrees, and a full discount
-gist: For a prime exponent the price is p times p minus one, and where the roots are already there the ring of all
-  roots is a product of n factorial copies of the field.
+gist: For a prime exponent the price is p times p minus one, and where n different roots are already there the ring
+  of all roots is a product of n factorial copies of the field.
 body: |-
   *The answer*
 
@@ -51,3 +51,11 @@ steps:
 - id: s4
   output: In (d) the ring is a product of $n!$ copies of $K$.
   title: Roots that are there already
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/Prices.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.Prices.solution
+  scope: 'All four parts, by the steps of the prose: the degree p(p-1) from the two coprime degrees, the (p-2)!
+    fields, the degree 4 and the six fields for X⁴+1, and the n! copies of K, with the isomorphism given explicitly
+    by the numberings of the c_i. The degrees are computed in ℂ and hold for every splitting field; that 1+X+…+X^(p-1)
+    is irreducible is taken from Mathlib, as the problem allows, and part (d) assumes n ≥ 1, as the cited theorem
+    does.'

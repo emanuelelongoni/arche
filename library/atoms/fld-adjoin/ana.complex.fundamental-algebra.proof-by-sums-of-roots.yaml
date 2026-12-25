@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every polynomial of degree $2$ over $\mathbb C$ is a product of two factors of degree $1$ over $\mathbb C$. The formula for its roots needs only a square root, and $re^{i\varphi}$ with $r\ge0$ has the square root $\sqrt r\,e^{i\varphi/2}$.
+  *Step 1.* Every polynomial of degree $2$ over $\mathbb C$ is a product of two factors of degree $1$ over $\mathbb C$. The formula for its roots needs only a square root of a complex number $a+bi$. Let $s=\sqrt{a^2+b^2}$. Then $s\ge|a|$, so there are real numbers $x,y\ge0$ with $x^2=\frac{s+a}2$ and $y^2=\frac{s-a}2$. We get $x^2-y^2=a$ and $(2xy)^2=s^2-a^2=b^2$. So $(x+iy)^2$ or $(x-iy)^2$ is $a+bi$.
 
   *Step 2.* Every polynomial $f$ of degree $d\ge1$ with real coefficients has a root in $\mathbb C$. We may assume that $f$ is monic. Write $d=2^mu$ with $u$ odd, and use induction on $m$. For $m=0$ there is a real root by [[ana.cont.odd-degree]]. Let $m\ge1$. Let $L$ be a splitting field of $(X^2+1)f$ over $\mathbb R$, which exists by [[ring.splitting.one]]. It contains a copy of $\mathbb C=\mathbb R(i)$, and we write $\mathbb C\subseteq L$. Let $x_1,\dots,x_d$ be the roots of $f$ in $L$, each as often as it occurs. For an integer $t$ put
   $$g_t=\prod_{j<k}\bigl(X-(x_j+x_k+t\,x_jx_k)\bigr) .$$
@@ -24,7 +24,7 @@ body: |-
 
   *Remarks*
 
-  The sums $x_j+x_k$ alone are not enough. The numbers $1+i$ and $-1-i$ are roots of $X^4+4$. Their sum $0$ is real, and their product $-2i$ is not. Of the real numbers only two facts are used: a polynomial of odd degree has a root, and a positive number has a square root, which is behind the first step.
+  The sums $x_j+x_k$ alone do not always give the products. A real sum need not make the product real: the numbers $1+i$ and $-1-i$ are roots of $X^4+4$ with the sum $0$ and the product $-2i$. Besides the usual rules in an ordered field, only two facts about the real numbers are used. A polynomial of odd degree has a root, and a positive number has a square root.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -40,6 +40,11 @@ requires:
 - atom: fld.symmetry.torsor
   capability: apply
   reason: An element of a splitting field that no automorphism moves is a real number.
+relations:
+- relation: contrasts-with
+  target: logic.real.adjoin-i.proof-by-symmetric-functions
+  reason: The descent is the same. There the roots are taken from an algebraic closure and the coefficients are
+    treated as symmetric polynomials, and here a splitting field and its automorphisms are enough.
 parts:
 - id: idea
   title: The idea
@@ -62,3 +67,13 @@ steps:
   title: Complex polynomials
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/SumsOfRoots.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.SumsOfRoots.fundamental
+  scope: 'Every complex polynomial of degree at least 1 has a complex root, by the three steps of the prose: the
+    square root of a complex number (from Mathlib in polar form, where step 1 of the prose calculates with real
+    square roots), induction on the number of factors 2 in the degree with the polynomials g_t over a splitting
+    field of (X²+1)f, and the product with the conjugate polynomial. The pairs j < k are the two-element sub-multisets
+    of the multiset of roots; that a real polynomial of odd degree has a root, and that only the real numbers are
+    fixed by all automorphisms, are taken from Mathlib. The remark on X⁴+4 is the separate theorem sums_alone; the
+    remark on which facts about the real numbers are used is not formalised.'

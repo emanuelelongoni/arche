@@ -20,7 +20,7 @@ body: |-
 
   *Remarks*
 
-  The factors in (c) are $X^2-2\sqrt2X-1$ and $X^2+2\sqrt2X-1$.
+  The factors in (c) are $X^2-2\sqrt2X-1$ and $X^2+2\sqrt2X-1$. The square in (b) can occur only in characteristic $2$. For by the theorem the polynomial of degree $4$ would then be the square of a polynomial of degree $2$ over the other field, and in every other characteristic an irreducible polynomial of degree $4$ has no multiple roots.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -48,3 +48,11 @@ steps:
 - id: s3
   output: In (c) there are two factors of degree $2$.
   title: The biquadratic polynomial
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/EasySide.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.EasySide.easy_side
+  scope: Parts (a), (b) and (c), each from the reciprocity theorem as in the text. In (b) g is divided by its leading
+    coefficient; the three lists of degrees with exponents are shown to be the only ones, and to be exactly the
+    lists that the divisibility by 3 and the sum 6 allow; that each of them occurs for some field is not claimed.
+    In (c) it is also proved that X^4 - 10X^2 + 1 is the minimal polynomial, which the problem states, and the factorisation
+    of the remark is checked.

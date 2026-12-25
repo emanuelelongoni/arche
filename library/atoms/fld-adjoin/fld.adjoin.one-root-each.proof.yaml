@@ -42,6 +42,9 @@ requires:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: For a finite field one element generates everything.
+- atom: fld.extensions.transitive
+  capability: apply
+  reason: What is algebraic over an algebraic extension is algebraic over the small field.
 parts:
 - id: idea
   title: The idea
@@ -74,3 +77,11 @@ steps:
   title: Polynomials over the large field split
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/OneRootEach.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.OneRootEach.one_root_each
+  scope: If E/K is algebraic and every nonconstant polynomial over K has a root in E, every nonconstant polynomial
+    over E is a product of factors of degree 1 and E is an algebraic closure of K. The five steps of the prose,
+    with the finitely many embeddings of a splitting field L into Ω, the union of subspaces for infinite K and a
+    generator of the nonzero elements for finite K. Mathlib supplies the extension of an embedding to a splitting
+    field and the theorem on unions of subspaces. The remark on X³-2 and X⁶+108 is not formalised.

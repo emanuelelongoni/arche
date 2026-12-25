@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* Every irreducible polynomial $f$ over $\mathbb R$ has degree $1$ or $2$. By [[ana.complex.fundamental-algebra]] $f$ has a root $z\in\mathbb C$. If $z$ is real, then $X-z$ divides $f$. Otherwise $\bar z\ne z$ is a root too, and the real polynomial $(X-z)(X-\bar z)$ divides $f$. In both cases $f$ is a constant multiple of this divisor.
 
-  *Step 3.* For $\mathbb Q$ and $\mathbb Q(i)$ both facts are false. The polynomial $X^3-2$ has odd degree and no rational root. A square root of $2$ in $\mathbb Q(i)$ would generate a field of degree $2$ over $\mathbb Q$, so it would generate $\mathbb Q(i)$. But $(a+bi)^2=2$ with rational $a$ and $b$ gives $ab=0$ and $a^2-b^2=2$. Then $a^2=2$ or $-b^2=2$, and neither has a rational solution. $\blacksquare$
+  *Step 3.* For $\mathbb Q$ and $\mathbb Q(i)$ both facts are false. The polynomial $X^3-2$ has odd degree and no rational root. The number $2$ has no square root in $\mathbb Q(i)$, since $(a+bi)^2=2$ with rational $a$ and $b$ gives $ab=0$ and $a^2-b^2=2$. Then $a^2=2$ or $-b^2=2$, and neither has a rational solution. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -42,3 +42,10 @@ steps:
 - id: s3
   output: For $\mathbb Q$ and $\mathbb Q(i)$ both facts are false.
   title: The rational numbers
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/RealFactors.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.RealFactors.solution
+  scope: (a) The factorisation, the equations for y, u, v, the cubic equation for z = y² with its solution 4, and
+    u = 2, v = 3 for y = -2. (b) Irreducible real polynomials have degree 1 or 2, from a complex root and its conjugate.
+    (c) X³-2 has odd degree and no rational root, and 2 is not a square in ℚ(i), a subfield of ℂ, by the equations
+    for a+bi. The side remark that a square root of 2 would generate ℚ(i) is not formalised and not needed.

@@ -17,6 +17,8 @@ body: |-
 
   *Remarks*
 
+  For one generator the layer is easy to find. Let $L=K(a)$, let $f=g(X^q)$ be the minimal polynomial of $a$ as in the first step, and let $f$ split over $\Omega$. Then $K(a^q)\subseteq S$ has the degree $\deg g$. By (b) $[S:K]$ is the number of different roots of $f$, and this is $\deg g$ too, since each root of $g$ has exactly one $q$th root. So $S=K(a^q)$ and $[L:S]=q$.
+
   In characteristic $0$ every finite extension is separable, and there is only one layer.
 source:
   path: docs/commissions/next-designs/README.md
@@ -60,3 +62,12 @@ steps:
   title: Steps of degree p
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/TwoLayers.lean
+  declaration: Arche.Lessons.Next.N3Layers.TwoLayers.twoLayers
+  scope: 'All three parts, for every finite extension of characteristic p, every Ω and every generating set T whose
+    minimal polynomials split over Ω; S is Mathlib''s separableClosure, with its membership stated as separability.
+    The four steps are followed: a^q as a root of g, uniqueness from (σ(a)-τ(a))^q = 0, the normal field N of the
+    roots inside Ω (built as the join of the splitting fields of the single minimal polynomials, not of one product),
+    and the climb by elements c of degree p, found from the coefficient -jc. The cited extension and counting theorems
+    are Mathlib''s. The remark on characteristic 0 is not formalised. The remark on one generator is not formalised.'

@@ -70,3 +70,8 @@ import Arche.Drills.Items.JustBeforeEverything
 import Arche.Drills.Items.HiddenNames
 import Arche.Drills.Items.TwoSides
 import Arche.Drills.Items.WhichSurvive
+import Arche.Drills.Items.LeastElement
+import Arche.Drills.Items.EveryDivisor
+import Arche.Drills.Items.CyclicCounts
+import Arche.Drills.Items.UnitsOfAPrime
+import Arche.Drills.Items.WhichModuli

@@ -40,3 +40,12 @@ requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
   reason: Check all congruences and read uniqueness of the solution class as injectivity of reduction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsCrt1/EulerIdempotents.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsCrt1.EulerIdempotents.crt_by_euler_powers
+  scope: 'For a finite family of pairwise coprime moduli, each at least 1, reduction is an isomorphism of additive
+    groups, and every system of congruences over the integers has a solution whose class modulo the product is exactly
+    the set of solutions. The proof is that of the text: the explicit solution is the sum of a_i times the power
+    of M/m_i with exponent phi(m_i), by Euler''s theorem, and uniqueness holds because pairwise coprime divisors
+    have a product that divides. The family may be empty, which the text excludes; Euler''s theorem is taken from
+    Mathlib.'

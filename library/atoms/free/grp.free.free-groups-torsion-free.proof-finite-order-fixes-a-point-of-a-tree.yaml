@@ -41,11 +41,19 @@ annotations:
 requires:
 - atom: grp.free.paths-in-the-tree
   capability: apply
-  reason: Use the left action on the reduced-word tree and the geodesic distance formula to analyse an
-    invariant finite orbit.
+  reason: Use the left action on the reduced-word tree and the geodesic distance formula to analyse an invariant
+    finite orbit.
 - atom: grp.free.tree-of-reduced-words
   capability: apply
   reason: Identify an invariant pair as the endpoints of an edge and choose its label.
 - atom: grp.free.free-group-unique
   capability: apply
   reason: Carry the torsion result from the reduced-word free group to any free group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations2/TreeTorsion.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations2.TreeTorsion.free_group_torsion_free
+  scope: In any group that is free on some set, an element of finite order is the identity. As in the text, the
+    vertices of the tree of reduced words whose largest distance to a finite subgroup H is least form one vertex
+    or the two ends of an edge, and no element other than the identity fixes a vertex or reverses an edge. The distance
+    in the graph is proved to be the length of the reduced word r⁻¹s; walks that do not backtrack appear as reduced
+    words, and that the graph is a tree is not stated separately, only that it has no triangle.

@@ -24,11 +24,11 @@ source:
   last: 341
 cited_uses:
 - atom: grp.cosets.centre
-  citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$
-    are reduced words, compared letter by letter.'
+  citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$ are reduced
+    words, compared letter by letter.'
 - atom: grp.free.reduced-words-form-a-group
-  citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$
-    are reduced words, compared letter by letter.'
+  citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$ are reduced
+    words, compared letter by letter.'
 proves: grp.free.free-group-small-rank
 scope_review: reconciled
 references:
@@ -36,8 +36,8 @@ references:
 - grp.free.reduced-words-form-a-group
 annotations:
   uses_note:
-  - '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$ are reduced
-    words, compared letter by letter.'
+  - '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$ are reduced words,
+    compared letter by letter.'
   packaging:
   - Direct, with a case split on the first and last letters in statement 3.
 requires:
@@ -46,11 +46,19 @@ requires:
   reason: Use reduced words as the group elements and reduction of concatenation as the product.
 - atom: grp.free.reduced-product-length
   capability: apply
-  reason: Compare lengths after multiplying by a single letter and compute cancellation of powers in rank
-    one.
+  reason: Compare lengths after multiplying by a single letter and compute cancellation of powers in rank one.
 - atom: grp.free.word-monoid
   capability: apply
   reason: Compare the lists of letters and form the formal reverse inverse.
 - atom: grp.cosets.centre
   capability: apply
   reason: Require a central word to commute with two different symbols.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeUniversal2/ReducedWordsDiffer.lean
+  declaration: Arche.Lessons.GroupProofs.FreeUniversal2.ReducedWordsDiffer.small_rank
+  scope: 'All four statements for the group F(X) of reduced words: one element when X is empty; the words xⁿ and
+    the isomorphism from ℤ when x is the only symbol; the elements that commute with x are the powers of x, for
+    any X; and F(X) is not abelian and has trivial centre when there are two symbols. The proof compares reduced
+    words as the text does, with the same three cases on the first and last letters in statement 3. The rule for
+    multiplying by one letter and the reduced word of a power of x are taken from Mathlib, so the cancellation of
+    powers with opposite signs is not repeated; it follows from the laws of exponents.'

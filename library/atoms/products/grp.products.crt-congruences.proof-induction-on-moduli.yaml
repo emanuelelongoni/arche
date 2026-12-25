@@ -29,9 +29,15 @@ annotations:
 requires:
 - atom: grp.products.crt-two-moduli-isomorphism-criterion
   capability: apply
-  reason: Combine the single congruence for the first r−1 moduli with the last one using the two-modulus
-    isomorphism.
+  reason: Combine the single congruence for the first r−1 moduli with the last one using the two-modulus isomorphism.
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
-  reason: Read solutions as one residue class modulo the product and interpret the reduction map as a
-    homomorphism.
+  reason: Read solutions as one residue class modulo the product and interpret the reduction map as a homomorphism.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsCrt1/InductionOnModuli.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsCrt1.InductionOnModuli.crt_by_induction
+  scope: 'For r at least 1 and r pairwise coprime moduli, reduction is an isomorphism of additive groups, and every
+    system of congruences has a solution whose class modulo the product is exactly the set of solutions. The proof
+    is the induction of the text: the first r-1 congruences become one congruence modulo their product, which is
+    combined with the last. The case of two moduli, which the text cites as Theorem 1, is taken from Mathlib''s
+    Chinese remainder isomorphism.'

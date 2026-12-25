@@ -39,11 +39,18 @@ annotations:
 requires:
 - atom: grp.free.word-monoid
   capability: apply
-  reason: Use cancellation of concatenated words to fix the suffix and reverse its letters to compute
-    the inverse.
+  reason: Use cancellation of concatenated words to fix the suffix and reverse its letters to compute the inverse.
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Delete inverse pairs at the junction and prove maximality leaves no new cancellable pair.
 - atom: grp.free.reduced-words
   capability: apply
   reason: Identify the resulting reduced word as the unique reduced form of the product.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/JunctionCancellation.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.JunctionCancellation.reduced_product
+  scope: 'For reduced words u and v there is exactly one longest c such that u ends with c and v begins with its
+    inverse; with u = u''c and v = c⁻¹v'', the word uv goes to u''v'' in exactly l(c) removal steps, u''v'' is reduced
+    and is the reduced form of uv, and the length formula holds. The proof follows the text: cancel the block from
+    the inside, and use that the block is longest at the new junction. Uniqueness of the reduced form, from Mathlib,
+    is used only for the reduced form and its length.'

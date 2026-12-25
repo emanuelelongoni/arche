@@ -1,0 +1,287 @@
+owner: dev.ring.cancel.square-roots.more-than-two
+piles:
+- name: so
+  title: What does the zero say?
+  show: 3
+  place: before "To cancel, and to divide"
+  note: '*Which law, and for which elements?* Where a proof is given, read each line as if you had never seen it for numbers.
+    Where rings are listed, ask whether being an integral domain is needed, or only enough.'
+  items:
+  - id: dev.ring.cancel.square-roots.more-than-two/equal-squares
+    marks: {purpose: where-a-domain-is-used, capability: explain, about: [ring.forced.domain], needs: [], world: any, load: 2,
+      belief: Differences of squares factor in every ring.}
+    form: fault
+    question: 'Let $R$ be a ring in which a product of two elements that are not $0$ is never $0$. It need not be commutative.
+      Somebody claims: if $x^2 = y^2$ in $R$, then $x = y$ or $x = -y$. Which is the first line that does not follow?'
+    lines:
+    - If $x^2 = y^2$, then $x^2 - y^2 = 0$.
+    - So $(x - y)(x + y) = 0$.
+    - So $x - y = 0$ or $x + y = 0$.
+    - So $x = y$ or $x = -y$.
+    answer: 1
+    explanation: Multiplying out gives $(x - y)(x + y) = x^2 + xy - yx - y^2$. This is $x^2 - y^2$ only if $xy = yx$. For
+      $y = 1$ there is no difficulty, since $1$ commutes with everything. And the claim is false. Among the quaternions
+      $a + bi + cj + dk$ with real coefficients products of elements other than $0$ are not $0$. The elements $i$ and $j$
+      both have the square $-1$, and $i$ is neither $j$ nor $-j$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.equal_squares
+      scope: 'Proved for every ring: the first line follows, (x - y)(x + y) = x^2 + xy - yx - y^2, and this is x^2 - y^2
+        exactly if xy = yx, as for y = 1; the third and the fourth line follow from the ones before in every ring as in
+        the question. The real quaternions are such a ring, i and j have the square -1, i is neither j nor -j, and for them
+        the first line is true and the second is false.'
+  - id: dev.ring.cancel.square-roots.more-than-two/only-zero-and-one
+    marks: {purpose: where-a-domain-is-used, capability: apply, about: [ring.forced.domain, ring.divisors.roman], needs: [],
+      world: Z/n, load: 2, belief: 'If a ring is not a domain, every equation that factors has additional solutions.'}
+    form: choice
+    many: true
+    question: In which of these rings has the equation $x^2 = x$ no other solutions than $0$ and $1$? (On a clock with $n$
+      hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.) (Pairs are added
+      and multiplied place by place.)
+    options:
+    - the integers
+    - the clock with $7$ hours
+    - the clock with $6$ hours
+    - the clock with $9$ hours
+    - the pairs of integers
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The equation says $x(x - 1) = 0$. In an integral domain, such as the integers or the clock with $7$ hours,
+      one factor must be $0$. With $6$ hours $3 \cdot 3 = 9$ leaves $3$, and the pair $(1, 0)$ is its own square. The clock
+      with $9$ hours is not a domain, since $3 \cdot 3 = 0$. But $x$ and $x - 1$ are not both multiples of $3$, so if $9$
+      divides their product, it divides one of them. To be a domain is enough, and it is not necessary.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.only_zero_and_one
+      scope: 'Proved for each of the five rings whether x^2 = x has other solutions than 0 and 1, with 3 for 6 hours and
+        (1, 0) for the pairs. Also proved: in every integral domain there are no others, the integers and the clock with
+        7 hours are integral domains, the clock with 9 hours is not, and the step with the divisor 9 in the explanation.'
+  - id: dev.ring.cancel.square-roots.more-than-two/split-a-number
+    marks: {purpose: factors-from-a-root-of-one, capability: apply, about: [ring.cancel.square-roots], needs: [], world: Z/n,
+      load: 2}
+    form: numbers
+    question: The number $371^2 = 137641$ leaves the remainder $1$ on division by $1147$, for $120 \cdot 1147 = 137640$.
+      Use this to write $1147$ as a product of two smaller numbers. Give the greatest common divisor of $370$ and $1147$,
+      and that of $372$ and $1147$.
+    answer:
+    - 37
+    - 31
+    explanation: The number $1147$ divides $370 \cdot 372$ and divides neither factor. With $1147 - 3 \cdot 370 = 37$ and
+      $370 = 10 \cdot 37$ the first divisor is $37$. With $1147 - 3 \cdot 372 = 31$ and $372 = 12 \cdot 31$ the second is
+      $31$. And $31 \cdot 37 = 1147$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.split_a_number
+      scope: 'Proved: the greatest common divisors are 37 and 31, their product is 1147, and all calculations of the question
+        and the explanation, including that 1147 divides 370 * 372 and neither factor.'
+- name: cancel
+  title: Cancel or divide?
+  show: 3
+  place: before "Room for a second function"
+  note: '*Ask what it kills.* An element can be cancelled if it kills nothing but $0$. To be able to divide by it is another
+    question, and one has to ask it separately.'
+  items:
+  - id: dev.ring.cancel.square-roots.more-than-two/cancelled-not-inverted
+    marks: {purpose: cancel-or-invert, capability: recognise, about: [ring.divisors.roman, ring.divisors.left], needs: [],
+      world: several rings, load: 2, belief: What can be cancelled can be inverted.}
+    form: choice
+    many: true
+    question: Which of these elements can be cancelled in the given ring, but have no inverse there? (On a clock with $n$
+      hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.) (Pairs are added
+      and multiplied place by place.)
+    options:
+    - $5$ among the integers
+    - $5$ on the clock with $12$ hours
+    - $4$ on the clock with $9$ hours
+    - $6$ on the clock with $9$ hours
+    - $(2, 3)$ among the pairs of integers
+    - $(0, 1)$ among the pairs of integers
+    - $X + 1$ among the polynomials with real coefficients
+    answer:
+    - 0
+    - 4
+    - 6
+    explanation: Among the integers $5$ kills only $0$, and $\tfrac15$ is not an integer. With $12$ hours $5 \cdot 5 = 25$
+      leaves $1$, and with $9$ hours $4 \cdot 7 = 28$ leaves $1$, so these two are units. With $9$ hours $6 \cdot 3 = 0$.
+      The pair $(2, 3)$ kills only $(0, 0)$, and its inverse would have to be $(\tfrac12, \tfrac13)$. But $(0, 1)$ kills
+      $(1, 0)$. And $X + 1$ kills no polynomial but $0$, and has no inverse, since the product of $X + 1$ with a polynomial
+      other than $0$ has at least the degree $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.cancelled_not_inverted
+      scope: 'Proved for each of the seven elements whether it can be cancelled and whether it has an inverse, with the
+        products of the explanation. Also proved: to kill nothing but 0 is the same as to allow cancelling in ax = ay, and
+        the product of X + 1 with a real polynomial other than 0 has at least the degree 1.'
+  - id: dev.ring.cancel.square-roots.more-than-two/how-many-solutions
+    marks: {purpose: solve-by-what-is-killed, capability: apply, about: [ring.divisors.left], needs: [], world: Z/12, load: 2,
+      belief: A factor on both sides may be crossed out.}
+    form: numbers
+    question: On the clock with $12$ hours, how many hours $x$ satisfy each equation? (On a clock with $n$ hours one adds
+      and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.)
+    rows:
+    - $5x = 5 \cdot 7$
+    - $3x = 3 \cdot 7$
+    - $8x = 8 \cdot 7$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: Write $5x = 5 \cdot 7$ as $5(x - 7) = 0$, and in the same way for the others. So $x - 7$ has to be one
+      of the hours that the factor kills, that is, sends to $0$. The factor $5$ is a unit, as $5 \cdot 5 = 1$, and kills
+      only $0$. The factor $3$ kills $0, 4, 8$, and $x$ is $7$, $11$ or $3$. The factor $8$ kills $0, 3, 6, 9$, and $x$
+      is $7$, $10$, $1$ or $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.how_many_solutions
+      scope: 'Proved: the numbers of solutions are 1, 3 and 4, the solutions themselves, the hours that 5, 3 and 8 kill,
+        and the rewriting of ax = ab as a(x - b) = 0 in every ring.'
+  - id: dev.ring.cancel.square-roots.more-than-two/sums-and-products
+    marks: {purpose: cancel-or-invert, capability: explain, about: [ring.divisors.left], needs: [], world: any, load: 2,
+      belief: What holds for products holds for sums.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a commutative ring. Say that $a$ kills $x$ if $ax = 0$. An element can be cancelled
+      if it kills nothing but $0$, and it is a unit if it has an inverse. Which statements are true for all such rings,
+      $a$ and $b$?
+    options:
+    - If $a$ and $b$ can be cancelled, then so can $ab$.
+    - If $ab$ can be cancelled, then so can $a$.
+    - If $a$ and $b$ can be cancelled, then so can $a + b$.
+    - If $ab$ is a unit, then $a$ is a unit.
+    - If $a + b$ is a unit, then $a$ or $b$ is a unit.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If $a$ and $b$ can be cancelled and $abx = 0$, then $bx = 0$ and $x = 0$. If $ab$ can be cancelled and
+      $ax = 0$, then $abx = b(ax) = 0$, so $x = 0$. If $abc = 1$, then $bc$ is the inverse of $a$. For sums there is no
+      such rule. Among the integers $1$ and $-1$ can be cancelled, and their sum $0$ cannot. And $3 + (-2) = 1$ is a unit,
+      though neither $3$ nor $-2$ is.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.sums_and_products
+      scope: 'Proved for all commutative rings and all a and b: the first, second and fourth statement, and that bc is the
+        inverse of a if abc = 1. The third and the fifth statement are refuted by the examples of the explanation among
+        the integers.'
+- name: functions
+  title: Is there room?
+  show: 1
+  place: before "Signs and cuts"
+  note: '*Look at where it is zero.* Not the number of zeros decides, but whether they leave room for a continuous function
+    that is not zero.'
+  items:
+  - id: dev.ring.cancel.square-roots.more-than-two/zero-divisors-among-functions
+    marks: {purpose: zeros-of-a-zero-divisor, capability: apply, about: [ring.cancel.function-divisors], needs: [], world: functions
+        on an interval, load: 2, belief: A function with infinitely many zeros is a zero divisor.}
+    form: choice
+    many: true
+    question: In the ring of continuous real functions on the interval from $0$ to $1$, added and multiplied value by value,
+      which of these are zero divisors? (A function $f \ne 0$ is a zero divisor if $fg = 0$ for some continuous $g \ne 0$.)
+    options:
+    - $x(1 - x)$
+    - the larger one of $x - \tfrac12$ and $0$
+    - $1 + x$
+    - $x \sin\tfrac{\pi}{x}$, with the value $0$ at $x = 0$
+    - $\lvert x - \tfrac13 \rvert + \lvert x - \tfrac23 \rvert - \tfrac13$
+    answer:
+    - 1
+    - 4
+    explanation: A continuous function other than $0$ is a zero divisor exactly if it is zero between two different points
+      $c < d$. The second is zero from $0$ to $\tfrac12$. The last is zero from $\tfrac13$ to $\tfrac23$, since there the
+      two distances add up to $\tfrac13$. The first has two zeros. The third has no zero and is a unit. The fourth has infinitely
+      many zeros, at $0$ and at $\tfrac1n$ for each $n \ge 1$, but no interval of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.zero_divisors_among_functions
+      scope: 'Proved in the ring of continuous real functions on the interval from 0 to 1: the second and the fifth function
+        are zero divisors, the other three are not 0 and not zero divisors, and the third is a unit. The zeros of all five
+        functions are determined, and it is proved that a function other than 0 is a zero divisor exactly if it is zero
+        on an interval of positive length.'
+- name: cuts
+  title: Choose the signs
+  show: 3
+  place: before "This was your guess about the clocks"
+  note: '*Where may a sign be chosen?* Look for the places at which the question falls apart into independent questions.
+    A clock with an odd prime number of hours gives two signs to choose from.'
+  items:
+  - id: dev.ring.cancel.square-roots.more-than-two/pairs-of-signs
+    marks: {purpose: count-square-roots-of-one, capability: apply, about: [ring.cancel.square-roots], needs: [], world: Z/n,
+      load: 2, belief: 'The equation has two solutions, since its degree is two.'}
+    form: numbers
+    question: How many hours $x$ with $x^2 = 1$ are there on the clock with $n$ hours? (On a clock with $n$ hours one adds
+      and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.)
+    rows:
+    - $n = 35$
+    - $n = 105$
+    - $n = 25$
+    answer:
+    - 4
+    - 8
+    - 2
+    explanation: An hour is known by its remainders on division by $5$ and $7$, or by $3$, $5$ and $7$, and all combinations
+      occur. Its square is $1$ exactly if each remainder has the square $1$, and modulo a prime other than $2$ this leaves
+      $1$ and $-1$. So there are $2 \cdot 2$ and $2 \cdot 2 \cdot 2$. Modulo $25$ there is no such splitting. If $25$ divides
+      $(x - 1)(x + 1)$, then it divides one factor, because not both are divisible by $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.pairs_of_signs
+      scope: 'Proved: the numbers of solutions are 4, 8 and 2. Also proved: for 35 and 105 every combination of remainders
+        belongs to exactly one hour, and the square is 1 exactly if each remainder has the square 1; modulo any prime other
+        than 2 the solutions are 1 and -1 and they are different; and the step with the divisor 25.'
+  - id: dev.ring.cancel.square-roots.more-than-two/roots-among-functions
+    marks: {purpose: count-square-roots-of-one, capability: apply, about: [ring.cancel.square-roots], needs: [], world: functions,
+      load: 2}
+    form: numbers
+    question: How many elements $f$ with $f^2 = 1$ has each of these rings of functions? Sums and products are taken value
+      by value.
+    rows:
+    - all functions from a set with five points to the real numbers
+    - all functions from a set with five points to the numbers $0$ to $7$, calculated modulo $8$
+    - all continuous real functions on the set that consists of the numbers from $0$ to $1$ and from $2$ to $3$
+    answer:
+    - 32
+    - 1024
+    - 4
+    explanation: At each point the value must have the square $1$. A real number has two choices, and five points give $2^5
+      = 32$. On the clock with eight hours $1$, $3$, $5$ and $7$ have the square $1$, which gives $4^5 = 1024$. A continuous
+      function cannot change its sign on an interval without being $0$ somewhere. So on each of the two pieces it is $1$
+      or $-1$, and there are $2 \cdot 2 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.roots_among_functions
+      scope: 'Proved: the numbers are 32 and 1024 for every set with five points, and 4 for the continuous real functions
+        on the set of the numbers from 0 to 1 and from 2 to 3. Also proved: which real numbers and which hours modulo 8
+        have the square 1, and the rule that counts the solutions on any finite set.'
+  - id: dev.ring.cancel.square-roots.more-than-two/there-and-back
+    marks: {purpose: roots-and-idempotents, capability: apply, about: [ring.cancel.square-roots], needs: [], world: Z/21,
+      load: 1}
+    form: numbers
+    question: On the clock with $21$ hours $2$ has the inverse $11$. If $x^2 = 1$, then $e = 11(1 + x)$ satisfies $e^2 =
+      e$, and every such $e$ comes from one $x$. Find $e$ for $x = 8$, and find the $x$ that belongs to $e = 7$. (On a clock
+      with $n$ hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.)
+    rows:
+    - $e$ for $x = 8$
+    - $x$ for $e = 7$
+    answer:
+    - 15
+    - 13
+    explanation: $11 \cdot 9 = 99$ leaves the remainder $15$, and $15^2 = 225$ leaves $15$ again. The way back is $x = 2e
+      - 1$, so $e = 7$ belongs to $x = 13$, and $13^2 = 169$ leaves $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanTwo.lean
+      declaration: Arche.Drills.Items.MoreThanTwo.there_and_back
+      scope: 'Proved on the clock with 21 hours: x = 8 gives e = 15, and x = 13 is the only solution of x^2 = 1 that gives
+        e = 7. Also proved: 11 is the inverse of 2, every solution x gives an e with e^2 = e, every such e comes from exactly
+        one x, namely 2e - 1, and the remainders of the explanation.'

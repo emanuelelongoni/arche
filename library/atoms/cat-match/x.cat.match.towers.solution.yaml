@@ -1,0 +1,50 @@
+id: x.cat.match.towers.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: Colourings can be cut off, and then continued
+gist: Two chains have no family, one has one for each integer and one has only zeros, and the colourings of finite
+  parts form a chain of finite sets.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) there is no family, and in (b) there is exactly one for each integer. If $x_{n+1}+1=x_n$ for all $n$, then $x_n=x_0-n$. In (a) this is negative for $n>x_0$. In (b) every integer $x_0$ gives a family.
+
+  *Step 2.* In (c) the only family is $x_n=0$ for all $n$. From $2x_{n+1}=x_n$ follows $x_n=2^kx_{n+k}$ for every $k\ge0$. So $x_n$ is divisible by all powers of $2$ and is $0$.
+
+  *Step 3.* In (d) there is no family. All entries would be one number $t>0$ with $t<\frac1{n+1}$ for all $n$.
+
+  *Step 4.* For (e) let $X_n$ be the set of the colourings of the vertices $0,\dots,n$ that are allowed, and let $X_{n+1}\to X_n$ forget the colour of the vertex $n+1$. The sets are finite, with at most $3^{n+1}$ elements, and nonempty by hypothesis. By [[cat.match.chain]] there is a family of colourings, each of which continues the one before. Together they colour all vertices. The ends of an edge are both among $0,\dots,n$ for some $n$, so they have different colours. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.towers
+requires:
+- atom: cat.match.chain
+  capability: apply
+  reason: The sets of colourings are finite and nonempty.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) there is no family, and in (b) there is exactly one for each integer.
+  title: Adding one
+- id: s2
+  output: In (c) the only family is $x_n=0$ for all $n$.
+  title: Doubling
+- id: s3
+  output: In (d) there is no family.
+  title: Small numbers
+- id: s4
+  output: For (e) let $X_n$ be the set of the colourings of the vertices $0,\dots,n$ that are allowed, and let $X_{n+1}\to
+    X_n$ forget the colour of the vertex $n+1$.
+  title: Colourings
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Towers.lean
+  declaration: Arche.Lessons.Next.N6Match.Towers.towers
+  scope: 'All five parts by the steps of the prose: x_n = x_0 - n in (a) and (b), divisibility by all powers of
+    2 in (c), one number in all intervals in (d), and in (e) the cited theorem on chains (Chain.chain) for the sets
+    of allowed colourings, for an arbitrary simple graph on the natural numbers. The bound 3^(n+1) is a separate
+    lemma, card_colourings.'

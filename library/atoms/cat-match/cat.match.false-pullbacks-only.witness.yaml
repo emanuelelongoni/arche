@@ -1,0 +1,52 @@
+id: cat.match.false-pullbacks-only.witness
+kind: witness
+cluster: cat-match
+status: draft
+title: Fields can be matched and not multiplied
+gist: The matching pairs of elements of two fields always form a field, but two fields of different characteristic
+  have no product.
+body: |-
+  *The example*
+
+  Let $\mathcal C$ be the category of fields and homomorphisms of rings with $1$.
+
+  *The argument*
+
+  *Step 1.* For homomorphisms of fields $f:X\to Z$ and $g:Y\to Z$ the set $P$ of all pairs $(x,y)$ with $f(x)=g(y)$ is a field, and with its two projections it is a pullback. Sums, differences and products of such pairs, entry by entry, are such pairs, and $(1,1)\ne(0,0)$ is one. Homomorphisms of fields are injective. So if $(x,y)$ is in $P$ and one entry is not $0$, then $f(x)=g(y)\neq0$ and the other is not $0$ either. The pair $(x^{-1},y^{-1})$ is in $P$, since $f(x)^{-1}=g(y)^{-1}$. If $a:T\to X$ and $b:T\to Y$ are homomorphisms of fields with $f\circ a=g\circ b$, then $t\mapsto(a(t),b(t))$ is the only homomorphism $T\to P$ with the components $a$ and $b$.
+
+  *Step 2.* The fields $\mathbb F_2$ and $\mathbb F_3$ with two and three elements have no product. A product would have homomorphisms to both. In it $1+1$ would go to $0$ in $\mathbb F_2$, so $1+1=0$ because the homomorphism is injective. In the same way $1+1+1=0$. Then $1=0$, which is false in a field. $\blacksquare$
+
+  *Remarks*
+
+  The set of all pairs in $X\times Y$ is never a field, because $(1,0)(0,1)=(0,0)$. The category has no terminal object, since the fields $\mathbb F_2$ and $\mathbb F_3$ would both have a homomorphism into it, and then $1+1=0$ and $1+1+1=0$ there.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.match.false-pullbacks-only
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: The matching pairs are shown to be a pullback.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For homomorphisms of fields $f:X\to Z$ and $g:Y\to Z$ the set $P$ of all pairs $(x,y)$ with $f(x)=g(y)$
+    is a field, and with its two projections it is a pullback.
+  title: Pullbacks exist
+- id: s2
+  output: The fields $\mathbb F_2$ and $\mathbb F_3$ with two and three elements have no product.
+  title: A product is missing
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Fields.lean
+  declaration: Arche.Lessons.Next.N6Match.Fields.witness
+  scope: 'For the category of fields of any one universe: the matching pairs form a field and a pullback, the fields
+    with two and three elements have no product, and the claim is refuted, by the two steps of the prose. Both remarks
+    are included: the ring of all pairs is never a field, and there is no terminal object, which is shown with the
+    same two fields.'

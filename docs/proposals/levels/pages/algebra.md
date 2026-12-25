@@ -482,14 +482,14 @@ Algebra that does not say which algebra it is.
 ### When is a lattice a lattice of sets?
 
 1. **Which pictures are forbidden?** 6 atoms.
-   - *Needs, traced:* [What are the parts and quotients of an order?](logic.md#order-laws) · [What does a set of elements generate?](groups.md#subgroups)
+   - *Needs, traced:* [What does a set of elements generate?](groups.md#subgroups)
 2. **Which lattices come from Boolean spaces?** 2 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 3. **Is a proof with "and", "or" and "not" a calculation in an algebra?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to satisfy a law?](#laws) · [Why does everything that is true in every structure have a proof?](logic.md#truth)
    - *Missing, statement:* The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there. The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable.
 4. **Which lattices have a dimension?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Which pictures are forbidden?](#lattices) · [What are the parts and quotients of an order?](logic.md#order-laws)
+   - *Needs, traced:* [Which pictures are forbidden?](#lattices)
 
 ## Algebras that move
 

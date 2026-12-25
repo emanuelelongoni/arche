@@ -1795,3 +1795,13 @@ import Arche.Developments.PackOfCards.Claim6
 import Arche.Developments.PackOfCards.Claim7
 import Arche.Developments.PackOfCards.Claim8
 import Arche.Developments.PackOfCards.Claim9
+import Arche.Developments.StairsAndDiagonal.Claim1
+import Arche.Developments.StairsAndDiagonal.Claim2
+import Arche.Developments.StairsAndDiagonal.Claim3
+import Arche.Developments.StairsAndDiagonal.Claim4
+import Arche.Developments.StairsAndDiagonal.Claim5
+import Arche.Developments.StairsAndDiagonal.Claim6
+import Arche.Developments.StairsAndDiagonal.Claim7
+import Arche.Developments.StairsAndDiagonal.Claim8
+import Arche.Developments.StairsAndDiagonal.Claim9
+import Arche.Developments.StairsAndDiagonal.Claim10

@@ -1365,3 +1365,31 @@ with Fig("throws", 136) as f:
     f.line(6, 118, 256, 118, "h")
     for k in (5, 10, 15):
         f.text(19 + 16 * (k - 3), 133, str(k), size=12)
+
+
+# ---------------------------------------------------------------- May one differentiate a limit?
+reading("dev.ana.exchange.derivative.stairs-and-diagonal")
+
+# Stairs with two, four and sixteen steps along the diagonal of a square.
+with Fig("stairs", 92) as f:
+    for i, n in enumerate((2, 4, 16)):
+        x0, y0, a = 10 + 85 * i, 84, 72
+        f.box(x0, y0 - a, a, a, "l", r=0)
+        f.line(x0, y0, x0 + a, y0 - a, "h")
+        d = "M" + f"{n1(x0)} {n1(y0)}"
+        for k in range(n):
+            d += f"L{n1(x0 + a * (k + 1) / n)} {n1(y0 - a * k / n)}L{n1(x0 + a * (k + 1) / n)} {n1(y0 - a * (k + 1) / n)}"
+        f.path(d, "x")
+
+# The hyperbolas above the corner, and their slopes below.
+with Fig("corner", 200) as f:
+    X, Y = (lambda x: 130 + 70 * x), (lambda y: 100 - 48 * y)
+    f.line(X(-1.7), Y(0), X(1.7), Y(0), "h")
+    Z = lambda y: 154 - 32 * y
+    f.line(X(-1.7), Z(0), X(1.7), Z(0), "h")
+    for n in (1, 2, 4, 8):
+        curve(f, lambda x: math.sqrt(x * x + 1 / n ** 2), X, Y, -1.7, 1.7, "l")
+        curve(f, lambda x: x / math.sqrt(x * x + 1 / n ** 2), X, Z, -1.7, 1.7, "l")
+    f.path(f"M{n1(X(-1.7))} {n1(Y(1.7))}L{n1(X(0))} {n1(Y(0))}L{n1(X(1.7))} {n1(Y(1.7))}", "x")
+    f.line(X(-1.7), Z(-1), X(0), Z(-1), "x"); f.line(X(0), Z(1), X(1.7), Z(1), "x")
+    f.text(X(1.7) + 4, Z(1) + 4, "1", "start", 12); f.text(X(-1.7) - 4, Z(-1) + 4, "−1", "end", 12)

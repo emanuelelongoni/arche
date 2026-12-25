@@ -396,3 +396,4 @@ import Arche.Drills.Items.WriteItOnce
 import Arche.Drills.Items.NoBestClock
 import Arche.Drills.Items.WanderingCentre
 import Arche.Drills.Items.PackOfCards
+import Arche.Drills.Items.StairsAndDiagonal

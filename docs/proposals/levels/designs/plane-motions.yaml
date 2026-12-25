@@ -33,8 +33,8 @@ readings:
       compares: [geo.motions.isometry.comparison]
     leads:
       plane-motions/which-figures-have-which-groups: The maps that keep one figure form a group.
-      form-symmetries/how-many-mirrors-symmetry-need: The least number of mirrors for a given map.
-      contraction/why-has-contraction-fixed-point: Maps that make all distances smaller by a factor.
+      form-symmetries/how-many-mirrors-symmetry-need: 'Every isometry of a Euclidean space of dimension $n$ is made of at most $n+1$ reflections. If it is linear, the least number is known exactly: it is $n$ minus the dimension of the space of vectors that stay where they are.'
+      contraction/why-has-contraction-fixed-point: A map that keeps all distances may leave no point in its place, as a shift shows. If a map shrinks all distances at least by one common factor $q<1$, and the space is complete and not empty, exactly one point stays.
     note: >-
       Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other
       asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it
@@ -56,7 +56,7 @@ readings:
       - list the possible groups of a bounded figure with finitely many symmetries
     needs:
       plane-motions/which-maps-keep-distances: Isometries are affine, and three mirrors are enough.
-      complements/twist: Normal subgroups, and a group that is put together from two others with a twist.
+      complements/twist: Every isometry of the plane is a turn or reflection $A$ that fixes $0$, followed by a shift. Conjugation by $A$ makes the shift by $v$ into the shift by $Av$. This is the twist of a semidirect product.
     atoms: [grp.zoo.euclidean-plane-classification, geo.plane.finite-group, grp.linear.finite-subgroups-of-o2, grp.linear.euclidean-group-decomposition, grp.linear.translations-normal-in-euclidean-group]
     shows:
       terms: [grp.linear.plane-isometry, grp.zoo.dn]
@@ -65,7 +65,7 @@ readings:
       refutes: [grp.linear.false-euclidean-group-is-a-direct-product]
     leads:
       plane-motions/which-regular-solids-there-why: The same question in space.
-      rotations/how-many-patterns-fill-plane: Groups with shifts in two directions, as on a wallpaper.
+      rotations/how-many-patterns-fill-plane: No symmetry of a bounded figure is a shift, except the one that moves nothing. The symmetries of a wallpaper contain shifts in two directions, none of them arbitrarily short. Up to isomorphism there are seventeen groups of this kind.
     note: >-
       Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an
       affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a
@@ -92,8 +92,8 @@ readings:
       terms: [geo.motions.space]
       proofs: [geo.plane.pythagoras.proof-by-four-triangles, geo.plane.pythagoras.proof-by-similar-triangles, geo.plane.lattice-triangle.proof]
     leads:
-      nearest/how-shadow-vector-computed: The foot of a perpendicular in any space with an inner product.
-      sums-squares/when-prime-sum-two-squares: Which lengths occur on squared paper.
+      nearest/how-shadow-vector-computed: By the theorem of Pythagoras the foot of the perpendicular from a point to a line is nearer to the point than any other point of the line. The same holds for every subspace of finite dimension in a space with an inner product.
+      sums-squares/when-prime-sum-two-squares: On paper with squares of side $1$ the distance of two crossings is $\sqrt{a^2+b^2}$ with whole numbers $a$ and $b$. So $\sqrt5$ is such a distance and $\sqrt3$ is not. For which primes $p$ is $\sqrt p$ one?
     note: >-
       With an inner product the theorem of Pythagoras is one line. The proofs by triangles start from areas, congruence and similarity instead; say
       what each of them takes for granted. The area of a triangle with corners on squared paper needs a line of its own. The inequality of Ptolemy and the theorem of Varignon stand beside this as facts on four points; the second uses

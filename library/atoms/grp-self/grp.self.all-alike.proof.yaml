@@ -1,0 +1,71 @@
+id: grp.self.all-alike.proof
+kind: proof
+cluster: grp-self
+status: draft
+title: The centre cannot be left
+gist: All orders are one prime, so by Cauchy the group is a p-group, its centre is not trivial, and since every
+  element is like a central one the group is abelian.
+body: |-
+  *The argument*
+
+  *Step 1.* Suppose (a), and let $G$ be not trivial. Let $p$ be a prime that divides $|G|$. By [[grp.actions.cauchy]] some element has order $p$. Automorphisms keep orders, so all elements other than $e$ have order $p$. If another prime $q$ divided $|G|$, there would also be an element of order $q$. So $|G|$ is a power of $p$.
+
+  *Step 2.* By [[grp.pgroups.centre-nontrivial]] there is a central element $z\ne e$. Let $g\ne e$ be any element, and let $\alpha$ be an automorphism with $\alpha(z)=g$. By [[grp.homs.centre-characteristic]] $g$ is central. So $G$ is abelian. As $x^p=e$ for all $x$, it is a vector space over $\mathbb F_p$ by [[grp.pgroups.elementary-abelian]]. It is finite and not zero, so it has a basis of $n\ge1$ elements, and $G\cong C_p^n$.
+
+  *Step 3.* Conversely let $G=C_p^n$, seen as a vector space over $\mathbb F_p$, and let $x,y\ne0$. By [[grp.order.basis-exists]] each of the two is the first vector of a basis, and all bases have $n$ elements. The linear map that sends the first basis to the second, vector by vector, is an automorphism with $x\mapsto y$. In the trivial group there is nothing to show. $\blacksquare$
+
+  *Remarks*
+
+  The equal orders alone do not suffice. The matrices $\begin{pmatrix}1&x&z\\0&1&y\\0&0&1\end{pmatrix}$ over $\mathbb F_3$ form a group of $27$ elements in which every element other than $e$ has order $3$, but the group is not abelian. Its centre tells its elements apart.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.self.all-alike
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It gives elements of prime order for every prime that divides the order of the group.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives a central element other than the identity.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: An automorphism sends central elements to central elements.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: An abelian group with px = 0 is a vector space.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: A nonzero vector is part of a basis.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Suppose (a), and let $G$ be not trivial.
+  title: One prime
+- id: s2
+  output: By [[grp.pgroups.centre-nontrivial]] there is a central element $z\ne e$.
+  title: The centre
+  after:
+  - s1
+- id: s3
+  output: Conversely let $G=C_p^n$, seen as a vector space over $\mathbb F_p$, and let $x,y\ne0$.
+  title: The converse
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: For Cauchy's theorem and for the centre of a p-group.
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/AllAlike.lean
+  declaration: Arche.Lessons.Next.N2Self.AllAlike.certificate
+  scope: 'The equivalence of (a) and (b) for every finite group, with C_p^n written as the group of functions from
+    n places to Z/p, and both remarks: the rational numbers, and the group of 27 matrices over F_3 (order 27, all
+    other elements of order 3, not abelian, a central element that no automorphism sends to a certain element outside
+    the centre). The three steps are those of the prose, with the certified theorems of Cauchy and on the centre
+    of a p-group; the extension of an independent family to a basis is Mathlib''s.'

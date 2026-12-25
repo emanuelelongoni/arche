@@ -1,0 +1,23 @@
+id: prob.chance.functional
+kind: statement
+cluster: prob-chance
+status: draft
+title: On a finite set every way of averaging is an expectation
+gist: A rule that gives a number to each function on a finite set, adds up, respects positive functions and gives
+  one to the constant one comes from exactly one choice of weights.
+body: |-
+  Let $\Omega$ be a finite nonempty set, and let $V$ be the real vector space of all functions $X:\Omega\to\mathbb R$. For $A\subseteq\Omega$ let $1_A\in V$ be the function that is $1$ on $A$ and $0$ elsewhere.
+
+  (a) For every probability $P$ on $\Omega$ the expectation $E:V\to\mathbb R$ is linear, $E(1_\Omega)=1$, and $E(X)\ge0$ whenever $X\ge0$. Moreover $P(A)=E(1_A)$.
+
+  (b) Let $L:V\to\mathbb R$ be linear with $L(1_\Omega)=1$, and let $L(X)\ge0$ whenever $X\ge0$. Then there is exactly one probability $P$ on $\Omega$ whose expectation is $L$. Its weights are $P(\omega)=L(1_{\{\omega\}})$.
+
+  (c) For every $X\in V$ the number $m=E(X)$ is the only real number with $\sum_\omega(X(\omega)-m)P(\omega)=0$, and $\min X\le E(X)\le\max X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The weights and the expectation are defined there.

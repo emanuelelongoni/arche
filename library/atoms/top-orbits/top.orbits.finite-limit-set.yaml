@@ -1,0 +1,19 @@
+id: top.orbits.finite-limit-set
+kind: statement
+cluster: top-orbits
+status: draft
+title: A finite limit set is a cycle
+gist: In a compact space, if only finitely many places are visited again and again, the orbit settles into a cycle
+  through these places.
+body: |-
+  Let $X$ be a compact metric space, $T:X\to X$ continuous, and let $x\in X$ be a point whose limit set $\omega(x)$ is finite, with $p$ points. Then $p\ge1$, and $\omega(x)$ is a single cycle of $T$. There is a point $q\in\omega(x)$ such that
+  $$d\bigl(T^n(x),T^n(q)\bigr)\to0\qquad\text{for }n\to\infty.$$
+  In particular, if $\omega(x)$ consists of one point, then the orbit of $x$ converges to it, and it is a fixed point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.limit-set
+  capability: read
+  reason: Know what the limit set is.

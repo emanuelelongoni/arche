@@ -68,6 +68,26 @@ lemma number_iff [D1 A] (f : A.V → A.V) :
     refine ⟨t, fun p => ?_⟩
     exact (α.2 _ (ln_line (mv_ne t p).symm) τ (dir_self (mv_trans τ) (mv_ne t p))).2 p (mv_ne z p)
 
+/-- The map of the points that belongs to `n τ` is that of `τ`, done `n` times. -/
+lemma mv_nsmul [D1 A] (τ : A.V) (n : ℕ) (p : P) : mv (n • τ) p = (mv τ)^[n] p := by
+  induction n with
+  | zero => rw [zero_smul]; rfl
+  | succ n ih => rw [succ_nsmul', Function.iterate_succ_apply', ← ih]; rfl
+
+/-- A shift `τ ≠ 0`, taken `n` times, is `0` if and only if the sum of `n` ones is `0`, since a number
+is known from its value at `τ`. -/
+lemma nsmul_zero_iff [D1 A] {τ : A.V} (t : τ ≠ 0) (n : ℕ) :
+    n • τ = 0 ↔ n • (1 : A.K) = 0 := by
+  have e : (n • (1 : A.K)).1 τ = n • τ := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [succ_nsmul, succ_nsmul, ← ih]; rfl
+  constructor
+  · intro h
+    exact Subtype.ext (kill (n • (1 : A.K)).2 t (e.trans h))
+  · intro h
+    rw [← e, h]; rfl
+
 end
 
 /-- The theorem of Desargues for parallel lines holds in the timetable. -/
@@ -131,7 +151,12 @@ theorem certificate :
       (∀ x y : ℝ, stretchFirst (x, y) = (2 * x, y)) ∧
       (RespectsSums (coord ℝ) (onShifts turn) ∧ ¬ KeepsDirections (coord ℝ) (onShifts turn)) ∧
       RespectsSums (coord ℝ) (onShifts stretchFirst) ∧
-        ¬ KeepsDirections (coord ℝ) (onShifts stretchFirst)) := by
+        ¬ KeepsDirections (coord ℝ) (onShifts stretchFirst)) ∧
+    -- the dictionary, for every affine plane `A` with the theorem of Desargues for parallel lines: a
+    -- shift different from `0`, done `n` times, is `0` if and only if `1 + 1 + ... + 1`, with `n`
+    -- ones, is `0` in the numbers of the plane
+    (∀ (P : Type*) (A : AffinePlane P) [D1 A] (τ : A.V), τ ≠ 0 → ∀ n : ℕ,
+      ((∀ p, (mv τ)^[n] p = p) ↔ n • τ = 0) ∧ (n • τ = 0 ↔ n • (1 : A.K) = 0)) := by
   obtain ⟨e⟩ := residues
   have e2 : e (1 + 1) = 2 := by rw [map_add, map_one]; decide
   have all : ∀ α : nine.K, α = 0 ∨ α = 1 ∨ α = 1 + 1 := fun α => by
@@ -149,7 +174,8 @@ theorem certificate :
     ⟨number_iff, fun _ _ _ => rfl, fun _ _ _ => rfl⟩,
     ⟨by rw [Nat.card_congr e.toEquiv, Nat.card_zmod], all,
       ⟨e.toEquiv, map_zero e, map_one e, e2, map_add e, map_mul e⟩, three, triple⟩,
-    fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl, ⟨?_, ?_⟩, ?_, ?_⟩
+    ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl, ⟨?_, ?_⟩, ?_, ?_⟩,
+    fun P A _ τ t n => ⟨⟨fun h => ?_, fun h p => ?_⟩, nsmul_zero_iff t n⟩⟩
   · rw [number_iff]
     constructor
     · rintro ⟨α, h⟩
@@ -176,5 +202,7 @@ theorem certificate :
     have h2 := congrArg Prod.snd h
     simp only [stretchFirst, Prod.smul_mk, smul_eq_mul, mul_one] at h1 h2
     linarith
+  · exact Additive.toMul.injective (Subtype.ext (Equiv.ext fun p => (mv_nsmul τ n p).trans (h p)))
+  · rw [← mv_nsmul, h]; rfl
 
 end Arche.Developments.NinePlayers.Claim5

@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B of the theorem on the groups of order 12: a cyclic subgroup of order 6 and one element outside it.**
+  **Proof of the theorem on the groups of order 12: a cyclic subgroup of order 6 and one element outside it.**
 
   *Idea.* If the subgroup $\langle a \rangle$ of order $3$ is normal, at least half of $G$ commutes with $a$, so some element of order $2$ does, and $G$ has an element $c$ of order $6$. Then $\langle c \rangle$ has index $2$, and an element $b$ outside it is pinned down by two things: whether it fixes or inverts $c$, and which power of $c$ its square is.
 
@@ -26,7 +26,7 @@ body: |-
 
   If $k = 0$: $b^2 = e$ and $b \ne e$, so $b$ has order $2$ and inverts $c$, of order $6$. By part 1 of [[grp.classification.dihedral-from-inverting-involution]], $G \cong D_6$.
 
-  If $k = 3$: $b^2 = c^3 \ne e$ and $b^4 = c^6 = e$, so $b$ has order $4$. The element $c^2 = a^2 z^2 = a^2$ generates $N$, and $b$ inverts it: $b c^2 b^{-1} = c^{-2}$. So $G$ has the normal subgroup $N = \langle c^2 \rangle$ of order $3$ and the subgroup $\langle b \rangle$ of order $4$, which meet in $\lbrace e \rbrace$ and whose product has $12$ elements. This is the situation of Case 2 of Proof A, and the same application of [[grp.classification.split-data-determine-group]], with $\varphi(c^{2i}) = x^i$ and $\psi(b^j) = y^j$, gives $G \cong \mathrm{Dic}_3$.
+  If $k = 3$: $b^2 = c^3 \ne e$ and $b^4 = c^6 = e$, so $b$ has order $4$. The element $c^2 = a^2 z^2 = a^2$ generates $N$, and $b$ inverts it: $b c^2 b^{-1} = c^{-2}$. So $G$ has the normal subgroup $N = \langle c^2 \rangle$ of order $3$ and the subgroup $\langle b \rangle$ of order $4$, which meet in $\lbrace e \rbrace$ and whose product has $12$ elements. This is the situation of Case 2 of the sign proof, and the same application of [[grp.classification.split-data-determine-group]], with $\varphi(c^{2i}) = x^i$ and $\psi(b^j) = y^j$, gives $G \cong \mathrm{Dic}_3$.
 
   So a group of order $12$ is isomorphic to $A_4$ or to one of the other four. $\blacksquare$
 source:

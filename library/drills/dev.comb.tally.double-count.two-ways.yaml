@@ -1,0 +1,204 @@
+owner: dev.comb.tally.double-count.two-ways
+piles:
+- name: find-the-table
+  title: Where is the table?
+  show: 2
+  place: after the theorem on rows and columns
+  note: '*Say what a mark is.* First name the two kinds of things that meet. Then say when a pair of them gets a mark. The
+    rest is division.'
+  items:
+  - id: dev.comb.tally.double-count.two-ways/averages-at-a-ball
+    marks: {purpose: find-the-table, capability: apply, about: [comb.tally.double-count], needs: [], world: ball, load: 1,
+      belief: The average of the followers depends on who danced with whom.}
+    form: numbers
+    question: At a ball every dance is danced by one of $40$ leaders and one of $60$ followers. On average a leader danced
+      with $6$ different followers.
+    rows:
+    - How many pairs of a leader and a follower danced together at least once?
+    - With how many different leaders did a follower dance on average?
+    answer:
+    - 240
+    - 4
+    explanation: The leaders name $40 \cdot 6 = 240$ partners altogether. This is the number of pairs that danced, and the
+      followers name the same number altogether. For $60$ people this is $4$ on average.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.averages_at_a_ball
+      scope: For every ball with 40 leaders and 60 followers where a leader danced with 6 followers on average, 240 pairs
+        danced together and the average of the followers is 4. Such a ball exists.
+  - id: dev.comb.tally.double-count.two-ways/football
+    marks: {purpose: find-the-table, capability: select, about: [comb.tally.double-count], needs: [], world: solids, load: 2,
+      belief: One must look at the ball to count its corners.}
+    form: numbers
+    question: A classical football is sewn together from $12$ pentagons and $20$ hexagons. Every seam joins two edges of
+      these pieces, and at every corner of the ball the corners of three pieces meet. How many corners and how many seams
+      has the ball?
+    rows:
+    - Corners
+    - Seams
+    answer:
+    - 60
+    - 90
+    explanation: 'The pieces have $12 \cdot 5 + 20 \cdot 6 = 180$ corners and as many edges. Mark which corner of a piece
+      lies at which corner of the ball: every corner of the ball gets three marks, so there are $\frac{180}3 = 60$. A seam
+      uses two edges, so there are $\frac{180}2 = 90$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.football
+      scope: 'For 12 pentagons and 20 hexagons: they have 180 corners and 180 edges, and for all ways to join them in which
+        every corner of the ball is met by exactly three and every seam by exactly two, there are 60 corners and 90 seams.
+        That a ball can be sewn in this way is not proved.'
+- name: bounds
+  title: What does one row say?
+  show: 2
+  place: after the teams with a captain
+  note: '*Fix one thing and look at its row.* Before you compare the numbers of rows and columns, ask what a single row
+    must look like.'
+  items:
+  - id: dev.comb.tally.double-count.two-ways/students-and-clubs
+    marks: {purpose: compare-rows-with-columns, capability: apply, about: [comb.tally.double-count], needs: [], world: clubs,
+      load: 2, belief: Forty students in clubs of at most twelve members need only four clubs.}
+    form: numbers
+    question: A school has $40$ students. How many clubs are there
+    rows:
+    - at least, if every student is in at least $3$ clubs and no club has more than $12$ members?
+    - exactly, if every student is in exactly $3$ clubs and every club has exactly $8$ members?
+    answer:
+    - 10
+    - 15
+    explanation: Mark who belongs to which club. In the first case there are at least $120$ marks, and with $x$ clubs at
+      most $12x$. So $x \ge 10$. Ten clubs are enough, if every student joins exactly three clubs and every club has twelve
+      members, for example. In the second case there are exactly $120 = 8x$ marks.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.students_and_clubs
+      scope: 'Both numbers, for all sets of clubs: at least 120 marks and at least 10 clubs in the first case, exactly 120
+        marks and 15 clubs in the second. Examples with 10 and with 15 clubs are given.'
+  - id: dev.comb.tally.double-count.two-ways/walks-in-threes
+    marks: {purpose: one-row-decides, capability: apply, about: [comb.tally.double-count], needs: [], world: groups of three,
+      load: 3, belief: With enough walks every such plan can be made.}
+    form: yesno
+    question: Eight people go for walks, always in groups of three. Can it be arranged that in the end any two of them have
+      walked together exactly once?
+    answer: false
+    explanation: Take one of the eight. On each of their walks this person meets two of the others. But there are seven
+      others, each to be met exactly once, and $7$ is odd. With seven people it can be done, in seven walks.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.walks_in_threes
+      scope: For eight people there is no such plan, with any number of walks, finite or not. The proof is that of the explanation.
+        For seven people a plan with seven walks is given.
+- name: at-least-average
+  title: What is certain?
+  show: 2
+  place: after the pause on injective maps
+  note: '*Be the enemy.* For each statement try to spread the things in such a way that it becomes false. If you cannot,
+    look for the sum that prevents you.'
+  items:
+  - id: dev.comb.tally.double-count.two-ways/hundred-marks
+    marks: {purpose: what-an-average-says, capability: recognise, about: [comb.tally.double-count], needs: [], world: tables,
+      load: 2, belief: The columns are not far from the average.}
+    form: choice
+    many: true
+    question: A table has $12$ columns, and we do not know how many rows. In each place there is at most one mark, and altogether
+      there are $100$ marks. What is certain?
+    options:
+    - Some column has at least $9$ marks
+    - Some column has at most $8$ marks
+    - Some column has exactly $8$ marks
+    - At least two columns have $9$ marks or more
+    - Not every column has the same number of marks
+    notes:
+    - ''
+    - ''
+    - Could all marks lie in one column?
+    - Could all marks lie in one column?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The average is $\frac{100}{12}$, which lies between $8$ and $9$. If every column had at most $8$ marks,
+      there would be at most $96$. If every column had at least $9$, there would be at least $108$. But all marks may lie
+      in one column. Then no column has $8$, and only one has $9$ or more.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.hundred_marks
+      scope: Options 0, 1 and 4 hold for every table with 12 columns, finitely many rows and 100 marks. Options 2 and 3
+        fail for a table with all marks in one column.
+  - id: dev.comb.tally.double-count.two-ways/draw-cards
+    marks: {purpose: how-many-are-enough, capability: apply, about: [comb.ramsey.pigeonhole], needs: [], world: cards, load: 2,
+      belief: One needs five times as many cards as there are suits.}
+    form: numbers
+    question: 'A pack has $52$ cards: four suits with thirteen cards each, and in each suit one card of every value. What
+      is the smallest number of cards that one must draw, without looking, to be certain that among them are'
+    rows:
+    - five of the same suit?
+    - three of the same value?
+    answer:
+    - 17
+    - 27
+    explanation: Sixteen cards can be four from each suit. With seventeen some suit has more than four. Twenty-six cards
+      can be two of each of the thirteen values. With twenty-seven some value occurs at least three times.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.draw_cards
+      scope: 17 and 27 are the smallest numbers that suffice for every choice of cards, where five or three means at least
+        five or three. The 16 cards and the 26 cards of the explanation are given.
+- name: same-set
+  title: Two ways for one set
+  show: 1
+  place: after the identity for people with hats
+  note: '*Read a formula as a story.* What does a product choose, and what does a sum sort by? When you know the story,
+    tell it in another order.'
+  items:
+  - id: dev.comb.tally.double-count.two-ways/tell-it-differently
+    marks: {purpose: count-one-set-twice, capability: apply, about: [comb.count.vandermonde, comb.count.binomial], needs: [],
+      world: teams, load: 3, belief: Such sums can only be found by adding.}
+    form: numbers
+    question: Find each number by counting in another way.
+    rows:
+    - $\binom50\binom43 + \binom51\binom42 + \binom52\binom41 + \binom53\binom40$
+    - $1\binom61 + 2\binom62 + 3\binom63 + 4\binom64 + 5\binom65 + 6\binom66$
+    answer:
+    - 84
+    - 192
+    explanation: 'Choose $3$ from $5$ women and $4$ men. Sorted by the number of women this is the first sum, and so it
+      is $\binom93 = 84$. The second sum counts the teams of any size $k \ge 1$ from six people, each with a captain. Choose
+      the captain first, in $6$ ways. Then each of the other five is in the team or not: $6 \cdot 2^5 = 192$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.tell_it_differently
+      scope: Both numbers. The teams of three from five women and four men are counted by the number of women, and the teams
+        from six people with a captain by their size and by their captain.
+- name: no-last-row
+  title: Without end
+  show: 1
+  place: after the infinite table
+  note: '*What does the finite theorem say?* First decide what would follow if there were only finitely many rows. Then
+    ask whether that reason is still there.'
+  items:
+  - id: dev.comb.tally.double-count.two-ways/two-in-each-row
+    marks: {purpose: where-finiteness-enters, capability: explain, about: [comb.tally.double-count], needs: [], world: infinite
+        tables, load: 2, belief: 'There must be twice as many columns as rows, so rows and columns cannot be numbered in
+        the same way.'}
+    form: yesno
+    question: A table has a row for each of the numbers $0, 1, 2, \dots$ and a column for each of the numbers $0, 1, 2,
+      \dots$. Can it have exactly two marks in every row and exactly one mark in every column?
+    answer: true
+    explanation: In the row $n$ mark the columns $2n$ and $2n + 1$. Then the column $k$ has its only mark in the row $\frac
+      k2$, rounded down. With finitely many rows and columns there would have to be twice as many columns as rows. Here
+      the rows can be matched with the columns, and yet there is no contradiction.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWays.lean
+      declaration: Arche.Drills.Items.TwoWays.two_in_each_row
+      scope: The table of the explanation has exactly two marks in every row and one in every column, and the mark of column
+        k is in row k/2, rounded down. For finite tables there are twice as many columns as rows.

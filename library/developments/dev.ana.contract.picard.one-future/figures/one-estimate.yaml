@@ -1,0 +1,40 @@
+# How the three results of the page hang together. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Three results drawn as branches of one tree. Root: the speeds of two films differ by at most L times their distance;
+  add this up over the time. Above it: do it k times, and the bound has the factor (Lt)^k / k!, which goes to 0. From
+  there three branches. Left: there is a film, if the space of films is complete. Middle: there is only one film with a
+  given first picture. Right: two films with first pictures at the distance A are at most A e^(Lt) apart.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. In italics, what is needed in addition.'
+height: {wide: 600, narrow: 660}
+ground: {wide: 436, narrow: 490}
+rooms:
+  exists:
+    text: 'There is a true film<br>*films form a<br>complete space*'
+    wide: [17, 66, 29, 104]
+    narrow: [17, 70, 31, 126]
+    tone: goal
+  one:
+    text: 'There is<br>only one'
+    wide: [50, 66, 27, 90]
+    narrow: [50, 70, 29, 104]
+    tone: goal
+  part:
+    text: 'They part at most<br>like $e^{Lt}$'
+    wide: [83, 66, 29, 90]
+    narrow: [83, 70, 31, 110]
+    tone: goal
+  again:
+    text: 'Do it $k$ times: the bound<br>has the factor $\frac{(Lt)^k}{k!}$,<br>and this goes to $0$'
+    wide: [50, 270, 40, 130]
+    narrow: [50, 296, 66, 140]
+  root:
+    text: 'The speeds of two films differ<br>by at most $L$ times their distance.<br>Add this up over the time.'
+    wide: [50, 512, 56, 128]
+    narrow: [50, 570, 92, 136]
+    tone: ground
+struts:
+  - [again, exists, 14, -40]
+  - [again, one, 14, 0]
+  - [again, part, 14, 40]
+  - [root, again, 20, 0]

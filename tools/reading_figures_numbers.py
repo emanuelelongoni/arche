@@ -198,6 +198,8 @@ def places(f, X=54, Y=22, W=44, H=38):
         f.text(X - 14, Y + H * (2 - r) + H / 2 + 4, str(r), size=11.5)
     f.text(X + 5 * W / 2, Y + 3 * H + 34, "modulo 5", size=11.5)
     f.text(20, Y - 8, "modulo 3", "start", 11.5)
+    f.line(X - 5, Y, X - 5, Y + 3 * H + 3, "h")
+    f.line(X - 5, Y + 3 * H + 3, X + 5 * W, Y + 3 * H + 3, "h")
     return P
 
 
@@ -223,3 +225,112 @@ with Fig("drop", 176) as f:
             f.arrow(x, y, *P(t), cut=(11, 12))
         if n % 3 == 2:
             f.arrow(x, y, *P(t), bend=-30, k="h", cut=(11, 12))
+
+
+# ------------------------------------------------- when does a power return to 1?
+into("dev.grp.cosets.fermat-euler.what-powers-do")
+
+with Fig("shuffle", 200) as f:
+    X, Y = lambda i: 36 + 26.2 * i, lambda s: 26 + 50 * s
+    pack, goes = list(range(8)), lambda i: i if i == 7 else 2 * i % 7
+    for s in range(4):
+        for i, card in enumerate(pack):
+            if s < 3:
+                f.line(X(i), Y(s) + (7 if s else 8), X(goes(i)), Y(s + 1) - 7, "l" if card == 1 else "h")
+            f.dot(X(i), Y(s), "a" if card == 1 else "c", 4.6)
+            if s in (0, 3):
+                f.text(X(i), Y(s) + (-12 if s == 0 else 21), str(card), size=11.5)
+        new = [None] * 8
+        for i, card in enumerate(pack):
+            new[goes(i)] = card
+        assert new == [pack[j // 2 + 4 * (j % 2)] for j in range(8)]      # one from each half in turn
+        if s < 3:
+            pack = new
+    assert pack == list(range(8))
+
+with Fig("seven", 152) as f:
+    for cx, a in ((60, 3), (196, 6)):
+        at = {x: ray(cx, 70, x, 7, 44) for x in range(1, 7)}
+        rounds = {frozenset(x * a ** k % 7 for k in range(6)) for x in at}
+        assert sorted(map(len, rounds)) == ([6] if a == 3 else [2, 2, 2])
+        for x in at:
+            f.arrow(*at[x], *at[a * x % 7], bend=0 if a == 3 else 7, cut=(7, 7))
+        for x, p in at.items():
+            f.dot(*p, "a", 4.4)
+            u, v = ray(cx, 70, x, 7, 60)
+            f.text(u, v + 4, str(x), size=12)
+        f.text(cx, 148, f"_x_ → {a}_x_", size=12)
+
+with Fig("units", 176) as f:
+    P = places(f, W=39.2)
+    f.out.insert(0, '<rect class="wash" x="93.2" y="22" width="156.8" height="76" rx="6"/>')
+    for n in range(15):
+        x, y = P(n)
+        unit = math.gcd(n, 15) == 1
+        assert unit == (n % 3 != 0 and n % 5 != 0)
+        f.text(x, y + 5, str(n)) if unit else f.text(x, y + 5, str(n), size=11.5)
+
+with Fig("pairs", 200) as f:
+    at = {x: ray(128, 100, x, 11, 74) for x in range(1, 11)}
+    for x in at:
+        y = pow(x, -1, 11)
+        assert (x == y) == (x in (1, 10))
+        if x < y:
+            f.line(*at[x], *at[y], "l")
+    for x, p in at.items():
+        f.dot(*p, "a" if x in (1, 10) else "c", 4.8)
+        u, v = ray(128, 100, x, 11, 91)
+        f.text(u, v + 4, str(x), size=12)
+
+
+# ------------------------------------------------- what do the quotients in Euclid's algorithm know?
+into("dev.nt.digits.euclid.what-euclid-writes-down")
+
+
+def squares(f, a, b, X, Y, s, label=26, first="wash"):
+    """Cut the rectangle of a by b into squares, as large as possible each time. Returns how many of each size."""
+    x, y, w, h, counts = X, Y, a, b, []
+    while w and h:
+        side, n = min(w, h), max(w, h) // min(w, h)
+        for i in range(n):
+            u, v = (x + i * side * s, y) if w >= h else (x, y + i * side * s)
+            f.raw(f'<rect class="{first if len(counts) % 2 == 0 else "h"}" x="{n1(u)}" y="{n1(v)}" width="{n1(side * s)}" height="{n1(side * s)}"/>')
+            f.raw(f'<rect class="l" fill="none" x="{n1(u)}" y="{n1(v)}" width="{n1(side * s)}" height="{n1(side * s)}"/>')
+            if side * s > label:
+                f.text(u + side * s / 2, v + side * s / 2 + 4, str(side), size=None if side * s > 60 else 11.5)
+        counts.append(n)
+        x, y, w, h = (x + n * side * s, y, w - n * side, h) if w >= h else (x, y + n * side * s, w, h - n * side)
+    return counts
+
+
+with Fig("sheet", 342) as f:
+    s = 240 / 297
+    assert squares(f, 297, 210, 5, 8, s) == [1, 2, 2, 2, 2, 2]
+    assert squares(f, 15, 36, 185, 192, 4, 14) == [2, 2, 2]  # the corner of 15 by 36, five times as large
+    for x, u in ((282, 185), (297, 245)):
+        f.line(5 + x * s, 8 + 210 * s, u, 192, "l")
+
+with Fig("names", 92) as f:
+    for y, k in ((8, 7), (54, 6)):
+        for i in range(7):
+            f.raw(f'<rect class="{"wash" if i < k else "h"}" x="{8 + 30 * i}" y="{y}" width="30" height="30"/>')
+            f.raw(f'<rect class="l" fill="none" x="{8 + 30 * i}" y="{y}" width="30" height="30"/>')
+        f.text(236, y + 20, "7" if k == 7 else "6, 1")
+
+with Fig("back", 176) as f:
+    s = 240 / 51
+    assert squares(f, 51, 22, 5, 8, s, 22) == [2, 3, 7]
+    assert squares(f, 51, 7, 5, 134, s, 22) == [7, 3, 2]
+
+with Fig("strip", 152) as f:
+    for y, tiles, total in ((8, (("a",), ("b",), ("c",)), "_abc_"), (56, (None, ("c",)), "_c_"), (104, (("a",), None), "_a_")):
+        x = 14
+        for t in tiles:
+            w = 48 if t else 96
+            f.box(x + 2, y + 2, w - 4, 36, "wash", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{x + 2}" y="{y + 2}" width="{w - 4}" height="36" rx="5"/>')
+            if t:
+                f.text(x + 24, y + 25, f"_{t[0]}_")
+            x += w
+        assert x == 14 + 3 * 48
+        f.text(206, y + 25, total)

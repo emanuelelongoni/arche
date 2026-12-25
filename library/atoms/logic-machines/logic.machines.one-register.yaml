@@ -1,0 +1,23 @@
+id: logic.machines.one-register
+kind: statement
+cluster: logic-machines
+status: draft
+title: What one register can recognise
+gist: With a single register a machine can find out remainders, and exceptions among small numbers, and nothing
+  else.
+body: |-
+  A set $S\subseteq\mathbb N$ is *eventually periodic* if there are integers $N\ge0$ and $d\ge1$ such that for all $x\ge N$
+  $$x\in S\iff x+d\in S.$$
+
+  For a register machine with one register let $S$ be the set of all $x\in\mathbb N$ such that the machine stops if it is started in line $1$ with $x$ in the register. The sets $S$ that arise in this way are exactly the eventually periodic sets.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Know the two forms of lines, here with only one register.
+- atom: logic.machines.system
+  capability: read
+  reason: The set belongs to the runs that stop.

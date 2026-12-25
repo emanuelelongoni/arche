@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m3` of `dev.ana.near.nested.nowhere-to-meet`, stated in the section
-"Four walls and no gap". `Metric.infDist v W` is the distance of `v` from `W`, the greatest lower
+"No gap in the wall". `Metric.infDist v W` is the distance of `v` from `W`, the greatest lower
 bound of the distances of `v` from the points of `W`.
 -/
 

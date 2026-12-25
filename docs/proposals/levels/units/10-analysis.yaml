@@ -18,32 +18,6 @@ treatises:
       - id: line-gaps
       - id: series
       - id: continuity
-        question: What does continuity force?
-        readings:
-          - id: why-no-value-skipped
-            question: Why is no value skipped?
-            role: spine
-            atoms:
-              - ana.cont.intermediate
-              - ana.cont.fixed-point
-              - ana.cont.odd-degree
-              - ana.cont.universal-chord
-          - id: what-closed-interval-give
-            question: What does a closed interval give?
-            role: spine
-            atoms:
-              - ana.cont.extreme
-              - ana.cont.uniform
-          - id: how-bad-can-function
-            question: How bad can a function be?
-            role: tangent
-            atoms:
-              - ana.cont.additive
-              - ana.cont.continuous-at-irrationals
-              - ana.cont.injective-monotone
-              - ana.cont.monotone-jumps
-              - ana.second-proofs.oscillation
-              - ana.second-proofs.nowhere
       - id: function-limits
         question: What survives when functions converge, and what is lost?
         readings:
@@ -999,3 +973,216 @@ treatises:
               - ana.approx.runge
               - ana.approx.splines
               - ana.approx.euler-method
+  - id: no-formula
+    title: When no formula helps
+    about: Equations and integrals with a very large or a very small number in them, and equations held at two ends.
+    inquiries:
+      - id: second-order
+        question: What does a function of several variables do where its derivative vanishes?
+        readings:
+          - id: what-second-derivative-decide
+            question: What does the second derivative decide?
+            role: spine
+            atoms:
+              - ana.linearise.symmetric
+              - top.morse.lemma
+            missing:
+              - kind: statement
+                what: Taylor's formula of order two for a real function on an open set of a normed space, with an error smaller
+                  than the square of the step
+                why: The library has the formula in one variable and the symmetry of the second derivative, but not this step
+                  between them.
+              - kind: statement
+                what: At a critical point of a twice differentiable function on an open set of n-space, a positive definite
+                  second derivative gives a strict local minimum, a negative definite one a strict local maximum, and an indefinite
+                  one neither
+                why: The test by the Hessian matrix is in every first course on several variables.
+          - id: when-local-minimum-global
+            question: When is a lowest point nearby the lowest of all?
+            role: spine
+            atoms:
+              - ana.optimisation.convex
+            missing:
+              - kind: statement
+                what: A twice differentiable function on an open convex set of n-space is convex exactly if its second derivative
+                  is positive semidefinite at every point
+                why: The test in one variable is here; the test in several is used by the pages on descent.
+          - id: what-peaks-count
+            question: What do peaks, passes and pits count together?
+            role: bridge
+            joins:
+              - morse
+            atoms:
+              - top.morse.heights
+      - id: two-ends
+        question: What if a motion is held at both ends?
+        readings:
+          - id: what-one-push-does
+            question: What does a push at one place do everywhere?
+            role: spine
+            atoms:
+              - ana.ode.boundary
+            missing:
+              - kind: statement
+                what: A regular linear boundary problem of second order whose homogeneous problem has only the zero solution
+                  is solved, for every continuous right-hand side, by integration against one continuous kernel
+                why: Green's function is here for a loaded string only.
+          - id: which-tones
+            question: Which tones does an uneven string have?
+            role: spine
+            atoms:
+              - ana.ode.sturm
+              - ana.hilbert.spectral
+            missing:
+              - kind: statement
+                what: The eigenfunctions of a regular Sturm–Liouville problem form an orthogonal basis of the weighted space
+                  of square integrable functions, and the eigenvalues are simple and tend to infinity
+                why: It carries the spectral theorem for compact operators to all separated equations.
+          - id: what-near-singular-point
+            question: What do solutions do near a point where the equation breaks down?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: At a regular singular point a linear equation of second order has a solution that is a power times a
+                  convergent power series, and the second one may need a logarithm
+                why: Frobenius's method; Bessel's and the hypergeometric equation are its examples.
+      - id: to-algebra
+        question: What turns a differential equation into algebra?
+        readings:
+          - id: what-transform-remembers
+            question: What does a weighted sum over all times remember?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Two continuous functions of at most exponential growth on the half-line with the same Laplace transform
+                  are equal
+                why: Lerch's theorem lets one calculate with transforms at all.
+              - kind: statement
+                what: The Laplace transform turns derivative into multiplication, with a term for the start, and convolution
+                  into product
+                why: The rules that solve linear equations with a source.
+          - id: how-sudden-push
+            question: How does a system answer a sudden push?
+            role: spine
+            atoms:
+              - ana.ode.variation
+            missing:
+              - kind: statement
+                what: The solution of a linear equation with constant coefficients that begins at rest is the convolution
+                  of the source with the answer to a unit impulse
+                why: It joins the transform to the variation of constants.
+      - id: large-parameter
+        question: What is left of an integral when a number in it grows?
+        readings:
+          - id: which-place-wins
+            question: Which place wins?
+            role: spine
+            atoms:
+              - ana.asymptotics.laplace
+              - ana.asymptotics.watson
+          - id: what-cancels
+            question: What is left when almost everything cancels?
+            role: spine
+            atoms:
+              - ana.asymptotics.stationary-phase
+              - ana.asymptotics.van-der-corput
+              - ana.asymptotics.airy
+          - id: through-the-pass
+            question: Which way leads through the pass?
+            role: spine
+            atoms:
+              - ana.asymptotics.large-powers
+            missing:
+              - kind: statement
+                what: For an integral of an analytic function along a path that can be moved through a simple saddle, so that
+                  the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given
+                  by the saddle
+                why: The method of steepest descent joins the two methods before it.
+          - id: fast-wave-slow-medium
+            question: What does a fast wave do in a medium that changes slowly?
+            role: spine
+            atoms:
+              - ana.asymptotics.airy
+            missing:
+              - kind: statement
+                what: A linear equation of second order with a large parameter and a positive smooth coefficient on a closed
+                  interval has two solutions given by the Liouville–Green formula, with a bounded relative error
+                why: The WKB method away from turning points.
+      - id: thin-layers
+        question: What if the small term cannot be left out?
+        readings:
+          - id: where-does-solution-hurry
+            question: Where does the solution hurry?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: For the linear problem with a small positive coefficient before the second derivative and a coefficient
+                  of the first derivative that is bounded below by a positive number, the solution is close to the reduced
+                  solution outside a thin layer at one end, and the layer has the width of the small coefficient
+                why: The simplest boundary layer that can be proved in full.
+          - id: two-clocks
+            question: What if a motion has two clocks?
+            role: spine
+            atoms:
+              - ana.plane-flows.averaging
+      - id: cheapest-heap
+        question: What is the cheapest way to move a heap?
+        readings:
+          - id: what-prices-prove
+            question: What do prices prove about the cheapest plan?
+            role: spine
+            atoms:
+              - geo.convex.birkhoff
+              - geo.convex.duality
+            missing:
+              - kind: statement
+                what: 'Kantorovich''s duality: for a continuous cost on compact metric spaces the least cost of a plan is
+                  the greatest value of a pair of prices'
+                why: The infinite form of the duality of linear programs.
+          - id: how-far-apart-two-heaps
+            question: How far apart are two heaps?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: On a compact metric space the least cost of transport, with the distance as cost, is a metric for the
+                  convergence of laws
+                why: It gives the space of probability measures a geometry.
+              - kind: statement
+                what: 'Brenier''s theorem: for the square of the distance and a source with a density, the cheapest plan is
+                  the gradient of a convex function'
+                why: The theorem that joins transport to convexity and to the Monge–Ampère equation.
+          - id: how-heat-falls
+            question: Is the spreading of heat a way downhill?
+            role: tangent
+            atoms:
+              - ana.pde.heat-kernel
+            missing:
+              - kind: statement
+                what: The heat equation is the steepest descent of the entropy in the metric of transport with squared distance
+                  (Jordan, Kinderlehrer and Otto)
+                why: May have to be quoted.
+      - id: solitons
+        question: Which waves survive a collision?
+        readings:
+          - id: one-lonely-wave
+            question: Why does a lonely wave keep its shape?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The travelling waves of the Korteweg–de Vries equation that vanish at infinity with their derivatives,
+                  and their speed as a function of their height
+                why: A calculation that shows the balance between steepening and spreading.
+          - id: what-stays-constant
+            question: What stays constant in a pair of operators that move together?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: If a self-adjoint family satisfies Lax's equation with a skew-adjoint partner that generates a unitary
+                  propagator, its spectrum does not change
+                why: It explains the infinitely many conserved quantities.

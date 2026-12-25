@@ -129,6 +129,14 @@ import Arche.Developments.FromWhatYouKnow.Claim4
 import Arche.Developments.FromWhatYouKnow.Claim5
 import Arche.Developments.FromWhatYouKnow.Claim6
 import Arche.Developments.FromWhatYouKnow.Claim7
+import Arche.Developments.HiddenSix.Claim1
+import Arche.Developments.HiddenSix.Claim2
+import Arche.Developments.HiddenSix.Claim3
+import Arche.Developments.HiddenSix.Claim4
+import Arche.Developments.HiddenSix.Claim5
+import Arche.Developments.HiddenSix.Claim6
+import Arche.Developments.HiddenSix.Claim7
+import Arche.Developments.HiddenSix.Claim8
 import Arche.Developments.HundredBoxes.Claim1
 import Arche.Developments.HundredBoxes.Claim2
 import Arche.Developments.HundredBoxes.Claim3
@@ -203,6 +211,12 @@ import Arche.Developments.NoSolution.Claim2
 import Arche.Developments.NoSolution.Claim3
 import Arche.Developments.NoSolution.Claim4
 import Arche.Developments.NoSolution.Claim5
+import Arche.Developments.OddNumber.Claim1
+import Arche.Developments.OddNumber.Claim2
+import Arche.Developments.OddNumber.Claim3
+import Arche.Developments.OddNumber.Claim4
+import Arche.Developments.OddNumber.Claim5
+import Arche.Developments.OddNumber.Claim6
 import Arche.Developments.OneAndAll.Claim1
 import Arche.Developments.OneAndAll.Claim2
 import Arche.Developments.OneAndAll.Claim3
@@ -316,6 +330,13 @@ import Arche.Developments.QuarterTurn.Claim4
 import Arche.Developments.QuarterTurn.Claim5
 import Arche.Developments.QuarterTurn.Claim6
 import Arche.Developments.QuarterTurn.Claim7
+import Arche.Developments.ReadTheDigits.Claim1
+import Arche.Developments.ReadTheDigits.Claim2
+import Arche.Developments.ReadTheDigits.Claim3
+import Arche.Developments.ReadTheDigits.Claim4
+import Arche.Developments.ReadTheDigits.Claim5
+import Arche.Developments.ReadTheDigits.Claim6
+import Arche.Developments.ReadTheDigits.Claim7
 import Arche.Developments.RootInTheAnswer.Claim1
 import Arche.Developments.RootInTheAnswer.Claim2
 import Arche.Developments.RootInTheAnswer.Claim3
@@ -677,6 +698,7 @@ import Arche.Developments.RepeatingAStep.Claim3
 import Arche.Developments.RepeatingAStep.Claim4
 import Arche.Developments.RepeatingAStep.Claim5
 import Arche.Developments.RepeatingAStep.Claim6
+import Arche.Developments.RepeatingAStep.Claim7
 import Arche.Developments.OpenSetsOnly.Claim1
 import Arche.Developments.OpenSetsOnly.Claim2
 import Arche.Developments.OpenSetsOnly.Claim3
@@ -751,6 +773,20 @@ import Arche.Developments.TwoForOne.Claim4
 import Arche.Developments.TwoForOne.Claim5
 import Arche.Developments.TwoForOne.Claim6
 import Arche.Developments.TwoForOne.Claim7
+import Arche.Developments.TwoHalves.Claim1
+import Arche.Developments.TwoHalves.Claim2
+import Arche.Developments.TwoHalves.Claim3
+import Arche.Developments.TwoHalves.Claim4
+import Arche.Developments.TwoHalves.Claim5
+import Arche.Developments.TwoHalves.Claim6
+import Arche.Developments.TwoHalves.Claim7
+import Arche.Developments.TwoKinds.Claim1
+import Arche.Developments.TwoKinds.Claim2
+import Arche.Developments.TwoKinds.Claim3
+import Arche.Developments.TwoKinds.Claim4
+import Arche.Developments.TwoKinds.Claim5
+import Arche.Developments.TwoKinds.Claim6
+import Arche.Developments.TwoKinds.Claim7
 import Arche.Developments.TwoSquares.Claim1
 import Arche.Developments.TwoSquares.Claim2
 import Arche.Developments.TwoSquares.Claim3
@@ -768,6 +804,13 @@ import Arche.Developments.TwoTurns.Claim2
 import Arche.Developments.TwoTurns.Claim3
 import Arche.Developments.TwoTurns.Claim4
 import Arche.Developments.TwoTurns.Claim5
+import Arche.Developments.TwoWitnesses.Claim1
+import Arche.Developments.TwoWitnesses.Claim2
+import Arche.Developments.TwoWitnesses.Claim3
+import Arche.Developments.TwoWitnesses.Claim4
+import Arche.Developments.TwoWitnesses.Claim5
+import Arche.Developments.TwoWitnesses.Claim6
+import Arche.Developments.TwoWitnesses.Claim7
 import Arche.Developments.WhenFlatsMeet.Claim1
 import Arche.Developments.WhenFlatsMeet.Claim2
 import Arche.Developments.WhenFlatsMeet.Claim3
@@ -971,6 +1014,14 @@ import Arche.Developments.FromOutside.Claim3
 import Arche.Developments.FromOutside.Claim4
 import Arche.Developments.FromOutside.Claim5
 import Arche.Developments.FromOutside.Claim6
+import Arche.Developments.WhichPairs.Claim1
+import Arche.Developments.WhichPairs.Claim2
+import Arche.Developments.WhichPairs.Claim3
+import Arche.Developments.WhichPairs.Claim4
+import Arche.Developments.WhichPairs.Claim5
+import Arche.Developments.WhichPairs.Claim6
+import Arche.Developments.WhichPairs.Claim7
+import Arche.Developments.WhichPairs.Claim8
 import Arche.Developments.WhichSignIsWrong.Claim1
 import Arche.Developments.WhichSignIsWrong.Claim2
 import Arche.Developments.WhichSignIsWrong.Claim3
@@ -1176,6 +1227,7 @@ import Arche.Developments.OneProof.Claim14
 import Arche.Developments.OneProof.Claim15
 import Arche.Developments.OneProof.Claim16
 import Arche.Developments.OneProof.Assignments
+import Arche.Developments.OneProof.Claim17
 import Arche.Developments.SuperfluousPoint.Claim1
 import Arche.Developments.SuperfluousPoint.Claim2
 import Arche.Developments.SuperfluousPoint.Claim3
@@ -1314,6 +1366,7 @@ import Arche.Developments.TheCar.Claim4
 import Arche.Developments.TheCar.Claim5
 import Arche.Developments.TheCar.Claim6
 import Arche.Developments.TheCar.Claim7
+import Arche.Developments.TheCar.Claim8
 import Arche.Developments.SixPromises.Assignments
 import Arche.Developments.SixPromises.Claim1
 import Arche.Developments.SixPromises.Claim2
@@ -1330,6 +1383,7 @@ import Arche.Developments.SixPromises.Claim12
 import Arche.Developments.SixPromises.Claim13
 import Arche.Developments.SixPromises.Claim14
 import Arche.Developments.SixPromises.Claim15
+import Arche.Developments.SixPromises.Claim16
 import Arche.Developments.ManyEarlyStages.Claim1
 import Arche.Developments.ManyEarlyStages.Claim2
 import Arche.Developments.ManyEarlyStages.Claim3
@@ -1397,6 +1451,7 @@ import Arche.Developments.NowhereToMeet.Claim6
 import Arche.Developments.NowhereToMeet.Claim7
 import Arche.Developments.NowhereToMeet.Claim8
 import Arche.Developments.NowhereToMeet.Claim9
+import Arche.Developments.NowhereToMeet.Claim10
 import Arche.Developments.SeaAndGarden.Claim1
 import Arche.Developments.SeaAndGarden.Claim2
 import Arche.Developments.SeaAndGarden.Claim3
@@ -1422,6 +1477,7 @@ import Arche.Developments.TheHorizon.Claim5
 import Arche.Developments.TheHorizon.Claim6
 import Arche.Developments.TheHorizon.Claim7
 import Arche.Developments.TheHorizon.Claim8
+import Arche.Developments.TheHorizon.Claim9
 import Arche.Developments.SevenTrees.Claim1
 import Arche.Developments.SevenTrees.Claim2
 import Arche.Developments.SevenTrees.Claim3
@@ -1429,6 +1485,7 @@ import Arche.Developments.SevenTrees.Claim4
 import Arche.Developments.SevenTrees.Claim5
 import Arche.Developments.SevenTrees.Claim6
 import Arche.Developments.SevenTrees.Claim7
+import Arche.Developments.SevenTrees.Claim8
 import Arche.Developments.OffThePaper.Claim1
 import Arche.Developments.OffThePaper.Claim2
 import Arche.Developments.OffThePaper.Claim3
@@ -1476,6 +1533,7 @@ import Arche.Developments.OneAfterAnother.Claim2
 import Arche.Developments.OneAfterAnother.Claim3
 import Arche.Developments.OneAfterAnother.Claim4
 import Arche.Developments.OneAfterAnother.Claim5
+import Arche.Developments.OneAfterAnother.Claim6
 import Arche.Developments.ThereAndBack.Claim1
 import Arche.Developments.ThereAndBack.Claim2
 import Arche.Developments.ThereAndBack.Claim3
@@ -1581,6 +1639,7 @@ import Arche.Developments.ThreePentagons.Claim3
 import Arche.Developments.ThreePentagons.Claim4
 import Arche.Developments.ThreePentagons.Claim5
 import Arche.Developments.ThreePentagons.Claim6
+import Arche.Developments.ThreePentagons.Claim7
 import Arche.Developments.WhatDecides.Claim1
 import Arche.Developments.WhatDecides.Claim2
 import Arche.Developments.WhatDecides.Claim3
@@ -1735,6 +1794,7 @@ import Arche.Developments.FourCards.Claim3
 import Arche.Developments.FourCards.Claim4
 import Arche.Developments.FourCards.Claim5
 import Arche.Developments.FourCards.Claim6
+import Arche.Developments.FourCards.Claim7
 import Arche.Developments.Postman.Claim1
 import Arche.Developments.Postman.Claim2
 import Arche.Developments.Postman.Claim3
@@ -1774,6 +1834,7 @@ import Arche.Developments.FadingWeights.Claim6
 import Arche.Developments.FadingWeights.Claim7
 import Arche.Developments.FadingWeights.Claim8
 import Arche.Developments.FadingWeights.Claim9
+import Arche.Developments.FadingWeights.Claim10
 import Arche.Developments.TwiceOnFourHours.Claim1
 import Arche.Developments.TwiceOnFourHours.Claim2
 import Arche.Developments.TwiceOnFourHours.Claim3
@@ -1785,11 +1846,13 @@ import Arche.Developments.LockAndCounter.Claim2
 import Arche.Developments.LockAndCounter.Claim3
 import Arche.Developments.LockAndCounter.Claim4
 import Arche.Developments.LockAndCounter.Claim5
+import Arche.Developments.LockAndCounter.Claim6
 import Arche.Developments.TwoSmallClocks.Claim1
 import Arche.Developments.TwoSmallClocks.Claim2
 import Arche.Developments.TwoSmallClocks.Claim3
 import Arche.Developments.TwoSmallClocks.Claim4
 import Arche.Developments.TwoSmallClocks.Claim5
+import Arche.Developments.TwoSmallClocks.Claim6
 import Arche.Developments.NotYetRight.Claim1
 import Arche.Developments.NotYetRight.Claim2
 import Arche.Developments.NotYetRight.Claim3
@@ -1816,6 +1879,7 @@ import Arche.Developments.AlwaysAwake.Claim6
 import Arche.Developments.AlwaysAwake.Claim7
 import Arche.Developments.AlwaysAwake.Claim8
 import Arche.Developments.AlwaysAwake.Claim9
+import Arche.Developments.AlwaysAwake.Claim10
 import Arche.Developments.ThroughAndBack.Claim1
 import Arche.Developments.ThroughAndBack.Claim2
 import Arche.Developments.ThroughAndBack.Claim3
@@ -1843,6 +1907,7 @@ import Arche.Developments.DoublingForEver.Claim9
 import Arche.Developments.DoublingForEver.Claim10
 import Arche.Developments.DoublingForEver.Claim11
 import Arche.Developments.DoublingForEver.Claim12
+import Arche.Developments.DoublingForEver.Claim13
 import Arche.Developments.TwoCameras.Claim1
 import Arche.Developments.TwoCameras.Claim2
 import Arche.Developments.TwoCameras.Claim3
@@ -1939,6 +2004,7 @@ import Arche.Developments.NoBestClock.Claim1
 import Arche.Developments.NoBestClock.Claim2
 import Arche.Developments.NoBestClock.Claim3
 import Arche.Developments.NoBestClock.Claim4
+import Arche.Developments.NoBestClock.Claim5
 import Arche.Developments.NameTheNumbers.Claim1
 import Arche.Developments.NameTheNumbers.Claim2
 import Arche.Developments.NameTheNumbers.Claim3
@@ -1960,6 +2026,7 @@ import Arche.Developments.AWorldOfPoints.Claim3
 import Arche.Developments.AWorldOfPoints.Claim4
 import Arche.Developments.AWorldOfPoints.Claim5
 import Arche.Developments.AWorldOfPoints.Claim6
+import Arche.Developments.AWorldOfPoints.Claim7
 import Arche.Developments.BoundIntoItself.Claim1
 import Arche.Developments.BoundIntoItself.Claim2
 import Arche.Developments.BoundIntoItself.Claim3
@@ -1991,6 +2058,8 @@ import Arche.Developments.PackOfCards.Claim6
 import Arche.Developments.PackOfCards.Claim7
 import Arche.Developments.PackOfCards.Claim8
 import Arche.Developments.PackOfCards.Claim9
+import Arche.Developments.PackOfCards.Claim10
+import Arche.Developments.PackOfCards.Claim11
 import Arche.Developments.StairsAndDiagonal.Claim1
 import Arche.Developments.StairsAndDiagonal.Claim2
 import Arche.Developments.StairsAndDiagonal.Claim3
@@ -2020,6 +2089,7 @@ import Arche.Developments.StickInTheDark.Claim7
 import Arche.Developments.StickInTheDark.Claim8
 import Arche.Developments.StickInTheDark.Claim9
 import Arche.Developments.StickInTheDark.Claim10
+import Arche.Developments.StickInTheDark.Claim11
 import Arche.Developments.StepThatVanished.Claim1
 import Arche.Developments.StepThatVanished.Claim2
 import Arche.Developments.StepThatVanished.Claim3
@@ -2052,6 +2122,7 @@ import Arche.Developments.FourCorners.Claim5
 import Arche.Developments.FourCorners.Claim6
 import Arche.Developments.FourCorners.Claim7
 import Arche.Developments.FourCorners.Claim8
+import Arche.Developments.FourCorners.Claim9
 import Arche.Developments.PercentsAdd.Claim1
 import Arche.Developments.PercentsAdd.Claim2
 import Arche.Developments.PercentsAdd.Claim3
@@ -2066,3 +2137,15 @@ import Arche.Developments.SquareEveryPoint.Claim3
 import Arche.Developments.SquareEveryPoint.Claim4
 import Arche.Developments.SquareEveryPoint.Claim5
 import Arche.Developments.SquareEveryPoint.Claim6
+import Arche.Developments.KilometreNobodyRan.Claim1
+import Arche.Developments.KilometreNobodyRan.Claim2
+import Arche.Developments.KilometreNobodyRan.Claim3
+import Arche.Developments.KilometreNobodyRan.Claim4
+import Arche.Developments.KilometreNobodyRan.Claim5
+import Arche.Developments.FastestKilometre.Claim1
+import Arche.Developments.FastestKilometre.Claim2
+import Arche.Developments.FastestKilometre.Claim3
+import Arche.Developments.FastestKilometre.Claim4
+import Arche.Developments.FastestKilometre.Claim5
+import Arche.Developments.FastestKilometre.Claim6
+import Arche.Developments.FastestKilometre.Claim7

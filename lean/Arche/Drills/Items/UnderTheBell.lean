@@ -82,7 +82,8 @@ theorem new_ends :
       (∫ x in (0 : ℝ)..2, f (x ^ 2) * (2 * x)) = ∫ t in (0 : ℝ)..4, f t) ∧
     (fun x : ℝ => x ^ 2) '' Icc 0 2 = Icc 0 4 ∧
     (∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ 2) (2 * x) x) ∧
-    ∃ f : ℝ → ℝ, Continuous f ∧
+    -- the other options for the constant function `1`
+    ∀ f : ℝ → ℝ, (∀ t, f t = 1) → Continuous f ∧
       (∫ x in (0 : ℝ)..2, f (x ^ 2) * (2 * x)) ≠ ∫ t in (0 : ℝ)..2, f t ∧
       (∫ x in (0 : ℝ)..2, f (x ^ 2) * (2 * x)) ≠ ∫ t in (0 : ℝ)..4, 2 * t * f t ∧
       (∫ x in (0 : ℝ)..2, f (x ^ 2) * (2 * x)) ≠ ∫ t in (0 : ℝ)..√2, f t := by
@@ -104,7 +105,9 @@ theorem new_ends :
       (by rwa [uIcc_of_le (by norm_num), im])
     norm_num at this
     exact this
-  refine ⟨main, im, d, fun _ => 1, continuous_const, ?_⟩
+  refine ⟨main, im, d, fun f hf => ?_⟩
+  obtain rfl : f = fun _ => 1 := funext hf
+  refine ⟨continuous_const, ?_⟩
   rw [main (fun _ => 1) continuousOn_const]
   have two : (∫ t in (0 : ℝ)..4, 2 * t * 1) = 16 := by
     simp only [mul_one]
@@ -193,14 +196,19 @@ theorem boxes {f g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hc : ContinuousOn
 
 /-- `under-the-bell/inverse-area`: for every continuous `f` that rises from `f 1 = 2` to `f 3 = 7`
 with the area `9`, and for its inverse `g`, the area under `g` from `2` to `7` is `10`: the box
-`3 · 7` without the box `1 · 2` and without `9`. Such functions exist. -/
+`3 · 7` without the box `1 · 2` and without `9`. Such functions exist. The rule with the two boxes
+holds for all numbers `a ≤ b` and every continuous `f` that rises between them. -/
 theorem inverse_area :
     (∀ f g : ℝ → ℝ, ContinuousOn f (Icc 1 3) → StrictMonoOn f (Icc 1 3) → f 1 = 2 → f 3 = 7 →
       (∫ x in (1 : ℝ)..3, f x) = 9 → (∀ x ∈ Icc (1 : ℝ) 3, g (f x) = x) →
       (∫ y in (2 : ℝ)..7, g y) = 3 * 7 - 1 * 2 - 9 ∧ (∫ y in (2 : ℝ)..7, g y) = 10) ∧
+    -- the area under the graph and the area to the left of it fill the large box without the small one
+    (∀ (a b : ℝ) (f g : ℝ → ℝ), a ≤ b → ContinuousOn f (Icc a b) → StrictMonoOn f (Icc a b) →
+      (∀ x ∈ Icc a b, g (f x) = x) →
+      (∫ x in a..b, f x) + ∫ y in f a..f b, g y = b * f b - a * f a) ∧
     ∃ f g : ℝ → ℝ, ContinuousOn f (Icc 1 3) ∧ StrictMonoOn f (Icc 1 3) ∧ f 1 = 2 ∧ f 3 = 7 ∧
       (∫ x in (1 : ℝ)..3, f x) = 9 ∧ ∀ x ∈ Icc (1 : ℝ) 3, g (f x) = x := by
-  constructor
+  refine ⟨?_, fun a b f g hab hc hm hg => boxes hab hc hm.monotoneOn hg, ?_⟩
   · intro f g hc hm h1 h3 h9 hg
     have := boxes (by norm_num) hc hm.monotoneOn hg
     rw [h1, h3, h9] at this

@@ -99,7 +99,7 @@ Let $x$ be $0$ near every maximal ideal. Look at all $r$ in $R$ with $rx = 0$. W
 It is an ideal. For each maximal ideal $P$ it contains some $u$ outside $P$, so it lies in no maximal ideal. But [every ideal other than $R$ lies in a maximal one][^zorn]. So it is all of $R$. In particular it contains $1$, and $1 \cdot x = 0$.
 :::
 
-[^zorn]: We quote [this theorem](/atom/ring.maximal.above). For $\mathbb{Z}$ and its quotients it is clear: every ideal consists of the multiples of some $n \ge 0$, and if $n \ne 1$, then $n$ has a prime divisor. In general its proof uses Zorn's lemma.
+[^zorn]: We quote [this theorem](/atom/ring.maximal.above). For $\mathbb{Z}$ it is clear: every ideal consists of the multiples of some $n \ge 0$, and if $n \ne 1$, then $n$ has a prime divisor $p$, and the multiples of $p$ form a maximal ideal. For a quotient of $\mathbb{Z}$ apply this to the ideal of all integers whose class lies in the given ideal. In general its proof uses Zorn's lemma.
 
 :::atom ring.comm.local-zero | What can be seen locally
 Let $R$ be a commutative ring and $x$ in $R$. Then $x = 0$ if and only if $\frac x1 = 0$ in $R_P$ for every maximal ideal $P$ of $R$.
@@ -120,7 +120,7 @@ But in $\mathbb{Z}/6$ we have $2 \cdot 3 = 0$.
 :::pause
 Where does the argument with the denominators fail for this statement?
 +++
-Near the first point $2 = 0$, near the second $3 = 0$. At each point one of the two is $0$, but not the same one. The denominators that kill $2$ form one ideal, and those that kill $3$ another. Near each point one of the two ideals supplies a denominator, but neither of them contains $1$.
+Near the first point $2 = 0$, near the second $3 = 0$. At each point one of the two is $0$, but not the same one. The elements that kill $2$ form one ideal, and those that kill $3$ another. Near each point one of the two ideals supplies a denominator, but neither of them contains $1$.
 :::
 
 A statement with an "or" [can hold near every point and fail for the ring](/atom/ring.points.false-local-domain), since the choice may change from point to point. It happens for integers too. Near every prime one of $2$ and $3$ divides the other, because both have inverses there, or one of them has. But in $\mathbb{Z}$ neither divides the other.

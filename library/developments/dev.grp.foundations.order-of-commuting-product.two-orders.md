@@ -77,7 +77,7 @@ First, $(ab)^{mn} = a^{mn}b^{mn} = e$. So $|ab|$ divides $mn$.
 Now let $(ab)^k = e$. Raise this to the power $n$. Then $e = a^{kn}b^{kn} = a^{kn}$. So $m$ divides $kn$. As $m$ and $n$ have no common divisor except $1$, it divides $k$. In the same way, raising to the power $m$, one sees that $n$ divides $k$. So $mn$ divides $k$, again since $\gcd(m, n) = 1$. With $k = |ab|$ this shows that $mn$ divides $|ab|$.
 :::
 
-One can also see this [in a table][^walk] with a column for each power of $a$ and a row for each power of $b$. If the orders are coprime, different places in it belong to different elements $a^ib^j$. For if $a^ib^j = a^rb^s$, then $a^{i-r} = b^{s-j}$. The order of this element divides both $m$ and $n$, so the element is $e$. So one is back at $e$ when one is back at the corner.
+One can also see this [in a table][^walk] with a column for each power of $a$ and a row for each power of $b$. If the orders are coprime, different places in it belong to different elements $a^ib^j$. For if $a^ib^j = a^rb^s$, then $a^{i-r} = b^{s-j}$. The order of this element divides both $m$ and $n$, so the element is $e$. So one is back at $e$ only when one is back at the corner.
 
 [^walk]: ![walk]
   At the left $a$ has order $4$ and $b$ has order $3$. At the right the orders are $4$ and $2$. The number $k$ stands at the place of $a^kb^k$. One is back at the corner after $12$ steps at the left and after $4$ steps at the right.

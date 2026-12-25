@@ -69,8 +69,7 @@ piles:
   title: In other worlds
   show: 2
   place: after "one idea, met in four places"
-  note: '*Translate word by word.* Write down what an arrow is, then what the two projections say, and only then what every
-    competitor must do. The answer may have a name you know.'
+  note: '*Translate word by word.* Write down what an arrow is, then what the two projections say, and only then what must hold for every other object with arrows to both. The answer may have a name you know.'
   items:
   - id: dev.cat.products.comparison.known-by-arrows/three-orders
     marks: {purpose: product-in-an-order, capability: apply, about: [cat.products.binary], needs: [], world: orders, load: 2, belief: A product of numbers is found by multiplying.}
@@ -133,16 +132,15 @@ piles:
 - name: factors
   title: What was forgotten?
   show: 2
-  place: after "give no answer"
-  note: '*Look for the smallest cases.* The empty set and the set with one element are where statements about products go wrong
-    first.'
+  place: after "out of the factors"
+  note: '*Look for the smallest cases.* Test each sentence on the most extreme sets you can find, and only then answer.'
   items:
   - id: dev.cat.products.comparison.known-by-arrows/onto
     marks: {purpose: factors-from-the-product, capability: explain, about: [cat.pairing.product-of-sets], needs: [], world: sets, load: 1, belief: A projection of a product is always onto.}
     form: yesno
     question: 'Let $P$ with $p : P \to X$ and $q : P \to Y$ be a product of two sets. Must every element of $X$ be a value of $p$?'
     answer: false
-    explanation: 'If $Y$ is empty there are no pairs, so $P$ is empty, and $p$ has no values at all. As soon as $Y$ has one element $y$, each $x$ is a value: it is read off from the element that answers $x$ and $y$.'
+    explanation: 'If $Y$ is empty there are no pairs, so $P$ is empty, and $p$ has no values at all. If $X$ has an element, it is not reached. As soon as $Y$ has one element $y$, each $x$ is a value: it is read off from the element that answers $x$ and $y$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ProductByArrows.lean

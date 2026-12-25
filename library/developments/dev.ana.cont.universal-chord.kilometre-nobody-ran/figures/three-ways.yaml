@@ -1,0 +1,37 @@
+# Three proofs of the intermediate value theorem. A strut says that the upper room uses the lower one.
+alt: >-
+  Three proofs that no value is skipped. The ground: a line without gaps, and a function without jumps. Three stems rise from it: the last point
+  that is not above; halving; an interval cannot be torn in two. They meet at the top: no value is skipped.
+caption: 'Three ways up. The first is the proof above, and it finds the last solution. The second finds a solution by calculation. The third does not look for a solution. If $c$ were skipped, the interval would fall into two parts, below $c$ and above $c$, and no point of one would be a limit of points of the other. That an interval cannot be torn apart like this is a [theorem of its own](/atom/top.trace.intervals).'
+height: {wide: 400, narrow: 520}
+ground: {wide: 300, narrow: 400}
+rooms:
+  top:
+    text: 'No value is skipped'
+    wide: [50, 50, 60, 200]
+    narrow: [50, 54, 84, 180]
+    tone: goal
+  last:
+    text: 'The last point<br>that is not above'
+    wide: [17, 200, 34, 130]
+    narrow: [18, 226, 34, 100]
+  halve:
+    text: 'Halving'
+    wide: [50, 200, 30, 110]
+    narrow: [50, 226, 28, 90]
+  torn:
+    text: 'An interval cannot<br>be torn in two'
+    wide: [83, 200, 34, 130]
+    narrow: [82, 226, 34, 100]
+  ground:
+    text: 'No gaps in the line,<br>no jumps in the function'
+    wide: [50, 340, 64, 200]
+    narrow: [50, 460, 88, 180]
+    tone: ground
+struts:
+  - [ground, last, 14, -30]
+  - [ground, halve, 14, 0]
+  - [ground, torn, 14, 30]
+  - [last, top, 14, -30]
+  - [halve, top, 14, 0]
+  - [torn, top, 14, 30]

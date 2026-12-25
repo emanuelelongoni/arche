@@ -1,0 +1,32 @@
+id: x.grp.self.dihedral-tower
+kind: problem
+cluster: grp-self
+status: draft
+title: A tower that no finite number of steps completes
+gist: Show that every automorphism of the infinite dihedral group is conjugation by a map with half-integral shift,
+  and that the sequence of automorphism groups reaches no complete group after finitely many steps.
+body: |-
+  Let $D$ be the group of all maps $x\mapsto\pm x+b$ with $b\in\mathbb Z$, and let $D'$ be the group of all maps $x\mapsto\pm x+b$ with $b\in\frac12\mathbb Z$, both as maps of $\mathbb R$ to itself.
+
+  (a) Show that every automorphism of $D$ is conjugation by exactly one element of $D'$.
+
+  (b) Conclude that $\operatorname{Aut}(D)$ is isomorphic to $D$, that $\operatorname{Inn}(D)$ has index $2$ in it, and that the sequence $D$, $\operatorname{Aut}(D)$, $\operatorname{Aut}(\operatorname{Aut}(D))$, and so on, continued through finitely many steps, contains no complete group.
+
+  *Hint.* Ask where the shift $x\mapsto x+1$ and the reflection $x\mapsto-x$ can go.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The maps x to ±x + b on the integers.
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: Complete means that the centre is trivial and every automorphism is a conjugation.
+exercises:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+cue: hinted
+difficulty:
+- idea

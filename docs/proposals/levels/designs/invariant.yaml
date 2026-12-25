@@ -31,7 +31,7 @@ readings:
       examples: [lin.invariant.eg-two-lines, lin.invariant.false-surjective.witness, lin.invariant.false-sum.witness]
       refutes: [lin.invariant.false-surjective, lin.invariant.false-sum]
     leads:
-      fixed-points/congruence: Only alike. There a group acts and points stay where they are. Here one map is repeated and a line stays, while its points may move along it.
+      fixed-points/congruence: 'Let $V\ne0$ be a finite space over the field with $p$ elements, and $T$ linear with $T^{p^k}=1$. By the congruence the number of fixed vectors is divisible by $p$. As $0$ is one, there is another: an eigenvector for the eigenvalue $1$.'
       positive-matrices/why-there-one-dominant-direction: If all entries are positive, one of the lines attracts almost every vector.
       exponential/what-powers-matrix-long-run: Along an eigenvector the powers of a matrix are the powers of a number.
     note: >-
@@ -54,7 +54,7 @@ readings:
     needs:
       invariant/which-lines-map-keep: Eigenvalues are the roots of the characteristic polynomial.
     helps:
-      holomorphic/where-can-it-be-largest: Why every complex polynomial has a root. Here this is used.
+      holomorphic/where-can-it-be-largest: Every operator on a complex space of finite dimension $n\ge1$ has an eigenvalue, because its characteristic polynomial has a complex root. That every nonconstant complex polynomial has a root is shown there.
     atoms: [lin.turn.families, lin.turn.spectrum, grp.linear.eigenvalue-over-algebraically-closed-field, lin.invariant.real, lin.charpoly.ab-ba]
     shows:
       terms: [lin.turn.clock, lin.turn.extension, lin.turn.similarity]
@@ -66,7 +66,7 @@ readings:
       lin.turn.characteristic: The polynomial of the quarter turn, computed in a line in the text.
       lin.turn.plane: The quarter turn as an example of the real plane found from a complex eigenvector. A line in the text.
     leads:
-      characters/why-characters-orthogonal: Schur's lemma there rests on the one fact that a complex operator in finite dimension has an eigenvalue.
+      characters/why-characters-orthogonal: Let $T$ commute with an irreducible complex representation of a finite group. It has an eigenvalue $\lambda$. The group keeps the kernel of $T-\lambda$, so this is the whole space and $T=\lambda$. This lemma of Schur gives the orthogonality of the characters.
       annihilate/why-operator-satisfy-own-polynomial: The first relation among $v,Tv,T^2v,\ldots$ becomes a tool of its own.
     note: >-
       The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which returns. The statement on $AB$ and $BA$ is here because it says that the two products have the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
@@ -93,7 +93,7 @@ readings:
       examples: [lin.invariant.eg-derivative, lin.invariant.false-complement.witness]
       refutes: [lin.invariant.false-complement]
     leads:
-      complements/complement: The same question for groups, and only alike. There a normal subgroup may have no complement either.
+      complements/complement: 'An invariant subspace need not have an invariant complement: the shear $(x,y)\mapsto(x+y,y)$ keeps only one line through $0$. Likewise a normal subgroup need not have a complement: in the cyclic group of order $4$ the subgroup of order $2$ has none.'
       annihilate/when-one-vector-carry-whole: Subspaces that are kept are the submodules of a module over polynomials. The shear shows a module that is not a sum of smaller ones.
     note: >-
       The page recalls the quotient space and shows the second half of the definition of an invariant subspace, with the two smaller operators. It says that the shear and the identity have the same two parts. The dimension of the quotient is lin.dimension.quotient. The picture shows the matrix with its four blocks beside the subspace and the quotient drawn as a family of parallel lines. The idea of a quotient was met before and is used here: the operator acts on the parallel lines because it maps the subspace into itself.
@@ -121,7 +121,7 @@ readings:
     leaves:
       lin.operator.simultaneous: Several operators at once. It belongs with several, where it is shown.
     leads:
-      characters/what-characters-count: Every element of a finite group acts on complex vectors by an operator of finite order. So its trace is a sum of roots of unity.
+      characters/what-characters-count: 'If a finite group $G$ acts linearly on $\mathbb C^d$, the trace $\chi(g)$ of each element is a sum of $d$ roots of unity. Such traces count: $xyx^{-1}y^{-1}=g$ has $|G|\sum_\chi\chi(g)/\chi(1)$ solutions $(x,y)$, summed over the irreducible characters.'
       canonical/how-factors-polynomial-split-space: What remains when the polynomial has a repeated factor.
     note: >-
       The picture shows the four parts of a two by two matrix sorted into the symmetric and the antisymmetric part. The minimal polynomial is explained here for the first time. A polynomial of an operator has the matrix that one gets by putting in the matrix of the operator, so the minimal polynomial does not depend on the basis. The page explains characteristic two, finite order and roots of unity in a line each.

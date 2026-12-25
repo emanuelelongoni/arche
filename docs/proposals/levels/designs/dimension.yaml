@@ -33,7 +33,7 @@ readings:
     leads:
       ring-actions/how-many-basis-elements: Over a commutative ring with $1\ne0$ the number of basis vectors is still fixed, but the exchange fails and one needs another reason.
       elimination/how-many-solutions: The second proof solves equations by removing unknowns, and this can be made into a procedure.
-      adjoin/how-degrees-multiply: A larger field is a space over a smaller one, and its dimension has a name and a product rule.
+      adjoin/how-degrees-multiply: If a field $L$ contains a field $K$, it is a vector space over $K$, and its dimension is called the degree $[L:K]$. For fields $K\subseteq L\subseteq E$ with finite degrees $[E:K]=[E:L]\cdot[L:K]$.
     note: >-
       Dimension is defined after the theorem that makes the definition possible. The definition shown also defines the rank of a matrix, which is not needed here. The proof for infinite bases is linked and not shown. It counts how many finite sets there are. The two proofs of the main theorem should both be read, since they carry over to different
       places: the exchange to other kinds of closure, the equations to a procedure. The reader may be asked to exchange $(1,1,0)$ into the standard basis of $K^3$, and to say which vectors it can replace. Picture: a row of places, with vectors of one colour taking the places of another colour.
@@ -96,7 +96,7 @@ readings:
       lin.dimension.complement-count: How many complements there are over a finite field, a count for the reader who wants one.
       lin.dimension.union: Finitely many proper subspaces do not fill a space over an infinite field. It is about the size of the field and not about dimension.
     leads:
-      jordan-holder/two-complete-dismantlings-give-same: Groups have chains of subgroups too, and there one asks which parts all longest chains share.
+      jordan-holder/two-complete-dismantlings-give-same: For groups one takes chains from $\{1\}$ to the whole group in which each subgroup is normal in the next and no further one can be inserted. Two such finite chains have equal length and, up to order and isomorphism, the same quotients.
       affine/flats: Without an origin two planes in space can miss each other, and the count needs one more case.
     note: >-
       The proof with pairs is the count of kernel and image for the map $(u,w)\mapsto u+w$, and it shows why the intersection appears. Introduce the space $U\times W$ of pairs with its operations. The comparison of three proofs speaks of groups and is linked, not shown. With $U\cap W=\{0\}$ and $U+W=V$ the formula gives the dimension of a complement. For the second half of the claim on three subspaces compare the three lines in the plane with the three axes in space: the intersections agree, and the sums have dimensions 2 and 3. The refuted claim is tempting because the formula for two looks like the count of a union. It breaks where one would replace $W\cap(U+V)$ by $(W\cap U)+(W\cap V)$, the law that was refuted in the inquiry on adding and scaling.

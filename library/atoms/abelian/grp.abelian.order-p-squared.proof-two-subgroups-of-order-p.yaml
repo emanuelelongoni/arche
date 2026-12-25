@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the theorem on order $p^2$: two subgroups of order $p$.**
+  **Proof of the theorem on order $p^2$: two subgroups of order $p$.**
 
   *Idea.* Split by the largest order of an element. If it is $p^2$ the group is cyclic. If it is $p$, any two different subgroups of order $p$ meet only in $e$ and together fill the group.
 
@@ -33,13 +33,18 @@ annotations:
   uses_note:
   - '[[grp.cosets.lagrange]], [[grp.products.internal-direct-product]].'
   packaging:
-  - Two cases, by the largest order of an element ([[tech.split-cases-by-largest-element-order]]); direct
-    in each.
+  - Two cases, by the largest order of an element ([[tech.split-cases-by-largest-element-order]]); direct in each.
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The nonidentity element orders divide p squared, and distinct subgroups of order p have trivial
-    intersection.
+  reason: The nonidentity element orders divide p squared, and distinct subgroups of order p have trivial intersection.
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: Two subgroups of order p with trivial intersection and covering product give a direct product.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/OrderPSquared.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.OrderPSquared.by_two_subgroups
+  scope: 'Same statement as for proof-from-the-cyclic-decomposition. Route of the atom: orders are p or p^2 by Lagrange;
+    an element of order p^2 generates; otherwise u ≠ 1 and v outside ⟨u⟩ give two subgroups of order p with trivial
+    intersection, whose p^2 products fill A, so A is their internal product and isomorphic to C_p × C_p; not both
+    as in the atom. The closing remark that every such u and v works is left out.'

@@ -38,9 +38,7 @@ readings:
         alternative decides it.
       proofs-programs/when-must-computation-end: >-
         If a proof is a program, does it stop? For simple types it always does.
-      opens/what-open-sets-keep: >-
-        The open sets of any space form a Heyting algebra. The proof given for the line uses only unions and finite
-        intersections, so it carries across.
+      opens/what-open-sets-keep: The open sets of any space can serve as values of statements. "And" is the intersection, "or" is the union, and "if $U$, then $V$" is the largest open set whose intersection with $U$ lies in $V$. It is a union of open sets.
     note: >-
       The proof in the opening is correct and names no numbers. This is the use of the excluded middle that the reading
       is about. Return to it after the theorem, whose text has two numbers that do the same. Put the table of rules beside the rules of `logic.sentences.rules`. The definition of
@@ -101,7 +99,7 @@ readings:
       - explain why the rule does not show that every proof of a = a is the trivial one
     needs:
       proof-objects/dependent: The rule for equations is a function with values in changing types.
-      group-laws/doing-and-undoing: Groups give the examples in which an equation has many proofs.
+      group-laws/doing-and-undoing: If proofs of an equation are read as arrows that can be composed and undone, the proofs that one thing equals itself form a group. The four turns that bring a square sheet back to its place are four such proofs.
     atoms: [logic.typed.paths, logic.typed.groupoids]
     shows:
       terms: [logic.typed.equations]
@@ -109,9 +107,7 @@ readings:
       proofs: [logic.typed.paths.proof, logic.typed.groupoids.proof]
       refutes: [logic.typed.false-one-proof]
     leads:
-      loops-first/why-loops-form-group: >-
-        The laws of paths are the laws for joining paths in a space, up to deformation. This is more than a picture,
-        but the theorem that spaces are a model is not proved here.
+      loops-first/why-loops-form-group: Proofs of $a=a$ can be joined and turned round like closed paths at $a$. Brackets do not matter, and a proof followed by its reverse equals the proof that does nothing. Loops in a space obey the same laws up to deformation.
     note: >-
       The sheet of paper is the example after the theorem on groupoids: the proofs that the place is the same are the four
       turns, and the transport of a corner depends on the turn. The groupoid has its first name here, and lane w3 treats it
@@ -137,7 +133,7 @@ readings:
       - recognise a forbidden constructor and derive the contradiction from it
     needs:
       proof-objects/identity: The transport carries an element from the full type to the empty one.
-      numbers/counting-on: Recursion for the natural numbers is the first case.
+      numbers/counting-on: A natural number is made in two ways, as $0$ or as the number after $n$. Induction and recursion ask for one answer for each way of making. Every type that is given by such constructors has a rule of this form.
     atoms: [logic.typed.disjoint, logic.typed.one-point]
     shows:
       terms: [logic.lambda.dependent-types, logic.typed.inductive]
@@ -211,12 +207,8 @@ readings:
       proofs: [logic.typed.univalence.proof]
       refutes: [logic.typed.false-sets-univalent]
     leads:
-      homs/isomorphism: >-
-        Isomorphic groups have the same properties. For sentences this is a theorem already. Univalence would make it
-        true for everything that can be said in the system.
-      uniqueness/why-products-unique-what-sense: >-
-        An object that is unique up to exactly one isomorphism would be unique without any addition. How this carries
-        across is worth a remark, and it is not proved here.
+      homs/isomorphism: An isomorphism of groups keeps whatever can be said in terms of the multiplication. If equivalent types are equal, as the axiom of univalence demands, one proof covers all such statements, because an isomorphism then gives an equation along which they are carried.
+      uniqueness/why-products-unique-what-sense: Between two products of the same factors there is exactly one isomorphism that respects the projections. For types in a univalent universe it gives an equation between the two products, and along this equation the projections of one are carried to those of the other.
     note: >-
       Say clearly what is a definition, what is an axiom and what is a theorem. The definition of univalence costs
       nothing, the axiom is an addition to the rules, and that it does not lead to a contradiction is a theorem of

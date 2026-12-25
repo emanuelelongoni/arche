@@ -1,0 +1,24 @@
+id: x.logic.finite.one-letter
+kind: problem
+cluster: logic-finite
+status: draft
+title: Words with a single letter
+gist: What a finite memory can find out about the length of a row of equal letters.
+body: |-
+  For $S\subseteq\mathbb N$ let $L_S=\{a^n:n\in S\}$, a language over the alphabet $\{a\}$.
+
+  (a) Show that $L_S$ is regular if and only if $S$ is eventually periodic: there are $N\ge0$ and $d\ge1$ such that for all $n\ge N$ we have $n\in S$ if and only if $n+d\in S$.
+
+  (b) Let $S$ be the set of the numbers $6x+10y+15z$ with $x,y,z\in\mathbb N$. It contains all $n\ge30$, but not $29$. How many states does the smallest deterministic automaton for $L_S$ have?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.automata.automaton
+  capability: apply
+- atom: logic.automata.myhill-nerode
+  capability: apply
+cue: hinted
+difficulty:
+- idea

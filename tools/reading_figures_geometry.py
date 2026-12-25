@@ -930,7 +930,7 @@ with Fig("solution", 200) as f:
     assert abs((M[0] - L[0]) * (P[1] - L[1]) - (M[1] - L[1]) * (P[0] - L[0])) < 1e-6
     f.path("M6 6H244V194H6Z", "h"); sheet(f, x1, x2, box=TALL)
     for ps in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)):
-        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+        ps = sorted(ps, key=lambda t: (round(t[0], 6), round(t[1], 6))); f.line(*ps[0], *ps[-1], "h")
     assert all(math.dist(p, q) < 5 / 6 * math.dist(L, M) for t in ((B, L, A), (C, M, A), (L, A2, B2), (M, A2, C2), (O, A, A2), (O, B, B2), (O, C, C2), (B2, C2, P)) for p in t for q in t)
     f.path(f"M{L[0]} {L[1]}L{M[0]} {M[1]}", "h", ' stroke-dasharray="1 5"')
     for q, n, d in ((B, "B", (6, 18)), (C, "C", (13, 9)), (A, "A", (-12, 3)), (A2, "A′", (3, -9)), (O, "O", (-11, 9)), (B2, "B′", (11, 12)), (C2, "C′", (6, -8)), (L, "L", (0, -9)), (M, "M", (11, -5)), (P, "", (0, 0))):
@@ -946,7 +946,7 @@ with Fig("desargues", 200) as f:
     assert abs((Q[0] - P[0]) * (R[1] - P[1]) - (Q[1] - P[1]) * (R[0] - P[0])) < 1e-6
     poly(f, (A, B, C), "wash"); poly(f, (A2, B2, C2), "wash")
     for ps in ((O, A2, A), (O, B2, B), (O, C2, C), (P, Q, R)):
-        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+        ps = sorted(ps, key=lambda t: (round(t[0], 6), round(t[1], 6))); f.line(*ps[0], *ps[-1], "h")
     for ps in ((A, B, R), (A2, B2, R), (B, C, P), (B2, C2, P), (C, A, Q), (C2, A2, Q)):
         ps = sorted(ps); f.line(*ps[0], *ps[-1])
     for q, n, d, c in ((O, "O", (0, -9), "c"), (A, "A", (-3, 19), "a"), (B, "B", (-11, 6), "a"), (C, "C", (7, 18), "a"), (A2, "A′", (-10, 16), "a"), (B2, "B′", (-14, 2), "a"), (C2, "C′", (2, -9), "a"), (P, "P", (12, 2), "b"), (Q, "Q", (12, 2), "b"), (R, "R", (12, 6), "b")):
@@ -1067,7 +1067,7 @@ with Fig("quad", 190) as f:
     a, b, c, d = [mix((x, P), (y, Q), (z, R)) for x, y, z in ((.15, .15, .7), (-3 / 14, 3 / 14, 1), (3 / 14, -3 / 14, 1), (-.375, -.375, 1.75))]
     p, q, r = cross(a, b, c, d), cross(a, c, b, d), cross(a, d, b, c)
     for ps in ((a, b, p), (c, d, p), (a, c, q), (b, d, q), (a, d, r), (b, c, r)):
-        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+        ps = sorted(ps, key=lambda t: (round(t[0], 6), round(t[1], 6))); f.line(*ps[0], *ps[-1], "h")
     for z, n, e in ((a, "a", (0, 18)), (b, "b", (10, -5)), (c, "c", (-10, -5)), (d, "d", (11, 0))):
         f.dot(*z, "a", 3.2); label(f, z, f"_{n}_", *e)
     for z in (p, q, r):

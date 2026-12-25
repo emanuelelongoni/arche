@@ -1,0 +1,96 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What all machines have in common"'
+  claim: >-
+    Every term operation on {0,1} built from min and max (variables only, no constants) is monotone, takes the value 0 at (0,...,0) and 1 at (1,...,1). So "not",
+    the constant 0 and the constant 1 are not among them.
+  lean:
+    path: lean/Arche/Developments/BoxOfGates/Claim1.lean
+    declaration: Arche.Developments.BoxOfGates.Claim1.certificate
+    scope: All parts of the claim, for any number of places. "Not" is excluded for each of the variables.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One gate is enough"'
+  claim: >-
+    With x|y = 1 - xy on {0,1}: x|x = 1 - x, 1 - (x|y) = min(x,y), (1-x)|(1-y) = max(x,y). For a position u in {0,1}^n, n >= 1, the "and" of all x_i with u_i = 1
+    and all 1 - x_i with u_i = 0 is 1 exactly at u. A map f that takes the value 1 somewhere is the maximum of these over all u with f(u) = 1.
+  lean:
+    path: lean/Arche/Developments/BoxOfGates/Claim2.lean
+    declaration: Arche.Developments.BoxOfGates.Claim2.certificate
+    scope: All parts of the claim, for every n ≥ 1. The values of 1 - xy are proved to be those of whole numbers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on maps that respect the order, and the cube
+  claim: >-
+    Let f: {0,1}^n -> {0,1} be monotone and not constant. For u with f(u) = 1 at least one u_i is 1, and f is the maximum over all such u of the minimum of the x_i
+    with u_i = 1. For the majority of three this gives (x and y) or (y and z) or (z and x), and "x and y and z" can be left out; the majority is 1 at exactly four
+    positions.
+  lean:
+    path: lean/Arche/Developments/BoxOfGates/Claim3.lean
+    declaration: Arche.Developments.BoxOfGates.Claim3.certificate
+    scope: All parts of the claim, for any number of places, by the argument of the page. For the majority the four positions are proved to be those of the three
+      pairs and of all three switches, and the formula is proved with and without "x and y and z".
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The machines form an algebra"'
+  claim: >-
+    The four maps x, y, min(x,y), max(x,y) on {0,1}^2 are different and closed under min and max; they are exactly the term operations with two places for min and
+    max.
+  lean:
+    path: lean/Arche/Developments/BoxOfGates/Claim4.lean
+    declaration: Arche.Developments.BoxOfGates.Claim4.certificate
+    scope: All parts of the claim. The proofs are those of the example alg.laws.eg-circuits.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Three nots from two"
+  claim: >-
+    For x, y, z in {0,1} let r = not maj(x,y,z) and s = not((r and (x or y or z)) or (x and y and z)). Then r = 1 exactly if at most one of x, y, z is 1, s = 1 exactly
+    if none or exactly two are 1, and not x = (r and s) or (r and (y or z)) or (s and y and z), and in the same way for y and z with the letters exchanged.
+  lean:
+    path: lean/Arche/Developments/BoxOfGates/Claim5.lean
+    declaration: Arche.Developments.BoxOfGates.Claim5.certificate
+    scope: All parts of the claim, with the three formulas written out, by trying all eight positions. That the machine uses only two "not" gates is read off from
+      the definitions of r and s and is not a statement of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "A gate from geometry"
+  claim: >-
+    The term operations with n places on {0,1} for g(x,y,z) = x + y + z modulo 2 are exactly the sums of an odd number of different variables. "And" and "not" are
+    not among them. A subset of {0,1}^n with exactly four elements is closed under g exactly when it is {a, b, c, a+b+c} for three different points a, b, c. A nonempty
+    subset of (Z/2)^n is closed under g exactly when it contains all affine combinations (sums with coefficients adding up to 1) of its points.
+  lean:
+    path: lean/Arche/Developments/BoxOfGates/Claim6.lean
+    declaration: Arche.Developments.BoxOfGates.Claim6.certificate
+    scope: 'All parts of the claim, for any number of places. Also proved: each set {a, b, c, a + b + c} with three different points has exactly four elements. An
+      affine combination is taken of any finite list of points, in which a point may occur several times.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

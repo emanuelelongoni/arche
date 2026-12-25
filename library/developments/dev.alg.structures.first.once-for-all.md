@@ -34,7 +34,7 @@ So far this is true of any map between two sets. But now both sides can calculat
 :::pause
 Let $\bar f$ send the class $[a]$ to $f(a)$. Show that $\bar f$ respects a key $s$ with two places.
 +++
-$$\begin{aligned} \bar f(s([a], [b])) &= \bar f([s(a, b)]) = f(s(a, b)) \\ &= s(f(a), f(b)) = s(\bar f([a]), \bar f([b])) . \end{aligned}$$
+$$\begin{aligned} \bar f(s([a], [b])) &= \bar f([s(a, b)]) \\ &= f(s(a, b)) \\ &= s(f(a), f(b)) \\ &= s(\bar f([a]), \bar f([b])) . \end{aligned}$$
 First comes how classes calculate, then the definition of $\bar f$, then that $f$ is a homomorphism, and at last the definition of $\bar f$ again. With any other number of places the line is the same.
 :::
 

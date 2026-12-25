@@ -11,6 +11,7 @@ readings:
   - id: what-functor
     question: What must a construction do to maps?
     role: spine
+    exists: dev.cat.natural.preserves.through-and-back
     answer: >-
       It must send each map to a map between the results, composites to composites, and identities to identities. Then it keeps every equation between composites, so it keeps isomorphisms and round trips. Making a group abelian is a functor. Taking the centre is not, whatever one tries. A
       functor may still lose what is not an equation: an injective homomorphism can become trivial.
@@ -52,6 +53,7 @@ readings:
   - id: what-natural
     question: What is a rule that works for all groups alike?
     role: spine
+    exists: dev.cat.natural.power-maps.a-rule-for-everyone
     answer: >-
       One that agrees with all homomorphisms. Such a family of maps is a natural transformation. The condition is so strong that one can list all of them: only the powers $x\mapsto x^n$, one for each integer $n$. Two functors can give isomorphic results for every
       object, and still no isomorphism is natural. Rearrangements and linear orders of a finite set show it.
@@ -86,6 +88,7 @@ readings:
   - id: when-categories-same
     question: When are two categories the same?
     role: spine
+    exists: dev.cat.adjunction.equivalence.what-a-computer-misses
     answer: >-
       When there are functors both ways and each round trip is naturally isomorphic to doing nothing. It is not required that the round trip gives back the same object. So all real vector spaces of finite dimension are equivalent to the numbers $0,1,2,\ldots$ with
       matrices as arrows, and a connected groupoid is equivalent to one group. What can be said with arrows, without asking whether two objects are equal, is the same on both sides, and this gives a way to prove that two categories differ.

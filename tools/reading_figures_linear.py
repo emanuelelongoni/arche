@@ -1126,3 +1126,29 @@ if reading("dev.lin.annihilate.own.four-zeros"):
             for x, s in zip((X[0], X[1], 142, X[2]), (a, b, "=", c)):
                 if s:
                     f.text(x, Y(i), s, size=15)
+
+if reading("dev.lin.annihilate.nilpotent.hundredth-power"):
+    # The places that can hold a nonzero number in the powers of a strictly upper triangular matrix of size four.
+    with Fig("diagonals", 196) as f:
+        n, A = 4, [[int(j > i) for j in range(4)] for i in range(4)]
+        M = A
+        for k in range(1, 5):
+            x, y = 22 + 104 * ((k - 1) % 2), 18 + 92 * ((k - 1) // 2)
+            assert all((M[i][j] > 0) == (j >= i + k) for i in range(n) for j in range(n))
+            for i in range(n):
+                for j in range(n):
+                    f.dot(x + 18 * j, y + 16 * i, r=3.6 if M[i][j] else 1.2)
+            f.text(x + 27, y + 72, "A" + "⁰¹²³⁴"[k] if k > 1 else "A", size=13)
+            M = [[sum(M[i][l] * A[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
+
+if reading("dev.lin.annihilate.cyclic.move-the-list"):
+    # A cyclic vector in dimension three: two steps to new vectors, and the third back to a combination of all.
+    with Fig("chain", 150) as f:
+        X, y = (38, 100, 162), 52
+        f.line(14, 22, 190, 22, "h"); f.line(14, 84, 190, 84, "h"); f.line(14, 22, 14, 84, "h"); f.line(190, 22, 190, 84, "h")
+        for x, s in zip(X, ("v", "Tv", "T²v")):
+            f.dot(x, y, r=4); f.text(x, y - 14, s, size=14)
+        f.arrow(X[0], y, X[1], y, cut=(8, 8)); f.arrow(X[1], y, X[2], y, cut=(8, 8))
+        f.line(X[2] + 8, y, 222, y); f.line(222, y, 222, 74)
+        f.arrow(222, 74, 190, 74, cut=(0, 3))
+        f.text(222, y - 10, "T³v", size=14)

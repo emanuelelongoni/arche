@@ -50,7 +50,7 @@ For the determinant the result will turn out to be true. But the reason must use
 
 What the determinant has, and the trace has not, is the [adjugate][^adjugate]. For every square matrix $M$ over a commutative ring there is a matrix $\operatorname{adj}(M)$ with $M\operatorname{adj}(M) = \det(M)\,I$.
 
-[^adjugate]: Its entries are, up to the sign, determinants of the parts that remain when one row and one column are removed. See [What can one do without division?](/read/dev.lin.det.division.one-in-five)
+[^adjugate]: Its entries are, up to the sign, determinants of the parts that remain when one row and one column are removed. See [What does a determinant say where one cannot divide?](/read/dev.lin.det.division.one-in-five)
 
 Take $M = tI - A$. Its entries are polynomials in $t$, and polynomials form a commutative ring. So there is a matrix $B(t)$ of polynomials with
 

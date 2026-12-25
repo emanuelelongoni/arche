@@ -16,10 +16,13 @@ def reading(name):
     READING = name
 
 
+def pieces(parts):
+    """All strings in lists of lists, in order."""
+    return [s for p in parts for s in (pieces(p) if isinstance(p, (list, tuple)) else [p])]
+
+
 def write(name, height, *parts):
-    flat = []
-    for p in parts:
-        flat.extend(p if isinstance(p, list) else [p])
+    flat = pieces(parts)
     f = READINGS / READING / "figures" / f"{name}.svg"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(f'<svg class="fig" viewBox="0 0 256 {height}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">\n' + "\n".join(flat) + "\n</svg>\n")
@@ -352,3 +355,44 @@ write("cross", 104, line("l", (4, 30), (18, 30)), job(31, 30, "f"), line("l", (4
       arrow((90, 30), (110, 30), 2), arrow((90, 74), (110, 74), 2), T(128, 57, "="),
       line("l", (146, 30), (160, 30)), line("l", (146, 74), (160, 74)), crossing(160), line("l", (194, 30), (206, 30)), line("l", (194, 74), (206, 74)), job(219, 30, "g"), job(219, 74, "f"),
       arrow((232, 30), (254, 30), 2), arrow((232, 74), (254, 74), 2))
+
+# ------------------------------------------------ What must a construction do to maps?
+reading("dev.cat.natural.preserves.through-and-back")
+
+CX, SX, KX = 34, 128, 222
+SIGNS = [(SX - 14 + 28 * (k % 2), 20 + 24 * (k // 2)) for k in range(6)]
+two = lambda x, c, y=32: [dot(c, x, y, 5), dot(c, x, y + 24, 5)]
+write("centres", 176, two(CX, "a"), [dot("a" if k == 0 else "c", x, y, 5) for k, (x, y) in enumerate(SIGNS)], two(KX, "a"), arrow((CX, 44), (SX - 18, 44), 14), arrow((SX + 18, 44), (KX, 44), 14),
+      T(CX, 94, it("C")), T(SX, 94, it("S") + "₃"), T(KX, 94, it("C")), two(CX, "a", 122), dot("a", SX, 134, 5), two(KX, "a", 122),
+      arrow((CX, 134), (SX, 134), 16, dashed=True), arrow((SX, 134), (KX, 134), 16, dashed=True), T(82, 164, "?"), T(176, 164, "?"))
+
+# ------------------------------------------------ What is a rule that works for all groups alike?
+reading("dev.cat.natural.power-maps.a-rule-for-everyone")
+
+
+def sub(s):
+    return f'<tspan class="i" dy="4" font-size="11">{s}</tspan>'
+
+
+UL, UR, LL, LR = (60, 26), (196, 26), (60, 112), (196, 112)
+write("square", 140, T(60, 31, it("F") + "(" + it("X") + ")"), T(196, 31, it("G") + "(" + it("X") + ")"), T(60, 117, it("F") + "(" + it("Y") + ")"), T(196, 117, it("G") + "(" + it("Y") + ")"),
+      arrow(UL, UR, 28, "x"), arrow(UR, LR, 16, "x"), arrow(UL, LL, 16), arrow(LL, LR, 28), T(128, 16, it("α") + sub("X")), T(128, 134, it("α") + sub("Y")),
+      T(50, 74, it("F") + "(" + it("f") + ")", an="end", size=13), T(206, 74, it("G") + "(" + it("f") + ")", an="start", size=13))
+
+
+def two_books(x, y, crossed):
+    ends = (1, 0) if crossed else (0, 1)
+    return [dot("a", x + 22 * k, y, 4) for k in (0, 1)] + [dot("a", x + 22 * k, y + 30, 4) for k in (0, 1)] + [arrow((x + 22 * k, y), (x + 22 * e, y + 30), 6) for k, e in enumerate(ends)]
+
+
+write("books", 116, [T(x, y, it(b), size=11) for y in (18, 48, 74, 104) for x, b in ((27, "A"),)], [T(71, y, it("B"), size=11) for y in (18, 48, 74, 104)], two_books(38, 14, False), two_books(38, 70, True), loop(76, 29, 0, 24, "x"), loop(76, 85, 0, 24, "x"),
+      [[box(x, y, 24, 20, "h", 2), T(x + 12, y + 15, it(s), size=13)] for y, row in ((18, "AB"), (76, "BA")) for x, s in zip((178, 202), row)],
+      bow((190, 38), (190, 76), 12, 5, "x"), bow((214, 76), (214, 38), 12, 5, "x"))
+
+# ------------------------------------------------ When are two categories the same?
+reading("dev.cat.adjunction.equivalence.what-a-computer-misses")
+
+ISLE = [(24, 30), (74, 30), (24, 80), (74, 80)]
+write("islands", 118, box(8, 12, 82, 36, "h", 18), box(8, 62, 82, 36, "h", 18), [dot("a" if x < 50 else "c", x, y) for x, y in ISLE],
+      bow(ISLE[0], ISLE[1], 7, 9), bow(ISLE[1], ISLE[0], 7, 9), bow(ISLE[2], ISLE[3], 7, 9), bow(ISLE[3], ISLE[2], 7, 9), arrow((49, 46), (49, 64), 1, "x"),
+      T(140, 60, "≃"), dot("a", 200, 30), dot("a", 200, 80), arrow((200, 30), (200, 80), 9, "x"))

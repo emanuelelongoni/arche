@@ -265,17 +265,19 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* find products among numbers, subsets, groups and spaces from the definition
    - *Afterwards the reader can* prove that two products are isomorphic in exactly one way that respects the projections, and say where each half of "exactly one" is used
    - *Afterwards the reader can* state the definition with all arrows reversed and find what it describes
+   - *Needs* [What must maps do before one can reason with nothing else?](#through-maps): What a category is.
+   - *Needs* [When are two things the same?](#through-maps): What an isomorphism is.
    - *Leads to* [What is an end of a category?](#uniqueness): The second proof, made into a subject of its own.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Open sets are maps to a space with two points. There too a thing is known by its maps.
-   - *For the writer:* What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026). Once the inquiry on what is seen through maps has written readings, name the one that introduces them under `needs`.
-2. **What is an end of a category?** 9 atoms.
+   - *For the writer:* What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026).
+2. **What is an end of a category?** **Exists:** `dev.cat.quotients.initial-iso.counting-through-everything`. 9 atoms.
    - *Answer:* An object with exactly one arrow to every object, or from every object. Two such objects are isomorphic in exactly one way. In sets the ends are the empty set and the sets with one element. For groups they coincide. Rings start with the integers. An order may have no end, or many copies of one.
-   - *Opening:* From the ring of integers there is exactly one homomorphism to any ring with identity. So the integers can be found among all rings without mentioning a number.
+   - *Opening:* Name a start and a rule for the next step: Monday and the next day, or 1 and doubling. There is exactly one way from the counting numbers into this, since nought goes to the start and a step to a step. So the numbers can be told from all other things with a start and a rule, and nobody has to say what a number is.
    - *Afterwards the reader can* find the initial and terminal objects of a given category, or prove that there are none
    - *Afterwards the reader can* prove uniqueness once for all constructions of this kind
    - *Afterwards the reader can* recognise when both ends coincide, and what this gives
    - *Helped by* [What does a product know of its factors?](#uniqueness): The first object found in this way.
-3. **How does one calculate with products that nobody has built?** 9 atoms.
+3. **How does one calculate with products that nobody has built?** **Exists:** `dev.cat.families.regroup.brackets`. 9 atoms.
    - *Answer:* By comparing composites with the projections. An arrow into a product is the pair of its components, pairs are composed component by component, and two arrows are equal as soon as their components are. So the product of several factors does not depend on their order or on brackets, up to one isomorphism each time, and the product of no factors is a terminal object.
    - *Opening:* $(X \times Y) \times Z$ and $X \times (Y \times Z)$ have not one element in common, if pairs are taken literally. Everyone writes $X \times Y \times Z$. By which right?
    - *Afterwards the reader can* prove an identity between arrows into a product by checking components

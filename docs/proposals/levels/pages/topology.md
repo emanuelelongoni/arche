@@ -43,7 +43,7 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* give a space with countable local lists and no countable list for the whole
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Open sets, and balls as a source of them.
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): What a distance gives beyond the countable list of balls around each point.
-   - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): A few vectors make all by sums and multiples, as a few open sets make all by unions. But a base of open sets has no counterpart of independence.
+   - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): A few vectors make all by sums and multiples, as a few open sets make all by unions. But a base of open sets may contain members that the others already make.
 4. **What replaces sequences when sequences are not enough?** **Exists:** `dev.top.net.recover.stages`. 6 atoms.
    - *Answer:* Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
    - *Opening:* Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a common larger one, and that is enough to say "from some stage on".
@@ -80,6 +80,7 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* decide at which points a function is continuous
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): What a topology and a continuous map are, and how a distance gives open sets.
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): Distances in their own right. By [[ana.near.same-limits]] two distances have the same limits exactly if they have the same open sets.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): In a finite group let the sets around $x$ be those that contain $xS$. The fourth rule holds exactly if $S$, which contains the identity, is a subgroup, and then the open sets are the unions of its cosets.
    - *Leads to* [What is a sheaf?](#sheaves): What a function does near a point, on some neighbourhood or other, is called its germ there.
    - *Leads to* [Why is a topology needed?](fields.md#infinite-galois): On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
    - *Leads to* [What replaces sequences when sequences are not enough?](#opens): The neighbourhoods of a point form a filter, by the first three rules.

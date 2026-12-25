@@ -1,0 +1,21 @@
+id: top.choices.false-any-cover
+kind: refuted-claim
+cluster: top-choices
+status: draft
+title: Does the first cohomology group depend only on the space?
+gist: One hopes that any cover shows whether a space has an obstruction.
+body: Let $X$ be a topological space, and let $\mathcal U$ and $\mathcal V$ be finite covers of $X$ by nonempty
+  connected open sets. Then $\check H^1(\mathcal U,\mathbb Z_X)\cong\check H^1(\mathcal V,\mathbb Z_X)$. Moreover
+  the group is known from the *pattern* of $\mathcal U$ alone, that is, from the sets of indices $I$ for which $\bigcap_{i\in
+  I}U_i$ is not empty.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: The claim compares the cohomology of two covers.
+- atom: top.sheaves.eg-functions
+  capability: read
+  reason: The constant sheaf consists of the locally constant functions.

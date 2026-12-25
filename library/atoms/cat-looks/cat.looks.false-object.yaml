@@ -1,0 +1,18 @@
+id: cat.looks.false-object
+kind: refuted-claim
+cluster: cat-looks
+status: draft
+title: Does every consistent list of arrows come from an object?
+gist: It is claimed that each contravariant functor to sets consists of the arrows into some object.
+body: |-
+  Let $\mathcal C$ be a category in which the arrows between two objects form a set, and let $P:\mathcal C^{\mathrm{op}}\to\mathbf{Set}$ be a functor. Then there is an object $X$ of $\mathcal C$ such that $P$ is naturally isomorphic to $S\mapsto\mathcal C(S,X)$.
+
+  *Why it is tempting.* The functor says for each object $S$ how many arrows there should be and how they are composed, and nothing in this is contradictory.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.looks.lemma
+  capability: read
+  reason: The words presheaf and natural transformation are used as there.

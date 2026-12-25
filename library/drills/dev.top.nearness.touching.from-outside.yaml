@@ -1,0 +1,190 @@
+owner: dev.top.nearness.touching.from-outside
+piles:
+- name: touch
+  title: Who touches whom?
+  show: 2
+  place: after the statement on the smallest closed set
+  note: '*Ask the points, one by one.* If a point has a smallest neighbourhood, look whether the set has a point in it.
+    If there is no smallest one, ask this of every neighbourhood.'
+  items:
+  - id: dev.top.nearness.touching.from-outside/three-points
+    marks: {purpose: find-a-closure, capability: apply, about: [top.nearness.closure-interior], needs: [], world: finite
+        space, load: 2, belief: 'A set with one point is closed, and touched by nothing else.'}
+    form: numbers
+    question: A space has the points $1, 2, 3$, and its open sets are $\varnothing$, $\lbrace 2 \rbrace$, $\lbrace 1, 2
+      \rbrace$, $\lbrace 2, 3 \rbrace$ and the whole. The closure of a set consists of all points $x$ such that every open
+      set around $x$ contains a point of the set. The interior of a set is the largest open set contained in it.
+    rows:
+    - How many points has the closure of $\lbrace 1 \rbrace$?
+    - How many has the closure of $\lbrace 2 \rbrace$?
+    - How many has the closure of $\lbrace 1, 3 \rbrace$?
+    - How many has the interior of $\lbrace 1, 3 \rbrace$?
+    answer:
+    - 1
+    - 3
+    - 2
+    - 0
+    explanation: The smallest open sets around $1$, $2$, $3$ are $\lbrace 1, 2 \rbrace$, $\lbrace 2 \rbrace$ and $\lbrace
+      2, 3 \rbrace$. Only that of $1$ contains $1$, so the closure of $\lbrace 1 \rbrace$ is $\lbrace 1 \rbrace$. All three
+      contain $2$, so the closure of $\lbrace 2 \rbrace$ is the whole. The point $2$ does not touch $\lbrace 1, 3 \rbrace$,
+      because $\lbrace 2 \rbrace$ is open. And $\varnothing$ is the only open set in $\lbrace 1, 3 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromOutside.lean
+      declaration: Arche.Drills.Items.FromOutside.three_points
+      scope: For every topology on three points whose open sets are the five of the question, the four numbers are 1, 3,
+        2 and 0, and there is such a topology. The closures, the interior and the smallest open sets around the three points
+        are as the explanation says. The points 1, 2, 3 are called p1, p2, p3.
+  - id: dev.top.nearness.touching.from-outside/boundary-two-points
+    marks: {purpose: find-a-boundary, capability: recognise, about: [top.nearness.closure-interior], needs: [], world: real
+        line, load: 2, belief: The boundary of a set is outside the set.}
+    form: choice
+    many: true
+    question: A real number is on the boundary of a set $A$ of real numbers if every open interval around it contains a
+      number of $A$ and a number that is not in $A$. For which of these sets does the boundary consist of $0$ and $1$ only?
+    options:
+    - all $x$ with $0 \le x < 1$
+    - the two numbers $0$ and $1$
+    - all fractions $x$ with $0 < x < 1$
+    - all numbers except $0$ and $1$
+    - all whole numbers
+    notes:
+    - ''
+    - ''
+    - Is $\tfrac12$ on the boundary?
+    - ''
+    - Is $5$ on the boundary?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For the first and the fourth set the boundary points are the ends of the intervals. In the second, every
+      interval around $0$ or $1$ contains other numbers too, and near any other number there is nothing of the set. For
+      the third set every $x$ with $0 \le x \le 1$ is on the boundary, since every open interval around such an $x$ contains
+      fractions between $0$ and $1$, and numbers that are not fractions. The boundary of the set of whole numbers is this
+      set itself.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromOutside.lean
+      declaration: Arche.Drills.Items.FromOutside.boundary_two_points
+      scope: With the boundary as defined in the question, the first, the second and the fourth set have the boundary {0,
+        1}, and the other two have not. The boundary of the third set is the set of all x with 0 <= x <= 1, so it contains
+        1/2, and the boundary of the set of whole numbers is this set itself, so it contains 5. Every open interval contains
+        fractions and other numbers.
+- name: closures
+  title: Which come from a topology?
+  show: 1
+  place: after the proof on the four rules
+  note: '*Use small sets first.* Try the empty set, sets with one point, and the union of two of these. Then do the operation
+    twice.'
+  items:
+  - id: dev.top.nearness.touching.from-outside/which-are-closures
+    marks: {purpose: rules-for-closure, capability: recognise, about: [top.nearness.kuratowski], needs: [], world: integers,
+      load: 3, belief: Whatever makes sets larger in a sensible way is a closure of some topology.}
+    form: choice
+    many: true
+    question: For each set $A$ of integers let $c(A)$ be the set described below. For which descriptions is there a topology
+      on the integers in which $c(A)$ is the closure of $A$ for every $A$? This is so exactly if, for all $A$ and $B$, $c(\varnothing)
+      = \varnothing$, $A \subseteq c(A)$, $c(c(A)) = c(A)$ and $c(A \cup B) = c(A) \cup c(B)$.
+    options:
+    - $A$ together with all $a + 1$ for $a$ in $A$
+    - all integers $n$ with $n \ge a$ for some $a$ in $A$
+    - $A$ itself if $A$ is finite, and all integers if $A$ is infinite
+    - all sums and differences that can be made from elements of $A$, and $0$
+    - all elements of $A$, and all integers between two of them
+    notes:
+    - What if one does it twice?
+    - ''
+    - ''
+    - What is $c(\varnothing)$?
+    - Try $\lbrace 0 \rbrace$, $\lbrace 5 \rbrace$ and their union.
+    answer:
+    - 1
+    - 2
+    explanation: In the first case doing it twice adds more. The second and the third satisfy all rules. For the third,
+      note that $A \cup B$ is infinite exactly if one of the two sets is. In the fourth $c(\varnothing) = \lbrace 0 \rbrace$.
+      In the last, $c(\lbrace 0 \rbrace) \cup c(\lbrace 5 \rbrace)$ has only two elements, but $c(\lbrace 0, 5 \rbrace)$
+      has six.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromOutside.lean
+      declaration: Arche.Drills.Items.FromOutside.which_are_closures
+      scope: 'The second and the third operation are the closure of a topology on the integers, and the other three are
+        not. An operation is the closure of a topology exactly if it satisfies the four rules. The reasons of the explanation
+        are proved: the first operation done twice to {0} gives more, a union of two sets is infinite exactly if one of
+        them is, the fourth gives {0} for the empty set, and the last gives two and six elements for 0 and 5. The sums and
+        differences that can be made from A, with 0, are defined as the smallest set that contains A and 0 and is closed
+        under sum and difference.'
+- name: torn
+  title: What does the step tear?
+  show: 1
+  place: after the proof on touching
+  note: '*Look at the place of the jump.* A point is torn from a set only if it touches the set from the side where the
+    value jumps away. From the other side nothing happens.'
+  items:
+  - id: dev.top.nearness.touching.from-outside/steps-tear
+    marks: {purpose: continuity-as-touching, capability: recognise, about: [top.nearness.continuous-closure], needs: [],
+      world: real line, load: 2, belief: 'Where a function jumps, it tears the point from every set that it touches.'}
+    form: choice
+    many: true
+    question: A number $x$ *touches* a set if every open interval around $x$ contains a number of the set. Let $h(x)$ be
+      the largest integer that is not greater than $x$. In which cases does $x$ touch the set $A$ of real numbers, while
+      $h(x)$ does not touch the set of all $h(a)$ with $a$ in $A$?
+    options:
+    - $x = 1$, and $A$ is the set of all $a$ with $0 < a < 1$
+    - $x = 1$, and $A$ is the set of all $a$ with $1 < a < 2$
+    - $x = 2$, and $A$ is the set of all integers
+    - $x = 3$, and $A$ is the set of all fractions less than $3$
+    - $x = 1$, and $A$ is the set of all $a$ with $a < 0$
+    notes:
+    - ''
+    - What is $h(a)$ for these $a$?
+    - ''
+    - ''
+    - Does $1$ touch $A$?
+    answer:
+    - 0
+    - 3
+    explanation: In the first case all $h(a)$ are $0$, but $h(1) = 1$. In the second $h(1) = 1$, and all $h(a)$ are $1$.
+      In the third $h(2) = 2$ is one of the values. In the fourth $3$ touches the set, since there are fractions as near
+      below $3$ as one likes, but their values are at most $2$, and $h(3) = 3$. In the last $x$ does not touch $A$ at all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromOutside.lean
+      declaration: Arche.Drills.Items.FromOutside.steps_tear
+      scope: For the map h that sends x to the largest whole number not greater than x, the first and the fourth case are
+        such that x touches A and h(x) does not touch the set of values, and the other three are not. The values of h named
+        in the explanation are proved, and that 1 does not touch the set of negative numbers. Touching means that every
+        open interval around the point contains a number of the set.
+- name: game
+  title: Play it
+  show: 1
+  place: after the pause on fourteen
+  note: '*Keep a list.* Write down the set and its complement, add to each what it touches, and go on until nothing new
+    appears. It is over sooner than one fears.'
+  items:
+  - id: dev.top.nearness.touching.from-outside/count-the-sets
+    marks: {purpose: closure-and-complement, capability: apply, about: [top.nearness.fourteen], needs: [], world: real line,
+      load: 3, belief: 'The more complicated a set is, the more sets one gets.'}
+    form: numbers
+    question: 'Begin with a set of real numbers. Two moves are allowed, as often as one likes and in any order: take the
+      complement, or add all numbers $x$ such that every open interval around $x$ contains a number of the set. How many
+      different sets can one get, with the first set included?'
+    rows:
+    - From the empty set
+    - From the set of all fractions
+    - From the set of all $x$ with $0 \le x < 1$, together with the number $2$
+    answer:
+    - 2
+    - 4
+    - 8
+    explanation: From $\varnothing$ one gets only the whole line. The fractions are touched by every number, and so are
+      the numbers that are not fractions. So one gets these two sets, the whole line and $\varnothing$. In the third case
+      the four sets are $A$ itself, $A$ with $1$ added, all $x$ with $0 < x < 1$, and all $x$ with $0 \le x \le 1$. Together
+      with their complements these are eight.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FromOutside.lean
+      declaration: Arche.Drills.Items.FromOutside.count_the_sets
+      scope: Exactly 2, 4 and 8 different sets arise from the three sets by the two moves of the question, in any order
+        and as often as one likes, the first set included. The sets that arise are those that the explanation names.

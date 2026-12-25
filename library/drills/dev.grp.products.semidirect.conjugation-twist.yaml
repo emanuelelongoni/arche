@@ -1,0 +1,171 @@
+owner: dev.grp.products.semidirect.conjugation-twist
+piles:
+- name: past-the-rotation
+  title: Move $s$ past a rotation
+  show: 1
+  place: after the pentagon
+  note: '*Only what stands to the right of $s$ is changed.* Bring every product into the form rotation, then reflection.
+    Watch which rotations have to pass an $s$ and which have not.'
+  items:
+  - check: dev.grp.products.semidirect.conjugation-twist.check-08
+    marks: {purpose: multiply-with-a-twist, needs: [], world: dihedral, load: 1}
+- name: only-a-permutation
+  title: Leave one condition out
+  show: 1
+  place: after the group of pairs
+  note: '*Which condition does what?* Here the maps $\varphi_h$ are chosen badly on purpose. Ask of each property of a group
+    whether it still holds, and which condition would have saved it.'
+  items:
+  - check: dev.grp.products.semidirect.conjugation-twist.check-04
+    marks: {purpose: what-the-action-must-respect, needs: [], world: Z/n, load: 3}
+- name: one-number
+  title: One number for an action
+  show: 2
+  place: after the groups with a multiplier
+  note: '*Two tests for one number.* The multiplier $t$ must be invertible modulo $n$. And after $m$ steps nothing may have
+    changed. A number can pass the first test and fail the second.'
+  items:
+  - check: dev.grp.products.semidirect.conjugation-twist.check-03
+    marks: {purpose: which-multipliers, needs: [], world: Z/n, load: 1}
+  - id: dev.grp.products.semidirect.conjugation-twist/how-many-multipliers
+    marks: {purpose: which-multipliers, capability: apply, about: [grp.products.semidirect-product], needs: [], world: Z/n,
+      load: 2, belief: Any cyclic group acts on any other in some interesting way.}
+    form: numbers
+    question: Let the generator $1$ of $\mathbb{Z}/m$ act on $\mathbb{Z}/n$ as multiplication by a residue $t$ modulo $n$.
+      For how many $t$ modulo $n$, with $t = 1$ counted, does this define an action of $\mathbb{Z}/m$ by automorphisms?
+    rows:
+    - $n = 8$, $m = 2$
+    - $n = 7$, $m = 3$
+    - $n = 5$, $m = 3$
+    - $n = 9$, $m = 3$
+    answer:
+    - 4
+    - 3
+    - 1
+    - 3
+    explanation: 'One needs $t^m = 1$ modulo $n$, because $m$ steps must change nothing. This is enough: then $t^{m-1}$
+      is an inverse of $t$, so multiplication by $t$ is an automorphism. Modulo $8$ the squares of $1, 3, 5, 7$ are $1$,
+      and the square of an even number is even. Modulo $7$ the cubes of $1, 2, 4$ are $1$, and those of $3, 5, 6$ are $-1$.
+      Modulo $5$ the cubes of $1, 2, 3, 4$ are $1, 3, 2, 4$, so only the trivial action is left. Modulo $9$ the cubes of
+      $1, 4, 7$ are $1$, those of $2, 5, 8$ are $-1$, and those of $0, 3, 6$ are $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugationTwist.lean
+      declaration: Arche.Drills.Items.ConjugationTwist.how_many_multipliers
+      scope: For all n and all m ≥ 1, a residue t modulo n gives an action of ℤ/m on ℤ/n by automorphisms, with the generator
+        1 multiplying by t, if and only if t^m = 1; the action is then determined by t, and t is invertible. In the four
+        cases the residues are exactly 1, 3, 5, 7, then 1, 2, 4, then 1, then 1, 4, 7, so there are 4, 3, 1 and 3. The cubes
+        modulo 7 and modulo 5 named in the explanation are checked.
+- name: order-thirty-nine
+  title: Calculate with pairs
+  show: 1
+  place: after the groups of order 21 and 39
+  note: '*The second coordinate steers.* Before you add two first coordinates, look at the second coordinate of the left
+    factor. It says how often the right one is multiplied by $3$.'
+  items:
+  - check: dev.grp.products.semidirect.conjugation-twist.check-09
+    marks: {purpose: calculate-with-pairs, needs: [], world: Z/n, load: 2}
+- name: stretch-a-shift
+  title: Find the action inside the group
+  show: 1
+  place: after the maps that stretch and shift
+  note: '*Conjugate and look.* In a group of maps $x \mapsto ax + c$ you can find the action by conjugating a shift. Work
+    from the inside to the outside: undo the map, shift, do the map.'
+  items:
+  - id: dev.grp.products.semidirect.conjugation-twist/conjugate-a-shift
+    marks: {purpose: conjugate-to-find-the-action, capability: apply, about: [grp.products.eg-affine-maps], needs: [], world: affine,
+      load: 2, belief: The constant $c$ plays a part.}
+    form: numbers
+    question: Look at maps of the residues modulo $7$ to themselves. Let $\tau$ be the shift $x \mapsto x + 2$. In a product
+      the right map acts first. Then $f \tau f^{-1}$ is again a shift $x \mapsto x + b$. Which $b$ with $0 \le b \le 6$
+      is it?
+    rows:
+    - $f(x) = 3x$
+    - $f(x) = 5x$
+    - $f(x) = 3x + 4$
+    - $f(x) = x + 5$
+    answer:
+    - 6
+    - 3
+    - 6
+    - 2
+    explanation: Let $f(x) = ax + c$. Then $f\tau(x) = ax + 2a + c = f(x) + 2a$, and so $f \tau f^{-1}$ is the shift by
+      $2a$. For $a = 3$ this is the shift by $6$, whatever $c$ is. The map $x \mapsto 5x$ is the inverse of $x \mapsto 3x$,
+      and $2 \cdot 5 = 10 = 3$. For $a = 1$ the map $f$ is itself a shift, and shifts commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugationTwist.lean
+      declaration: Arche.Drills.Items.ConjugationTwist.conjugate_a_shift
+      scope: For each of the four maps f, as a permutation of the residues modulo 7, and each b from 0 to 6, the map f τ
+        f⁻¹ is the shift by b if and only if b is 6, 3, 6, 2. Also that every map ax + c with a ≠ 0 is a permutation and
+        turns the shift by 2 into the shift by 2a, that multiplication by 5 undoes multiplication by 3, and that shifts
+        commute.
+- name: no-twist
+  title: When is the complement normal?
+  show: 1
+  place: after the three tests
+  note: '*Is there room for a twist?* The complement is normal if and only if its elements commute with those of $N$. Look
+    for a condition that leaves the action no choice. A small group with a twist refutes the others.'
+  items:
+  - id: dev.grp.products.semidirect.conjugation-twist/no-room-for-a-twist
+    marks: {purpose: when-a-complement-is-normal, capability: apply, about: [grp.products.normal-complement-criteria], needs: [],
+      world: any, load: 2, belief: Coprime orders exclude a twist.}
+    form: choice
+    many: true
+    question: Let $H$ be a complement of a normal subgroup $N$ in a finite group $G$. Which conditions make sure that $H$
+      is normal in $G$?
+    options:
+    - $N$ has two elements.
+    - $N$ is abelian.
+    - The orders of $N$ and $H$ are coprime.
+    - Every element of $N$ commutes with every element of $G$.
+    - $G$ is abelian.
+    notes:
+    - ''
+    - Think of $S_3$.
+    - Think of $S_3$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'If the elements of $H$ commute with those of $N$, then $H$ is normal, since $G = NH$. If $N$ has two elements,
+      conjugation by an element of $H$ fixes the one that is not $e$, so $H$ commutes with $N$. If every element of $N$
+      commutes with all of $G$, this holds by assumption. And in an abelian group every subgroup is normal. The group $S_3$
+      refutes the other two: $N = A_3$ is abelian, the orders $3$ and $2$ are coprime, and $H = \lbrace e, (1\,2) \rbrace$
+      is not normal.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugationTwist.lean
+      declaration: Arche.Drills.Items.ConjugationTwist.no_room_for_a_twist
+      scope: For every complement H of a normal subgroup N in a finite group G, H is normal if N has two elements, if N
+        lies in the centre, or if G is abelian; and H is normal if and only if it commutes with N. In S₃ the subgroup A₃
+        is normal and abelian, the orders 3 and 2 are coprime, and the complement {e, (1 2)} is not normal, so the other
+        two conditions are not enough. An automorphism of a group with two elements fixes both.
+- name: direct-but-crooked
+  title: In a direct product
+  show: 1
+  place: after the action that can be removed
+  note: '*The other direction.* A product with a twist can turn out to be direct. Now begin with a direct product. Describe
+    the complements before you decide, first for an abelian $A$ and then in general.'
+  items:
+  - id: dev.grp.products.semidirect.conjugation-twist/crooked-complement
+    marks: {purpose: when-a-complement-is-normal, capability: explain, about: [grp.products.inner-action-gives-direct-product],
+      needs: [], world: any, load: 2, belief: 'In a direct product there is no twist, whichever complement one takes.'}
+    form: yesno
+    question: Let $G = A \times B$ be a direct product of two groups, and $\widehat{A}$ the normal subgroup of the pairs
+      $(a, e)$. Must every complement of $\widehat{A}$ in $G$ be normal in $G$?
+    answer: false
+    explanation: Take $A = S_3$ and $B = \lbrace e, u \rbrace$ with $u^2 = e$. The element $((1\,2), u)$ has order $2$ and
+      does not lie in $\widehat{A}$, which contains half of the elements of $G$. So with the identity it forms a complement.
+      Conjugation by $((1\,3), e)$ carries it to $((2\,3), u)$. So this complement is not normal. If $A$ is abelian, the
+      answer is yes, since then $\widehat{A}$ lies in the centre of $G$, and so every complement commutes with it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugationTwist.lean
+      declaration: Arche.Drills.Items.ConjugationTwist.crooked_complement
+      scope: The claim that every complement of the pairs (a, e) in a direct product is normal is false. In S₃ × {e, u}
+        the element ((1 2), u) has order 2 and is not a pair (a, e), it forms with the identity a complement, conjugation
+        by ((1 3), e) carries it to ((2 3), u), and the complement is not normal. For abelian A and any B, infinite groups
+        included, the pairs (a, e) lie in the centre and every complement of them is normal.

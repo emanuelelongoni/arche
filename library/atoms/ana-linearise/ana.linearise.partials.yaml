@@ -1,0 +1,20 @@
+id: ana.linearise.partials
+kind: statement
+cluster: ana-linearise
+status: draft
+title: Continuous partial derivatives suffice
+gist: A map of several real variables follows a linear one if its partial derivatives exist and are continuous.
+body: |-
+  Let $n\ge1$, let $U\subseteq\mathbb R^n$ be open, let $W$ be a real normed space and $f:U\to W$. Let $e_1,\ldots,e_n$ be the standard basis. The *partial derivative* $\partial_if(x)$ is the vector $\lim_{t\to0}\frac1t(f(x+te_i)-f(x))$, if this limit exists.
+
+  (a) If all $\partial_if$ exist on $U$ and are continuous at $a\in U$, then $f$ is differentiable at $a$, and $Df(a)h=\sum_ih_i\,\partial_if(a)$.
+
+  (b) The map $f$ is continuously differentiable on $U$ if and only if all partial derivatives exist on $U$ and are continuous on $U$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative as a linear map.

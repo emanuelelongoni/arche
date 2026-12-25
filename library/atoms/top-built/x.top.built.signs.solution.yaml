@@ -1,0 +1,61 @@
+id: x.top.built.signs.solution
+kind: solution
+cluster: top-built
+status: draft
+title: Minus, zero and plus
+gist: The only open set around the point zero is the whole space, and this forces continuous functions to be constant.
+body: |-
+  *The answer*
+
+  (a) There are three points: $m$, the orbit of the negative numbers, $o=\{0\}$, and $p$, the orbit of the positive numbers. The open sets are $\varnothing$, $\{m\}$, $\{p\}$, $\{m,p\}$ and $S$.
+
+  (b) $S$ is a $T_0$ space, but not a $T_1$ space, and so not a Hausdorff space. The relations between different points are $o\preceq m$ and $o\preceq p$.
+
+  (c) Only the constant functions, in both cases.
+
+  *The argument*
+
+  *Step 1.* The open sets of $S$ are the five sets in the answer. The orbits are $(-\infty,0)$, $\{0\}$ and $(0,\infty)$. A set of orbits is open if its union is open in $\mathbb R$. The unions $\varnothing$, $(-\infty,0)$, $(0,\infty)$, $\mathbb R\setminus\{0\}$ and $\mathbb R$ are open. The unions $\{0\}$, $(-\infty,0]$ and $[0,\infty)$ contain $0$ and no interval around it, so they are not open.
+
+  *Step 2.* The space $S$ is $T_0$ and not $T_1$. Each pair of different points contains $m$ or $p$, and $\{m\}$ and $\{p\}$ are open. So an open set contains exactly one of the two points. The only open set that contains $o$ is $S$. So there is no open set that contains $o$ and not $m$. This also shows $o\preceq m$ and $o\preceq p$. There are no other relations between different points, because $\{m\}$ and $\{p\}$ are open. A Hausdorff space is $T_1$.
+
+  *Step 3.* Every continuous function $k:S\to\mathbb R$ is constant. (Constant functions are continuous.) Suppose that $k(m)\ne k(o)$. The set of all $s\in S$ with $k(s)\ne k(m)$ is the inverse image of an open set, so it is open. It contains $o$, so it is $S$. But it does not contain $m$, a contradiction. In the same way $k(p)=k(o)$.
+
+  *Step 4.* Every continuous $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$ is constant, and constant functions have this property. It is constant on the orbits, so $f=k\circ q$ with a continuous function $k$ on $S$, where $q:\mathbb R\to S$ is the quotient map. Now use Step 3. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.built.signs
+requires:
+- atom: top.built.quotient-map
+  capability: apply
+  reason: Continuous functions on the quotient are continuous functions on the line that are constant on the orbits.
+- atom: top.nearness.preorders
+  capability: apply
+  reason: Read the preorder from the open sets around each point.
+- atom: top.built.quotient
+  capability: apply
+  reason: A set of orbits is open if the union of the orbits is open.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The open sets of $S$ are the five sets in the answer.
+- id: s2
+  output: The space $S$ is $T_0$ and not $T_1$.
+- id: s3
+  output: Every continuous function $k:S\to\mathbb R$ is constant.
+- id: s4
+  output: Every continuous $f:\mathbb R\to\mathbb R$ with $f(gx)=f(x)$ for all $g>0$ is constant, and constant functions
+    have this property.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Signs.lean
+  declaration: Arche.Lessons.First.W4Topology.Signs.signs
+  scope: Parts (a), (b) and (c) in the four steps of the prose. S is the set of orbits of the action of the positive
+    real numbers, with Mathlib's quotient topology. The three orbits, the five open sets and all relations of the
+    specialisation preorder are proved, and also that the constant functions are continuous and invariant. The drawing
+    asked for in (b) is not formalised.

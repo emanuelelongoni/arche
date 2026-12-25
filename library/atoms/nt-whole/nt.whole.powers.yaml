@@ -1,0 +1,32 @@
+id: nt.whole.powers
+kind: statement
+cluster: nt-whole
+status: draft
+title: Whole numbers have powers with a common denominator
+gist: Every algebraic number becomes whole after multiplication by a positive integer, and a number is whole exactly
+  if one denominator is enough for all its powers.
+body: |-
+  Let $\alpha\in\mathbb C$ be algebraic over $\mathbb Q$, with a minimal polynomial of degree $n$.
+
+  (a) There is an integer $c\ge1$ such that $c\alpha$ is an algebraic integer.
+
+  (b) For each $k\ge0$ there is exactly one list of rational numbers $x_{k,0},\ldots,x_{k,n-1}$ with
+  $$\alpha^k=x_{k,0}+x_{k,1}\alpha+\cdots+x_{k,n-1}\alpha^{n-1}.$$
+  The number $\alpha$ is an algebraic integer if and only if there is an integer $N\ge1$ such that all the numbers $Nx_{k,j}$, for $k\ge0$ and $0\le j<n$, are integers. In this case $N=1$ is enough.
+
+  For $n=1$ and $\alpha=\frac ab$ this says that the powers of a fraction have a common denominator only if the fraction is an integer.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.extensions.one-element
+  capability: read
+  reason: The powers of an algebraic number below the degree are a basis, so each power has coordinates.
+- atom: grp.chars.integers
+  capability: read
+  reason: Know the definition of an algebraic integer.
+relations:
+- relation: illuminates
+  target: grp.chars.integers
+  reason: It explains the condition on the leading coefficient by what happens to the denominators of high powers.

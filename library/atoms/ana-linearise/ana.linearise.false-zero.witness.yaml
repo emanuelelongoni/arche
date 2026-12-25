@@ -1,0 +1,41 @@
+id: ana.linearise.false-zero.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: A step over a gap
+gist: On two separate pieces a function can take two values without changing anywhere.
+body: |-
+  Let $U$ be the set of all real $x\ne0$, and let $f(x)=0$ for $x<0$ and $f(x)=1$ for $x>0$. Around every point of $U$ there is an interval in $U$ on which $f$ is constant. So $f'(x)=0$ on $U$, but $f(-1)\ne f(1)$.
+
+  *Where the argument breaks*
+
+  To compare two values one walks from one point to the other. From $-1$ to $1$ no segment leads through $U$, and $U$ is the union of the two disjoint open sets $x<0$ and $x>0$.
+
+  *What this means for antiderivatives*
+
+  The function $\ln|x|$ has the derivative $\frac1x$ on $U$, and so has $\ln|x|+f(x)$. So it is not true that all antiderivatives of $\frac1x$ on $U$ are $\ln|x|+c$ with one number $c$. There are two constants to choose, one for each piece.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.linearise.false-zero
+requires:
+- atom: ana.linearise.false-zero
+  capability: read
+  reason: Find a function with derivative zero and two values.
+relations:
+- relation: contrasts-with
+  target: ana.linearise.growth
+  reason: On a connected open set the claim holds.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-this-means-for-antiderivatives
+  title: What this means for antiderivatives
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Antiderivatives.lean
+  declaration: Arche.Lessons.First.W5Linearise.Antiderivatives.false_zero
+  scope: 'The step function on x ≠ 0 has derivative 0, being constant on an interval around each point, and two
+    values, so the claim is false. Also proved: no path in U leads from -1 to 1; ln|x| and ln|x| + f(x) are antiderivatives
+    of 1/x that do not differ by one constant; the antiderivatives of 1/x on U are exactly the functions ln|x| +
+    c for x < 0 and ln|x| + d for x > 0.'

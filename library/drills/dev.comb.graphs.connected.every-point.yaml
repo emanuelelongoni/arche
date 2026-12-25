@@ -1,0 +1,138 @@
+owner: dev.comb.graphs.connected.every-point
+piles:
+- name: ways
+  title: Go from point to point
+  show: 2
+  place: after the paragraph on distances
+  note: '*Only the neighbours count.* Write down the neighbours of each point where you stand, and never use a line that
+    is not there.'
+  items:
+  - id: dev.comb.graphs.connected.every-point/common-divisors
+    marks: {purpose: find-components, capability: apply, about: [comb.graphs.graph, comb.walks.shorten], needs: [], world: numbers
+        and divisors, load: 2, belief: Points without a common divisor lie in different components.}
+    form: numbers
+    question: Take the numbers $2, 3, 4, \dots, 12$ as the points of a graph. Two different numbers are neighbours if they
+      have a common divisor greater than $1$.
+    rows:
+    - How many components has the graph?
+    - How many steps does a shortest walk from $5$ to $9$ have?
+    answer:
+    - 3
+    - 3
+    explanation: '$7$ and $11$ have no neighbours. All others are connected through $6$, $10$ and $12$: the even numbers
+      are neighbours of each other, $3$ and $9$ are neighbours of $6$, and $5$ is a neighbour of $10$. The only neighbour
+      of $5$ is $10$, and $10$ and $9$ are not neighbours. So one needs three steps, for example $5, 10, 6, 9$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryPoint.lean
+      declaration: Arche.Drills.Items.EveryPoint.common_divisors
+      scope: 'Both numbers: the graph has 3 components, and the least length of a walk from 5 to 9 is 3. Also every fact
+        in the explanation: 7 and 11 have no neighbours, all other numbers are connected with each other, the only neighbour
+        of 5 is 10, 10 and 9 are not neighbours, and 5, 10, 6, 9 is a walk.'
+  - id: dev.comb.graphs.connected.every-point/leave-out-the-loop
+    marks: {purpose: shorten-a-walk, capability: select, about: [comb.walks.shorten], needs: [], world: a walk with letters,
+      load: 2, belief: One may leave out any points of a walk.}
+    form: choice
+    many: true
+    question: In a graph there is the walk $a, b, c, d, b, e, c, f$, where different letters stand for different points.
+      Which of these are certainly paths from $a$ to $f$ in this graph? (In a path all points are different, and consecutive
+      ones are neighbours. All we know of the graph are the lines of the walk.)
+    options:
+    - $a, b, e, c, f$
+    - $a, b, c, f$
+    - $a, c, f$
+    - $a, b, d, e, c, f$
+    notes:
+    - ''
+    - ''
+    - Is $ac$ a line of the walk?
+    - Is $de$ a line of the walk?
+    answer:
+    - 0
+    - 1
+    explanation: The lines of the walk are $ab, bc, cd, db, be, ec, cf$. If one leaves out the loop from $b$ back to $b$,
+      the path $a, b, e, c, f$ remains. If one leaves out the loop from $c$ back to $c$, it is $a, b, c, f$. We do not know
+      whether $ac$ is a line, and $de$ is not known either.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryPoint.lean
+      declaration: Arche.Drills.Items.EveryPoint.leave_out_the_loop
+      scope: 'In every graph with this walk, where different letters are different points, the first two lists are paths.
+        The last two are not certain: they are not paths in the graph that has only the lines of the walk, and they are
+        paths in the graph with all lines. That different letters mean different points is an assumption of the certificate.'
+- name: invariants
+  title: What never changes?
+  show: 3
+  place: after the pause on the number of components
+  note: '*Yes needs a way, no needs a function.* If you suspect that something cannot be reached, look for something that
+    every single step keeps and that is different at the aim.'
+  items:
+  - id: dev.comb.graphs.connected.every-point/coins
+    marks: {purpose: find-an-invariant, capability: apply, about: [comb.walks.connected, comb.graphs.graph], needs: [],
+      world: coins, load: 2, belief: With enough moves everything can be reached.}
+    form: numbers
+    question: Three coins lie in a row, all with heads up. In one move you turn over exactly two of them, whichever you
+      like. There are $8$ positions in all.
+    rows:
+    - How many positions can be reached, the beginning included?
+    - Into how many components do the $8$ positions fall, if moves are the lines?
+    answer:
+    - 4
+    - 2
+    explanation: 'The number of heads changes by $2$ or $0$ in each move, so it stays odd or it stays even. From three heads
+      one can reach the three positions with one head, and there is the beginning itself: $4$. The other four have an even
+      number of heads, and they are connected with each other. So there are $2$ components.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryPoint.lean
+      declaration: Arche.Drills.Items.EveryPoint.coins
+      scope: 'Both numbers, 4 and 2, for the graph of the 8 positions. Also the explanation: a move changes the number of
+        heads by 2 or not at all, the positions reached are the beginning and the three with one head, and the other four
+        have an even number of heads and are connected with each other.'
+  - id: dev.comb.graphs.connected.every-point/not-connected
+    marks: {purpose: prove-not-connected, capability: recognise, about: [comb.walks.connected], needs: [], world: graphs,
+      load: 2, belief: Points that are not neighbours are not connected.}
+    form: choice
+    many: true
+    question: A graph has at least three points. Which of these facts prove that it is *not* connected?
+    options:
+    - Some point has no neighbour
+    - There are two different points that are not neighbours
+    - A function on the points has the same value at any two neighbours, and two different values in all
+    - The points are divided into two parts, and there are lines inside each part
+    notes:
+    - ''
+    - Can a longer walk lead from one to the other?
+    - ''
+    - What about the lines from one part to the other?
+    answer:
+    - 0
+    - 2
+    explanation: A point without neighbours cannot be left. And a function that is the same at neighbours keeps its value
+      along every walk. But two points that are not neighbours may be connected by a longer walk. And in the last case one
+      has only found some lines inside the two parts, while others may go across.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryPoint.lean
+      declaration: Arche.Drills.Items.EveryPoint.not_connected
+      scope: 'For every graph with at least three points, finite or not, a point without neighbours and a function that
+        is the same at neighbours but not constant each prove that the graph is not connected. The path with four points
+        refutes the other two options: it is connected, has two different points that are not neighbours, and has lines
+        inside both of two parts.'
+  - id: dev.comb.graphs.connected.every-point/five-neighbours
+    marks: {purpose: prove-connected, capability: explain, about: [comb.walks.connected, comb.graphs.graph], needs: [],
+      world: ten points, load: 3, belief: Only a graph with nearly all lines must be connected.}
+    form: yesno
+    question: In a graph with $10$ points every point has at least $5$ neighbours. Must the graph be connected?
+    answer: true
+    explanation: 'If it were not, take a smallest component. It has at most $5$ points. So a point in it has at most $4$
+      neighbours, for all its neighbours lie in the same component. With $4$ instead of $5$ it would be false: take two
+      separate groups of five points, each with all lines inside.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EveryPoint.lean
+      declaration: Arche.Drills.Items.EveryPoint.five_neighbours
+      scope: 'Every graph with 10 points and at least 5 neighbours at each point is connected. Also the steps of the explanation:
+        if a graph with 10 points is not connected, some component has at most 5 points, and a point in such a component
+        has at most 4 neighbours, all in the component. Two separate groups of five points, with all lines inside, show
+        that 4 instead of 5 is not enough.'

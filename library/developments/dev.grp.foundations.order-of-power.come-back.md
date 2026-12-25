@@ -17,12 +17,16 @@ Walk round the face of a clock [in steps of five hours][^steps]. Begin at $12$, 
 Now walk in steps of eight. You come to $8$, to $4$, and to $0$. After three steps you are back, and you have seen only three hours.
 
 [^steps]: ![steps]
-  Steps of five hours and steps of eight hours, beginning at the top.
+  Steps of five hours and steps of eight hours, beginning at the top. The hours with a dark dot are visited.
 
 :::pause
 How many hours do you visit in steps of nine? Can you tell, without walking, for steps of any length?
 +++
 In steps of nine you come to $9$, $6$, $3$ and $0$, four hours. The second question needs some thought. We shall answer it for all groups at once.
+:::
+
+:::write guess short | A guess
+On a dial with $n$ hours you walk in steps of $k$ hours. After how many steps are you back at the start for the first time? Write down a rule, and try it on steps of five, eight and nine on a dial with twelve hours.
 :::
 
 ## A walk in a group
@@ -33,16 +37,16 @@ $$e, \quad g, \quad g^2, \quad g^3, \quad \ldots$$
 
 On the clock the operation is addition modulo $12$, and $g^k$ is the hour $k \cdot g$. What can happen? Perhaps all these powers are different. Or some two of them are equal, and the walk has come to a place where it was before.
 
-:::pause
+:::pause no
 Can the first place that you meet again be another one than the start?
 +++
 No. Suppose $g^i = g^j$ with $0 < j < i$. Multiply by $g^{-1}$. Then $g^{i-1} = g^{j-1}$, so there was an earlier meeting. Go on like this until you reach $g^{i-j} = e$. The walk was back at the start before it came to $g^i$.
 :::
 
-So a walk in a group [has no tail][^tail]. It is a circle, or it never comes back. So one number describes the walk: the length of the circle.
+So a walk in a group [has no tail][^tail]. It is a circle, or it never comes back. If it is a circle, one number describes it: its length.
 
 [^tail]: ![tail]
-  Three shapes: a circle through $e$, a line without end, and a circle with a tail.
+  Three shapes: a circle through $e$, a line without end, and a circle with a tail. The green dot is the start. The third shape does not occur in a group.
 
 :::atom grp.foundations.order-of-element | The order of an element
 Let $g$ be an element of a group. If $g^k = e$ for some $k \ge 1$, the least such $k$ is the *order* of $g$. We write $|g|$ for it. If there is no such $k$, then $g$ has *infinite order*, $|g| = \infty$.
@@ -64,7 +68,10 @@ has infinite order, since $B^m \neq I$ for every $m \ge 1$.
 
 ## Which powers agree?
 
-If the circle has $n$ places, it does not matter whether one goes $k$ steps or $k + n$ steps. So only the remainder of $k$ on division by $n$ counts.
+If the circle has $n$ places, it does not matter whether one goes $k$ steps or $k + n$ steps. So only [the remainder of $k$][^line] on division by $n$ counts.
+
+[^line]: ![line]
+  An element $g$ of order $4$. Above the line stands the exponent, below it the power. At the dark dots the power is $e$.
 
 :::atom grp.foundations.distinct-powers | Equal powers
 1. Let $|g| = n$ be finite. Then $g^i = g^j$ exactly when $n$ divides $i - j$. So $e, g, \ldots, g^{n-1}$ are $n$ different elements, and every power of $g$ is one of them.
@@ -76,14 +83,18 @@ The equation $g^i = g^j$ says the same as $g^{i-j} = e$. So we only have to know
 
 Let $|g| = n$, and divide: $k = qn + r$ with $0 \le r < n$. Then $g^k = (g^n)^q g^r = g^r$. If this is $e$, then $r = 0$, for $n$ is the least positive exponent with this property. So $g^k = e$ exactly when $n$ divides $k$.
 
+Two different exponents from $0$ to $n - 1$ differ by less than $n$, so they give different elements. And $g^k = g^r$ says that every power is one of these.
+
 If $|g|$ is infinite, no positive $k$ satisfies $g^k = e$. And no negative one does, since then $g^{-k} = e$ too. So only $k = 0$ is left.
 :::
 
-The middle of this proof is used so often that one should remember it by itself.
+What this proof says about the equation $g^k = e$ is used so often that one should remember it by itself.
 
 :::atom grp.foundations.exponent-divisibility-criterion | The exponents that give the identity
 If $g$ has the finite order $n$, then $g^k = e$ exactly when $n$ divides $k$. If $g$ has infinite order, then $g^k = e$ only for $k = 0$.
 :::
+
+::drills which-powers-agree
 
 :::atom grp.foundations.false-kth-power-trivial-means-order-k | One equation is not enough
 *"If $g^k = e$ with $k \ge 1$, then $|g| = k$."*
@@ -92,10 +103,12 @@ On the clock $12 \cdot 6 = 0$, but $6$ has order $2$. The equation $g^k = e$ onl
 :::
 
 :::pause
-You know that $g^{12} = e$. Which powers of $g$ do you have to calculate to be sure that the order is $12$?
+You know that $g^{12} = e$. Which powers of $g$ is it enough to calculate to be sure that the order is $12$?
 +++
 The order divides $12$. If it is not $12$, it divides $6$ or $4$. So it is enough to see that $g^6 \neq e$ and $g^4 \neq e$. In general let $g^k = e$ with $k \ge 1$. If $g^{k/p} \neq e$ for each prime $p$ that divides $k$, the order is $k$. For a proper divisor of $k$ divides one of the numbers $k/p$.
 :::
+
+::drills pin-down-the-order
 
 ## In a finite group everyone comes back
 
@@ -104,7 +117,7 @@ Let $|G|$ be the number of elements of $G$, also called the *order* of $G$. In a
 :::
 
 :::atom grp.foundations.finite-group-is-torsion.proof-two-powers-coincide | One place too few
-Let $G$ have $N$ elements. The $N + 1$ powers $g^0, g^1, \ldots, g^N$ have only $N$ places. So two of them are equal, $g^i = g^j$ with $0 \le j < i \le N$. Then $g^{i-j} = e$, and $1 \le i - j \le N$.
+Let $G$ have $N$ elements. The $N + 1$ powers $g^0, g^1, \ldots, g^N$ have only $N$ places. So two of them are equal, $g^i = g^j$ with $0 \le j < i \le N$. Then $g^{i-j} = e$, and $1 \le i - j \le N$. So $g$ has finite order, and $|g| \le N$.
 :::
 
 :::atom grp.foundations.torsion | Two words
@@ -118,6 +131,8 @@ So every finite group is a torsion group. What about the converse?
 
 Take all infinite sequences of zeros and ones, and add them place by place modulo $2$. Each sequence added to itself gives the zero sequence. So every element has order $1$ or $2$, and yet there are infinitely many.
 :::
+
+::drills finite-order-or-not
 
 ## Longer steps on the same circle
 
@@ -138,7 +153,7 @@ $$n \mid km \iff n' \mid k'm \iff n' \mid m .$$
 
 First we have divided by $d$. In the second step we have used that $n'$ and $k'$ have no common divisor except $1$ and $-1$. So the least $m \ge 1$ is $n'$, and this is $n/d$.
 
-If $|g|$ is infinite and $(g^k)^m = e$, then $km = 0$. As $k \neq 0$, we get $m = 0$.
+If $|g|$ is infinite and $(g^k)^m = e$, then $km = 0$. As $k \neq 0$, we get $m = 0$. So no $m \ge 1$ gives $e$, and $g^k$ has infinite order.
 :::
 
 :::atom grp.foundations.eg-orders-of-residues-mod-12 | All the hours
@@ -155,7 +170,14 @@ The order of the hour $k$ is $12/\gcd(12, k)$. So in steps of $k$ hours one visi
 This holds if $k$ is a positive divisor of $n$. But for $n = 6$ and $k = 4$ the number $6/4$ is not even whole. The fourth multiple of $1$ modulo $6$ is $4$, and $4, 2, 0$ are its multiples. So the order is $3 = 6/\gcd(6, 4)$.
 :::
 
-The steps of eight and the steps of four visit the same hours, in another order. For $\gcd(12, 8) = 4 = \gcd(12, 4)$.
+The steps of eight and the steps of four visit [the same hours][^same], but in the opposite direction. The hours are the same because $\gcd(12, 8) = 4 = \gcd(12, 4)$.
+
+[^same]: ![same]
+  Steps of eight hours and steps of four hours. The dark dots are the hours that are visited.
+
+:::recall guess
+Your rule for a dial with $n$ hours can now be compared with $n/\gcd(n, k)$. Do they agree when $k$ does not divide $n$?
+:::
 
 :::atom grp.foundations.powers-of-a-power | The same places
 Let $|g| = n$ be finite, and let $\langle x \rangle$ be the set of all powers of $x$.
@@ -170,8 +192,10 @@ An element $x$ of finite order has exactly $|x|$ different powers. So $\langle x
 :::pause
 Let $|g| = 100$. What is the order of $g^{35}$? Is $g^5$ a power of $g^{35}$?
 +++
-$\gcd(100, 35) = 5$, so the order is $20$. And $g^5$ is a power of $g^{35}$, for both have the same greatest common divisor with $100$. Indeed $3 \cdot 35 = 105$, so $(g^{35})^3 = g^5$.
+$\gcd(100, 35) = 5$, so the order is $20$. And $g^5$ is a power of $g^{35}$, for $5$ and $35$ have the same greatest common divisor with $100$. Indeed $3 \cdot 35 = 105$, so $(g^{35})^3 = g^{105} = g^5$.
 :::
+
+::drills longer-steps
 
 ## Equations among the powers
 
@@ -187,10 +211,12 @@ Let $|g| = n$ be finite, let $m$ be an integer, and let $d = \gcd(m, n)$. Exactl
 For $x = g^j$ the equation says that $n$ divides $jm$. As before, this holds exactly when $n/d$ divides $j$. So the solutions are the powers of $g^{n/d}$. This element has order $d$, so there are $d$ of them.
 
 :::atom grp.foundations.eg-powers-of-an-element-of-order-100 | Order one hundred
-Let $|g| = 100$. The powers $x$ of $g$ with $x^{15} = e$ are $e, g^{20}, g^{40}, g^{60}, g^{80}$, since $\gcd(100, 15) = 5$. The powers of order $10$ are $g^{10}, g^{30}, g^{70}, g^{90}$.
+Let $|g| = 100$. The powers $x$ of $g$ with $x^{15} = e$ are $e, g^{20}, g^{40}, g^{60}, g^{80}$, since $\gcd(100, 15) = 5$. The powers of order $10$ are $g^{10}, g^{30}, g^{70}, g^{90}$. For $g^k$ has order $10$ exactly when $\gcd(100, k) = 10$.
 :::
 
 In a whole group there can be more solutions. In the group of the sequences of zeros and ones, $x^2 = e$ has infinitely many.
+
+::drills how-many-solutions
 
 ## One number for the whole group
 
@@ -205,17 +231,29 @@ The orders are $1$, $2$ and $3$. So $x^n = e$ for all $x$ exactly when $n$ is di
 :::
 
 :::atom grp.foundations.exponent-and-element-orders | The least common multiple
-A group has an exponent exactly when all its elements have finite order and only finitely many different orders occur. Then the exponent is the least common multiple of these orders. So every finite group has one.
+A group has an exponent exactly when all its elements have finite order and only finitely many different orders occur. Then the exponent is the least common multiple of these orders. So every finite group has one, since no order in it is greater than $|G|$.
 :::
 
 For $x^n = e$ says that $|x|$ divides $n$. So the $n \ge 1$ with $x^n = e$ for all $x$ are the positive common multiples of all orders. If there is one, every order divides it, so only finitely many orders occur. Conversely, finitely many positive integers always have a common multiple, for instance their product.
 
+::drills for-all-at-once
+
 ## What to take with you
 
-- Bring an equation between powers to the form $g^k = e$. Then it is a question about divisibility.
+- Bring an equation between powers to the form $g^k = e$. If $g$ has finite order, it is then a question about divisibility. If not, it says $k = 0$.
 - If you know one exponent $k \ge 1$ with $g^k = e$, the order divides it. Test the exponents $k/p$ for the primes $p$ that divide $k$.
 - If $g$ has the finite order $n$ and you want to know something about $g^k$, look at $\gcd(n, k)$.
 - If there are more names than things, two names mean the same thing. This is how one shows that something comes back.
+
+:::write whole-proof proof | A proof from memory
+Let $g$ be an element of finite order $n$ in a group, and let $k$ be an integer. Prove that $g^k = e$ exactly when $n$ divides $k$. Then prove that $g^k$ has the order $n/\gcd(n, k)$.
++++ hint
+Divide $k$ by $n$ with remainder. For the second part ask for which $m \ge 1$ the number $km$ is a multiple of $n$, and divide by the greatest common divisor.
++++
+Write $k = qn + r$ with $0 \le r < n$. Then $g^k = (g^n)^q g^r = g^r$. As $n$ is the least positive exponent that gives $e$, this is $e$ exactly when $r = 0$, that is, when $n$ divides $k$.
+
+Let $d = \gcd(n, k)$, $n = dn'$ and $k = dk'$. Then $\gcd(n', k') = 1$. For $m \ge 1$ we have $(g^k)^m = g^{km}$, and by the first part this is $e$ exactly when $n$ divides $km$, that is, when $n'$ divides $k'm$. As $n'$ and $k'$ are coprime, this holds exactly when $n'$ divides $m$. The least such $m$ is $n' = n/d$.
+:::
 
 ## Problems
 

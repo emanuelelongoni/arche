@@ -1,0 +1,103 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening'
+  claim: >-
+    In Z[X] the coefficient of X^k in (X + X^2 + ... + X^6)^2 is the number of pairs (i, j) with 1 <= i, j <= 6 and i + j = k, and for k = 7 it is 6. The coefficients at 2, 3, ..., 12 are 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim1.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim1.certificate
+    scope: "For every k the coefficient of X^k in the square of X + X² + … + X⁶ is the number of pairs (i, j) with 1 ≤ i, j ≤ 6 and i + j = k. At 7 it is 6, at 2, 3, …, 12 the coefficients are 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, and all others are 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What an exponent must be able to do", the table and the picture'
+  claim: >-
+    In Z[X, Y], (1 + X + Y)^2 = 1 + 2X + 2Y + X^2 + 2XY + Y^2. The even integers under multiplication have no neutral element.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim2.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim2.certificate
+    scope: "With integer coefficients, (1 + X + Y)² is 1 + 2X + 2Y + X² + 2XY + Y². No even integer is neutral for the multiplication of the even integers."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Maps out"'
+  claim: >-
+    For a ring R and a ring homomorphism phi from R to S, the ring homomorphisms from R[M] to S that are phi on R correspond to the maps from M to S that respect products and 1 and whose values commute with the image of phi. The maps from M to S that respect products and 1 correspond, for M the powers of X, to the elements of S;
+    for M the pairs of natural numbers under addition, to the pairs of commuting elements; for M the integers under addition, to the invertible elements; for M the words in two letters, to all pairs of elements; for M the group with two elements, to the s with s^2 = 1.
+    The die d = X + ... + X^6 goes to 6 for X -> 1, to 0 for X -> -1, and to 3 + 3g in Z[G] with G = {1, g}, g^2 = 1, for X -> g.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim3.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim3.certificate
+    scope: "For all rings R and S, commutative or not, every monoid M and every ring homomorphism φ from R to S, restricting to M is a bijection from the ring homomorphisms from R[M] to S that are φ on R to the maps from M to S that respect products and 1 and whose values commute with those of φ. For the five kinds of M such maps without the last condition correspond to the elements, the pairs of commuting elements, the invertible elements, the pairs of elements, and the elements s with s² = 1. A ring homomorphism from the integer polynomials sends the die to 6 if X goes to 1, to 0 if X goes to -1, and to 3 + 3g if X goes to an element g of a group with g² = 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Maps out", groups that act'
+  claim: >-
+    For an abelian group A and a group G, the homomorphisms from G to the group of invertible additive maps of A correspond to the ring homomorphisms from Z[G] to End(A).
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim4.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim4.certificate
+    scope: "For every abelian group A and every group G, each homomorphism from G to the group of invertible additive maps of A belongs to exactly one ring homomorphism from ℤ[G] to End(A), and each such ring homomorphism to exactly one homomorphism from G. The image of a sum is the sum of the maps with these multiples."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Highest terms"'
+  claim: >-
+    If s and t are polynomials in Z[X] with d s = d t for d = X + ... + X^6, then s = t. If s is not 0 and has degree n with leading coefficient c, then d s has degree n + 6 with leading coefficient c.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim5.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim5.certificate
+    scope: "If ds = dt for integer polynomials s and t and d = X + X² + … + X⁶, then s = t. If s is not 0 and has degree n and leading coefficient c, then ds is not 0 and has degree n + 6 and leading coefficient c."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"A coin that hides everything"'
+  claim: >-
+    In Z[G] with G = {1, g}, g^2 = 1: (1 + g)(1 - g) = 0, and (3 + 3g)(a + bg) = 3(a + b)(1 + g) for all integers a, b. For every function f from six faces to the natural numbers, exactly 18 of the 36 pairs (i, k) with 1 <= i <= 6 and k a face have i + f(k) even.
+    Let g be an element of a group G with g^n = 1, n >= 1, and e = 1 + g + ... + g^(n - 1) in R[G], for a ring R. Then e g = e and e (1 - g) = 0. If G = {1, g, ..., g^(n - 1)} with n different elements, then e u = (sum of the coefficients of u) e for every u in R[G].
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim6.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim6.certificate
+    scope: "For an element g of any group with g² = 1, in ℤ[G]: (1 + g)(1 - g) = 0 and (3 + 3g)(a + bg) = 3(a + b)(1 + g) for all integers a and b. Whatever natural numbers stand on the six faces of the second die, exactly 18 of the 36 sums are even. For every ring R, commutative or not, every group G and every g with g^n = 1 and n ≥ 1, the sum e = 1 + g + … + g^(n - 1) satisfies eg = e and e(1 - g) = 0. If these powers are different and are all of G, then eu is the sum of the coefficients of u times e for every u in R[G]."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'Problem "Two other dice"'
+  claim: >-
+    In Z[X]: X + ... + X^6 = X(X + 1)(X^2 + X + 1)(X^2 - X + 1); X(X + 1)(X^2 + X + 1) = X + 2X^2 + 2X^3 + X^4; X(X + 1)(X^2 + X + 1)(X^2 - X + 1)^2 = X + X^3 + X^4 + X^5 + X^6 + X^8. For each k the number of ways to get the sum k with the dice 1, 2, 2, 3, 3, 4 and 1, 3, 4, 5, 6, 8 is the number for two ordinary dice.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim7.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim7.certificate
+    scope: "The three identities between integer polynomials hold. For every k the dice 1, 2, 2, 3, 3, 4 and 1, 3, 4, 5, 6, 8 give the sum k in as many of the 36 cases as two ordinary dice."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: 'Problem "Zero as a map, and not zero in the ring"'
+  claim: >-
+    Let T(x, y) = (-y, x - y) on Z^2. Then T^3 = 1 and 1 + T + T^2 = 0. Let G be the group {1, g, g^2} with three elements and g^3 = 1. In Z[G] 1 + g + g^2 is not 0, and the kernel of the ring homomorphism from Z[G] to End(Z^2) with g -> T consists of the elements a(1 + g + g^2) with a in Z.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim8.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim8.certificate
+    scope: "T³ = 1 and 1 + T + T² = 0 for T(x, y) = (-y, x - y) on pairs of integers. For every group that consists of three different elements 1, g, g² with g³ = 1, the sum 1 + g + g² is not 0 in ℤ[G], there is exactly one ring homomorphism from ℤ[G] to the additive maps of ℤ² with g ↦ T, and it sends exactly the integer multiples of 1 + g + g² to 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: 'The last sentence of "What to take with you"'
+  claim: >-
+    In a ring, if u v = 0, then u x = u (x + v) for every x.
+  lean:
+    path: lean/Arche/Developments/InsteadOfExponents/Claim9.lean
+    declaration: Arche.Developments.InsteadOfExponents.Claim9.certificate
+    scope: "In every ring, commutative or not, uv = 0 gives ux = u(x + v) for every x. If v is not 0, then x and x + v are different."
+    status: certified
+    axioms: []
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

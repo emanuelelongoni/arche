@@ -1,0 +1,143 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening on shuffled cards
+  claim: A pack has 2r cards at the places 0, ..., 2r-1 (r >= 1). The shuffle takes in turn one card of the upper half and one of the lower half, beginning
+    with the upper half. Then the card at place x goes to 2x if x < r and to 2x - (2r - 1) if x >= r; so modulo 2r - 1 it goes to 2x. The cards at the places
+    0 and 2r-1 never move. For r >= 2 and k >= 0, k shuffles bring every card back if and only if 2^k is congruent to 1 modulo 2r - 1. For 52 cards the
+    least such k >= 1 is 8, for 54 cards it is 52, for 8 cards it is 3.
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim1.lean
+    declaration: Arche.Developments.PowersReturn.Claim1.certificate
+    scope: A pack is any list of 2r different cards, and the shuffle is defined as the operation that cuts it in the middle and lays down in turn one card
+      of the upper half and one of the lower half. From this it is proved, for every r >= 1, that the card at place x goes to 2x if x < r and to 2x - (2r
+      - 1) if x >= r, so to 2x modulo 2r - 1, and that the cards at the places 0 and 2r - 1 never move. For r >= 2, k shuffles bring every card back exactly
+      if 2^k is 1 modulo 2r - 1, and the least k >= 1 is 8 for 52 cards, 52 for 54 cards and 3 for 8 cards. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Who comes back"'
+  claim: Let m >= 1 and a an integer. There is k >= 1 with a^k = 1 (mod m) if and only if a and m are coprime. The powers of 2 modulo 12 with exponent >=
+    2 are 4 for even and 8 for odd exponents.
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim2.lean
+    declaration: Arche.Developments.PowersReturn.Claim2.certificate
+    scope: For every m >= 1 and every integer a, there is k >= 1 with a^k = 1 modulo m if and only if a and m are coprime. For every exponent k >= 2 the
+      power 2^k is 4 modulo 12 if k is even and 8 if k is odd. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The clock of the exponents"'
+  claim: Let m >= 1 and let a be coprime to m, and let k be the least integer k >= 1 with a^k = 1 (mod m). For every n >= 0 with a^n = 1 (mod m), k divides
+    n; in particular k divides phi(m). For i, j >= 0 with i = j (mod phi(m)) one has a^i = a^j (mod m).
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim3.lean
+    declaration: Arche.Developments.PowersReturn.Claim3.certificate
+    scope: For every m >= 1 and every integer a coprime to m there is a least k >= 1 with a^k = 1 modulo m. This k divides every n >= 0 with a^n = 1 modulo
+      m, and it divides phi(m); and exponents i, j >= 0 that are congruent modulo phi(m) give a^i = a^j modulo m. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"How to calculate phi" with its pause'
+  claim: 7^2027 has 1714 decimal digits and is 43 modulo 100. 2^2027 is 0 modulo 4, 3 modulo 25 and 28 modulo 100. phi(100) = 40, phi(25) = 20, phi(15)
+    = 8, phi(51) = 32.
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim4.lean
+    declaration: Arche.Developments.PowersReturn.Claim4.certificate
+    scope: 7^2027 has exactly 1714 decimal digits and is 43 modulo 100; 2^2027 is 0 modulo 4, 3 modulo 25 and 28 modulo 100; phi(100) = 40, phi(25) = 20,
+      phi(15) = 8 and phi(51) = 32. The values are calculated directly, so the steps of the text with Euler's theorem are not followed. Nothing of the claim
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The paragraph after the theorem of Wilson
+  claim: For an integer n >= 2, n is prime if and only if (n-1)! is congruent to -1 modulo n.
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim5.lean
+    declaration: Arche.Developments.PowersReturn.Claim5.certificate
+    scope: For every integer n >= 2, n is prime if and only if (n-1)! is congruent to -1 modulo n. Both directions are taken from Mathlib, so the argument
+      of the paragraph with a divisor of n is not followed. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"A test that needs no factor"'
+  claim: 2^90 is 64 modulo 91, so 91 is not prime. 341 = 11*31 and 2^340 is 1 modulo 341, 3^340 is 56 modulo 341. 561 = 3*11*17 and a^560 is 1 modulo 561
+    for every integer a coprime to 561.
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim6.lean
+    declaration: Arche.Developments.PowersReturn.Claim6.certificate
+    scope: 2^90 is 64 modulo 91; if 91 were prime it would be 1, by Fermat's theorem, so 91 is not prime. 341 = 11*31, 2^340 is 1 and 3^340 is 56 modulo
+      341; 561 = 3*11*17, and a^560 is 1 modulo 561 for every integer a coprime to 561. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "A lock with two keys"
+  claim: 'Let p, q be different primes, n = pq, and e, d positive integers with e d = 1 modulo (p-1)(q-1). Then (a^e)^d = a modulo n for every integer a.
+    For n = 33, e = 3, d = 7, a = 6: 6^3 = 18 and 18^7 = 6 modulo 33.'
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim7.lean
+    declaration: Arche.Developments.PowersReturn.Claim7.certificate
+    scope: For all different primes p and q and all positive integers e and d with ed = 1 modulo (p-1)(q-1), (a^e)^d = a modulo pq for every integer a,
+      coprime to pq or not. For n = 33, e = 3, d = 7 the hypotheses hold, 6^3 is 18 and 18^7 is 6 modulo 33. That finding d without the factors is difficult
+      is not part of the claim or of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "When all shuffles are needed"
+  claim: For r >= 2 the pack of 2r cards of claim m1 is back in its first order after phi(2r-1) shuffles, and phi(2r-1) <= 2r-2. If the least number k >=
+    1 of shuffles that brings it back is 2r - 2, then 2r - 1 is prime. For r = 4 the number 2r-1 = 7 is prime and the least number is 3.
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim8.lean
+    declaration: Arche.Developments.PowersReturn.Claim8.certificate
+    scope: With the packs and the shuffle of claim m1 and for every r >= 2, a pack of 2r cards is back in its first order after phi(2r-1) shuffles, and
+      1 <= phi(2r-1) <= 2r - 2. If the least number k >= 1 of shuffles that brings it back is 2r - 2, then 2r - 1 is prime. For r = 4 the number 7 is prime,
+      and the least number is 3 and not 6. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The note "Square again and again"
+  claim: For every integer k >= 1 and every exponent e with exactly k binary digits, a^e can be reached from a by fewer than 2k multiplications, each of
+    two numbers already reached (a itself or earlier products).
+  lean:
+    path: lean/Arche/Developments/PowersReturn/Claim9.lean
+    declaration: Arche.Developments.PowersReturn.Claim9.certificate
+    scope: A calculation begins with a alone, and each multiplication takes two numbers already reached, perhaps the same one twice. For every k >= 1 and
+      every exponent e with exactly k binary digits, some calculation with fewer than 2k multiplications reaches a^e. It is proved for a in any set with
+      an associative multiplication and a 1, so for integers and also for classes modulo n. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

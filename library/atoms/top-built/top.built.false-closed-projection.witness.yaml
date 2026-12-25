@@ -1,0 +1,44 @@
+id: top.built.false-closed-projection.witness
+kind: witness
+cluster: top-built
+status: draft
+title: The shadow of a hyperbola
+gist: A curve can run off to infinity above a point and leave the point out of its shadow.
+body: |-
+  Let $X=Y=\mathbb R$, and let $C$ be the hyperbola $C=\{(x,y):xy=1\}$. The map $(x,y)\mapsto xy$ is continuous, and $C$ is the inverse image of the closed set $\{1\}$. So $C$ is closed. Its projection to the first coordinate is $\mathbb R\setminus\{0\}$, because for $x\ne0$ the point $(x,\frac1x)$ lies in $C$, and no point $(0,y)$ does. This set is not closed, because its complement $\{0\}$ is not open.
+
+  *Where the argument breaks*
+
+  The points $(\frac1n,n)$ lie in $C$, and their first coordinates tend to $0$. But no point of $C$ lies above $0$, because $0\cdot y$ is never $1$. The set $C$ can be closed all the same, since the second coordinates grow without bound and the points do not approach any point of the plane.
+
+  *What is true*
+
+  By [[top.compact.closed-projection]], with the two factors exchanged, the projection $X\times Y\to X$ is closed for every $X$ exactly if $Y$ is compact.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-closed-projection
+requires:
+- atom: top.built.false-closed-projection
+  capability: read
+  reason: Find a closed set in the plane whose shadow is not closed.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: The hyperbola is the inverse image of a closed set.
+relations:
+- relation: contrasts-with
+  target: top.compact.closed-projection
+  reason: If the factor that is projected away is compact, the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ProductFailures.lean
+  declaration: Arche.Lessons.First.W4Topology.ProductFailures.false_closed_projection
+  scope: 'The hyperbola is closed as an inverse image, its projection is ℝ without 0 and is not closed, which refutes
+    the claim. Also proved: the points (1/n, n) lie on it, the first coordinates tend to 0, the second have no limit,
+    and no point lies above 0 (directly from 0·y ≠ 1). The remark on compact Y follows from the cited theorem with
+    the factors exchanged, for X in the universe of Y.'

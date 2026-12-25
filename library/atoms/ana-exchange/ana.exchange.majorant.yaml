@@ -1,0 +1,25 @@
+id: ana.exchange.majorant
+kind: statement
+cluster: ana-exchange
+status: draft
+title: A series of functions under a series of numbers
+gist: If numbers with a finite sum bound the terms everywhere, the series of functions converges at one pace.
+body: |-
+  (Weierstrass) Let $S$ be a set and $V$ a Banach space. Let $f_1,f_2,\ldots:S\to V$ be maps, and let $M_1,M_2,\ldots\ge0$ be numbers with $\|f_k(s)\|\le M_k$ for all $s\in S$ and all $k$, and with $\sum M_k<\infty$.
+
+  (a) For each $s\in S$ the series $\sum_kf_k(s)$ converges absolutely.
+
+  (b) The partial sums converge uniformly on $S$. For all $n$ and $s$ we have $\Bigl\|\sum_{k>n}f_k(s)\Bigr\|\le\sum_{k>n}M_k$.
+
+  (c) If $S$ is a metric space and all $f_k$ are continuous, then the sum $s\mapsto\sum_kf_k(s)$ is continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: read
+  reason: The partial sums converge uniformly.
+- atom: ana.near.absolute-series
+  capability: read
+  reason: Series of vectors and absolute convergence.

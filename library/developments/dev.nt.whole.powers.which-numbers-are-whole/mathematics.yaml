@@ -1,0 +1,174 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Let phi = (1 + sqrt 5)/2 and beta = (1 + sqrt 3)/2. For every k >= 1, phi^k = F_k phi + F_(k-1) with the Fibonacci numbers F_0 = 0, F_1 = 1; in
+    particular phi^4 = 3 phi + 2, phi^5 = 5 phi + 3, phi^6 = 8 phi + 5. beta^2 = beta + 1/2, beta^3 = 3/2 beta + 1/2, beta^4 = 2 beta + 3/4, beta^5 = 11/4
+    beta + 1, beta^6 = 15/4 beta + 11/8, and each power of beta is x + y beta with exactly one pair of rational numbers x, y. For no integer N >= 1 are
+    all N x, N y (over all powers) integers.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim1.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim1.certificate
+    scope: 'For the real numbers phi = (1 + sqrt 5)/2 and beta = (1 + sqrt 3)/2: phi^k = F_k phi + F_(k-1) for every k >= 1, with the Fibonacci numbers,
+      and all the listed powers of phi and beta are right. Every power of beta is x + y beta with exactly one pair of rational numbers x, y, and no integer
+      N >= 1 makes Nx and Ny integers for all powers. Nothing of the claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on four numbers and the example with sqrt 2 + sqrt 3
+  claim: 'The real cube root of 10, i, phi and sqrt(2 + sqrt 3) are roots of X^3 - 10, X^2 + 1, X^2 - X - 1 and X^4 - 4X^2 + 1. For alpha = sqrt 2 + sqrt
+    3: alpha * 1 = sqrt 2 + sqrt 3, alpha sqrt 2 = 2 + sqrt 6, alpha sqrt 3 = 3 + sqrt 6, alpha sqrt 6 = 3 sqrt 2 + 2 sqrt 3.'
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim2.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim2.certificate
+    scope: 10 has exactly one real cube root, and it is a root of X^3 - 10; i, phi and sqrt(2 + sqrt 3) are roots of X^2 + 1, X^2 - X - 1 and X^4 - 4X^2
+      + 1; all four polynomials have the leading coefficient 1. The four products of sqrt 2 + sqrt 3 with 1, sqrt 2, sqrt 3 and sqrt 6 are proved. Nothing
+      of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The test with a list"'
+  claim: A complex number alpha is an algebraic integer if and only if there are r and complex numbers v_1, ..., v_r, not all 0, such that each alpha v_i
+    is a combination of v_1, ..., v_r with integer coefficients.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim3.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim3.certificate
+    scope: 'For every complex number alpha: alpha is an algebraic integer if and only if there are r and complex numbers v_1, ..., v_r, not all 0, such
+      that each alpha v_i is a combination of v_1, ..., v_r with integer coefficients. The same is proved for the other wording of the text, that alpha
+      is an eigenvalue of a square matrix with integer entries. Nothing of the claim is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on phi^20
+  claim: Let psi = (1 - sqrt 5)/2. For every k >= 0 the number phi^k + psi^k is an integer, it is 15127 for k = 20, and the distance of phi^k from it is
+    |psi|^k, which tends to 0 and becomes strictly smaller with k. 0.00006 < psi^20 < 0.00007 and 15126.99993 < phi^20 < 15126.99994.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim4.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim4.certificate
+    scope: With psi = (1 - sqrt 5)/2, the number phi^k + psi^k is an integer for every k >= 0 and is 15127 for k = 20. The distance of phi^k from it is
+      |psi|^k, which tends to 0 and becomes strictly smaller with k; and 0.00006 < psi^20 < 0.00007 and 15126.99993 < phi^20 < 15126.99994. The integrality
+      is proved by induction with the equation of phi and psi, not by the argument of the text that a rational whole number is an integer. Nothing of the
+      claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The pause on (1 + sqrt d)/2
+  claim: Let d be an integer that is not a square, and sqrt d a complex square root of it. Then (1 + sqrt d)/2 is an algebraic integer if and only if 4
+    divides d - 1.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim5.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim5.certificate
+    scope: For every integer d that is not a square and every complex number s with s^2 = d, (1 + s)/2 is an algebraic integer if and only if 4 divides
+      d - 1. The integers 5, 13, 17, -3, -7, 3 and 7 are not squares; for the first five the number is whole, for 3 and 7 it is not. Nothing of the claim
+      is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The pause on 1/2
+  claim: For no finite list of rational numbers do the integer combinations of the list contain all powers 1, 1/2, 1/4, ... while all members of the list
+    are integer combinations of these powers.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim6.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim6.certificate
+    scope: For no finite list of rational numbers are all powers 1, 1/2, 1/4, ... integer combinations of the list while all members of the list are integer
+      combinations of these powers; the first condition alone is already impossible. It is also proved that the integer combinations of these powers are
+      exactly the fractions with a power of 2 as denominator, and that one denominator is enough for all integer combinations of a finite list. Nothing
+      of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"What one does not see"'
+  claim: Let theta be the real cube root of 10 and alpha = (1 + theta + theta^2)/3. Then theta = 1 + 3/alpha and alpha^3 - alpha^2 - 3 alpha - 3 = 0. Let
+    d be an integer not divisible by the square of an integer greater than 1, d not 1, s a complex number with s^2 = d, and x, y rational. Then x + y s
+    is an algebraic integer if and only if 2x and x^2 - d y^2 are integers.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim7.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim7.certificate
+    scope: There is exactly one real theta with theta^3 = 10, and for it alpha = (1 + theta + theta^2)/3 is not 0, theta = 1 + 3/alpha, alpha^3 - alpha^2
+      - 3 alpha - 3 = 0, and alpha is an algebraic integer. For every integer d other than 1 that is not divisible by the square of an integer greater than
+      1, every complex s with s^2 = d and all rational x and y, x + y s is an algebraic integer if and only if 2x and x^2 - d y^2 are integers. Nothing
+      of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Why no flat crystal repeats after a fifth of a turn"
+  claim: (a) If a, b is a basis of the real plane and the rotation about 0 through t sends the set of integer combinations of a and b into itself, then
+    2 cos t is one of -2, -1, 0, 1, 2, and t is an integer multiple of 60 or of 90 degrees. For each integer multiple of 60 or of 90 degrees there is such
+    a basis. 72 degrees is not such an angle. (b) Let zeta = cos 72 + i sin 72 (degrees) and A the integer combinations of 1, zeta, zeta^2, zeta^3. Then
+    zeta A is contained in A. (c) 2 cos 72 = (sqrt 5 - 1)/2 lies in A, products of elements of A lie in A, and for every eps > 0 there is an element of
+    A other than 0 of absolute value less than eps. A is not the set of integer combinations of two complex numbers that are independent over the reals.
+    The matrix of multiplication by zeta on 1, zeta, zeta^2, zeta^3 has the trace -1.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim8.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim8.certificate
+    scope: 'The plane is the plane of complex numbers, and the rotation is given by its matrix. All of (a), (b) and (c) is proved: the five values of 2
+      cos t and the angles, a basis for every integer multiple of 60 or of 90 degrees, no basis for 72 degrees, that zeta A lies in A, that 2 cos 72 = (sqrt
+      5 - 1)/2 lies in A, that A is closed under products and has elements other than 0 as small as one likes, and that exactly one rational matrix describes
+      multiplication by zeta on 1, zeta, zeta^2, zeta^3, with the trace -1. That A is not the set of integer combinations of two independent numbers is
+      derived from (a) and (b), not from the small elements as in the text.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The problem "When all roots stay on the circle"
+  claim: Let alpha be an algebraic integer such that all complex roots of its minimal polynomial over the rationals have the absolute value 1. Then alpha^k
+    = 1 for some k >= 1. The number (3 + 4i)/5 has the minimal polynomial X^2 - (6/5) X + 1, all of whose roots have the absolute value 1, it is not an
+    algebraic integer, and no power of it with an exponent k >= 1 is 1.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim9.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim9.certificate
+    scope: If alpha is an algebraic integer and all complex roots of its minimal polynomial over the rationals have the absolute value 1, then alpha^k =
+      1 for some k >= 1; this is taken from Mathlib's form of Kronecker's theorem, so the counting argument of the text is not followed. The minimal polynomial
+      of (3 + 4i)/5 is X^2 - (6/5) X + 1, its roots are (3 + 4i)/5 and (3 - 4i)/5, of absolute value 1, the number is not an algebraic integer, and no power
+      of it with an exponent k >= 1 is 1. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: The opening, the calculator
+  claim: Let phi = (1 + sqrt 5)/2 and beta = (1 + sqrt 3)/2. 122.9918 < phi^10 < 122.9919, 15126.99993 < phi^20 < 15126.99994, 1860497.9999994 < phi^30
+    < 1860497.9999995, 22.624 < beta^10 < 22.625, 511.888 < beta^20 < 511.889, 11581.459 < beta^30 < 11581.460.
+  lean:
+    path: lean/Arche/Developments/WhichNumbersAreWhole/Claim10.lean
+    declaration: Arche.Developments.WhichNumbersAreWhole.Claim10.certificate
+    scope: For the real numbers phi = (1 + sqrt 5)/2 and beta = (1 + sqrt 3)/2, all twelve strict bounds of the claim are proved, a lower and an upper one
+      for each of phi^10, phi^20, phi^30, beta^10, beta^20 and beta^30. Nothing of the claim is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

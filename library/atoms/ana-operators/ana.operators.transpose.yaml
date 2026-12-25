@@ -1,0 +1,26 @@
+id: ana.operators.transpose
+kind: statement
+cluster: ana-operators
+status: draft
+title: The transpose of a bounded linear map
+gist: A linear map carries measurements backwards, with the same norm, and its second transpose extends the map
+  itself to the second duals.
+body: |-
+  Let $U,V,W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$, and let $T\in L(V,W)$. For $g\in W^*$ let $T^*g=g\circ T$. The map $T^*:W^*\to V^*$ is called the *transpose* or *adjoint* of $T$.
+
+  (a) $T^*$ is linear and bounded, and $\|T^*\|=\|T\|$.
+
+  (b) $(T\circ S)^*=S^*\circ T^*$ for $S\in L(U,V)$, and the transpose of the identity is the identity. The map $T\mapsto T^*$ is linear.
+
+  (c) With the maps $J_V:V\to V^{**}$ and $J_W:W\to W^{**}$ given by $J(x)(f)=f(x)$ we have $T^{**}\circ J_V=J_W\circ T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: Dual spaces and norms of maps.
+- atom: ana.operators.dual-norm
+  capability: read
+  reason: The map of a space into its second dual.

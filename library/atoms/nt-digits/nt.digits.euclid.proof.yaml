@@ -1,0 +1,78 @@
+id: nt.digits.euclid.proof
+kind: proof
+cluster: nt-digits
+status: draft
+title: Each division is one step of the fraction
+gist: A division with remainder splits off the integer part and turns the rest upside down, and the integer part
+  leaves no choice.
+body: |-
+  *The idea*
+
+  The equation $r_{i-1}=c_ir_i+r_{i+1}$ says that $\frac{r_{i-1}}{r_i}$ is $c_i$ plus the inverse of $\frac{r_i}{r_{i+1}}$. That is the rule by which a continued fraction is built. Conversely the first digit must be the integer part, with one exception at the very end.
+
+  *The argument*
+
+  *Step 1.* With the notation of (a), $\frac ab=[c_1;c_2,\ldots,c_N]$, with $c_i\ge1$ for $i\ge2$ and $c_N\ge2$ if $N\ge2$. For $i\ge2$ we have $r_{i-1}>r_i>0$, so $c_i\ge1$. For $N\ge2$ the last division is $r_{N-1}=c_Nr_N$ with $r_{N-1}>r_N$, so $c_N\ge2$. Now $\frac{r_{N-1}}{r_N}=c_N=[c_N]$. For $1\le i<N$ dividing the equation by $r_i$ gives
+  $$\frac{r_{i-1}}{r_i}=c_i+\frac1{r_i/r_{i+1}}.$$
+  So, going back from $i=N$ to $i=1$, we get $\frac{r_{i-1}}{r_i}=[c_i;c_{i+1},\ldots,c_N]$. For $i=1$ this is (a).
+
+  *Step 2.* Replacing $c_N$ by $c_N-1$ and $1$ gives another continued fraction with the same value and with allowed digits. The value is the same because $c_N=(c_N-1)+\frac11$. If $N\ge2$, then $c_N-1\ge1$. If $N=1$, the first digit may be any integer.
+
+  *Step 3.* Call $[a_0;a_1,\ldots,a_n]$ with integer digits, those after the first at least $1$, *reduced* if $n=0$ or $a_n\ge2$. Two reduced continued fractions with the same value $x$ have the same digits. We use induction on the smaller number of digits. If $n\ge1$, then $y=[a_1;a_2,\ldots,a_n]$ is larger than $1$: for $n=1$ it is $a_1\ge2$, and for $n\ge2$ it is $a_1$ plus a positive number. So $x=a_0+\frac1y$ with $0<\frac1y<1$. Hence $x$ is not an integer, $a_0$ is the greatest integer below $x$, and $y=\frac1{x-a_0}$. If one of the two has only one digit, $x$ is an integer, so the other one has only one digit as well, and it is $x$. Otherwise both have the same first digit and the same $y$. What remains after the first digit is again reduced and has fewer digits, so the induction applies.
+
+  *Step 4.* A rational number $x$ is the value of exactly two finite continued fractions with integer digits, those after the first at least $1$. Write $x=\frac ab$ with integers $a$ and $b\ge1$. By the first step there is a reduced one, and by the third step only one. If $[a_0;a_1,\ldots,a_n]$ is not reduced, then $n\ge1$ and $a_n=1$, and $[a_0;\ldots,a_{n-2},a_{n-1}+1]$ has the same value and is reduced. So it is the one from the first step, and the given one arises from it as in the second step. This proves (b).
+
+  *Step 5.* An irrational number is not such a value. Sums and inverses of rational numbers other than $0$ are rational, so the value of a finite continued fraction with integer digits is rational. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.digits.euclid
+requires:
+- atom: nt.digits.finite
+  capability: apply
+  reason: Peel off the first digit of a finite continued fraction.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Each division with remainder gives an integer part and a rest that is smaller than one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With the notation of (a), $\frac ab=[c_1;c_2,\ldots,c_N]$, with $c_i\ge1$ for $i\ge2$ and $c_N\ge2$ if
+    $N\ge2$.
+  title: The quotients are digits
+- id: s2
+  output: Replacing $c_N$ by $c_N-1$ and $1$ gives another continued fraction with the same value and with allowed
+    digits.
+  title: The second way
+  after:
+  - s1
+- id: s3
+  output: Call $[a_0;a_1,\ldots,a_n]$ with integer digits, those after the first at least $1$, *reduced* if $n=0$
+    or $a_n\ge2$.
+  title: Digits whose last one is not 1 are determined
+- id: s4
+  output: A rational number $x$ is the value of exactly two finite continued fractions with integer digits, those
+    after the first at least $1$.
+  title: There is no third way
+  after:
+  - s2
+  - s3
+- id: s5
+  output: An irrational number is not such a value.
+  title: Irrational numbers
+hypotheses:
+- hypothesis: $a$ and $b\ge1$ are integers
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Finite.lean
+  declaration: Arche.Lessons.First.W8Digits.Finite.euclid
+  scope: 'All parts, by the five steps of the prose: (a) for every run of Euclid''s algorithm, going back from the
+    last division; (b) as an equality of sets of digits, with the replaced last digit, and with exactly two elements
+    for each rational number; (c); and the two fractions of an integer. That the algorithm can be run and ends is
+    taken from the certificate of nt.division.euclid. In Steps 3 and 4 the inductions run along the list of digits.'

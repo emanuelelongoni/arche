@@ -1,0 +1,109 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Heights as a basis"
+  claim: For all real polynomials p of degree at most 3 the integral of p from 0 to 1 is (p(0) + 4 p(1/2) + p(1))/6. For p = x^4 the right side is 5/24
+    and the integral is 1/5. The polynomial q = x(x - 1/2)(x - 1) satisfies q(1 - x) = -q(x), and its integral from 0 to 1 is 0.
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim1.lean
+    declaration: Arche.Developments.ThreeHeights.Claim1.certificate
+    scope: All parts of the claim. The rule is proved for every real polynomial of degree at most 3, the polynomial 0 included, and the integral is Mathlib's
+      integral from 0 to 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on the places 0, 1/4 and 1
+  claim: For all real polynomials p of degree at most 2 the integral of p from 0 to 1 is -(1/6) p(0) + (8/9) p(1/4) + (5/18) p(1), and no other three weights
+    do this. The polynomial of degree at most 2 with the heights 1, 0, 0 at 0, 1/4, 1 has the integral -1/6.
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim2.lean
+    declaration: Arche.Developments.ThreeHeights.Claim2.certificate
+    scope: All parts of the claim. It is also proved that exactly one polynomial of degree at most 2 has the heights 1, 0, 0 at 0, 1/4, 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A dual vector looks at all the others"'
+  claim: In K^2, K a field, let b_1 = (1, 0) and b_2 = (t, 1). They are a basis, b_1^*(x, y) = x - t y and b_2^*(x, y) = y. In every vector space of dimension
+    at least 2 and for every v other than 0 there are two bases that contain v and in which the dual vectors of v are different.
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim3.lean
+    declaration: Arche.Developments.ThreeHeights.Claim3.certificate
+    scope: All parts of the claim. The plane is the space of pairs over any field K. The second part holds for every vector space of dimension at least
+      2 over any field, also of infinite dimension, and the two bases have the same index set, with v at the same index.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on units
+  claim: For b other than 0 in R let J_b be the linear map from R to its dual with J_b(b) = b^*. Then b^*(y) = y/b, J_1(1)(y) = y and J_2(1)(y) = y/4. If
+    c = 1000 b then c^* = b^*/1000.
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim4.lean
+    declaration: Arche.Developments.ThreeHeights.Claim4.certificate
+    scope: All parts of the claim. It is also proved that b^* is the only functional with the value 1 at b, that J_b is the only linear map that sends b
+      to b^*, that it is an isomorphism, and that J_1 and J_2 are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"And if the basis is infinite?"'
+  claim: Let (b_i) be a basis of V. The dual vectors are independent, whether the basis is finite or not. If the basis is infinite, the functional with
+    the value 1 at every b_i is not in their span. So the dual vectors span V^* if and only if the basis is finite. For real polynomials with the basis
+    of the powers of x the height at 1 is this functional. For every sequence of real numbers there is exactly one functional on the real polynomials with
+    these values at 1, x, x^2, ...
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim5.lean
+    declaration: Arche.Developments.ThreeHeights.Claim5.certificate
+    scope: All parts of the claim, for a basis with any index set of a vector space over any field; the statements on polynomials are for real coefficients.
+      The span consists of the finite combinations. It is also proved that the functional with the value 1 at every member exists and is the only one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Two places are enough"
+  claim: With h = 1/(2 sqrt 3) the integral from 0 to 1 of every real polynomial p of degree at most 3 is (p(1/2 - h) + p(1/2 + h))/2, and both places lie
+    between 0 and 1. For no real a, b, u, w does u p(a) + w p(b) equal the integral for all real polynomials p of degree at most 4.
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim6.lean
+    declaration: Arche.Developments.ThreeHeights.Claim6.certificate
+    scope: All parts of the claim. The two places are also proved to be different. In the last part a and b are any real numbers, also equal ones or ones
+      outside the interval, and u and w are any real weights.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "What the differences measure"
+  claim: Let D p = p(x + 1) - p(x) for real polynomials p, and c_k = x(x - 1)...(x - k + 1)/k!. Then D c_k = c_(k-1) for k >= 1 and D c_0 = 0. The polynomials
+    c_0, ..., c_n are a basis of the polynomials of degree at most n, and their dual vectors are p -> (D^k p)(0). x^3 = c_1 + 6 c_2 + 6 c_3, and 1^3 + ...
+    + m^3 = (m(m + 1)/2)^2. A real polynomial has whole values at all whole numbers m >= 0 if and only if all its numbers (D^k p)(0) are whole. c_2 has
+    such values, and not all its coefficients are whole.
+  lean:
+    path: lean/Arche/Developments/ThreeHeights/Claim7.lean
+    declaration: Arche.Developments.ThreeHeights.Claim7.certificate
+    scope: All parts of the claim, for real polynomials. D^k is D done k times, and the dual vectors are the coordinates of the basis c_0, ..., c_n of the
+      polynomials of degree at most n, 0 included. It is also proved that c_k(m) is the number of ways to choose k things out of m, for all whole m >= 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

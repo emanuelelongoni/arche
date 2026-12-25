@@ -1,0 +1,98 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Everything that can be reached"
+  claim: Let K be a field, a = (1,1,0), b = (0,1,1), c = (1,0,1) in K^3. If 1+1 is not 0 in K, then with h the inverse of 1+1 we have h(a + c - b) = (1,0,0),
+    h(a + b - c) = (0,1,0), h(b + c - a) = (0,0,1), and a, b, c span K^3. If K is the field with two elements, then a + b = c, the span is {0, a, b, c},
+    it consists of the states with an even number of ones, and these are four of the eight vectors. In particular every state that can be reached by adding
+    a, b, c repeatedly to 0 has no or two entries 1. The empty set has the span {0}.
+  lean:
+    path: lean/Arche/Developments/WhatIsReached/Claim1.lean
+    declaration: Arche.Developments.WhatIsReached.Claim1.certificate
+    scope: 'All parts of the claim: over every field in which 1+1 is not 0 the three half sums and the span K^3; over the field with two elements a+b=c,
+      the span {0, a, b, c}, that it is the set of states with an even number of ones, and the counts four and eight. For every finite list of presses the
+      number of lit lamps at the end is 0 or 2. The span of the empty set is {0} in every vector space.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"How to show that something is out of reach"'
+  claim: 'Let V, W be vector spaces over a field, S a subset of V and v in V. If a linear map T : V -> W is zero on S and T(v) is not 0, then v is not in
+    the span of S. Conversely, if v is not in the span of S, there is a linear map from V to K that is zero on S and not zero on v. On K^3 over the field
+    with two elements x + y + z is zero on (1,1,0), (0,1,1), (1,0,1) and is 1 on (1,0,0).'
+  lean:
+    path: lean/Arche/Developments/WhatIsReached/Claim2.lean
+    declaration: Arche.Developments.WhatIsReached.Claim2.certificate
+    scope: All parts of the claim, for vector spaces of any dimension, also infinite, and for every subset S. The field with two elements is ZMod 2, the
+      remainders on division by 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on endless lists
+  claim: In the space of all sequences over a field, the span of the unit sequences e_0, e_1, ... consists exactly of the sequences with only finitely many
+    nonzero terms, and (1,1,1,...) is not in it.
+  lean:
+    path: lean/Arche/Developments/WhatIsReached/Claim3.lean
+    declaration: Arche.Developments.WhatIsReached.Claim3.certificate
+    scope: All parts of the claim, over every field. A sequence is a function on 0, 1, 2, ....
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Two subspaces together"'
+  claim: Let U, W be subspaces of a vector space. For u + w = u' + w' with u, u' in U and w, w' in W, the vector u - u' = w' - w lies in U and in W; conversely
+    for d in U and W, u + w = (u + d) + (w - d). So for each vector of U + W the ways to write it as u + w correspond one to one to the vectors of the intersection
+    of U and W. In a plane K^2 over any field, any two different lines through 0 are complements of each other.
+  lean:
+    path: lean/Arche/Developments/WhatIsReached/Claim4.lean
+    declaration: Arche.Developments.WhatIsReached.Claim4.certificate
+    scope: All parts of the claim. For each vector v of U + W and each way u + w = v, the map that sends d to (u + d, w - d) is a one-to-one correspondence
+      between the intersection of U and W and all the ways to write v; there is always at least one way. A line through 0 is a subspace of dimension 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"A tempting mistake", last paragraph'
+  claim: Let U, W, X be subspaces of a vector space with W contained in U. Then the intersection of U with W + X is W + (U intersected with X), which is
+    (U intersected with W) + (U intersected with X). If U, W, X are three different lines through 0 in K^2, then U meets W + X in U, while U meets W and
+    X only in 0.
+  lean:
+    path: lean/Arche/Developments/WhatIsReached/Claim5.lean
+    declaration: Arche.Developments.WhatIsReached.Claim5.certificate
+    scope: 'All parts of the claim: the rule for W contained in U in every vector space, and the failure for any three different lines through 0 in K^2.
+      It is also proved that three such lines exist over every field. A line through 0 is a subspace of dimension 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A network of lamps"
+  claim: Let G be a finite graph, and let K be the field with two elements. In the space of functions from the vertices to K consider the vectors that are
+    1 at the two ends of an edge and 0 elsewhere, one for each edge. A function is in their span if and only if in every connected component of G the sum
+    of its values is 0. If G is connected these are the functions with an even number of values 1. For a path without repeated vertices the sum of the vectors
+    of its edges is 1 exactly at its two ends, if these are different.
+  lean:
+    path: lean/Arche/Developments/WhatIsReached/Claim6.lean
+    declaration: Arche.Developments.WhatIsReached.Claim6.certificate
+    scope: 'All parts of the claim, for every finite simple graph: no loops and at most one edge between two vertices. A second switch between the same
+      two lamps would give the same vector and is not modelled.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,254 @@
+owner: dev.grp.products.direct.normal-complement
+piles:
+- name: the-map
+  title: Does the map respect multiplication?
+  show: 1
+  place: after the three wishes
+  note: '*One wish at a time.* To respect multiplication, to reach everything and to reach nothing twice are three different
+    things. Any of them can hold while the others fail. So ask for each of them by itself, in the example you have.'
+  items:
+  - id: dev.grp.products.direct.normal-complement/multiply-the-pairs
+    marks: {purpose: when-multiplying-respects-pairs, capability: recognise, about: [grp.products.multiplication-homomorphism-iff-commute],
+      needs: [], world: several, load: 2, belief: The map is a homomorphism only if the subgroups meet in the identity.}
+    form: choice
+    many: true
+    question: Let $H$ and $K$ be the two subgroups named in each line. For which of them is $(h, k) \mapsto hk$ a homomorphism
+      from the group of pairs $H \times K$ to the large group? In the integers, $hk$ stands for $h + k$. Products of permutations
+      are read from right to left.
+    options:
+    - $H = K$, the group of the three even permutations of three things, in the group $S_3$ of all six
+    - the even permutations and $\lbrace e, (1\,2) \rbrace$, in $S_3$
+    - the multiples of $2$ and the multiples of $3$, in the integers under addition
+    - $H = K = S_3$, in $S_3$ itself
+    - $\lbrace \pm 1, \pm i \rbrace$ and $\lbrace \pm 1 \rbrace$, in the quaternion group $\lbrace \pm 1, \pm i, \pm j,
+      \pm k \rbrace$
+    notes:
+    - ''
+    - Compare $(1\,2)(1\,2\,3)$ with $(1\,2\,3)(1\,2)$.
+    - ''
+    - Do all permutations commute with each other?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The map is a homomorphism exactly when every element of $H$ commutes with every element of $K$. The even
+      permutations of three things are the powers of one of them, so they commute with each other. The integers under addition
+      commute too. And $-1$ commutes with every quaternion. That the two subgroups meet in more than the identity does not
+      matter for this question. It only makes the map reach some elements more than once.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalComplement.lean
+      declaration: Arche.Drills.Items.NormalComplement.multiply_the_pairs
+      scope: Proves the key and that the second and fourth lines fail, and for every group and all subgroups that (h, k)
+        -> hk is a homomorphism exactly when every element of H commutes with every element of K, and that it reaches an
+        element twice exactly when H and K have more than the identity in common, which is so in all three keyed lines.
+        S3 is Equiv.Perm (Fin 3), with the things 0, 1, 2 in place of 1, 2, 3, the quaternion group is QuaternionGroup 2
+        with i = a 1 and -1 = a 2, and the integers under addition are written as a multiplicative group.
+- name: commuting
+  title: Two normal subgroups
+  show: 2
+  place: after the statement on two normal subgroups
+  note: '*Both hypotheses work.* That the subgroups are normal places $hkh^{-1}k^{-1}$ somewhere. That they have only one
+    element in common says what it is. Look for the line in which each of the two is used.'
+  items:
+  - id: dev.grp.products.direct.normal-complement/normal-is-not-enough
+    marks: {purpose: normal-subgroups-that-commute, capability: explain, about: [grp.products.normal-trivial-intersection-commute],
+      needs: [], world: any, load: 2, belief: Two normal subgroups commute with each other.}
+    form: fault
+    question: 'Someone claims: *let $H$ and $K$ be normal subgroups of $G$. Then every element of $H$ commutes with every
+      element of $K$.* Which is the first line that does not follow?'
+    lines:
+    - Let $h$ be in $H$ and $k$ in $K$, and put $c = hkh^{-1}k^{-1}$.
+    - We have $c = h \cdot (kh^{-1}k^{-1})$. As $H$ is normal, $c$ is in $H$.
+    - We have $c = (hkh^{-1}) \cdot k^{-1}$. As $K$ is normal, $c$ is in $K$.
+    - So $c = e$.
+    - So $hk = kh$.
+    answer: 3
+    explanation: The first three lines are right, so $c$ lies in $H \cap K$. But this may contain more than $e$. In the
+      quaternion group let $H = \lbrace \pm 1, \pm i \rbrace$ and $K = \lbrace \pm 1, \pm j \rbrace$. Both are normal, and
+      $iji^{-1}j^{-1} = -1$. If $H \cap K = \lbrace e \rbrace$, the line is right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalComplement.lean
+      declaration: Arche.Drills.Items.NormalComplement.normal_is_not_enough
+      scope: Proves for all normal subgroups H and K of every group that the first three lines are right, that the last
+        line follows from c = e, and that c = e holds if H and K have only e in common. In the quaternion group, QuaternionGroup
+        2, the two subgroups of the explanation are normal and the commutator of i and j is -1, so the line c = e does not
+        follow.
+  - id: dev.grp.products.direct.normal-complement/sure-to-commute
+    marks: {purpose: normal-subgroups-that-commute, capability: recognise, about: [grp.products.normal-trivial-intersection-commute],
+      needs: [], world: any, load: 2, belief: It is enough that both subgroups are abelian.}
+    form: choice
+    many: true
+    question: Let $H$ and $K$ be normal subgroups of a group $G$. Which of these conditions make sure that every element
+      of $H$ commutes with every element of $K$?
+    options:
+    - $H$ has $4$ elements and $K$ has $9$.
+    - $H$ and $K$ are abelian.
+    - $H$ and $K$ have $5$ elements each, and $H \neq K$.
+    - Every element of $G$ is $hk$ with $h$ in $H$ and $k$ in $K$.
+    notes:
+    - ''
+    - Try two subgroups with four elements in the quaternion group.
+    - ''
+    - Try two subgroups with four elements in the quaternion group.
+    answer:
+    - 0
+    - 2
+    explanation: If $H \cap K = \lbrace e \rbrace$, the elements commute, since $hkh^{-1}k^{-1}$ lies in both subgroups.
+      In the first line the number of elements of $H \cap K$ divides $4$ and $9$, so it is $1$. In the third, $H \cap K$
+      is a subgroup of $H$ and of $K$, and its size divides $5$. If the size were $5$, the two would be equal. In the quaternion
+      group the subgroups $\lbrace \pm 1, \pm i \rbrace$ and $\lbrace \pm 1, \pm j \rbrace$ are abelian and normal, and
+      every element of the group is a product of one from each. But $ij = -ji$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalComplement.lean
+      declaration: Arche.Drills.Items.NormalComplement.sure_to_commute
+      scope: Proves for all normal subgroups of every group, infinite ones included, that each of the two keyed conditions
+        leaves only e in both subgroups and makes them commute. In the quaternion group, QuaternionGroup 2, the two subgroups
+        of the explanation are normal, different and abelian, have four elements each, and every element is a product hk,
+        but ij is not ji. This refutes the two other conditions.
+- name: partners
+  title: A partner or not
+  show: 1
+  place: after the two ways to test
+  note: '*First count, then look for a common element.* If the sizes do not fit, nothing else needs to be tested. If they
+    fit and only $e$ is common to both, ask at the end whether the second subgroup is normal as well.'
+  items:
+  - check: dev.grp.products.direct.normal-complement.check-04
+    marks: {purpose: partner-of-a-factor, needs: [], world: several, load: 2}
+- name: maps-back
+  title: Maps that leave a subgroup in place
+  show: 1
+  place: after the statement on factors and retractions
+  note: '*Count partners by counting maps.* For a normal subgroup $N$, each retraction belongs to one partner of $N$, and
+    each partner to one retraction. Sometimes the maps are easier to find, and sometimes the subgroups.'
+  items:
+  - check: dev.grp.products.direct.normal-complement.check-07
+    marks: {purpose: count-the-retractions, needs: [], world: several, load: 3}
+- name: without-normality
+  title: A map onto a subgroup
+  show: 2
+  place: after the retraction of the permutations of three things
+  note: '*What is left?* The kernel of a homomorphism is always normal, whatever the subgroup is like onto which it goes.
+    Go through the proof once more, and note which conclusions hold for any subgroup $N$.'
+  items:
+  - check: dev.grp.products.direct.normal-complement.check-08
+    marks: {purpose: retraction-without-normality, needs: [], world: S3, load: 2}
+  - id: dev.grp.products.direct.normal-complement/keep-the-determinant
+    marks: {purpose: retraction-without-normality, capability: explain, about: [grp.products.false-retraction-without-normality],
+      needs: [determinants], world: matrices, load: 3, belief: A retraction always gives a direct product.}
+    form: choice
+    many: true
+    question: Let $G$ be the group of the invertible $2 \times 2$ matrices with real entries, and $N$ the subgroup of the
+      matrices $\begin{pmatrix} a & 0 \\ 0 & 1 \end{pmatrix}$ with $a \neq 0$. Let $f$ send a matrix $A$ to the matrix in
+      $N$ with $a = \det A$. This is a homomorphism that leaves every element of $N$ in place. Let $K$ be its kernel. Which
+      statements are true?
+    options:
+    - $K$ is normal in $G$.
+    - Only the identity matrix lies in $N$ and in $K$.
+    - Every matrix in $G$ is a product of one in $N$ and one in $K$.
+    - $N$ is normal in $G$.
+    - Every matrix in $N$ commutes with every matrix in $K$.
+    notes:
+    - ''
+    - ''
+    - ''
+    - Conjugate a matrix in $N$ with $a \neq 1$ by $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+    - Take $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ in $K$, and a matrix in $N$ with $a \neq 1$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $K$ consists of the matrices with determinant $1$. As a kernel it is normal. A matrix in $N$ is its own
+      image, so if it is in $K$ as well, it is the identity matrix. And $A = f(A) \cdot f(A)^{-1}A$, where the second factor
+      has determinant $1$. But $N$ is not normal, and its elements do not all commute with those of $K$. So $G$ is not the
+      direct product of $N$ and $K$ from inside.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalComplement.lean
+      declaration: Arche.Drills.Items.NormalComplement.keep_the_determinant
+      scope: Proves all five answers for the invertible real 2 x 2 matrices, that f is a homomorphism onto N that leaves
+        N in place, that its kernel is the matrices of determinant 1, and the factorisation A = f(A) f(A)^-1 A. The matrix
+        with rows (1 1) and (0 1) shows that N is not normal and does not commute with K, so (n, k) -> nk is not a homomorphism.
+- name: several
+  title: Splitting, and splitting further
+  show: 2
+  place: after the question on three factors
+  note: '*Sizes first.* In a finite group the sizes of the factors multiply to the size of the group. If the factors are
+    small, one may know all groups of that size. In an infinite group, look at what two subgroups must share.'
+  items:
+  - id: dev.grp.products.direct.normal-complement/three-rows
+    marks: {purpose: three-factors, capability: apply, about: [grp.abelian.false-pairwise-trivial-intersections], needs: [],
+      world: rows of residues, load: 2, belief: It is enough that any two of the subgroups have only the identity in common.}
+    form: choice
+    many: true
+    question: Let $A$ be the group of all rows of three residues modulo $2$, added place by place, and write $110$ for the
+      row $(1, 1, 0)$. Each line names three elements, and each of them generates a subgroup with two elements. For which
+      lines is $(h_1, h_2, h_3) \mapsto h_1 + h_2 + h_3$ an isomorphism from the direct product of the three subgroups to
+      $A$?
+    options:
+    - $100,\ 010,\ 111$
+    - $110,\ 011,\ 101$
+    - $100,\ 110,\ 111$
+    - $110,\ 011,\ 001$
+    - $100,\ 011,\ 111$
+    notes:
+    - ''
+    - Add the first two.
+    - ''
+    - ''
+    - Add the first two.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Both groups have eight elements. So the question is whether the third element lies in the subgroup of four
+      elements that the first two generate, that is, whether it is their sum. In the second line $110 + 011 = 101$, and
+      in the last $100 + 011 = 111$. In the other lines the sums of the first two are $110$, $010$ and $101$, and the third
+      element is a different one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalComplement.lean
+      declaration: Arche.Drills.Items.NormalComplement.three_rows
+      scope: Proves for the five lines whether the sum map, which is a homomorphism, is bijective. For any three different
+        rows, none of them 0, it is an isomorphism exactly when the third is not the sum of the first two. The sizes 2 and
+        8 and the sums in the explanation are computed.
+  - id: dev.grp.products.direct.normal-complement/which-groups-split
+    marks: {purpose: which-groups-split, capability: recognise, about: [grp.products.internal-direct-product], needs: [],
+      world: several, load: 3, belief: Every group whose size is not a prime can be split.}
+    form: choice
+    many: true
+    question: Which of these groups are isomorphic to a direct product of two groups that both have more than one element?
+    options:
+    - the residues modulo $6$ under addition
+    - the residues modulo $8$ under addition
+    - the twelve symmetries of a regular hexagon
+    - the eight symmetries of a square
+    - the integers under addition
+    notes:
+    - ''
+    - Which residue lies in every subgroup with more than one element?
+    - ''
+    - Are groups with two or four elements abelian?
+    - What do the multiples of $a$ and the multiples of $b$ have in common?
+    answer:
+    - 0
+    - 2
+    explanation: The residues modulo $6$ are the product of $\lbrace 0, 3 \rbrace$ and $\lbrace 0, 2, 4 \rbrace$. In the
+      symmetries of the hexagon take the half-turn with the identity, and the six symmetries that keep an inscribed triangle
+      in place. The symmetries of a square are eight. The factors would have $2$ and $4$ elements, so they would be abelian,
+      and the product too. But a quarter turn and a reflection do not commute. In a direct product the two factors have
+      only the identity in common. But in the residues modulo $8$ every subgroup with more than one element contains $4$.
+      Two subgroups of the integers that contain $a \neq 0$ and $b \neq 0$ both contain $ab$, which is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NormalComplement.lean
+      declaration: Arche.Drills.Items.NormalComplement.which_groups_split
+      scope: Gives (h, k) -> hk as an isomorphism for {0, 3} and {0, 2, 4} in the residues modulo 6, and for the half-turn
+        with the identity and the six symmetries that keep an inscribed triangle in place in the group of the hexagon, DihedralGroup
+        6. Proves for every pair of groups with more than one element each, in any universes, that their product is not
+        isomorphic to the residues modulo 8, to the group of the square, DihedralGroup 4, or to the integers, and proves
+        the reasons that the explanation gives. That these two groups are the symmetry groups is Mathlib's presentation;
+        for the hexagon the action on the six corners is checked.

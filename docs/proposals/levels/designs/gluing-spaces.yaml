@@ -1,0 +1,197 @@
+title: New spaces from old
+question: How is a new space made from old ones?
+answer: >-
+  By taking a part, by taking lists of points, by putting spaces side by side and by gluing points. In each case the set is known at once, and the open sets are chosen so that one can say which maps are continuous.
+  Maps into a part are tested in the whole, maps into a product by their coordinates, and maps out of a disjoint union or a glued space are tested on the pieces. No other topology passes this test.
+belongs: >-
+  A reading belongs if it makes a space from given ones and says which maps go in or out. What a topology is comes before, in *Open sets* and *Nearness without distance*. Which properties the new spaces have, such as compactness, is
+  the subject of later inquiries.
+readings:
+  - id: what-a-part-inherits
+    question: What does a part of a space inherit?
+    role: spine
+    exists: dev.top.built.patching.cut-and-join
+    answer: >-
+      The sets $U\cap A$ with $U$ open in the whole, called the traces of the open sets. With them a map into the part is continuous exactly if it is continuous as a map into the whole. Closed sets and closures are traces too. Whether a set is open depends on the space in which one asks. Continuous maps on pieces
+      that agree wherever two pieces overlap make up one continuous map, if all pieces are open, or if they are closed and finite in number.
+    opening: >-
+      Cut the line into single points. On each of these pieces every function is continuous. So is every function on the line continuous? Of course not. But cut the line at $0$ into two pieces that both contain $0$, and a function that is continuous on each piece is continuous. Where is the border between good and bad cuts?
+    able:
+      - find the open and the closed sets of a part, and say in which space a set is open
+      - find the closure of a set inside a part
+      - prove that a map given by several formulas is continuous
+      - find the piece at which a patched map goes wrong
+    needs:
+      without-distance/what-a-set-touches: Closed sets and closures.
+    atoms: [top.built.subspace-map, top.built.patching]
+    shows:
+      terms: [top.built.subspace]
+      proofs: [top.built.subspace-map.proof, top.built.patching.proof]
+      refutes: [top.built.false-open-in-part, top.built.false-closed-patching]
+    leads:
+      sheaves/what-sheaf: Continuous maps on open pieces that agree on the overlaps come from exactly one map on the union. This is the property by which sheaves are defined.
+      connected/what-map-two-colours-detect: If a space is the union of two disjoint nonempty open pieces, a continuous map may take one value on the first and another on the second.
+      subgroups/test: A subgroup is a subset with the rule of the whole group too. But not every subset is a subgroup, whereas every subset of a space is a space. The two are only alike.
+    note: >-
+      In the inquiry before this one passed from points to the whole space, and here one passes from pieces to the whole. Give this the name local to global. Begin the page with somebody who lives in $[0,2]$ and knows no other numbers. For them $[0,1)$ contains everything near $0$. The picture shows the interval $[0,2]$ cut out of the line with the trace of an open interval around $0$. For patching draw two formulas that meet, such as $x$ and $-x$ at $0$. In part (f) of the first theorem distances are used,
+      recall balls in the margin. The proof of the patching theorem uses that continuity can be tested on closed sets, [[top.limits.closed-test]], which the reading *Which points does a set touch?* has shown.
+
+  - id: how-many-coordinates-at-once
+    question: How many coordinates may an open set restrict?
+    role: spine
+    exists: dev.top.built.product-map.all-coordinates
+    answer: >-
+      A set of the base restricts finitely many, and every open set is a union of such sets. This is the only topology for which a map into a product is continuous exactly if all its coordinates are. A map out of a product is a different matter, because it can be continuous in each variable and still jump. Projections carry open sets to open sets, but closed sets not always to closed sets.
+    opening: >-
+      Send a number $t$ to the endless list $(t,t,t,\dots)$. Nothing could be more harmless. Now let the first entry be allowed an error of $1$, the second of $\frac12$, the third of $\frac13$, and so on. Around $(0,0,0,\dots)$ only one of these lists is left. If such a condition counted as open, the harmless map would not be continuous.
+    able:
+      - describe the open sets of a finite and of an infinite product
+      - prove continuity of a map into a product by its coordinates
+      - decide whether a sequence in a product converges
+      - find a function that is continuous in each variable and not continuous
+    needs:
+      without-distance/how-few-sets-suffice: Bases and the topology that a family of sets generates.
+      without-distance/when-spaces-are-the-same: Open maps and closed maps.
+    helps:
+      uniqueness/product-by-its-arrows: The same property, that maps into a product are pairs of maps, in any category.
+      direct/in-and-out: The same for groups.
+    atoms: [top.built.product-map]
+    shows:
+      terms: [top.built.product, top.infinity.tail]
+      proofs: [top.built.product-map.proof]
+      refutes: [top.built.false-box, top.built.false-separately, top.built.false-closed-projection]
+    leads:
+      uniqueness/what-product-look-like-twelve: Products of groups, rings, spaces and orders have one description by the maps into them. For spaces this is a theorem, [[cat.families.rings-and-spaces]].
+      compact/why-products-compact-spaces-compact: With this topology every product of compact spaces is compact. With all products of open sets this fails.
+      compact/what-compactness-mean-for-distance: The projection along a compact factor is a closed map, and this property characterises compact spaces.
+      recognise/what-cantor-space: The product of a countably infinite family of discrete spaces with two points.
+    note: >-
+      The words *universal property* belong here. The page calls the test for maps by this name and says that part (c) is the reason for the definition. A reader who knows products from a category meets them again and nothing is defined twice. The picture for the opening shows bars of length $1,\frac12,\frac13,\dots$ above the numbers $1,2,3,\dots$
+      and one horizontal line that has to fit into all of them. Draw also the function $xy/(x^2+y^2)$ by its values on lines through the origin. The part on sequences needs [[top.infinity.tail]]. Compactness is named only in the leads. Recall that in a Hausdorff space two different points have disjoint open sets around them, and quote that $(x,y)\mapsto xy$ is continuous on the plane. In the witness on closed projections leave out its last paragraph or mark it as a look ahead. The problems x.top.built.graph and x.top.built.diagonal close the page. The third part of the second one shows that the condition cannot be left out.
+
+  - id: how-points-are-glued
+    question: How are points glued?
+    role: spine
+    exists: dev.top.built.quotient-map.the-superfluous-point
+    answer: >-
+      First the spaces are put side by side. A set is open if its part in each piece is open. Then points are set equal by an equivalence relation. A set of classes is open if the points behind it form an open set. Then a continuous map out of the glued space is a continuous map out of the old one that takes the same value at glued points. To recognise the result one looks for a continuous surjection that identifies the right points. From a compact space to a Hausdorff space nothing more has to be checked.
+    opening: >-
+      Glue the two ends of $[0,1]$ and you get a circle. The end $1$ seems superfluous, since it falls on $0$ anyway. But if one leaves it out first, nothing is glued at all and the interval $[0,1)$ remains, which is not a circle. The superfluous point carries the information that the other end is near.
+    able:
+      - find the open sets of a quotient
+      - define a continuous map on a glued space, and say what has to be checked
+      - show that a glued space is homeomorphic to a familiar one
+      - say why a continuous surjection may fail to be a quotient map
+    needs:
+      gluing-spaces/what-a-part-inherits: The circle and the pieces are subspaces.
+      without-distance/when-spaces-are-the-same: Homeomorphisms, and the interval that is wound around the circle.
+      gluing-spaces/how-many-coordinates-at-once: The torus is a product of two circles.
+    helps:
+      quotient-group/cosets-form-a-group: A quotient of a group, where the classes must respect the multiplication.
+      kill/maps-out: The same description of the maps out of a quotient ring.
+    atoms: [top.built.sum-map, top.built.quotient-map, top.built.recognise]
+    shows:
+      terms: [top.built.sum, top.built.quotient]
+      proofs: [top.built.sum-map.proof, top.built.quotient-map.proof, top.built.recognise.proof]
+      examples: [top.built.eg-circle, top.built.eg-torus]
+      refutes: [top.built.false-restricted-quotient]
+    leads:
+      gluing-cats/what-cost-force-agreement: Quotients in any category, described by the maps out of them. For spaces this is a theorem, [[cat.coequalisers.spaces]].
+      coverings/what-can-lifted: The line lies over the circle like a spiral staircase, and above each point there is a copy of the integers.
+      fibres/origin: Above each point of the circle the points of the line form a torsor under the integers, as a coset does under its subgroup.
+      homs/isomorphism: The image of a homomorphism of groups is always the quotient by the kernel. For spaces this needs a condition.
+    note: >-
+      The page tells first how quotients are recalled, equivalence relations and their classes in the margin. The words compact and Hausdorff are used only in part (b) of the recognition theorem. Say in one line each what they mean, that whenever open sets have the whole space as their union, finitely many of them already do, and that two different points have disjoint open sets around them. The closed interval is compact by [[ana.line.heine-borel]],
+      which is quoted. The picture is the square with arrows on its sides, bent to a tube and closed to a ring. A second picture shows the line as a spiral above the circle. The proofs of the tests for maps out of disjoint unions and quotients can stand side by side, because they are the same argument. Three things are quoted. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism, [[top.infinity.bijection]]. The reason is that closed parts of a compact space are compact, images of compact spaces are compact, and compact parts of a Hausdorff space are closed. A product of two compact spaces is compact. And shifts: say only that exactly one integer takes any point above a given one to any other, and that a set moved by a group in this way is called a torsor. That $[0,1)$ is not a circle follows because the circle is an image of a compact space, and the sets $[0,1-\frac1n)$ cover $[0,1)$ while finitely many of them do not.
+
+  - id: what-orbits-form
+    question: When do the orbits of a group form a good space?
+    role: tangent
+    exists: dev.top.built.orbit-space.when-orbits-stay-apart
+    answer: >-
+      The map to the space of orbits is always open. The orbits can be separated by open sets exactly if the pairs of points in one orbit form a closed set. For a finite group acting on a Hausdorff space this is always so. For an infinite group it can fail completely.
+    opening: >-
+      Call two real numbers equal if their difference is rational. There are uncountably many classes. But the space of classes has only two open sets, the empty one and the whole. Every continuous function from it to the real numbers is constant, and no open set tells one class from another.
+    able:
+      - find the open sets of a space of orbits
+      - decide whether a space of orbits is a Hausdorff space
+      - find the continuous functions that do not change under a group
+    needs:
+      gluing-spaces/how-points-are-glued: Quotient spaces.
+      gluing-spaces/how-many-coordinates-at-once: Closed sets of pairs.
+      opens/when-there-enough-opens-tell: Hausdorff spaces.
+      fibres/orbit-map: Actions and orbits.
+    helps:
+      without-distance/what-is-a-finite-space: The space of three orbits in the problem is described by a preorder.
+    atoms: [top.built.orbit-space]
+    shows:
+      terms: [top.sep.pairs]
+      proofs: [top.built.orbit-space.proof]
+      refutes: [top.built.false-hausdorff-quotient]
+    leads:
+      coverings/where-coverings-come-from: If a group moves small neighbourhoods off themselves, the space of orbits is covered by the space. The theorem is [[top.coverings.free-quotient]].
+      projective/what-point-at-infinity: The lines through the origin, each without the origin, are the orbits of the nonzero numbers on the nonzero vectors.
+    note: >-
+      Group actions and orbits are recalled in the margin, and that a Hausdorff space is one in which two different points have disjoint open sets around them. For the problem recall that $x\preceq y$ if every open set that contains $x$ contains $y$. That there are uncountably many classes in the opening follows because each class is countable, say it in half a sentence. The picture shows the plane $X\times X$ with the set of pairs in one orbit, for shifts by integers as parallel lines, and for rational shifts as lines that lie dense. The problem x.top.built.signs closes the page.
+
+  - id: what-topology-construction-deserve
+    question: What topology does a construction deserve?
+    role: spine
+    exists: dev.top.built.initial.every-open-set-has-a-price
+    answer: >-
+      The one that makes the test for maps true. If the new set comes with maps out of it, as a part or a product does, take the coarsest topology that makes these maps continuous. If it comes with maps into it, as a disjoint union or a quotient does, take the finest. In both cases no other topology on the set has the test. All topologies on a set form an order in which every family has a least upper and a greatest lower bound.
+    opening: >-
+      Parts, products, disjoint unions and quotients were defined by four different rules. In two of them there are as few open sets as possible, in the other two as many as possible. What decides which?
+    able:
+      - say which topology a set deserves when maps out of it or into it are given
+      - prove that a topology is the only one with a given property of maps
+      - find the coarsest topology finer than two given ones, and the finest topology coarser than both
+      - turn a proof about maps in into a proof about maps out
+    needs:
+      gluing-spaces/what-a-part-inherits: The first case of maps out of the new set.
+      gluing-spaces/how-many-coordinates-at-once: The second case.
+      gluing-spaces/how-points-are-glued: The two cases of maps into the new set.
+      without-distance/how-few-sets-suffice: The topology that a family of sets generates.
+    helps:
+      opens/what-maps-two-points-say: Open sets are maps into the space with two points. With this the two halves of the page can be compared.
+    atoms: [top.built.initial, top.built.final, top.built.lattice]
+    shows:
+      proofs: [top.built.initial.proof, top.built.final.proof, top.built.lattice.proof]
+      refutes: [top.built.false-union-topologies]
+    leads:
+      adjoint-order/where-has-this-been-met: A function carries topologies forward and back, and each of the two operations undoes the other as far as possible. Such a pair is called a Galois connection.
+      function-spaces/what-mean-for-family-maps: A set of maps gets its topology from the wish that families of maps can be tested.
+      order-laws/what-every-closed-family-sets: The operation that generates a topology from a family of sets is a closure, as generating a subgroup is. The topologies are the families that it does not change.
+      lattices/which-lattices-have-dimension: An order in which any two elements have a least upper and a greatest lower bound is a lattice. The subspaces of a vector space form one too, and the two behave very differently.
+    note: >-
+      The page has the form of a table with two columns, maps in and maps out, coarsest and finest. The proofs stand side by side, and the steps on uniqueness mirror each other. But the two are not dual in every respect. The final topology is given directly and the initial one has to be generated, because the final topology is an intersection of topologies, one for each map, and the initial one has to contain a union of topologies, which need not be a topology. Say this. It is the place to name duality.
+      The older statements [[top.choice.map-in]] and [[top.choice.map-out]] are the cases of two maps. The page does not have to show them.
+
+  - id: how-gluing-matching-work-with
+    question: How do gluing and matching work with spaces?
+    role: spine
+    exists: dev.top.limits.pushout.factor.two-climbers
+    answer: >-
+      Two spaces are glued along a third by a disjoint union followed by a quotient. Two maps into one space are matched by a product followed by a part. So all four constructions are used, and each of the two results has the property one expects, that maps which agree where they must are one map.
+    opening: >-
+      Take one disc and glue its whole boundary to a single point. You get a sphere. Take two discs and glue them along their boundary circles. You get a sphere again, with the circle as its equator. So a continuous map out of the sphere can be given in two ways, by one map that is constant on the boundary of a disc, or by two maps that agree there.
+    able:
+      - form the space that results from gluing along a map, and define maps out of it
+      - form the space of matching pairs of two maps, and define maps into it
+    needs:
+      gluing-spaces/what-a-part-inherits: The space of matching pairs is a part of a product.
+      gluing-spaces/how-many-coordinates-at-once: The space of matching pairs is a part of a product.
+      gluing-spaces/how-points-are-glued: Gluing along a map is a quotient of a disjoint union.
+    helps:
+      gluing-cats/what-glued-along-what: The same two constructions in any category.
+    atoms: [top.limits.pullback.test, top.limits.pullback.factor, top.limits.pushout.test, top.limits.pushout.factor]
+    shows:
+      examples: [top.limits.pullback, top.limits.pushout, top.limits.attachment]
+      proofs: [top.limits.pullback.test.proof, top.limits.pullback.factor.proof, top.limits.pushout.test.proof, top.limits.pushout.factor.proof]
+    leads:
+      van-kampen/what-group-union: The loops of a glued space, from the loops of its pieces.
+      trees/what-product-over-common-subgroup: Two groups glued along a common subgroup, described by the same property of maps out.
+      matching/how-all-limits-built-from: A product followed by a part gives every limit in the sense of categories, not only the space of matching pairs.
+    note: >-
+      The proofs are short because everything has been proved before. The page can therefore spend its room on pictures, two discs and a sphere, a disc with its boundary drawn together, a strip glued to a disc. That the two results in the opening are spheres follows from the recognition theorem in *How are points glued?*. The disc is a closed part of a square, so it is compact, and so are two discs side by side. The two constructions of glued spaces and of matching pairs stand before the statements about them. A good drill is to write down the two maps. The space of matching pairs of a map with itself is the equivalence relation of the map,
+      see [[top.limits.kernel-pair.underlying]].

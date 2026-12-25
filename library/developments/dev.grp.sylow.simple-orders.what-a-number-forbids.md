@@ -15,34 +15,42 @@ assumes:
   - {atom: grp.sylow.elements-of-order-p, capability: read}
   - {atom: grp.homs.kernel-normal, capability: apply}
   - {atom: grp.pgroups.centre-nontrivial, capability: state}
+  - {atom: grp.permutations.sign, capability: apply}
 ---
 
 Take a group with twenty elements. Its Sylow $5$-subgroups are $1$ modulo $5$ in number, and their number divides $4$. So there is one, and it is normal. Every group with twenty elements has a normal subgroup with five.
 
 Nobody told us which group it was. The number $20$ was enough. A group is called *simple* when it has no normal subgroups except itself and $\lbrace e \rbrace$, and is not trivial. So no group with twenty elements is simple, and one can know this without having seen any of them.
 
-How many numbers behave like this? Try some.
+:::write guess short | A guess
+How many numbers behave like this? Do you think that one can exclude every order below one hundred, except the primes, by looking only at the number? What could go wrong?
+:::
+
+Try some.
 
 ::live counts n=20
 
 A prime number never forbids: the group $C_p$ is simple, and it is the only group of its order. A higher power of a prime always does. The centre of such a group is not trivial. Either it is smaller than the group, and then it is a normal subgroup of the kind we want, or the group is abelian, and then all its subgroups are normal and there are some besides the two trivial ones.
 
-For the numbers that are left, below $60$, the counts usually settle the matter as they did for $20$: [for some prime only $1$ is allowed][^largest]. There are six exceptions,
+For the numbers that are left, below $60$, the counts usually settle the matter as they did for $20$: [for some prime only $1$ is allowed][^largest]. There are [six exceptions][^below],
 
 $$12, \quad 24, \quad 30, \quad 36, \quad 48, \quad 56 .$$
 
+[^below]: ![below-sixty]
+  The numbers from $2$ to $60$. The larger dots are the primes. The small dots are orders that a power of a prime or a single Sylow number excludes. The numbers that are written out need more. The number $60$ has a ring, and we shall see why.
+
 [^largest]: The largest prime is the one to try first. If $p$ is larger than what is left of the number when its powers of $p$ are taken out, then no divisor except $1$ can be $1$ modulo $p$.
 
-For each of these, every prime has a second possibility. We shall have to use the Sylow subgroups, and not only their number.
+One can go through the numbers with the tool above. For each of these six, every prime that divides the order has a second possibility. We shall have to use the Sylow subgroups, and not only their number.
 
 ## Too few to move
 
-Suppose that a group with $12$ elements is simple. For the prime $2$ the allowed numbers are $1$ and $3$, and $1$ is excluded, because the one subgroup would be normal. So there are three Sylow $2$-subgroups. What can a group of twelve do with three things?
+Suppose that a group with $12$ elements is simple. Let $n_p$ be the number of its Sylow $p$-subgroups. For the prime $2$ the allowed numbers are $1$ and $3$, and $1$ is excluded, because the one subgroup would be normal. So there are three Sylow $2$-subgroups. What can a group of twelve do with three things?
 
-It moves them, by conjugation, and that is a homomorphism from $G$ to the permutations of three things. There are only six of those. So [two elements of $G$ make the same move][^kernel], and some element other than $e$ makes no move at all. Those that make no move form a normal subgroup. It is not all of $G$, since any one of the three can be carried to any other. So $G$ is not simple.
+It moves them, by conjugation, and that is a homomorphism from $G$ to the permutations of three things. There are only six of those. So [two different elements $g$ and $h$ of $G$ make the same move][^kernel], and then $g^{-1}h$ makes no move at all, and it is not $e$. Those that make no move form a normal subgroup. It is not all of $G$, since any one of the three can be carried to any other. So $G$ is not simple.
 
 [^kernel]: ![kernel]
-  Twelve elements and six moves. Whatever the homomorphism is, something besides $e$ falls on the identity.
+  Above, twelve elements, and below, six moves. This is one possible case. Whatever the homomorphism is, something besides $e$ goes to the identity, the dark point below.
 
 :::atom grp.sylow.sylow-count-factorial | A few Sylow subgroups
 Suppose that a finite group $G$ has $k$ Sylow $p$-subgroups, with $k > 1$. Then conjugation gives a homomorphism from $G$ to $S_k$ that is not trivial. If $|G|$ does not divide $k!$, its kernel is a normal subgroup different from $G$ and from $\lbrace e \rbrace$, so $G$ is not simple.
@@ -50,11 +58,11 @@ Suppose that a finite group $G$ has $k$ Sylow $p$-subgroups, with $k > 1$. Then 
 
 The same three things dispose of $24$ and $48$, for which $n_2$ can only be $1$ or $3$. For $36$ take the prime $3$: the number is $1$ or $4$, and $S_4$ has only $24$ elements.
 
-::check check-01
+::drills few
 
 ## Too many to fit
 
-For $30$ this does not work. The numbers allowed are $6$ for the prime $5$ and $10$ for the prime $3$, and in $S_6$ and $S_{10}$ there is room enough. But now the subgroups are many, and they have elements.
+For $30$ this does not work. Besides $1$, the allowed numbers are $6$ for the prime $5$, $10$ for the prime $3$, and $3$, $5$ and $15$ for the prime $2$. As $30$ divides $5!$, no prime gives a contradiction. But now the subgroups are many, and they have elements.
 
 Suppose that a group with $30$ elements is simple. Two different subgroups of order $5$ have only $e$ in common, so six of them hold $6 \cdot 4 = 24$ elements of order $5$. In the same way the ten subgroups of order $3$ hold $20$ elements of order $3$. That makes $44$. There are $30$.
 
@@ -69,7 +77,7 @@ The number $n_7$ divides $8$ and is $1$ modulo $7$, so it is $8$. The eight subg
 
 So for $56$ we do not learn which prime has only one Sylow subgroup, but we learn that one of them has.
 
-::check check-02
+::drills many
 
 ## Count only what you have
 
@@ -82,11 +90,40 @@ $$e, \quad (1\,2)(3\,4), \quad (1\,3)(2\,4), \quad (1\,4)(2\,3) .$$
 [^overlap]: ![overlap]
   Three subgroups of eight, with four elements in common: $4 + 3 \cdot 4 = 16$ elements in all.
 
-Two different subgroups of prime order cannot do this, because a subgroup of prime order is generated by any of its elements other than $e$. That is what we used for $30$, and for the prime $7$ in $56$. There the prime divides the order only once. When it divides the order twice, the Sylow subgroups may share something, and then the formula counts elements that are not there.
+Two different subgroups of prime order cannot do this, because a subgroup of prime order is generated by any of its elements other than $e$. That is what we used for $30$, and for the prime $7$ in $56$. There the prime divides the order only once. When it divides the order more than once, the Sylow subgroups may share something, and then the formula counts the shared elements several times.
 
 Notice that in $56$ we never counted the elements of the Sylow $2$-subgroups. We counted the places that were left for them.
 
-::check check-03
+::drills overlap
+
+## Two sharper tests
+
+We let a simple group move $k$ things and used that there are only $k!$ permutations. One can save a factor $2$.
+
+:::pause
+Let $G$ be simple and not abelian, and suppose that it acts on $k$ things, and that some element moves one of them. Can some elements of $G$ make even permutations and others odd ones?
++++
+No. The elements that make even permutations would form a subgroup of index $2$. A subgroup of index $2$ is normal. It would not be $\lbrace e \rbrace$, since then $G$ would have two elements and be abelian. So all elements make even permutations.
+:::
+
+A group moves its Sylow $p$-subgroups by conjugation, and the $k$ cosets of a subgroup by multiplication. If $k > 1$, not everything stays in place. The elements that move nothing form a normal subgroup, and it is not $G$. So in a simple group only $e$ moves nothing, and different elements give different permutations.
+
+:::atom grp.sylow.simple-embeds-in-alternating | Only even permutations
+Let $G$ be a finite simple group that is not abelian. If $G$ has $k > 1$ Sylow $p$-subgroups, or a subgroup of index $k > 1$, then $G$ is isomorphic to a subgroup of $A_k$. So $|G|$ divides $\frac{k!}{2}$.
+:::
+
+The same idea works with a set that every group has: the group itself. Let $G$ have $2u$ elements, where $u$ is odd and greater than $1$. By Cauchy's theorem there is an element $t$ of order $2$. Multiply all elements of $G$ by $t$ from the left. No element stays where it is, and they [change places in pairs][^swaps]. There are $u$ pairs, so this permutation is odd. So some elements of $G$ make odd permutations. The others form a normal subgroup of index $2$, and $G$ is not simple.
+
+[^swaps]: ![swaps]
+  A group with ten elements, multiplied by an element of order $2$. There are five exchanges, and five is odd.
+
+:::atom grp.sylow.twice-odd-order | Twice an odd number
+A group whose order is twice an odd number has a subgroup of index $2$, and it is normal. If the order is greater than $2$, the group is not simple.
+:::
+
+So $30$ falls once more, and with it $42$, $66$, $70$, $78$ and infinitely many others. The count of elements for $30$ told us more about the elements. This argument tells us nothing about them, but it works for all these numbers at once.
+
+::drills sharper
 
 ## Sixty
 
@@ -96,11 +133,11 @@ We now have all that is needed.
 A simple group with fewer than $60$ elements has prime order, so it is cyclic.
 :::
 
-::check check-04
+::drills sixty
 
 What happens at $60$? Suppose a group with $60$ elements is simple. For the prime $5$ there must be six Sylow subgroups. For the prime $3$ the numbers $4$ and $10$ are allowed, and $4$ is too few, since $S_4$ has only $24$ elements. So there are ten. For the prime $2$ the number $3$ is too few, and there may be $5$ or $15$. Nothing is too few any more. And nothing is too many: the elements of order $5$ and $3$ are $24 + 20 = 44$, and there is room for them.
 
-So every argument we have is silent. Is there a simple group with $60$ elements, then? We do not know. A silent argument is not evidence. It says that this road does not lead to a contradiction, and nothing about whether there is a group at its end. The number $30$ shows the danger: our first argument was silent there as well, for all three primes, and yet the second one excluded it.
+So every argument we have is silent. Is there a simple group with $60$ elements, then? We do not know. A silent argument is not evidence. It says that this road does not lead to a contradiction, and nothing about whether there is a group at its end. The number $30$ shows the danger: the argument with few subgroups was silent there as well, for all three primes, and yet the count of elements excluded it.
 
 :::pause
 Then how could one ever show that there is a simple group with $60$ elements?
@@ -114,14 +151,42 @@ elements. The order of a normal subgroup is a sum of some of these numbers with 
 
 [^simple]: See [[grp.permutations.a5-simple]], where there are other proofs.
 
-That is how it stands between a number and a group. The number can say no. When it says nothing, somebody has to find a group, and here somebody did.
+That is how it stands between a number and a group. The number can say no. When it says nothing, somebody has to find a group or a better argument. Here somebody found a group.
+
+## Beyond sixty
+
+The tests can be put in order, the cheapest first. Let $n$ be the order of a finite simple group that is not abelian.
+
+1. $n$ is not a power of a prime.
+2. $n$ is not twice an odd number.
+3. For each prime $p$ that divides $n$, some number greater than $1$ is allowed for the Sylow $p$-subgroups.
+4. For each such $p$, $n$ divides $\frac{k!}{2}$ for one of these allowed numbers $k > 1$.
+
+If one runs them for all numbers from $2$ to $200$, eight are left: $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$. We have excluded $56$ by counting elements, which is not among the four tests. For $60$ there is a simple group. The other six need work of their own. For one of them, $168$, there is a simple group too.
+
+:::recall guess
+Where did you expect the method to stop, and why? The first number at which all our arguments are silent is $60$. Was it the arguments that failed, or was there nothing to prove?
+:::
 
 ## What to take with you
 
+- A simple group with fewer than $60$ elements has prime order.
 - To exclude a simple group, try the largest prime first. If only $1$ is allowed, the Sylow subgroup is normal, and unless it is the whole group there is nothing more to do.
-- If the Sylow subgroups are few, let the group move them. It may have more elements than there are moves.
+- If the Sylow subgroups are few, let the group move them. It may have more elements than there are moves. If it is simple and not abelian, only the even moves count.
 - If they are many, count what they hold. But count in this way only for primes that divide the order once. For another prime, count the room that is left.
 - When no argument gives a contradiction, you have learned about the arguments. To know that something exists, look for it.
+
+:::write whole-proof proof | Order 36, from memory
+Prove that no group with $36$ elements is simple.
++++ hint
+Which numbers of subgroups of order $9$ are allowed? What can the group do with them?
++++
+The number of Sylow $3$-subgroups divides $4$ and is $1$ modulo $3$. So it is $1$ or $4$.
+
+If it is $1$, the one subgroup of order $9$ is normal, and it is neither $\lbrace e \rbrace$ nor the whole group.
+
+If it is $4$, the group permutes the four subgroups by conjugation. This is a homomorphism to $S_4$, which has $24$ elements. As $36 > 24$, two elements have the same image, and so the kernel is not $\lbrace e \rbrace$. The kernel is not the whole group either, because any one of the four can be carried to any other. So it is a normal subgroup that a simple group does not have.
+:::
 
 ## Problems
 

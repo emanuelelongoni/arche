@@ -1,0 +1,53 @@
+id: lin.bilinear.rank.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: A sum of products is a factorisation
+gist: Writing a tensor with r products is the same as leading its matrix through a space of dimension r.
+body: |-
+  *The argument*
+
+  *Step 1.* The least number of products is the rank of $C$. Let $a_1,\ldots,a_r\in U$ and $b_1,\ldots,b_r\in V$. Let $P$ be the $m$ by $r$ matrix whose columns are the coordinates of the $a_k$, and $Q$ the $r$ by $n$ matrix whose rows are the coordinates of the $b_k$. Then the coefficient of $\sum_ka_k\otimes b_k$ at $u_i\otimes v_j$ is $\sum_kp_{ik}q_{kj}$. So $t=\sum_ka_k\otimes b_k$ if and only if $C=PQ$. By [[lin.rank.factorisation]] the least $r$ for which this is possible is the rank of $C$. The number of products does not depend on a basis.
+
+  *Step 2.* If $r$ is the rank of $t$, both lists are independent. Suppose that one of the $a_k$ is a combination of the others, say $a_r=\sum_{k<r}x_ka_k$. Then $t=\sum_{k<r}a_k\otimes(b_k+x_kb_r)$ is a sum of $r-1$ products, which is impossible. The same argument works for the $b_k$.
+
+  *Step 3.* If both lists are independent, $r$ is the rank of $t$. The $r$ rows of $Q$ are independent, so $Q$ has rank $r$ and maps $K^n$ onto $K^r$. The columns of $P$ are independent, so $P$ is injective on $K^r$. Hence the image of $PQ=C$ has dimension $r$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.rank
+requires:
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Compare coefficients in the basis of products.
+- atom: lin.rank.factorisation
+  capability: apply
+  reason: Know that the rank is the least width of a factorisation.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compute the dimension of the image of an injective map.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least number of products is the rank of $C$.
+  title: Products and factorisations
+- id: s2
+  output: If $r$ is the rank of $t$, both lists are independent.
+  title: A shortest sum is independent
+  after:
+  - s1
+- id: s3
+  output: If both lists are independent, $r$ is the rank of $t$.
+  title: An independent sum is shortest
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Rank.lean
+  declaration: Arche.Lessons.First.L2Tensors.Rank.rank
+  scope: 'Parts (a) and (b) for spaces with finite bases, with Mathlib''s TensorProduct as the tensor product: the
+    rank of C is the least number of products, it is the same for all bases (also (a)), and a sum of r products
+    has the rank r if and only if both lists are independent; zero dimensions and r = 0 are included. The proof
+    has the three steps of the prose, and takes the least width of a factorisation from the certificate of lin.rank.factorisation.'

@@ -1,0 +1,390 @@
+owner: dev.geo.affine.thales.without-a-ruler
+piles:
+- name: compare
+  title: What can be compared?
+  show: 3
+  place: after the ratio
+  note: '*Pull the picture.* To test whether something can be known from averages alone, stretch the picture in one direction
+    and slant it. What has changed was never there to be known.'
+  items:
+  - id: dev.geo.affine.thales.without-a-ruler/which-ratios
+    marks: {purpose: when-is-there-a-ratio, capability: recognise, about: [geo.affine.ratio], needs: [], world: space, load: 1,
+      belief: The ratio of zero to zero is one.}
+    form: choice
+    many: true
+    question: For which of these pairs of vectors in the real space of lists $(x, y, z)$ is there a number $t$, and only
+      one, with $w = tv$?
+    options:
+    - $v = (1, -2, 3)$, $w = (-2, 4, -6)$
+    - $v = (3, 1, 0)$, $w = (0, 0, 0)$
+    - $v = (0, 0, 0)$, $w = (0, 0, 0)$
+    - $v = (1, 2, 3)$, $w = (3, 2, 1)$
+    - $v = (2, 4, 6)$, $w = (3, 6, 9)$
+    notes:
+    - ''
+    - ''
+    - How many numbers $t$ are there?
+    - Compare the first entries, then the second.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: If $v \neq 0$, there is at most one such number, and there is one when $w$ is a multiple of $v$. Here the
+      numbers are $-2$, $0$ and $\tfrac32$. For $v = w = 0$ every number will do, so there is no ratio. In the fourth pair
+      the two lists have the same three numbers, but in another order, and they are not multiples of each other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.which_ratios
+      scope: In the first, the second and the last pair there is exactly one such number, and it is -2, 0 and 3/2; in the
+        third every number will do, and in the fourth there is none. In every real vector space there is at most one such
+        number if v is not 0, and exactly one if w is moreover a multiple of v.
+  - id: dev.geo.affine.thales.without-a-ruler/three-on-a-line
+    marks: {purpose: when-is-there-a-ratio, capability: apply, about: [geo.affine.ratio], needs: [], world: plane, load: 1,
+      belief: A ratio is never negative.}
+    form: numbers
+    question: The points $A = (1, 1)$, $B = (3, 2)$ and $C = (7, 4)$ lie on one line. Find these ratios.
+    rows:
+    - $C - A$ to $B - A$
+    - $C - B$ to $B - A$
+    - $A - B$ to $B - A$
+    - $B - C$ to $B - A$
+    answer:
+    - 3
+    - 2
+    - -1
+    - -2
+    explanation: We have $B - A = (2, 1)$, $C - A = (6, 3)$ and $C - B = (4, 2)$. The ratio of $A - B$ to $B - A$ is $-1$,
+      as they have opposite directions. And $B - C = (-4, -2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.three_on_a_line
+      scope: The three points lie on one line, the four ratios are 3, 2, -1, -2 and no other numbers, and the shifts are
+        those of the explanation.
+  - id: dev.geo.affine.thales.without-a-ruler/what-is-kept
+    marks: {purpose: when-is-there-a-ratio, capability: recognise, about: [geo.affine.ratio], needs: [], world: plane, load: 2,
+      belief: An affine map cannot change which of two segments is longer.}
+    form: choice
+    many: true
+    question: Somebody draws a figure in the real plane, and then applies an affine map with an inverse to the whole plane.
+      Which of these can always be found from the new figure alone?
+    options:
+    - whether a point was the midpoint of two others
+    - which of two sides of a triangle was longer
+    - how many times as long one segment was as another one that was parallel to it
+    - whether two lines met at a right angle
+    - in which ratio a point divided a segment
+    notes:
+    - ''
+    - What if one side is horizontal and the other is not?
+    - ''
+    - A square can become any parallelogram.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'Such a map keeps the ratio of two shifts in one direction, and so everything that is said with such ratios.
+      Two sides of a triangle have different directions. The map $(x, y) \mapsto (x, 2y)$ can change which of them is longer:
+      $(3, 0)$ and $(0, 2)$ become $(3, 0)$ and $(0, 4)$. It can also change the angle between them: $(1, 1)$ and $(1, -1)$
+      are at a right angle, and $(1, 2)$ and $(1, -2)$ are not.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.what_is_kept
+      scope: For an unknown affine map of the real plane with an inverse, there is a rule that finds from the new figure
+        alone whether a point was a midpoint, the ratio of the lengths of two parallel segments, and the ratio in which
+        a point divided a segment. There is no such rule for the longer of two sides of a triangle, nor for a right angle.
+        The map (x, y) to (x, 2y) changes both for explicit sides, but it keeps the right angle between a side on the ground
+        and an upright one.
+- name: parallels
+  title: Three parallels
+  show: 3
+  place: after the pause on the stick that points at the sun
+  note: '*Same up to what?* Name the shifts that are to be forgotten. Then look at which data differ only by such shifts.
+    First make sure that the lines in question are really parallel.'
+  items:
+  - id: dev.geo.affine.thales.without-a-ruler/tree-and-wall
+    marks: {purpose: carry-a-ratio, capability: apply, about: [geo.affine.thales], needs: [], world: sun, load: 1, belief: One
+        must first turn paces into centimetres.}
+    form: numbers
+    question: Several things stand upright on level ground in the sun, all at the same moment. A stick is $120$ cm high,
+      and its shadow is $4$ paces long. The shadow of a tree is $30$ paces long. A pole is $300$ cm high.
+    rows:
+    - Height of the tree, in cm
+    - Length of the shadow of the pole, in paces
+    answer:
+    - 900
+    - 10
+    explanation: 'The tree is $\tfrac{30}{4}$ times as high as the stick, which gives $900$ cm. The pole is $\tfrac{300}{120}
+      = \tfrac52$ times as high as the stick, and so its shadow is $\tfrac52$ times as long: $10$ paces. We never need to
+      know how many centimetres a pace has.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.tree_and_wall
+      scope: The model is a real vector space with lengths, a ground that contains no ray, parallel rays, and heights that
+        are multiples of one upright shift. For every length of a pace the tree is 900 cm high and the shadow of the pole
+        is 10 paces long, and there is such a scene for every length of a pace. That the sun and the sticks fit this model
+        is left to judgement.
+  - id: dev.geo.affine.thales.without-a-ruler/three-planes
+    marks: {purpose: carry-a-ratio, capability: apply, about: [geo.affine.thales], needs: [], world: space, load: 2, belief: The
+        two lines must lie in one plane.}
+    form: numbers
+    question: In space three parallel planes cut one line in $A = (0, 0, 0)$, $B = (1, 1, 0)$ and $C = (3, 3, 0)$, in this
+      order of the planes. They cut a second line in $A' = (2, 0, 1)$, $B' = (4, 1, 0)$ and $C'$. Find $C'$.
+    rows:
+    - First coordinate of $C'$
+    - Second coordinate of $C'$
+    - Third coordinate of $C'$
+    answer:
+    - 8
+    - 3
+    - -2
+    explanation: The ratio of $C - A$ to $B - A$ is $3$. Parallel planes carry it to every other line that crosses them.
+      So $C' = A' + 3(B' - A') = (2, 0, 1) + 3\,(2, 1, -1) = (8, 3, -2)$. The planes themselves need not be known.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.three_planes
+      scope: Whenever three parallel planes cut two lines in exactly the given points, C' is (8, 3, -2). The planes y =
+        0, y = 1, y = 3 do this, and the two lines do not lie in one plane.
+  - id: dev.geo.affine.thales.without-a-ruler/a-lamp
+    marks: {purpose: carry-a-ratio, capability: recognise, about: [geo.affine.thales], needs: [], world: lamp, load: 2,
+      belief: Shadows are always proportional to heights.}
+    form: yesno
+    question: A lamp hangs above a level floor. Two thin sticks stand upright on the floor, both shorter than the lamp is
+      high, and not directly below it. The second is twice as high as the first. Must the shadow of the second stick be
+      twice as long as that of the first?
+    answer: false
+    explanation: The rays of a lamp are not parallel. Let the lamp hang at the height $3$, and let both sticks stand at
+      the distance $1$ from the point below it. A stick of height $1$ has a shadow of length $\tfrac12$, and a stick of
+      height $2$ at the same distance has a shadow of length $2$. Moreover, the shadow of a stick gets longer when one moves
+      the stick away from the lamp.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.a_lamp
+      scope: The rays go from a point at the height H through the tops of the sticks to the floor. A stick of the height
+        h at the distance d has a shadow of the length h d / (H - h), so the lengths 1/2 and 2 of the explanation are right
+        and the answer is no. At equal distances the second shadow is always more than twice as long; at other distances
+        it can be exactly twice as long.
+- name: homotheties
+  title: Larger and smaller
+  show: 3
+  place: after the comparison of the two proofs
+  note: '*From where?* A homothety looks simple from its centre. Find the centre first, or look at the linear part only,
+    which does not need one.'
+  items:
+  - id: dev.geo.affine.thales.without-a-ruler/find-the-centre
+    marks: {purpose: use-a-homothety, capability: apply, about: [geo.affine.fixed], needs: [], world: plane, load: 2, belief: The
+        centre of a homothety is the origin.}
+    form: numbers
+    question: A homothety with the ratio $3$ is a map $h(P) = O + 3(P - O)$. One such map sends $(1, 1)$ to $(5, 7)$. Find
+      its centre $O$, and the image of $(0, 0)$.
+    rows:
+    - $O$, first coordinate
+    - $O$, second coordinate
+    - $h(0, 0)$, first coordinate
+    - $h(0, 0)$, second coordinate
+    answer:
+    - -1
+    - -2
+    - 2
+    - 4
+    explanation: 'From $(5, 7) = O + 3\bigl((1, 1) - O\bigr) = 3\,(1, 1) - 2\,O$ we get $2\,O = (-2, -4)$ and $O = (-1,
+      -2)$. The image of $(0, 0)$ is $-2\,O = (2, 4)$. One can also use the linear part: from $(1, 1)$ to $(0, 0)$ the shift
+      is $(-1, -1)$, and it becomes $(-3, -3)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.find_the_centre
+      scope: A homothety with the ratio 3 sends (1, 1) to (5, 7) exactly when its centre is (-1, -2), and then it sends
+        (0, 0) to (2, 4). Both computations of the explanation are included.
+  - id: dev.geo.affine.thales.without-a-ruler/which-are-parallel
+    marks: {purpose: use-a-homothety, capability: recognise, about: [geo.affine.thales], needs: [], world: plane, load: 2,
+      belief: Moving both points on by the same length gives a parallel.}
+    form: choice
+    many: true
+    question: Let $O = (0, 0)$, $A = (2, 0)$ and $A' = (0, 3)$ in the real plane. For which points $B$ and $B'$ is the line
+      $BB'$ parallel to $AA'$?
+    options:
+    - $B = (4, 0)$, $B' = (0, 6)$
+    - $B = (4, 0)$, $B' = (0, 5)$
+    - $B = (-2, 0)$, $B' = (0, -3)$
+    - $B = (3, 0)$, $B' = (0, 4)$
+    - $B = (1, 0)$, $B' = (0, \tfrac32)$
+    notes:
+    - ''
+    - The same length was added. Is the ratio the same?
+    - ''
+    - Compare $\tfrac32$ and $\tfrac43$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: On the two axes the points $B$ and $B'$ must be reached from $O$ with the same ratio. The pairs have the
+      ratios $2$ and $2$; $2$ and $\tfrac53$; $-1$ and $-1$; $\tfrac32$ and $\tfrac43$; $\tfrac12$ and $\tfrac12$. In the
+      second pair both points have been moved by the same *length*, which is another thing.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.which_are_parallel
+      scope: For B = (2s, 0) and B' = (0, 3s'), both different from O, the lines AA' and BB' are parallel exactly when s
+        = s'. So the first, the third and the last pair give parallels and the other two do not.
+  - id: dev.geo.affine.thales.without-a-ruler/one-after-the-other
+    marks: {purpose: use-a-homothety, capability: apply, about: [geo.affine.map], needs: [], world: plane, load: 2, belief: Making
+        a figure twice and then half as large brings it back.}
+    form: choice
+    question: A homothety with the centre $O$ and the ratio $t$ is the map $P \mapsto O + t(P - O)$. First apply a homothety
+      of the real plane with the centre $O$ and the ratio $2$, and then one with the ratio $\tfrac12$ and another centre
+      $O'$. What is the result?
+    options:
+    - the map that leaves every point where it is
+    - a shift by a vector that is not $0$
+    - a homothety with the ratio $1$ and a centre between $O$ and $O'$
+    - it depends on the two centres which of these it is
+    notes:
+    - Where does $O$ go?
+    - ''
+    - Where does the ratio $1$ send a point?
+    - Only the size and direction of the shift depend on them.
+    answer: 1
+    explanation: 'The linear parts are multiplied: $\tfrac12 \cdot 2 = 1$. So every shift is kept, and the map is a shift
+      itself. It sends $O$ first to $O$ and then to $O'' + \tfrac12(O - O'')$, the midpoint of $O$ and $O''$. So it is the
+      shift by $\tfrac12(O'' - O)$, which is not $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.one_after_the_other
+      scope: In every real affine space, and so in the plane, and for any two different centres the result is the shift
+        by half of O' - O, which is not 0. It is never the identity and never a homothety with the ratio 1, so the kind
+        of the result does not depend on the centres.
+- name: backwards
+  title: What is missing?
+  show: 2
+  place: after "the first pair of parallels"
+  note: '*Test with the simplest failure.* Two rows of points with equal ratios need not be joined by parallels. For each
+    condition, ask whether two of the joining lines can still have different directions.'
+  items:
+  - id: dev.geo.affine.thales.without-a-ruler/what-is-missing
+    marks: {purpose: what-joins-two-lines, capability: recognise, about: [geo.affine.false-thales], needs: [], world: plane,
+      load: 2, belief: Equal ratios on two parallel lines give parallel strings.}
+    form: choice
+    many: true
+    question: In the real plane let $A, B, C$ be three different points of a line, and $A', B', C'$ three different points
+      of another line, which contains none of $A, B, C$. The ratio of $C - A$ to $B - A$ is the same as that of $C' - A'$
+      to $B' - A'$. Which further condition makes the lines $AA'$, $BB'$ and $CC'$ parallel to each other?
+    options:
+    - The line through $A, B, C$ is parallel to the line through $A', B', C'$.
+    - The lines $AA'$ and $CC'$ are parallel.
+    - $B' - A' = B - A$
+    - The common ratio is $2$.
+    notes:
+    - Let the second row have steps twice as long.
+    - ''
+    - ''
+    - In both rows $B$ or $B'$ is then a midpoint. Must two of the lines then be parallel?
+    answer:
+    - 1
+    - 2
+    explanation: With the common ratio $t$ one has $C' - C = (1 - t)(A' - A) + t(B' - B)$, and $t$ is neither $0$ nor $1$.
+      So two parallels among the three give the third. If $B' - A' = B - A$, then $A' - A = B' - B$. The points $(0,0),
+      (1,0), (2,0)$ and $(0,1), (2,1), (4,1)$ show that the two other conditions are not enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.what_is_missing
+      scope: In every real affine space, and so in the plane, the second and the third condition each make the three lines
+        parallel. One figure in the plane, with parallel rows and the common ratio 2, shows that the first and the last
+        condition do not. The formula of the explanation is proved, t is neither 0 nor 1, and any two parallels among the
+        three lines give the third.
+  - id: dev.geo.affine.thales.without-a-ruler/third-string
+    marks: {purpose: what-joins-two-lines, capability: apply, about: [geo.affine.false-thales], needs: [], world: plane,
+      load: 1, belief: The three shifts must be multiples of each other.}
+    form: numbers
+    question: In a plane let $C = -A + 2B$ and $C' = -A' + 2B'$. The shift from $A$ to $A'$ is $(1, 3)$, and the shift from
+      $B$ to $B'$ is $(2, 5)$. Find the shift from $C$ to $C'$.
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 3
+    - 7
+    explanation: 'Subtract the first equation from the second: $C'' - C = -(A'' - A) + 2(B'' - B) = -(1, 3) + 2\,(2, 5)
+      = (3, 7)$. One need not know where the points are.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.third_string
+      scope: For all points A and B, the same or not, the shift from C to C' is (3, 7), and every A and B can occur. The
+        ratio in each row is 2 if its first two points are different; if they are the same there is no ratio.
+- name: units
+  title: Two units
+  show: 2
+  place: after the table of points and lengths
+  note: '*What does everybody agree on?* A name in units depends on the unit, and a ratio does not. So go from one unit
+    to the other through something that both people have measured.'
+  items:
+  - id: dev.geo.affine.thales.without-a-ruler/two-spans
+    marks: {purpose: change-the-unit, capability: apply, about: [geo.affine.ratio], needs: [], world: rope, load: 1, belief: The
+        person with the larger hand counts more spans.}
+    form: numbers
+    question: You measure a rope with your hand and count $12$ spans. I measure the same rope with my hand and count $9$
+      of my spans. A second rope is $20$ of your spans long, and a third is $15$ of mine.
+    rows:
+    - The second rope, in my spans
+    - The third rope, in your spans
+    - The ratio of the second rope to the third
+    answer:
+    - 15
+    - 20
+    - 1
+    explanation: Every length has $\tfrac{9}{12} = \tfrac34$ as many of my spans as of yours. The second rope has $\tfrac34
+      \cdot 20 = 15$ of mine, and the third has $\tfrac43 \cdot 15 = 20$ of yours. So they are equally long, and their ratio
+      is $1$ for both of us.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.two_spans
+      scope: The lengths are the vectors of a real vector space, and the first rope is 12 of your spans and 9 of mine. The
+        three numbers are 15, 20 and 1 and no others, and every length has 3/4 as many of my spans as of yours.
+  - id: dev.geo.affine.thales.without-a-ruler/only-one-unit
+    marks: {purpose: change-the-unit, capability: recognise, about: [geo.affine.ratio], needs: [], world: line, load: 2,
+      belief: Lengths can be multiplied without a unit.}
+    form: choice
+    many: true
+    question: Let $V$ be a real vector space of dimension $1$, with no vector marked as a unit. Two people each choose a
+      unit, that is, a vector $\neq 0$, and name every vector by its ratio to their unit. About which of these do they always
+      agree, whichever units they choose?
+    options:
+    - whether the name of $w$ is the sum of the names of $u$ and $v$
+    - whether the name of $w$ is the product of the names of $u$ and $v$
+    - the quotient of the names of $w$ and $v$, for $v \neq 0$
+    - whether the name of $v$ is $0$
+    - whether the name of $v$ is positive
+    notes:
+    - ''
+    - Try the vector that one of them has chosen as the unit.
+    - ''
+    - ''
+    - A unit may point the other way.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If the first unit is $c$ times the second, every name for the second unit is $c$ times the name for the
+      first. A quotient of two names stays the same, and so does the truth of $w = u + v$, since all three names are multiplied
+      by the same number. A product of two names is multiplied by $c^2$. The sign of the name of a vector $\neq 0$ changes
+      if $c$ is negative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutARuler.lean
+      declaration: Arche.Drills.Items.WithoutARuler.only_one_unit
+      scope: In every real vector space of dimension 1, all people agree about the sum, about the quotient for v not 0,
+        and about whether a name is 0. They do not always agree about the product, already if all three vectors are the
+        unit of one of them, nor about the sign, for any vector that is not 0. A change of the unit multiplies all names
+        by one number c, and a product of two names by its square.

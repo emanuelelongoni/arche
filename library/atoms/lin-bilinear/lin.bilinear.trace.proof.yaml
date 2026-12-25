@@ -1,0 +1,63 @@
+id: lin.bilinear.trace.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: Check it on products
+gist: What is linear needs to be compared only on operators with one functional and one vector.
+body: |-
+  *The argument*
+
+  *Step 1.* The map in (a) exists, and there is only one. The value $f(w)$ is linear in $f$ and in $w$. So [[lin.bilinear.exists]] applies.
+
+  *Step 2.* The trace is the sum of the diagonal entries. Let $e_1,\ldots,e_n$ be a basis of $V$, and let $e_j^*$ be the functional that gives the $j$-th coordinate. If $Te_j=\sum_ia_{ij}e_i$, then $T=\sum_{i,j}a_{ij}\,e_j^*\otimes e_i$, because both sides agree on every $e_j$. Since $e_j^*(e_i)$ is $1$ for $i=j$ and $0$ otherwise, $\operatorname{tr}(T)=\sum_ia_{ii}$. The left side was defined without a basis.
+
+  *Step 3.* We have $\operatorname{tr}(ST)=\operatorname{tr}(TS)$. Both sides are linear in $S$ and in $T$. Every linear map $V\to W$ is a sum of maps $v\mapsto f(v)w$ with $f\in V^*$ and $w\in W$, and the same holds for the maps $W\to V$. So we may assume that $T(v)=f(v)w$ and $S(y)=g(y)x$ with $g\in W^*$ and $x\in V$. Then $ST(v)=f(v)g(w)x$ has the trace $g(w)f(x)$, and $TS(y)=g(y)f(x)w$ has the trace $f(x)g(w)$.
+
+  *Step 4.* The statement in (d) holds. Every $v$ is the sum of $Pv\in\operatorname{im}P$ and $v-Pv\in\ker P$. On $\operatorname{im}P$ the operator $P$ is the identity, so the two subspaces meet only in $0$. Take a basis of $V$ that consists of a basis of $\operatorname{im}P$ and a basis of $\ker P$. In it the matrix of $P$ is diagonal, with $\dim(\operatorname{im}P)$ ones and otherwise zeros. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.trace
+requires:
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: Define the functional on tensors by its values f(w).
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Write every linear map as a sum of products.
+- atom: lin.maps.direct
+  capability: read
+  reason: Know direct sums of subspaces.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map in (a) exists, and there is only one.
+  title: The linear map
+- id: s2
+  output: The trace is the sum of the diagonal entries.
+  title: The diagonal entries
+  after:
+  - s1
+- id: s3
+  output: We have $\operatorname{tr}(ST)=\operatorname{tr}(TS)$.
+  title: The order of two factors
+  after:
+  - s1
+- id: s4
+  output: The statement in (d) holds.
+  title: Projections
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Trace.lean
+  declaration: Arche.Lessons.First.L2Tensors.Trace.traces
+  scope: 'Parts (a), (b), (c) and (d) for a space of finite dimension, the zero space included, with the tensor
+    product of lin.tensor.quotient; the trace of an operator is defined as tr of the tensor that corresponds to
+    it under V* ⊗ V = End(V), and (b) holds for every finite basis and the diagonal entries of the matrix in it.
+    The proof follows the four steps: the expansion of T in e_j* ⊗ e_i, the comparison of ST and TS on products,
+    and the diagonal matrix of P in a basis of im P followed by one of ker P. That V* ⊗ W is Hom(V,W) in finite
+    dimension is taken from the certificate of lin.multilinear.tensor-basis; the trace of Mathlib for operators
+    is not used.'

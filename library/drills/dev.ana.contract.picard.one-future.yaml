@@ -1,0 +1,251 @@
+owner: dev.ana.contract.picard.one-future
+piles:
+- name: step
+  title: Correct a film
+  show: 2
+  place: after "if the space of films has no holes"
+  note: '*Do it with a pencil.* Put the *whole* last function under the integral, and not only its value at the beginning.
+    A bound can be corrected in the same way.'
+  items:
+  - id: dev.ana.contract.picard.one-future/correct-twice
+    marks: {purpose: a-law-is-a-step, capability: apply, about: [ana.contract.picard], needs: [], world: law of the tea,
+      load: 1, belief: Each correction changes the terms that were already right.}
+    form: choice
+    question: A function $x$ of the time is corrected by $(Sx)(t) = 2 - \int_0^t x(s)\,ds$. This belongs to the law $x'
+      = -x$ with $x(0) = 2$. Begin with the constant function $2$. What do you have after two corrections?
+    options:
+    - $2 - 2t$
+    - $2 - 2t + t^2$
+    - $2 - 2t + 2t^2$
+    notes:
+    - This is the first correction.
+    - ''
+    - What is the integral of $2s$ from $0$ to $t$?
+    answer: 1
+    explanation: The first correction gives $2 - 2t$. The second gives $2 - \int_0^t (2 - 2s)\,ds = 2 - 2t + t^2$. These
+      are the first terms of the series of $2e^{-t}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.correct_twice
+      scope: From the constant film 2 the first correction gives 2 - 2t and the second 2 - 2t + t², which is neither 2 -
+        2t nor 2 - 2t + 2t². A continuous film is left alone by the correction exactly if it obeys x' = -x and begins at
+        2, and after n corrections one has the first n + 1 terms of a series with the sum 2e^{-t}.
+  - id: dev.ana.contract.picard.one-future/first-good-power
+    marks: {purpose: the-factorial-wins, capability: apply, about: [ana.contract.picard, ana.contract.volterra], needs: [],
+      world: bounds, load: 2, belief: 'If the first step makes distances larger, repeating it cannot help.'}
+    form: numbers
+    question: After $k$ steps the distance of any two points is at most $\frac{3^k}{k!}$ times what it was. What is the
+      largest value of this factor for $k \ge 1$, written as $\tfrac\square2$, and what is the first $k \ge 1$ for which
+      it is less than $1$?
+    rows:
+    - 'largest value: over $2$,'
+    - first $k$ with a factor below $1$
+    answer:
+    - 9
+    - 7
+    explanation: The values are $3$, $\tfrac92$, $\tfrac92$, $\tfrac{27}8$, $\tfrac{81}{40}$, $\tfrac{81}{80}$, $\tfrac{243}{560}$.
+      From one to the next one multiplies by $\tfrac3{k}$. So the factor falls as soon as $k > 3$, and from $k = 7$ on it
+      is less than $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.first_good_power
+      scope: Among the factors 3^k/k! with k ≥ 1 the largest is 9/2, and 7 is the first k with a factor below 1. The seven
+        values listed are right, the step to k multiplies by 3/k, the factor falls at every k > 3, and it is below 1 for
+        every k ≥ 7.
+- name: tame
+  title: Which laws are tame?
+  show: 3
+  place: after "but that there is only one"
+  note: '*Look at close pairs.* Divide the difference of the speeds by the distance of the states. Does the quotient stay
+    below one number? Try pairs near a corner or a steep place, and pairs far out.'
+  items:
+  - id: dev.ana.contract.picard.one-future/which-laws
+    marks: {purpose: speeds-in-proportion, capability: recognise, about: [ana.contract.picard, ana.contract.false-unique],
+      needs: [], world: real line, load: 2, belief: A continuous law always has such a number.}
+    form: choice
+    many: true
+    question: For which of these laws $x' = F(x)$ on the real line is there *one* number $L$ with $|F(p) - F(q)| \le L\,|p
+      - q|$ for all $p$ and $q$?
+    options:
+    - $F(x) = \sin x$
+    - $F(x) = x\sin x$
+    - $F(x) = |x|$
+    - $F(x) = \sqrt[3]x$
+    notes:
+    - ''
+    - How steep is the graph far out?
+    - ''
+    - Take $q = 0$ and $p$ close to it.
+    answer:
+    - 0
+    - 2
+    explanation: '$|\sin p - \sin q| \le |p - q|$ and $\bigl||p| - |q|\bigr| \le |p - q|$, so $L = 1$ serves for both. The
+      slope of $x\sin x$ is $2\pi n$ at $x = 2\pi n$, so far out no $L$ serves. For $\sqrt[3]x$ compare $p > 0$ with $q
+      = 0$: the quotient of $\sqrt[3]p$ and $p$ is as large as you like if $p$ is close to $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.which_laws
+      scope: One number L serves for all pairs for sin x and for |x|, and L = 1 will do; for x sin x and for the cube root
+        on the whole real line there is no such number. The slope of x sin x at 2πn is 2πn, and the quotient of the cube
+        root of p and p passes every bound at places p > 0 as close to 0 as one likes.
+  - id: dev.ana.contract.picard.one-future/how-long
+    marks: {purpose: stay-in-the-box, capability: apply, about: [ana.contract.picard], needs: [], world: real line, load: 2,
+      belief: The theorem tells how long a solution lives.}
+    form: numbers
+    question: Let $x' = x^2$ and $x(0) = 1$. As long as $x$ stays between $0$ and $2$, its distance from $1$ is at most
+      $1$ and its speed at most $4$. What is the longest time for which this alone makes sure that it stays there? And at
+      which time does the true solution $\frac1{1 - t}$ reach $2$? Write both as $\tfrac1\square$.
+    rows:
+    - sure for the time $1$ over
+    - reaches $2$ at the time $1$ over
+    answer:
+    - 4
+    - 2
+    explanation: With a speed of at most $4$ one needs at least the time $\tfrac14$ to get $1$ away. The true solution reaches
+      $2$ when $1 - t = \tfrac12$. It begins with the speed $1$ and is faster only later, so the promise is cautious.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.how_long
+      scope: If only the bound 4 of the speed between 0 and 2 is known, it is sure up to the time T that a film from 1 stays
+        between 0 and 2 exactly if T ≤ 1/4. The only film of x' = x² from 1 is 1/(1 - t); it is at 2 exactly at the time
+        1/2, and its speed is 1 at the beginning and grows.
+  - id: dev.ana.contract.picard.one-future/when-was-it-full
+    marks: {purpose: speeds-in-proportion, capability: explain, about: [ana.contract.false-unique], needs: [], world: bucket,
+      load: 1, belief: 'If a law fixes the future, it fixes the past.'}
+    form: yesno
+    question: The height $h$ of the water in a bucket obeys $h' = -2\sqrt h$. At noon the bucket is empty. Does this tell
+      you when the height was $1$, if you know that it was $1$ at some time before noon?
+    answer: false
+    explanation: From the height $1$ at the time $c$ on, the height is $(1 - (t - c))^2$ until the time $c + 1$, and then
+      it stays $0$. So every time that is at least one unit before noon is possible.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.when_was_it_full
+      scope: With noon as the time 0, no single time before noon is the time of the height 1 in every film with an empty
+        bucket at noon; a time is possible exactly if it is at least one unit before noon. From the height 1 at the time
+        c on, every film has the height (1 - (t - c))² until c + 1 and 0 afterwards.
+- name: part
+  title: Near and far
+  show: 3
+  place: after "Those of the bucket are"
+  note: '*A bound has two sides.* It says that something cannot be larger. Whether it is ever reached is another question.
+    Play the film backwards to get a bound from below.'
+  items:
+  - id: dev.ana.contract.picard.one-future/must-they-part
+    marks: {purpose: at-most-exponentially, capability: explain, about: [ana.contract.dependence], needs: [], world: real
+        line, load: 1, belief: The exponential bound says that errors grow exponentially.}
+    form: yesno
+    question: Let $|F(p) - F(q)| \le |p - q|$ for all real $p$ and $q$. Two solutions of $x' = F(x)$ with different beginnings
+      satisfy $|x(t) - y(t)| \le |x(0) - y(0)|\,e^t$ for $t \ge 0$. Must their distance grow?
+    answer: false
+    explanation: For $F(p) = -p$ the solutions are $x(0)\,e^{-t}$, and their distance shrinks. For $F = 0$ it stays the
+      same. The bound only says that it cannot grow faster than $e^t$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.must_they_part
+      scope: For every law with |F(p) - F(q)| ≤ |p - q| the bound with e^t holds, but the distance need not grow. For F(p)
+        = -p every film is x(0)e^{-t} and the distance of two films with different beginnings shrinks all the time; for
+        F = 0 it stays the same.
+  - id: dev.ana.contract.picard.one-future/error-of-the-start
+    marks: {purpose: at-most-exponentially, capability: apply, about: [ana.contract.dependence], needs: [], world: bounds,
+      load: 2, belief: Measuring the start twice as well makes a forecast good for twice as long.}
+    form: numbers
+    question: Two solutions begin at the distance $\tfrac1{1000}$, and their distance is at most $e^t$ times as large after
+      the time $t$. For how many *whole* units of time can you be sure that it is less than $1$? (Use that $e^6 < 404$ and
+      $e^7 > 1096$.)
+    rows:
+    - units of time
+    answer:
+    - 6
+    explanation: After $6$ units it is less than $\tfrac{404}{1000}$. After $7$ units the bound is more than $1$, and it
+      is reached for the law $x' = x$. If the start is measured a thousand times better, one gains only about $7$ units.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.error_of_the_start
+      scope: It is sure for n whole units that the distance is less than 1 exactly if n ≤ 6, whether one knows only the
+        bound or also that it comes from a law with L = 1. The bounds for e^6 and e^7 are right, the bound is reached for
+        x' = x, and with a start a thousand times better the number is 13, which is 7 more.
+  - id: dev.ana.contract.picard.one-future/arrive-at-rest
+    marks: {purpose: films-never-meet, capability: apply, about: [ana.contract.picard, ana.contract.dependence], needs: [],
+      world: real line, load: 2, belief: A solution can arrive at a point of rest and stay there.}
+    form: yesno
+    question: Let $|F(p) - F(q)| \le L\,|p - q|$ for all real $p$ and $q$, and let $F(5) = 0$. A solution of $x' = F(x)$
+      begins at $3$. Can it be at $5$ after a finite time?
+    answer: false
+    explanation: The constant $5$ is a solution, because the speed there is $0$. If the other solution were at $5$ at some
+      time, both would have the same state, and then they would be equal at all times, earlier ones included. But one of
+      them begins at $3$. It may come as close to $5$ as you like.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.arrive_at_rest
+      scope: For every L and every law with |F(p) - F(q)| ≤ L|p - q| and F(5) = 0, a film from 3 is at 5 at no time, however
+        long it lasts. Two films that agree at one time agree at all times, earlier ones included, and for F(p) = 5 - p
+        the film from 3 tends to 5.
+- name: state
+  title: The whole present
+  show: 2
+  place: after "so that the future is fixed.*"
+  note: '*What must be written down?* Imagine two films that agree in what you have written down, and that part afterwards.
+    If there are such films, something is missing.'
+  items:
+  - id: dev.ana.contract.picard.one-future/is-the-place-enough
+    marks: {purpose: the-whole-present, capability: recognise, about: [ana.contract.picard], needs: [], world: real line,
+      load: 2, belief: The place is always the state.}
+    form: choice
+    question: You are told the place $x$ of a point at one moment, and nothing else, not even what the clock shows. For
+      which law does this fix its whole future?
+    options:
+    - $x' = \cos x$
+    - $x'' = -x$
+    - $x' = t\,x$, where $t$ is the time on the clock
+    notes:
+    - ''
+    - Which two motions pass through $0$?
+    - What does the law need besides $x$?
+    answer: 0
+    explanation: 'For $x'' = \cos x$ the place gives the speed, and $|\cos p - \cos q| \le |p - q|$. For $x'''' = -x$ the
+      speed is missing: $\sin t$ and $-\sin t$ are both at $0$ at the time $0$. For $x'' = t\,x$ the time is missing: from
+      the place $1$ the point goes faster if the clock shows $2$ than if it shows $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.is_the_place_enough
+      scope: For x' = cos x two films at the same place, whatever the clock shows for each, are at the same place after
+        every further time; for x'' = -x and x' = t x this fails, with the films named in the explanation. Place and speed
+        are enough for the second law, and place and time for the third. Proved is that there is at most one future; that
+        there is one from every place is not part of the certificate.
+  - id: dev.ana.contract.picard.one-future/watch-later
+    marks: {purpose: time-acts, capability: apply, about: [ana.contract.picard], needs: [], world: real line, load: 3, belief: A
+        solution can be moved in space as well as in time.}
+    form: choice
+    many: true
+    question: Let $x$ solve $x' = F(x)$ for all times, where $F(p) = \sin p$. Which of these functions of $t$ are solutions
+      of the same law?
+    options:
+    - $x(t + 3)$
+    - $x(t) + 3$, for every $x$
+    - $x(3t)$, for every $x$
+    notes:
+    - ''
+    - Which speed does the law ask for at the place $x(t) + 3$?
+    - Differentiate.
+    answer:
+    - 0
+    explanation: $x(t + 3)$ has the rate of change $x'(t + 3) = F(x(t + 3))$. For $x(t) + 3$ the rate of change is $\sin(x(t))$,
+      and the law asks for $\sin(x(t) + 3)$. For $x(3t)$ it is $3\sin(x(3t))$, three times too much. The last two can obey
+      the law only if $x$ rests at a zero of the sine, and $x(t) + 3$ not even then.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneFuture.lean
+      declaration: Arche.Drills.Items.OneFuture.watch_later
+      scope: For every film of x' = sin x at all times, x(t + 3) obeys the law, x(t) + 3 never does, and x(3t) does exactly
+        if x rests at a zero of the sine; there is a film for which it does not. The rates of change are those named in
+        the explanation, and the shift of the time works for every law that does not mention the clock.

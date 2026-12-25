@@ -23,7 +23,7 @@ A cube can be turned in $24$ ways, if it is to fill the same place again. Each r
 [^cube]: ![cube]
   A corner, the centre of a face, and a long diagonal.
 
-Suppose now that somebody gives you the group alone: $24$ elements and the rule by which they are multiplied. There is no cube. Can you find the three pictures again?
+Suppose now that somebody gives you the group alone: $24$ elements and the rule by which they are multiplied. There is no cube. Can you find the three pictures again? What else would you have to be told?
 
 :::pause
 Begin with what the cube tells you. How many of the $24$ rotations leave a given face in its place? How many a given corner, and how many a given diagonal?
@@ -35,20 +35,24 @@ For a diagonal there are $24 / 4 = 6$: three leave both ends in place, and three
 
 So choose one point in each picture. It picks out a subgroup, its stabiliser. And the points of the picture correspond to the cosets of this subgroup. The cosets are there without a cube. What is missing is the movement.
 
+:::write guess line
+Suppose that you have the group alone, and in it the stabiliser of one corner. Guess what can be found again: only how many corners there are, or also which rotation carries which corner where?
+:::
+
 ## Cosets that move
 
-Take a smaller case. The group $S_3$ moves the numbers $1, 2, 3$. Sort its elements [by where they send $3$][^piles]. This gives three piles. The elements that leave $3$ in its place form the subgroup $H = \lbrace e, (1\,2) \rbrace$, and the piles are its left cosets.
+Take a smaller case. The group $S_3$ moves the numbers $1, 2, 3$. We read products from right to left, so $(1\,3)(1\,2)$ applies $(1\,2)$ first. Sort its elements [by where they send $3$][^piles]. This gives three piles. The elements that leave $3$ in its place form the subgroup $H = \lbrace e, (1\,2) \rbrace$, and the piles are its left cosets.
 
 [^piles]: ![piles]
   Under each pile stands the number to which its elements send $3$.
 
 Now multiply every element on the left by $(1\,2\,3)$. What becomes of the piles?
 
-::check check-01
+::drills piles-move
 
 No pile is broken up. And the piles move as the numbers under them: $3$ goes to $1$, $1$ goes to $2$, and $2$ goes to $3$. There is a reason. If $x$ sends $3$ to $i$, then $gx$ sends $3$ to $g(i)$.
 
-In any group $G$ with a subgroup $H$ we can do the same. Let $g$ carry the coset $xH$ to the coset $gxH$. But here one has to be careful. The coset has other names, and we have used one of them.
+In any group $G$ with a subgroup $H$ we can do the same. Let $g$ carry the coset $xH$ to the coset $gxH$. But here one has to be careful. The coset is named by $x$, but any other element of it names it too. We have used one of these names.
 
 :::pause
 Suppose that $xH = yH$. Is $gxH = gyH$?
@@ -74,9 +78,14 @@ does not depend on the name $x$. It is a transitive action of $G$ on the set $G/
 The stabiliser of the coset $xH$ is $xHx^{-1}$. In particular, the stabiliser of the coset $H$ is $H$.
 :::
 
-::check check-03
+The elements of $H$ leave the coset $H$ in its place. That $x$ stands on both sides of $H$ in the other stabilisers has a simple reason: from $xH$ go back to $H$ by $x^{-1}$, apply an element of $H$, and return by $x$.
+
+::drills stabilisers
 
 Again this agrees with the piles. The coset $(1\,3)H$ stands over $1$, and what leaves it in its place is what leaves $1$ in its place.
+
+[^either]: ![either-way]
+  From the pile over $3$ to the number $1$ there are two ways, and they agree.
 
 ## When two actions are the same
 
@@ -84,7 +93,7 @@ Every subgroup gives a transitive action. We ask the converse: does every transi
 
 Taken word for word, the answer is no. A face of a cube is not a set of rotations, and the number $1$ is not a pile. But they behave alike. What do we mean by this?
 
-We gave each pile a number. That is a map $f$ from the piles to the numbers, and it does not matter whether one first moves a pile and then reads its number, or first reads the number and then moves that. This is the whole of what we noticed, and so we make it the definition.
+We gave each pile a number. That is a map $f$ from the piles to the numbers, and [it does not matter][^either] whether one first moves a pile and then reads its number, or first reads the number and then moves that. This is the whole of what we noticed, and so we make it the definition.
 
 :::atom grp.actions.equivariant-map | A map that respects the action
 Let $G$ act on $X$ and on $Y$. A map $f \colon X \to Y$ is *equivariant* if
@@ -98,19 +107,22 @@ Is this the right definition? Two actions that are called the same should agree 
 
 In particular, whatever leaves $x$ in its place leaves $f(x)$ in its place. This is true for every equivariant map. If $f$ is an isomorphism, one can argue backwards as well, and $x$ and $f(x)$ have the same stabiliser.
 
-A map need not be a bijection to respect the action. Send each corner of the cube to the diagonal that ends there. If a rotation moves the corner, the diagonal goes along.
+A map need not be a bijection to respect the action. Send each corner of the cube to the diagonal that ends there. Whatever a rotation does to the corner, the diagonal at the new corner is the one to which the old diagonal has been carried.
 
 :::pause
 Three faces meet at each corner. Can one choose one of them for each corner, so that the choice respects all rotations?
 +++
-No. Turn the cube by a third about the diagonal through the corner. The corner stays, but its three faces change places. The chosen face would have to stay too.
+No. Turn the cube by a third about the diagonal through the corner. The corner stays, but [its three faces change places][^turn]. The chosen face would have to stay too.
 :::
 
-::check check-04
+[^turn]: ![turn]
+  The cube, seen along the diagonal through the dark corner. A third of a turn carries $A$ to $B$, $B$ to $C$ and $C$ to $A$.
+
+::drills respects
 
 ## Every transitive action
 
-Let $G$ act transitively on $X$. Choose any point $x$, and let $G_x$ be its stabiliser. The elements that carry $x$ to one given point form one coset $gG_x$. So we have a bijection from the cosets to the points:
+Let $G$ act transitively on $X$. Choose any point $x$, and let $G_x$ be its stabiliser. The elements that carry $x$ to one given point form one coset $gG_x$. Every point is reached, because the action is transitive. So we have a bijection from the cosets to the points:
 
 $$\varphi(gG_x) = g \cdot x .$$
 
@@ -130,41 +142,53 @@ $$G/G_x \longrightarrow X, \qquad gG_x \longmapsto g \cdot x$$
 is an isomorphism of actions.
 :::
 
-So a transitive action is known, up to the names of its points, as soon as one stabiliser is known. If somebody gives you the group of the cube, and in it the right three subgroups, you have the three pictures.
+So a transitive action is known, up to the names of its points, as soon as one stabiliser is known. If somebody gives you the group of the cube, and in it the right three subgroups, you have the three pictures: not the shape of a corner or a face, but every rotation and what it does.
+
+:::recall guess
+This was your guess. Would you now say more?
+:::
 
 :::atom grp.actions.eg-cube-and-its-coset-spaces | Three subgroups, three pictures
 Let $G$ be the group of the $24$ rotations.
 
-- The rotations about the line through the centre of the cube and the centre of a face form a cyclic subgroup $F$ of order $4$. The action on the faces is the action on $G/F$.
-- The rotations about a long diagonal form a subgroup $V$ of order $3$. The action on the corners is the action on $G/V$.
-- The rotations that carry this diagonal to itself form a subgroup $D$ of order $6$. The action on the diagonals is the action on $G/D$.
+- The rotations about the line through the centre of the cube and the centre of a face form a cyclic subgroup $F$ of order $4$. The action on the faces is isomorphic to that on $G/F$.
+- The rotations about a long diagonal form a subgroup $V$ of order $3$. The action on the corners is isomorphic to that on $G/V$.
+- The rotations that carry this diagonal to itself form a subgroup $D$ of order $6$. The action on the diagonals is isomorphic to that on $G/D$.
 :::
 
-Here $V$ is contained in $D$. Whatever leaves the corner in its place leaves its diagonal in place. So there is the map from corners to diagonals again: it sends the coset $gV$ to the coset $gD$.
+Here $V$ is contained in $D$. Whatever leaves the corner in its place leaves its diagonal in place. So there is the map from corners to diagonals again: it [sends the coset $gV$ to the coset $gD$][^ends].
 
-We were free to choose the point $x$. In the next exercise a group moves the corners of a square, and $x$ is the corner $2$.
+[^ends]: ![ends]
+  The upper dots are the eight cosets of $V$, one for each corner. The lower dots are the four cosets of $D$, one for each diagonal. Each coset of $D$ consists of two cosets of $V$.
 
-::check check-06
+We were free to choose the point $x$. What if somebody chooses another?
 
-With the corner $1$ we would have found the subgroup $\lbrace e, (2\,4) \rbrace$ and other cosets. So one action can come from several subgroups. The coset $gG_x$ has the stabiliser $gG_xg^{-1}$, and the isomorphism carries this over to the point $g \cdot x$.
+::drills names-for-points
+
+The eight symmetries of a square move the corners $1, 2, 3, 4$, numbered in order. The corner $2$ has the stabiliser $\lbrace e, (1\,3) \rbrace$. With the corner $1$ we find the subgroup $\lbrace e, (2\,4) \rbrace$ and other cosets. So one action can come from several subgroups. The coset $gG_x$ has the stabiliser $gG_xg^{-1}$, and the isomorphism carries this over to the point $g \cdot x$.
 
 ## Finding the subgroup
 
 To use the theorem, choose a point and ask what leaves it where it is.
 
-::check check-07
+::drills find-the-subgroup
 
-Each of the three subgroups of order four in this exercise gives an action on six points, and only one of them is the action on the pairs. The number of points alone does not decide which action one has.
+The number of points alone does not decide which action one has. In $S_4$ there are several subgroups of order four. Each gives an action on six points. But when $S_4$ moves the six pairs $\lbrace i, j \rbrace$ of numbers, the stabiliser of $\lbrace 1, 2 \rbrace$ is $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$. It contains $(1\,2)$, which moves only two numbers. The subgroup generated by $(1\,2\,3\,4)$ contains no such element, and neither does any of its conjugates. So in the action on its cosets no point has the stabiliser that we found for $\lbrace 1, 2 \rbrace$, and this is another action.
 
 :::atom grp.actions.eg-lines-in-the-plane | Lines in a finite plane
-Let $p$ be a prime. The invertible $2 \times 2$ matrices over the field $\mathbb{F}_p$ form a group $G$ with $(p^2 - 1)(p^2 - p)$ elements: the first column is any column but $0$, and the second is any column that is not a multiple of the first. Matrices are multiplied with columns, and so they move the lines through $0$ in the plane $\mathbb{F}_p^2$. Any line can be carried to any other, since any column but $0$ is the first column of some invertible matrix.
+Let $p$ be a prime. The invertible $2 \times 2$ matrices over the field $\mathbb{F}_p$ of the residues modulo $p$ form a group $G$ with $(p^2 - 1)(p^2 - p)$ elements: the first column is any column but $0$, and the second is any column that is not a multiple of the first. Matrices are multiplied with columns, and $A(cv) = c(Av)$. So they move the lines through $0$ in the plane $\mathbb{F}_p^2$ of all columns. No other lines are meant here.
 
-Each line has $p - 1$ points besides $0$, so there are $(p^2 - 1)/(p - 1) = p + 1$ lines.
+Let $e_1$ be the column with entries $1$ and $0$. A matrix carries it to its first column. Any column but $0$ is the first column of some invertible matrix. So the line $\langle e_1 \rangle$ of the multiples of $e_1$ can be carried to any line, and hence any line to any other.
 
-Let $e_1$ be the column with entries $1$ and $0$. The line $\langle e_1 \rangle$ of its multiples is carried to itself by the matrices that have $0$ in the lower left corner. They form a subgroup $B$. So the action on the lines is the action on $G/B$.
+Each line has $p - 1$ points besides $0$, and every point besides $0$ lies on exactly one line. So there are $(p^2 - 1)/(p - 1) = p + 1$ [lines][^four].
+
+The line $\langle e_1 \rangle$ is carried to itself by exactly those matrices that have $0$ in the lower left corner. They form a subgroup $B$. So the action on the lines is isomorphic to that on $G/B$.
 :::
 
-::check check-08
+[^four]: ![four-lines]
+  The nine points of $\mathbb{F}_3^2$, with both coordinates among $-1, 0, 1$. The hollow point is $0$. The four lines through $0$ have two more points each. The red one is $\langle e_1 \rangle$.
+
+::drills columns
 
 ## And the right cosets?
 
@@ -178,17 +202,19 @@ $$H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace ,$$
 and by the second to
 
 $$H(1\,3)(1\,2) = \lbrace (1\,2\,3), (2\,3) \rbrace .$$
+
+These are different cosets. So the rule is not well defined.
 :::
 
 :::pause
-For left cosets the $g$ went away when we compared two names. What happens to it here? Two names $a$ and $b$ give the same right coset when $ab^{-1}$ lies in $H$.
+For left cosets the $g$ went away when we compared two names. What happens to it here? Two names $a$ and $b$ give the same right coset exactly when $ab^{-1}$ lies in $H$.
 +++
 Now $(ga)(gb)^{-1} = g(ab^{-1})g^{-1}$ has to lie in $H$. The $g$ stands outside and does not go away. A conjugate of an element of $H$ need not lie in $H$.
 :::
 
 So $g$ should be written on the other side. But there is a second thing to look out for.
 
-::check check-09
+::drills other-side
 
 :::atom grp.actions.right-cosets-need-the-inverse | How a group moves its right cosets
 The rule $g \cdot Ha = Hag^{-1}$ is an action of $G$ on the right cosets of $H$. The map
@@ -205,16 +231,30 @@ Check that the map $aH \mapsto Ha^{-1}$ respects the two actions. Why does it no
 +++
 The coset $aH$ consists of all $ah$, and their inverses are all $h^{-1}a^{-1}$. These form $Ha^{-1}$. So the map takes the inverse of every element, and no name is needed.
 
-Moving first gives $gaH$, which goes to $H(ga)^{-1} = Ha^{-1}g^{-1}$. This is what $g$ makes of $Ha^{-1}$.
+Moving first gives $gaH$, which goes to $H(ga)^{-1} = Ha^{-1}g^{-1}$. This is what $g$ makes of $Ha^{-1}$. And whoever takes inverses twice is back at the beginning, so the map is a bijection.
+
+The last sentence of the statement can be seen in the same way. The cosets $He$ and $Hh$ are equal for $h$ in $H$. If $Hge = Hgh$, then $ghg^{-1}$ lies in $H$. If this holds for all $g$ and $h$, then $H$ is normal.
 :::
 
 So right cosets give the same actions as left cosets, and nothing new.
 
 ## What to take with you
 
-- To describe an action with a single orbit, choose one point and find what leaves it in its place. The group and this subgroup determine the rest.
+- To describe an action with a single orbit, choose one point and find what leaves it in its place. The group and this subgroup determine the rest, up to the names of the points.
 - When a rule is written with a name, ask whether another name would give another result.
 - When a group moves two sets, ask of a map between them whether it respects the movement. If something leaves a point in its place and moves the image, the answer is no.
+
+:::write whole-proof proof | The theorem from memory
+Let $G$ act transitively on $X$, and let $x$ be a point with stabiliser $G_x$. Prove that $gG_x \mapsto g \cdot x$ is an isomorphism of actions from $G/G_x$ to $X$.
++++ hint
+There are four things to show: the rule does not depend on the name $g$, different cosets go to different points, every point is reached, and the map respects the action. Two of them are one calculation, read in two directions.
++++
+For $g$ and $k$ in $G$ the following say the same: $gG_x = kG_x$; $k^{-1}g$ lies in $G_x$; $k^{-1}g \cdot x = x$; $g \cdot x = k \cdot x$. Read from left to right, this shows that the value does not depend on the name of the coset. Read from right to left, it shows that different cosets go to different points.
+
+Every point is some $g \cdot x$, because the action is transitive. So the map is a bijection.
+
+For $k$ in $G$, the coset $k \cdot gG_x = kgG_x$ goes to $kg \cdot x = k \cdot (g \cdot x)$. So the map respects the action.
+:::
 
 ## Problems
 

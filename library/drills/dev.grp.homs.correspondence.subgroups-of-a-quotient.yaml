@@ -1,0 +1,180 @@
+owner: dev.grp.homs.correspondence.subgroups-of-a-quotient
+piles:
+- name: there-and-back
+  title: There and back
+  show: 1
+  place: after the two formulas
+  note: '*Do it with the sets first.* List the kernel and the image. Then follow each set down and up, or up and down, element
+    by element. When you have the numbers, look for a rule: what has been added, and what has been cut off?'
+  items:
+  - id: dev.grp.homs.correspondence.subgroups-of-a-quotient/two-journeys
+    marks: {purpose: there-and-back, capability: apply, about: [grp.homs.image-preimage-formulas], needs: [], world: Z/n,
+      load: 2, belief: Down and up leads back to the set with which one began.}
+    form: numbers
+    question: Let $f \colon \mathbb{Z}/20 \to \mathbb{Z}/20$ be the homomorphism $x \mapsto 5x$. How many elements has each
+      of these sets?
+    rows:
+    - $f^{-1}(f(\lbrace 1 \rbrace))$
+    - $f^{-1}(f(\lbrace 0, 10 \rbrace))$
+    - $f^{-1}(\lbrace 0, 4, 8, 12, 16 \rbrace)$
+    - $f(f^{-1}(B))$, where $B$ consists of all even residues
+    answer:
+    - 5
+    - 10
+    - 5
+    - 2
+    explanation: 'The kernel is $K = \lbrace 0, 4, 8, 12, 16 \rbrace$ and the image is $\lbrace 0, 5, 10, 15 \rbrace$. Down
+      and up adds the kernel: from $\lbrace 1 \rbrace$ we get $1 + K$, and from $\lbrace 0, 10 \rbrace$ all even residues.
+      The elements with $5x$ in $K$ are those with $5x = 0$, since $K$ and the image have only $0$ in common, and they form
+      $K$ again. Up and down cuts off what is not reached: of the even residues only $0$ and $10$ are values of $f$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsOfAQuotient.lean
+      declaration: Arche.Drills.Items.SubgroupsOfAQuotient.two_journeys
+      scope: 'For x ↦ 5x on the residues modulo 20, proves the four numbers 5, 10, 5 and 2, the kernel and the image, and
+        the sets behind the numbers: 1 + K, the even residues, K again, and {0, 10}. Also proves that K and the image have
+        only 0 in common.'
+- name: ask-below
+  title: Ask it in the quotient
+  show: 2
+  place: after normality above and below
+  note: '*Look for a small group that fails.* If you suspect that a property of $H/N$ says too little about $H$, try groups
+    with four or six elements. If you believe that it says enough, find the reason.'
+  items:
+  - id: dev.grp.homs.correspondence.subgroups-of-a-quotient/which-questions-move
+    marks: {purpose: ask-it-below, capability: recognise, about: [grp.homs.correspondence], needs: [], world: any, load: 2,
+      belief: A subgroup and its image in the quotient have the same properties.}
+    form: choice
+    many: true
+    question: Let $N$ be a normal subgroup of $G$, and let $H$ be a subgroup of $G$ with $N \subseteq H$. Which statements
+      about $H$ in $G$ are true if and only if the same statement is true about $H/N$ in $G/N$, whatever $G$, $N$ and $H$
+      are?
+    options:
+    - The subgroup is not the whole group, and no other subgroup lies between the two.
+    - The subgroup is normal.
+    - The subgroup is cyclic.
+    - The subgroup has index $7$.
+    - The subgroup is abelian.
+    notes:
+    - ''
+    - ''
+    - Take a group with four elements that is not cyclic, and divide it by a subgroup with two.
+    - ''
+    - What do you get if you divide $S_3$ by its subgroup of order three?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A subgroup strictly between $H$ and $G$ contains $N$, so it corresponds to one strictly between $H/N$ and
+      $G/N$. Normality and indices are the same above and below. But let $H = G$ be the group of the four pairs of residues
+      modulo $2$, and let $N$ consist of $(0, 0)$ and $(1, 0)$. Then $H/N$ has two elements and is cyclic, and $H$ is not.
+      And for $H = G = S_3$ and $N$ of order $3$ the quotient is abelian, and $H$ is not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsOfAQuotient.lean
+      declaration: Arche.Drills.Items.SubgroupsOfAQuotient.which_questions_move
+      scope: For every group G, finite or not, every normal subgroup N and every subgroup H that contains N, proves that
+        the statements about a subgroup in between, normality and index 7 hold for H exactly when they hold for H/N, and
+        that all indices agree (every infinite index counts as one value). Refutes the same for cyclic and for abelian with
+        the two examples of the explanation.
+  - id: dev.grp.homs.correspondence.subgroups-of-a-quotient/how-many-subgroups
+    marks: {purpose: count-subgroups-of-a-quotient, capability: apply, about: [grp.homs.correspondence], needs: [], world: several,
+      load: 2, belief: To find the subgroups of a quotient one must first multiply its cosets.}
+    form: numbers
+    question: How many subgroups has the quotient group?
+    rows:
+    - $\mathbb{Z}/36\mathbb{Z}$
+    - $2\mathbb{Z}/32\mathbb{Z}$
+    - $\mathbb{Z}/60$ modulo the subgroup generated by $10$
+    - $G/N$, if it is isomorphic to $S_3$
+    answer:
+    - 9
+    - 5
+    - 4
+    - 6
+    explanation: The subgroups of $\mathbb{Z}$ that contain $36\mathbb{Z}$ are the $d\mathbb{Z}$ with a positive $d$ that
+      divides $36$, and there are nine such $d$. Between $32\mathbb{Z}$ and $2\mathbb{Z}$ lie the multiples of $2, 4, 8,
+      16$ and $32$. The subgroups of $\mathbb{Z}/60$ that contain $10$ are generated by $1, 2, 5$ and $10$. And $S_3$ has
+      the trivial subgroup, three of order $2$, one of order $3$, and itself.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsOfAQuotient.lean
+      declaration: Arche.Drills.Items.SubgroupsOfAQuotient.how_many_subgroups
+      scope: 'Proves that the first three quotient groups, built as quotients, have 9, 5 and 4 subgroups, and proves the
+        lists of the explanation: the subgroups of ℤ above 36ℤ, those between 32ℤ and 2ℤ, those of ℤ/60 that contain 10,
+        and the six subgroups of S₃ by order. For the last line it treats one quotient that is isomorphic to S₃, that of
+        S₄ by its normal subgroup of order 4; that isomorphic groups have equally many subgroups is left to the reader.'
+- name: match
+  title: Which subgroup lies above?
+  show: 1
+  place: after the square and its half turn
+  note: '*Go up by taking all members.* A subgroup of the quotient is a set of cosets. The subgroup above consists of all
+    elements that lie in one of these cosets. How does the number of elements change?'
+  items:
+  - check: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-06
+    marks: {purpose: match-above-and-below, needs: [], world: D4, load: 2}
+- name: shadow
+  title: The same image
+  show: 1
+  place: after what the quotient shows of a subgroup
+  note: '*What can the quotient not see?* Two elements that differ by a factor from $N$ have the same image. Ask for each
+    subgroup which cosets of $N$ it meets, and forget how often it meets them.'
+  items:
+  - id: dev.grp.homs.correspondence.subgroups-of-a-quotient/same-image
+    marks: {purpose: same-image, capability: apply, about: [grp.homs.image-preimage-formulas, grp.homs.false-correspondence-all-subgroups],
+      needs: [], world: any, load: 2, belief: Different subgroups have different images.}
+    form: choice
+    many: true
+    question: Let $N$ be a normal subgroup of $G$, and let $H$ be any subgroup of $G$. Which of these subgroups have the
+      same image in $G/N$ as $H$, whatever $G$, $N$ and $H$ are?
+    options:
+    - $HN$
+    - $H \cap N$
+    - $nHn^{-1}$ for an element $n$ of $N$
+    - $gHg^{-1}$ for an arbitrary element $g$ of $G$
+    - $G$
+    notes:
+    - ''
+    - Where do all elements of $N$ go?
+    - ''
+    - What does conjugation by $gN$ do in the quotient?
+    - Take for $H$ the trivial subgroup, and for $N$ not the whole group.
+    answer:
+    - 0
+    - 2
+    explanation: The element $hn$ lies in the coset $hN$, so $HN$ meets the same cosets as $H$. If $n$ lies in $N$, its
+      coset is the identity of $G/N$, so $nhn^{-1}$ has the same image as $h$. For another $g$ the image is conjugated by
+      $gN$, and may become a different subgroup. All elements of $H \cap N$ go to the identity. And $G$ goes to the whole
+      of $G/N$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsOfAQuotient.lean
+      declaration: Arche.Drills.Items.SubgroupsOfAQuotient.same_image
+      scope: For every group G, normal subgroup N and subgroup H, finite or not, proves that HN and nHn⁻¹ with n in N have
+        the same image as H. Refutes the same for H ∩ N, for gHg⁻¹ with an arbitrary g, and for G, by examples in S₃ with
+        trivial N. Also proves what the explanation says about each image.
+- name: not-onto
+  title: If something is missed
+  show: 1
+  place: after the map that is not onto
+  note: '*Normal in which group?* To say that a subgroup is normal, one must say in which group. For an image there are
+    two candidates, the group of all values and the group in which the values lie.'
+  items:
+  - id: dev.grp.homs.correspondence.subgroups-of-a-quotient/image-of-normal
+    marks: {purpose: image-of-a-normal-subgroup, capability: apply, about: [grp.homs.preimage-of-subgroup, grp.homs.correspondence-for-surjections],
+      needs: [], world: S3, load: 2, belief: A homomorphism carries normal subgroups to normal subgroups.}
+    form: yesno
+    question: Let $f \colon G \to Q$ be a homomorphism, and let $A$ be a normal subgroup of $G$. Must $f(A)$ be normal in
+      $Q$?
+    answer: false
+    explanation: Let $G$ have the two elements $e$ and $(1\,2)$, and let $f$ send each of them to itself in $S_3$. Then
+      $A = G$ is normal in $G$, but its image is not normal in $S_3$. The image $f(A)$ is always normal in the group of
+      all values, for $f(g)f(a)f(g)^{-1} = f(gag^{-1})$. So if $f$ reaches all of $Q$, the answer is yes. For preimages
+      no such condition is needed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsOfAQuotient.lean
+      declaration: Arche.Drills.Items.SubgroupsOfAQuotient.image_of_normal
+      scope: Refutes the general claim with the example of the explanation, e and (1 2) sent to themselves in S₃. For all
+        groups and homomorphisms, proves that f(A) is normal in the group of all values, that it is normal in Q if f reaches
+        all of Q, and that preimages of normal subgroups are normal.

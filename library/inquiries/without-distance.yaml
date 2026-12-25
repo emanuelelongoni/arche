@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: remainders
+  title: What remainders can see
+  question: |-
+    Take the integers, and call a set open if with each of its elements $a$ it contains all $a + kd$, with $k$ an integer, for some $d \ge 1$. An integer $a$ touches a set $S$ if every open set that contains $a$ contains an element of $S$. In words: whatever $d$ one chooses, some element of $S$ leaves the same remainder as $a$ when divided by $d$.
+
+    1. For each of these sets find the integers that touch it but do not belong to it: the powers $1, 2, 4, 8, \dots$; the squares $0, 1, 4, 9, \dots$; the numbers $1!, 2!, 3!, \dots$; the positive integers; the prime numbers.
+    2. Say each result as a sentence on remainders, for a reader who has never heard of a topology. Which of your sentences are easier to find with the topology, and which are easier without?
+    3. For one of the sets you will need a theorem on numbers that you may not know. Say exactly which statement you need, prove what you can without it, and find out whether it is known.
+    4. Now allow only those $d$ that are powers of one prime. What changes in your list?
+  good:
+    - "For each integer that does not touch the set there is one $d$ that shows it."
+    - "It is clear which results are proved, which are quoted, and which are guesses."
+    - "The sentences on remainders can be checked with small numbers, and somebody has done it."
+  note: |-
+    If an integer is not a square, there is a $d$ such that no square leaves the same remainder. You do not need a deep theorem for this. Look at how often each prime divides the number, and then at the sign.
+  why: |-
+    *A space made of arithmetic.* The primes made this topology interesting once. Here you ask it questions of your own, and it answers with facts about numbers.
+- id: letters
+  title: Sorting the alphabet
+  question: |-
+    Draw the capital letters of a plain alphabet, or the ten digits, with lines that have no thickness. Each becomes a subset of the plane, and so a space.
+
+    1. Sort them, so that two stand in the same group exactly if they are homeomorphic. Say how you draw the doubtful ones.
+    2. For two letters in the same group describe a homeomorphism. For two different groups give a property that a homeomorphism has to respect, and that tells them apart. How few properties are enough for your whole list?
+    3. Draw two figures that no property of your list tells apart, although they are different. Then find a new property that does.
+    4. What if the lines are thick, as with a brush? Which letters become the same?
+  good:
+    - "The properties are said with continuous maps and open sets, and not with corners, lengths or the word end."
+    - "Each property is tried on a drawing where it could fail."
+    - "The figures of the third part are as small as possible, and the reason is given."
+  note: |-
+    A point that lies on every walk between two others is one such property. If two figures have the same number of points without it, take away one point, or two, and count the pieces that are left.
+  why: |-
+    *From a feeling to a proof.* Everyone sees that O and T are different. To say why, in words that survive every bending, is the beginning of a subject.
+- id: roads
+  title: A town and its roads
+  question: |-
+    Take a network that you know: streets with some of them one way, web pages and their links, or people and whom they would ask for advice. Let an arrow from $x$ to $y$ say that one can go from $x$ to $y$ in one step.
+
+    1. There are at least two honest ways to say which sets lie *around* a place $x$: all places that can be reached in one step belong to them, or all that can be reached in any number of steps. Which of the rules for neighbourhoods holds in each case? What are the open sets?
+    2. Two networks can give the same open sets. When does this happen? What has been forgotten, and what is kept?
+    3. Which maps between two networks are continuous? Compare them with the maps that carry each arrow to an arrow.
+    4. Suppose that each arrow also takes some time. Is there a distance behind it? Which rule for distances is in danger, and what can one still do without it?
+  good:
+    - "A small network with a drawing shows each failure of a rule."
+    - "The answer to the second part is an if and only if, with a proof."
+    - "It is said for what question about the network the open sets are the right tool, and for what question they are useless."
+  note: |-
+    With one way streets it can happen that one place can be reached from another and not the other way round. Do your open sets still see this?
+  why: |-
+    *The same idea in two trades.* Whoever studies networks speaks of what can be reached. Whoever studies spaces speaks of what cannot be kept apart. For finite sets these are one subject.

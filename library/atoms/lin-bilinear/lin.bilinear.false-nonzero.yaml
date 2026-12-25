@@ -1,0 +1,19 @@
+id: lin.bilinear.false-nonzero
+kind: refuted-claim
+cluster: lin-bilinear
+status: draft
+title: Is a tensor product of nonzero groups different from zero?
+gist: Over a ring that is not a field, two factors can destroy each other.
+body: Let $M$ and $N$ be abelian groups with $M\ne0$ and $N\ne0$. Then $M\otimes_{\mathbb Z}N\ne0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.tensor.product
+  capability: read
+  reason: Know the tensor product over a ring.
+relations:
+- relation: contrasts-with
+  target: lin.multilinear.tensor-basis
+  reason: There the numbers form a field, and the dimensions multiply.

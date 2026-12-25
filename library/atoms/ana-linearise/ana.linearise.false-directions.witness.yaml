@@ -1,0 +1,51 @@
+id: ana.linearise.false-directions.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: A ridge along a parabola
+gist: Every line through the origin leaves the parabola for a while, so no line notices what happens on it.
+body: |-
+  Let $f(x,y)=1$ if $y=x^2$ and $x\ne0$, and $f(x,y)=0$ otherwise.
+
+  *Along every line*
+
+  Let $v=(p,q)$. The point $tv$ with $t\ne0$ lies on the ridge only if $tq=t^2p^2$ and $p\ne0$, that is if $t=\frac q{p^2}$. This is at most one value of $t$. So $f(tv)=0$ for all $t\ne0$ that are close enough to $0$, and the limit is $0$ for every $v$. The linear map $A=0$ has the property.
+
+  *Not differentiable*
+
+  The points $(\frac1n,\frac1{n^2})$ tend to $0$, and there $f=1$, but $f(0,0)=0$. So $f$ is not even continuous at $0$.
+
+  *Where the argument breaks*
+
+  For each direction the error is small for $|t|$ below some bound. This bound depends on the direction. For $v=(1,q)$ with $q>0$ it is $q$, and it tends to $0$ as $v$ turns towards the axis. The definition of the derivative asks for one $\delta$ for all directions, so for a uniform limit.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.linearise.false-directions
+requires:
+- atom: ana.linearise.false-directions
+  capability: read
+  reason: Find a function with derivatives along all lines that is not differentiable.
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: A differentiable function is continuous.
+relations:
+- relation: contrasts-with
+  target: ana.linearise.partials
+  reason: Continuous partial derivatives are enough.
+parts:
+- id: along-every-line
+  title: Along every line
+- id: not-differentiable
+  title: Not differentiable
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/FalseDirections.lean
+  declaration: Arche.Lessons.First.W5Linearise.FalseDirections.refuted
+  scope: 'The claim is stated as a proposition and refuted by the function that is 1 on the parabola without the
+    origin, with A = 0: the only possible value t = q/p² is in on_ridge, and the points (1/n, 1/n²) show that f
+    is not continuous at 0, so no linear map is its derivative there. The last paragraph is made precise in bound_is_q
+    and no_common_bound (the bound q for (1,q), and no common δ) and in uniform_in_directions (differentiability
+    at 0 means a limit that is uniform over the directions of length 1).'

@@ -1,0 +1,74 @@
+id: nt.whole.trace-form.proof
+kind: proof
+cluster: nt-whole
+status: draft
+title: No number has trace zero against everything
+gist: The trace of a number times its inverse is the degree, and this is not zero.
+body: |-
+  *The idea*
+
+  The matrix of the traces belongs to a product: it pairs two numbers $x$ and $y$ to the rational number $\operatorname{Tr}(xy)$. If the list is a basis, the determinant vanishes only if some number other than $0$ is paired to $0$ with every number. There is no such number.
+
+  *The argument*
+
+  *Step 1.* If $b_j'=\sum_ic_{ij}b_i$, then $\operatorname{disc}(b')=\det(C)^2\operatorname{disc}(b)$. Let $G$ be the matrix of the $\operatorname{Tr}(b_ib_j)$. As the trace is linear, $\operatorname{Tr}(b_i'b_j')=\sum_{k,l}c_{ki}\operatorname{Tr}(b_kb_l)c_{lj}$. So the new matrix is $C^{\mathsf T}GC$. This is (b).
+
+  *Step 2.* If $b_1,\ldots,b_n$ is a basis, then $\det G\ne0$. Let $x$ be a rational column with $Gx=0$, and put $\beta=\sum_jx_jb_j$. Then $\operatorname{Tr}(b_i\beta)=0$ for all $i$, and so $\operatorname{Tr}(\gamma\beta)=0$ for all $\gamma\in K$. If $\beta\ne0$, take $\gamma=\beta^{-1}$ and get $\operatorname{Tr}(1)=n\ne0$, a contradiction. So $\beta=0$, and $x=0$ because the $b_j$ are independent. Hence $\det G\ne0$.
+
+  *Step 3.* If $b_1,\ldots,b_n$ is not a basis, then $\det G=0$. The $n$ elements are then dependent, so $\sum_jx_jb_j=0$ for a rational column $x\ne0$. Hence $Gx=0$. With the second step this is (a).
+
+  *Step 4.* We have $\det G=\det(\sigma_k(b_j))^2$. Let $S$ be the matrix with the entry $\sigma_k(b_j)$ in row $k$ and column $j$. By [[nt.whole.conjugates]] $\operatorname{Tr}(b_ib_j)=\sum_k\sigma_k(b_i)\sigma_k(b_j)$, so $G=S^{\mathsf T}S$. If all $b_j$ lie in $\mathcal O_K$, so do the products $b_ib_j$, and their traces are integers by [[nt.whole.norm-integral]]. Then $\det G$ is an integer. This is (c).
+
+  *Step 5.* For $b_j=\theta^{j-1}$ the discriminant is the product of all $(\sigma_i(\theta)-\sigma_j(\theta))^2$ with $i<j$. The row $k$ of $S$ consists of the powers of $\sigma_k(\theta)$. So [[lin.exterior.vandermonde]] gives $\det S=\prod_{i<j}(\sigma_j(\theta)-\sigma_i(\theta))$. The degree of $m$ is $n$, so by [[nt.whole.conjugates]] the $\sigma_k(\theta)$ are the roots of $m$, each once. So the product is the discriminant of $m$. This is (d). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.whole.trace-form
+requires:
+- atom: nt.whole.norm
+  capability: apply
+  reason: The trace is linear, and the trace of 1 is the degree.
+- atom: nt.whole.conjugates
+  capability: apply
+  reason: Write the trace as the sum of the images.
+- atom: nt.whole.norm-integral
+  capability: apply
+  reason: The trace of an algebraic integer is an integer.
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: Evaluate the determinant of the powers of n numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $b_j'=\sum_ic_{ij}b_i$, then $\operatorname{disc}(b')=\det(C)^2\operatorname{disc}(b)$.
+  title: Changing the list
+- id: s2
+  output: If $b_1,\ldots,b_n$ is a basis, then $\det G\ne0$.
+  title: Bases have a discriminant other than zero
+- id: s3
+  output: If $b_1,\ldots,b_n$ is not a basis, then $\det G=0$.
+  title: Lists that are not bases
+- id: s4
+  output: We have $\det G=\det(\sigma_k(b_j))^2$.
+  title: The square of a determinant
+- id: s5
+  output: For $b_j=\theta^{j-1}$ the discriminant is the product of all $(\sigma_i(\theta)-\sigma_j(\theta))^2$
+    with $i<j$.
+  title: Powers of one number
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/TraceForm.lean
+  declaration: Arche.Lessons.First.W8Whole.TraceForm.trace_form
+  scope: 'All four parts, by the five steps of the prose: the new matrix is CᵀGC; a basis has a discriminant other
+    than zero because the trace of β⁻¹β is the degree; dependent elements give a vector in the kernel of G; G =
+    SᵀS with the matrix S of the images; Vandermonde''s determinant for the powers. The field is any field of finite
+    degree over ℚ, not a subfield of ℂ, and σ is a list of all its homomorphisms to ℂ without repetition. In (d)
+    the discriminant of the minimal polynomial is the product over its complex roots, which are shown to be the
+    images of θ, each once. That the trace is the sum of the images and that the trace of an algebraic integer is
+    an integer is taken from Mathlib.'

@@ -1,0 +1,168 @@
+import Arche.Lessons.First.G1Between.Gap
+
+set_option autoImplicit false
+
+namespace Arche.Developments.SeaAndGarden.Claim1
+
+open Arche.Lessons.First.G1Between
+
+/-!
+Certificate for the claim `m1` of `dev.geo.between.wall.sea-and-garden`, stated in the section
+"There is no room". The plane is `Fin 2 → ℝ`; the point `p` has the coordinates `p 0` and `p 1`.
+-/
+
+/-- The sea: the half-plane `y ≤ 0`. -/
+def sea : Set (Fin 2 → ℝ) := {p | p 1 ≤ 0}
+
+/-- The garden: the points with `x > 0` and `y ≥ 1/x`. -/
+def garden : Set (Fin 2 → ℝ) := {p | 0 < p 0 ∧ 1 / p 0 ≤ p 1}
+
+/-- The line through `P` with the direction `v`. It is a line if `v ≠ 0`. -/
+def line (P v : Fin 2 → ℝ) : Set (Fin 2 → ℝ) := {p | ∃ t : ℝ, p = P + t • v}
+
+/-- The hyperplane `f = 0` is a wall between `A` and `B`: the affine function `f` is not constant,
+`f ≤ 0` on `A` and `f ≥ 0` on `B`. -/
+def IsWall (f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ) (A B : Set (Fin 2 → ℝ)) : Prop :=
+  (∃ P Q, f P ≠ f Q) ∧ (∀ p ∈ A, f p ≤ 0) ∧ ∀ p ∈ B, 0 ≤ f p
+
+/-- The circle around `P` with the radius `r`, the border only. -/
+def circle (P : Fin 2 → ℝ) (r : ℝ) : Set (Fin 2 → ℝ) :=
+  {p | (p 0 - P 0) ^ 2 + (p 1 - P 1) ^ 2 = r ^ 2}
+
+theorem garden_eq : garden = Gap.B := by
+  ext p
+  refine and_congr_right fun h => ?_
+  rw [div_le_iff₀ h, mul_comm]
+
+/-- A line that is not horizontal has a point at every height. -/
+theorem line_height {P v : Fin 2 → ℝ} (hv : v 1 ≠ 0) (c : ℝ) : ∃ p ∈ line P v, p 1 = c :=
+  ⟨P + ((c - P 1) / v 1) • v, ⟨_, rfl⟩, by simp [div_mul_cancel₀ _ hv]⟩
+
+/-- A horizontal line is a line `y = c`. -/
+theorem line_horizontal {P v : Fin 2 → ℝ} (hv : v ≠ 0) (h : v 1 = 0) :
+    line P v = {p | p 1 = P 1} := by
+  have h0 : v 0 ≠ 0 := fun h0 => hv (by funext i; fin_cases i <;> assumption)
+  ext p
+  constructor
+  · rintro ⟨t, rfl⟩
+    simp [h]
+  · intro hp
+    have hp : p 1 = P 1 := hp
+    refine ⟨(p 0 - P 0) / v 0, ?_⟩
+    funext i
+    fin_cases i
+    · simp [div_mul_cancel₀ _ h0]
+    · simp [h, hp]
+
+theorem on_fence {c : ℝ} (hc : 0 < c) : ![1 / c, c] ∈ garden :=
+  ⟨by simpa using hc, by simp⟩
+
+theorem below_fence {c : ℝ} (hc : 0 < c) : ![2 / c, c / 2] ∈ garden :=
+  ⟨by simpa using hc, by simp⟩
+
+/-- Every line has a point in the sea or in the garden. -/
+theorem line_meets {P v : Fin 2 → ℝ} (hv : v ≠ 0) : ∃ p ∈ line P v, p ∈ sea ∨ p ∈ garden := by
+  by_cases h : v 1 = 0
+  · rw [line_horizontal hv h]
+    rcases le_or_gt (P 1) 0 with hc | hc
+    · exact ⟨P, rfl, Or.inl hc⟩
+    · exact ⟨_, by simp, Or.inr (on_fence hc)⟩
+  · obtain ⟨p, hp, h0⟩ := line_height (P := P) h 0
+    exact ⟨p, hp, Or.inl h0.le⟩
+
+/-- The zeros of an affine function that is not constant contain a line (they are one). -/
+theorem line_in_zeros (f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ) (hf : ∃ P Q, f P ≠ f Q) :
+    ∃ P v, v ≠ 0 ∧ line P v = {p | f p = 0} := by
+  obtain ⟨a, b, c, h⟩ := Separation.affine_plane f
+  have hab : 0 < a ^ 2 + b ^ 2 := by
+    by_contra hn
+    have ha : a = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+    have hb : b = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+    obtain ⟨P, Q, hPQ⟩ := hf
+    exact hPQ (by rw [h, h, ha, hb]; ring)
+  have hn := hab.ne'
+  refine ⟨![-c * a / (a ^ 2 + b ^ 2), -c * b / (a ^ 2 + b ^ 2)], ![-b, a], fun h0 => ?_, ?_⟩
+  · have h1 : -b = 0 := congrFun h0 0
+    have h2 : a = 0 := congrFun h0 1
+    rw [neg_eq_zero.1 h1, h2] at hab
+    norm_num at hab
+  · ext p
+    change p ∈ line _ _ ↔ f p = 0
+    rw [h]
+    constructor
+    · rintro ⟨t, rfl⟩
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      field_simp
+      ring
+    · intro hp
+      refine ⟨(a * p 1 - b * p 0) / (a ^ 2 + b ^ 2), ?_⟩
+      funext i
+      fin_cases i
+      · simp only [Fin.zero_eta, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero]
+        field_simp
+        linear_combination a * hp
+      · simp only [Fin.mk_one, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_one,
+          Matrix.cons_val_fin_one]
+        field_simp
+        linear_combination b * hp
+
+/-- An affine function that is `≤ 0` in the centre and `≥ 0` on the circle is constant. -/
+theorem circle_const (f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ) {P : Fin 2 → ℝ} {r : ℝ} (hr : 0 < r)
+    (h0 : f P ≤ 0) (h1 : ∀ p ∈ circle P r, 0 ≤ f p) (Q R : Fin 2 → ℝ) : f Q = f R := by
+  obtain ⟨a, b, c, h⟩ := Separation.affine_plane f
+  rw [h] at h0
+  have e1 := h1 ![P 0 + r, P 1] (by simp [circle])
+  have e2 := h1 ![P 0 - r, P 1] (by simp [circle])
+  have e3 := h1 ![P 0, P 1 + r] (by simp [circle])
+  have e4 := h1 ![P 0, P 1 - r] (by simp [circle])
+  rw [h] at e1 e2 e3 e4
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at e1 e2 e3 e4
+  have ha : a * r = 0 := by linarith
+  have hb : b * r = 0 := by linarith
+  rw [h, h, (mul_eq_zero.1 ha).resolve_right hr.ne', (mul_eq_zero.1 hb).resolve_right hr.ne']
+  ring
+
+/-- The claim `m1`. -/
+theorem certificate :
+    -- both sets are closed and convex, and they have no common point
+    (IsClosed sea ∧ IsClosed garden ∧ Convex ℝ sea ∧ Convex ℝ garden ∧ sea ∩ garden = ∅) ∧
+    -- a line that is not horizontal meets the sea; a horizontal line is a line `y = c`
+    (∀ P v : Fin 2 → ℝ, v 1 ≠ 0 → (line P v ∩ sea).Nonempty) ∧
+    (∀ P v : Fin 2 → ℝ, v ≠ 0 → v 1 = 0 → line P v = {p | p 1 = P 1}) ∧
+    -- for `c ≤ 0` the line `y = c` lies in the sea
+    (∀ c : ℝ, c ≤ 0 → {p : Fin 2 → ℝ | p 1 = c} ⊆ sea) ∧
+    -- for `c > 0` the point `(2/c, c/2)` of the garden is below the line `y = c`, and the point
+    -- `(1/c, c)` of the garden is on it
+    (∀ c : ℝ, 0 < c → (![2 / c, c / 2] ∈ garden ∧ c / 2 < c) ∧
+      ![1 / c, c] ∈ garden ∩ {p : Fin 2 → ℝ | p 1 = c}) ∧
+    -- so every line touches one of the sets; the hyperplanes `f = 0` of the plane are lines
+    (∀ P v : Fin 2 → ℝ, v ≠ 0 → (line P v ∩ (sea ∪ garden)).Nonempty) ∧
+    (∀ f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ, (∃ P Q, f P ≠ f Q) →
+      (∃ P v, v ≠ 0 ∧ line P v = {p | f p = 0}) ∧ ({p | f p = 0} ∩ (sea ∪ garden)).Nonempty) ∧
+    -- the line `y = 0` is a wall
+    (∃ f, IsWall f sea garden ∧ {p | f p = 0} = {p : Fin 2 → ℝ | p 1 = 0}) ∧
+    -- a point and a circle around it have no wall
+    ∀ (P : Fin 2 → ℝ) (r : ℝ), 0 < r →
+      ¬ ∃ f, IsWall f {P} (circle P r) ∨ IsWall f (circle P r) {P} := by
+  have meets : ∀ P v : Fin 2 → ℝ, v ≠ 0 → (line P v ∩ (sea ∪ garden)).Nonempty := fun P v hv =>
+    let ⟨p, h1, h2⟩ := line_meets (P := P) hv
+    ⟨p, h1, h2⟩
+  refine ⟨⟨Gap.A_closed, garden_eq ▸ Gap.B_closed, Gap.A_convex, garden_eq ▸ Gap.B_convex,
+    garden_eq ▸ Gap.no_common⟩, fun P v hv => ?_, fun P v => line_horizontal, fun c hc p hp => ?_,
+    fun c hc => ⟨⟨below_fence hc, half_lt_self hc⟩, on_fence hc, by simp⟩, meets, fun f hf => ?_,
+    ⟨(LinearMap.proj 1 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ).toAffineMap, ⟨⟨![0, 1], 0, by simp⟩,
+      fun p hp => hp, fun p hp => ?_⟩, rfl⟩, ?_⟩
+  · obtain ⟨p, hp, h0⟩ := line_height (P := P) hv 0
+    exact ⟨p, hp, h0.le⟩
+  · exact (show p 1 = c from hp).trans_le hc
+  · obtain ⟨P, v, hv, h⟩ := line_in_zeros f hf
+    exact ⟨⟨P, v, hv, h⟩, h ▸ meets P v hv⟩
+  · rw [garden_eq] at hp
+    exact (Gap.B_pos hp).le
+  · rintro P r hr ⟨f, ⟨⟨Q, R, hQR⟩, h1, h2⟩ | ⟨⟨Q, R, hQR⟩, h1, h2⟩⟩
+    · exact hQR (circle_const f hr (h1 P rfl) h2 Q R)
+    · refine hQR (neg_injective ?_)
+      exact circle_const (-f) hr (by simpa using h2 P rfl) (fun p hp => by simpa using h1 p hp) Q R
+
+end Arche.Developments.SeaAndGarden.Claim1

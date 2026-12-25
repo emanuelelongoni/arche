@@ -1,0 +1,59 @@
+id: top.homotopy.deformation.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Move along segments, and move twice
+gist: The last moment of a deformation is an inverse up to homotopy, and points move along segments that avoid what
+  is missing.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $H$ be a deformation as in the definition, $i:A\to X$ the inclusion, and $r:X\to A$ the map $r(x)=H(x,1)$. By [[top.built.subspace-map]] $r$ is continuous. We have $r\circ i=\mathrm{id}_A$, and equal maps are homotopic. The map $H$ is a homotopy from $\mathrm{id}_X$ to $i\circ r$. So $r$ is a homotopy inverse of $i$. (A homotopy can be run backwards, by $(x,t)\mapsto H(x,1-t)$, so its direction does not matter.)
+
+  *Step 2.* Part (b) holds. Let $H$ deform $X$ into $B$, let $K$ deform $B$ into $A$, and let $r(x)=H(x,1)\in B$. Define
+  $$L(x,t)=H(x,2t)\ \text{ for }t\le\tfrac12,\qquad L(x,t)=K(r(x),2t-1)\ \text{ for }t\ge\tfrac12 .$$
+  For $t=\tfrac12$ both formulas give $r(x)$, since $K(b,0)=b$ for $b\in B$. The two parts of $X\times[0,1]$ are closed, so $L$ is continuous by [[top.built.patching]]. We have $L(x,0)=x$ and $L(x,1)=K(r(x),1)\in A$. For $a\in A$ we have $a\in B$, so $H(a,2t)=a$ and $r(a)=a$, and $K(a,2t-1)=a$. So $L(a,t)=a$ for all $t$.
+
+  *Step 3.* Part (c) holds. Put $H(x,t)=(1-t)x+tc$. This point lies on the segment from $c$ to $x$, so in $X$. The map is continuous, $H(x,0)=x$, $H(x,1)=c$ and $H(c,t)=c$.
+
+  *Step 4.* Part (d) holds. For $x\ne0$ put
+  $$H(x,t)=(1-t)x+t\,\frac{x}{|x|}=\Bigl(1-t+\frac{t}{|x|}\Bigr)x .$$
+  The factor in brackets is positive, because $1-t$ and $t/|x|$ are not negative and not both $0$. So $H(x,t)\ne0$. The map is continuous, since $|x|\ne0$. We have $H(x,0)=x$ and $|H(x,1)|=1$, and if $|x|=1$, then $H(x,t)=x$ for all $t$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.homotopy.deformation
+requires:
+- atom: top.homotopy.equivalence
+  capability: apply
+  reason: A homotopy equivalence has an inverse up to homotopy on both sides.
+- atom: top.built.patching
+  capability: apply
+  reason: Two continuous maps on two closed parts that agree where they meet give a continuous map.
+- atom: top.built.subspace-map
+  capability: apply
+  reason: A map into a part is continuous exactly if it is continuous as a map into the space.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inclusion is a homotopy equivalence
+- id: s2
+  output: Part (b) holds.
+  title: One deformation after the other
+- id: s3
+  output: Part (c) holds.
+  title: A set seen from one point
+- id: s4
+  output: Part (d) holds.
+  title: The sphere
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Retracts.lean
+  declaration: Arche.Lessons.First.W4Topology.Retracts.deformation
+  scope: Parts (a) to (d) in the four steps of the prose, for all spaces X, all subsets A (closed or not) and all
+    n, including n = 0. The deformation H is written out as a continuous map on X × [0,1], and homotopy equivalence
+    is that of top.homotopy.equivalence, with the last moment of H as the inverse; in (b) the map L is patched from
+    two closed pieces by the certificate of top.built.patching.

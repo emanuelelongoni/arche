@@ -1,0 +1,205 @@
+owner: dev.grp.classification.order-p-squared-q.two-runs
+piles:
+- name: allowed-numbers
+  title: What the counts allow
+  show: 2
+  place: after the primes for which it happens
+  note: '*Two conditions on one number.* The number of Sylow subgroups divides the part of the order that is prime to $p$,
+    and it leaves the remainder $1$ on division by $p$. Often only the number $1$ is left.'
+  items:
+  - id: dev.grp.classification.order-p-squared-q.two-runs/largest-number-allowed
+    marks: {purpose: numbers-that-sylow-allows, capability: apply, about: [grp.sylow.counting], needs: [], world: any, load: 1,
+      belief: 'The larger the subgroup, the fewer there are.'}
+    form: numbers
+    question: If a group has $p^km$ elements and the prime $p$ does not divide $m$, the number of its subgroups with $p^k$
+      elements divides $m$ and is $1$ modulo $p$. What is the largest number that these two conditions allow?
+    rows:
+    - subgroups of order $5$ in a group with $20$ elements
+    - subgroups of order $4$ in a group with $20$ elements
+    - subgroups of order $9$ in a group with $18$ elements
+    - subgroups of order $2$ in a group with $18$ elements
+    answer:
+    - 1
+    - 5
+    - 1
+    - 9
+    explanation: For $20$ the number of subgroups of order $5$ divides $4$ and is $1$ modulo $5$, so it is $1$. The number
+      of those of order $4$ divides $5$ and is odd, so it is $1$ or $5$. For $18$ the number of subgroups of order $9$ divides
+      $2$ and is $1$ modulo $3$, so it is $1$. The number of those of order $2$ divides $9$ and is odd. So it is $1$, $3$
+      or $9$. All these numbers occur in some group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
+      declaration: Arche.Drills.Items.TwoRunsPSquaredQ.largest_number_allowed
+      scope: The two conditions leave only 1 for order 5 and 1 or 5 for order 4 in groups with 20 elements, and only 1 for
+        order 9 and 1, 3 or 9 for order 2 in groups with 18 elements, so the largest numbers are 1, 5, 1 and 9. In every
+        group with 20 or 18 elements the numbers of subgroups satisfy these conditions. Each number allowed occurs in some
+        group.
+  - id: dev.grp.classification.order-p-squared-q.two-runs/orders-that-force-abelian
+    marks: {purpose: orders-that-force-abelian, capability: recognise, about: [grp.sylow.order-p2q-normal-sylow, grp.pgroups.order-p-squared],
+      needs: [], world: any, load: 3, belief: One normal Sylow subgroup is enough to make the group abelian.}
+    form: choice
+    many: true
+    question: For which of these numbers is every group with that many elements abelian?
+    options:
+    - $45 = 3^2 \cdot 5$
+    - $20 = 2^2 \cdot 5$
+    - $63 = 3^2 \cdot 7$
+    - $153 = 3^2 \cdot 17$
+    - $75 = 5^2 \cdot 3$
+    notes:
+    - ''
+    - How many symmetries has a regular polygon with ten corners?
+    - Compare $7$ with $3$.
+    - ''
+    - Compare $25$ with $3$.
+    answer:
+    - 0
+    - 3
+    explanation: If both Sylow subgroups are normal, each element of one commutes with each element of the other. Each of
+      the two is abelian, since its order is a prime or the square of a prime. And every element of the group is a product
+      of one from each. So the group is abelian. For $45$ the numbers of Sylow subgroups divide $9$ and $5$, and for $153$
+      they divide $9$ and $17$. Each time only $1$ leaves the right remainder. For $20$ there are the symmetries of a regular
+      decagon. For $63$ take the maps $x \mapsto cx + d$ modulo $7$ with $c^3 = 1$, and multiply by a cyclic group with
+      three elements. For $75$ let an element of order $3$ act on the pairs of residues modulo $5$ by $(x, y) \mapsto (-y,
+      x - y)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
+      declaration: Arche.Drills.Items.TwoRunsPSquaredQ.orders_that_force_abelian
+      scope: Every group with 45 or 153 elements has one Sylow subgroup for each of the two primes and is abelian. For 20,
+        63 and 75 elements there is a group that is not abelian.
+- name: order-p-squared
+  title: Two groups side by side
+  show: 1
+  place: after the two groups with $p^2$ elements
+  note: '*Order of an element, number of subgroups.* In a group in which every element other than $e$ has order $p$, each
+    of them lies in just one subgroup with $p$ elements. Count the elements first.'
+  items:
+  - id: dev.grp.classification.order-p-squared-q.two-runs/subgroups-of-prime-order
+    marks: {purpose: subgroups-of-prime-order, capability: apply, about: [grp.pgroups.order-p-squared-classification], needs: [],
+      world: order p^2, load: 2, belief: A group with $p^2$ elements has $p$ subgroups with $p$ elements.}
+    form: numbers
+    question: Let $C_n$ be a cyclic group with $n$ elements. Find these numbers.
+    rows:
+    - elements of order $5$ in $C_5 \times C_5$
+    - subgroups of order $5$ in $C_5 \times C_5$
+    - elements of order $5$ in $C_{25}$
+    - subgroups of order $5$ in $C_{25}$
+    answer:
+    - 24
+    - 6
+    - 4
+    - 1
+    explanation: 'In $C_5 \times C_5$ every element other than $e$ has order $5$, so there are $24$. Each subgroup with
+      five elements contains four of them, and two such subgroups have only $e$ in common. So there are $24 : 4 = 6$. In
+      $C_{25}$ the elements of order $5$ are the multiples of $5$ other than $0$, if one takes the residues modulo $25$.
+      They all lie in one subgroup.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
+      declaration: Arche.Drills.Items.TwoRunsPSquaredQ.subgroups_of_prime_order
+      scope: The four numbers 24, 6, 4 and 1 are proved for every product of two cyclic groups with 5 elements and for every
+        cyclic group with 25 elements. Two different subgroups with 5 elements have only the identity in common, and the
+        elements of order 5 modulo 25 are the multiples of 5 other than 0.
+- name: the-plan
+  title: Actions and groups
+  show: 2
+  place: after the five groups of order twelve
+  note: '*First count, then rename.* The number of homomorphisms is one thing, the number of different groups another. A
+    homomorphism from $H$ is known if one knows what it does to generators of $H$.'
+  items:
+  - id: dev.grp.classification.order-p-squared-q.two-runs/sixty-three
+    marks: {purpose: count-actions-up-to-renaming, capability: apply, about: [grp.classification.order-p-squared-q-scheme],
+      needs: [], world: order p^2 q, load: 3, belief: Each homomorphism gives a group of its own.}
+    form: numbers
+    question: A group with $63$ elements has a normal subgroup $N$ with $7$ elements, and it is a semidirect product of
+      $N$ and a subgroup $H$ with $9$ elements. The automorphisms of $N$ form a cyclic group with six elements. $C_n$ is
+      a cyclic group with $n$ elements.
+    rows:
+    - homomorphisms from $C_9$ to the automorphisms of $N$
+    - groups with $63$ elements in which $H$ is cyclic, up to isomorphism
+    - homomorphisms from $C_3 \times C_3$ to the automorphisms of $N$
+    - all groups with $63$ elements, up to isomorphism
+    answer:
+    - 3
+    - 2
+    - 9
+    - 4
+    explanation: An element of $H$ has order $1$, $3$ or $9$, so its image has order $1$ or $3$. The cyclic group with six
+      elements has three such elements. A generator of $C_9$ can go to each of them, which gives $3$ homomorphisms. The
+      two that are not trivial differ by the automorphism $h \mapsto h^{-1}$ of $C_9$, so they give one group. With the
+      trivial one this makes $2$. For $C_3 \times C_3$ both generators are free, which gives $3 \cdot 3 = 9$. If the homomorphism
+      is not trivial, one can choose generators $u$ and $v$ of $H$ such that $u$ goes to a given element of order $3$ and
+      $v$ to the identity. So again there are $2$ groups. A group of the first kind is not isomorphic to one of the second,
+      since all subgroups with $9$ elements in one group are conjugate. So there are $4$ in all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
+      declaration: Arche.Drills.Items.TwoRunsPSquaredQ.sixty_three
+      scope: 'For every group N with 7 elements there are 3 homomorphisms from a cyclic group with 9 elements to the automorphisms
+        of N, and 9 from C_3 x C_3. Among all groups with 63 elements there are, up to isomorphism, exactly 4, and exactly
+        2 of them have a cyclic subgroup with 9 elements. The steps of the explanation are proved too: the semidirect product,
+        the six automorphisms, the inversion of C_9, and that the two generators of C_3 x C_3 can be chosen as in the explanation.'
+  - id: dev.grp.classification.order-p-squared-q.two-runs/two-lists
+    marks: {purpose: two-lists-overlap, capability: apply, about: [grp.classification.order-p-squared-q-scheme], needs: [],
+      world: order p^2 q, load: 2, belief: Two lists made in different ways have nothing in common.}
+    form: choice
+    question: Let $p$ and $q$ be different primes. One list contains, up to isomorphism, each group with $p^2q$ elements
+      that has a normal subgroup of order $p^2$, once each, and it has $m$ entries. A second list does the same for a normal
+      subgroup of order $q$, and has $n$ entries. How many groups with $p^2q$ elements are there, up to isomorphism?
+    options:
+    - $m + n$
+    - $m + n - 1$
+    - $m + n - 2$
+    - One cannot find this from $m$ and $n$ alone.
+    notes:
+    - Can a group be in both lists?
+    - How many groups are in both lists?
+    - ''
+    - Which groups are in both lists? Is their number always the same?
+    answer: 2
+    explanation: Every group with $p^2q$ elements has at least one of the two normal subgroups, so it is in a list. If it
+      has both, their elements commute with each other, and both are abelian. So the group is abelian. There are two abelian
+      groups of this order, a cyclic one and one in which no element has order $p^2$. They are in both lists, and nothing
+      else is.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
+      declaration: Arche.Drills.Items.TwoRunsPSquaredQ.two_lists
+      scope: For all primes p and q that are different, the number of groups with p^2 q elements up to isomorphism is m
+        + n - 2, and it is neither m + n nor m + n - 1. Every such group has a normal subgroup of order p^2 or of order
+        q, it has both exactly when it is abelian, and there are exactly two abelian ones, a cyclic one and one without
+        an element of order p^2. Here m is the number of groups in the first run and n the number in the second. That the
+        total depends on nothing but m and n is read off from this.
+- name: two-complements
+  title: Another second factor
+  show: 1
+  place: after the group that is a product in two ways
+  note: '*The normal part stays, the other part moves.* A subgroup $H$ that completes $N$ to the whole group can often be
+    replaced by another one. Then the action on $N$ may be another one too.'
+  items:
+  - id: dev.grp.classification.order-p-squared-q.two-runs/complements-in-a-product
+    marks: {purpose: complements-that-act-differently, capability: apply, about: [grp.classification.false-inequivalent-actions-differ],
+      needs: [], world: S3 x C2, load: 2, belief: The group determines how the second factor acts.}
+    form: numbers
+    question: Let $S_3$ be the group of the permutations of three things, and $C_2 = \lbrace e, h \rbrace$. In $G = S_3
+      \times C_2$ let $N$ be the subgroup of the pairs $(x, e)$. Look at the subgroups $H$ of $G$ with two elements for
+      which $H \cap N$ contains only the identity.
+    rows:
+    - How many such subgroups $H$ are there?
+    - For how many of them does every element of $H$ commute with every element of $N$?
+    answer:
+    - 4
+    - 1
+    explanation: Such an $H$ consists of the identity and an element $(x, h)$ with $x^2 = e$. For $x$ there are four choices,
+      $e$ and the three exchanges of two things. The element $(x, h)$ commutes with all of $N$ exactly when $x$ commutes
+      with all of $S_3$, and this is so only for $x = e$. So $G$ is a semidirect product of $N$ and $H$ in four ways. In
+      one of them $H$ does nothing to $N$, and in the three others it does something.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
+      declaration: Arche.Drills.Items.TwoRunsPSquaredQ.complements_in_a_product
+      scope: 'Both numbers are proved for S_3 x C_2: there are 4 such subgroups H, and for 1 of them all elements of H commute
+        with all elements of N. The form of these subgroups in the explanation is proved, and that each of the four together
+        with N makes the group a semidirect product.'

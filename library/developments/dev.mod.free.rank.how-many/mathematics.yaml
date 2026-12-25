@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening'
+  claim: >-
+    The map that sends (0, n) to 2n and (1, n) to 2n + 1 is a bijection from two copies of the natural numbers to the natural numbers.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim1.lean
+    declaration: Arche.Developments.HowMany.Claim1.certificate
+    scope: "The map from two copies of ℕ to ℕ with (0, n) ↦ 2n and (1, n) ↦ 2n + 1 is a bijection."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Look at the integers with one eye closed"'
+  claim: >-
+    If m elements generate Z^n, then 2^n <= 2^m. Let R be a commutative ring with a ring homomorphism to a field K. If A is an n by m matrix and B an m by n matrix over R with AB = 1, then the columns of the image of A generate K^n, and m >= n. If m elements generate R^n, there are such A and B.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim2.lean
+    declaration: Arche.Developments.HowMany.Claim2.certificate
+    scope: "If m elements generate ℤⁿ, then 2ⁿ ≤ 2ᵐ. For every ring homomorphism from a commutative ring R to a field K and all matrices A (n by m) and B (m by n) over R with AB = 1, the columns of the image of A generate Kⁿ, and n ≤ m. If m elements generate Rⁿ, there are such A and B, and the columns of A are the given elements."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Without leaving the ring"'
+  claim: >-
+    A surjective map from a finite set to itself is injective, and every injective map from it to itself is surjective. Over the ring with one element every module has one element, and the empty family and every other family in it is a basis. Doubling is injective and not surjective on Z.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim3.lean
+    declaration: Arche.Developments.HowMany.Claim3.certificate
+    scope: "A map from a finite set to itself is injective exactly if it is surjective. Over a ring with one element every module has only the element 0, and every family in it, also the empty one, is a basis. Doubling is injective and not surjective on ℤ."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The ring of the hotel"'
+  claim: >-
+    Let V be a vector space over a field K with the basis e_0, e_1, ..., R the ring of linear maps from V to V, and s, t, p, q as on the page. Then ps = qt = 1, pt = qs = 0, sp + tq = 1. The families (1), (p, q) and (p, pq, qq) are bases of R as a left module over itself, and the coefficients of f in the basis (p, q) are fs and ft.
+    The row (s, t) and the column (p, q) are inverse to each other as matrices over R. Over a commutative ring with 1 not 0 a matrix that has an inverse on both sides is square.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim4.lean
+    declaration: Arche.Developments.HowMany.Claim4.certificate
+    scope: "For every vector space over a field with a basis e₀, e₁, … there are maps s, t, p, q with the values of the page, and all such maps satisfy the five relations. The families (1), (p, q) and (p, pq, qq) are bases of the ring R of all linear maps as a left module over itself, and the coefficients of f in the basis (p, q) are fs and ft. The row (s, t) and the column (p, q) are inverse to each other. Over a commutative ring with 1 ≠ 0 a matrix with an inverse on both sides is square."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What went wrong?"'
+  claim: >-
+    If elements p, q, s, t of a ring satisfy ps = qt = 1 and pt = qs = 0, then every ring homomorphism from it to a commutative ring T gives 1 = 0 in T. In the ring R of the hotel the map from f to fs is linear for scalars on the left and surjective, and it sends q, which is not 0, to 0.
+    Over the ring of 2 by 2 matrices over a field, two finite bases of a module have the same number of elements.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim5.lean
+    declaration: Arche.Developments.HowMany.Claim5.certificate
+    scope: "If ps = qt = 1 and pt = qs = 0 in a ring, then every ring homomorphism from it to a commutative ring T gives 1 = 0 in T. In the ring of the hotel p is surjective and sends e₁, which is not 0, to 0. The map f ↦ fs from the ring to itself is linear for scalars from the left, surjective, and sends q, which is not 0, to 0. Over the ring of 2 by 2 matrices over a field any two finite bases of a module have the same number of elements."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'Problem "Counting homomorphisms to signs"'
+  claim: >-
+    A group generated by m elements has at most 2^m homomorphisms to {1, -1}. For Z^n there are exactly 2^n. The symmetry group of a square has at least 4, so it is not generated by one element. (Z/3)^2 has exactly one, and it is not generated by one element.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim6.lean
+    declaration: Arche.Developments.HowMany.Claim6.certificate
+    scope: "A group generated by m elements has at most 2ᵐ homomorphisms to {1, -1}, and ℤⁿ has exactly 2ⁿ. The symmetry group of a square, given as the permutations of its corners that send neighbours to neighbours, has 8 elements and at least 4 such homomorphisms, and it is not generated by one element. (ℤ/3)² has exactly one such homomorphism, and it is not generated by one element."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'Problem "Undone on one side only"'
+  claim: >-
+    If A and B are n by n matrices over a commutative ring with AB = 1, then BA = 1. For the linear maps a (derivative) and b (integral with the value 0 at 0) of the real polynomials, ab = 1, and (1 - ba)f is the constant f(0). In a ring with ab = 1, e = 1 - ba satisfies e^2 = e, ae = 0 and eb = 0. In the ring of the hotel 1 - sp = tq, and sp is not 1.
+  lean:
+    path: lean/Arche/Developments/HowMany/Claim7.lean
+    declaration: Arche.Developments.HowMany.Claim7.certificate
+    scope: "For n by n matrices over a commutative ring AB = 1 implies BA = 1. Every real polynomial f has exactly one F with F′ = f and F(0) = 0, and f ↦ F is linear. With the derivative a and this map b, ab = 1, (ba)f = f - f(0) and (1 - ba)f = f(0). In every ring with ab = 1, e = 1 - ba satisfies e² = e, ae = 0 and eb = 0. In the ring of the hotel 1 - sp = tq, and sp is not 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

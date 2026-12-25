@@ -1,0 +1,19 @@
+id: top.filters.false-sequences-suffice
+kind: refuted-claim
+cluster: top-filters
+status: draft
+title: Do sequences always test continuity?
+gist: Whether a map that respects the limits of sequences must be continuous.
+body: Let $X$ and $Y$ be topological spaces and $f:X\to Y$ a function. If $f(x_n)\to f(x)$ whenever $x_n\to x$ in
+  $X$, then $f$ is continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.tail
+  capability: read
+  reason: Convergence of a sequence is said with open sets.
+- atom: top.filters.first-countable
+  capability: read
+  reason: The claim leaves out a hypothesis of this theorem.

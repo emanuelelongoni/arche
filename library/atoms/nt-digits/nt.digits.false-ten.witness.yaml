@@ -1,0 +1,45 @@
+id: nt.digits.false-ten.witness
+kind: witness
+cluster: nt-digits
+status: draft
+title: Numbers that end like their own squares
+gist: In base ten there is a number, not zero and not one, that is equal to its square.
+body: |-
+  Let $g=10$. For each $n\ge0$ there is exactly one integer $e_n$ with $0\le e_n<10^n$ and
+  $$e_n\equiv1\pmod{2^n},\qquad e_n\equiv0\pmod{5^n},$$
+  because $2^n$ and $5^n$ are coprime [[grp.products.crt-congruences]]. The number $e_{n+1}$ satisfies the same two congruences modulo $2^n$ and $5^n$, so $e_{n+1}\equiv e_n\pmod{10^n}$. So the $e_n$ form a $10$-adic integer $e$. For $n=1,\ldots,6$ they are
+  $$5,\quad25,\quad625,\quad0625,\quad90625,\quad890625.$$
+
+  The product $e_n(e_n-1)$ is divisible by $5^n$ and by $2^n$, and so by $10^n$. Hence $e(e-1)=0$. But $e_1=5$, so $e\ne0$ and $e\ne1$.
+
+  *Where the argument breaks*
+
+  The digit $5$ is not $0$, and still $5$ has no inverse modulo $10$. In a prime base every digit except $0$ has an inverse, and the proof for a prime base begins with this.
+
+  *What is true*
+
+  The claim holds if $g$ is a prime number [[nt.digits.units]]. For $g=10$ a system of remainders modulo the powers of $10$ is the same as a pair, one system modulo the powers of $2$ and one modulo the powers of $5$. The number $e$ is the pair $(1,0)$, and $1-e=\ldots109376$ is the pair $(0,1)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: nt.digits.false-ten
+requires:
+- atom: nt.digits.system
+  capability: apply
+  reason: Put remainders modulo all powers of ten together to one number.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Remainders for the coprime moduli two to the n and five to the n can be prescribed.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Ten.lean
+  declaration: Arche.Lessons.First.W8Digits.Ten.witness
+  scope: The number e from the two congruences, its first six remainders, e(e - 1) = 0 with e different from 0 and
+    1, and the ring isomorphism from the 10-adic integers to the pairs of a 2-adic and a 5-adic integer, with the
+    images of e and 1 - e and the last six digits of 1 - e. That 5 has no inverse modulo 10, while in a prime base
+    every digit except 0 has one, is the separate theorem `breaks`; the negation of the refuted claim is `refuted`.

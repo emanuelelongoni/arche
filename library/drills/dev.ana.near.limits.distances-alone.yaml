@@ -1,0 +1,445 @@
+owner: dev.ana.near.limits.distances-alone
+piles:
+- name: halvings
+  title: How often can it be halved?
+  show: 2
+  place: after "as everybody does"
+  note: '*Unlearn the number line.* The usual feeling for near and far is so strong that it answers before you have calculated.
+    Take the difference first, and look at nothing else.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/how-often
+    marks: {purpose: measure-by-halvings, capability: apply, about: [ana.near.eg-powers-of-two], needs: [], world: integers,
+      load: 1, belief: Small numbers are close to each other.}
+    form: numbers
+    question: How often can the difference of the two numbers be halved before it becomes odd?
+    rows:
+    - $3$ and $11$
+    - $5$ and $6$
+    - $-4$ and $12$
+    answer:
+    - 3
+    - 0
+    - 4
+    explanation: The differences are $8 = 2 \cdot 2 \cdot 2$, then $1$, then $16 = 2 \cdot 2 \cdot 2 \cdot 2$. If two numbers
+      are called close when their difference can be halved many times, then $-4$ and $12$ are closer to each other than
+      $3$ and $11$, and $5$ and $6$ are not close at all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.how_often
+      scope: The three differences can be halved exactly 3, 0 and 4 times, in whichever order they are taken, and no other
+        number is right. -4 and 12 are closer to each other than 3 and 11, and 5 and 6 have the largest halving distance
+        that occurs, 1.
+  - id: dev.ana.near.limits.distances-alone/nearest-to-three
+    marks: {purpose: measure-by-halvings, capability: apply, about: [ana.near.eg-powers-of-two], needs: [], world: integers,
+      load: 1, belief: A large difference that is even must be close.}
+    form: choice
+    question: Call two integers close if their difference can be halved many times before it becomes odd. Which of these
+      numbers is closest to $3$?
+    options:
+    - $4$
+    - $-5$
+    - $35$
+    - $1003$
+    notes:
+    - The difference is $1$.
+    - The difference is $-8$.
+    - ''
+    - The difference is $1000$. After three halvings it is $125$.
+    answer: 2
+    explanation: The differences from $3$ are $1$, $-8$, $32$ and $1000$. They can be halved $0$, $3$, $5$ and $3$ times,
+      since $1000 = 8 \cdot 125$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.nearest_to_three
+      scope: The differences from 3 can be halved exactly 0, 3, 5 and 3 times, and 35 is strictly closer to 3 than each
+        of the other three numbers.
+- name: laws
+  title: Is it a distance?
+  show: 2
+  place: after "places in a town, or curves"
+  note: '*Which law, and with which points?* To refute a law, three points or fewer are enough. To prove it you need an
+    argument for all points. Try small numbers, and try negative ones.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/which-are-distances
+    marks: {purpose: laws-of-distance, capability: recognise, about: [top.base.metric], needs: [], world: real line, load: 2,
+      belief: Anything that grows with the usual distance is a distance.}
+    form: choice
+    many: true
+    question: Which of these are distances on the set of all real numbers?
+    options:
+    - $\sqrt{|x - y|}$
+    - $(x - y)^2$
+    - $|x^2 - y^2|$
+    - $|x^3 - y^3|$
+    notes:
+    - ''
+    - Go from $0$ to $2$ by way of $1$.
+    - Compare $1$ and $-1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'If $a$ and $b$ are the distances of $x$, $y$ and $y$, $z$ on the line, then $|x - z| \le a + b \le (\sqrt
+      a + \sqrt b)^2$, so the root obeys the triangle inequality. The square does not: from $0$ to $2$ it gives $4$, but
+      by way of $1$ only $1 + 1$. For $|x^2 - y^2|$ the numbers $1$ and $-1$ have the distance $0$. In $|x^3 - y^3|$ one
+      measures the usual distance of the cubes, and different numbers have different cubes.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.which_are_distances
+      scope: On the real numbers the root of |x - y| and |x³ - y³| obey all laws of a distance. (x - y)² breaks the triangle
+        inequality at 0, 1, 2, and |x² - y²| gives 1 and -1 the distance 0.
+  - id: dev.ana.near.limits.distances-alone/one-way-streets
+    marks: {purpose: laws-of-distance, capability: recognise, about: [top.base.metric], needs: [], world: road network,
+      load: 2, belief: 'If a law fails, it must be the triangle inequality.'}
+    form: choice
+    question: In a town with one-way streets every crossing can be reached from every other. Let $d(x, y)$ be the shortest
+      time in which one can drive from the crossing $x$ to the crossing $y$. Between different crossings it is not $0$.
+      Which law of a distance can fail?
+    options:
+    - $d(x, y) = 0$ exactly when $x = y$
+    - $d(x, y) = d(y, x)$
+    - $d(x, y) \le d(x, a) + d(a, y)$
+    - none of them
+    notes:
+    - Staying takes no time, and every other trip takes some.
+    - ''
+    - Driving by way of $a$ is one of the ways to drive from $x$ to $y$.
+    - Try three crossings on a one-way roundabout.
+    answer: 1
+    explanation: Whoever drives from $x$ to $a$ and then from $a$ to $y$ has driven from $x$ to $y$. So the shortest time
+      is not longer, and the triangle inequality holds. But the way back may be another way. If the only streets lead from
+      $x$ to $a$, from $a$ to $y$ and from $y$ to $x$, and each takes one minute, then $d(x, y) = 2$ and $d(y, x) = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.one_way_streets
+      scope: For every set of crossings and one-way streets with times that are not negative, if every trip has a shortest
+        time and it is not 0 between different crossings, then the first law and the triangle inequality hold. On a roundabout
+        of three crossings the times are 2 one way and 1 the other, so the symmetry can fail. That the town is modelled
+        by streets with fixed times is left to judgement.
+- name: ball
+  title: A ball of numbers
+  show: 1
+  place: after "no point in common"
+  note: '*Translate, then list.* A distance below some number says that a difference can be halved at least so many times.
+    After that there is only arithmetic left.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/which-ball
+    marks: {purpose: balls-of-the-halving-distance, capability: apply, about: [ana.near.eg-powers-of-two, top.base.metric],
+      needs: [], world: integers, load: 2, belief: A ball is an interval.}
+    form: choice
+    question: For two different integers the *halving distance* is $\tfrac1{2^v}$, where $v$ is the number of times that
+      their difference can be halved before it becomes odd. A number has the distance $0$ from itself. For which integers
+      is the distance from $1$ less than $\tfrac12$?
+    options:
+    - only $1$
+    - the odd numbers
+    - $\dots, -7, -3, 1, 5, 9, \dots$
+    - the multiples of $4$
+    notes:
+    - Look at $5$.
+    - What is the distance of $1$ and $3$?
+    - ''
+    - Is $1$ in this set?
+    answer: 2
+    explanation: 'The distances are $1, \tfrac12, \tfrac14, \dots$ and $0$. Less than $\tfrac12$ means $\tfrac14$ or less.
+      So the difference from $1$ can be halved at least twice, or it is $0$: it is a multiple of $4$. For $3$ the difference
+      is $2$, and the distance is exactly $\tfrac12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.which_ball
+      scope: The integers closer to 1 than ½ are exactly the numbers 1 + 4k, and this set is none of the other three. Every
+        distance is 0 or 1/2^v, less than ½ means ¼ or less, and the distance of 1 and 3 is ½.
+- name: settle
+  title: Settling and arriving
+  show: 2
+  place: after "spend half of"
+  note: '*Two questions, in this order.* Do they settle? Is there a place where they settle? For the halving distance, looking
+    at neighbouring terms answers the first. On the real line it is not: the steps of $1, 1 + \tfrac12, 1 + \tfrac12 + \tfrac13,
+    \dots$ tend to $0$, and the sums pass every bound.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/which-converge
+    marks: {purpose: converge-for-another-distance, capability: recognise, about: [ana.near.limits, ana.near.eg-powers-of-two],
+      needs: [], world: integers, load: 2, belief: A sequence that grows without bound cannot converge.}
+    form: choice
+    many: true
+    question: For two different integers the *halving distance* is $\tfrac1{2^v}$, where $v$ is the number of times that
+      their difference can be halved before it becomes odd. A number has the distance $0$ from itself. Which of these sequences
+      of integers converge to an integer for this distance?
+    options:
+    - $n!$, that is $1, 2, 6, 24, 120, \dots$
+    - $3^n$, that is $3, 9, 27, 81, \dots$
+    - $10^n + 7$, that is $17, 107, 1007, \dots$
+    - $1, 2, 3, 4, \dots$
+    notes:
+    - ''
+    - How far apart are neighbours?
+    - ''
+    - How far apart are neighbours?
+    answer:
+    - 0
+    - 2
+    explanation: Among the factors of $n!$ are all even numbers up to $n$, so $n!$ can be halved more and more often, and
+      $n! \to 0$. The difference of $10^n + 7$ and $7$ is $10^n$, which can be halved $n$ times. Neighbouring powers of
+      three differ by $2 \cdot 3^n$, which can be halved only once, so their distance is always $\tfrac12$. Neighbours in
+      $1, 2, 3, \dots$ have the distance $1$. So neither $3^n$ nor $1, 2, 3, \dots$ is even a Cauchy sequence.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.which_converge
+      scope: 'For the halving distance n! converges to 0 and 10^n + 7 to 7. 3^n and 1, 2, 3, … converge to no integer and
+        are not Cauchy sequences, with the distances ½ and 1 of neighbours. Also: for this distance a sequence is a Cauchy
+        sequence exactly when the distances of neighbours tend to 0.'
+  - id: dev.ana.near.limits.distances-alone/values-of-sums
+    marks: {purpose: converge-for-another-distance, capability: apply, about: [ana.near.eg-powers-of-two], needs: [], world: integers,
+      load: 2, belief: A sum of positive numbers is positive.}
+    form: numbers
+    question: For two different integers the *halving distance* is $\tfrac1{2^v}$, where $v$ is the number of times that
+      their difference can be halved before it becomes odd. A number has the distance $0$ from itself. For it each of these
+      sums converges to an integer. To which?
+    rows:
+    - $3 + 6 + 12 + 24 + \cdots$
+    - $4 + 8 + 16 + 32 + \cdots$
+    - $7 + 56 + 448 + \cdots$, each term $8$ times the one before
+    answer:
+    - -3
+    - -4
+    - -1
+    explanation: Since $1 + 2 + \cdots + 2^{n-1} = 2^n - 1$ and $2^n \to 0$, we have $1 + 2 + 4 + \cdots = -1$. Multiplying
+      by a fixed integer keeps limits, because the product can be halved at least as often. So the first two sums are $3
+      \cdot (-1)$ and $4 \cdot (-1)$. For the last one, $7 + 7 \cdot 8 + \cdots + 7 \cdot 8^{n-1} = 8^n - 1$, and $8^n \to
+      0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.values_of_sums
+      scope: For the halving distance the partial sums converge to -3, -4 and -1 and to no other integer. Multiplying by
+        a fixed integer keeps limits, and the third sum has the partial sums 8^n - 1.
+- name: promises
+  title: Which promise does it keep?
+  show: 3
+  place: after "if nothing is missing from the space"
+  note: '*A map is not only a formula.* It comes with two sets and two distances. Change one of them and ask again. A jump
+    is easily seen on the line, and less easily elsewhere.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/away-from-zero
+    marks: {purpose: tell-the-promises-apart, capability: recognise, about: [ana.near.maps], needs: [], world: real line,
+      load: 2, belief: Whether a map is uniformly continuous is decided by its formula.}
+    form: choice
+    question: Take $f(x) = \tfrac1x$ on the real numbers $x \ge 1$, with the usual distance. Which is the most that is true?
+    options:
+    - It is not continuous.
+    - It is continuous, but not uniformly.
+    - It is uniformly continuous, but not a Lipschitz map.
+    - It is a Lipschitz map.
+    notes:
+    - ''
+    - Then for some $\varepsilon > 0$ there would be points as close as you like with images at least $\varepsilon$ apart.
+      Compute $\tfrac1x - \tfrac1y$.
+    - Compute $\tfrac1x - \tfrac1y$.
+    - ''
+    answer: 3
+    explanation: $\left|\tfrac1x - \tfrac1y\right| = \tfrac{|x - y|}{xy} \le |x - y|$, because $xy \ge 1$. The trouble with
+      $\tfrac1x$ is near $0$, and these numbers stay away from it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.away_from_zero
+      scope: On the real numbers x ≥ 1 the map 1/x is a Lipschitz map with the constant 1, by the calculation of the explanation.
+        So it is uniformly continuous and continuous, and the other three options are false.
+  - id: dev.ana.near.limits.distances-alone/clock-number
+    marks: {purpose: tell-the-promises-apart, capability: recognise, about: [ana.near.maps], needs: [], world: clock, load: 2,
+      belief: 'If a map has a continuous inverse, it is continuous.'}
+    form: yesno
+    question: The points are the positions of an hour hand, and the distance of two positions is the shorter way round,
+      in hours. Read off the number $t$ with $0 \le t < 12$, and measure numbers in the usual way. Is this map from positions
+      to numbers continuous?
+    answer: false
+    explanation: At the top it is not. One minute before twelve the number is almost $12$, at twelve it is $0$, and the
+      two positions are one minute apart. The way back, from the number to the position, is continuous. It is even a Lipschitz
+      map with the constant $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.clock_number
+      scope: 'Positions are the points of a circle of length 12 with the shorter way round as distance. The number t with
+        0 ≤ t < 12 is not a continuous function of the position: it fails at the top and only there. The way back is a Lipschitz
+        map with the constant 1, so it is continuous.'
+  - id: dev.ana.near.limits.distances-alone/seen-through-halvings
+    marks: {purpose: tell-the-promises-apart, capability: explain, about: [ana.near.maps, ana.near.eg-powers-of-two], needs: [],
+      world: integers, load: 3, belief: A function that jumps between two values is not continuous.}
+    form: choice
+    many: true
+    question: For two different integers the *halving distance* is $\tfrac1{2^v}$, where $v$ is the number of times that
+      their difference can be halved before it becomes odd. A number has the distance $0$ from itself. Measure the integers
+      with it, and the values in the usual way. Which of these functions on the integers are continuous?
+    options:
+    - $1$ if $n$ is odd, and $0$ if $n$ is even
+    - $1$ if $n \ge 0$, and $0$ if $n < 0$
+    - the remainder of $n$ on division by $4$
+    - $|n|$
+    notes:
+    - ''
+    - Follow $1, 3, 7, 15, \dots$
+    - ''
+    - Follow $2, 4, 8, 16, \dots$
+    answer:
+    - 0
+    - 2
+    explanation: If two integers are closer than $1$, both are even or both are odd. If they are closer than $\tfrac12$,
+      their difference is a multiple of $4$, and they have the same remainder. So the first and the third even have one
+      $\delta$ for all points and every $\varepsilon$. But $1, 3, 7, 15, \dots$ converges to $-1$, and these numbers are
+      positive while $-1$ is not. And $2, 4, 8, \dots$ converges to $0$, but the values $|n|$ do not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.seen_through_halvings
+      scope: With the halving distance on the integers, the first and the third function are continuous, with the one δ
+        = ½ for all points and every ε, and the second and the fourth are not. The sequences 1, 3, 7, … and 2, 4, 8, … converge
+        to -1 and 0, and the values do not follow. The remainder is the one from 0 to 3, also for negative n.
+- name: tests
+  title: Witnesses
+  show: 3
+  place: after "or one pair of sequences"
+  note: '*Call the right witness.* Two points that are close, with images that are not: that is all a pair has to show,
+    again and again. In the last question, ask of each line what its letters may depend on.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/which-pair
+    marks: {purpose: refute-by-witnesses, capability: apply, about: [ana.near.sequences], needs: [], world: real line, load: 2,
+      belief: Any two sequences that go to infinity show it.}
+    form: choice
+    question: The function $f(x) = x^2$ on the real line is not uniformly continuous. Which pair of sequences shows it?
+    options:
+    - $x_n = n$ and $y_n = n + 1$
+    - $x_n = n$ and $y_n = n + \tfrac1n$
+    - $x_n = 0$ and $y_n = \tfrac1n$
+    - $x_n = n$ and $y_n = n + \tfrac1{n^2}$
+    notes:
+    - Do the points come close to each other?
+    - ''
+    - Do the images stay apart?
+    - Compute the distance of the images.
+    answer: 1
+    explanation: 'With $y_n = n + \tfrac1n$ the distance $\tfrac1n$ tends to $0$, but $y_n^2 - x_n^2 = 2 + \tfrac1{n^2}$
+      stays above $2$. For the last pair $y_n^2 - x_n^2 = \tfrac2n + \tfrac1{n^4}$ tends to $0$: these points come together
+      too fast to show anything.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.which_pair
+      scope: Only the pair n, n + 1/n has distances that tend to 0 and images whose distances do not; for each other pair
+        it is proved which of the two fails. Such a pair shows for every function on the real line that it is not uniformly
+        continuous.
+  - id: dev.ana.near.limits.distances-alone/squares-by-halvings
+    marks: {purpose: tell-the-promises-apart, capability: explain, about: [ana.near.maps, ana.near.eg-powers-of-two], needs: [],
+      world: integers, load: 2, belief: Squaring is never uniformly continuous on an unbounded set.}
+    form: choice
+    question: For two different integers the *halving distance* is $\tfrac1{2^v}$, where $v$ is the number of times that
+      their difference can be halved before it becomes odd. A number has the distance $0$ from itself. Measure the integers
+      with it on both sides. What is the most that is true of the map $n \mapsto n^2$?
+    options:
+    - It is not continuous.
+    - It is continuous, but not uniformly.
+    - It is uniformly continuous, but not a Lipschitz map.
+    - It is a Lipschitz map with the constant $1$.
+    notes:
+    - Write $m^2 - n^2$ as a product.
+    - Write $m^2 - n^2$ as a product.
+    - Write $m^2 - n^2$ as a product.
+    - ''
+    answer: 3
+    explanation: $m^2 - n^2 = (m - n)(m + n)$ can be halved at least as often as $m - n$. So no distance grows, and $L =
+      1$. On the real line the factor $m + n$ makes the trouble, because it can be large. Here a whole factor can only help.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.squares_by_halvings
+      scope: With the halving distance on both sides, squaring is a Lipschitz map with the constant 1, because m² - n² =
+        (m - n)(m + n) can be halved at least as often as m - n. So it is uniformly continuous and continuous, and the other
+        three options are false.
+  - id: dev.ana.near.limits.distances-alone/moving-points
+    marks: {purpose: uniform-for-moving-points, capability: explain, about: [ana.near.false-cauchy-kept], needs: [], world: any
+        metric space, load: 2, belief: Continuity compares any two points that are close to each other.}
+    form: fault
+    question: 'Someone claims: *a continuous map $f$ between metric spaces sends every Cauchy sequence $x_1, x_2, \dots$
+      to a Cauchy sequence.* Which is the first line that does not follow?'
+    lines:
+    - Let $\varepsilon > 0$ be given.
+    - Since $f$ is continuous, there is a $\delta > 0$ such that $d(f(x), f(y)) < \varepsilon$ for all $x$ and $y$ with
+      $d(x, y) < \delta$.
+    - Since $x_1, x_2, \dots$ is a Cauchy sequence, there is an $N$ such that $d(x_m, x_n) < \delta$ for all $m, n \ge N$.
+    - So $d(f(x_m), f(x_n)) < \varepsilon$ for all $m, n \ge N$.
+    answer: 1
+    explanation: 'Continuity gives a $\delta$ for each point $p$, to be used for the points near $p$. Here both points move,
+      and the $\delta$ would have to serve for all of them at once. For $f(x) = \tfrac1x$ on the numbers with $0 < x \le
+      1$ no $\delta$ does this when $\varepsilon = 1$: the points $\tfrac1n$ and $\tfrac1{n+1}$ come as close as you like,
+      and their images differ by $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.moving_points
+      scope: 'The claim is false, and the second line does not follow: a continuous map between metric spaces need not have
+        one δ for all pairs of points. The two lines after it follow from what stands before them, in all metric spaces.
+        For 1/x on 0 < x ≤ 1 and ε = 1 no δ serves, by the points 1/n and 1/(n+1). That the first line only fixes ε is left
+        to judgement.'
+- name: same
+  title: The same limits?
+  show: 2
+  place: after "that is where topology begins"
+  note: '*Limits, and what is not a limit.* Two distances may differ for any two different points and still agree on all
+    limits. The second question goes one step further. Look for two distances that agree about limits for a simple reason.'
+  items:
+  - id: dev.ana.near.limits.distances-alone/same-limits-integers
+    marks: {purpose: compare-two-distances, capability: recognise, about: [ana.near.same-limits], needs: [], world: integers,
+      load: 2, belief: Two distances with the same limits have nearly the same values.}
+    form: choice
+    many: true
+    question: Which of these distances on the integers have the same convergent sequences, with the same limits, as the
+      usual distance $|m - n|$?
+    options:
+    - the smaller of $|m - n|$ and $1$
+    - $\tfrac1{10^v}$ if $m - n \ne 0$ ends in exactly $v$ zeros, and $0$ if $m = n$
+    - $|m^3 - n^3|$
+    - $\sqrt{|m - n|}$
+    notes:
+    - ''
+    - Follow $10, 100, 1000, \dots$
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For the usual distance, and for the first, the third and the fourth, different integers have at least the
+      distance $1$. So a sequence converges only if it is constant from some place on, and then to that constant. For the
+      second, $10, 100, 1000, \dots$ converges to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.same_limits_integers
+      scope: 'All four are distances. The first, the third and the fourth have the same convergent sequences with the same
+        limits as |m - n|, namely the sequences that are constant from some place on, because different integers have at
+        least the distance 1. The distance by zeros at the end has not: 10, 100, 1000, … converges to 0 for it and to nothing
+        for |m - n|.'
+  - id: dev.ana.near.limits.distances-alone/same-cauchy
+    marks: {purpose: settling-is-not-arriving, capability: explain, about: [ana.near.same-limits, top.baire.sequences],
+      needs: [], world: positive integers, load: 2, belief: Being a Cauchy sequence is a matter of limits.}
+    form: yesno
+    question: Two distances on a set have the same convergent sequences, with the same limits. Must they have the same Cauchy
+      sequences?
+    answer: false
+    explanation: Take the numbers $1, 2, 3, \dots$ with $|m - n|$ and with $\left|\tfrac1m - \tfrac1n\right|$. In both a
+      small ball around $n$ contains only $n$, so they have the same limits. But $1, 2, 3, \dots$ is a Cauchy sequence for
+      the second, because $\tfrac1m$ and $\tfrac1n$ are both small when $m$ and $n$ are large. It converges to none of these
+      numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DistancesAlone.lean
+      declaration: Arche.Drills.Items.DistancesAlone.same_cauchy
+      scope: On the positive integers |m - n| and |1/m - 1/n| are distances with the same convergent sequences and the same
+        limits. 1, 2, 3, … is a Cauchy sequence for the second and not for the first, and for the second it converges to
+        none of these numbers. So the answer is no.

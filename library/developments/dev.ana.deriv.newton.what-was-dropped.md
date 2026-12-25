@@ -136,7 +136,7 @@ $$|x_{k+1} - z| \le K\,|x_k - z|^2 .$$
 
 ::drills tangent
 
-And modulo powers of a prime $p$? Let the coefficients of $f$ be whole numbers, and suppose that $f(c)$ is divisible by $p^n$. Then for whole $h$ the $r$ is a whole number, and it cannot do any harm: if $h$ is divisible by $p^n$, then $r\,h^2$ is divisible by $p^{2n}$. No constant $K$ is needed. But we must divide by $f'(c)$, so let us suppose that $p$ does not divide it.
+And modulo powers of a prime $p$? Let the coefficients of $f$ be whole numbers, let $n \ge 1$, and suppose that $f(c)$ is divisible by $p^n$. Then for whole $h$ the $r$ is a whole number, and it cannot do any harm: if $h$ is divisible by $p^n$, then $r\,h^2$ is divisible by $p^{2n}$. No constant $K$ is needed. But we must divide by $f'(c)$, so let us suppose that $p$ does not divide it.
 
 Let $u$ be a whole number with $u\,f'(c) \equiv 1 \pmod{p^{2n}}$, and take $h = -u\,f(c)$. This is divisible by $p^n$, and
 
@@ -226,7 +226,7 @@ Since $p$ does not divide $f'(c)$, there is $u$ with $u\,f'(c) \equiv 1 \pmod{p^
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If an equation is too hard, drop the part that is hard, and solve the rest.
-- Then look at what you dropped. It is the error, and if it contains a square and you begin near enough, repeating helps enormously.
+- Then look at what you dropped. It is the error. If it contains a square, the slope at the zero is not $0$ and you begin near enough, then repeating helps enormously.
 - You may choose what *small* means. A calculation can be right in several senses at once.
 - If a formula holds for two things, divide one by the other, and see what disappears.
 :::

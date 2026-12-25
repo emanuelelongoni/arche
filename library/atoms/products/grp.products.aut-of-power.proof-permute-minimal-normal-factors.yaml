@@ -75,8 +75,8 @@ requires:
   reason: Count the permutations of n coordinates.
 - atom: grp.homs.simple-group
   capability: apply
-  reason: For a nonabelian simple factor use its trivial centre and force each nontrivial normal intersection
-    to be the whole factor.
+  reason: For a nonabelian simple factor use its trivial centre and force each nontrivial normal intersection to
+    be the whole factor.
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: Use the internal decomposition into normal coordinate subgroups.
@@ -91,5 +91,14 @@ requires:
   reason: Keep the centre of a finite power of the centreless group trivial.
 - atom: grp.series.unique-decomposition-without-central-automorphisms
   capability: apply
-  reason: Identify every automorphism’s image of the indecomposable coordinate factors with those same
-    factors as subgroups.
+  reason: Identify every automorphism’s image of the indecomposable coordinate factors with those same factors as
+    subgroups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect1/Power.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect1.Power.automorphisms_of_power
+  scope: 'All three parts for G^n: the formula, the images of the factors, the multiplication rule, the subgroup,
+    its order and the uniqueness of the data for non-trivial G; every automorphism has this form for simple non-abelian
+    G, and for G with trivial centre that is not an internal direct product of two non-trivial normal subgroups.
+    Parts 1 and 2 follow the text, with the commutator argument and the minimal normal subgroups. In part 3 the
+    cited uniqueness of the factors is proved for this case, by splitting the image of a factor along each coordinate,
+    and finiteness of G is not needed. The examples after the theorem are not formalised.'

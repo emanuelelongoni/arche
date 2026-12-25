@@ -72,5 +72,12 @@ requires:
   reason: Use Bézout exponents to recover each coordinate inside a subgroup containing the pair.
 - atom: grp.homs.automorphism-group
   capability: apply
-  reason: Compare composition of factorwise automorphisms with multiplication in the product of automorphism
-    groups.
+  reason: Compare composition of factorwise automorphisms with multiplication in the product of automorphism groups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect1/CoprimeProduct.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect1.CoprimeProduct.coprime_product
+  scope: 'All three parts for finite groups of coprime orders: the axes are the sets of elements killed by the orders
+    of the factors and every automorphism maps them onto themselves; every subgroup is A x B for exactly one pair,
+    its two projections; every automorphism is factorwise, and the factorwise map is an isomorphism Aut(G) x Aut(H)
+    to Aut(G x H). The proof follows the text, with the order argument in part 1 and Bezout exponents in part 2.
+    The closing remarks on other groups are not formalised.'

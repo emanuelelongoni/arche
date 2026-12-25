@@ -50,8 +50,7 @@ requires:
   reason: Check homomorphisms and inverses in each coordinate of the product.
 - atom: grp.products.factors-in-product
   capability: apply
-  reason: Restrict the proposed automorphism to each coordinate subgroup and reconstruct it from each
-    restriction.
+  reason: Restrict the proposed automorphism to each coordinate subgroup and reconstruct it from each restriction.
 - atom: grp.products.maps-into-product
   capability: apply
   reason: Use homomorphic coordinate projections to obtain the factor maps.
@@ -60,8 +59,15 @@ requires:
   reason: Give each factor’s order as an identity exponent for every element of that factor.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Use the Bézout identity of the factor orders to force one coordinate of an element to be the
-    identity.
+  reason: Use the Bézout identity of the factor orders to force one coordinate of an element to be the identity.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Transport identity power equations under automorphisms so that each factor is preserved.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect1/Factorwise.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect1.Factorwise.automorphisms_keeping_factors
+  scope: 'All three parts, for arbitrary groups in parts 1 and 2: the factorwise map is an injective homomorphism,
+    its image is the set of automorphisms that map each axis into itself, for these both inclusions are equalities,
+    and for finite groups of coprime orders every automorphism is of this kind and the map is bijective. The proof
+    follows the text, with the two restrictions as compositions with inclusions and projections and with Bezout
+    in part 3. The bracketed second argument in part 3 is not formalised.'

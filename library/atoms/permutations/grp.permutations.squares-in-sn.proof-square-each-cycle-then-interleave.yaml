@@ -59,3 +59,11 @@ requires:
 - atom: grp.permutations.disjoint-permutations-commutation
   capability: apply
   reason: Square the product of disjoint constructed roots one factor at a time.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Squares.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Squares.squareEachCycleThenInterleave
+  scope: 'A permutation σ of Fin n is τ² for some τ iff for every even ℓ the number of cycles of σ of length ℓ (its
+    multiplicity in Mathlib''s cycle type) is even. Necessity: that number is twice the number of cycles of τ of
+    length 2ℓ, from the cycle type of a power. Sufficiency: an odd cycle c of length L has the root c^((L+1)/2),
+    two cycles of equal even length are interleaved into one, and the roots, having disjoint supports, multiply.
+    The steps are Archē lemmas in Permutations.OrderAndCycleType.'

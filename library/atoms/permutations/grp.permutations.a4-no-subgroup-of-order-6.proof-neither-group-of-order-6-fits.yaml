@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof D: neither group of order $6$ fits inside $A_4$.**
+  **Proof: neither group of order $6$ fits inside $A_4$.**
 
   *Idea.* A group of order $6$ is $C_6$ or $S_3$. $A_4$ has no element of order $6$, and its elements of order $2$ commute with each other, while those of $S_3$ do not.
 
@@ -43,8 +43,7 @@ techniques:
 requires:
 - atom: grp.classification.order-up-to-7
   capability: apply
-  reason: Reduce the proposed subgroup to the cyclic group of order six or the symmetric group on three
-    points.
+  reason: Reduce the proposed subgroup to the cyclic group of order six or the symmetric group on three points.
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: Determine which element orders can occur in A4.
@@ -54,3 +53,13 @@ requires:
 - atom: grp.permutations.klein-four-in-s4
   capability: apply
   reason: Recognise that the three involutions of A4 commute with one another.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A4NoSix.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A4NoSix.byGroupsOfOrderSix
+  scope: 'All of the claim: |A4| = 12; no subgroup H of A4 has order 6; H has order 6 iff it has index 2, and no
+    H has index 2; and the converse of Lagrange''s theorem fails for finite groups. Points 1..4 are 0..3 of Fin
+    4. The Lean proof follows the atom: H is cyclic or isomorphic to S3, by Arche''s certified classification of
+    order 6 (exerciseGroupsOfOrderSix); elements of A4 lie in V, with square e, or have order 3 by the cycle type,
+    so none has order 6; and an isomorphism from S3 would carry (1 2) and (1 3) to elements of order 2, hence into
+    the abelian V, although they do not commute. The list of the elements of A4 and commutativity of V are checked
+    by finite computation.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B that free groups are torsion-free: a finite group acting on a tree fixes a vertex or an edge.**
+  **Proof that free groups are torsion-free: a finite group acting on a tree fixes a vertex or an edge.**
 
   *Idea.* The elements of a finite subgroup $H$ permute the finite set $H$ of vertices of $T$, so they preserve the set of vertices from which that set looks smallest; that set is one vertex or one edge. But left multiplication by an element other than $e$ fixes no vertex and turns no edge round.
 
@@ -41,11 +41,19 @@ annotations:
 requires:
 - atom: grp.free.paths-in-the-tree
   capability: apply
-  reason: Use the left action on the reduced-word tree and the geodesic distance formula to analyse an
-    invariant finite orbit.
+  reason: Use the left action on the reduced-word tree and the geodesic distance formula to analyse an invariant
+    finite orbit.
 - atom: grp.free.tree-of-reduced-words
   capability: apply
   reason: Identify an invariant pair as the endpoints of an edge and choose its label.
 - atom: grp.free.free-group-unique
   capability: apply
   reason: Carry the torsion result from the reduced-word free group to any free group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations2/TreeTorsion.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations2.TreeTorsion.free_group_torsion_free
+  scope: In any group that is free on some set, an element of finite order is the identity. As in the text, the
+    vertices of the tree of reduced words whose largest distance to a finite subgroup H is least form one vertex
+    or the two ends of an edge, and no element other than the identity fixes a vertex or reverses an edge. The distance
+    in the graph is proved to be the length of the reduced word r⁻¹s; walks that do not backtrack appear as reduced
+    words, and that the graph is a tree is not stated separately, only that it has no triangle.

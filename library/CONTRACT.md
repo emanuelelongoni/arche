@@ -14,7 +14,7 @@ This is the working form of the gluing contract (second draft, in [docs/vision/g
 
 Rules for the body:
 
-- **No reference to position or to a page.** No "above", "below", "Exercise 6", "the previous proof". Mention another atom only as `[[atom-id]]`, which the reader shows as that atom's title. In an atom with a `title`, every such reference must resolve.
+- **No reference to position or to a page.** No "above", "below", "Exercise 6", "the previous proof". Mention another atom only as `[[atom-id]]`, which the reader shows as that atom's title. Where a theorem has several proofs, call each by its established name if it has one or by what it does ("the counting proof"), never "Proof A" or "Proof B". In an atom with a `title`, every such reference must resolve.
 - **A statement names its hypotheses before its conclusion.**
 - **A list is set as a list**, with (a), (b), (c) each on its own line.
 - **A proof has one `$\blacksquare$`, where its argument ends.** Only a last part `remarks` may follow it.

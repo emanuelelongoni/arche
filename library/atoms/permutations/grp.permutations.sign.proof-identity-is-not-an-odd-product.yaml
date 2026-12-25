@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the parity theorem: rewrite the factors until the identity visibly moves a point.**
+  **Proof of the parity theorem: rewrite the factors until the identity visibly moves a point.**
 
   *Idea.* Take a point $a$ of the first factor. Rewrite neighbouring pairs of factors, keeping the product and the number of factors, so that the last factor containing $a$ moves one place to the left at each step. Either two neighbouring factors cancel, which leaves a shorter odd product equal to $e$, or in the end $a$ occurs only in the first factor, and then the product moves $a$.
 
@@ -45,11 +45,11 @@ references:
 - grp.permutations.parity-reduces-to-the-identity
 annotations:
   uses_note:
-  - '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]];
-    otherwise only the rule for multiplying permutations.'
+  - '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]]; otherwise
+    only the rule for multiplying permutations.'
   packaging:
-  - Strong induction on the odd number of factors; inside the step, a contradiction reached by a descent
-    on the position of $a$.
+  - Strong induction on the odd number of factors; inside the step, a contradiction reached by a descent on the
+    position of $a$.
 techniques:
 - atom: tech.take-a-minimal-counterexample
   citation: Suppose the identity is a product of an odd number of transpositions. Rewriting neighbours either cancels
@@ -66,3 +66,14 @@ requires:
 - atom: grp.permutations.parity-reduces-to-the-identity
   capability: apply
   reason: Deduce independence of parity and the sign homomorphism from the identity claim.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignIdentity.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignIdentity.parityByRewriting
+  scope: 'Statement: Parity (Fin n) for every n: no odd-length list of transpositions (Mathlib''s IsSwap) has product
+    1; two lists with one product have lengths congruent mod 2; no permutation is both even and odd; there is exactly
+    one homomorphism to the units of the integers that is -1 on transpositions, it equals sgn (defined in Shared
+    by factorisations, not Mathlib''s sign), and sgn is onto if Fin n has two points. Mathlib''s sign is not used.
+    Proof as in the atom: strong induction on the odd number of factors; a is a point of the first factor, the word
+    is cut at the last factor that contains a, and the four cases for its left neighbour (cancel, commute, and two
+    identities of 3-cycles) either shorten the word by two or move the position of a one place to the left; at the
+    first place the product moves a. This is part 1, and the certificate ParityReduces gives the rest.'

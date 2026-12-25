@@ -3,11 +3,11 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B: split on how much of $G$ centralises the subgroup of order $p$.**
+  **Proof: split on how much of $G$ centralises the subgroup of order $p$.**
 
   *Idea.* Conjugation maps $G$ into $\mathrm{Aut}(P)$, cyclic of order $p - 1$, with kernel the centraliser $C$ of $P$. The image has order $1$, $2$ or $4$. In each case $C$, or a cyclic subgroup of index $2$, and one outside element pin the group down. This proof never lists homomorphisms from $V_4$.
 
-  *Step 1.* As in Step 1 of Proof A, $G$ has a normal subgroup $P = \langle a \rangle$ of order $p$. Conjugation gives a homomorphism $\gamma : G \to \mathrm{Aut}(P) \cong (\mathbb{Z}/p)^\times$, whose kernel is the centraliser $C = C_G(P)$. As $P$ is abelian, $P \le C$. The image $\gamma(G) \cong G / C$ has order dividing $[G : P] = 4$ (since $P \le C$) and dividing $p - 1$ ([[grp.cosets.lagrange]]), so $d = [G : C]$ is $1$, $2$ or $4$, and $d = 4$ needs $4 \mid p - 1$.
+  *Step 1.* As in Step 1 of the Sylow-splitting proof, $G$ has a normal subgroup $P = \langle a \rangle$ of order $p$. Conjugation gives a homomorphism $\gamma : G \to \mathrm{Aut}(P) \cong (\mathbb{Z}/p)^\times$, whose kernel is the centraliser $C = C_G(P)$. As $P$ is abelian, $P \le C$. The image $\gamma(G) \cong G / C$ has order dividing $[G : P] = 4$ (since $P \le C$) and dividing $p - 1$ ([[grp.cosets.lagrange]]), so $d = [G : C]$ is $1$, $2$ or $4$, and $d = 4$ needs $4 \mid p - 1$.
 
   *Case $d = 1$: $P$ is central.* Let $Q$ be a Sylow $2$-subgroup, of order $4$, so abelian ([[grp.pgroups.order-p-squared]]). Then $PQ = G$ (product formula) and $P \cap Q = \lbrace e \rbrace$. Every element is $zq$ with $z \in P$ central and $q \in Q$, so $zq\,Q\,(zq)^{-1} = q Q q^{-1} = Q$, and $Q$ is normal. So $G \cong P \times Q$ ([[grp.products.internal-direct-product]]), which is $C_p \times C_4 \cong C_{4p}$ or $C_p \times V_4 \cong C_{2p} \times C_2$ ([[grp.products.crt]]).
 

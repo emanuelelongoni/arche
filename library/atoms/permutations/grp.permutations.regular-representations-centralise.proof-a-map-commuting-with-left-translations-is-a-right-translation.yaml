@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A that the translations centralise each other: a map commuting with left translations is a right translation.**
+  **Proof that the translations centralise each other: a map commuting with left translations is a right translation.**
 
   *Idea.* A map $f$ that commutes with every left translation is fixed by its value at $e$: $f(x) = f(xe) = x f(e)$.
 
@@ -48,5 +48,10 @@ requires:
   reason: Translate centraliser membership into the two commuting equations for arbitrary points.
 - atom: grp.foundations.group
   capability: apply
-  reason: Commute left with right translation by associativity and invert a product for the inversion
-    conjugacy.
+  reason: Commute left with right translation by associativity and invert a product for the inversion conjugacy.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Regular.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Regular.commutingMapIsATranslation
+  scope: 'For every group G, with λ(g)(x) = gx and ρ(g)(x) = xg⁻¹ as homomorphisms into Sym(G): λ(g) and ρ(h) commute,
+    the centraliser of λ(G) is ρ(G), the centraliser of ρ(G) is λ(G), ιλ(g)ι⁻¹ = ρ(g) for the inversion ι, and conjugation
+    by ι maps λ(G) onto ρ(G). The proof determines a commuting map by its value at the identity, as in the atom.'

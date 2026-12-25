@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of Cauchy's theorem: induct through a quotient.**
+  **Proof of Cauchy's theorem: induct through a quotient.**
 
   *Idea.* Pick any element $a \ne e$. Either $p$ divides its order, and a power of $a$ has order $p$; or $p$ survives into the smaller group $G / \langle a \rangle$, where induction gives an element, and a power of any element above it has order $p$.
 
@@ -20,17 +20,13 @@ source:
   last: 169
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
 proves: grp.abelian.cauchy-abelian
 scope_review: reconciled
 references:
@@ -67,3 +63,12 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: When a quotient element has order p, the order of any lift is divisible by p.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/Cauchy.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.Cauchy.by_quotient
+  scope: 'For a finite CommGroup G and a prime p dividing Nat.card G: an element of order p exists, and a subgroup
+    of order p exists. Strong induction on the order as in the atom: pick a ≠ 1; Case 1, p divides the order of
+    a, a power of a has order p; Case 2, Lagrange gives that p divides the order of G/⟨a⟩, the induction hypothesis
+    gives an element of order p there, p divides the order of a lift, and a power of the lift has order p. Mathlib
+    supplies quotient groups, Lagrange and orders of powers; its Cauchy theorem is not used. The remark on the non-abelian
+    theorem is left out.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the decomposition: one cycle on each orbit.**
+  **Proof of the decomposition: one cycle on each orbit.**
 
   *Idea.* The orbits of $\sigma$ partition $X$, and on each orbit $\sigma$ is a cycle. Multiplying those cycles gives back $\sigma$. Conversely any disjoint factorisation has to consist of those cycles, because $\sigma$ itself decides its orbits.
 
@@ -42,8 +42,16 @@ techniques:
 requires:
 - atom: grp.permutations.orbits-of-a-permutation
   capability: apply
-  reason: Restrict to each nontrivial orbit to get one cycle and recover that orbit from any disjoint
-    factorisation.
+  reason: Restrict to each nontrivial orbit to get one cycle and recover that orbit from any disjoint factorisation.
 - atom: grp.permutations.cycle
   capability: apply
   reason: Use the action of a cycle on its listed points and on the complement to compute the product.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Decomposition.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Decomposition.oneCycleOnEachOrbit
+  scope: 'Same formal statement as the proof by induction on the support: existence of a list of pairwise disjoint
+    cycles with product σ, uniqueness up to order, and supports equal to the orbits with at least two points, for
+    σ on a finite type. The proof takes one cycle on each orbit with at least two points and evaluates their product
+    at each point (Archē lemma cyclesDecompositionFromOrbitFactors), and shows that the factors of any disjoint
+    factorisation are exactly these cycles because σ agrees with each factor on its support, which is therefore
+    an orbit. No induction on σ. The remarks on 1-cycles and on the hypotheses are left out.'

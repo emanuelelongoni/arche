@@ -55,5 +55,13 @@ requires:
   reason: Add homomorphisms pointwise and rearrange terms when computing the composite.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
-  reason: Read invertibility of a homomorphism as the existence of an inverse array under the composition
-    rule.
+  reason: Read invertibility of a homomorphism as the existence of an inverse array under the composition rule.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect3/Matrices.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect3.Matrices.maps_are_matrices
+  scope: 'All three parts for arbitrary abelian groups: the rule gives a homomorphism, each homomorphism comes from
+    exactly one array, with entries projection after the map after inclusion, composition is multiplication of arrays,
+    the identity has the identity array, and an endomorphism is bijective exactly when its array has a two-sided
+    inverse array. The proof follows the text: maps into and out of the sum are pairs of maps, the coordinates of
+    the composite are regrouped, and uniqueness gives its array. That the homomorphisms between abelian groups form
+    an abelian group is taken from Mathlib; the certificate only records that its operations are pointwise.'

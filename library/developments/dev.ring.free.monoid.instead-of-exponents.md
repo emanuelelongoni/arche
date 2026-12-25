@@ -129,7 +129,7 @@ This has a use. Suppose that I want to send you a yes or a no, and that others c
 
 The same calculation works in every group with an element $g \ne 1$ for which some power $g^n$ with $n \ge 2$ is $1$. Take the smallest such $n$, and let $e = 1 + g + \cdots + g^{n - 1}$. Then $e(1 - g) = 1 - g^n = 0$. Neither factor is $0$, because $1, g, \dots, g^{n - 1}$ are different. So if $1 \ne 0$ in $R$, [such a group ring][^domain] always contains two elements other than $0$ with the product $0$.
 
-[^domain]: So $R[M]$ [need not inherit](/atom/ring.free.false-domain) from $R$ that $ab = 0$ only if $a = 0$ or $b = 0$. Between this case and the ordered ones there is a gap. Let $K$ be a field and $G$ a group in which $g^n = 1$ with $n \ge 1$ only for $g = 1$. Can $K[G]$ have $uv = 0$ with $u, v \ne 0$? This is a question of Kaplansky, and in 2026 it was [still called open](https://arxiv.org/abs/2607.01716).
+[^domain]: So $R[M]$ [need not inherit](/atom/ring.free.false-domain) from $R$ that $ab = 0$ only if $a = 0$ or $b = 0$. Between this case and the ordered ones there is a gap. Let $K$ be a field and $G$ a group in which $g^n = 1$ with $n \ge 1$ only for $g = 1$. Can $K[G]$ have $uv = 0$ with $u, v \ne 0$? This is a question of Kaplansky. For a long time no example was known. In the autumn of 2026 [examples were announced](https://arxiv.org/abs/2610.17662) for every field in which some prime number is $0$. For the other fields, such as the rational numbers, the question was still called open there.
 
 ::drills hidden
 

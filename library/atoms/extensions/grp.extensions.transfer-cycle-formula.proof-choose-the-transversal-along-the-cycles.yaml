@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof B of the cycle formula: choose a transversal adapted to $g$.**
+  **Proof of the cycle formula: choose a transversal adapted to $g$.**
 
   *Idea.* Since $V(g)$ does not depend on the transversal, pick the one in which $g$ carries each member to the next member with nothing left behind, except once per cycle.
 
@@ -14,7 +14,7 @@ body: |-
   so the factor is $x_j^{-1} g^{n_j} x_j$. The product of all factors is therefore the product of these, one for each cycle, and by part 2 of [[grp.extensions.transfer]] it computes $V(g)$ whatever transversal was used to define it. $\blacksquare$
 
 
-  The two proofs differ in what they need and what they give. Proof B is shorter, but it leans on the independence of the transversal. Proof A uses only the definition and gives more: for every transversal, the factors along a cycle, multiplied in the order opposite to the cycle, give exactly an element of $H$ conjugate in $H$ to $x_j^{-1} g^{n_j} x_j$, before any passage to $H/H'$.
+  The two proofs differ in what they need and what they give. The adapted-transversal proof is shorter, but it leans on the independence of the transversal. The telescoping proof uses only the definition and gives more: for every transversal, the factors along a cycle, multiplied in the order opposite to the cycle, give exactly an element of $H$ conjugate in $H$ to $x_j^{-1} g^{n_j} x_j$, before any passage to $H/H'$.
 source:
   path: lessons/groups/extensions/06-transfer.md
   first: 236
@@ -38,3 +38,12 @@ requires:
 - atom: grp.extensions.transfer-homomorphism-and-transversal-independence
   capability: apply
   reason: Compute the value from the cycle-adapted transversal because any transversal gives the same transfer.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsTransfer2/CycleTransversal.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsTransfer2.CycleTransversal.cycle_formula_adapted
+  scope: 'For H of finite index in any group G, an element g and one element xⱼ for each cycle of g on the left
+    cosets: the cycle lengths add up to the index, xⱼ⁻¹ g^{nⱼ} xⱼ lies in H, and V(g), computed from any left transversal,
+    is the product of the classes of these elements in H/H''. A cycle is an orbit of the powers of g on G/H, its
+    length the number of its cosets. The proof follows the text: for the transversal of the elements gᵏ xⱼ each
+    factor is trivial except the last of each cycle, and independence of the transversal gives the rest. The closing
+    comparison of the two proofs is not part of this theorem.'

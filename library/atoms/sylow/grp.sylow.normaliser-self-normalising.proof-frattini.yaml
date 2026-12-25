@@ -3,11 +3,11 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the normaliser theorem (the Frattini argument in $N_G(H)$).**
+  **Proof of the normaliser theorem (the Frattini argument in $N_G(H)$).**
 
   *Idea.* $H$ is normal in its own normaliser, and $P$ is a Sylow subgroup of $H$; the Frattini argument in $N_G(H)$ writes $N_G(H)$ as $H$ times something that normalises $P$, and everything normalising $P$ is already in $H$.
 
-  *Proof.* Let $M \le H \le G$ and put $L = N_G(H)$. Then $H$ is a normal subgroup of $L$, and, as in Proof A, $P$ is a Sylow $p$-subgroup of $H$ because it has order $p^n$. The Frattini argument ([[grp.sylow.frattini-argument]] (a)) applied to the group $L$, its normal subgroup $H$ and $P \in \operatorname{Syl}_p(H)$ gives
+  *Proof.* Let $M \le H \le G$ and put $L = N_G(H)$. Then $H$ is a normal subgroup of $L$, and, as in the unique-subgroup proof, $P$ is a Sylow $p$-subgroup of $H$ because it has order $p^n$. The Frattini argument ([[grp.sylow.frattini-argument]] (a)) applied to the group $L$, its normal subgroup $H$ and $P \in \operatorname{Syl}_p(H)$ gives
 
   $$L = H \, N_L(P) .$$
 
@@ -15,7 +15,7 @@ body: |-
 
 
 
-  *Comparing the two proofs.* Part (a) of Proof A needs only the lemma on the normaliser from the lesson on conjugacy and counting and the fact that a conjugate of a Sylow subgroup is one ([[grp.sylow.first-facts]] (b)); both are proved before and without the conjugacy theorem. So that part shows that (a) is a fact about a single Sylow subgroup and its normaliser. Part (b) of Proof A is the Frattini argument written out by hand inside $N_G(H)$, so the two proofs of (b) are one idea. Proof B is shorter because it calls the Frattini argument by name, and it shows why the theorem holds: whatever normalises $H$ is $H$ times something normalising $P$. Proof B also generalises, word for word, to any family of subgroups that conjugation by $G$ permutes and whose members lying in any subgroup $K$ form a single conjugacy class under $K$, such as the Hall $\pi$-subgroups of a solvable group.
+  *Comparing the two proofs.* Part (a) of the unique-subgroup proof needs only the lemma on the normaliser from the lesson on conjugacy and counting and the fact that a conjugate of a Sylow subgroup is one ([[grp.sylow.first-facts]] (b)); both are proved before and without the conjugacy theorem. So that part shows that (a) is a fact about a single Sylow subgroup and its normaliser. Part (b) of the unique-subgroup proof is the Frattini argument written out by hand inside $N_G(H)$, so the two proofs of (b) are one idea. The Frattini proof is shorter because it calls the Frattini argument by name, and it shows why the theorem holds: whatever normalises $H$ is $H$ times something normalising $P$. The Frattini proof also generalises, word for word, to any family of subgroups that conjugation by $G$ permutes and whose members lying in any subgroup $K$ form a single conjugacy class under $K$, such as the Hall $\pi$-subgroups of a solvable group.
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 291

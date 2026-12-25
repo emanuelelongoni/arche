@@ -27,10 +27,9 @@ annotations:
   uses_note:
   - '[[grp.products.infinite-direct-product]].'
   packaging:
-  - 'Contradiction, in the form "no list is complete". The same idea in another packaging: the map from
-    subsets $S \subseteq \mathbb{N}$ to the family with $a_n$ in place $i_n$ for $n \in S$ and $e$ elsewhere
-    is injective, and the subsets of $\mathbb{N}$ are uncountable by Cantor''s diagonal argument; that
-    is one idea, not two.'
+  - 'Contradiction, in the form "no list is complete". The same idea in another packaging: the map from subsets
+    $S \subseteq \mathbb{N}$ to the family with $a_n$ in place $i_n$ for $n \in S$ and $e$ elsewhere is injective,
+    and the subsets of $\mathbb{N}$ are uncountable by Cantor''s diagonal argument; that is one idea, not two.'
 techniques:
 - atom: tech.differ-from-each-on-the-list
   citation: For a sequence $f_1,f_2,\ldots$ of elements of the product a new one is made. At the place $i_n$ it
@@ -41,3 +40,10 @@ requires:
 - atom: grp.products.infinite-direct-product
   capability: apply
   reason: Build a component function by changing one coordinate of each proposed listed family.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect2/DiagonalArgument.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect2.DiagonalArgument.product_uncountable
+  scope: 'For a countably infinite family of groups with at least two elements each, every sequence of elements
+    of the direct product misses some element, and the product is uncountable. The missed family is the one of the
+    text: in place n it is the identity if the n-th family is not the identity there, and a chosen non-identity
+    element otherwise.'

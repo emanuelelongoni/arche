@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of the conjugacy theorem: peel the conjugator one letter at a time.**
+  **Proof of the conjugacy theorem: peel the conjugator one letter at a time.**
 
   *Idea.* If $g c g^{-1}$ is to be cyclically reduced, something must cancel at one end of $g c g^{-1}$. Then the last letter of $g$ either undoes the first letter of $c$ or repeats its last letter, and removing it from $g$ replaces $c$ by a rotation of $c$. Induct on the length of $g$.
 
@@ -57,13 +57,13 @@ annotations:
   uses_note:
   - '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
   packaging:
-  - Induction on the length of the conjugator, with a case split on which end cancels; statements 2 to
-    4 are direct consequences.
+  - Induction on the length of the conjugator, with a case split on which end cancels; statements 2 to 4 are direct
+    consequences.
 requires:
 - atom: grp.free.cyclic-reduction-properties
   capability: apply
-  reason: Use the cancellation forced at the ends of words and preserve cyclic reduction by rotating each
-    peeled word.
+  reason: Use the cancellation forced at the ends of words and preserve cyclic reduction by rotating each peeled
+    word.
 - atom: grp.free.word-monoid
   capability: apply
   reason: Cancel the shared prefix or suffix to build the required rotations at each induction step.
@@ -72,8 +72,16 @@ requires:
   reason: Replace the original elements by their cyclic reductions using transitivity of conjugacy.
 - atom: grp.free.rotations-of-a-word
   capability: apply
-  reason: Use closure of the rotations under composition to describe all minimal representatives from
-    any one.
+  reason: Use closure of the rotations under composition to describe all minimal representatives from any one.
 - atom: grp.free.reduced-words
   capability: apply
   reason: Compute the unique reduced forms before the finite cyclic reduction and comparison.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/PeelConjugator.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.PeelConjugator.conjugacy
+  scope: All four statements for the free group on a set whose elements can be compared (decidable equality, which
+    classical logic gives for every set). The proof of statement 1 is the induction of the text on the length of
+    the conjugator, with the same cases on its last letter; statement 2 and 3 follow as in the text from the decomposition
+    u c u⁻¹ of reduced words, whose uniqueness is proved in the same file. Statement 4 is a computable function
+    that reduces, strips and compares with the list of rotations, with a proof that it answers correctly, and the
+    bound on the number of rotations.

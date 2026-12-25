@@ -1,0 +1,42 @@
+id: x.fld.layers.lines.solution
+kind: solution
+cluster: fld-layers
+status: draft
+title: Apply the derivation to its own coefficient
+gist: A line belongs to a field exactly if the derivation kills its coefficient, and then one element that it kills
+  generates the field.
+body: |-
+  *The answer*
+
+  (a) Those for $c=x^2$ and $c=\frac yx$. (b) The fields are $K(y+x^3)$ and $K(xy)$.
+
+  *The argument*
+
+  *Step 1.* The line $LD_c$ belongs to a field exactly if $D_c(c)=0$. This is shown in [[fld.inseparable.eg-two-variables]]. We calculate modulo $2$:
+  $$D_c(x^2)=0,\qquad D_c(x)=1,\qquad D_y(y)=y,\qquad D_{y/x}\left(\frac yx\right)=\frac y{x^2}+\frac yx\cdot\frac1x=\frac{2y}{x^2}=0 .$$
+  In the last calculation the derivative of $\frac1x$ is $-\frac1{x^2}=\frac1{x^2}$.
+
+  *Step 2.* The fields are $K(y+x^3)$ and $K(xy)$. By [[fld.inseparable.jacobson]] the field that belongs to a line has the degree $2$ below $L$, so it has the degree $2$ over $K$, and any element outside $K$ that $D_c$ sends to $0$ generates it. For $c=x^2$ we have $D_c(y+x^3)=x^2+3x^2=0$. For $c=\frac yx$ we have $D_c(xy)=y+\frac yx\cdot x=2y=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.layers.lines
+requires:
+- atom: fld.inseparable.eg-two-variables
+  capability: apply
+  reason: The condition on a line is worked out there.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The line $LD_c$ belongs to a field exactly if $D_c(c)=0$.
+  title: The test
+- id: s2
+  output: The fields are $K(y+x^3)$ and $K(xy)$.
+  title: The fields
+  after:
+  - s1

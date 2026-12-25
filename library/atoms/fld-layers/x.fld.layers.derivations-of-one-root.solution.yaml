@@ -1,0 +1,45 @@
+id: x.fld.layers.derivations-of-one-root.solution
+kind: solution
+cluster: fld-layers
+status: draft
+title: Only the derivative of the equation is in the way
+gist: If the derivative of the minimal polynomial is zero, the generator may move freely, and the powers with exponents
+  divisible by p stay.
+body: |-
+  *The answer*
+
+  (a) See the first step. (b) The field $K(a^p)$. (c) $1+a^2$.
+
+  *The argument*
+
+  *Step 1.* There is a derivation $D\ne0$ of $K(a)$ over $K$ if and only if $f'=0$, and then exactly one with $D(a)=1$. If $f'\ne0$, then $a$ is a simple root of $f$, because $f$ is irreducible and does not divide $f'$. So $a$ is separable, all derivations vanish at $a$ by [[fld.layers.first-order]], and so they are $0$. Let $f'=0$. Define $D(g(a))=g'(a)$ for $g\in K[X]$. If $g(a)=h(a)$, then $g=h+fu$ and $g'=h'+f'u+fu'$, so $g'(a)=h'(a)$. So $D$ is well defined. It is additive and satisfies the product rule, since this holds for polynomials, and $D(a)=1$. A derivation over $K$ is determined by its value at $a$.
+
+  *Step 2.* The elements with $D(b)=0$ form the field $K(a^p)$. All exponents in $f$ are divisible by $p$, so $\deg f=pm$, and $a^p$ is a root of a polynomial of degree $m$ over $K$. So $[K(a):K(a^p)]\ge p$. As $a$ is a root of $X^p-a^p$, this degree is $p$ and $1,a,\dots,a^{p-1}$ is a basis over $K(a^p)$. The derivation $D$ vanishes on $K(a^p)$. For $b=\sum_{i<p}c_ia^i$ with $c_i\in K(a^p)$ we get $D(b)=\sum_{0<i<p}i\,c_ia^{i-1}$. This is $0$ only if all $c_i$ with $i>0$ are $0$.
+
+  *Step 3.* In (c) the polynomial $X^4-t$ is irreducible with derivative $0$, and $D(1+a+a^2+a^3)=1+2a+3a^2=1+a^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.layers.derivations-of-one-root
+requires:
+- atom: fld.layers.first-order
+  capability: apply
+  reason: A derivation vanishes on separable elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a derivation $D\ne0$ of $K(a)$ over $K$ if and only if $f'=0$, and then exactly one with $D(a)=1$.
+  title: Existence
+- id: s2
+  output: The elements with $D(b)=0$ form the field $K(a^p)$.
+  title: The constants
+  after:
+  - s1
+- id: s3
+  output: In (c) the polynomial $X^4-t$ is irreducible with derivative $0$, and $D(1+a+a^2+a^3)=1+2a+3a^2=1+a^2$.
+  title: The example

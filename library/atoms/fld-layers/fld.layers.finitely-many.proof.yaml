@@ -1,0 +1,40 @@
+id: fld.layers.finitely-many.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: A field in between is remembered by one factor
+gist: The minimal polynomial of the generator over a field in between has coefficients that generate this field,
+  and it is one of finitely many divisors.
+body: |-
+  *The argument*
+
+  *Step 1.* If $L=K(\gamma)$, there are only finitely many fields between $K$ and $L$. Let $f$ be the minimal polynomial of $\gamma$ over $K$. For a field $M$ in between let $g_M$ be the minimal polynomial of $\gamma$ over $M$, and let $M'\subseteq M$ be the field generated over $K$ by the coefficients of $g_M$. Then $g_M$ is irreducible over $M$, so it is irreducible over $M'$. Since $L=M(\gamma)=M'(\gamma)$, we get
+  $$[L:M']=\deg g_M=[L:M],$$
+  and so $M=M'$. Thus $M$ is determined by $g_M$. This polynomial divides $f$ in $L[X]$ and has the leading coefficient $1$. As $f$ is a product of irreducible polynomials over $L$ in only one way, it has only finitely many such divisors.
+
+  *Step 2.* If there are only finitely many fields between $K$ and $L$, then $L=K(\gamma)$ for some $\gamma$. If $K$ is finite, so is $L$, and a generator of the cyclic group of nonzero elements will do [[grp.abelian.finite-subgroup-of-field-cyclic]]. If $K$ is infinite, the fields in between that are different from $L$ are finitely many proper subspaces of $L$. By [[lin.dimension.union]] there is a $\gamma$ outside all of them. The field $K(\gamma)$ is none of them, so it is $L$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.finitely-many
+requires:
+- atom: lin.dimension.union
+  capability: apply
+  reason: Finitely many proper subspaces do not fill a space over an infinite field.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: An irreducible polynomial with leading coefficient one is the minimal polynomial of its roots.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The nonzero elements of a finite field are the powers of one element.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L=K(\gamma)$, there are only finitely many fields between $K$ and $L$.
+  title: From a generator to finitely many fields
+- id: s2
+  output: If there are only finitely many fields between $K$ and $L$, then $L=K(\gamma)$ for some $\gamma$.
+  title: From finitely many fields to a generator

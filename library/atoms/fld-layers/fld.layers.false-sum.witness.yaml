@@ -1,0 +1,35 @@
+id: fld.layers.false-sum.witness
+kind: witness
+cluster: fld-layers
+status: draft
+title: Two cube roots of 2 add up to the third, with a sign
+gist: The sum of two cube roots of 2 has degree 3, while both together generate a field of degree 6, and their difference
+  does generate it.
+body: |-
+  *The example*
+
+  Let $\alpha=\sqrt[3]2$ and $\beta=\omega\alpha$ with $\omega=e^{2\pi i/3}$. The field $\mathbb Q(\alpha,\beta)=\mathbb Q(\alpha,\omega)$ has degree $6$.
+
+  *The argument*
+
+  Since $1+\omega+\omega^2=0$, we have $\alpha+\beta=-\omega^2\alpha$. This is a root of $X^3+2$, so it has degree $3$ and does not generate the field.
+
+  *Other combinations*
+
+  The difference $\alpha-\beta=(1-\omega)\alpha$ generates the field. Here $(1-\omega)^2=-3\omega$, so $(1-\omega)^6=-27$ and $(\alpha-\beta)^6=-108$. By [[fld.adjoin.eg-six-and-three]] $X^6+108$ is irreducible, so $\alpha-\beta$ has degree $6$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.layers.false-sum
+requires:
+- atom: fld.adjoin.eg-six-and-three
+  capability: apply
+  reason: The difference of the two roots is a root of the irreducible sextic there.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: other-combinations
+  title: Other combinations

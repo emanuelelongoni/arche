@@ -1,0 +1,41 @@
+id: x.fld.layers.degree-twelve.solution
+kind: solution
+cluster: fld-layers
+status: draft
+title: One extra term decides
+gist: The polynomials have degree 1 in t and are irreducible for that reason, and one more term stops the common
+  power of p.
+body: |-
+  *The answer*
+
+  (a) Characteristic $0$ or $5$: only $12$. Characteristic $2$: $12$, $6$ or $3$. Characteristic $3$: $12$ or $4$. (b) See the second step.
+
+  *The argument*
+
+  *Step 1.* The number of different roots is $\frac{12}{p^d}$, where $p^d$ divides $12$, and it is $12$ in characteristic $0$. This is [[fld.layers.equal-multiplicity]]. The powers of $2$ that divide $12$ are $1,2,4$, those of $3$ are $1,3$, and of $5$ only $1$.
+
+  *Step 2.* All these numbers occur over $\mathbb F_p(t)$ for $p=2$ and $p=3$. The polynomials
+  $$X^{12}+tX+t,\qquad X^{12}+tX^2+t,\qquad X^{12}+t$$
+  are irreducible, because they have degree $1$ in $t$ and $X^{12}$ has no common factor with $X+1$, $X^2+1$ or $1$. For $p=2$ the largest common powers of $2$ in the exponents are $1$, $2$ and $4$, which gives $12$, $6$ and $3$ roots. For $p=3$ the first and the last polynomial have the largest common powers $1$ and $3$ of $3$, which gives $12$ and $4$ roots. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.layers.degree-twelve
+requires:
+- atom: fld.layers.equal-multiplicity
+  capability: apply
+  reason: The number of different roots is the degree divided by a power of the characteristic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of different roots is $\frac{12}{p^d}$, where $p^d$ divides $12$, and it is $12$ in characteristic
+    $0$.
+  title: The possible numbers
+- id: s2
+  output: All these numbers occur over $\mathbb F_p(t)$ for $p=2$ and $p=3$.
+  title: Examples

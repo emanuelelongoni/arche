@@ -1,0 +1,35 @@
+id: fld.layers.exchange.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: A prime degree leaves no room between
+gist: Adjoining one element gives the degree p or nothing, and a prime number has no proper divisors.
+body: |-
+  *The argument*
+
+  Let $M_1=M(T)$.
+
+  *Step 1.* We have $[M_1(x):M_1]=p$. The element $x$ does not lie in $M_1$, since otherwise $y$ would. Its minimal polynomial over $M_1$ divides $X^p-x^p=(X-x)^p$, so it is $(X-x)^j$ with $1\le j\le p$. The coefficient at $X^{j-1}$ is $-jx\in M_1$. If $j<p$, then $x\in M_1$, which is excluded. So $j=p$.
+
+  *Step 2.* We have $x\in M_1(y)$. The field $M_1(y)$ lies between $M_1$ and $M_1(x)$, and it is not $M_1$. By [[fld.extensions.finite]] its degree over $M_1$ divides the prime number $p$, so it is $p$ and $M_1(y)=M_1(x)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.exchange
+requires:
+- atom: fld.extensions.finite
+  capability: apply
+  reason: The degree of a field in between divides the whole degree.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $[M_1(x):M_1]=p$.
+  title: The degree of one element
+- id: s2
+  output: We have $x\in M_1(y)$.
+  title: Exchange
+  after:
+  - s1

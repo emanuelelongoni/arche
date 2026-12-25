@@ -1,0 +1,36 @@
+id: fld.layers.eg-digits
+kind: example
+cluster: fld-layers
+status: draft
+title: Three digits, and 972 of 1000 are right
+gist: A combination of the square roots of 2, 3 and 6 with digits as coefficients generates the field of degree
+  4 as soon as two digits are not zero.
+body: |-
+  *The four places*
+
+  Let $L=\mathbb Q(\sqrt2,\sqrt3)$, of degree $4$, and $\gamma=b\sqrt2+c\sqrt3+d\sqrt6$ with $b,c,d\in\{0,1,\dots,9\}$. The four embeddings of $L$ into $\mathbb C$ change the signs of $\sqrt2$ and $\sqrt3$ or not. The images of $\gamma$ are
+  $$b\sqrt2+c\sqrt3+d\sqrt6,\quad-b\sqrt2+c\sqrt3-d\sqrt6,\quad b\sqrt2-c\sqrt3-d\sqrt6,\quad-b\sqrt2-c\sqrt3+d\sqrt6 .$$
+  Two of them differ by twice a combination of two of the three roots, up to sign. The roots $\sqrt2,\sqrt3,\sqrt6$ are linearly independent over $\mathbb Q$. So two images are equal exactly if two of the digits are $0$.
+
+  *The count*
+
+  There are $27$ choices with exactly one digit different from $0$, and one with none. The other $1000-28=972$ choices give a generator of $L$.
+
+  *Recovering the roots*
+
+  For $\gamma=\sqrt2+\sqrt3$ we have $\gamma^3=11\sqrt2+9\sqrt3$. So $\sqrt2=\frac12(\gamma^3-9\gamma)$ and $\sqrt3=\frac12(11\gamma-\gamma^3)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.primitive.proof-by-places
+  capability: apply
+  reason: An element generates if all embeddings send it to different places.
+parts:
+- id: the-four-places
+  title: The four places
+- id: the-count
+  title: The count
+- id: recovering-the-roots
+  title: Recovering the roots

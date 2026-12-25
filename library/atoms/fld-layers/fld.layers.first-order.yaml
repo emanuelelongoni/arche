@@ -1,0 +1,25 @@
+id: fld.layers.first-order
+kind: statement
+cluster: fld-layers
+status: draft
+title: Derivations are maps infinitely near the identity
+gist: Adding an infinitely small multiple of a function to the identity gives a ring map exactly if the function
+  satisfies the product rule, and separable elements cannot be moved even in this way.
+body: |-
+  Let $L$ be a field and $M\subseteq L$ a subfield. Let $L[\varepsilon]$ be the ring of all $a+b\varepsilon$ with $a,b\in L$ and $\varepsilon^2=0$.
+
+  (a) For a map $D:L\to L$ the map $a\mapsto a+D(a)\varepsilon$ from $L$ to $L[\varepsilon]$ is a homomorphism of rings that fixes each element of $M$ if and only if $D$ is a derivation of $L$ over $M$, that is, $D$ is linear over $M$ and $D(ab)=D(a)b+aD(b)$.
+
+  (b) If $a\in L$ is separable over $M$, then $D(a)=0$ for every derivation $D$ of $L$ over $M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.inseparable.derivations
+  capability: read
+  reason: Derivations of a field over a smaller one are defined there.
+relations:
+- relation: illuminates
+  target: ring.differentials.square-zero
+  reason: This is the case in which the ring is a field and the small elements are its multiples of one element.

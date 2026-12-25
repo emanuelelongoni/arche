@@ -1,0 +1,40 @@
+id: fld.layers.matrix.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: The matrix and the element satisfy the same equations
+gist: The minimal polynomial of the matrix is that of the element and does not change over a larger field, and a
+  diagonal matrix needs a minimal polynomial with simple roots.
+body: |-
+  *The argument*
+
+  Let $f$ be the minimal polynomial of $a$ over $K$, and let $n$ be its degree.
+
+  *Step 1.* For every extension $\Omega$ of $K$ the minimal polynomial of $A$ over $\Omega$ is $f$. For $g\in K[X]$ the matrix $g(A)$ belongs to the multiplication by $g(a)$, so $g(A)=0$ exactly if $g(a)=0$. So $f(A)=0$, and the matrices $1,A,\dots,A^{n-1}$ are linearly independent over $K$. Linear independence of matrices with entries in $K$ is a statement on the rank of a system of equations over $K$, and the rank does not change over $\Omega$. So no polynomial of smaller degree over $\Omega$ vanishes at $A$.
+
+  *Step 2.* The matrix $A$ becomes diagonal over some extension of $K$ if and only if $a$ is separable. By [[lin.operator.diagonalisable]] and the first step, $A$ is diagonal in a suitable basis over $\Omega$ exactly if $f$ is a product of different factors $X-c$ over $\Omega$. If this happens for some $\Omega$, then $f$ has no multiple root in $\Omega$, and so in no extension: the greatest common divisor of $f$ and $f'$ is calculated over $K$. Conversely let $a$ be separable. Take for $\Omega$ a splitting field of $f$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.matrix
+requires:
+- atom: fld.embeddings.separable
+  capability: apply
+  reason: Separability is the absence of multiple roots in every extension.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: A matrix is diagonal in some basis exactly if its minimal polynomial is a product of different factors
+    of degree one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every extension $\Omega$ of $K$ the minimal polynomial of $A$ over $\Omega$ is $f$.
+  title: One minimal polynomial
+- id: s2
+  output: The matrix $A$ becomes diagonal over some extension of $K$ if and only if $a$ is separable.
+  title: Diagonal over a larger field
+  after:
+  - s1

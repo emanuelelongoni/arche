@@ -1,0 +1,62 @@
+id: fld.layers.two-layers.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: Powers of p leave no choice
+gist: Some iterated p-th power of each element is separable, and an element has at most one root of this kind.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f$ be the minimal polynomial of $a$ over $K$. By [[ring.multiple.largest]] $f=g(X^{q})$ with $q=p^k$ and an irreducible separable polynomial $g$. So $a^{q}$ is a root of $g$, and it is separable over $K$.
+
+  *Step 2.* Each embedding of $S$ into $\Omega$ over $K$ extends to $L$ in exactly one way. It extends by [[fld.embeddings.extend]]. Let $\sigma$ and $\tau$ be two embeddings of $L$ that agree on $S$, and let $a\in L$. With $q$ as in the first step $\sigma(a)^q=\sigma(a^q)=\tau(a^q)=\tau(a)^q$. So $(\sigma(a)-\tau(a))^q=0$, and $\sigma(a)=\tau(a)$.
+
+  *Step 3.* The field $S$ has $[S:K]$ embeddings into $\Omega$ over $K$. The roots in $\Omega$ of the minimal polynomials of the generators of $L$ generate a splitting field $N\subseteq\Omega$ of the product of these polynomials. By [[fld.embeddings.extend]] there is an embedding $L\to N$ over $K$. So the minimal polynomial over $K$ of each element of $S$ has a root in $N$. Since $N/K$ is normal, it splits over $N$ [[fld.embeddings.normal]]. Now [[fld.embeddings.count]] gives the number. With the second step this proves (b).
+
+  *Step 4.* Part (c) holds. Let $M$ be a field with $S\subseteq M\subsetneq L$. We find $c\in L$ with $[M(c):M]=p$. Repeating this from $M=S$ upwards proves the claim, because $[L:S]$ is finite. Let $a\in L\setminus M$. By the first step there is a least $k\ge1$ with $a^{p^k}\in M$. Let $c=a^{p^{k-1}}$, so $c\notin M$ and $c^p\in M$. The minimal polynomial of $c$ over $M$ divides $X^p-c^p=(X-c)^p$. So it is $(X-c)^j$ with $1\le j\le p$, and its coefficient at $X^{j-1}$ is $-jc$. If $j<p$, then $j$ is invertible in $M$ and $c\in M$, a contradiction. So $j=p$. $\blacksquare$
+
+  *Remarks*
+
+  In characteristic $0$ every finite extension is separable, and there is only one layer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.two-layers
+requires:
+- atom: ring.multiple.largest
+  capability: apply
+  reason: An irreducible polynomial is a separable one in a power of the variable.
+- atom: fld.embeddings.extend
+  capability: apply
+  reason: An embedding extends where the minimal polynomials split.
+- atom: fld.embeddings.count
+  capability: apply
+  reason: A separable extension has as many embeddings as its degree, if the polynomials split.
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: In a normal extension the minimal polynomial of every element splits.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A power is separable
+- id: s2
+  output: Each embedding of $S$ into $\Omega$ over $K$ extends to $L$ in exactly one way.
+  title: One way to go on
+  after:
+  - s1
+- id: s3
+  output: The field $S$ has $[S:K]$ embeddings into $\Omega$ over $K$.
+  title: The number of embeddings
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Steps of degree p
+  after:
+  - s1

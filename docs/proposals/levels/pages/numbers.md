@@ -238,7 +238,7 @@ What can be decided by finitely many cases.
 ### What do sums of roots of unity count?
 
 1. **What are Gauss and Jacobi sums?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which contains which?](fields.md#finite-fields) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which contains which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 2. **How many points has a curve modulo $p$?** 5 atoms.
    - *Needs, traced:* [What are Gauss and Jacobi sums?](#gauss-sums)
 
@@ -348,7 +348,7 @@ How many, how far apart, and in which classes.
 3. **How many are there up to $x$?** 6 atoms.
    - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does a binomial coefficient know about primes?](#primes-first) · [What is $e$?](analysis.md#series)
 4. **Which classes contain infinitely many?** 4 atoms.
-   - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 5. **How large can a gap be?** *(tangent)* 3 atoms.
    - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Why do they never end?](#primes-first)
 
@@ -484,7 +484,7 @@ Ideals, units and the way primes behave.
 1. **What are all local fields?** 7 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings)
 2. **Which extensions are tame?** 8 atoms.
-   - *Needs, traced:* [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
+   - *Needs, traced:* [What are all local fields?](#local-global) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
 3. **What does a formal group generate?** 6 atoms.
    - *Needs, traced:* [What are all local fields?](#local-global) · [Which extensions are tame?](#local-global)
 

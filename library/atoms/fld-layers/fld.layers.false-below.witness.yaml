@@ -1,0 +1,50 @@
+id: fld.layers.false-below.witness
+kind: witness
+cluster: fld-layers
+status: draft
+title: A half that is hidden and has no elements of its own
+gist: Over the rational functions in s and t in characteristic 2 an extension of degree 4 has two embeddings, but
+  no element outside the base has its square in the base.
+body: |-
+  *The example*
+
+  Let $K=\mathbb F_2(s,t)$ with two variables, and let $L=K(a)$ with $a^4+sa^2+t=0$.
+
+  *The argument*
+
+  *Step 1.* The extension $L/K$ has degree $4$ and is not separable. The polynomial $f=X^4+sX^2+t$ has degree $1$ in $t$ with the leading coefficient $1$, so it is irreducible. Its derivative is $4X^3+2sX=0$, so $a$ is not separable over $K$. The separable layer is $S=K(a^2)$, because $a^2$ is a root of $Y^2+sY+t$, whose derivative is $s\ne0$. So there are two embeddings.
+
+  *Step 2.* We have $P=K$. Suppose that $P$ contains an element outside $K$. Among its iterated squares there is a last one outside $K$. Call it $b$. Then $b\notin K$ and $b^2\in K$. So $K(b)$ has degree $2$ over $K$ and $a$ has degree $2$ over $K(b)$. Let
+  $$a^2+s'a+t'=0,\qquad s',t'\in K(b) .$$
+  Squaring gives $a^4+s'^2a^2+t'^2=0$. The square of an element $u+vb$ of $K(b)$ with $u,v\in K$ is $u^2+v^2b^2\in K$. So $X^4+s'^2X^2+t'^2$ is a polynomial over $K$ with the root $a$, of degree $4$ and with leading coefficient $1$. The minimal polynomial is the only one of this kind. So $s'^2=s$ and $t'^2=t$. Then $K(b)$, which has degree $2$, contains the square roots of $s$ and $t$. Together these have degree $4$ over $K$, a contradiction.
+
+  So $L$ is not separable over $P=K$. $\blacksquare$
+
+  *Remarks*
+
+  The normal closure of $L$ over $K$ does contain square roots of elements of $K$. If $a$ and $a'$ are the two roots of $f$, then $a^2+a'^2=s$, so $a+a'$ is a square root of $s$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.layers.false-below
+requires:
+- atom: fld.layers.two-layers
+  capability: compare
+  reason: The separable layer has degree 2 here, as the theorem demands.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The extension $L/K$ has degree $4$ and is not separable.
+  title: Degree four and two embeddings
+- id: s2
+  output: We have $P=K$.
+  title: No element has its square in the base
+  after:
+  - s1

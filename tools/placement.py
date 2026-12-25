@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check the questions of the placement, library/placement/*.yaml, and the steps from one reading further,
-library/placement/steps/*.yaml. The form is in the README there.
+library/placement/steps/*.yaml, and the paths of library/paths. The form is in the README there.
 
     python3 tools/placement.py            # errors, and the readings with fewer than two questions
 """
@@ -156,10 +156,37 @@ def check_steps(root=ROOT):
     return errors, stale
 
 
+def check_paths(root=ROOT):
+    """The errors in library/paths/ideas.yaml."""
+    errors = []
+    file = load(root / "library/paths/ideas.yaml")
+    asked = {r for f in (root / "library/placement").glob("*.yaml") for r in load(f)["readings"]}
+    names = [p.get("id") for p in file["paths"]]
+    for p in file["paths"]:
+        if names.count(p["id"]) > 1:
+            errors.append(f"paths: there are two called {p['id']}")
+        if set(p) != {"id", "title", "question", "about", "for", "stations"}:
+            errors.append(f"paths: {p['id']} has an id, title, question, about, for and stations")
+            continue
+        for b in set(p["for"]) - set(file["backgrounds"]):
+            errors.append(f"paths: {p['id']} speaks to {b}, which is not among the backgrounds")
+        for s in p["stations"]:
+            if set(s) != {"title", "read", "why"} or not s["read"]:
+                errors.append(f"paths: a station of {p['id']} has a title, readings and a why")
+                continue
+            for r in s["read"]:
+                if r not in asked:
+                    errors.append(f"paths: {p['id']}: {r} has no questions, so nobody can be known to have it")
+        for text in [p["title"], p["question"], p["about"], *p["for"].values(), *(s.get(k, "") for s in p["stations"] for k in ("title", "why"))]:
+            if text.count("$") % 2:
+                errors.append(f"paths: {p['id']}: odd number of dollar signs in {text[:40]}")
+    return errors
+
+
 def main():
     errors, thin = check()
     wrong, stale = check_steps()
-    errors += wrong
+    errors += wrong + check_paths()
     for e in errors:
         print("error:", e)
     if thin:
@@ -168,7 +195,7 @@ def main():
         print("steps that the reading itself shows by now, left out by the site:", ", ".join(stale))
     if errors:
         raise SystemExit(f"{len(errors)} errors")
-    print("The questions and the steps of the placement are in order.")
+    print("The questions and the steps of the placement, and the paths, are in order.")
 
 
 if __name__ == "__main__":

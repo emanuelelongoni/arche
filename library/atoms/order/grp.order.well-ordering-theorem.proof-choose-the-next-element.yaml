@@ -34,3 +34,11 @@ requires:
 - atom: grp.order.chain-conditions
   capability: apply
   reason: Copying the ordinal's order along the resulting bijection gives a well-ordering of the set.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/OrdinalClimbs.lean
+  declaration: Arche.Lessons.GroupProofs.Order.OrdinalClimbs.well_ordering_by_listing
+  scope: 'Every set, the empty one included, has a total order in which each nonempty subset has a least element.
+    The listing of the outline is carried out in full: the chosen element of what is left at each stage, the least
+    stage at which nothing is left, and the order copied along the bijection. The well-ordering of the ordinals,
+    recursion and Hartogs'' lemma are quoted from Mathlib, as the outline quotes them; the well-ordering theorem
+    of Mathlib is not used directly, though its theory of cardinals behind Hartogs'' lemma relies on it.'

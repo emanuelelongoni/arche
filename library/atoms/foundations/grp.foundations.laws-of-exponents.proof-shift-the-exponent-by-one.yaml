@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the laws of exponents.**
 
-  *Idea.* First show that multiplying on the right by $a$ or by $a^{-1}$ moves the exponent up or down by one, whatever its sign. Then every law follows by induction, upwards from $0$ and downwards from $0$, with no case split on signs.
+  *Idea.* First show that multiplying on the right by $a$ or by $a^{-1}$ moves the exponent up or down by one, whatever its sign. Then the first law follows by induction, upwards and downwards from $0$, with no case split on the signs of $m$ and $n$. The other laws follow from it, first for exponents $n \ge 0$ and then for negative ones.
 
   *Step 1: for every integer $n$, $a^n a = a^{n+1}$ and $a^n a^{-1} = a^{n-1}$.* For $n \ge 0$, $a^n a = a^{n+1}$ is the definition. For $n \le -1$ write $n = -k$ with $k \ge 1$. By the definition of powers of $a^{-1}$, $(a^{-1})^k = (a^{-1})^{k-1} a^{-1}$, so
 
@@ -30,20 +30,20 @@ body: |-
   $$a^{-k} b^{-k} = (a^{-1})^k (b^{-1})^k = (a^{-1} b^{-1})^k = ((ab)^{-1})^k = (ab)^{-k}. \qquad \blacksquare$$
 
 
-  A proof by cases on the signs of $m$ and $n$ is also common: for $m \ge k \ge 0$ one writes $a^m a^{-k} = a^{m-k} a^k (a^{-1})^k$ and cancels the $k$ pairs $a a^{-1}$ in the middle. It is the same idea, cancelling one $a$ against one $a^{-1}$ at a time, organised as a count instead of an induction, and it needs four cases where the proof above needs none.
+  A proof of the first law by cases on the signs of $m$ and $n$ is also common: for $m \ge k \ge 0$ one writes $a^m a^{-k} = a^{m-k} a^k (a^{-1})^k$ and cancels the $k$ pairs $a a^{-1}$ in the middle. It is the same idea, cancelling one $a$ against one $a^{-1}$ at a time, organised as a count instead of an induction, and it needs four cases where Step 2 needs none.
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 255
   last: 286
 cited_uses:
 - atom: grp.foundations.identity-and-inverse-unique
-  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
-    and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
-    for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the recursive
+    definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative exponents
+    proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
-    and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
-    for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the recursive
+    definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative exponents
+    proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
 proves: grp.foundations.laws-of-exponents
 scope_review: reconciled
 references:
@@ -52,19 +52,26 @@ references:
 - grp.foundations.inverse-of-product
 annotations:
   uses_note:
-  - '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the
-    recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative
-    exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
+  - '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]], and the recursive
+    definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws for non-negative exponents
+    proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
   packaging:
   - Induction on $n$ in both directions from $0$, after a lemma for one step.
 requires:
 - atom: grp.foundations.integer-powers
   capability: apply
-  reason: Use the recursive nonnegative powers and the definition of a negative power as a power of the
-    inverse.
+  reason: Use the recursive nonnegative powers and the definition of a negative power as a power of the inverse.
 - atom: grp.foundations.identity-and-inverse-unique-left-inverse
   capability: apply
   reason: Identify a to the power −n as the inverse of a to the power n from their product.
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Reverse the factors in the inverse of a product and show the inverse factors commute.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.lawsOfExponents
+  scope: The four laws for all integer exponents in any group, the commuting of two powers of one element, and an
+    example in S3 where the fourth law fails without ab = ba. The powers are defined in the file by the recursion
+    of the text, with negative powers as powers of the inverse, and Steps 1 to 5 are followed without any law of
+    exponents from Mathlib; the powers are then shown to agree with Mathlib's. The closing comment of the proof
+    atom on a count by signs is not formalised.

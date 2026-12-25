@@ -35,8 +35,8 @@ annotations:
   uses_note:
   - '[[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]].'
   packaging:
-  - 'Part 2: the backward direction directly, with part 1 giving that $A$ is abelian; the forward direction
-    by contrapositive (an element of $C_G(A)$ outside an abelian $A$ yields a larger abelian subgroup).'
+  - 'Part 2: the backward direction directly, with part 1 giving that $A$ is abelian; the forward direction by contrapositive
+    (an element of $C_G(A)$ outside an abelian $A$ yields a larger abelian subgroup).'
 requires:
 - atom: grp.cosets.centraliser
   capability: apply
@@ -44,3 +44,10 @@ requires:
 - atom: grp.foundations.generated-by-commuting
   capability: apply
   reason: Adjoining a centralising element preserves abelianness.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/NormalisersAndClosures.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.NormalisersAndClosures.maximal_abelian_iff
+  scope: All three parts for an arbitrary subgroup of an arbitrary group, where maximal abelian means abelian and
+    not properly contained in an abelian subgroup. As in the prose, an element y of the centraliser outside A gives
+    the set T of A and y, which lies in the centraliser of T and hence of the subgroup it generates, and that subgroup
+    is abelian and larger. The closing remark on the existence of maximal abelian subgroups is left out.

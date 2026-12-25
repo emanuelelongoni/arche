@@ -1,0 +1,28 @@
+id: x.nt.places.climb
+kind: problem
+cluster: nt-places
+status: draft
+title: Down to one, and up again
+gist: Follow the proof on a conic with coefficients 46 and 59 until a solution can be seen, and carry it back.
+body: |-
+  Let $a$, $b$, $b'$ and $t$ be integers with $t^2-a=bb'$ and $b\ne0$.
+
+  (a) Let $Z^2=aX^2+b'Y^2$. Show that $z=tZ+aX$, $x=Z+tX$, $y=b'Y$ satisfy $z^2=ax^2+by^2$.
+
+  (b) Verify $20^2-46=59\cdot6$, $12^2-6=46\cdot3$ and $3^2-6=3\cdot1$. Use them to find a solution of $z^2=46x^2+59y^2$ in positive integers.
+
+  (c) Show that $z^2=46x^2+61y^2$ has no rational solution except $(0,0,0)$.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.quadratic.ternary
+  capability: read
+  reason: Its proof is the method.
+exercises:
+- atom: nt.quadratic.ternary
+  capability: reconstruct
+cue: hinted
+difficulty:
+- length

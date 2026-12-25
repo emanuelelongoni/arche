@@ -26,10 +26,16 @@ annotations:
   uses_note:
   - '[[grp.foundations.operation]], [[grp.foundations.algebraic-structure]].'
   packaging:
-  - Direct; strictly, an induction on how the expressions are built, which the proof carries out step
-    by step.
+  - Direct; strictly, an induction on how the expressions are built, which the proof carries out step by step.
 proves: grp.foundations.closed-subset-inherits-equations
 requires:
 - atom: grp.foundations.operation
   capability: apply
   reason: Evaluate each operation on the closed subset using its original values.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/GeneratorsAndIdentities.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.GeneratorsAndIdentities.closed_subset_inherits_identities
+  scope: Structures with any family of operations of any finite arities, which includes the nullary, unary and binary
+    ones of the prose, and identities between expressions in any set of variables. The value of an expression in
+    B equals its value in A by induction on the expression. The two particular cases of the proof, closed subsets
+    of semigroups and of monoids with the same neutral element, are included.

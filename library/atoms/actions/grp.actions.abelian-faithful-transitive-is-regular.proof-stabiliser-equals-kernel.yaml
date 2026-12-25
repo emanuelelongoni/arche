@@ -35,8 +35,7 @@ references:
 - grp.actions.transitive-orbit-stabiliser
 annotations:
   uses_note:
-  - '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]],
-    [[grp.actions.regular-criteria]].'
+  - '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]], [[grp.actions.regular-criteria]].'
   packaging:
   - Direct.
 requires:
@@ -55,3 +54,9 @@ requires:
 - atom: grp.actions.regular-criteria
   capability: apply
   reason: Infer regularity from one trivial stabiliser and obtain the finite size equality.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/AbelianFaithfulTransitive.lean
+  declaration: Arche.Lessons.Catalogue.Actions.AbelianFaithfulTransitive.by_stabiliser_and_kernel
+  scope: The full statement, for a transitive action on a non-empty set, with X as large as G when G is finite.
+    As in the prose, the kernel is the intersection of the stabilisers, these are the conjugates of one of them,
+    and in an abelian group each conjugate is the subgroup itself.

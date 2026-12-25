@@ -19,27 +19,19 @@ import {
   scopeOf,
   TAKES,
   today,
-  wayTo,
   type Further,
   type Item,
   type NextData,
   type NextReading,
   type Said,
 } from "../../lib/study/next";
+import { aim as aimOf } from "../../lib/study/path";
+import { wayTo } from "../../lib/study/way";
 import { answered, Asking, Back, FromMemory } from "./Asked";
 import { Grown } from "./Grown";
+import { Short } from "./Path";
+import { data } from "./readings";
 import { Talk } from "./Talk";
-
-let fetched: Promise<NextData> | null = null;
-/** Everything about the readings, fetched once. A failure is forgotten. */
-const data = () => {
-  fetched ??= fetch("/next/data").then((x) => {
-    if (!x.ok) throw new Error(`${x.status}`);
-    return x.json() as Promise<NextData>;
-  });
-  fetched.catch(() => (fetched = null));
-  return fetched;
-};
 
 /** During an assessment the belief is worked out after every answer, so it is drawn more roughly. */
 const QUICK = 600;
@@ -52,7 +44,7 @@ function Why({ data: d, belief: b, of, goal, minutes }: { data: NextData; belief
   const link = (i: number) => <Link href={d.readings[i].href}>{name(d.readings[i])}</Link>;
   const weak = r.needs.filter((i) => b.held[i] < 0.7);
   const firm = r.needs.filter((i) => b.held[i] >= 0.7);
-  const aim = goal && wayTo(d, goal).has(of) ? d.inquiries.find((q) => q.id === goal)?.title : null;
+  const aim = goal && wayTo(d, goal).has(of) ? aimOf(d, goal)?.title : null;
   return (
     <p className="why">
       {d.subjects[r.tree].title}, about {r.minutes} minutes{r.minutes > minutes && ", which need not be in one go"}. {!r.needs.length && "It needs nothing before it. "}
@@ -199,7 +191,7 @@ function Known({ data: d }: { data: NextData }) {
           data={d}
           said={s}
           start={(told, questions) => {
-            change((x) => Object.assign(x, told, { scope: "all", began: questions ? Date.now() : null, ended: null }));
+            change((x) => Object.assign(x, told, { scope: x.goal ? `goal:${x.goal}` : "all", began: questions ? Date.now() : null, ended: null }));
             setTalk(false);
             top();
           }}
@@ -307,6 +299,7 @@ function Known({ data: d }: { data: NextData }) {
   return (
     <div className="desk next">
       {inIt.length > 0 && scope && now - s.ended! < DAY && <Found data={d} belief={belief} among={scope.among} log={inIt} />}
+      <Short data={d} belief={belief} log={log} said={s} now={now} assess={() => assess(`goal:${s.goal}`)} />
       <section ref={box} tabIndex={-1} aria-label="What to do now">
         <div className="next__form">
           <h2 className="t-h2">Now</h2>
@@ -340,30 +333,6 @@ function Known({ data: d }: { data: NextData }) {
             </ul>
           </details>
         )}
-        <p className="next__goal">
-          <label>
-            Is there something you want to reach?{" "}
-            <select value={s.goal ?? ""} onChange={(e) => change((x) => void (x.goal = e.target.value || null))}>
-              <option value="">Nothing in particular</option>
-              {d.subjects.map((t, k) => (
-                <optgroup key={t.id} label={t.title}>
-                  {d.inquiries
-                    .filter((q) => d.readings.find((r) => r.inquiry === q.id)?.tree === k)
-                    .map((q) => (
-                      <option key={q.id} value={q.id}>
-                        {q.title}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>{" "}
-          {s.goal && (
-            <button type="button" className="rows__let" onClick={() => assess(`inquiry:${s.goal}`)}>
-              What do I lack for it?
-            </button>
-          )}
-        </p>
       </section>
 
       {steps.map((x) => (

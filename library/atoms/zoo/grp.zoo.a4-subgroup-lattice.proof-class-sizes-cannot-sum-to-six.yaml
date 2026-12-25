@@ -3,11 +3,11 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B of the subgroup theorem: a subgroup of order 6 would be a union of classes.**
+  **Proof of the subgroup theorem: a subgroup of order 6 would be a union of classes.**
 
   *Idea.* A subgroup of index 2 is normal, so it is a union of conjugacy classes; the class sizes $1, 3, 4, 4$ cannot be chosen to add up to 6.
 
-  The orders 1, 2, 3, 4 and 12 are handled as in Proof A, by counting elements of each order; that part uses no idea beyond the element count. Once the case of order 6 is settled below, the containments are read off as in Proof A, whose step on containments uses only Lagrange's theorem, the list of subgroups of the other orders and the absence of a subgroup of order 6.
+  The orders 1, 2, 3, 4 and 12 are handled as in the listing proof, by counting elements of each order; that part uses no idea beyond the element count. Once the case of order 6 is settled below, the containments are read off as in the listing proof, whose step on containments uses only Lagrange's theorem, the list of subgroups of the other orders and the absence of a subgroup of order 6.
 
   *Order 6.* Suppose $H \le A_4$ with $|H| = 6$. It has index 2, so it is normal ([[grp.cosets.index-two-normal]]). A normal subgroup contains, with each element, all its conjugates, so it is a union of conjugacy classes ([[grp.cosets.normal-subgroup]]), and it contains the class $\lbrace e \rbrace$. By [[grp.zoo.a4-elements-and-classes]] the other classes have sizes $3, 4, 4$. The possible orders of a union of classes containing $\lbrace e \rbrace$ are $1$ plus the sum of some of $3, 4, 4$:
 
@@ -21,13 +21,13 @@ source:
 cited_uses:
 - atom: grp.cosets.index-two-normal
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
-    and the counting part of Proof A.'
+    and the counting part of the listing proof.'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
-    and the counting part of Proof A.'
+    and the counting part of the listing proof.'
 - atom: grp.zoo.a4-elements-and-classes
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
-    and the counting part of Proof A.'
+    and the counting part of the listing proof.'
 proves: grp.zoo.a4-has-no-subgroup-of-order-six
 scope_review: reconciled
 references:
@@ -37,7 +37,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
-    and the counting part of Proof A.'
+    and the counting part of the listing proof.'
   packaging:
   - Contradiction.
 requires:

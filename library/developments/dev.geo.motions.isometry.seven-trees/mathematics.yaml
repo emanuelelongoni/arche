@@ -125,3 +125,22 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The table after "The length of an error", the words "good for other lengths, too, if every other point is a detour"
+  claim: >-
+    Let X and Y be spaces of points over real normed vector spaces of any dimension, without an inner product. Suppose that in Y every other point is a
+    detour: |PS| + |SQ| = |PQ| only if S = P + t(Q - P) with 0 <= t <= 1. Then for 0 <= t <= 1 the point P + t(Q - P) is the only one with the distances
+    t|PQ| from P and (1-t)|PQ| from Q; and every map f from X to Y that keeps all distances satisfies f(P + t(Q - P)) = f(P) + t(f(Q) - f(P)) for all real
+    t and is affine, with a linear part that keeps lengths. The condition on Y holds exactly if the length is strictly convex.
+  lean:
+    path: lean/Arche/Developments/SevenTrees/Claim8.lean
+    declaration: Arche.Developments.SevenTrees.Claim8.certificate
+    scope: All parts of the claim, by the proof of the section "No detours". The condition is needed only for Y, not for X. That f is affine means f(P +
+      v) = f(P) + L(v) for all points P and all vectors v, with a linear map L. That the theorem can fail without the condition is not stated here; the
+      king in m3 is an example.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

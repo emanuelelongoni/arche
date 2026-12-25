@@ -154,3 +154,40 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''Equally many heads'', the margin note on the bell'
+  claim: >-
+    In 2n throws let the column for n + k heads have the width 1 and the height C(2n, n+k)/4^n. The columns together have the area 1. Let k_n be whole numbers,
+    of any sign, with k_n/sqrt(n) -> t (t real). Then C(2n, n+k_n)/C(2n, n) goes to e^(-t^2), and the height at the distance k_n, divided by h e^(-k_n^2/n)
+    with h = C(2n, n)/4^n the height in the middle, goes to 1. The bell e^(-x^2/n) has the area sqrt(pi n) for n >= 1, and h divided by 1/sqrt(pi n) goes
+    to 1.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim10.lean
+    declaration: Arche.Developments.PackOfCards.Claim10.certificate
+    scope: 'All parts of the claim. ''Close to'' is read as: the quotient goes to 1, for distances of the order sqrt(n). For 0 <= k < n the proof puts the
+      quotient of the heights between e^(-k^2/(n-k)) and e^(-k^2/(n+k)). The height in the middle comes from the powers of the sine (m5, m6), not from the
+      area; the area of the bell is taken from Mathlib. Distances that grow faster than sqrt(n) are not treated.'
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: '''A smoother and smoother saw'', the end: the trap for 1/x'
+  claim: >-
+    For f(x) = 1/x the n-th derivative is (-1)^n n!/x^(n+1). In the formula of Euler and Maclaurin from a to b the correction with the number 2k (k >= 1)
+    is B_2k/(2k) (1/a^(2k) - 1/b^(2k)). For 1 <= a < b the second correction (B_4) is smaller in size than the first (B_2). But for every a > 0 the sizes
+    |B_2k|/(2k a^(2k)) go to infinity with k, so they are not bounded, and for 0 < a < b so do the sizes of the corrections with both ends.
+  lean:
+    path: lean/Arche/Developments/PackOfCards/Claim11.lean
+    declaration: Arche.Developments.PackOfCards.Claim11.certificate
+    scope: All parts of the claim, for real a and b. 'Smaller at first' is proved only for the step from the first correction to the second; where the corrections
+      begin to grow is not determined. The growth follows from |B_2k| >= 2 (2k)!/(2 pi)^(2k), which comes from Mathlib's values of the sums of 1/n^(2k).
+      Of the 'functions like 1/x' only 1/x is treated.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -468,7 +468,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
    - *Leads to* [Must one be able to divide in order to have one generator?](#unique-factorisation): How does one get a single generator, and is there more than one way?
    - *Leads to* [When does a greatest common divisor exist?](#unique-factorisation): Back to the real functions, where something is missing.
    - *For the writer:* The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$. For the complex functions show in three lines that a polynomial of least degree generates an ideal of $\mathbb C[X]$. The general form comes on the page about division with remainder. The page can prove uniqueness by ring.factors.matching, which is shorter than the last step of ring.factors.pid-unique.proof.
-4. **When does a greatest common divisor exist?** 3 atoms.
+4. **When does a greatest common divisor exist?** **Exists:** `dev.ring.circle.gcd.odd-number`. 3 atoms.
    - *Answer:* Always, if factorisation is unique: take each prime with the smaller exponent. Two functions made of $\cos t$ and $\sin t$, neither of them $0$, have one exactly if the number of their common zeros on the circle is even or all these zeros are at one point. Common zeros are counted with the smaller multiplicity. The reason is that a function other than $0$ has an even number of zeros on the circle.
    - *Opening:* $\sin t$ divides both $\sin t\cos t$ and $\sin t\,(\cos t+\sin t-1)$. What is left, $\cos t$ and $\cos t+\sin t-1$, has only constant common divisors. So $\sin t$ should be the greatest common divisor. But $\cos t+\sin t-1$ also divides both, and it does not divide $\sin t$.
    - *Afterwards the reader can* find a greatest common divisor from exponents, and show that two elements have none
@@ -599,7 +599,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Leads to* [Why does unique factorisation survive one more variable?](#polynomials): With Gauss's lemma one can see all primes among the polynomials.
    - *Leads to* [What is an integral element?](#integral): Which numbers are roots of integer polynomials with leading coefficient $1$?
    - *For the writer:* The wrong turn is "clear the denominators and divide them out again". One gets $Nf=gh$, and a prime factor of $N$ might divide the product and neither factor. Among the numbers $a+b\sqrt{-5}$ this happens, with the numbers that break unique factorisation there. The proof looks at the coefficients modulo $p$. They form a ring without zero divisors, so a product is $0$ only if a factor is. Define the words content and primitive on this page.
-3. **Why does unique factorisation survive one more variable?** 5 atoms.
+3. **Why does unique factorisation survive one more variable?** **Exists:** `dev.ring.content.inheritance.two-kinds`. 5 atoms.
    - *Answer:* Because there are only two kinds of primes. A prime element of $R$ stays prime in $R[X]$ by Gauss's lemma. A primitive polynomial of positive degree that does not factor over the field of fractions is prime, because over a field there is division with remainder. So the field does the work, and Gauss's lemma brings the result back.
    - *Opening:* $2$ and $X$ have no common factor among the polynomials with whole coefficients. But $2f+Xg=1$ is impossible, since the constant term on the left is even. So the usual proof of unique factorisation fails. Does the theorem?
    - *Afterwards the reader can* factor a polynomial completely over the integers and over the rational numbers, and say what differs
@@ -612,7 +612,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Leads to* [Which primes touch a given set of primes?](#spectrum): What do all prime ideals of $\mathbb Z[X]$ look like together?
    - *Leads to* [How does one count a meeting point?](geometry.md#bezout): A curve falls into pieces when its equation factors, and the pieces are determined because the factorisation is unique.
    - *For the writer:* The wrong turn is to repeat the proof for the integers with "divide by the leading coefficient", which stops at $X$ divided by $2$. Working over the rational numbers instead loses the primes $2$ and $3$ in $6X^2+30X+36=2\cdot3\,(X+2)(X+3)$. Use this polynomial throughout. Draw the primes as vertical lines and the primitive irreducible polynomials as horizontal curves.
-4. **Can the values at a few whole numbers decide?** 3 atoms.
+4. **Can the values at a few whole numbers decide?** **Exists:** `dev.ring.factoring.prime-digits.read-the-digits`. 3 atoms.
    - *Answer:* Yes. The value of a factor divides the value of the polynomial, and few values determine a factor, so a finite search decides. Often much less is enough. More than $2n$ prime values prove that a polynomial of degree $n$ is irreducible, and one prime value does it if all roots are far away from the place.
    - *Opening:* Take any prime number with at least two digits, say $2027$, and read the digits as coefficients, $2X^3+2X+7$. It does not factor over the integers, whichever prime you took.
    - *Afterwards the reader can* prove that $X^2+X+41$ is irreducible from five values
@@ -624,7 +624,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Leads to* [Which classes contain infinitely many?](numbers.md#primes-first): Which polynomials have infinitely many prime values? For some of the form $aX+b$ there is a short proof. For $X^2+1$ nobody knows.
    - *Leads to* [What do the remainders of a polynomial say about its factors?](#polynomials): The search is long. Is there a faster way for most polynomials?
    - *For the writer:* The wrong turn is "a prime value cannot come from a product". $(X-1)(X-5)$ has the values $5,-3,-3,5$ at $0,2,4,6$. A factor may be $\pm1$ just there, and the question becomes how often this can happen. The picture is the complex plane with the left half, a disc of radius less than $4$ and the number $10$ far outside. The page does base $10$ only, where every root that is not in the left half has $|\alpha|<4$. The finite search comes last, for $X^4-X^2+1$. Its values at $-1,0,1$ are all $1$, so up to the sign there are only four candidates. Any whole numbers may be used. Say that the search always ends and is hopeless for large degrees. The problem x.ring.factoring.values belongs here.
-5. **What do the remainders of a polynomial say about its factors?** 2 atoms.
+5. **What do the remainders of a polynomial say about its factors?** **Exists:** `dev.ring.factoring.degree-patterns.two-witnesses`. 2 atoms.
    - *Answer:* If a prime does not divide the leading coefficient, every factor leaves a factor of the same degree modulo the prime. So each prime allows some degrees and forbids others, and several primes together can forbid all. But a prime never proves that a factor exists, and for $X^4+1$ all primes together forbid nothing that matters.
    - *Opening:* Modulo $2$ the polynomial $X^4+X^3+X+2$ is $X$ times an irreducible cubic. Modulo $3$ it is a product of two irreducible quadratics. It factors both times, and just for this reason it does not factor over the rational numbers. How?
    - *Afterwards the reader can* prove irreducibility from the factorisations modulo two primes
@@ -1181,7 +1181,7 @@ Existence theorems turned into procedures.
 3. **How are invariants counted?** 2 atoms.
    - *Needs, traced:* [How is a character table filled in?](groups.md#characters) · [What does one equation do?](#dimension-ring) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants)
 4. **What are the invariants of the solids and of matrices?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [How does one three-cycle bring all the others?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [What does the icosahedron show?](groups.md#larger-specimens)
+   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [What does the icosahedron show?](groups.md#larger-specimens)
 
 <a id="real-roots"></a>
 

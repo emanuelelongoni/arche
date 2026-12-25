@@ -48,6 +48,32 @@ structure Drawing (l m : Submodule K W) (X : ℙ K W) (b c a a' o b' c' : Submod
   /-- The line `o` goes through none of the five points that were there before. -/
   free : ¬ On X o ∧ ¬ On U o ∧ ¬ On V o ∧ ¬ On P o ∧ ¬ On Q o
 
+/-- The six steps of the right column of the table, without a condition on the line `o`: these are the
+fields of `Drawing` except the last one. -/
+structure Steps (l m : Submodule K W) (X : ℙ K W) (b c a a' o b' c' : Submodule K W)
+    (U V P Q T D E Y : ℙ K W) : Prop where
+  /-- all letters `b, c, a, a', o, b', c'` are lines -/
+  lines : finrank K b = 2 ∧ finrank K c = 2 ∧ finrank K a = 2 ∧ finrank K a' = 2 ∧
+    finrank K o = 2 ∧ finrank K b' = 2 ∧ finrank K c' = 2
+  /-- 1. Choose two lines `b`, `c` through `X`. -/
+  step1 : On X b ∧ On X c ∧ b ≠ c
+  /-- 2. The point `U` of `b` and `l` and the point `V` of `c` and `m` are joined by `a`. -/
+  step2 : (On U b ∧ On U l) ∧ (On V c ∧ On V m) ∧ On U a ∧ On V a
+  /-- 3. Another point `P` on `l` and another one `Q` on `m` are joined by `a'`. -/
+  step3 : (On P l ∧ P ≠ U) ∧ (On Q m ∧ Q ≠ V) ∧ P ≠ Q ∧ On P a' ∧ On Q a'
+  /-- 4. Choose a line `o` through the point `T` of `a` and `a'`. -/
+  step4 : On T a ∧ On T a' ∧ On T o
+  /-- 5. The point `D` of `o` and `b` and the point `P` are joined by `b'`. The same for `c'`. -/
+  step5 : (On D o ∧ On D b ∧ On D b' ∧ On P b') ∧ (On E o ∧ On E c ∧ On E c' ∧ On Q c')
+  /-- 6. The point `Y` of `b'` and `c'`; it is joined to `X`. -/
+  step6 : On Y b' ∧ On Y c'
+
+/-- The conditions of the page: `a, b, c` do not go through one point, nor do `a', b', c'`, and `o` is
+none of these six lines and does not go through `X`. -/
+def PageConditions (X : ℙ K W) (b c a a' o b' c' : Submodule K W) : Prop :=
+  (¬ ∃ Z : ℙ K W, On Z a ∧ On Z b ∧ On Z c) ∧ (¬ ∃ Z : ℙ K W, On Z a' ∧ On Z b' ∧ On Z c') ∧
+  (o ≠ a ∧ o ≠ b ∧ o ≠ c ∧ o ≠ a' ∧ o ≠ b' ∧ o ≠ c') ∧ ¬ On X o
+
 /-- If the common part of two lines is a point, it is any point that lies on both. -/
 theorem corner {P : ℙ K W} {l m : Submodule K W} (hl : On P l) (hm : On P m)
     (hf : finrank K ↥(l ⊓ m) = 1) : l ⊓ m = P.submodule := by
@@ -75,6 +101,87 @@ theorem one_point (hW : finrank K W = 3) {l m : Submodule K W} (hl : finrank K l
   obtain ⟨P, hP⟩ := exists_point (finrank_inf hW hp hq hpq)
   exact ⟨P, ⟨hP.ge.trans inf_le_left, hP.ge.trans inf_le_right⟩,
     fun Q hQ => common_unique hl hm h hQ.1 hQ.2 (hP.ge.trans inf_le_left) (hP.ge.trans inf_le_right)⟩
+
+/-- One half of the step from the conditions of the page to those of `Drawing`: the line `o` contains
+neither the first point `U` on `l` nor the second one `P`. The other half is the same with the letters
+of `m`. -/
+theorem free_half (hW : finrank K W = 3) {l : Submodule K W} (hl : finrank K l = 2) {X : ℙ K W}
+    (hXl : ¬ On X l) {b a a' o b' c' : Submodule K W} {U P T D : ℙ K W} (hb : finrank K b = 2)
+    (ha : finrank K a = 2) (ha' : finrank K a' = 2) (ho : finrank K o = 2) (hb' : finrank K b' = 2)
+    (hc' : finrank K c' = 2) (Xb : On X b) (Ub : On U b) (Ul : On U l) (Ua : On U a) (Pl : On P l)
+    (hPU : P ≠ U) (Pa' : On P a') (Ta : On T a) (Ta' : On T a') (To : On T o) (Do : On D o)
+    (Db : On D b) (Db' : On D b') (Pb' : On P b')
+    (hn : ¬ ∃ Z : ℙ K W, On Z a' ∧ On Z b' ∧ On Z c') (hoa : o ≠ a) (hob : o ≠ b)
+    (hob' : o ≠ b') : ¬ On U o ∧ ¬ On P o := by
+  constructor
+  · intro Uo
+    -- then `T = U`, as `o` and `a` are different, and `a'` contains `U` and `P`, so `a' = l`
+    obtain rfl := common_unique ho ha hoa Uo Ua To Ta
+    -- and `D = U`, so `b'` contains `U` and `P` as well, and `a' = b'`
+    obtain rfl := common_unique ho hb hob Uo Ub Do Db
+    have e : a' = b' := (eq_sup ha' Pa' Ta' hPU).trans (eq_sup hb' Pb' Db' hPU).symm
+    by_cases h : b' = c'
+    · exact hn ⟨P, Pa', Pb', h ▸ Pb'⟩
+    · obtain ⟨Z, ⟨h1, h2⟩, -⟩ := one_point hW hb' hc' h
+      exact hn ⟨Z, e ▸ h1, h1, h2⟩
+  · intro Po
+    by_cases hDP : D = P
+    · -- then `b` contains `P` and `U`, so `b = l`, but `X` is on `b` and not on `l`
+      subst hDP
+      exact hXl ((eq_sup hb Db Ub hPU).trans (eq_sup hl Pl Ul hPU).symm ▸ Xb)
+    · -- otherwise `o` and `b'` both contain `D` and `P`
+      exact hob' ((eq_sup ho Do Po hDP).trans (eq_sup hb' Db' Pb' hDP).symm)
+
+/-- The conditions of the page imply those of `Drawing`. -/
+theorem drawing_of_page (hW : finrank K W = 3) {l m : Submodule K W} (hl : finrank K l = 2)
+    (hm : finrank K m = 2) {X : ℙ K W} (hXl : ¬ On X l) (hXm : ¬ On X m)
+    {b c a a' o b' c' : Submodule K W} {U V P Q T D E Y : ℙ K W}
+    (h : Steps l m X b c a a' o b' c' U V P Q T D E Y) (h' : PageConditions X b c a a' o b' c') :
+    Drawing l m X b c a a' o b' c' U V P Q T D E Y := by
+  obtain ⟨-, hn, ⟨hoa, hob, hoc, -, hob', hoc'⟩, hXo⟩ := h'
+  refine ⟨h.lines, h.step1, h.step2, h.step3, h.step4, h.step5, h.step6, ?_⟩
+  obtain ⟨⟨hb, hc, ha, ha', ho, hb', hc'⟩, ⟨Xb, Xc, -⟩, ⟨⟨Ub, Ul⟩, ⟨Vc, Vm⟩, Ua, Va⟩,
+    ⟨⟨Pl, hPU⟩, ⟨Qm, hQV⟩, -, Pa', Qa'⟩, ⟨Ta, Ta', To⟩,
+    ⟨⟨Do, Db, Db', Pb'⟩, Eo, Ec, Ec', Qc'⟩, -⟩ := h
+  obtain ⟨h1, h2⟩ := free_half hW hl hXl hb ha ha' ho hb' hc' Xb Ub Ul Ua Pl hPU Pa' Ta Ta' To Do Db
+    Db' Pb' hn hoa hob hob'
+  obtain ⟨h3, h4⟩ := free_half hW hm hXm hc ha ha' ho hc' hb' Xc Vc Vm Va Qm hQV Qa' Ta Ta' To Eo Ec
+    Ec' Qc' (fun ⟨Z, z1, z2, z3⟩ => hn ⟨Z, z1, z3, z2⟩) hoa hoc hoc'
+  exact ⟨hXo, h1, h3, h2, h4⟩
+
+/-- Conversely the conditions of `Drawing` imply those of the page. -/
+theorem page_of_drawing {l m : Submodule K W} {X : ℙ K W} (hXl : ¬ On X l) (hXm : ¬ On X m)
+    {b c a a' o b' c' : Submodule K W} {U V P Q T D E Y : ℙ K W}
+    (h : Drawing l m X b c a a' o b' c' U V P Q T D E Y) :
+    Steps l m X b c a a' o b' c' U V P Q T D E Y ∧ PageConditions X b c a a' o b' c' := by
+  refine ⟨⟨h.lines, h.step1, h.step2, h.step3, h.step4, h.step5, h.step6⟩, ?_⟩
+  obtain ⟨⟨hb, hc, ha, ha', ho, hb', hc'⟩, ⟨Xb, Xc, hbc⟩, ⟨⟨Ub, Ul⟩, ⟨Vc, Vm⟩, Ua, Va⟩,
+    ⟨-, -, hPQ, Pa', Qa'⟩, ⟨Ta, Ta', To⟩, ⟨⟨Do, Db, Db', Pb'⟩, Eo, Ec, Ec', Qc'⟩, -,
+    Xo, Uo, Vo, Po, Qo⟩ := h
+  have hUc : ¬ On U c := fun h => hXl (common_unique hb hc hbc Ub h Xb Xc ▸ Ul)
+  have hVb : ¬ On V b := fun h => hXm (common_unique hb hc hbc h Vc Xb Xc ▸ Vm)
+  have hab : a ≠ b := by rintro rfl; exact hVb Va
+  have hac : a ≠ c := by rintro rfl; exact hUc Ua
+  have hoa' : o ≠ a' := by rintro rfl; exact Po Pa'
+  have hTD : T ≠ D := by
+    rintro rfl
+    exact Uo (common_unique ha hb hab Ua Ub Ta Db ▸ To)
+  have hTE : T ≠ E := by
+    rintro rfl
+    exact Vo (common_unique ha hc hac Va Vc Ta Ec ▸ To)
+  refine ⟨fun ⟨Z, z1, z2, z3⟩ => hUc (common_unique ha hb hab z1 z2 Ua Ub ▸ z3),
+    fun ⟨Z, z1, z2, z3⟩ => ?_, ⟨?_, ?_, ?_, hoa', ?_, ?_⟩, Xo⟩
+  · by_cases e : a' = b'
+    · exact hoa' ((eq_sup ho To Do hTD).trans (eq_sup ha' Ta' (e ▸ Db') hTD).symm)
+    · -- the common point is `P`, and so `c'` is the line `PQ`, which is `a'`
+      have Pc' : On P c' := common_unique ha' hb' e z1 z2 Pa' Pb' ▸ z3
+      have e' : a' = c' := (eq_sup ha' Pa' Qa' hPQ).trans (eq_sup hc' Pc' Qc' hPQ).symm
+      exact hoa' ((eq_sup ho To Eo hTE).trans (eq_sup ha' Ta' (e' ▸ Ec') hTE).symm)
+  · rintro rfl; exact Uo Ua
+  · rintro rfl; exact Uo Ub
+  · rintro rfl; exact Vo Vc
+  · rintro rfl; exact Po Pb'
+  · rintro rfl; exact Qo Qc'
 
 /-- The six steps are possible, and the last line goes through the common point of `l` and `m`. -/
 theorem drawing_right (hW : finrank K W = 3) {l m : Submodule K W} (hl : finrank K l = 2)
@@ -349,6 +456,19 @@ theorem certificate :
         -- the line through `X` and `Y = b' ∩ c'` goes through the common point `S` of `l` and `m`
         ∀ S : ℙ K W, On S l → On S m → ∀ n : Submodule K W, finrank K n = 2 → On X n → On Y n →
           On S n) ∧
+      -- the conditions of the page are enough for this. If the six steps are done, then the following
+      -- two are the same: the lines `a, b, c` do not go through one point, nor do `a', b', c'`, and
+      -- `o` is none of these six lines and does not go through `X`; or, as in `Drawing`, `o` goes
+      -- through none of the five points that were there before
+      (∀ l m : Submodule K W, finrank K l = 2 → finrank K m = 2 → l ≠ m →
+        ∀ X : ℙ K W, ¬ On X l → ¬ On X m →
+        ∀ (b c a a' o b' c' : Submodule K W) (U V P Q T D E Y : ℙ K W),
+        (Steps l m X b c a a' o b' c' U V P Q T D E Y ∧ PageConditions X b c a a' o b' c' ↔
+          Drawing l m X b c a a' o b' c' U V P Q T D E Y) ∧
+        -- and so, under the conditions of the page, the last line goes through the point of `l` and `m`
+        (Steps l m X b c a a' o b' c' U V P Q T D E Y → PageConditions X b c a a' o b' c' →
+          X ≠ Y ∧ ∀ S : ℙ K W, On S l → On S m →
+            ∀ n : Submodule K W, finrank K n = 2 → On X n → On Y n → On S n)) ∧
       -- the converse of the theorem of Desargues, for the sides `a, b, c` and `a', b', c'`
       ∀ a b c a' b' c' o : Submodule K W, finrank K a = 2 → finrank K b = 2 → finrank K c = 2 →
         finrank K a' = 2 → finrank K b' = 2 → finrank K c' = 2 → finrank K o = 2 →
@@ -389,9 +509,15 @@ theorem certificate :
         b c a a' o b' c' U V P Q T D E (hat ((0, 0) : ℚ × ℚ) (1, 1)) := by
   refine ⟨?_, ?_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, example_drawing⟩
   · intro K W _ _ _ hW
-    refine ⟨fun P Q => one_line, fun l m => one_point hW, ?_, ?_⟩
+    refine ⟨fun P Q => one_line, fun l m => one_point hW, ?_, ?_, ?_⟩
     · intro l m hl hm hlm X hXl hXm b c a a' o b' c' U V P Q T D E Y h
       exact drawing_right hW hl hm hlm hXl hXm h
+    · intro l m hl hm hlm X hXl hXm b c a a' o b' c' U V P Q T D E Y
+      refine ⟨⟨fun h => drawing_of_page hW hl hm hXl hXm h.1 h.2, page_of_drawing hXl hXm⟩,
+        fun h h' => ?_⟩
+      have d := drawing_of_page hW hl hm hXl hXm h h'
+      obtain ⟨⟨-, -, -, -, -, -, -, -, -, h1⟩, h2⟩ := drawing_right hW hl hm hlm hXl hXm d
+      exact ⟨h1, h2⟩
     · intro a b c a' b' c' o ha hb hc ha' hb' hc' ho R S T hR hS hT hRS hST hTR Ro So To h1 h2 h3
         h1' h2' h3'
       exact converse hW ha hb hc ha' hb' hc' ho hR hS hT hRS hST hTR Ro So To h1 h2 h3 h1' h2' h3'

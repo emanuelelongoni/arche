@@ -3,11 +3,11 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of parts 2 and 3: count all the series at once.**
+  **Proof of parts 2 and 3: count all the series at once.**
 
   *Idea.* Describe the set of all composition series in one stroke: for $C_p^n$ as a single orbit of the linear group, for $A \times B$ as shuffles of a series of $A$ with a series of $B$.
 
-  *Part 2.* As in Proof A, a composition series of $V = \mathbb{F}_p^n$ is a complete flag $0 = V_n < V_{n-1} < \cdots < V_0 = V$ with $\dim V_i = n - i$. The group $GL_n(\mathbb{F}_p)$ acts on complete flags by applying a matrix to every subspace. The action is transitive: for a flag, choose $v_1$ spanning $V_{n-1}$, then $v_2$ so that $v_1, v_2$ span $V_{n-2}$, and so on; the matrix with columns $v_1, \dots, v_n$ carries the standard flag, whose $i$-dimensional term is spanned by the first $i$ standard basis vectors $e_1, \dots, e_i$, to the given one. A matrix $g$ fixes the standard flag exactly when $g e_j$ lies in the span of $e_1, \dots, e_j$ for every $j$, that is, when $g$ is upper triangular. An invertible upper triangular matrix has $p - 1$ choices for each diagonal entry and $p$ for each of the $n(n-1)/2$ entries above the diagonal. By [[grp.actions.orbit-stabiliser-finite-count]] and [[grp.linear.order-of-gl]], the number of complete flags is
+  *Part 2.* As in the recursive proof, a composition series of $V = \mathbb{F}_p^n$ is a complete flag $0 = V_n < V_{n-1} < \cdots < V_0 = V$ with $\dim V_i = n - i$. The group $GL_n(\mathbb{F}_p)$ acts on complete flags by applying a matrix to every subspace. The action is transitive: for a flag, choose $v_1$ spanning $V_{n-1}$, then $v_2$ so that $v_1, v_2$ span $V_{n-2}$, and so on; the matrix with columns $v_1, \dots, v_n$ carries the standard flag, whose $i$-dimensional term is spanned by the first $i$ standard basis vectors $e_1, \dots, e_i$, to the given one. A matrix $g$ fixes the standard flag exactly when $g e_j$ lies in the span of $e_1, \dots, e_j$ for every $j$, that is, when $g$ is upper triangular. An invertible upper triangular matrix has $p - 1$ choices for each diagonal entry and $p$ for each of the $n(n-1)/2$ entries above the diagonal. By [[grp.actions.orbit-stabiliser-finite-count]] and [[grp.linear.order-of-gl]], the number of complete flags is
 
   $$\frac{|GL_n(\mathbb{F}_p)|}{(p-1)^n\, p^{n(n-1)/2}} = \frac{p^{n(n-1)/2} \prod_{i=1}^{n} (p^i - 1)}{(p-1)^n\, p^{n(n-1)/2}} = \prod_{i=1}^{n} \frac{p^i - 1}{p - 1} .$$
 

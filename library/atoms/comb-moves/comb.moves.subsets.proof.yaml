@@ -26,6 +26,10 @@ requires:
 - atom: comb.count.even-odd
   capability: apply
   reason: A set that is not empty has as many even subsets as odd ones.
+relations:
+- relation: illuminates
+  target: comb.count.inclusion-exclusion
+  reason: The remark at the end derives it from this theorem.
 parts:
 - id: argument
   title: The argument

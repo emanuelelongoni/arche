@@ -23,7 +23,9 @@ body: |-
   *Step 3.* For each $k$ with $0\le k\le n$ there is exactly one up-place $j$ for which $w_j$ has exactly $k$ steps up below zero. The path of $w_j$ begins at the height $h(j+1)=h(j)+1$, which is its zero. A step up of it leads from $h(i)$ to $h(i)+1$ for some $i$ with $j<i<j+m$. It lies below zero if $h(i)<h(j)+1$, that is, if $g(i)<g(j)$ by the second step. Since $g$ has the period $m$, the number of these steps is the number of up-places $j'$ with $g(j')<g(j)$. The $n+1$ values of $g$ at the up-places are different. So these numbers are $0,1,\ldots,n$, each once.
 
   *Step 4.* Part (b) holds. Count the pairs of a sequence $x$ with $n+1$ steps $1$ and $n$ steps $-1$ and an up-place $j$ of $x$ for which $w_j$ has $k$ steps up below zero. By the third step there is one for each $x$, so there are $\binom{2n+1}n$ pairs. On the other hand $x$ can be recovered from $j$ and $w_j$, and every $j$ with $0\le j<m$ and every sequence of $n$ steps $1$ and $n$ steps $-1$ occur. So there are $2n+1$ times as many pairs as sequences with $k$ steps up below zero, and by the first step these are the sequences with $2k$ steps below zero. Their number is
-  $$\frac1{2n+1}\binom{2n+1}n=\frac{(2n)!}{n!\,(n+1)!}=\frac1{n+1}\binom{2n}n.\qquad\blacksquare$$
+  $$\frac1{2n+1}\binom{2n+1}n=\frac{(2n)!}{n!\,(n+1)!}=\frac1{n+1}\binom{2n}n.$$
+
+  This is the claim. $\blacksquare$
 
   *Remarks*
 
@@ -39,6 +41,10 @@ requires:
 - atom: comb.tally.rules
   capability: apply
   reason: Pairs are counted in two ways by the fibres of two maps.
+relations:
+- relation: illuminates
+  target: comb.paths.cycle
+  reason: The remark at the end proves its part (b) by the same tilt.
 parts:
 - id: idea
   title: The idea

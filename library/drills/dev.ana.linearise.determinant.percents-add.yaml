@@ -3,7 +3,7 @@ piles:
 - name: begin
   title: The first small step
   show: 3
-  place: 'after "Now we see why somebody made this definition: it is the derivative of the volume."'
+  place: after "Now we see what this definition is good for."
   note: '*What does each entry do to the box?* An entry on the diagonal makes an edge longer or shorter in its own direction.
     The others push an edge to the side. Which of these can be seen at the first power of the step?'
   items:
@@ -15,8 +15,9 @@ piles:
       in $t$ with the constant term $1$. Which number stands at the first power of $t$?
     answer:
     - -2
-    explanation: Only terms in which one edge of the unit cube has been changed contain $t$ once. The $j$th edge contributes
-      the $j$th entry on the diagonal. So the number is $2 - 5 + 1 = -2$. The other entries appear only at $t^2$ and $t^3$.
+    explanation: Only the terms in which exactly one edge of the unit cube has been changed contain $t$ exactly once. The
+      $j$th edge contributes the $j$th entry on the diagonal. So the number is $2 - 5 + 1 = -2$. The other entries appear
+      only at $t^2$ and $t^3$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/PercentsAdd.lean
@@ -27,8 +28,8 @@ piles:
       world: numbers, load: 2, belief: Every change of the matrix changes the determinant at first order.}
     form: choice
     many: true
-    question: For which of these matrices $H$ does the area $\det(1 + tH)$ of the image of the unit square have the slope
-      $0$ at $t = 0$?
+    question: For small $t$ the image of the unit square under $1 + tH$ has the area $\det(1 + tH)$. For which of these
+      matrices $H$ has this area the slope $0$ at $t = 0$?
     options:
     - $\begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$
     - $\begin{pmatrix}1 & 0\\0 & -1\end{pmatrix}$
@@ -44,8 +45,9 @@ piles:
     - 1
     - 3
     explanation: $\det(1 + tH) = 1 + t\,(a + d) + t^2(ad - bc)$ for $H = \begin{pmatrix}a & b\\c & d\end{pmatrix}$. So the
-      slope is $a + d$. The first $H$ only makes the square lean. The second one stretches one side and shortens the other.
-      The third one makes both sides longer. The fourth one begins to turn the square.
+      slope is $a + d$. For small $t > 0$ the first $H$ only makes the square lean. The second one stretches one side and
+      shortens the other. The third one makes both sides longer. The fourth one begins to turn the square, and the area
+      $1 + t^2$ grows only with the second power.
     lean:
       status: open
       path: lean/Arche/Drills/Items/PercentsAdd.lean
@@ -60,7 +62,8 @@ piles:
     answer:
     - 22
     explanation: $\det(A + tH) = (2 + 4t)(3 + 5t) - 63t^2$, and at the first power of $t$ stands $4 \cdot 3 + 2 \cdot 5
-      = 22$. The same comes from $\det(A)\operatorname{tr}(A^{-1}H) = 6 \cdot \bigl(\frac42 + \frac53\bigr) = 12 + 10$.
+      = 22$. So one side of the rectangle grows at a time, while the other one keeps its length. The entries $9$ and $7$
+      appear only at $t^2$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/PercentsAdd.lean
@@ -69,9 +72,9 @@ piles:
 - name: stream
   title: What a stream does to volumes
   show: 3
-  place: after "The volume does not notice the order."
-  note: '*Look for one number.* Before you calculate an exponential, ask what the question needs. For volumes the sum of
-    the diagonal is enough, and times are added while factors are multiplied.'
+  place: after "The volume does not notice the difference."
+  note: '*Look for one number.* Before you calculate an exponential, ask what the question needs. In equal times all volumes
+    are multiplied by equal factors. What does this say about twice the time?'
   items:
   - id: dev.ana.linearise.determinant.percents-add/three-seconds
     marks: {purpose: volume-in-a-linear-stream, capability: apply, about: [ana.linearise.determinant], needs: [], world: numbers,
@@ -98,7 +101,7 @@ piles:
       load: 2, belief: To find the determinant of an exponential one must first calculate the exponential.}
     form: numbers
     question: Let $A = \begin{pmatrix}1 & 4\\2 & -3\end{pmatrix}$. The determinant of $e^A = 1 + A + \frac{A^2}2 + \dots$
-      is $e^p$, and the determinant of $e^{3A}$ is $e^q$. Find the numbers $p$ and $q$.
+      is $e^p$, and the determinant of $e^{3A}$ is $e^q$. Find the real numbers $p$ and $q$.
     rows:
     - $p$
     - $q$
@@ -114,13 +117,21 @@ piles:
       scope: To be written.
   - id: dev.ana.linearise.determinant.percents-add/order-and-volume
     marks: {purpose: use-trace-and-determinant-together, capability: explain, about: [ana.linearise.determinant], needs: [],
-      world: numbers, load: 2, belief: Different matrices must have different determinants.}
-    form: yesno
-    question: Let $A$ and $B$ be real square matrices of the same size with $AB \ne BA$. Then $e^{A + B}$ and $e^Ae^B$ may
-      be different. Do they nevertheless always have the same determinant?
-    answer: true
-    explanation: The determinant of $e^{A + B}$ is $e^{\operatorname{tr}(A + B)} = e^{\operatorname{tr}A} \cdot e^{\operatorname{tr}B}$,
-      because the trace is a sum of entries. This is $\det(e^A)\det(e^B)$, and so it is $\det(e^Ae^B)$.
+      world: numbers, load: 2, belief: 'If A and B do not commute, nothing can be said about the determinant of the exponential
+        of A + B.'}
+    form: numbers
+    question: Let $A$ and $B$ be real square matrices of the same size with $AB \ne BA$, and let $e^A = 1 + A + \frac{A^2}2
+      + \dots$ The determinant of $e^A$ is $5$, and the determinant of $e^B$ is $2$. How large is the determinant of $e^{A
+      + B}$? And of $e^{2A + B}$?
+    rows:
+    - for $A + B$
+    - for $2A + B$
+    answer:
+    - 10
+    - 50
+    explanation: The determinant of $e^X$ is $e^{\operatorname{tr}X}$, and the trace is a sum of entries. So for $A + B$
+      it is $e^{\operatorname{tr}A} \cdot e^{\operatorname{tr}B} = 5 \cdot 2$, and for $2A + B$ it is $5^2 \cdot 2$. That
+      $e^{A + B}$ and $e^Ae^B$ are in general different matrices does not matter.
     lean:
       status: open
       path: lean/Arche/Drills/Items/PercentsAdd.lean

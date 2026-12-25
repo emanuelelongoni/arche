@@ -1,21 +1,6 @@
 # Made by tools/levels.py --order from the proofs. Nobody has read these links one by one.
-aut/what-conjugations-contribute:
-  fibres/equal-cosets: grp.homs.central-quotient-is-inner-automorphisms uses grp.cosets.coset-equality, and 2 more
-  homs/dividing-out-the-kernel: grp.homs.inner-automorphisms uses grp.homs.first-isomorphism, and 1 more
-  homs/isomorphism: grp.homs.automorphism-group-closed-under-group-operations uses grp.homs.composite-of-homomorphisms, and 2 more
-  homs/kernels: grp.homs.inner-automorphisms uses grp.homs.kernel-image-subgroups, and 2 more
-  quotient-group/cosets-form-a-group: grp.homs.central-quotient-is-inner-automorphisms uses grp.cosets.quotient-group, and 1 more
-aut/which-subgroups-every-symmetry-keep:
-  aut/what-conjugations-contribute: grp.homs.centre-is-characteristic uses grp.homs.conjugation-automorphism, and 2 more
-  homs/isomorphism: grp.homs.centre-characteristic uses grp.homs.hom-preserves-structure, and 2 more
-aut/what-automorphisms-smallest-groups:
-  aut/what-conjugations-contribute: grp.homs.aut-of-s3 uses grp.homs.inner-automorphisms, and 4 more
-  homs/out-of-cyclic: grp.homs.aut-of-cyclic uses grp.homs.homs-between-cyclic, and 2 more
-aut/what-automorphism-without-fixed-points:
-  aut/what-automorphisms-smallest-groups: grp.homs.fixed-point-free-automorphism uses grp.homs.inversion-automorphism
-  homs/isomorphism: grp.homs.automorphisms-permute-classes uses grp.homs.hom-preserves-structure, and 2 more
-  order-of-element/pairs: grp.homs.fixed-point-free-automorphism uses grp.foundations.even-order-has-involution
 wreath/what-symmetries-set-blocks:
+  aut/what-automorphisms-smallest-groups: grp.products.hyperoctahedral-centre-and-rotations uses grp.zoo.s4-cube
   complements/twist: grp.products.hyperoctahedral uses grp.products.semidirect-product-is-a-group
   coset-actions/conjugate-subgroups: grp.products.iterated-wreath-of-cp uses grp.cosets.conjugate-subgroup
   cycles/how-permutation-cut-into-cycles: grp.products.centraliser-as-wreath uses grp.permutations.cycle-decomposition
@@ -27,7 +12,6 @@ wreath/what-symmetries-set-blocks:
   homs/dividing-out-the-kernel: grp.products.hyperoctahedral-centre-and-rotations uses grp.homs.first-isomorphism
   homs/isomorphism: grp.products.hyperoctahedral-centre-and-rotations uses grp.homs.isomorphism-invariants
   homs/kernels: grp.products.centraliser-as-wreath uses grp.homs.injective-iff-trivial-kernel, and 1 more
-  larger-specimens/what-cube-show: grp.products.hyperoctahedral-centre-and-rotations uses grp.zoo.s4-cube
   maps/undo: grp.products.hyperoctahedral uses grp.order.finite-injective-iff-surjective
   small-specimens/what-square-show: grp.products.hyperoctahedral-centre-and-rotations uses grp.zoo.d4-realisations
   sylow/conjugacy: grp.products.iterated-wreath-of-cp uses grp.sylow.conjugacy
@@ -64,6 +48,7 @@ jordan-holder/what-can-stop-dismantling-from:
   subgroups/generate: grp.series.max-forces-subgroups-finitely-generated uses grp.foundations.generated-subgroup, and 2 more
 jordan-holder/what-composition-factors-groups-we:
   alternating/how-one-three-cycle-bring: grp.series.composition-factors-of-symmetric-groups uses grp.permutations.an-simple, and 1 more
+  alternating/which-normal-subgroups-has-symmetric: grp.series.composition-factors-of-symmetric-groups uses grp.permutations.normal-subgroups-of-sn, and 1 more
   cyclic/every-divisor: grp.series.cyclic-composition-series-count uses grp.foundations.subgroups-of-cyclic, and 1 more
   jordan-holder/two-complete-dismantlings-give-same: grp.series.abelian-composition-series uses grp.series.composition-series-exists, and 1 more
   jordan-holder/what-pieces-count: grp.series.abelian-composition-series uses grp.series.arithmetic-from-jordan-holder, and 3 more
@@ -91,7 +76,7 @@ indecomposables/why-indecomposable-factors-determined:
   direct/from-inside: grp.series.exchange-property uses grp.products.internal-direct-product, and 1 more
   indecomposables/when-normal-subgroup-split-off: grp.series.direct-decomposition-exists uses grp.series.direct-factors-compose, and 3 more
 indecomposables/which-familiar-groups-not-split:
-  alternating/which-normal-subgroups-has-symmetric: grp.products.sn-indecomposable uses grp.permutations.normal-subgroups-of-s4, and 1 more
+  alternating/which-normal-subgroups-has-symmetric: grp.products.sn-indecomposable uses grp.permutations.centre-of-sn, and 1 more
   direct/from-inside: grp.series.dihedral-decomposition-classification uses grp.products.internal-direct-product, and 2 more
   homs/diamond: grp.series.dihedral-decomposable-iff-degree-is-two-mod-four uses grp.homs.second-isomorphism, and 1 more
   small-specimens/what-symmetries-polygon: grp.series.dihedral-decomposable-iff-degree-is-two-mod-four uses grp.zoo.dn-centre, and 1 more
@@ -136,8 +121,9 @@ solvable/which-orders-make-every-group:
   solvable/which-groups-built-from-abelian: grp.solvable.order-below-60-solvable uses grp.solvable.closure-properties, and 3 more
   sylow/conjugacy: grp.solvable.orders-pq-p2q-pqr-solvable uses grp.sylow.counting
 solvable/what-chief-factors-maximal-subgroups:
+  aut/what-conjugations-contribute: grp.solvable.abelian-minimal-normal-prime-exponent uses grp.pgroups.elementary-abelian, and 1 more
   aut/which-subgroups-every-symmetry-keep: grp.solvable.abelian-minimal-normal-prime-exponent uses grp.homs.characteristic-in-normal, and 1 more
-  dimension-subgroups/when-p-group-vector-space: grp.solvable.abelian-minimal-normal-prime-exponent uses grp.pgroups.elementary-abelian, and 1 more
+  dimension-subgroups/when-p-group-vector-space: grp.solvable.abelian-minimal-normal-prime-exponent uses grp.pgroups.elementary-abelian-classification, and 1 more
   fibres/equal-cosets: grp.solvable.maximal-subgroup-index-in-finite-solvable-group uses grp.cosets.lagrange, and 1 more
   homs/subgroups-of-a-quotient: grp.solvable.chief-factors-elementary-abelian uses grp.homs.correspondence, and 2 more
   minimal-normal/what-chief-series-see: grp.solvable.chief-factors-elementary-abelian uses grp.series.chief-iff-minimal-normal-factors, and 1 more
@@ -289,13 +275,13 @@ dimension-subgroups/what-p-th-power-map:
   homs/dividing-out-the-kernel: grp.pgroups.omega-and-p-th-powers uses grp.homs.first-isomorphism, and 1 more
   homs/kernels: grp.nilpotent.power-map-in-class-two uses grp.homs.kernel-image-subgroups, and 1 more
 p-groups/what-maximal-subgroups-p-group:
-  dimension-subgroups/when-p-group-vector-space: grp.pgroups.aut-acts-on-frattini-quotient uses grp.pgroups.elementary-abelian, and 4 more
+  aut/what-conjugations-contribute: grp.pgroups.aut-acts-on-frattini-quotient uses grp.pgroups.elementary-abelian, and 3 more
+  dimension-subgroups/when-p-group-vector-space: grp.pgroups.frattini-of-p-group uses grp.pgroups.elementary-abelian-classification, and 1 more
   fibres/equal-cosets: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient uses grp.cosets.lagrange, and 2 more
   homs/dividing-out-the-kernel: grp.pgroups.aut-acts-on-frattini-quotient uses grp.homs.first-isomorphism, and 1 more
   homs/subgroups-of-a-quotient: grp.pgroups.burnside-basis uses grp.homs.correspondence, and 5 more
   subgroups/generate: grp.pgroups.burnside-basis uses grp.foundations.generated-subgroup, and 2 more
 p-groups/how-many-subgroups-each-order:
-  dimension-subgroups/when-p-group-vector-space: grp.pgroups.counting-normal-subgroups uses grp.pgroups.elementary-abelian-classification, and 1 more
   fibres/equal-cosets: grp.pgroups.counting-elements-of-order-p uses grp.cosets.lagrange, and 3 more
   fixed-points/congruence: grp.pgroups.counting-elements-of-order-p uses grp.actions.fixed-point-congruence, and 1 more
   fixed-points/conjugating-itself: grp.pgroups.counting-normal-subgroups uses grp.pgroups.centre-nontrivial, and 1 more
@@ -313,38 +299,15 @@ p-groups/what-fourteen-groups-order-sixteen:
   subgroups/generate: grp.pgroups.order-16-invariants uses grp.foundations.cyclic-is-abelian, and 1 more
 p-groups/how-large-can-automorphism-group:
   aut/what-automorphisms-smallest-groups: grp.pgroups.aut-of-cyclic-and-rank-two-p-groups uses grp.homs.aut-of-cyclic, and 1 more
+  aut/what-conjugations-contribute: grp.pgroups.automorphism-of-order-p uses grp.homs.inner-automorphisms, and 1 more
   gl/how-many-invertible-matrices-there: grp.pgroups.automorphism-order-divisibility uses grp.linear.order-of-gl, and 1 more
   nilpotent/how-large-must-abelian-normal: grp.pgroups.automorphism-of-order-p uses grp.pgroups.centre-index-at-least-p-squared, and 1 more
   p-groups/what-maximal-subgroups-p-group: grp.pgroups.automorphism-of-order-p uses grp.pgroups.aut-acts-on-frattini-quotient, and 3 more
 p-groups/what-symmetries-small-p-group:
-  aut/what-conjugations-contribute: grp.pgroups.abelian-outer-automorphism-of-order-p uses grp.homs.inner-automorphisms, and 2 more
+  aut/what-conjugations-contribute: grp.pgroups.abelian-outer-automorphism-of-order-p uses grp.homs.inner-automorphisms, and 3 more
   fibres/equal-cosets: grp.pgroups.abelian-subgroups-of-every-order uses grp.cosets.lagrange, and 1 more
   homs/dividing-out-the-kernel: grp.pgroups.aut-of-quaternion-order-eight uses grp.homs.first-isomorphism, and 1 more
   homs/out-of-cyclic: grp.pgroups.aut-of-c4-times-c2 uses grp.homs.determined-on-generators, and 1 more
-alternating/how-one-three-cycle-bring:
-  cycles/what-generates-symmetric-group: grp.permutations.normal-subgroup-containing-a-3-cycle uses grp.permutations.an-generated-by-3-cycles, and 1 more
-  cycles/what-sign: grp.permutations.three-cycles-conjugate-in-an uses grp.permutations.sign, and 1 more
-  cycles/when-two-permutations-conjugate: grp.permutations.commutator-shrinks-support uses grp.permutations.conjugation-relabels, and 1 more
-alternating/which-normal-subgroups-has-symmetric:
-  cycles/what-sign: grp.permutations.klein-four-in-s4 uses grp.permutations.alternating-group, and 4 more
-  cycles/when-two-permutations-conjugate: grp.permutations.klein-four-in-s4 uses grp.permutations.conjugacy-is-cycle-type, and 1 more
-  fibres/equal-cosets: grp.permutations.normal-subgroups-of-sn uses grp.cosets.lagrange, and 1 more
-  homs/dividing-out-the-kernel: grp.permutations.normal-subgroups-of-sn uses grp.homs.first-isomorphism, and 1 more
-  homs/kernels: grp.permutations.klein-four-kernel-of-pairing-action uses grp.homs.kernel-normal, and 2 more
-  quotient-group/cosets-form-a-group: grp.permutations.s4-modulo-v4 uses grp.cosets.quotient-group, and 1 more
-alternating/which-classes-split-alternating-group:
-  cycles/how-permutation-cut-into-cycles: grp.permutations.a5-census uses grp.permutations.order-from-cycle-type, and 2 more
-  cycles/what-sign: grp.permutations.class-splitting-in-an uses grp.permutations.sign, and 5 more
-  cycles/when-two-permutations-conjugate: grp.permutations.a5-census uses grp.permutations.conjugation-relabels, and 6 more
-alternating/how-small-can-index-subgroup:
-  alternating/which-normal-subgroups-has-symmetric: grp.permutations.a4-no-subgroup-of-order-6 uses grp.permutations.klein-four-in-s4, and 3 more
-  coset-actions/every-transitive-action: grp.permutations.index-n-subgroup-is-s-n-minus-1 uses grp.actions.coset-action, and 2 more
-  cycles/how-permutation-cut-into-cycles: grp.permutations.a4-no-subgroup-of-order-6 uses grp.permutations.order-from-cycle-type, and 2 more
-  cycles/what-sign: grp.permutations.index-n-subgroup-is-s-n-minus-1 uses grp.permutations.alternating-group, and 3 more
-  fibres/equal-cosets: grp.permutations.index-n-subgroup-is-s-n-minus-1 uses grp.cosets.lagrange, and 1 more
-  fixed-points/congruence: grp.permutations.index-n-subgroups uses grp.actions.orbit-stabiliser-index, and 1 more
-alternating/what-happens-when-there-infinitely:
-  alternating/how-one-three-cycle-bring: grp.permutations.finitary-alternating-group-simple uses grp.permutations.an-simple, and 1 more
 blocks/what-block-know-about-stabiliser:
   direct/in-and-out: grp.products.product-commutative-associative uses grp.products.maps-into-product, and 1 more
 blocks/how-group-with-blocks-built:
@@ -382,14 +345,15 @@ multiply/what-group-which-only-identity:
   primitive/what-normal-subgroup-primitive-group: grp.permutation-groups.frobenius-groups uses grp.permutation-groups.multiply
   small-groups/order-pq: grp.sylow.affine-group-of-order-pq uses grp.sylow.roots-of-one-mod-q
 outer-six/when-automorphism-conjugation-by-permutation:
+  alternating/which-normal-subgroups-has-symmetric: grp.permutations.aut-of-sn uses grp.permutations.centre-of-sn, and 1 more
   cycles/how-permutation-cut-into-cycles: grp.permutations.aut-of-an uses grp.permutations.order-from-cycle-type, and 4 more
   cycles/what-generates-symmetric-group: grp.permutations.automorphisms-preserving-point-stabilisers uses grp.permutations.generators-of-sn, and 2 more
   cycles/what-sign: grp.permutations.automorphisms-preserving-three-cycles uses grp.permutations.alternating-group, and 2 more
   cycles/when-two-permutations-conjugate: grp.permutations.automorphisms-preserving-point-stabilisers uses grp.permutations.conjugation-relabels, and 4 more
   homs/isomorphism: grp.permutations.automorphisms-preserving-three-cycles uses grp.homs.isomorphism-preserves-element-orders, and 1 more
 outer-six/how-six-points-give-six:
-  alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 3 more
-  aut/what-automorphism-without-fixed-points: grp.permutations.aut-of-a6 uses grp.homs.automorphisms-permute-classes, and 1 more
+  alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 4 more
+  aut/where-other-symmetries-come-from: grp.permutations.aut-of-a6 uses grp.homs.automorphisms-permute-classes, and 1 more
   coset-actions/every-transitive-action: grp.linear.s6-outer-automorphism-moves-stabiliser uses grp.actions.coset-action, and 1 more
   cycles/how-permutation-cut-into-cycles: grp.permutations.outer-automorphism-of-s6 uses grp.permutations.order-from-cycle-type, and 1 more
   cycles/what-sign: grp.permutations.aut-of-a6 uses grp.permutations.alternating-group, and 2 more
@@ -1037,13 +1001,13 @@ radicals/what-radical-step-look-like:
   homs/kernels: fld.radical.step-embeds-in-roots-of-unity uses grp.homs.injective-iff-trivial-kernel, and 1 more
   symmetric-extension/seen-from-itself: fld.galois.artin-schreier uses fld.galois.independence, and 1 more
 radicals/why-fifth-degree-fail:
+  alternating/how-one-three-cycle-bring: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five uses grp.permutations.an-simple
   continuity/why-no-value-skipped: fld.galois.quintic uses ana.cont.intermediate
   derivative-first/what-rules: fld.galois.quintic uses ana.deriv.rolle
   galois/why-nothing-lost-either-direction: fld.galois.radicals uses fld.galois.normal-subgroups
   polynomials/slopes: fld.galois.quintic uses ring.reduction.eisenstein
   primitive/how-small-must-primitive-group: fld.galois.quintic uses grp.permutations.prime-degree-with-a-transposition
   radicals/what-radical-step-look-like: fld.galois.radicals uses fld.galois.kummer
-  solvable/what-commutators-measure: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five uses grp.solvable.abelian-quotient-criterion
   solvable/which-groups-built-from-abelian: fld.galois.radicals uses grp.solvable.closure-properties, and 1 more
   symmetric-extension/when-many-enough: fld.galois.radicals uses fld.galois.equivalent
 radicals/why-must-cubic-equations-with:

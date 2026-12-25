@@ -1,0 +1,189 @@
+owner: grp.cosets.transversal
+piles:
+- name: pick
+  title: One from each
+  show: 4
+  note: '*Neither missing nor double.* Go through the left cosets, not through the set.'
+  items:
+  - id: grp.cosets.transversal/three-residues
+    marks:
+      purpose: one-from-each
+      capability: apply
+      about:
+      - grp.cosets.transversal
+      needs: []
+      world: Z
+      load: 1
+    form: choice
+    question: Which of these sets contain exactly one element of each coset of $3\mathbb{Z}$ in $\mathbb{Z}$?
+    options:
+    - $\lbrace -1, 0, 1 \rbrace$
+    - $\lbrace 0, 4, 8 \rbrace$
+    - $\lbrace 1, 2, 4 \rbrace$
+    - $\lbrace 3, 5, 6 \rbrace$
+    many: true
+    answer:
+    - 0
+    - 1
+    explanation: The remainders modulo $3$ are $2, 0, 1$ for the first set and $0, 1, 2$ for the second. For the third
+      they are $1, 2, 1$, and for the last $0, 2, 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.three_residues
+      scope: Of the four sets exactly the first two contain exactly one element of each coset of 3Z in Z; for the
+        other two this is refuted. The remainders that the explanation lists are computed.
+  - id: grp.cosets.transversal/how-many
+    marks:
+      purpose: one-from-each
+      capability: apply
+      about:
+      - grp.cosets.transversal
+      needs: []
+      world: any
+      load: 2
+    form: numbers
+    question: $G$ has $6$ elements and $H$ has $2$.
+    rows:
+    - Elements of a left transversal of $H$
+    - Different left transversals of $H$
+    answer:
+    - 3
+    - 8
+    explanation: 'There are three left cosets with two elements each. A left transversal takes one of the two in each:
+      $2 \cdot 2 \cdot 2 = 8$ choices.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.how_many
+      scope: For every group with 6 elements and every subgroup with 2, there are three left cosets of two elements
+        each, every left transversal has 3 elements, and there are exactly 8 left transversals. Such a group and subgroup
+        exist, in S3.
+  - family: place
+- name: sides
+  title: Left, right, and moved
+  show: 4
+  note: '*Keep $g = th$ before your eyes.* Which side may be changed freely, and which not?'
+  items:
+  - id: grp.cosets.transversal/inverses
+    marks:
+      purpose: left-or-right
+      capability: explain
+      about:
+      - grp.cosets.transversal
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: $T$ is a left transversal of $H$ in $G$. Is the set of all $t^{-1}$ with $t \in T$ a right transversal
+      of $H$?
+    answer: true
+    explanation: Inversion carries the left coset $gH$ onto the right coset $Hg^{-1}$. So one element in each left
+      coset becomes one in each right coset.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.inverses
+      scope: For every subgroup of every group, finite or not, the inverses of the elements of a left transversal
+        form a right transversal, and inversion carries gH onto Hg⁻¹.
+  - id: grp.cosets.transversal/also-right
+    marks:
+      purpose: left-or-right
+      capability: explain
+      about:
+      - grp.cosets.transversal
+      - grp.cosets.false-left-transversal-is-right-transversal
+      needs:
+      - permutations
+      world: S3
+      load: 1
+      belief: A left transversal is a right transversal.
+    form: yesno
+    question: Must a left transversal of $H$ also be a right transversal of $H$?
+    answer: false
+    explanation: In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $T = \lbrace e, (1\,3), (1\,3\,2) \rbrace$, with
+      products read from right to left. $T$ has one element in each left coset. But $(1\,2)(1\,3) = (1\,3\,2)$, so
+      $(1\,3)$ and $(1\,3\,2)$ lie in one right coset.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.also_right
+      scope: The general statement is refuted by the example of the explanation. In S3, with products read from right
+        to left, {e, (1 3), (1 3 2)} is a left transversal of {e, (1 2)} and not a right one, since (1 2)(1 3) = (1
+        3 2) puts two of its elements in one right coset.
+  - id: grp.cosets.transversal/moving-it
+    marks:
+      purpose: move-a-transversal
+      capability: apply
+      about:
+      - grp.cosets.transversal
+      needs: []
+      world: any
+      load: 2
+    form: choice
+    question: $T$ is a left transversal of $H$ in $G$, $g \in G$ and $h \in H$. Which of these sets are always left
+      transversals of $H$ again?
+    options:
+    - $gT$
+    - $Tg$
+    - $Th$
+    many: true
+    answer:
+    - 0
+    - 2
+    explanation: Multiplying on the left by $g$ permutes the left cosets. Multiplying on the right by $h$ leaves each
+      element in its left coset. Multiplying on the right by an arbitrary $g$ need not do either.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.moving_it
+      scope: For every group, gT and, for h in H, Th are left transversals again; left multiplication by g carries
+        aH onto gaH, and right multiplication by h keeps each element in its left coset. Tg fails for the transversal
+        above in S3 with g = (1 3), and right multiplication by this g carries some left coset onto a set that is
+        no left coset and takes some element out of its left coset.
+- name: subgroup
+  title: Can it be a subgroup?
+  show: 4
+  note: '*A choice that can be multiplied.* Usually there is none. Ask what it would have to be.'
+  items:
+  - id: grp.cosets.transversal/even-numbers
+    marks:
+      purpose: transversal-and-subgroup
+      capability: explain
+      about:
+      - grp.cosets.transversal
+      needs: []
+      world: Z
+      load: 1
+      belief: The quotient always sits inside the group.
+    form: yesno
+    question: Is some transversal of $2\mathbb{Z}$ in $\mathbb{Z}$ a subgroup of $\mathbb{Z}$?
+    answer: false
+    explanation: It would be a subgroup with two elements. But if $n \ne 0$ is in a subgroup of $\mathbb{Z}$, so are
+      $2n, 3n, \dots$, infinitely many numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.even_numbers
+      scope: No subgroup of Z is a transversal of 2Z. Every transversal of 2Z has two elements, and a subgroup of
+        Z with an n ≠ 0 contains the multiples of n and is infinite.
+  - id: grp.cosets.transversal/subgroup-both-sides
+    marks:
+      purpose: transversal-and-subgroup
+      capability: explain
+      about:
+      - grp.cosets.transversal
+      needs: []
+      world: any
+      load: 2
+    form: yesno
+    question: A left transversal $T$ of $H$ is itself a subgroup. Must it also be a right transversal of $H$?
+    answer: true
+    explanation: The inverses of the elements of a left transversal form a right one. For a subgroup these are the
+      same elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Transversal.lean
+      declaration: Arche.Drills.Items.Transversal.subgroup_both_sides
+      scope: For every group, finite or not, a left transversal of H that is a subgroup is also a right transversal
+        of H, and the set of the inverses of its elements is the subgroup itself.

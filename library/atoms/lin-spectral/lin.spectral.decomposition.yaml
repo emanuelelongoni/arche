@@ -1,0 +1,29 @@
+id: lin.spectral.decomposition
+kind: statement
+cluster: lin-spectral
+status: draft
+title: An operator as a sum of projections
+gist: Different eigenvalues belong to perpendicular projections, and each projection is a polynomial in the operator.
+body: |-
+  Let $T$ be a self-adjoint operator on an inner product space $V$ of finite dimension over $K=\mathbb R$ or $\mathbb C$, or a normal operator over $K=\mathbb C$. Let $\lambda_1,\ldots,\lambda_r$ be its different eigenvalues, and let $P_i$ be the orthogonal projection onto the space of all $v$ with $Tv=\lambda_iv$.
+
+  (a) $P_1+\cdots+P_r=1$, where $1$ is the identity operator, $P_iP_j=0$ for $i\ne j$, and
+  $$T=\lambda_1P_1+\cdots+\lambda_rP_r.$$
+
+  (b) For every polynomial $p$ with coefficients in $K$ we have $p(T)=p(\lambda_1)P_1+\cdots+p(\lambda_r)P_r$. Each $P_i$ is a polynomial in $T$.
+
+  (c) This is the only way to write $T$ like this. Let $Q_1,\ldots,Q_s$ be orthogonal projections different from $0$ with $Q_1+\cdots+Q_s=1$ and $Q_iQ_j=0$ for $i\ne j$, and let $T=\mu_1Q_1+\cdots+\mu_sQ_s$ with different numbers $\mu_j\in K$. Then $s=r$, and after renumbering $\mu_i=\lambda_i$ and $Q_i=P_i$ for all $i$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.nearest.projection
+  capability: read
+  reason: Know orthogonal projections.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know eigenvalues of an operator.
+- atom: lin.channels.normal
+  capability: read
+  reason: Know self-adjoint and normal operators.

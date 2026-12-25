@@ -2,9 +2,11 @@ id: cat.bidual.finite
 kind: statement
 cluster: cat-bidual
 status: draft
-body: Finite dual basis theorem, taken as given. If B = (bᵢ) is a finite basis of V over K,
-  then its coordinate functionals (bᵢ*) form a basis B* of V*. Finite dimensionality supplies
-  a finite basis.
+title: The dual basis
+gist: The coordinate functionals of a finite basis form a basis of the dual space.
+body: |-
+  Let $V$ be a vector space over a field, with a finite basis $b_1,\ldots,b_n$. Then the dual vectors $b_1^*,\ldots,b_n^*$ form a basis of $V^*$, the *dual basis*. So $\dim V^*=\dim V$. Every $f\in V^*$ and every $v\in V$ satisfy
+  $$f=\sum_if(b_i)\,b_i^*,\qquad v=\sum_ib_i^*(v)\,b_i.$$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: finite
@@ -23,5 +25,4 @@ requires:
 lean:
   declaration: Arche.Bidual.finiteBasis
   path: lean/Arche/Lessons/Category/Bidual.lean
-  scope: Packages Mathlib’s finite dualBasis with its values. Basis choice in reversible uses
-    Module.finBasis.
+  scope: Packages Mathlib’s finite dualBasis with its values. Basis choice in reversible uses Module.finBasis.

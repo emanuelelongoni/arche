@@ -1,0 +1,38 @@
+id: top.nearness.kuratowski
+kind: statement
+cluster: top-nearness
+status: draft
+title: Four rules for closure give a topology
+gist: One may also begin with the question which points a set touches; the closure operators that respect finite
+  unions, the empty one included, are the topologies.
+body: |-
+  Let $X$ be a set and $c$ a function that assigns to each subset $A$ of $X$ a subset $c(A)$ of $X$. Consider the following rules for all $A,B\subseteq X$.
+
+  (K1) $c(\varnothing)=\varnothing$.
+
+  (K2) $A\subseteq c(A)$.
+
+  (K3) $c(c(A))=c(A)$.
+
+  (K4) $c(A\cup B)=c(A)\cup c(B)$.
+
+  Then:
+
+  (a) In every topological space $c(A)=\overline A$ satisfies these rules.
+
+  (b) If $c$ satisfies the rules, there is exactly one topology on $X$ with $\overline A=c(A)$ for all $A\subseteq X$. Its closed sets are the sets $F$ with $c(F)=F$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Know the closure in a given space.
+relations:
+- relation: equivalent-to
+  target: top.nearness.axioms
+  reason: Both describe the same spaces, once by neighbourhoods and once by closures.
+- relation: uses
+  target: grp.order.closure-operator
+  reason: The rules say that the closure is a closure operator on the subsets which also respects finite unions.

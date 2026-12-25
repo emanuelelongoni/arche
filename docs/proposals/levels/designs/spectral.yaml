@@ -1,0 +1,162 @@
+title: Operators and their perpendicular axes
+question: Which operators have an orthonormal basis of eigenvectors?
+answer: >-
+  In finite dimension over the complex numbers, exactly those that commute with their adjoint. Over the real numbers, exactly those that are equal to their adjoint. In an orthonormal basis these are the ones with a symmetric matrix. In an orthonormal basis of eigenvectors such an operator is a list of numbers. So any function that is defined at these numbers can be applied to the operator, for example the square root if none of them is negative.
+  A real operator that keeps lengths has no such basis in general, but it splits the space into perpendicular lines and planes, and it turns each plane.
+belongs: >-
+  A reading belongs if it is about one operator on a space with an inner product and its adjoint. Maps between two spaces with different bases belong with svd, and estimates of eigenvalues with perturb. Spaces of infinite dimension belong with compact-operators.
+readings:
+  - id: what-adjoint-operator
+    question: What is the adjoint of an operator?
+    role: spine
+    answer: >-
+      The operator that does in the second place of the inner product what the given one does in the first. It exists in finite dimension because there every linear map to the numbers is the product with one fixed vector. In an orthonormal basis its matrix is the transpose with conjugated entries. Its kernel is perpendicular to the image of the operator, and this tells which equations have a solution.
+    opening: >-
+      Three numbers $b_1,b_2,b_3$ are given. Are there $x$ and $y$ with $x-y=b_1$, $2y=b_2$ and $x+y=b_3$? Subtracting the first two equations from the third leaves $0=b_3-b_1-b_2$. The coefficients of this test form a vector. Which vectors are tests, and are there enough of them?
+    able:
+      - find the vector that represents a linear map to the numbers
+      - compute an adjoint from a matrix, and also without a matrix
+      - decide whether an equation has a solution by testing against the kernel of the adjoint
+      - give an operator on a space of infinite dimension that has no adjoint
+    needs:
+      nearest/what-gram-schmidt-s-procedure: Orthonormal bases, and a space as the sum of a subspace and its perpendicular space.
+    atoms: [lin.spectral.riesz, lin.spectral.adjoint, lin.spectral.kernel-image]
+    shows:
+      terms: [lin.rail.adjoint]
+      proofs: [lin.spectral.riesz.proof-by-a-basis, lin.spectral.adjoint.proof, lin.spectral.kernel-image.proof]
+      examples: [lin.spectral.false-adjoint.witness]
+      refutes: [lin.spectral.false-adjoint]
+    leaves:
+      lin.rail.represent: At most one vector represents a linear map to the numbers. It is the second step of the proof shown.
+      lin.rail.move: An orthogonal projection is self-adjoint. An example in the text, where it needs one line.
+      lin.rail.swapped: The conjugate coefficient. It suits a drill on the two places of the product.
+      lin.rail.twice: A projection does nothing the second time. It is part of the page on nearest points.
+    leads:
+      dual/why-only-second-dual-come: The same map without an inner product, on the measurements instead of the vectors.
+      adjoint-order/what-any-relation-between-two: To be perpendicular is a relation, and so passing from a subspace to its perpendicular space is an example of the theorem there. The equation of the adjoint operator is only alike.
+    note: >-
+      The picture shows a plane as the image of a map into space, with the line perpendicular to it that holds the tests. In the opening the system has three equations and two unknowns, so its matrix is not square. The page adds a column of zeros, or says that the same argument works for maps between two spaces. The second proof about linear maps to the numbers, lin.spectral.riesz.proof-by-the-kernel, looks at the line perpendicular to the kernel. The page mentions it in the margin, because in infinite dimension it still works for a linear map whose kernel has a nearest point to every vector. This is duality again: a vector is a measurement.
+
+  - id: why-has-symmetric-matrix-orthonormal
+    question: Why has a real symmetric matrix an orthonormal basis of eigenvectors?
+    role: spine
+    answer: >-
+      Because one eigenvector is enough to go on. If the operator is its own adjoint, it maps the vectors perpendicular to an eigenvector to such vectors, and these form a smaller space with the same property. A first eigenvector is found among the unit vectors, where the product of $Tv$ with $v$ is largest. The operator is then a sum of projections, each multiplied by an eigenvalue.
+    opening: >-
+      Draw all points with $5x^2+8xy+5y^2=9$. The curve is an ellipse, but it does not lie along the coordinate axes. Where are its axes, and why are they perpendicular?
+    able:
+      - find the axes of a curve $ax^2+2bxy+cy^2=1$ and decide whether it is an ellipse, a hyperbola or neither
+      - prove that functions or vectors are perpendicular by finding a self-adjoint operator that has them as eigenvectors for different eigenvalues
+      - write a symmetric matrix as a combination of projections, and compute its powers from it
+      - give a complex symmetric matrix without a basis of eigenvectors
+    needs:
+      spectral/what-adjoint-operator: Self-adjoint operators.
+      invariant/which-lines-map-keep: Eigenvectors and eigenvalues.
+      annihilate/what-one-equation-tell: A polynomial can be applied to an operator.
+    helps:
+      invariant/when-there-basis-eigenvectors: What can prevent a basis of eigenvectors for an operator without an inner product.
+    atoms: [lin.spectral.self-adjoint-real, lin.spectral.real-spectral, lin.spectral.decomposition]
+    shows:
+      proofs: [lin.spectral.self-adjoint-real.proof, lin.spectral.real-spectral.proof-by-maximising, lin.spectral.real-spectral.proof-through-the-complex-numbers, lin.spectral.decomposition.proof]
+      examples: [lin.spectral.eg-two-axes, lin.spectral.eg-second-derivative, lin.spectral.false-symmetric-complex.witness]
+      refutes: [lin.spectral.false-symmetric-complex]
+    leads:
+      spectra/what-powers-matrix-count: A graph has a symmetric matrix, so it has real eigenvalues and perpendicular eigenvectors.
+      fourier-series/why-coefficients-determine-function: The coefficients of a sum of sine functions, and what happens when the sum does not end.
+      compact-operators/which-operators-almost-finite: Finding a direction where $\langle Tv,v\rangle$ is largest works for some operators in infinite dimension.
+      perturb/how-extremal-principle-find-eigenvalue: The largest eigenvalue is a maximum. The others are a maximum of minima.
+    note: >-
+      The picture is the ellipse of the opening with its two axes. The first proof uses that a continuous function on a closed and bounded set has a largest value, and the page says that this is a theorem of analysis. The second proof uses that a complex polynomial has a root. The page compares them. The page proves the decomposition for real self-adjoint operators. The complex case has the same proof, and the page says that its first step is proved on the next page. It says that $T^2$, $T^3$ and so on are computed by taking powers of the numbers, and that this is the pattern for functions of an operator.
+
+  - id: which-complex-operators-have-orthonormal
+    question: Which complex operators have an orthonormal basis of eigenvectors?
+    role: spine
+    answer: >-
+      In finite dimension, those that commute with their adjoint. Every complex operator has an orthonormal basis in which its matrix is triangular. If the operator commutes with its adjoint, then each row of the matrix is as long as the column with the same number, and so nothing is left outside the diagonal. If several such operators commute, one orthonormal basis serves all of them.
+    opening: >-
+      A quarter turn of the plane has no eigenvector. Over the complex numbers $(1,i)$ and $(1,-i)$ are eigenvectors, and they are perpendicular. The matrix is not symmetric. What does it have instead?
+    able:
+      - decide by comparing two products of matrices whether there is an orthonormal basis of eigenvectors
+      - make a matrix triangular by a change to an orthonormal basis
+      - find common eigenvectors of commuting normal operators
+      - bound the eigenvalues of a matrix by its entries, and say when the bound is reached
+    needs:
+      spectral/what-adjoint-operator: The adjoint and its matrix.
+      spectral/why-has-symmetric-matrix-orthonormal: The case of a self-adjoint operator.
+      invariant/which-triangles-can-reached: Triangular matrices and the subspaces that they keep.
+    atoms: [lin.spectral.schur, lin.channels.equal-norms, lin.spectral.normal-criterion, lin.spectral.normal, lin.spectral.commuting, lin.spectral.normal-commuting]
+    shows:
+      terms: [lin.channels.normal]
+      proofs: [lin.spectral.schur.proof, lin.channels.equal-norms.proof, lin.spectral.normal-criterion.proof, lin.spectral.normal.proof, lin.spectral.commuting.proof, lin.spectral.normal-commuting.proof]
+      examples: [lin.spectral.false-zero-form.witness]
+      refutes: [lin.spectral.false-zero-form]
+    leaves:
+      lin.channels.adjoint: The adjoint has the same eigenvectors. One line from the equal lengths.
+      lin.channels.conjugate: The same for whole eigenspaces.
+      lin.channels.closed: The complex numbers are algebraically closed. The page uses it and names it.
+      lin.channels.spectral: One direction of the theorem on normal operators, with an older proof.
+      lin.channels.separate: Eigenspaces of a normal operator are perpendicular. It follows from the theorem.
+      lin.channels.return: A normal operator with $T^4=0$ is zero. The problem x.lin.spectral.squares contains it.
+    leads:
+      duality-ab/what-orthogonality-relations-for: The matrices that commute with a cyclic shift are normal and commute with each other. Their common eigenvectors are the waves of the finite Fourier transform.
+      duality-ab/how-many-characters-has-finite: Commuting operators of finite order have a common basis of eigenvectors, and the eigenvalues are characters.
+    note: >-
+      The picture shows a triangular matrix as a table, with the first column and the first row marked. For a normal operator both have the same length. Problem x.lin.spectral.squares belongs here. The word normal has nothing to do with normal subgroups, and the page says so.
+
+  - id: what-orthogonal-map-look-like
+    question: What does an orthogonal map look like?
+    role: spine
+    answer: >-
+      It is made of turns in planes that are perpendicular to each other, together with lines on which it does nothing or changes the sign. An operator that keeps all lengths keeps all inner products, and in finite dimension its adjoint is its inverse. In space, if its determinant is $1$, the points of at least one line stay where they are, so every rotation has an axis.
+    opening: >-
+      Turn a ball about one axis, and then about another. The result is a turn about a single axis. Why is there one, and how is it found?
+    able:
+      - recognise an orthogonal matrix by its columns
+      - find the axis and the angle of a rotation of space from its matrix
+      - split an orthogonal operator into turns and changes of sign
+      - make orthogonal matrices with rational entries
+    needs:
+      spectral/why-has-symmetric-matrix-orthonormal: The operator plus its inverse is self-adjoint.
+      nearest/what-does-positivity-add: The lengths determine the inner product.
+      determinant/what-map-do-to-volume: The sign of the determinant.
+    atoms: [lin.spectral.isometry, lin.spectral.orthogonal-form, grp.linear.euler-rotation-theorem]
+    shows:
+      terms: [lin.spectral.unitary]
+      proofs: [lin.spectral.isometry.proof, lin.spectral.orthogonal-form.proof, grp.linear.euler-rotation-theorem.proof-determinant-of-a-minus-identity]
+      examples: [lin.spectral.false-isometry.witness]
+      refutes: [lin.spectral.false-isometry]
+    leaves:
+      grp.linear.fixed-vectors-of-orthogonal-matrices: When an orthogonal matrix has the eigenvalue $1$ or $-1$, in every dimension. The page shows the case of dimension three.
+      grp.linear.fixed-space-trace: The average of a finite group of operators is a projection onto the fixed vectors. It belongs with representations and is not about lengths.
+    leads:
+      rotations/what-motions-space: The finite groups of rotations of space.
+      form-symmetries/how-many-mirrors-symmetry-need: Every orthogonal map is made of reflections, also for other forms.
+      rotations/why-must-full-turn-sometimes: Two complex matrices for every rotation of space.
+    note: >-
+      The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
+
+  - id: what-square-root-positive-operator
+    question: What is the square root of a positive operator?
+    role: spine
+    answer: >-
+      The one positive operator whose square it is. Positive operators are those of the form $S^*S$. In a basis of eigenvectors they are lists of numbers that are at least zero, and one takes the root of each number. The root is a polynomial in the operator, and every positive root is equal to this polynomial. This is why there is only one.
+    opening: >-
+      The identity matrix of size two has infinitely many square roots, since every reflection is one. Among the numbers, $1$ has two roots, and one of them is preferred. Which root of a matrix is the preferred one?
+    able:
+      - decide whether a self-adjoint operator is positive from its eigenvalues or from a factorisation
+      - compute the positive square root of a positive matrix
+      - say why a product of positive operators need not be positive, and when it is
+      - find the eigenvalues of a product of two self-adjoint operators, one of them positive and invertible
+    needs:
+      spectral/why-has-symmetric-matrix-orthonormal: A self-adjoint operator is a sum of projections.
+      spectral/which-complex-operators-have-orthonormal: Commuting self-adjoint operators share a basis.
+    atoms: [lin.spectral.positive, lin.spectral.square-root, lin.inequalities.root-monotone]
+    shows:
+      proofs: [lin.spectral.positive.proof, lin.spectral.square-root.proof-by-interpolation, lin.inequalities.root-monotone.proof]
+      examples: [lin.spectral.false-product-positive.witness]
+      refutes: [lin.spectral.false-product-positive]
+    leads:
+      svd/which-axes-map-prefer: The root of $T^*T$ measures how much a map stretches, and every map is this root followed by a map that keeps lengths.
+      quadratic/what-signs-real-form-mean: The signs of the eigenvalues of a symmetric matrix belong to its quadratic form and do not depend on the basis.
+    note: >-
+      The picture shows the unit circle and its images under an invertible positive matrix and under its square root, both ellipses with the same axes. The second proof about the root, lin.spectral.square-root.proof-by-eigenspaces, is named in the margin. Problem x.lin.spectral.product belongs here. The page asks which of the functions $t\mapsto t^2$ and $t\mapsto\sqrt t$ keeps the order of operators. For the square the answer is no: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ have a positive difference $B-A$, and $B^2-A^2=\begin{pmatrix}4&3\\3&2\end{pmatrix}$ has the determinant $-1$. The page writes positive for what other authors call positive semidefinite.

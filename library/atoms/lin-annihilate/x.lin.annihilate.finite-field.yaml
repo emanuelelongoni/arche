@@ -1,0 +1,25 @@
+id: x.lin.annihilate.finite-field
+kind: problem
+cluster: lin-annihilate
+status: draft
+title: The powers of an invertible matrix over a finite field
+gist: How long can the powers of a matrix go on before they return to the identity?
+body: |-
+  Let $K$ be a field with $q$ elements, let $n\ge1$, and let $A$ be an invertible $n$ by $n$ matrix over $K$.
+
+  (a) Show that there are at most $q^n-1$ different matrices among $1,A,A^2,\ldots$
+
+  (b) Show that $A^m=1$ for some $m$ with $1\le m\le q^n-1$, and that $A^{-1}$ is a power of $A$.
+
+  (c) Find a $2$ by $2$ matrix over the field with two elements for which the smallest such $m$ is $3$. Compare $m$ with the number of all invertible matrices of this size.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.annihilate.equation
+  capability: apply
+  reason: Write high powers and the inverse with low powers.
+- atom: lin.charpoly.minimal-divides
+  capability: apply
+  reason: Bound the degree of the smallest equation.

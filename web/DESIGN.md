@@ -12,6 +12,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/next` | How to go on, one step deeper, one into another subject, what to come back to, and where one is. At first, at most 16 questions that find it. |
 | `/find` | The whole library by name. The garden holds three subjects so far, and the library many more; this and the next are the ways to the rest. An atom without a title is not found here. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
@@ -72,9 +73,9 @@ A small key names them when level 0 is reached.
 
 **Wind.** After a movement the leaves sway by a degree or two and come to rest in a few seconds, after which nothing is drawn. Under `prefers-reduced-motion` there is no wind, no inertia, and flights become a short cross-fade to the new place.
 
-**The list.** The same content as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
+**The list.** The inquiries and readings as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
 
-**For now the tree stops at the readings.** The smallest thing on it is a reading, and a click on one opens it. The level inside a reading, described above as level 0, is switched off (`INTO_READINGS` in `lib/plant/engine.ts`) and waits for higher levels: its shape is meant for a whole reading in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
+**For now the tree stops at the readings.** The smallest thing on it is a reading, and a click on one opens it. The level inside a reading, described above as level 0, is switched off (`INTO_READINGS` in `lib/plant/layout.ts`; while it is off, the page does not carry that level either) and waits for higher levels: its shape is meant for a whole reading in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
 
 ## Reading
 
@@ -101,22 +102,37 @@ What a note is for: a picture of what the sentence says; a habit of mind worth n
 
 **A pause** asks the reader to stop and think, in italic behind an empty bud. What there is to say about it is folded. At most three in a reading, and only where a guess is worth making.
 
+A question of yes or no has a bubble with *Yes*, *No* and *Not sure* instead (`Ask.tsx`). One press answers and opens what there is to say. *Not sure* is an answer like the others and is never marked as wrong.
+
+**Notes are always shown.** In the margin each stands beside its phrase, or beside the paragraph it belongs to, and waits for the one above it. Where there is no margin it follows the paragraph, so that it does not cut a sentence in two. A teacher's note opens with a few words in canopy that could stand alone.
+
+**Drills** (`Pile.tsx`, `Drill.tsx`; the content is in [library/drills](../library/drills/README.md)). They take little height: one at a time, the next one behind it, and a circle for each. A circle is full for a right answer without help and half full otherwise; there is no score and no streak. Every drill has *Show me*. A finished pile closes to a line. A drill whose numbers change is one case of a list that Lean wrote; the page fetches the list of the family, draws a case not met before, and computes no answer. The exception is a drill that asks for an example: a small program tests what the reader made (`study/Make.tsx`). How far one has come, and each answer with the id of its drill, is kept in the browser (`lib/study/drilled.ts`), and not yet in the account.
+
 **An atom beside the text** (`Sheet.tsx`). The name of a statement leaves for its own page ("A theorem", below). Any other link to an atom, inside a sentence, opens it in a sheet from the right, over the reading, with its proofs and examples; the reading stays where it was. Links inside the sheet stay in the sheet, with a way back. The links are ordinary ones: a new tab, a middle click and a page without scripts reach the atom's own page.
 
 **The map of proofs** (`lib/proofmap.ts`). Where a statement has more than one proof, a picture shows how they hang together. It is read as it grows. Under the ground is what the proofs have in common that is not about this subject, such as "a map, a partition and a relation are one thing"; each proof is a stem that rises from it; they meet again in the statements they share; the conclusion is at the top. It is one body, grown and not drawn: rooms and struts are melted together with fillets, so it has the look of a printed bracket or a bone, thick where much depends on it and open where nothing does, with the printer's layer lines along its edge. Rules:
 
-- a strut is a true dependence, and a heavier one matters more;
+- a strut is a true dependence: the words in the upper room use those in the lower one. A heavier one matters more;
 - a shared statement is one room, never two copies;
 - the same words stand in two rooms only to show that two steps are the same;
 - there are two shapes, wide and narrow, from one description, and no label is shrunk to fit.
 
 The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
 
+## What next
+
+- **One proposal, large, with its reason in words**, then two others. The reason names what the choice was made by: what the reading needs and whether the reader seems to have it, what stands on it, the aim if there is one. No percentage, no score, no time, no streak.
+- **A question of the placement says nothing about the answer**: no verdict, no colour. All answers and explanations are at the end, folded. *Not sure* stands beside *Answer*, as large.
+- **The plant** (`study/Grown.tsx`) is the plan of the readings, the needed below. A full leaf is had, a pale one uncertain, a bright one proposed, an outline later. Every leaf is a link: nothing is locked, and nothing is greyed so that it looks locked.
+- **The reader may contradict it** everywhere: *I know this*, *I do not*, *Not this week*.
+
 ## A theorem
 
 The name of a statement in a reading opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ; its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the readings that tell it.
 
-The neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the reading one came from.
+An atom that much rests on has a page that teaches, written in [library/pages](../library/pages/README.md) (`lib/pages.ts`). It is set as a reading, with drills, notes and pictures in the margin, and its neighbours are listed by kind, each with a word on how far the likeness goes. What the library lists stands below it, without what the page has named already.
+
+Elsewhere the neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the reading one came from.
 
 ## Writing
 
@@ -126,8 +142,9 @@ One may write anywhere: on a reading, a statement, an inquiry and the tree.
 - **A mark belongs to the words it was made beside**, not to a place on the screen. It is kept with the nearest passage, so it stays there when the window narrows. If the passage is rewritten, the mark is still kept, but has lost its place.
 - **Whiteboards have no edge.** One is put beside a passage, or on another whiteboard, and opens from there. Two fingers zoom, one finger moves.
 - **The desk** (`/desk`) holds all whiteboards, the pages kept, the pages written on, and solutions.
-- **Mathematics is entered in one field** (`components/study/MathField.tsx`), typed or by hand. Typed text may mix words, LaTeX and Unicode. Every formula is set where it stands, and opens as text while the caret is in it. The keyboard has first the signs that the question uses, and the rest under "More". By hand, the strokes are kept as strokes. It is the only field for an answer: a problem has it under it, a note on a whiteboard is one, and whatever else asks for words uses `components/study/Answer.tsx`. An answer is kept as `answer:<id>`, with the typed text, the strokes, the page and the size asked for; the id is the atom's or reading's, and `/` with a short name where one of them asks several things. The three exercises marked by computing with a typed expression (`components/Check.tsx`) still have their own line.
-- **Review by a model is prepared and not connected.** `lib/study/review.ts` says what is sent and what comes back; `app/api/review` answers that nothing is connected.
+- **Mathematics is entered in one field** (`components/study/MathField.tsx`), typed or by hand. Typed text may mix words, LaTeX and Unicode. Every formula is set where it stands, and opens as text while the caret is in it. The keyboard has first the signs that the question uses, and the rest under "More". By hand, the strokes are kept as strokes, and the field opens as paper where a pencil has been used before. It is the only field for an answer: a problem has it under it, a note on a whiteboard is one, and whatever else asks for words uses `components/study/Answer.tsx`. An answer is kept as `answer:<id>`, with the typed text, the strokes, the page and the size asked for; the id is the atom's or reading's, and `/` with a short name where one of them asks several things. The three exercises marked by computing with a typed expression (`components/Check.tsx`) still have their own line.
+- **Handwriting is read only when asked**, and line by line: each line of ink with its words below it, uncertain ones marked. The reader puts them right and says "This is what I wrote". The ink is never replaced.
+- **A review by a model** stands under the answer it is about (`components/study/Review.tsx`): one line with the outcome, then each remark under the passage it quotes. It never says "correct", it says that a machine wrote it, and the reader can disagree. How it works is in [README.md](README.md), "Reviews".
 - **Everything is kept in this browser** (IndexedDB) until there are accounts. Clearing the browser's data loses it, and Safari may clear it for a site not visited for a week of use. So the foot of the desk offers **a copy as a file** (`lib/study/backup.ts`). Bringing one back only adds: strokes and things from both sides stay, of one thing the later form stays, and of two different solutions to one problem the earlier goes on a whiteboard.
 - **Every record carries the version of its form.** Whoever changes the form raises `VERSION` in `backup.ts`, adds the step to `upgrade`, and adds a test with a record of the old form.
 
@@ -147,7 +164,7 @@ The ring theory atoms that no development uses are most of them, and a plant wit
 
 ## Tokens
 
-Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header and the key; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads.
+Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header and the key; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
 
 New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading.
 

@@ -1,0 +1,133 @@
+owner: grp.cosets.product-formula
+piles:
+- name: size
+  title: How large is the product?
+  show: 4
+  note: '*Two sizes and an overlap.* First say whether anything is counted more than once, and how often.'
+  items:
+  - id: grp.cosets.product-formula/plain-count
+    marks:
+      purpose: size-of-a-product
+      capability: apply
+      about:
+      - grp.cosets.product-formula
+      needs: []
+      world: any
+      load: 1
+    form: numbers
+    question: $H$ and $K$ are subgroups with $6$ and $10$ elements, and $H \cap K$ has $2$.
+    rows:
+    - Pairs $(h, k)$ with $h \in H$ and $k \in K$
+    - Elements of $HK$
+    answer:
+    - 60
+    - 30
+    explanation: There are $6 \cdot 10$ pairs, and each product comes from $2$ of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductFormula.lean
+      declaration: Arche.Drills.Items.ProductFormula.plain_count
+      scope: For all subgroups with 6 and 10 elements and 2 in common, in every group, there are 60 pairs and 30 products,
+        and each product comes from exactly 2 pairs. Such subgroups exist in the cyclic group with 30 elements.
+  - id: grp.cosets.product-formula/no-common-divisor
+    marks:
+      purpose: size-of-a-product
+      capability: apply
+      about:
+      - grp.cosets.product-formula
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: $H$ and $K$ are subgroups of a group, with $8$ and $9$ elements. Must $HK$ have $72$ elements?
+    answer: true
+    explanation: $|H \cap K|$ divides $8$ and $9$, so it is $1$. Nothing has to be known about the group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductFormula.lean
+      declaration: Arche.Drills.Items.ProductFormula.no_common_divisor
+      scope: For all subgroups with 8 and 9 elements of every group, finite or not, H ∩ K has one element and HK has
+        72. Such subgroups exist in the cyclic group with 72 elements.
+  - id: grp.cosets.product-formula/any-subsets
+    marks:
+      purpose: what-needs-a-subgroup
+      capability: explain
+      about:
+      - grp.cosets.product-formula
+      - grp.cosets.false-product-formula-for-subsets
+      needs: []
+      world: Z
+      load: 1
+    form: yesno
+    question: $S$ and $T$ are finite subsets of a group, with a common element. Does $|ST| = |S| \cdot |T| / |S \cap
+      T|$ always hold?
+    answer: false
+    explanation: 'In $\mathbb{Z}$ take $S = T = \lbrace 0, 1 \rbrace$. The sums are $0, 1, 2$, and the formula would
+      say $2$. The fibres are not alike: $1$ is a sum in two ways, $0$ and $2$ in one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductFormula.lean
+      declaration: Arche.Drills.Items.ProductFormula.any_subsets
+      scope: The formula is refuted for finite subsets with a common element. In ℤ with S = T = {0, 1} the sums are
+        0, 1, 2, the formula gives 2, and 1 is a sum in two ways while 0 and 2 are in one.
+  - use: grp.cosets.lagrange/size-of-hk
+- name: use
+  title: Use it backwards
+  show: 4
+  note: '*There is not enough room.* $HK$ must fit into $G$. So sometimes the size of $G$ tells you about $H \cap
+    K$.'
+  items:
+  - id: grp.cosets.product-formula/must-meet
+    marks:
+      purpose: too-big-not-to-meet
+      capability: apply
+      about:
+      - grp.cosets.product-formula
+      needs: []
+      world: any
+      load: 2
+    form: numbers
+    question: A group has $30$ elements, and its subgroups $H$ and $K$ have $10$ and $6$.
+    rows:
+    - Elements of $H \cap K$
+    answer:
+    - 2
+    explanation: $|H \cap K|$ divides $10$ and $6$, so it is $1$ or $2$. If it were $1$, then $HK$ would have $60$
+      elements, and there are only $30$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductFormula.lean
+      declaration: Arche.Drills.Items.ProductFormula.must_meet
+      scope: In every group with 30 elements, subgroups with 10 and 6 have exactly 2 elements in common. The number
+        is 1 or 2 in any group, and 1 would give 60 products. Such subgroups exist in the cyclic group with 30 elements.
+  - id: grp.cosets.product-formula/infinite-h
+    marks:
+      purpose: choose-the-proof
+      capability: select
+      about:
+      - grp.cosets.product-formula
+      needs: []
+      world: any
+      load: 2
+    form: choice
+    question: $H$ is infinite and $K$ is finite. You want to know how many different left cosets $hK$ with $h \in
+      H$ there are. Which argument answers this directly?
+    options:
+    - Sort the pairs $(h, k)$ by their product
+    - Sort the elements $h$ by the left coset $hK$
+    - Divide $|H| \cdot |K|$ by $|H \cap K|$
+    notes:
+    - This counts the ways to write one product. It does not speak of cosets.
+    - ''
+    - $|H|$ is infinite, so there is nothing to divide.
+    answer: 1
+    explanation: '$hK = h''K$ exactly when $h^{-1}h'' \in H \cap K$. So there is one for each left coset of $H \cap
+      K$ in $H$: there are $[H : H \cap K]$. As $H$ is infinite and $H \cap K$ is finite, these are infinitely many.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductFormula.lean
+      declaration: Arche.Drills.Items.ProductFormula.infinite_h
+      scope: For all subgroups, hK = h'K exactly when h⁻¹h' is in H ∩ K, and h(H ∩ K) ↦ hK is a bijection from the
+        left cosets of H ∩ K in H to the cosets hK with h in H. For infinite H and finite K these are infinitely many,
+        and each product is written in |H ∩ K| ways, a finite positive number. Which argument is the direct one is
+        left to judgement.

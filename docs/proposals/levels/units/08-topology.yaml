@@ -7,69 +7,7 @@ treatises:
     about: What is left of distance.
     inquiries:
       - id: opens
-        question: What is left of distance when only the open sets are kept?
-        readings:
-          - id: what-maps-two-points-say
-            question: What do maps to two points say?
-            role: spine
-            atoms:
-              - top.sierpinski.audit
-              - top.sierpinski.catch
-              - top.sierpinski.classify
-              - top.sierpinski.restore
-              - top.sierpinski.test
-              - top.limits.closed-test
-            nearby:
-              - top.sierpinski.columns
-              - top.sierpinski.empty
-              - top.sierpinski.record
-          - id: what-countable-lists-buy
-            question: What do countable lists buy?
-            role: spine
-            atoms:
-              - top.base.choose
-              - top.base.construct
-              - top.base.equivalence
-              - top.base.prune
-              - top.base.reciprocal
-              - top.base.prefix
-            nearby:
-              - top.base.scale
-              - top.base.selection
-          - id: what-replaces-sequences-when-sequences
-            question: What replaces sequences when sequences are not enough?
-            role: spine
-            atoms:
-              - top.net.agree
-              - top.net.directed
-              - top.net.inward
-              - top.net.proper
-              - top.net.recover
-              - top.compact.ultrafilter
-            nearby:
-              - top.net.outward
-          - id: when-there-enough-opens-tell
-            question: When are there enough opens to tell points apart?
-            role: spine
-            atoms:
-              - top.sep.alarms-facts
-              - top.sep.closed
-              - top.sep.compact
-              - top.sep.cut
-              - top.sep.finite
-              - top.sep.forget
-              - top.sep.normal
-              - top.sep.point
-              - top.sep.points
-              - top.sep.reduce
-              - top.sep.sensor-regular
-              - top.sep.silence
-              - top.sep.singletons
-              - top.sep.teams
-              - top.sep.zones-result
-            nearby:
-              - top.baire.puncture
-              - top.family.shrink
+      - id: without-distance
       - id: gluing-spaces
         question: What is a glued space, and what are the continuous maps out of it?
         readings:
@@ -529,11 +467,7 @@ treatises:
               - grp.actions.transitive-is-coset-action
               - grp.actions.coset-actions-isomorphic-iff-conjugate
               - fld.infinite-galois.krull
-            missing:
-              - kind: statement
-                what: The category of coverings of a connected, locally simply connected space is equivalent to the category
-                  of sets with an action of its fundamental group
-                why: The bridge's exact content, stated as an equivalence of categories.
+              - top.coverings.equivalence
           - id: what-coverings-for-curved-spaces
             question: What do coverings do for curved spaces and for complex curves?
             role: bridge
@@ -606,15 +540,11 @@ treatises:
           - id: why-count-ignores-triangles
             question: Why does the count not depend on the triangles?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Homology is a homotopy invariant (chain homotopy from the prism), and simplicial and singular homology
-                  agree
-                why: The library works with simplicial complexes and quotes invariance; every later use depends on it.
-              - kind: statement
-                what: Singular homology of a pair, excision, and the long exact sequence
-                why: The standard tools are held only in simplicial form.
+            atoms:
+              - top.singular.homology
+              - top.singular.homotopy
+              - top.singular.simplicial
+              - top.singular.excision
       - id: euler
         question: What does an alternating sum know about a space?
         readings:
@@ -667,11 +597,7 @@ treatises:
             atoms:
               - top.cohomology.duality
               - top.cohomology.alexander
-            missing:
-              - kind: statement
-                what: 'Poincaré duality for closed triangulated manifolds of every dimension: with integer coefficients when
-                  the manifold is oriented, and with coefficients modulo 2 always'
-                why: The library proves it for surfaces only.
+              - top.cohomology.duality-all-dimensions
           - id: what-can-integrals-differential-forms
             question: What can integrals of differential forms detect?
             role: bridge
@@ -680,14 +606,11 @@ treatises:
               - ana.forms.poincare
               - ana.forms.stokes
               - ana.forms.winding
+              - geo.manifolds.de-rham
             nearby:
               - ana.forms.derivative
               - ana.forms.green
               - ana.forms.vector-fields
-            missing:
-              - kind: statement
-                what: De Rham's theorem
-                why: The joint between forms and cohomology; both sides are held.
       - id: sheaves
         question: What stops local choices from agreeing everywhere?
         readings:
@@ -832,13 +755,8 @@ treatises:
           - id: what-happens-when-height-passed
             question: What happens to the shape when a critical height is passed?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: For a Morse function on a compact manifold, passing a critical point of index $k$ attaches a cell of
-                  dimension $k$, up to homotopy equivalence, so the manifold has the homotopy type of a complex with one cell
-                  for each critical point
-                why: The library has the discrete theorem and the inequalities; the smooth theorem is the picture.
+            atoms:
+              - top.morse.handle
       - id: manifolds
         question: What is a smooth space?
         readings:
@@ -873,14 +791,10 @@ treatises:
           - id: what-can-be-integrated
             question: What can be integrated over a smooth space?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: The tangent bundle and cotangent bundle as manifolds, and the exterior derivative on a manifold
-                why: ana-forms works on cubes in space; geometry and mechanics need the global form.
-              - kind: statement
-                what: Stokes's theorem on a compact oriented manifold with boundary
-                why: Same reason.
+            atoms:
+              - geo.manifolds.tangent-bundle
+              - geo.manifolds.forms
+              - geo.manifolds.stokes
       - id: bundles
         question: How twisted can a family of vector spaces be?
         readings:
@@ -904,15 +818,11 @@ treatises:
           - id: how-twist-measured
             question: How is a twist measured?
             role: spine
-            atoms: []
-            missing:
-              - kind: construction
-                what: Stiefel–Whitney classes and the first Chern class, constructed (from the projective bundle or from the
-                  clutching map), with their axioms proved
-                why: top.bundles.stiefel-whitney quotes the axioms and uses them once.
-              - kind: statement
-                what: Bott periodicity for complex $K$-theory (statement, and the computation for spheres)
-                why: Joins bundles, Clifford algebras and Fredholm operators, all held.
+            atoms:
+              - top.bundles.line-classes
+              - top.bundles.projective-bundle
+              - top.bundles.characteristic-classes
+              - top.bundles.bott
       - id: fibrations
         question: How does a map come apart into a base and a fibre?
         readings:
@@ -942,19 +852,11 @@ treatises:
           - id: what-homotopy-groups-know
             question: What do all the homotopy groups together know about a space?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: 'Whitehead''s theorem: a map of connected CW complexes inducing isomorphisms on all homotopy groups
-                  is a homotopy equivalence (without connectedness, a bijection on components and isomorphisms at every base
-                  point)'
-                why: The atlas's "when are two spaces the same up to deformation?".
-              - kind: definition
-                what: A CW complex, with cellular homology
-                why: Used silently by half of this treatise.
-              - kind: statement
-                what: Hurewicz's theorem
-                why: Joins loops to holes.
+            atoms:
+              - top.cells.complex
+              - top.cells.homology
+              - top.cells.whitehead
+              - top.cells.hurewicz
       - id: knots
         question: How does one prove that a knot cannot be undone?
         readings:
@@ -979,13 +881,9 @@ treatises:
             atoms:
               - top.knots.unknotting
               - top.knots.linking
-            missing:
-              - kind: definition
-                what: The Alexander polynomial, from colourings or from the infinite cyclic covering
-                why: What does the space around a knot know?
-              - kind: statement
-                what: Seifert surfaces exist, and genus is additive
-                why: Gives unique factorisation of knots.
+              - top.knots.alexander
+              - top.knots.seifert
+              - top.knots.genus-additive
           - id: why-have-two-presentations-trefoil
             question: Why have the two presentations of the trefoil the same group?
             role: bridge

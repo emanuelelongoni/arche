@@ -1,0 +1,104 @@
+owner: dev.grp.cosets.product-formula.without-finiteness
+piles:
+- name: infinite-rows
+  title: Count cosets instead
+  show: 1
+  place: before the numbers that agree
+  note: '*Count what can be counted.* All the subgroups here are infinite, but their cosets are few. Find first which numbers
+    lie in $H + K$, and which in $H \cap K$.'
+  items:
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-01
+    marks: {purpose: count-cosets-not-elements, needs: [], world: integers, load: 2}
+- name: not-a-subgroup
+  title: Where HK is no subgroup
+  show: 2
+  place: after the matching of cosets
+  note: '*The matching asks for less than one thinks.* Try it where $HK$ is only a set. Ask what is matched with what, before
+    you think of any group.'
+  items:
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-03
+    marks: {purpose: count-cosets-not-elements, needs: [permutations], world: S3, load: 2}
+  - use: grp.cosets.index-of-intersection/four-strips
+- name: as-many
+  title: As many as, and all
+  show: 2
+  place: after the case of finite index
+  note: '*Two kinds of statements.* Some speak of the rule itself. Others only say that there are as many of these as of
+    those. Sort them, and ask what finiteness adds.'
+  items:
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-02
+    marks: {purpose: as-many-and-all, needs: [], world: any, load: 2}
+  - id: dev.grp.cosets.product-formula.without-finiteness/both-seven
+    marks: {purpose: as-many-and-all, capability: apply, about: [grp.cosets.index-of-intersection-onto], needs: [], world: any,
+      load: 2, belief: In an infinite group equal numbers never give everything.}
+    form: yesno
+    question: '$H$ and $K$ are subgroups of an infinite group $G$, and $[H : H \cap K]$ and $[G : K]$ are both $7$. Must
+      $HK$ be all of $G$?'
+    answer: true
+    explanation: 'The rule $h(H \cap K) \mapsto hK$ sends different cosets of $H \cap K$ in $H$ to different cosets of $K$.
+      So $7$ of the $7$ cosets of $K$ are reached, and these are all. That $G$ is infinite does no harm: only the number
+      of cosets has to be finite.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutFiniteness.lean
+      declaration: Arche.Drills.Items.WithoutFiniteness.both_seven
+      scope: 'In every infinite group, if both indices are 7, then HK = G: 7 cosets of K have the form hK, and these are
+        all. The same holds in every group for equal finite indices. K is then infinite, while H may be infinite or finite,
+        and an example is given for each.'
+- name: from-above
+  title: Measured from above
+  show: 4
+  place: after the remark on multiples of both indices
+  note: '*Large means small index.* Use two facts together: the index of the intersection is a multiple of both, and it
+    is at most their product. Often little is left between them.'
+  items:
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-04
+    marks: {purpose: bound-the-index, needs: [], world: any, load: 2}
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-06
+    marks: {purpose: bound-the-index, needs: [], world: any, load: 2}
+  - use: grp.cosets.index-of-intersection/divides-in-general
+  - use: grp.cosets.index-of-intersection/finitely-many
+- name: cells
+  title: Cells that are filled
+  show: 2
+  place: after the pause on an empty cell
+  note: '*Count along a row.* Each filled cell holds one coset of the intersection. How many are filled in one row? The
+    rows have more in common than one might think.'
+  items:
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-05
+    marks: {purpose: table-of-cosets, needs: [], world: integers, load: 2}
+  - id: dev.grp.cosets.product-formula.without-finiteness/filled-cells
+    marks: {purpose: table-of-cosets, capability: apply, about: [grp.cosets.pair-4z-6z-and-3z-4z, grp.cosets.index-multiplicative],
+      needs: [], world: any, load: 2, belief: The filled cells may lie unevenly.}
+    form: numbers
+    question: $H$ has index $4$ and $K$ has index $6$ in a group $G$, and $H \cap K$ has index $12$. Make a table with a
+      row for each left coset of $H$ and a column for each left coset of $K$, and enter each element of $G$ in the row and
+      the column of its cosets.
+    rows:
+    - How many cells are filled?
+    - How many in each row?
+    - How many in each column?
+    answer:
+    - 12
+    - 3
+    - 2
+    explanation: 'The filled cells are the cosets of $H \cap K$, so there are $12$ of the $24$. A coset $aH$ is cut into
+      $[H : H \cap K]$ of them, and $12 = 4 \cdot 3$. So there are $3$ in every row, and in the same way $12 / 6 = 2$ in
+      every column.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WithoutFiniteness.lean
+      declaration: Arche.Drills.Items.WithoutFiniteness.filled_cells
+      scope: In every group with these three indices, 12 of the 24 cells are filled, 3 in each row and 2 in each column,
+        and two elements share a cell exactly when they lie in one left coset of H ∩ K. The multiples of 4 and of 6 in the
+        integers have these indices.
+- name: when-equal
+  title: Which of these are always true?
+  show: 2
+  place: after the diagonal
+  note: '*Test each on the two tables of remainders.* One of them is full and one is half empty. A statement that fails
+    for either is not always true. For the last one look further.'
+  items:
+  - check: dev.grp.cosets.product-formula.without-finiteness.check-07
+    marks: {purpose: which-hold-for-finite-index, needs: [], world: any, load: 2}
+  - use: grp.cosets.index-of-intersection/two-and-three

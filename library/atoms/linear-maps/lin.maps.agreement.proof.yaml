@@ -2,9 +2,11 @@ id: lin.maps.agreement.proof
 kind: proof
 cluster: linear-maps
 status: draft
-body: Compare both maps on the same expansion. For any v write v = ∑ aᵢbᵢ. Linearity moves both
-  maps past the finite sum and the scalars. Each term aᵢf(bᵢ) equals aᵢg(bᵢ) by agreement, so
-  f(v) = g(v) for every v.
+title: Expand the vector in the basis
+gist: Both maps can be moved inside the same finite sum.
+body: Let $v\in V$, and write $v=\sum_ia_ib_i$ with finitely many nonzero coefficients. Then $S(v)=\sum_ia_iS(b_i)$
+  and $T(v)=\sum_ia_iT(b_i)$, because $S$ and $T$ are linear. The terms agree, since $S(b_i)=T(b_i)$. So $S(v)=T(v)$
+  for every $v\in V$. $\blacksquare$
 source:
   path: library/sources/L.p093-096.extension.json
   part: agreement.proof
@@ -18,6 +20,10 @@ requires:
 - atom: lin.maps.linear
   capability: apply
   reason: Pass each map through a finite sum of scalar multiples.
+relations:
+- relation: illuminates
+  target: grp.linear.regular-action-on-bases.proof-matrix-with-given-columns
+  reason: The change-of-basis matrix argument uses equality on the basis. Invertibility requires more.
 steps:
 - id: expand
   output: Write v as a finite combination of basis vectors.
@@ -25,11 +31,6 @@ steps:
   output: Both images agree term by term.
   after:
   - expand
-relations:
-- relation: illuminates
-  target: grp.linear.regular-action-on-bases.proof-matrix-with-given-columns
-  reason: The change-of-basis matrix argument uses equality on the basis. Invertibility requires
-    more.
 lean:
   path: lean/Arche/Lessons/Linear/BasisExtension.lean
   declaration: Arche.BasisExtension.agree

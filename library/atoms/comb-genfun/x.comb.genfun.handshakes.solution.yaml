@@ -1,0 +1,47 @@
+id: x.comb.genfun.handshakes.solution
+kind: solution
+cluster: comb-genfun
+status: draft
+title: One handshake divides the table
+gist: The partner of the first person cuts the table into two smaller tables.
+body: |-
+  *The answer*
+
+  There are $C_n=\frac1{n+1}\binom{2n}n$ ways. For ten people, $n=5$, there are $42$.
+
+  *The argument*
+
+  *Step 1.* We have $h_0=1$ and $h_{n+1}=\sum_{i=0}^nh_ih_{n-i}$ for $n\ge0$, where $h_n$ is the number of ways for $2n$ people. For no people there is one way, with no handshake. For $2n+2$ people number them $1,\ldots,2n+2$ around the table. Let person $1$ shake hands with person $p$. The people $2,\ldots,p-1$ must shake hands among themselves, since otherwise arms would cross. So their number is even, say $2i$, and $p=2i+2$. The remaining $2(n-i)$ people also shake hands among themselves. Conversely any two arrangements without crossings on the two sides give one for the whole table. For given $i$ there are $h_ih_{n-i}$ ways.
+
+  *Step 2.* We have $h_n=C_n$ for all $n$. By [[comb.paths.objects]] the Catalan numbers satisfy the same recursion $C_{n+1}=\sum_{i=0}^nC_iC_{n-i}$, and $C_0=1$. The recursion computes each number from the earlier ones. So $C_5=\frac16\binom{10}5=\frac{252}6=42$ is the number for ten people. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.genfun.handshakes
+requires:
+- atom: comb.paths.objects
+  capability: apply
+  reason: Its recursion determines the Catalan numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $h_0=1$ and $h_{n+1}=\sum_{i=0}^nh_ih_{n-i}$ for $n\ge0$, where $h_n$ is the number of ways for
+    $2n$ people.
+  title: A recursion
+- id: s2
+  output: We have $h_n=C_n$ for all $n$.
+  title: The recursion determines the numbers
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Handshakes.lean
+  declaration: Arche.Lessons.First.W9Series.Handshakes.handshakes
+  scope: An arrangement is an involution of 2n seats without fixed points and without four seats in cyclic order
+    whose handshakes cross. The number is C_n for every n ≥ 0, and 42 for ten people. The recursion is proved by
+    the bijection of the text, which cuts the table at the partner of the first person; that the Catalan numbers
+    satisfy the same recursion is imported from the certificate of comb.paths.objects.

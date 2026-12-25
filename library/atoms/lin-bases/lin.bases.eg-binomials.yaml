@@ -1,0 +1,52 @@
+id: lin.bases.eg-binomials
+kind: example
+cluster: lin-bases
+status: draft
+title: A basis in which taking differences is easy
+gist: Coordinates with respect to the binomial polynomials turn the summing of values into a shift.
+body: |-
+  *The basis*
+
+  In $\mathbb Q[x]$ let $\binom x0=1$, $\binom x1=x$, $\binom x2=\frac{x(x-1)}2$, and in general $\binom xk=\frac{x(x-1)\cdots(x-k+1)}{k!}$. The polynomial $\binom xk$ has degree $k$. By [[lin.bases.staircase]] these polynomials are a basis of $\mathbb Q[x]$.
+
+  *Differences*
+
+  For a polynomial $p$ let $(\Delta p)(x)=p(x+1)-p(x)$. This is a linear map. For $k\ge1$
+  $$\Delta\binom xk=\binom x{k-1},$$
+  because $\binom{x+1}k-\binom xk=\frac{x(x-1)\cdots(x-k+2)}{k!}\bigl((x+1)-(x-k+1)\bigr)$ and the last bracket is $k$. Also $\Delta\binom x0=0$.
+
+  *Coordinates of a square*
+
+  We have $x^2=x+x(x-1)=\binom x1+2\binom x2$. So $x^2$ has the coordinates $0,1,2$ in this basis.
+
+  *A sum of squares*
+
+  Let $s(x)=\binom x2+2\binom x3$. Then $s(0)=0$ and $\Delta s=\binom x1+2\binom x2=x^2$. So $s(n+1)-s(n)=n^2$ for every $n\ge0$, and by adding these equations
+  $$0^2+1^2+\cdots+(n-1)^2=s(n)=\binom n2+2\binom n3.$$
+  For $n=5$ this gives $0+1+4+9+16=30=10+2\cdot10$. In the basis $1,x,x^2,\ldots$ the same sum needs a formula that nobody guesses at once. A good basis for a map is one in which the map does something simple.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.staircase
+  capability: apply
+  reason: Know that the binomial polynomials are a basis.
+- atom: comb.count.binomial
+  capability: read
+  reason: Know the binomial coefficients as polynomials.
+parts:
+- id: the-basis
+  title: The basis
+- id: differences
+  title: Differences
+- id: coordinates-of-a-square
+  title: Coordinates of a square
+- id: a-sum-of-squares
+  title: A sum of squares
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Families.lean
+  declaration: Arche.Lessons.First.L1Bases.Families.eg_binomials
+  scope: 'All computations: degrees and the basis (through the certified staircase theorem), the differences, the
+    coordinates 0,1,2 of x² with 0 from there on, and the sum of the first squares, both as values of s and with
+    binomial coefficients, with the case n=5. The closing remarks on good bases are not formalised.'

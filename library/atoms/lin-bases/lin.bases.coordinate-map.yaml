@@ -1,0 +1,28 @@
+id: lin.bases.coordinate-map
+kind: statement
+cluster: lin-bases
+status: draft
+title: A basis makes a space a copy of a space of coordinates
+gist: Forming combinations is a linear map, and the family is a basis exactly when this map is an isomorphism.
+body: |-
+  Let $K$ be a field and $I$ a set. Let $K^{(I)}$ be the space of the functions $c\colon I\to K$ with $c_i\ne0$ for only finitely many $i$. For $i\in I$ let $e_i\in K^{(I)}$ be the function with the value $1$ at $i$ and $0$ elsewhere.
+
+  (a) $(e_i)_{i\in I}$ is a basis of $K^{(I)}$, and the coordinates of $c$ are its values $c_i$. For $I=\{1,\ldots,n\}$ this is the *standard basis* of $K^n$.
+
+  (b) Let $(b_i)_{i\in I}$ be a family in a vector space $V$ over $K$. The map $S\colon K^{(I)}\to V$, $S(c)=\sum_ic_ib_i$, is linear. It is injective if and only if the family is independent, and surjective if and only if the family spans $V$.
+
+  (c) So the family is a basis if and only if $S$ is an isomorphism. Then the inverse of $S$ sends each vector to its coordinates. In particular the coordinates of $v+rw$ are those of $v$ plus $r$ times those of $w$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know spanning and independent families and coordinates.
+- atom: lin.spaces.functions
+  capability: read
+  reason: Know the space of the functions with finitely many nonzero values.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Know what an isomorphism is.

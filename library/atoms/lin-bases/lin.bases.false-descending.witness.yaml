@@ -1,0 +1,45 @@
+id: lin.bases.false-descending.witness
+kind: witness
+cluster: lin-bases
+status: draft
+title: Later and later numbers
+gist: Every end piece of the natural numbers spans the line, and nothing belongs to all of them.
+body: |-
+  *The sets*
+
+  Let $V=\mathbb Q$ over $K=\mathbb Q$. For $n\ge1$ let $S_n=\{n,n+1,n+2,\ldots\}$. Each $S_n$ contains $n\ne0$, and every rational number $q$ is $\frac qn\cdot n$. So each $S_n$ spans $V$. We have $S_1\supseteq S_2\supseteq S_3\supseteq\cdots$. But no number lies in all $S_n$, so the intersection is empty, and the empty set spans only $\{0\}$.
+
+  *Where the mirror image breaks*
+
+  That a union of growing independent sets is independent rests on one fact: a relation uses finitely many vectors, and these lie together in one of the sets. That a set spans says that every vector has some combination. As the sets shrink, the combination for the same vector may have to change without end.
+
+  *What is true*
+
+  If a finite set spans $V$, one can leave out vectors one after another until none can be spared, and what remains is a basis. In general one builds a basis from below, by enlarging an independent set inside a spanning set [[lin.coords.between]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.bases.false-descending
+requires:
+- atom: lin.bases.false-descending
+  capability: read
+  reason: Test the claim on a line.
+relations:
+- relation: contrasts-with
+  target: lin.coords.between
+  reason: Every spanning set still contains a basis, by growing an independent set inside it.
+parts:
+- id: the-sets
+  title: The sets
+- id: where-the-mirror-image-breaks
+  title: Where the mirror image breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Selection.lean
+  declaration: Arche.Lessons.First.L1Bases.Selection.false_descending
+  scope: 'The end pieces S_n in ℚ span, decrease and have empty intersection, which spans only {0}, so the general
+    claim is refuted. Also proved: unions of chains of independent sets are independent, and a finite spanning set
+    can be thinned out until no vector can be spared, which leaves a basis. The remark that combinations may change
+    without end and the cited theorem lin.coords.between are not formalised.'

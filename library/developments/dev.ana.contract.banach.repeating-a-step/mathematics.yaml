@@ -1,0 +1,76 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, and "Two walkers"'
+  claim: >-
+    Let T(x) = x/2 + 1 and S(x) = 2x - 2 on the real line. Each has 2 as its only fixed point. |T(x) - T(y)| = |x - y|/2
+    and |S(x) - S(y)| = 2|x - y| for all x and y. From every x the walk T^n(x) converges to 2. From every x other
+    than 2 the walk S^n(x) is unbounded.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim1.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim1.certificate
+    scope: "For all real numbers: 2 is the only fixed point of each step, T halves and S doubles every distance, every walk of T converges to 2, and every walk of S from a point other than 2 is unbounded."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The section "The place may be missing"'
+  claim: >-
+    Let T(x) = 1 + 1/x. T maps the numbers from 3/2 to 2 into themselves, and |T(x) - T(y)| <= (4/9)|x - y| there. Its only
+    fixed point there is (1 + sqrt 5)/2. From 2 the walk is 3/2, 5/3, 8/5, 13/8, 21/13. T maps rational numbers other than 0
+    to rational numbers, and no rational number satisfies x^2 = x + 1.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim2.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim2.certificate
+    scope: "All parts of the claim. That no rational number satisfies the equation is derived from the irrationality of sqrt 5, and not by the argument with lowest terms in the note."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The use of the formula after the theorem, and the claim about 8/5'
+  claim: >-
+    With p = (1 + sqrt 5)/2 and T as in m2, |T^10(2) - p| <= (9/5)(4/9)^10 (1/2) < 0.0003, and |8/5 - p| <= (9/5)(1/40) = 0.045.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim3.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim3.certificate
+    scope: "All parts of the claim, derived as in the text from |y - p| <= (9/5)|y - Ty| and the factor 4/9 for each step."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The section "Must one factor do for all?"'
+  claim: >-
+    Let T(x) = x + 1/x on the real numbers x >= 1, a complete space that T maps into itself. For x != y in it, |T(x) - T(y)| < |x - y|,
+    and T(x) - T(y) = (x - y)(1 - 1/(xy)) with the bracket strictly between 0 and 1. T has no fixed point. No q < 1 satisfies
+    |T(x) - T(y)| <= q|x - y| for all x and y. T(x)^2 > x^2 + 2, and every walk is unbounded, while its steps tend to 0.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim4.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim4.certificate
+    scope: "All parts of the claim, with steps and walks from every start x >= 1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The section "Points that are not numbers"'
+  claim: >-
+    On the continuous real functions on [0, 1/2] with the largest gap as distance, (Tf)(t) = 1 + the integral of f from 0 to t is a contraction with
+    the factor 1/2. From the function 1 the walk is 1 + t, 1 + t + t^2/2, 1 + t + t^2/2 + t^3/6. T has exactly one fixed point, it is the exponential function
+    on [0, 1/2], and a continuous f is fixed exactly when f(0) = 1 and f' = f on [0, 1/2] (one-sided at the ends).
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim5.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim5.certificate
+    scope: "All parts of the claim, on C([0, 1/2]) with the maximum distance. The fixed point is found by checking that exp is fixed and that a contraction has only one. That the space is complete is not part of the claim."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'The problem "Build a step"'
+  claim: >-
+    T(x) = (1 - x^3)/5 maps [0, 1] into itself, |T(x) - T(y)| <= (3/5)|x - y| there, and T(x) = x exactly when x^3 + 5x = 1.
+    For x > 1/5 the number 1 - 5x is negative.
+  lean:
+    path: lean/Arche/Developments/RepeatingAStep/Claim6.lean
+    declaration: Arche.Developments.RepeatingAStep.Claim6.certificate
+    scope: "All parts of the claim."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

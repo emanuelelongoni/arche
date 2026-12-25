@@ -1,0 +1,40 @@
+id: geo.affine.ratio
+kind: definition
+cluster: geo-affine
+status: draft
+title: Ratios on a line
+gist: On one line, or on parallel lines, shifts can be compared by a number although no unit of length is given.
+body: |-
+  *The ratio*
+
+  Let $X$ be an affine space over a field $K$. Let $A$ and $B$ be different points and let $C$ be a point of the line $AB$. Then $C-A=t(B-A)$ for exactly one $t\in K$. This number is called the *ratio* of $C-A$ to $B-A$, and we write
+  $$t=\frac{C-A}{B-A}.$$
+  So $C=(1-t)A+tB$. If $C\ne B$, one says that $C$ divides $AB$ in the ratio $\frac t{1-t}$, which is the ratio of $C-A$ to $B-C$.
+
+  More generally, let $v\ne0$ be a vector. The ratio $\frac wv$ is defined if $w$ is a multiple of $v$. For vectors $v,w$ that are linearly independent there is no ratio. An affine space does not say which of two segments in different directions is longer.
+
+  *Affine maps keep ratios*
+
+  Let $f$ be an affine map with $f(A)\ne f(B)$. Then $f(C)$ lies on the line through $f(A)$ and $f(B)$, and
+  $$\frac{f(C)-f(A)}{f(B)-f(A)}=\frac{C-A}{B-A}.$$
+  For the linear part $L$ of $f$ we have $f(C)-f(A)=L(C-A)=tL(B-A)=t\bigl(f(B)-f(A)\bigr)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.flat
+  capability: read
+  reason: The three points lie on one line.
+- atom: geo.affine.map
+  capability: read
+  reason: It is said which maps keep the ratio.
+relations:
+- relation: illuminates
+  target: geo.plane.menelaus
+  reason: The three numbers in that theorem are quotients of such ratios.
+parts:
+- id: the-ratio
+  title: The ratio
+- id: affine-maps-keep-ratios
+  title: Affine maps keep ratios

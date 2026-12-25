@@ -1,5 +1,5 @@
 import { gunzipSync, gzipSync } from "node:zlib";
-import { ready, reader, sql } from "../../../lib/account/server";
+import { foreign, ready, reader, sql } from "../../../lib/account/server";
 import type { Question, Reply } from "../../../lib/account/papers";
 import { readPaper, VERSION } from "../../../lib/study/backup";
 
@@ -9,8 +9,6 @@ export const maxDuration = 30;
 const ANSWER = 8_000_000;
 const ROOM = 100_000_000;
 const no = (status: number, why: string) => Response.json({ why }, { status, headers: { "cache-control": "no-store" } });
-/** A page elsewhere cannot write into an account by way of the reader's browser. */
-const foreign = (r: Request) => !["same-origin", null].includes(r.headers.get("sec-fetch-site"));
 
 function questionOf(body: Buffer): Question | null {
   try {
@@ -93,6 +91,8 @@ export async function DELETE(request: Request) {
       update study_papers as p set body = null, size = 0, stored = now(), version = r.version - o.place + 1
       from (select id, row_number() over (order by version desc) as place from study_papers where reader = ${who.id}) as o, study_readers as r
       where p.reader = ${who.id} and p.id = o.id and r.reader = ${who.id}`,
+    // That there was a review is still counted for the daily limit.
+    db`update study_reviews set exercise = null, source = null, remarks = null, outcome = null where reader = ${who.id}`,
   ]);
   return Response.json({ done: true });
 }

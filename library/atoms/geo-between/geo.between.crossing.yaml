@@ -1,0 +1,32 @@
+id: geo.between.crossing
+kind: statement
+cluster: geo-between
+status: draft
+title: To change sides one must cross
+gist: The segment between two points outside a hyperplane meets it exactly when the points lie on different sides,
+  and the values of the function at its ends say where.
+body: |-
+  Let $X$ be an affine space over an ordered field $K$, let $f$ be an affine function on $X$ that is not constant, and let $H=\{f=0\}$.
+
+  (a) The two open sides and the two closed sides of $H$ are convex, and the open sides are not empty.
+
+  (b) Let $P$ and $Q$ be points that do not lie on $H$. If they lie on the same side of $H$, the segment $[P,Q]$ does not meet $H$. If they lie on different sides, $[P,Q]$ meets $H$ in exactly one point. This is the point
+  $$\frac{f(Q)}{f(Q)-f(P)}P+\frac{-f(P)}{f(Q)-f(P)}Q.$$
+
+  So whether two points outside $H$ lie on the same side can be seen from $H$ alone.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.sides
+  capability: read
+  reason: It says what the two sides of a hyperplane are.
+relations:
+- relation: same-idea-as
+  target: ana.cont.intermediate
+  reason: A continuous function on an interval of real numbers also takes the values between two of its values.
+    For affine functions this needs no completeness, and the place can be computed.
+- relation: illuminates
+  target: geo.between.sides
+  reason: The two sides depend only on the hyperplane, and not on the function that was chosen.

@@ -1,0 +1,35 @@
+id: geo.affine.coordinates
+kind: statement
+cluster: geo-affine
+status: draft
+title: Barycentric coordinates
+gist: Once a frame is chosen, each point has one name that consists of weights, and no point of the frame plays
+  a special role.
+body: |-
+  Let $X$ be an affine space of dimension $n$ over a field $K$, and let $P_0,\ldots,P_n$ be points of $X$.
+
+  (a) If the points form a frame, then for every point $P$ of $X$ there is exactly one list $\lambda_0,\ldots,\lambda_n$ of elements of $K$ with
+  $$\lambda_0+\cdots+\lambda_n=1,\qquad P=\lambda_0P_0+\cdots+\lambda_nP_n.$$
+  These numbers are the *barycentric coordinates* of $P$.
+
+  (b) If for every point $P$ there is exactly one such list, the points form a frame.
+
+  (c) Let the points form a frame, and let $\lambda_i(P)$ be the $i$-th barycentric coordinate of $P$. Then $\lambda_i:X\to K$ is an affine map with $\lambda_i(P_i)=1$ and $\lambda_i(P_j)=0$ for $j\ne i$. If $n\ge1$, the points with $\lambda_i(P)=0$ form the hyperplane that contains all points of the frame except $P_i$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.independent
+  capability: read
+  reason: The coordinates belong to a frame.
+- atom: geo.affine.average
+  capability: read
+  reason: Each point is an average of the points of the frame.
+- atom: geo.affine.flat
+  capability: read
+  reason: The zeros of one coordinate form a hyperplane.
+relations:
+- relation: illuminates
+  target: geo.plane.ceva
+  reason: The numbers in the proof of that theorem are the barycentric coordinates of a point.

@@ -1,0 +1,27 @@
+id: geo.infinity.lines
+kind: statement
+cluster: geo-infinity
+status: draft
+title: The fundamental theorem of projective geometry
+gist: From dimension two on, a bijection that sends lines to lines comes from a linear map, up to an automorphism
+  of the field.
+body: |-
+  Let $W$ and $W'$ be vector spaces over the fields $K$ and $K'$, with $\dim W\ge3$. The dimension may be infinite. Let $f:\mathbb P(W)\to\mathbb P(W')$ be a bijection such that the image of every line is a line.
+
+  (a) There are an isomorphism of fields $\sigma:K\to K'$ and a bijection $g:W\to W'$ with
+  $$g(v+w)=g(v)+g(w),\qquad g(\lambda v)=\sigma(\lambda)g(v),\qquad f(Kw)=K'g(w)$$
+  for all $v,w\in W$ and $\lambda\in K$, where $w\ne0$ in the last equation.
+
+  (b) If $K=K'$ and the identity is the only automorphism of $K$, then $f$ is a projective map.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.map
+  capability: read
+  reason: The projective maps are compared with maps that keep lines.
+relations:
+- relation: same-idea-as
+  target: geo.affine.lines
+  reason: The same question for affine spaces. There the field with two elements had to be excluded.

@@ -1,0 +1,54 @@
+id: ana.near.eg-powers-of-two
+kind: example
+cluster: ana-near
+status: draft
+title: The powers of two tend to zero
+gist: With another distance on the integers the sum of all powers of two is minus one, and some sequences have a
+  limit only among the fractions.
+body: |-
+  *The distance*
+
+  For an integer $n\ne0$ let $2^v$ be the largest power of two that divides $n$, and let $|n|_2=2^{-v}$. Let $|0|_2=0$. So $|12|_2=\frac14$ and $|7|_2=1$. The distance of two integers is $d(m,n)=|m-n|_2$. Two integers are close if their difference is divisible by a high power of two.
+
+  *The laws*
+
+  The distance is symmetric, and it is $0$ only for equal integers. If $2^v$ divides $a$ and $b$, it divides $a+b$. So $|a+b|_2\le\max(|a|_2,|b|_2)$. With $a=m-k$ and $b=k-n$ this gives $d(m,n)\le\max(d(m,k),d(k,n))$, which is more than the triangle inequality asks for.
+
+  *A sum that should not exist*
+
+  We have $d(2^n,0)=2^{-n}$, so $2^n\to0$. Since $1+2+4+\cdots+2^{n-1}=2^n-1$, these sums have the distance $2^{-n}$ from $-1$. In this space the partial sums of $1+2+4+8+\cdots$ converge to $-1$.
+
+  *A limit that is missing*
+
+  Let $s_n=1+4+16+\cdots+4^{n-1}$. For $m>n$ the difference $s_m-s_n$ is divisible by $4^n$, so $d(s_m,s_n)\le4^{-n}$, and the $s_n$ form a Cauchy sequence. But they have no limit in $\mathbb Z$. We have $3s_n=4^n-1$. If $s_n\to s$ with an integer $s$, then $|3s+1|_2=|3(s-s_n)+4^n|_2\le\max(|s-s_n|_2,4^{-n})\to0$. So $3s=-1$, and no integer does this. Among the fractions $-\frac13$ is the point that is missing, once fractions are given a size at the prime 2 too.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: Check that a new distance obeys the laws.
+- atom: top.baire.sequences
+  capability: apply
+  reason: Follow sequences of integers in the new distance.
+relations:
+- relation: illuminates
+  target: nt.padic.absolute-value
+  reason: The size at the prime 2, seen on the integers only.
+parts:
+- id: the-distance
+  title: The distance
+- id: the-laws
+  title: The laws
+- id: a-sum-that-should-not-exist
+  title: A sum that should not exist
+- id: a-limit-that-is-missing
+  title: A limit that is missing
+lean:
+  path: lean/Arche/Lessons/First/W5Near/PowersOfTwo.lean
+  declaration: Arche.Lessons.First.W5Near.PowersOfTwo.powers_of_two
+  scope: 'All four paragraphs: the size with the values at 12 and 7, the laws of the distance with the stronger
+    inequality, the sums of 2^i with distance 2^(-n) from -1, and the sums of 4^i, which form a Cauchy sequence
+    without a limit in ℤ. The remark on the missing point is certified in ℚ with Mathlib''s 2-adic absolute value,
+    which agrees with the size on ℤ: there the sums tend to -1/3.'

@@ -1,0 +1,24 @@
+id: geo.infinity.desargues
+kind: statement
+cluster: geo-infinity
+status: draft
+title: Two triangles seen from one point
+gist: If one triangle covers another when seen from a point, then corresponding sides meet on one line.
+body: Let $\mathbb P(W)$ be a projective space over a field $K$, and let $O$ be a point. On three different lines
+  through $O$ let $A,A'$, and $B,B'$, and $C,C'$ be points, such that $O,A,A'$ are different, and so are $O,B,B'$
+  and $O,C,C'$. Then the lines $AB$ and $A'B'$ have exactly one common point $R$, the lines $BC$ and $B'C'$ exactly
+  one common point $P$, and the lines $CA$ and $C'A'$ exactly one common point $Q$. The points $P,Q,R$ lie on one
+  line.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: The points and lines are those of a projective space.
+relations:
+- relation: generalises
+  target: geo.plane.desargues
+  reason: There the triangles lie in an affine plane, and the three common points must exist. In a projective space
+    of any dimension they always do.

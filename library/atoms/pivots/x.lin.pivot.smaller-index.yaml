@@ -1,0 +1,39 @@
+id: x.lin.pivot.smaller-index
+kind: problem
+cluster: pivots
+status: draft
+title: The smaller of two indices
+gist: A square table whose entry is the smaller of its row number and its column number.
+body: |-
+  Let $n\ge1$, and let $M$ be the $n$ by $n$ matrix over a field $K$ whose entry in row $i$ and column $j$ is the smaller of the numbers $i$ and $j$, read as an element of $K$. For example, for $n=4$
+  $$M=\begin{pmatrix}1&1&1&1\\1&2&2&2\\1&2&3&3\\1&2&3&4\end{pmatrix}.$$
+
+  (a) Find an LU factorisation of $M$, first for $n=4$ and then for every $n$.
+
+  (b) What is the determinant of $M$?
+
+  (c) By which number must the last entry $n$ in the lower right corner be replaced to make the determinant $0$?
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+requires:
+- atom: lin.pivot.lu
+  capability: read
+  reason: Know what factorisation is asked for.
+- atom: lin.pivot.det
+  capability: read
+  reason: Read the question about the determinant.
+relations:
+- relation: illuminates
+  target: x.lin.exterior.minimum-matrix
+  reason: Both use the same matrix and the same way of counting. Here the factors come from elimination, and the
+    question about the corner is new.
+exercises:
+- atom: lin.pivot.lu
+  capability: apply
+- atom: lin.pivot.triangle
+  capability: apply
+cue: hinted
+difficulty:
+- idea

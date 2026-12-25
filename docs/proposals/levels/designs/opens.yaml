@@ -1,0 +1,142 @@
+title: Open sets
+question: What is left of distance when only the open sets are kept?
+answer: >-
+  Which sequences converge to which points and which maps are continuous, but not what is bounded, complete or Cauchy. In exchange there are
+  spaces that no distance describes. An open set is the same as a continuous map to one space with two points, so a
+  topology is known by maps. In a space with a distance sequences see everything. In general nets and filters take their
+  place, and how well the open sets tell points apart becomes a question of its own.
+belongs: >-
+  A reading belongs if it asks what a topology alone knows about points, sequences and maps. New spaces made from old
+  ones, and compactness for its own sake, belong elsewhere.
+readings:
+  - id: what-open-sets-keep
+    question: What is left of distance when only the open sets are kept?
+    role: spine
+    exists: dev.top.limits.continuity.open-sets-only
+    answer: >-
+      Exactly what can be said by "contains some ball around the point": which sequences converge to which points, and
+      which maps are continuous. Boundedness, completeness and the word Cauchy are lost. What remains of a space is the
+      collection of its continuous maps to the space with two points of which one is open.
+    opening: >-
+      Crow, taxi and king give the distance from $(0,0)$ to $(3,4)$ as 5, 7 and 4. They never agree on lengths, and always agree on whether
+      a moving point comes to rest at a given place.
+    able:
+      - decide whether a set is open in a given space
+      - prove that continuity by $\varepsilon$ and $\delta$ is the same as open sets having open inverse images
+      - find two distances with the same open sets that disagree about a property, and conclude that open sets do not know it
+      - list the open sets, the limits and the continuous maps of a finite space
+    atoms: [top.sierpinski.classify, top.sierpinski.audit, top.limits.closed-test]
+    shows:
+      terms: [top.base.metric, top.limits.continuity]
+      proofs: [top.sierpinski.classify.proof, top.sierpinski.audit.proof]
+    leads:
+      opens/when-there-enough-opens-tell: A sequence with two limits. Which spaces forbid it?
+      contraction/why-has-contraction-fixed-point: A theorem whose hypotheses open sets cannot see and whose conclusion they can.
+      uniqueness/product-by-its-arrows: Again a thing is known by maps, this time by the maps into it.
+
+  - id: what-maps-two-points-say
+    question: What do maps to two points say?
+    role: tangent
+    answer: >-
+      Everything the topology says. The continuous maps to the space with the open sets $\varnothing$, $\{1\}$ and the whole are
+      the open sets, each once. If $\{0\}$ is declared open instead of $\{1\}$, the points sent to 1 form a closed set, and still nothing is lost.
+      A continuously varying family of open sets can be read one point at a time.
+    opening: >-
+      Someone has lost the list of open sets of a space, but still has the list of its continuous maps to two points.
+      Can the first list be restored?
+    able:
+      - restore a topology from its continuous maps to two points
+      - tell what changes when the other point is the open one
+      - find a map to two points that detects a given failure of continuity
+    needs:
+      opens/what-open-sets-keep: The space with two points, and the bijection.
+    atoms: [top.sierpinski.test, top.sierpinski.restore, top.sierpinski.catch, top.sierpinski.wrong, top.sierpinski.repair, top.sierpinski.columns]
+    shows:
+      proofs: [top.sierpinski.restore.proof, top.sierpinski.catch.proof, top.sierpinski.columns.proof]
+      refutes: [top.sierpinski.switch]
+    leaves:
+      top.sierpinski.record: Half of the bijection, shown already.
+      top.sierpinski.empty: The case of the empty space, a line in the text.
+
+  - id: what-countable-lists-buy
+    question: What do countable lists buy?
+    role: spine
+    answer: >-
+      That sequences and countable choices are enough. In a space with a distance each point has a countable list of
+      balls that suffices around it. For the whole space one countable list of open sets suffices exactly when some
+      countable set of points comes near every point. Without a distance the two are no longer equivalent.
+    opening: >-
+      The open sets of the real line are more than anyone could list. But every one of them is a union of intervals with
+      rational ends, and those can be listed.
+    able:
+      - build a countable base from a countable dense set in a metric space, and the other way round
+      - say which half of this needs no distance
+      - give a space with countable local lists and no countable list for the whole
+    needs:
+      opens/what-open-sets-keep: Open sets, and balls as a source of them.
+    atoms: [top.base.reciprocal, top.base.prune, top.base.choose, top.base.construct, top.base.equivalence, top.base.prefix]
+    shows:
+      terms: [top.base.lists, top.base.dense]
+      proofs: [top.base.construct.proof, top.base.choose.proof]
+      refutes: [top.base.local]
+      examples: [top.base.empty]
+    leaves:
+      top.base.scale: That $\frac1n$ becomes arbitrarily small, known from numbers.
+      top.base.selection: The countable choice that the proofs use. The text names it where it happens.
+
+  - id: what-replaces-sequences-when-sequences
+    question: What replaces sequences when sequences are not enough?
+    role: spine
+    answer: >-
+      Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally
+      stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
+    opening: >-
+      Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a
+      common larger one, and that is enough to say "from some stage on".
+    able:
+      - check that a set of stages is directed, and say what fails without a common later stage
+      - pass from a net to its filter and back
+      - show that a sequence has subnets that are not subsequences
+    needs:
+      opens/what-open-sets-keep: Convergence said with open sets only.
+      opens/what-countable-lists-buy: When sequences do suffice, so that one knows what is being repaired.
+    atoms: [top.net.directed, top.net.proper, top.net.inward, top.net.recover, top.net.agree, top.compact.ultrafilter]
+    shows:
+      terms: [top.net.stages, top.net.filter, top.net.record, top.net.limits]
+      proofs: [top.net.recover.proof, top.net.agree.proof]
+      refutes: [top.net.list, top.net.improper]
+    leaves:
+      top.net.outward: The other half of the recovery, which holds without properness.
+
+  - id: when-there-enough-opens-tell
+    question: When are there enough opens to tell points apart?
+    role: spine
+    answer: >-
+      There is a ladder of answers. An open set may contain one of two points and not the other, or one may choose which, or
+      the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. Points
+      and closed sets, and two closed sets, can be asked about in the same way, and compactness lifts a space up the ladder.
+    opening: >-
+      In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the sets that leave out finitely
+      many as open sets, a sequence of different numbers converges to every number.
+    able:
+      - place a space on the ladder, and refute the next rung for it
+      - separate a point from a compact set by choosing finitely many of many open sets
+      - prove that compact Hausdorff spaces separate closed sets
+    needs:
+      opens/what-open-sets-keep: Spaces that no distance describes.
+    helps:
+      opens/what-replaces-sequences-when-sequences: Uniqueness of limits, said in full generality.
+    atoms: [top.sep.forget, top.sep.silence, top.sep.singletons, top.sep.finite, top.sep.compact, top.sep.closed, top.sep.zones-result, top.sep.point, top.sep.points]
+    shows:
+      terms: [top.sep.pairs, top.sep.regions, top.sep.closed-set]
+      proofs: [top.sep.compact.proof, top.sep.zones-result.proof]
+      refutes: [top.sep.orient, top.sep.cofinite]
+    leaves:
+      top.sep.alarms-facts: Facts on finite sets, used without a word.
+      top.sep.cut: Belongs with compactness.
+      top.sep.teams: A step towards the separation of closed sets.
+      top.sep.normal: The same shrinking, for closed sets in place of points.
+      top.sep.reduce: One more step of the ladder, a line in the text.
+      top.sep.sensor-regular: Local compactness is met later.
+      top.baire.puncture: Belongs with dense open sets.
+      top.family.shrink: Local compactness is met later.

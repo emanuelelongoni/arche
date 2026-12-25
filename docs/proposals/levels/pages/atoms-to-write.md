@@ -2,19 +2,13 @@
 
 # Atoms still to be written
 
-177 atoms that the proposed readings need and the library does not hold: 126 statement, 18 definition, 12 example, 11 proof, 4 construction, 4 refuted-claim, 2 comparison.
+96 atoms that the proposed readings need and the library does not hold: 68 statement, 14 definition, 4 example, 6 proof, 1 construction, 1 refuted-claim, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
 ## Iteration 2: The inquiries that already hold readings, complete
 
-3 atoms.
-
-### Groups in iteration 2
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Brauer and Fowler: the order of a non-abelian finite simple group is bounded by a function of the order of the centraliser of any of its involutions. Hence only finitely many such groups have an involution with a given centraliser. An explicit function is not asked for | What does one involution know about a simple group? | The first step from counting to the classification. The atlas asks for it. |
+2 atoms.
 
 ### Linear algebra in iteration 2
 
@@ -25,7 +19,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 
-6 atoms.
+4 atoms.
 
 ### Groups in iteration 3
 
@@ -36,21 +30,9 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
 | statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 
-### Fields in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| proof | The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on which the group acts (Grothendieck's form) | What is common to all such reversals? | The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof. |
-
-### Topology in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The category of coverings of a connected, locally simply connected space is equivalent to the category of sets with an action of its fundamental group | What do coverings, field extensions and actions have in common? | The bridge's exact content, stated as an equivalence of categories. |
-
 ## Iteration 4: The first treatises
 
-20 atoms.
+9 atoms.
 
 ### Groups in iteration 4
 
@@ -59,28 +41,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in the wreath product of $N$ by $Q$ | Which group holds every extension of one group by another? | It is what makes the wreath product the home of all extensions; nothing in the library states it. |
 | statement | A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and $Q$ is finite (Baumslag), with the lamplighter group as the first case | Which group holds every extension of one group by another? | The centre is held as a witness; the lamplighter group, which two readings on groups from afar need, is not. |
 
-### Linear algebra in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| proof | Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports | What does equal dimension buy? | coordinates and s/47 cover the finite case. |
-| statement | Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension | What does a subspace become among the measurements? | The reading's main theorem. The library has the kernel of the dual map only. |
-| refuted-claim | Every infinite-dimensional space is isomorphic to its double dual by evaluation | What does a subspace become among the measurements? | The witness (cardinality of the dual) closes the reading. |
-| statement | Schur's bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4 \rfloor + 1$ | How large can a commuting family be? | The tangent asks for this number. |
-| statement | The Jordan–Chevalley parts of an operator and of its exponential correspond | How is a linear law of change solved? | Joins the exponential to normal forms. |
-
-### Fields in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields and restricted Lie subalgebras of derivations | What replaces symmetry when there are no automorphisms? | The tangent's question. The library has derivations of fields and no correspondence. |
-| refuted-claim | There is a formula for the roots of a quintic using radicals and also continuous single-valued functions | What do the roots do when the coefficients go round a loop? | Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New and independent of fields. |
-| proof | Abel–Ruffini by the monodromy of the coefficients (Arnold) | What do the roots do when the coefficients go round a loop? | See the line before; joins fields to coverings. |
-| proof | The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised) | Which fields are made of roots of unity? | nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions are proved; the last steps are missing. |
-| statement | Hilbert's irreducibility theorem over $\mathbb{Q}$ | Which groups come easily? | The atlas's question "how can a parameter be given a value without losing the group?" has no atom. |
-| statement | Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over $\mathbb{C}(t)$ | Which groups come easily? | Uses the coverings of the topology tree. |
-
-### Homological algebra, Lie algebras and their relatives in iteration 4
+### Algebras in iteration 4
 
 | Kind | What | For | Why |
 |---|---|---|---|
@@ -99,7 +60,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-148 atoms.
+81 atoms.
 
 ### Groups
 
@@ -141,48 +102,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
 
-### Linear algebra
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | The Witt ring of a field | When may a part be cancelled? | What is left becomes a ring, and the inquiry on fields needs it. |
-| statement | Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is a sum of hyperbolic planes and an anisotropic form, unique up to isometry | When may a part be cancelled? | Cancellation is in the library; the decomposition itself is not stated. |
-| statement | A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^* \otimes W$ in finite dimension | What is a tensor? | tensor/1,2 span and separate; the basis is not stated. |
-| example | A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$ matrices is at most $7$ | What is a tensor? | Joins tensors to Strassen's algorithm. |
-| construction | Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions by semistandard tableaux | What do permutations of the factors see? | The bridge uses them without a name. |
-| statement | The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep changing phase | How can eigenvalues be found at all? | The library has the power method only. |
-
-### Rings
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets | What do open sets mean? | The atlas's turn from ring to space. The library gives axioms and functions but not these three facts. |
-| example | The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number | What do open sets mean? | The picture a reader needs and cannot find. |
-| proof | The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has the ascending one | What if ideals cannot descend either? | `ring.chains.hopkins` states it and quotes the proof. |
-| statement | Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes and isolated components | What replaces prime factorisation for an ideal that is not a product of primes? | The reading's theorem. Only associated primes are in the library. |
-| example | An ideal with two different minimal primary decompositions, $(x^2, xy)$ | What replaces prime factorisation for an ideal that is not a product of primes? | Shows what is not unique. |
-| statement | Matlis duality over a complete local ring | When does a ring have a duality with itself? | The duality of dimension zero in general form; the reading has one theorem and needs the reason. |
-| definition | The Grothendieck group $K_0$ of a ring | What measures the failure to be free? | Named in the question and absent. |
-| statement | $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$ | What measures the failure to be free? | Joins this inquiry to class groups. |
-| statement | The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain by patching) | What measures the failure to be free? | Says which projective modules must be free. |
-| statement | Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and is not Artinian | Why can position and momentum not be matrices? | ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent. |
-| statement | Bernstein's inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl algebra has dimension at least $n$ | Why can position and momentum not be matrices? | First theorem about its modules. |
-| statement | The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left ideals meet | When can fractions be formed without commutativity? | Nothing in the library touches this inquiry. |
-| example | The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it | When can fractions be formed without commutativity? | The two cases that make the condition visible. |
-| statement | Goldie's theorem (statement, and the proof for prime rings) | When can fractions be formed without commutativity? | What the condition becomes with zero divisors. |
-
-### Fields
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Liouville's theorem on elementary antiderivatives | Which integrals have no formula? | The question of an atlas inquiry; no atom. |
-| example | $e^{-x^2}$ has no elementary antiderivative | Which integrals have no formula? | The first use. |
-| statement | The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable closure | How do they form a group? | The library has crossed products and cocycles in different trees; this statement joins them. |
-| statement | The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$ | How do they form a group? | Uses unramified extensions, now in the library. |
-| statement | Galois descent for vector spaces: semilinear actions and forms correspond | What does a form of an object look like? | The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side of it. |
-| statement | Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms | What does a form of an object look like? | The general statement behind quaternions, conics and quadratic forms. |
-
-### Homological algebra, Lie algebras and their relatives
+### Algebras
 
 | Kind | What | For | Why |
 |---|---|---|---|
@@ -213,75 +133,19 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with their unit) | When do two worlds have the same homotopy theory? | cat-simplicial/5 has the adjunction. |
 | definition | A two-category, with categories, functors and natural transformations as the example, and the interchange law | What lies between two functors? | Several atoms use the law; none states the structure. |
 
-### Topology
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Homology is a homotopy invariant (chain homotopy from the prism), and simplicial and singular homology agree | Why does the count not depend on the triangles? | The library works with simplicial complexes and quotes invariance; every later use depends on it. |
-| statement | Singular homology of a pair, excision, and the long exact sequence | Why does the count not depend on the triangles? | The standard tools are held only in simplicial form. |
-| statement | Poincaré duality for closed triangulated manifolds of every dimension: with integer coefficients when the manifold is oriented, and with coefficients modulo 2 always | Why does a closed manifold look the same from both ends of its dimensions? | The library proves it for surfaces only. |
-| statement | De Rham's theorem | What can integrals of differential forms detect? | The joint between forms and cohomology; both sides are held. |
-| statement | For a Morse function on a compact manifold, passing a critical point of index $k$ attaches a cell of dimension $k$, up to homotopy equivalence, so the manifold has the homotopy type of a complex with one cell for each critical point | What happens to the shape when a critical height is passed? | The library has the discrete theorem and the inequalities; the smooth theorem is the picture. |
-| statement | The tangent bundle and cotangent bundle as manifolds, and the exterior derivative on a manifold | What can be integrated over a smooth space? | ana-forms works on cubes in space; geometry and mechanics need the global form. |
-| statement | Stokes's theorem on a compact oriented manifold with boundary | What can be integrated over a smooth space? | Same reason. |
-| construction | Stiefel–Whitney classes and the first Chern class, constructed (from the projective bundle or from the clutching map), with their axioms proved | How is a twist measured? | top.bundles.stiefel-whitney quotes the axioms and uses them once. |
-| statement | Bott periodicity for complex $K$-theory (statement, and the computation for spheres) | How is a twist measured? | Joins bundles, Clifford algebras and Fredholm operators, all held. |
-| statement | Whitehead's theorem: a map of connected CW complexes inducing isomorphisms on all homotopy groups is a homotopy equivalence (without connectedness, a bijection on components and isomorphisms at every base point) | What do all the homotopy groups together know about a space? | The atlas's "when are two spaces the same up to deformation?". |
-| definition | A CW complex, with cellular homology | What do all the homotopy groups together know about a space? | Used silently by half of this treatise. |
-| statement | Hurewicz's theorem | What do all the homotopy groups together know about a space? | Joins loops to holes. |
-| definition | The Alexander polynomial, from colourings or from the infinite cyclic covering | How many crossings must be changed? | What does the space around a knot know? |
-| statement | Seifert surfaces exist, and genus is additive | How many crossings must be changed? | Gives unique factorisation of knots. |
-
 ### Geometry
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| construction | Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues's theorem holds is the plane over a division ring | When does a plane made only of points and lines have coordinates? | geo.plane.pappus starts from coordinates; the question asks where they come from. |
-| statement | Weyl's law for the number of eigenvalues of the Laplacian of a plane domain | What can be heard of a shape? | The tangent has a rectangle only. |
-| refuted-claim | Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation) | What can be heard of a shape? | comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held. |
-| statement | Poincaré's polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q, \pi/r$ tile the plane, sphere or hyperbolic plane | Which triangles tile which surface? | The tangent's theorem; the library has the groups and not the tilings. |
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |
-| statement | Cauchy's rigidity theorem for convex polyhedra | Can a closed surface move? | The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron, but not the theorem between them. |
-| statement | Resolution of a plane curve singularity by finitely many blow-ups | What does a curve look like at a bad point? | The question's natural end. |
-| statement | The theorem of Riemann and Roch for compact Riemann surfaces | What corrects the first count of functions with given poles? | The question itself. The library has degrees, residues and sheaves and not the theorem. |
-| statement | Serre duality on a compact Riemann surface | What corrects the first count of functions with given poles? | Its other half. |
-| statement | Abel's theorem and the Jacobian | Which points can be the zeros and poles of one function? | What the cubic becomes in higher genus. |
-
-### Analysis
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| example | Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers | Which definite integrals fall to residues? | The reading exists to teach a method and has no worked cases. |
-| statement | The monodromy theorem for analytic continuation along paths | When do two paths continue a function to the same value? | The word "continued" in the question has no theorem. |
-| statement | Hadamard's factorisation of entire functions of finite order | How much of an entire function do its zeros and its growth decide? | Needed for the zeta function and for the sine; the library has Weierstrass products only. |
-| statement | Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved) | Does the series converge at almost every point? | The question's answer in the mean; the Hilbert transform is held. |
-| statement | The multiplier theorem of Mikhlin and Hörmander | How rough may a multiplier be? | The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition. |
-| statement | The restriction theorem of Stein and Tomas for the circle or sphere | Can a Fourier transform be restricted to a sphere? | The atlas's question about curvature; oscillating integrals prepare it. |
-| statement | Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed | When does a smooth solution stop being smooth? | The last reading ends at the breaking and cannot go on. |
-| statement | Interior regularity for weak solutions of the Laplace equation with a source in $H^k$ | Why are some solutions smoother than anyone asked? | The last reading has the harmonic case only. |
 
 ### Numbers
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Gauss's composition and genus theory: which classes a congruence can separate | How do forms and ideals correspond? | The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$. |
-| statement | Apéry's theorem: $\zeta(3)$ is irrational | Why is $\zeta(3)$ irrational? | The library has the recurrence and the growth of the numbers and not the conclusion. |
-| statement | The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2 x)$ | What does the best known remainder say? | The zeros are named in the reading and nothing links them to the count. |
 | proof | Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones | How often does each symmetry occur as a Frobenius element? | nt.frobenius.density states it without proof; the cyclotomic case is proved. |
-| statement | Tate's functional equation for the zeta function of a number field | What are the characters of the adeles? | The family's natural summit; self-duality is held. |
-| statement | Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions) | What does a formal group generate? | The question itself. |
-| example | The rank of three curves computed by descent: $0$, $1$ and $2$ | Why do finitely many points generate all? | The second and third reading prove finiteness and never compute a group. |
-| statement | Hasse's bound $\|\#E(\mathbb{F}_p) - p - 1\|\le 2\sqrt p$ for every elliptic curve | How many points are there modulo a prime? | The library counts points for special curves; the general bound is what cryptography and modularity use. |
-| statement | On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the primes | Which forms have multiplicative coefficients? | nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent. |
-
-### Combinatorics
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal | How much is a graph like a tree? | logic-termination/3 proves the case of trees; the two trees of the library do not know each other. |
-| example | An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap | What does electricity know about spanning trees? | Expanders are used and none is shown. |
 
 ### Probability
 

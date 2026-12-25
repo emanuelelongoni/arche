@@ -1,6 +1,6 @@
 // A copy of everything written, as a file, and the way back. Nothing here touches the browser's
 // database: store.ts does. Bringing a copy back only ever adds, so it cannot cost the reader anything.
-import type { Ask, Hand, Paper, Pt, Stroke, Thing, Written } from "./store";
+import type { Ask, Hand, Paper, Pt, Read as Reading, Stroke, Thing, Written } from "./store";
 
 /** The form of a record. Raise it when the form changes, and add to `upgrade` the step from the one before. */
 export const VERSION = 1;
@@ -31,8 +31,17 @@ const isText = (x: unknown): x is string => typeof x === "string";
 const isPts = (x: unknown): x is Pt[] => Array.isArray(x) && x.length > 0 && x.every((p) => Array.isArray(p) && p.length === 3 && p.every(isNumber));
 /** A place on this site, and nothing that a browser would take for another. */
 const isPlace = (x: unknown): x is string => isText(x) && /^\/(?![/\\])/.test(x);
-const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
+const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|done:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
 const isHand = (x: unknown): x is Hand => isRaw(x) && isNumber(x.width) && isNumber(x.height) && Array.isArray(x.strokes) && x.strokes.every(isPts);
+const isReading = (x: unknown): x is Reading =>
+  isRaw(x) && typeof x.checked === "boolean" && Array.isArray(x.lines) &&
+  x.lines.every((l) => isRaw(l) && Array.isArray(l.ink) && l.ink.every(isText) && isText(l.text) && isText(l.said) && isText(l.other) && typeof l.unsure === "boolean");
+/** What was read of the handwriting can be read again, so a damaged reading is left out and the ink stays. */
+const withSound = <T extends Written>(a: T): T => {
+  if (!a.hand || a.hand.read === undefined || isReading(a.hand.read)) return a;
+  const { read: _, ...hand } = a.hand;
+  return { ...a, hand };
+};
 const isAnswer = (x: unknown): x is Written => isRaw(x) && isText(x.source) && (x.hand === null || isHand(x.hand));
 const isAsk = (x: unknown): x is Ask => isRaw(x) && isPlace(x.page) && (x.size === "line" || x.size === "short" || x.size === "proof") && (x.question === undefined || isText(x.question));
 const isPlaced = (x: unknown): x is Raw => isRaw(x) && isText(x.id) && isText(x.at) && (x.quote === undefined || isText(x.quote));
@@ -56,11 +65,11 @@ export function readPaper(p: unknown): { paper: Paper | null; lost: number } {
     lost += list.length - good.length;
     return good;
   };
-  const paper: Paper = { id: p.id, title: p.title, strokes: sound(p.strokes, isStroke), things: sound(p.things, isThing), made: p.made, changed: p.changed };
+  const paper: Paper = { id: p.id, title: p.title, strokes: sound(p.strokes, isStroke), things: sound(p.things, isThing).map((t) => (t.type === "text" ? withSound(t) : t)), made: p.made, changed: p.changed };
   if (isNumber(p.v)) paper.v = p.v;
   if (isText(p.parent)) paper.parent = p.parent;
   if (isText(p.kind)) paper.kind = p.kind;
-  if (isAnswer(p.answer)) paper.answer = p.answer;
+  if (isAnswer(p.answer)) paper.answer = withSound(p.answer);
   else if (p.answer !== undefined) lost++;
   if (isAsk(p.ask)) paper.ask = p.ask;
   return { paper: upgrade(paper), lost };
@@ -148,7 +157,10 @@ export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...P
   p.things = both<Thing>(late.things, early.things, base?.things, (x) => (x.type === "text" && x.source.trim() ? [{ ...x, id: `${x.id}-${nameOf(x.source)}`, y: x.y + 60 }] : []));
   p.made = Math.min(late.made, early.made);
   const answers = (x?: Written, y?: Written) => (x && y ? sameAnswer(x, y) : !isWritten(x) && !isWritten(y));
-  if (base && answers(late.answer, base.answer)) {
+  if (late.answer && early.answer && sameAnswer(late.answer, early.answer)) {
+    // The same answer: they differ at most in what was read of the handwriting.
+    if (base && same(late.answer, base.answer)) p.answer = early.answer;
+  } else if (base && answers(late.answer, base.answer)) {
     if (early.answer) p.answer = early.answer;
   } else if (isWritten(early.answer) && !(base && answers(early.answer, base.answer))) {
     if (!isWritten(late.answer)) p.answer = early.answer;

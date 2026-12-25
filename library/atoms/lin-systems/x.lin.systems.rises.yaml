@@ -1,0 +1,31 @@
+id: x.lin.systems.rises
+kind: problem
+cluster: lin-systems
+status: draft
+title: Stairs that come back to their start
+gist: Five differences between four unknown heights are prescribed.
+body: |-
+  Four landings have unknown heights $h_1,h_2,h_3,h_4$ in a field $K$. Stairs join them, and it is prescribed by how much each of them rises:
+  $$\begin{aligned}h_2-h_1&=a,&h_3-h_2&=b,&h_4-h_3&=c,\\h_1-h_4&=d,&h_3-h_1&=e.\end{aligned}$$
+
+  (a) For which $a,b,c,d,e$ in $K$ are there such heights?
+
+  (b) If there are, how do two solutions differ?
+
+  (c) Let $K=\mathbb{Q}$ and $a=3$, $b=2$, $c=-1$, $d=-5$, $e=5$. Find a combination of the equations that reads $0=1$.
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Read the five requirements as a system for four unknowns.
+exercises:
+- atom: lin.systems.obstruction
+  capability: apply
+- atom: lin.systems.system
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

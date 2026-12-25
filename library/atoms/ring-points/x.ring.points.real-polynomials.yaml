@@ -1,0 +1,36 @@
+id: x.ring.points.real-polynomials
+kind: problem
+cluster: ring-points
+status: draft
+title: What do complex numbers see of the real polynomials?
+gist: Describe the real polynomials that vanish at a given complex number, and find all maximal ideals of the ring
+  of real polynomials.
+body: |-
+  For $z\in\mathbb C$ let $P_z=\{f\in\mathbb R[X]:f(z)=0\}$. For a polynomial $m$ let $(m)$ be the ideal of all its multiples.
+
+  (a) Show that $P_z=(X-z)$ if $z$ is real, and $P_z=(X^2-2aX+a^2+b^2)$ if $z=a+bi$ with real $a,b$ and $b\ne0$.
+
+  (b) Show that $P_z=P_w$ if and only if $w=z$ or $w=\bar z$.
+
+  (c) Show that every $P_z$ is a maximal ideal of $\mathbb R[X]$. Which fields are the quotients?
+
+  (d) Use that every nonconstant polynomial in $\mathbb R[X]$ has a zero in $\mathbb C$, and show that every maximal ideal of $\mathbb R[X]$ is $P_z$ for some $z\in\mathbb C$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.points.kernels
+  capability: read
+  reason: A map to a field has a prime kernel.
+- atom: ring.free.roots
+  capability: read
+  reason: A root splits off a linear factor.
+exercises:
+- atom: ring.points.kernels
+  capability: apply
+- atom: ring.free.universal
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

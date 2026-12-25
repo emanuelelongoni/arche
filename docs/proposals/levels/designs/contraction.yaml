@@ -1,0 +1,132 @@
+title: Repeating a step
+question: When does repeating a step lead to a solution?
+answer: >-
+  When the step brings any two points closer by one common factor below 1, and nothing is missing from the space. Then
+  there is exactly one point that the step leaves alone, every start leads to it, and one knows how far one still is.
+  The points need not be numbers. For functions the same theorem says that a law of change, if it depends on the place
+  without sudden changes, and a starting point fix what follows, at least for a while.
+belongs: >-
+  A reading belongs if it solves an equation by repeating a map and proves from distances alone that this must work.
+  Fixed points found by compactness, convexity or topology belong elsewhere.
+readings:
+  - id: why-has-contraction-fixed-point
+    question: When does repeating a step lead to a solution?
+    role: spine
+    exists: dev.ana.contract.banach.repeating-a-step
+    answer: >-
+      When one factor $q < 1$ serves for all pairs of points and the space is complete and not empty. The steps
+      shrink like a geometric series, so the walk settles, and completeness gives it a place to settle on. If every two
+      points come closer, but with no common factor, there may be no fixed point.
+    opening: >-
+      Halve a number and add 1, again and again. Wherever you begin, you are drawn to 2. Double and subtract 2, and you
+      run away from the solution, though it is again 2.
+    able:
+      - decide whether a map is a contraction, by two points or by an argument for all pairs
+      - prove the theorem in two ways, and say where completeness and where the common factor are used
+      - bound the error of an approximate solution without knowing how it was found
+      - build a step for a given equation
+    atoms: [ana.contract.banach]
+    shows:
+      terms: [top.base.metric, ana.contract.contraction]
+      proofs: [ana.contract.banach.proof-by-the-orbit, ana.contract.banach.proof-by-almost-fixed-points]
+      compares: [ana.contract.banach.comparison]
+      refutes: [ana.contract.false-weak]
+    leads:
+      contraction/when-law-change-fix-future: The points become functions, and the step becomes an integral.
+      contraction/what-do-fixed-points-know: One asks whether the hypotheses can be weakened, and what the theorem says about the space.
+
+  - id: what-do-fixed-points-know
+    question: What do fixed points know about the space?
+    role: spine
+    answer: >-
+      Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the
+      space is complete. On a compact space it is enough that any two points come closer, because then some point moves
+      least. And it is enough that some power of the map is a contraction.
+    opening: >-
+      The map $x + \frac1x$ on the numbers from 1 on brings any two points closer and has no fixed point. On a bounded closed
+      interval no such map can be found. What does the interval have that the half-line lacks?
+    able:
+      - find the point that moves least, and prove that it does not move
+      - build a contraction without a fixed point from a Cauchy sequence without a limit
+      - pass from a fixed point of a power to one of the map
+    needs:
+      contraction/why-has-contraction-fixed-point: The theorem whose hypotheses are examined.
+    atoms: [ana.contract.compact-weak, ana.contract.converse, ana.contract.power]
+    shows:
+      terms: [ana.contract.compact]
+      proofs: [ana.contract.compact-weak.proof, ana.contract.converse.proof, ana.contract.power.proof]
+      refutes: [ana.contract.false-weak]
+
+  - id: how-newton-s-method-find
+    question: How does Newton's method find a root?
+    role: spine
+    answer: >-
+      It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at
+      most a constant times the square of the old one, so the number of correct digits roughly doubles. A start
+      that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say
+      which start leads where.
+    opening: >-
+      To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is
+      off by less than 0.00001.
+    able:
+      - carry out the method and bound its error
+      - tell a step that divides the error from one that squares it
+      - find a coordinate in which the method for a quadratic polynomial is squaring
+      - lift a simple root from one modulus $p$ to all powers of $p$
+    needs:
+      contraction/why-has-contraction-fixed-point: What a fixed factor gives, so that one sees what squaring the error adds.
+    atoms: [ana.deriv.newton, ana.complex-dynamics.newton, nt.padic.simple-root]
+    shows:
+      proofs: [ana.deriv.newton.proof, ana.complex-dynamics.newton.proof, nt.padic.simple-root.proof-one-digit-at-a-time]
+      examples: [ana.contract.eg-square-root]
+    note: >-
+      The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such
+      as a square root of 2 modulo powers of 7.
+
+  - id: when-law-change-fix-future
+    question: When does a law of change fix the future?
+    role: spine
+    answer: >-
+      When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one
+      future, for a time that one can name, and two futures part at most exponentially. If the speed is only
+      continuous, there is a future, but there may be many.
+    opening: >-
+      Let the speed at the place $x$ be $3x^{2/3}$, and start at 0. One may stay at 0 for ever. One may also stay for a
+      while, for as long as one likes, and then leave.
+    able:
+      - turn a differential equation with a starting value into a fixed point problem
+      - check the hypothesis of the theorem, or find where it fails
+      - bound how far two solutions can part
+    needs:
+      contraction/why-has-contraction-fixed-point: The theorem, used for a space of functions.
+    helps:
+      contraction/what-do-fixed-points-know: A power that contracts is what works for Volterra's equation.
+    atoms: [ana.contract.sup-norm, ana.contract.picard, ana.contract.peano, ana.contract.dependence, ana.contract.gronwall, ana.contract.volterra]
+    shows:
+      proofs: [ana.contract.sup-norm.proof, ana.contract.picard.proof, ana.contract.gronwall.proof, ana.contract.dependence.proof]
+      refutes: [ana.contract.false-unique]
+
+  - id: how-many-theorems-one-contraction
+    question: How many theorems is one contraction?
+    role: bridge
+    joins: [implicit, completion, fractals, numerics]
+    answer: >-
+      Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local
+      inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What
+      changes is what a point is and what near means.
+    opening: >-
+      To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+    able:
+      - name the space, the distance, the step and the factor in each of the theorems
+      - judge whether a new equation can be brought into this form
+    needs:
+      contraction/why-has-contraction-fixed-point: The one theorem that is used each time.
+    helps:
+      contraction/how-newton-s-method-find: The step is a simplified form of Newton's.
+      contraction/when-law-change-fix-future: The first case in which the points are functions.
+    atoms: [lin.positive.neumann, ana.contract.perturbation, ana.contract.inverse-function, nt.padic.hensel, ana.fractals.self-similar]
+    shows:
+      proofs: [lin.positive.neumann.proof, ana.contract.inverse-function.proof, nt.padic.hensel.proof-by-contraction]
+      compares: [nt.padic.hensel.comparison]
+    note: >-
+      Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.

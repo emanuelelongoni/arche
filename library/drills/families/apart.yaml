@@ -1,0 +1,49 @@
+family: apart
+title: gH, Hg or gHg⁻¹?
+marks:
+  purpose: tell-three-sets-apart
+  capability: recognise
+  about:
+  - grp.cosets.coset
+  - grp.cosets.conjugate-subgroup
+  - grp.cosets.false-left-coset-is-right-coset
+  needs_by_world:
+    S3:
+    - permutations
+    D4:
+    - permutations
+    A4:
+    - permutations
+  load: 2
+  belief: gH, Hg and gHg⁻¹ are one set.
+form: choice
+cases: 'G is S3, D4 or A4, H a subgroup with 2 or 3 elements, g in G such that gH, Hg and gHg^{-1} are three different
+  sets, and the set asked for runs over the three.'
+slots:
+  G: the group
+  H: the elements of H
+  g: g
+variants: 'left, right, conjugate: the set asked for'
+options: 'the three sets as \lbrace … \rbrace with their elements, in an order that changes from row to row'
+answer: the place of the set asked for
+notes: 'for each option the empty string if it is the one asked for, and otherwise its name: gH, Hg or gHg^{-1}'
+question:
+  left: 'In ${G}$ let $H = \lbrace {H} \rbrace$ and $g = {g}$. Which set is $gH$?'
+  right: 'In ${G}$ let $H = \lbrace {H} \rbrace$ and $g = {g}$. Which set is $Hg$?'
+  conjugate: 'In ${G}$ let $H = \lbrace {H} \rbrace$ and $g = {g}$. Which set is $gHg^{-1}$?'
+explanation: '$gH$ and $Hg$ contain $g$; $gHg^{-1}$ contains $e$, because it is a subgroup. In $gH$ the element
+  of $H$ acts first and $g$ afterwards.'
+correct: 'In every row the option at the answer is the set asked for, and the other two are the other two sets,
+  all different. For every group: g is in gH and in Hg, and gHg^{-1} is a subgroup.'
+draw: variant
+world_notes:
+  D4: 'Here $D_4$ is the group of symmetries of a square with corners $1, 2, 3, 4$ in order.'
+question_end: Products are composed from right to left.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Apart.lean
+  declaration: Arche.Drills.Apart.certificate
+  scope: 'Proves for every group G, subgroup H and g in G that g is in gH and in Hg, and that gHg^{-1} is a subgroup
+    and contains e. For every printed row the options are gH, Hg and gHg^{-1} in some order, the three sets are
+    different, and the key is the place of the one asked for and of no other. The layout of the strings (cycle notation,
+    LaTeX, JSON) is not part of the theorem.'

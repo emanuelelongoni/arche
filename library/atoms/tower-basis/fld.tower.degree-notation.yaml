@@ -2,10 +2,14 @@ id: fld.tower.degree-notation
 kind: definition
 cluster: tower-basis
 status: draft
+title: The degree of an extension
+gist: A larger field is a vector space over a smaller one, and the degree is the number of elements in a basis.
 body: |-
-  Scale an element of E by an element of F using multiplication in E.
-  A basis for E over F is a basis with these scalars. In finite dimension
-  write [E : F] for the number of its positions.
+  Let $F\subseteq E$ be an extension of fields [[fld.tower.extension]]. Elements of $E$ can be added, and an element of $E$ can be multiplied by an element of $F$, with the multiplication of $E$. The laws of the field $E$ contain the laws of a vector space [[lin.maps.vector-laws]]. So $E$ is a vector space over $F$. The products of two elements of $E$ are more than a vector space provides, and for this definition they are forgotten.
+
+  A *basis of $E$ over $F$* is a basis of this space [[lin.coords.basis]]. If there is a basis with finitely many elements, all bases have the same number of elements [[grp.series.finite-bases-have-the-same-cardinality]]. This number is called the *degree* of the extension and is written $[E:F]$, and the extension is called *finite*. Otherwise the extension is called *infinite*, and one writes $[E:F]=\infty$.
+
+  For example, $1,i$ is a basis of $\mathbb C$ over $\mathbb R$, so $[\mathbb C:\mathbb R]=2$. The word finite refers to the degree and not to the number of elements. The degree is $1$ exactly if $E=F$. The degree $[\mathbb R:\mathbb Q]$ is infinite, because a space of finite dimension over $\mathbb Q$ is countable.
 source:
   path: library/sources/F.p017-020.tower.json
   part: degree-notation
@@ -22,3 +26,6 @@ requires:
 - atom: lin.coords.basis
   capability: read
   reason: Interpret an indexed basis and its two tests.
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: apply
+  reason: The degree does not depend on the basis that is counted.

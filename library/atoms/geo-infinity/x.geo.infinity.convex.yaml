@@ -1,0 +1,30 @@
+id: x.geo.infinity.convex
+kind: problem
+cluster: geo-infinity
+status: draft
+title: Convex sets on a photograph
+gist: A photograph does not keep the midpoint, but as long as nothing disappears at infinity it keeps what lies
+  between.
+body: |-
+  Let $X$ and $Y$ be affine spaces of dimension at least $1$ over an ordered field, let $f$ be a projective map from the completion of $X$ to that of $Y$, and let $C$ be a convex set in $X$ such that no point of $C$ is sent to infinity.
+
+  (a) Show that $f([P,Q])=[f(P),f(Q)]$ for all $P,Q\in C$. So $f(C)$ is convex.
+
+  (b) Show by an example that this is not true for all points $P,Q$ of $X$ that are not sent to infinity.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: Know what a convex set is.
+- atom: geo.infinity.map
+  capability: read
+  reason: Know what a projective map is.
+exercises:
+- atom: geo.between.crossing
+  capability: select
+cue: unnamed
+difficulty:
+- idea

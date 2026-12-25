@@ -1,0 +1,47 @@
+id: lin.invariant.eg-two-lines
+kind: example
+cluster: lin-invariant
+status: draft
+title: A matrix with two invariant lines, and with one
+gist: Two eigenvectors give every power of the matrix, and modulo three the two lines fall together.
+body: |-
+  Let $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ over $\mathbb Q$. The trace is $7$ and the determinant is $10$, so $\chi_A(t)=t^2-7t+10=(t-5)(t-2)$.
+
+  *The two lines*
+
+  $A(1,1)=(5,5)$ and $A(1,-2)=(2,-4)$. So $(1,1)$ is an eigenvector for $5$ and $(1,-2)$ is one for $2$. They form a basis of $\mathbb Q^2$.
+
+  *All powers*
+
+  We have $(1,0)=\frac23(1,1)+\frac13(1,-2)$ and $(0,1)=\frac13(1,1)-\frac13(1,-2)$. On the eigenvectors $A^k$ multiplies by $5^k$ and by $2^k$. So
+  $$A^k=\frac13\begin{pmatrix}2\cdot5^k+2^k&5^k-2^k\\2\cdot5^k-2\cdot2^k&5^k+2\cdot2^k\end{pmatrix}.$$
+  For $k=1$ this is $A$ again.
+
+  *Modulo 3*
+
+  Over the field with three elements $5=2$, so $\chi_A(t)=(t-2)^2$. The matrix $A-2I=\begin{pmatrix}2&1\\2&1\end{pmatrix}$ is not $0$, and its kernel is the line spanned by $(1,1)=(1,-2)$. The two invariant lines have become one. The root $2$ is a double root of the polynomial, but its eigenvectors fill only one line together with $0$. So there is no basis of eigenvectors. The formula for $A^k$ fails too, since it divides by $3$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Find the eigenvalues from the characteristic polynomial.
+- atom: lin.invariant.multiplicity
+  capability: apply
+  reason: Compare the dimension of an eigenspace with the multiplicity of the root.
+parts:
+- id: the-two-lines
+  title: The two lines
+- id: all-powers
+  title: All powers
+- id: modulo-3
+  title: Modulo 3
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Matrices.lean
+  declaration: Arche.Lessons.First.L2Invariant.Matrices.twoLines
+  scope: 'All displayed claims over the rational numbers and over the field with three elements, with the powers
+    for every k ≥ 0 computed from the two eigenvectors as in the text. Added: over the rationals the two lines are
+    different and are the only invariant lines, and modulo 3 there is exactly one. "The formula fails" is stated
+    only as 3 = 0 in the field with three elements.'

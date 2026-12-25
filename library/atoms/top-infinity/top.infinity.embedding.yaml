@@ -2,9 +2,16 @@ id: top.infinity.embedding
 kind: definition
 cluster: top-infinity
 status: draft
-body: An embedding i from X to Y is an injection for which the opens of X are precisely the inverse
-  images of opens of Y. A homeomorphism is a continuous bijection with continuous inverse. A homeomorphism
-  over X must respect the named copies of each x.
+title: Homeomorphisms and embeddings
+gist: A homeomorphism matches points and open sets of two spaces; an embedding does this onto a part of the target.
+body: |-
+  Let $X$ and $Y$ be topological spaces.
+
+  A *homeomorphism* from $X$ to $Y$ is a continuous bijection $X\to Y$ whose inverse is continuous. The spaces are *homeomorphic*, written $X\cong Y$, if there is one.
+
+  An *embedding* of $X$ in $Y$ is an injective function $i:X\to Y$ such that the open sets of $X$ are precisely the inverse images $i^{-1}(V)$ of the open sets $V$ of $Y$. In particular $i$ is continuous.
+
+  If a space $X$ is embedded in $Y$ by $i$ and in $Y'$ by $i'$, a *homeomorphism over $X$* is a homeomorphism $h:Y\to Y'$ with $h(i(x))=i'(x)$ for all $x\in X$. It must respect the named copy of each point $x$.
 source:
   path: library/sources/B.p094-097.infinity.json
   part: embedding

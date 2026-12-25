@@ -1,0 +1,150 @@
+title: Perpendicular and nearest
+question: What is the nearest point of a subspace?
+answer: >-
+  A form that gives a number for two vectors decides what perpendicular means, and in finite dimension it is described by a matrix. If only the zero vector has the product zero with itself, every subspace of finite dimension and its perpendicular space together make up the whole. If the product of every nonzero vector with itself is positive, there are lengths too, and the foot of the perpendicular is the
+  one nearest point. It can be computed from an orthonormal basis, and it gives the best answer to a system that has none.
+belongs: >-
+  A reading belongs if it is about perpendicular vectors, lengths or nearest points in a vector space with a form. Operators and their adjoints belong with spectral. The classification of forms belongs with quadratic and symplectic, and nearest points in spaces of functions with hilbert.
+readings:
+  - id: what-form-say-without-lengths
+    question: What does a form say without lengths?
+    role: spine
+    answer: >-
+      Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole.
+      But the two may overlap, and a line may even be perpendicular to itself.
+    opening: >-
+      Multiply lists of zeros and ones entry by entry and add, with $1+1=0$. The list $(1,1)$ has the product zero with itself. What does perpendicular mean here, and what can still be proved?
+    able:
+      - write a form as a matrix, and change the basis
+      - find the space perpendicular to a given one, and predict its dimension
+      - decide whether a subspace and its perpendicular space make up the whole
+      - give a nondegenerate form and a line that is its own perpendicular space
+    needs:
+      rank/why-row-rank-column-rank: A table has as many independent rows as columns.
+    helps:
+      dual/what-subspace-become-among-measurements: A nondegenerate form turns each vector into a linear map to the numbers, a measurement.
+    atoms: [lin.nearest.gram, lin.nearest.perp]
+    shows:
+      terms: [lin.nearest.form]
+      proofs: [lin.nearest.gram.proof, lin.nearest.perp.proof]
+      examples: [lin.nearest.false-complement.witness]
+      refutes: [lin.nearest.false-complement]
+    leads:
+      quadratic/how-form-made-diagonal: A symmetric form has a basis of vectors that are perpendicular to each other, if $1+1\ne0$.
+      symplectic/why-there-only-even-dimensions: If every vector is perpendicular to itself and only zero is perpendicular to everything, there is a basis whose vectors come in pairs.
+      dual/what-subspace-become-among-measurements: The perpendicular space is the space of measurements that are zero on the subspace, carried back by the form. This is a theorem and an example of duality.
+    note: >-
+      The picture shows the hyperbola $xy=1$ with the two axes, each perpendicular to itself for its form. The idea of duality is met here: taking the perpendicular space reverses inclusions, and doing it twice gives the subspace back, if the form is nondegenerate and the dimension finite. The page explains the sign $\oplus$. Problem x.lin.nearest.self-perpendicular belongs here and leads to codes that correct errors.
+
+  - id: what-does-positivity-add
+    question: What does positivity add?
+    role: spine
+    answer: >-
+      Lengths. If the product of every nonzero vector with itself is positive, its square root behaves like a length: it obeys the triangle inequality, because the product of two vectors is at most the product of their lengths. The lengths know the whole product. Over the complex numbers the product must be conjugated in one place, or it could not be positive.
+      Not every notion of length comes from such a product.
+    opening: >-
+      The numbers $x$, $y$, $z$ satisfy $x^2+y^2+z^2=1$. How large can $x+2y+2z$ be? The answer is 3, and one line proves it once the sum is read as a product of two vectors.
+    able:
+      - prove bounds for sums by reading them as inner products, and say when they are reached
+      - compute an inner product from lengths alone
+      - show with one parallelogram that a length does not come from an inner product
+      - bound the trace of a matrix by the sum of the squares of its entries
+    needs:
+      nearest/what-form-say-without-lengths: Symmetric bilinear forms.
+    atoms: [lin.rail.pythagoras, lin.nearest.cauchy-schwarz, lin.nearest.polarisation]
+    shows:
+      terms: [lin.rail.inner, lin.rail.length, lin.rail.right]
+      proofs: [lin.rail.pythagoras.proof, lin.nearest.cauchy-schwarz.proof, lin.nearest.polarisation.proof]
+      examples: [lin.nearest.false-norm.witness]
+      refutes: [lin.nearest.false-norm]
+    leaves:
+      lin.rail.slots: How numbers leave the two places. It is part of the definition as the page gives it.
+    leads:
+      inequalities-ana/how-product-sums-bounded: The inequality for lists of real numbers, with other proofs and with other exponents.
+      contraction/why-has-contraction-fixed-point: The distance of two vectors obeys the triangle inequality, so an inner product space is a metric space. The theorem there also needs that there are no gaps, which holds in finite dimension.
+    note: >-
+      The picture shows a parallelogram with its two diagonals, once for the usual length and once for the larger coordinate. The page says which argument is linear, since authors differ. Part (c) of the problem on traces, x.lin.nearest.traces, belongs here, and part (b) waits for the next page.
+
+  - id: how-shadow-vector-computed
+    question: How is the shadow of a vector computed?
+    role: spine
+    answer: >-
+      Add the parts along the vectors of an orthonormal basis of the subspace. What remains is perpendicular to the subspace, and by the theorem of Pythagoras every other point is farther away. This needs a basis of finite size for the subspace only, and the whole space may be as large as one likes. For a subspace of infinite dimension there may be no nearest point.
+    opening: >-
+      Light falls straight down on a table, and a stick has a shadow. The end of the shadow is the point of the table nearest to the end of the stick. How is it computed from the coordinates?
+    able:
+      - compute the nearest point of a line, and of a subspace with a given orthonormal basis
+      - prove that a point is nearest by checking finitely many products, for example a symmetric matrix
+      - recognise an orthogonal projection $P$ by the equations $P^2=P$ and $\langle Pv,w\rangle=\langle v,Pw\rangle$
+      - give a subspace without a nearest point, and say which step of the proof fails
+    needs:
+      nearest/what-does-positivity-add: Lengths and the theorem of Pythagoras.
+      annihilate/what-one-equation-tell: The equation $P^2=P$ describes the projections.
+    atoms: [lin.nearest.projection]
+    shows:
+      terms: [lin.rail.distance]
+      proofs: [lin.nearest.projection.proof]
+      examples: [lin.nearest.false-nearest.witness, lin.rail.unique.witness]
+      refutes: [lin.nearest.false-nearest, lin.rail.unique]
+    leaves:
+      lin.rail.closest: The nearest point of a line, the case of dimension one.
+      lin.rail.coefficient: The coefficient for a line. The page derives it as the case of a unit vector.
+      lin.rail.probes: To be orthogonal to a line it is enough to be orthogonal to one vector of it. One line in the text.
+      lin.rail.return: A numerical example for a line. It suits a drill.
+      lin.rail.slide: The projection onto a line is linear and may change places. Contained in part (c).
+    leads:
+      compact-operators/which-operators-almost-finite: With a condition on the subspace and on the space the theorem holds in infinite dimension.
+      fair-games/what-martingale: The guess of a random number from partial knowledge with the least average square of the error is the nearest point in a space of random numbers.
+    note: >-
+      The picture is the triangle with the vector, its shadow and the difference, and a second point of the subspace with its longer distance. The page proves the converse of (c) in a line, since $\langle v-Pv,Pw\rangle=\langle Pv-P^2v,w\rangle=0$, and says that the next page finds an orthonormal basis for every subspace of finite dimension. The form that sees only $v_1-2v_2$ shows that without positivity for all nonzero vectors a nearest point may exist and not be unique.
+
+  - id: what-gram-schmidt-s-procedure
+    question: What does the procedure of Gram and Schmidt give?
+    role: spine
+    answer: >-
+      An orthonormal basis, and with it all that was assumed so far. From each new vector subtract its shadow on the span of the earlier ones. If something is left, it is perpendicular to them, and divided by its length it is the next basis vector. The lengths of what is left multiply to a volume. So the determinant is at most the product of the lengths of its columns.
+    opening: >-
+      Which line $a+bx$ is nearest to the parabola $x^2$ between $-1$ and $1$, if the square of the difference is averaged? The answer is a horizontal line, and finding it is one step of a procedure that uses only inner products, subtraction and division, and a square root when lengths are made 1.
+    able:
+      - make an orthonormal basis from a finite basis, or from one that is listed as a sequence, also in a space of polynomials
+      - extend an orthonormal list to an orthonormal basis
+      - find the best approximation of a polynomial by polynomials of smaller degree
+      - decide by one determinant of products whether vectors are independent
+    needs:
+      nearest/how-shadow-vector-computed: What is subtracted in each step.
+      determinant/why-there-only-one-alternating: Adding a multiple of one column to another does not change a determinant.
+    atoms: [lin.rail.next, lin.spectral.orthonormal-basis, lin.svd.hadamard]
+    shows:
+      proofs: [lin.rail.next.proof, lin.spectral.orthonormal-basis.proof, lin.svd.hadamard.proof-by-perpendicular-parts]
+      examples: [lin.nearest.eg-polynomials]
+    leaves:
+      lin.svd.gram: The determinant of the products. Its proof uses the spectral theorem, so the page proves for independent vectors only that the determinant is not zero.
+      lin.rail.represent: At most one vector represents a linear map to the numbers. It belongs with the adjoint, in spectral.
+    leads:
+      svd/which-axes-map-prefer: The best orthonormal bases for a given map.
+      numerics/how-large-system-solved-by: The procedure written as a factorisation of matrices.
+    note: >-
+      The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
+
+  - id: which-solution-best-when-none
+    question: Which solution is best when none exists?
+    role: spine
+    answer: >-
+      The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
+    opening: >-
+      Three points are measured, and they do not lie on a line. Which line fits them best?
+    able:
+      - fit a line, or any combination of given functions, to measured points
+      - write down and solve the normal equations, and say when the solution is unique
+      - recognise the matrix that gives the shortest best solution
+    needs:
+      nearest/how-shadow-vector-computed: The foot of the perpendicular.
+      nearest/what-gram-schmidt-s-procedure: Every subspace of finite dimension has an orthonormal basis.
+    atoms: [lin.svd.least-squares, lin.svd.pseudo-inverse]
+    shows:
+      proofs: [lin.svd.least-squares.proof-by-projection, lin.svd.pseudo-inverse.proof-by-two-projections]
+      examples: [lin.svd.eg-line-through-points]
+    leads:
+      svd/which-axes-map-prefer: The same matrix, read from the axes that the map prefers.
+    note: >-
+      The picture shows the three points with the best line and the three vertical errors, beside the same errors as one vector perpendicular to two columns. The page recalls $A^*$ and proves the one equation it uses, $\langle Ay,z\rangle=\langle y,A^*z\rangle$. The solution is unique exactly when the columns are independent, since two solutions differ by a vector of the kernel. The other proof about the pseudo-inverse needs the axes of the next inquiry but one, so the page takes the one by projections.

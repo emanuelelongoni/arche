@@ -1,0 +1,66 @@
+id: lin.spaces.solutions.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: The difference of two solutions solves the equation for zero
+gist: Subtracting two equations with the same right side leaves zero.
+body: |-
+  *The idea*
+
+  Subtract the equations $T(v)=b$ and $T(v_0)=b$. The right side disappears.
+
+  *The argument*
+
+  *Step 1.* A vector $v$ satisfies $T(v)=b$ if and only if $v=v_0+n$ with $n\in\ker T$. If $T(v)=b$, let $n=v-v_0$. Then $T(n)=b-b=0$. Conversely $T(v_0+n)=b+0=b$ for $n\in\ker T$.
+
+  *Step 2.* For solutions $v$ and $v'$ there is exactly one $n\in\ker T$ with $v+n=v'$. The equation forces $n=v'-v$, and $T(v'-v)=b-b=0$.
+
+  *Step 3.* If $T(v)=b$ and $T(v')=b'$, then $T(v+v')=b+b'$ and $T(rv)=rb$. This is the linearity of $T$. $\blacksquare$
+
+  *Remarks*
+
+  The first two parts use only that $T$ respects addition. They hold for every homomorphism of commutative groups.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.solutions
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Compute the image of a sum and of a difference.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: Take a negative out of the map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A vector $v$ satisfies $T(v)=b$ if and only if $v=v_0+n$ with $n\in\ker T$.
+  title: All solutions
+- id: s2
+  output: For solutions $v$ and $v'$ there is exactly one $n\in\ker T$ with $v+n=v'$.
+  title: The step between two solutions
+- id: s3
+  output: If $T(v)=b$ and $T(v')=b'$, then $T(v+v')=b+b'$ and $T(rv)=rb$.
+  title: Adding equations
+hypotheses:
+- hypothesis: $T$ is linear.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The equation has the solution $v_0$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Maps.lean
+  declaration: Arche.Lessons.First.L1Spaces.Maps.solutions
+  scope: 'Parts (a), (b), (c) by the three steps of the prose, and the closing sentence of the statement: the kernel
+    acts on the solutions by adding, and each solution set is empty or in bijection with the kernel. The remark
+    that (a) and (b) hold for homomorphisms of commutative groups is not formalised.'

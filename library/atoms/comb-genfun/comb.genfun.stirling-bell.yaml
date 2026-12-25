@@ -1,0 +1,32 @@
+id: comb.genfun.stirling-bell
+kind: definition
+cluster: comb-genfun
+status: draft
+title: The numbers of Stirling and Bell
+gist: They count the ways to divide a set into blocks, and the permutations with a given number of cycles.
+body: |-
+  Let $n,k\ge0$ be whole numbers and $N$ a set with $n$ elements.
+
+  The *Stirling number of the second kind* $S(n,k)$ is the number of partitions of $N$ into exactly $k$ blocks. The *Bell number* $B_n$ is the number of all partitions of $N$, so
+  $$B_n=S(n,0)+S(n,1)+\cdots+S(n,n).$$
+  The empty set has exactly one partition, the one without blocks. So $S(0,0)=1$ and $B_0=1$.
+
+  The *Stirling number of the first kind* $c(n,k)$ is the number of permutations of $N$ with exactly $k$ cycles. Here every element that stays in its place counts as a cycle of length $1$. The permutation of the empty set has no cycle, so $c(0,0)=1$. Since there are $n!$ permutations,
+  $$n!=c(n,0)+c(n,1)+\cdots+c(n,n).$$
+
+  For $n=3$ the partitions of $\{1,2,3\}$ are one with a single block, three with two blocks and one with three blocks. So $B_3=1+3+1=5$. The permutations are two with one cycle, three with two cycles, and the identity with three, and $2+3+1=6$. For $n=4$ the two rows are $1,7,6,1$ and $6,11,6,1$, for $k=1,2,3,4$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.partition
+  capability: read
+  reason: It defines the divisions of a set into blocks.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: It shows that a permutation consists of cycles in only one way.
+relations:
+- relation: illuminates
+  target: comb.count.stirling
+  reason: That statement connects the numbers of the second kind with surjective maps.

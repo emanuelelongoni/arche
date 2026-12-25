@@ -1,0 +1,25 @@
+id: lin.spaces.kernel-image
+kind: statement
+cluster: lin-spaces
+status: draft
+title: Kernel and image of a linear map
+gist: What a linear map loses and what it reaches are subspaces, and the map is injective if it loses only zero.
+body: |-
+  Let $T\colon V\to Y$ be a linear map between vector spaces over a field $K$. Its *kernel* is $\ker T=\{v\in V:T(v)=0\}$, and its *image* is $\operatorname{im}T=\{T(v):v\in V\}$.
+
+  (a) $T(0)=0$ and $T(-v)=-T(v)$ for all $v\in V$.
+
+  (b) If $U$ is a subspace of $V$, then $T(U)$ is a subspace of $Y$. If $X$ is a subspace of $Y$, then $\{v\in V:T(v)\in X\}$ is a subspace of $V$. In particular $\operatorname{im}T$ and $\ker T$ are subspaces.
+
+  (c) $T$ is injective if and only if $\ker T=\{0\}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Know what a linear map respects.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know what has to be shown for the kernel and the image.

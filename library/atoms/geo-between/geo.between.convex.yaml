@@ -1,0 +1,46 @@
+id: geo.between.convex
+kind: definition
+cluster: geo-between
+status: draft
+title: Segments and convex sets
+gist: When the numbers have an order, one can say which points of a line lie between two others, and a set is convex
+  if it leaves out none of them.
+body: |-
+  *Ordered fields*
+
+  An *ordered field* is a field $K$ with a total order such that $a<b$ implies $a+c<b+c$, and $a>0$, $b>0$ imply $ab>0$. Examples are $\mathbb Q$ and $\mathbb R$. In an ordered field squares are at least $0$, so $1>0$ and $-1<0$. The complex numbers have no such order, because $-1$ is a square there.
+
+  *Segments*
+
+  Let $X$ be an affine space over an ordered field $K$. The *segment* between the points $P$ and $Q$ is the set
+  $$[P,Q]=\{(1-t)P+tQ:t\in K,\ 0\le t\le1\}.$$
+  Its points are the averages of $P$ and $Q$ with weights at least $0$. We have $[P,Q]=[Q,P]$ and $[P,P]=\{P\}$. A point of $[P,Q]$ is said to lie *between* $P$ and $Q$.
+
+  *Convex sets*
+
+  A set $C$ of points of $X$ is *convex* if $[P,Q]\subseteq C$ for all $P,Q\in C$. The empty set, single points, segments and flats are convex. The intersection of any collection of convex sets is convex.
+
+  A segment is convex: if $R$ and $S$ have the parameters $t$ and $u$ on $[P,Q]$, then $(1-s)R+sS$ has the parameter $(1-s)t+su$, and this lies between $0$ and $1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.average
+  capability: apply
+  reason: A point between two others is an average of them.
+relations:
+- relation: generalises
+  target: geo.convex.hull
+  reason: There the space is $\mathbb R^n$. Here it is any affine space, and the numbers may come from any ordered
+    field.
+- relation: contrasts-with
+  target: geo.affine.flat
+  reason: A flat contains the whole line through two of its points, a convex set only the segment.
+parts:
+- id: ordered-fields
+  title: Ordered fields
+- id: segments
+  title: Segments
+- id: convex-sets
+  title: Convex sets

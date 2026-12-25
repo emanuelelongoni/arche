@@ -1,0 +1,166 @@
+owner: dev.cat.products.comparison.known-by-arrows
+piles:
+- name: readings
+  title: Two questions
+  show: 2
+  place: after "What does it depend on"
+  note: '*Try to be unlucky.* A pair of questions fails in one of two ways: some pair of answers never occurs, or two
+    things give the same answers. Look for either.'
+  items:
+  - id: dev.cat.products.comparison.known-by-arrows/find-number
+    marks: {purpose: recover-from-readings, capability: apply, about: [cat.pairing.product-of-sets], needs: [], world: remainders, load: 1, belief: One must know more than the two answers.}
+    form: numbers
+    question: 'I think of a number from $0$ to $11$ and tell you its remainders on division by $3$ and by $4$. Which number is it?'
+    rows: ['Remainders $0$ and $3$', 'Remainders $1$ and $2$', 'Remainders $2$ and $0$']
+    answer: [3, 10, 8]
+    explanation: 'Go through the numbers with the right remainder on division by $4$. For $3$ these are $3, 7, 11$, and their remainders on division by $3$ are $0, 1, 2$. Each occurs once. The same happens for $0, 1, 2$ in place of $3$, so every pair of answers belongs to one number.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.find_number
+      scope: "Among the numbers from 0 to 11 each of the three pairs of remainders belongs to the given number and to no other, and every pair of remainders belongs to exactly one number."
+  - id: dev.cat.products.comparison.known-by-arrows/which-questions
+    marks: {purpose: recover-from-readings, capability: recognise, about: [cat.pairing.product-of-sets], needs: [], world: remainders, load: 2, belief: It is enough that the numbers of answers multiply to the number of elements.}
+    form: choice
+    many: true
+    question: 'I think of a number $n$ from $0$ to $7$. For which two questions does every possible pair of answers belong to exactly one $n$?'
+    options: ['Is $n$ even? What is the remainder of $n$ on division by $4$?', 'Is $n$ below $4$? What is the remainder of $n$ on division by $4$?', 'Is $n$ even? Is $n$ below $4$?', 'Is $n$ even? What is $n$ divided by $2$, rounded down?']
+    notes: ['Can the answers be "even" and "$1$"?', '', 'What are the answers for $0$ and for $2$?', '']
+    answer: [1, 3]
+    explanation: 'There must be eight pairs of answers, each taken once. In the first case the second answer settles the first, so the pair "even, $1$" never occurs, and $0$ and $4$ give the same answers. In the third there are only four pairs for eight numbers.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.which_questions
+      scope: "The second and fourth pairs of questions make the eight numbers a product of the sets of answers, and the other two do not, for the reasons given."
+- name: demands
+  title: Exactly one
+  show: 2
+  place: after "back at the first definition"
+  note: '*Take the definition apart.* One word demands that enough arrows exist, another that there are not too many. Spoil a
+    good product a little, and see which of the two complains.'
+  items:
+  - id: dev.cat.products.comparison.known-by-arrows/spoiled
+    marks: {purpose: existence-and-uniqueness, capability: explain, about: [cat.products.binary], needs: [], world: sets, load: 2, belief: A larger set with the same projections is still a product.}
+    form: choice
+    question: 'Let $X$ and $Y$ be sets with elements. Let $P$ consist of all triples $(x, y, c)$, where $c$ is red or blue, with $p = x$ and $q = y$. What goes wrong with $P$ as a product of $X$ and $Y$?'
+    options: ['For some $a : S \to X$ and $b : S \to Y$ there is no $u : S \to P$ with $p \circ u = a$ and $q \circ u = b$', 'For some $a$ and $b$ there are several such $u$', 'Both', 'Nothing, it is a product']
+    notes: ['Paint everything red. Is that a $u$?', '', 'Paint everything red. Is that a $u$?', 'Let $S$ have one element, and count.']
+    answer: 1
+    explanation: '$u(s) = (a(s), b(s), \text{red})$ does what is asked, and so does the same with blue. The colour escapes both questions.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.spoiled
+      scope: "For all sets X and Y with elements: a map u always exists, for some S there are several, and P is not a product. For S with one element there are exactly two."
+  - id: dev.cat.products.comparison.known-by-arrows/count-maps
+    marks: {purpose: maps-into-a-product, capability: apply, about: [cat.products.binary], needs: [], world: finite sets, load: 2, belief: Maps out of a product are pairs of maps too.}
+    form: numbers
+    question: 'Let $X$ have $2$ elements, $Y$ have $3$, and $S$ have $2$.'
+    rows: ['How many pairs of a map $S \to X$ and a map $S \to Y$ are there?', 'How many maps $S \to X \times Y$?', 'How many maps $X \times Y \to S$?']
+    answer: [36, 36, 64]
+    explanation: '$2^2 \cdot 3^2 = 36$, and $6^2 = 36$: maps into the product are pairs of maps. But $2^6 = 64$ maps go out of it, while there are only $2^2 \cdot 2^3 = 32$ pairs of a map $X \to S$ and a map $Y \to S$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.count_maps
+      scope: "The three counts, for any sets of these sizes, that maps into the product match pairs of maps, and that there are 32 pairs of maps out of the factors."
+- name: elsewhere
+  title: In other worlds
+  show: 2
+  place: after "one idea, met in four places"
+  note: '*Translate word by word.* Write down what an arrow is, then what the two projections say, and only then what every
+    competitor must do. The answer may have a name you know.'
+  items:
+  - id: dev.cat.products.comparison.known-by-arrows/three-orders
+    marks: {purpose: product-in-an-order, capability: apply, about: [cat.products.binary], needs: [], world: orders, load: 2, belief: A product of numbers is found by multiplying.}
+    form: numbers
+    question: 'Take the positive whole numbers as objects. What is the product of $20$ and $30$, in the sense of arrows, if an arrow from $a$ to $b$ means that'
+    rows: ['$a$ divides $b$?', '$a \le b$?', '$a$ is a multiple of $b$?']
+    answer: [10, 20, 60]
+    explanation: 'The product $P$ has an arrow to $20$ and to $30$, and whatever has both arrows has an arrow to $P$. So it is the greatest common divisor, then the smaller number, and in the last case the least common multiple.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.three_orders
+      scope: "Each of the three numbers is the only one with the property that defines a product for its order. In general the product is the greatest common divisor, the smaller number and the least common multiple."
+  - id: dev.cat.products.comparison.known-by-arrows/no-product
+    marks: {purpose: product-may-be-missing, capability: explain, about: [cat.products.binary], needs: [], world: orders, load: 3, belief: Any two objects have a product.}
+    form: yesno
+    question: 'Take only the numbers $2, 3, 12, 18$, with an arrow from $a$ to $b$ when $a$ divides $b$. Have $12$ and $18$ a product in this category?'
+    answer: false
+    explanation: 'Both $2$ and $3$ divide $12$ and $18$. But neither divides the other, so neither is a product, and nothing else in the category divides both. The number $6$, which would do, is not there. A definition by a property does not promise that the thing exists.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.no_product
+      scope: "No member of the set is a product of 12 and 18. Only 2 and 3 divide both. With 6 added, 6 is the product."
+- name: agree
+  title: As good as the same
+  show: 2
+  place: after "written $X \times Y$"
+  note: '*With the arrows or without?* The theorem gives one isomorphism that respects the readings. Keep asking what happens when nobody
+    mentions them.'
+  items:
+  - id: dev.cat.products.comparison.known-by-arrows/how-many-matchings
+    marks: {purpose: only-one-comparison, capability: apply, about: [cat.products.comparison], needs: [], world: finite sets, load: 2, belief: Any bijection between two products is as good as any other.}
+    form: numbers
+    question: 'Match the numbers from $0$ to $5$ one to one with the six pairs $(i, j)$, where $i$ is $0$ or $1$ and $j$ is $0$, $1$ or $2$.'
+    rows: ['How many ways are there?', 'In how many ways does $i$ become the remainder by $2$, and $j$ the remainder by $3$?']
+    answer: [720, 1]
+    explanation: 'There are $6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720$ ways to match six things with six things. Only $n \mapsto (n \bmod 2,\ n \bmod 3)$ keeps both readings.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.how_many_matchings
+      scope: "There are 720 bijections, and exactly one keeps both remainders."
+  - id: dev.cat.products.comparison.known-by-arrows/round-trip
+    marks: {purpose: proof-by-mutual-questions, capability: explain, about: [cat.products.comparison], needs: [], world: any category, load: 2, belief: Arrows in both directions already make two objects isomorphic.}
+    form: fault
+    question: 'Someone claims: *if in some category there are arrows $f : P \to Q$ and $g : Q \to P$, then $P$ and $Q$ are isomorphic.* Which is the first line that does not follow?'
+    lines:
+    - '$g \circ f$ is an arrow from $P$ to $P$.'
+    - '$1_P$ is an arrow from $P$ to $P$ as well.'
+    - 'So $g \circ f = 1_P$.'
+    - 'In the same way $f \circ g = 1_Q$, and $f$ is an isomorphism.'
+    answer: 2
+    explanation: 'There may be many arrows from $P$ to $P$. Let $P$ be a set with two elements and $Q$ a set with one. There are maps in both directions, but $g \circ f$ sends both elements of $P$ to the same one. If $P$ and $Q$ are products of the same two objects, and $f$ and $g$ keep the projections, then the third line is right: only one arrow from $P$ to $P$ keeps them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.round_trip
+      scope: "The first two lines hold in every category. The third fails for a set P with two elements and a set Q with one. The last follows from the third, when the third holds for all pairs. For two products of the same objects, and arrows that keep the projections, the third line is right in every category."
+- name: factors
+  title: What was forgotten?
+  show: 2
+  place: after "give no answer"
+  note: '*Look for the smallest cases.* The empty set and the set with one element are where statements about products go wrong
+    first.'
+  items:
+  - id: dev.cat.products.comparison.known-by-arrows/onto
+    marks: {purpose: factors-from-the-product, capability: explain, about: [cat.pairing.product-of-sets], needs: [], world: sets, load: 1, belief: A projection of a product is always onto.}
+    form: yesno
+    question: 'Let $P$ with $p : P \to X$ and $q : P \to Y$ be a product of two sets. Must every element of $X$ be a value of $p$?'
+    answer: false
+    explanation: 'If $Y$ is empty there are no pairs, so $P$ is empty, and $p$ has no values at all. As soon as $Y$ has one element $y$, each $x$ is a value: it is read off from the element that answers $x$ and $y$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.onto
+      scope: "A product with Y empty and X not empty has a projection to X that is not onto. If Y has an element, the projection to X is onto."
+  - id: dev.cat.products.comparison.known-by-arrows/cancel
+    marks: {purpose: factors-from-the-product, capability: explain, about: [cat.pairing.product-of-sets], needs: [], world: finite sets, load: 2, belief: A common factor can always be cancelled.}
+    form: fault
+    question: 'Someone claims: *if $X$, $Y$, $Z$ are finite sets and there is a bijection between $X \times Z$ and $Y \times Z$, then there is one between $X$ and $Y$.* Let $x$, $y$, $z$ be the numbers of elements. Which is the first line that does not follow?'
+    lines:
+    - '$X \times Z$ has $xz$ elements, and $Y \times Z$ has $yz$.'
+    - 'Since there is a bijection, $xz = yz$.'
+    - 'So $x = y$.'
+    - 'Finite sets with the same number of elements can be matched one to one.'
+    answer: 2
+    explanation: 'If $z = 0$, then $xz = yz$ whatever $x$ and $y$ are. An empty factor makes the product forget the other one. For $z > 0$ the line is right.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductByArrows.lean
+      declaration: Arche.Drills.Items.ProductByArrows.cancel
+      scope: "The first, second and fourth lines hold for all finite sets. The third fails for sets with 1, 2 and 0 elements, and it holds when z is positive."

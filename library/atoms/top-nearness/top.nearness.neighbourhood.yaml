@@ -1,0 +1,24 @@
+id: top.nearness.neighbourhood
+kind: definition
+cluster: top-nearness
+status: draft
+title: Neighbourhoods of a point
+gist: Being a neighbourhood makes precise that a set contains everything sufficiently close to a point.
+body: |-
+  Let $X$ be a topological space and $x\in X$. A set $N\subseteq X$ is a *neighbourhood* of $x$ if there is an open set $U$ with $x\in U\subseteq N$. We write $\mathcal N(x)$ for the family of all neighbourhoods of $x$.
+
+  A neighbourhood need not be open. In the real line $[-1,1]$ is a neighbourhood of $0$, and it is not a neighbourhood of $1$.
+
+  A set is open if and only if it is a neighbourhood of each of its points. An open set $U$ serves itself: $x\in U\subseteq U$. Conversely, if each $x\in N$ has an open set $U_x$ with $x\in U_x\subseteq N$, then $N$ is the union of the sets $U_x$, so it is open.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Read what the open sets of a space are.
+relations:
+- relation: generalises
+  target: top.base.metric
+  reason: In a metric space the neighbourhoods of a point are the sets that contain a ball around it.

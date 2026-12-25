@@ -1,0 +1,26 @@
+id: top.mapping.eg-notes
+kind: example
+cluster: top-mapping
+status: draft
+title: How many functions are there, up to one fifth?
+gist: For functions that are nowhere steeper than one, eleven digits fix the function up to one fifth, but among
+  all functions infinitely many are far from each other.
+body: |-
+  Let $L$ be the set of all functions $f:[0,1]\to[0,1]$ with $|f(x)-f(y)|\le|x-y|$ for all $x,y$. For $f\in L$ write down the numbers
+  $$a_i=\lfloor10f(\tfrac i{10})\rfloor\qquad(i=0,1,\dots,10).$$
+  Each of them is one of $0,1,\dots,10$.
+
+  *Few lists.* The numbers $10f(\frac i{10})$ and $10f(\frac{i+1}{10})$ differ by at most $1$. So $a_i$ and $a_{i+1}$ differ by at most $1$. There are at most $11\cdot3^{10}=649539$ such lists.
+
+  *The list nearly fixes the function.* Let $f,g\in L$ have the same list. Then $|f(\frac i{10})-g(\frac i{10})|<\frac1{10}$ for each $i$. Each $x\in[0,1]$ has a distance of at most $\frac1{20}$ from some $\frac i{10}$. So
+  $$|f(x)-g(x)|<\tfrac1{20}+\tfrac1{10}+\tfrac1{20}=\tfrac15.$$
+
+  *Without the bound for the slope.* Let $h_j(x)=\frac12\bigl(1+\sin(2^j\pi x)\bigr)$ for $j=0,1,2,\dots$ These are continuous functions $[0,1]\to[0,1]$. Let $i<j$ and $x=2^{-(i+1)}$. Then $2^i\pi x=\frac\pi2$ and $h_i(x)=1$. And $2^j\pi x$ is a multiple of $\pi$, so $h_j(x)=\frac12$. Any two of these functions differ by $\frac12$ somewhere. So no finite list of notes can fix all continuous functions $[0,1]\to[0,1]$ up to $\frac15$, and no subsequence of $h_0,h_1,\dots$ converges uniformly.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: top.mapping.ascoli
+  reason: The count is what a common margin means for one accuracy.

@@ -1,0 +1,68 @@
+id: top.mapping.attempts.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: A common margin, a subsequence, the limit
+gist: The attempts share a margin because the law is bounded, so Ascoli's theorem applies, and the integral equation
+  passes to the limit.
+body: |-
+  *The idea*
+
+  Do not try to compare one attempt with the next. Take a subsequence that converges, and ask what its limit satisfies.
+
+  *The argument*
+
+  *Step 1.* A subsequence converges uniformly. The set $J\times B$ is compact, so $|F|\le M$ for some $M$. For $s,t\in J$ we have $|x_k(t)-x_k(s)|\le M|t-s|+2\varepsilon_k$. Let $\varepsilon>0$ and $t\in J$. There is $N$ with $2\varepsilon_k<\frac\varepsilon2$ for $k>N$. If $M|t-s|<\frac\varepsilon2$, then $|x_k(t)-x_k(s)|<\varepsilon$ for all $k>N$. The finitely many functions $x_1,\dots,x_N$ are continuous at $t$, so a smaller neighbourhood of $t$ serves for them too. The values lie in the compact ball $B$. By [[top.mapping.ascoli]] a subsequence converges uniformly to a continuous function $J\to B$.
+
+  *Step 2.* The limit $x$ of a uniformly convergent subsequence is a solution. It is continuous with values in $B$. By [[top.compact.heine-cantor]] $F$ is uniformly continuous on $J\times B$. So $F(s,x_k(s))$ converges to $F(s,x(s))$ along the subsequence, uniformly in $s$. Hence the integrals converge, and
+  $$x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds\qquad\text{for all }t\in J.$$
+  By [[ana.integral.antiderivative]] $x$ is differentiable with $x'(t)=F(t,x(t))$, and $x(t_0)=x_0$.
+
+  *Step 3.* If there is only one solution $x$, the whole sequence converges to it. Otherwise there are $\eta>0$ and a subsequence whose members all have at least the distance $\eta$ from $x$. This subsequence satisfies the hypotheses too. By Step 1 a part of it converges uniformly, and by Step 2 the limit is a solution. It has at least the distance $\eta$ from $x$. So it is a second solution, a contradiction.
+
+  *Step 4.* The set of all solutions is compact. A solution satisfies the integral equation, by [[ana.integral.antiderivative]]. So a sequence of solutions is a sequence of attempts with $\varepsilon_k=0$. By Steps 1 and 2 a subsequence converges uniformly to a solution. This is compactness for a metric space. The map $x\mapsto x(t)$ is continuous for the greatest distance. So its image is compact. $\blacksquare$
+
+  *Remarks*
+
+  Step 3 gives no estimate of the error. It uses only that the attempts have limits and that there is only one place for them to go. If there is no solution at all, (a) and (b) show that there are no such attempts.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.attempts
+requires:
+- atom: top.mapping.ascoli
+  capability: apply
+  reason: A common margin and bounded values give a convergent subsequence.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: The law is uniformly continuous on a compact set.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: A continuous solution of the integral equation is a solution of the differential equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A subsequence converges uniformly.
+  title: The attempts have a common margin
+- id: s2
+  output: The limit $x$ of a uniformly convergent subsequence is a solution.
+  title: Limits are solutions
+- id: s3
+  output: If there is only one solution $x$, the whole sequence converges to it.
+  title: If there is only one solution
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The set of all solutions is compact.
+  title: The set of the solutions
+  after:
+  - s1
+  - s2

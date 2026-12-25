@@ -1,0 +1,28 @@
+id: top.mapping.compact-films
+kind: statement
+cluster: top-mapping
+status: draft
+title: A film over a compact place is a path of maps
+gist: Over a compact space a map depends continuously on a parameter for the greatest distance exactly if its value
+  is continuous in place and parameter together.
+body: |-
+  Let $K$ be a nonempty compact space and $Y$ a metric space with the distance $d$. For continuous maps $f,g:K\to Y$ let
+  $$D(f,g)=\max_{x\in K}d(f(x),g(x)).$$
+
+  (a) This is a distance on the set $C(K,Y)$ of all continuous maps $K\to Y$.
+
+  (b) Let $Z$ be a topological space and let $a:Z\to C(K,Y)$ be any function. Then $a$ is continuous for the distance $D$ if and only if the map
+  $$K\times Z\to Y,\qquad(x,z)\mapsto a(z)(x)$$
+  is continuous.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.product-map
+  capability: read
+  reason: The product topology on place and parameter.
+relations:
+- relation: illuminates
+  target: top.family.split
+  reason: Here the target has a distance, and the topology on the maps is given by the greatest distance.

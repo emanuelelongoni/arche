@@ -1,0 +1,64 @@
+id: top.mapping.countably-many-kinds.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: A finite table of fractions fixes the kind
+gist: Note rational approximations of the values at finitely many points that are dense enough, and two maps with
+  the same table are never opposite.
+body: |-
+  *The idea*
+
+  Two maps whose values differ by less than $2$ are homotopic. This is a generous bound. So it is enough to know a map very roughly.
+
+  *The argument*
+
+  *Step 1.* For each $m\ge1$ there is a finite set $E_m\subseteq K$ such that each point of $K$ has a distance less than $\frac1m$ to a point of $E_m$ [[top.compact.three-forms]]. For a continuous $f:K\to S^n$ there are $m\ge1$ and a function $q:E_m\to\mathbb Q^{n+1}$ such that
+  $$|f(x)-f(y)|\le\tfrac13\text{ if }d(x,y)<\tfrac1m,\qquad|f(p)-q(p)|\le\tfrac13\text{ for }p\in E_m.$$
+  The number $m$ exists by [[top.compact.heine-cantor]], and the function $q$ exists because the rational numbers are dense in $\mathbb R$. Call $(m,q)$ a *table* of $f$.
+
+  *Step 2.* If $f$ and $g$ have a common table $(m,q)$, they are homotopic. Let $x\in K$ and choose $p\in E_m$ with $d(x,p)<\frac1m$. Then
+  $$|f(x)-g(x)|\le|f(x)-f(p)|+|f(p)-q(p)|+|q(p)-g(p)|+|g(p)-g(x)|\le\tfrac43<2.$$
+  Now use [[top.mapping.never-opposite]] (a).
+
+  *Step 3.* There are at most countably many classes. For each $m$ there are countably many functions from the finite set $E_m$ to the countable set $\mathbb Q^{n+1}$. So there are countably many tables. Give each class a table of one of its members. By Step 2 different classes get different tables. $\blacksquare$
+
+  *Remarks*
+
+  For $K=S^1$ and $n=1$ there are infinitely many classes, one for each integer, [[top.loops.degree-homotopy]] (a).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.countably-many-kinds
+requires:
+- atom: top.mapping.never-opposite
+  capability: apply
+  reason: Maps with a distance less than two are homotopic.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: A continuous map on a compact metric space is uniformly continuous.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: A compact metric space has a finite set of points that comes close to every point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $m\ge1$ there is a finite set $E_m\subseteq K$ such that each point of $K$ has a distance less
+    than $\frac1m$ to a point of $E_m$ [[top.compact.three-forms]].
+  title: A table for each map
+- id: s2
+  output: If $f$ and $g$ have a common table $(m,q)$, they are homotopic.
+  title: The same table, the same class
+  after:
+  - s1
+- id: s3
+  output: There are at most countably many classes.
+  title: The tables can be put on a list
+  after:
+  - s2

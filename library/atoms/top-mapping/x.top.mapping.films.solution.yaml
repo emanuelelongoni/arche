@@ -1,0 +1,44 @@
+id: x.top.mapping.films.solution
+kind: solution
+cluster: top-mapping
+status: draft
+title: Uniform continuity is a common margin for all places
+gist: On the whole line the greatest distance asks for one margin at all places, which is uniform continuity.
+body: |-
+  *The answer*
+
+  (a) holds for every continuous $\varphi$. In (b) the family is continuous exactly if $\varphi$ is uniformly continuous. In (c) the first sentence holds, and the answer to the question is no.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map $(x,t)\mapsto\varphi(x+t)$ is continuous on $[0,1]\times\mathbb R$. Use [[top.mapping.compact-films]] (b).
+
+  *Step 2.* In (b) the family is continuous if and only if $\varphi$ is uniformly continuous. The number $\sup_x|\varphi(x+t)-\varphi(x+s)|$ is the least upper bound of all $|\varphi(u)-\varphi(v)|$ with $u-v=t-s$. That it is small whenever $|t-s|$ is small is uniform continuity. Conversely, let the family be continuous at $s=0$. For $\varepsilon>0$ there is $\delta>0$ with $|\varphi(x+t)-\varphi(x)|<\varepsilon$ for all $x$ and all $|t|<\delta$. This is uniform continuity again. For $\varphi(x)=\sin(x^2)$ the family is not continuous. The numbers $u=\sqrt{2\pi k+\frac\pi2}$ and $v=\sqrt{2\pi k}$ come as close as one likes for large $k$, and $\varphi(u)-\varphi(v)=1$.
+
+  *Step 3.* Part (c) holds as claimed. By [[top.mapping.compact-films]] (b) the greatest distance of $g(\cdot,t)$ and $g(\cdot,s)$ tends to $0$ for $t\to s$, and the integrals differ by at most this distance. For the question let $g(x,0)=0$ and $g(x,t)=\frac x{t^2}e^{-x/t}$ for $t>0$. For each fixed $t$ this is continuous in $x$. For fixed $x>0$ it tends to $0$ for $t\to0$, and for $x=0$ it is $0$. But
+  $$\int_0^1\frac x{t^2}e^{-x/t}\,dx=1-\bigl(1+\tfrac1t\bigr)e^{-1/t}\to1\qquad(t\to0),$$
+  and the integral for $t=0$ is $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.mapping.films
+requires:
+- atom: top.mapping.compact-films
+  capability: apply
+  reason: A film over a compact space is a path of maps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The interval
+- id: s2
+  output: In (b) the family is continuous if and only if $\varphi$ is uniformly continuous.
+  title: The line
+- id: s3
+  output: Part (c) holds as claimed.
+  title: The integral

@@ -1,0 +1,24 @@
+id: top.mapping.false-kinds.witness
+kind: witness
+cluster: top-mapping
+status: draft
+title: One point, and the sequences of zeros and ones
+gist: A path in the space of sequences of zeros and ones is constant, so each point is a class of its own.
+body: |-
+  Let $K$ be a space with one point, and let $Y=\{0,1\}^{\mathbb N}$ be the space of all sequences of zeros and ones with the product topology. It is compact and has a distance. A map $K\to Y$ is a point of $Y$, and a homotopy is a path in $Y$. Each coordinate of a path is a continuous map from $[0,1]$ to the discrete space $\{0,1\}$. So it is constant, and every path is constant. Hence each point of $Y$ is a class of its own, and $Y$ is not countable.
+
+  *What fails*
+
+  In a sphere any two points that are close are joined by a short arc. In $Y$ there are different points as close as one likes, and no two different points are joined by a path.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.mapping.false-kinds
+requires:
+- atom: top.compact.cantor
+  capability: read
+  reason: The space of all sequences of zeros and ones.
+parts:
+- id: what-fails
+  title: What fails

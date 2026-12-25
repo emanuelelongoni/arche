@@ -1,0 +1,55 @@
+id: top.mapping.wishes.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: Which pictures of a film grant a wish?
+gist: The parameters at which a compact set is sent into an open one form an open set by the tube lemma.
+body: |-
+  *The idea*
+
+  Ask of each picture $g_z$ of a film whether it sends $K$ into $U$. The tube lemma says that the answer yes stays yes for nearby $z$. So these questions are allowed, and they turn out to be enough.
+
+  *The argument*
+
+  *Step 1.* The compact-open topology lets every film pass. Let $g:X\times Z\to Y$ be a film. It is enough that for each $K$ and $U$ the set of all $z$ with $g_z(K)\subseteq U$ is open. Let $z_0$ be in this set. The set $g^{-1}(U)$ is open and contains $K\times\{z_0\}$. By [[top.family.tube]] there is an open $W$ around $z_0$ with $K\times W\subseteq g^{-1}(U)$. So $g_z(K)\subseteq U$ for all $z\in W$.
+
+  *Step 2.* A topology that lets only films pass contains all sets $S(K,U)$. This follows from Step 1 and [[top.mapping.one-topology]] (b).
+
+  *Step 3.* If $X$ is a locally compact Hausdorff space, the compact-open topology lets only films pass. By [[top.mapping.one-topology]] (a) it is enough that the evaluation is continuous. Let $f(x)\in U$ with $U$ open. The set $f^{-1}(U)$ is open and contains $x$. By [[top.family.shrink]] there is an open $V$ around $x$ whose closure $K$ is compact and lies in $f^{-1}(U)$. Then $f\in S(K,U)$. For $y\in V$ and $h\in S(K,U)$ we have $h(y)\in U$. So the evaluation sends the neighbourhood $V\times S(K,U)$ of $(x,f)$ into $U$. With Step 1 and [[top.mapping.one-topology]] (c) the last sentence of the statement follows. $\blacksquare$
+
+  *Remarks*
+
+  In Step 3 the Hausdorff property is used only to find a compact neighbourhood of $x$ inside $f^{-1}(U)$. It is enough that every neighbourhood of a point contains a compact neighbourhood of it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.wishes
+requires:
+- atom: top.family.tube
+  capability: apply
+  reason: An open set around $K\times\{z_0\}$ contains a tube.
+- atom: top.family.shrink
+  capability: apply
+  reason: In a locally compact Hausdorff space each neighbourhood of a point contains a compact one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The compact-open topology lets every film pass.
+  title: Every film passes
+- id: s2
+  output: A topology that lets only films pass contains all sets $S(K,U)$.
+  title: The wishes are forced
+  after:
+  - s1
+- id: s3
+  output: If $X$ is a locally compact Hausdorff space, the compact-open topology lets only films pass.
+  title: Only films pass
+  after:
+  - s1

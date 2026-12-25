@@ -1,0 +1,64 @@
+id: top.mapping.locally-compact.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: Tents over points that run away
+gist: Fix the neighbourhood first, and then put narrow tents inside it over points of a sequence that converges
+  nowhere.
+body: |-
+  *The idea*
+
+  If evaluation is continuous, somebody has to choose a neighbourhood $U$ of the point before the functions come. If $U$ is not compact, there is a sequence in it that converges nowhere. Tents over these points disappear from the view of every inhabitant of $X$, but they stay high inside $U$.
+
+  *The argument*
+
+  *Step 1.* Let $x_1,x_2,\dots$ be a sequence in $X$ without a convergent subsequence. Let $f_n(x)=\max(0,2-n\,d(x,x_n))$, and let $f_\infty=0$. Then $(x,n)\mapsto f_n(x)$ is a film with the parameter space $Z=\{1,2,3,\dots,\infty\}$. A subset of $Z$ is open if it does not contain $\infty$ or if its complement is finite. At $(x,n)$ with $n\ne\infty$ the film is continuous, because $\{n\}$ is open in $Z$ and $f_n$ is continuous. Let $x\in X$. There are $\varepsilon>0$ and $N$ with $d(x,x_n)\ge2\varepsilon$ for all $n\ge N$, because otherwise a subsequence would converge to $x$. Let also $N\varepsilon>2$. If $d(y,x)<\varepsilon$ and $n\ge N$, then $d(y,x_n)>\varepsilon>\frac2n$ and $f_n(y)=0$. So the film is $0$ on a neighbourhood of $(x,\infty)$.
+
+  *Step 2.* If some point $x_0$ of $X$ has no compact neighbourhood, there is no topology as in (a). Suppose that there is one. By [[top.mapping.one-topology]] (a) the evaluation is continuous. Its value at $(x_0,0)$ is $0$. So there are an open $U$ around $x_0$ and an open $W$ around the function $0$ in $C(X,\mathbb R)$ such that $|f(x)|<1$ for all $x\in U$ and $f\in W$. Let $B\subseteq U$ be a closed ball around $x_0$ with a positive radius. It is not compact. By [[top.compact.three-forms]] it contains a sequence $x_1,x_2,\dots$ without a subsequence that converges in $B$. Since $B$ is closed, no subsequence converges in $X$. Take the film of Step 1. The topology lets it pass, so $f_n\in W$ for some $n\ne\infty$. But $x_n\in U$ and $f_n(x_n)=2$, a contradiction.
+
+  *Step 3.* If each point of $X$ has a compact neighbourhood, the compact-open topology is as required in (a). A metric space is a Hausdorff space, so this is [[top.mapping.wishes]] (a) and (c).
+
+  *Step 4.* In $\mathbb Q$ and in $E$ no point has a compact neighbourhood. A compact neighbourhood of a point contains a closed ball around it, and this ball is a closed subset of a compact set, so it is compact. In $\mathbb Q$ every closed ball contains a sequence that converges to an irrational number, and no subsequence of it converges in $\mathbb Q$. In $E$ every closed ball of positive radius is the image of the closed unit ball under a homeomorphism $x\mapsto x_0+rx$. The closed unit ball is not compact by [[top.compact.riesz-ball]] (c). $\blacksquare$
+
+  *Remarks*
+
+  The order of the choices in Step 2 is the whole proof. For each single tent a smaller neighbourhood of $x_0$ would avoid it. But $U$ is chosen before the tents.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.locally-compact
+requires:
+- atom: top.mapping.wishes
+  capability: apply
+  reason: On locally compact Hausdorff spaces the compact-open topology is right.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: A metric space that is not compact has a sequence without a convergent subsequence.
+- atom: top.compact.riesz-ball
+  capability: apply
+  reason: The closed unit ball is compact only in finite dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $x_1,x_2,\dots$ be a sequence in $X$ without a convergent subsequence.
+  title: Narrow tents over a sequence that converges nowhere form a film
+- id: s2
+  output: If some point $x_0$ of $X$ has no compact neighbourhood, there is no topology as in (a).
+  title: No topology without compact neighbourhoods
+  after:
+  - s1
+- id: s3
+  output: If each point of $X$ has a compact neighbourhood, the compact-open topology is as required in (a).
+  title: The other direction
+- id: s4
+  output: In $\mathbb Q$ and in $E$ no point has a compact neighbourhood.
+  title: The rational numbers and spaces of infinite dimension
+  after:
+  - s2

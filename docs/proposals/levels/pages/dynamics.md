@@ -291,7 +291,7 @@ Take a step that is continuously differentiable near the point. If its derivativ
 3. **When is there a change of coordinates?** 3 atoms.
    - *Needs, traced:* [What is a rotation number?](#circle) · [Where does an irrational rotation send a point?](#circle)
 4. **What do families of circle maps do?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How much of such a function decides all of it?](analysis.md#holomorphic)
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [Why is uniform convergence the right notion?](analysis.md#function-limits) · [How much of such a function decides all of it?](analysis.md#holomorphic)
 
 <a id="interval"></a>
 

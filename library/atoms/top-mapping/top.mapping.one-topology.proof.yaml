@@ -1,0 +1,48 @@
+id: top.mapping.one-topology.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: The set of all maps is its own parameter space
+gist: Use the set of maps itself as space of parameters, and the identity as the family.
+body: |-
+  *The idea*
+
+  The conditions speak about all spaces of parameters. One of them is the set of maps itself. For it the family is the identity, and the film is the evaluation.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let the topology $\mathcal T$ let only films pass. Take $Z=C(X,Y)$ with $\mathcal T$ and let $a$ be the identity, which is continuous. Its film $(x,f)\mapsto f(x)$ is continuous. Conversely let the evaluation $e$ be continuous and let $a:Z\to C(X,Y)$ be continuous. Then $(x,z)\mapsto(x,a(z))$ is continuous, and $a(z)(x)=e(x,a(z))$ is continuous in $(x,z)$.
+
+  *Step 2.* Part (b) holds. Take $Z=C(X,Y)$ with the topology $\mathcal T$. By Step 1 the evaluation $X\times Z\to Y$ is a film. Its picture at the parameter $f$ is $f$. Since $\mathcal S$ lets this film pass, the identity from $C(X,Y)$ with $\mathcal T$ to $C(X,Y)$ with $\mathcal S$ is continuous. This says $\mathcal S\subseteq\mathcal T$.
+
+  *Step 3.* Part (c) holds. A topology as in (c) lets every film pass and lets only films pass. If $\mathcal S$ and $\mathcal T$ are two such topologies, Step 2 gives $\mathcal S\subseteq\mathcal T$ and $\mathcal T\subseteq\mathcal S$. $\blacksquare$
+
+  *Remarks*
+
+  The product topology is singled out in the same way, [[top.built.product-map]] (c).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.mapping.one-topology
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Evaluation is the film of the identity
+- id: s2
+  output: Part (b) holds.
+  title: Compare the two topologies
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: There is at most one
+  after:
+  - s2

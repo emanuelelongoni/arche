@@ -1,0 +1,44 @@
+id: x.top.mapping.missed-point.solution
+kind: solution
+cluster: top-mapping
+status: draft
+title: Find a map that is never opposite
+gist: A map that misses a point is never opposite to the constant at the opposite point.
+body: |-
+  *The answer*
+
+  (a) and (b) hold. In (c) there are $2^m$ classes for $n=0$ and one class for $n\ge1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $q\in S^n$ be a point that is not a value of $f$. Let $c$ be the constant map with the value $-q$. Then $f(x)\ne q=-c(x)$ for all $x$. Use [[top.mapping.never-opposite]] (a).
+
+  *Step 2.* Part (b) holds. Let $a(x)=-x$. The condition $f(x)\ne x$ says $f(x)\ne-a(x)$. Use the same statement.
+
+  *Step 3.* In (c) a homotopy between two maps on a discrete space is a choice of a path for each of the $m$ points. For $n=0$ the sphere consists of the two points $1$ and $-1$ with the discrete topology, and paths are constant. So all $2^m$ maps are in different classes. For $n\ge1$ any two points of $S^n$ are joined by a path. If they are not opposite, use [[top.mapping.never-opposite]] (a) for constant maps, and otherwise go by a third point. So all maps are homotopic. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.mapping.missed-point
+requires:
+- atom: top.mapping.never-opposite
+  capability: apply
+  reason: Maps to a sphere that are never opposite are homotopic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A missed point
+- id: s2
+  output: Part (b) holds.
+  title: No fixed point
+- id: s3
+  output: In (c) a homotopy between two maps on a discrete space is a choice of a path for each of the $m$ points.
+  title: Finitely many points
+  after:
+  - s1

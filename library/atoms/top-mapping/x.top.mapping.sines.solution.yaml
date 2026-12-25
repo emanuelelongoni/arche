@@ -1,0 +1,43 @@
+id: x.top.mapping.sines.solution
+kind: solution
+cluster: top-mapping
+status: draft
+title: Nested intervals on which the sines disagree
+gist: If the frequencies grow fast, one finds nested intervals on which the values are alternately at least one
+  half and at most minus one half.
+body: |-
+  *The answer*
+
+  In (a) the functions have a common margin exactly at the points $x<1$. In (b) and (c) the claims hold.
+
+  *The argument*
+
+  *Step 1.* The powers have a common margin at $x$ if and only if $x<1$. Let $x<r<1$. For $y\le r$ all $k\ge1$ satisfy $|y^k-x^k|\le k\,r^{k-1}|y-x|$, and the numbers $kr^{k-1}$ are bounded. This is a common margin. At $x=1$ let $y<1$. Then $1-y^k>\frac12$ for large $k$, however close $y$ is to $1$.
+
+  *Step 2.* A subsequence of the $G_k$ converges uniformly. We have $|G_k(x)-G_k(y)|\le|x-y|$ and $|G_k|\le1$. Use [[top.mapping.ascoli]].
+
+  *Step 3.* No subsequence of the $h_j$ converges at every point. A subsequence that converges at a point still does so if members are left out. So we may assume that it is $h_{j_1},h_{j_2},\dots$ with $j_{i+1}\ge j_i+3$. The function $h_j$ has the period $2^{1-j}$. In each full period it is at least $\frac12$ on an interval that has a third of the length, and at most $-\frac12$ on another one. We choose closed intervals $I_1\supseteq I_2\supseteq\cdots$ in $[0,1]$ such that $I_i$ has the length $\frac13\cdot2^{1-j_i}$, and $h_{j_i}\ge\frac12$ on $I_i$ for odd $i$ and $h_{j_i}\le-\frac12$ on $I_i$ for even $i$. For $I_1$: if $j_1\ge1$, the interval $[0,1]$ contains a full period. If $j_1=0$, leave the first member out. Let $I_i$ be chosen. The period of the next function is $2^{1-j_{i+1}}\le\frac18\cdot2^{1-j_i}$. Two such periods are shorter than $I_i$. So $I_i$ contains a full period, and in it an interval $I_{i+1}$ as required. There is a point $x$ in all $I_i$. The values $h_{j_i}(x)$ are alternately at least $\frac12$ and at most $-\frac12$, so they do not converge. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.mapping.sines
+requires:
+- atom: top.mapping.ascoli
+  capability: apply
+  reason: A common margin and bounded values give a compact closure.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The powers have a common margin at $x$ if and only if $x<1$.
+  title: Powers
+- id: s2
+  output: A subsequence of the $G_k$ converges uniformly.
+  title: Antiderivatives
+- id: s3
+  output: No subsequence of the $h_j$ converges at every point.
+  title: Sines

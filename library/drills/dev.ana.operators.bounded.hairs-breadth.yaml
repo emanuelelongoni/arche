@@ -13,8 +13,8 @@ piles:
       needs: [], world: polynomials, load: 1, belief: Every linear map is continuous.}
     form: choice
     many: true
-    question: The length of a polynomial $p$ is its largest height above or below the axis for $0 \le x \le 1$. Which of
-      these linear maps are continuous?
+    question: The length of a polynomial $p$ is the largest value of $|p(x)|$ for $0 \le x \le 1$. Which of these linear
+      maps are continuous?
     options:
     - $p \mapsto p\left(\frac12\right)$
     - $p \mapsto p(0) - p(1)$
@@ -133,9 +133,9 @@ piles:
   title: Closed, or everywhere
   show: 2
   place: after "at almost no cost"
-  note: '*Look for a short vector with the value $1$.* Write the equation as $f(x) = 0$. If there are vectors with $f(y)
-    = 1$ as short as you like, every point has solutions as close as you like. If all of them have at least the length $r$,
-    no point $x$ is closer to a solution than $r \cdot |f(x)|$.'
+  note: '*Look for a short vector with the value $1$.* Write the equation as $f(x) = 0$. If there are such vectors as short
+    as you like, every point has solutions as close as you like. If they all have at least the length $r$, no solution is
+    closer to $x$ than $r \cdot |f(x)|$.'
   items:
   - id: dev.ana.operators.bounded.hairs-breadth/closed-or-everywhere
     marks: {purpose: closed-kernel-means-continuous, capability: recognise, about: [ana.operators.closed-kernel], needs: [],

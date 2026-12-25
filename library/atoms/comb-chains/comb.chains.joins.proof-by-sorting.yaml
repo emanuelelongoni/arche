@@ -1,0 +1,52 @@
+id: comb.chains.joins.proof-by-sorting
+kind: proof
+cluster: comb-chains
+status: draft
+title: Inclusion and exclusion, sorted
+gist: Subtract the totals of the coatoms, add those of their meets two by two, and so on, and then collect equal
+  meets.
+body: |-
+  *The idea*
+
+  Everything that is not at the top lies below some coatom. So take the totals of the coatoms away, and repair what was taken away too often.
+
+  *The argument*
+
+  Let $g:L\to\mathbb Z$ be any function, and let $f(y)=\sum_{z\le y}g(z)$. Let $K$ be the set of coatoms, and write $\bigwedge S$ for the meet of a set $S\subseteq K$.
+
+  *Step 1.* We have $g(1)=\sum_{S\subseteq K}(-1)^{|S|}f\bigl(\bigwedge S\bigr)$. An element $z$ lies below $\bigwedge S$ or is equal to it exactly if $z\le c$ for all $c\in S$. So $g(z)$ occurs in the sum with the coefficient $\sum(-1)^{|S|}$ over all subsets $S$ of $K_z=\{c\in K:z\le c\}$. For $z=1$ this set is empty, and the coefficient is $1$. For $z\ne1$ a maximal element of the finite set of all $w$ with $z\le w<1$ is a coatom. So $K_z$ is not empty, and the coefficient is $0$ by [[comb.count.even-odd]].
+
+  *Step 2.* Part (b) holds. For $x\in L$ let $w(x)$ be the sum of $(-1)^{|S|}$ over all $S\subseteq K$ with $\bigwedge S=x$. Collecting equal meets in the first step gives $g(1)=\sum_xw(x)f(x)$. By part (a) of [[comb.order.mobius]] also $g(1)=\sum_x\mu(x,1)f(x)$, and every function $f:L\to\mathbb Z$ comes from some $g$. Take the function $f$ that is $1$ at $x$ and $0$ elsewhere. This gives $w(x)=\mu(x,1)$.
+
+  *Step 3.* Part (a) holds. Reverse the order of $L$. By part (b) of [[comb.order.mobius]] the function $\mu$ counts chains by their number of steps, and a chain read from the other end has as many steps. So (a) is (b) for the reversed order. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.chains.joins
+requires:
+- atom: comb.order.mobius
+  capability: apply
+  reason: The weights are determined, so the collected signs are these weights.
+- atom: comb.count.even-odd
+  capability: apply
+  reason: A set that is not empty has as many even subsets as odd ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $g(1)=\sum_{S\subseteq K}(-1)^{|S|}f\bigl(\bigwedge S\bigr)$.
+  title: The alternating sum
+- id: s2
+  output: Part (b) holds.
+  title: Collect equal meets
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: From the bottom
+  after:
+  - s2

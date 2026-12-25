@@ -3,7 +3,7 @@
 // forgets, and work on what stands on a reading keeps it alive as much as in the answers of Junyi Academy.
 // Results: docs/proposals/next/evidence.md.
 //
-// The ways to compare may be named by a part of their names; all of them take about ten minutes.
+// The ways to compare may be named by a part of their names; all of them take about twenty minutes.
 //
 //   node scripts/simulate-study.mjs [learners] [days] [part of a name]
 import { availableParallelism } from "node:os";
@@ -23,16 +23,18 @@ const WAYS = {
   "check-up after 3 readings": { reviews: true, check: (c) => c.read >= 3 },
   "check-up after 5 readings": { reviews: true, check: (c) => c.read >= 5 },
   "check-up after 8 readings": { reviews: true, check: (c) => c.read >= 8 },
-  "6 readings or two weeks": { reviews: true, check: (c) => doubtful(c.d, c.b, c.log, c.s, c.now) !== null },
+  "check-up after 6 readings": { reviews: true, check: (c) => c.read >= 6 },
+  "12 readings or four weeks": { reviews: true, check: (c) => doubtful(c.d, c.b, c.log, c.s, c.now) !== null },
 };
 // The way of the page once more, with learners who are not as the calculation expects.
-const PAGE = WAYS["6 readings or two weeks"];
+const PAGE = WAYS["12 readings or four weeks"];
 Object.assign(WAYS, {
   "learners: knew much before": { ...PAGE, knew: [0.4, 0.95] },
   "learners: knew here and there": { ...PAGE, scattered: true },
   "learners: learn elsewhere too": { ...PAGE, elsewhere: 2 },
   "learners: half does not stay": { ...PAGE, takes: 0.5 },
 });
+for (const [name, way] of Object.entries(WAYS).filter(([n]) => n.startsWith("learners"))) WAYS[`${name}, no check-ups`] = { ...way, check: null };
 const CHOSEN = Object.entries(WAYS).filter(([name]) => name.includes(isMainThread ? (process.argv[4] ?? "") : workerData.part));
 const TREES = ["linear", "rings", "fields", "numbers"];
 const SETS = 300;

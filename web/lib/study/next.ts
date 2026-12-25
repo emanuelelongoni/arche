@@ -402,7 +402,7 @@ export const TAKES = { back: 2, assess: 6, write: 10, step: 10 };
 /** More than so many questions about old things in one go would be a chore. */
 const MOST_BACK = 6;
 /** After so many readings since the last assessment, or so many days with any, a few questions are worth their time. */
-const CHECK = { readings: 6, days: 14 };
+const CHECK = { readings: 12, days: 28 };
 
 /** The subject about which most is doubtful: read since and answered only on its own page, or faded. Null if none is. */
 export function mostDoubt(d: NextData, b: Belief, log: Logged[]): number | null {
@@ -415,9 +415,10 @@ export function mostDoubt(d: NextData, b: Belief, log: Logged[]): number | null 
   return most > 0 ? n.indexOf(most) : null;
 }
 /**
- * The subject in which a check is due, or null. Measured on invented learners (docs/proposals/next/evidence.md), when
- * exactly it comes matters little; that it comes at all matters much. So it follows the work and not the calendar:
- * after some readings, or after two weeks in which there was at least one. Who does not study is asked nothing.
+ * The subject in which a check is due, or null. For invented learners (docs/proposals/next/evidence.md) it changes
+ * little whether and when it comes, since every reading brings answers of its own. It stays, but seldom, for readers
+ * who leave out the questions or learn elsewhere, which nobody has measured. It follows the work and not the calendar:
+ * after some readings, or after four weeks in which there was at least one. Who does not study is asked nothing.
  */
 export function doubtful(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null {
   const since = s.ended ?? (log.length ? log[0].at - 1 : now);

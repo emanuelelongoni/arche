@@ -94,16 +94,18 @@ test("before a subject that builds on another there are a few questions, and non
   assert.deepEqual(first(s), { kind: "assess", scope: "before:b", why: "begin" });
 });
 
-test("a check follows the work: after six readings, or after two weeks with any, and never without", () => {
-  const s = said({ ended: now - 20 * DAY });
-  const at = (l: Logged[], x = s) => doubtful(d, beliefOf(d, l, x, now), l, x, now);
+test("a check follows the work: after twelve readings, or after four weeks with any, and never without", () => {
+  const s = said({ ended: now - 40 * DAY });
+  const readings = chain("a", 0, 12, 0, []);
+  const long: NextData = { ...d, readings, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
+  const at = (l: Logged[], x = s) => doubtful(long, beliefOf(long, l, x, now), l, x, now);
   const read = (n: number, days: number) => Array.from({ length: n }, (_, i) => log(`a${i}/0`, days));
-  assert.equal(at(read(6, 1), said({ ended: now - 3 * DAY })), 0);
-  assert.equal(at(read(5, 1), said({ ended: now - 3 * DAY })), null);
+  assert.equal(at(read(12, 1), said({ ended: now - 3 * DAY })), 0);
+  assert.equal(at(read(11, 1), said({ ended: now - 3 * DAY })), null);
   assert.equal(at(read(1, 1)), 0);
   assert.equal(at([]), null);
   // What was read before the last assessment does not count again.
-  assert.equal(at(read(6, 30)), null);
+  assert.equal(at(read(12, 60)), null);
 });
 
 test("coming back asks something new: the same purpose after a mistake, another after a success", () => {

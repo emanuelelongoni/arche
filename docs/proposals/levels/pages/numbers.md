@@ -507,14 +507,6 @@ How many, how far apart, and in which classes.
 
 ### How are the primes spread among the numbers?
 
-1. **Why do they never end?** 5 atoms.
-2. **What does a binomial coefficient know about primes?** 5 atoms.
-3. **How many are there up to $x$?** 6 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does a binomial coefficient know about primes?](#primes-first) · [What is $e$?](analysis.md#series)
-4. **Which classes contain infinitely many?** 4 atoms.
-   - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
-5. **How large can a gap be?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Why do they never end?](#primes-first)
 Every number is built from primes, and one knows how many numbers there are. This limits the primes from below and from above, without looking for a single one. They never end, and their reciprocals pass every bound, but their share of the numbers goes to $0$. Up to $x$ there are about as many as $\frac x{\ln x}$ says, up to a constant factor. Between a number and its double there is always one, and still there are gaps as long as one likes. In which classes they lie, Euclid's idea decides only in part.
 
 *What belongs here.* A reading belongs if it says how many primes there are, where they lie or which remainders they leave, and if its proofs are finite counts and simple estimates. The zeta function and the prime number theorem, characters, averages of arithmetic functions and sieves have inquiries of their own.

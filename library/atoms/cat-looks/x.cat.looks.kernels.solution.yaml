@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* The rules are exactly the rules $\kappa_k(A)=\{q\in K^k:Aq\in W\}$ with a subspace $W$ of $K^n$, one for each $W$. Let $\mathcal C$ be the category with the objects $0,1,2,\dots$, in which an arrow $l\to k$ is a $k\times l$ matrix and arrows are composed by multiplying. The matrices with $n$ rows are the arrows into $n$. The subspaces $V$ of $K^k$, with $V\cdot Q=\{q:Qq\in V\}$, form a presheaf, because $V\cdot I=V$ and $(V\cdot Q)\cdot R=\{r:QRr\in V\}=V\cdot(QR)$. By [[cat.looks.lemma]] each rule is given by $W=\kappa_n(I_n)$, any subspace $W$ of $K^n$ occurs, and $\kappa_k(A)=W\cdot A$. The kernel belongs to $W=0$. The plane over the field with two elements has five subspaces: $0$, three lines and the plane. So there are five rules.
 
-  *Step 3.* There is no such $m$. For $k=1$ the bijection would give $2^m=2$, because $K^1$ has the two subspaces $0$ and $K^1$. So $m=1$. For $k=2$ there would be $2^2=4$ matrices for five subspaces. $\blacksquare$
+  *Step 3.* For the field with two elements there is no such $m$. For $k=1$ the bijection would give $2^m=2$, because $K^1$ has the two subspaces $0$ and $K^1$. So $m=1$. For $k=2$ there would be $2^2=4$ matrices for five subspaces. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -34,5 +34,12 @@ steps:
     each $W$.
   title: All rules
 - id: s3
-  output: There is no such $m$.
+  output: For the field with two elements there is no such $m$.
   title: Not tables
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/Kernels.lean
+  declaration: Arche.Lessons.Next.N6Looks.Kernels.solution
+  scope: 'All of (a), (b), (c), by the steps of the prose: the category of matrices, the presheaf of subspaces,
+    and the Yoneda lemma certified for cat.looks.lemma, which gives the rules as the subspaces W, each the value
+    at the identity matrix. The five subspaces of the plane and the two of the line are counted for every field
+    with two elements. In (c) the contradiction comes from the numbers for k = 1 and k = 2 alone, as in the prose.'

@@ -8,7 +8,7 @@ gist: In a set larger than all the test spaces one point gets only very large ne
 body: |-
   *The argument*
 
-  *Step 1.* There is an infinite set $M$ that is larger than every space in $\mathcal P$, and $Y=M\cup\{\infty\}$ has a topology in which a set $U$ is open exactly if $\infty\notin U$ or $Y\setminus U$ is smaller than $M$. For $M$ take the set of all subsets of the disjoint union of $\mathbb N$ and of all spaces in $\mathcal P$, which is larger than this union by Cantor's theorem. The union of open sets is open: if it contains $\infty$, then one of the sets does, and the complement of the union lies in the complement of this set. The intersection of two open sets $U,V$ that contain $\infty$ is open, because the union of two sets smaller than the infinite set $M$ is smaller than $M$. Let $X$ be the set $Y$ with the discrete topology and let $f$ be the identity map. It is continuous and bijective. It is not a homeomorphism, since $\{\infty\}$ is open in $X$ and not in $Y$.
+  *Step 1.* There is an infinite set $M$ that is larger than every space in $\mathcal P$, and $Y=M\cup\{\infty\}$ has a topology in which a set $U$ is open exactly if $\infty\notin U$ or $Y\setminus U$ is smaller than $M$. For $M$ take the set of all subsets of the disjoint union of $\mathbb N$ and of all spaces in $\mathcal P$, which is larger than this union by Cantor's theorem. The union of open sets is open: if it contains $\infty$, then one of the sets does, and the complement of the union lies in the complement of this set. The intersection of two open sets $U,V$ that contain $\infty$ is open, because the union of two sets smaller than the infinite set $M$ is smaller than $M$. Indeed, one of the two is at least as large as the other, and if it is infinite, the union has its size by [[set.size.square]], (b). If both are finite, so is the union. Let $X$ be the set $Y$ with the discrete topology and let $f$ be the identity map. It is continuous and bijective. It is not a homeomorphism, since $\{\infty\}$ is open in $X$ and not in $Y$.
 
   *Step 2.* If $P$ is in $\mathcal P$ and $g:P\to Y$ is continuous, then $g$ is also continuous as a map to $X$. The set $A=g(P)\setminus\{\infty\}$ is not larger than $P$, so it is smaller than $M$. Hence $V=Y\setminus A$ is open in $Y$, and $g^{-1}(V)=g^{-1}(\infty)$ is open in $P$. For each $B\subseteq M$ the set $B$ is open in $Y$, so $g^{-1}(B)$ is open too. Every subset of $Y$ is such a $B$ or $B\cup\{\infty\}$, so its inverse image is open. Because $f$ is the identity on the points, $h=g$ is the only map with $f\circ h=g$. This proves (a).
 
@@ -28,6 +28,12 @@ requires:
 - atom: top.limits.continuity
   capability: apply
   reason: Continuity is checked with inverse images of open sets.
+- atom: cat.transpose.cantor
+  capability: apply
+  reason: The set of all subsets is larger than the set.
+- atom: set.size.square
+  capability: apply
+  reason: Two sets that are smaller than an infinite set have together a size smaller than it.
 parts:
 - id: argument
   title: The argument
@@ -59,3 +65,9 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/Spaces.lean
+  declaration: Arche.Lessons.Next.N6Looks.Spaces.spaces
+  scope: 'Parts (a) and (b), with the same construction: M is the set of subsets of the disjoint union of the natural
+    numbers and of all test spaces, and Y is M with the point at infinity. The set of test spaces is a family indexed
+    by a set of the same universe. The remark on countable test spaces is not formalised.'

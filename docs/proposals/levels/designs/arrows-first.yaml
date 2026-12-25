@@ -23,7 +23,7 @@ readings:
     able:
       - decide whether a group is a separator, by looking for a homomorphism onto the integers
       - give two different arrows that a bad place cannot tell apart
-      - say why monic means injective wherever maps on points are the arrows and points tell them apart
+      - say why monic means injective on points wherever points tell arrows apart
       - read the vertices and the edges of a graph as arrows into it, and find its points
     needs:
       through-maps/what-can-cancelled: Monic and epic arrows, and testing an arrow by arrows put before it.
@@ -110,6 +110,7 @@ readings:
       opens/what-open-sets-keep: Open sets and continuous maps.
       without-distance/when-spaces-are-the-same: Homeomorphisms, and that a continuous bijection need not be one.
       sizes/what-always-larger: There is a set larger than all given ones, by Cantor's theorem.
+      sizes/how-two-injections-turned-into: Sizes are compared, and an infinite set and a smaller one have together the size of the first.
     helps:
       convergence/what-can-sequences-see: Convergence without distances, and spaces in which sequences are not enough.
     atoms: [cat.looks.spaces]
@@ -117,7 +118,7 @@ readings:
       terms: [top.limits.continuity]
       proofs: [cat.looks.spaces.proof]
     leads:
-      forgetting/what-mirror-of-sets: From outside, maps into two spaces recognise every homeomorphism. They do not yet determine the space. So it is worth asking what a thing looks like when all arrows are turned round.
+      forgetting/what-turning-all-arrows-round: From outside, maps into two spaces recognise every homeomorphism. They do not yet determine the space. So it is worth asking what a thing looks like when all arrows are turned round.
       convergence/how-does-one-converge-without-counting: Nets do see every topology. Their directed sets are not taken from a set that was fixed beforehand.
     note: >-
       Say in one sentence what it means that a sequence converges when there are no distances. Begin with the uncountable set and one more point whose
@@ -137,9 +138,9 @@ readings:
       arrows into $B$ are the arrows from $A$ to $B$. This is Yoneda's lemma, and it holds for any sets of values that can be carried backwards along arrows, in
       place of the arrows into $B$.
     opening: >-
-      A machine takes any table of numbers with three rows, of any width, and returns a table of the same width with two rows. You are told only this: adding,
-      doubling, repeating, striking out and exchanging columns may be done before the machine or after it, with the same result. Nobody says that the machine
-      calculates at all. How many experiments show everything that it will ever do?
+      A machine takes any table of numbers with three rows, of any width, and returns a table of the same width with two rows. You are told only this: adding
+      columns, multiplying a column by any number, repeating, striking out and exchanging columns may be done before the machine or after it, with the same
+      result. Nobody says that the machine calculates at all. How many experiments show everything that it will ever do?
     able:
       - find the matrix behind a rule on tables from one experiment, or a column operation that excludes one
       - explain why the row operations that turn $A$ into the identity turn the identity into $A^{-1}$
@@ -183,12 +184,12 @@ readings:
       Combining columns means multiplying by any matrix from the right, also one that changes the width. The wrong turn uses a machine with two rows in and two
       rows out, so say that the machine is changed. The category behind the tables has the widths $0,1,2,\dots$ as objects, and an arrow from $l$ to $k$ is a
       table with $k$ rows and $l$ columns. A presheaf needs one sentence: a set $P(S)$ for each $S$, and for $h:S\to T$ a map $x\mapsto x\cdot h$ from $P(T)$ to
-      $P(S)$, with $x\cdot1=x$ and $(x\cdot h)\cdot w=x\cdot(h\circ w)$. Show one whose values are no tables: the solutions of $Aq=0$ form a subspace, and every
-      rule of this kind asks whether $Aq$ lies in one fixed subspace. The mirror image, for arrows out of an object, is one sentence with a link. Do not tell
-      the story of the identity a fourth time as if it were new: it was met with matchings and with powers. New are two things, that the rules need not be
-      matchings and that the values need not be arrows. That a sequence of row operations is one matrix is known from elimination. New is the reason. The
-      picture: the machine, a wide table going in, the identity table beside it, and $M$ coming out. Problems: x.cat.looks.machines after the first half, and
-      x.cat.looks.kernels at the end.
+      $P(S)$, with $x\cdot1=x$ and $(x\cdot h)\cdot w=x\cdot(h\circ w)$. Show one whose values are no tables: the subspaces of the space of columns of height
+      $k$, where a table $Q$ sends $V$ to all $q$ with $Qq\in V$. The solutions of $Aq=0$ are one rule with such values. Which others there are is left to the
+      last problem. The mirror image, for arrows out of an object, is one sentence with a link. Do not tell the story of the identity a fourth time as if it
+      were new: it was met with matchings and with powers. New are two things, that the rules need not be matchings and that the values need not be arrows. That
+      a sequence of row operations is one matrix is known from elimination. New is the reason. The picture: the machine, a wide table going in, the identity
+      table beside it, and $M$ coming out. Problems: x.cat.looks.machines after the first half, and x.cat.looks.kernels at the end.
 
   - id: what-is-not-there
     question: Can one know all the arrows into something that does not exist?
@@ -208,8 +209,8 @@ readings:
     needs:
       arrows-first/why-knowing-all-maps-out: The lemma, for lists that are not the arrows into an object.
       best-solution/one-object-answers: Universal elements, and a question that no object answers.
+      line-gaps/what-missing-between-fractions: The fractions below the square root of two, and least upper bounds for the last part of the problem.
     helps:
-      line-gaps/what-missing-between-fractions: The set of fractions below the square root of two.
       arrows-first/points-see-everything: The vertices and the edges of a graph as arrows into it.
     atoms: [cat.looks.lemma, cat.universal.represented, cat.looks.graphs]
     shows:
@@ -224,9 +225,9 @@ readings:
       The wrong turn: "answers that never contradict each other come from something". Ask the hidden group about itself. Its identity would be one of the
       arrows, and all others would come from it, so all of them would be killed by its order. The arrow from the cyclic group with one element more is not. Use
       the statement on universal elements with the arrows turned round, and say so: here an element $x\in P(X)$ is universal if each $z\in P(S)$ is $x\cdot h$
-      for exactly one $h:S\to X$. Name the missing group at the end: the fractions modulo $1$. It does not exist among finite groups only. Subspaces are a list
-      without an object too, as the problem of the page on the lemma shows. The picture: arrows arriving from all sides at an empty middle, and below it the
-      line of fractions with everything to the left of $\sqrt2$ coloured and no last point. Problem: x.cat.looks.cut.
+      for exactly one $h:S\to X$. Name the missing group at the end: the fractions modulo $1$. It does not exist among finite groups only. Over the field with
+      two elements the subspaces are a list without an object too, as the problem of the page on the lemma shows. The picture: arrows arriving from all sides at
+      an empty middle, and below it the line of fractions with everything to the left of $\sqrt2$ coloured and no last point. Problem: x.cat.looks.cut.
 
   - id: calculate-without-elements
     question: May one calculate with elements where points are not enough?
@@ -236,8 +237,8 @@ readings:
       much stronger condition to have a section. And if a multiplication $M\times M\to M$ turns the arrows from every place into a group, then the inverse is an
       arrow, without any check.
     opening: >-
-      Take the real line, but let a neighbourhood of $x$ contain $x$ and reach only to the right of it. Addition is still continuous. Each number has its
-      opposite. And the change of sign is not continuous. Every law of a group holds at every point. What has gone wrong?
+      Take the real line, but let a set already count as a neighbourhood of $x$ if it contains $x$ and a short piece to the right of it. Addition is still
+      continuous. Each number has its opposite. And the change of sign is not continuous. Every law of a group holds at every point. What has gone wrong?
     able:
       - translate monic, isomorphism, product and section into statements on arrows from all places, and back
       - prove an equation between arrows by calculating with generalised elements
@@ -256,7 +257,7 @@ readings:
       examples: [cat.looks.false-one-place.witness, cat.looks.false-epic.witness]
       refutes: [cat.looks.false-one-place, cat.looks.false-epic]
     leads:
-      internal/what-group-inside-category: A group inside a category is the same as a group of arrows from every place, with products that agree with every change of place.
+      internal/what-group-inside-category: A group inside a category is the same as a group of arrows from every place, with products that agree with every change of place. Here the multiplication was given as an arrow. If only the products are given, it is the product of the two projections. No statement there says this yet.
       factorise/what-image-without-elements: Surjective needs another translation. One allows the place to be changed before an element is lifted. No statement there says this yet.
     note: >-
       The idea of the page is the inverse. The dictionary is a table with four lines. Three of them are definitions read aloud or known from earlier pages, so
@@ -264,6 +265,6 @@ readings:
       $2$ is a pause there: epic, and yet not surjective on arrows from all places. The wrong turn is already taken in the opening: the existence of inverses
       was tested from the space with one point only. An equation between continuous maps may be tested at points, and all equations of the line are true. What
       fails is that something exists. Resolve it by the look of the line at itself: the identity has no inverse among the continuous maps. Say what an open set
-      in the product of two spaces is. Prove the uniqueness and the two formulas of the statement on inverses, and quote that the five equations hold. The words
-      for a group inside a category may be explained as "the group laws written with arrows". The picture: the half-open neighbourhood of $0$ and its mirror
-      image, which is no neighbourhood. Problem: x.cat.looks.inverse-of-product.
+      in the product of two spaces is. Prove the uniqueness and the two formulas of the statement on inverses, quote that the five equations hold, and state the
+      converse, which the problem uses. The words for a group inside a category may be explained as "the group laws written with arrows". The picture: the
+      half-open neighbourhood of $0$ and its mirror image, which is no neighbourhood. Problem: x.cat.looks.inverse-of-product.

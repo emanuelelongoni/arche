@@ -1,0 +1,50 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: angles
+  title: Doubling, and other steps
+  question: |-
+    Put $2\cos40^\circ$ into a calculator, square and subtract $2$, and repeat. After three steps you are back, because each step doubles the angle. So the step moves the numbers $2\cos\frac{k\cdot360^\circ}9$ among themselves.
+
+    1. Do the same with $2\cos\frac{360^\circ}n$ for the odd numbers $n$ from $5$ to $25$. After how many steps are you back? Make a table. Explain the number of steps by calculating with angles, without a calculator.
+    2. How many different numbers $2\cos\frac{k\cdot360^\circ}n$ are there with $k$ and $n$ without a common factor? For which $n$ of your table does doubling reach all of them?
+    3. Tripling the angle is the step $x\mapsto x^3-3x$. Find the steps for four and five times the angle. For each $n$ of your table look for *one* step that reaches all the numbers. Then try $n=24$ and $n=63$.
+    4. State what you believe about which $n$ have such a step. What would it mean for the automorphisms of the field $\mathbb{Q}(2\cos\frac{360^\circ}n)$? Which facts on whole numbers would you need to prove it?
+  good:
+    - "The table is explained by remainders, with $k$ and $-k$ counted as the same."
+    - "An $n$ without a single step is found, with a proof that none exists for it."
+    - "It says how a step between numbers becomes an automorphism of a field, and what must be known for that."
+  note: |-
+    For $n=17$ there are eight numbers. Doubling reaches only four of them, tripling all eight.
+  why: |-
+    *Whole numbers and fields.* A question on remainders decides how a field can move in itself.
+- id: primes
+  title: What prime numbers know of a group
+  question: |-
+    A polynomial with integer coefficients can be read modulo a prime number $p$. There it may have more roots than before, and more factors.
+
+    Take $f=X^3-2$ and $g=X^3-3X+1$. Over $\mathbb{Q}$ both are irreducible. The splitting field of $f$ has six automorphisms, that of $g$ has three.
+
+    1. For all primes $p$ from $5$ to $50$ count the roots of $f$ and of $g$ modulo $p$. A short program helps. Make a table.
+    2. Which numbers of roots occur for $f$, and which for $g$? How often does each occur, roughly, if you go further, to all primes up to $1000$ or $10000$?
+    3. Now count something else. How many of the six permutations of three things fix no thing, exactly one, all three? And how many of the three permutations that move three things around in a circle? Compare.
+    4. State a conjecture on any polynomial over $\mathbb{Q}$ and its group. Test it on $X^4-2$, whose group is that of the symmetries of the square. Then use it in the other direction: guess from a table for $X^4+X+1$ how many elements its group has.
+  good:
+    - "The table was made for enough primes to separate chance from pattern, and it says how many."
+    - "The conjecture speaks of proportions and says what they are proportions of."
+    - "It says what to do with the few primes that divide something they should not."
+    - "In the last part it is clear what the table can show and what it cannot."
+  note: |-
+    The names to look for are Frobenius and Chebotarev. Frobenius proved what you see here. He conjectured a finer statement, and Chebotarev proved it. We quote both and prove neither.
+  why: |-
+    *An experiment.* You can measure a group with prime numbers, long before you know how to calculate it.
+- id: teach
+  title: Teach it to someone
+  question: |-
+    Someone knows what a symmetry of a square is, and what the solutions of an equation are. Write one page after which they can tell you what a symmetry of the solutions of $X^4=2$ is, and why there are eight and not $24$.
+
+    Then write three lines to yourself: what did you leave out, what did you put first, and which sentence was the hardest to write?
+  good:
+    - "A permutation that spoils an equation comes before the word symmetry."
+    - "It is honest about the second half: why the eight that remain really occur is explained, or it is said that this is the hard part."
+    - "The three lines name a real difficulty."
+  why: |-
+    *Teaching is a test.* To choose what comes first one has to know what depends on what.

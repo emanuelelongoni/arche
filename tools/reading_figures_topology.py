@@ -925,3 +925,66 @@ with Fig("discs", 196) as f:
     f.arrow(108, 146, 134, 146, 0, "h")
     f.path("M190 112C150 122 146 186 196 186C246 186 242 122 202 112", "l")
     ell(196, 112, 6, 2.4)
+
+
+# ---------------------------------------------------------------- What can sequences see?
+reading("dev.top.filters.first-countable.a-lamp-for-every-number")
+
+# An allowed picture and "all on"; the inspector looks at the marked lamps.
+with Fig("lamps", 104) as f:
+    seen, on = {4, 10, 11, 17, 25}, {1, 14, 21}
+    for y, lit in ((24, lambda k: k in seen or k in on), (66, lambda k: True)):
+        for k in range(30):
+            f.dot(12 + 8 * k, y, "a" if lit(k) else "c", 3)
+    for k in seen:
+        f.path(f"M{12 + 8 * k - 4} 90L{12 + 8 * k} 82L{12 + 8 * k + 4} 90", "l")
+        dashed(f, 12 + 8 * k, 32, 12 + 8 * k, 58, "h")
+
+# Sets that shrink towards a point, and a point chosen from each.
+with Fig("shrink", 156) as f:
+    c = (150, 80)
+    for k, r in enumerate((70, 52, 34, 15)):
+        ring(f, c[0], c[1], r)
+        t = (.47, .66, .4, .6)[k]
+        q = (70, 52, 34, 15, 4)[k + 1]
+        f.dot(*on_circle(c, (r + q) / 2, [t])[0], "c", 3.4)
+        f.text(c[0], c[1] - r + 13, f"_V_{'₁₂₃₄'[k]}", size=12) if k < 3 else None
+    f.dot(*c, "a", 4)
+
+# ---------------------------------------------------------------- What does a limit remember of a family?
+reading("dev.top.filters.filters-suffice.close-enough")
+
+# Four families; three members of each, one above the other.
+with Fig("families", 236) as f:
+    rows = (("_n_ → ∞", None), ("_t_ → ∞", ((90, 236), (130, 236), (170, 236))),
+            ("_t_ → 0 from the right", ((128, 210), (128, 176), (128, 150))),
+            ("_t_ → 0, without 0", ((46, 210), (80, 176), (106, 150))))
+    for k, (name, spans) in enumerate(rows):
+        y = 44 + 58 * k
+        f.text(128, y - 30, name, size=13)
+        if spans is None:
+            for j in range(3):
+                for n in range(3 * j, 13):
+                    f.dot(26 + 17 * n, y - 16 + 8 * j, "a", 2.6)
+        else:
+            f.line(16, y + 8, 240, y + 8, "h")
+            for j, (a, b) in enumerate(spans):
+                yy = y - 16 + 8 * j
+                if k == 3:
+                    f.line(a, yy, 125, yy, "l"); f.line(131, yy, b, yy, "l"); f.dot(128, yy, "c", 3)
+                    f.dot(a, yy, "c", 2.4); f.dot(b, yy, "c", 2.4)
+                else:
+                    f.line(a, yy, b, yy, "l"); f.dot(a, yy, "c", 2.4)
+                    if k == 2: f.dot(b, yy, "c", 2.4)
+            if k > 1: f.dot(128, y + 8, "a", 3)
+
+# Two points that cannot be kept apart: every open set around one meets every open set around the other.
+with Fig("sets", 116) as f:
+    a, b, y = (128, 42), (128, 74), 58
+    f.line(14, y, 118, y, "l"); f.line(138, y, 242, y, "l")
+    f.dot(*a, "a", 4); f.dot(*b, "a", 4)
+    f.text(128, 30, "_x_", size=13); f.text(128, 96, "_y_", size=13)
+    for x0, x1 in ((72, 118), (138, 184)):
+        f.raw(f'<rect class="wash" x="{x0}" y="{y - 8}" width="{x1 - x0}" height="16"/>')
+        f.line(x0, y, x1, y, "l")
+    f.text(95, y + 26, "_U_ ∩ _V_", size=13); f.text(161, y + 26, "_U_ ∩ _V_", size=13)

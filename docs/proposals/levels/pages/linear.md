@@ -178,7 +178,7 @@ Enough to tell any two vectors apart, and any two subspaces. A measurement is a 
 
 *What belongs here.* A reading belongs if it learns something about vectors, subspaces or maps from linear functionals. Functionals that come from a length or an angle belong with inner products.
 
-1. **Which measurements read off the coordinates?** 1 atoms.
+1. **Which measurements read off the coordinates?** **Exists:** `dev.lin.dual.basis.three-heights`. 1 atoms.
    - *Answer:* The dual vectors of the basis, one for each coordinate. If the basis is finite, they are a basis of the space of all linear functionals. Other bases of measurements are possible: on polynomials of degree less than $n$ the values at $n$ different points are one, so every linear measurement of such a polynomial is a weighted sum of samples. A dual vector depends on the other basis vectors too.
    - *Opening:* You want the area under a parabola between $0$ and $1$, and you may measure its height at three places. Take the heights at $0$, at $\frac12$ and at $1$, count the middle one four times, and divide the sum by $6$. This is the exact area for every parabola. Three heights fix the parabola, so they know the area somehow. But why is it always the same weighted sum?
    - *Afterwards the reader can* find the dual basis of a given basis, and expand a functional in it

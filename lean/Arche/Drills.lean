@@ -41,6 +41,7 @@ import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.SameSize
+import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
@@ -194,6 +195,7 @@ import Arche.Drills.Items.InsteadOfExponents
 import Arche.Drills.Items.WhatIsAValue
 import Arche.Drills.Items.InADenominator
 import Arche.Drills.Items.AroundAPrime
+import Arche.Drills.Items.HowMany
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -215,6 +217,8 @@ import Arche.Drills.Items.AllOrNone
 import Arche.Drills.Items.ConsistentChoices
 import Arche.Drills.Items.RootsCoincide
 import Arche.Drills.Items.WhichPermutations
+import Arche.Drills.Items.AsManyAsDegree
+import Arche.Drills.Items.WhatIsLeft
 import Arche.Drills.Items.FewSets
 import Arche.Drills.Items.SameSpace
 import Arche.Drills.Items.ArrowsBetween
@@ -240,8 +244,15 @@ import Arche.Drills.Items.TwoRails
 import Arche.Drills.Items.SameGraph
 import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
+import Arche.Drills.Items.HoldTogether
+import Arche.Drills.Items.LineOnce
+import Arche.Drills.Items.HowFewColours
 import Arche.Drills.Items.NoDents
 import Arche.Drills.Items.WhichNumbersAreWhole
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers
 import Arche.Drills.Items.MissingBorder
+import Arche.Drills.Items.WhatOrdinaryIntegersKnow
+import Arche.Drills.Items.SequencesSee
+import Arche.Drills.Items.CloseEnough
+import Arche.Drills.Items.TheCar

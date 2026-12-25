@@ -38,8 +38,8 @@ references:
 - grp.linear.o2-rotations-and-reflections
 annotations:
   uses_note:
-  - '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]];
-    the addition formulas.'
+  - '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]]; the addition
+    formulas.'
   packaging:
   - Direct computation.
 requires:
@@ -52,3 +52,12 @@ requires:
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Use closure and inverses to place the rotations as a subgroup of the isometries fixing the origin.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/RulesMatrices.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.RulesMatrices.matrixRules
+  scope: '(R1), (R2), (R3) for the matrices and for the maps of the plane, and all consequences: O₂, the set of
+    isometries fixing 0, is the set of maps underlying a group of permutations; SO₂ is an abelian subgroup of index
+    2; its complement, which is the coset of Ref(0), is the set of reflections; there is a homomorphism from O₂
+    onto {1,-1} whose value is the determinant of the matrix, with kernel SO₂; O₂ is not abelian. The rules come
+    from the addition formulas, (R3) first for p = 0 and then through Ref(p) = Rot(2p) Ref(0); non-commutativity
+    from Ref(0) and Rot(π/2). It imports our certificate of the theorem on O₂, which the prose cites.'

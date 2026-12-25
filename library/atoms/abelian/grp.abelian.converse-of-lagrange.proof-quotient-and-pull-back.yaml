@@ -20,17 +20,13 @@ source:
   last: 205
 cited_uses:
 - atom: grp.abelian.cauchy-abelian
-  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
 proves: grp.abelian.converse-of-lagrange
 scope_review: reconciled
 references:
@@ -56,3 +52,10 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: A subgroup of the quotient has a preimage containing the subgroup of order p.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/ConverseLagrange.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.ConverseLagrange.by_quotient
+  scope: 'Same statement as for proof-from-cyclic-factors. Strong induction on the order as in the atom: d = 1 gives
+    the trivial subgroup; otherwise a prime p divides d, the certified Cauchy theorem for abelian groups gives N
+    of order p, the induction hypothesis gives a subgroup Q of G/N of order d/p, and its preimage has order p times
+    d/p. The order of the preimage comes from the first isomorphism theorem and Lagrange (lemma card_preimage).'

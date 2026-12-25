@@ -857,8 +857,8 @@ hill_slope = .4 * 3.6 * math.cos(3.2)
 with Fig("hair", 160) as f:
     X, Y = lambda x: 14 + 228 * x, lambda y: 150 - 130 * y
     f.line(X(0), Y(0), X(1), Y(0), "h")
-    curve(f, ending(-hill_slope, 60), X, Y, 0, 1, "h", 200)
-    curve(f, ending(4.5 - hill_slope, 60), X, Y, 0, 1, "l", 200)
+    curve(f, ending(-hill_slope, 26), X, Y, 0, 1, "h", 200)
+    curve(f, ending(4.5 - hill_slope, 26), X, Y, 0, 1, "l", 200)
 
 with Fig("flat", 160) as f:
     X, Y = lambda x: 14 + 228 * x, lambda y: 150 - 130 * y

@@ -10,16 +10,16 @@ assumes: []
 
 Three instruments read a curve that you have drawn over the interval from $0$ to $1$. The first shows the height at the right end. The second shows the area under the curve. The third shows the slope at the right end.
 
-At night somebody exchanges your curve for another one. It is nowhere further from yours than [a hair's breadth][^hair]. You do not see the difference. Do the instruments see it?
-
-[^hair]: ![hair]
-  Two curves that are close to each other everywhere. At the right end one is flat and the other is steep.
+At night somebody exchanges your curve for another one. It is nowhere further from yours than a hair's breadth. You do not see the difference. Do the instruments see it?
 
 :::write guess line
 By how much can each of the three numbers change? Answer in one line for each instrument.
 :::
 
-The height changes by a hair's breadth at most, and so does the area, because the interval has the length $1$. But the slope can be anything. Whoever adds $\tfrac{x^n}{n}$ to a curve raises it nowhere by more than $\tfrac1n$, and yet the slope at $x = 1$ grows by $1$. Add a thousand times as much with a very large $n$, and the slope grows by $1000$, still within a hair's breadth.
+The height changes by a hair's breadth at most, and so does the area, because the interval has the length $1$. But [the slope can be anything][^hair]. Whoever adds $\tfrac{x^n}{n}$ to a curve raises it nowhere by more than $\tfrac1n$, and yet the slope at $x = 1$ grows by $1$. Add a thousand times as much with a very large $n$, and the slope grows by $1000$, still within a hair's breadth.
+
+[^hair]: ![hair]
+  Two curves that are close to each other everywhere. At the right end one is flat and the other is steep.
 
 This is strange, for the three instruments have much in common. If two curves are added, the numbers are added. If a curve is made three times as high, the numbers become three times as large. They are *linear maps*. In school every linear map $y = ax$ is continuous. Here is one that is not.
 
@@ -140,7 +140,7 @@ For the second part we use what linear algebra gave us as a present: [the values
 
 [^free]: [Any values on a basis](/read/dev.lin.bases.maps.any-values) belong to exactly one linear map. That there is a basis at all, even if no finite one, [needs the axiom of choice](/read/dev.lin.bases.existence.always-a-basis). The slope of polynomials needs no such help.
 
-So the freedom of linear algebra and the demand of analysis go together only as long as the directions are finitely many. After that, most of what can be prescribed is not continuous.
+So the freedom of linear algebra and the demand of analysis go together only as long as the directions are finitely many. After that, one may prescribe any values, but one can no longer expect the map to be continuous.
 
 ::drills directions
 

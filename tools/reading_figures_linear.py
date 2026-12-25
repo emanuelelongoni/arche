@@ -1060,3 +1060,28 @@ if reading("dev.lin.invariant.blocks.deck-of-cards"):
         f.text(222, 69, "U", size=13)
         f.arrow(150, 64, 184, 64, cut=(0, 0)); f.text(167, 58, "A", size=12)
         f.arrow(200, 46, 200, 28, cut=(0, 0)); f.text(210, 41, "D", size=12)
+
+if reading("dev.lin.invariant.diagonal.twice-is-nothing"):
+    # A table of three by three and its mirror image: which entries are exchanged.
+    with Fig("mirror", 168) as f:
+        P = lambda i, j: (56 + 58 * j, 26 + 56 * i)
+        f.line(P(0, 0)[0] - 18, P(0, 0)[1] - 17, P(2, 2)[0] + 18, P(2, 2)[1] + 17, "h")
+        for i in range(3):
+            for j in range(3):
+                f.dot(*P(i, j), r=4 if i != j else 2.5)
+                if i < j:
+                    f.arrow(*P(i, j), *P(j, i), cut=(8, 8)); f.arrow(*P(j, i), *P(i, j), cut=(8, 8))
+    # The three polynomials with the value 1 at one of 0, 1, 2 and 0 at the other two.
+    with Fig("parts", 176) as f:
+        L = [lambda t: (t - 1) * (t - 2) / 2, lambda t: -t * (t - 2), lambda t: t * (t - 1) / 2]
+        Q = lambda t, y: (48 + 66 * t, 128 - 84 * y)
+        ts = [-0.3 + 0.1 * k for k in range(27)]
+        assert all(abs(sum(l(t) for l in L) - 1) < 1e-9 for t in ts)
+        f.line(*Q(-0.45, 0), *Q(2.45, 0), "h"); f.line(*Q(-0.45, 1), *Q(2.45, 1), "h")
+        for l in L:
+            for s, t in zip(ts, ts[1:]):
+                if max(l(s), l(t)) < 1.45 and min(l(s), l(t)) > -0.5:
+                    f.line(*Q(s, l(s)), *Q(t, l(t)))
+        for k in range(3):
+            f.dot(*Q(k, 1), r=3.2); f.dot(*Q(k, 0), r=2.4); f.text(Q(k, 0)[0], Q(k, 0)[1] + 34, str(k), size=12)
+        f.text(Q(-0.45, 1)[0] - 9, Q(0, 1)[1] + 4, "1", size=12)

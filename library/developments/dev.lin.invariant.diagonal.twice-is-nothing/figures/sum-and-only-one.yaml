@@ -1,0 +1,50 @@
+# Why a space is the direct sum of the eigenspaces, if a product of different factors vanishes at T. Every strut is a true dependence.
+alt: >-
+  Two stems that rise to one goal, each vector is in exactly one way a sum of parts, one for each of the k numbers. Left stem, there is a sum: a polynomial of degree less than k with k roots is zero, so the polynomials
+  L_1 to L_k add up to 1, and putting T for t takes each vector apart; the equation for T says that T multiplies each part by its number. Right stem, there is only one: T minus a number removes a term from a relation, so eigenvectors for different eigenvalues
+  are independent, and two sums for one vector are equal.
+caption: 'Read each proof from the bottom. The left one needs the equation for $T$ too: it says that $T$ multiplies $v_i$ by $\lambda_i$. The right one holds for every operator. Neither needs a finite dimension.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'In exactly one way a sum<br>of parts, one for each $\lambda_i$'
+    wide: [50, 46, 44, 72]
+    narrow: [50, 44, 80, 84]
+    tone: goal
+  exists:
+    text: '$v = v_1 + \dots + v_k$<br>with $v_i = L_i(T)v$'
+    wide: [22, 196, 42, 84]
+    narrow: [25, 190, 48, 124]
+  unique:
+    text: 'Two sums for one $v$<br>are the same'
+    wide: [78, 196, 40, 84]
+    narrow: [75, 190, 48, 124]
+  one:
+    text: '$L_1 + \dots + L_k = 1$'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 124]
+  indep:
+    text: 'Eigenvectors for different<br>eigenvalues are independent'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 124]
+  roots:
+    text: 'Degree less than $k$ and<br>$k$ roots: only $0$'
+    wide: [22, 506, 40, 84]
+    narrow: [25, 578, 48, 104]
+    tone: ground
+  shorter:
+    text: '$T - \mu$ removes one<br>term from a relation'
+    wide: [78, 506, 40, 84]
+    narrow: [75, 578, 48, 104]
+    tone: ground
+struts:
+  - [exists, goal, 15, -30]
+  - [unique, goal, 15, 30]
+  - [one, exists, 14, 0]
+  - [indep, unique, 14, 0]
+  - [roots, one, 14, 0]
+  - [shorter, indep, 14, 0]
+routes:
+  - {text: there is one, wide: [8, 270], narrow: [15, 278]}
+  - {text: only one, wide: [92, 270], narrow: [86, 278]}

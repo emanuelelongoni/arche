@@ -166,5 +166,5 @@ Suppose that two points with the distance $1$ always have different colours. The
 
 Now take a point $p$ and the circle around it with the radius $\sqrt 3$. All its points have the colour of $p$. But this circle has two points with the distance $1$, because its diameter is greater than $1$. This is a contradiction.
 
-So the plane needs at least four colours. It is known that seven are enough, and since 2018 that four are not. Whether the number is $5$, $6$ or $7$, nobody knows.
+So the plane needs at least four colours. It is known that seven are enough, and [since 2018](https://arxiv.org/abs/1804.02385) that four are not. In the autumn of 2026 [a proof was announced](https://en.wikipedia.org/wiki/Hadwiger%E2%80%93Nelson_problem) that five are not enough either. [Another paper](https://arxiv.org/abs/2610.15424) says that the proof has been checked by the computer program Lean. When this page was written, in December 2026, we knew of no published review by independent experts. If the proof is right, the number is $6$ or $7$, and nobody knows which.
 :::

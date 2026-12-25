@@ -151,7 +151,7 @@ The claim is false. At $0$ this function has the same derivatives as the functio
 
 ## Signs are enough
 
-When does the series give the function back? We could ask for bounds on all derivatives. In $1914$ Bernstein found a condition that asks for no bound at all.
+When does the series give the function back? We could ask for bounds on all derivatives. In [1914](https://eudml.org/doc/158674) Bernstein found a condition that asks for no bound at all.
 
 :::atom ana.second-proofs.bernstein | No derivative is ever negative
 Let $f$ have derivatives of all orders on the numbers between $a$ and $b$, and let *none of them be negative at any point*, $f$ itself included. Let $c$ be between $a$ and $b$. Then for all $x$ between $a$ and $b$ with $|x - c| < b - c$
@@ -197,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The polynomial of degree at most $n$ that agrees with $f$ at $a$ in the value and the first $n$ derivatives has the coefficients $\frac{f^{(k)}(a)}{k!}$.
 - Keep $x$ and let the centre walk from $a$ to $x$. The slope of the error has only one term. This gives the error as an integral, and also with a point in between.
 - If one can bound the next derivative, one has a value with a guarantee.
-- All derivatives at one point together need not determine the function near this point: $e^{-1/x^2}$. If no derivative of $f$ is negative anywhere on an interval around the point, the series gives $f$ back near the point.
+- All derivatives at one point together need not determine the function near this point: $e^{-1/x^2}$. If neither $f$ nor any of its derivatives is negative anywhere on an interval around the point, the series gives $f$ back near the point.
 :::
 
 ## Problems

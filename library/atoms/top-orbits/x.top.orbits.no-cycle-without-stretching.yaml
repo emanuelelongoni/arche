@@ -1,0 +1,29 @@
+id: x.top.orbits.no-cycle-without-stretching
+kind: problem
+cluster: top-orbits
+status: draft
+title: A motion that never stretches
+gist: A map that increases no distance and still leads from everywhere to everywhere is asked for its periodic points.
+body: |-
+  Let $X$ be a metric space with infinitely many points, and let $T:X\to X$ satisfy $d(T(x),T(y))\le d(x,y)$ for all $x,y\in X$. Suppose that for all nonempty open sets $U,V\subseteq X$ there is $n\ge0$ such that $T^n$ sends some point of $U$ into $V$.
+
+  (a) Show that $T$ does not depend sensitively on the start.
+
+  (b) Show that $T$ has no periodic point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.dense-cycles
+  capability: read
+  reason: Compare with a map that has cycles in every region.
+- atom: top.orbits.one-orbit-everywhere
+  capability: read
+  reason: Know topologically transitive maps.
+exercises:
+- atom: top.orbits.dense-cycles
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

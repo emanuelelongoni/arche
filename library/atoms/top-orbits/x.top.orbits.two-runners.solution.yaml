@@ -1,0 +1,52 @@
+id: x.top.orbits.two-runners.solution
+kind: solution
+cluster: top-orbits
+status: draft
+title: Meet, start again, meet
+gist: The runners meet at the multiples of the cycle length that lie beyond the tail.
+body: |-
+  *Answer*
+
+  (a) Exactly for the $n\ge1$ with $n\ge t$ and $p\mid n$. (b) After $k$ steps they stand on the same point exactly if $k\ge t$. (c) From a point where the runners have met, count the steps until this point returns.
+
+  *The argument*
+
+  *Step 1.* The runners meet at the time $n\ge1$ exactly if $n\ge t$ and $p\mid n$. This is [[top.orbits.tail-and-cycle]] (b) for $i=n$ and $j=2n$. Such an $n$ exists, for example the least multiple of $p$ that is at least $t$ and at least $1$.
+
+  *Step 2.* After the second start both stand on the same point after $k$ steps exactly if $k\ge t$. The first is then at $T^k(x)$ and the second at $T^{n+k}(x)$. By [[top.orbits.tail-and-cycle]] (b) for $i=k$ and $j=n+k$ the points are equal exactly if $k\ge t$ and $p\mid n$, and the second is true by Step 1. So the first time is $t$.
+
+  *Step 3.* If $y$ is a meeting point, the least $k\ge1$ with $T^k(y)=y$ is $p$. We have $y=T^n(x)$ with $n\ge t$. So $T^{n+k}(x)=T^n(x)$ exactly if $p\mid k$. $\blacksquare$
+
+  *Remarks*
+
+  For a finite set with $N$ points the first meeting is at most at the time $N$, because the least multiple of $p$ that is at least $t$ and at least $1$ is at most $t+p$. The method is known as the hare and the tortoise.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.orbits.two-runners
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: The times $n$ and $2n$ show the same point exactly if $n\ge t$ and $p\mid n$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The runners meet at the time $n\ge1$ exactly if $n\ge t$ and $p\mid n$.
+- id: s2
+  output: After the second start both stand on the same point after $k$ steps exactly if $k\ge t$.
+- id: s3
+  output: If $y$ is a meeting point, the least $k\ge1$ with $T^k(y)=y$ is $p$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/TwoRunners.lean
+  declaration: Arche.Lessons.Next.N14Orbits.TwoRunners.two_runners
+  scope: 'All three answers for a point with tail t and cycle p: the meeting times are the n at least 1 with n at
+    least t and p dividing n, and one exists; after the second start the runners agree after k steps exactly if
+    k is at least t; the least return time of the meeting point is p. Also the remark that on N points a meeting
+    occurs by time N. The limit of two remembered points and a counter is not modelled.'

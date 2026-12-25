@@ -152,7 +152,7 @@ Let $a < b$, let $f$ be continuous for $a \le x \le b$, with a slope at every po
 :::pause
 The highest point may be at an end. Finish the proof.
 +++
-If a highest *or* a lowest point lies inside, we have seen that the slope is $0$ there. Otherwise both the largest and the smallest value are taken only at the ends. But the two ends have the same value. So the largest value is the smallest, $f$ is constant, and the slope is $0$ everywhere inside.
+If a highest point lies inside, we have seen that the slope is $0$ there. For a lowest point the same argument works with the signs exchanged. Now suppose that a highest and a lowest point are both at an end. The two ends have the same value. So the largest value is the smallest, $f$ is constant, and the slope is $0$ everywhere inside.
 :::
 
 And now the driver. Let us suppose that the car has a speed at every moment between the cameras. Imagine a second car that passes both cameras together with the first, and drives at a constant $150$. [Watch the distance][^road] from the second car to the first, positive if the first is ahead. At the first camera it is $0$, and at the second it is $0$ again. So at some moment its slope was $0$. At this moment both cars had the same speed. The needle stood at $150$, exactly.

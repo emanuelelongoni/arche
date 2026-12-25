@@ -33,7 +33,7 @@ Now let $H$ be any subgroup of $S_4$ whose order is $2$, $4$ or $8$, given by so
 
 $H$ always belongs to one of the squares. There are three of them, and $H$ permutes them. As three is odd, and the order of $H$ is a power of $2$, some square [stays in its place][^kept]. Then $H$ consists of symmetries of that square, because a renumbering that keeps opposite corners opposite is one of the eight.
 
-What we used is the *fixed-point congruence*: if a group whose order is a power of $p$ acts on a finite set, the number of points it fixes is congruent to the size of the set modulo $p$.
+What we used is the *fixed-point congruence*: if $p$ is a prime and a group whose order is a power of $p$ acts on a finite set, the number of points it fixes is congruent to the size of the set modulo $p$.
 
 [^kept]: ![kept]
   The group $H = \lbrace e, (1\,2) \rbrace$ moves the squares. The first two change places, up to a turn or a reflection. In the third $1$ and $2$ are opposite, and it stays.

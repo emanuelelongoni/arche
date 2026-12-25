@@ -1,0 +1,29 @@
+id: grp.portrait.relabelling
+kind: definition
+cluster: grp-portraits
+status: draft
+title: Relabellings of a group of permutations
+gist: A relabelling is a permutation of the points that carries a group of permutations to itself, and an automorphism
+  is visible on the points if a relabelling produces it.
+body: |-
+  Let $X$ be a non-empty set and $G$ a group of permutations of $X$, that is, a subgroup of the group $\mathrm{Sym}(X)$ of all permutations of $X$.
+
+  (a) A *relabelling* of $X$ for $G$ is a permutation $\pi$ of $X$ with $\pi G\pi^{-1}=G$. So $\pi$ may exchange the points, but the set of permutations that make up $G$ stays the same.
+
+  (b) A relabelling $\pi$ gives an automorphism $\alpha_\pi$ of $G$, namely $\alpha_\pi(g)=\pi g\pi^{-1}$.
+
+  (c) An automorphism $\alpha$ of $G$ is *visible on $X$* if $\alpha=\alpha_\pi$ for some relabelling $\pi$. In other words, there is a permutation $\pi$ of $X$ with
+  $$\pi(g(x))=\alpha(g)(\pi(x))\qquad\text{for all }g\in G,\ x\in X .$$
+
+  The formula in (c) says that $\pi$ carries the motion $g$ to the motion $\alpha(g)$. Every element of $G$ is itself a relabelling, and it gives an inner automorphism. So inner automorphisms are visible on every such $X$. The relabellings form a subgroup of $\mathrm{Sym}(X)$, the normaliser of $G$ in $\mathrm{Sym}(X)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The group moves the points of a set.
+- atom: grp.homs.conjugation-automorphism
+  capability: recognise
+  reason: Conjugation by an element of the group is the first example of a visible automorphism.

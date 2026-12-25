@@ -16,7 +16,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
-  place: '"Why backwards is better", the sentence "And this holds for everything that can be decided from the answers"'
+  place: '"Why backwards is better", the sentence "And this holds for *everything* that can be decided at each point from the answers of this point"'
   claim: >-
     For every map f : X -> Y, every index set I (also empty or infinite), every family (B_i) of subsets of Y, and every rule c that assigns to a family of truth values
     (one for each i in I) a truth value: the preimage of the set of all y with c(i -> (y in B_i)) is the set of all x with c(i -> (x in f^{-1}(B_i))). Union, intersection,
@@ -68,11 +68,11 @@
 - id: m5
   place: The problem "Between two complements"
   claim: >-
-    For f : X -> Y: f(X \ A) subset Y \ f(A) for all A iff f is injective; Y \ f(A) subset f(X \ A) for all A iff f is surjective; equality for all A iff f is bijective.
+    For f : X -> Y: f(X \ A) subset Y \ f(A) for all A iff f is injective; Y \ f(A) subset f(X \ A) for all A iff f is surjective; equality for all A iff f is bijective. For some map and some A neither of the two sets contains the other.
   lean:
     path: lean/Arche/Developments/QuestionsAtADistance/Claim5.lean
     declaration: Arche.Developments.QuestionsAtADistance.Claim5.certificate
-    scope: 'All parts of the claim, for all sets X and Y and every map f. Also proved: for every map the elements of f(X) that are not in f(A) lie in f(X \ A).'
+    scope: 'All parts of the claim, for all sets X and Y and every map f, and for the last sentence a map between sets with two elements. Also proved: for every map the elements of f(X) that are not in f(A) lie in f(X \ A).'
     status: certified
     axioms:
     - propext

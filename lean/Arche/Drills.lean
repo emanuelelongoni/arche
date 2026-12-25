@@ -42,6 +42,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
@@ -189,6 +190,8 @@ import Arche.Drills.Items.WhatGoesForX
 import Arche.Drills.Items.DoValuesDecide
 import Arche.Drills.Items.InsteadOfExponents
 import Arche.Drills.Items.WhatIsAValue
+import Arche.Drills.Items.InADenominator
+import Arche.Drills.Items.AroundAPrime
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -230,5 +233,12 @@ import Arche.Drills.Items.SuperfluousPoint
 import Arche.Drills.Items.OrbitsApart
 import Arche.Drills.Items.WhereDidItGo
 import Arche.Drills.Items.NameForEveryNumber
+import Arche.Drills.Claims.WithoutOrigin
+import Arche.Drills.Items.TwoRails
+import Arche.Drills.Items.SameGraph
+import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
 import Arche.Drills.Items.NoDents
+import Arche.Drills.Items.WhichNumbersAreWhole
+import Arche.Drills.Items.DeservedTopology
+import Arche.Drills.Items.TwoClimbers

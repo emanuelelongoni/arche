@@ -423,3 +423,49 @@ if reading("dev.lin.dimension.size.changing-places"):
         for n, (x, y) in T.items():
             f.dot(x, y, "a", 4)
         f.text(22, 134, "_a_"); f.text(210, 72, "_b_")
+
+
+if reading("dev.lin.dimension.equal.two-for-one"):
+    # The polynomial of degree 4 through (0, 3), (1, 1), (2, 4), (3, 1), (4, 5).
+    with Fig("curve", 176) as f:
+        p = lambda x: x ** 4 - 47 / 6 * x ** 3 + 19 * x ** 2 - 85 / 6 * x + 3
+        pts = ((0, 3), (1, 1), (2, 4), (3, 1), (4, 5))
+        assert all(abs(p(x) - y) < 1e-9 for x, y in pts)
+        X, Y = (lambda x: 34 + 48 * x), (lambda y: 142 - 20 * y)
+        f.line(18, Y(0), 242, Y(0), "h"); f.line(X(0), 8, X(0), 154, "h")
+        f.path("M" + "L".join(f"{X(i / 40):.1f} {Y(p(i / 40)):.1f}" for i in range(-3, 164)), "l")
+        for x, y in pts:
+            f.dot(X(x), Y(y), "b", 4); f.line(X(x), 139, X(x), 145, "h"); f.text(X(x) - (0 if x else 8), 160, str(x), size=12)
+
+    # A basis of V in two parts: two vectors of the kernel, three added ones.
+    with Fig("parts", 164) as f:
+        for i in range(5):
+            x, ker = 26 + 38 * i + (6 * (i - 2) if i > 2 else 0), i < 2
+            f.box(x, 22, 32, 28, "wash" if ker else "l", r=6)
+            f.text(x + 16, 41, f"_b_{chr(0x2081 + i)}" if ker else f"_a_{chr(0x2081 + i - 2)}")
+            if ker:
+                f.arrow(x + 16, 52, 62, 116, cut=(0, 4))
+            else:
+                f.arrow(x + 16, 52, x + 16, 112, cut=(0, 2)); f.box(x - 2.5, 112, 37, 28, "l", r=6)
+                f.text(x + 16, 131, f"_T_(_a_{chr(0x2081 + i - 2)})", size=13)
+        f.text(62, 131, "0"); f.text(12, 41, "_V_"); f.text(12, 131, "_Y_")
+
+    with Fig("shift", 118) as f:
+        for j, row in enumerate((["_a_\u2080", "_a_\u2081", "_a_\u2082", "0", "\u2026"], ["0", "_a_\u2080", "_a_\u2081", "_a_\u2082", "\u2026"])):
+            for i, t in enumerate(row):
+                f.box(18 + 46 * i, 12 + 62 * j, 38, 30, "wash" if (i, j) == (0, 1) else "l", r=6); f.text(37 + 46 * i, 32 + 62 * j, t)
+        for i in range(4):
+            f.arrow(37 + 46 * i, 43, 83 + 46 * i, 73, cut=(2, 2))
+
+    # A plate: five inner cells, and the border cells beside them. Corners that no inner cell touches are left out.
+    with Fig("plate", 176) as f:
+        inner = {(1, 1), (2, 1), (3, 1), (2, 2), (3, 2)}
+        border = {(1, 0): 20, (2, 0): 30, (3, 0): 40, (0, 1): 10, (4, 1): 60, (1, 2): 0, (4, 2): 80, (2, 3): 10, (3, 3): 50}
+        near = {(x + a, y + b) for x, y in inner for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))} - inner
+        assert near == set(border)
+        u = 40; O = (28, 8)
+        for (x, y) in inner | set(border):
+            f.box(O[0] + u * x, O[1] + u * y, u, u, "l" if (x, y) in border else "wash", r=0)
+            if (x, y) in inner:
+                f.box(O[0] + u * x, O[1] + u * y, u, u, "l", r=0)
+            f.text(O[0] + u * x + u / 2, O[1] + u * y + u / 2 + 5, str(border.get((x, y), "?")), size=13)

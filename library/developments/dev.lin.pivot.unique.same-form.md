@@ -159,7 +159,7 @@ One might think that *two matrices of the same shape and the same rank are row e
 
 Suppose one may stop at any matrix in which the zero rows come last and each other row begins further to the right than the one above it. Then the result can depend on the road. The rows $(1, 2, 3)$ and $(0, -2, -4)$ from the beginning have this shape. The other person can exchange the rows and stop at $(3, 4, 5)$ and $(0, \frac23, \frac43)$. The places where the rows begin are still determined by the row space, because the proof used only the staircase. The rows themselves are not. To fix them we needed two more things: each pivot is $1$, and it is alone in its column.
 
-The division by a pivot needs a field. Among the integers the matrix $(2)$ cannot be turned into $(1)$.
+To make each pivot $1$, we divide by it. In a field this is always possible. Among the integers it is not: the matrix $(2)$ cannot be turned into $(1)$.
 
 ::drills stop-early
 

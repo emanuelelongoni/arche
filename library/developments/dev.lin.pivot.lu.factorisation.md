@@ -74,7 +74,7 @@ None. We only subtract multiples of higher rows from lower rows. If the lower ro
 [^blocks]: ![blocks]
   The three upper left blocks of $A$, with one, two and three rows.
 
-At the end the block is triangular, and its determinant is the product of the first $k$ pivots. So the determinants of the blocks, the *leading principal minors*, determine the pivots in advance.
+At the end the block is triangular, and its determinant is the product of the first $k$ pivots. So, as long as no pivot is $0$, the determinants of the blocks, the *leading principal minors*, determine the pivots in advance.
 
 :::atom lin.pivot.lu-minors | The test
 Let $A$ be an invertible $n$ by $n$ matrix over a field, and let $\Delta_k$ be the determinant of the block in its first $k$ rows and columns. Put $\Delta_0 = 1$.

@@ -8,7 +8,14 @@
   lean:
     path: lean/Arche/Developments/Factorisation/Claim1.lean
     declaration: Arche.Developments.Factorisation.Claim1.certificate
-    status: open
+    scope: >-
+      For every field, every size n and every factorisation A = LU with L lower triangular with ones
+      on the diagonal and U upper triangular: every such pair for A equals (L, U) if and only if the
+      first n - 1 diagonal entries of U are different from 0. A need not be invertible. Nothing is
+      left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Three factors", the pause on symmetric matrices, and the zero matrix'
   claim: >-
@@ -19,7 +26,14 @@
   lean:
     path: lean/Arche/Developments/Factorisation/Claim2.lean
     declaration: Arche.Developments.Factorisation.Claim2.certificate
-    status: open
+    scope: >-
+      For every field and every size n: if A = LDU is invertible and symmetric, then U is the
+      transpose of L. The zero matrix is L times 0 times U for all L and U of the two shapes, for n
+      at least 2 in more than one way, and its leading principal minors are all 0. Nothing is left
+      out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Where it breaks down", the pause on blocks, and the pause on t'
   claim: >-
@@ -30,7 +44,14 @@
   lean:
     path: lean/Arche/Developments/Factorisation/Claim3.lean
     declaration: Arche.Developments.Factorisation.Claim3.certificate
-    status: open
+    scope: >-
+      For every field, every size n and every k: subtracting a multiple of a row from a lower row
+      leaves the determinant of the block in the first k rows and columns as it is. The matrix with
+      the parameter t has the determinant 1 and the corner determinants 1, t - 4, 1, and it has an
+      LU factorisation if and only if t is not 4. Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"With additions alone", the exchange made of additions'
   claim: >-
@@ -41,4 +62,11 @@
   lean:
     path: lean/Arche/Developments/Factorisation/Claim4.lean
     declaration: Arche.Developments.Factorisation.Claim4.certificate
-    status: open
+    scope: >-
+      For rows of any length over a field, each of the three steps from (r, s) to (s, -r) adds a
+      multiple of one row of the pair to the other. If 1 is different from -1 in the field, no
+      number of additions of multiples of rows to other rows turns an invertible square matrix into
+      the same matrix with two different rows exchanged. Nothing is left out.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

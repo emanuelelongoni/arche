@@ -476,7 +476,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
    - *Leads to* [What do characters count?](groups.md#characters): Every element of a finite group acts on complex vectors by an operator of finite order. So its trace is a sum of roots of unity.
    - *Leads to* [How do the factors of a polynomial split a space?](#canonical): What remains when the polynomial has a repeated factor.
    - *For the writer:* The picture shows the four parts of a two by two matrix sorted into the symmetric and the antisymmetric part. The minimal polynomial is explained here for the first time. A polynomial of an operator has the matrix that one gets by putting in the matrix of the operator, so the minimal polynomial does not depend on the basis. The page explains characteristic two, finite order and roots of unity in a line each. Both problems of the inquiry belong here, x.lin.invariant.transpose and x.lin.invariant.all-ones. The matrix of ones is where the characteristic of the field decides.
-5. **Which triangles can be reached?** 3 atoms.
+5. **Which triangles can be reached?** **Exists:** `dev.lin.invariant.flag.point-line-plane`. 3 atoms.
    - *Answer:* A triangular matrix says that the operator keeps a line, a plane that contains it, and so on up to the whole space. Such a chain exists exactly when the characteristic polynomial splits into factors of degree one. The diagonal then lists the eigenvalues, each as often as it is a root. So the trace is their sum and the determinant their product. Over the complex numbers every operator in finite dimension has such a chain.
    - *Opening:* A matrix with zeros below the diagonal shows its eigenvalues at once. Can every matrix be brought to this form by a change of basis? The quarter turn cannot, over the real numbers.
    - *Afterwards the reader can* read a chain of invariant subspaces from a triangular matrix, and find such a basis step by step
@@ -496,7 +496,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
 
 *What belongs here.* A reading belongs if it draws conclusions from an equation $f(T)=0$, or finds one. Splitting the space by the factors of the polynomial, and normal forms, belong with canonical. Modules over other principal ideal domains belong with pid-modules. Power series of an operator belong with exponential.
 
-1. **What does one equation tell about an operator?** 1 atoms.
+1. **What does one equation tell about an operator?** **Exists:** `dev.lin.annihilate.equation.one-more-than-itself`. 1 atoms.
    - *Answer:* Which numbers can be eigenvalues, and how to write the inverse. An equation means $f(T)=0$ with a nonzero polynomial $f$. If it holds, every eigenvalue is a root of $f$. If the constant term of $f$ is not zero, solving the equation for it gives the inverse as a polynomial in $T$. If $T$ has an equation, it has a smallest one, all others are multiples of it, and all of its roots in the field are eigenvalues. In finite dimension there is always an equation. In infinite dimension there may be none, even if each vector has one of its own.
    - *Opening:* An operator satisfies $T^2=T+1$. What is its inverse? What can its eigenvalues be? Nothing else about it is known, not even the space.
    - *Afterwards the reader can* find the inverse and all possible eigenvalues from an equation

@@ -84,7 +84,7 @@ From counting. A first element, a next one for each, and no way back: this descr
 
 *What belongs here.* A reading belongs if it makes a number system or shows what a proof by induction may do. What the integers have to say about divisibility belongs to the numbers, and what follows from the absence of gaps to the inquiry on the line.
 
-1. **What are the natural numbers, if all we know is what comes next?** 3 atoms.
+1. **What are the natural numbers, if all we know is what comes next?** **Exists:** `dev.set.numbers.recursion.postman`. 3 atoms.
    - *Answer:* A first element, a successor for each element, no return and nothing left over. These few postulates fix the natural numbers up to the names of the elements. They also allow to define a sequence by its first value and a rule for the next. This is less obvious than it looks: on a circle, induction holds and such a definition can contradict itself.
    - *Opening:* Put $1\cdot2\cdot3\cdots n$ into words without the three dots. You will say "multiply on, one number after the other". Is this a definition, and for which $n$ have you finished?
    - *Afterwards the reader can* check the postulates for a set with a first element and a successor, and name the one that fails
@@ -92,7 +92,7 @@ From counting. A first element, a next one for each, and no way back: this descr
    - *Afterwards the reader can* explain in what sense there is only one system of natural numbers
    - *Needs* [When can a map be undone?](#maps): The postulates speak of an injective map that misses an element.
    - *Helped by* [What does a map do to the subsets of a set?](#maps): Induction is a statement about subsets that a map sends into themselves.
-   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The numbers are the sequence that maps to every other sequence in exactly one way. A theorem carries across: whatever is described in this manner is unique up to names.
+   - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The numbers have exactly one map to every set with a first element and a rule for the next. A theorem carries across: whatever is described in this manner is unique up to names.
    - *Leads to* [What fits into a list?](#sizes): A set that matches a proper part of itself is infinite. There the sizes of such sets are compared.
    - *For the writer:* The picture is a row of points with arrows, then the three pictures in which one postulate fails: a circle, a path that runs into a circle, a row with a stray point. The postulates are for getting rid of the three dots. Follow the proof of the recursion theorem on the factorial: collect the pairs that must belong to it. State with the uniqueness theorem the idea of structure up to renaming, which the whole library uses. The axiom of infinity is named and not discussed. The tempting argument in the false claim proves that every number gets a value. It breaks at the word "one": it does not prove that no number gets two.
 2. **Why is $m + n = n + m$?** 1 atoms.
@@ -156,7 +156,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
 
 *What belongs here.* A reading belongs if it says what formulas, truth or proofs are, or what follows directly from these definitions. That every sentence without a counterexample has a proof belongs to the inquiry on truth and provability, and what can be built from the finiteness of proofs to the one on compactness.
 
-1. **What do "and", "or", "if" and "not" mean?** 1 atoms.
+1. **What do "and", "or", "if" and "not" mean?** **Exists:** `dev.logic.sentences.values.four-cards`. 1 atoms.
    - *Answer:* Each is a table. The value of a combined statement depends only on the values of its parts. An implication is false only if its first part is true and its second false, and so it is not the same as its converse. Whatever table one writes down, "and", "or" and "not" are enough to express it, and even a single sign is.
    - *Opening:* Four cards lie on the table: E, K, 4, 7. Each has a letter on one side and a number on the other. Someone says "if there is a vowel on one side, there is an even number on the other". Which cards must be turned to check this?
    - *Afterwards the reader can* compute the value of a formula, and show by a table that two formulas are equivalent

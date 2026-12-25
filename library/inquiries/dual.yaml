@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: lamps
+  title: A rectangle of lamps
+  question: |-
+    Lamps stand in a rectangle with $m$ rows and $n$ columns. Each has a button that switches it and its neighbours above, below, left and right. You know that from "all off" one can always reach "all on". But can one reach *every* pattern?
+
+    1. Work out small rectangles by hand, first $1 \times n$, then $2 \times n$. For which can every pattern be reached? For the others, which patterns can be reached, and how does one recognise them without trying?
+    2. Choose what you press in the first row. Then the lamps of the first row tell you what you must press in the second, and so on. What decides at the end whether it worked? Turn this into a method that needs far fewer than $mn$ equations.
+    3. Make a table for all $m$ and $n$ up to $5$ or further, with a computer if you like. Enter the dimension of the space of lists that speak against patterns. What do you see? Prove something that you see.
+    4. If a pattern can be reached, in how many ways? How would you find the way with the fewest buttons?
+    5. Change the game. Take lamps with the states $0, 1, 2$ that a button moves on by one, with the goal that all are at $1$, or a rectangle whose edges are joined to a ring or a tyre, or buttons that do not switch their own lamp. Can one still always reach "all on"? Where does the old proof break, if it breaks?
+  good:
+    - "The patterns that can be reached are described by tests, and it is proved that these tests are enough."
+    - "The method of part 2 is explained by a linear map between small spaces."
+    - "Something in the table is proved for infinitely many rectangles."
+  note: |-
+    Two checks: for $3 \times 3$ every pattern can be reached, and for $5 \times 5$ exactly a quarter of all patterns.
+  why: |-
+    *Tests instead of trials.* To show that something can be done, one does it. To show that it cannot, one needs a measurement that is $0$ after every attempt and not $0$ at the goal. The dual space is the store of these measurements.
+- id: heights
+  title: Measuring at the best places
+  question: |-
+    From the heights of a cubic at the beginning, in the middle and at the end one can calculate its mean over the interval from $0$ to $1$. The three places were given. Now *you* choose the places.
+
+    1. Take $n$ different places in the interval from $0$ to $1$. Show that there is exactly one choice of weights $w_1, \dots, w_n$ such that $\int_0^1 p = w_1p(x_1) + \dots + w_np(x_n)$ for all polynomials of degree less than $n$. What does this say about functionals?
+    2. With one place: where must it lie so that the rule is right for degree $1$ too? With two places: how high can the degree go, if you choose them well?
+    3. Show that no rule with $n$ places is right for all polynomials of degree $2n$. (Look for a polynomial that the rule cannot see.)
+    4. Can degree $2n - 1$ be reached? Divide a polynomial of degree less than $2n$ by $(x - x_1) \cdots (x - x_n)$, and ask what this product must satisfy.
+    5. Go on in one direction: two or three places with your own numbers and a comparison for a function such as $\frac1{1+x}$, or another way of taking a mean, in which some parts of the interval count more, or the question whether weights can be negative.
+  good:
+    - "The rule in part 1 comes from a basis of a dual space, and not from a calculation for each $n$."
+    - "The places in part 4 are found from a condition, and it is proved that they are $n$ different places in the interval."
+    - "It is said for which functions the rules are exact, and how large the error can be for others."
+  note: |-
+    A check: with the two places $\frac12 - \frac{1}{2\sqrt3}$ and $\frac12 + \frac{1}{2\sqrt3}$ and the weights $\frac12, \frac12$ the rule is right up to degree $3$, and not for $x^4$.
+  why: |-
+    *Freedom that is used well.* Two places and two weights are four numbers, and the polynomials of degree at most $3$ have dimension four. That the count works out is a promise, and it still needs a proof.
+- id: groups
+  title: Measuring groups
+  question: |-
+    A linear functional is a map into the field that respects the structure. For a commutative group there is no field. What could one measure with?
+
+    1. Try the homomorphisms to $\mathbb{Z}$. Find all of them for $\mathbb{Z}^n$, for $\mathbb{Z}/n$ and for $\mathbb{Q}$. Which groups do these measurements fail to see?
+    2. Try the homomorphisms to the complex numbers other than $0$, with multiplication. Find all of them for $\mathbb{Z}/n$, and then for a product of such groups. Do they form a group? How many are there?
+    3. Go through what you know about dual spaces, and translate it: dual maps, annihilators, what a subgroup and a quotient become, and the second dual. For each statement decide whether it holds for finite commutative groups with the measurements of part 2, and prove it or give a counterexample.
+    4. The most important step for vector spaces was: a measurement of a part can be extended to the whole. For spaces the proof uses a basis. The group $\mathbb{Z}/4$ has no family that gives each element exactly one name as a combination with whole numbers. Can it be proved in another way?
+    5. Which of your measurements are needed to tell apart the elements of an infinite group, such as $\mathbb{Z}$? Is $\mathbb{Z}$ still its own second dual? If not, which measurements on its first dual would you have to leave out, and which first measurements perhaps too, so that it is?
+  good:
+    - "It is clear which statement of linear algebra is translated each time, and what takes the place of the field."
+    - "The extension of measurements from a subgroup is proved, with the step where a number has a root."
+    - "At least one statement about spaces fails for groups measured by $\\mathbb{Z}$, with the reason."
+  note: |-
+    A check: the group $\mathbb{Z}/2 \times \mathbb{Z}/4$ has exactly $8$ homomorphisms to the complex numbers other than $0$, and only one to $\mathbb{Z}$.
+  why: |-
+    *Keep the proof, change the subject.* One learns what a theorem rests on by carrying it to a place where one of its supports is missing.

@@ -18,6 +18,12 @@ import Arche.Developments.AnyValues.Claim4
 import Arche.Developments.AnyValues.Claim5
 import Arche.Developments.AnyValues.Claim6
 import Arche.Developments.AnyValues.Claim7
+import Arche.Developments.BasketsAndPrices.Claim1
+import Arche.Developments.BasketsAndPrices.Claim2
+import Arche.Developments.BasketsAndPrices.Claim3
+import Arche.Developments.BasketsAndPrices.Claim4
+import Arche.Developments.BasketsAndPrices.Claim5
+import Arche.Developments.BasketsAndPrices.Claim6
 import Arche.Developments.ChangingPlaces.Claim1
 import Arche.Developments.ChangingPlaces.Claim2
 import Arche.Developments.ChangingPlaces.Claim3

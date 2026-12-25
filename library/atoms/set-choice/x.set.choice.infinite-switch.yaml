@@ -1,0 +1,31 @@
+id: x.set.choice.infinite-switch
+kind: problem
+cluster: set-choice
+status: draft
+title: A lamp with infinitely many switches
+gist: Every single switch changes the lamp, whatever the others do, and such a lamp cannot have a chance to be on.
+body: |-
+  A lamp has switches $1,2,3,\ldots$, each of which is up or down. A *wiring* says for every position of all switches if the lamp is on. A wiring is *perfect* if moving any single switch, while the others stay, always changes the lamp.
+
+  (a) Show that there is a perfect wiring if one may choose from every family of sets with two elements.
+
+  (b) The position of each switch is decided by a fair coin, independently. Show that for a perfect wiring the set of all positions in which the lamp is on is no event. That means that no probability can be given to it: it does not differ from an event only by a part of an event of probability $0$.
+
+  (c) With $n$ switches in place of infinitely many there are exactly two perfect wirings. Which?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.socks-of-numbers
+  capability: compare
+  reason: Another set without a length, from a choice among pairs.
+- atom: prob.chance.endless
+  capability: read
+  reason: The chances for an endless row of fair coins.
+exercises:
+- atom: set.choice.socks-of-numbers
+  capability: apply
+cue: hinted
+difficulty:
+- idea

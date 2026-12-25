@@ -348,7 +348,7 @@ Three points of the plane are their mean plus the corners of two equilateral tri
 2. **How often can points and lines meet?** 4 atoms.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana)
 3. **How much area does a lattice polygon have?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [How does a matrix describe an abelian group?](groups.md#fg-abelian) · [How many lattice points are there?](#lattice-points)
+   - *Needs, traced:* [What are the subgroups of $\mathbb Z^n$?](groups.md#fg-abelian) · [How many lattice points are there?](#lattice-points)
 
 ## Lines only
 
@@ -707,7 +707,7 @@ Where mechanics, complex analysis and algebra give a manifold its structure.
 ### Which form represents a hole best?
 
 1. **Why does every class contain exactly one harmonic form?** 1 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [How are local functions added up?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [When do local choices give one choice for the whole space?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
    - *Missing, statement:* Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form. The method of the nearest point, for cohomology.
 2. **How do complex coordinates split the holes?** 1 atoms.
    - *Needs, traced:* [When do families of functions have limits?](analysis.md#conformal) · [What does a circle know about its inside?](analysis.md#holomorphic)

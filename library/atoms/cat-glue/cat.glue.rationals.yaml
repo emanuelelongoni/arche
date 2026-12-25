@@ -1,0 +1,23 @@
+id: cat.glue.rationals
+kind: statement
+cluster: cat-glue
+status: draft
+title: The fractions are glued from copies of the integers
+gist: An endless row of copies of the integers, each folded into the next by a multiplication, has the rational
+  numbers as its colimit.
+body: |-
+  For $n\ge1$ let $D_n=\mathbb Z$, and let $D_n\to D_{n+1}$ be the homomorphism $x\mapsto(n+1)x$. Then $\mathbb Q$ with the legs
+  $$\lambda_n:D_n\to\mathbb Q,\qquad x\mapsto\frac x{n!}$$
+  is a colimit of the diagram $D_1\to D_2\to D_3\to\cdots$ in the category of abelian groups, in the category of groups and in the category of sets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.limits.colimit
+  capability: read
+  reason: The rational numbers are shown to be a colimit.
+relations:
+- relation: illuminates
+  target: grp.zoo.q-ascending-union
+  reason: There the copies are found inside the rational numbers.

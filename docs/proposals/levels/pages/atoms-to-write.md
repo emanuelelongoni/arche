@@ -3,6 +3,7 @@
 # Atoms still to be written
 
 119 atoms that the proposed readings need and the library does not hold: 101 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+120 atoms that the proposed readings need and the library does not hold: 103 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -16,17 +17,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero | When is elimination a factorisation? | The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence. |
 | statement | For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique | When is elimination a factorisation? | It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique. |
-
-## Iteration 3: The first arc from end to end, with pieces and averages
-
-2 atoms.
-
-### Groups in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
-| statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 
 ## Iteration 4: The first treatises
 

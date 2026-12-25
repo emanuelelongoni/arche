@@ -1,0 +1,22 @@
+id: cat.match.preserve
+kind: statement
+cluster: cat-match
+status: draft
+title: Two checks for all finite limits
+gist: If a category has a terminal object and all pullbacks, a functor out of it that keeps these keeps the limit
+  of every finite diagram.
+body: |-
+  Let $\mathcal C$ be a category with a terminal object and a pullback for every pair of arrows with a common target. Let $F:\mathcal C\to\mathcal D$ be a functor that sends terminal objects to terminal objects and every pullback square to a pullback square. Let $D$ be a diagram in $\mathcal C$ with finitely many indices and edges, and let $(L,\lambda_j)$ be a limit of $D$. Then $(F(L),F(\lambda_j))$ is a limit of the diagram $F(D)$ in $\mathcal D$.
+
+  Nothing is assumed about limits in $\mathcal D$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.complete.finite-limits
+  capability: read
+  reason: A category with these two kinds of limits has all finite ones.
+- atom: cat.limits.familiar
+  capability: read
+  reason: Terminal objects, products and equalisers are limits.

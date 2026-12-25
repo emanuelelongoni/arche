@@ -14,5 +14,17 @@ import Arche.Lessons.Next.N5Primes.Stripes
 import Arche.Lessons.Next.N5Primes.Thin
 import Arche.Lessons.Next.N5Primes.Values
 import Arche.Lessons.Next.N5Primes.Waves
+import Arche.Lessons.Next.N5Remainders.Cubes
+import Arche.Lessons.Next.N5Remainders.CurvePoints
+import Arche.Lessons.Next.N5Remainders.EveryModulus
+import Arche.Lessons.Next.N5Remainders.FixesAll
+import Arche.Lessons.Next.N5Remainders.Forms
+import Arche.Lessons.Next.N5Remainders.FourthPowers
+import Arche.Lessons.Next.N5Remainders.OneModulus
+import Arche.Lessons.Next.N5Remainders.PowerClasses
+import Arche.Lessons.Next.N5Remainders.PrimePowers
+import Arche.Lessons.Next.N5Remainders.Reciprocals
+import Arche.Lessons.Next.N5Remainders.Values
+import Arche.Lessons.Next.N5Remainders.VectorSelections
 
 -- Certificates of lane n5 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n5` writes the imports.

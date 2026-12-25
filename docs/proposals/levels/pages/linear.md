@@ -482,7 +482,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
    - *Needs* [What does a kept subspace look like in the matrix?](#invariant): The operator on the quotient, where the next step is made.
    - *Needs* [What does an eigenvalue depend on?](#invariant): An eigenvalue exists as soon as the polynomial has a root.
    - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): The statement on triangular matrices contains a product of factors that is zero, and with it proves the theorem of Cayley and Hamilton over the complex numbers.
-   - *Leads to* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral): With lengths, the basis can be chosen orthonormal, and for a real symmetric matrix the triangle is then diagonal.
+   - *Leads to* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): With lengths, the basis can be chosen orthonormal, and for a real symmetric matrix the triangle is then diagonal.
    - *For the writer:* The picture shows a point on a line on a plane, each mapped into itself. The page says what upper triangular means. Prove that a chain exists only if the polynomial splits: the diagonal entries are its roots, and they lie in the field. Problem: which matrices over the field with two elements can be made triangular?
 
 <a id="annihilate"></a>
@@ -570,7 +570,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
 ### When can several operators be made simple at once?
 
 1. **What do commuting operators share?** 4 atoms.
-   - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What does a subspace become among the measurements?](#dual) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [What do commuting operators share?](#several)
 
@@ -656,16 +656,78 @@ A form that gives a number for two vectors decides what perpendicular means, and
 
 <a id="spectral"></a>
 
-### Which operators have perpendicular eigenvectors?
+### Which operators have an orthonormal basis of eigenvectors?
 
-1. **What is the adjoint of an operator?** 7 atoms.
-   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](#nearest)
-2. **Why has a symmetric matrix an orthonormal basis of eigenvectors?** 8 atoms.
-   - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
-3. **What does an orthogonal map look like?** 4 atoms.
-   - *Needs, traced:* [What may a linear map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [What does the procedure of Gram and Schmidt give?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
-4. **What is the square root of a positive operator?** 3 atoms.
-   - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+In finite dimension over the complex numbers, exactly those that commute with their adjoint. Over the real numbers, exactly those that are equal to their adjoint. In an orthonormal basis these are the ones with a symmetric matrix. In an orthonormal basis of eigenvectors such an operator is a list of numbers. So any function that is defined at these numbers can be applied to the operator, for example the square root if none of them is negative. A real operator that keeps lengths has no such basis in general, but it splits the space into perpendicular lines and planes, and it turns each plane.
+
+*What belongs here.* A reading belongs if it is about one operator on a space with an inner product and its adjoint. Maps between two spaces with different bases belong with svd, and estimates of eigenvalues with perturb. Spaces of infinite dimension belong with compact-operators.
+
+1. **What is the adjoint of an operator?** 3 atoms.
+   - *Answer:* The operator that does in the second place of the inner product what the given one does in the first. It exists in finite dimension because there every linear map to the numbers is the product with one fixed vector. In an orthonormal basis its matrix is the transpose with conjugated entries. Its kernel is perpendicular to the image of the operator, and this tells which equations have a solution.
+   - *Opening:* Three numbers $b_1,b_2,b_3$ are given. Are there $x$ and $y$ with $x-y=b_1$, $2y=b_2$ and $x+y=b_3$? Subtracting the first two equations from the third leaves $0=b_3-b_1-b_2$. The coefficients of this test form a vector. Which vectors are tests, and are there enough of them?
+   - *Afterwards the reader can* find the vector that represents a linear map to the numbers
+   - *Afterwards the reader can* compute an adjoint from a matrix, and also without a matrix
+   - *Afterwards the reader can* decide whether an equation has a solution by testing against the kernel of the adjoint
+   - *Afterwards the reader can* give an operator on a space of infinite dimension that has no adjoint
+   - *Needs* [What does the procedure of Gram and Schmidt give?](#nearest): Orthonormal bases, and a space as the sum of a subspace and its perpendicular space.
+   - *Leads to* [Why does only the second dual come for free?](#dual): The same map without an inner product, on the measurements instead of the vectors.
+   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): To be perpendicular is a relation, and so passing from a subspace to its perpendicular space is an example of the theorem there. The equation of the adjoint operator is only alike.
+   - *For the writer:* The picture shows a plane as the image of a map into space, with the line perpendicular to it that holds the tests. In the opening the system has three equations and two unknowns, so its matrix is not square. The page adds a column of zeros, or says that the same argument works for maps between two spaces. The second proof about linear maps to the numbers, lin.spectral.riesz.proof-by-the-kernel, looks at the line perpendicular to the kernel. The page mentions it in the margin, because in infinite dimension it still works for a linear map whose kernel has a nearest point to every vector. This is duality again: a vector is a measurement.
+2. **Why has a real symmetric matrix an orthonormal basis of eigenvectors?** 3 atoms.
+   - *Answer:* Because one eigenvector is enough to go on. If the operator is its own adjoint, it maps the vectors perpendicular to an eigenvector to such vectors, and these form a smaller space with the same property. A first eigenvector is found among the unit vectors, where the product of $Tv$ with $v$ is largest. The operator is then a sum of projections, each multiplied by an eigenvalue.
+   - *Opening:* Draw all points with $5x^2+8xy+5y^2=9$. The curve is an ellipse, but it does not lie along the coordinate axes. Where are its axes, and why are they perpendicular?
+   - *Afterwards the reader can* find the axes of a curve $ax^2+2bxy+cy^2=1$ and decide whether it is an ellipse, a hyperbola or neither
+   - *Afterwards the reader can* prove that functions or vectors are perpendicular by finding a self-adjoint operator that has them as eigenvectors for different eigenvalues
+   - *Afterwards the reader can* write a symmetric matrix as a combination of projections, and compute its powers from it
+   - *Afterwards the reader can* give a complex symmetric matrix without a basis of eigenvectors
+   - *Needs* [What is the adjoint of an operator?](#spectral): Self-adjoint operators.
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvectors and eigenvalues.
+   - *Needs* [What does one equation tell about an operator?](#annihilate): A polynomial can be applied to an operator.
+   - *Helped by* [When is there a basis of eigenvectors?](#invariant): What can prevent a basis of eigenvectors for an operator without an inner product.
+   - *Leads to* [What do powers of the matrix count?](combinatorics.md#spectra): A graph has a symmetric matrix, so it has real eigenvalues and perpendicular eigenvectors.
+   - *Leads to* [Why do the coefficients determine the function?](analysis.md#fourier-series): The coefficients of a sum of sine functions, and what happens when the sum does not end.
+   - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): Finding a direction where $\langle Tv,v\rangle$ is largest works for some operators in infinite dimension.
+   - *Leads to* [How does an extremal principle find an eigenvalue?](#perturb): The largest eigenvalue is a maximum. The others are a maximum of minima.
+   - *For the writer:* The picture is the ellipse of the opening with its two axes. The first proof uses that a continuous function on a closed and bounded set has a largest value, and the page says that this is a theorem of analysis. The second proof uses that a complex polynomial has a root. The page compares them. The page proves the decomposition for real self-adjoint operators. The complex case has the same proof, and the page says that its first step is proved on the next page. It says that $T^2$, $T^3$ and so on are computed by taking powers of the numbers, and that this is the pattern for functions of an operator.
+3. **Which complex operators have an orthonormal basis of eigenvectors?** 6 atoms.
+   - *Answer:* In finite dimension, those that commute with their adjoint. Every complex operator has an orthonormal basis in which its matrix is triangular. If the operator commutes with its adjoint, then each row of the matrix is as long as the column with the same number, and so nothing is left outside the diagonal. If several such operators commute, one orthonormal basis serves all of them.
+   - *Opening:* A quarter turn of the plane has no eigenvector. Over the complex numbers $(1,i)$ and $(1,-i)$ are eigenvectors, and they are perpendicular. The matrix is not symmetric. What does it have instead?
+   - *Afterwards the reader can* decide by comparing two products of matrices whether there is an orthonormal basis of eigenvectors
+   - *Afterwards the reader can* make a matrix triangular by a change to an orthonormal basis
+   - *Afterwards the reader can* find common eigenvectors of commuting normal operators
+   - *Afterwards the reader can* bound the eigenvalues of a matrix by its entries, and say when the bound is reached
+   - *Needs* [What is the adjoint of an operator?](#spectral): The adjoint and its matrix.
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): The case of a self-adjoint operator.
+   - *Needs* [Which triangles can be reached?](#invariant): Triangular matrices and the subspaces that they keep.
+   - *Leads to* [What are the orthogonality relations for?](groups.md#duality-ab): The matrices that commute with a cyclic shift are normal and commute with each other. Their common eigenvectors are the waves of the finite Fourier transform.
+   - *Leads to* [How many characters has a finite abelian group?](groups.md#duality-ab): Commuting operators of finite order have a common basis of eigenvectors, and the eigenvalues are characters.
+   - *For the writer:* The picture shows a triangular matrix as a table, with the first column and the first row marked. For a normal operator both have the same length. Problem x.lin.spectral.squares belongs here. The word normal has nothing to do with normal subgroups, and the page says so.
+4. **What does an orthogonal map look like?** 3 atoms.
+   - *Answer:* It is made of turns in planes that are perpendicular to each other, together with lines on which it does nothing or changes the sign. An operator that keeps all lengths keeps all inner products, and in finite dimension its adjoint is its inverse. In space, if its determinant is $1$, the points of at least one line stay where they are, so every rotation has an axis.
+   - *Opening:* Turn a ball about one axis, and then about another. The result is a turn about a single axis. Why is there one, and how is it found?
+   - *Afterwards the reader can* recognise an orthogonal matrix by its columns
+   - *Afterwards the reader can* find the axis and the angle of a rotation of space from its matrix
+   - *Afterwards the reader can* split an orthogonal operator into turns and changes of sign
+   - *Afterwards the reader can* make orthogonal matrices with rational entries
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): The operator plus its inverse is self-adjoint.
+   - *Needs* [What does positivity add?](#nearest): The lengths determine the inner product.
+   - *Needs* [What does a linear map do to every volume?](#determinant): The sign of the determinant.
+   - *Leads to* [What are the motions of a space?](groups.md#rotations): The finite groups of rotations of space.
+   - *Leads to* [How many mirrors does a symmetry need?](#form-symmetries): Every orthogonal map is made of reflections, also for other forms.
+   - *Leads to* [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations): Two complex matrices for every rotation of space.
+   - *For the writer:* The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
+5. **What is the square root of a positive operator?** 3 atoms.
+   - *Answer:* The one positive operator whose square it is. Positive operators are those of the form $S^*S$. In a basis of eigenvectors they are lists of numbers that are at least zero, and one takes the root of each number. The root is a polynomial in the operator, and every positive root is equal to this polynomial. This is why there is only one.
+   - *Opening:* The identity matrix of size two has infinitely many square roots, since every reflection is one. Among the numbers, $1$ has two roots, and one of them is preferred. Which root of a matrix is the preferred one?
+   - *Afterwards the reader can* decide whether a self-adjoint operator is positive from its eigenvalues or from a factorisation
+   - *Afterwards the reader can* compute the positive square root of a positive matrix
+   - *Afterwards the reader can* say why a product of positive operators need not be positive, and when it is
+   - *Afterwards the reader can* find the eigenvalues of a product of two self-adjoint operators, one of them positive and invertible
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): A self-adjoint operator is a sum of projections.
+   - *Needs* [Which complex operators have an orthonormal basis of eigenvectors?](#spectral): Commuting self-adjoint operators share a basis.
+   - *Leads to* [Which axes does a map prefer?](#svd): The root of $T^*T$ measures how much a map stretches, and every map is this root followed by a map that keeps lengths.
+   - *Leads to* [What do the signs of a real form mean?](#quadratic): The signs of the eigenvalues of a symmetric matrix belong to its quadratic form and do not depend on the basis.
+   - *For the writer:* The picture shows the unit circle and its images under an invertible positive matrix and under its square root, both ellipses with the same axes. The second proof about the root, lin.spectral.square-root.proof-by-eigenspaces, is named in the margin. Problem x.lin.spectral.product belongs here. The page asks which of the functions $t\mapsto t^2$ and $t\mapsto\sqrt t$ keeps the order of operators. For the square the answer is no: $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ have a positive difference $B-A$, and $B^2-A^2=\begin{pmatrix}4&3\\3&2\end{pmatrix}$ has the determinant $-1$. The page writes positive for what other authors call positive semidefinite.
 
 <a id="svd"></a>
 
@@ -680,7 +742,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
 ### How far can eigenvalues move when a matrix moves?
 
 1. **How does an extremal principle find an eigenvalue?** 4 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **Which diagonals can a symmetric matrix have?** 3 atoms.
 3. **Where must the eigenvalues lie?** 4 atoms.
    - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [When does a chain settle?](#positive-matrices)

@@ -349,7 +349,7 @@ Surfaces, manifolds, knots and bundles.
 ### What do the critical points of a function say about its domain?
 
 1. **What does a pass look like?** 4 atoms.
-   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Why has a boundary no boundary?](#homology)
 3. **What happens to the shape when a critical height is passed?** 1 atoms.

@@ -2,8 +2,10 @@ id: lin.channels.separate
 kind: statement
 cluster: channels
 status: draft
-body: Distinct eigenspaces of a normal operator on a finite-dimensional complex inner product space
-  are mutually orthogonal.
+title: Eigenspaces of a normal operator are perpendicular
+gist: Eigenvectors for different eigenvalues have the inner product zero.
+body: Let $T$ be a normal operator on a complex inner product space of finite dimension. If $Tv=zv$ and $Tw=z'w$
+  with $z\ne z'$, then $\langle v,w\rangle=0$.
 source:
   path: library/sources/L.p322-325.orthogonal.json
   part: separate
@@ -12,8 +14,7 @@ references:
 requires:
 - atom: lin.channels.normal
   capability: read
-  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
-    product space.
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner product space.
 - atom: lin.channels.spaces
   capability: read
   reason: Read the eigenvector equation also at the zero vector.

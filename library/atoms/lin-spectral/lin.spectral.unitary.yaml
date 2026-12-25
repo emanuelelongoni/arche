@@ -1,0 +1,20 @@
+id: lin.spectral.unitary
+kind: definition
+cluster: lin-spectral
+status: draft
+title: Unitary and orthogonal operators
+gist: An operator whose adjoint is its inverse.
+body: |-
+  Let $V$ be an inner product space of finite dimension over $K=\mathbb R$ or $\mathbb C$. An operator $T$ on $V$ is *unitary* if $T^*T=1$. Over $\mathbb R$ such an operator is usually called *orthogonal*.
+
+  From $T^*T=1$ follows that $T$ is injective. Since $V$ has finite dimension, $T$ is invertible. So $T^*$ is the inverse of $T$, and $TT^*=1$ holds as well.
+
+  A square matrix $A$ over $K$ is called unitary, or orthogonal over $\mathbb R$, if $A^*A=I$, where $A^*$ is the conjugate transpose. This says that the columns of $A$ are orthonormal in $K^n$. Products and inverses of unitary operators are unitary, and the identity is. A set of invertible operators with these properties is called a *group*. So the unitary operators on $V$ form a group.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: Know the adjoint of an operator.

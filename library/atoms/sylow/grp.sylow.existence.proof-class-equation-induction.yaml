@@ -31,10 +31,6 @@ cited_uses:
   citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
     not [[grp.actions.cauchy]].'
-- atom: grp.actions.cauchy
-  citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
-    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
-    not [[grp.actions.cauchy]].'
 - atom: grp.actions.class-equation
   citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
@@ -86,9 +82,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A centraliser of index prime to p has the same p-part and is smaller than the original group.
-- atom: grp.actions.cauchy
+- atom: grp.abelian.cauchy-abelian
   capability: apply
-  reason: If the centre order is divisible by p it contains a subgroup of order p.
+  reason: If the order of the centre, an abelian group, is divisible by p, it contains a subgroup of order p.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Pulling the inductively found subgroup back from the central quotient gives a subgroup of the

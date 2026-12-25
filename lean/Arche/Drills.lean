@@ -297,3 +297,7 @@ import Arche.Drills.Items.OnePicture
 import Arche.Drills.Items.WhichKeys
 import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
+import Arche.Drills.Items.WhatOneMayForget
+import Arche.Drills.Items.OnceForAll
+import Arche.Drills.Items.ThreeCorners
+import Arche.Drills.Items.EightCases

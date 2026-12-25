@@ -1,0 +1,209 @@
+owner: dev.alg.structures.two-factors.three-corners
+piles:
+- name: table
+  title: A place for each pair
+  show: 2
+  place: after the pause on counting places
+  note: '*How many places, and how many are taken?* Count both. Doubles and gaps are two different faults, and a table can
+    have one without the other.'
+  items:
+  - id: dev.alg.structures.two-factors.three-corners/which-pairs-of-remainders
+    marks: {purpose: no-doubles-no-gaps, capability: recognise, about: [alg.structures.two-factors], needs: [], world: clock,
+      load: 1, belief: It is enough that the numbers of places and of elements agree.}
+    form: choice
+    many: true
+    question: 'Put each of the hours $0, 1, \dots, 11$ into a table: its row is the remainder on division by $m$, its column
+      the remainder on division by $n$. For which $m$ and $n$ does each place hold exactly one hour?'
+    options:
+    - $m = 3$, $n = 4$
+    - $m = 2$, $n = 6$
+    - $m = 12$, $n = 1$
+    - $m = 4$, $n = 6$
+    - $m = 2$, $n = 3$
+    notes:
+    - ''
+    - Where do $0$ and $6$ stand?
+    - ''
+    - Count the places.
+    - Count the places.
+    answer:
+    - 0
+    - 2
+    explanation: For $3$ and $4$ two hours in the same place differ by a multiple of $12$. So the twelve hours take twelve
+      places, and there are no more. For $12$ and $1$ there is one column, and each row holds one hour. For $2$ and $6$
+      the hours $0$ and $6$ stand together. For $4$ and $6$ there are $24$ places for twelve hours, so many stay empty.
+      For $2$ and $3$ there are six places, so some hold two hours.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.which_pairs_of_remainders
+      scope: 'Each place holds exactly one hour for 3 and 4 and for 12 and 1, and not for the other three pairs. Also proved:
+        for 2 and 6 the hours 0 and 6 stand together, for 4 and 6 twelve of the 24 places are empty, and for 2 and 3 each
+        of the six places holds two hours.'
+  - id: dev.alg.structures.two-factors.three-corners/four-and-six
+    marks: {purpose: no-doubles-no-gaps, capability: apply, about: [alg.structures.two-factors], needs: [], world: clock,
+      load: 2, belief: 'If no two elements share a place, every place is taken.'}
+    form: numbers
+    question: 'Put each of the hours $0, 1, \dots, 11$ into a table: its row is the remainder on division by $4$, its column
+      the remainder on division by $6$.'
+    rows:
+    - number of places
+    - number of places that are taken
+    - number of empty places in the row of the remainder $2$
+    answer:
+    - 24
+    - 12
+    - 3
+    explanation: There are $4 \cdot 6 = 24$ places. If two hours stand in the same place, their difference is divisible
+      by $4$ and by $6$, so by $12$, and they are equal. So twelve places are taken. An hour with the remainder $2$ on division
+      by $4$ is even. So in this row the columns $1, 3, 5$ are empty, and $0, 2, 4$ are taken by the hours $6$, $2$ and
+      $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.four_and_six
+      scope: The three numbers. In the row of the remainder 2 the empty places are exactly those in the columns 1, 3, 5,
+        and the columns 0, 2, 4 hold the hours 6, 2 and 10 and no others. Whole numbers in the same place differ by a multiple
+        of 12.
+- name: find
+  title: The element at a given place
+  show: 2
+  place: after the divisors of twelve
+  note: '*First the row, then the column.* Begin with an element of the right row, and move along the row until the column
+    is right.'
+  items:
+  - id: dev.alg.structures.two-factors.three-corners/same-as-two-others
+    marks: {purpose: find-the-crossing, capability: apply, about: [alg.structures.two-factors], needs: [], world: clock,
+      load: 1, belief: Such an hour need not exist.}
+    form: numbers
+    question: Find the hour among $0, 1, \dots, 11$ that has the same remainder on division by $4$ as the first number,
+      and the same remainder on division by $3$ as the second.
+    rows:
+    - first $6$, second $5$
+    - first $5$, second $6$
+    - first $4$, second $2$
+    answer:
+    - 2
+    - 9
+    - 8
+    explanation: The hours with the remainder of $6$ on division by $4$ are $2, 6, 10$. Of these only $2$ has the remainder
+      of $5$ on division by $3$. The hours with the remainder of $5$ on division by $4$ are $1, 5, 9$, and only $9$ is divisible
+      by $3$, as $6$ is. The hours $0, 4, 8$ are divisible by $4$, and only $8$ leaves the remainder $2$ on division by
+      $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.same_as_two_others
+      scope: In each of the three rows the given hour is the only one with the two remainders, and the lists of hours in
+        the explanation are complete. For any two numbers there is exactly one such hour.
+  - id: dev.alg.structures.two-factors.three-corners/sum-and-difference
+    marks: {purpose: find-the-crossing, capability: apply, about: [alg.structures.two-factors], needs: [], world: plane,
+      load: 2, belief: Rows and columns must be horizontal and vertical.}
+    form: numbers
+    question: Two points $(x, y)$ of the plane are related by $\alpha$ if they have the same sum $x + y$, and by $\beta$
+      if they have the same difference $x - y$. Find the point that is related by $\alpha$ to $(5, 1)$ and by $\beta$ to
+      $(7, 5)$.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 4
+    - 2
+    explanation: 'The point must have the sum $6$ and the difference $2$. Adding the two conditions gives $2x = 8$, so $x
+      = 4$ and $y = 2$. In the same way there is exactly one real point for any sum and any difference. Among the points
+      with whole coordinates there are gaps: the sum $1$ and the difference $0$ would need $x = \frac12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.sum_and_difference
+      scope: (4, 2) is the only real point with the sum 6 and the difference 2. For any sum and any difference there is
+        exactly one real point, and no point with whole coordinates has the sum 1 and the difference 0.
+- name: corner
+  title: Three corners and the fourth
+  show: 3
+  place: after the blocks
+  note: '*Look for a rectangle with three corners taken.* If the fourth corner is empty, the table has a gap. If it is taken,
+    there may still be a gap elsewhere.'
+  items:
+  - id: dev.alg.structures.two-factors.three-corners/staircase
+    marks: {purpose: zigzag-is-not-enough, capability: apply, about: [alg.structures.false-join-suffices], needs: [], world: chain,
+      load: 2, belief: 'If one can get everywhere, no place is empty.'}
+    form: numbers
+    question: On the chain $1 < 2 < 3 < 4$ let $\alpha$ have the classes $\{1, 2\}$, $\{3, 4\}$, and $\beta$ the classes
+      $\{1\}$, $\{2, 3\}$, $\{4\}$. The table has a row for each class of $\alpha$ and a column for each class of $\beta$.
+      In one step one goes to an element of the same row or of the same column.
+    rows:
+    - number of places
+    - number of places that are taken
+    - fewest steps from $1$ to $4$
+    answer:
+    - 6
+    - 4
+    - 3
+    explanation: 'There are $2 \cdot 3 = 6$ places. No two elements share a place, so four are taken: $1$ and $2$ in the
+      first row, $3$ and $4$ in the second. From $1$ one can only go to $2$, from there only to $3$ or back, and from $3$
+      to $4$. So three steps are needed, although "row, then column" would lead everywhere if no place were empty.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.staircase
+      scope: The three numbers, where 3 is the least length of a way from 1 to 4, and the possible steps from 1, 2 and 3.
+        For any two equivalence relations on any set, no place is empty exactly when one step in the row and then one in
+        the column lead from everywhere to everywhere.
+  - id: dev.alg.structures.two-factors.three-corners/the-fourth-corner
+    marks: {purpose: three-corners-give-the-fourth, capability: apply, about: [alg.structures.false-join-suffices], needs: [],
+      world: groups, load: 2, belief: The order of the factors does not matter.}
+    form: choice
+    many: true
+    question: Let $\alpha$ and $\beta$ be two equivalence relations on a group that respect the product and the inverse.
+      Let $a \mathrel\alpha b$ and $b \mathrel\beta c$. Which of these elements $d$ satisfy $d \mathrel\alpha c$ and $d
+      \mathrel\beta a$, whatever the group and the relations are?
+    options:
+    - $a b^{-1} c$
+    - $c b^{-1} a$
+    - $a c b^{-1}$
+    - $a b c$
+    - $a^{-1} b c$
+    notes:
+    - ''
+    - ''
+    - Let $\alpha$ be equality.
+    - Let $a = b = c$.
+    - Let $\beta$ be equality, so that $b = c$.
+    answer:
+    - 0
+    - 1
+    explanation: 'In $a b^{-1} c$ exchange $a$ for $b$: this gives $c$. Exchange $c$ for $b$: this gives $a$. The same works
+      for $c b^{-1} a$. For $a c b^{-1}$ take equality for $\alpha$, so that $a = b$, and let $\beta$ relate everything.
+      Then $d$ must be $c$, and $b c b^{-1}$ need not be. For $a b c$ take equality for both, so that $a = b = c$: the result
+      is $a^3$, which need not be $a$. For $a^{-1} b c$ take equality for $\beta$, so that $b = c$, and let $\alpha$ relate
+      everything. Then $d$ must be $a$, and $a^{-1} b^2$ need not be.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.the_fourth_corner
+      scope: The first two options satisfy both conditions in every group, for all such relations and elements. For each
+        of the other three a counterexample with the relations of the explanation is given in the group of permutations
+        of three things.
+  - id: dev.alg.structures.two-factors.three-corners/group-of-twenty-four
+    marks: {purpose: three-corners-give-the-fourth, capability: apply, about: [alg.structures.two-factors], needs: [], world: groups,
+      load: 2, belief: One must know the group to say this.}
+    form: yesno
+    question: Two equivalence relations on a group with $24$ elements respect the product and the inverse. One has four
+      classes, the other has six. From every element one can reach every other in several steps, each of which stays in
+      a class of one of the two relations. Does each class of the first have exactly one element in common with each class
+      of the second?
+    answer: true
+    explanation: 'In a group a step of the second relation followed by one of the first can be exchanged for a step of the
+      first followed by one of the second, by way of $a b^{-1} c$. So one step of each is enough to get everywhere, and
+      each class of the first meets each class of the second. These are $4 \cdot 6 = 24$ pairs of classes, and there are
+      $24$ elements. So each pair has exactly one. Without the assumption it can fail: take the remainders modulo $24$,
+      and the relations "same modulo $4$" and "same modulo $6$".'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeCorners.lean
+      declaration: Arche.Drills.Items.ThreeCorners.group_of_twenty_four
+      scope: The answer yes, for every group with 24 elements and all such relations. The exchange of steps, the short cut
+        and the meeting of all classes are proved for every group, and such relations are given on the group Z/4 x Z/6.
+        On Z/24 "same modulo 4" and "same modulo 6" have four and six classes, but no steps lead from 0 to 1, and the class
+        of 0 modulo 4 and the class of 1 modulo 6 have no element in common.

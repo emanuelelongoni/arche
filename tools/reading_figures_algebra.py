@@ -188,15 +188,15 @@ with Fig("two", 150) as f:
 with Fig("triangle", 112) as f:
     f.text(56, 28, "_A_"); f.text(200, 28, "_B_"); f.text(56, 102, "_A_/α")
     f.arrow(68, 23, 188, 23, cut=(0, 0)); f.arrow(56, 36, 56, 84, cut=(0, 0)); f.arrow(78, 92, 192, 36, cut=(0, 0))
-    f.text(128, 16, "_f_"); f.text(45, 64, "π"); f.text(150, 78, "_f̄_")
+    f.text(128, 16, "_f_"); f.text(45, 64, "π"); f.text(150, 80, "_f_"); f.line(147, 66, 155, 66)
 
 with Fig("wind", 118) as f:
     cx, cy, r = 196, 60, 40
     f.raw(f'<circle class="l" fill="none" cx="{cx}" cy="{cy}" r="{r}"/>')
     f.line(12, 60, 128, 60)
-    for t, k in ((0, "a"), (.25, "b"), (.5, "b"), (.75, "b"), (.9, "b"), (.96, "b")):
-        f.dot(12 + 116 * t, 60, k, 4 if t < .9 else 3)
-        f.dot(cx + r * math.cos(2 * math.pi * t), cy - r * math.sin(2 * math.pi * t), k, 4 if t < .9 else 3)
+    for t, k in ((0, "a"), (.25, "b"), (.5, "b"), (.75, "b"), (.87, "b"), (.93, "b")):
+        f.dot(12 + 116 * t, 60, k, 4 if t < .8 else 3)
+        f.dot(cx + r * math.cos(2 * math.pi * t), cy - r * math.sin(2 * math.pi * t), k, 4 if t < .8 else 3)
     f.dot(128, 60, "c", 4); f.text(12, 82, "0", size=13); f.text(128, 82, "1", size=13)
     f.text(cx + r - 12, 65, "0", size=13)
 
@@ -219,5 +219,104 @@ with Fig("twice", 128) as f:
         f.line(x, 66, h[int(i > 0)], 112); f.dot(x, 66, "a", 4.6)
     for x in h.values():
         f.dot(x, 112, "a", 4.6)
-    f.text(xs(0), 34, "0", size=12); f.text(xs(20), 34, "20", size=12)
+    f.text(xs(0), 34, "0", size=12); f.text(xs(20) + 4, 36, "20", size=12)
     f.text(h[0] - 12, 117, "no", "end", 13); f.text(h[1] + 12, 117, "yes", "start", 13)
+
+# ---------------------------------------------------------------- When do two quotients of a thing make up the whole?
+folder("dev.alg.structures.two-factors.three-corners")
+
+
+def table(f, x0, y0, w, h, m, n, rows=None, mark=()):
+    """The hours 0 to 11 in the places given by the remainders by m (rows) and by n (columns)."""
+    rows = list(rows if rows is not None else range(m))
+    for i, r in enumerate(rows):
+        for j in range(n):
+            here = [a for a in range(12) if a % m == r and a % n == j]
+            x, y = x0 + w * j, y0 + h * i
+            if here:
+                f.box(x + 1, y + 1, w - 2, h - 2, "wash", 5)
+            f.box(x + 1, y + 1, w - 2, h - 2, "h", 5)
+            f.text(x + w / 2, y + h / 2 + 5, ", ".join(map(str, here)), size=13)
+            for a in here:
+                if a in mark:
+                    f.box(x + 2, y + 2, w - 4, h - 4, "l", 4)
+                    f.box(x + 3.5, y + 3.5, w - 7, h - 7, "l", 3)
+        f.text(x0 - 9, y0 + h * i + h / 2 + 5, str(r), size=12)
+    for j in range(n):
+        f.text(x0 + w * j + w / 2, y0 - 5, str(j), size=12)
+
+
+with Fig("tables", 176) as f:
+    table(f, 24, 24, 30, 24, 4, 3)
+    table(f, 152, 24, 46, 24, 6, 2)
+
+with Fig("corner", 128) as f:
+    table(f, 76, 24, 36, 25, 4, 3, mark=(9, 4))
+
+with Fig("chain", 112) as f:
+    P = {0: (92, 30), 1: (164, 30), 2: (164, 86)}
+    f.box(76, 14, 104, 32, "wash", 14); f.box(76, 70, 104, 32, "wash", 14)
+    f.line(*P[0], *P[1]); f.line(*P[1], *P[2])
+    for a, (x, y) in P.items():
+        f.dot(x, y, "a"); f.text(x + (-28 if a == 0 else 28), y + 5, str(a), size=13)
+    f.dot(92, 86, "c")
+
+with Fig("fourth", 130) as f:
+    A, B, C, E = (70, 34), (178, 34), (178, 100), (70, 100)
+    f.arrow(*A, *B, cut=(8, 8)); f.arrow(*B, *C, cut=(8, 8))
+    f.arrow(*A, *E, cut=(8, 8), k="x"); f.arrow(*E, *C, cut=(8, 8), k="x")
+    for (x, y), t, dx, dy in ((A, "_a_", 0, -12), (B, "_b_", 0, -12), (C, "_c_", 0, 22), (E, "_ab_⁻¹_c_", 0, 22)):
+        f.dot(x, y, "a" if t != "_ab_⁻¹_c_" else "b"); f.text(x + dx, y + dy, t)
+
+with Fig("blocks", 176) as f:
+    table(f, 80, 24, 54, 24, 6, 2, rows=(0, 2, 4, 1, 3, 5))
+
+# ---------------------------------------------------------------- Which algebras cannot be taken apart any further?
+folder("dev.alg.structures.distributive.eight-cases")
+
+with Fig("eight", 142) as f:
+    X = lambda i: 62 + 25 * i
+    for i in range(8):
+        a, b, c = i >> 2 & 1, i >> 1 & 1, i & 1
+        left = max(min(a, b), min(b, c), min(c, a)); right = min(max(a, b), max(b, c), max(c, a))
+        assert left == right == (a + b + c >= 2)
+        for y, v in ((22, a), (44, b), (66, c), (102, left), (126, right)):
+            f.dot(X(i), y, "a" if v else "c", 5.4)
+    f.line(12, 84, 248, 84, "h")
+    for y, t in ((22, "_a_"), (44, "_b_"), (66, "_c_"), (102, "left"), (126, "right")):
+        f.text(8, y + 5, t, "start", 14 if len(t) < 4 else 13)
+
+with Fig("square", 116) as f:
+    pos = lambda x: (92 + 72 * (x >= 1), 92 - 66 * (x == 2))
+    f.box(92, 26, 72, 66, "h", 1)
+    f.line(*pos(0), *pos(1)); f.line(*pos(1), *pos(2))
+    for x in range(3):
+        u, v = pos(x); f.dot(u, v, "a"); f.text(u + (-14 if x == 0 else 14), v + 5, str(x), size=13)
+    f.dot(92, 26, "c")
+
+with Fig("four", 150) as f:
+    f.dot(56, 128); f.dot(56, 76); f.dot(56, 24); f.line(56, 128, 56, 76); f.line(56, 76, 56, 24)
+    f.text(68, 133, "equality", "start", 12); f.text(68, 81, "modulo 2", "start", 12); f.text(68, 29, "all", "start", 12)
+    P = {6: (186, 128), 3: (158, 76), 2: (214, 76), 1: (186, 24)}
+    for a in P:
+        for b in P:
+            if a > b and a % b == 0 and not (a == 6 and b == 1):
+                f.line(*P[a], *P[b])
+    for a, (x, y) in P.items():
+        f.dot(x, y)
+    f.text(198, 133, "equality", "start", 12); f.text(198, 29, "all", "start", 12)
+    f.text(158, 100, "modulo 3", "middle", 12); f.text(224, 100, "modulo 2", "middle", 12)
+
+with Fig("cut", 118) as f:
+    for k, x in enumerate((64, 192)):
+        F, X = (x - 16, 58, 34), (x + 16, 58, 34)
+        half = f"M{x} 28.0A34 34 0 0 1 {x} 88.0A34 34 0 0 1 {x} 28.0Z"
+        assert abs(math.hypot(16, 30) - 34) < 1e-9
+        if k == 0:
+            f.raw(f'<path class="wash" d="{half}"/>')
+        else:
+            f.raw(f'<path class="wash" d="M{x} 28A34 34 0 1 0 {x} 88A34 34 0 1 0 {x} 28Z"/>')
+        for cx, cy, r in (F, X):
+            f.raw(f'<circle class="l" fill="none" cx="{cx}" cy="{cy}" r="{r}"/>')
+        f.text(x - 44, 24, "_F_"); f.text(x + 44, 24, "_X_")
+        f.text(x, 114, "_X_ ∩ _F_" if k == 0 else "_X_ ∪ _F_", size=14)

@@ -1,0 +1,151 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Back to the eight cases"
+  claim: >-
+    For x, y, z in {0,1} both (x^y)v(y^z)v(z^x) and (xvy)^(yvz)^(zvx) are 1 iff at least two of x, y, z are 1. The equation (x^y)v(y^z)v(z^x) = (xvy)^(yvz)^(zvx)
+    holds in every distributive lattice, in particular lcm(gcd(a,b),gcd(b,c),gcd(c,a)) = gcd(lcm(a,b),lcm(b,c),lcm(c,a)) for all positive integers. For 12, 18, 40
+    the gcds are 6, 2, 4, the lcms 36, 360, 120, and both sides are 12.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim1.lean
+    declaration: Arche.Developments.EightCases.Claim1.certificate
+    scope: 'All parts of the claim, for every distributive lattice. The proof goes the way of the page: the eight cases are checked, and an equation between terms
+      that holds in {0,1} holds in every distributive lattice. The positive integers are shown to be such a lattice by looking at the prime powers that divide the
+      two sides.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Looking through windows"'
+  claim: >-
+    If homomorphisms f_i from A together tell any two different elements apart and an equation between terms holds in each image, it holds in A. The chain 0 < 1 <
+    2 is embedded in {0,1}^2 by x -> (x >= 1, x = 2), a lattice homomorphism with both components onto; the image has three elements, and the chain is not isomorphic
+    to a product of two lattices with at least two elements each.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim2.lean
+    declaration: Arche.Developments.EightCases.Claim2.certificate
+    scope: 'All parts of the claim, the first for algebras of every signature, any family of homomorphisms and terms in any set of variables. Also proved: the only
+      empty corner of the square is "not at least 1, but equal to 2".'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A pair that always goes first"'
+  claim: >-
+    Every congruence on the group Z/4 other than equality relates 0 and 2, and "same modulo 2" is the least of them. On Z/6 the congruences "same modulo 3" and "same
+    modulo 2" have equality as their intersection and neither is equality.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim3.lean
+    declaration: Arche.Developments.EightCases.Claim3.certificate
+    scope: 'All parts of the claim, for the groups with addition, change of sign and 0, following the page: if x and y are glued, so are 0 and y - x, and 0 and twice
+      y - x, and one of the two is 2. Also proved: Z/4 is subdirectly irreducible and Z/6 is not.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on the least congruence
+  claim: >-
+    An algebra is subdirectly irreducible (every family of congruences with intersection equality has equality as a member) iff among the congruences other than equality
+    there is a least one. An algebra whose only congruence is equality has at most one element, and an algebra with at most one element is not subdirectly irreducible.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim4.lean
+    declaration: Arche.Developments.EightCases.Claim4.certificate
+    scope: 'All parts of the claim, for every algebra of every signature. Also proved: in an irreducible algebra the intersection of all congruences other than equality
+      is not equality, and the intersection of the empty family is the relation that always holds.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"There are always enough windows"'
+  claim: >-
+    The union of a nonempty chain of congruences none of which relates a to b is a congruence that does not relate a to b. If alpha does not relate a to b and every
+    congruence strictly larger than alpha does, then every congruence on A/alpha other than equality relates [a] to [b], and there is a least one among them.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim5.lean
+    declaration: Arche.Developments.EightCases.Claim5.certificate
+    scope: 'All parts of the claim, for every algebra of every signature. The least congruence on the quotient is the intersection of all those other than equality.
+      Also proved, by Zorn''s lemma: for two different elements a and b such a congruence alpha exists.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Cut at one element"'
+  claim: >-
+    For subsets X, Y, F of a set: X n F = Y n F and X u F = Y u F imply X = Y. In every distributive lattice x -> x ^ a and x -> x v a are homomorphisms and together
+    injective. If x -> x ^ a is injective, a is the greatest element; if x -> x v a is injective, a is the least element. A quotient of a distributive lattice is
+    distributive.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim6.lean
+    declaration: Arche.Developments.EightCases.Claim6.certificate
+    scope: All parts of the claim, for all sets and all distributive lattices. The quotient is the algebra of the classes with its two operations, and it is proved
+      to be a distributive lattice.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"In this example the windows have a name"'
+  claim: >-
+    For a prime p and k >= 1 the map n -> (p^k divides n) from the positive integers with gcd and lcm to {0,1} with min and max is a homomorphism onto {0,1}, and
+    all these maps together tell any two different positive integers apart.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim7.lean
+    declaration: Arche.Developments.EightCases.Claim7.certificate
+    scope: All parts of the claim, for every prime p and every k from 1 on. The positive integers are the lattice ordered by "divides", in which the two operations
+      are the greatest common divisor and the least common multiple.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The pause on the subgroups of Z/2 x Z/2
+  claim: >-
+    In the lattice of the subgroups of Z/2 x Z/2 the three subgroups with two elements have pairwise intersection {0} and pairwise join the whole group, so for them
+    (x^y)v(y^z)v(z^x) = {0} and (xvy)^(yvz)^(zvx) is the whole group. The lattice has five elements, only the two trivial congruences, and no homomorphism onto a
+    lattice with two elements.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim8.lean
+    declaration: Arche.Developments.EightCases.Claim8.certificate
+    scope: 'All parts of the claim; there are exactly three subgroups with two elements. The lattice is compared with the diamond, whose congruences are known. Also
+      proved: the two trivial congruences are different, and the lattice is subdirectly irreducible.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "A real number as a set of answers"
+  claim: >-
+    For real q let w_q(x) = 1 if q < x and 0 otherwise. w_q is a homomorphism from the reals with min and max onto {0,1}. For x < y it takes different values at x
+    and y iff x <= q < y. The w_q with rational q tell any two different reals apart, those with integer q do not (1/3 and 1/2). For a set Q of reals the w_q with
+    q in Q tell any two different reals apart iff every interval x < q < y with x < y contains an element of Q.
+  lean:
+    path: lean/Arche/Developments/EightCases/Claim9.lean
+    declaration: Arche.Developments.EightCases.Claim9.certificate
+    scope: 'All parts of the claim, for every set Q of real numbers. Also proved: the same with the intervals x <= q < y, that these sets are exactly the dense ones,
+      and that a real number is determined by the set of the rational numbers below it. That Dedekind built the real numbers in this way is history and is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

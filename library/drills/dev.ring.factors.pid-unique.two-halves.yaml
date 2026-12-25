@@ -1,0 +1,166 @@
+owner: dev.ring.factors.pid-unique.two-halves
+piles:
+- name: halves
+  title: Generators, and what fails without them
+  show: 3
+  place: before "Splitting stops"
+  note: '*Look for a common divisor.* A generator of an ideal divides every element of it. So take two elements that you
+    know, and ask which elements divide both.'
+  items:
+  - id: dev.ring.factors.pid-unique.two-halves/find-generator
+    marks: {purpose: find-a-generator, capability: apply, about: [ring.ideals.pid], needs: [], world: whole numbers, load: 1}
+    form: numbers
+    question: Each of these sets of whole numbers is an ideal of $\mathbb{Z}$, so it consists of the multiples of one number
+      $g \ge 0$. Find $g$.
+    rows:
+    - all numbers $12x + 18y$ with integers $x$, $y$
+    - all numbers $4x + 6y + 9z$ with integers $x$, $y$, $z$
+    - all numbers divisible by $4$ and by $6$
+    - only the number $0$
+    answer:
+    - 6
+    - 1
+    - 12
+    - 0
+    explanation: $12x + 18y$ is always divisible by $6$, and $6 = 18 - 12$. For the second, $1 = 9 - 4 \cdot 2$. The common
+      multiples of $4$ and $6$ are the multiples of $12$. And the set that contains only $0$ consists of the multiples of
+      $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoHalves.lean
+      declaration: Arche.Drills.Items.TwoHalves.find_generator
+      scope: 'Proved: each of the four sets is an ideal of the whole numbers, and 6, 1, 12 and 0 are the only numbers g
+        at least 0 whose multiples form these sets. The two equations of the explanation are proved too.'
+  - id: dev.ring.factors.pid-unique.two-halves/which-half-fails
+    marks: {purpose: tell-the-halves-apart, capability: recognise, about: [ring.content.unique], needs: [], world: a + b√−5,
+      load: 2, belief: Several factorisations mean that splitting never stops.}
+    form: choice
+    question: In the ring of all numbers $a + b\sqrt{-5}$ with integers $a$ and $b$ we have $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1
+      - \sqrt{-5})$. None of the four factors can be split into two numbers of the ring that both have no inverse there.
+      The size $a^2 + 5b^2$ of a product is the product of the sizes, and it is $1$ only for $1$ and $-1$. What is true
+      in this ring for the numbers other than $0$?
+    options:
+    - For some of these numbers splitting never stops.
+    - Splitting always stops, but some number that cannot be split divides a product and none of its factors.
+    - Splitting always stops, and a number that cannot be split divides a product only if it divides a factor.
+    answer: 1
+    explanation: If a number other than $0$ is split into two others and none of them is $\pm1$, both have a smaller size,
+      and sizes are whole numbers. So splitting stops. But $2$ divides $6 = (1 + \sqrt{-5})(1 - \sqrt{-5})$ and neither
+      factor. So $2$ cannot be split and is not prime.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoHalves.lean
+      declaration: Arche.Drills.Items.TwoHalves.which_half_fails
+      scope: 'Proved: in the ring of the numbers a + b√-5 splitting a number other than 0 always stops, 2 cannot be split,
+        and it divides (1 + √-5)(1 - √-5) and neither factor. So the second statement is true and the other two are false.
+        The number 0 is left out, since 0 = 0 · 2 can be split for ever. The facts about the size and the four factors in
+        the question are proved too.'
+  - id: dev.ring.factors.pid-unique.two-halves/no-single-generator
+    marks: {purpose: find-a-generator, capability: explain, about: [ring.ideals.pid], needs: [], world: integer polynomials,
+      load: 2, belief: Every ideal in a ring of polynomials has one generator.}
+    form: choice
+    many: true
+    question: Let $I$ be the ideal of all polynomials $f$ with integer coefficients whose constant coefficient $f(0)$ is
+      even. Which statements are true?
+    options:
+    - $2$ and $X$ lie in $I$.
+    - If $I$ consists of all multiples of one polynomial $g$, then $g$ divides $2$ and $X$.
+    - Among the polynomials with integer coefficients only $1$ and $-1$ divide both $2$ and $X$.
+    - $1$ lies in $I$.
+    - $I$ consists of all multiples of one polynomial.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $2$ and $X$ have an even constant coefficient. A generator $g$ would divide $2$, so it would be one of
+      the constants $\pm1$, $\pm2$. And $\pm2$ do not divide $X$. So $g$ would be $\pm1$. But $1$ is not in $I$. So $I$
+      has no generator.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoHalves.lean
+      declaration: Arche.Drills.Items.TwoHalves.no_single_generator
+      scope: 'Proved: the polynomials with integer coefficients and an even constant coefficient form an ideal that contains
+        2 and X and not 1. A generator would divide 2 and X, exactly 1 and -1 divide both, and there is no generator. The
+        steps of the explanation are proved too.'
+- name: generator
+  title: What the generator gives
+  show: 3
+  place: before "Which are the primes on the circle?"
+  note: '*Make a $1$.* If two elements have only units as common divisors and every ideal has one generator, then $1$ is
+    a combination of the two. Then multiply this equation by the element that you want.'
+  items:
+  - id: dev.ring.factors.pid-unique.two-halves/multiply-by-b
+    marks: {purpose: multiply-the-one, capability: apply, about: [ring.factors.pid-prime], needs: [], world: whole numbers,
+      load: 2}
+    form: numbers
+    question: Let $b$ and $c$ be whole numbers with $5b = 7c$. Then $7$ divides $b$. One can see this from an equation $b
+      = 7(rb + sc)$ that holds for all such $b$ and $c$. Find whole numbers $r$ and $s$ with $1 \le r \le 5$.
+    rows:
+    - $r$
+    - $s$
+    answer:
+    - 3
+    - -4
+    explanation: '$1 = 7 \cdot 3 + 5 \cdot (-4)$. Multiply by $b$: $b = 7 \cdot 3b - 4 \cdot 5b = 7 \cdot 3b - 4 \cdot 7c
+      = 7(3b - 4c)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoHalves.lean
+      declaration: Arche.Drills.Items.TwoHalves.multiply_by_b
+      scope: 'Proved: for whole numbers r and s with r from 1 to 5, the equation b = 7(rb + sc) holds for all whole numbers
+        b and c with 5b = 7c exactly if r = 3 and s = -4. Also proved: 7 divides each such b, and the equations of the explanation.'
+  - id: dev.ring.factors.pid-unique.two-halves/longest-staircase
+    marks: {purpose: count-the-steps, capability: apply, about: [ring.factors.pid-chain], needs: [], world: whole numbers,
+      load: 2, belief: Larger numbers have longer staircases.}
+    form: numbers
+    question: For a whole number $a \ge 2$ look at staircases $(a) \subset (a_1) \subset (a_2) \subset \cdots \subset (1)$
+      of ideals of $\mathbb{Z}$. Here $(a)$ consists of all multiples of $a$, and each ideal is really larger than the one
+      before. How many steps, that is signs $\subset$, can there be at most?
+    rows:
+    - $a = 72$
+    - $a = 32$
+    - $a = 30$
+    - $a = 7$
+    answer:
+    - 5
+    - 5
+    - 3
+    - 1
+    explanation: Each step goes from a number to a smaller divisor. So it takes away at least one prime factor, and it is
+      best to take away one at a time. $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3$ has five prime factors, $32 = 2^5$ has five,
+      $30 = 2 \cdot 3 \cdot 5$ has three, and $7$ has one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoHalves.lean
+      declaration: Arche.Drills.Items.TwoHalves.longest_staircase
+      scope: 'Proved: for every whole number a at least 2, the largest number of steps in a staircase of ideals from (a)
+        to (1) is the number of prime factors of a, counted with repetition. For 72, 32, 30 and 7 it is 5, 5, 3 and 1.'
+  - id: dev.ring.factors.pid-unique.two-halves/same-up-to-units
+    marks: {purpose: compare-up-to-units, capability: recognise, about: [ring.localisation.pid], needs: [], world: functions
+        on the circle, load: 2, belief: A function with negative powers cannot be a polynomial in disguise.}
+    form: choice
+    many: true
+    question: Let $u = e^{it}$. In the ring of all sums $\sum c_ku^k$, where $c_k$ is complex and $k$ runs through finitely
+      many integers, which may be negative, the constants other than $0$ and all powers of $u$ have an inverse. Which functions
+      are $(u - 1)(u + 1)$ times an element with an inverse?
+    options:
+    - $\sin t$
+    - $\cos t$
+    - $1 - u^{-2}$
+    - $u^2 + 1$
+    - $5u^3(u^2 - 1)$
+    - $\sin 2t$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $\sin t = \tfrac1{2i}(u - u^{-1}) = \tfrac1{2i}u^{-1}(u^2 - 1)$, and $1 - u^{-2} = u^{-2}(u^2 - 1)$, and
+      the fifth is clear. $\cos t = \tfrac12u^{-1}(u^2 + 1)$ is $1$ and not $0$ at $u = 1$, and $u^2 + 1$ is $2$ there.
+      And $\sin 2t = 2\sin t\cos t$ is $0$ at $u = i$ too, while $(u - 1)(u + 1)$ and an element with an inverse are not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoHalves.lean
+      declaration: Arche.Drills.Items.TwoHalves.same_up_to_units
+      scope: 'Proved: in the ring of all finite sums of terms c u^k with complex c and an integer k, sin t, 1 - u^(-2) and
+        5u^3(u^2 - 1) are (u - 1)(u + 1) times an element with an inverse, and cos t, u^2 + 1 and sin 2t are not. The formulas
+        and the values in the explanation are proved too.'

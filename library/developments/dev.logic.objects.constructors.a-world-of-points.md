@@ -157,7 +157,7 @@ Let there be two labels, *leaf* with $K = \mathbf{0}$ and *fork* with $K = \math
 +++
 For a *leaf*: one leaf and no fork. For a *fork* with the branches $f(\mathsf{tt})$ and $f(\mathsf{ff})$ we may use the claim for both. If they have $v$ and $w$ forks, they have ${v + 1}$ and ${w + 1}$ leaves. The whole tree has ${v + w + 1}$ forks and ${v + w + 2}$ leaves.
 
-(In the same way one sees that in a knock-out tournament with $k$ players there are always ${k - 1}$ games, however it is drawn up.)
+(In the same way one sees that in a knock-out tournament with $k$ players there are always ${k - 1}$ games, however it is drawn up, if after each game the loser goes home and the winner plays on.)
 :::
 
 ## A list that knows its length
@@ -168,7 +168,7 @@ An element of $L(3)$ is $(a_1, (a_2, (a_3, \star)))$.
 
 For ordinary lists the question "what is the first element?" is awkward, since the list may be empty. For these lists it is not. $\pi_1$ is a function from $L(s(n))$ to $A$, and the empty list has not the type $L(s(n))$. *A question that has no answer cannot be asked.*
 
-But one pays for it. Put a list $v$ from $L(n)$ in front of a list from $L(m)$. One does it by recursion on $v$, and the result lies in $L(m + n)$, since $m + s(n)$ is made as $s(m + n)$. Now let the second list be the empty one, $m = 0$. What comes out should be $v$ again. But it lies in $L(0 + n)$.
+But one pays for it. Put a list $v$ from $L(n)$ in front of a list from $L(m)$. One does it by recursion on $n$, for all $v$ in $L(n)$ at once, and the result lies in $L(m + n)$, since $m + s(n)$ is made as $s(m + n)$. Now let the second list be the empty one, $m = 0$. What comes out should be $v$ again. But it lies in $L(0 + n)$.
 
 :::pause
 Why can one not simply write "the joined list $= v$"? What does one have to write?
@@ -262,5 +262,5 @@ In the third part write $P(X)$ for the set of the maps $X \to \mathbf{2}$. Given
 
 3. Let $c : P(P(D)) \to D$ send different things to different elements. For $s$ in $P(D)$ let $e_s$ be the map in $P(P(D))$ that says yes to $s$ and no to every other. So $s \mapsto c(e_s)$ sends different $s$ to different elements of $D$. Then one can go back: send $c(e_s)$ to $s$, and every other element of $D$ to some fixed map. This is a map from $D$ onto $P(D)$, and there is none.
 
-(So if there is to be such a set, it is not enough that $D$ is not demanded directly. The definition excludes this constructor too: $(D \to \mathbf{2}) \to \mathbf{2}$ is neither $D$ nor of the form $K \to D$.)
+(So if there is to be such a set, it is not enough that $D$ is not demanded directly. The definition excludes this constructor too: $(D \to \mathbf{2}) \to \mathbf{2}$ is not a type that one has already, for $D$ occurs in it, and it is neither $D$ nor of the form $K \to D$.)
 :::

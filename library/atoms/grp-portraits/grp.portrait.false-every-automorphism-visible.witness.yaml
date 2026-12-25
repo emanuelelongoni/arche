@@ -1,0 +1,45 @@
+id: grp.portrait.false-every-automorphism-visible.witness
+kind: witness
+cluster: grp-portraits
+status: draft
+title: The two kinds of mirrors of a square
+gist: An automorphism of the group of the square exchanges the mirrors through corners with the mirrors through
+  sides, and no permutation of the four corners can do this.
+body: |-
+  *The automorphism*
+
+  Number the corners of a square by $\mathbb Z/4$. Its group $D_4$ consists of the eight maps $x\mapsto\pm x+b$. Let $\rho$ be the map $x\mapsto x+1$ and $\sigma$ the map $x\mapsto-x$. There is an automorphism $\alpha$ of $D_4$ with $\alpha(\rho)=\rho$ and $\alpha(\sigma)=\rho\sigma$ ([[grp.zoo.d4-automorphisms]]).
+
+  *It is not visible*
+
+  The reflection $\sigma$ fixes the corners $0$ and $2$. The reflection $\rho\sigma$ is the map $x\mapsto1-x$, and it fixes no corner, because $2x=1$ has no solution modulo $4$. The stabiliser of the corner $0$ is $\lbrace e,\sigma\rbrace$, and $\alpha$ carries it to $\lbrace e,\rho\sigma\rbrace$, which is the stabiliser of no corner. By [[grp.portrait.visible-automorphisms]] no permutation of the corners gives $\alpha$.
+
+  *Where the argument fails*
+
+  An isomorphism keeps everything that can be said with products. That a motion fixes a point is not said with products. The automorphism knows that $\sigma$ and $\rho\sigma$ have order $2$ and reverse $\rho$, and in this they are alike.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.portrait.false-every-automorphism-visible
+requires:
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: There is an automorphism that fixes the quarter turn and exchanges the two kinds of reflections.
+- atom: grp.portrait.visible-automorphisms
+  capability: apply
+  reason: A visible automorphism carries stabilisers to stabilisers.
+parts:
+- id: the-automorphism
+  title: The automorphism
+- id: it-is-not-visible
+  title: It is not visible
+- id: where-the-argument-fails
+  title: Where the argument fails
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/MirrorsOfTheSquare.lean
+  declaration: Arche.Lessons.Next.N11Portraits.MirrorsOfTheSquare.witness
+  scope: The group of the eight maps x ↦ ±x + b of ℤ/4, the automorphism with ρ ↦ ρ and σ ↦ ρσ (constructed, since
+    the prose cites it), the stabiliser {e, σ} of the corner 0, its image {e, ρσ}, which is the stabiliser of no
+    corner, and the failure of the general claim, by the theorem on visible automorphisms as in the prose. That
+    σ and ρσ both have order 2 and reverse ρ is the separate theorem alike.

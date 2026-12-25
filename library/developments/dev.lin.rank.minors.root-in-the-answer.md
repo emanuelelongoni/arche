@@ -142,8 +142,8 @@ This was your guess about the solution with $\sqrt2$:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Elimination never leaves the field of the entries. So the rank is the same in a larger field, and a system $Av = 0$ that has a nonzero solution there has one in the small field too.
-- The rank is the size of the largest square part with a determinant other than $0$. One such part of size $k$ proves that the rank is at least $k$. To prove that it is less than $k$, one must know that *all* parts of size $k$ have the determinant $0$.
+- Elimination can be done without leaving the field of the entries. So the rank is the same in a larger field, and a system $Av = 0$ that has a nonzero solution there has one in the small field too.
+- The rank is the size of the largest square part with a determinant other than $0$. One such part of size $k$ proves that the rank is at least $k$. One part of size $k$ with the determinant $0$ does not prove that it is less than $k$. For this *all* parts of size $k$ must have the determinant $0$.
 - "Rank at most $s$" is a system of equations for the entries. For each real matrix, small enough changes never make the rank smaller. They may make it larger.
 :::
 
@@ -176,7 +176,7 @@ Three lines in the real plane are given by the equations $a_ix + b_iy = c_i$ for
 
 (b) Show the converse: if $D = 0$, then the three lines have a common point, or they are all parallel.
 
-(c) So "to have a common point" and "to be parallel" both mean $D = 0$. Can you make one statement of the two, if you allow points of a new kind?
+(c) So $D = 0$ means: the lines have a common point, or they are parallel. Can you make one statement of the two, if you allow points of a new kind?
 +++ hint
 (b) Which column does the matrix send to $0$? Look at its last entry.
 +++

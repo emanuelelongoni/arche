@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the form of cases.yaml: the exercises exist, ids are unique, each fault is quoted from its answer."""
+"""Checks the form of cases.yaml and harder.yaml: the exercises exist, ids are unique, each fault is quoted from its answer."""
 import pathlib, re, sys
 from collections import Counter
 
@@ -22,7 +22,8 @@ def exists(exercise: str) -> bool:
 
 def main() -> int:
     bad, seen, labels = [], set(), Counter()
-    cases = yaml.safe_load((HERE / "cases.yaml").read_text())
+    first = yaml.safe_load((HERE / "cases.yaml").read_text())
+    cases = first + yaml.safe_load((HERE / "harder.yaml").read_text())
     rubrics = {}
     for f in sorted((ROOT / "library/rubrics").glob("*.yaml")):
         rubrics.update(yaml.safe_load(f.read_text()))
@@ -34,8 +35,9 @@ def main() -> int:
     for c in cases:
         if not exists(c["exercise"]):
             bad.append(f"{c['exercise']}: no such exercise")
-        if c["exercise"] not in rubrics:
-            bad.append(f"{c['exercise']}: no rubric")
+        # The harder answers are to exercises without a rubric, on purpose: most exercises have none.
+        if (c["exercise"] in rubrics) != (c in first):
+            bad.append(f"{c['exercise']}: cases.yaml needs a rubric, harder.yaml must have none")
         for a in c["answers"]:
             labels[a["label"]] += 1
             if a["id"] in seen:

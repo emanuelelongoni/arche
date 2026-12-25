@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { parse } from "yaml";
 import { exercise } from "../../lib/review/exercise.ts";
 import { askFor, checked, passage } from "../../lib/review/judge.ts";
-import { countOf, foundBy, type Known } from "../../lib/review/measure.ts";
+import { compared, countOf, foundBy, type Known } from "../../lib/review/measure.ts";
 
 const used = { model: "m", input: 1, output: 1 };
 
@@ -18,6 +18,15 @@ test("an exercise is found in the library by its id, with its answer and its rub
   const x = exercise("grp.cosets.lagrange/below-six")!;
   assert.match(x.question, /^Show that every group with fewer than six/);
   assert.match(x.answer, /^One element: nothing to prove/);
+});
+
+test("the text before an exercise can be sent with it, without marks, pictures and other exercises", () => {
+  const x = exercise("dev.ana.near.limits.distances-alone/additive")!;
+  assert.match(x.before!, /halving distance/);
+  assert.doesNotMatch(x.before!, /^:::|^::|^\+\+\+|\[\[|!\[|Guess in one line|What does the sequence know/m);
+  assert.ok(!x.before!.includes(x.question.slice(0, 60)));
+  assert.doesNotMatch(askFor(x, "a"), /<reading>/);
+  assert.match(askFor(x, "a", true), /<reading>[\s\S]+<\/reading>\n\nThe exercise:/);
 });
 
 test("nothing else can be asked for", () => {
@@ -59,4 +68,11 @@ test("a review is compared with the known fault", () => {
   assert.equal(foundBy({ label: "sound", text: "One." }, { used, outcome: "none", remarks: [] }), "clear");
   assert.equal(foundBy(known, { used, failed: "refusal" }), "undecided");
   assert.match(countOf([{ id: "a", exercise: "e", run: 1, label: "error", said: say("Three."), found: "elsewhere", seconds: 1 }]), /^Run 1: of 1 faults 0 missed, 0 placed rightly, 1 to be read/);
+});
+
+test("ways of asking are compared run by run, and an arguable label is not counted", () => {
+  const said = (outcome: "error" | "gap") => ({ used, outcome, remarks: [{ kind: outcome, quote: "x", text: "t" }] });
+  const one = (id: string, run: number, outcome: "error" | "gap", either = false) => ({ id, exercise: "e", run, label: "error" as const, either, said: said(outcome), found: "placed" as const, seconds: 2 });
+  const table = compared([{ name: "A", spent: 0.04, results: [one("a", 1, "error"), one("b", 1, "gap"), one("c", 1, "gap", true), { ...one("a", 2, "error"), found: "missed" as const }] }]);
+  assert.match(table, /\| A \| 0, 1 \| 0, 0 \| 3 \| 0, 0 \| 0 \| 1\/2, 0\/0 \| 0, 0 \| 1 \| 1\.00 \| 2 \|/);
 });

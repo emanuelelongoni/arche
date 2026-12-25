@@ -47,7 +47,7 @@ The code is written and waits for two settings. This is billed to an organisatio
 5. There too, add `REVIEW_READERS`: the email addresses of the accounts that may ask for reviews, with commas between them. Begin with your own, the one you sign in with.
 6. Redeploy (**Deployments**, the newest one, **Redeploy**): settings reach only deployments made after them. Then sign in, type an answer and press *Ask for a review*.
 
-**What it may cost.** An estimate, not a measurement: with Claude Sonnet 5.6, at $2 and $10 per million tokens, about 5 cents a review. `node scripts/eval-review.mjs --go` will say what it is.
+**What it costs.** With Claude Sonnet 5.6, at $2 and $10 per million tokens, 0.7 cents a review, measured on 93 short answers on 25 December 2026. Longer and harder answers cost more.
 
 **What happens to a reader's work.** What was typed goes to Anthropic with the exercise and without the reader's name or address, and the page says so at the button. Handwriting goes there as a picture when the reader has it read, about 2 cents each time by our estimate. How long Anthropic keeps it has to be looked up and told to readers before anyone but the owner has reviews.
 

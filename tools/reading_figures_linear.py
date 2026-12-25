@@ -1097,3 +1097,20 @@ if reading("dev.lin.invariant.flag.point-line-plane"):
         f.dot(*o, r=4)
         f.arrow(*o, 113, 20, cut=(4, 0))
         f.text(104, 112, "0", size=12)
+
+if reading("dev.lin.annihilate.equation.one-more-than-itself"):
+    # A projection of the plane onto one line along another, with a vector and its two parts.
+    with Fig("projection", 176) as f:
+        o = (70, 126)
+        im, ke = (1.0, -0.18), (0.35, -1.0)          # directions of the image and of the kernel, on the screen
+        P = lambda a, b: (o[0] + a * im[0] + b * ke[0], o[1] + a * im[1] + b * ke[1])
+        f.line(*P(-50, 0), *P(142, 0)); f.line(*P(0, -36), *P(0, 104))
+        a, b = 88, 66
+        f.line(*P(a, 0), *P(a, b), "h"); f.line(*P(0, b), *P(a, b), "h")
+        f.arrow(*o, *P(a, b), cut=(0, 0)); f.arrow(*o, *P(a, 0), cut=(0, 0)); f.arrow(*o, *P(0, b), cut=(0, 0))
+        f.dot(*o, r=3)
+        x, y = P(a, b); f.text(x + 10, y - 2, "v", size=13)
+        x, y = P(a, 0); f.text(x + 4, y + 18, "Pv", size=13)
+        x, y = P(0, b); f.text(x - 26, y + 2, "v − Pv", size=13)
+        x, y = P(142, 0); f.text(x - 6, y + 20, "image", size=12)
+        x, y = P(0, 104); f.text(x + 28, y + 8, "kernel", size=12)

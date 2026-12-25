@@ -107,6 +107,11 @@ import Arche.Developments.OneInFive.Claim3
 import Arche.Developments.OneInFive.Claim4
 import Arche.Developments.OneInFive.Claim5
 import Arche.Developments.OneInFive.Claim6
+import Arche.Developments.OneMoreThanItself.Claim1
+import Arche.Developments.OneMoreThanItself.Claim2
+import Arche.Developments.OneMoreThanItself.Claim3
+import Arche.Developments.OneMoreThanItself.Claim4
+import Arche.Developments.OneMoreThanItself.Claim5
 import Arche.Developments.OneName.Claim1
 import Arche.Developments.OneName.Claim2
 import Arche.Developments.OneName.Claim3

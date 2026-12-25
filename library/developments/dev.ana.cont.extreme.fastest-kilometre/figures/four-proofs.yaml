@@ -1,0 +1,37 @@
+# Two tools and two theorems. A strut says that the upper room uses the lower one.
+alt: >-
+  From the ground, a line without gaps, rise two tools: some points converge, and finitely many neighbourhoods are enough. From each of the two tools a strut leads to each of the two theorems at the top: there is a largest value, and one tolerance is good for all points.
+caption: 'Each tool proves each theorem, so there are four proofs. This page showed all four, the last one at the end from memory.'
+height: {wide: 420, narrow: 520}
+ground: {wide: 330, narrow: 420}
+rooms:
+  best:
+    text: 'There is a<br>largest value'
+    wide: [25, 56, 60, 130]
+    narrow: [26, 58, 70, 100]
+    tone: goal
+  one:
+    text: 'One tolerance<br>for all points'
+    wide: [75, 56, 60, 130]
+    narrow: [74, 58, 70, 100]
+    tone: goal
+  select:
+    text: 'Some of the<br>points converge'
+    wide: [25, 220, 40, 130]
+    narrow: [26, 260, 44, 100]
+  cover:
+    text: 'Finitely many<br>neighbourhoods<br>are enough'
+    wide: [75, 220, 46, 130]
+    narrow: [74, 260, 52, 100]
+  ground:
+    text: 'No gaps in the line,<br>and the interval has its ends'
+    wide: [50, 368, 62, 220]
+    narrow: [50, 474, 84, 190]
+    tone: ground
+struts:
+  - [ground, select, 16, -20]
+  - [ground, cover, 16, 20]
+  - [select, best, 14, 0]
+  - [select, one, 10, 0]
+  - [cover, one, 14, 0]
+  - [cover, best, 10, 0]

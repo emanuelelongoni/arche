@@ -31,7 +31,7 @@ readings:
       group-laws/doing-and-undoing: Permutations are composed and undone, and the right one acts first.
       order-of-element/come-back: The steps after which something is back are the multiples of the first such step. Here it is used for one point at a time.
     helps:
-      maps/forget: A relation cuts a set into classes. The journeys are the classes of one.
+      maps/forget: An equivalence relation cuts a set into classes. For a permutation $\sigma$ of a finite set, relate $x$ to $y$ if some power of $\sigma$ sends $x$ to $y$. The classes are the cycles of $\sigma$, and each fixed point is a class by itself.
     atoms: [grp.permutations.orbits-of-a-permutation, grp.permutations.cycle-decomposition, grp.permutations.disjoint-permutations-commute,
       grp.permutations.order-from-cycle-type, grp.permutations.power-of-a-cycle]
     shows:
@@ -92,7 +92,7 @@ readings:
       grp.permutations.centraliser-of-n-cycle: The case of one long cycle. A drill or a problem.
       grp.permutations.conjugate-to-coprime-powers: Follows from the cycles of a power. A problem.
     leads:
-      invariant/what-eigenvalue-depend-on: A change of basis changes the matrix of a map by the same formula, $SAS^{-1}$. There too one asks what no choice of names can change.
+      invariant/what-eigenvalue-depend-on: If the points get new names by $\sigma$, a permutation $\tau$ becomes $\sigma\tau\sigma^{-1}$, and the lengths of its cycles stay the same. If the basis is changed, the matrix $A$ of an operator becomes $SAS^{-1}$, and its eigenvalues stay the same.
       coset-actions/conjugate-subgroups: If a group moves points, the elements that keep one point and those that keep its image are conjugate subgroups. This is the same renaming.
       fixed-points/conjugating-itself: In a finite group the sizes of the classes add up to the order of the group, and each divides it.
     note: >-
@@ -152,7 +152,7 @@ readings:
       grp.permutations.commutators-in-sn: Every commutator is even. A drill. That the commutators generate the even permutations is left to the link.
       grp.permutations.subgroup-half-even: In any subgroup all are even or exactly half. A problem.
     leads:
-      determinant/why-there-only-one-alternating: A volume that is counted with a sign becomes its negative when two edges are exchanged. Whichever way one exchanges back to the first order, the sign comes out the same. That is the theorem of this page, and these are the signs in the formula for the determinant.
+      determinant/why-there-only-one-alternating: A volume with a sign becomes its negative when two edges are exchanged. All ways to restore the first order need an even number of exchanges, or all need an odd number. So the signs in the formula for the determinant are well defined.
       homs/dividing-out-the-kernel: All odd permutations have the same image. What is left of $S_n$ when the even ones are forgotten is a group with two elements, for $n\ge2$.
       primitive/how-small-must-primitive-group: For $n\ge3$ the even permutations carry any $n-2$ different points to any $n-2$ different points, in any order. The question becomes what else of a group of permutations forces it to contain them.
     note: >-
@@ -190,7 +190,7 @@ readings:
       cycles/what-sign: Every permutation is a product of exchanges, and the even ones use an even number.
       subgroups/generate: What a set of elements generates is everything that can be written with them and their inverses.
     helps:
-      graph-means/when-can-one-go: The word connected, and why pieces that can be reached never overlap.
+      graph-means/when-can-one-go: Allow some exchanges of $n$ points, and draw a line between two points whenever they may be exchanged. The allowed exchanges give all permutations exactly when this graph is connected. Otherwise no point can leave its component.
     atoms: [grp.permutations.transposition-graph, grp.permutations.generators-of-sn, grp.permutations.transposition-and-n-cycle, grp.permutations.an-generated-by-3-cycles]
     shows:
       proofs: [grp.permutations.transposition-graph.proof-conjugate-along-a-path, grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps,
@@ -231,7 +231,7 @@ readings:
       cycles/how-permutation-cut-into-cycles: Each point lies in exactly one cycle.
     helps:
       orbit-counting/average: The average number of fixed points is the number of orbits. For all permutations of $n\ge1$ points it is one.
-      counting-means/what-counting-twice-gives: The same table is added by rows and by columns.
+      counting-means/what-counting-twice-gives: List all pairs of a permutation of $n$ points and a point on one of its cycles of length $k$. Counted by points there are $n!$ pairs. Each cycle gives $k$ pairs. So all permutations together have $n!/k$ cycles of length $k$.
       cycles/what-sign: For two of the problems. An exchange cuts a cycle into two, and one half of all permutations are even.
       cycles/when-two-permutations-conjugate: The number of cycles of length $k$ gives a second way to the average.
     atoms: [grp.permutations.cycle-of-a-point-has-uniform-length, grp.permutations.average-number-of-cycles]
@@ -244,7 +244,7 @@ readings:
       prob.finite.fixed-points: The average number of fixed points in the language of chance, with its variance. The page counts and needs no chance beyond equally likely cases.
       grp.permutations.involution-recurrence: The permutations that undo themselves, counted by the fate of the last point. A problem.
     leads:
-      independence/why-may-expectations-always-added: The averages of the single points are added although the points know of each other. There this is a law of all averages.
+      independence/why-may-expectations-always-added: 'In a random permutation of $n\ge1$ points each point stays in its place with the chance $\frac1n$. So on average exactly one point stays. The averages may be added although the points influence each other: if all others stay, the last one must.'
       series/which-tests-decide: The sum $1+\tfrac12+\tfrac13+\dots$ passes every bound, but slowly. A permutation of a million points has on average between fourteen and fifteen cycles.
     note: >-
       The plan: open the box with your own number, then the box with the number found there, and go on. Everybody wins exactly when no

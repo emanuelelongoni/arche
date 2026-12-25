@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Only the primes $2$ and $3$ can divide the index $f$ in $\mathcal O_K$ of the group $M$ of all $a+b\theta+c\theta^2$ with integers $a,b,c$, where $K=\mathbb Q(\theta)$. The polynomial $X^3-2$ has degree $3$ and no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$. By [[nt.whole.trace-form]] (d) its discriminant is that of the polynomial, $-27\cdot(-2)^2=-2^2\cdot3^3$ [[ring.roots.discriminant]]. Now [[nt.whole.index]] applies.
 
-  *Step 2.* If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$ and integers $a,b,c$ in $\{-1,0,1\}$, and for $p=2$ even in $\{0,1\}$. The finite group $\mathcal O_K/M$ has an element of order $p$ by Cauchy's theorem. So there is $\alpha\in\mathcal O_K$ with $\alpha\notin M$ and $p\alpha\in M$. An element of $M$ may be added to $\alpha$, and this changes $a,b,c$ by any multiples of $p$. So each of them can be replaced by its remainder modulo $2$, or by one of $-1,0,1$ modulo $3$.
+  *Step 2.* If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$ and integers $a,b,c$ in $\{-1,0,1\}$, and for $p=2$ even in $\{0,1\}$. The finite group $\mathcal O_K/M$ has an element of order $p$ by Cauchy's theorem [[grp.abelian.cauchy-abelian]]. So there is $\alpha\in\mathcal O_K$ with $\alpha\notin M$ and $p\alpha\in M$. An element of $M$ may be added to $\alpha$, and this changes $a,b,c$ by any multiples of $p$. So each of them can be replaced by its remainder modulo $2$, or by one of $-1,0,1$ modulo $3$.
 
   *Step 3.* There is no such $\alpha$. By [[nt.whole.eg-cubic-norm]]
   $$N(\alpha)=\frac{a^3+2b^3+4c^3-6abc}{p^3}.$$
@@ -39,6 +39,9 @@ requires:
 - atom: nt.whole.eg-cubic-norm
   capability: apply
   reason: Use the formula for the norm in this field.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: A prime that divides the index is the order of a class.
 parts:
 - id: answer
   title: The answer

@@ -7,7 +7,7 @@ gist: In base ten there is a number, not zero and not one, that is equal to its 
 body: |-
   Let $g=10$. For each $n\ge0$ there is exactly one integer $e_n$ with $0\le e_n<10^n$ and
   $$e_n\equiv1\pmod{2^n},\qquad e_n\equiv0\pmod{5^n},$$
-  because $2^n$ and $5^n$ are coprime [[grp.products.crt-congruences]]. The number $e_{n+1}$ satisfies the same two congruences modulo $2^n$ and $5^n$, so $e_{n+1}\equiv e_n\pmod{10^n}$. So the $e_n$ form a $10$-adic integer $e$. The first ones are
+  because $2^n$ and $5^n$ are coprime [[grp.products.crt-congruences]]. The number $e_{n+1}$ satisfies the same two congruences modulo $2^n$ and $5^n$, so $e_{n+1}\equiv e_n\pmod{10^n}$. So the $e_n$ form a $10$-adic integer $e$. For $n=1,\ldots,6$ they are
   $$5,\quad25,\quad625,\quad0625,\quad90625,\quad890625.$$
 
   The product $e_n(e_n-1)$ is divisible by $5^n$ and by $2^n$, and so by $10^n$. Hence $e(e-1)=0$. But $e_1=5$, so $e\ne0$ and $e\ne1$.
@@ -36,3 +36,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Ten.lean
+  declaration: Arche.Lessons.First.W8Digits.Ten.witness
+  scope: The number e from the two congruences, its first six remainders, e(e - 1) = 0 with e different from 0 and
+    1, and the ring isomorphism from the 10-adic integers to the pairs of a 2-adic and a 5-adic integer, with the
+    images of e and 1 - e and the last six digits of 1 - e. That 5 has no inverse modulo 10, while in a prime base
+    every digit except 0 has one, is the separate theorem `breaks`; the negation of the refuted claim is `refuted`.

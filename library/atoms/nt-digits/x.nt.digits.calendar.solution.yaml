@@ -3,7 +3,8 @@ kind: solution
 cluster: nt-digits
 status: draft
 title: Two neighbours around the number
-gist: Between two fractions with determinant one no fraction has a small denominator, so one of the two is the best.
+gist: Every fraction between two fractions with determinant one has a denominator at least the sum of theirs, so
+  one of the two is the best.
 body: |-
   *The answer*
 
@@ -13,7 +14,7 @@ body: |-
 
   *Step 1.* The continued fraction and the convergents are those in the answer. We have $0.2422=\frac{1211}{5000}$. Euclid's algorithm gives $1211=0\cdot5000+1211$, $5000=4\cdot1211+156$, $1211=7\cdot156+119$, $156=1\cdot119+37$, $119=3\cdot37+8$, $37=4\cdot8+5$, $8=1\cdot5+3$, $5=1\cdot3+2$, $3=1\cdot2+1$ and $2=2\cdot1$. The recursion gives the denominators $1,4,29,33,128$, and the next one is $4\cdot128+33=545$.
 
-  *Step 2.* A fraction $\frac pq$ with $q\ge1$ strictly between $\frac{23}{95}$ and $\frac8{33}$ has $q\ge128$. We have $8\cdot95-23\cdot33=1$. The integers $p\cdot95-23q$ and $8q-33p$ are positive. So
+  *Step 2.* A fraction $\frac pq$ with $q\ge1$ strictly between $\frac{23}{95}$ and $\frac8{33}$ has $q\ge128$. The fraction $\frac{23}{95}=\frac{31-8}{128-33}$ is what the recursion gives for $\frac{31}{128}$ if the digit $3$ is replaced by $2$. We have $8\cdot95-23\cdot33=1$. The integers $p\cdot95-23q$ and $8q-33p$ are positive. So
   $$q=(8\cdot95-23\cdot33)\,q=33\,(95p-23q)+95\,(8q-33p)\ge33+95.$$
 
   *Step 3.* The fraction $\frac{23}{95}$ is closer to $0.2422$ than every other fraction with a denominator from $1$ to $100$. We have $\frac{23}{95}<0.2422<\frac8{33}$, with the distances
@@ -56,3 +57,10 @@ steps:
   title: The Gregorian rule
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Calendar.lean
+  declaration: Arche.Lessons.First.W8Digits.Calendar.calendar
+  scope: 'All three answers, by the four steps of the prose: the ten divisions of Euclid''s algorithm, the convergents
+    with denominators up to 200 and that there are no others, the gap between 23/95 and 8/33, the strict inequality
+    against every other fraction with a denominator from 1 to 100 (numerators may be any integers), and the comparison
+    with 97/400. The length 365.2422 of the year is taken as exact.'

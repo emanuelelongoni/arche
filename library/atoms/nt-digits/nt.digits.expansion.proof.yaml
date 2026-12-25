@@ -9,7 +9,7 @@ body: |-
 
   *Step 1.* Every $g$-adic integer $x=(r_n)$ has exactly one sequence of digits. By the definition $r_{n+1}-r_n=a_ng^n$ with an integer $a_n$. From $-g^n<r_{n+1}-r_n<g^{n+1}$ we get $-1<a_n<g$. So $a_n$ is a digit. Since $r_0=0$, adding up gives $r_n=a_0+\cdots+a_{n-1}g^{n-1}$. Conversely this formula implies $r_{n+1}-r_n=a_ng^n$, so the digits are determined.
 
-  *Step 2.* For every sequence of digits the numbers $r_n=a_0+a_1g+\cdots+a_{n-1}g^{n-1}$ form a $g$-adic integer. We have $r_{n+1}\equiv r_n$ modulo $g^n$, and $0\le r_n\le(g-1)(1+g+\cdots+g^{n-1})=g^n-1$. This is (a).
+  *Step 2.* For every sequence of digits the numbers $r_n=a_0+a_1g+\cdots+a_{n-1}g^{n-1}$ form a $g$-adic integer. We have $r_{n+1}\equiv r_n$ modulo $g^n$, and $0\le r_n\le(g-1)(1+g+\cdots+g^{n-1})=g^n-1$. The formula determines all remainders, so there is only one. This is (a).
 
   *Step 3.* The digits of $x$ are $0$ from some place on exactly if $x$ is an integer $c\ge0$. If $x=c\ge0$, then $r_n=c$ for all $n$ with $g^n>c$, and $a_ng^n=r_{n+1}-r_n=0$ for these $n$. If $a_k=0$ for all $k\ge N$, then $r_n=r_N$ for $n\ge N$, and $x$ has the same remainders as the integer $r_N$. This is (b).
 
@@ -47,3 +47,8 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Expansion.lean
+  declaration: Arche.Lessons.First.W8Digits.Expansion.expansion
+  scope: Parts (a), (b) and (c) for every base g ≥ 2, by the four steps of the prose. The example -1 = …999 in base
+    ten is the separate theorem `minus_one`; the remark on the carry is not formalised.

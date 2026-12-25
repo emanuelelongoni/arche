@@ -64,6 +64,31 @@ theorem unit : (mat B (1 + t + t ^ 2)).det = 1 ∧
     (isIntegral_one.add t_integral).add (t_integral.pow 2)
   exact ⟨norm, ((norm_integral B _).2.2 whole).mpr (Or.inl norm), by linear_combination t_cube⟩
 
+/-- The characteristic polynomial of `γ = 1 + θ + θ²` is `X³ - 3X² - 3X - 1`. An element is a root of its
+characteristic polynomial, so `γ (γ² - 3γ - 3) = 1`, and with `γ² = 5 + 4θ + 3θ²` the bracket is
+`θ - 1`. -/
+theorem inverse : (mat B (1 + t + t ^ 2)).charpoly = X ^ 3 - 3 * X ^ 2 - 3 * X - 1 ∧
+    (1 + t + t ^ 2) * ((1 + t + t ^ 2) ^ 2 - 3 * (1 + t + t ^ 2) - 3) = 1 ∧
+    (1 + t + t ^ 2) ^ 2 = 5 + 4 * t + 3 * t ^ 2 ∧
+    (1 + t + t ^ 2) ^ 2 - 3 * (1 + t + t ^ 2) - 3 = t - 1 := by
+  have e : 1 + t + t ^ 2 = el 1 1 1 := by simp [el]
+  have char : (mat B (1 + t + t ^ 2)).charpoly = X ^ 3 - 3 * X ^ 2 - 3 * X - 1 := by
+    rw [e, matrix, Matrix.charpoly, Matrix.det_fin_three]
+    have c2 : (C 2 : ℚ[X]) = 2 := rfl
+    simp [c2]
+    ring
+  have root : aeval (1 + t + t ^ 2) (mat B (1 + t + t ^ 2)).charpoly = 0 := by
+    obtain ⟨d, h⟩ := (multiplication B).2.2 (1 + t + t ^ 2)
+    have pos := Nat.div_pos (Nat.le_of_dvd finrank_pos d)
+      (minpoly.natDegree_pos (IsIntegral.of_finite ℚ (1 + t + t ^ 2)))
+    rw [h, map_pow, minpoly.aeval, zero_pow pos.ne']
+  have square : (1 + t + t ^ 2) ^ 2 = 5 + 4 * t + 3 * t ^ 2 := by
+    linear_combination (2 + t) * t_cube
+  refine ⟨char, ?_, square, by rw [square]; ring⟩
+  rw [char] at root
+  simp only [map_sub, map_mul, map_pow, aeval_X, map_one, map_ofNat] at root
+  linear_combination root
+
 /-- `1 + θ` has the norm `3`, so its inverse is not an algebraic integer; it divides `3`. -/
 theorem not_unit : (mat B (1 + t)).det = 3 ∧ ¬ IsIntegral ℤ (1 + t)⁻¹ ∧
     (1 + t) * (1 - t + t ^ 2) = 3 := by
@@ -188,6 +213,10 @@ theorem cubic_norm :
       (mat B (el a b c)).trace = 3 * a ∧
       (mat B (el a b c)).det = a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 - 6 * a * b * c) ∧
     ((mat B (1 + t + t ^ 2)).det = 1 ∧ (∃ β : K, IsIntegral ℤ β ∧ (1 + t + t ^ 2) * β = 1) ∧
+      (mat B (1 + t + t ^ 2)).charpoly = X ^ 3 - 3 * X ^ 2 - 3 * X - 1 ∧
+      (1 + t + t ^ 2) * ((1 + t + t ^ 2) ^ 2 - 3 * (1 + t + t ^ 2) - 3) = 1 ∧
+      (1 + t + t ^ 2) ^ 2 = 5 + 4 * t + 3 * t ^ 2 ∧
+      (1 + t + t ^ 2) ^ 2 - 3 * (1 + t + t ^ 2) - 3 = t - 1 ∧
       (t - 1) * (1 + t + t ^ 2) = 1) ∧
     ((mat B (1 + t)).det = 3 ∧ ¬ IsIntegral ℤ (1 + t)⁻¹ ∧ (1 + t) * (1 - t + t ^ 2) = 3) ∧
     ((∀ σ : K →+* ℂ, σ t = θ ∨ σ t = ω * θ ∨ σ t = ω ^ 2 * θ) ∧
@@ -196,7 +225,8 @@ theorem cubic_norm :
       (1 + θ) * (1 + ω * θ) * (1 + ω ^ 2 * θ) = 1 + (θ : ℂ) ^ 3 ∧ 1 + (θ : ℂ) ^ 3 = 3) :=
   ⟨⟨basis_values.1, basis_values.2.1, basis_values.2.2, NumberFieldUnits.CubeRootTwo.t_cube⟩,
     fun a b c => ⟨(products a b c).1, (products a b c).2, matrix a b c, trace_norm a b c⟩,
-    unit, not_unit, images.1, images.2, product_images.1, product_images.2.1,
+    ⟨unit.1, unit.2.1, inverse.1, inverse.2.1, inverse.2.2.1, inverse.2.2.2, unit.2.2⟩,
+    not_unit, images.1, images.2, product_images.1, product_images.2.1,
     product_images.2.2.1⟩
 
 /-! ### An integer norm is not enough -/

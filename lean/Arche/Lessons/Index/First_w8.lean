@@ -1,3 +1,12 @@
+import Arche.Lessons.First.W8Digits.Calendar
+import Arche.Lessons.First.W8Digits.Expansion
+import Arche.Lessons.First.W8Digits.Finite
+import Arche.Lessons.First.W8Digits.LeftAndRight
+import Arche.Lessons.First.W8Digits.Matrix
+import Arche.Lessons.First.W8Digits.Order
+import Arche.Lessons.First.W8Digits.Seven
+import Arche.Lessons.First.W8Digits.Ten
+import Arche.Lessons.First.W8Digits.Units
 import Arche.Lessons.First.W8Division.Coins
 import Arche.Lessons.First.W8Division.CongruenceExamples
 import Arche.Lessons.First.W8Division.Congruences
@@ -7,6 +16,7 @@ import Arche.Lessons.First.W8Division.Factorisation
 import Arche.Lessons.First.W8Division.LeastCounterexample
 import Arche.Lessons.First.W8Whole.Angles
 import Arche.Lessons.First.W8Whole.Conjugates
+import Arche.Lessons.First.W8Whole.CubeRootTen
 import Arche.Lessons.First.W8Whole.CubeRootTwo
 import Arche.Lessons.First.W8Whole.CubicFields
 import Arche.Lessons.First.W8Whole.CubicSplitting

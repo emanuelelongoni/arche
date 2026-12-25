@@ -32,6 +32,9 @@ requires:
 - atom: nt.digits.system
   capability: apply
   reason: Two 10-adic integers are equal if they are congruent modulo infinitely many powers of ten.
+- atom: nt.digits.expansion
+  capability: apply
+  reason: Every sequence of digits is a 10-adic integer whose remainders are the partial sums.
 - atom: grp.cosets.fermat-euler
   capability: apply
   reason: Some power of ten leaves the remainder one modulo d.
@@ -59,3 +62,9 @@ steps:
   title: The case of seven
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/LeftAndRight.lean
+  declaration: Arche.Lessons.First.W8Digits.LeftAndRight.left_and_right
+  scope: Both parts, by the four steps of the prose. A decimal expansion is a sequence of digits, not nines from
+    some place on, whose series has the given sum; this is proved for 1/d with the block repeated to the right,
+    and for 1/7 with the block 142857. Euler's theorem and the sum of a geometric series are taken from Mathlib.

@@ -7,7 +7,7 @@ gist: Each digit is a small matrix, and the product of these matrices holds the 
 body: |-
   Let $a_0,a_1,\ldots$ be integers with $a_k\ge1$ for $k\ge1$. Define $p_k$ and $q_k$ by $p_{-1}=1$, $q_{-1}=0$, $p_0=a_0$, $q_0=1$ and
   $$p_k=a_kp_{k-1}+p_{k-2},\qquad q_k=a_kq_{k-1}+q_{k-2}\qquad(k\ge1).$$
-  Let $n\ge0$.
+  The fractions $\frac{p_k}{q_k}$ with $k\ge0$ are called the *convergents*. Let $n\ge0$.
 
   (a) $\displaystyle\begin{pmatrix}a_0&1\\1&0\end{pmatrix}\begin{pmatrix}a_1&1\\1&0\end{pmatrix}\cdots\begin{pmatrix}a_n&1\\1&0\end{pmatrix}=\begin{pmatrix}p_n&p_{n-1}\\q_n&q_{n-1}\end{pmatrix}.$
 
@@ -17,7 +17,7 @@ body: |-
 
   (d) For $n\ge1$ we have $\dfrac{q_n}{q_{n-1}}=[a_n;a_{n-1},\ldots,a_1]$. If $n\ge1$ and $a_0\ge1$, then $\dfrac{p_n}{p_{n-1}}=[a_n;a_{n-1},\ldots,a_0]$.
 
-  So reading the digits backwards gives a fraction with the same numerator.
+  So if $a_0\ge1$, reading the digits backwards gives a fraction with the same numerator.
 source:
   path: docs/commissions/first-words/README.md
   original: true

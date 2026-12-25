@@ -39,9 +39,14 @@ steps:
 - id: s2
   output: If $x\ne0$ and $a_v$ is the first digit that is not $0$, then $x=p^vu$ for a unit $u$.
   title: Taking out powers of p
+  after:
+  - s1
 - id: s3
   output: If $x=p^wu'$ with an integer $w\ge0$ and a unit $u'$, then $w=v$ and $u'=u$.
   title: The two factors are determined
+  after:
+  - s1
+  - s2
 - id: s4
   output: If $x\ne0$ and $y\ne0$, then $xy\ne0$.
   title: No product is zero
@@ -56,3 +61,10 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/Units.lean
+  declaration: Arche.Lessons.First.W8Digits.Units.units
+  scope: Parts (a), (b) and (c) for every prime number p, by the four steps of the prose, on the ring of systems
+    of remainders and not on Mathlib's p-adic integers; the inverses modulo the powers of p come from the certified
+    theorem on linear congruences. That every fraction with a denominator not divisible by p is a p-adic integer
+    is the separate theorem `fractions`; the digits of 1/3 for p = 5 are not formalised.

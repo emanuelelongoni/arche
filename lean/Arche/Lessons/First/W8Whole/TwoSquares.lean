@@ -255,6 +255,22 @@ theorem step3 : Signed.ncard = Ordered.ncard * 8 := by
   rw [im, inj.ncard_image, Set.ncard_prod, Set.ncard_univ]
   simp
 
+/-- Step 3. Four of the products, multiplied out. -/
+theorem products : (2 + i) * (3 + 2 * i) * (4 + i) = 9 + 32 * i ∧
+    (2 + i) * (3 + 2 * i) * (4 - i) = 23 + 24 * i ∧
+    (2 + i) * (3 - 2 * i) * (4 + i) = 33 + 4 * i ∧
+    (2 + i) * (3 - 2 * i) * (4 - i) = 31 - 12 * i := by decide
+
+/-- Step 3. These are the products with the member `2 + i` of the first pair. -/
+theorem first_half : prod (true, true, true) = (2 + i) * (3 + 2 * i) * (4 + i) ∧
+    prod (true, true, false) = (2 + i) * (3 + 2 * i) * (4 - i) ∧
+    prod (true, false, true) = (2 + i) * (3 - 2 * i) * (4 + i) ∧
+    prod (true, false, false) = (2 + i) * (3 - 2 * i) * (4 - i) := by decide
+
+/-- Step 3. The products with the other member `2 - i` are the conjugates of these. -/
+theorem second_half (b c : Bool) : prod (false, !b, !c) = star (prod (true, b, c)) := by
+  revert b c; decide
+
 /-- x.nt.whole.two-squares.solution. The four pairs, and the three steps. -/
 theorem two_squares :
     (1105 : ℕ) = 5 * 13 * 17 ∧
@@ -265,12 +281,22 @@ theorem two_squares :
     -- steps 2 and 3
     {q : ℤ × ℤ | q.1 ^ 2 + q.2 ^ 2 = 1105}.ncard = 32 ∧
     {q : ℤ × ℤ | 0 ≤ q.1 ∧ q.1 ≤ q.2 ∧ q.1 ^ 2 + q.2 ^ 2 = 1105}.ncard = 4 ∧
+    -- the products, multiplied out
+    (((2 + i) * (3 + 2 * i) * (4 + i) = 9 + 32 * i ∧
+        (2 + i) * (3 + 2 * i) * (4 - i) = 23 + 24 * i ∧
+        (2 + i) * (3 - 2 * i) * (4 + i) = 33 + 4 * i ∧
+        (2 + i) * (3 - 2 * i) * (4 - i) = 31 - 12 * i) ∧
+      (prod (true, true, true) = (2 + i) * (3 + 2 * i) * (4 + i) ∧
+        prod (true, true, false) = (2 + i) * (3 + 2 * i) * (4 - i) ∧
+        prod (true, false, true) = (2 + i) * (3 - 2 * i) * (4 + i) ∧
+        prod (true, false, false) = (2 + i) * (3 - 2 * i) * (4 - i)) ∧
+      ∀ b c, prod (false, !b, !c) = star (prod (true, b, c))) ∧
     -- the answer
     {q : ℤ × ℤ | 0 ≤ q.1 ∧ q.1 ≤ q.2 ∧ q.1 ^ 2 + q.2 ^ 2 = 1105} =
       {(4, 33), (9, 32), (12, 31), (23, 24)} := by
   have c4 : Ordered.ncard = 4 := by have := step2; rw [step3] at this; omega
   refine ⟨by norm_num, ⟨fun w => ⟨eight, fun ⟨c, a⟩ => (norm_associated a).trans (prod_norm c)⟩,
-    fun _ _ => choices, by decide⟩, step2, c4, ?_⟩
+    fun _ _ => choices, by decide⟩, step2, c4, ⟨products, first_half, second_half⟩, ?_⟩
   symm
   refine Set.eq_of_subset_of_ncard_le ?_ ?_ (Set.finite_of_ncard_ne_zero (s := Ordered) (by omega))
   · rintro q (rfl | rfl | rfl | rfl) <;> norm_num

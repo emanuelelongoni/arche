@@ -27,12 +27,18 @@ annotations:
   uses_note:
   - '[[grp.free.rewriting-system]] and nothing else.'
   packaging:
-  - Induction along a terminating relation (well-founded induction), justified by producing an infinite
-    chain from a counterexample. When the system has a measure that drops at every step, such as the length
-    of a word, this is an ordinary strong induction on the measure. Exercise 9 puts the lines of the same
-    argument, written as a minimal counterexample, in order.
+  - Induction along a terminating relation (well-founded induction), justified by producing an infinite chain from
+    a counterexample. When the system has a measure that drops at every step, such as the length of a word, this
+    is an ordinary strong induction on the measure. Exercise 9 puts the lines of the same argument, written as a
+    minimal counterexample, in order.
 requires:
 - atom: grp.free.rewriting-system
   capability: apply
-  reason: Use termination to get an irreducible descendant and local confluence to join two possible first
-    steps.
+  reason: Use termination to get an irreducible descendant and local confluence to join two possible first steps.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/Confluence.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.Confluence.confluence
+  scope: 'For any relation on any set that has no infinite chain and is locally confluent, every element has exactly
+    one irreducible form. The proof follows the text: existence by rewriting as long as possible, the induction
+    principle from an infinite chain of counterexamples, and the step (H) with local confluence. The two examples
+    showing that both hypotheses are needed are not part of this certificate.'

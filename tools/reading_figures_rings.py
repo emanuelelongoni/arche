@@ -578,3 +578,31 @@ with Fig("plane", 150) as f:
     f.path("M82 80A28 28 0 1 0 138 80A28 28 0 1 0 82 80", "h")
     f.text(30, 72, "_Y_ = 0", "start", 13)
     f.text(184, 28, "_X_ = 1", "start", 13)
+
+
+# ---------------------------------------------------------------- How many elements does a basis have?
+folder("dev.mod.free.rank.how-many")
+
+with Fig("hotel", 150) as f:
+    room = lambda n: 18 + 31 * n
+    for n in range(4):
+        f.path(f"M{room(n)} 28L{room(2 * n)} 70", "l")
+        f.path(f"M{room(n)} 122L{room(2 * n + 1)} 80", "h")
+    for n in range(4):
+        f.dot(room(n), 22, "a", 5); f.dot(room(n), 128, "b", 5)
+        f.text(room(n), 13, str(n), size=11); f.text(room(n), 147, str(n), size=11)
+    for n in range(8):
+        f.dot(room(n), 75, "a" if n % 2 == 0 else "b", 5)
+        f.text(room(n), 66 if n % 2 else 91, str(n), size=11)
+    for y, n in ((22, 4), (128, 4)):
+        f.text(room(n), y + 3, "…")
+
+with Fig("back", 120) as f:
+    for n in range(4):
+        f.path(f"M{room(2 * n)} 30L{room(n)} 92", "l")
+    for n in range(8):
+        f.dot(room(n), 25, "a" if n % 2 == 0 else "c", 5 if n % 2 == 0 else 4)
+        f.text(room(n), 14, str(n), size=11)
+    for n in range(4):
+        f.dot(room(n), 97, "a", 5); f.text(room(n), 116, str(n), size=11)
+    f.text(room(4), 100, "…"); f.text(172, 80, "_p_", "start")

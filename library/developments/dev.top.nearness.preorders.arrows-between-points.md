@@ -15,7 +15,7 @@ How many topologies are there on a set with three points? A topology is a choice
 One can do this in an hour, and one learns nothing from it. Or one can draw arrows between three points. Then the answer, $29$, takes a few minutes, and one sees [all of them at once][^nine]. But what have arrows to do with open sets?
 
 [^nine]: ![nine]
-  All shapes of a space with three points. The number below a shape says in how many ways one can write $1, 2, 3$ at its points. Together these are $29$.
+  All shapes of a space with three points. How to read them is told below. The number below a shape says how many different topologies one gets by writing $1, 2, 3$ at its points. Together these are $29$.
 
 ## Each point has a smallest open set
 
@@ -29,7 +29,7 @@ Can we choose the sets $U_x$ as we like, if only $x$ is in $U_x$? Try it with $U
 No. The set $U_2$ would be the smallest open set around $2$. But $U_1$ is open and contains $2$ as well, so $U_2$ would have to be contained in $U_1$. It is not, because of $3$.
 :::
 
-So there is a condition. If $y$ is in $U_x$, then $U_y \subseteq U_x$. Let us write it as a relation between points, in place of sets. We write $x \le y$ if $y$ is in $U_x$, that is, if every open set that contains $x$ also contains $y$. This makes sense in every space, finite or not. Two laws hold.
+So there is a condition. If $y$ is in $U_x$, then $U_y \subseteq U_x$. Let us write "$y$ is in $U_x$" as a relation between points. We write $x \le y$, and draw an arrow from $x$ to $y$, if every open set that contains $x$ also contains $y$. This makes sense in every space, finite or not. Two laws hold.
 
 - $x \le x$ for every $x$.
 - If $x \le y$ and $y \le z$, then $x \le z$.
@@ -46,12 +46,12 @@ It need not be an order as we know it from numbers. Two points may be [incompara
 
 ## And back again
 
-Now start from any preorder on any set. Which sets shall be open? If $x$ is in an open set and $x \le y$, then $y$ has to be in it. Let us ask for nothing else. We call a set *open* if with each point $x$ it contains all $y$ with $x \le y$. In a drawing where the larger points stand higher, open sets [go up][^up].
+Now start from any preorder on any set. Which sets shall be open? If $x$ is in an open set and $x \le y$, then $y$ has to be in it. Let us ask for nothing else. We call a set *open* if with each point $x$ it contains all $y$ with $x \le y$. Such a set *goes up*: in a drawing where the larger points stand higher, [no line leads up out of it][^up].
 
 [^up]: ![up]
-  A preorder on five points. A line that goes up from $x$ to $y$ says $x \le y$. The coloured set contains with each point all points above it, so it is open.
+  A preorder on five points. A line that goes up from $x$ to $y$ is the arrow from $x$ to $y$, and so is a path of lines that goes up. The coloured set contains with each point all points above it, so it is open.
 
-Is this a topology? If each of some sets goes up, then so does their union. And so does their intersection, even if there are infinitely many sets. That is more than a topology needs.
+Is this a topology? The empty set and the whole go up. If each of some sets goes up, then so does their union. And so does their intersection, even if there are infinitely many sets. That is more than a topology needs.
 
 :::atom top.nearness.preorders | Finite spaces are preorders
 Let $X$ be a finite set. Give to each topology on $X$ the relation "every open set that contains $x$ contains $y$". Give to each preorder on $X$ the sets that go up. These two steps undo each other. So the topologies on $X$ and the preorders on $X$ correspond one to one.
@@ -69,7 +69,7 @@ For the first part we have to check two round trips.
 
 ## Continuous means monotone
 
-In every space, finite or not, a continuous map $f$ is monotone. Let $x \le y$, and let $V$ be an open set that contains $f(x)$. The points that $f$ sends into $V$ form an open set that contains $x$. So it contains $y$, and $f(y)$ is in $V$.
+A map $f$ is continuous if for each open set $V$ of the target the points that $f$ sends into $V$ form an open set. Between any two spaces, finite or not, a continuous map is monotone. Let $x \le y$, and let $V$ be an open set that contains $f(x)$. The points that $f$ sends into $V$ form an open set that contains $x$. So it contains $y$, and $f(y)$ is in $V$.
 
 :::pause
 Now let $f : X \to Y$ be monotone, and let $X$ and $Y$ be finite. Why is $f$ continuous?
@@ -77,15 +77,15 @@ Now let $f : X \to Y$ be monotone, and let $X$ and $Y$ be finite. Why is $f$ con
 Let $V$ be open in $Y$, and let $f(x)$ be in $V$. If $x \le y$, then $f(x) \le f(y)$, so $f(y)$ is in $V$, because $V$ goes up. So the set of the points that $f$ sends into $V$ goes up, and it is open.
 :::
 
-So with finite spaces a question on open sets can always be turned into a question on arrows. Limits, too. A sequence that always stays at the point $y$ converges to $x$ [if and only if $x \le y$][^touch]. A sequence in a finite space can have several limits.
+So with finite spaces a question on open sets can always be turned into a question on arrows. Limits, too. A sequence converges to $x$ if each open set around $x$ contains all its terms from some place on. So a sequence that always stays at the point $y$ converges to $x$ [if and only if $x \le y$][^touch]. A sequence in a finite space can have several limits.
 
-[^touch]: This also says that $x$ touches the set $\lbrace y \rbrace$: each open set around $x$ contains $y$. The points that touch $\lbrace y \rbrace$ are those below $y$. So open sets go up and closed sets go down. [Which points does a set touch?](/read/dev.top.nearness.touching.from-outside)
+[^touch]: One also says that $x$ *touches* the set $\lbrace y \rbrace$: each open set around $x$ contains $y$. The points that touch $\lbrace y \rbrace$ are those below $y$. Closed sets, the complements of open sets, go down. [Which points does a set touch?](/read/dev.top.nearness.touching.from-outside)
 
 ::drills monotone
 
 ## Twenty-nine
 
-Now we can count. Put points into the same *class* if $x \le y$ and $y \le x$. The classes are then partially ordered.
+Now we can count. Put two points $x$ and $y$ into the same *class* if $x \le y$ and $y \le x$. Let one class be below another if $x \le y$ for a point $x$ of the first and a point $y$ of the second. By the second law it does not matter which points we take. So the classes are partially ordered, and the classes with their order give back the preorder. In the picture of the nine shapes the points of a class lie in one oval.
 
 *Three classes.* We need the partial orders on $1, 2, 3$. Count the pairs $x \ne y$ with $x \le y$.
 
@@ -95,9 +95,9 @@ Now we can count. Put points into the same *class* if $x \le y$ and $y \le x$. T
 - With three pairs all points are comparable. There are $6$ ways to put them in a row.
 
 :::pause no
-With two pairs, why not $1 \le 2$ and $2 \le 3$?
+Can the two pairs be $1 \le 2$ and $2 \le 3$?
 +++
-Then $1 \le 3$ by the second law, and this is a third pair.
+No. Then $1 \le 3$ by the second law, and this is a third pair. And $1 \le 2$ with $2 \le 1$ would put $1$ and $2$ into one class.
 :::
 
 Together these are $1 + 6 + 3 + 3 + 6 = 19$.
@@ -106,7 +106,7 @@ Together these are $1 + 6 + 3 + 3 + 6 = 19$.
 
 *One class.* Here every point is $\le$ every other. There is $1$ way, and only the empty set and the whole are open.
 
-So there are $19 + 9 + 1 = 29$ topologies on three points, in nine shapes. The sets with $4$, $5$ and $6$ points have $355$, $6942$ and $209527$ topologies, and nobody knows a simple formula.
+So there are $19 + 9 + 1 = 29$ topologies on three points, in nine shapes if we forget the names of the points. The sets with $4$, $5$ and $6$ points have $355$, $6942$ and $209527$ topologies, and nobody knows a simple formula.
 
 ::drills count
 
@@ -114,14 +114,14 @@ So there are $19 + 9 + 1 = 29$ topologies on three points, in nine shapes. The s
 
 What does the relation say on the real line? If $x \ne y$, there is an open interval around $x$ that does not contain $y$. So $x \le y$ holds only for $x = y$. The relation is mere equality. But equality also belongs to the topology in which *every* set is open. The arrows cannot tell these two apart.
 
-The proof tells us where the line differs. We used that $U_x$, the intersection of all open sets around $x$, is open. On the line it is $\lbrace x \rbrace$, and this is not open. The open sets around a point know more together than their intersection does.
+The proof tells us where the line differs. We used that $U_x$, the intersection of all open sets around $x$, is open. On the line it is $\lbrace x \rbrace$, and this is not open. On the line the open sets around a point know more together than their intersection does.
 
-Finite spaces are not the only ones where the argument works. It works whenever the intersection of *any* family of open sets is open. Here is such a space that you have known for a long time. On the numbers $1, 2, 3, \dots$ let $m \le n$ mean that $m$ divides $n$. A set is open if with each number it contains all its multiples. The smallest open set around $6$ consists of the multiples of $6$. The continuous maps are those that respect divisibility. The number $m$ touches $\lbrace n \rbrace$ if it is one of the divisors of $n$. So a sequence that always stays at $12$ converges to $1, 2, 3, 4, 6$ and $12$.
+Finite spaces are not the only ones where the argument works. It works whenever the intersection of *any* family of open sets is open. Here is one that comes from a relation you have known for a long time. On the numbers $1, 2, 3, \dots$ let $m \le n$ mean that $m$ divides $n$. A set is open if with each number it contains all its multiples. The smallest open set around $6$ consists of the multiples of $6$. The continuous maps are those that respect divisibility. And a sequence that always stays at $12$ converges to the divisors of $12$, that is, to $1, 2, 3, 4, 6$ and $12$.
 
 ::drills silent
 
 :::note
-*Two languages.* A dictionary is worth having if some things are easy to say in one language and hard in the other. Counting is easy with arrows. "Continuous", "limit" and "closed" are at home among open sets. [What do maps to two points say?](/read/dev.top.sierpinski.restore.two-point-maps) looks at the smallest interesting entry, two points with one arrow.
+*Two languages.* A dictionary is worth having if some things are easy to say in one language and hard in the other. Counting topologies on three points is easy with arrows. "Continuous", "limit" and "closed" are at home among open sets. [What do maps to two points say?](/read/dev.top.sierpinski.restore.two-point-maps) looks at the smallest interesting entry, two points with one arrow.
 :::
 
 :::write whole-proof proof | Both ways, without looking back
@@ -131,7 +131,7 @@ What is the intersection of all open sets that contain $x$?
 +++
 Let $U$ be open, $x \in U$ and $x \le y$. Then $U$ is an open set that contains $x$, so it contains $y$.
 
-Conversely, let $U$ have the property on the right. For $x \in U$ let $U_x$ be the intersection of all open sets that contain $x$. Since $X$ is finite, there are only finitely many of them. So $U_x$ is open. This is the place. A point $y$ is in $U_x$ if and only if every open set that contains $x$ contains $y$, that is, if and only if $x \le y$. By the property of $U$ all these $y$ are in $U$. So $x \in U_x \subseteq U$ for every $x \in U$, and $U$ is the union of the open sets $U_x$. Hence $U$ is open.
+Conversely, suppose that from $x \in U$ and $x \le y$ always follows $y \in U$. For $x \in U$ let $U_x$ be the intersection of all open sets that contain $x$. Since $X$ is finite, there are only finitely many of them. So $U_x$ is open. This is the place. A point $y$ is in $U_x$ if and only if every open set that contains $x$ contains $y$, that is, if and only if $x \le y$. By the property of $U$ all these $y$ are in $U$. So $x \in U_x \subseteq U$ for every $x \in U$, and $U$ is the union of the open sets $U_x$. Hence $U$ is open.
 :::
 
 ## What to take with you
@@ -142,17 +142,17 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In a finite space each point has a smallest open set, and these few sets tell everything.
 - A topology on a finite set is a preorder. Open sets go up, and continuous maps are the monotone maps.
 - If a list is long, look for another language in which it is short.
-- In an infinite space the relation is still there, but it may say nothing.
+- In an infinite space the relation is still there, but it need not determine the open sets.
 :::
 
 ## Problems
 
 :::write four-point-circle proof | A circle with four points
-Let $C$ have the points $a, b, c, d$ with $a \le c$, $a \le d$, $b \le c$, $b \le d$, and no other relations except $x \le x$. Send [the circle to $C$][^four] as follows: the leftmost point goes to $a$, the rightmost point to $b$, all points of the open upper half to $c$ and all points of the open lower half to $d$. Show that this map is continuous. Show also that every continuous function from $C$ to the real numbers is constant.
+Let $C$ be the space of the preorder on four points $a, b, c, d$ with $a \le c$, $a \le d$, $b \le c$, $b \le d$, and no other relations except $x \le x$. Send [the circle to $C$][^four] as follows: the leftmost point goes to $a$, the rightmost point to $b$, all points of the open upper half to $c$ and all points of the open lower half to $d$. Show that this map is continuous. Show also that every continuous function from $C$ to the real numbers is constant.
 +++ hint
 It is enough to look at the smallest open sets around $a$, $b$, $c$ and $d$.
 +++ hint
-For the second part, what does $\le$ mean on the real line?
+For the second part, which relation do the open sets of the real line give?
 +++
 The open sets of $C$ are unions of the smallest ones, which are $\lbrace a, c, d \rbrace$, $\lbrace b, c, d \rbrace$, $\lbrace c \rbrace$ and $\lbrace d \rbrace$. The points that go into $\lbrace a, c, d \rbrace$ are all points of the circle except the rightmost one. This is an open set. For $\lbrace b, c, d \rbrace$ it is the circle without the leftmost point. For $\lbrace c \rbrace$ and $\lbrace d \rbrace$ it is the open upper and the open lower half. All of these are open, and so are their unions. So the map is continuous.
 
@@ -160,7 +160,7 @@ Let $f$ be a continuous function from $C$ to the real numbers. It is monotone fo
 :::
 
 [^four]: ![four]
-  A circle, and the space $C$ with four points. The two half circles become the two upper points.
+  A circle, and the space $C$ with four points. The two open half circles become the two upper points.
 
 :::write divisors proof | Continuous for divisibility
 On $1, 2, 3, \dots$ let a set be open if with each number it contains all its multiples. Which of the maps $n \mapsto n^2$, $n \mapsto n + 1$, $n \mapsto 2^n - 1$ are continuous? To which numbers does the sequence $1!, 2!, 3!, \dots$ converge?
@@ -171,7 +171,7 @@ A map is continuous if and only if it respects divisibility. The argument above 
 
 If $m$ divides $n$, then $m^2$ divides $n^2$. So the first map is continuous. The second is not, because $1$ divides $2$, but $2$ does not divide $3$. The third is: if $n = km$, let $a = 2^m$. Then $2^n - 1 = a^k - 1 = (a - 1)(a^{k-1} + \dots + a + 1)$, and this is a multiple of $a - 1 = 2^m - 1$.
 
-The factorials converge to every number. For the smallest open set around $m$ consists of the multiples of $m$, and $n!$ is one of them for all $n \ge m$.
+The factorials converge to every number. For the smallest open set around $m$ consists of the multiples of $m$, and $n!$ is one of them as soon as $n$ is at least $m$ in the usual sense.
 :::
 
 :::write distances proof | Finite spaces with a distance
@@ -179,7 +179,7 @@ Let $X$ be a finite set with a distance, and take the open sets that belong to i
 +++ hint
 How large is the ball around $x$ if its radius is smaller than all distances from $x$ to the other points?
 +++
-Let $x$ be a point. If $X$ has other points, let $r$ be the smallest of the distances from $x$ to them. It is greater than $0$, because there are only finitely many. The open ball around $x$ with radius $r$ contains only $x$. So $\lbrace x \rbrace$ is open, and $x \le y$ holds only for $y = x$. The relation is equality, and every set is open.
+Let $x$ be a point. If $X$ has other points, let $r$ be the smallest of the distances from $x$ to them. It is greater than $0$, because there are only finitely many and each is greater than $0$. The open ball around $x$ with radius $r$ contains only $x$. (If $x$ is the only point, this is clear.) So $\lbrace x \rbrace$ is open, and $x \le y$ holds only for $y = x$. The relation is equality, and every set is open.
 
 So exactly one of the $29$ topologies comes from a distance, for example from the distance that is $1$ between any two different points.
 :::

@@ -4,8 +4,8 @@ piles:
   title: There and back
   show: 2
   place: after the winding map
-  note: '*Think of the way back.* First see whether the map is a bijection. Then take a sequence that converges in the target,
-    and carry it back to where it came from.'
+  note: '*Think of the way back.* First see whether the map is a continuous bijection. Then take a sequence that converges
+    in the target, and carry it back to where it came from.'
   items:
   - id: dev.top.nearness.homeomorphism-tests.the-same-space/which-are-homeomorphisms
     marks: {purpose: recognise-a-homeomorphism, capability: recognise, about: [top.nearness.homeomorphism-tests], needs: [],
@@ -36,10 +36,12 @@ piles:
       converge to $1$, and they come from $2 + \tfrac1n$, which does not converge to $1$. In the last case each single point
       is open on both sides.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameSpace.lean
       declaration: Arche.Drills.Items.SameSpace.which_are_homeomorphisms
-      scope: To be written.
+      scope: 'The first, the second and the fifth map are homeomorphisms; the third and the fourth are continuous bijections
+        and no homeomorphisms. The reasons of the explanation are proved as well: the set with the point 0 is open before
+        and not after, and 1 + 1/n converges to 1 while 2 + 1/n has no limit in the first space.'
   - id: dev.top.nearness.homeomorphism-tests.the-same-space/squeezed-distances
     marks: {purpose: compute-the-squeeze, capability: apply, about: [top.nearness.squeeze], needs: [], world: real line,
       load: 2, belief: Numbers that are far apart stay far apart.}
@@ -57,10 +59,11 @@ piles:
       for $x \ge 1$ go from $\tfrac12$ up towards $1$ without reaching it. So $|h(1) - h(x)|$ is always less than $\tfrac12$
       and comes as near to it as one likes.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameSpace.lean
       declaration: Arche.Drills.Items.SameSpace.squeezed_distances
-      scope: To be written.
+      scope: 'All three numbers: h takes the value -3/4 at -3 only, h(9) has the distance 1/10 from 1, and 1/2 is the least
+        c with the property. The distance from h(1) to h(x) is always less than 1/2 for x at least 1.'
 - name: carried
   title: Does the dictionary know the word?
   show: 1
@@ -94,10 +97,12 @@ piles:
     explanation: The line and the interval $(-1, 1)$ are homeomorphic. The interval is bounded and the line is not. The
       line is complete and the interval is not. The other three can be said with open sets and convergence.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameSpace.lean
       declaration: Arche.Drills.Items.SameSpace.which_are_carried
-      scope: To be written.
+      scope: 'For all metric spaces the second, fourth and fifth property pass along every homeomorphism. The first and
+        the third do not: the line and the interval (-1, 1) are homeomorphic, the distances in the interval are less than
+        2 and those in the line are not, and the line is complete and the interval is not.'
 - name: gates
   title: Count the points that are no gates
   show: 2
@@ -110,8 +115,8 @@ piles:
         figure, load: 2, belief: Points where several lines meet can be avoided.}
     form: numbers
     question: A point $p$ of a space is a *gate* if there are two other points $q, r$ such that every continuous walk from
-      $q$ to $r$ passes through $p$. The letters are drawn in the plane with thin strokes, and all strokes contain their
-      ends. How many points of each figure are *not* gates?
+      $q$ to $r$ inside the space passes through $p$. The letters are sets of points in the plane, made of segments that
+      contain their ends. How many points of each figure are *not* gates?
     rows:
     - 'I: the segment from $(0, 0)$ to $(0, 1)$'
     - 'T: the segments from $(-1, 1)$ to $(1, 1)$ and from $(0, 0)$ to $(0, 1)$'
@@ -123,10 +128,12 @@ piles:
     explanation: In each of the three figures exactly the free ends of the strokes are no gates. Take away any other point,
       and what is left falls apart. The place where the strokes meet is a gate too. So no two of these letters are homeomorphic.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameSpace.lean
       declaration: Arche.Drills.Items.SameSpace.letters
-      scope: To be written.
+      scope: The letters are the unions of the named segments in the plane. The points that are no gates are exactly the
+        free ends, 2, 3 and 4 of them. Without any other point, the meeting place included, the letter is a union of two
+        disjoint nonempty open sets. No two of the letters are homeomorphic.
   - id: dev.top.nearness.homeomorphism-tests.the-same-space/each-in-the-other
     marks: {purpose: each-in-the-other, capability: explain, about: [x.top.nearness.moving-points], needs: [], world: real
         line, load: 2, belief: 'If each of two spaces fits into the other, they are the same.'}
@@ -138,7 +145,9 @@ piles:
       $(0, 1)$. But the ends of $[0, 1]$ are points that no walk between two other points is forced to meet, and $(0, 1)$
       has no such points. For sets without a topology the same question has the answer yes.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SameSpace.lean
       declaration: Arche.Drills.Items.SameSpace.each_in_the_other
-      scope: To be written.
+      scope: Both assumptions hold with the subsets that the explanation names, and [0, 1] and (0, 1) are not homeomorphic,
+        by the ends that are no gates. The last sentence on sets without a topology is the theorem of Cantor and Bernstein,
+        proved for all sets.

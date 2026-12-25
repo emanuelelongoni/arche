@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/FewSets/Claim1.lean
     declaration: Arche.Developments.FewSets.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The topology is defined by the rule of the text, and it is proved that this is a topology. That
+      n! is a multiple of d is proved for all n >= d >= 1. Convergence is defined with open sets, as in the margin note.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"A few sets stand for all" and its margin note'
   claim: A sequence in a space converges to x if and only if every member of a given base that contains x contains all its
@@ -21,8 +27,15 @@
   lean:
     path: lean/Arche/Developments/FewSets/Claim2.lean
     declaration: Arche.Developments.FewSets.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every set, every family and every space. The two forms of the definition of a base are proved
+      to say the same. The balls are treated in every space with a distance, also if different points may have the distance
+      0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"What the primes have to do with it", its margin notes and its pauses'
   claim: In the topology of the progressions every non-empty open set is infinite and every P(a,d) is open and closed. The
@@ -33,8 +46,15 @@
   lean:
     path: lean/Arche/Developments/FewSets/Claim3.lean
     declaration: Arche.Developments.FewSets.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. That there are infinitely many primes is proved with the topology, as in the text, and not taken
+      from Mathlib; the only fact on primes that is used is that every integer except 1 and -1 has a prime divisor. The
+      complement of P(a,d) is shown to be the union of the progressions of the other remainders.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Any family at all", its margin note and the statement on continuity'
   claim: For any family S of subsets of X the intersections of finitely many members of S (the empty intersection is X)
@@ -46,8 +66,15 @@
   lean:
     path: lean/Arche/Developments/FewSets/Claim4.lean
     declaration: Arche.Developments.FewSets.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all sets, families and spaces. It is also proved that the open sets of the generated topology
+      are those that are open in every topology in which the members of S are open, and that only one topology is generated
+      by S.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The three problems
   claim: (1) The sets [a,b) with a < b are a base of a topology on the real numbers, in which every usual open set is open.
@@ -60,5 +87,12 @@
   lean:
     path: lean/Arche/Developments/FewSets/Claim5.lean
     declaration: Arche.Developments.FewSets.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. Polynomials are all polynomials with integer coefficients, and d may be any integer. That the
+      topology with steps that are powers of 2 can be enlarged to numbers with infinitely many digits is a remark of the
+      text and not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

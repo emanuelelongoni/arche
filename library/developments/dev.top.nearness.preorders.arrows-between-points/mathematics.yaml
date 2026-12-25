@@ -10,8 +10,15 @@
   lean:
     path: lean/Arche/Developments/ArrowsBetween/Claim1.lean
     declaration: Arche.Developments.ArrowsBetween.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all finite spaces, and for all spaces or sets where the claim says so. In a finite space
+      U_x is proved to be the smallest open set around x. The correspondence is a bijection between preorders on a finite
+      set and its topologies, given by the two steps of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Continuous means monotone" and its margin note'
   claim: A continuous map between any spaces is monotone for the relations above. Between finite spaces, and more generally
@@ -21,8 +28,14 @@
   lean:
     path: lean/Arche/Developments/ArrowsBetween/Claim2.lean
     declaration: Arche.Developments.ArrowsBetween.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. Convergence is stated with open sets, as in the text, and proved to be Mathlib's. "Goes down"
+      means that with each y the set contains all x with x <= y.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Twenty-nine"'
   claim: There are 29 topologies on a set with three points. In 19 of them any two points are told apart by an open set
@@ -33,8 +46,16 @@
   lean:
     path: lean/Arche/Developments/ArrowsBetween/Claim3.lean
     declaration: Arche.Developments.ArrowsBetween.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for the topologies on {1, 2, 3} (written 0, 1, 2), counted by the tables of their relations;
+      the kernel goes through all tables. Also proved: with three pairs all points are comparable, one class means that
+      only the empty set and the whole are open, and up to renaming the points there are exactly nine shapes, with the numbers
+      1, 6, 3, 3, 6, 3, 3, 3, 1 of the margin figure. The numbers 355, 6942 and 209527 for 4, 5 and 6 points are not certified.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Where the arrows fall silent"'
   claim: On the real line the relation of the usual topology is equality, as for the topology in which every set is open,
@@ -46,8 +67,14 @@
   lean:
     path: lean/Arche/Developments/ArrowsBetween/Claim4.lean
     declaration: Arche.Developments.ArrowsBetween.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. Also proved: on the real line the intersection of all open sets around any x is {x}, and it
+      is never open.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The three problems
   claim: (1) On C = {a,b,c,d} let a <= c, a <= d, b <= c, b <= d and x <= x be the only relations. The map from the unit
@@ -59,5 +86,13 @@
   lean:
     path: lean/Arche/Developments/ArrowsBetween/Claim5.lean
     declaration: Arche.Developments.ArrowsBetween.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The circle is x^2 + y^2 = 1 in the plane; there is exactly one map as described, and it is continuous.
+      The smallest open sets of C are those of the solution. In a finite metric space the relation is equality and every
+      set is open. Exactly one topology on three points comes from a distance, for example from the distance that is 1 between
+      any two different points.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -4,8 +4,8 @@ piles:
   title: From arrows to open sets
   show: 1
   place: after the two round trips
-  note: '*Take the points from the top.* A set may stop only where no arrow leads out of it. Begin with the points that
-    have nothing above them, and add the lower ones step by step.'
+  note: '*Take the points from the top.* No arrow may lead out of an open set. Begin with the points from which no arrow
+    leads to another point, and add the lower ones step by step.'
   items:
   - id: dev.top.nearness.preorders.arrows-between-points/count-open-sets
     marks: {purpose: open-sets-from-arrows, capability: apply, about: [top.nearness.preorders], needs: [], world: finite
@@ -27,16 +27,17 @@ piles:
       whole. In the third one chooses one of the three sets $\varnothing$, $\lbrace 2 \rbrace$, $\lbrace 1, 2 \rbrace$,
       and then says whether $3$ is in or not. That makes $3 \cdot 2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ArrowsBetween.lean
       declaration: Arche.Drills.Items.ArrowsBetween.count_open_sets
-      scope: To be written.
+      scope: For each of the three relations on three points the sets that go up are exactly the sets that the explanation
+        lists, and there are 5, 4 and 6 of them. In each case they are the open sets of a topology. Nothing is left to judgement.
 - name: monotone
   title: Maps and limits, read from arrows
   show: 2
   place: after the remark on limits
-  note: '*Never go back to open sets.* Each question here can be settled by looking at pairs $x \le y$. For a map, list
-    where the lower point can go, and then where the upper one can.'
+  note: '*Read off the arrows once, then forget the open sets.* Each question here can be settled by looking at pairs $x
+    \le y$. For a map, list where the lower point can go, and then where the upper one can.'
   items:
   - id: dev.top.nearness.preorders.arrows-between-points/count-continuous-maps
     marks: {purpose: continuous-is-monotone, capability: apply, about: [top.nearness.preorders], needs: [], world: finite
@@ -59,10 +60,12 @@ piles:
       map from $Q$ to $P$ is given by the place where the values change from $1$ to $2$: after none, one, two or three of
       the points.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ArrowsBetween.lean
       declaration: Arche.Drills.Items.ArrowsBetween.count_continuous_maps
-      scope: To be written.
+      scope: For spaces P and Q with exactly the open sets of the question (such spaces exist) there are 3 continuous maps
+        from P to P, 6 from P to Q and 4 from Q to P. In both spaces the relation is the order of the numbers, from P to
+        P only the exchange is not continuous, and the maps between P and Q are continuous exactly if they keep the order.
   - id: dev.top.nearness.preorders.arrows-between-points/many-limits
     marks: {purpose: limits-in-a-finite-space, capability: apply, about: [top.nearness.preorders], needs: [], world: finite
         space, load: 2, belief: A sequence that jumps between two points has no limit.}
@@ -87,10 +90,12 @@ piles:
       all terms. The smallest open sets around $3$ and $4$ are $\lbrace 3, 4 \rbrace$ and $\lbrace 4 \rbrace$, and they
       miss every second term.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ArrowsBetween.lean
       declaration: Arche.Drills.Items.ArrowsBetween.many_limits
-      scope: To be written.
+      scope: In every space with the points 1, 2, 3, 4 and the open sets of the question the sequence 2, 4, 2, 4, ... converges
+        to 1 and to 2, and neither to 3 nor to 4. The smallest open sets around the four points are those of the explanation.
+        That the space exists is the separate theorem many_limits_space.
 - name: count
   title: Count smaller, and sharper
   show: 1
@@ -111,20 +116,25 @@ piles:
     - 4
     - 3
     - 9
-    explanation: 'On two points there are the preorders with no arrow, with one arrow in one of $2$ directions, and with
-      both arrows: together $4$. Without the last one $3$ remain. On three points choose the two that are not told apart,
-      in $3$ ways. The remaining point is below them, above them, or not comparable. That makes $9$.'
+    explanation: 'Draw an arrow from $x$ to $y$, and say that $x$ is below $y$, if every open set that contains $x$ contains
+      $y$. On a finite set the arrows determine the topology, and every choice of arrows is allowed in which two arrows
+      in a row give a third one. On two points there are the choices with no arrow, with one arrow in one of $2$ directions,
+      and with both arrows: together $4$. Without the last one $3$ remain. On three points choose the two that are not told
+      apart, in $3$ ways. The remaining point is below them, above them, or not comparable. That makes $9$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ArrowsBetween.lean
       declaration: Arche.Drills.Items.ArrowsBetween.smaller_counts
-      scope: To be written.
+      scope: 'There are 4 topologies on two points: 1 without an arrow, 1 for each of the two directions, 1 with both arrows;
+        3 of them tell the points apart. On three points 9 topologies have exactly one pair of points that are not told
+        apart: for each pair there are 3, one each with the remaining point below, above and not comparable. The kernel
+        goes through the tables of the relations.'
 - name: silent
   title: Do the arrows know it all?
   show: 2
   place: after the example of divisibility
-  note: '*Intersect without end.* Take all open sets around one point and intersect them. If the result is open for every
-    point, the arrows know the space. If not, they do not.'
+  note: '*Intersect without end.* Take all open sets around one point and intersect them. The arrows know the space exactly
+    if the result is open for every point.'
   items:
   - id: dev.top.nearness.preorders.arrows-between-points/intersections-open
     marks: {purpose: when-arrows-suffice, capability: recognise, about: [top.nearness.preorders, top.nearness.false-specialisation],
@@ -137,8 +147,8 @@ piles:
     - a set with five points and any topology
     - the real line with its usual open sets
     - the integers with every set open
-    - the integers, where the open sets are $\varnothing$, the whole, and for each integer $n$ the set of all integers $\ge
-      n$
+    - the integers, where the open sets are $\varnothing$, the whole, and for each integer $n$ the set of all integers from
+      $n$ upwards
     - the integers, where the open sets are $\varnothing$ and the sets with finite complement
     notes:
     - ''
@@ -154,21 +164,25 @@ piles:
       is so. In the second and in the last the relation is only equality, so every set would have to be open. But on the
       line $\lbrace 0 \rbrace$ is not open, and in the last case neither, since its complement is infinite.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ArrowsBetween.lean
       declaration: Arche.Drills.Items.ArrowsBetween.intersections_open
-      scope: To be written.
+      scope: 'For every topology on any set the open sets are exactly the sets that go up if and only if every intersection
+        of open sets is open. This holds for every topology on five points, for the integers with every set open and for
+        the integers with the sets of all integers >= n. It fails for the real line and for the integers with finite complements:
+        there the relation is equality, the intersection of all open sets around 0 is {0}, and {0} is not open.'
   - id: dev.top.nearness.preorders.arrows-between-points/closed-points
     marks: {purpose: separated-means-discrete, capability: explain, about: [top.nearness.preorders], needs: [], world: finite
         space, load: 1, belief: 'Points can be closed without being open, also in finite spaces.'}
     form: yesno
     question: In a space with finitely many points every set with one point is closed. Is every set open?
     answer: true
-    explanation: 'The complement of any set is a union of finitely many sets with one point, so it is closed. Hence every
-      set is open. In terms of arrows: if $\lbrace y \rbrace$ is closed, its complement is open, and so there is no $x \ne
-      y$ with $x \le y$. On the real line all sets with one point are closed too, but not every set is open.'
+    explanation: The complement of any set is a union of finitely many sets with one point, so it is closed. Hence every
+      set is open. On the real line all sets with one point are closed too, but not every set is open.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ArrowsBetween.lean
       declaration: Arche.Drills.Items.ArrowsBetween.closed_points
-      scope: To be written.
+      scope: In every finite space in which each set with one point is closed, every set is closed and open. In every space,
+        if {y} is closed, there is no x different from y with x <= y. On the real line every set with one point is closed,
+        but not every set is open.

@@ -10,8 +10,16 @@
   lean:
     path: lean/Arche/Developments/SameSpace/Claim1.lean
     declaration: Arche.Developments.SameSpace.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. A homeomorphism is defined as in the text, as a continuous map with a two-sided inverse that
+      is continuous. The circle is a subset of the plane, given as pairs of real numbers. Proved as well: the image of the
+      half-open half of the interval consists of the points of the circle above the horizontal axis and (1, 0). The two
+      tests hold for all topological spaces.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"What can be carried over"'
   claim: 'Let f: X -> Y be a homeomorphism. A sequence x_n converges to x if and only if f(x_n) converges to f(x). Each
@@ -23,8 +31,15 @@
   lean:
     path: lean/Arche/Developments/SameSpace/Claim2.lean
     declaration: Arche.Developments.SameSpace.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all topological spaces and every homeomorphism between them. Cauchy sequences, limits and
+      open sets for a distance are defined with the distance itself. Proved as well: the image 1/2, 2/3, 3/4, ... has no
+      limit in (-1, 1). That length, boundedness and a middle point cannot be translated is not part of the claim.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"How to be sure that there is no homeomorphism", its margin notes and the pause'
   claim: 'A walk in a space X from q to r is a continuous map w: [0,1] -> X with w(0) = q and w(1) = r. A point p is a gate
@@ -36,8 +51,15 @@
   lean:
     path: lean/Arche/Developments/SameSpace/Claim3.lean
     declaration: Arche.Developments.SameSpace.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. Walks and gates are defined as in the text, and it is proved that one need not ask that q and
+      r are different. For the plane the walk of the last problem is used: over a point of the perpendicular through the
+      midpoint. The circle is also proved to be infinite. The figure is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"The same space, seen from its own points", the proof on the line and the plane, and the remark after it'
   claim: Identities, inverses and composites of homeomorphisms are homeomorphisms. For real p, q the map x -> x + (q-p)
@@ -48,8 +70,15 @@
   lean:
     path: lean/Arche/Developments/SameSpace/Claim4.lean
     declaration: Arche.Developments.SameSpace.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The homeomorphisms of any space are proved to form a group, and the orbits are the orbits of
+      this group. The proof on the line and the plane is given for every continuous map that takes no value twice, with
+      the detour around p and the intermediate value theorem. The historical remark on Klein is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The three problems
   claim: (1) For p, q strictly between 0 and 1 the map x -> (q/p)x for x <= p, 1 - ((1-q)/(1-p))(1-x) for x >= p is a homeomorphism
@@ -61,5 +90,12 @@
   lean:
     path: lean/Arche/Developments/SameSpace/Claim5.lean
     declaration: Arche.Developments.SameSpace.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all p and q strictly between 0 and 1, all four different points of the plane and all subsets
+      of the line. Proved as well: the inverse has the same formulas with p and q exchanged. That two detours over different
+      points of the perpendicular have only q and r in common is the lemma detours_meet in the file of the claim m3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

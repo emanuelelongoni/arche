@@ -516,7 +516,8 @@ with Fig("room", 128) as f:
         if ok:
             f.raw(f'<circle class="l" fill="none" cx="{x0}" cy="56" r="13"/>')
         f.dot(x0, 56, "a", 3.5)
-        f.text(x0, 120, "a base" if ok else "not a base", size=13)
+        f.text(x0 + (0 if ok else 8), 82 if ok else 61, "_x_", size=13)
+        f.text(x0, 120, "room" if ok else "no room", size=13)
 
 # The three combs of step three.
 with Fig("slices", 132) as f:
@@ -567,16 +568,13 @@ with Fig("wind", 188) as f:
     f.text(28, 46, "0", size=13); f.text(228, 46, "1", size=13); f.text(206, 117, "0", size=13)
 
 # Gates.
-with Fig("gates", 204) as f:
+with Fig("gates", 96) as f:
     f.line(8, 24, 248, 24, "l")
     f.line(48, 72, 208, 72, "l")
-    ring(f, 128, 146, 44)
     for i in range(7):
         f.dot(26 + 34 * i, 24, "a", 4)
     for i in range(6):
         f.dot(48 + 32 * i, 72, "c" if i in (0, 5) else "a", 4)
-    for i in range(8):
-        f.dot(128 + 44 * math.cos(math.pi * i / 4), 146 + 44 * math.sin(math.pi * i / 4), "c", 4)
 
 # Bending the interval so that p goes to q.
 with Fig("bend", 190) as f:
@@ -636,7 +634,7 @@ with Fig("up", 168) as f:
         f.line(*P[a], *P[b], "l")
     for x, y in P.values():
         f.dot(x, y, "a", 4.5)
-    f.text(76, 145, "_x_"); f.text(76, 80, "_y_"); f.text(204, 60, "open", size=13)
+    f.text(76, 145, "_x_"); f.text(50, 66, "_y_"); f.text(204, 60, "open", size=13)
 
 # The circle and the space with four points.
 with Fig("four", 128) as f:

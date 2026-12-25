@@ -42,6 +42,7 @@ import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
+import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself

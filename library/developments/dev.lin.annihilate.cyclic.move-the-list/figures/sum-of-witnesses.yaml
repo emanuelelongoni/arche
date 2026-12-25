@@ -1,0 +1,50 @@
+# Why some vector has the minimal polynomial of the whole operator. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, a vector v whose smallest equation is that of T. Left stem, one vector for each prime power: the minimal polynomial with one factor p_i taken away does not vanish at T, so some vector u_i
+  sees this, and a suitable image v_i of u_i has exactly p_i to the e_i as its smallest equation. Right stem, adding: a polynomial that divides a product and is coprime to one factor divides the other,
+  so for coprime smallest equations the sum of two vectors has their product.
+caption: 'Here $\mu_T = p_1^{e_1}\cdots p_k^{e_k}$ with different monic irreducible $p_i$. On the left one finds a vector $v_i$ for each factor. On the right one learns that the smallest equation of a sum is the product, if the factors are coprime. Together: $v = v_1 + \dots + v_k$.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'Some $v$ has $\mu_v = \mu_T$'
+    wide: [50, 46, 44, 72]
+    narrow: [50, 44, 80, 72]
+    tone: goal
+  parts:
+    text: '$v_i = (\mu_T/p_i^{e_i})(T)\,u_i$<br>has $\mu_{v_i} = p_i^{e_i}$'
+    wide: [22, 196, 40, 84]
+    narrow: [25, 190, 48, 104]
+  add:
+    text: 'Coprime: $\mu_{v+w} = \mu_v\mu_w$'
+    wide: [78, 196, 40, 84]
+    narrow: [75, 190, 48, 104]
+  witness:
+    text: 'Some $u_i$ has<br>$(\mu_T/p_i)(T)\,u_i \ne 0$'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 104]
+  apply:
+    text: 'If $h(T)(v + w) = 0$, then<br>$\mu_v$ divides $\mu_w h$'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 124]
+  small:
+    text: '$\mu_T/p_i$ is not a<br>multiple of $\mu_T$'
+    wide: [22, 506, 40, 84]
+    narrow: [25, 578, 48, 104]
+    tone: ground
+  kill:
+    text: '$\mu_w(T)$ sends $w$ to $0$'
+    wide: [78, 506, 40, 84]
+    narrow: [75, 578, 48, 104]
+    tone: ground
+struts:
+  - [parts, goal, 15, -30]
+  - [add, goal, 15, 30]
+  - [witness, parts, 14, 0]
+  - [apply, add, 14, 0]
+  - [small, witness, 14, 0]
+  - [kill, apply, 14, 0]
+routes:
+  - {text: find, wide: [10, 270], narrow: [15, 278]}
+  - {text: add, wide: [90, 270], narrow: [86, 278]}

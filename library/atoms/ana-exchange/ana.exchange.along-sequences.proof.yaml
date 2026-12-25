@@ -7,7 +7,7 @@ gist: If the convergence is not uniform, there are infinitely many indices with 
 body: |-
   *The idea*
 
-  A sequence $s_1,s_2,\ldots$ may choose for each $n$ the point where $f_n$ is worst. If the error tends to $0$ even then, it does so at one pace.
+  A sequence $s_1,s_2,\ldots$ may choose for each $n$ a point where the error of $f_n$ is large. If the error tends to $0$ even then, it does so at one pace.
 
   *The argument*
 
@@ -51,3 +51,10 @@ hypotheses:
 - hypothesis: $f$ is continuous at $s$, in (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/AlongSequences.lean
+  declaration: Arche.Lessons.First.W5Exchange.AlongSequences.along_sequences
+  scope: Parts (a) and (b) for maps from an arbitrary set, or metric space in (b), to an arbitrary metric space,
+    with uniform convergence written out with ε and N. As in the prose, a failure of uniform convergence gives points
+    with an error at least ε for infinitely many n and any point of S for the other n, and (b) goes through f(sₙ).
+    Sequences are indexed from 0.

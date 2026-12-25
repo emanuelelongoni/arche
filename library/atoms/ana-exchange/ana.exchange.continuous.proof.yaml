@@ -25,6 +25,10 @@ requires:
 - atom: ana.near.maps
   capability: apply
   reason: One late map carries the estimate from one point to the other.
+relations:
+- relation: illuminates
+  target: ana.exchange.limits
+  reason: Continuity of a limit is an exchange of two limits, and here the outer limit is known.
 parts:
 - id: idea
   title: The idea
@@ -55,3 +59,8 @@ hypotheses:
 - hypothesis: The $f_n$ are uniformly continuous, in (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/Continuous.lean
+  declaration: Arche.Lessons.First.W5Exchange.Continuous.uniform_limit
+  scope: Parts (a) and (b) for arbitrary metric spaces, without completeness, both from the estimate 2ε + d(fₙ(x),fₙ(x'))
+    of Step 1. The remark that this is an exchange of two limits is not formalised.

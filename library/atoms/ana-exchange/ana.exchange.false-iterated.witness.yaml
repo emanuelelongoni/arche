@@ -9,7 +9,7 @@ body: |-
 
   *Where the argument breaks*
 
-  If $m$ and $n$ are both large, $a_{mn}$ can still be any number between $0$ and $1$, depending on the ratio of $m$ and $n$. For example $a_{nn}=\frac12$. The limit $n\to\infty$ is not reached at one pace. To make $a_{mn}<\frac12$ one needs $n>m$.
+  If $m$ and $n$ are both large, $a_{mn}$ can still lie as near as one likes to any number between $0$ and $1$, depending on the ratio of $m$ and $n$. For example $a_{nn}=\frac12$. The limit $n\to\infty$ is not reached at one pace. To make $a_{mn}<\frac12$ one needs $n>m$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -26,3 +26,10 @@ relations:
 parts:
 - id: where-the-argument-breaks
   title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/FalseLimits.lean
+  declaration: Arche.Lessons.First.W5Exchange.FalseLimits.iterated_limits_differ
+  scope: The claim is stated as a proposition for m, n ≥ 1 and refuted by m/(m+n). iterated_break has the diagonal
+    1/2, that an entry is less than 1/2 exactly for n > m, and that the limit is not uniform. For large m and n
+    the entries take every rational value strictly between 0 and 1 (share_any_rational) and come near every real
+    number in [0,1] (share_near); they are never irrational (share_rational).

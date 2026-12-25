@@ -20,7 +20,7 @@ body: |-
 
   *One bound*
 
-  The factors lie between $0$ and $1$ for $k\le n$. So $|a_{nk}|\le\frac{|x|^k}{k!}=M_k$ for all $n$ and $k$, and $\sum M_k$ converges by the ratio test.
+  The factors lie between $0$ and $1$ for $k\le n$. So $|a_{nk}|\le\frac{|x|^k}{k!}=M_k$ for all $n$ and $k$, and $\sum M_k$ converges, since from some $k$ on each term is at most half of the one before.
 
   *The conclusion*
 
@@ -46,3 +46,9 @@ parts:
   title: One bound
 - id: the-conclusion
   title: The conclusion
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/Termwise.lean
+  declaration: Arche.Lessons.First.W5Exchange.Termwise.exponential
+  scope: For every complex x the series of x^k/k! converges absolutely and its sum is the limit of (1+x/n)^n. The
+    table, its product form, the limit of each column and the bound |x|^k/k! are proved as in the text, and then
+    the certified termwise limit is applied; the convergence of the series of bounds is taken from Mathlib.

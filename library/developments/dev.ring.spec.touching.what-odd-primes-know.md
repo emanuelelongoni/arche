@@ -15,10 +15,10 @@ A whole number is divisible by $3$, by $5$, by $7$, by $11$ and so on, by [every
 :::pause yes
 Nothing was said about $2$. Must the number be even all the same?
 +++
-Yes. A number $n \ne 0$ is not divisible by a prime number greater than $|n|$, and there are always such primes. So the number is $0$, and $0$ is even.
+Yes. A number $n \ne 0$ is not divisible by a prime number greater than $|n|$, and there are always such primes. So only $0$ is divisible by all odd primes, and $0$ is even.
 :::
 
-All odd primes together know something about $2$. The three primes $3$, $5$ and $7$ do not, for $105$ is divisible by each of them, and it is odd. The primes greater than a thousand do again, although a thousand is far away from $2$.
+So all odd primes together know something about $2$: a number that is divisible by all of them cannot be odd. The three primes $3$, $5$ and $7$ do not, for $105$ is divisible by each of them, and it is odd. The primes greater than a thousand do again, although a thousand is far away from $2$.
 
 :::write guess line
 When a set of primes knows something about $2$, cut it into two parts. Must one of the two parts know it already? Or can two sets know something together that neither of them knows alone? Guess.
@@ -32,7 +32,7 @@ Let $R$ be a commutative ring. Its [points][^points] are its prime ideals, and a
 
 What the odd primes know about $2$ can now be said for every ring. A point $P$ *touches* a set $A$ of points if every element of $R$ that is zero at all points of $A$ is also zero at $P$.
 
-So $(2)$ touches the set of all odd primes. It does not touch $\lbrace (3), (5), (7) \rbrace$, and the element $105$ shows it.
+So $(2)$ touches the set of all odd primes. It does not touch $\lbrace (3), (5), (7) \rbrace$, and $105$ is a *witness* for this. It is zero on the set, that is, at all of its points, and it is not zero at $(2)$.
 
 :::pause
 Which points of $\mathbb{Z}$ touch the set $\lbrace (0) \rbrace$, and which sets does $(0)$ touch?
@@ -56,7 +56,7 @@ The word *touch* is borrowed. In a space a point touches a set if every neighbou
 
 *Every point of $A$ touches $A$.* This is clear.
 
-*Adding twice adds nothing new.* If an element is zero on $A$, then it is zero on $c(A)$, by the definition of $c(A)$. So it is zero at every point that touches $c(A)$.
+*Adding the touching points a second time adds nothing.* If an element is zero on $A$, then it is zero on $c(A)$, by the definition of $c(A)$. So it is zero at every point that touches $c(A)$, and such a point touches $A$ too.
 
 The fourth rule is about two sets $A$ and $B$. What touches one of them touches $A \cup B$, for an element that is zero on both is zero on the one. But what if a point touches $A \cup B$? This was the question about the two parts.
 
@@ -68,10 +68,10 @@ Does $(6)$ touch the set $\lbrace (2), (3) \rbrace$? Does it touch $\lbrace (2) 
 An integer that is zero at $(2)$ and at $(3)$ is divisible by $6$. So $(6)$ touches the two together. But $2$ is zero at $(2)$ and not at $(6)$, and $3$ is zero at $(3)$ and not at $(6)$. So $(6)$ touches neither of them alone.
 :::
 
-Here two sets [know something together that neither knows alone][^six], and the fourth rule is broken. A space with such a point does not exist. What went wrong at $(6)$? The two witnesses $2$ and $3$ are not zero there, but their product is.
+Here two sets [know something together that neither knows alone][^six], and the fourth rule is broken. So with $(2)$, $(3)$ and $(6)$ as points this touching is not that of any space. What went wrong at $(6)$? The two witnesses $2$ and $3$ are not zero there, but their product is.
 
 [^six]: ![six]
-  If $(6)$ were a point, it would touch the two points together and neither of them alone.
+  The arrow goes from the point that touches to what it touches. If $(6)$ were a point, it would touch the two points together and neither of them alone.
 
 :::pause
 Let $P$ be a prime ideal that touches neither $A$ nor $B$. Find one element that shows that $P$ does not touch $A \cup B$.
@@ -80,7 +80,7 @@ There is an element $f$ that is zero on $A$ and not at $P$, and an element $g$ t
 :::
 
 [^fg]: ![witness]
-  Each witness is zero on its own set. The product is zero on both, and at a prime ideal it is still not zero.
+  Each witness is zero on its own set, and not at $P$. The product is zero on both sets.
 
 So for prime ideals the fourth rule holds, and the four rules give a topology.
 
@@ -106,7 +106,7 @@ On a line or in the plane, a point touches a set with one element only if it is 
 
 $$Q \subseteq P .$$
 
-So [who touches whom][^pre] is inclusion, read backwards. The set $\lbrace P \rbrace$ is closed if no other prime ideal contains $P$. This is so exactly if $P$ is a maximal ideal, since [every ideal other than $R$ lies in a maximal one][^above], and maximal ideals are prime.
+So [who touches whom][^pre] is inclusion, read backwards. The set $\lbrace P \rbrace$ is closed exactly if no other prime ideal contains $P$. This means that $P$ is a maximal ideal, since [every ideal other than $R$ lies in a maximal one][^above], and maximal ideals are prime.
 
 [^pre]: For a space with finitely many points this relation determines the whole topology. [What is a topology on a finite set?](/read/dev.top.nearness.preorders.arrows-between-points)
 
@@ -123,10 +123,10 @@ The closed sets of $\operatorname{Spec} \mathbb{Z}$ are the whole space and all 
 
 So an open set is empty, or it contains $(0)$ and all but finitely many of the points $(p)$. Any two open sets that are not empty meet. In such a space one cannot separate two points as one does on the line.
 
-A smaller example has only two points. Let $\mathbb{Z}_{(5)}$ be the ring of the fractions whose denominator in lowest terms is not divisible by $5$. An element other than $0$ is $5^k u$ with $k \ge 0$ and with some $u$ that has an inverse. So every ideal other than $(0)$ consists of the multiples of some $5^k$, and among these [only $(5)$ is prime][^five]. The points are $(0)$ and $(5)$, and $(5)$ touches $\lbrace (0) \rbrace$, but not the other way round. This is the space with two points, one of them open, [whose maps know all open sets of any other space](/read/dev.top.sierpinski.restore.two-point-maps).
+A smaller example has only two points. Let $\mathbb{Z}_{(5)}$ be the ring of the fractions whose denominator in lowest terms is not divisible by $5$. An element other than $0$ is $5^k u$ with $k \ge 0$ and with some $u$ that has an inverse. So every ideal other than $(0)$ consists of the multiples of some $5^k$, with the smallest $k$ that occurs in it, and among these [only $(5)$ is prime][^five]. The points are $(0)$ and $(5)$, and $(5)$ touches $\lbrace (0) \rbrace$, but not the other way round. This is the space with two points, one of them open, [in which the maps from any space tell all open sets of that space](/read/dev.top.sierpinski.restore.two-point-maps).
 
 [^five]: ![two]
-  For $k = 0$ the ideal is the whole ring. For $k \ge 2$ it contains $5 \cdot 5^{k-1}$ and neither factor. In the picture the arrow goes from the point that touches to the point that is touched.
+  For $k = 0$ the ideal is the whole ring. For $k \ge 2$ it contains $5 \cdot 5^{k-1}$ and neither factor. In the picture the dark point is closed, and it touches the other one.
 
 ::drills space
 
@@ -141,7 +141,7 @@ For a single element $a$ one writes $V(a)$ for the set of the points at which $a
 :::pause
 What is $D(a) \cap D(b)$?
 +++
-It is $D(ab)$. At a prime ideal, $ab$ is not zero exactly if neither $a$ nor $b$ is.
+It is $D(ab)$. If $ab$ is zero at a prime ideal, then $a$ or $b$ is zero there, and conversely.
 :::
 
 ## No common zero
@@ -153,9 +153,9 @@ $$225 + 100 - 9 \cdot 36 = 1 .$$
 At a common zero the left side would be zero, and $1$ is zero nowhere.
 
 [^cover]: ![cover]
-  Each row shows where the number is zero, with a dark dot. No column is dark three times.
+  Each row shows where the number is zero, with a dark dot. No column is dark three times. At $(0)$ none of the three numbers is zero.
 
-Such an equation is a certificate. Whoever has it can check it without knowing a single point of the ring. But is there always one? If certain elements have no common zero, there might be no equation and no point either.
+Such an equation is a certificate. Whoever has it can check it without knowing a single point of the ring. But is there always one? It might happen that certain elements have no common zero, and that there is no equation either.
 
 :::pause
 Let $f_1, \dots, f_m$ be elements of $R$ such that $1$ is not of the form $r_1 f_1 + \cdots + r_m f_m$. Find a point at which they are all zero. Which ideal would you begin with?
@@ -169,16 +169,18 @@ The argument is the same for infinitely many elements, if one takes all finite s
 Let $R$ be a commutative ring and let $f_i$, for $i$ in some set $I$, be elements of $R$. They have no common zero in $\operatorname{Spec} R$ if and only if there are finitely many of them, $f_{i_1}, \dots, f_{i_m}$, and elements $r_1, \dots, r_m$ of $R$ with
 
 $$r_1 f_{i_1} + \cdots + r_m f_{i_m} = 1 .$$
+
+Here $m = 0$ is allowed, and the empty sum is $0$.
 :::
 
 So either there is a point, or there is an equation that shows why there is none. And the equation is always finite: if infinitely many elements have no common zero, [then already finitely many of them have none][^compact].
 
-[^compact]: In terms of open sets: if the sets $D(f_i)$ cover the space, then finitely many of them do. For the continuous functions on an interval [the same is a theorem about the line](/read/dev.ring.points.functions.a-space-from-its-ring). Here it holds because a sum has finitely many terms.
+[^compact]: In terms of open sets: if the sets $D(f_i)$ cover the space, then finitely many of them do. For the continuous functions on an interval with both its ends, and the numbers of the interval as points, [the same is a theorem about the line](/read/dev.ring.points.functions.a-space-from-its-ring). Here it holds because there is an equation, and a sum has finitely many terms.
 
 ::drills equations
 
 :::write whole-proof proof | The rule for two sets, from memory
-Let $R$ be a commutative ring, and let $A$ and $B$ be sets of prime ideals of $R$. Prove that a prime ideal $P$ touches $A \cup B$ if and only if it touches $A$ or touches $B$. Show by an example in $\mathbb{Z}$ that one direction becomes false if $P$ is any ideal other than the whole ring.
+Let $R$ be a commutative ring, and let $A$ and $B$ be sets of prime ideals of $R$. Prove that a prime ideal $P$ touches $A \cup B$ if and only if it touches $A$ or touches $B$. Show by an example in $\mathbb{Z}$ that one direction can fail if of $P$ one knows only that it is an ideal other than the whole ring.
 +++ hint
 For the harder direction suppose that $P$ touches neither. What does each of the two assumptions give you?
 +++
@@ -194,11 +196,11 @@ For the example let $P = (6)$, $A = \lbrace (2) \rbrace$ and $B = \lbrace (3) \r
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To say that a point is close to a set one needs no distance. Ask which functions are zero on the set, and whether they must be zero at the point.
+- To say that a point is close to a set one needs no distance. Ask which functions, or which elements of a ring, are zero on the set, and whether they must be zero at the point.
 - To show that a point does not touch a set, give one element that is zero on the set and not at the point.
-- If each of two elements is a witness for one part, their product is a witness for both, as long as the point is a prime ideal.
+- If each of two elements is a witness for one part, their product is a witness for the union, as long as the point is a prime ideal.
 - Points need not be closed. In a space of prime ideals, $P$ touches $\lbrace Q \rbrace$ exactly if $P$ contains $Q$.
-- If elements of a commutative ring have no common zero, there is an equation that says so, a finite sum equal to $1$. Look for it.
+- If elements of a commutative ring are not all zero at any one prime ideal, there is an equation that says so, a finite sum of multiples of them equal to $1$. Look for it.
 :::
 
 ## Problems
@@ -222,13 +224,13 @@ So what we did with rings is what one has always done on the line, said in terms
 :::write euclid proof | A new view of an old theorem
 Suppose for a moment that there were only finitely many prime numbers. Which sets of points of $\mathbb{Z}$ would then be closed? Show that there would be an integer $n \ge 2$ that is zero at every point other than $(0)$. Then look at $n + 1$, and find the contradiction.
 +++ hint
-At which points is $n + 1$ zero? What does it follow if an integer is zero at no point?
+At which points is $n + 1$ zero? What follows if an integer is zero at no point?
 +++
-Let $n$ be the product of all prime numbers. Since $2$ is one of them, $n \ge 2$. The number $n$ is zero at all points $(p)$ and not at $(0)$. So the set of all points other than $(0)$ would be closed, and with it every set that does not contain $(0)$. The only closed set that contains $(0)$ is always the whole space.
+Let $n$ be the product of all prime numbers. Since $2$ is one of them, $n \ge 2$. The number $n$ is zero at all points $(p)$ and not at $(0)$. So the set of all points other than $(0)$ would be closed. In the same way every set that does not contain $(0)$ would be closed, since the product of its primes is zero exactly at its points. The only closed set that contains $(0)$ is always the whole space.
 
 At each point $(p)$ the value of $n + 1$ is $1$, and at $(0)$ it is not zero either. So $n + 1$ has no zero, and there is an $r$ in $\mathbb{Z}$ with $r(n + 1) = 1$. So $n + 1$ is $1$ or $-1$. But $n + 1 \ge 3$. So there are infinitely many prime numbers. The idea is Euclid's. That $(0)$ touches the set of all other points is the same theorem in other words.
 :::
 
-The last problem adds one ideal that is not prime to the points of $\mathbb{Z}$, and asks when the four rules survive.
+The last problem adds one ideal that is not prime to the points of $\mathbb{Z}$, and asks when the fourth rule survives. There $\bigcap A$ is the set of the integers that are zero on $A$, and all of $\mathbb{Z}$ if $A$ is empty.
 
 ::problem x.ring.spec.extra-point

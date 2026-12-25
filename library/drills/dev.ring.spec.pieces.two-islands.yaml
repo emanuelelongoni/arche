@@ -1,0 +1,143 @@
+owner: dev.ring.spec.pieces.two-islands
+piles:
+- name: find
+  title: One here and zero there
+  show: 1
+  place: before "A function with the right values"
+  note: '*Remainders are values.* What an idempotent does at each point is prescribed, and this leaves only one number.
+    Find it as you would find a number with given remainders.'
+  items:
+  - id: dev.ring.spec.pieces.two-islands/one-and-zero
+    marks: {purpose: idempotents-modulo-n, capability: apply, about: [ring.spec.realise], needs: [], world: Z/n, load: 2,
+      belief: A number that is one at one prime and zero at the other is equal to its square.}
+    form: numbers
+    question: In each row find the number $e$ in $\mathbb{Z}/n$, written as one of $0, 1, \dots, n - 1$, with $e^2 = e$
+      that is odd and divisible by the other prime divisor of $n$.
+    rows:
+    - $n = 12$
+    - $n = 20$
+    - $n = 50$
+    answer:
+    - 9
+    - 5
+    - 25
+    explanation: 'Let $n = 2^k \cdot m$ with an odd $m$. From $e(e - 1) = 0$ and because $e$ and $e - 1$ have no common
+      divisor, each prime power in $n$ divides $e$ or $e - 1$. So $e$ is $1$ modulo $2^k$ and $0$ modulo $m$. For $12 =
+      4 \cdot 3$ this gives $9$, for $20 = 4 \cdot 5$ it gives $5$, and for $50 = 2 \cdot 25$ it gives $25$. Check the squares:
+      $81 = 72 + 9$, $25 = 20 + 5$, $625 = 600 + 25$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoIslands.lean
+      declaration: Arche.Drills.Items.TwoIslands.one_and_zero
+      scope: To be written.
+- name: repair
+  title: Correct the mistake
+  show: 2
+  place: before "Would squaring have been enough?"
+  note: '*How large is the mistake now?* A candidate is good if its product with one minus itself is a multiple of the power
+    that is known to be zero. Write everything with the two letters.'
+  items:
+  - id: dev.ring.spec.pieces.two-islands/always-idempotent
+    marks: {purpose: repair-an-idempotent, capability: apply, about: [ring.spec.realise], needs: [], world: any commutative
+        ring, load: 2, belief: Squaring once makes an element with the values zero and one idempotent.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a commutative ring with $a + b = 1$ and $(ab)^2 = 0$. Which of these elements
+      are equal to their squares in every such ring?
+    options:
+    - $a$
+    - $a^2$
+    - $a^3 + 3a^2b$
+    - $3a^2 - 2a^3$
+    - $3ab^2 + b^3$
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: $(a + b)^3 = (a^3 + 3a^2b) + (3ab^2 + b^3)$. Each term of the first bracket contains $a^2$ and each term
+      of the second $b^2$. So their product is $0$, their sum is $1$, and both are equal to their squares. With $b = 1 -
+      a$ the first bracket is $3a^2 - 2a^3$. For $a$ and $a^2$ take the polynomials with integer coefficients, where $(X^2
+      - X)^2$ counts as $0$, and $a = X$. Neither $X^2 - X$ nor $X^4 - X^2$ is a multiple of $(X^2 - X)^2$, for $1$ is a
+      simple zero of both.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoIslands.lean
+      declaration: Arche.Drills.Items.TwoIslands.always_idempotent
+      scope: To be written.
+  - id: dev.ring.spec.pieces.two-islands/how-many-terms
+    marks: {purpose: repair-an-idempotent, capability: explain, about: [ring.spec.realise], needs: [], world: any commutative
+        ring, load: 2, belief: The n-th power of one is enough if the n-th power of the mistake is zero.}
+    form: numbers
+    question: Let $a + b = 1$ and $(ab)^n = 0$ in a commutative ring. Somebody expands $(a + b)^m$ and wants to cut the
+      sum into two parts, so that every term of the first part contains $a^n$ and every term of the second contains $b^n$.
+      What is the smallest $m \ge 1$ for which this is possible?
+    rows:
+    - $n = 1$
+    - $n = 3$
+    - $n = 4$
+    answer:
+    - 1
+    - 5
+    - 7
+    explanation: The terms contain $a^kb^{m - k}$ for $k = 0, \dots, m$. A term belongs to no part if $k \le n - 1$ and
+      $m - k \le n - 1$. There is such a $k$ exactly if $m \le 2n - 2$. So $m = 2n - 1$ is the smallest exponent.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoIslands.lean
+      declaration: Arche.Drills.Items.TwoIslands.how_many_terms
+      scope: To be written.
+- name: pieces
+  title: One piece or two?
+  show: 2
+  place: before the proof from memory
+  note: '*Choose the language.* For some of these rings the points are easier to see, and for others the equation for an
+    idempotent. A factorisation of a polynomial is not yet a decision.'
+  items:
+  - id: dev.ring.spec.pieces.two-islands/which-are-products
+    marks: {purpose: one-piece-or-two, capability: apply, about: [ring.spec.pieces], needs: [], world: mixed, load: 3, belief: 'If
+        a polynomial has two different factors, the ring falls into two.'}
+    form: choice
+    many: true
+    question: Which of these rings are isomorphic to a product of two rings with more than one element?
+    options:
+    - $\mathbb{Z}/49$
+    - $\mathbb{Z}/10$
+    - $\mathbb{Q}[X]/(X^2 - 1)$
+    - $\mathbb{Z}[X]/(X^2 - 1)$
+    - $\mathbb{Q}[X]/(X^2)$
+    answer:
+    - 1
+    - 2
+    explanation: In $\mathbb{Z}/49$ all points lie in the only maximal ideal, so there is one piece. $\mathbb{Z}/10$ is
+      isomorphic to $\mathbb{Z}/2 \times \mathbb{Z}/5$. In $\mathbb{Q}[X]/(X^2 - 1)$ the element $e = \frac{1 + X}2$ satisfies
+      $e^2 = \frac{2 + 2X}4 = e$. With integer coefficients there is no half. If $(a + bX)^2 = a + bX$, then $2ab = b$ and
+      $a^2 + b^2 = a$. So $b = 0$, because $2a = 1$ is impossible, and $a$ is $0$ or $1$. In $\mathbb{Q}[X]/(X^2)$ the only
+      maximal ideal consists of the multiples of $X$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoIslands.lean
+      declaration: Arche.Drills.Items.TwoIslands.which_are_products
+      scope: To be written.
+  - id: dev.ring.spec.pieces.two-islands/count-open-closed
+    marks: {purpose: one-piece-or-two, capability: apply, about: [ring.primary.spectrum-topology, ring.spec.pieces], needs: [],
+      world: mixed, load: 2, belief: 'The integers have infinitely many closed points, so their space has infinitely many
+        pieces.'}
+    form: numbers
+    question: How many sets of prime ideals are both open and closed in the space of all prime ideals of these rings, the
+      empty set and the whole space included?
+    rows:
+    - $\mathbb{Z}$
+    - $\mathbb{Z}/60$
+    - $\mathbb{Z} \times \mathbb{Z}$
+    answer:
+    - 2
+    - 8
+    - 4
+    explanation: They correspond one to one to the elements with $e^2 = e$. In the domain $\mathbb{Z}$ these are $0$ and
+      $1$. In $\mathbb{Z}/60$ such an $e$ is $0$ or $1$ modulo $4$, modulo $3$ and modulo $5$, and all $2^3 = 8$ combinations
+      occur. In $\mathbb{Z} \times \mathbb{Z}$ each entry is $0$ or $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoIslands.lean
+      declaration: Arche.Drills.Items.TwoIslands.count_open_closed
+      scope: To be written.

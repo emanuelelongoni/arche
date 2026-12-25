@@ -71,3 +71,109 @@ with Fig("cover", 142) as f:
             f.dot(x, y, "a" if n % p == 0 else "c")
         if r < 2:
             f.text(244, y + 5, "…")
+
+
+# ---------------------------------------------------------------- Can a function be zero at every point and not be zero?
+folder("dev.ring.spec.radical.zero-everywhere")
+
+with Fig("blur", 112) as f:
+    for x, r, t in ((78, 33, "2"), (178, 22, "3")):
+        f.box(x - r, 44 - r, 2 * r, 2 * r, "wash", r)
+        f.dot(x, 44)
+        f.text(x, 100, t)
+
+with Fig("chain", 176) as f:
+    for i, r in enumerate((78, 56, 36, 18)):
+        f.path(f"M{128 - r} 88a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0", "h" if i else "l")
+    for r, t in ((67, "1"), (46, "5"), (27, "25")):
+        a = math.radians(-58)
+        x, y = 128 + r * math.cos(a), 88 + r * math.sin(a)
+        f.dot(x, y, "a", 3)
+        f.text(214, {"1": 26, "5": 48, "25": 70}[t] + 4, t, "start", 12)
+        f.line(x + 5, y, 209, {"1": 26, "5": 48, "25": 70}[t], "h")
+    f.text(128, 93, "(0)", size=12)
+
+with Fig("meet", 160) as f:
+    f.path("M34 74a62 50 0 1 0 124 0a62 50 0 1 0 -124 0", "h")
+    f.path("M98 74a62 50 0 1 0 124 0a62 50 0 1 0 -124 0", "h")
+    f.box(104, 48, 48, 52, "wash", 20)
+    f.text(128, 79, "_P_")
+    f.dot(50, 96, "a", 3.4); f.dot(206, 96, "a", 3.4)
+    f.text(64, 92, "_a_<tspan dy=\"-5\" font-size=\"10\">k</tspan>", size=13)
+    f.text(192, 92, "_a_<tspan dy=\"-5\" font-size=\"10\">l</tspan>", size=13)
+    f.text(72, 62, "_b_", size=13); f.text(184, 62, "_c_", size=13)
+    f.text(76, 146, "_P_ and _b_", size=13); f.text(180, 146, "_P_ and _c_", size=13)
+
+
+# ---------------------------------------------------------------- When does the space of primes fall into two pieces?
+folder("dev.ring.spec.pieces.two-islands")
+
+with Fig("cut", 96) as f:
+    X = lambda i: 24 + 41.6 * i
+    f.box(4, 22, 122, 34, "wash", 14); f.box(130, 22, 122, 34, "wash", 14)
+    for i in range(6):
+        a, b = 5 - i, i
+        sup = lambda n: "" if n == 1 else f'<tspan dy="-5" font-size="10">{n}</tspan><tspan dy="5" font-size="1"> </tspan>'
+        f.text(X(i), 44, ("_a_" + sup(a) if a else "") + ("_b_" + sup(b) if b else ""), size=14)
+    f.path("M128 10V68", "x")
+    f.text(65, 84, "_e_"); f.text(191, 84, "_f_")
+
+with Fig("smooth", 196) as f:
+    s = 150
+    X, Y = (lambda x: 53 + s * x), (lambda y: 168 - s * y)
+    f.path(f"M{X(-.12)} {Y(0)}H{X(1.15)}M{X(0)} {Y(-.08)}V{Y(1.1)}", "h")
+    f.path(f"M{X(0)} {Y(1)}H{X(1)}V{Y(0)}", "h")
+    f.line(X(0), Y(0), X(1), Y(1), "h")
+    f.path("M" + "L".join(f"{X(i / 60):.1f} {Y(3 * (i / 60) ** 2 - 2 * (i / 60) ** 3):.1f}" for i in range(61)), "l")
+    f.dot(X(0), Y(0), "a", 3.6); f.dot(X(1), Y(1), "a", 3.6)
+    f.text(X(0) - 10, Y(0) + 16, "0", size=13); f.text(X(1), Y(0) + 17, "1", size=13); f.text(X(0) - 11, Y(1) + 5, "1", size=13)
+
+with Fig("islands", 150) as f:
+    f.box(6, 92, 54, 30, "wash", 14); f.box(74, 92, 54, 30, "wash", 14)
+    for x in (22, 42, 90, 110):
+        f.dot(x, 107, "a", 3.2)
+    f.path("M8 74H58", "l"); f.path("M76 34H126", "l"); f.path("M6 74H128", "h")
+    f.text(33, 64, "0"); f.text(101, 26, "1"); f.text(66, 144, "_e_ on the points", size=12)
+    f.box(152, 34, 40, 40, "l", 6); f.box(206, 34, 40, 40, "l", 6)
+    f.text(172, 59, "_S_"); f.text(226, 59, "_T_"); f.text(199, 59, "×")
+    f.text(199, 112, "(0, 1)"); f.text(199, 144, "_e_ in the ring", size=12)
+
+
+# ---------------------------------------------------------------- Can an element be put together from fractions?
+folder("dev.ring.spec.glue.three-ways")
+
+with Fig("holes", 142) as f:
+    X = {2: 82, 3: 120, 5: 158, 7: 196, 11: 234}
+    for p, x in X.items():
+        f.text(x, 18, str(p))
+    for r, n in enumerate((36, 100, 225)):
+        y = 44 + 38 * r
+        runs, start = [], None
+        for p, x in X.items():
+            ok = n % p != 0
+            if ok and start is None:
+                start = x
+            if not ok and start is not None:
+                runs.append((start, last)); start = None
+            last = x
+        if start is not None:
+            runs.append((start, 256))
+        for a, b in runs:
+            f.box(a - 13, y - 13, min(b + 13, 254) - a + 13, 26, "wash", 13)
+        for p, x in X.items():
+            f.dot(x, y, "a" if n % p else "c", 4)
+        f.text(34, y + 5, f"_D_({n})", size=14)
+
+with Fig("pieces", 128) as f:
+    cuts = (10, 82, 176, 246)
+    for i in range(3):
+        a, b = cuts[i], cuts[i + 1]
+        m = (a + b) / 2
+        f.box(a, 28, b - a - 4, 28, "wash", 8)
+        f.text(m - 2, 47, f"_c_{'₁₂₃'[i]}_g_{'₁₂₃'[i]}", size=14)
+        f.arrow(m - 2, 58, m - 2, 92, cut=(3, 3))
+        f.text(m - 2, 110, f"_c_{'₁₂₃'[i]}_b_{'₁₂₃'[i]}", size=14)
+        if i:
+            f.text(a - 2, 110, "+", size=14)
+    f.text(126, 18, "1")
+    f.text(126, 126, "_s_", size=14)

@@ -1,0 +1,143 @@
+owner: dev.ring.spec.glue.three-ways
+piles:
+- name: values
+  title: Which values can be prescribed?
+  show: 1
+  place: before "Cut one into pieces"
+  note: '*Infinitely many remainders.* First suppose that the integer exists, and find it from the infinitely many conditions
+    alone. Then see whether it does what is asked at the remaining primes.'
+  items:
+  - id: dev.ring.spec.glue.three-ways/remainders-at-all-large-primes
+    marks: {purpose: values-on-open-sets, capability: apply, about: [ring.spec.glue], needs: [], world: integers, load: 2,
+      belief: Remainders at different primes can always be prescribed independently of each other.}
+    form: choice
+    many: true
+    question: In which cases is there an integer $n$ with these properties?
+    options:
+    - $n$ is even and leaves the remainder $1$ on division by $3$
+    - $n$ is even and leaves the remainder $1$ on division by every prime greater than $10$
+    - $n$ is even and leaves the remainder $2$ on division by every prime greater than $10$
+    - $n$ is divisible by $3$ and by every prime greater than $10$
+    - $n$ leaves the remainder $1$ on division by every odd prime and the remainder $0$ on division by $2$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Two integers that leave the same remainder at infinitely many primes are equal. So if $n$ has the remainder
+      $1$ on division by every prime greater than $10$, then $n = 1$, and this number is odd. In the third case $n = 2$
+      does what is asked, and in the fourth $n = 0$. In the first case take $n = 4$. In the last case $n = 1$ by the condition
+      on all odd primes, and then the remainder on division by $2$ is $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.remainders_at_all_large_primes
+      scope: To be written.
+- name: whole
+  title: Which denominators are enough?
+  show: 2
+  place: before "When the pieces are not known to be one thing"
+  note: '*Look for a common zero.* If there is one, it gives a fraction that spoils everything. If there is none, there
+    is a combination equal to one, whether you find it or not.'
+  items:
+  - id: dev.ring.spec.glue.three-ways/enough-denominators
+    marks: {purpose: one-as-a-combination, capability: apply, about: [ring.spec.cover, ring.spec.glue], needs: [], world: rational
+        numbers, load: 1, belief: Two of the numbers must already be without a common divisor.}
+    form: choice
+    many: true
+    question: For which of these lists of integers is the following true? If $r$ is a rational number and $nr$ is a whole
+      number for each $n$ in the list, then $r$ is a whole number.
+    options:
+    - $6, 10, 15$
+    - $12, 18, 27$
+    - $4, 9$
+    - $14, 21, 35$
+    - $36^5, 100^5, 225^5$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: It is true exactly if no prime divides all numbers of the list. Then a combination of them is $1$, and
+      the same combination of the numbers $nr$ is $r$. In the first case $6 + 10 - 15 = 1$, in the third $9 - 2 \cdot 4
+      = 1$, and in the last $36$, $100$ and $225$ have no common prime divisor, so their powers have none. If a prime $p$
+      divides all numbers of the list, then $r = \frac1p$ is a counterexample. This happens in the second case with $3$
+      and in the fourth with $7$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.enough_denominators
+      scope: To be written.
+  - id: dev.ring.spec.glue.three-ways/coefficients
+    marks: {purpose: one-as-a-combination, capability: apply, about: [ring.spec.glue], needs: [], world: rational numbers,
+      load: 1}
+    form: numbers
+    question: Let $r$ be a rational number such that $a = 6r$, $b = 10r$ and $c = 15r$ are whole. Find $x$ such that $r
+      = xa + b + c$ holds for all such $r$, and $y$ such that $r = a + b + yc$ does.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - -4
+    - -1
+    explanation: $r = xa + b + c$ says $r = (6x + 10 + 15)r$. This holds for all $r$ exactly if $6x + 25 = 1$, so $x = -4$.
+      In the same way $6 + 10 + 15y = 1$ gives $y = -1$. Both are right. The coefficients are not unique, but the number
+      $r$ that comes out is.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.coefficients
+      scope: To be written.
+- name: glue
+  title: Glue it yourself
+  show: 2
+  place: before "Infinitely many pieces"
+  note: '*Two ways to the same element.* With few points one can read off the values and look for the element that has them.
+    The recipe should give the same. If it does not, a factor has been forgotten.'
+  items:
+  - id: dev.ring.spec.glue.three-ways/glue-in-z-n
+    marks: {purpose: glue-two-fractions, capability: apply, about: [ring.spec.glue], needs: [], world: Z/n, load: 1, belief: Fractions
+        make no sense modulo a number that is not prime.}
+    form: numbers
+    question: In each row two fractions are given in $\mathbb{Z}/n$. The first makes sense modulo one prime divisor of $n$,
+      and the second modulo the other. Find the element $s$ of $\mathbb{Z}/n$, written as one of $0, \dots, n - 1$, that
+      is equal to the first fraction modulo the one prime and to the second modulo the other.
+    rows:
+    - '$n = 6$: $\frac12$ modulo $3$, and $\frac13$ modulo $2$'
+    - '$n = 10$: $\frac12$ modulo $5$, and $\frac05$ modulo $2$'
+    - '$n = 15$: $\frac13$ modulo $5$, and $\frac15$ modulo $3$'
+    answer:
+    - 5
+    - 8
+    - 2
+    explanation: Modulo $3$ one half is $2$, and modulo $2$ one third is $1$. The number with these remainders is $5$. Modulo
+      $5$ one half is $3$, and the second fraction is $0$ modulo $2$, so $s = 8$. Modulo $5$ one third is $2$, because $3
+      \cdot 2 = 6$. Modulo $3$ one fifth is one half, which is $2$. So $s = 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.glue_in_z_n
+      scope: To be written.
+  - id: dev.ring.spec.glue.three-ways/the-silent-equation
+    marks: {purpose: glue-two-fractions, capability: explain, about: [ring.spec.glue], needs: [], world: any commutative
+        ring, load: 2, belief: Equal fractions always have equal cross products.}
+    form: fault
+    question: Let $R$ be a commutative ring and $c_1f_1 + c_2f_2 = 1$ in $R$. Let $R_f$ be the ring of fractions with the
+      powers of $f$ as denominators. Two fractions $\frac{b_1}{f_1}$ in $R_{f_1}$ and $\frac{b_2}{f_2}$ in $R_{f_2}$ become
+      equal in $R_{f_1f_2}$. Somebody claims that $s = c_1b_1 + c_2b_2$ is equal to $\frac{b_1}{f_1}$ in $R_{f_1}$. Which
+      is the first line that does not follow?
+    lines:
+    - In $R_{f_1f_2}$ we have $\frac{b_1}{f_1} = \frac{b_2}{f_2}$.
+    - So $b_1f_2 = b_2f_1$ in $R$.
+    - Then $f_1s = c_1b_1f_1 + c_2b_2f_1 = c_1b_1f_1 + c_2b_1f_2$.
+    - So $f_1s = b_1(c_1f_1 + c_2f_2) = b_1$.
+    - So $s = \frac{b_1}{f_1}$ in $R_{f_1}$.
+    answer: 1
+    explanation: That the fractions are equal in $R_{f_1f_2}$ means only that $(f_1f_2)^M(b_1f_2 - b_2f_1) = 0$ for some
+      $M$. In a domain, with $f_1$ and $f_2$ not $0$, the factor can be cancelled. In $\mathbb{Z}/6$ with $f_1 = 2$, $f_2
+      = 3$, $b_1 = 1$, $b_2 = 0$ it cannot, for $1 \cdot 3 \ne 0 \cdot 2$. With $c_1 = -1$ and $c_2 = 1$ one gets $s = -1$,
+      which is $\frac12$ in $R_2$, but not $\frac03$ in $R_3$. So here the claim happens to be true for the first fraction
+      and is false for the second.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.the_silent_equation
+      scope: To be written.

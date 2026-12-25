@@ -28,10 +28,13 @@ piles:
       not by $7$. This settles the first and the fourth. If the set is infinite, only $0$ is divisible by all its primes,
       and $7$ divides $0$. And if $7$ itself is in the set, there is nothing to show.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.says_something_about_seven
-      scope: To be written.
+      scope: 'For each of the five sets it is proved whether every integer divisible by all its primes is divisible by 7:
+        yes for the primes greater than 1000, for {5, 7} and for all primes except 7, no for {2, 3, 5} and for the primes
+        less than 1000 except 7. The reasons are proved in general: the product of a finite set of primes is divisible by
+        these and by no other prime, and only 0 is divisible by all numbers of an infinite set.'
   - id: dev.ring.spec.touching.what-odd-primes-know/only-zero
     marks: {purpose: closure-of-a-set-of-primes, capability: apply, about: [ring.spec.touching, ring.spec.eg-integers],
       needs: [], world: integers, load: 2, belief: 'If no ideal is given, then no integer lies in every one of them.'}
@@ -54,16 +57,18 @@ piles:
       to lie, so every integer satisfies the condition, for example $1$. If $(0)$ is in the set, only $0$ is allowed. And
       only $0$ is divisible by all odd primes.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.only_zero
-      scope: To be written.
+      scope: The prime ideals of the integers are (0) and the (p), as the question says. 0 is the only integer in all ideals
+        of the set for {(0), (5)}, for all (p) with an odd prime p and for {(0)}. It is not for {(2), (3)}, where 6 lies
+        in both, and not for the empty set, where every integer satisfies the condition.
 - name: primes-only
   title: Where is "prime" used?
   show: 1
   place: before "One point can touch another"
-  note: '*Find the one step.* When a proof is about prime ideals, there should be a line that is false for other ideals.
-    Whoever can point to it knows why the theorem is true.'
+  note: '*Find the one step.* When a proof is about prime ideals, there should be a line that can fail for other ideals.
+    Whoever can point to it knows where the hypothesis is used.'
   items:
   - id: dev.ring.spec.touching.what-odd-primes-know/first-wrong-line
     marks: {purpose: where-prime-is-used, capability: explain, about: [ring.spec.touching], needs: [], world: ideals, load: 2,
@@ -82,13 +87,17 @@ piles:
     - So not every element that lies in all ideals of $A$ and of $B$ lies in $P$.
     answer: 3
     explanation: 'The first three lines are right for all ideals: an ideal that contains $f$ or $g$ contains $fg$. The fourth
-      line is the definition of a prime ideal, and $P$ is not assumed to be one. For $P = (6)$, $f = 2$ and $g = 3$ in $\mathbb{Z}$
-      the product lies in $P$. The claim itself is false too, with $A = \lbrace (2) \rbrace$ and $B = \lbrace (3) \rbrace$.'
+      line is what the definition of a prime ideal gives, and $P$ is not assumed to be one. For $P = (6)$, $f = 2$ and $g
+      = 3$ in $\mathbb{Z}$ the product lies in $P$. The claim itself is false too, with $A = \lbrace (2) \rbrace$ and $B
+      = \lbrace (3) \rbrace$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.first_wrong_line
-      scope: To be written.
+      scope: In every commutative ring and for all ideals, lines two, three and five follow from what stands before them.
+        Line four fails for P = (6), A = {(2)}, B = {(3)}, f = 2 and g = 3 in the integers, and the claim itself is false
+        there. For an ideal other than the whole ring, the fourth line holds for all f and g outside it exactly if the ideal
+        is prime.
 - name: space
   title: Points and closed sets
   show: 2
@@ -119,10 +128,11 @@ piles:
       The polynomial $X$ is not a multiple of $2$, and it is not $0$. In $(3, X - 1)$ every polynomial has a value at $1$
       that is divisible by $3$, and $X$ has the value $1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.touch_the_line
-      scope: To be written.
+      scope: The six ideals of Z[X] are prime. Every polynomial in (X) lies in P exactly if X lies in P, which is so for
+        (X), (2, X) and (5, X) and not for (0), (2) and (3, X - 1). The reasons for the three exclusions are proved as well.
   - id: dev.ring.spec.touching.what-odd-primes-know/count-closed-sets
     marks: {purpose: closed-sets-of-primes, capability: apply, about: [ring.spec.touching, ring.spec.eg-integers], needs: [],
       world: Z/n, load: 2, belief: In a space with finitely many points every set is closed.}
@@ -144,10 +154,13 @@ piles:
       ideals are $(0)$ and the multiples of $5$. The multiples of $5$ form a closed set, but a set that contains $(0)$ has
       to contain everything. This gives three.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.count_closed_sets
-      scope: To be written.
+      scope: 'The numbers of closed sets, in the sense of the question, are 8, 2 and 3. Proved with it: the prime ideals
+        of Z/60 are the multiples of 2, of 3 and of 5, none contains another, and every set of them is closed; every field
+        has one prime ideal and two closed sets; in the third ring the closed sets are the empty set, {(5)} and the whole
+        space.'
 - name: equations
   title: A point or an equation
   show: 2
@@ -177,10 +190,12 @@ piles:
       zeros. Send $X$ to $0$ and take remainders modulo $2$, and both $2$ and $X$ go to $0$. Send $X$ to $2$ and take remainders
       modulo $5$, and both $X^2 + 1$ and $X - 2$ go to $0$. The kernels of these maps to fields are prime ideals.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.no_common_zero
-      scope: To be written.
+      scope: The first, the fourth and the fifth pair have no prime ideal of Z[X] in which both lie, and each of the three
+        combinations is equal to 1. The other two pairs have a common prime ideal, the kernel of the map to Z/2 or Z/5 that
+        the explanation gives.
   - id: dev.ring.spec.touching.what-odd-primes-know/where-they-meet
     marks: {purpose: common-zero-or-equation, capability: apply, about: [ring.spec.cover], needs: [], world: 'Z[X]', load: 2,
       belief: Two polynomials without a common root have no common zero modulo any prime.}
@@ -199,7 +214,9 @@ piles:
       So $p$ divides $f(a)$. The three values are $4^2 + 1 = 17$, $2^2 + 2 + 1 = 7$ and $3^2 - 3 \cdot 3 + 2 = 2$. In each
       case $f(a)$ is a combination of $f$ and $X - a$, because $X - a$ divides $f - f(a)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatOddPrimesKnow.lean
       declaration: Arche.Drills.Items.WhatOddPrimesKnow.where_they_meet
-      scope: To be written.
+      scope: In each row the two polynomials have no common complex root, and the primes p for which both are 0 modulo p
+        for some integer are exactly 17, exactly 7 and exactly 2. For every integer polynomial f and every integer a these
+        primes are the prime divisors of f(a), and f(a) is a combination of f and X - a.

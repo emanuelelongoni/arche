@@ -24,8 +24,8 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* find two distances with the same open sets that disagree about a property, and conclude that open sets do not know it
    - *Afterwards the reader can* list the open sets, the limits and the continuous maps of a finite space
    - *Leads to* [When are there enough opens to tell points apart?](#opens): A sequence with two limits. Which spaces forbid it?
-   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A theorem whose hypotheses open sets cannot see and whose conclusion they can.
-   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Again a thing is known by maps, this time by the maps into it.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): In a complete metric space that is not empty every contraction has exactly one fixed point. Open sets can see that a point is fixed and that a sequence converges to it. They cannot see completeness, or that a map is a contraction.
+   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Which sets of pairs of real numbers should be open? The projections must be continuous, and a map to the pairs must be continuous whenever both of its coordinates are. Exactly one topology meets both demands, the usual one of the plane.
 2. **What do maps to two points say?** *(tangent)* **Exists:** `dev.top.sierpinski.restore.two-point-maps`. 6 atoms.
    - *Answer:* Everything the topology says. The continuous maps to the space with the open sets $\varnothing$, $\{1\}$ and the whole are the open sets, each once. If $\{0\}$ is declared open instead of $\{1\}$, the points sent to 1 form a closed set, and still nothing is lost. A continuously varying family of open sets can be read one point at a time.
    - *Opening:* Someone has lost the list of open sets of a space, but still has the list of its continuous maps to two points. Can the first list be restored?
@@ -42,8 +42,8 @@ Which sequences converge to which points and which maps are continuous, but not 
    - *Afterwards the reader can* say which half of this needs no distance
    - *Afterwards the reader can* give a space with countable local lists and no countable list for the whole
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): Open sets, and balls as a source of them.
-   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): What a distance gives beyond the countable list of balls around each point.
-   - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): A few vectors make all by sums and multiples, as a few open sets make all by unions. But a base of open sets may contain members that the others already make.
+   - *Leads to* [What can be said with distances alone?](analysis.md#nearness): The balls around $p$ with the radii $1, \frac12, \frac13, \dots$ decide which sequences converge to $p$. A distance says more: it also decides which sequences settle down, even if there is no point to which they converge.
+   - *Leads to* [What can be reached from a few vectors?](linear.md#adding-scaling): Vectors span a space by their combinations, and a base gives all open sets by unions. A union may have infinitely many members, but a combination is a finite sum. So lists with a single $1$ do not span $(1, 1, 1, \dots)$.
 4. **What replaces sequences when sequences are not enough?** **Exists:** `dev.top.net.recover.stages`. 6 atoms.
    - *Answer:* Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
    - *Opening:* Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a common larger one, and that is enough to say "from some stage on".
@@ -80,7 +80,7 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* decide at which points a function is continuous
    - *Needs* [What is left of distance when only the open sets are kept?](#opens): What a topology and a continuous map are, and how a distance gives open sets.
    - *Leads to* [What can be said with distances alone?](analysis.md#nearness): Distances in their own right. By [[ana.near.same-limits]] two distances have the same limits exactly if they have the same open sets.
-   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): In a finite group let the sets around $x$ be those that contain $xS$. The fourth rule holds exactly if $S$, which contains the identity, is a subgroup, and then the open sets are the unions of its cosets.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Let $S$ be a subset of a finite group that contains the identity. The sets that contain $xS$ are the neighbourhoods of $x$ in a topology exactly if $S$ is a subgroup. Its open sets are the unions of the cosets $xS$.
    - *Leads to* [What is a sheaf?](#sheaves): What a function does near a point, on some neighbourhood or other, is called its germ there.
    - *Leads to* [Why is a topology needed?](fields.md#infinite-galois): On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
    - *Leads to* [What replaces sequences when sequences are not enough?](#opens): The neighbourhoods of a point form a filter, by the first three rules.
@@ -93,10 +93,9 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* prove or refute a rule about closures and unions, intersections, balls
    - *Afterwards the reader can* show continuity by following the points that a set touches
    - *Needs* [Which sets lie all around a point?](#without-distance): The test for a point of the closure uses neighbourhoods.
-   - *Helped by* [What does every closed family of sets share?](logic.md#order-laws): Closure operators on the subsets of a set in general. A topology is one that also respects finite unions.
    - *Leads to* [What does the box say of space?](logic.md#modal): The interior behaves like the word "necessarily" in a logic. This is a theorem, [[logic.modal.topology]].
-   - *Leads to* [What does every closed family of sets share?](logic.md#order-laws): The subgroup generated by a set is a closure too, but it does not respect unions. Both contain the set they start from, give nothing new when repeated and respect inclusion. The generated subgroup of the empty set is not empty, and unions are in general not respected.
-   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): A topology on the prime ideals of a ring, in which a single point may touch many others.
+   - *Leads to* [What does every closed family of sets share?](logic.md#order-laws): The closure of a set in a space and the subgroup generated by a set contain the set, respect inclusion and give nothing new when repeated. Only the first also respects unions of two sets and leaves the empty set empty.
+   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): The prime ideals of a ring form a space in which one point can be touched by many others. For the integers every prime ideal touches the point $\{0\}$, but $\{0\}$ touches none of the other points.
    - *For the writer:* Closure is one of the recurring ideas of the plan and is met here for the first time in this tree. The page needs one picture for all three words, a region with part of its rim. For the fourteen sets draw the seven sets of the example as seven bars under one line, and let the reader find them before they are shown. The proof for the fourteen sets is a calculation with two letters. Say first that a point touches a set if every neighbourhood of the point meets the set, so that each point of a set touches it. Give one finite space, such as three points with the open sets $\varnothing,\{2\},\{1,2\},\{2,3\}$ and the whole, for a first drill. The problem x.top.nearness.boundary closes the page.
 3. **How few open sets does one have to name?** **Exists:** `dev.top.nearness.base-criterion.a-few-sets`. 3 atoms.
    - *Answer:* A base is enough, that is, a family of open sets of which all open sets are unions. A family is a base of some topology if it covers the set and if inside the intersection of two members there is room for a member around each point. Any family at all generates a topology once its finite intersections are added. Continuity needs to be tested on the generating sets only.
@@ -107,7 +106,7 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* find the limits of a sequence from a base
    - *Needs* [Which sets lie all around a point?](#without-distance): Open sets of a distance, given by balls.
    - *Needs* [Which points does a set touch?](#without-distance): Open and closed sets, which the proof on primes uses together.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): If only the progressions whose step is a power of one prime $p$ are allowed, one gets the topology of the $p$-adic distance on the integers. The completion for this distance is the $p$-adic integers. The two topologies are built alike.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Call a set of integers open if around each of its elements it contains a whole progression. If only steps that are powers of one prime $p$ are allowed, this is the $p$-adic topology. Completing the integers for it gives the $p$-adic integers.
    - *Leads to* [What do countable lists buy?](#opens): Bases that can be listed.
    - *Leads to* [What does it mean for a family of maps to vary continuously?](#function-spaces): A topology on a set of maps is given by a subbase.
    - *For the writer:* The second countability in top.base.lists is not needed here, only the word base. In Fürstenberg's proof the only topological step is that a finite union of closed sets is closed. The rest is that progressions are closed, that open sets are infinite or empty, and that every integer except $1$ and $-1$ has a prime divisor. That proof writes a progression as $a+d\mathbb Z$ and calls a set open if it contains a progression around each of its points. This is the topology with the base $P(a,n)$, and the page uses one notation and quotes [[top.limits.continuity]] for the axioms. Limits can be tested on the members of a base, since each open set around a point contains one. Say this in a line. The picture shows two progressions as combs on the line and their common teeth. The problem x.top.nearness.bases-of-the-line closes the page.
@@ -119,7 +118,7 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* name properties that a homeomorphism need not keep, and say why every property that is said with open sets alone is kept
    - *Afterwards the reader can* find the orbits of the group of homeomorphisms of a simple space
    - *Needs* [Which sets lie all around a point?](#without-distance): Continuity, and distances with the same open sets.
-   - *Helped by* [What does an isomorphism keep?](groups.md#homs): The same question for groups, where a bijective homomorphism always has an inverse homomorphism.
+   - *Helped by* [What does an isomorphism keep?](groups.md#homs): If a homomorphism of groups is a bijection, its inverse is a homomorphism. If a continuous map is a bijection, its inverse need not be continuous. So for spaces one has to ask for the inverse as well.
    - *Helped by* [Which points does a set touch?](#without-distance): Closed sets and continuity.
    - *Leads to* [What can be added to a space to make it compact?](#compact): From a compact space to a Hausdorff space a continuous bijection is always a homeomorphism.
    - *Leads to* [What does a map to two colours detect?](#connected): A property that open sets can see is a way to prove that two spaces are different.
@@ -134,10 +133,9 @@ A set together with a rule, subject to a few conditions, that says which sets li
    - *Afterwards the reader can* say why the argument fails for the real line
    - *Needs* [Which sets lie all around a point?](#without-distance): Open sets and neighbourhoods.
    - *Needs* [Which points does a set touch?](#without-distance): That one point can touch another.
-   - *Helped by* [What does every closed family of sets share?](logic.md#order-laws): Orders and preorders.
    - *Leads to* [What do maps to two points say?](#opens): The space with two points of which one is open is the preorder with $0\le1$.
-   - *Leads to* [What is true in all frames?](logic.md#modal): A preorder is also what one needs to interpret one of the logics of necessity.
-   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): For prime ideals this preorder is inclusion, read backwards.
+   - *Leads to* [What is true in all frames?](logic.md#modal): Call a statement necessary at $x$ if it is true at every $y$ with $x \le y$. If $\le$ is a preorder, then what is necessary is true, and it is necessarily necessary. Conversely these two laws hold for all statements only if $\le$ is a preorder.
+   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): In a space write $x \le y$ if every open set that contains $x$ contains $y$. For prime ideals $P$ and $Q$ of a ring $P \le Q$ says that $Q \subseteq P$. So this preorder is inclusion, read backwards.
    - *For the writer:* Two languages for one thing, with a theorem that translates in both directions. In the examples of monotone maps only the definition is needed. Recall classes of an equivalence relation, and say when an order is partial and when it is total. Write the preorder with one sign. The convention is that open sets go up. Some authors choose the opposite one. The picture shows the nine shapes of a space with three points.
 
 <a id="gluing-spaces"></a>
@@ -170,7 +168,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Needs* [How few open sets does one have to name?](#without-distance): Bases and the topology that a family of sets generates.
    - *Needs* [When are two spaces the same?](#without-distance): Open maps and closed maps.
    - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): The same property, that maps into a product are pairs of maps, in any category.
-   - *Helped by* [What does a product receive, and what does it send?](groups.md#direct): The same for groups.
+   - *Helped by* [What does a product receive, and what does it send?](groups.md#direct): A map into a product of spaces is continuous exactly if all its coordinates are. In the same way a map into $G \times H$ is a homomorphism exactly if both of its coordinates are.
    - *Leads to* [What does a product look like in twelve places?](categories.md#uniqueness): Products of groups, rings, spaces and orders have one description by the maps into them. For spaces this is a theorem, [[cat.families.rings-and-spaces]].
    - *Leads to* [Why are products of compact spaces compact?](#compact): With this topology every product of compact spaces is compact. With all products of open sets this fails.
    - *Leads to* [What does compactness mean for a distance?](#compact): The projection along a compact factor is a closed map, and this property characterises compact spaces.
@@ -186,12 +184,12 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Needs* [What does a part of a space inherit?](#gluing-spaces): The circle and the pieces are subspaces.
    - *Needs* [When are two spaces the same?](#without-distance): Homeomorphisms, and the interval that is wound around the circle.
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The torus is a product of two circles.
-   - *Helped by* [How do the cosets form a group?](groups.md#quotient-group): A quotient of a group, where the classes must respect the multiplication.
-   - *Helped by* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): The same description of the maps out of a quotient ring.
+   - *Helped by* [How do the cosets form a group?](groups.md#quotient-group): Every equivalence relation on a space gives a space of classes. In a group the classes can be multiplied through their members only if they are the cosets of a normal subgroup.
+   - *Helped by* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): A continuous map out of a glued space is a continuous map on the old space with equal values at glued points. In the same way a ring map out of $R/I$ is a ring map out of $R$ that sends $I$ to zero.
    - *Leads to* [What does it cost to force an agreement?](categories.md#gluing-cats): Quotients in any category, described by the maps out of them. For spaces this is a theorem, [[cat.coequalisers.spaces]].
    - *Leads to* [What can be lifted?](#coverings): The line lies over the circle like a spiral staircase, and above each point there is a copy of the integers.
    - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): Above each point of the circle the points of the line form a torsor under the integers, as a coset does under its subgroup.
-   - *Leads to* [What does an isomorphism keep?](groups.md#homs): The image of a homomorphism of groups is always the quotient by the kernel. For spaces this needs a condition.
+   - *Leads to* [What does an isomorphism keep?](groups.md#homs): A homomorphism of groups that is a bijection has an inverse that is a homomorphism. A continuous bijection can have an inverse that is not continuous: the numbers $t$ with $0 \le t < 1$, wound once around the circle, show it.
    - *For the writer:* The page tells first how quotients are recalled, equivalence relations and their classes in the margin. The words compact and Hausdorff are used only in part (b) of the recognition theorem. Say in one line each what they mean, that whenever open sets have the whole space as their union, finitely many of them already do, and that two different points have disjoint open sets around them. The closed interval is compact by [[ana.line.heine-borel]], which is quoted. The picture is the square with arrows on its sides, bent to a tube and closed to a ring. A second picture shows the line as a spiral above the circle. The proofs of the tests for maps out of disjoint unions and quotients can stand side by side, because they are the same argument. Three things are quoted. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism, [[top.infinity.bijection]]. The reason is that closed parts of a compact space are compact, images of compact spaces are compact, and compact parts of a Hausdorff space are closed. A product of two compact spaces is compact. And shifts: say only that exactly one integer takes any point above a given one to any other, and that a set moved by a group in this way is called a torsor. That $[0,1)$ is not a circle follows because the circle is an image of a compact space, and the sets $[0,1-\frac1n)$ cover $[0,1)$ while finitely many of them do not.
 4. **When do the orbits of a group form a good space?** *(tangent)* **Exists:** `dev.top.built.orbit-space.when-orbits-stay-apart`. 1 atoms.
    - *Answer:* The map to the space of orbits is always open. The orbits can be separated by open sets exactly if the pairs of points in one orbit form a closed set. For a finite group acting on a Hausdorff space this is always so. For an infinite group it can fail completely.
@@ -202,7 +200,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Needs* [How are points glued?](#gluing-spaces): Quotient spaces.
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): Closed sets of pairs.
    - *Needs* [When are there enough opens to tell points apart?](#opens): Hausdorff spaces.
-   - *Needs* [Why are the fibres of an orbit map cosets?](groups.md#fibres): Actions and orbits.
+   - *Needs* [Why are the fibres of an orbit map cosets?](groups.md#fibres): If a group acts on a space, the orbit of a point $x$ consists of all points $gx$. The space of orbits has one point for each orbit.
    - *Helped by* [What is a topology on a finite set?](#without-distance): The space of three orbits in the problem is described by a preorder.
    - *Leads to* [Where do coverings come from?](#coverings): If a group moves small neighbourhoods off themselves, the space of orbits is covered by the space. The theorem is [[top.coverings.free-quotient]].
    - *Leads to* [What is a point at infinity?](geometry.md#projective): The lines through the origin, each without the origin, are the orbits of the nonzero numbers on the nonzero vectors.
@@ -222,7 +220,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Leads to* [Where has this been met before?](categories.md#adjoint-order): A function carries topologies forward and back, and each of the two operations undoes the other as far as possible. Such a pair is called a Galois connection.
    - *Leads to* [What does it mean for a family of maps to vary continuously?](#function-spaces): A set of maps gets its topology from the wish that families of maps can be tested.
    - *Leads to* [What does every closed family of sets share?](logic.md#order-laws): The operation that generates a topology from a family of sets is a closure, as generating a subgroup is. The topologies are the families that it does not change.
-   - *Leads to* [Which lattices have a dimension?](algebra.md#lattices): An order in which any two elements have a least upper and a greatest lower bound is a lattice. The subspaces of a vector space form one too, and the two behave very differently.
+   - *Leads to* [Which lattices have a dimension?](algebra.md#lattices): The topologies on a set form a lattice, and so do the subspaces of a vector space. In dimension $n$ every maximal chain of subspaces has $n$ steps. For topologies this fails: on three points some maximal chains have $4$ steps and others $5$.
    - *For the writer:* The page has the form of a table with two columns, maps in and maps out, coarsest and finest. The proofs stand side by side, and the steps on uniqueness mirror each other. But the two are not dual in every respect. The final topology is given directly and the initial one has to be generated, because the final topology is an intersection of topologies, one for each map, and the initial one has to contain a union of topologies, which need not be a topology. Say this. It is the place to name duality. The older statements [[top.choice.map-in]] and [[top.choice.map-out]] are the cases of two maps. The page does not have to show them.
 6. **How do gluing and matching work with spaces?** **Exists:** `dev.top.limits.pushout.factor.two-climbers`. 4 atoms.
    - *Answer:* Two spaces are glued along a third by a disjoint union followed by a quotient. Two maps into one space are matched by a product followed by a part. So all four constructions are used, and each of the two results has the property one expects, that maps which agree where they must are one map.
@@ -232,9 +230,9 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Needs* [What does a part of a space inherit?](#gluing-spaces): The space of matching pairs is a part of a product.
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The space of matching pairs is a part of a product.
    - *Needs* [How are points glued?](#gluing-spaces): Gluing along a map is a quotient of a disjoint union.
-   - *Helped by* [What is glued along what?](categories.md#gluing-cats): The same two constructions in any category.
+   - *Helped by* [What is glued along what?](categories.md#gluing-cats): Two spaces glued along a third are known by the maps out of them: two maps that agree on the seam are one map. This property makes sense in every category, and there the glued object is called a pushout.
    - *Leads to* [What is the group of a union?](#van-kampen): The loops of a glued space, from the loops of its pieces.
-   - *Leads to* [What does a product over a common subgroup look like?](groups.md#trees): Two groups glued along a common subgroup, described by the same property of maps out.
+   - *Leads to* [What does a product over a common subgroup look like?](groups.md#trees): A homomorphism out of the product of two groups over a common subgroup is a pair of homomorphisms that agree on it. In the same way a continuous map out of two glued spaces is a pair of continuous maps that agree on the seam.
    - *Leads to* [How are all limits built from two?](categories.md#matching): A product followed by a part gives every limit in the sense of categories, not only the space of matching pairs.
    - *For the writer:* The proofs are short because everything has been proved before. The page can therefore spend its room on pictures, two discs and a sphere, a disc with its boundary drawn together, a strip glued to a disc. That the two results in the opening are spheres follows from the recognition theorem in *How are points glued?*. The disc is a closed part of a square, so it is compact, and so are two discs side by side. The two constructions of glued spaces and of matching pairs stand before the statements about them. A good drill is to write down the two maps. The space of matching pairs of a map with itself is the equivalence relation of the map, see [[top.limits.kernel-pair.underlying]].
 
@@ -270,9 +268,9 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs* [Which sets lie all around a point?](#without-distance): The neighbourhoods of a point.
    - *Needs* [When are there enough opens to tell points apart?](#opens): Hausdorff spaces.
    - *Helped by* [What replaces sequences when sequences are not enough?](#opens): Nets, and the way from a net to its filter and back.
-   - *Leads to* [What do dense sets ask of a filter?](logic.md#forcing): In logic a filter collects pieces of information that do not contradict each other. The definition is the same, for an order in place of the subsets of a set.
-   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The smaller a set, the larger the filter of all sets that contain it.
-   - *Leads to* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): A filter behaves like an ideal turned upside down. The complements of the sets of a filter are closed under finite unions and under smaller sets. In general this is only a likeness. In the Boolean ring of all subsets of a set it is a theorem that the complements of the sets of a filter form an ideal.
+   - *Leads to* [What do dense sets ask of a filter?](logic.md#forcing): In logic a filter consists of conditions. With a condition it contains every weaker one, and any two members have a common stronger one in it. If the conditions are the non-empty subsets of a set, smaller ones being stronger, these are its proper filters.
+   - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): To a set of points belongs the filter of all sets that contain it, and to a family of sets the points common to all. Both maps reverse inclusions. Every relation gives two such maps. Here it is "the point lies in the set".
+   - *Leads to* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): The complements of the sets of a filter form an ideal in the ring of all subsets. There $S + T$ consists of the points in exactly one of them. In the quotient two subsets are equal if they agree on some member of the filter.
    - *For the writer:* The page begins with the four phrases of the definition of a filter base as a table, and asks the reader for a fifth. In parts (a) and (b) of [[top.filters.filters-suffice]] the filter of neighbourhoods is the key, since no point has to be chosen. Compare the proof with the one on sequences side by side. Of [[top.net.limits]] show only the first paragraph here, on filters. The second, on nets, belongs to the next reading. The problem x.top.filters.two-topologies closes the page.
 3. **How does one converge without counting?** **Exists:** `dev.top.filters.nets-suffice.many-early-stages`. 2 atoms.
    - *Answer:* By stages of which any two have a common later one. The open sets around a point are such stages, and with them the proofs on closure, continuity and unique limits become proofs with nets. A net comes back near a point again and again exactly if a subnet converges to it. But a net can have infinitely many early stages, so a convergent net of numbers need not be bounded.
@@ -283,7 +281,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Afterwards the reader can* say which facts on sequences fail for nets, and why
    - *Needs* [What can sequences see?](#convergence): The proofs that are translated here.
    - *Needs* [What replaces sequences when sequences are not enough?](#opens): Nets and their filters.
-   - *Leads to* [How are all limits built from two?](categories.md#matching): A directed set is an order in which finite families have upper bounds. Along such an order a colimit of sets is easy to describe, since any two elements meet at a common later stage. A limit of a net and a limit in a category are different notions with the same name.
+   - *Leads to* [How are all limits built from two?](categories.md#matching): Let each stage carry a set, with compatible maps from later to earlier stages. The limit in the sense of categories, not of nets, consists of the families that match under these maps. An equaliser cuts it out of a product.
    - *Leads to* [Why is a topology needed?](fields.md#infinite-galois): The finite extensions inside an infinite one are the stages of a directed set.
    - *For the writer:* Show the proof of the first theorem next to the one for sequences, with the same step names, so that the reader sees that only the stages have changed. The problem x.top.filters.countable-stages closes the page. Its second part shows a directed set on which a net of real numbers converges only if it finally has the value of its limit. Recall how a filter gives a net, [[top.net.recover]], in one sentence.
 4. **What is a sum without an order?** *(tangent)* **Exists:** `dev.top.filters.unordered-sums.no-first-term`. 2 atoms.
@@ -293,9 +291,9 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Afterwards the reader can* compare the unordered sum with the sum of a series
    - *Afterwards the reader can* describe the integral as a limit, with its set of stages
    - *Needs* [How does one converge without counting?](#convergence): Nets.
-   - *Helped by* [Which areas can be calculated?](analysis.md#riemann-integral): Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.
+   - *Helped by* [Which areas can be calculated?](analysis.md#riemann-integral): Let $f \ge 0$ be continuous and never rise. The numbers $f(1), f(2), f(3), \dots$ have an unordered sum exactly if the areas under $f$ from $1$ to $n$ stay below a bound. So an area can decide whether a sum exists.
    - *Leads to* [What are the three theorems?](analysis.md#limit-integral): An unordered sum of nonnegative numbers is an integral for the measure that counts points.
-   - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): The probabilities of the single values of a random number have an unordered sum, so at most countably many of them are positive.
+   - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): Count heads as $1$ and tails as $-1$. The fourth power of the average of $n$ throws has expectation at most $\frac{3}{n^2}$, and these numbers have an unordered sum. So almost surely the fourth powers have one too, and the averages tend to $0$.
    - *For the writer:* The words series, absolutely convergent and rearrangement come from analysis and are recalled in the margin, with the facts that the harmonic series diverges and the alternating one converges. The picture shows the finite sets of indices as a branching order, with the path $\{1\},\{1,2\},\{1,2,3\},\dots$ that a series takes through it. For the integral the tags play no part in the order, so two different tagged partitions can each be later than the other. This is why antisymmetry is not demanded of stages.
 5. **What if a filter decides about every set?** **Exists:** `dev.top.filters.compact-tests.every-set-decided`. 4 atoms.
    - *Answer:* If it is a proper filter, then no larger proper filter exists, and it is called an ultrafilter. In a compact space every ultrafilter converges, and this is what compactness means. In a compact Hausdorff space each has exactly one limit, and a map between two such spaces is continuous exactly if it commutes with these limits. Instead of subsequences one has subnets, since a sequence in a compact space need not have a convergent subsequence.
@@ -309,7 +307,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The example is a product.
    - *Helped by* [Why are products of compact spaces compact?](#compact): Tychonoff's theorem, with one proof by ultrafilters.
    - *Leads to* [How does an ultraproduct prove it again?](logic.md#compactness): An ultrafilter also decides which statements are true for most factors of a product of structures.
-   - *Leads to* [How does one calculate with them?](logic.md#nonstandard): There a bounded sequence is itself a number, and its limit along the ultrafilter is the real number infinitely close to it.
+   - *Leads to* [How does one calculate with them?](logic.md#nonstandard): Along an ultrafilter without finite sets each sequence of real numbers gives a hyperreal number. Sequences that agree on a set of the ultrafilter give the same one. For a bounded sequence the limit along the ultrafilter is the real number infinitely close to it.
    - *Leads to* [What can be added to a space to make it compact?](#compact): The ultrafilters on a set form a compact Hausdorff space themselves.
    - *For the writer:* Existence of ultrafilters uses Zorn's lemma, which is recalled in the margin with a link, [[grp.order.zorn]]. Tychonoff's theorem is quoted in the witness, and proved in the inquiry on compactness. The proof that a maximal filter splits unions is worth a comparison with the proof that a maximal ideal is prime. In [[top.filters.limit-map]] compactness and separation are existence and uniqueness of limits. Say in one sentence that the topology is determined by the operation that gives each ultrafilter its limit, with a link to [[cat.monads.compact]]. The problem x.top.filters.ultralimit closes the page and answers the opening.
 6. **What does "equally close everywhere" mean without a distance?** *(tangent)* **Exists:** `dev.top.filters.extend.settling-down`. 4 atoms.
@@ -322,11 +320,11 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs* [What does a limit remember of a family?](#convergence): Filters, on which both the definition and Cauchy filters rest.
    - *Needs* [What if a filter decides about every set?](#convergence): Compact spaces.
    - *Needs* [How few open sets does one have to name?](#without-distance): The topology of the progressions, in which the sum of factorials is studied.
-   - *Helped by* [What can be said with distances alone?](analysis.md#nearness): Uniformly continuous maps between metric spaces.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): If closeness is measured with powers of one prime $p$ only, filling the gaps gives the $p$-adic integers.
-   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): Whether $y$ lies near $x$ in a group is decided by the one element that takes $x$ to $y$. It is $x^{-1}y$ if one multiplies on the right and $yx^{-1}$ if one multiplies on the left. So a torsor under a topological group is a uniform space too.
-   - *Leads to* [What is a completion?](rings.md#completion): The completion of a ring adds a limit for each family that settles down.
-   - *Leads to* [Can what is missing be added?](analysis.md#nearness): The completion of a metric space, with the same description by maps out of it.
+   - *Helped by* [What can be said with distances alone?](analysis.md#nearness): A map between metric spaces is uniformly continuous if for each $\varepsilon$ one $\delta$ serves at all points. Without a distance, sets of pairs of close points take the place of $\varepsilon$ and $\delta$.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Call two integers close if their difference is divisible by a high power of one prime $p$. Then some sequences of integers settle down and have no integer as limit. If one adds the missing limits, one gets the $p$-adic integers.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): In a torsor under a group exactly one element of the group takes a point $x$ to a point $y$. If the group is topological, call $x$ and $y$ close if this element is near the identity. So every such torsor is a uniform space.
+   - *Leads to* [What is a completion?](rings.md#completion): Call two elements of a commutative ring close if their difference lies in a high power of an ideal. The completion adds limits for the sequences that settle down in this sense. For integers and the ideal $(10)$, the last digits settle one after another.
+   - *Leads to* [Can what is missing be added?](analysis.md#nearness): The completion of a metric space is known by the maps out of it: a uniformly continuous map into a complete space extends to it in exactly one way. For uniform spaces this is true as well, if the target is also a Hausdorff space.
    - *For the writer:* Two spaces can be homeomorphic and only one of them complete, as the line and an open interval show, [[top.nearness.squeeze]]. So the words of this page do not belong to the topology. The picture shows the square $X\times X$ with a strip around the diagonal, for the line and for the group of the circle. In the witness the space from the first reading comes back, and the two pages should use the same letters. Name the pattern of the last theorem, that a uniformly continuous map into a complete Hausdorff space is the same on the whole as on the dense part. The problem x.top.filters.factorials closes the page and answers the opening.
 
 <a id="compact"></a>
@@ -570,7 +568,7 @@ Surfaces, manifolds, knots and bundles.
 ### How does a map come apart into a base and a fibre?
 
 1. **What does the Hopf map show?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [When are two curves linked?](#degree) · [What does the long sequence compute?](#fibrations) · [Why has a boundary no boundary?](#homology) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
+   - *Needs, traced:* [How often does a map cover a sphere?](#degree) · [When are two curves linked?](#degree) · [What does the long sequence compute?](#fibrations) · [Why has a boundary no boundary?](#homology) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **What does the long sequence compute?** 5 atoms.
    - *Needs, traced:* [What do maps between spheres count?](#fibrations)
 3. **What do maps between spheres count?** 2 atoms.
@@ -588,3 +586,37 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [What does colouring a diagram prove?](#knots)
 4. **Why have the two presentations of the trefoil the same group?** *(bridge)* 3 atoms.
    - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two presentations the same group?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)
+
+## Shapes in data, in dimension three, and after suspending
+
+Three subjects of a master's course that begin with homology.
+
+<a id="persist"></a>
+
+### Which holes in a cloud of points are real?
+
+1. **What does it mean that a hole lasts?** 2 atoms.
+   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [Which matrices are equivalent over the integers?](rings.md#pid-modules)
+   - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
+   - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
+
+<a id="three-dim"></a>
+
+### Along which surfaces does a three-dimensional space come apart?
+
+1. **Why can every closed three-dimensional space be cut into two simple halves?** 1 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [How are local functions added up?](#functions-enough) · [How does a vector field move points?](#manifolds) · [What does a pass look like?](#morse)
+   - *Missing, statement:* Every closed orientable triangulated three-manifold has a Heegaard splitting. The first general statement about three-manifolds.
+2. **What are the prime pieces?** 0 atoms.
+   - *Missing, statement:* Every closed orientable three-manifold is a connected sum of finitely many prime ones (Kneser), in one way up to order (Milnor). May have to be quoted in part.
+
+<a id="suspend-for-ever"></a>
+
+### What remains after suspending for ever?
+
+1. **When do homotopy groups stop changing?** 1 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [Why does the count not depend on the triangles?](#homology)
+   - *Missing, statement:* Freudenthal's suspension theorem. It makes the stable groups possible.
+2. **What does cohomology know beyond its product?** 1 atoms.
+   - *Needs, traced:* [How are holes computed from two halves?](#homology)
+   - *Missing, statement:* The Steenrod squares: existence and the rules that determine them. They show that some maps of spheres are essential after every suspension.

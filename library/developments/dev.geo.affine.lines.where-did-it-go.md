@@ -169,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Look for what must survive although nobody has promised it. Here it was the parallels, then the sums, then the products.
 - A question about figures can turn into a question about numbers.
-- For real numbers, "positive" means "a square and not zero". So whoever respects sums and products respects the order.
+- For real numbers, "positive" means "a square and not zero". So a bijection of the real numbers that respects sums and products respects the order.
 - If a proof needs a third number, look at what happens when there are only two.
 :::
 

@@ -687,3 +687,112 @@ treatises:
               - geo.tropical.bezout
               - geo.tropical.kapranov
               - geo.tropical.valuations
+  - id: forms-on-spaces
+    title: Spaces with a form, spaces over the complex numbers
+    about: Where mechanics, complex analysis and algebra give a manifold its structure.
+    inquiries:
+      - id: phase-space
+        question: What is left of mechanics when all coordinates are forgotten?
+        readings:
+          - id: no-local-shape
+            question: Why has a symplectic space no local shape?
+            role: spine
+            atoms:
+              - geo.mechanics.symplectic-determinant
+              - geo.mechanics.hamilton
+            missing:
+              - kind: statement
+                what: 'Darboux''s theorem: near every point a symplectic form has the standard form in suitable coordinates'
+                why: It is the contrast to curvature.
+          - id: divide-by-symmetry
+            question: What happens to a phase space when a symmetry is divided out?
+            role: spine
+            atoms:
+              - geo.mechanics.poisson
+            missing:
+              - kind: statement
+                what: The reduction of Marsden and Weinstein for a free and proper action at a regular value of the moment
+                  map
+                why: It explains why each symmetry removes two dimensions.
+      - id: harmonic-forms
+        question: Which form represents a hole best?
+        readings:
+          - id: one-harmonic-form
+            question: Why does every class contain exactly one harmonic form?
+            role: spine
+            atoms:
+              - geo.manifolds.de-rham
+            missing:
+              - kind: statement
+                what: 'Hodge''s theorem: on a closed oriented Riemannian manifold every class of closed forms contains one
+                  harmonic form'
+                why: The method of the nearest point, for cohomology.
+          - id: complex-splits
+            question: How do complex coordinates split the holes?
+            role: spine
+            atoms:
+              - geo.riemann-roch.dbar
+            missing:
+              - kind: statement
+                what: The Hodge decomposition of the cohomology of a compact Kähler manifold
+                why: May have to be quoted; Riemann surfaces are the case that the library proves.
+      - id: coherent
+        question: How many functions with given poles has a variety of any dimension?
+        readings:
+          - id: count-on-projective-space
+            question: What is the cohomology of projective space?
+            role: spine
+            atoms:
+              - top.sheaves.cech
+              - geo.schemes.structure-sheaf
+            missing:
+              - kind: statement
+                what: The cohomology of the line bundles on projective space over a field
+                why: The calculation on which all finiteness theorems rest.
+          - id: why-finite
+            question: Why is it always finite?
+            role: spine
+            atoms:
+              - ring.dimension.hilbert
+            missing:
+              - kind: statement
+                what: 'Serre''s theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite
+                  dimension and vanishes after enough twisting'
+                why: It gives the Hilbert polynomial its meaning.
+      - id: curves-on-surface
+        question: How can a curve meet itself a negative number of times?
+        readings:
+          - id: move-or-count
+            question: How does one count when nothing can be moved?
+            role: spine
+            atoms:
+              - geo.blow-ups.crossings
+              - geo.classical-varieties.twenty-seven
+            missing:
+              - kind: statement
+                what: There is one symmetric bilinear intersection number for divisors on a smooth projective surface that
+                  respects linear equivalence and counts the points of transversal curves
+                why: It makes sense of the self-intersection minus one.
+          - id: fans
+            question: What does a picture of cones know about a variety?
+            role: tangent
+            atoms:
+              - geo.lattice-polytopes.ehrhart
+            missing:
+              - kind: statement
+                what: A fan of rational cones determines a normal toric variety, complete exactly if the cones fill the space
+                why: The dictionary between polytopes and varieties.
+      - id: points-and-holes
+        question: What do solutions modulo $p$ know about the complex solutions?
+        readings:
+          - id: count-as-trace
+            question: How can one count points by a trace?
+            role: spine
+            atoms:
+              - nt.elliptic.hasse
+              - geo.riemann-surfaces.monodromy
+            missing:
+              - kind: statement
+                what: 'The Weil conjectures for curves: rationality, functional equation and the bound for the zeros of the
+                  zeta function'
+                why: Proved for elliptic curves here; the general case may have to be quoted.

@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 1: a model as a quotient of a semidirect product.**
+  **Proof of statement 1: a model as a quotient of a semidirect product.**
 
   *Idea.* Without the relator $a^n b^{-2}$ the relators $a^{2n}$, $b^4$, $b a b^{-1} a$ would give the semidirect product $C_{2n} \rtimes C_4$ of order $8n$, in which $a^n$ and $b^2$ are two different elements. The element $a^n b^2$ is central of order $2$ there; dividing by it makes $a^n$ and $b^2$ equal and halves the order.
 
@@ -19,16 +19,16 @@ source:
 cited_uses:
 - atom: grp.free.presentation-recognition
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.zoo.dicn-existence]],
-    [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
+    [[grp.free.presentation-recognition]]; the upper bound of the quaternion proof.'
 - atom: grp.products.semidirect-product
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.zoo.dicn-existence]],
-    [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
+    [[grp.free.presentation-recognition]]; the upper bound of the quaternion proof.'
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.zoo.dicn-existence]],
-    [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
+    [[grp.free.presentation-recognition]]; the upper bound of the quaternion proof.'
 - atom: grp.zoo.dicn-existence
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.zoo.dicn-existence]],
-    [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
+    [[grp.free.presentation-recognition]]; the upper bound of the quaternion proof.'
 proves: grp.free.dicyclic-presentation-order-and-normal-forms
 scope_review: reconciled
 references:
@@ -39,7 +39,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.zoo.dicn-existence]],
-    [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
+    [[grp.free.presentation-recognition]]; the upper bound of the quaternion proof.'
   packaging:
   - 'Direct: the same upper bound, and a model built as a quotient.'
 requires:
@@ -61,3 +61,11 @@ requires:
 - atom: grp.free.presentation-recognition
   capability: apply
   reason: Compare the upper bound with the quotient model and transport the distinct normal forms.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations1/DicyclicQuotient.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations1.DicyclicQuotient.order_and_forms
+  scope: 'For every n ≥ 1 the group has order 4n, every element is a^i b^j for exactly one pair in the stated range,
+    and a and b have orders 2n and 4. The proof follows the text: in the semidirect product of cyclic groups of
+    orders 2n and 4 with action by inversion, z = x^n y^2 is central of order 2, the quotient by z has 4n elements
+    and satisfies the relators, and the upper bound by normal forms makes the map onto it an isomorphism, which
+    is part of the certified statement.'

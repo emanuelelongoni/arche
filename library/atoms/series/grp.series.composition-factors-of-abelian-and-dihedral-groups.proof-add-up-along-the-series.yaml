@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B: add the multiplicities factor by factor.**
+  **Proof: add the multiplicities factor by factor.**
 
   *Idea.* Composition factors are additive along a series, so the factors of $G$ are the factors of the pieces, and the pieces are abelian.
 
@@ -11,7 +11,7 @@ body: |-
 
   $$m_S(G_i) = m_S(G_{i+1}) + m_S(G_i / G_{i+1}) .$$
 
-  Adding these equations for $i = 0, \dots, k - 1$, and using $m_S(G_k) = m_S(1) = 0$, gives $m_S(G) = \sum_i m_S(G_i / G_{i+1})$. Each $G_i / G_{i+1}$ is finite abelian of order $n_i$, so by part 1 ([[grp.series.abelian-composition-series]]) its composition factors are one $C_p$ for each prime factor of $n_i$, counted with multiplicity. Summing, $m_{C_p}(G)$ is the total exponent of $p$ in $n_0 n_1 \cdots n_{k-1}$, which is $|G|$ by [[grp.series.order-from-factors]]; and $m_S(G) = 0$ for every non-abelian $S$. Part 3 follows from the series given in Proof A. $\blacksquare$
+  Adding these equations for $i = 0, \dots, k - 1$, and using $m_S(G_k) = m_S(1) = 0$, gives $m_S(G) = \sum_i m_S(G_i / G_{i+1})$. Each $G_i / G_{i+1}$ is finite abelian of order $n_i$, so by part 1 ([[grp.series.abelian-composition-series]]) its composition factors are one $C_p$ for each prime factor of $n_i$, counted with multiplicity. Summing, $m_{C_p}(G)$ is the total exponent of $p$ in $n_0 n_1 \cdots n_{k-1}$, which is $|G|$ by [[grp.series.order-from-factors]]; and $m_S(G) = 0$ for every non-abelian $S$. Part 3 follows from the series given in the refinement proof. $\blacksquare$
 source:
   path: lessons/groups/series/06-composition-factors-in-practice.md
   first: 311

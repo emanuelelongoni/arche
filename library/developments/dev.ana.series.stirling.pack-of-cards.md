@@ -169,7 +169,7 @@ $f'''$ is constant, so its two values cancel. The fourth derivative is $0$, so t
 
 For $x, x^2, x^3, \dots$ nothing is left over once one has made enough corrections. So the formula contains [the formulas for all sums of powers][^powers], with one list of numbers for all of them. For other functions it is a tool for calculating, but one with a trap. For functions like $\frac1x$ the corrections get smaller at first, but not for ever: the derivatives grow like factorials, and in the end they win. One stops where the corrections are small, and [bounds the rest][^gamma].
 
-[^powers]: [Bernoulli numbers and sums of powers](/atom/ana.gamma.bernoulli). Jacob Bernoulli wrote that with them he had added the tenth powers of the first thousand numbers in less than half of a quarter of an hour.
+[^powers]: [Bernoulli numbers and sums of powers](/atom/ana.gamma.bernoulli). Jacob Bernoulli [wrote](https://archive.org/details/jacobibernoulli00bern) that with them he had added the tenth powers of the first thousand numbers in less than half of a quarter of an hour.
 
 [^gamma]: With $f(x) = \frac1x$ the first ten terms of $1 + \frac12 + \frac13 + \cdots$ are enough for [five digits of Euler's constant](/atom/ana.gamma.eg-euler-constant), the limit of $1 + \frac12 + \cdots + \frac1n - \ln n$.
 

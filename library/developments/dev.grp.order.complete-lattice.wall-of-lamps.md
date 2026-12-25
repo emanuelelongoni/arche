@@ -123,7 +123,7 @@ Why should one look at only one side? Because often one side is easy and the oth
 
 Take the subspaces of a vector space, ordered by inclusion. The largest subspace inside all subspaces of a family is simply what they have in common, and this is a subspace: if $v$ and $w$ lie in all of them, so do $v + w$ and $r v$, and $0$ does too. So each family has an infimum, and the empty family has the whole space. Now the theorem gives the supremum for nothing: a smallest subspace that contains them all, [the span of their union](/read/dev.lin.spaces.span.what-is-reached). The union itself would not do, for the union of two subspaces is a subspace only if one of them contains the other.
 
-The same is true for the subgroups of a group, and for the convex sets in the plane, those that contain with any two points the segment between them. For both intersecting is easy, and the supremum is something new, which one would have had to invent.
+The theorem gives suprema in the same way for the subgroups of a group, and for the convex sets in the plane, those that contain with any two points the segment between them. For both intersecting is easy, and the supremum is something new, which one would have had to invent.
 
 ## What to take with you
 

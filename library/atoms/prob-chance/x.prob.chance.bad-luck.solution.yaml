@@ -1,0 +1,67 @@
+id: x.prob.chance.bad-luck.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: For ever on average, and briefly in most cases
+gist: The wait is one step long in half of all cases, and its mean is a harmonic series.
+body: |-
+  *The answer*
+
+  (c) The mean is infinite, although $N=1$ with the chance $\frac12$. (d) $1+\frac12+\cdots+\frac1m$ friends on average.
+
+  *The argument*
+
+  *Step 1.* The largest of the first $n$ numbers stands in the first place with the chance $\frac1n$. For $1\le i\le n$ exchange the numbers in the places $1$ and $i$. This is a bijection of the set of all orders to itself, and it does not change which numbers stand in the first $n$ places. So it carries the orders in which the largest of the first $n$ is in place $i$ to those in which it is in place $1$. The $n$ places have the same chance, and their sum is $1$.
+
+  *Step 2.* The weights have the sum $1$, and $P(N\ge n)=\frac1n$ for each $n\ge1$. Since $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$, the sum over all $k\ge n$ is $\frac1n$ by [[ana.series.telescoping]]. For $n=1$ this is the sum of all weights. Let all waiting times be different. You have to ask at least $n$ friends exactly if none of the first $n-1$ friends waited longer than you. This means that yours is the largest of the first $n$ numbers, and by (a) this has the chance $\frac1n$.
+
+  *Step 3.* The expectation of $N$ is $\infty$. By [[prob.chance.tail-sum]] it is $\sum_{n\ge1}\frac1n$, and this series diverges by [[ana.series.harmonic]].
+
+  *Step 4.* With at most $m$ friends the mean is $1+\frac12+\cdots+\frac1m$. The number of friends asked is $M=\min(N,m)$. For $n\le m$ we have $P(M\ge n)=P(N\ge n)=\frac1n$, and $P(M\ge n)=0$ for $n>m$. Use [[prob.chance.tail-sum]] again. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.bad-luck
+requires:
+- atom: prob.chance.symmetry
+  capability: apply
+  reason: Exchanging places carries the largest number to each of the first places with the same chance.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: It turns the chances of a long wait into the mean.
+- atom: ana.series.telescoping
+  capability: apply
+  reason: The weights are differences of neighbouring reciprocals.
+- atom: ana.series.harmonic
+  capability: apply
+  reason: The mean is this series, which has no finite sum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The largest of the first $n$ numbers stands in the first place with the chance $\frac1n$.
+  title: The largest of the first
+- id: s2
+  output: The weights have the sum $1$, and $P(N\ge n)=\frac1n$ for each $n\ge1$.
+  title: The law
+- id: s3
+  output: The expectation of $N$ is $\infty$.
+  title: The mean
+  after:
+  - s2
+- id: s4
+  output: With at most $m$ friends the mean is $1+\frac12+\cdots+\frac1m$.
+  title: A last friend
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/BadLuck.lean
+  declaration: Arche.Lessons.Next.N12Chance.BadLuck.bad_luck
+  scope: All four parts. (a) counts permutations of m places filled with different real numbers and exchanges the
+    places 1 and i; (b) telescopes and gives P(N>=n) = 1/n, equal to the chance in (a) for every m>=n; (c) and (d)
+    use the tail sum and the divergence of the harmonic series. The remark that the wait is at least n exactly if
+    the first n-1 friends waited less is not formalised, only the equality of the two chances.

@@ -194,8 +194,8 @@ theorem power_lands_by_exponents.{u} : PowerLandsClaim.{u} := by
     exact (memE k).symm.trans (multiples k)
 
 /-- `grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets`: two of the `n + 1` cosets
-`H, gH, …, gⁿH` agree, which gives `k ≤ n` with `gᵏ ∈ H`, and `k` divides `n!`. The prose stops there;
-the last claim is completed here by dividing natural exponents by the least good one. -/
+`H, gH, …, gⁿH` agree, which gives `k ≤ n` with `gᵏ ∈ H`, and `k` divides `n!`. As in the prose,
+the last claim follows by dividing natural exponents by the least good one. -/
 theorem power_lands_by_pigeonhole.{u} : PowerLandsClaim.{u} := by
   refine ⟨fun G _ H g fin => ?_, index_power_may_miss⟩
   have : Finite (G ⧸ H) := index_ne_zero_iff_finite.mp fin

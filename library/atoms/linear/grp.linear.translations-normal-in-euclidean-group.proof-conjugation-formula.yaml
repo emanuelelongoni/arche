@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the theorem on translations: compute the conjugate.**
+  **Proof of the theorem on translations: compute the conjugate.**
 
   *Idea.* An element $s$ of $O_2$ is linear, so it carries a shift by $a$ to a shift by $s(a)$: $s(y + a) = s(y) + s(a)$.
 
@@ -30,20 +30,20 @@ source:
   last: 334
 cited_uses:
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
-    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]],
+    [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
-    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]],
+    [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.linear.euclidean-group-decomposition
-  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
-    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]],
+    [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.linear.o2-rotations-and-reflections
-  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
-    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]],
+    [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.internal-semidirect-product
-  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
-    [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]], [[grp.cosets.normal-subgroup]],
+    [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
 proves: grp.linear.translations-normal-in-euclidean-group
 scope_review: reconciled
 references:
@@ -64,8 +64,8 @@ requires:
   reason: Use linearity to move the translation vector through the conjugating map.
 - atom: grp.linear.euclidean-group-decomposition
   capability: apply
-  reason: Write each isometry as a translation and a linear map fixing the origin to compute conjugation and
-    the projection.
+  reason: Write each isometry as a translation and a linear map fixing the origin to compute conjugation and the
+    projection.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Deduce normality because all conjugates of translations are translations.
@@ -75,3 +75,14 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the quotient by translations with the image of the linear-part homomorphism.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/Conjugation.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.Conjugation.conjugationFormula
+  scope: 'The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. E₂, O₂ and Trans₂ are subgroups of the permutations of the plane (that every isometry
+    is bijective is in our certificate of the decomposition, which is imported). The statement TranslationsNormal
+    has all parts: s t_a s⁻¹ = t_{s(a)}; Trans₂ is normal in E₂; E₂ is the internal semidirect product (normal,
+    trivial intersection, product everything); the map L with L(t_a s) = s is a surjective homomorphism with kernel
+    Trans₂, and E₂/Trans₂ ≅ O₂; and a ↦ t_a is an isomorphism from ℝ². The proof computes the conjugate from linearity
+    of s, then conjugates by t_b s, and gets that L is multiplicative from t_a s t_b r = t_{a+s(b)} s r and the
+    uniqueness of the decomposition. Mathlib supplies the first isomorphism theorem.'

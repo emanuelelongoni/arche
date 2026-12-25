@@ -22,7 +22,7 @@ A class of sequences is not a set of fractions, and neither is a sequence of dig
 
 The first book we know: [sequences that settle](/read/dev.set.numbers.reals.three-dots) are taken as numbers, and two of them are the same number if their differences go to $0$.
 
-The second book goes back to an idea of Richard Dedekind. In it a real number *is* a set $A$ of fractions. The set is not empty, and it does not contain all fractions. With each fraction it contains all smaller ones, and it has no largest member. The number $\sqrt{2}$ is the set of all fractions that are negative or have a square less than $2$.
+The second book goes back to [an idea of Richard Dedekind](https://www.gutenberg.org/ebooks/21016). In it a real number *is* a set $A$ of fractions. The set is not empty, and it does not contain all fractions. With each fraction it contains all smaller ones, and it has no largest member. The number $\sqrt{2}$ is the set of all fractions that are negative or have a square less than $2$.
 
 In the third book a real number is an integer and after it a sequence of digits, such as $3.14159\dots$, and those in which from some place on there are only nines are forbidden. The digits are always added to the integer. So $-0.5$ is the integer $-1$ and after it the digits $5, 0, 0, \dots$
 

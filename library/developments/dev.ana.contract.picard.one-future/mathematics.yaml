@@ -86,34 +86,38 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''If the law is not so tame'': x'' = x^2'
-  claim: >
-    |p^2 - q^2| = |p + q||p - q| <= 2R |p - q| for |p|, |q| <= R, and no L serves for all real p, q. x(t) = 1/(1-t) solves
-    x' = x^2 for t < 1 with x(0) = 1 and is unbounded; there is no differentiable solution on [0,1] with x(0) = 1.
+  claim: >-
+    |p^2 - q^2| = |p + q||p - q| <= 2R |p - q| for |p|, |q| <= R, and no L serves for all real p, q. x(t) = 1/(1-t) solves x' = x^2 for t < 1 with x(0)
+    = 1 and is unbounded. It is the only solution: if T >= 0 and x solves x' = x^2 on [0,T] with x(0) = 1, then T < 1 and x(t) = 1/(1-t) on [0,T]. So there
+    is no differentiable solution on [0,1] with x(0) = 1.
   lean:
     path: lean/Arche/Developments/OneFuture/Claim6.lean
     declaration: Arche.Developments.OneFuture.Claim6.certificate
-    scope: All parts of the claim. On [0,1] a solution would satisfy x(t)(1 - t) = 1 for all t, also for t = 1.
+    scope: All parts of the claim, with one-sided derivatives at the ends of the intervals. That there is no other solution is proved for this law directly,
+      because 1/x + t does not change, and not by the bound 2R in a bounded piece, as the text argues. On [0,1] a solution would satisfy x(t)(1 - t) = 1
+      for all t, also for t = 1.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''If the law is not so tame'': the bucket refutes'
-  claim: >
-    F(h) = 2 sqrt|h| is continuous on R, and x' = F(x), x(0) = 0 has on [0,1] the different solutions 0 and t^2. If x is
-    differentiable on [0,t] with |x'| <= M then |x(t) - x(0)| <= M t.
+  claim: >-
+    F(h) = 2 sqrt|h| is continuous on R, and x' = F(x), x(0) = 0 has on [0,1] the different solutions 0 and t^2. If x is differentiable on [0,t] with |x'|
+    <= M then |x(t) - x(0)| <= M t. If M > 0, t <= r/M, x is differentiable on [0,t], and |x'(s)| <= M at every time s in [0,t] with |x(s) - x(0)| <= r,
+    then |x(s) - x(0)| <= r for all s in [0,t].
   lean:
     path: lean/Arche/Developments/OneFuture/Claim7.lean
     declaration: Arche.Developments.OneFuture.Claim7.certificate
-    scope: All parts of the claim; the bound |x(t) - x(0)| <= Mt for films in R^n, for every n. That a film therefore stays
-      in a ball of radius r until the time r/M is not stated.
+    scope: All parts of the claim; the two bounds for films in R^n, for every n, with one-sided derivatives at the ends. In the second the speed is bounded
+      only while the film is in the ball. That the corrections of a film in the ball stay in the ball is not stated here.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: '''How far do two films part?'''

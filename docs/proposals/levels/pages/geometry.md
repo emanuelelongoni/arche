@@ -27,7 +27,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Leads to* [When do two flat pieces of a space meet?](#affine): The sets that contain all averages of their points.
    - *Leads to* [How much of a map must one know to know all of it?](#affine): Averages as names of points, and a map known from three images.
    - *Leads to* [Where do the numbers of a plane come from?](#affine): One begins with points and lines and asks where the numbers come from.
-   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Halving the distance to a point is an average with that point.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Replace each point by the midpoint between it and a fixed point $C$. This step halves the distance between any two points. If it is repeated, it leads from every starting point as close to $C$ as one likes, and only $C$ stays.
 2. **When do two flat pieces of a space meet?** **Exists:** `dev.geo.affine.meet.when-flats-meet`. 3 atoms.
    - *Answer:* A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
    - *Opening:* Two different planes in space that have one point in common have a whole line in common. The places of two ships on the sea are four numbers. The states in which the first is in the harbour form a plane, and so do those in which the second is at the lighthouse. These planes have exactly one common point.
@@ -36,9 +36,9 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* write a flat with equations, and count how many are needed
    - *Afterwards the reader can* decide whether a set of points is a flat by looking at averages
    - *Needs* [What can one do with points when none of them is zero?](#affine): Points, shifts and averages.
-   - *Helped by* [How many solutions does a system of linear equations have?](linear.md#elimination): Systems of linear equations are where most flats are met.
+   - *Helped by* [How many solutions does a system of linear equations have?](linear.md#elimination): If a system of linear equations has a solution, all its solutions form a flat: one solution, shifted by all solutions of the system with right side zero. Conversely every flat in $K^n$ is the set of solutions of such a system.
    - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): A flat can be named by any of its points, and for the same reason a coset by any of its elements.
-   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The same test, with multiples of numbers in place of subspaces, tells which remainders occur together.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The flats $P+U$ and $Q+W$ have a common point exactly when $Q-P$ lies in $U+W$. In the same way the remainders $r$ modulo $I$ and $s$ modulo $J$ occur together exactly when $r-s$ lies in $I+J$.
    - *Leads to* [What is a point at infinity?](#projective): The formula for the dimension has two cases. When points at infinity are added, one is left.
    - *Leads to* [What lies between two points, and between many?](#positive-weights): Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
    - *For the writer:* Picture: a line and a plane in space, and two skew lines drawn at two heights. For the argument that is refuted: in the plane "no common point" gives "parallel" because the two directions would fill the plane; the witness shows the place where this fails. Tools from elsewhere: subspaces, their sum, dimension, rank and nullity. Say that the field with two elements needs averages of three points, and do not dwell on it. The first part of geo.affine.flat-averages is a solved problem of the first reading: recall it, and spend the time on the test by lines. Problem: x.geo.affine.planes-in-four.
@@ -52,8 +52,8 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Needs* [What can one do with points when none of them is zero?](#affine): Affine maps respect averages.
    - *Needs* [When do two flat pieces of a space meet?](#affine): The points at which one coordinate is 0, and the fixed points of a map, form flats.
    - *Leads to* [Which maps keep distances?](#plane-motions): The maps among these that also keep lengths.
-   - *Leads to* [What does the twist of a semidirect product do?](groups.md#complements): The affine group is the first group that is put together from two others with a twist.
-   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A fixed point found by repetition instead of by an equation.
+   - *Leads to* [What does the twist of a semidirect product do?](groups.md#complements): Choose a point $O$ of the plane. Every invertible affine map is then an invertible linear map about $O$ followed by a shift, in exactly one way. The linear maps act on the shifts, and so the affine group is a semidirect product.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A smaller plan of a hall lies on its floor. Exactly one point of the hall lies under its own picture. A linear equation gives this point, and so does repeating the step from a point to the place of its picture.
    - *For the writer:* Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
 4. **What can be measured without a ruler?** **Exists:** `dev.geo.affine.thales.without-a-ruler`. 1 atoms.
    - *Answer:* Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
@@ -96,7 +96,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Helped by* [How much of a map must one know to know all of it?](#affine): Counting the affine maps of a plane with four points.
    - *Helped by* [Where do the numbers of a plane come from?](#affine): There the numbers are made from the lines, so that it is less surprising that the lines keep them.
    - *Leads to* [How much of a projective map must one know to know all of it?](#projective): The same question for maps that may send a point to infinity.
-   - *Leads to* [What do all algebraically closed fields have in common?](fields.md#transcendence): Automorphisms of fields, met here as the only freedom that is left.
+   - *Leads to* [What do all algebraically closed fields have in common?](fields.md#transcendence): The real numbers have only one automorphism, and so every bijection of the real plane that sends lines to lines is affine. The complex numbers have very many. Each of them, applied to both coordinates, gives a bijection of $\mathbb{C}^2$ that sends lines to lines.
    - *For the writer:* Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the atom does, and let the reader do the case of dependent vectors. A second exercise: which bijections of a line keep its only line? This shows why the dimension must be at least 2.
 
 <a id="plane-motions"></a>
@@ -118,8 +118,8 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Needs* [How much of a map must one know to know all of it?](#affine): An affine map is known from its values at a frame.
    - *Needs* [What lies between two points, and between many?](#positive-weights): The two sides of a hyperplane.
    - *Leads to* [Which groups can a figure in the plane have?](#plane-motions): The maps that keep one figure form a group.
-   - *Leads to* [How many mirrors does a symmetry need?](linear.md#form-symmetries): The least number of mirrors for a given map.
-   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Maps that make all distances smaller by a factor.
+   - *Leads to* [How many mirrors does a symmetry need?](linear.md#form-symmetries): Every isometry of a Euclidean space of dimension $n$ is made of at most $n+1$ reflections. If it is linear, the least number is known exactly: it is $n$ minus the dimension of the space of vectors that stay where they are.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): A map that keeps all distances may leave no point in its place, as a shift shows. If a map shrinks all distances at least by one common factor $q<1$, and the space is complete and not empty, exactly one point stays.
    - *For the writer:* Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it adds to an affine space: lengths in different directions can be compared. The older atoms geo.plane.isometry and grp.linear.isometry-determined-by-three-points are the cases of coordinates and of the plane; say so. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
 2. **Which groups can a figure in the plane have?** **Exists:** `dev.geo.motions.centre.impossible-brooch`. 5 atoms.
    - *Answer:* Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup, and what is left after they are forgotten is the part that fixes a point. If a figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
@@ -128,9 +128,9 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Afterwards the reader can* find the common fixed point of a finite group as a centre
    - *Afterwards the reader can* list the possible groups of a bounded figure with finitely many symmetries
    - *Needs* [Which maps keep distances?](#plane-motions): Isometries are affine, and three mirrors are enough.
-   - *Needs* [What does the twist of a semidirect product do?](groups.md#complements): Normal subgroups, and a group that is put together from two others with a twist.
+   - *Needs* [What does the twist of a semidirect product do?](groups.md#complements): Every isometry of the plane is a turn or reflection $A$ that fixes $0$, followed by a shift. Conjugation by $A$ makes the shift by $v$ into the shift by $Av$. This is the twist of a semidirect product.
    - *Leads to* [Which regular solids are there, and why no others?](#plane-motions): The same question in space.
-   - *Leads to* [How many patterns can fill the plane?](groups.md#rotations): Groups with shifts in two directions, as on a wallpaper.
+   - *Leads to* [How many patterns can fill the plane?](groups.md#rotations): No symmetry of a bounded figure is a shift, except the one that moves nothing. The symmetries of a wallpaper contain shifts in two directions, none of them arbitrarily short. Up to isomorphism there are seventeen groups of this kind.
    - *For the writer:* Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a point of the figure as far as one likes. Do this computation in the text. That a finite group has a common fixed point shows only that this group is infinite. The words cyclic, dihedral and orbit come from the first readings on groups; recall them.
 3. **What does the right angle prove?** **Exists:** `dev.geo.motions.right-angle.squared-paper`. 4 atoms.
    - *Answer:* That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has its corners on squared paper.
@@ -139,8 +139,8 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Afterwards the reader can* find all points from which a segment is seen at a right angle
    - *Afterwards the reader can* use an area or a square of a length to show that a figure is impossible
    - *Needs* [Which maps keep distances?](#plane-motions): The inner product and its two rules.
-   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): The foot of a perpendicular in any space with an inner product.
-   - *Leads to* [When is a prime a sum of two squares?](numbers.md#sums-squares): Which lengths occur on squared paper.
+   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): By the theorem of Pythagoras the foot of the perpendicular from a point to a line is nearer to the point than any other point of the line. The same holds for every subspace of finite dimension in a space with an inner product.
+   - *Leads to* [When is a prime a sum of two squares?](numbers.md#sums-squares): On paper with squares of side $1$ the distance of two crossings is $\sqrt{a^2+b^2}$ with whole numbers $a$ and $b$. So $\sqrt5$ is such a distance and $\sqrt3$ is not. For which primes $p$ is $\sqrt p$ one?
    - *For the writer:* With an inner product the theorem of Pythagoras is one line. The proofs by triangles start from areas, congruence and similarity instead; say what each of them takes for granted. The area of a triangle with corners on squared paper needs a line of its own. The inequality of Ptolemy and the theorem of Varignon stand beside this as facts on four points; the second uses no length at all. Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
 4. **Which regular solids are there, and why no others?** *(bridge)* **Exists:** `dev.geo.motions.solids.three-pentagons`. 4 atoms.
    - *Answer:* Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces leaves the same five without angles. The five solids exist, and their rotations form only three groups, which appear again in the list of all finite groups of rotations.
@@ -148,7 +148,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Afterwards the reader can* find the five cases by a count of corners, edges and faces
    - *Afterwards the reader can* match the solids with the groups of rotations
    - *Needs* [Which groups can a figure in the plane have?](#plane-motions): Finite groups of isometries.
-   - Joins: [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [How can someone inside a surface know that it is curved?](#inside-surface) · [What does an alternating sum know about a space?](topology.md#euler)
+   - Joins: [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [How can someone inside a surface know that it is curved?](#inside-surface) · [What does an alternating sum know about a space?](topology.md#euler)
 
 <a id="triangle"></a>
 
@@ -165,11 +165,11 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
 ### What survives when circles may become lines?
 
 1. **What does inversion keep?** 4 atoms.
-   - *Needs, traced:* [Which maps of the sphere are these?](#circles) · [How does the group act on lines?](groups.md#gl) · [What does the right angle prove?](#plane-motions)
+   - *Needs, traced:* [Which maps of the sphere are these?](#circles) · [How much of a matrix can be read off from lines?](groups.md#gl) · [What does the right angle prove?](#plane-motions)
 2. **How do circles fit together?** 5 atoms.
    - *Needs, traced:* [What does inversion keep?](#circles)
 3. **Which maps of the sphere are these?** 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [How many invertible matrices are there?](groups.md#gl) · [Which groups are sharply transitive on triples?](groups.md#multiply)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Which groups are sharply transitive on triples?](groups.md#multiply)
 
 <a id="incidence"></a>
 
@@ -231,7 +231,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Needs* [Must a map that keeps straight lines be linear?](#affine): The theorem for affine spaces.
    - *Helped by* [How much of a map must one know to know all of it?](#affine): The same question for affine maps, with three points.
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): If a plane is given by its lines alone, the numbers must be found first.
-   - *Leads to* [Which groups are sharply transitive on triples?](groups.md#multiply): A group that moves as many points as possible to as many places as possible, in one way only.
+   - *Leads to* [Which groups are sharply transitive on triples?](groups.md#multiply): For three different points of a projective line and three different places on it, exactly one projective map sends the points to the places in the given order. Which other groups of permutations have this property for lists of three points?
    - *For the writer:* Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The atom on frames writes n for the dimension of the vector space, one more than that of our projective space, and its frames have n+1 points where we count one more than the dimension plus 1, and PGL is the group of projective maps; translate it. The computation for the kite in geo.infinity.false-four-points.witness is the example. The step from "every three span" to "one common factor" is the whole proof for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
 4. **What if points and equations change places?** *(bridge)* **Exists:** `dev.geo.infinity.duality.off-the-paper`. 4 atoms.
    - *Answer:* A hyperplane is a linear equation up to a factor, and so it is a point of another projective space. Every relation between flats is turned round: contained becomes contains, and the join becomes the intersection. So each theorem on points and lines of the plane gives a second one. The theorem of Desargues gives its own converse. In linear algebra this is the passage from a space to its dual.
@@ -241,8 +241,8 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Afterwards the reader can* prove the theorem of Desargues with three sums, and get its converse from duality
    - *Afterwards the reader can* say what exactly has to be known before a theorem may be dualised
    - *Needs* [What is a point at infinity?](#projective): Flats, joins and intersections.
-   - *Needs* [What does a subspace become among the measurements?](linear.md#dual): The linear functions that are 0 on a subspace.
-   - *Leads to* [What certifies that there is none?](linear.md#inequalities): Duality for inequalities, where also the signs count.
+   - *Needs* [What does a subspace become among the measurements?](linear.md#dual): Let $W$ have dimension $3$. A line of the projective plane of $W$ is a plane $U$ in $W$. The linear functions that are $0$ on $U$ form a space of dimension $1$, and this is a point of the projective plane of $W^*$.
+   - *Leads to* [What certifies that there is none?](linear.md#inequalities): A linear equation $f=0$ stays the same if $f$ is multiplied by any number other than $0$, an inequality $f\ge0$ only for positive numbers. It follows from finitely many $f_i\ge0$ over $\mathbb{R}$ exactly if $f=\sum c_if_i$ with all $c_i\ge0$.
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): The theorem of Desargues as a law of calculation.
    - Joins: [What do the linear measurements of a space know about it?](linear.md#dual)
    - *For the writer:* This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators. Recall from lin.further.annihilators what is used, and translate the matrix language of grp.linear.points-and-hyperplanes. Picture: the figure of Desargues, ten points and ten lines, drawn twice, the second time with every point replaced by a line. Name duality. Say that the space and its dual are not the same: a choice is needed to compare them, and the group acts differently on both. Problem: x.geo.infinity.dual-desargues.
@@ -364,10 +364,9 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
    - *Afterwards the reader can* say where finite dimension, the real numbers and compactness are used, with an example for each
    - *Afterwards the reader can* describe a closed convex set by half-spaces
    - *Needs* [What lies between two points, and between many?](#positive-weights): Hulls, and the two sides of a hyperplane.
-   - *Helped by* [What is left of distance when only the open sets are kept?](topology.md#opens): Closed sets.
+   - *Helped by* [What is left of distance when only the open sets are kept?](topology.md#opens): A set is closed if the points outside it form an open set. If two non-empty convex sets in $\mathbb{R}^n$ have no common point, one is closed and the other closed and bounded, then a wall fits between them that touches neither.
    - *Leads to* [When can a wall be put between?](#helly): What walls say about the points of a convex set, and which of them are corners.
-   - *Leads to* [What certifies that there is none?](linear.md#inequalities): A wall is a proof that a system of inequalities has no solution.
-   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Closed and compact sets decide here whether there is room between two sets.
+   - *Leads to* [What certifies that there is none?](linear.md#inequalities): If finitely many linear inequalities over $\mathbb{R}$ have no common solution, one can add multiples of them, with factors that are not negative, and get $0\le-1$. The factors come from a wall between a closed convex cone and a point outside it.
    - *For the writer:* Picture: a half-plane and a branch of a hyperbola with the only line that fits between them; and the triangle of three points with a segment entering it, for the proof of the division. Tools from elsewhere: Zorn's lemma, which may be replaced by adding one point after another if the space is countable; compactness of the sphere; least upper bounds. State each of them in the text before it is used, with "if any finitely many of the closed sets meet, all of them meet". Three of the refuted claims remove one assumption each: put each beside the step where the assumption is used. The fourth, on the hull of a closed set, belongs to the step in which the hull of finitely many points is closed. A second surprise after the opening: on the rational line paint red every negative number and every number whose square is less than 2, and the rest blue. No red number lies between two blue ones, and no blue one between two red ones, and there is no border. This division is a cut in the sense of Dedekind. Say so. The proof that takes a wall for finitely many steps and then for all is a compactness argument; name it. The separation of a point from a closed convex set (geo.convex.separation) is taken up in `helly`. Prove it here in a few lines by the nearest point, since otherwise the case of one point looks circular. Say that "wall" means a hyperplane that separates, and that both sets may lie in the wall. Problem: x.geo.between.half-spaces.
 
 <a id="helly"></a>
@@ -442,7 +441,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 ### How tightly can balls be packed?
 
 1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
+   - *Needs, traced:* [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
 2. **Which lattices are best?** 5 atoms.
 
 ## Equations
@@ -461,7 +460,7 @@ Shapes given by polynomials.
 4. **Why are there twenty-seven lines?** 4 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials)
 5. **Which classical curves and surfaces should one know?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How does the group act on lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
+   - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How much of a matrix can be read off from lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
 
 <a id="bezout"></a>
 
@@ -494,9 +493,9 @@ Shapes given by polynomials.
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 3. **What corrects the first count of functions with given poles?** 3 atoms.
-   - *Needs, traced:* [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+   - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 4. **Which points can be the zeros and poles of one function?** 2 atoms.
-   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+   - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 
 <a id="schemes"></a>
 
@@ -520,3 +519,59 @@ Shapes given by polynomials.
    - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities)
 2. **What survives of the classical theorems?** 3 atoms.
    - *Needs, traced:* [What is a tropical curve?](#tropical)
+
+## Spaces with a form, spaces over the complex numbers
+
+Where mechanics, complex analysis and algebra give a manifold its structure.
+
+<a id="phase-space"></a>
+
+### What is left of mechanics when all coordinates are forgotten?
+
+1. **Why has a symplectic space no local shape?** 2 atoms.
+   - *Needs, traced:* [What does an invertible derivative give?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Missing, statement:* Darboux's theorem: near every point a symplectic form has the standard form in suitable coordinates. It is the contrast to curvature.
+2. **What happens to a phase space when a symmetry is divided out?** 1 atoms.
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction)
+   - *Missing, statement:* The reduction of Marsden and Weinstein for a free and proper action at a regular value of the moment map. It explains why each symmetry removes two dimensions.
+
+<a id="harmonic-forms"></a>
+
+### Which form represents a hole best?
+
+1. **Why does every class contain exactly one harmonic form?** 1 atoms.
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [How are local functions added up?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Missing, statement:* Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form. The method of the nearest point, for cohomology.
+2. **How do complex coordinates split the holes?** 1 atoms.
+   - *Needs, traced:* [When do families of functions have limits?](analysis.md#conformal) · [What does a circle know about its inside?](analysis.md#holomorphic)
+   - *Missing, statement:* The Hodge decomposition of the cohomology of a compact Kähler manifold. May have to be quoted; Riemann surfaces are the case that the library proves.
+
+<a id="coherent"></a>
+
+### How many functions with given poles has a variety of any dimension?
+
+1. **What is the cohomology of projective space?** 2 atoms.
+   - *Needs, traced:* [Can an element be put together from fractions?](rings.md#spectrum)
+   - *Missing, statement:* The cohomology of the line bundles on projective space over a field. The calculation on which all finiteness theorems rest.
+2. **Why is it always finite?** 1 atoms.
+   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What does finite generation give?](rings.md#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](rings.md#noetherian) · [Why does one more variable do no harm?](rings.md#noetherian)
+   - *Missing, statement:* Serre's theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite dimension and vanishes after enough twisting. It gives the Hilbert polynomial its meaning.
+
+<a id="curves-on-surface"></a>
+
+### How can a curve meet itself a negative number of times?
+
+1. **How does one count when nothing can be moved?** 2 atoms.
+   - *Needs, traced:* [What does a curve look like at a bad point?](#bezout) · [Why are there twenty-seven lines?](#varieties-dict)
+   - *Missing, statement:* There is one symmetric bilinear intersection number for divisors on a smooth projective surface that respects linear equivalence and counts the points of transversal curves. It makes sense of the self-intersection minus one.
+2. **What does a picture of cones know about a variety?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a set without lattice points be thick?](#lattice-points)
+   - *Missing, statement:* A fan of rational cones determines a normal toric variety, complete exactly if the cones fill the space. The dictionary between polytopes and varieties.
+
+<a id="points-and-holes"></a>
+
+### What do solutions modulo $p$ know about the complex solutions?
+
+1. **How can one count points by a trace?** 2 atoms.
+   - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [How many points are there modulo a prime?](numbers.md#elliptic-curves) · [What does counting branch points give?](#riemann-surfaces)
+   - *Missing, statement:* The Weil conjectures for curves: rationality, functional equation and the bound for the zeros of the zeta function. Proved for elliptic curves here; the general case may have to be quoted.

@@ -70,6 +70,8 @@ Every map from $X$ to $\lbrace 0, 1 \rbrace$ is $\chi_A$ for exactly one subset 
 If $f : X \to Y$ is a map and $B \subseteq Y$, then
 
 $$\chi_{f^{-1}(B)} = \chi_B \circ f .$$
+
+Here $\chi_B \circ f$ means: first $f$, then $\chi_B$.
 :::
 
 A map to $\lbrace 0, 1 \rbrace$ and the set of points with the value $1$ tell the same thing, so there is nothing more to prove in the middle sentence. For the last one, both sides are $1$ at $x$ exactly if $f(x) \in B$.
@@ -127,14 +129,14 @@ Let $f : X \to Y$ be a map, $A \subseteq X$ and $B \subseteq Y$.
 
 The first sentence is the heart of it, and it needs no proof but a translation. Both sides say that $f(a) \in B$ for every $a \in A$. The left side says it of the values, and the right side of the points.
 
-Yet it is a strange sentence. Image and preimage do not undo each other. But *they answer each other*: a question about where $A$ lands can be exchanged for a question about where $A$ is. And whoever knows only this can already find out much. For $B$ take $f(A)$. The left side is then true, so the right side is, and $A \subseteq f^{-1}(f(A))$. For $A$ take $f^{-1}(B)$. Now the right side is true, and so $f(f^{-1}(B)) \subseteq B$.
+Yet it is a strange sentence. In general, image and preimage do not undo each other. But *they answer each other*: a question about where $A$ lands can be exchanged for a question about where $A$ is. And whoever knows only this can already find out much. For $B$ take $f(A)$. The left side is then true, so the right side is, and $A \subseteq f^{-1}(f(A))$. For $A$ take $f^{-1}(B)$. Now the right side is true, and so $f(f^{-1}(B)) \subseteq B$.
 
 For the two equalities look at single points. If $f$ is injective and $f(x) = f(a)$, then $x = a$, so nothing new is brought along. If $f(x) = f(x')$ with $x \ne x'$, then $\lbrace x \rbrace$ comes back with $x'$ in it. On the other side, the elements of $f(f^{-1}(B))$ are the values that lie in $B$. If every element of $Y$ is a value, this is all of $B$. If some are not, take $B = Y$, and these are lost.
 
 :::pause
 Go there, back, and there again: $f\bigl(f^{-1}(f(A))\bigr)$. The way back may have made $A$ larger. Is the image now larger too?
 +++
-No. The points that were brought along have the same values as points of $A$. One can also argue without points. Let $A' = f^{-1}(f(A))$. Since $A \subseteq A'$, every value on $A$ is a value on $A'$, so $f(A) \subseteq f(A')$. And $f(f^{-1}(B)) \subseteq B$ for $B = f(A)$ says $f(A') \subseteq f(A)$. So the third journey brings nothing new.
+No. The points that were brought along have the same values as points of $A$. One can also argue without points. Let $A' = f^{-1}(f(A))$. We have $A \subseteq A'$, and $A' \subseteq f^{-1}(f(A'))$ holds for $A'$ as for every set. So $A \subseteq f^{-1}(f(A'))$, and this says $f(A) \subseteq f(A')$. And $f(f^{-1}(B)) \subseteq B$ for $B = f(A)$ says $f(A') \subseteq f(A)$. So the third journey brings nothing new.
 :::
 
 Two directions that answer each other in this manner form a *Galois connection*. It is an idea that one meets again and again, [with groups][^groups] and [with equations][^equations], where all inclusions are reversed.
@@ -196,7 +198,7 @@ For the second part try $A = \varnothing$ or $A = X$.
 
 2. Let $f$ be surjective and $y \notin f(A)$. There is an $x$ with $f(x) = y$, and it does not lie in $A$. So $y \in f(X \setminus A)$. Conversely, let the inclusion hold for $A = X$. It says $Y \setminus f(X) \subseteq f(\varnothing) = \varnothing$. So every element of $Y$ is a value.
 
-3. Both inclusions hold for every $A$ exactly if $f$ is bijective.
+3. By 1 and 2, both inclusions hold for every $A$ exactly if $f$ is injective and surjective, that is, *bijective*.
 :::
 
 :::write remainders proof | What a remainder knows

@@ -31,8 +31,7 @@ piles:
       load: 2, belief: 'For a rising function the sum is too large, for a falling one it is too small.'}
     form: choice
     many: true
-    question: For which functions is the sum with half ends, over the whole numbers from $1$ to $10$, larger than the area
-      under the graph from $1$ to $10$?
+    question: One adds $\frac{f(1)}2 + f(2) + \cdots + f(9) + \frac{f(10)}2$. For which functions is this larger than the area under the graph from $1$ to $10$?
     options:
     - $x^3$
     - $\sqrt x$
@@ -53,10 +52,11 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/PackOfCards.lean
       declaration: Arche.Drills.Items.PackOfCards.above_or_below
-      scope: Over the whole numbers from 1 to 10 the sum with half ends is larger than the area exactly for x^3 and 1/x,
-        and smaller for the square root and ln x. The slopes of the first two rise and their graphs lie strictly below their
-        chords, the slopes of the other two fall and the chords lie below the graph; 1/x falls and has the slope -1/x^2.
-        The rule is proved for every continuous function with a rising or a falling slope between two whole numbers.
+      scope: 'Over the whole numbers from 1 to 10 the sum with half ends is larger than the area exactly for x^3 and 1/x, and smaller for the square root and
+        ln x. The slopes of the first two rise and their graphs lie strictly below their chords, the slopes of the other two fall and the chords lie below the
+        graph; 1/x falls and has the slope -1/x^2. The rule is part of the theorem, for all whole numbers m < n and every function f that is continuous from m
+        to n: if the slope rises strictly between m and n, the graph lies strictly below its chords and the sum with half ends is larger than the area; if it
+        falls strictly, the chords lie strictly below the graph and the sum is smaller.'
   - id: dev.ana.series.stirling.pack-of-cards/a-longer-piece
     marks: {purpose: choose-the-antiderivative, capability: apply, about: [ana.integral.parts], needs: [], world: numbers,
       load: 2, belief: The weights are always one half.}
@@ -184,7 +184,7 @@ piles:
     explanation: The sum is the integral, plus the half ends, plus $\frac1{12}$ of the change of $f'$, minus $\frac1{720}$
       of the change of $f'''$, and so on. Take $f(x) = x^4$ from $0$ to $n$. The integral is $\frac{n^5}5$, and the half
       ends give $\frac{n^4}2$. $f' = 4x^3$ gives $\frac{4n^3}{12} = \frac{n^3}3$. $f''' = 24x$ gives $-\frac{24n}{720} =
-      -\frac n{30}$. The next derivatives are the same at both ends. For $n = 1$ the test is $\frac15 + \frac12 + \frac13
+      -\frac n{30}$. The next derivatives are the same at both ends, and the fifth is $0$, so there is no rest. For $n = 1$ the test is $\frac15 + \frac12 + \frac13
       - \frac1{30} = 1$.
     lean:
       status: certified
@@ -215,8 +215,7 @@ piles:
     - 0
     - 1
     explanation: What is missing on the right side is $\int b_3f'''$, with a function $b_3$ whose average on every piece
-      is $0$. For $x^2$ the third derivative is $0$. For $x^3$ it is constant, and so the integral is $0$. For $x^4$ the
-      next correction $-\frac{f'''(n) - f'''(1)}{720} = -\frac{n - 1}{30}$ is not $0$. For $2^x$ and $n = 2$ the left side
+      is $0$. For $x^2$ the third derivative is $0$. For $x^3$ it is constant, and so the integral is $0$. For $x^4$ the next correction is $-\frac{f'''(n) - f'''(1)}{720} = -\frac{n - 1}{30}$. After it nothing is left, because the fourth derivative is constant and is multiplied by a function with the average $0$. So the two sides differ by $\frac{n - 1}{30}$, and this is not $0$ for $n \ge 2$. For $2^x$ and $n = 2$ the left side
       is the whole number $6$, and the right side is $\frac2{\ln 2} + 3 + \frac{\ln 2}6$, about $6.0009$.
     lean:
       status: certified

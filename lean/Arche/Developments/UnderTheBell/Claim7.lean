@@ -240,12 +240,18 @@ theorem certificate :
     -- Euler's constant is `0.5772…`
     (0.5772 < Real.eulerMascheroniConstant ∧ Real.eulerMascheroniConstant < 0.5773) ∧
     -- `e ^ (20 - 0.5772…)`, rounded to a whole number, is the number of books
-    |Real.exp (20 - Real.eulerMascheroniConstant) - 272400600| < 1 / 2 := by
+    |Real.exp (20 - Real.eulerMascheroniConstant) - 272400600| < 1 / 2 ∧
+    -- the sum is larger than `ln n + 0.5772…` by about `1/(2n)`, for every `n ≥ 1`
+    (∀ n : ℕ, 1 ≤ n →
+      1 / (2 * (n : ℝ)) - 1 / (12 * (n : ℝ) ^ 2) ≤
+        ∑ k ∈ Finset.Icc 1 n, 1 / (k : ℝ) - Real.log n - Real.eulerMascheroniConstant ∧
+      ∑ k ∈ Finset.Icc 1 n, 1 / (k : ℝ) - Real.log n - Real.eulerMascheroniConstant ≤
+        1 / (2 * (n : ℝ)) - 1 / (12 * (n : ℝ) ^ 2) + 1 / (120 * (n : ℝ) ^ 4)) := by
   obtain ⟨N, hN⟩ : ∃ N : ℕ, N = 272400600 := ⟨_, rfl⟩
   obtain ⟨s1, s2⟩ := S_books hN
   obtain ⟨g1, g2⟩ := gamma
   rw [← hN]
-  refine ⟨⟨?_, ?_⟩, ⟨by linarith, by linarith⟩, ?_⟩
+  refine ⟨⟨?_, ?_⟩, ⟨by linarith, by linarith⟩, ?_, fun n hn => ?_⟩
   · change (10 : ℝ) ≤ 1 / 2 * S N
     linarith
   · intro n hn
@@ -278,6 +284,9 @@ theorem certificate :
     rw [e, abs_lt]
     have f := c.trans_lt f
     norm_num at t1 t2 f
+    constructor <;> linarith
+  · obtain ⟨a, b⟩ := gamma_mem hn
+    simp only [lo, up, S] at a b
     constructor <;> linarith
 
 end Arche.Developments.UnderTheBell.Claim7

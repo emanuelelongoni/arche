@@ -203,7 +203,7 @@ Let $g$ be in $X$ with $v$ odd. Then $g^2$ sends $t$ to $u^2t + (u + 1)v = t + (
 Hence $bXb^{-1}$ lies in $X$. It has as many elements, so it is $X$. This says $bX = Xb$, and therefore $BX = XB$.
 :::
 
-So each $X$ is moved to itself by $b$, but $B$ is not moved to itself by every element of $G$. That two subgroups permute may have different reasons. Here $B$ moves each $X$ to itself. In $S_4$, for $D$ and $S$, neither moves the other to itself, and they permute because there is room for all products.
+So each $X$ is moved to itself by $b$, but $B$ is not moved to itself by every element of $G$. That two subgroups permute may have different reasons. Here $B$ moves each $X$ to itself. In $S_4$, for $D$ and $S$, neither moves the other to itself, and they permute because their products fill the whole group.
 
 ::drills permute-with-all
 

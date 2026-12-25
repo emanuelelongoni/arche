@@ -128,8 +128,7 @@ piles:
   title: One side or both?
   show: 2
   place: after "It works for the empty set too"
-  note: '*Which side is it?* Read a composite from right to left, and say in words what is done first. Many errors with
-    inverses come from an equation that holds on one side and is used on the other.'
+  note: '*Which side is it?* Read a composite from right to left, and say in words what is done first. Then ask of each equation what it says about which elements, and whether you were given it or only expect it.'
   items:
   - id: dev.set.maps.composite.the-way-back/other-side
     marks: {purpose: one-side-is-not-the-other, capability: explain, about: [grp.order.one-sided-inverses], needs: [], world: any
@@ -171,7 +170,7 @@ piles:
 - name: in-a-row
   title: What can one conclude?
   show: 2
-  place: after "Each repairs what the other has done"
+  place: after "merges each point that doubling has missed with one that it has reached"
   note: '*Merged or missed?* A step can spoil something in two ways. Ask of each whether it happens at the beginning or
     at the end, and whether the other step could still hide it.'
   items:
@@ -209,8 +208,7 @@ piles:
     marks: {purpose: read-off-the-factors, capability: recognise, about: [set.maps.composite], needs: [], world: any sets,
       load: 2, belief: 'If the whole is injective, so is every step.'}
     form: choice
-    question: $f$, $g$ and $h$ are maps from a set to itself, and $h \circ g \circ f$ is bijective. Which of the maps must
-      be injective, whatever the set and the maps are?
+    question: $f$, $g$ and $h$ are maps from a set to itself, and $h \circ g \circ f$ (first $f$, then $g$, then $h$) is bijective. Which of the maps must be injective, whatever the set and the maps are?
     options:
     - only $f$
     - only $h$
@@ -235,9 +233,8 @@ piles:
 - name: finite
   title: Counting instead of looking
   show: 2
-  place: after "equal size"
-  note: '*Compare the sizes first.* For finite sets the numbers of elements already decide much. For infinite ones the same
-    sentence may be false, so ask each time whether you have counted.'
+  place: after "equal finite size"
+  note: '*Compare the sizes first.* The numbers of elements often decide more than the rule of a map does. Before you use them, ask what you have counted, and which step of the argument needs it.'
   items:
   - id: dev.set.maps.composite.the-way-back/how-many-maps
     marks: {purpose: sizes-decide, capability: apply, about: [grp.order.finite-injective-iff-surjective], needs: [], world: finite

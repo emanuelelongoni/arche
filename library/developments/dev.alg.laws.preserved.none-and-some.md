@@ -97,7 +97,7 @@ A group has the inverse among its keys. From $xz = yz$ one gets $(xz)z^{-1} = (y
 
 So it helps to give a name to what one knows to exist. In $\mathbb{Z}$ with the keys $+$ and $0$, each $x$ has a partner $y$ with $x + y = 0$. The part $\mathbb{N}$ has lost most of these partners. As soon as the change of sign is a key, $\mathbb{N}$ is no part any more, and the partner is described by the law $x + (-x) \approx 0$.
 
-There are other kinds of statements too. Here is a list. Each "yes" is proved in one or two lines, by lifting elements or by looking at the components. Try some of them.
+There are other kinds of statements too. Here is a list. Each "yes" is proved in one or two lines. A statement that speaks about all elements, and does not say that one exists, holds in a part too. In an image one lifts elements, and in a product one looks at the components. Try some of them.
 
 | Statement | in parts | in images | in products |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Take the product $K \times K$ of a field with itself. It satisfies all laws that
 
 This is why no definition of a field consists of laws alone. The product of two fields is no field. One can also leave by way of a part: $\mathbb{Z}$ is a part of $\mathbb{Q}$. One way out is enough.
 
-The other way round is true as well, and much less expected: *a class that contains some algebra, and that one cannot leave in any of the three ways, is described by laws.* Here products of infinitely many algebras count too. This is [a theorem of Birkhoff](/atom/alg.universal.birkhoff). We do not prove it here.
+The other way round is true as well, and much less expected: *a class that contains some algebra with at least one element, and that one cannot leave in any of the three ways, is described by laws.* Here products of infinitely many algebras count too. This is [a theorem of Birkhoff](/atom/alg.universal.birkhoff). We do not prove it here.
 
 ::drills describe
 

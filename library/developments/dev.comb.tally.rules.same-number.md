@@ -38,7 +38,7 @@ Let $n \ge 0$ be a whole number. A *count* of a set $X$ up to $n$ is a bijective
 A shelf can be counted [in many ways][^counts], from the left, from the right, or beginning in the middle. We say "the number of books" as if they all ended at the same $n$.
 
 [^counts]: ![counts]
-  Two counts of the same three things. No count is the right one, but any two differ by exactly one rearrangement of the numbers. The temperatures and the points of a plane are like this too: no zero is given, but [every difference is](/read/dev.grp.actions.torsor.points-without-origin).
+  Two counts of the same three things. No count is the right one, but any two differ by exactly one rearrangement of the numbers. The points of a plane are like this too: no zero is given, but [every difference is](/read/dev.grp.actions.torsor.points-without-origin).
 
 ::drills which-match
 

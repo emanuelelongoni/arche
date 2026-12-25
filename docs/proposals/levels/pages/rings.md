@@ -304,7 +304,7 @@ Multiplying by an element $a$ is an additive map of the ring to itself. That $a$
    - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): A finite field contains the $p$ multiples of $1$ and is a vector space over them. So the number of its elements is a power of $p$, by [[ring.multiple.field-size]].
    - *Leads to* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $3$ a formula is right that costs a mark at school.
    - *For the writer:* Begin with the angles, measured as parts of a turn: $\frac13+\frac34=\frac{13}{12}$, which is $\frac1{12}$. Suppose there were a multiplication with a one. The one is an angle, so it can be halved, $1=u+u$. Let $t$ be the half turn. Then $t=t\cdot1=t(u+u)=tu+tu=(t+t)u=0u=0$. Which demand can be dropped? Without a one, the product that is always zero satisfies all other laws. This is the wrong turn to take on purpose: "one could at least define some product". Say rings have a one here. The half turn is not the only culprit: any angle other than $0$ that comes back to $0$ does it, because every angle can be divided by any number. From here ask the question of the page, how often $1$ must be added to itself to give $0$. For the one of a ring on the angles there is no good answer. The proof that teaches most is the one for squarefree $n$: each prime factor of $n$ is the order of some element (Cauchy's theorem for abelian groups, quoted), and whatever multiple of the one is zero has to kill this element too. The picture is the circle of angles with the half turn marked, and beside it the additive group of pairs of bits, which carries three rings. The problem x.ring.cancel.four-elements closes the page. Its answer to (b) counts $\mathbb Z/4$ and three rings on the pairs of bits, one of which is a field. Lagrange's theorem is quoted in the form that $n$ times any element of a group with $n$ elements is zero.
-8. **When is the power of a sum the sum of the powers?** 4 atoms.
+8. **When is the power of a sum the sum of the powers?** **Exists:** `dev.ring.cancel.power-additive.a-lost-mark`. 4 atoms.
    - *Answer:* Fix the characteristic $m\ge2$ and an exponent $n\ge2$. The formula $(a+b)^n=a^n+b^n$ holds for all elements of all commutative rings of this characteristic exactly when $m$ is a prime and $n$ is a power of it. In characteristic $0$ it never holds for $n\ge2$. In a single ring it may hold by accident.
    - *Opening:* Everybody has once written $(a+b)^3=a^3+b^3$ and lost a mark. On a clock with three hours it is right. On a clock with six hours it is right too, although $6$ is not a prime: $1+4=5$, and $5^3=125$ leaves $5$, just as $1+64=65$ does. Try other numbers.
    - *Afterwards the reader can* prove that taking $p$-th powers respects sums in every commutative ring of prime characteristic $p$
@@ -429,7 +429,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
 
 *What belongs here.* A reading belongs if it asks why the factors of an element are determined, or what takes the place of a factor that does not exist. That polynomials inherit unique factorisation belongs with polynomials, the sums of two squares with the Gaussian integers, and the count of the classes of ideals with the ideals of number fields.
 
-1. **When are two factorisations the same?** 3 atoms.
+1. **When are two factorisations the same?** **Exists:** `dev.ring.factors.associates.forgetting-units`. 3 atoms.
    - *Answer:* When they differ only by the order and by units, the elements that divide $1$. In a domain two elements that divide each other differ by a unit. They have the same multiples, so one may forget the elements and compare the ideals $(a)$. Then $a$ divides $b$ exactly if $(b)$ lies in $(a)$.
    - *Opening:* $7=(3+\sqrt2)(3-\sqrt2)$, and also $7=(5+3\sqrt2)(5-3\sqrt2)$. Does $7$ have two factorisations among the numbers $a+b\sqrt2$?
    - *Afterwards the reader can* decide whether two factorisations differ only by units
@@ -440,7 +440,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
    - *Helped by* [Why can a number not be factored in two ways?](numbers.md#division): The integers have one factorisation. There the units are only $1$ and $-1$, so one hardly notices them.
    - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): Once units are out of the way, can two factorisations still be different?
    - *For the writer:* The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any commutative ring. The proof cancels a nonzero element, and the reader should look for a ring in which this fails. Two functions on an interval that vanish on its middle third do it, with a multiplier that changes sign there. Draw them. For the opening, show with $|a^2-2b^2|$ that $3\pm\sqrt2$ cannot be split.
-2. **What is a prime, and what is only irreducible?** 3 atoms.
+2. **What is a prime, and what is only irreducible?** **Exists:** `dev.ring.circle.degree.three-ways`. 3 atoms.
    - *Answer:* Both words are used for elements that are neither $0$ nor units. An irreducible element cannot be split. A prime cannot divide a product without dividing a factor. In a domain every prime is irreducible, but $\sin t$ cannot be split and is not prime. One sees it from $\sin2t$, which has three factorisations with six different factors.
    - *Opening:* $\sin2t=2\sin t\cos t$. It is also $(\cos t+\sin t-1)(\cos t+\sin t+1)$, and it is $(1+\cos t-\sin t)(1-\cos t+\sin t)$. Is one of them the true one, and do the others only hide it?
    - *Afterwards the reader can* prove by a degree that an element cannot be split
@@ -454,7 +454,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
    - *Leads to* [When does a greatest common divisor exist?](#unique-factorisation): Each of the six factors vanishes at two of four points. There the points become the factors.
    - *Leads to* [How many points fix a conic?](geometry.md#conics): Four points of the plane and the three pairs of lines through them. On the circle the three products are proportional. The identity is $(x+y-1)(x+y+1)=2xy+(x^2+y^2-1)$, and the same for the third pair with the opposite sign.
    - *For the writer:* Say at once which functions are allowed, those that one can write with real numbers, $\cos t$, $\sin t$, addition and multiplication. The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
-3. **Why does one generator for every ideal make factorisation unique?** 5 atoms.
+3. **Why does one generator for every ideal make factorisation unique?** **Exists:** `dev.ring.factors.pid-unique.two-halves`. 5 atoms.
    - *Answer:* In a domain two things are needed, and one generator gives both. Splitting stops, because in a growing chain of ideals the generator of the union already lies in one member. And an irreducible $p$ that does not divide $a$ gives $1=px+ay$. If $p$ divides $ab$, multiply this by $b$ to see that $p$ divides $b$.
    - *Opening:* Allow complex numbers as coefficients and put $u=e^{it}$. Then all three factorisations of $\sin2t$ go on, and they end in the same four factors $u-1$, $u+1$, $u-i$, $u+i$, up to units, where $u$ itself is a unit. What do the complex functions have that the real ones have not?
    - *Afterwards the reader can* prove both halves, and say what each of them uses
@@ -576,7 +576,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
 
 *What belongs here.* A reading belongs if it asks what can be known about the factors of a polynomial from its coefficients. How to make a field with a root belongs with quotients and field extensions, where real roots lie belongs with real roots, and the symmetries of the roots belong with Galois theory.
 
-1. **Which roots belong together?** 3 atoms.
+1. **Which roots belong together?** **Exists:** `dev.ring.factoring.quartic.which-pairs`. 3 atoms.
    - *Answer:* Over the complex numbers a polynomial is a constant times a product of lines, one for each root, and a root may be repeated. A factor with rational coefficients is a choice of some of these lines whose product has rational coefficients. For $X^4+c$ one can compare coefficients. Over every field only two cases allow a factorisation.
    - *Opening:* $X^4+4$ has no real root, and yet it is $(X^2-2X+2)(X^2+2X+2)$. Does $X^4+1$ split over the rational numbers, too?
    - *Afterwards the reader can* decide over a given field whether $X^4+c$ factors, and give a factorisation
@@ -587,7 +587,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Leads to* [Can fractions help to factor an integer polynomial?](#polynomials): The factors of $X^4+4$ have whole coefficients. Was that luck?
    - *Leads to* [What do all eighth roots of unity look like at once?](fields.md#galois): The three pairings of the roots of $X^4+1$ belong to the three subgroups with two elements of a group.
    - *For the writer:* The wrong turn is "no root, so no factor". Let the reader draw the roots of $X^4+4$ and of $X^4+1$, two squares, and join them in pairs in three ways. For $X^4+1$ the pairings need $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$. For $X^4+4$ one of them needs nothing. That these are the only cases is the proof to write out. Say that a complex polynomial is a product of lines and that this is used, not proved. End with the question which coefficients one admits.
-2. **Can fractions help to factor an integer polynomial?** 5 atoms.
+2. **Can fractions help to factor an integer polynomial?** **Exists:** `dev.ring.content.descend.hidden-six`. 5 atoms.
    - *Answer:* No. If a polynomial with whole coefficients is a product of two with rational coefficients, one can move a rational number from one factor to the other, and then both have whole coefficients. The reason is Gauss's lemma. It holds over every ring with unique factorisation, and if elements can be split into irreducible ones at all, it holds only there.
    - *Opening:* Choose a rational polynomial whose product with $\frac X2+\frac13$ has whole coefficients. Whatever you chose, its own coefficients are whole numbers and all are divisible by $6$. How can one know that? And what does it say about factors?
    - *Afterwards the reader can* turn a rational factorisation into one with whole coefficients

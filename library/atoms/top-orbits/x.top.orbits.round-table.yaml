@@ -1,0 +1,26 @@
+id: x.top.orbits.round-table
+kind: problem
+cluster: top-orbits
+status: draft
+title: Sharing round a table
+gist: Numbers on a circle are replaced by means of neighbours, and one has to say where this leads.
+body: |-
+  At a round table sit $n\ge1$ people, and the person $i$ has the real number $x_i$. The places are counted modulo $n$, so $x_{n+1}=x_1$.
+
+  (a) Again and again everybody replaces their number by the mean of it and the number of their right neighbour, all at the same moment. So $x_i$ becomes $\frac{x_i+x_{i+1}}2$. Show that all numbers converge to one number, and find it.
+
+  (b) Now everybody ignores their own number and takes the mean of both neighbours, so $x_i$ becomes $\frac{x_{i-1}+x_{i+1}}2$. Show by an example with $n=4$ that the numbers need not converge. Which step of your proof for (a) fails?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.watched-quantity
+  capability: apply
+  reason: Find what is kept and what falls.
+exercises:
+- atom: top.orbits.watched-quantity
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

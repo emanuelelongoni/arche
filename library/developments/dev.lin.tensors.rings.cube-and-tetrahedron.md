@@ -10,7 +10,7 @@ assumes: []
 
 Take two polygons with the same area. One can always cut the first with straight cuts into finitely many pieces and put the second together from them. This is an old theorem, and it is a good game with paper.
 
-Is it the same in space? In 1900 David Hilbert asked for two solids of the same volume for which it is impossible ([he wanted two tetrahedra][^hilbert]). In the same year Max Dehn showed that there are such solids. We shall see it for a cube and [a regular tetrahedron][^tetrahedron]. Nobody will ever cut one with plane cuts into finitely many pieces that make the other.
+Is it the same in space? In 1900 [David Hilbert asked](https://en.wikisource.org/wiki/Mathematical_Problems) for two solids of the same volume for which it is impossible ([he wanted two tetrahedra][^hilbert]). In the same year [Max Dehn showed](https://gdz.sub.uni-goettingen.de/id/PPN252457811_1900) that there are such solids. We shall see it for a cube and [a regular tetrahedron][^tetrahedron]. Nobody will ever cut one with plane cuts into finitely many pieces that make the other.
 
 [^hilbert]: With equal bases and equal heights. Euclid compared their volumes by a limit, and Hilbert wanted to know whether one can do without it.
 
@@ -225,7 +225,7 @@ Let $\alpha$ be the angle with $0 < \alpha < \pi$ and $\cos\alpha = \frac13$.
 
 (d) No. For the edge $c$ its $D$ is $-12\,(c \otimes \alpha)$, and the map $\sigma$ sends it to $-12c \ne 0$. For the cube it is $0$.
 
-*In 1965 Jean-Pierre Sydler proved the converse: of two solids with the same volume and the same $D$, one can always be cut into pieces that make the other.*
+*In 1965 Jean-Pierre Sydler [proved the converse](https://doi.org/10.1007/bf02564364): of two solids with the same volume and the same $D$, one can always be cut into pieces that make the other.*
 :::
 
 :::write rows proof | Rows and columns

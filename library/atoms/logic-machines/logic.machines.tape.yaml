@@ -1,0 +1,37 @@
+id: logic.machines.tape
+kind: definition
+cluster: logic-machines
+status: draft
+title: Machines with a tape
+gist: Turing's machines read and write one cell at a time on a strip that is as long as needed.
+body: |-
+  Let $A$ be a finite set of *symbols*, one of which is the *blank*. A *tape* is a row of cells, one for each integer. Each cell contains a symbol, and all but finitely many cells contain the blank.
+
+  A *machine with one tape* consists of $A$, a finite set $Q$ of *states* and a *table*. For each pair $(q,a)$ of a state and a symbol the table is either empty or contains a symbol $a'$, a direction, left or right, and a state $q'$.
+
+  A configuration consists of a state $q$, a tape, and the place of one cell, at which the *head* stands. If $a$ is the symbol in this cell and the table is empty for $(q,a)$, the configuration is final. Otherwise the step writes $a'$ into the cell, moves the head to the next cell on the left or on the right, and changes the state to $q'$.
+
+  *Words as input*
+
+  To give the machine a word one writes its letters into neighbouring cells, leaves all others blank, and puts the head on the first letter, or on any cell if the word is empty. A number can be given by its digits, or by as many strokes as it says.
+
+  *What is bounded*
+
+  In one step the machine sees one cell and changes one cell, and its table is finite. The tape has no end, but at each moment only finitely much is written on it.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.system
+  capability: recognise
+  reason: The machine is given as a system with configurations and a step.
+relations:
+- relation: contrasts-with
+  target: logic.complexity.machine
+  reason: There are several tapes, and time and space are measured.
+parts:
+- id: words-as-input
+  title: Words as input
+- id: what-is-bounded
+  title: What is bounded

@@ -135,7 +135,7 @@ Let $P(x, y, z) = (z, x, y)$ on $\mathbb{C}^3$, and let $\omega = e^{2\pi i/3}$.
 $P^3 = 1$, so only $1, \omega, \omega^2$ are possible. If $P$ multiplies $(1, y, z)$ by $\lambda$, then $z = \lambda$, $1 = \lambda y$ and $y = \lambda z$. So $y = \lambda^{-1}$ and $z = \lambda^{-2}$, and this is $\lambda$ because $\lambda^3 = 1$. This gives the eigenvectors $(1, 1, 1)$, $(1, \omega^2, \omega)$ and $(1, \omega, \omega^2)$ for $1$, $\omega$ and $\omega^2$. The eigenvalues are different, so the three vectors form a basis.
 :::
 
-Every element $g$ of a finite group satisfies $g^m = 1$ for some $m$. So wherever a finite group acts by linear maps on a complex space of finite dimension, each single element is diagonal in a suitable basis. *But the basis may change with the element:* two elements that do not commute are never diagonal in the same basis.
+Every element $g$ of a finite group satisfies $g^m = 1$ for some $m$. So wherever a finite group acts by linear maps on a complex space of finite dimension, each single element is diagonal in a suitable basis. *But the basis may change with the element:* if the operators of two elements do not commute, the two are never diagonal in the same basis.
 
 ::drills finite
 

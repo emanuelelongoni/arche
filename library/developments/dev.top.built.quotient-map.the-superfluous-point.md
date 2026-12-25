@@ -156,7 +156,7 @@ The label $j$ keeps the pieces apart, even if they have common points or are cop
 
 So two strings, glued at one end each, are a quotient of a disjoint union. A continuous map out of the result is a continuous map on each string, with the same value at the two glued ends. That is the theorem on [closed pieces that agree where they overlap][^pieces], seen from the other side.
 
-[^pieces]: If finitely many closed sets cover a space, then a map that is continuous on each of them is continuous. [What does a part inherit?](/read/dev.top.built.patching.cut-and-join)
+[^pieces]: If finitely many closed sets cover a space, then a map that is continuous on each of them is continuous. [What does a part of a space inherit?](/read/dev.top.built.patching.cut-and-join)
 
 :::write whole-proof proof | Out of a quotient
 Let $\sim$ be an equivalence relation on a space $X$, and $q : X \to X / {\sim}$ the map to the classes. Show: a map $g$ from $X / {\sim}$ to a space $Z$ is continuous if and only if $x \mapsto g(q(x))$ is continuous. Then show that the quotient topology is the only topology on the set $X / {\sim}$ for which this holds for all spaces $Z$ and all maps $g$.

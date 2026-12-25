@@ -924,3 +924,102 @@ with Fig("rects", 230) as f:
     f.box(14, y + L / 2 - s / 2, L, s, "wash", 2); f.text(117, y + 51, "·", size=20); f.text(60, y + 34, "_v_"); f.text(148, y + 20, "_u_"); f.text(198, y + 51, "_vu_")
     f.box(128, y, s, L, "wash", 2); f.text(153, y + 52, "=", size=18)
     f.box(168, y + L / 2 - s / 2, s, s, "wash", 2)
+
+
+# ---------------------------------------------------------------- When is the power of a sum the sum of the powers?
+folder("dev.ring.cancel.power-additive.a-lost-mark")
+
+with Fig("pascal", 212) as f:
+    for n in range(10):
+        for k in range(n + 1):
+            f.dot(128 + 24 * (k - n / 2), 14 + 20 * n, "a" if math.comb(n, k) % 3 else "c", 6)
+
+with Fig("table", 236) as f:
+    prime = lambda m: all(m % d for d in range(2, m))
+    law = lambda m, n: prime(m) and n in (m, m ** 2, m ** 3)
+    for m in range(2, 10):
+        x = 46 + 25 * (m - 2)
+        f.text(x, 226, str(m), size=13)
+        for n in range(2, 10):
+            y = 194 - 25 * (n - 2)
+            if m == 2:
+                f.text(18, y + 5, str(n), size=13)
+            holds = all((a + b) ** n % m == (a ** n + b ** n) % m for a in range(m) for b in range(m))
+            assert holds or not law(m, n)
+            if holds:
+                f.dot(x, y, "a" if law(m, n) else "c", 6)
+    f.path("M32 6V210H236", "h")
+
+
+# ---------------------------------------------------------------- When are two factorisations the same?
+folder("dev.ring.factors.associates.forgetting-units")
+
+with Fig("hyper", 236) as f:
+    s, X, Y = 21, (lambda x: 24 + 21 * x), (lambda y: 222 - 21 * y)
+    f.path(f"M{X(0)} 4V{Y(0)}H250", "l")
+    for c, k in ((7, "l"), (1, "l")):
+        lo, hi = c / 10.2, 10.2
+        pts = [lo * (hi / lo) ** (i / 60) for i in range(61)]
+        f.path("M" + "L".join(f"{X(x):.1f} {Y(c / x):.1f}" for x in pts), k)
+    r2 = 2 ** .5
+    for a in range(0, 12):
+        for b in range(-9, 10):
+            x, y = a + b * r2, a - b * r2
+            if 0 < x < 10.4 and 0 < y < 10.2:
+                N = a * a - 2 * b * b
+                f.dot(X(x), Y(y), "a" if N in (1, 7) else "h", 4.4 if N in (1, 7) else 1.6)
+    f.text(X(4.41) + 26, Y(1.59) - 6, "3 + √2", size=12); f.text(X(1.59) + 29, Y(4.41) - 2, "3 − √2", size=12)
+    f.text(X(1) + 9, Y(1) - 5, "1", size=12); f.text(X(5.83), Y(.17) + 15, "_e_", size=13)
+
+with Fig("thirds", 164) as f:
+    X = lambda t: 24 + 70 * t
+    for row, (name, v) in enumerate((("_f_", (1, 0, 0, 1)), ("_g_", (1, 0, 0, -1)))):
+        y0 = 40 + 82 * row
+        f.path(f"M{X(0)} {y0}H{X(3)}", "h")
+        for i in range(4):
+            f.path(f"M{X(i)} {y0 - 4}V{y0 + 4}", "h")
+        f.path("M" + "L".join(f"{X(i)} {y0 - 30 * w}" for i, w in enumerate(v)), "l")
+        f.text(10, y0 + 5, name)
+
+
+# ---------------------------------------------------------------- What is a prime, and what is only irreducible?
+folder("dev.ring.circle.degree.three-ways")
+
+with Fig("square", 256) as f:
+    P = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    for n, (pairs, cx, cy) in enumerate(((((0, 2), (1, 3)), 128, 60), (((0, 1), (2, 3)), 66, 188), (((1, 2), (3, 0)), 190, 188))):
+        r = 44
+        f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 72):.1f} {cy + r * math.sin(2 * math.pi * i / 72):.1f}" for i in range(72)) + "Z", "h")
+        for i, j in pairs:
+            f.line(cx + r * P[i][0], cy - r * P[i][1], cx + r * P[j][0], cy - r * P[j][1])
+        for x, y in P:
+            f.dot(cx + r * x, cy - r * y, "a", 4)
+
+
+# ---------------------------------------------------------------- Why does one generator for every ideal make factorisation unique?
+folder("dev.ring.factors.pid-unique.two-halves")
+
+with Fig("stairs", 126) as f:
+    chain = (60, 12, 4, 2)
+    assert all(a % b == 0 and a != b for a, b in zip(chain, chain[1:]))
+    x = lambda i: 12 + 58 * i
+    y = lambda i: 112 - 26 * i
+    f.path(f"M{x(0)} {y(0)}" + "".join(f"H{x(i + 1)}V{y(min(i + 1, 3))}" for i in range(4)), "l")
+    for i, a in enumerate(chain):
+        f.text(x(i) + 29, y(i) - 10, f"({a})", size=15)
+        f.dot(x(i) + 29, y(i), "a", 3.6)
+
+
+# ---------------------------------------------------------------- Which roots belong together?
+folder("dev.ring.factoring.quartic.which-pairs")
+
+with Fig("square", 104) as f:
+    R = (1 + 1j, -1 + 1j, -1 - 1j, 1 - 1j)
+    assert all(r ** 4 == -4 for r in R)
+    for n, pairs in enumerate((((0, 3), (1, 2)), ((0, 1), (2, 3)), ((0, 2), (1, 3)))):
+        cx, cy, s = 43 + 85 * n, 52, 24
+        f.path(f"M{cx - 38} {cy}H{cx + 38}M{cx} {cy + 40}V{cy - 40}", "h")
+        for i, j in pairs:
+            f.line(cx + s * R[i].real, cy - s * R[i].imag, cx + s * R[j].real, cy - s * R[j].imag)
+        for r in R:
+            f.dot(cx + s * r.real, cy - s * r.imag, "a", 4)

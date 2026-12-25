@@ -132,7 +132,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [Which regular solids are there, and why no others?](#plane-motions): The same question in space.
    - *Leads to* [How many patterns can fill the plane?](groups.md#rotations): Groups with shifts in two directions, as on a wallpaper.
    - *For the writer:* Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a point of the figure as far as one likes. Do this computation in the text. That a finite group has a common fixed point shows only that this group is infinite. The words cyclic, dihedral and orbit come from the first readings on groups; recall them.
-3. **What does the right angle prove?** 4 atoms.
+3. **What does the right angle prove?** **Exists:** `dev.geo.motions.right-angle.squared-paper`. 4 atoms.
    - *Answer:* That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has its corners on squared paper.
    - *Opening:* Try to draw a triangle with three equal sides on squared paper with all corners at crossings of the lines. With larger and larger triangles one comes as close as one likes, and one never succeeds.
    - *Afterwards the reader can* prove the theorem of Pythagoras by moving four triangles and by similar triangles, and say what each proof assumes

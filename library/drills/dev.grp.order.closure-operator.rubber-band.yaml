@@ -36,10 +36,13 @@ piles:
       $\{p\}$ there is no smallest infinite set. In the last family no member contains the origin, so there is none around
       a set that contains it.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/RubberBand.lean
       declaration: Arche.Drills.Items.RubberBand.smallest_member_around
-      scope: To be written.
+      scope: 'In the first, second and fourth family there is a smallest member around every subset of the plane, in the
+        other two not. Also proved: such members exist around every subset exactly when the plane and all intersections
+        of members belong to the family; two different lines share at most one point; around no single point is there a
+        smallest infinite set, and for each point two infinite sets have only this point in common.'
   - id: dev.grp.order.closure-operator.rubber-band/how-many-families
     marks: {purpose: recognise-closure-family, capability: apply, about: [grp.order.intersection-structure], needs: [],
       world: small sets, load: 2, belief: Every choice of subsets is allowed.}
@@ -56,16 +59,18 @@ piles:
       $X = \{a, b\}$, then $X$ belongs to it, and one chooses some of $\varnothing$, $\{a\}$, $\{b\}$. Of the $8$ choices
       only one is forbidden: $\{a\}$ and $\{b\}$ without $\varnothing$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/RubberBand.lean
       declaration: Arche.Drills.Items.RubberBand.how_many_families
-      scope: To be written.
+      scope: 'There are 2 families for every set with one element and 7 for every set with two. Also proved: which two they
+        are in the first case, that 8 families contain X in the second, and that the only one of these excluded is the one
+        with {a} and {b} and without the empty set.'
 - name: operator
   title: Is it a closure?
   show: 2
   place: after the example with theories
-  note: '*Three tests.* Does the set stay inside its closure? Does a larger set have a closure at least as large? Does nothing
-    happen the second time?'
+  note: '*Three tests.* Does the set stay inside its closure? Does the closure of a larger set contain the closure of the
+    smaller one? Does nothing happen the second time?'
   items:
   - id: dev.grp.order.closure-operator.rubber-band/which-maps-close
     marks: {purpose: test-closure-operator, capability: apply, about: [grp.order.closure-operator], needs: [], world: whole
@@ -93,14 +98,16 @@ piles:
     - 1
     - 4
     explanation: The first adds $0$, and the second time $0$ is there. The second adds to each number its negative, and
-      then nothing new comes. In the fifth a finite set stays, and an infinite one becomes everything. The third gives $\{0,
-      1\}$ for $\{0\}$ and $\{0, 1, 2\}$ the second time. The fourth does not even contain $A$. The last one loses the odd
-      numbers of $A$.
+      then nothing new comes. In the fifth a finite set stays, and an infinite one becomes everything. A set that contains
+      an infinite one is infinite too. The third gives $\{0, 1\}$ for $\{0\}$ and $\{0, 1, 2\}$ the second time. For $\{0\}$
+      the fourth does not even contain $0$. The last one loses the odd numbers of $A$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/RubberBand.lean
       declaration: Arche.Drills.Items.RubberBand.which_maps_close
-      scope: To be written.
+      scope: 'The first, second and fifth map have the three properties, and the other three do not. Also proved: the sets
+        {0, 1} and {0, 1, 2} for the third map, that the fourth contains no nonempty A, and that the last loses every odd
+        number of A.'
   - id: dev.grp.order.closure-operator.rubber-band/two-sets-with-one-closure
     marks: {purpose: test-closure-operator, capability: recognise, about: [grp.order.closure-operator], needs: [], world: any,
       load: 2, belief: Sets with the same closure have much in common.}
@@ -126,10 +133,11 @@ piles:
       in $\mathbb{R}$: $\{1\}$ and $\{2\}$ have the same span, and their intersection is empty. In the same example neither
       of the two sets contains the other.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/RubberBand.lean
       declaration: Arche.Drills.Items.RubberBand.two_sets_with_one_closure
-      scope: To be written.
+      scope: The first and the third statement hold for every closure operator on every set and all A and B with the same
+        closure. The second and the fourth are false for the linear span in the real numbers, with A = {1} and B = {2}.
 - name: union
   title: Together and apart
   show: 2
@@ -154,10 +162,11 @@ piles:
     explanation: $A = \{0, 4, 8\}$ and $B = \{0, 6\}$. They share $0$, and the union is $\{0, 4, 6, 8\}$. A subgroup that
       contains $4$ and $6$ contains $6 - 4 = 2$, and so all six even remainders. These are a subgroup.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/RubberBand.lean
       declaration: Arche.Drills.Items.RubberBand.two_subgroups_of_twelve
-      scope: To be written.
+      scope: 'The three numbers. Also proved: the elements of all the sets that the explanation names, that every subgroup
+        with 4 and 6 contains 2, and that the smallest one consists of the six even remainders.'
   - id: dev.grp.order.closure-operator.rubber-band/when-one-is-enough
     marks: {purpose: close-a-union, capability: recognise, about: [grp.order.false-closure-of-union], needs: [], world: any,
       load: 2, belief: Closing a union is the same as closing the parts.}
@@ -175,7 +184,7 @@ piles:
     - Take $\{0\}$ and $\{1\}$.
     - ''
     - ''
-    - Take two vectors in different directions.
+    - Take two vectors that do not lie on one line through $0$.
     answer:
     - 0
     - 2
@@ -184,7 +193,9 @@ piles:
       reason from $A$. In the second the closure of $\{0\} \cup \{1\}$ contains $\frac12$, and in the last one the closure
       of $\{(1, 0)\} \cup \{(0, 1)\}$ contains $(1, 1)$. Both need two old elements together.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/RubberBand.lean
       declaration: Arche.Drills.Items.RubberBand.when_one_is_enough
-      scope: To be written.
+      scope: 'The first, third and fourth closure satisfy the equation for all A and B, the fourth for every set X and every
+        map f; the other two do not. Also proved: all five are closure operators, the examples 1/2 and (1, 1), and that
+        a closure respects unions whenever each element of it is there because of one element of A or lies in a fixed set.'

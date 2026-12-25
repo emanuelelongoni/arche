@@ -325,3 +325,10 @@ import Arche.Drills.Items.NothingEqual
 import Arche.Drills.Items.OneEqualsTwo
 import Arche.Drills.Items.RockScissorsPaper
 import Arche.Drills.Items.BoxOfGates
+import Arche.Drills.Items.WallOfLamps
+import Arche.Drills.Items.RubberBand
+import Arche.Drills.Items.WhoIsResponsible
+import Arche.Drills.Items.WhoSpeaksWhat
+import Arche.Drills.Items.HowManyCoffees
+import Arche.Drills.Items.TwoLists
+import Arche.Drills.Items.ReasonForEveryNo

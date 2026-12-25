@@ -6,14 +6,14 @@
 
     1. For each single kind find out how many different machines with two switches and one lamp can be built from it.
     2. Exactly two kinds are enough, each for itself, to build every machine with at least one switch. Which ones? Show that no other kind is enough.
-    3. If a choice of kinds is not enough for everything, there is some property that all its gates have and that is not lost by connecting. Collect such properties.
+    3. If a choice of kinds is not enough for everything, there is some property that all its gates have, that a lamp wired directly to a switch has too, and that is not lost by connecting. Collect such properties.
     4. Try to make your list complete: whenever a choice of kinds has none of your properties in common, everything can be built from it. How far do you get?
   good:
     - "The sixteen kinds are first sorted, so that few cases remain."
-    - "For each property it is shown that connecting does not destroy it."
+    - "For each property it is shown that connecting does not destroy it, and that a lamp wired directly to a switch has it."
     - "In the last part it is said which steps are proved and which are only tried."
   note: |-
-    Five properties are enough for gates with any number of wires: the lamp is off if all switches are off; it is on if all are on; turning on a switch never turns it off; turning all switches always turns the lamp; and each switch either always changes the lamp or never does. This is a theorem of Post.
+    Five properties are enough for gates with any number of wires: the lamp is off if all switches are off; it is on if all are on; turning on a switch never turns it off; changing all switches at once always changes the lamp; and each switch either always changes the lamp or never does. This is a theorem of Post. For the sixteen kinds here four are enough: a kind that has the fourth property also has the fifth.
   why: |-
     *Build it, or say what forbids it.* A list of forbidding properties is complete when nothing falls between the two.
 - id: repeating-changes-nothing
@@ -23,14 +23,14 @@
 
     1. Find all different words in two letters. Show that they are really different.
     2. Is $abcab = ab$? Is $abcacb = acb$? Is $abcbabc = abc$? Find a way to decide such questions.
-    3. Let $w$ be a word in which exactly the letters of a set $S$ occur. Look at the longest beginning of $w$ in which one letter of $S$ is still missing, and at the longest end of this kind. What do they tell about $w$?
+    3. Let $w$ be a word in which exactly the letters of a set $S$ occur, at least two. Look at the longest beginning of $w$ in which one letter of $S$ is still missing, and at the longest end of this kind. What do they tell about $w$?
     4. How many different words are there in three letters? Are there finitely many for each number of letters?
   good:
     - "That two words are different is shown by something that the law does not change, or by an example of an algebra."
     - "The way to decide is described so that somebody else could carry it out."
     - "The counting is done by a rule that leads from one number of letters to the next."
   note: |-
-    With two letters there are $6$, with three letters $159$. A word is known if one knows the longest beginning in which one letter is missing, which letter that is, and the same for the end. If $c_k$ is the number of words in which exactly $k$ given letters occur, this gives $c_k = k^2 c_{k-1}^2$ for $k \ge 2$, and $c_1 = 1$.
+    With two letters there are $6$, with three letters $159$. A word with at least two different letters is known, up to the law, if one knows, up to the law, the longest beginning in which one letter is missing, which letter that is, and the same for the end. This is a theorem of Green and Rees. If $c_k$ is the number of words in which exactly $k$ given letters occur, this gives $c_k = k^2 c_{k-1}^2$ for $k \ge 2$, and $c_1 = 1$.
   why: |-
     *What does the law leave?* A normal form is found by asking what cannot be changed.
 - id: only-subtraction
@@ -39,7 +39,7 @@
     In a commutative group with addition look only at the subtraction $x - y$. Forget $+$, $0$ and the change of sign.
 
     1. Get them back: write $0$, $-y$ and $x + y$ with subtractions only.
-    2. Find laws for a single operation $x - y$ such that every algebra with at least one element in which they hold is a commutative group with its subtraction. Prove it.
+    2. Find laws for a single operation $x - y$ that hold for the subtraction in every commutative group, and such that conversely every algebra with at least one element in which they hold is a commutative group with its subtraction. Prove both.
     3. How few laws do you need? Look for a law from which others follow. For each law that you want to keep, find an algebra in which it fails and the others hold.
     4. In a group that need not be commutative take $x / y = x y^{-1}$. What has to be changed?
   good:

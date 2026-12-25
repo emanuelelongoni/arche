@@ -14,7 +14,7 @@ Switch on only lamp $4$ and lamp $6$. They flash together at the seconds $0, 12,
 
 Now switch on the lamps $1, 4, 9, 16, 25, \dots$, all the squares. When do they flash together again?
 
-Never. At any second $t > 0$ there are lamps with numbers larger than $t$, and these have not flashed since the beginning. No lamp on the wall does this. But let us add one, lamp $0$, which flashes at time $0$ and then never again.
+Never. At any second $t > 0$ there are squares larger than $t$, and the lamps with these numbers have not flashed since the beginning. No lamp on the wall does this. But let us add one, lamp $0$, which flashes at time $0$ and then never again.
 
 [^flash]: ![flash]
   Lamp $4$, lamp $6$, and the moments at which both flash.
@@ -40,13 +40,13 @@ There is at most one supremum. For of two best upper bounds each would lie below
 :::pause
 Order the [divisors of $12$][^twelve] by divisibility. Which upper bounds has the set $\{2, 3\}$, and which lower bounds has $\{4, 6\}$? Find the supremum of the first and the infimum of the second.
 +++
-The upper bounds of $\{2, 3\}$ are $6$ and $12$, and $6$ divides $12$. So the supremum is $6$, the least common multiple. The lower bounds of $\{4, 6\}$ are $1$ and $2$, and the infimum is $2$, the greatest common divisor. Here "best" does not mean "largest number". It means that all the other common divisors divide it.
+The upper bounds of $\{2, 3\}$ are $6$ and $12$, and $6$ divides $12$. So the supremum is $6$, the least common multiple. The lower bounds of $\{4, 6\}$ are $1$ and $2$, and the infimum is $2$, the greatest common divisor. "Best" does not speak about size here. It means that all the other common divisors divide it.
 :::
 
 [^twelve]: ![twelve]
   The divisors of $12$. A line leads up from a number to a multiple, with no other divisor of $12$ between them.
 
-An upper bound of a set $S$ of lamps is a lamp that flashes only when all lamps of $S$ flash. The supremum is the busiest one among these.
+An upper bound of a set $S$ of lamps is a lamp that flashes only when all lamps of $S$ flash. The supremum is the busiest one among these. And it misses no common moment. If all lamps of $S$ flash at second $t$, then every number in $S$ divides $t$, so lamp $t$ itself is an upper bound. The supremum divides $t$, and so it flashes at $t$ too. *The lamp we look for is the supremum.*
 
 ::drills bounds
 
@@ -56,7 +56,7 @@ And if no lamp is on? This deserves a minute.
 
 "All lamps that are on flash now." If no lamp is on, this is true at every second, for there is no lamp that could spoil it. So the lamp we look for is the one that flashes always, lamp $1$.
 
-In general: *every* element $u$ is an upper bound of the empty set. For one would have to find an $s$ in $\varnothing$ with $s \not\le u$, and there is none. The supremum of $\varnothing$ is the smallest among all elements.
+In general: *every* element $u$ is an upper bound of the empty set. For one would have to find an $s$ in $\varnothing$ with $s \not\le u$, and there is none. So the supremum of $\varnothing$ is the least of all elements, if there is one.
 
 :::pause
 And what is the infimum of $\varnothing$? What is the greatest common divisor of no numbers?
@@ -64,7 +64,7 @@ And what is the infimum of $\varnothing$? What is the greatest common divisor of
 Every element is a lower bound of $\varnothing$ as well. The infimum is the greatest of all elements, if there is one. In our order it is $0$.
 :::
 
-So for the empty set the infimum lies *above* the supremum. This is not a mistake. The more elements a set has, the harder it is to be a bound. So with more elements the supremum moves up and the infimum moves down, and with none each stands at the opposite end.
+So in our order the infimum of the empty set lies *above* its supremum. This is not a mistake. The more elements a set has, the harder it is to be a bound. So with more elements the supremum can only move up or stay, and the infimum can only move down or stay. With no elements each stands at the opposite end.
 
 ## One side is enough
 
@@ -77,7 +77,7 @@ If every subset of $P$ has an infimum, then $P$ is already a complete lattice.
 This is surprising. Somebody only promises best bounds from below, and one gets the best bounds from above for nothing. How? Let $S$ be a set. [Look at all its upper bounds][^above], and take the *infimum* of these.
 
 [^above]: ![above]
-  Below the set $S$, above the set $U$ of all its upper bounds. The infimum of $U$ stands between them.
+  Below the set $S$, above the set $U$ of all its upper bounds. The lowest point of $U$ is the infimum of $U$.
 
 :::pause
 Let $U$ be the set of upper bounds of $S$, and let $m = \bigwedge U$. Show that $m$ is the supremum of $S$. The point is that $m$ itself is an upper bound of $S$.
@@ -87,7 +87,7 @@ Let $s$ be in $S$. Each $u$ in $U$ satisfies $s \le u$. So $s$ is a *lower* boun
 
 What if $S$ has no upper bound at all? Then $U$ is empty. But we have promised an infimum for *every* subset, so for $\varnothing$ too, and this is the greatest element of $P$. It is an upper bound of $S$. So $U$ was not empty.
 
-Now for the lamps. Every set $S$ of numbers has a greatest common divisor in the sense of our order. For the integers that one can reach from $S$ by adding and subtracting are [the multiples of one number $d$](/read/dev.grp.foundations.subgroups-of-z.least-element). A number divides everything in $S$ exactly when it divides everything that can be reached, and so exactly when it divides $d$. So $d$ is the infimum of $S$. Hence $\mathbb{N}$ with divisibility is a complete lattice, and every set of lamps has a supremum.
+Now for the lamps. Every set $S$ of numbers has a greatest common divisor in the sense of our order. For the integers that one can reach from $0$ by adding and subtracting numbers in $S$ are [the multiples of one number $d \ge 0$](/read/dev.grp.foundations.subgroups-of-z.least-element). A number divides everything in $S$ exactly when it divides everything that can be reached, and so exactly when it divides $d$. So $d$ is the infimum of $S$. Hence $\mathbb{N}$ with divisibility is a complete lattice, and every set of lamps has a supremum.
 
 :::recall guess
 Your guess, and now also the case with no lamps.
@@ -95,12 +95,12 @@ Your guess, and now also the case with no lamps.
 
 ## What happens without lamp zero?
 
-Take lamp $0$ away again. The positive integers with divisibility are not a complete lattice: the squares have no common multiple. But any set of positive integers that is not empty has a greatest common divisor!
+Take lamp $0$ away again. The positive integers with divisibility are not a complete lattice: the squares have no common multiple. But for greatest common divisors there seems to be no difficulty. Whatever numbers one takes, they have one.
 
 :::pause
 Is this not against the theorem? Every subset has an infimum, and yet some suprema are missing.
 +++
-Not *every* subset. The empty set has none, since among the positive integers there is no greatest one for divisibility. This one missing infimum is enough. The upper bounds of the squares form the empty set, and just of this one we need the infimum.
+Not *every* subset. The empty set has none, since among the positive integers there is no greatest one for divisibility. This one missing infimum is enough. The upper bounds of the squares form the empty set, and this is the set whose infimum we need.
 :::
 
 So whoever forgets the empty set will find something false. Here one new element repaired everything. It is not always so easy.
@@ -108,10 +108,10 @@ So whoever forgets the empty set will find something false. Here one new element
 :::atom grp.order.false-bounded-lattice-is-complete | Too much to hope for
 *"If any two elements have a supremum and an infimum, and if there are a least and a greatest element, then every subset has a supremum."*
 
-The fractions between $0$ and $1$, with their usual order, refute this. The set of those $q$ with $q^2 < \frac12$ has no supremum among them.
+The fractions $q$ with $0 \le q \le 1$, in their usual order, refute this. The set of those $q$ with $q^2 < \frac12$ has no supremum among them.
 :::
 
-Of two fractions one is the larger. But for the infinite set there is only a [gap](/read/dev.ana.line.supremum.the-missing-border), and each fraction above the gap can be improved. One could say that the real numbers were made to fill in such suprema.
+Of two fractions one is the larger. But for the infinite set there is only a [gap](/read/dev.ana.line.supremum.the-missing-border), and nothing in it. A fraction below the gap is no upper bound, for there is a larger one still below the gap. And above the gap there is always a smaller upper bound. One could say that the real numbers were made to fill in such suprema.
 
 If there are only finitely many elements, all is well: with pairs one can reach every finite set, step by step, and the empty set is served by the least element.
 
@@ -121,9 +121,9 @@ If there are only finitely many elements, all is well: with pairs one can reach 
 
 Why should one look at only one side? Because often one side is easy and the other is not.
 
-Take the subspaces of a vector space, ordered by inclusion. The largest subspace inside all subspaces of a family is simply what they have in common, for [an intersection of subspaces is a subspace](/read/dev.lin.spaces.span.what-is-reached). So each family has an infimum, and the empty family has the whole space. Now the theorem gives the supremum for nothing: a smallest subspace that contains them all. The union would not do, for it is hardly ever a subspace.
+Take the subspaces of a vector space, ordered by inclusion. The largest subspace inside all subspaces of a family is simply what they have in common, and this is a subspace: if $v$ and $w$ lie in all of them, so do $v + w$ and $r v$, and $0$ does too. So each family has an infimum, and the empty family has the whole space. Now the theorem gives the supremum for nothing: a smallest subspace that contains them all, [the span of their union](/read/dev.lin.spaces.span.what-is-reached). The union itself would not do, for the union of two subspaces is a subspace only if one of them contains the other.
 
-The same is true for subgroups, for congruences, and for convex sets. For each of them intersecting is easy, and the supremum is something new, which one would have had to invent.
+The same is true for the subgroups of a group, and for the convex sets in the plane, those that contain with any two points the segment between them. For both intersecting is easy, and the supremum is something new, which one would have had to invent.
 
 ## What to take with you
 
@@ -131,9 +131,9 @@ The same is true for subgroups, for congruences, and for convex sets. For each o
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The supremum of $S$ is the least element among all upper bounds. There is at most one, and there may be none.
-- Of the empty set every element is a bound. So its supremum is the least element, and its infimum the greatest one.
+- Every element is a bound of the empty set. So its supremum is the least element, and its infimum the greatest one, if they exist.
 - If every subset has an infimum, then every subset has a supremum: it is the infimum of the upper bounds.
-- The empty set may not be left out here.
+- This becomes false if one leaves out the empty set.
 - That any two elements have a best bound says nothing about infinite sets.
 :::
 
@@ -153,15 +153,15 @@ The infimum of the empty set is used if $S$ has no upper bound. The proof then s
 Let $P$ be a complete lattice, and let $f : P \to P$ respect the order: from $x \le y$ follows $f(x) \le f(y)$. Nothing else is known about $f$.
 
 1. Show that there is an $x$ with $f(x) = x$.
-2. Find a complete lattice and such an $f$ with exactly one fixed point, and another one in which every element is fixed.
-3. The fractions between $0$ and $1$ are not complete. Find a map that respects their order and has no fixed point.
+2. Take any complete lattice with more than one element. Find such an $f$ with exactly one fixed point, and another one that fixes every element.
+3. The fractions $q$ with $0 \le q \le 1$ are not a complete lattice. Find a map that respects their order and has no fixed point.
 +++ hint
 Consider all $x$ with $f(x) \le x$. There is at least one. Let $m$ be the infimum of all of them.
 +++ hint
 For the third part let $f$ move everything a little towards the gap at $\frac{1}{\sqrt 2}$, but never beyond.
 +++
 1. Let $D$ be the set of all $x$ with $f(x) \le x$, and $m = \bigwedge D$. For $x$ in $D$ we have $m \le x$, so $f(m) \le f(x) \le x$. So $f(m)$ is a lower bound of $D$, and $f(m) \le m$. Now apply $f$ once more: $f(f(m)) \le f(m)$. So $f(m)$ belongs to $D$, and $m \le f(m)$. Together $f(m) = m$.
-2. For the second kind take the identity. For the first kind let $f$ send everything to one element.
+2. For the first kind let $f$ send everything to one element. For the second kind take the identity.
 3. For $q$ with $0 \le q \le 1$ let $f(q) = \frac{2q + 1}{2q + 2}$. This is $1 - \frac{1}{2q + 2}$. It is a fraction between $\frac12$ and $\frac34$, and it grows with $q$. From $f(q) = q$ would follow $2q + 1 = 2q^2 + 2q$, so $q^2 = \frac12$, and there is no such fraction.
 :::
 
@@ -173,7 +173,7 @@ Show that $h$ respects inclusion. In which complete lattice do you work? Then us
 +++ hint
 If $h(A) = A$, use $f$ on $A$. What can you do on the rest of $X$?
 +++
-All subsets of $X$, ordered by inclusion, form a complete lattice, for the intersection of a family is its infimum, and $X$ is the one of the empty family. If $A \subseteq B$, then $f(A) \subseteq f(B)$. So $Y \setminus f(A) \supseteq Y \setminus f(B)$. The same holds for the images under $g$, and taking the complement in $X$ turns the inclusion round once more: $h(A) \subseteq h(B)$.
+All subsets of $X$, ordered by inclusion, form a complete lattice, for the intersection of a family is its infimum, and $X$ is the infimum of the empty family. If $A \subseteq B$, then $f(A) \subseteq f(B)$. So $Y \setminus f(A) \supseteq Y \setminus f(B)$. The same holds for the images under $g$, and taking the complement in $X$ turns the inclusion round once more: $h(A) \subseteq h(B)$.
 
 By the last problem there is a set $A$ with $h(A) = A$. This says $X \setminus A = g(Y \setminus f(A))$. So $f$ is a bijection from $A$ to $f(A)$, and $g$ is a bijection from $Y \setminus f(A)$ to $X \setminus A$. Use $f$ on $A$ and the inverse of $g$ on $X \setminus A$. Together they are a bijection from $X$ to $Y$.
 :::

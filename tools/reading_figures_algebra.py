@@ -509,7 +509,7 @@ with Fig("twelve", 150) as f:
 
 with Fig("above", 172) as f:
     top, low, m = [(84, 34), (128, 26), (172, 34)], [(92, 142), (128, 148), (164, 142)], (128, 88)
-    f.box(60, 10, 136, 40); f.box(66, 126, 124, 36)
+    f.box(60, 10, 136, 92); f.box(66, 126, 124, 36)
     for x, y in top:
         f.line(*m, x, y, "h"); f.dot(x, y)
     for x, y in low:
@@ -535,8 +535,8 @@ with Fig("discs", 180) as f:
             f.dot(c[0] + s * a, c[1] + t * a)
 
 with Fig("joins", 110) as f:
-    for k, x in enumerate((20, 100, 180)):
-        T = [(x, 86), (x + 54, 78), (x + 22, 26)]
+    for k, x in enumerate((14, 105, 196)):
+        T = [(x, 86), (x + 46, 78), (x + 20, 32)]
         if k == 2:
             f.raw('<path class="wash" d="M' + "L".join(f"{u} {v}" for u, v in T) + 'Z"/>')
             for i in range(3):
@@ -545,8 +545,7 @@ with Fig("joins", 110) as f:
             f.line(*T[0], *T[1])
         for u, v in T:
             f.dot(u, v)
-        if k < 2:
-            f.text(T[0][0], T[0][1] + 20, "_p_"); f.text(T[1][0], T[1][1] + 20, "_q_")
+        f.text(T[0][0], T[0][1] + 20, "_p_"); f.text(T[1][0], T[1][1] + 20, "_q_"); f.text(T[2][0], T[2][1] - 12, "_r_")
 
 # ---------------------------------------------------------------- Which closures come from operations?
 folder("dev.grp.order.algebraic-closure-operator.who-is-responsible")
@@ -570,7 +569,7 @@ with Fig("chain", 208) as f:
     for k in range(12):
         x, y = P(k)
         f.dot(x, y, "a" if k % 2 == 0 else "b")
-        f.text(128 + (x - 128) * 1.16, 104 + (y - 104) * 1.16 + 5, str(k), size=13)
+        f.text(128 + (x - 128) * 1.2, 104 + (y - 104) * 1.17 + 5, str(k), size=13)
 
 with Fig("cells", 150) as f:
     s, x0, y0 = 28, 72, 14
@@ -586,3 +585,97 @@ with Fig("cells", 150) as f:
     f.dot(*mid((0, 3)), "b")
     for i, t in enumerate("abcd"):
         f.text(x0 + s * i + s / 2, y0 + 4 * s + 17, f"_{t}_"); f.text(x0 - 12, y0 + s * (3 - i) + s / 2 + 5, f"_{t}_")
+
+# ---------------------------------------------------------------- What happens if one asks for everything that fits, and then asks back?
+folder("dev.alg.closure.from-relation.who-speaks-what")
+
+SPEAKS = {"A": "EFG", "B": "EFI", "C": "EG", "D": "FIS", "E": "EFGS"}
+
+
+def speakers(f, order, full=None):
+    """The table of the five people, one row for each, with a frame around the first rows and columns of `full`."""
+    X, Y = (lambda j: 88 + 32 * j), (lambda i: 40 + 26 * i)
+    if full:
+        rows, cols = full
+        assert all(c in SPEAKS[p] for p in order[:rows] for c in "EFGIS"[:cols])
+        assert not all("EFGIS"[cols] in SPEAKS[p] for p in order[:rows])
+        assert not any(all(c in SPEAKS[p] for c in "EFGIS"[:cols]) for p in order[rows:])
+        f.raw(f'<rect class="wash" x="{X(0) - 14}" y="{Y(0) - 13}" width="{32 * cols - 4}" height="{26 * rows}" rx="9"/>')
+    for j, c in enumerate("EFGIS"):
+        f.text(X(j), 18, c, size=13)
+    for i, p in enumerate(order):
+        f.text(66, Y(i) + 5, {"A": "Ada", "B": "Ben", "C": "Cem", "D": "Dora", "E": "Eva"}[p], "end", 13)
+        for j, c in enumerate("EFGIS"):
+            f.dot(X(j), Y(i), "a" if c in SPEAKS[p] else "c", 5 if c in SPEAKS[p] else 2.4)
+
+
+with Fig("table", 160) as f:
+    speakers(f, "ABCDE")
+
+with Fig("rectangle", 160) as f:
+    speakers(f, "ABECD", (3, 2))
+
+with Fig("cut", 74) as f:
+    X = lambda q: 20 + 216 * (q - 1)
+    f.line(8, 30, 248, 30, "h")
+    for n in range(1, 9):
+        for m in range(n, 2 * n + 1):
+            if math.gcd(m, n) == 1:
+                f.dot(X(m / n), 30, "a" if m * m < 2 * n * n else "b", 4)
+    x = X(math.sqrt(2))
+    f.line(x, 14, x, 46, "x")
+    f.text(X(1), 62, "1"); f.text(X(2), 62, "2"); f.text(x, 64, "√2", size=13)
+
+# ---------------------------------------------------------------- When can a map be undone as well as possible?
+folder("dev.alg.closure.adjoint-exists.how-many-coffees")
+
+with Fig("stairs", 150) as f:
+    X, Y = (lambda y: 34 + 17 * y), (lambda x: 122 - 24 * x)
+    best = lambda y: max(x for x in range(20) if 3 * x <= y)
+    f.line(X(0), Y(0), X(12.6), Y(0), "h"); f.line(X(0), Y(0), X(0), Y(4.4), "h")
+    for y in range(13):
+        f.dot(X(y), Y(best(y)), "b" if y % 3 == 0 else "a", 4.4)
+        if y % 3 == 0:
+            assert best(y) == y // 3
+            f.text(X(y), 143, str(y), size=12); f.text(18, Y(y // 3) + 4, str(y // 3), size=12)
+
+with Fig("middle", 160) as f:
+    h = {1: 0, 2: 0, 3: 1, 4: 2, 5: 2}
+    dark = {1, 2, 4}
+    P, Q = (lambda i: (70, 24 + 28 * (i - 1))), (lambda j: (186, 32 + 32 * j))
+    for i, j in h.items():
+        f.arrow(*P(i), *Q(j), cut=(8, 12))
+    for i in h:
+        f.dot(*P(i), "a" if i in dark else "c")
+    ring = [j for j in range(4) if all(i in dark for i in h if h[i] == j)]
+    assert ring == [0, 3]
+    for j in range(4):
+        f.dot(*Q(j), "b")
+        if j in ring:
+            x, y = Q(j); f.raw(f'<circle class="x" fill="none" cx="{x}" cy="{y}" r="10"/>')
+
+# ---------------------------------------------------------------- Which laws and which algebras answer each other?
+folder("dev.alg.closure.models-laws.two-lists")
+
+with Fig("sides", 150) as f:
+    f.text(62, 18, "laws", size=13); f.text(194, 18, "groups", size=13)
+    for i, (a, b) in enumerate(((30, 104), (62, 66), (100, 30))):
+        y = 34 + 40 * i
+        f.box(62 - a / 2, y, a, 26, "wash", 9); f.box(62 - a / 2, y, a, 26, "l", 9)
+        f.box(194 - b / 2, y, b, 26, "wash", 9); f.box(194 - b / 2, y, b, 26, "l", 9)
+        f.line(62 + a / 2 + 4, y + 13, 194 - b / 2 - 4, y + 13, "h")
+
+# ---------------------------------------------------------------- Is there always a reason why an operation cannot be built?
+folder("dev.alg.closure.pol-inv.a-reason-for-every-no")
+
+with Fig("rows", 126) as f:
+    rows = [(0, 1, 1, 0), (1, 1, 0, 0)]
+    X = lambda j: 92 + 34 * j
+    for i, r in enumerate(rows + [tuple(map(min, *rows))]):
+        y = 26 + 32 * i + (14 if i == 2 else 0)
+        for j, v in enumerate(r):
+            f.text(X(j), y, str(v))
+    f.line(74, 72, 212, 72)
+    f.text(50, 63, "∧")
+    for j in range(4):
+        f.box(X(j) - 12, 8, 24, 56, "h", 8)

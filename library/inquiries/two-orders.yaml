@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: table-of-your-own
+  title: A table of your own
+  question: |-
+    From a table that says which $x$ in $X$ fits which $y$ in $Y$ one gets closed subsets of $X$ and closed subsets of $Y$: ask for everything that fits, and ask back.
+
+    1. Make a table with at least five rows and five columns, from your own life or from a subject that you know. Find all closed sets of rows. Draw them, the larger ones above the smaller ones, and write to each the columns that belong to it.
+    2. Which rows can be left out so that the drawing keeps its shape? Which columns? Find a rule.
+    3. Let a finite lattice be given, that is, a finite ordered set in which every subset has a supremum and an infimum. Find a table whose closed sets of rows, ordered by inclusion, look like this lattice.
+    4. Choose two kinds of things from mathematics and say when they fit. Which sets are closed? Prove as much as you can. If you cannot find all of them, say what you know.
+  good:
+    - "The list of the closed sets is shown to be complete, and not only long."
+    - "The rule in the second part is proved, or it is said what is only observed."
+    - "In the last part the closed sets are described without going back to the table, for example as all subgroups or all lines."
+  note: |-
+    For the third part one may take all elements of the lattice as rows and as columns, and let $x$ fit $y$ if $x \le y$. A row can be left out if its element is the supremum of the elements strictly below it, and a column if its element is the infimum of those strictly above it. The table that is left is the smallest one. This is a theorem of Wille.
+  why: |-
+    *Which sets are closed?* The theorem on tables is the same for all of them. This question is new each time.
+- id: how-many-ways-to-close
+  title: In how many ways can one close?
+  question: |-
+    A closure operator $c$ on a set $X$ satisfies $A \subseteq c(A)$ and $c(c(A)) = c(A)$ for all subsets $A$ of $X$, and $A \subseteq B$ gives $c(A) \subseteq c(B)$.
+
+    1. Find all closure operators on a set with one element and on a set with two elements.
+    2. How many are there on a set with three elements? Find a way of counting that you can trust, and count in a second way as a test.
+    3. Some of them satisfy $c(\varnothing) = \varnothing$ and $c(A \cup B) = c(A) \cup c(B)$ for all $A$ and $B$. How many are these on two and on three elements? Show that they correspond to the relations on $X$ that are reflexive and transitive.
+    4. Two closure operators are of the same kind if one becomes the other when the elements of $X$ are renamed. How many kinds are there on three elements? What do you find interesting in the list?
+  good:
+    - "The counting is done in families of closed sets or in some other form that is easier than the maps themselves, and it is said why this counts the same."
+    - "Two ways of counting agree, or the difference is explained."
+    - "It is shown how the relation is found from the closure, and the closure from the relation."
+  note: |-
+    With one, two and three elements there are $2$, $7$ and $61$. Of these $1$, $4$ and $29$ have the property of the third part. For four elements the numbers are $2480$ and $355$.
+  why: |-
+    *Count what is easier.* A closure operator on three elements is a map between sets with eight elements. Its closed sets are only a family.
+- id: from-below-and-from-above
+  title: From below and from above
+  question: |-
+    On a set $X$ some rules are given. Each rule has a set of premises, which are elements of $X$, and one conclusion, also in $X$. A subset of $X$ is closed if it contains the conclusion of each rule whose premises it contains.
+
+    1. Show that there is a smallest closed set around each subset $A$. This is the closure from above.
+    2. Now build from below. Let $A_0 = A$, and let $A_{n+1}$ consist of $A_n$ and all conclusions of rules whose premises lie in $A_n$. Show that the union of all $A_n$ is the closure of $A$, if each rule has only finitely many premises.
+    3. Find rules for which the union of the $A_n$ is not closed. What can you do then? How long may it take?
+    4. Choose a subject and describe something in it by rules, for example the words that a grammar allows, what can be proved from some assumptions, or the positions of a game from which one player can win. What does "in $A_n$ but not in $A_{n-1}$" mean there? What can you prove by going through the steps?
+  good:
+    - "It is said where the finite number of premises is used."
+    - "The example in the third part is as small as possible, and it is shown which element is missing."
+    - "In the last part something is proved that one does not see at once from the description from above."
+  note: |-
+    For the third part one rule with infinitely many premises is enough. Take the numbers $0, 1, 2, \dots$ and one more element $\infty$, with the rules "from $n$ make $n + 1$" and "from all numbers make $\infty$". From $0$ one gets all numbers in the steps $1, 2, 3, \dots$, and $\infty$ needs one step after all of these. Whoever counts on in this way has begun to count with ordinal numbers.
+  why: |-
+    *Two descriptions of one set.* From above one sees at once that it is there. From below one sees what is in it.

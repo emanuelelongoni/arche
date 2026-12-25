@@ -8,8 +8,13 @@
   lean:
     path: lean/Arche/Developments/WallOfLamps/Claim1.lean
     declaration: Arche.Developments.WallOfLamps.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every set S of natural numbers. The time is counted in whole seconds.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Now for the lamps" and "What happens without lamp zero?"'
   claim: >-
@@ -19,8 +24,14 @@
   lean:
     path: lean/Arche/Developments/WallOfLamps/Claim2.lean
     declaration: Arche.Developments.WallOfLamps.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The first part is also proved by the argument of the page: the integers reached from S by adding and subtracting are the multiples
+      of one number d, and a number divides everything in S exactly when it divides everything that can be reached.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"It is not always so easy"'
   claim: >-
@@ -30,18 +41,30 @@
   lean:
     path: lean/Arche/Developments/WallOfLamps/Claim3.lean
     declaration: Arche.Developments.WallOfLamps.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The supremum and the infimum of two of the fractions are proved to be the larger and the smaller one. The last part holds for every
+      nonempty finite ordered set and is proved by adding one element at a time, with the least element for the empty set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Problem "A point that must stand still"
   claim: >-
     Let P be a complete lattice and f: P -> P order-preserving. Then the infimum m of all x with f(x) <= x satisfies f(m) = m. The map f(q) = (2q+1)/(2q+2) sends
-    the rational numbers in [0,1] into [1/2,3/4], is order-preserving there and has no fixed point among the rational numbers.
+    the rational numbers in [0,1] into [1/2,3/4], is order-preserving there and has no rational fixed point (it is not defined at -1).
   lean:
     path: lean/Arche/Developments/WallOfLamps/Claim4.lean
     declaration: Arche.Developments.WallOfLamps.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, the first one for every complete lattice and by the argument of the page. That f has no fixed point is proved for every rational
+      number except -1, where f is not defined. Also proved: f(q) = 1 - 1/(2q + 2), and f(q) = q exactly if q² = 1/2, which no rational number satisfies.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: Problem "Two one-way roads"
   claim: >-
@@ -50,5 +73,11 @@
   lean:
     path: lean/Arche/Developments/WallOfLamps/Claim5.lean
     declaration: Arche.Developments.WallOfLamps.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for any two sets and any two injective maps. Also proved: X minus A is g(Y minus f(A)), and exactly one map is f on A and the
+      inverse of g on X minus A. The fixed set is the intersection of all B with h(B) contained in B.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

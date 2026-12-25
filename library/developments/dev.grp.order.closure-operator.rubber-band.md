@@ -8,14 +8,14 @@ mathematics: dev.grp.order.closure-operator.rubber-band/mathematics.yaml
 assumes: []
 ---
 
-Drive some nails into a board, not all in one line, and stretch a rubber band around them. The region inside the band is convex: with any two points it contains the segment between them. And it is the smallest convex set around the nails. This means more than that its area is small. *Every* convex set that contains the nails contains the whole region.
+Drive some nails into a board, not all in one line, and stretch a rubber band around them. The region inside the band, its edge included, is convex: with any two points it contains the segment between them. And it is the smallest convex set around the nails. This means more than that its area is small. *Every* convex set that contains the nails contains the whole region.
 
 Now try the same with round discs. Take the four corners of a square. There is [a smallest disc][^discs] that covers them, if one goes by the radius. But push the disc a little to the side and make it a bit larger. It can still cover the four corners, and yet not contain the first disc.
 
 [^discs]: ![discs]
   The smallest disc around the corners of a square, and another disc around them that does not contain it.
 
-So among the convex sets around the nails there is one that lies in all the others, and among the discs there is none.
+So among the convex sets around the nails there is one that lies in all the others, and among the discs there is none. It would have to be the first one, since no other is so small.
 
 :::write guess line
 What can one do with convex sets that one cannot do with discs? Guess in one line what makes the difference.
@@ -25,9 +25,9 @@ What can one do with convex sets that one cannot do with discs? Guess in one lin
 
 Let us call the sets of some family *closed*. It may be the convex sets, the subspaces, the discs, whatever you like. We look for a smallest closed set around a set $A$, one that lies in every other closed set around $A$.
 
-There is only one candidate. A set that lies in all closed sets around $A$ lies in their intersection. So take the intersection of all closed sets around $A$. It contains $A$, and it is contained in each of them. There is just one question left: *is it closed?*
+There is only one candidate. A set that lies in all closed sets around $A$ lies in their intersection. And if it is itself one of them, then it contains their intersection. So it *is* the intersection. This one contains $A$, and it is contained in each closed set around $A$. There is just one question left: *is it closed?*
 
-For convex sets it is. If two points lie in each of the sets, so does the segment between them. For discs it is not. Two discs that overlap have a lens in common, and a lens is no disc.
+For convex sets it is. If two points lie in each of the sets, so does the segment between them. For discs it is not. Two discs that overlap, neither inside the other, have a lens in common, and a lens is no disc.
 
 :::atom grp.order.intersection-structure | Families closed under intersection
 Let $\mathcal F$ be a family of subsets of $X$ such that $X$ belongs to $\mathcal F$, and the intersection of any members of $\mathcal F$, finitely or infinitely many, belongs to $\mathcal F$. Its members are called *closed*.
@@ -38,7 +38,8 @@ Then for each $A \subseteq X$ there is a smallest closed set that contains $A$: 
 :::pause
 Why must the whole set $X$ be closed? And why is $\mathcal F$ a [complete lattice][^complete]?
 +++
-If $X$ were not closed, there might be no closed set at all around some $A$, and nothing to intersect.
+If $X$ were not closed, there would be no closed set at all around $A = X$.
+
 
 In $\mathcal F$ every family of closed sets has an infimum, its intersection. For the empty family this is $X$: all closed sets lie in it, and it is closed. And if each subset has an infimum, each has a supremum.
 :::
@@ -59,7 +60,7 @@ Write $c(A)$ for the smallest closed set around $A$. It is the convex hull, if t
 
 Three things are true in all these cases:
 
-- $A \subseteq c(A)$. Closing makes a set larger, or it leaves it.
+- $A \subseteq c(A)$. Closing makes a set larger, or leaves it as it is.
 - If $A \subseteq B$, then $c(A) \subseteq c(B)$.
 - $c(c(A)) = c(A)$. Who has closed the door cannot close it again.
 
@@ -84,18 +85,18 @@ Then the sets with $c(A) = A$ form a family that is closed under intersection, a
 :::pause
 Let $c$ be a closure operator, and let $C$ and $D$ satisfy $c(C) = C$ and $c(D) = D$. Show that $c(C \cap D) = C \cap D$. Which of the three properties do you use?
 +++
-Since $C \cap D \subseteq C$, the second property gives $c(C \cap D) \subseteq c(C) = C$. In the same way $c(C \cap D) \subseteq D$. So $c(C \cap D) \subseteq C \cap D$. The first property gives the other inclusion. For more than two sets the proof is the same.
+Since $C \cap D \subseteq C$, the second property gives $c(C \cap D) \subseteq c(C) = C$. In the same way $c(C \cap D) \subseteq D$. So $c(C \cap D) \subseteq C \cap D$. The first property gives the other inclusion. For more than two sets the proof is the same. And for none, that is for $X$ itself, $X \subseteq c(X)$ gives $c(X) = X$.
 :::
 
-So there are two ways to say the same thing. One names the closed sets. The other says how to close. You will meet both, and you may always pass from one to the other.
+So there are two ways to say the same thing. One names the closed sets. The other says how to close. You will meet both, and you may always pass from one to the other. Going there and back changes nothing: if one begins with a family $\mathcal F$, the sets with $c(A) = A$ are just the members of $\mathcal F$.
 
-You know more closures than you think. Let $X$ be the set of all sentences of some theory, and let $c(A)$ be the set of everything that can be proved from the sentences in $A$. An assumption follows from itself. With more assumptions one can prove no less. And what can be proved from proved theorems could already be proved from the assumptions. These are the three properties. The closed sets are the *theories*: whatever follows from their sentences belongs to them.
+You know more closures than you think. Let $X$ be the set of all sentences of some formal language, and let $c(A)$ be the set of everything that can be proved from the sentences in $A$. An assumption follows from itself. With more assumptions one can prove no less. And what can be proved from proved theorems could already be proved from the assumptions. These are the three properties. The closed sets are the *theories*: whatever follows from their sentences belongs to them.
 
 ::drills operator
 
 ## Two closed sets together
 
-The infimum of closed sets is their intersection. And the supremum? It is the smallest closed set around their union, $c(C \cup D)$. The union itself is seldom closed.
+The infimum of closed sets is their intersection. And the supremum? It is the smallest closed set around their union, $c(C \cup D)$. The union itself need not be closed.
 
 Take two nails $p$ and $q$. Each point alone is a convex set. The union $\{p, q\}$ is not convex. The rubber band around it is [the segment from $p$ to $q$][^joins]: infinitely many points belong to it that belong to neither of the two.
 
@@ -114,7 +115,7 @@ One inclusion is always true. Which one, and why?
 $c(A) \cup c(B) \subseteq c(A \cup B)$. For $A \subseteq A \cup B$ gives $c(A) \subseteq c(A \cup B)$, and the same holds for $B$.
 :::
 
-There are closures for which the equality holds. Closing a set of real numbers by [adding all limits of sequences](/read/dev.ana.near.limits.distances-alone) is one of them: if a sequence in $A \cup B$ converges, then infinitely many of its members lie in $A$, or infinitely many in $B$. Such closures belong to topology. In algebra it is the other way round. *What is interesting is what $A$ and $B$ make together and neither of them alone.*
+There are closures for which the equality holds. Closing a set of real numbers by [adding all limits of sequences](/read/dev.ana.near.limits.distances-alone) is one of them: if a sequence in $A \cup B$ converges, then infinitely many of its members lie in $A$, or infinitely many in $B$, and these alone already have the same limit. (It is a closure, for a limit of limits is itself a limit of elements of $A$: there are elements of $A$ as close to it as one likes.) The closures of topology are those with this equality and with $c(\varnothing) = \varnothing$. In algebra it is usually the other way round. *What is interesting is what $A$ and $B$ make together and neither of them alone.*
 
 ::drills union
 
@@ -125,7 +126,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "Smallest" means here: contained in all the others. It is not enough to be small in size.
 - There is a smallest closed set around every set exactly when intersections of closed sets are closed, the whole set included.
-- Closing makes larger, respects inclusion, and does nothing the second time. Every map with these three properties comes from a family of closed sets.
+- Closing never makes smaller, respects inclusion, and does nothing the second time. Every map with these three properties comes from a family of closed sets.
 - The closed sets form a complete lattice. Infima are intersections, and suprema are closures of unions.
 - Closing a union can give more than the union of the closures.
 :::
@@ -143,15 +144,15 @@ By the first property $A \subseteq c(A)$. By the third, $c(c(A)) = c(A)$, so $c(
 :::write which-families proof | Which of them can be closed?
 Which of these families of subsets have a smallest member around every subset?
 
-1. The convex subsets of the plane.
+1. The bounded convex subsets of the plane, and the whole plane. (*Bounded* means: contained in some disc.)
 2. The open subsets of $\mathbb{R}$: around each of their points they contain an open interval.
 3. The subsets of $\mathbb{N}$ that are finite or equal to $\mathbb{N}$.
 4. The transitive relations on a set $S$, as subsets of $S \times S$.
-5. The orders on a set $S$ with at least two elements, as subsets of $S \times S$.
+5. The orders on a set $S$ with at least two elements, as subsets of $S \times S$. (Two elements need not be comparable.)
 +++ hint
 For each family ask two questions: does the whole set belong to it? Do intersections belong to it, also of infinitely many?
 +++
-1. Yes. The plane is convex, and intersections of convex sets are convex.
+1. Yes. The plane belongs to it. An intersection of convex sets is convex, and it is bounded if one of them is. Otherwise all of them are the plane.
 2. No. The intersection of the open intervals from $-\frac1n$ to $\frac1n$ is $\{0\}$, and this is not open. There is no smallest open set around $\{0\}$.
 3. Yes. $\mathbb{N}$ belongs to it. An intersection in which a finite set occurs is finite, and otherwise it is $\mathbb{N}$.
 4. Yes. $S \times S$ is transitive. If $(x, y)$ and $(y, z)$ lie in all the relations, then so does $(x, z)$.
@@ -159,9 +160,9 @@ For each family ask two questions: does the whole set belong to it? Do intersect
 :::
 
 :::write fourteen proof | Fourteen sets
-Let $c$ be a closure operator on $X$. Begin with a subset $A$. You may close a set, or you may take its complement $X \setminus A$, as often as you like and in any order. How many different sets can arise?
+Let $c$ be a closure operator on $X$. Begin with a subset $A$. You may close a set, or you may take its complement $X \setminus A$, as often as you like and in any order.
 
-Write $kA$ for $c(A)$ and $nA$ for the complement of $A$.
+Write $kA$ for $c(A)$ and $nA$ for the complement of $A$. Read from right to left: $knkA$ means first close $A$, then take the complement, then close again.
 
 1. Show that $k n k n k n k A = k n k A$ for every $A$.
 2. Conclude that no more than $14$ different sets can arise, $A$ included.
@@ -173,7 +174,7 @@ For the first part, let $j = k n k n$, which is $k i$. Show $j j = j$ for all se
 1. Let $iB = n k n B$. From $nB \subseteq k n B$ one gets $iB \subseteq B$. If $B \subseteq C$, then $nB \supseteq nC$, so $knB \supseteq knC$, and $iB \subseteq iC$. Also $i i = n k n n k n = n k k n = i$, since $n n$ changes nothing.
 
    Now look at $k i k i B$. Since $i(k i B) \subseteq k i B$, closing gives $k i k i B \subseteq k k i B = k i B$. In the other direction $iB \subseteq k i B$, so $iB = i i B \subseteq i k i B$, and closing gives $k i B \subseteq k i k i B$. So $k i k i B = k i B$, that is $k n k n\, k n k n B = k n k n B$. Put $B = n k A$, so $nB = kA$ and $k n B = k k A = kA$. On the left one gets $k n k n k n k A$, and on the right $k n k A$.
-2. Two complements after each other cancel, and so does a second closing. So one has only to consider words in which $k$ and $n$ alternate. By the first part a word that contains $knknknk$ can be made shorter. What is left are the words without it:
+2. Two complements after each other cancel, and closing twice is the same as closing once. So one has only to consider words in which $k$ and $n$ alternate. By the first part a word that contains $knknknk$ can be made shorter. What is left are the words without it:
    $$\begin{aligned} & A,\ kA,\ nkA,\ knkA, \\ & nknkA,\ knknkA,\ nknknkA, \\ & nA,\ knA,\ nknA,\ knknA, \\ & nknknA,\ knknknA,\ nknknknA . \end{aligned}$$
-   These are $14$. On the real line, with the limits of sequences added, there are sets that give all fourteen. Kuratowski found this in 1922. But the proof has used nothing about the line.
+   These are at most $14$ different sets. On the real line, with the limits of sequences added, all fourteen can be different. One such $A$ consists of the numbers between $0$ and $1$, those between $1$ and $2$, the number $3$, and the fractions between $4$ and $5$. Kuratowski found this in 1922. But the proof has used nothing about the line.
 :::

@@ -134,7 +134,7 @@ We have seen two ways to describe the same operations. One lists the parts from 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The operations that can be composed from given ones are the term operations.
-- To show that something cannot be composed, find a property that the given operations have and that composing does not destroy.
+- To show that something cannot be composed, find a property that the given operations and the projections have, that composing does not destroy, and that this one does not have.
 - Every map from $\{0, 1\}^n$ to $\{0, 1\}$ with $n \ge 1$ can be composed from "not both". Take one machine for each position at which the lamp shall burn, and connect them with "or".
 - "And" and "or" give exactly the maps that respect the order and are not constant.
 - The term operations with $n$ places are the free algebra on $n$ generators for the laws of $A$. For a finite $A$ it is finite.

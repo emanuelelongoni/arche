@@ -246,7 +246,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): The theorem of Desargues as a law of calculation.
    - Joins: [What do the linear measurements of a space know about it?](linear.md#dual)
    - *For the writer:* This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators. Recall from lin.further.annihilators what is used, and translate the matrix language of grp.linear.points-and-hyperplanes. Picture: the figure of Desargues, ten points and ten lines, drawn twice, the second time with every point replaced by a line. Name duality. Say that the space and its dual are not the same: a choice is needed to compare them, and the group acts differently on both. Problem: x.geo.infinity.dual-desargues.
-5. **What do Pappus and Desargues know about numbers?** 4 atoms.
+5. **What do Pappus and Desargues know about numbers?** **Exists:** `dev.geo.projective.moulton.half-of-glass`. 4 atoms.
    - *Answer:* The theorem of Pappus says that the multiplication of the numbers is commutative. The theorem of Desargues says that there are numbers at all, as the next reading shows: there are planes made only of points and lines in which it is false. That three diagonal points lie on one line says that 1 + 1 = 0.
    - *Opening:* Bend some of the lines of the plane at the vertical axis, all by the same rule. Two points still determine one line. Which theorem of geometry is now false?
    - *Afterwards the reader can* translate a figure into a law of calculation

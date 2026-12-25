@@ -1111,3 +1111,11 @@ import Arche.Developments.SquaredPaper.Claim2
 import Arche.Developments.SquaredPaper.Claim3
 import Arche.Developments.SquaredPaper.Claim4
 import Arche.Developments.SquaredPaper.Claim5
+import Arche.Developments.HalfOfGlass.Claim1
+import Arche.Developments.HalfOfGlass.Claim2
+import Arche.Developments.HalfOfGlass.Claim3
+import Arche.Developments.HalfOfGlass.Claim4
+import Arche.Developments.HalfOfGlass.Claim5
+import Arche.Developments.HalfOfGlass.Claim6
+import Arche.Developments.HalfOfGlass.Claim7
+import Arche.Developments.HalfOfGlass.Claim8

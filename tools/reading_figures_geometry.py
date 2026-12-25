@@ -1011,3 +1011,75 @@ with Fig("root", 142) as f:
     for p, n, d in ((A, "A", (-3, 18)), (B, "B", (3, 18)), (F, "F", (0, 18)), (P, "P", (-7, -8))):
         f.dot(*p, "a", 3.2); label(f, p, f"_{n}_", *d)
     f.text(53, 134, "1", size=14); f.text(153, 134, "3", size=14); f.text(95, 84, "√3", size=14)
+
+
+# ---------------------------------------------------------------- what do Pappus and Desargues know about numbers?
+page("dev.geo.projective.moulton.half-of-glass")
+
+
+def glass(f, at, x0, x1, y0, y1):
+    """The glass to the right of the axis, and the axis itself."""
+    poly(f, [at(0, y0), at(x1, y0), at(x1, y1), at(0, y1)], "wash")
+    f.line(*at(0, y0), *at(0, y1), "h")
+
+
+def bent(f, at, m, b, x0, x1, kind="l"):
+    """The line of the glass plane with the slope m and the height b at the axis, from x0 to x1."""
+    q = [(x0, b + m * x0), (0, b), (x1, b + (2 * m if m < 0 else m) * x1)]
+    f.path("M" + "L".join(f"{u:.1f} {v:.1f}" for u, v in (at(*p) for p in q)), kind)
+
+
+with Fig("glass", 176) as f:
+    at = lambda x, y: (128 + 28 * x, 92 - 22 * y)
+    glass(f, at, -4, 4, -3.6, 3.8)
+    for m, b, x0, x1 in ((-1, 0, -3.6, 1.7), (-.5, 1.4, -4, 4), (-.3, 2.6, -4, 4), (.6, -1, -4, 4), (0, -2.6, -4, 4)):
+        bent(f, at, m, b, x0, x1)
+
+with Fig("bend", 226) as f:
+    at = lambda x, y: (202 + 20 * x, 144 - 20 * y)
+    glass(f, at, -9, 2.2, -3.6, 6.6)
+    O, A, B, C, A2, B2, C2, P, Q, R = [at(*p) for p in ((-9, 0), (-1, 0), (-3, 3), (-3, -3), (-5, 0), (-5, 2), (-7, -1), (-5, 6), (-3, 5), (1, 3))]
+    for q in ((O, A), (O, B), (O, C), (B, P), (A, B), (A2, P), (C, Q), (C2, Q), (C, R), (C2, R)):
+        f.line(*q[0], *q[1], "h")
+    poly(f, (A, B, C), "l"); poly(f, (A2, B2, C2), "l")
+    bent(f, at, -.5, 3.5, -5, 2.2)
+    f.path("M%.1f %.1fL%.1f %.1f" % (*at(0, 3.5), *R), "l", ' stroke-dasharray="3 3"')
+    for q, n, d, c in ((O, "O", (0, 18), "c"), (A, "A", (8, 16), "a"), (B, "B", (11, 0), "a"), (C, "C", (0, 18), "a"), (A2, "A′", (5, 18), "a"), (B2, "B′", (-14, 0), "a"), (C2, "C′", (-3, 18), "a"), (P, "P", (-11, 2), "b"), (Q, "Q", (9, -6), "b"), (R, "R", (0, -9), "b")):
+        f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:], *d)
+
+with Fig("pappus", 178) as f:
+    O, u, v = (18, 148), (1, 0), (.62, -.78)
+    on = lambda w, t: (O[0] + t * w[0], O[1] + t * w[1])
+    A, B, C = on(u, 60), on(u, 105), on(u, 210)
+    c2 = 40; b2 = c2 * 2; a2 = b2 * 1.75
+    A2, B2, C2 = on(v, a2), on(v, b2), on(v, c2)
+    f.line(*O, *on(u, 226), "l"); f.line(*O, *on(v, a2 + 12), "l")
+    for p, q in ((A, B2), (B, A2)):
+        f.line(*p, *q, "l")
+    for p, q in ((B, C2), (C, B2)):
+        f.line(*p, *q, "l")
+    dashed(f, A, C2); dashed(f, C, A2)
+    for q, n, d, c in ((O, "0", (-6, 16), "c"), (A, "A", (0, 18), "a"), (B, "B", (0, 18), "a"), (C, "C", (0, 18), "a"), (A2, "A′", (-13, 2), "a"), (B2, "B′", (-13, 2), "a"), (C2, "C′", (-13, 2), "a")):
+        f.dot(*q, c, 3.2); label(f, q, f"_{n[0]}_" + n[1:] if n != "0" else n, *d)
+
+with Fig("quad", 190) as f:
+    P, Q, R = (18, 176), (238, 158), (128, 92)
+    a, b, c, d = [mix((x, P), (y, Q), (z, R)) for x, y, z in ((.15, .15, .7), (-3 / 14, 3 / 14, 1), (3 / 14, -3 / 14, 1), (-.375, -.375, 1.75))]
+    p, q, r = cross(a, b, c, d), cross(a, c, b, d), cross(a, d, b, c)
+    for ps in ((a, b, p), (c, d, p), (a, c, q), (b, d, q), (a, d, r), (b, c, r)):
+        ps = sorted(ps); f.line(*ps[0], *ps[-1], "h")
+    for z, n, e in ((a, "a", (0, 18)), (b, "b", (10, -5)), (c, "c", (-10, -5)), (d, "d", (11, 0))):
+        f.dot(*z, "a", 3.2); label(f, z, f"_{n}_", *e)
+    for z in (p, q, r):
+        f.dot(*z, "b", 4)
+
+with Fig("seven", 184) as f:
+    M, r = (128, 112), 47
+    T = [(M[0] + 2 * r * math.sin(t), M[1] - 2 * r * math.cos(t)) for t in (0, 2 * math.pi / 3, 4 * math.pi / 3)]
+    m = [mix((.5, T[i]), (.5, T[(i + 1) % 3])) for i in range(3)]
+    poly(f, T, "l")
+    for i in range(3):
+        f.line(*T[i], *m[(i + 1) % 3])
+    f.path(f"M{M[0] - r} {M[1]}A{r} {r} 0 1 1 {M[0] + r} {M[1]}A{r} {r} 0 1 1 {M[0] - r} {M[1]}", "l")
+    for z in T + m + [M]:
+        f.dot(*z, "a")

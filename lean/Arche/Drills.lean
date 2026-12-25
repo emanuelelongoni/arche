@@ -282,3 +282,4 @@ import Arche.Drills.Items.NoNumberToDivide
 import Arche.Drills.Items.SevenTrees
 import Arche.Drills.Items.OffThePaper
 import Arche.Drills.Items.SquaredPaper
+import Arche.Drills.Items.HalfOfGlass

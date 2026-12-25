@@ -1,0 +1,44 @@
+id: set.match.eg-disc-and-square
+kind: example
+cluster: set-match
+status: draft
+title: A disc and a square, cut into two parts each
+gist: One part of a square stays where it is, the other is shrunk, and together they form a disc.
+body: |-
+  *The two maps*
+
+  Let $S=[-1,1]\times[-1,1]$ be a square and let $D$ be the disc of all points at distance at most $1$ from $0$. So $D\subseteq S$. Let $c=\frac1{\sqrt2}$. The corners of the smaller square $cS$ have the distance $1$ from $0$, so $cS\subseteq D$. Take $f:D\to S$ with $f(p)=p$ and $g:S\to D$ with $g(p)=cp$.
+
+  *The parts*
+
+  Shrinking again and again gives a descending sequence
+  $$S\supseteq D\supseteq cS\supseteq cD\supseteq c^2S\supseteq c^2D\supseteq\cdots$$
+  Only the point $0$ lies in all these sets. Let $A$ be the union of the sets $c^n(D\setminus cS)$ for $n\ge0$. These are the four round segments between a disc and the square inside it, in all sizes. Let $B$ consist of the sets $c^n(S\setminus D)$ for $n\ge0$ and the point $0$. These are the four corners between a square and the disc inside it, in all sizes. Then $A$ and $B$ are disjoint and
+  $$S=A\cup B .$$
+  If one leaves out the outermost corners, one gets $D$. What is left of $B$ is $cB$, since each corner has been replaced by the next smaller one. So $A$ and $cB$ are disjoint and
+  $$D=A\cup cB .$$
+  The part $A$ is not moved at all, and the part $B$ is made smaller by the factor $c$.
+
+  *A check with areas*
+
+  The square has the area $4$, the disc $\pi$. The factor $c$ halves areas. So $A$ has the area $(\pi-2)\left(1+\frac12+\frac14+\cdots\right)=2\pi-4$, and $B$ has the area $(4-\pi)\cdot2=8-2\pi$. The sum is $4$. With half of the area of $B$ the sum is $2\pi-4+4-\pi=\pi$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.match.two-parts
+  capability: apply
+  reason: The two parts come from the inclusion of the disc in the square and from a copy of the square inside the
+    disc.
+relations:
+- relation: illuminates
+  target: set.match.two-parts
+  reason: Both maps respect the shape of figures, so the parts do too.
+parts:
+- id: the-two-maps
+  title: The two maps
+- id: the-parts
+  title: The parts
+- id: a-check-with-areas
+  title: A check with areas

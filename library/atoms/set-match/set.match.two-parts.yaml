@@ -1,0 +1,26 @@
+id: set.match.two-parts
+kind: statement
+cluster: set-match
+status: draft
+title: Two injective maps cut two sets into two matching parts
+gist: If each of two sets can be mapped into the other, one map matches first parts and the other map matches second
+  parts.
+body: |-
+  Let $f:X\to Y$ and $g:Y\to X$ be injective maps. Then there are disjoint sets $X_1,X_2$ with $X_1\cup X_2=X$ and disjoint sets $Y_1,Y_2$ with $Y_1\cup Y_2=Y$ such that
+  $$f(X_1)=Y_1\qquad\text{and}\qquad g(Y_2)=X_2 .$$
+  So the map $h:X\to Y$ with $h(x)=f(x)$ for $x\in X_1$ and $h(x)=g^{-1}(x)$ for $x\in X_2$ is a bijection.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: The theorem on sizes is a consequence.
+relations:
+- relation: illuminates
+  target: set.size.schroeder-bernstein
+  reason: The bijection there consists of these two pieces.
+- relation: illuminates
+  target: grp.amenable.equidecomposable
+  reason: If the two maps move finitely many pieces by motions, the bijection does so too.

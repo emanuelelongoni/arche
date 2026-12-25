@@ -1,0 +1,50 @@
+id: set.match.missing-set.proof
+kind: proof
+cluster: set-match
+status: draft
+title: Disagree with each set about one element
+gist: The missing set disagrees with the set attached to x about one element that belongs to x alone.
+body: |-
+  *The idea*
+
+  A subset is known if one can say of each element whether it belongs to it. A set that differs from all $\varphi(x)$ must disagree with each of them about some element. Reserve for each $x$ an element of its own, at which the new set disagrees with $\varphi(x)$. The simplest reservation is $x$ itself.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. For $x\in X$ the element $\sigma(x)$ belongs to $D_\sigma$ if and only if it does not belong to $\varphi(x)$. Indeed, if $\sigma(x)\in D_\sigma$, then $\sigma(x)=\sigma(y)$ for some $y$ with $\sigma(y)\notin\varphi(y)$, and $y=x$ because $\sigma$ is injective. The converse is the definition. So $D_\sigma\ne\varphi(x)$ for every $x$.
+
+  *Step 2.* Part (a) holds. It is part (b) for the map $\sigma$ with $\sigma(x)=x$.
+
+  *Step 3.* Part (c) holds. The map $x\mapsto\{x\}$ is injective, so $|X|\le|\mathcal P(X)|$. A bijection $X\to\mathcal P(X)$ would have $D$ as a value, against (a). So every set $X$ is smaller than another one, and none is the largest. $\blacksquare$
+
+  *Remarks*
+
+  The proof is correct for the empty set. Then $\varphi$ has no values, and $D=\emptyset$ is a subset that it misses. For $X=\{1,2,3\}$ with $\varphi(1)=\{1,2\}$, $\varphi(2)=\emptyset$ and $\varphi(3)=\{1,3\}$ one finds $D=\{2\}$.
+
+  If one writes $X$ as a list and each $\varphi(x)$ as a row of zeros and ones, then $D$ is obtained by exchanging the signs on the diagonal of the table. In (b) one takes, instead of the diagonal, any other selection of one place in each row that uses no column twice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.match.missing-set
+requires:
+- atom: set.size.same-size
+  capability: apply
+  reason: Smaller means that there is an injective map and no bijection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: The set with a shift
+- id: s2
+  output: Part (a) holds.
+  title: The set itself
+- id: s3
+  output: Part (c) holds.
+  title: The sizes

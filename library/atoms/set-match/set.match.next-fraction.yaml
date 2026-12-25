@@ -1,0 +1,25 @@
+id: set.match.next-fraction
+kind: statement
+cluster: set-match
+status: draft
+title: One rule that walks through all fractions
+gist: A calculator that repeats one short formula shows every positive fraction once and none twice.
+body: |-
+  For $x>0$ let $\lfloor x\rfloor$ be the largest integer that is at most $x$. Let
+  $$x_1=1,\qquad x_{n+1}=\frac1{2\lfloor x_n\rfloor+1-x_n}\quad(n\ge1).$$
+
+  (a) The sequence $x_1,x_2,x_3,\ldots$ contains every positive rational number exactly once.
+
+  (b) Number the entries of the tree in [[set.size.calkin-wilf]] row by row, each row from left to right, beginning with the number $1$ for the root. Then $x_n$ is the entry with the number $n$. The children of the entry $n$ have the numbers $2n$ and $2n+1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.calkin-wilf
+  capability: read
+  reason: The sequence runs through the rows of this tree.
+relations:
+- relation: illuminates
+  target: set.size.countable-union
+  reason: Here the list of the fractions is given by a formula for the next term.

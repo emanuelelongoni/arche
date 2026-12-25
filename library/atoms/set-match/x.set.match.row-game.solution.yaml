@@ -1,0 +1,43 @@
+id: x.set.match.row-game.solution
+kind: solution
+cluster: set-match
+status: draft
+title: One sign for each row
+gist: Ben needs one place for each row that he must avoid if he has to answer at once, and far fewer if he sees
+  the whole table.
+body: |-
+  *The answer*
+
+  (a) Ben, if $k\le m$, and Anna, if $k>m$. (b) Ben wins exactly if $k<2^m$, provided that Anna chooses her table well. (c) Ben.
+
+  *The argument*
+
+  *Step 1.* In (a) Ben can force a win if $k\le m$, and Anna can if $k>m$. If $k\le m$, Ben answers in round $i\le k$ with the sign that is not at the place $i$ of Anna's $i$-th row. So his row differs from each row of the table. His other signs do not matter. If $k>m$, all signs of Ben are written after round $m$. Anna writes his row as her row $m+1$.
+
+  *Step 2.* In (b) Ben wins for every table if $k<2^m$, and Anna has a winning table if $k\ge2^m$. There are $2^m$ rows of $m$ signs. If $k<2^m$, some row is missing in the table, and Ben writes it. If $k\ge2^m$, Anna can write down all of them.
+
+  *Step 3.* In (c) Ben can force a win. In round $i$ he writes the sign that is not at the place $i$ of Anna's $i$-th row. So his row differs from all her rows, although she has infinitely many. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.match.row-game
+requires:
+- atom: set.match.missing-set
+  capability: reconstruct
+  reason: Differ from the i-th row at the i-th place.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) Ben can force a win if $k\le m$, and Anna can if $k>m$.
+  title: Answering at once
+- id: s2
+  output: In (b) Ben wins for every table if $k<2^m$, and Anna has a winning table if $k\ge2^m$.
+  title: Seeing the table first
+- id: s3
+  output: In (c) Ben can force a win.
+  title: The endless game

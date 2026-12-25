@@ -1,0 +1,51 @@
+id: x.set.match.one-more-club.solution
+kind: solution
+cluster: set-match
+status: draft
+title: Visit every club once
+gist: A new club takes from each old one a member that the earlier ones do not have.
+body: |-
+  *The answer*
+
+  (a) The even and the odd numbers. (b) Choose from each club a member that is in none of the earlier ones. (c) Yes, and such a set is uncountable.
+
+  *The argument*
+
+  *Step 1.* In (a) one can take the set of the even numbers and the set of the odd numbers. If a club has only finitely many members in common with each of the two, it has only finitely many members altogether, which is impossible.
+
+  *Step 2.* In (b) there is another club. Let $C_0,C_1,C_2,\ldots$ be the different members of $\mathcal C$. For each $n$ the set $C_n\setminus(C_0\cup\cdots\cup C_{n-1})$ is infinite, because $C_n$ has only finitely many members in common with each of the finitely many earlier clubs. So one can choose, one after the other, numbers $b_0<b_1<b_2<\cdots$ with $b_n\in C_n$ and $b_n\notin C_j$ for $j<n$; for example always the smallest possible number. Let $B=\{b_0,b_1,\ldots\}$. This is a club. If $b_n\in C_j$, then $n\le j$. So $B$ and $C_j$ have at most $j+1$ common members. In particular $B$ is not one of the $C_j$, since they are infinite.
+
+  *Step 3.* In (c) there is such a set, and it is uncountable. Order all sets of clubs that get along with each other by inclusion, beginning with a countably infinite one, for example the powers of the different prime numbers: $\{p,p^2,p^3,\ldots\}$ for each prime $p$. The union of a chain of such sets is one again, since any two clubs of the union lie in one member of the chain. By [[grp.order.zorn]] there is a maximal set of this kind that contains the given one. No club can be added to it. It is infinite, and by (b) it is not countable. $\blacksquare$
+
+  *Remarks*
+
+  So the clubs never come to an end in a list, although each step of the proof in (b) uses only a list. Whether an infinite system without room for another club must have the size of $\mathbb R$ cannot be decided by the usual axioms of set theory, if they are consistent. This is quoted here without proof.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.match.one-more-club
+requires:
+- atom: set.size.almost-disjoint
+  capability: compare
+  reason: The new club shows that a system without room for another one, if infinite, is uncountable.
+- atom: grp.order.zorn
+  capability: apply
+  reason: There is a largest system that contains a given one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In (a) one can take the set of the even numbers and the set of the odd numbers.
+  title: Two clubs
+- id: s2
+  output: In (b) there is another club.
+  title: Room after infinitely many
+- id: s3
+  output: In (c) there is such a set, and it is uncountable.
+  title: No room

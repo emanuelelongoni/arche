@@ -11,21 +11,21 @@ assumes: []
 Imagine a lamp for every real number. You are asked to switch on [all of them][^lamps]. But you are allowed only pictures in which *countably many* lamps are on, that is, no more than one can put on a list.
 
 [^lamps]: ![lamps]
-  Above, an allowed picture. Below, every lamp is on. The inspector looks only at the lamps with a mark and sees no difference.
+  A full dot is a lamp that is on. Above, an allowed picture. Below, every lamp is on. The inspector looks only at the lamps with a mark and sees no difference.
 
-An inspector comes to see whether you have done your work. The inspector cannot look at every lamp. They name finitely many, as many as they like, and look at these. That is no problem at all. You show a picture in which exactly these lamps are on, and the inspector leaves content. No inspector can ever tell your pictures from the state in which every lamp is on.
+An inspector comes to see whether you have done your work. The inspector cannot look at every lamp. They name finitely many, as many as they like, and look at these. That is no problem at all. You show a picture in which exactly these lamps are on, and the inspector leaves content. Whichever lamps an inspector names, you have a picture that they cannot tell from the state in which every lamp is on.
 
 So your pictures come as near to "all on" as can be. Now try to go there step by step. Show a first picture, a second, a third, and so on, so that each single lamp is on from some step on.
 
 It cannot be done. Whatever pictures you choose, all lamps that are ever on can be put on [one list][^union]. The real numbers cannot. So there is a lamp that is off in every one of your pictures.
 
-[^union]: Let the $n$-th picture have the list $a_{n1}, a_{n2}, a_{n3}, \dots$ Go through all these entries along the diagonals: $a_{11}, a_{12}, a_{21}, a_{13}, a_{22}, a_{31}, \dots$ So countably many lists make one list. That the real numbers cannot be listed is [a theorem of Cantor](/atom/top.trace.interval-uncountable).
+[^union]: Let the $n$-th picture have the list $a_{n1}, a_{n2}, a_{n3}, \dots$ Go through all these entries along the diagonals, $a_{11}, a_{12}, a_{21}, a_{13}, a_{22}, a_{31}, \dots$, and skip what is missing if a list comes to an end. So countably many lists make one list. That the real numbers cannot be listed is [a theorem of Cantor](/atom/top.trace.interval-uncountable).
 
 You are as near as can be, and there is no way there. How is that possible?
 
 ## The space of all pictures
 
-Let us say it with open sets. A picture is a function $x$ that gives each real number $t$ a value $x(t)$, which is $1$ if the lamp $t$ is on and $0$ if it is off. The set $X$ of all pictures is a product, with one coordinate for each lamp. [An open set around a picture][^open] $x$ is a set that contains, for some finite list of lamps, all pictures that agree with $x$ at these lamps. This is the inspector.
+Let us say it with open sets. A picture is a function $x$ that gives each real number $t$ a value $x(t)$, which is $1$ if the lamp $t$ is on and $0$ if it is off. The set $X$ of all pictures is a product, with one coordinate for each lamp. [An open set around a picture][^open] $x$ always contains, for some finite list of lamps, all pictures that agree with $x$ at these lamps. This is the inspector.
 
 [^open]: More exactly: a set $U$ of pictures is open if for each $x$ in $U$ there are finitely many lamps such that every picture that agrees with $x$ at these lamps is in $U$. This is the product topology. [How many coordinates may an open set restrict?](/read/dev.top.built.product-map.all-coordinates)
 
@@ -35,9 +35,10 @@ Let $A$ be the set of all pictures with countably many lamps on, and let $u$ be 
 - No sequence in $A$ converges to $u$. For a sequence of pictures converges if and only if [each lamp][^each] finally stays as it is in the limit.
 
 [^touch]: A point touches a set if every open set around the point contains a point of the set. The *closure* consists of all points that touch it. [Which points does a set touch?](/read/dev.top.nearness.touching.from-outside)
+
 [^each]: A sequence in a product converges if and only if all its coordinates do. A sequence of $0$s and $1$s converges if and only if it is constant from some place on.
 
-The second argument shows even more. If a sequence in $A$ converges to any picture $x$ at all, then only lamps of the one common list can be on in $x$. So $x$ is in $A$ again. Seen with sequences, the set $A$ has no edge. They never lead out of it. But $A$ is not closed.
+The second argument shows even more. If a sequence in $A$ converges to any picture $x$ at all, then only lamps of the one common list can be on in $x$. So $x$ is in $A$ again. Sequences in $A$ never lead out of $A$. But $A$ is not closed.
 
 :::pause
 Suppose that there are lamps only for the numbers $1, 2, 3, \dots$, and that only finitely many may be on. Is there a sequence of allowed pictures that converges to "all on"?
@@ -49,11 +50,11 @@ Yes. In the $n$-th picture let the lamps $1, 2, \dots, n$ be on. The lamp $k$ is
 
 ## Where a sequence is enough
 
-With a lamp for every whole number a sequence is enough. What is the difference? A sequence has a first step, a second step, and so on. It can satisfy a list of inspectors, one after the other. So everything depends on this: is there a *list* of open sets around the point, so that whoever satisfies all sets of the list satisfies every open set?
+With a lamp for every whole number a sequence is enough. What is the difference? A sequence has a first step, a second step, and so on. It can satisfy a list of inspectors, one after the other. So it will help if there is a *list* of open sets around the point that is good enough: every open set around the point contains one of the list.
 
 Such a list is called [a countable local base][^local]. With lamps for $1, 2, 3, \dots$ it exists. Its $n$-th member is the set of all pictures that agree with the given one at the lamps $1, \dots, n$.
 
-[^local]: A *local base* at $x$ is a family of open sets around $x$ such that every open set around $x$ contains one of them. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ around $x$ form one. [What do countable lists buy?](/read/dev.top.base.construct.countable-lists)
+[^local]: *Countable* means that it can be put on a finite or infinite list. A *local base* at $x$ is a family of open sets around $x$ such that every open set around $x$ contains one of them. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ around $x$ form one. [What do countable lists buy?](/read/dev.top.base.construct.countable-lists)
 
 :::atom top.filters.first-countable | Where sequences suffice
 Let $X$ be a space in which every point has a countable local base.
@@ -81,18 +82,18 @@ Now the three statements are quickly shown.
 *Closed sets.* A set is closed if and only if it is equal to its closure. By the first statement the closure consists of all limits of sequences in the set.
 
 :::pause
-Which half of the second statement holds in every space, with or without local bases? And which half of the first?
+Which half of the second statement holds in every space, with or without countable local bases? And which half of the first?
 +++
-If $f$ is continuous at $x$, then $f(x_n) \to f(x)$ whenever $x_n \to x$, in every space. And the limit of a sequence in $A$ lies in the closure of $A$, in every space. In both proofs no point had to be chosen. The list is needed only for the way back, where a sequence must be *found*.
+If $f$ is continuous at $x$, then $f(x_n) \to f(x)$ whenever $x_n \to x$, in every space. And the limit of a sequence in $A$ lies in the closure of $A$, in every space. In both proofs no point had to be chosen. The list is used only for the way back, where a sequence must be *found*.
 :::
 
 ::drills lists
 
 ## A function that deceives every sequence
 
-In the space with a lamp for every real number there is no countable local base at $u$. This follows from the theorem, since its first statement fails. It is good to see it directly as well. Suppose that somebody gives you a list $B_1, B_2, \dots$ of open sets around $u$. For each $B_n$ there are finitely many lamps such that $B_n$ contains all pictures in which these are on. All these lamps together can be listed. So there is a lamp $t$ that is not among them. The pictures in which the lamp $t$ is on form an open set around $u$. But it contains none of the $B_n$. For in $B_n$ there is a picture in which only the finitely many lamps for $B_n$ are on, and there the lamp $t$ is off.
+In the space with a lamp for every real number there is no countable local base at $u$. This follows from the proof of the first statement. It uses the list only at the point $x$ itself, so with a list at $u$ some sequence in $A$ would converge to $u$. It is good to see it directly as well. Suppose that somebody gives you a list $B_1, B_2, \dots$ of open sets around $u$. For each $B_n$ there are finitely many lamps such that $B_n$ contains all pictures in which these are on. All these lamps together can be listed. So there is a lamp $t$ that is not among them. The pictures in which the lamp $t$ is on form an open set around $u$. But it contains none of the $B_n$. For in $B_n$ there is a picture in which only the finitely many lamps for $B_n$ are on, and there the lamp $t$ is off.
 
-This makes it possible to deceive all sequences at once. Take only the pictures in $A$ and the one picture $u$, as a part $Y$ of $X$. Let
+This makes it possible to deceive all sequences at once. Take only the pictures in $A$ and the one picture $u$, as a part $Y$ of $X$. Define a real function $f$ on $Y$ by
 
 $$f(x) = 0 \; \text{ for } x \text{ in } A, \qquad f(u) = 1 .$$
 
@@ -103,12 +104,14 @@ Let $x_n \to x$ in $Y$. If $x$ is in $A$, then only finitely many $x_n$ can be $
 [^calculus]: In calculus it is a theorem that such a function is continuous. The proof there chooses a point nearer than $\frac 1n$ for each $n$. This is the countable local base at work, though nobody mentions it.
 
 :::note
-*Enough, but not necessary.* A space may have a point without a countable local base, and sequences may still see everything there. The first problem below has such a point. So do not read the theorem backwards.
+*Enough, but not necessary.* A space may have a point without a countable local base, and sequences may still see everything there. The star among the problems at the end has such a point. So do not read the theorem backwards.
 :::
 
 ::drills deceive
 
-What shall we do in the spaces where sequences are blind? The trouble was not the idea of approaching. It was that a sequence has only countably many steps. The inspectors were finite sets of lamps, and there are far too many of these for a list. So let the inspectors themselves be the steps. This leads to nets, and [we have met them][^nets]. Or let us forget the steps altogether, and speak only of what is asked for in the end. This leads to filters, and to the next page.
+What shall we do in the spaces where sequences are blind? The trouble was not the idea of approaching. It was that a sequence has only countably many steps. The inspectors were finite sets of lamps, and there are far too many of these for a list. So let the inspectors themselves be the steps. This leads to nets, and [we have met them][^nets]. Or let us forget the steps altogether, and keep only a record of the sets in which one finally stays. This leads to filters, and to [the next page][^next].
+
+[^next]: [What does a limit remember of a family?](/read/dev.top.filters.filters-suffice.close-enough)
 
 [^nets]: [What replaces sequences when sequences are not enough?](/read/dev.top.net.recover.stages)
 
@@ -123,7 +126,7 @@ Let $B_1, B_2, \dots$ be a local base at $x$, with the last set repeated if ther
 
 The sequence converges to $x$: if $U$ is an open set around $x$, then $B_k \subseteq U$ for some $k$, and for $n \ge k$ we have $x_n \in V_n \subseteq V_k \subseteq B_k \subseteq U$. But no $f(x_n)$ lies in $W$, so $f(x_n)$ does not converge to $f(x)$. This contradicts the assumption.
 
-Without a countable local base one can still choose a point for *each* open set around $x$. But these choices do not form a sequence, and a list of some of them **need not converge to $x$**, because an open set around $x$ need not contain any set of the list.
+Without a countable local base one can still choose a point for *each* open set around $x$. But these choices do not form a sequence, and a sequence of some of them need not converge to $x$, because an open set around $x$ need not contain any set of the list.
 :::
 
 ## What to take with you
@@ -131,23 +134,23 @@ Without a countable local base one can still choose a point for *each* open set 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A sequence can meet a list of demands, one after the other. More than that it cannot do.
+- A sequence can meet a list of demands, one after the other. If there are too many demands for a list, there may be no sequence that meets them all.
 - If each point has a countable local base, then sequences find the closure of every set and test every function for continuity.
 - The proof: make the sets of the base shrink, and choose one point from each.
-- In other spaces a point can touch a set without being the limit of any sequence in it.
-- From a limit to a statement on open sets one gets in every space. The way back needs a list.
+- In some other spaces a point can touch a set without being the limit of any sequence in it.
+- From a limit to a statement on open sets one gets in every space. For the way back a list is enough, and without one it can fail.
 :::
 
 ## Problems
 
 :::write fan proof | A star with infinitely many arms
-Let $S$ be the set of the numbers $0, 1, \frac 12, \frac 13, \dots$, as a part of the line. Take infinitely many copies $S_1, S_2, S_3, \dots$ of it side by side, and glue all the zeros to one point $p$, and nothing else. Show that $p$ has no countable local base. Show that nevertheless each point in the closure of a set $A$ is the limit of a sequence in $A$.
+Let $S$ be the set of the numbers $0, 1, \frac 12, \frac 13, \dots$, as a part of the line. Take infinitely many copies $S_1, S_2, S_3, \dots$ of it side by side, and glue all the zeros to one point $p$, and nothing else. A set is open if its part in each arm is open in this arm. Show that $p$ has no countable local base. Show that nevertheless each point in the closure of a set $A$ is the limit of a sequence in $A$.
 +++ hint
 What does an open set around $p$ look like in each arm? Given a list $U_1, U_2, \dots$ of such sets, take away one point from each $U_k$, in the $k$-th arm.
 +++ hint
 If $p$ touches $A$ and is not in $A$, can every arm have an open set around $0$ without points of $A$?
 +++
-A set $U$ that contains $p$ is open if and only if it contains in each arm all but finitely many of the numbers $\frac 1n$. How many are missing may be different in each arm. Every set without $p$ is open.
+In one arm each point $\frac 1n$ is open by itself, and an open set around $0$ contains all but finitely many of the $\frac 1n$. So a set $U$ that contains $p$ is open if and only if it contains in each arm all but finitely many of the numbers $\frac 1n$. How many are missing may be different in each arm. Every set without $p$ is open.
 
 Let $U_1, U_2, \dots$ be open sets around $p$. For each $k$ choose a point $x_k \ne p$ of $U_k$ in the $k$-th arm. Let $U$ be the whole space without all $x_k$. In each arm one point is missing, so $U$ is an open set around $p$. It contains no $U_k$, because $x_k$ lies in $U_k$. So the $U_k$ do not form a local base.
 
@@ -167,7 +170,7 @@ Limits of sequences in $A$ are in $A$ again. So the second step gives nothing ne
 :::
 
 :::write dirichlet proof | Limits of limits
-Let $X$ be the set of all functions from the real numbers to the real numbers, with a coordinate for each real number. So $f_n \to f$ means that $f_n(t) \to f(t)$ for each $t$. Let $C$ be the set of the continuous functions in $X$. Show that every function whatever lies in the closure of $C$. Let $g(t) = 1$ if $t$ is a fraction of whole numbers, and $g(t) = 0$ if not. Show that for each $m$ the functions $\cos(m!\,\pi t)^{2n}$ converge for $n \to \infty$, and that their limits converge to $g$ for $m \to \infty$.
+Let $X$ be the set of all functions from the real numbers to the real numbers, with the product topology, one coordinate for each real number. So $f_n \to f$ means that $f_n(t) \to f(t)$ for each $t$. Let $C$ be the set of the continuous functions in $X$. Show that every function whatever lies in the closure of $C$. Let $g(t) = 1$ if $t$ is rational, and $g(t) = 0$ if not. Show that for each $m$ the functions $\bigl(\cos(m!\,\pi t)\bigr)^{2n}$ converge for $n \to \infty$, and that their limits converge to $g$ for $m \to \infty$.
 +++ hint
 How can one find a continuous function with given values at finitely many places?
 +++ hint
@@ -177,7 +180,7 @@ Let $f$ be any function. An open set around $f$ contains, for some finitely many
 
 The number $\cos(m!\,\pi t)$ is $1$ or $-1$ if $m!\,t$ is a whole number, and otherwise its absolute value is smaller than $1$. So for $n \to \infty$ the powers converge to $g_m(t)$, where $g_m(t) = 1$ if $m!\,t$ is a whole number, and $g_m(t) = 0$ if not.
 
-If $t = \frac pq$ with whole numbers $p$ and $q > 0$, then $m!\,t$ is a whole number for all $m \ge q$. So $g_m(t) = 1$ from there on. If $t$ is not a fraction, then $m!\,t$ is never a whole number, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
+If $t = \frac pq$ with whole numbers $p$ and $q > 0$, then $m!\,t$ is a whole number for all $m \ge q$, since $q$ divides $m!$. So $g_m(t) = 1$ from there on. If $t$ is not rational, then $m!\,t$ is never a whole number, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
 
-So $g$ is reached from the continuous functions in two steps. It is a theorem, which we do not prove here, that no single sequence of continuous functions converges to $g$. With sequences it can make a difference whether one goes once or twice. The closure is reached at one stroke.
+So $g$ is reached from the continuous functions in two steps. It is a theorem, which we do not prove here, that no single sequence of continuous functions converges to $g$. With sequences it can make a difference whether one goes once or twice. With the closure it makes none: the closure of a closure is the closure.
 :::

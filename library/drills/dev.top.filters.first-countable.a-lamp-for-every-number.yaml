@@ -12,9 +12,9 @@ piles:
       load: 2, belief: A set comes near "all on" only if it contains pictures with almost all lamps on.}
     form: choice
     many: true
-    question: There is a lamp for every real number. A picture says for each lamp whether it is on or off. An open set around
-      a picture contains, for some finitely many lamps, all pictures that agree with it at these lamps. In which of these
-      sets of pictures does every open set around "all lamps on" contain a picture?
+    question: There is a lamp for every real number. A picture says for each lamp whether it is on or off. A set of pictures
+      is open if for each picture in it there are finitely many lamps such that all pictures that agree with it at these
+      lamps are in the set. In which of these sets of pictures does every open set around "all lamps on" contain a picture?
     options:
     - only finitely many lamps are on
     - at most ten lamps are on
@@ -36,10 +36,12 @@ piles:
       too, then uncountably many are off. In the second case eleven lamps are too many. In the fourth it is enough to look
       at the lamp $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SequencesSee.lean
       declaration: Arche.Drills.Items.SequencesSee.touch_all_on
-      scope: To be written.
+      scope: 'For each of the five sets it is decided whether every open set around "all lamps on" contains a picture from
+        it: the first, the third and the fifth do, the second and the fourth do not. The open sets are those of the product
+        topology, and their description by finitely many lamps is proved.'
   - id: dev.top.filters.first-countable.a-lamp-for-every-number/which-sequences-converge
     marks: {purpose: converge-in-each-coordinate, capability: apply, about: [top.built.product-map], needs: [], world: lamps,
       load: 2, belief: 'If ever new lamps go on and off, the pictures cannot converge.'}
@@ -69,10 +71,12 @@ piles:
       the limit is "all off". In the fourth every lamp changes at each step. In the last the lamp $\tfrac12$ is on in every
       second picture only.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SequencesSee.lean
       declaration: Arche.Drills.Items.SequencesSee.which_sequences_converge
-      scope: To be written.
+      scope: The first three sequences converge, to "all on", to the picture with exactly the lamps t <= 0 on, and to "all
+        off". The last two converge to no picture, whether or not "between" includes the ends. The criterion for convergence
+        that the question states is proved for the product topology.
 - name: lists
   title: Is there a list?
   show: 1
@@ -89,8 +93,8 @@ piles:
       open set around $x$ contains one of them. In which of these spaces does every point have one?
     options:
     - the plane
-    - pictures of lamps for $1, 2, 3, \dots$; an open set around a picture contains, for some finitely many lamps, all pictures
-      that agree with it there
+    - pictures of lamps for $1, 2, 3, \dots$; a set is open if for each picture in it there are finitely many lamps such
+      that all pictures that agree with it there are in the set
     - the same with a lamp for every real number
     - the real numbers, where every set is open
     - the real numbers, where a set is open if it is empty or misses only countably many numbers
@@ -108,19 +112,21 @@ piles:
       take the pictures that agree with $x$ at the first $n$ lamps. If all sets are open, the one set $\lbrace x \rbrace$
       is enough. With a lamp for every real number, countably many open sets speak of countably many lamps only, and a condition
       on another lamp gives an open set that contains none of them. In the last space let countably many open sets around
-      $x$ be given. Their common part still misses only countably many numbers. Take away from the line one point of it
-      other than $x$. This is an open set that contains none of the given ones.
+      $x$ be given. Their common part still misses only countably many numbers, so it has points other than $x$. Take away
+      from the line one point of it other than $x$. This is an open set that contains none of the given ones.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SequencesSee.lean
       declaration: Arche.Drills.Items.SequencesSee.which_have_lists
-      scope: To be written.
+      scope: In the first, the second and the fourth space every point has a countable local base, the one named in the
+        explanation. In the third and the fifth no point has one, and for any countable family of open sets around a point
+        an open set around it that contains none of them is given.
 - name: deceive
   title: Can one trust the sequences?
   show: 1
   place: after the note on enough and necessary
-  note: '*Ask about the source.* What the target is like plays no part. What counts is whether each point of the source
-    has a list of open sets that is good enough.'
+  note: '*Try to prove it.* Suppose that $f$ is not continuous at $x$, and look for a sequence that shows it. What do you
+    need in order to find one?'
   items:
   - id: dev.top.filters.first-countable.a-lamp-for-every-number/when-sequences-decide
     marks: {purpose: sequences-test-continuity, capability: recognise, about: [top.filters.first-countable], needs: [],
@@ -145,14 +151,17 @@ piles:
     - 0
     - 2
     - 3
-    explanation: A space with a distance has countable local bases, namely balls with the radii $\tfrac1n$, and a countable
+    explanation: 'A space with a distance has countable local bases, namely balls with the radii $\tfrac1n$, and a countable
       base contains a countable local base at each point. So sequences are enough in the first and the third case. If every
       set of $X$ is open, every function is continuous. In the second case let $X$ be the real numbers, where a set is open
       if it is empty or misses only countably many numbers. There a sequence converges to $x$ only if it is $x$ from some
       place on, so every function to the usual line passes the test, also those that are not continuous. This is an example
-      for the last case too, since there only constant functions to the line are continuous.
+      for the last case too: each sequence has at most one limit there, and only constant functions to the line are continuous.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SequencesSee.lean
       declaration: Arche.Drills.Items.SequencesSee.when_sequences_decide
-      scope: To be written.
+      scope: In the first, the third and the fourth case the function is continuous, for all spaces X and Y of the kind
+        named. The second and the last case are refuted by the identity from the real numbers, where a set is open if it
+        is empty or misses only countably many numbers, to the usual line. In this space limits of sequences are unique,
+        every function to the line passes the test, and only the constant ones are continuous.

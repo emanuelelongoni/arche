@@ -12,8 +12,17 @@
   lean:
     path: lean/Arche/Developments/CloseEnough/Claim1.lean
     declaration: Arche.Developments.CloseEnough.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for all sets, spaces, filter bases and maps. The four families are proved to be filter bases,
+      and their limits are proved equal to the sentences with open sets, for values in any space, and to the definitions
+      with epsilon for real values; the functions of t are taken as defined on the whole line. Proved as well: the open
+      sets around x generate the neighbourhoods of x. The images f(S) are refuted by one example, a map from one point to
+      two.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Filters see everything"'
   claim: 'With X, A, u as on the page on sequences (functions from R to {0,1}, countably many values 1, the constant 1):
@@ -26,8 +35,15 @@
   lean:
     path: lean/Arche/Developments/CloseEnough/Claim2.lean
     declaration: Arche.Developments.CloseEnough.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The pictures are functions from the real numbers to {0,1} with the product topology. The statements
+      on closure, continuity, Hausdorff spaces and initial topologies hold for all spaces; the last one holds for every
+      filter, proper or not, and the initial topology is the coarsest one for which the given functions are continuous.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Which demands can be met together?" and the note on ideals'
   claim: For a non-empty set X and a family S of subsets, some proper filter contains S if and only if any finitely many
@@ -37,8 +53,14 @@
   lean:
     path: lean/Arche/Developments/CloseEnough/Claim3.lean
     declaration: Arche.Developments.CloseEnough.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The ideal is an ideal of Mathlib's ring of all subsets of X, whose sum and product are proved
+      to be the symmetric difference and the intersection. X may be empty in this part, and the filter need not be proper.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: The proof "Touching and filters" (second part) and the problem "One proof for all limits"
   claim: If F is a proper filter that contains A and converges to x and f is continuous at x, then f_*F is a proper filter
@@ -47,8 +69,14 @@
   lean:
     path: lean/Arche/Developments/CloseEnough/Claim4.lean
     declaration: Arche.Developments.CloseEnough.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for all spaces and maps. The limit of the sum is proved for every filter, proper or not. The
+      list of the theorems of calculus that are cases of it is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The problem "Almost always"
   claim: The sets S of positive integers for which (number of elements of S up to n)/n -> 1 form a proper filter. The sequence
@@ -56,8 +84,14 @@
   lean:
     path: lean/Arche/Developments/CloseEnough/Claim5.lean
     declaration: Arche.Developments.CloseEnough.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, with the positive integers as index set and the limit of the quotient written with epsilon.
+      The usual convergence that is refuted is the one to any real number.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The problem "Can convergence tell two topologies apart?"
   claim: If for two topologies on X the same proper filters converge to the same points, the topologies are equal. For the
@@ -67,5 +101,12 @@
   lean:
     path: lean/Arche/Developments/CloseEnough/Claim6.lean
     declaration: Arche.Developments.CloseEnough.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The first and the third part hold for all sets. For the second part it is proved as well that
+      the convergent sequences are those that are constant from some place on, and that {0} is open for the discrete topology
+      only. A topology comes from a distance if its open sets are those that contain a ball around each of their points.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -943,12 +943,12 @@ with Fig("lamps", 104) as f:
 # Sets that shrink towards a point, and a point chosen from each.
 with Fig("shrink", 156) as f:
     c = (150, 80)
-    for k, r in enumerate((70, 48, 31, 18)):
+    for k, r in enumerate((70, 52, 34, 15)):
         ring(f, c[0], c[1], r)
         t = (.47, .66, .4, .6)[k]
-        q = (70, 48, 31, 18, 6)[k + 1]
+        q = (70, 52, 34, 15, 4)[k + 1]
         f.dot(*on_circle(c, (r + q) / 2, [t])[0], "c", 3.4)
-        f.text(c[0] + r * .74 + 11, c[1] - r * .74 - 1, f"_V_{'₁₂₃₄'[k]}", size=12) if k < 3 else None
+        f.text(c[0], c[1] - r + 13, f"_V_{'₁₂₃₄'[k]}", size=12) if k < 3 else None
     f.dot(*c, "a", 4)
 
 # ---------------------------------------------------------------- What does a limit remember of a family?

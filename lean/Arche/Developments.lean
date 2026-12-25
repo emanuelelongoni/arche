@@ -817,3 +817,14 @@ import Arche.Developments.TwoClimbers.Claim2
 import Arche.Developments.TwoClimbers.Claim3
 import Arche.Developments.TwoClimbers.Claim4
 import Arche.Developments.TwoClimbers.Claim5
+import Arche.Developments.SequencesSee.Claim1
+import Arche.Developments.SequencesSee.Claim2
+import Arche.Developments.SequencesSee.Claim3
+import Arche.Developments.SequencesSee.Claim4
+import Arche.Developments.SequencesSee.Claim5
+import Arche.Developments.CloseEnough.Claim1
+import Arche.Developments.CloseEnough.Claim2
+import Arche.Developments.CloseEnough.Claim3
+import Arche.Developments.CloseEnough.Claim4
+import Arche.Developments.CloseEnough.Claim5
+import Arche.Developments.CloseEnough.Claim6

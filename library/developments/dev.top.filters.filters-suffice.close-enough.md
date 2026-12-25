@@ -10,7 +10,7 @@ assumes: []
 
 Calculus is full of limits, and each kind comes with its own definition. There is one for $n \to \infty$, one for $t \to \infty$, one for $t \to 0$, and one for $t \to 0$ from the right. Each time there is a new game with $N$, with $r$ or with $\delta$. How many definitions does one have to learn?
 
-One. Read these lines slowly.
+One is enough. Read these lines slowly.
 
 - $a_n \to y$: for every open set $V$ around $y$ there is an $N$ such that $a_n$ lies in $V$ for all $n$ in $\lbrace N, N + 1, \dots \rbrace$.
 - $f(t) \to y$ for $t \to \infty$: for every open set $V$ around $y$ there is an $r$ such that $f(t)$ lies in $V$ for all $t$ in $(r, \infty)$.
@@ -19,19 +19,19 @@ One. Read these lines slowly.
 It is the same sentence three times: *for every open set $V$ around $y$ there is a set $B$ in a certain family, such that $f$ sends all of $B$ into $V$.* What changes is only [the family][^families]. It says what "far enough" or "close enough" means.
 
 [^families]: ![families]
-  Four families, with three sets of each. In each of them the sets shrink, and nobody asks where to.
+  Four families, with three sets of each. In each of them the sets shrink. Hollow circles are left out, and the full dot is $0$.
 
 :::pause
-Fill in the family for the ordinary limit $f(t) \to y$ for $t \to 0$, where the value at $0$ itself does not count. Then invent a family for a limit that you have never seen in a book.
+Why does the last family in the picture belong to the ordinary limit $f(t) \to y$ for $t \to 0$? Then invent a family for a limit that you have never seen in a book.
 +++
-The sets $(-r, r)$ without the point $0$, for all $r > 0$.
+The sets are $(-r, r)$ without the point $0$, for all $r > 0$. So $f(t)$ is to lie in $V$ for all $t \ne 0$ that are nearer than $r$ to $0$. The value at $0$ itself does not count.
 
-There are many answers to the second question. One may take the sets of all $(s, t)$ in the plane with $s > r$ and $t > r$. This is the limit of $f(s, t)$ when both numbers tend to infinity, with no rule which goes first. Or take all sets of whole numbers $n$ that are divisible by $1, 2, \dots, k$. Then the sequence $a_n$ is asked only at places that become more and more divisible.
+There are many answers to the second question. One may take the sets of all $(s, t)$ in the plane with $s > r$ and $t > r$. This is the limit of $f(s, t)$ when both numbers tend to infinity, with no rule which goes first. Or take, for each $k$, the set of all positive whole numbers that are divisible by each of $1, 2, \dots, k$. Then the sequence $a_n$ is asked only at places that become more and more divisible.
 :::
 
 ## Which families are allowed?
 
-May the family be anything? Let us see what we want to do with it. The first theorem on limits says that a function has only one. Suppose that $f$ tends to $y$ and also to $z$, and that there are open sets $V$ around $y$ and $W$ around $z$ without a common point. Then $f$ sends some set $B$ of the family into $V$ and some set $B'$ into $W$. A point that lies in both $B$ and $B'$ would be sent into both, and that cannot be. So we need that $B$ and $B'$ always have a common point.
+May the family be anything? Let us see what we want to do with it. The first theorem on limits says that a real function has at most one. Suppose that $f$ tends to $y$ and also to $z$, and that there are open sets $V$ around $y$ and $W$ around $z$ without a common point. Then $f$ sends some set $B$ of the family into $V$ and some set $B'$ into $W$. A point that lies in both $B$ and $B'$ would be sent into both, and that cannot be. So we need that $B$ and $B'$ always have a common point.
 
 If we want to add two limits, we need still more: a whole set of the family inside both $B$ and $B'$. Then what is true on $B$ and what is true on $B'$ is true together, on this set.
 
@@ -42,7 +42,7 @@ A *filter base* on a set $X$ is a family $\mathcal B$ of subsets of $X$, not emp
 - if $B$ and $B'$ belong to $\mathcal B$, then some member of $\mathcal B$ lies in $B \cap B'$.
 :::
 
-In all our examples the second rule is clear, for of two sets of the family one lies in the other, or there is a common smaller one.
+In all our examples the second rule is clear, for of any two sets of the family one lies in the other.
 
 Two families can say the same. For $t \to \infty$ one may take all $(r, \infty)$, or only $(1, \infty), (2, \infty), (3, \infty), \dots$ The second family contains far fewer sets. But if $f$ sends some $(r, \infty)$ into $V$, then it also sends some $(n, \infty)$ into $V$. To see that they say the same, let us collect not only the sets of the family but [everything that is large enough to contain one][^generated].
 
@@ -57,11 +57,11 @@ A *filter* on $X$ is a family $\mathcal F$ of subsets of $X$, not empty, such th
 It is *proper* if $\varnothing$ does not belong to it.
 :::
 
-We have [met filters before][^record] as the records of nets. Here they come from another side.
+You may have [met filters before][^record], as records. Here they come from another side.
 
-[^record]: The record of a net consists of all sets in which the net finally stays. [What replaces sequences when sequences are not enough?](/read/dev.top.net.recover.stages)
+[^record]: A net is a family of points whose steps need not form a sequence. Its record consists of all sets in which it finally stays, and this is a filter. [What replaces sequences when sequences are not enough?](/read/dev.top.net.recover.stages)
 
-The sets that contain a member of a filter base $\mathcal B$ form a proper filter. We say that $\mathcal B$ *generates* it. Both families for $t \to \infty$ generate the same filter: all sets of real numbers that contain everything beyond some point. This is what the phrase "$t \to \infty$" means, once we have freed it from the accident of a chosen family.
+The sets that contain a member of a filter base $\mathcal B$ form a proper filter. For if $S$ contains $B$ and $T$ contains $B'$, then $S \cap T$ contains a member inside $B \cap B'$. And the empty set contains no member. We say that $\mathcal B$ *generates* it. Both families for $t \to \infty$ generate the same filter: all sets of real numbers that contain everything beyond some point. This is what the phrase "$t \to \infty$" means, once we have freed it from the accident of a chosen family.
 
 So the first example gives all sets of natural numbers that miss only finitely many of them. And the open sets around a point $x$ generate the filter $\mathcal N(x)$ of all [neighbourhoods][^neighbourhoods] of $x$.
 
@@ -71,26 +71,26 @@ So the first example gives all sets of natural numbers that miss only finitely m
 
 ## One definition of a limit
 
-A filter lives on the set where $f$ is defined. The limit lives in the target. So we have to carry the filter over. Which sets $V$ of the target count as "finally reached"? Those for which "$f(t)$ lies in $V$" holds close enough.
+A filter lives on the set where $f$ is defined. The limit lives in the target. So we have to carry the filter over. Which sets $V$ of the target shall belong to the new filter? Those for which $f(t)$ lies in $V$ for all $t$ in some set of the old one.
 
 :::atom top.filters.base | The image of a filter
-Let $f : X \to Y$ be a function and $\mathcal F$ a filter on $X$. The *image* $f_* \mathcal F$ consists of all subsets $V$ of $Y$ for which the set $f^{-1}(V)$ belongs to $\mathcal F$. It is a filter on $Y$.
+Let $f : X \to Y$ be a function and $\mathcal F$ a filter on $X$. The *image* $f_* \mathcal F$ consists of all subsets $V$ of $Y$ for which the set $f^{-1}(V)$ belongs to $\mathcal F$. It is a filter on $Y$, since $f^{-1}(V \cap W) = f^{-1}(V) \cap f^{-1}(W)$.
 :::
 
 :::atom top.net.limits | Convergence
-A filter $\mathcal F$ on a space $Y$ *converges* to a point $y$ if every open set around $y$ belongs to $\mathcal F$.
+A filter $\mathcal G$ on a space $Y$ *converges* to a point $y$ if every open set around $y$ belongs to $\mathcal G$.
 :::
 
-And here is the one definition. *The function $f$ has the limit $y$ along the filter $\mathcal F$ if $f_* \mathcal F$ converges to $y$.* If $\mathcal F$ is generated by one of our families, this is word for word the sentence from the beginning: for every open $V$ around $y$ the set $f^{-1}(V)$ contains a member $B$ of the family, and this means that $f$ sends all of $B$ into $V$.
+And here is the one definition. *The function $f$ has the limit $y$ along the filter $\mathcal F$ if $f_* \mathcal F$ converges to $y$.* If $\mathcal F$ is generated by one of our families, this says the same as the sentence from the beginning: for every open $V$ around $y$ the set $f^{-1}(V)$ contains a member $B$ of the family, and this means that $f$ sends all of $B$ into $V$.
 
-There is a new case that calculus does not count among its limits. Take the filter $\mathcal N(x)$ of all neighbourhoods of $x$, with $x$ itself. Then $f$ has the limit $f(x)$ along $\mathcal N(x)$ if and only if [$f$ is continuous at $x$][^continuous].
+There is a case that many books on calculus do not count among the limits. Take the filter $\mathcal N(x)$ of all neighbourhoods of $x$, with $x$ itself. Then $f$ has the limit $f(x)$ along $\mathcal N(x)$ if and only if [$f$ is continuous at $x$][^continuous].
 
 [^continuous]: For every open set $V$ around $f(x)$ the set $f^{-1}(V)$ is to be a neighbourhood of $x$. This is the definition of continuity at a point.
 
 :::pause
-If one calculates with a base $\mathcal B$ of $\mathcal F$, one would like to take the sets $f(B)$ as a base of the image. Why is that allowed? And why did we not define the image as the family of all $f(S)$ with $S$ in $\mathcal F$?
+If a filter base $\mathcal B$ generates $\mathcal F$, one would like to take the sets $f(B)$ as a base of the image. Why is that allowed? And why did we not define the image as the family of all $f(S)$ with $S$ in $\mathcal F$?
 +++
-The set $f(B)$ lies in $V$ if and only if $B$ lies in $f^{-1}(V)$. So the sets $V$ that contain some $f(B)$ are the sets for which $f^{-1}(V)$ contains some $B$, that is, belongs to $\mathcal F$. And if $B''$ lies in $B \cap B'$, then $f(B'')$ lies in $f(B) \cap f(B')$.
+The set $f(B)$ lies in $V$ if and only if $B$ lies in $f^{-1}(V)$. So the sets $V$ that contain some $f(B)$ are the sets for which $f^{-1}(V)$ contains some $B$, that is, belongs to $\mathcal F$. No $f(B)$ is empty, since $B$ is not. And if $B''$ lies in $B \cap B'$, then $f(B'')$ lies in $f(B) \cap f(B')$.
 
 The sets $f(S)$ alone need not form a filter. If $f$ does not reach all of $Y$, then the whole of $Y$ is not among them.
 :::
@@ -103,9 +103,9 @@ On the last page a lamp stood for every real number. The picture $u$ with all la
 
 [^lamps]: A sequence of pictures collects only countably many lamps. [What can sequences see?](/read/dev.top.filters.first-countable.a-lamp-for-every-number)
 
-For every finite set $E$ of lamps let $B_E$ be the set of all pictures in $A$ in which the lamps of $E$ are on. No $B_E$ is empty, and $B_E \cap B_{E'}$ is $B_{E \cup E'}$. So we have a filter base, one set for each inspector. The filter that it generates contains $A$, and it converges to $u$. Nobody had to choose a picture, and nothing had to be put on a list.
+For every finite set $E$ of lamps let $B_E$ be the set of all pictures in $A$ in which the lamps of $E$ are on. No $B_E$ is empty, and $B_E \cap B_{E'}$ is $B_{E \cup E'}$. So we have a filter base on the set of all pictures, with one member for each finite set of lamps. The filter that it generates contains $A$. It converges to $u$, because an open set around $u$ contains, for some finite $E$, all pictures in which the lamps of $E$ are on, and so it contains $B_E$. Nobody had to choose a picture, and nothing had to be put on a list.
 
-This works everywhere.
+This works in every space.
 
 :::atom top.filters.filters-suffice | Filters see the whole topology
 Let $X$ and $Y$ be spaces.
@@ -118,23 +118,23 @@ Let $X$ and $Y$ be spaces.
 Put the proofs next to those for sequences. There one had to choose a point from each set of a list. Here [we take the sets themselves][^sets].
 
 [^sets]: ![sets]
-  Two points that cannot be kept apart. Each open set around one meets each open set around the other. The common parts form a filter base, and its filter converges to both.
+  A line in which the point $0$ has been replaced by two points $x$ and $y$. The open set $U$ consists of the shaded pieces and $x$, and $V$ of the shaded pieces and $y$. Each open set around $x$ meets each open set around $y$. The common parts form a filter base, and its filter converges to both.
 
 *Closure.* If $x$ touches $A$, then no set $N \cap A$ with a neighbourhood $N$ of $x$ is empty. These sets form a filter base, and its filter contains $A$ and all neighbourhoods of $x$. Conversely let a proper filter contain $A$ and converge to $x$. For every open $U$ around $x$ it contains $U \cap A$. So $U \cap A$ is not empty.
 
-*Continuity.* Let $f$ be continuous at $x$, and let $\mathcal F$ converge to $x$. If $V$ is an open set around $f(x)$, then $f^{-1}(V)$ is a neighbourhood of $x$, so it belongs to $\mathcal F$, and $V$ belongs to $f_* \mathcal F$. Conversely try only one filter, $\mathcal N(x)$ itself. If $f_* \mathcal N(x)$ converges to $f(x)$, then $f$ is continuous at $x$, as we have seen.
+*Continuity.* Let $f$ be continuous at $x$, and let $\mathcal F$ converge to $x$. If $V$ is an open set around $f(x)$, then $f^{-1}(V)$ contains an open set around $x$. This set belongs to $\mathcal F$, so $f^{-1}(V)$ does too, and $V$ belongs to $f_* \mathcal F$. Conversely try only one filter, $\mathcal N(x)$ itself. It is proper, and it converges to $x$. If $f_* \mathcal N(x)$ converges to $f(x)$, then $f$ is continuous at $x$, as we have seen.
 
 *One limit only.* If open sets $U$ around $x$ and $V$ around $y$ have no common point, then no proper filter contains both. If there are no such sets, then all $U \cap V$ form a filter base, and its filter converges to $x$ and to $y$.
 
 The limits of a filter in a space with [instruments][^instruments] can be read off the instruments, as one would hope.
 
 :::atom top.filters.filters-suffice | Limits by coordinates
-Let $X$ have the coarsest topology for which given functions $f_i : X \to Y_i$ are continuous. A filter $\mathcal F$ on $X$ converges to $x$ if and only if $(f_i)_* \mathcal F$ converges to $f_i(x)$ for every $i$. In particular a filter on a product converges if and only if all its images in the factors do.
+Let $X$ have the coarsest topology, the one with the fewest open sets, for which given functions $f_i : X \to Y_i$ are continuous. A filter $\mathcal F$ on $X$ converges to $x$ if and only if $(f_i)_* \mathcal F$ converges to $f_i(x)$ for every $i$. In particular a filter on a product converges to $x$ if and only if its image in each factor converges to the coordinate of $x$.
 :::
 
 [^instruments]: Functions out of a set that decide its topology, such as the coordinates of a product. [What topology does a construction deserve?](/read/dev.top.built.initial.every-open-set-has-a-price)
 
-One direction is the statement on continuity. For the other, an open set around $x$ contains the intersection of finitely many sets $f_i^{-1}(V_i)$, with $V_i$ an open set around $f_i(x)$. Each of these sets belongs to $\mathcal F$, and so does their intersection.
+One direction is the first half of the proof on continuity, which has not used that $\mathcal F$ is proper. For the other, an open set around $x$ contains the intersection of finitely many sets $f_i^{-1}(V_i)$, with $V_i$ an open set around $f_i(x)$. Each of these sets belongs to $\mathcal F$, because $V_i$ belongs to $(f_i)_* \mathcal F$. So their intersection does too.
 
 ::drills count
 
@@ -143,7 +143,7 @@ One direction is the statement on continuity. For the other, an open set around 
 A filter is a collection of demands: close to $x$, in $A$, beyond every bound. Sometimes one starts with a list of wishes and asks whether *any* proper filter grants them all. If finitely many of the wishes contradict each other, then none does. Surprisingly, nothing else can go wrong.
 
 :::atom top.filters.bases | Wishes without contradiction
-Let $\mathcal S$ be a family of subsets of a set $X$ that is not empty. Some proper filter on $X$ contains all members of $\mathcal S$ if and only if any finitely many members of $\mathcal S$ have a common point.
+Let $X$ be a non-empty set, and $\mathcal S$ a family of subsets of $X$. Some proper filter on $X$ contains all members of $\mathcal S$ if and only if any finitely many members of $\mathcal S$ have a common point.
 :::
 
 If a proper filter contains them, it contains the intersection of any finitely many of them, and this is not empty. Conversely the intersections of finitely many members form a filter base, together with $X$ itself.
@@ -151,7 +151,7 @@ If a proper filter contains them, it contains the intersection of any finitely m
 All members together need not have a common point. The sets $(r, \infty)$ have none. And yet there is a proper filter that contains them all, and it leads to a place that does not exist among the numbers. This is the strength of filters. They speak of points that are not there, as long as nobody finds a contradiction in finitely many steps.
 
 :::note
-*The other way up.* The complements of the sets of a filter are "small" sets. A part of a small set is small, and two small sets together are small. This looks like [an ideal in a ring](/read/dev.ring.quotient.kill.maps-out), and it is one, in the ring of all subsets of $X$. To calculate modulo the ideal is to say "close enough" and not to care about the rest.
+*The other way up.* The complements of the sets of a filter are "small" sets. A part of a small set is small, and two small sets together are small. This looks like [an ideal in a ring](/read/dev.ring.quotient.kill.maps-out), and it is one, in the ring of all subsets of $X$. (There $S + T$ consists of the points that lie in exactly one of the two sets, and the product is $S \cap T$.) Two sets are equal modulo the ideal if they agree on some member of the filter.
 :::
 
 ::drills wishes
@@ -175,8 +175,8 @@ Now let $f$ be continuous. Take a proper filter $\mathcal F$ that contains $A$ a
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- All limits of calculus are one definition. What changes is the family of sets that says "close enough".
-- A filter is such a family, freed from the accident of how one describes it.
+- The limits of calculus at a point, from one side and at infinity are one definition. What changes is the family of sets that says "close enough".
+- A proper filter is such a family, freed from the accident of how one describes it.
 - A function has a limit along a filter if the image of the filter converges.
 - Filters find the closure of every set, test every function for continuity, and tell whether limits are unique, in every space.
 - Take the neighbourhoods themselves, and no point has to be chosen.
@@ -196,9 +196,9 @@ With the filters of this page this is the theorem on the sum of limits for seque
 :::
 
 :::write density proof | Almost always
-A set $S$ of natural numbers $1, 2, 3, \dots$ has *density one* if the part of the numbers $1, \dots, n$ that lie in $S$ tends to $1$ for $n \to \infty$: the number of elements of $S$ up to $n$, divided by $n$, converges to $1$. Show that the sets of density one form a proper filter. Give a sequence that converges along this filter and not in the usual sense.
+A set $S$ of natural numbers $1, 2, 3, \dots$ has *density one* if the proportion of the numbers $1, \dots, n$ that lie in $S$ tends to $1$ for $n \to \infty$: the number of elements of $S$ up to $n$, divided by $n$, converges to $1$. Show that the sets of density one form a proper filter. Give a sequence that converges along this filter and not in the usual sense.
 +++ hint
-Count the numbers up to $n$ that are missing from $S$, and those that are missing from $T$.
+For two such sets $S$ and $T$, count the numbers up to $n$ that are missing from $S$, and those that are missing from $T$.
 +++ hint
 How many squares are there up to $n$?
 +++
@@ -210,7 +210,7 @@ Let $a_n = 1$ if $n$ is a square, and $a_n = 0$ if not. Up to $n$ there are at m
 :::write two-topologies proof | Can convergence tell two topologies apart?
 Let $\sigma$ and $\tau$ be two topologies on a set $X$.
 
-1. Suppose that a proper filter converges to a point for $\sigma$ if and only if it converges to this point for $\tau$. Show that $\sigma = \tau$.
+1. Suppose that, for every proper filter and every point, the filter converges to the point for $\sigma$ if and only if it does for $\tau$. Show that $\sigma = \tau$.
 2. Suppose the same for sequences in place of filters. Must $\sigma = \tau$?
 3. Suppose the same for sequences, and that both topologies come from distances. Must $\sigma = \tau$?
 +++ hint
@@ -220,7 +220,7 @@ For the second part take the real numbers, and call a set open if it is empty or
 +++
 *First part.* Let $U$ be open for $\sigma$ and $x$ in $U$. The neighbourhoods of $x$ for $\tau$ form a proper filter that converges to $x$ for $\tau$. By assumption it converges to $x$ for $\sigma$. So it contains $U$, and $U$ is a neighbourhood of $x$ for $\tau$. This holds for all $x$ in $U$, so $U$ is open for $\tau$. In the same way every set that is open for $\tau$ is open for $\sigma$.
 
-*Second part.* No. Let $\sigma$ be the topology of the hint, and for $\tau$ let every set be open. If $x_n \to x$ for $\sigma$, take away from the real numbers all $x_n$ that are different from $x$. What remains is an open set around $x$. So it contains $x_n$ from some place on, and then $x_n = x$. So the sequence is constant from some place on. For $\tau$ exactly the same sequences converge, since $\lbrace x \rbrace$ is open. But $\lbrace 0 \rbrace$ is open for $\tau$ only, since more than countably many numbers are missing from it.
+*Second part.* No. Let $\sigma$ be the topology of the hint, and for $\tau$ let every set be open. If $x_n \to x$ for $\sigma$, take away from the real numbers all $x_n$ that are different from $x$. What remains is an open set around $x$. So it contains $x_n$ from some place on, and then $x_n = x$. So the sequence is constant from some place on. Such a sequence converges to $x$ in every topology. For $\tau$ exactly the same sequences converge, since $\lbrace x \rbrace$ is open. But $\lbrace 0 \rbrace$ is open for $\tau$ only, since more than countably many numbers are missing from it.
 
-*Third part.* Yes. In a space with a distance each point has a countable local base. So a set is closed if and only if it contains all limits of sequences of its points. This is the same condition for $\sigma$ and for $\tau$. So both have the same closed sets, and the same open ones.
+*Third part.* Yes. In a space with a distance the balls with the radii $1, \frac 12, \frac 13, \dots$ form a countable local base at each point. So a set is closed if and only if it contains all limits of sequences of its points. This is the same condition for $\sigma$ and for $\tau$. So both have the same closed sets, and the same open ones.
 :::

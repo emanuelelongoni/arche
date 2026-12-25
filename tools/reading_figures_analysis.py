@@ -534,3 +534,82 @@ with Fig("thin", 150) as f:
     for n in (1, 3, 9, 27):
         curve(f, lambda x, n=n: x ** n, X, Y, 0, 1, "l", 120)
     f.dot(X(1), Y(1)); f.text(X(0) - 12, Y(1) + 5, "1"); f.text(X(0) - 12, Y(0) + 5, "0")
+
+
+# ---------------------------------------------------------------- What is missing between the fractions?
+reading("dev.ana.line.supremum.the-missing-border")
+
+# 3 by 2 and its half 2 by 3/2, both drawn with the short side 80.
+with Fig("half", 158) as f:
+    u = 80
+    f.box(24, 18, u, u * 3 / 2, "wash", r=0); f.box(24, 18, u, u * 3 / 2, "l", r=0); f.line(24, 18 + u * 3 / 4, 24 + u, 18 + u * 3 / 4, "h")
+    f.box(150, 18, u, u * 4 / 3, "wash", r=0); f.box(150, 18, u, u * 4 / 3, "l", r=0)
+    y = 18 + u * math.sqrt(2)
+    f.line(8, y, 246, y, "h")
+    f.text(64, 154, "3 : 2"); f.text(190, 154, "4 : 3")
+
+with Fig("cut", 176) as f:
+    q = 150; p = q * math.sqrt(2); x, y = 22, 12
+    f.box(x + q, y + p - q, p - q, 2 * q - p, "wash", r=0)
+    f.box(x, y, p, q, "l", r=0)
+    f.line(x + q, y, x + q, y + q); f.line(x + q, y + p - q, x + p, y + p - q)
+    f.box(x + q, y + p - q, p - q, 2 * q - p, "l", r=0)
+    f.text(x + q / 2, y + q / 2 + 5, "_Q_ by _Q_"); f.text(x + (p + q) / 2, y + (p - q) / 2 + 5, "_P_ − _Q_", size=12)
+
+# Each sheet with its two new squares; the old sheet is washed.
+with Fig("grow", 136) as f:
+    u, y0 = 16.5, 116
+    x = 12
+    for (p, q), up in (((1, 1), False), ((3, 2), True), ((7, 5), False)):
+        w, h = (q, p) if up else (p, q)
+        f.box(x, y0 - u * h, u * w, u * h, "l", r=0)
+        if p > 1:
+            a, b = 2 * q - p, p - q                      # the sheet before: a by b
+            aw, ah = (a, b) if up else (b, a)
+            # the old sheet lies at the bottom left; the first square stands on its short side
+            f.box(x, y0 - u * ah, u * aw, u * ah, "wash", r=0)
+            if up:
+                f.line(x, y0 - u * ah, x + u * w, y0 - u * ah); f.line(x + u * aw, y0 - u * ah, x + u * aw, y0)
+            else:
+                f.line(x + u * aw, y0, x + u * aw, y0 - u * h); f.line(x, y0 - u * ah, x + u * aw, y0 - u * ah)
+        else:
+            f.box(x, y0 - u, u, u, "wash", r=0)
+        f.text(x + u * w / 2, y0 + 16, f"{p} by {q}", size=12)
+        x += u * w + 27
+
+with Fig("crowds", 178) as f:
+    low, r = [], 1.0
+    for _ in range(4):
+        low.append(r); r = (2 * r + 2) / (r + 2)
+    X, y = (lambda r: 16 + 224 * (r - 1)), 72
+    f.line(X(1), y, X(2), y, "h"); f.line(X(math.sqrt(2)), y - 9, X(math.sqrt(2)), y + 9, "h")
+    for i, r in enumerate(low[:2]):
+        f.arrow(X(r), y, X(2 / r), y, bend=-(X(2 / r) - X(r)) * .55, k="h", cut=(5, 6), head=3)
+        f.dot(X(r), y, "a", 4.2); f.dot(X(2 / r), y, "b", 4.2)
+    for r, t in ((1, "1"), (4 / 3, "4/3"), (3 / 2, "3/2"), (2, "2")):
+        f.text(X(r) - (4 if t == "4/3" else -4 if t == "3/2" else 0), y + 24, t, size=13)
+    # the piece from 4/3 to 3/2, enlarged
+    Z, z = (lambda r: 16 + 224 * (r - 4 / 3) * 6), 136
+    f.line(X(4 / 3), y + 30, Z(4 / 3), z - 8, "h"); f.line(X(3 / 2), y + 30, Z(3 / 2), z - 8, "h")
+    f.line(Z(4 / 3), z, Z(3 / 2), z, "h"); f.line(Z(math.sqrt(2)), z - 12, Z(math.sqrt(2)), z + 12, "h")
+    for r in low[1:]:
+        f.dot(Z(r), z, "a", 3.6); f.dot(Z(2 / r), z, "b", 3.6)
+    for r, t in ((4 / 3, "4/3"), (7 / 5, "7/5"), (10 / 7, "10/7"), (3 / 2, "3/2")):
+        f.text(Z(r) + (6 if t == "10/7" else -6 if t == "7/5" else 0), z + 26, t, size=13)
+
+with Fig("ruler", 74) as f:
+    f.line(8, 40, 248, 40)
+    for i in range(11):
+        f.line(16 + 22.4 * i, 40, 16 + 22.4 * i, 30, "h")
+    a, b = 16 + 22.4 * 4 + 14, 16 + 22.4 * 5 + 19
+    f.dot(a, 40, "a", 4); f.dot(b, 40, "a", 4); f.dot(16 + 22.4 * 5, 30, "c", 4)
+    f.text(a, 62, "_x_"); f.text(b, 62, "_y_")
+
+with Fig("nest", 128) as f:
+    X = lambda r: 16 + 224 * (r - 1)
+    f.line(X(math.sqrt(2)), 8, X(math.sqrt(2)), 120, "h")
+    r = 1.0
+    for i in range(4):
+        y = 24 + 26 * i
+        f.line(X(r), y, X(2 / r), y); f.dot(X(r), y, "a", 3.6); f.dot(X(2 / r), y, "b", 3.6)
+        r = (2 * r + 2) / (r + 2)

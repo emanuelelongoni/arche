@@ -135,6 +135,11 @@ import Arche.Developments.SixteenMatrices.Claim3
 import Arche.Developments.SixteenMatrices.Claim4
 import Arche.Developments.SixteenMatrices.Claim5
 import Arche.Developments.SixteenMatrices.Claim6
+import Arche.Developments.ThousandRows.Claim1
+import Arche.Developments.ThousandRows.Claim2
+import Arche.Developments.ThousandRows.Claim3
+import Arche.Developments.ThousandRows.Claim4
+import Arche.Developments.ThousandRows.Claim5
 import Arche.Developments.ThreeHeights.Claim1
 import Arche.Developments.ThreeHeights.Claim2
 import Arche.Developments.ThreeHeights.Claim3

@@ -481,6 +481,12 @@ import Arche.Drills.Items.RankNullityPage
 import Arche.Drills.Items.ShortestEquation
 import Arche.Drills.Claims.RankNullityPageA
 import Arche.Drills.Claims.RankNullityPageB
+import Arche.Drills.Items.QuotientPage
+import Arche.Drills.Claims.QuotientPageA
+import Arche.Drills.Claims.QuotientPageB
+import Arche.Drills.Items.EigenvaluePage
+import Arche.Drills.Claims.EigenvaluePageA
+import Arche.Drills.Claims.EigenvaluePageB
 import Arche.Drills.Claims.ShortestEquation
 import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds

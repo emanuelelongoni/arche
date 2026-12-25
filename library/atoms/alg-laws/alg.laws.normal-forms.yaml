@@ -1,0 +1,23 @@
+id: alg.laws.normal-forms
+kind: statement
+cluster: alg-laws
+status: draft
+title: Words, multiplicities and finite sets
+gist: Dropping the order of the factors, and then their repetition, turns free monoids into free commutative monoids
+  and these into free semilattices.
+body: |-
+  Let $X$ be a set.
+
+  (a) The set of all finite words in letters from $X$, with writing one after the other as product and the empty word as $1$, is a free monoid on $X$. Here $x\in X$ goes to the word with the one letter $x$.
+
+  (b) The set of all functions $m:X\to\mathbb N$ that are $0$ at all but finitely many places, with addition of functions, is a free commutative monoid on $X$. Here $x$ goes to the function that is $1$ at $x$ and $0$ elsewhere.
+
+  (c) A *semilattice* is a set with an operation that is associative, commutative and satisfies $xx=x$. The set of all nonempty finite subsets of $X$, with the union as operation, is a free semilattice on $X$. Here $x$ goes to $\{x\}$. So a free semilattice on $n$ elements has $2^n-1$ elements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.free-algebra
+  capability: read
+  reason: Use the definition of a free algebra.

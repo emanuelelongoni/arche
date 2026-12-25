@@ -1,0 +1,28 @@
+id: alg.laws.deduction
+kind: definition
+cluster: alg-laws
+status: draft
+title: Deriving one identity from others
+gist: From given identities one may pass to others by inserting terms, by replacing equals by equals and by the
+  rules of equality.
+body: |-
+  Let $X$ be a set of variables, and let $E$ be a set of identities $p\approx q$ between terms over $X$.
+
+  A *substitution* is a homomorphism $\sigma:T(X)\to T(X)$. It is given by the terms $\sigma(x)$ for $x\in X$, and $\sigma(t)$ arises from $t$ by inserting $\sigma(x)$ for each variable $x$.
+
+  An identity $t\approx t'$ over $X$ is *derivable* from $E$, written $E\vdash t\approx t'$, if it can be reached in finitely many steps by the following rules.
+
+  1. *Given.* Each identity in $E$ is derivable.
+  2. *Equality.* $t\approx t$ is derivable. If $t\approx t'$ is derivable, so is $t'\approx t$. If $t\approx t'$ and $t'\approx t''$ are derivable, so is $t\approx t''$.
+  3. *Operations.* If $s$ is a symbol with $n$ places and $t_1\approx t_1',\ldots,t_n\approx t_n'$ are derivable, so is $s(t_1,\ldots,t_n)\approx s(t_1',\ldots,t_n')$.
+  4. *Inserting.* If $t\approx t'$ is derivable and $\sigma$ is a substitution, $\sigma(t)\approx\sigma(t')$ is derivable.
+
+  Derivable is a property of the written terms. It says nothing yet about algebras.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use terms, identities and congruences.

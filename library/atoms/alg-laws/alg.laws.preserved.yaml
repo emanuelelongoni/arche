@@ -1,0 +1,28 @@
+id: alg.laws.preserved
+kind: statement
+cluster: alg-laws
+status: draft
+title: Laws survive in parts, images and products
+gist: An equation between terms that holds in some algebras also holds in all that is made from them by the three
+  basic constructions.
+body: |-
+  Let $t\approx t'$ be an identity over a set $X$ of variables.
+
+  (a) $t\approx t'$ holds in an algebra $A$ if and only if $h(t)=h(t')$ for every homomorphism $h:T(X)\to A$.
+
+  (b) If $t\approx t'$ holds in $A$, it holds in every subalgebra of $A$ and in every algebra $B$ for which there is a surjective homomorphism $A\to B$.
+
+  (c) $t\approx t'$ holds in a product $\prod_{i\in I}A_i$ if it holds in all $A_i$. The converse is true if no $A_i$ is empty.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Know what it means that an identity holds in an algebra.
+relations:
+- relation: uses
+  target: alg.universal.birkhoff
+  reason: Birkhoff's theorem says that the classes of algebras closed under these three constructions are exactly
+    those described by identities.

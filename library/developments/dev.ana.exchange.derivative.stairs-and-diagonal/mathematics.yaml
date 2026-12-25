@@ -7,8 +7,15 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim1.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every n >= 1. The way is given by its corners, each step 1/n to the right and then
+      1/n upwards; its length is the sum of the lengths of its segments. Each point of each segment has a point of the diagonal
+      at a distance of at most 1/n. It is also proved that the diagonal has the length sqrt(2).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''Areas are easy'', areas and the corner'
   claim: >
@@ -17,8 +24,15 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim2.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for any two integrable functions and a <= b. It is also proved that the integrals of
+      continuous functions pass to a uniform limit, that the error of the n-th curve at 0 is exactly 1/n, and that the curves
+      converge uniformly to |x|. The picture of the slopes in the margin is not part of the statement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''Areas are easy'', the small wave'
   claim: >
@@ -27,8 +41,15 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim3.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for n >= 1. It is also proved that the height 1/(2n) is reached at x = 1/n, and that
+      the terms f_n = g_n - g_(n-1) satisfy every assumption of the block: derivatives of all orders, uniform convergence
+      of the series to 0, and a sum of the slopes at every point, which is 0 for x != 0 and 1 at 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: Exercise 'All steps at once'
   claim: >
@@ -39,8 +60,16 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim4.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts, for a bounded interval with more than one point, open or not, with slopes taken within the interval,
+      and for values in every complete real normed space. The least upper bound r_mn is a real number where the slopes of
+      f_m and f_n have a bounded difference, which is so for large m and n; there it is also as small as one likes. The
+      argument is that of the page: the quotients converge uniformly in x, and the theorem on two limits gives the slope.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '''Term by term'', the geometric series'
   claim: >
@@ -49,19 +78,34 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim5.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for real x. The first sum is proved with the theorem on the slope of a series on an interval
+      from -q to q, as on the page, and it is the slope of the geometric series. It is also proved that on all of -1 < x
+      < 1 there are no bounds with a convergent sum. The sentence that every power series may be differentiated in this
+      way is not part of the statement; it is the claim m10.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Under the integral'''
   claim: >
-    Let f(t, x) be continuous on J x [a, b], J an interval, with a slope in t that is continuous on J x [a, b]. For t in
-    J and eps > 0 there is delta > 0 such that for all x and all h != 0 with |h| < delta, t + h in J, the difference quotient
-    in t differs from the slope by at most eps; so F'(t) is the integral of the slope.
+    Let the real function f(t, x) be continuous on J x [a, b], J an interval, with a slope in t that is continuous on J
+    x [a, b]. For t in J and eps > 0 there is delta > 0 such that for all x and all h != 0 with |h| < delta, t + h in J,
+    the difference quotient in t differs from the slope by at most eps; so F'(t) is the integral of the slope.
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim6.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every interval J with more than one point, open or not, bounded or not, and a < b;
+      slopes in t are taken within J. It is also proved that each quotient is a value of the slope at some t' in J that
+      is closer to t than |h|, as the page says.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The length of a limit', 1 and 2
   claim: >
@@ -70,19 +114,34 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim7.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: Both parts of the claim; slopes are taken within [0, 1]. It is also proved that sqrt(1+u^2) has the slope u/sqrt(1+u^2),
+      which lies between -1 and 1, that the two estimates of the page for the length hold, and that the length for n is
+      at least n/4 - 1. The remark that the average of |cos| is close to 2/pi is not proved; a comparison with cos^2 takes
+      its place.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'The length of a limit', 3
   claim: >
-    If f_n goes to f at every point of [0, 1], all with continuous slopes, and every length L(f_n) <= K, then L(f) <= K.
-    (Prove also, if within reach, the two facts that the problem allows: a chord is at most as long as the curve, and L(f)
-    is the least upper bound of the chord ways.)
+    If f_n goes to f at every point of [0, 1], f_n and f with continuous slopes, and every length L(f_n) <= K, then L(f)
+    <= K. (Prove also, if within reach, the two facts that the problem allows: a chord is at most as long as the curve,
+    and L(f) is the least upper bound of the chord ways.)
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim8.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: 'The claim, by the argument of the page, and both facts that the problem allows: a chord is at most as long as
+      the curve over it, also over every part of [0, 1], and L(f) is the least upper bound of the lengths of the ways in
+      chords with finitely many corners on the graph, from x = 0 to x = 1. Slopes are taken within [0, 1].'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'An integral that gives way'
   claim: >
@@ -91,5 +150,32 @@
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim9.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. It is also proved that the function and its slope x^t in t are continuous in both variables
+      for t > 0 and 0 <= x <= 1, that the function is the integral of x^u over u from 0 to t for 0 < x < 1, that it lies
+      between 0 and t, and that F(t) goes to 0 for t to 0. That nobody finds a simple function with the slope (x-1)/ln x
+      is not part of the statement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '''Term by term'', power series'
+  claim: >
+    Let the real or complex series of c_k r^k converge, r > 0. For real x with |x| <= q < r: |k c_k x^(k-1)| <= (M/r) k
+    (q/r)^(k-1) with M a bound of |c_k| r^k, and these numbers have a finite sum. So on -r < x < r the sum of c_k x^k has
+    the slope given by the sum of k c_k x^(k-1), and has derivatives of all orders, each given term by term.
+  lean:
+    path: lean/Arche/Developments/StairsAndDiagonal/Claim10.lean
+    declaration: Arche.Developments.StairsAndDiagonal.Claim10.certificate
+    scope: All parts of the claim, for real or complex coefficients and real x; the convergence at r need not be absolute.
+      For every m the sum has an m-th derivative at every x with -r < x < r, and it is the sum of the m-th slopes of the
+      terms, a series that converges absolutely. The slopes come from the theorem on the slope of a series on an interval
+      from -q to q, with the bounds of the page. Nothing is claimed at x = r or x = -r.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

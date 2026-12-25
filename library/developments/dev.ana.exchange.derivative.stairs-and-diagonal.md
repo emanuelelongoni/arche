@@ -23,7 +23,7 @@ It is not: its length is $\sqrt2$, about $1.41$. The stairs do come as close to 
 
 We know what it means that functions $f_n$ converge [*uniformly*][^uniform] to $f$: from some $n$ on, the graph of $f_n$ lies everywhere in a thin strip around the graph of $f$.
 
-[^uniform]: For every $\varepsilon > 0$ one $N$ serves for all points: $|f_n(x) - f(x)| < \varepsilon$ for all $n \ge N$ and all $x$. [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
+[^uniform]: For every $\varepsilon > 0$ one $N$ serves for all points: $|f_n(x) - f(x)| < \varepsilon$ for all $n \ge N$ and all $x$. We also say: the $f_n$ settle *at one pace*. [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
 
 What passes to the limit then? Areas do. If two functions differ nowhere by more than $r$, the areas under them from $a$ to $b$ differ by at most $r\,(b - a)$. So for continuous $f_n$
 
@@ -40,7 +40,7 @@ Every $f_n$ is symmetric and has the slope $0$ at $0$. But $|x|$ has a corner th
 :::
 
 [^corner]: ![corner]
-  Above, the curves for $n = 1, 2, 4, 8$ and the corner to which they converge. Below, their slopes. They come close to a jump, and no continuous function comes close to a jump at one pace.
+  Above, the curves for $n = 1, 2, 4, 8$ and the corner to which they converge. Below, their slopes. At every point they converge, to a function with a jump. Continuous functions cannot do this at one pace.
 
 :::atom ana.second-proofs.false-termwise | If the limit has a slope, is it the right one?
 Let $f_1, f_2, \dots$ have derivatives of all orders on the whole line. Let $\sum f_n$ converge uniformly to a function $f$ that has a slope everywhere, and let $\sum f_n'(x)$ converge for every $x$. Then $f'(x) = \sum f_n'(x)$ for every $x$.
@@ -49,14 +49,14 @@ Let $f_1, f_2, \dots$ have derivatives of all orders on the whole line. Let $\su
 This looks better: now nothing has a corner, and all limits exist.
 
 :::pause
-Let $g_n(x) = \dfrac x{1 + n^2x^2}$ be the sum of the first $n$ terms. What is the largest value of $|g_n|$? Which slope has $g_n$ at $0$?
+Let $g_n(x) = \dfrac x{1 + n^2x^2}$ be the sum of the first $n$ terms. What is the largest value of $|g_n|$? What is the slope of $g_n$ at $0$?
 +++
-Since $1 + n^2x^2 \ge 2n|x|$, we have $|g_n(x)| \le \frac1{2n}$. So the $g_n$ converge uniformly to $0$, and the slope of the limit is $0$ everywhere. But every $g_n$ has at $0$ the slope $1$. For all other $x$ the slopes go to $0$.
+Since $1 + n^2x^2 \ge 2n|x|$, we have $|g_n(x)| \le \frac1{2n}$, with equality at $x = \frac1n$. So the $g_n$ converge uniformly to $0$, and the slope of the limit is $0$ everywhere. But every $g_n$ has at $0$ the slope $1$. The slope is $\frac{1 - n^2x^2}{(1 + n^2x^2)^2}$, and for every other $x$ it goes to $0$.
 
-The claim is false. A small wave can become as flat as one likes and still be steep at one point.
+The claim is false. A wave can be as low as one likes and still be steep at one point.
 :::
 
-So closeness of the heights says nothing about the slopes. It is the wrong promise.
+So closeness of the heights does not make the slopes close. It is the wrong promise.
 
 ::drills heights
 
@@ -76,11 +76,11 @@ Let $f_1, f_2, \dots$ be functions on a bounded interval that have a slope at ev
 Then the $f_n$ converge uniformly to a function $f$, and $f' = g$.
 :::
 
-Nothing is said about the $f_n'$ being continuous. (If they are, there is [a short way with areas][^short].)
+Nothing is said about the $f_n'$ being continuous. The interval must have more than one point, of course, and $|\ |$ is the norm if the values are vectors. (If the slopes are continuous, there is [a short way with areas][^short].)
 
-[^short]: Then $f_n(x) = f_n(x_0) + \int_{x_0}^x f_n'$. Areas pass to a uniform limit, so $f(x) = f(x_0) + \int_{x_0}^x g$, and the slope of the area is the height.
+[^short]: Then $f_n(x) = f_n(x_0) + \int_{x_0}^x f_n'$. Areas pass to a uniform limit, so $f(x) = f(x_0) + \int_{x_0}^x g$. As a uniform limit of continuous functions $g$ is continuous, so the slope of this area is the height $g(x)$.
 
-A slope is itself a limit: $h$ goes to $0$ in the quotient $\frac{f(c + h) - f(c)}h$. So the theorem says that two limits may be exchanged. We know when this is allowed: one of them must be reached at one pace. So here is the plan. For a fixed point $c$ look at the quotients
+A slope is itself a limit: $h$ goes to $0$ in the quotient $\frac{f(c + h) - f(c)}h$. So the theorem says that two limits may be exchanged. We know a promise that is enough: one of them is reached at one pace. So here is the plan. For a fixed point $c$ look at the quotients
 
 $$q_n(x) = \frac{f_n(x) - f_n(c)}{x - c}, \qquad x \ne c ,$$
 
@@ -97,7 +97,7 @@ Let $r_{mn}$ be the least upper bound of all $|f_m'(x) - f_n'(x)|$. For large $m
 Look at the one function $f_m - f_n$. [A bound for the speed bounds the way.](/read/dev.ana.deriv.sign.under-your-feet)
 +++
 1. The slope of $f_m - f_n$ has everywhere at most the size $r_{mn}$. So between $c$ and $x$ this function changes by at most $r_{mn}\,|x - c|$. Divide by $|x - c|$.
-2. In the same way, with $x_0$ in the place of $c$: $|f_m(x) - f_n(x)| \le |f_m(x_0) - f_n(x_0)| + r_{mn}\,\ell$, where $\ell$ is the length of the interval. The right side does not depend on $x$, and it is small for large $m$ and $n$. So the $f_n$ settle everywhere at one pace.
+2. In the same way, with $x_0$ in the place of $c$: $|f_m(x) - f_n(x)| \le |f_m(x_0) - f_n(x_0)| + r_{mn}\,\ell$, where $\ell$ is the length of the interval. The right side does not depend on $x$, and it is small for large $m$ and $n$. The space is complete, so the $f_n(x)$ converge. Let $m$ grow in the bound: they do so at one pace.
 3. Let $m$ grow in 1. Then $|q(x) - q_n(x)|$ is small for large $n$, for all $x$ at once, where $q$ is the quotient of $f$. For each $n$ the limit of $q_n$ at $c$ is $f_n'(c)$. By [the theorem on two limits][^two], $q$ has a limit at $c$, and it is the limit of the $f_n'(c)$, that is, $g(c)$.
 4. We do not know yet that $f$ has a slope. That is what we want to prove.
 :::
@@ -125,44 +125,44 @@ $$\Bigl(\sum f_k\Bigr)' = \sum f_k' .$$
 :::pause
 We know $1 + x + x^2 + x^3 + \cdots = \frac1{1 - x}$ for $|x| < 1$. Differentiate both sides. Why is this allowed? What do you get for $\frac13 + \frac29 + \frac3{27} + \frac4{81} + \cdots$?
 +++
-On all of $-1 < x < 1$ the slopes $kx^{k - 1}$ have no good common bound. But a slope is a question about a point and its near neighbours. So take a $q < 1$ and look only at $-q \le x \le q$. There $|kx^{k - 1}| \le kq^{k - 1}$, and $\sum kq^{k - 1}$ has a value. Every $x$ with $|x| < 1$ lies inside such an interval. So
+On all of $-1 < x < 1$ the slopes $kx^{k - 1}$ have no good common bound. But a slope is a question about a point and its near neighbours. So take a $q$ with $0 < q < 1$ and look only at $-q \le x \le q$. There $|kx^{k - 1}| \le kq^{k - 1}$, and $\sum kq^{k - 1}$ has a value, because the ratio of neighbouring terms goes to $q$. Every $x$ with $|x| < 1$ lies inside such an interval. So
 
 $$1 + 2x + 3x^2 + 4x^3 + \cdots = \frac1{(1 - x)^2} .$$
 
 Multiply by $x$ and put $x = \frac13$: the sum is $\frac13 \cdot \frac94 = \frac34$.
 :::
 
-The trick with the $q$ is worth keeping: *to know a slope one needs a promise only near the point*. In this way every power series may be differentiated term by term [inside its circle][^circle], as often as one likes.
+The trick with the $q$ is worth keeping: *to know a slope one needs a promise only near the point*. In this way every power series in a real $x$ that converges at more points than $0$ may be differentiated term by term [between its border points][^circle], as often as one likes. (If it has no border, everywhere.)
 
-[^circle]: At the border there may be no bound. [What does a power series do at the border?](/read/dev.ana.series.abel.fading-weights)
+[^circle]: Let $\sum c_kr^k$ converge, and $|x| \le q$ with $0 < q < r$. The numbers $|c_k|r^k$ have a bound $M$, so $|kc_kx^{k - 1}| \le \frac Mr\,k\left(\frac qr\right)^{k - 1}$ for $k \ge 1$, and these numbers have a finite sum. So the new series converges, too, and one can begin again. At the border itself this gives nothing. [What does a power series do at its border?](/read/dev.ana.series.abel.fading-weights)
 
 ::drills terms
 
 ## Under the integral
 
-An integral is a limit of sums, too. So let us ask the same question for an integral in which something can be turned, a *parameter* $t$:
+An integral is a limit of sums, too. So let us ask the same question for an integral that contains a second variable, a *parameter* $t$:
 
 $$F(t) = \int_a^b f(t, x)\,dx .$$
 
 If $t$ changes a little, every height $f(t, x)$ changes a little, with the slope $\partial_tf(t, x)$. (This is the slope in $t$, while $x$ is kept.) Does the area change with the sum of all these slopes?
 
 :::atom ana.exchange.parameter | The slope of an integral with a parameter
-Let $t$ run through an interval, and $x$ from $a$ to $b$, both ends included. Let $f(t, x)$ be continuous, have for every $x$ a slope $\partial_tf(t, x)$ in $t$, and let $\partial_tf$ be continuous, too, as a function of both variables. Then
+Let $t$ run through an interval, and $x$ from $a$ to $b$, both ends included. Let the real function $f(t, x)$ be continuous, have for every $x$ a slope $\partial_tf(t, x)$ in $t$, and let $\partial_tf$ be continuous, too, as a function of both variables. Then
 
 $$F'(t) = \int_a^b\partial_tf(t, x)\,dx .$$
 :::
 
 :::pause
-Again the quotients must come close at one pace, now for all $x$ at once. Turn the quotient $\frac{f(t + h, x) - f(t, x)}h$ into a slope. What do you need to know about $\partial_tf$?
+Again the quotients must come close at one pace, now for all $x$ at once. Turn the quotient $\frac{f(t + h, x) - f(t, x)}h$ into a slope. Where does the continuity of $\partial_tf$ enter?
 +++
-By the mean value theorem the quotient is $\partial_tf(t', x)$ for some $t'$ between $t$ and $t + h$. This $t'$ depends on $x$, but it is never farther from $t$ than $h$. Now we need that $\partial_tf(t', x)$ and $\partial_tf(t, x)$ are close, with *one* bound for all $x$. A continuous function on a closed bounded rectangle [does this][^rect]. So the quotients converge uniformly in $x$, and areas pass to a uniform limit.
+By the mean value theorem the quotient is $\partial_tf(s, x)$ for some $s$ between $t$ and $t + h$. This $s$ depends on $x$, but it is never farther from $t$ than $|h|$. Now we need that $\partial_tf(s, x)$ and $\partial_tf(t, x)$ are close, with *one* bound for all $x$. Let $t + h$ stay in a closed bounded piece of the interval. With $x$ from $a$ to $b$ this makes a closed bounded rectangle, and there a continuous function [does it][^rect]. So the quotients converge uniformly in $x$, and areas pass to a uniform limit.
 :::
 
 [^rect]: For every $\varepsilon > 0$ there is one $\delta > 0$ for all points: values at points closer than $\delta$ differ by less than $\varepsilon$. [Compact metric spaces](/atom/ana.contract.compact)
 
 ::proofs pace
 
-This theorem is also a tool. An integral that one cannot find may have a slope that one can. So one puts a parameter into it, and lets the parameter do the work. The last problem shows it.
+The theorem on integrals is also a tool. An integral that one cannot find may have a slope that one can. So one puts a parameter into it, and lets the parameter do the work. The last problem shows it.
 
 ::drills parameter
 
@@ -171,10 +171,10 @@ This theorem is also a tool. An integral that one cannot find may have a slope t
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If functions converge uniformly, areas on a bounded interval pass to the limit. Slopes need not, not even if the limit has a slope everywhere.
+- If continuous functions converge uniformly, areas on a bounded interval pass to the limit. Slopes need not, not even if the limit has a slope everywhere.
 - It is enough that the *slopes* converge uniformly on a bounded interval and the functions at one point. Then the functions converge uniformly, and the limit has the limit of the slopes as its slope.
 - The reason: a bound for the slopes is a bound for all difference quotients, however small the step is.
-- A series may be differentiated term by term where one series of numbers with a value bounds the slopes. One needs this only near the point.
+- Let a series converge at one point of a bounded interval, and let one series of numbers with a value bound the slopes of its terms on the whole interval. Then it may be differentiated term by term on this interval.
 - $\int_a^b f(t, x)\,dx$ may be differentiated in $t$ under the integral if $f$ and its slope in $t$ are continuous in both variables.
 :::
 
@@ -185,17 +185,17 @@ If $f$ has a continuous slope from $0$ to $1$, the length of its graph is $L(f) 
 
 1. Let $f_n$ and $f$ have continuous slopes, and let $f_n' \to f'$ uniformly. Show that $L(f_n) \to L(f)$.
 2. Find functions with continuous slopes that converge uniformly to $f(x) = x$, and whose lengths grow without a bound.
-3. Can the limit be *longer* than the curves? Let $f_n \to f$ at every point. Suppose that $L(f_n) \le K$ for all $n$. Show that $L(f) \le K$. You may use that a chord is never longer than the curve over it, and that $L(f)$ is the least upper bound of the lengths of all ways that go in chords from point to point of the graph of $f$.
+3. Let $f_n$ and $f$ have continuous slopes, and let $f_n \to f$ at every point. Suppose that $L(f_n) \le K$ for all $n$. Show that $L(f) \le K$. So what cannot happen to a length in the limit? You may use that a chord is never longer than the curve between the same two points, and that $L(f)$ is the least upper bound of the lengths of all ways that go in chords from point to point of the graph of $f$.
 +++ hint
 For the first part: how much does $\sqrt{1 + u^2}$ change if $u$ changes by $r$? What is the slope of this function of $u$?
 +++
 1. The function $\sqrt{1 + u^2}$ has the slope $\frac u{\sqrt{1 + u^2}}$, which lies between $-1$ and $1$. So $\bigl|\sqrt{1 + f_n'^2} - \sqrt{1 + f'^2}\bigr| \le |f_n' - f'|$. So these functions converge uniformly, and areas pass to the limit.
-2. $f_n(x) = x + \frac1n\sin(n^2x)$ has the slope $1 + n\cos(n^2x)$. The length is at least $\int_0^1|f_n'| \ge n\int_0^1|\cos(n^2x)|\,dx - 1$. The average of $|\cos|$ over long intervals is close to $\frac2\pi$, so this grows without a bound.
+2. $f_n(x) = x + \frac1n\sin(n^2x)$ has the slope $1 + n\cos(n^2x)$. Since $\sqrt{1 + u^2} \ge |u|$, the length is at least $\int_0^1|f_n'| \ge n\int_0^1|\cos(n^2x)|\,dx - 1$. The average of $|\cos|$ over long intervals is close to $\frac2\pi$, so this grows without a bound.
 3. Take a way in chords along the graph of $f$, with finitely many corners. The way in chords of $f_n$ with corners at the same places $x$ is at most as long as the graph of $f_n$, so at most $K$. Its finitely many corners converge to those of $f$, and so does its length. So every way in chords of $f$ is at most $K$ long, and so is $L(f)$. In the limit a way can suddenly become shorter, as the stairs do, but not longer.
 :::
 
 :::write logarithm proof | An integral that gives way
-We want to know $\int_0^1\frac{x - 1}{\ln x}\,dx$. (At $x = 0$ let the function be $0$, and at $x = 1$ let it be $1$. Then it is continuous.) Nobody finds a simple function with this slope. So put a parameter into it: for $t > 0$ let
+We want to know $\int_0^1\frac{x - 1}{\ln x}\,dx$. (At $x = 0$ let the function be $0$, and at $x = 1$ let it be $1$. Then it is continuous.) No formula in the functions that we know seems to have this slope. So put a parameter into it: for $t > 0$ let
 
 $$F(t) = \int_0^1\frac{x^t - 1}{\ln x}\,dx ,$$
 
@@ -207,7 +207,7 @@ with the value $0$ at $x = 0$ and $t$ at $x = 1$.
 +++ hint
 $x^t = e^{t\ln x}$. What is its slope in $t$? For the second part write $\frac{x^t - 1}{\ln x}$ as an integral over the exponent.
 +++
-1. The slope of $x^t$ in $t$ is $x^t\ln x$. So the logarithm cancels, and $\partial_tf = x^t$. Hence $F'(t) = \int_0^1x^t\,dx = \frac1{t + 1}$.
+1. The slope of $x^t$ in $t$ is $x^t\ln x$. So the logarithm cancels, and $\partial_tf = x^t$. At $x = 0$ and $x = 1$ the values $0$ and $t$ have the slopes $0$ and $1$, which are $x^t$, too. Hence $F'(t) = \int_0^1x^t\,dx = \frac1{t + 1}$.
 2. For $0 < x < 1$ we have $\frac{x^t - 1}{\ln x} = \int_0^tx^u\,du$, and $0 \le x^u \le 1$. So $0 \le F(t) \le t$, and $F(t) \to 0$ as $t \to 0$.
 3. $F(t)$ and $\ln(t + 1)$ have the same slope for $t > 0$, so they differ by a constant. Both go to $0$ as $t \to 0$. So $F(t) = \ln(t + 1)$, and the number is $F(1) = \ln2$.
 :::

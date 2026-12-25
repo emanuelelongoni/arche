@@ -2,10 +2,10 @@ owner: dev.ana.exchange.derivative.stairs-and-diagonal
 piles:
 - name: heights
   title: Heights and slopes
-  show: 3
+  show: 2
   place: after "It is the wrong promise"
-  note: '*How high is the wave, and how fast does it turn?* These are two numbers, and each can be small without the other.
-    The change of a function between two points is at most the bound for its slope times the distance.'
+  note: '*How high is the wave, and how steep is it?* These are two numbers, and each can be small without the other. The
+    change of a function between two points is at most the bound for its slope times the distance.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/which-waves
     marks: {purpose: separate-height-and-slope, capability: recognise, about: [ana.exchange.eg-corner, ana.second-proofs.false-termwise],
@@ -30,16 +30,19 @@ piles:
     explanation: The slopes are $\cos(nx)$, $\frac1n\cos(nx)$, $n\cos(n^2x)$ and $\frac1n\cos x$. At $x = 0$ the first is
       $1$ for all $n$, and the third is $n$. The second and the fourth have at most the size $\frac1n$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.which_waves
-      scope: To be written.
+      scope: All four sequences converge to 0 uniformly on the whole line, and the slopes go to 0 at every point for the
+        second and the fourth and for no other. The slopes are those of the explanation for all n from 1 on, with the values
+        1 and n at 0 for the first and the third, and the bound 1/n for the other two.
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/how-far-apart
     marks: {purpose: bound-the-heights-by-the-slopes, capability: apply, about: [ana.exchange.derivative], needs: [], world: numbers,
       load: 2, belief: About the values one learns nothing from the slopes.}
     form: numbers
     question: Two functions on the numbers from $0$ to $10$ have at every point slopes that differ by at most $2$. At $4$
-      their values differ by at most $3$. By how much can their values differ at most at $0$ and at $10$?
+      their values differ by at most $3$. How large can the difference of the values be at most at $0$? And, asked for itself,
+      at $10$?
     rows:
     - at $0$
     - at $10$
@@ -50,31 +53,19 @@ piles:
       $2 \cdot 4 = 8$, and from $4$ to $10$ by at most $2 \cdot 6 = 12$. So the bounds are $3 + 8$ and $3 + 12$. The functions
       $0$ and $3 + 2(x - 4)$ reach the second one, $0$ and $3 - 2(x - 4)$ the first.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.how_far_apart
-      scope: To be written.
-  - id: dev.ana.exchange.derivative.stairs-and-diagonal/is-it-needed
-    marks: {purpose: enough-is-not-needed, capability: explain, about: [ana.exchange.derivative], needs: [], world: numbers,
-      load: 2, belief: 'If a condition of a theorem fails, its conclusion fails.'}
-    form: yesno
-    question: Functions $f_n$ on the numbers $0 \le x < 1$ converge to $f$, and their slopes converge to $g$ at every point,
-      but *not* uniformly. Can $f' = g$ be true all the same?
-    answer: true
-    explanation: Take $f_n(x) = \frac{x^{n + 1}}{n + 1}$. They go to $0$, and the slopes $x^n$ go to $0$ at every point,
-      but not uniformly, for near $1$ they are still close to $1$. And the slope of the limit $0$ is $0$. That the slopes
-      converge uniformly is enough. It is not needed.
-    lean:
-      status: open
-      path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
-      declaration: Arche.Drills.Items.StairsAndDiagonal.is_it_needed
-      scope: To be written.
+      scope: For real functions the greatest possible difference is 11 at 0 and 15 at 10, each taken for itself, and the
+        functions of the explanation reach these numbers. The bounds 8 and 12 for the change from 4, and with them 11 and
+        15, hold for values in every normed space. The slopes at 0 and at 10 are one-sided.
 - name: terms
   title: Term by term
-  show: 3
+  show: 4
   place: after "as often as one likes"
   note: '*Which numbers bound the slopes of the terms?* Take the slope of each term first, and look for its largest size.
-    Then ask whether these numbers have a sum. A promise near each point is enough.'
+    Then ask whether these numbers have a finite sum. For the slope at one point it is enough to look at an interval around
+    it.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/what-follows
     marks: {purpose: use-the-theorem-on-slopes, capability: recognise, about: [ana.exchange.derivative], needs: [], world: numbers,
@@ -92,26 +83,49 @@ piles:
     - Move the graphs up.
     - ''
     - ''
-    - The theorem never speaks of this.
+    - Take the same function again and again.
     answer:
     - 1
     - 2
     explanation: 'The functions $f_n(x) = n$ have the slope $0$ and converge nowhere. If one takes away the value at $0$,
-      the functions $f_n(x) - f_n(0)$ have the same slopes and converge at $0$. So the theorem applies to them. If $f_n(0)
-      \to 5$, it applies to the $f_n$ themselves. A slope need not be continuous: let all $f_n$ be the same function with
-      a slope that is not.'
+      the functions $f_n(x) - f_n(0)$ have the same slopes and converge at $0$. If slopes converge uniformly on a bounded
+      interval and the functions converge at one point, then the functions converge, and the limit has the limit of the
+      slopes as its slope. This applies to them, and if $f_n(0) \to 5$, to the $f_n$ themselves. A slope need not be continuous:
+      let all $f_n$ be the same function with a slope that is not.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.what_follows
-      scope: To be written.
+      scope: The second and the third statement follow for functions with values in every complete normed space, the third
+        for every limit at 0 and so for 5. The first is refuted by the functions with the constant value n, which converge
+        at no point. The fourth is refuted by a sequence whose members are all one function with a slope that is not continuous
+        at 0. The general theorem in the explanation, for every bounded interval and convergence at any one point, is not
+        restated here; it is used from the certificate of ana.exchange.derivative, for 0 <= x <= 1 and the point 0.
+  - id: dev.ana.exchange.derivative.stairs-and-diagonal/is-it-needed
+    marks: {purpose: enough-is-not-needed, capability: explain, about: [ana.exchange.derivative], needs: [], world: numbers,
+      load: 2, belief: 'If a condition of a theorem fails, its conclusion fails.'}
+    form: yesno
+    question: Functions $f_n$ on the numbers $0 \le x < 1$ converge to $f$, and their slopes converge to $g$ at every point,
+      but *not* uniformly. Can $f' = g$ be true all the same?
+    answer: true
+    explanation: Take $f_n(x) = \frac{x^{n + 1}}{n + 1}$. They go to $0$, and the slopes $x^n$ go to $0$ at every point,
+      but not uniformly, for near $1$ they are still close to $1$. And the slope of the limit $0$ is $0$. That the slopes
+      converge uniformly is enough. It is not needed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
+      declaration: Arche.Drills.Items.StairsAndDiagonal.is_it_needed
+      scope: On 0 <= x < 1 the functions x^(n+1)/(n+1) go to 0 and their slopes x^n go to 0 at every point but not uniformly,
+        while the slope of the limit is 0. Each x^n comes as close to 1 as one likes near 1. If the slopes do converge uniformly
+        and the functions converge at every point, the slope of the limit is the limit of the slopes, for values in every
+        complete normed space.
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/which-series
     marks: {purpose: find-a-bound-for-the-slopes, capability: recognise, about: [ana.exchange.termwise-derivative], needs: [],
       world: numbers, load: 3, belief: 'If the terms are small, their slopes are small.'}
     form: choice
     many: true
-    question: For which of these series, $k = 1, 2, 3, \dots$, is there a series of numbers with a finite sum that bounds
-      the slopes of the terms on the whole line?
+    question: For which of these series, $k = 1, 2, 3, \dots$, are there numbers $M_1, M_2, \dots$ with a finite sum such
+      that the slope of the term number $k$ has at most the size $M_k$ on the whole line?
     options:
     - $\sum\frac{\sin(kx)}{k^2}$
     - $\sum\frac{\sin(kx)}{k^3}$
@@ -129,10 +143,12 @@ piles:
       At $x = 0$ they have the sizes $\frac1k$, $\frac1{k^2}$, $\left(\frac23\right)^k$ and $1$, and nowhere larger ones.
       Only the second and the third of these have a finite sum.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.which_series
-      scope: To be written.
+      scope: Numbers with a finite sum that bound the slopes of the terms, one number for each term, on the whole line exist
+        for the second and the third series and for no other. The slopes are those of the explanation, their sizes are largest
+        at 0, and of these largest sizes only those of the second and the third series have a finite sum.
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/two-sums
     marks: {purpose: sum-by-differentiating, capability: apply, about: [ana.exchange.termwise-derivative], needs: [], world: numbers,
       load: 3, belief: Such a sum can only be found by adding many terms.}
@@ -150,16 +166,18 @@ piles:
       $\frac12 \cdot 4 = 2$. The second gives $\sum k(k - 1)x^{k - 2} = \frac2{(1 - x)^3}$. Multiply by $x^2$: $\frac14
       \cdot 16 = 4$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.two_sums
-      scope: To be written.
+      scope: The two sums are 2 and 4. For |x| < 1 the series of the first and of the second slopes have the sums 1/(1-x)^2
+        and 2/(1-x)^3, and the geometric series may be differentiated term by term any number of times.
 - name: parameter
   title: A parameter in the integral
   show: 2
   place: after "The last problem shows it"
-  note: '*Where does the parameter stand?* It may stand in the function, at an end of the interval, or in both places. Keep
-    $x$ fixed when you take the slope in $t$, and add up afterwards.'
+  note: '*Where does the parameter stand?* It may stand in the function, at an end of the interval, or in both places. If
+    it stands in the function, keep $x$ fixed, take the slope in $t$ and add up. If it stands at the upper end, ask how
+    much area is added there. If it stands in both, add the two.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/slope-in-t
     marks: {purpose: differentiate-under-the-integral, capability: apply, about: [ana.exchange.parameter], needs: [], world: numbers,
@@ -175,10 +193,11 @@ piles:
     explanation: For $t = 0$ the function is $3$, and $F(0) = 6$. The slope in $t$ is $3x^2e^{tx^2}$, for $t = 0$ it is
       $3x^2$. Its integral from $0$ to $2$ is $8$. No formula for $F(t)$ is needed.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.slope_in_t
-      scope: To be written.
+      scope: F(0) = 6 and F'(0) = 8. At every t the slope of F is the integral of 3x^2 e^(tx^2) from 0 to 2, and for t =
+        0 the two functions under the integral are 3 and 3x^2. That one needs no formula for F(t) is left to judgement.
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/a-moving-end
     marks: {purpose: separate-two-roles-of-a-parameter, capability: apply, about: [ana.exchange.parameter, ana.integral.fundamental-one],
       needs: [], world: numbers, load: 3, belief: Only the function under the integral matters for the slope.}
@@ -195,7 +214,9 @@ piles:
     explanation: For the moving end the slope is the height there, $2 \cdot 2 \cdot 2 = 8$. For the $t$ in the function
       it is $\int_0^2 2x\,dx = 4$. Together this is $12$. And indeed $F(t) = t^3$, with the slope $3 \cdot 4 = 12$ at $2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
       declaration: Arche.Drills.Items.StairsAndDiagonal.a_moving_end
-      scope: To be written.
+      scope: With the parameter in the function and the end of the interval kept apart, the slope at 2 is 8 if only the
+        end moves and 4 if only the function changes. Together F(t) = t^3, whose slope at 2 is 12, the sum of the two. That
+        the slopes add up in general is not claimed or proved.

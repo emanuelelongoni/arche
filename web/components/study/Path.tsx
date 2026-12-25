@@ -247,7 +247,7 @@ function Offers({ data: d, list, go }: { data: NextData; list: Offer[]; go: (id:
                 <Html of={o.title} />,{" "}
               </>
             )}
-            {o.trees.length > 1 ? "through " : "in "}
+            {(o.trees.length > 1 ? "through " : "in ").replace(/^./, (c) => (o.title === o.question ? c.toUpperCase() : c))}
             {o.trees.map((k) => d.subjects[k].title.toLowerCase()).join(", ")}. {half(o)}
             {o.minutes > 0 && `It takes ${long(o.minutes)}. `}
             {o.because && <Html of={o.because} />}

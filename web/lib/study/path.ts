@@ -73,7 +73,8 @@ interface Part extends Leg {
   /** Whether it is one reading of an inquiry, and goes by the name of the reading. */
   one?: boolean;
 }
-const listed = (l: string[]) => (l.length < 3 ? l.join(" and ") : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
+/** Of several inquiries in a row the first and the last are named. */
+const named = (l: string[]) => (l.length > 1 ? `${l[0]}, ${l.length > 2 ? "and on to" : "and"} ${l.at(-1)}` : l[0]);
 
 export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: number, minutes = 30): Path | null {
   const to = aim(d, s.goal);
@@ -144,7 +145,7 @@ export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
     return {
       id: d.readings[p.read[0]].id,
       href: d.readings[at].href,
-      title: p.title ?? (p.one ? d.readings[p.read[0]].title : listed(p.names)),
+      title: p.title ?? (p.one ? d.readings[p.read[0]].title : named(p.names)),
       why: p.why ?? (end && !p.one && !s.goal!.startsWith("subject:") ? "This is what you wanted to understand." : reason(p.read) || (p.one && d.readings[at].able ? `After it you can ${d.readings[at].able}.` : "") || d.inquiries.find((q) => q.id === p.inquiry)!.answer),
       minutes: cost(left.length ? left : p.read),
       state,

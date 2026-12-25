@@ -1,0 +1,52 @@
+# How the two proofs of the formula for the Catalan numbers hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs drawn as two stems that rise from one root and meet at the top. Root: all sequences of n opening and n closing brackets.
+  Left stem, cut the good ones: the first bracket and its partner cut a balanced sequence that is not empty into two; so the series satisfies C = 1 + X C^2;
+  hence 1 - 2XC is the square root of 1 - 4X that begins with 1, whose coefficients are known. Right stem, reflect the bad ones: a sequence that is not balanced has a first mistake;
+  exchange the brackets up to there; so there are binom(2n, n+1) sequences that are not balanced. At the top both arrive at the formula.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. Good means balanced.'
+height: {wide: 720, narrow: 750}
+ground: {wide: 500, narrow: 530}
+rooms:
+  goal:
+    text: '$C_n = \dfrac1{n+1}\dbinom{2n}n$'
+    wide: [50, 50, 40, 86]
+    narrow: [50, 44, 74, 80]
+    tone: goal
+  root:
+    text: '$1 - 2XC$ begins with $1$<br>and has the square $1 - 4X$'
+    wide: [19, 190, 36, 88]
+    narrow: [24, 180, 48, 90]
+  wrong:
+    text: 'There are $\binom{2n}{n+1}$<br>bad sequences'
+    wide: [81, 230, 34, 88]
+    narrow: [76, 220, 48, 90]
+  equation:
+    text: '$C = 1 + XC^2$'
+    wide: [17, 330, 28, 66]
+    narrow: [24, 330, 46, 70]
+  cut:
+    text: 'A good one is empty or<br>$(\,u\,)\,v$ with good $u$, $v$'
+    wide: [18, 455, 32, 88]
+    narrow: [24, 470, 47, 90]
+  mistake:
+    text: 'A bad one has<br>a first mistake'
+    wide: [82, 430, 30, 88]
+    narrow: [76, 440, 46, 90]
+  ground:
+    text: 'Sequences of $n$ opening<br>and $n$ closing brackets'
+    wide: [50, 610, 50, 100]
+    narrow: [50, 650, 84, 100]
+    tone: ground
+struts:
+  - [root, goal, 15, -30]
+  - [wrong, goal, 15, 30]
+  - [equation, root, 13, -8]
+  - [cut, equation, 13, -8]
+  - [mistake, wrong, 13, 8]
+  - [ground, cut, 17, -80]
+  - [ground, mistake, 17, 80]
+routes:
+  - {text: cut<br> the good ones, wide: [40, 400], narrow: [12, 560]}
+  - {text: reflect<br> the bad ones, wide: [62, 340], narrow: [87, 340]}

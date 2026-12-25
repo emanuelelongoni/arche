@@ -1,0 +1,60 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, "A die that can be multiplied" and "Back to the dice"'
+  claim: >-
+    Among the 36 pairs of faces of the dice 1,2,2,3,3,4 and 1,3,4,5,6,8 every sum s occurs as often as with two ordinary dice, for s = 2, ..., 12 in 1,2,3,4,5,6,5,4,3,2,1 pairs.
+    In the polynomials with whole coefficients X + ... + X^6 = X(1+X)(1+X+X^2)(1-X+X^2), and the two products displayed for the strange dice hold. The four factors have the values 1, 2, 3, 1 at 1, and for every integer z neither 1+z+z^2 nor 1-z+z^2 is 0.
+    (X+X^2)(X+X^3) = X^2+X^3+X^4+X^5.
+  lean:
+    path: lean/Arche/Developments/SeriesMultiply/Claim1.lean
+    declaration: Arche.Developments.SeriesMultiply.Claim1.certificate
+    scope: "The whole claim. That every other sum occurs as often as with ordinary dice (never) is included, and the displayed products are shown to be the polynomials of the dice. That the four factors are irreducible is not part of this certificate."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The rows of coins" and the problem "In a heap and in a row"'
+  claim: >-
+    Let a(n) be the number of finite sequences of 1s and 2s with the sum n. The power series with the coefficients a(n) times 1 - X - X^2 is 1, and a(0) = a(1) = 1, a(n) = a(n-1) + a(n-2) for n >= 2.
+    The number of pairs (i, j) of natural numbers with i + 2j = n is floor(n/2) + 1, and the series of these numbers times (1-X)(1-X^2) is 1. The two numbers are equal for n = 0, 1, 2, and for n >= 3 the first is larger.
+  lean:
+    path: lean/Arche/Developments/SeriesMultiply/Claim2.lean
+    declaration: Arche.Developments.SeriesMultiply.Claim2.certificate
+    scope: "The whole claim. Rows are finite sequences of coins of 1 and 2 cents, heaps are pairs of numbers of coins; that there are finitely many of each for every n is included. The comparison for n >= 3 is proved by induction with the rule for the rows, not by laying heaps in rows as in the reading."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The problem "Powers of two"'
+  claim: >-
+    For every k >= 0 the product of 1 + X^(2^i) over i = 0, ..., k is 1 + X + ... + X^(2^(k+1)-1). For every n < 2^(k+1) there is exactly one subset of {0, ..., k} for which the powers 2^i add up to n.
+  lean:
+    path: lean/Arche/Developments/SeriesMultiply/Claim3.lean
+    declaration: Arche.Developments.SeriesMultiply.Claim3.certificate
+    scope: "The whole claim. The product is computed by induction on k, not with the factor 1 - X as in the reading. The statement on subsets is read off from the coefficients of the product, as in the reading."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The problem "All sums equally likely?"'
+  claim: >-
+    There are no real numbers p_1, ..., p_6 and q_1, ..., q_6 for which the sum of p_i q_j over i + j = s is 1/11 for every s from 2 to 12.
+  lean:
+    path: lean/Arche/Developments/SeriesMultiply/Claim4.lean
+    declaration: Arche.Developments.SeriesMultiply.Claim4.certificate
+    scope: "The whole claim, for all real numbers, which need not be probabilities. The proof is that of the reading, with a real zero of a polynomial of degree 5."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The pause on objects of size 0, and "An endless polynomial"'
+  claim: >-
+    If a family contains an object of size 0, it has infinitely many finite sequences of size 0. In the power series over the integers 1 - 1 has no inverse and 1 - 2 has the inverse -1.
+    (1+X)^m (1+X)^n = (1+X)^(m+n), and at X^k this is the sum of binom(m, i) binom(n, k-i) over i = 0, ..., k, equal to binom(m+n, k).
+  lean:
+    path: lean/Arche/Developments/SeriesMultiply/Claim5.lean
+    declaration: Arche.Developments.SeriesMultiply.Claim5.certificate
+    scope: "The whole claim. The first part holds for every family with an object of size 0. The identity of the binomial coefficients is read off from the product of the powers of 1 + X, as in the reading."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

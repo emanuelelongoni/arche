@@ -359,3 +359,28 @@ if reading("dev.lin.bases.maps.any-values"):
         for x, y, w, h in ((0, 0, 3, 0), (0, 2, 3, 0), (0, 0, 0, 2), (3, 0, 0, 2), (2, 0, 0, 2), (2, 1, 1, 0)):
             f.line(x0 + u * x, y0 + u * y, x0 + u * (x + w), y0 + u * (y + h))
         f.path(f"M{x0} {y0 + u}L{x0 + 2 * u} {y0 + u}", "l", ' stroke-dasharray="2 5"')
+
+
+if reading("dev.lin.bases.matrix.two-tables"):
+    # The reflection in the line through (1, 2), over the rational numbers.
+    with Fig("mirror", 224) as f:
+        u = 44; P = lambda x, y: (104 + u * x, 128 - u * y)
+        T = lambda x, y: ((-3 * x + 4 * y) / 5, (4 * x + 3 * y) / 5)
+        assert all(abs(a - b) < 1e-9 for v, w in (((1, 2), (1, 2)), ((2, -1), (-2, 1))) for a, b in zip(T(*v), w))
+        f.line(*P(-1, -2), *P(1.3, 2.6), "l")
+        for v, name, d in (((1, 0), "(1, 0)", (22, 13)), ((2, -1), "_w_", (12, 8))):
+            t = T(*v)
+            f.line(*P(*v), *P(*t), "h")
+            f.arrow(*P(0, 0), *P(*v), cut=(0, 3)); f.arrow(*P(0, 0), *P(*t), cut=(0, 3))
+            f.dot(*P(*v), "b", 4); f.dot(*P(*t), "a", 4)
+            f.text(P(*v)[0] + d[0], P(*v)[1] + d[1], name, size=13)
+        f.text(P(-2, 1)[0] + 2, P(-2, 1)[1] - 10, "\u2212_w_", size=13); f.text(P(-.6, .8)[0] + 2, P(-.6, .8)[1] - 9, "_T_(1, 0)", size=13)
+        f.arrow(*P(0, 0), *P(1, 2), cut=(0, 3)); f.dot(*P(1, 2), "a", 4); f.text(P(1, 2)[0] + 13, P(1, 2)[1] + 8, "_u_", size=13)
+        f.dot(*P(0, 0), "a", 3)
+
+    with Fig("square", 170) as f:
+        A, B, C, D = (62, 30), (194, 30), (62, 138), (194, 138)
+        for (x, y), s in ((A, "old names"), (B, "old names"), (C, "new names"), (D, "new names")):
+            f.text(x, y + 5, s, size=13)
+        f.arrow(*A, *B, cut=(38, 38)); f.arrow(*C, *D, cut=(38, 38)); f.arrow(*C, *A, cut=(16, 14)); f.arrow(*B, *D, cut=(16, 14))
+        f.text(128, 21, "_A_"); f.text(128, 158, "_P_\u207b\u00b9_AP_"); f.text(48, 89, "_P_"); f.text(214, 89, "_P_\u207b\u00b9")

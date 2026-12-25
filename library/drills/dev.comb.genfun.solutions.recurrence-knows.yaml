@@ -1,0 +1,218 @@
+owner: dev.comb.genfun.solutions.recurrence-knows
+piles:
+- name: how-free
+  title: Is it a solution again?
+  show: 2
+  place: after the definition of a recurrence
+  note: '*Test on the rule.* Write the rule for the new sequence, and see whether it follows from the rule for the old ones.'
+  items:
+  - id: dev.comb.genfun.solutions.recurrence-knows/new-solutions
+    marks: {purpose: solutions-form-a-space, capability: recognise, about: [comb.genfun.solutions, comb.genfun.recurrence],
+      needs: [], world: sequences, load: 2, belief: Every calculation with solutions gives solutions.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be two sequences of real numbers with $a_n = a_{n-1} + a_{n-2}$ and $b_n = b_{n-1} + b_{n-2}$
+      for all $n \ge 2$. Which of these sequences obey the same rule, whatever $a$ and $b$ are?
+    options:
+    - $a_n + b_n$
+    - $a_n \cdot b_n$
+    - $a_{n+1}$
+    - $3a_n$
+    - $a_n + 1$
+    notes:
+    - ''
+    - Try $a = b = 0, 1, 1, 2, \dots$
+    - ''
+    - ''
+    - By how much do the two sides of the rule grow?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Sums and multiples of solutions are solutions. Also a solution without its first term is one, since the
+      rule holds at all places $n \ge 2$. But the squares of $0, 1, 1, 2$ are $0, 1, 1, 4$, and $4 \ne 1 + 1$. And if one
+      adds $1$ to every term, the right side of the rule grows by $2$ and the left side only by $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.new_solutions
+      scope: For all real sequences a and b with the rule, exactly the first, third and fourth option obey it again. Every
+        multiple of a solution is one. The Fibonacci numbers give the counterexample for the product, and adding 1 to every
+        term never gives a solution, because the right side is then 1 more than the left.
+  - id: dev.comb.genfun.solutions.recurrence-knows/two-later-terms
+    marks: {purpose: count-the-free-terms, capability: explain, about: [comb.genfun.solutions], needs: [], world: sequences,
+      load: 2, belief: Only the first two terms determine a solution.}
+    form: yesno
+    question: Two sequences of real numbers both obey the rule $a_n = a_{n-1} + a_{n-2}$ for all $n \ge 2$. They have the
+      same terms at the places $5$ and $6$. Must they be equal at every place?
+    answer: true
+    explanation: 'From $5$ and $6$ on, all later terms are determined. But one can also go back, because $a_{n-2} = a_n
+      - a_{n-1}$. With the rule $a_n = 2a_{n-1} + 0 \cdot a_{n-2}$ one could not: then $a_0$ has no influence on any later
+      term.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.two_later_terms
+      scope: Two real solutions with the same terms at the places 5 and 6 are equal everywhere, and the step back is proved.
+        With the rule a_n = 2a_(n-1) + 0 a_(n-2) the first term of any solution can be changed at will, so two different
+        solutions agree at 5 and 6.
+- name: solve
+  title: Find the coordinates
+  show: 2
+  place: after the note on eigenvectors
+  note: '*Two steps.* First the roots, which belong to the rule. Then the numbers $u$ and $v$, which belong to the initial
+    values.'
+  items:
+  - id: dev.comb.genfun.solutions.recurrence-knows/two-and-three
+    marks: {purpose: combine-geometric-solutions, capability: apply, about: [comb.genfun.solutions], needs: [], world: sequences,
+      load: 2, belief: The factors can be read off from the recurrence.}
+    form: numbers
+    question: A sequence has $a_0 = 1$, $a_1 = 4$ and $a_n = 5a_{n-1} - 6a_{n-2}$ for $n \ge 2$. Then $a_n = u \cdot 3^n
+      + v \cdot 2^n$ for all $n$, with two numbers $u$ and $v$.
+    rows:
+    - $u$
+    - $v$
+    answer:
+    - 2
+    - -1
+    explanation: '$T^2 - 5T + 6 = (T - 2)(T - 3)$. The initial values say $u + v = 1$ and $3u + 2v = 4$, so $u = 2$ and
+      $v = -1$. Test: $a_2 = 20 - 6 = 14 = 2 \cdot 9 - 4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.two_and_three
+      scope: The conditions of the drill describe exactly the sequence 2 * 3^n - 2^n, and u = 2, v = -1 is the only pair
+        that gives it. The factorisation, the two equations for u and v, and a_2 = 14 are proved.
+  - id: dev.comb.genfun.solutions.recurrence-knows/ratio-in-the-long-run
+    marks: {purpose: combine-geometric-solutions, capability: select, about: [comb.genfun.solutions], needs: [], world: sequences,
+      load: 3, belief: Every rule of this kind leads to the golden ratio.}
+    form: choice
+    question: Let $a_0 = a_1 = 1$, and $a_n = a_{n-1} + 2a_{n-2}$ for $n \ge 2$. Which number do the quotients $\dfrac{a_{n+1}}{a_n}$
+      approach?
+    options:
+    - $1$
+    - $\frac{1 + \sqrt5}2 = 1.618\ldots$
+    - $2$
+    - $3$
+    notes:
+    - Does the sequence grow?
+    - To which rule does this number belong?
+    - ''
+    - Write down five terms.
+    answer: 2
+    explanation: 'The roots of $T^2 - T - 2$ are $2$ and $-1$, and $a_n = \frac23 \cdot 2^n + \frac13 \cdot (-1)^n$. The
+      first part grows, and the second does not. So the quotients approach $2$: $1, 3, \frac53, \frac{11}5, \frac{21}{11},
+      \dots$ The first part is missing only if one begins with $a_1 = -a_0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.ratio_in_the_long_run
+      scope: The formula for every n and the limit 2 of the quotients, so no other option is the limit. The five quotients
+        of the explanation are checked. For any two initial values the formula is proved, the first part is missing exactly
+        if a_1 = -a_0, and otherwise the limit is 2.
+- name: push
+  title: Measure from another zero
+  show: 2
+  place: after the pause on equal steps
+  note: '*Whichever is convenient.* Any one solution will do as the new zero. Take the simplest that there is.'
+  items:
+  - id: dev.comb.genfun.solutions.recurrence-knows/three-times-minus-four
+    marks: {purpose: shift-the-origin, capability: apply, about: [comb.genfun.solutions], needs: [], world: sequences, load: 2,
+      belief: The constant must be added up step by step.}
+    form: numbers
+    question: Let $a_0 = 3$ and $a_n = 3a_{n-1} - 4$ for $n \ge 1$.
+    rows:
+    - Which number $p$ would stay the same under this rule?
+    - What is $a_5$?
+    answer:
+    - 2
+    - 245
+    explanation: If $p = 3p - 4$, then $p = 2$. The distance from $2$ is $1$ at the beginning and is tripled at each step.
+      So $a_n = 2 + 3^n$, and $a_5 = 2 + 243$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.three_times_minus_four
+      scope: Only p = 2 stays the same, and a_5 = 245. The conditions of the drill describe exactly the sequence 2 + 3^n,
+        and the distance from 2 is tripled at each step.
+  - id: dev.comb.genfun.solutions.recurrence-knows/what-stands-still
+    marks: {purpose: shift-the-origin, capability: recognise, about: [comb.genfun.solutions], needs: [], world: sequences,
+      load: 2, belief: A rule that adds something at each step cannot have a constant solution.}
+    form: choice
+    many: true
+    question: For which of these rules is there a constant sequence of real numbers that obeys it?
+    options:
+    - $a_n = a_{n-1} + 3$
+    - $a_n = -a_{n-1} + 3$
+    - $a_n = 2a_{n-1} - a_{n-2} + 1$
+    - $a_n = a_{n-1} + a_{n-2} + 1$
+    notes:
+    - Put $p$ on both sides.
+    - ''
+    - Put $p$ on both sides.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: Put $p$ for every term. The rules say $p = p + 3$, $p = -p + 3$, $p = 2p - p + 1$ and $p = p + p + 1$.
+      The first and the third are impossible. The second gives $p = \frac32$, the last $p = -1$. With a constant other than
+      $0$ it is impossible exactly if $1$ is a root of the characteristic polynomial of the part without the constant.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.what_stands_still
+      scope: Exactly the second and the fourth rule have a constant solution, with the values 3/2 and -1. For a real linear
+        recurrence of any order with a constant other than 0 added, there is no constant solution exactly if 1 is a root
+        of the characteristic polynomial.
+- name: repeated
+  title: Read the denominator
+  show: 2
+  place: after the proof for repeated roots
+  note: '*From the roots to the form.* Each root brings its powers. How often it occurs says how many free factors it brings.'
+  items:
+  - id: dev.comb.genfun.solutions.recurrence-knows/double-root
+    marks: {purpose: repeated-root, capability: apply, about: [comb.partitions.recurrence], needs: [], world: sequences,
+      load: 2, belief: Only the powers of the roots are solutions.}
+    form: choice
+    question: Let $a_0 = 0$, $a_1 = 2$ and $a_n = 4a_{n-1} - 4a_{n-2}$ for $n \ge 2$. Which formula is right for all $n
+      \ge 0$?
+    options:
+    - $a_n = 2^n$
+    - $a_n = n\,2^n$
+    - $a_n = 2n$
+    - $a_n = 2^{n+1} - 2$
+    notes:
+    - What is it for $n = 0$?
+    - ''
+    - What is $a_2$?
+    - What is $a_2$?
+    answer: 1
+    explanation: '$T^2 - 4T + 4 = (T - 2)^2$, so $a_n = (u + vn)\,2^n$. From $a_0 = 0$ one gets $u = 0$, and $a_1 = 2$ gives
+      $v = 1$. Test: $a_2 = 8 = 2 \cdot 4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.double_root
+      scope: The conditions of the drill describe exactly the sequence n 2^n, and only the second formula holds for all
+        n. The values that refute the others are proved, and every solution of the rule is (u + vn) 2^n with exactly one
+        pair u, v.
+  - id: dev.comb.genfun.solutions.recurrence-knows/what-cancels
+    marks: {purpose: repeated-root, capability: select, about: [comb.partitions.recurrence], needs: [], world: power series,
+      load: 3, belief: The denominator that is written there shows the shortest rule.}
+    form: numbers
+    question: Take the power series $\dfrac{1 + 2X}{1 - X - 6X^2} = a_0 + a_1X + a_2X^2 + \cdots$
+    rows:
+    - What is $a_4$?
+    - What is the smallest order $r \ge 1$ of a homogeneous linear recurrence that the coefficients satisfy?
+    answer:
+    - 81
+    - 1
+    explanation: $1 - X - 6X^2 = (1 - 3X)(1 + 2X)$. So the fraction is $\frac1{1 - 3X}$, and $a_n = 3^n$. This obeys $a_n
+      = a_{n-1} + 6a_{n-2}$, but also the shorter rule $a_n = 3a_{n-1}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RecurrenceKnows.lean
+      declaration: Arche.Drills.Items.RecurrenceKnows.what_cancels
+      scope: There is exactly one real power series that gives 1 + 2X when multiplied by the denominator. Its coefficients
+        are 3^n, so a_4 = 81. The smallest order at least 1 of a homogeneous linear recurrence with real coefficients is
+        1. The factorisation and both rules of the explanation are proved.

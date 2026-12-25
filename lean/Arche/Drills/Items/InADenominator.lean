@@ -22,40 +22,55 @@ open Arche.Lessons.First.W6Points Fractions
 
 /-! ### Which are equal? -/
 
-/-- `dev.ring.points.fractions.in-a-denominator/equal-to-three`. With the denominators `1, 2, 4` in `ℤ/6`, the fractions
-`0/1`, `0/2` and `3/4` are equal to `3/1`, and `1/1` is not. Equality of fractions means what the question says. -/
-theorem equal_to_three :
-    ((oneTwoFour : Set (ZMod 6)) = {1, 2, 4} ∧
+/-- `dev.ring.points.fractions.in-a-denominator/equal-to-one`. With the denominators `1, 2, 4` in `ℤ/6`, the fractions
+`4/1` and `5/2` are equal to `1/1`, and `2/1` and `3/4` are not. Equality of fractions means what the question says. -/
+theorem equal_to_one :
+    (((oneTwoFour : Set (ZMod 6)) = {1, 2, 4} ∧ ∀ a ∈ oneTwoFour, ∀ b ∈ oneTwoFour, a * b ∈ oneTwoFour) ∧
       ∀ (a b : ZMod 6) (s t : oneTwoFour), mk a s = mk b t ↔ ∃ u ∈ oneTwoFour, u * (a * t - b * s) = 0) ∧
-    ((mk 3 1 : Localization oneTwoFour) = mk 0 1 ∧ (mk 3 1 : Localization oneTwoFour) ≠ mk 1 1 ∧
-      (mk 3 1 : Localization oneTwoFour) = mk 0 ⟨2, two_mem⟩ ∧
-      (mk 3 1 : Localization oneTwoFour) = mk 3 ⟨4, Or.inr (Or.inr rfl)⟩) ∧
+    ((mk 4 1 : Localization oneTwoFour) = mk 1 1 ∧ (mk 2 1 : Localization oneTwoFour) ≠ mk 1 1 ∧
+      (mk 5 ⟨2, two_mem⟩ : Localization oneTwoFour) = mk 1 1 ∧
+      (mk 3 ⟨4, Or.inr (Or.inr rfl)⟩ : Localization oneTwoFour) ≠ mk 1 1) ∧
     -- the explanation
-    ((2 : ZMod 6) * (3 * 1 - 0 * 1) = 0 ∧ (3 : ZMod 6) * 2 - 0 * 1 = 0 ∧
-      (3 : ZMod 6) * 4 - 3 * 1 = 3 ∧ (2 : ZMod 6) * 3 = 0 ∧
-      (3 : ZMod 6) * 1 - 1 * 1 = 2 ∧ (1 : ZMod 6) * 2 = 2 ∧ (2 : ZMod 6) * 2 = 4 ∧ (4 : ZMod 6) * 2 = 2) := by
-  refine ⟨⟨rfl, mk_eq_iff⟩, ⟨?_, ?_, ?_, ?_⟩, by decide⟩
-  · exact (mk_eq_iff _ _ _ _).2 ⟨2, two_mem, by change (2 : ZMod 6) * (3 * 1 - 0 * 1) = 0; decide⟩
-  · rw [Ne, mk_eq_iff]
-    rintro ⟨u, hu, h⟩
-    change u * (3 * 1 - 1 * 1) = 0 at h
+    ((∀ (a : ZMod 6) (s : oneTwoFour), mk a s = mk 1 1 ↔ ∃ u ∈ oneTwoFour, u * (a - s) = 0) ∧
+      (4 : ZMod 6) - 1 = 3 ∧ (5 : ZMod 6) - 2 = 3 ∧ (2 : ZMod 6) * 3 = 0 ∧
+      (2 : ZMod 6) - 1 = 1 ∧ (3 : ZMod 6) - 4 = -1 ∧
+      ∀ u ∈ oneTwoFour, u * 1 ≠ 0 ∧ u * (-1) ≠ 0) := by
+  have key : ∀ (a : ZMod 6) (s : oneTwoFour), mk a s = mk 1 1 ↔ ∃ u ∈ oneTwoFour, u * (a - s) = 0 := by
+    intro a s
+    rw [mk_eq_iff]
+    simp only [Submonoid.coe_one, mul_one, one_mul]
+  have none : ∀ u ∈ oneTwoFour, u * 1 ≠ 0 ∧ u * (-1) ≠ 0 := by
+    intro u hu
     change u = 1 ∨ u = 2 ∨ u = 4 at hu
     revert u
     decide
-  · exact (mk_eq_iff _ _ _ _).2 ⟨1, oneTwoFour.one_mem, by change (1 : ZMod 6) * (3 * 2 - 0 * 1) = 0; decide⟩
-  · exact (mk_eq_iff _ _ _ _).2 ⟨2, two_mem, by change (2 : ZMod 6) * (3 * 4 - 3 * 1) = 0; decide⟩
+  refine ⟨⟨⟨rfl, fun a ha b hb => oneTwoFour.mul_mem ha hb⟩, mk_eq_iff⟩, ⟨?_, ?_, ?_, ?_⟩,
+    key, by decide, by decide, by decide, by decide, by decide, none⟩
+  · exact (key _ _).2 ⟨2, two_mem, by change (2 : ZMod 6) * (4 - 1) = 0; decide⟩
+  · rw [Ne, key]
+    rintro ⟨u, hu, h⟩
+    exact (none u hu).1 h
+  · exact (key _ _).2 ⟨2, two_mem, by change (2 : ZMod 6) * (5 - 2) = 0; decide⟩
+  · rw [Ne, key]
+    rintro ⟨u, hu, h⟩
+    exact (none u hu).2 h
 
 /-- The set `A` contains `1` and with any two elements their product. -/
 def Allowed (A : Set ℤ) : Prop := 1 ∈ A ∧ ∀ a ∈ A, ∀ b ∈ A, a * b ∈ A
 
-/-- `dev.ring.points.fractions.in-a-denominator/allowed-denominators`. The odd numbers and `1, -1` are such sets. The
-number `1` with all prime numbers, and the integers that are not divisible by `6`, are not. -/
+/-- `dev.ring.points.fractions.in-a-denominator/allowed-denominators`. The integers that are not divisible by `5` and
+the set of `1` and `-1` are such sets. The number `1` with all prime numbers, and the integers that are not divisible by
+`6`, are not. -/
 theorem allowed_denominators :
-    (Allowed {n | Odd n} ∧ ¬ Allowed {n | n = 1 ∨ ∃ p : ℕ, p.Prime ∧ n = p} ∧ ¬ Allowed {n | ¬ 6 ∣ n} ∧
+    (Allowed {n | ¬ 5 ∣ n} ∧ ¬ Allowed {n | n = 1 ∨ ∃ p : ℕ, p.Prime ∧ n = p} ∧ ¬ Allowed {n | ¬ 6 ∣ n} ∧
       Allowed {1, -1}) ∧
     -- the explanation
-    (Nat.Prime 2 ∧ Nat.Prime 3 ∧ (2 : ℤ) * 3 = 6 ∧ ¬ Nat.Prime 6 ∧ ¬ (6 : ℤ) ∣ 2 ∧ ¬ (6 : ℤ) ∣ 3) := by
-  refine ⟨⟨⟨odd_one, fun a ha b hb => Odd.mul ha hb⟩, fun h => ?_, fun h => ?_, ?_⟩, by norm_num⟩
+    ((∀ a b : ℤ, 5 ∣ a * b → 5 ∣ a ∨ 5 ∣ b) ∧
+      Nat.Prime 2 ∧ Nat.Prime 3 ∧ (2 : ℤ) * 3 = 6 ∧ ¬ Nat.Prime 6 ∧ ¬ (6 : ℤ) ∣ 2 ∧ ¬ (6 : ℤ) ∣ 3) := by
+  have five : ∀ a b : ℤ, 5 ∣ a * b → 5 ∣ a ∨ 5 ∣ b := fun a b =>
+    (Nat.prime_iff_prime_int.1 Nat.prime_five).dvd_or_dvd
+  refine ⟨⟨⟨by change ¬ (5 : ℤ) ∣ 1; norm_num, fun a ha b hb h => (five a b h).elim ha hb⟩,
+    fun h => ?_, fun h => ?_, ?_⟩, five, by norm_num⟩
   · rcases h.2 2 (Or.inr ⟨2, Nat.prime_two, rfl⟩) 3 (Or.inr ⟨3, Nat.prime_three, rfl⟩) with h | ⟨p, hp, h⟩
     · norm_num at h
     · have : p = 6 := by omega
@@ -161,24 +176,24 @@ theorem which_become_zero :
 
 /-! ### Where does a fraction go? -/
 
-/-- `dev.ring.points.fractions.in-a-denominator/values-of-fractions`. The four values are `4, 2, 4, 3`, with the
+/-- `dev.ring.points.fractions.in-a-denominator/values-of-fractions`. The four values are `5, 2, 4, 3`, with the
 inverse in `ℤ/p`, and no denominator is divisible by its prime. -/
 theorem values_of_fractions :
-    ((1 * 2⁻¹ : ZMod 7) = 4 ∧ (3 * 4⁻¹ : ZMod 5) = 2 ∧ (1 * 3⁻¹ : ZMod 11) = 4 ∧
+    ((1 * 3⁻¹ : ZMod 7) = 5 ∧ (3 * 4⁻¹ : ZMod 5) = 2 ∧ (1 * 3⁻¹ : ZMod 11) = 4 ∧
       (5 * 6⁻¹ : ZMod 13) = 3) ∧
     -- the inverses are the ones that the question means
-    ((∀ x : ZMod 7, 2 * x = 1 ↔ x = 2⁻¹) ∧ (∀ x : ZMod 5, 4 * x = 1 ↔ x = 4⁻¹) ∧
+    ((∀ x : ZMod 7, 3 * x = 1 ↔ x = 3⁻¹) ∧ (∀ x : ZMod 5, 4 * x = 1 ↔ x = 4⁻¹) ∧
       (∀ x : ZMod 11, 3 * x = 1 ↔ x = 3⁻¹) ∧ ∀ x : ZMod 13, 6 * x = 1 ↔ x = 6⁻¹) ∧
     (Nat.Prime 7 ∧ Nat.Prime 5 ∧ Nat.Prime 11 ∧ Nat.Prime 13) ∧
     -- the explanation
-    ((2 : ZMod 7) * 4 = 1 ∧ ((4 : ZMod 5) * 4 = 1 ∧ (3 : ZMod 5) * 4 = 2) ∧ (3 : ZMod 11) * 4 = 1 ∧
+    ((3 : ZMod 7) * 5 = 1 ∧ ((4 : ZMod 5) * 4 = 1 ∧ (3 : ZMod 5) * 4 = 2) ∧ (3 : ZMod 11) * 4 = 1 ∧
       (6 : ZMod 13) * 11 = 1 ∧ (5 : ZMod 13) * 11 = 3) := by
-  have m7 : (2 : ZMod 7) * 4 = 1 := by decide
+  have m7 : (3 : ZMod 7) * 5 = 1 := by decide
   have m5 : (4 : ZMod 5) * 4 = 1 := by decide
   have m11 : (3 : ZMod 11) * 4 = 1 := by decide
   have m13 : (6 : ZMod 13) * 11 = 1 := by decide
-  have v : ((1 * 4 : ZMod 7) = 4 ∧ (3 * 4 : ZMod 5) = 2 ∧ (1 * 4 : ZMod 11) = 4 ∧ (5 * 11 : ZMod 13) = 3) ∧
-      (∀ x : ZMod 7, 2 * x = 1 ↔ x = 4) ∧ (∀ x : ZMod 5, 4 * x = 1 ↔ x = 4) ∧
+  have v : ((1 * 5 : ZMod 7) = 5 ∧ (3 * 4 : ZMod 5) = 2 ∧ (1 * 4 : ZMod 11) = 4 ∧ (5 * 11 : ZMod 13) = 3) ∧
+      (∀ x : ZMod 7, 3 * x = 1 ↔ x = 5) ∧ (∀ x : ZMod 5, 4 * x = 1 ↔ x = 4) ∧
       (∀ x : ZMod 11, 3 * x = 1 ↔ x = 4) ∧ ∀ x : ZMod 13, 6 * x = 1 ↔ x = 11 := by decide
   have e : (3 : ZMod 5) * 4 = 2 ∧ (5 : ZMod 13) * 11 = 3 := by decide
   have f5 := Fact.mk Nat.prime_five

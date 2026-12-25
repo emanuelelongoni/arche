@@ -3,27 +3,87 @@
   place: 'The opening'
   claim: >-
     In Z/5 the values of 1/2, 7/3, 10/15 = 2/3 and 15/2 are 3, 4, 4 and 0. The rational numbers whose denominator in lowest terms is not divisible by 5 form a subring of Q, and it is isomorphic to the localisation of Z at the prime ideal (5). In it 2 and 7 have inverses, and 5 and 10 have none.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim1.lean
+    declaration: Arche.Developments.AroundAPrime.Claim1.certificate
+    scope: "The values of 1/2, 7/3, 10/15 = 2/3 and 15/2 in ℤ/5 are 3, 4, 4 and 0, and 10 = 0 there. The rational numbers whose denominator in lowest terms is not divisible by 5 form a subring of ℚ, with a ring homomorphism to ℤ/5 that sends a/b in lowest terms to a times the inverse of b. The localisation of ℤ at the prime ideal (5) is isomorphic to this ring, and a/s goes to the rational number a/s. In it 2 and 7 have inverses, and 5 and 10 have none."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Near a point", the end'
   claim: >-
     Let x be a rational number other than 0 whose denominator in lowest terms is not divisible by 5. There are exactly one k >= 0 and exactly one rational v with x = 5^k v, such that v and 1/v both have a denominator not divisible by 5. A real polynomial g with g(0) not 0 has no zero in some interval (-d, d) with d > 0.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim2.lean
+    declaration: Arche.Developments.AroundAPrime.Claim2.certificate
+    scope: "For every rational x other than 0 whose denominator in lowest terms is not divisible by 5 there is exactly one pair of a natural number k and a rational v with x = 5ᵏ · v such that the denominators of v and 1/v are not divisible by 5. A real polynomial g with g(0) not 0 has no zero in (-d, d) for some d > 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"What is still in view?"'
   claim: >-
     The prime ideals of Z that are contained in (5) are (5) and {0}. In R[X, Y] the multiples of Y form a prime ideal that is contained in the ideal of the polynomials with the value 0 at (0, 0), and a polynomial is a multiple of Y if and only if it is zero at all points (t, 0). The multiples of X - 1 form a prime ideal that is not contained in it. The prime ideals of R/P correspond to the prime ideals of R that contain P.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim3.lean
+    declaration: Arche.Developments.AroundAPrime.Claim3.certificate
+    scope: "The prime ideals of ℤ inside (5) are exactly (5) and {0}. In the ring of the real polynomials in X and Y, written as polynomials in Y over ℝ[X], the multiples of Y form a prime ideal inside the prime ideal of the polynomials with the value 0 at (0, 0), and f is a multiple of Y exactly if f(t, 0) = 0 for all real t. The multiples of X - 1 form a prime ideal that is not inside it. For every ideal P of a commutative ring R, inverse images give a bijection from the prime ideals of R/P to those of R that contain P, and it respects inclusions in both directions."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Back from all points"'
   claim: >-
     In Z/4 the element 2 goes to 0 in the residue field of the only prime ideal, but 2/1 is not 0 in the localisation at it. In Z/6 the maximal ideals are the multiples of 2 and the multiples of 3, the localisation at the first is isomorphic to Z/2 and at the second to Z/3, and 2 * 3 = 0. The elements that kill 2 and the elements that kill 3 form two ideals, neither contains 1, and neither of the two maximal ideals contains both.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim4.lean
+    declaration: Arche.Developments.AroundAPrime.Claim4.certificate
+    scope: "The multiples of 2 are the only prime ideal of ℤ/4. The element 2 goes to 0 in its residue field, and 2/1 is not 0 in the localisation at it. The maximal ideals of ℤ/6 are exactly the multiples of 2 and the multiples of 3, the localisations at them are isomorphic to ℤ/2 and ℤ/3, and 2 · 3 = 0. The elements that kill 2 and those that kill 3 form two ideals, neither contains 1, and no maximal ideal contains both."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: 'The proof "Divisible near every point"'
   claim: >-
     Let a, b be elements of a commutative ring R such that for every maximal ideal P, b/1 is a multiple of a/1 in R_P. Then b is a multiple of a in R.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim5.lean
+    declaration: Arche.Developments.AroundAPrime.Claim5.certificate
+    scope: "For all elements a and b of a commutative ring R: if for every maximal ideal P the element b/1 is a multiple of a/1 in R_P, then b is a multiple of a in R. For a = 0: if b/1 = 0 in R_P for every maximal ideal P, then b = 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: 'Problem "Functions near a point"'
   claim: >-
     In the ring of continuous functions from R to R the functions with f(0) = 0 form a maximal ideal P. f/1 = 0 in the localisation at P if and only if f is zero on (-d, d) for some d > 0. The functions max(0, x) and max(0, -x) have the product 0, and neither becomes 0 in the localisation, so this is not a domain.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim6.lean
+    declaration: Arche.Developments.AroundAPrime.Claim6.certificate
+    scope: "In the ring of the continuous functions from ℝ to ℝ the functions with f(0) = 0 form a maximal ideal P, and f/1 = 0 in the localisation at P exactly if f is zero on (-d, d) for some d > 0. The function x lies in P and does not become 0, and max(0, x - 1) becomes 0 and is not 0. The product of max(0, x) and max(0, -x) is 0, neither becomes 0 in the localisation, and it is not a domain."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: 'Problem "A fraction near every prime"'
   claim: >-
     If a rational number x can be written, for every prime p, with a denominator not divisible by p, then x is an integer. If a rational x satisfies x^n + c_(n-1) x^(n-1) + ... + c_0 = 0 with integers c_i and n >= 1, then for each prime p it can be written with a denominator not divisible by p, and x is an integer. No rational number has the square 2.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim7.lean
+    declaration: Arche.Developments.AroundAPrime.Claim7.certificate
+    scope: "A rational number that can be written, for every prime p, as a/b with integers a and b, where p does not divide b, is an integer. If a rational x satisfies xⁿ + c₍ₙ₋₁₎xⁿ⁻¹ + … + c₀ = 0 with integers cᵢ and n ≥ 1, then it can be written in this way for every prime p, and it is an integer. No rational number has the square 2."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"Back from all points", two integers'
+  claim: >-
+    For every prime p, in the localisation of Z at (p) the element 2 divides 3 or 3 divides 2. In Z neither divides the other. If P is a prime ideal of a commutative ring R and x/1 = 0 in R_P, then x lies in P.
+  lean:
+    path: lean/Arche/Developments/AroundAPrime/Claim8.lean
+    declaration: Arche.Developments.AroundAPrime.Claim8.certificate
+    scope: "For every prime number p the multiples of p form a prime ideal of ℤ, and in the localisation at it 2 divides 3 or 3 divides 2. There 2 has an inverse if p is not 2, and 3 has one if p is not 3. In ℤ neither of 2 and 3 divides the other. For every prime ideal P of a commutative ring R, if x/1 = 0 in R_P, then x lies in P."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

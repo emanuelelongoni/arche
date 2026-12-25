@@ -11,10 +11,10 @@ piles:
     marks: {purpose: orders-at-a-prime, capability: apply, about: [ring.points.local-prime], needs: [], world: rational
         numbers, load: 1, belief: Only integers have an order at a prime.}
     form: numbers
-    question: Every rational number $x \ne 0$ can be written in exactly one way as $x = 5^k \cdot \frac ab$, where $k$ is
-      an integer and $5$ divides neither $a$ nor $b$. The number $k$ may be negative. Find $k$ for
+    question: For every rational number $x \ne 0$ there is exactly one integer $k$, perhaps a negative one, such that $x
+      = 5^k \cdot \frac ab$ with integers $a$ and $b$ that are not divisible by $5$. Find $k$ for
     rows:
-    - $50$
+    - $75$
     - $\frac{15}2$
     - $\frac73$
     - $\frac3{125}$
@@ -23,13 +23,14 @@ piles:
     - 1
     - 0
     - -3
-    explanation: $50 = 5^2 \cdot 2$, then $\frac{15}2 = 5 \cdot \frac32$. In $\frac73$ there is no factor $5$. And $\frac3{125}
+    explanation: $75 = 5^2 \cdot 3$, then $\frac{15}2 = 5 \cdot \frac32$. In $\frac73$ there is no factor $5$. And $\frac3{125}
       = 5^{-3} \cdot 3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
       declaration: Arche.Drills.Items.AroundAPrime.how_often_is_it_zero
-      scope: To be written.
+      scope: For every rational x other than 0 there is exactly one integer k with x = 5ᵏ · a/b, where a and b are integers
+        that are not divisible by 5. For 75, 15/2, 7/3 and 3/125 it is 2, 1, 0 and -3.
   - id: dev.ring.points.near.around-a-prime/inverse-near-five
     marks: {purpose: units-of-a-local-ring, capability: apply, about: [ring.points.local-prime], needs: [], world: Z at
         5, load: 1, belief: In a ring of fractions every element except 0 has an inverse.}
@@ -38,8 +39,8 @@ piles:
     question: The fractions whose denominator in lowest terms is not divisible by $5$ form a ring. Which of these numbers
       have an inverse in this ring?
     options:
-    - $2$
-    - $10$
+    - $6$
+    - $35$
     - $\frac73$
     - $\frac{15}4$
     notes:
@@ -50,13 +51,15 @@ piles:
     answer:
     - 0
     - 2
-    explanation: The inverse of $2$ is $\frac12$, and that of $\frac73$ is $\frac37$. Both are in the ring. The inverses
-      $\frac1{10}$ and $\frac4{15}$ have denominators that are divisible by $5$, so they are not.
+    explanation: The inverse of $6$ is $\frac16$, and that of $\frac73$ is $\frac37$. Both are in the ring. The inverses
+      $\frac1{35}$ and $\frac4{15}$ have denominators that are divisible by $5$, so they are not.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
       declaration: Arche.Drills.Items.AroundAPrime.inverse_near_five
-      scope: To be written.
+      scope: The rational numbers whose denominator in lowest terms is not divisible by 5 form a subring of ℚ. All four
+        numbers lie in it, 6 and 7/3 have an inverse in it, and 35 and 15/4 have none. The inverses in ℚ are 1/6, 3/7, 1/35
+        and 4/15, and the last two do not lie in the ring.
 - name: view
   title: What is still in view?
   show: 2
@@ -64,35 +67,38 @@ piles:
   note: '*Look for a denominator.* A prime ideal that contains a denominator is lost, because this denominator gets an inverse.
     The others remain, and different ones stay different.'
   items:
-  - id: dev.ring.points.near.around-a-prime/primes-near-five
-    marks: {purpose: primes-of-fractions, capability: apply, about: [ring.points.primes], needs: [], world: Z at 5, load: 2,
+  - id: dev.ring.points.near.around-a-prime/primes-near-seven
+    marks: {purpose: primes-of-fractions, capability: apply, about: [ring.points.primes], needs: [], world: Z at 7, load: 2,
       belief: The prime ideals of the integers all remain.}
     form: choice
     many: true
     question: An ideal $P$ of a commutative ring $R$ is prime if $P \ne R$ and if $ab$ lies in $P$ only if $a$ or $b$ does.
-      The fractions whose denominator in lowest terms is not divisible by $5$ form a ring. Which of these sets are prime
-      ideals of this ring?
+      The fractions whose denominator in lowest terms is not divisible by $7$ form a ring. Multiples are taken in this ring.
+      Which of these sets are prime ideals of it?
     options:
     - $\lbrace 0 \rbrace$
+    - the multiples of $7$
     - the multiples of $5$
-    - the multiples of $3$
-    - the multiples of $25$
+    - the multiples of $49$
     notes:
     - ''
     - ''
-    - Is $\frac13$ in the ring?
-    - Is $25$ a product?
+    - Is $\frac15$ in the ring?
+    - Is $49$ a product?
     answer:
     - 0
     - 1
-    explanation: The ring lies in $\mathbb{Q}$, so a product is $0$ only if a factor is. If $5$ divides a product, then
-      it divides a factor. The multiples of $3$ are the whole ring, since $1 = 3 \cdot \frac13$. And $25 = 5 \cdot 5$, though
-      $5$ is not a multiple of $25$.
+    explanation: The ring lies in $\mathbb{Q}$, so a product is $0$ only if a factor is. If the numerator of a product is
+      divisible by $7$, then so is the numerator of a factor. And $1$ is no multiple of $7$, as $\frac17$ is not in the
+      ring. The multiples of $5$ are the whole ring, since $1 = 5 \cdot \frac15$. And $49 = 7 \cdot 7$, though $7$ is not
+      a multiple of $49$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
-      declaration: Arche.Drills.Items.AroundAPrime.primes_near_five
-      scope: To be written.
+      declaration: Arche.Drills.Items.AroundAPrime.primes_near_seven
+      scope: In the ring of the rational numbers whose denominator in lowest terms is not divisible by 7, {0} and the multiples
+        of 7 are prime ideals, and the multiples of 5 and of 49 are not. An element is a multiple of 7 exactly if its numerator
+        in lowest terms is divisible by 7. The multiples of 5 are the whole ring, and 7 is not a multiple of 49.
   - id: dev.ring.points.near.around-a-prime/count-the-primes
     marks: {purpose: primes-of-fractions, capability: apply, about: [ring.points.primes], needs: [], world: several rings,
       load: 2, belief: A ring of fractions has as many prime ideals as the ring itself.}
@@ -100,8 +106,8 @@ piles:
     question: An ideal $P$ of a commutative ring $R$ is prime if $P \ne R$ and if $ab$ lies in $P$ only if $a$ or $b$ does.
       How many prime ideals has each of these rings? Here $\mathbb{Z}/12$ is the ring of remainders on division by $12$.
     rows:
-    - fractions whose denominator is not divisible by $7$
-    - fractions whose denominator is divisible neither by $2$ nor by $3$
+    - fractions whose denominator in lowest terms is not divisible by $11$
+    - fractions whose denominator in lowest terms is divisible neither by $2$ nor by $3$
     - $\mathbb{Z}/12$
     - $\mathbb{Q}$
     answer:
@@ -109,21 +115,24 @@ piles:
     - 3
     - 2
     - 1
-    explanation: In the first ring one finds $\lbrace 0 \rbrace$ and the multiples of $7$. In the second one finds $\lbrace
+    explanation: In the first ring one finds $\lbrace 0 \rbrace$ and the multiples of $11$. In the second one finds $\lbrace
       0 \rbrace$, the multiples of $2$ and those of $3$, since every other prime number has an inverse. In $\mathbb{Z}/12$
       one finds the multiples of $2$ and those of $3$. Here $\lbrace 0 \rbrace$ is not prime, as $3 \cdot 4 = 0$. In a field
       $\lbrace 0 \rbrace$ is the only ideal except the whole field.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
       declaration: Arche.Drills.Items.AroundAPrime.count_the_primes
-      scope: To be written.
+      scope: 'The four rings have exactly 2, 3, 2 and 1 prime ideals: {0} and the multiples of 11; {0}, the multiples of
+        2 and those of 3; the multiples of 2 and those of 3; and {0}. In the second ring every prime number other than 2
+        and 3 has an inverse. In ℤ/12 the ideal {0} is not prime, as 3 · 4 = 0, and a field has no ideals except {0} and
+        itself.'
 - name: glue
   title: Near every point
   show: 2
   place: after "the choice may change from point to point"
-  note: '*One element, or a choice?* What is said of one given element can often be collected from all points, with the
-    ideal of the denominators that do the work. A choice between two cases may turn out differently at each point.'
+  note: '*Which denominators do the work?* To see that $x$ is zero near a point, look for an element outside the prime ideal
+    that kills $x$. The elements that kill $x$ form an ideal, and this is what one can collect from all points.'
   items:
   - id: dev.ring.points.near.around-a-prime/zero-near-two
     marks: {purpose: zero-near-a-point, capability: apply, about: [ring.comm.local-zero], needs: [], world: Z/12, load: 2,
@@ -150,10 +159,12 @@ piles:
     explanation: The denominators are $1, 3, 5, 7, 9, 11$. We have $3 \cdot 4 = 12 = 0$ and $3 \cdot 8 = 24 = 0$. For $x
       = 6$ and an odd $u$ the product $6u$ is an odd multiple of $6$, so it is $6$. And $3u$ is odd, so it is not $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
       declaration: Arche.Drills.Items.AroundAPrime.zero_near_two
-      scope: To be written.
+      scope: The even elements of ℤ/12 form a prime ideal P, and the elements outside it are 1, 3, 5, 7, 9, 11. In R_P the
+        fractions 4/1 and 8/1 are 0, and 6/1 and 3/1 are not, with equality as the question defines it. For u outside P,
+        6u = 6 and 3u is odd.
   - id: dev.ring.points.near.around-a-prime/what-can-be-checked
     marks: {purpose: zero-near-a-point, capability: recognise, about: [ring.comm.local-zero], needs: [], world: general
         rings, load: 3, belief: What holds near every point holds in the ring.}
@@ -182,7 +193,9 @@ piles:
       of $2$ the element $2$ is $0$ and $3$ is $1$. Near the multiples of $3$ the element $2$ has an inverse and $3$ is
       $0$. But in $\mathbb{Z}/6$ neither $2$ nor $3$ is $0$, and $2$ has no inverse.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
       declaration: Arche.Drills.Items.AroundAPrime.what_can_be_checked
-      scope: To be written.
+      scope: In every commutative ring, x = 0 if x/1 = 0 in R_P for every maximal ideal P, and x has an inverse if x/1 has
+        one in every such R_P. The statements "x = 0 or y = 0" and "x = 0 or x has an inverse" hold near both maximal ideals
+        of ℤ/6 for x = 2 and y = 3, but not in ℤ/6.

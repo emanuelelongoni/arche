@@ -489,6 +489,7 @@ import Arche.Developments.AroundAPrime.Claim4
 import Arche.Developments.AroundAPrime.Claim5
 import Arche.Developments.AroundAPrime.Claim6
 import Arche.Developments.AroundAPrime.Claim7
+import Arche.Developments.AroundAPrime.Claim8
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

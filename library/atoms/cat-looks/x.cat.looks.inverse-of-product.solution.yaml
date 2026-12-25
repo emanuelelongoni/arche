@@ -1,0 +1,42 @@
+id: x.cat.looks.inverse-of-product.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: The two projections are the general pair
+gist: The laws of ordinary groups are applied to the arrows from the product, or from the object itself, and written
+  out as equations of arrows.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $i\circ m=m\circ\langle i\circ q,i\circ p\rangle$. By [[cat.looks.inverse]] the arrows $M\times M\to M$ form a group with $x\ast y=m\circ\langle x,y\rangle$ and $x^{-1}=i\circ x$. In this group $p\ast q=m\circ\langle p,q\rangle=m$, since $\langle p,q\rangle$ is the identity of $M\times M$. So $i\circ m=(p\ast q)^{-1}=q^{-1}\ast p^{-1}=m\circ\langle i\circ q,i\circ p\rangle$.
+
+  *Step 2.* We have $i\circ i=1_M$. In the group of the arrows $M\to M$ the inverse of $1_M$ is $i\circ1_M=i$, and the inverse of $i$ is $i\circ i$. The inverse of the inverse of $1_M$ is $1_M$.
+
+  *Step 3.* If $i\circ m=m\circ\langle i\circ p,i\circ q\rangle$, then $m\circ\langle q,p\rangle=m$. The condition says $(p\ast q)^{-1}=p^{-1}\ast q^{-1}$, and the right side is $(q\ast p)^{-1}$. So $p\ast q=q\ast p$, which is $m=m\circ\langle q,p\rangle$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.inverse-of-product
+requires:
+- atom: cat.looks.inverse
+  capability: apply
+  reason: Products and inverses of arrows from one object are those of a group.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse of a product is the product of the inverses in the other order.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $i\circ m=m\circ\langle i\circ q,i\circ p\rangle$.
+  title: The inverse of the product
+- id: s2
+  output: We have $i\circ i=1_M$.
+  title: Twice the inverse
+- id: s3
+  output: If $i\circ m=m\circ\langle i\circ p,i\circ q\rangle$, then $m\circ\langle q,p\rangle=m$.
+  title: When the order does not matter
+  after:
+  - s1

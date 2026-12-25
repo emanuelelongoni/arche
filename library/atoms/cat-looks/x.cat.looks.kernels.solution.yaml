@@ -1,0 +1,38 @@
+id: x.cat.looks.kernels.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: One subspace decides
+gist: Each rule is given by its answer for the identity matrix, one subspace of the space of columns, and counting
+  shows that subspaces are not tables.
+body: |-
+  *The argument*
+
+  *Step 1.* The kernel is such a rule, since $q\in\ker(AQ)$ means $A(Qq)=0$, that is, $Qq\in\ker A$.
+
+  *Step 2.* The rules are exactly the rules $\kappa_k(A)=\{q\in K^k:Aq\in W\}$ with a subspace $W$ of $K^n$, one for each $W$. Let $\mathcal C$ be the category with the objects $0,1,2,\dots$, in which an arrow $l\to k$ is a $k\times l$ matrix and arrows are composed by multiplying. The matrices with $n$ rows are the arrows into $n$. The subspaces $V$ of $K^k$, with $V\cdot Q=\{q:Qq\in V\}$, form a presheaf, because $V\cdot I=V$ and $(V\cdot Q)\cdot R=\{r:QRr\in V\}=V\cdot(QR)$. By [[cat.looks.lemma]] each rule is given by $W=\kappa_n(I_n)$, any subspace $W$ of $K^n$ occurs, and $\kappa_k(A)=W\cdot A$. The kernel belongs to $W=0$. The plane over the field with two elements has five subspaces: $0$, three lines and the plane. So there are five rules.
+
+  *Step 3.* There is no such $m$. For $k=1$ the bijection would give $2^m=2$, because $K^1$ has the two subspaces $0$ and $K^1$. So $m=1$. For $k=2$ there would be $2^2=4$ matrices for five subspaces. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.kernels
+requires:
+- atom: cat.looks.lemma
+  capability: apply
+  reason: The rules are the natural transformations from the arrows into n.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel is such a rule, since $q\in\ker(AQ)$ means $A(Qq)=0$, that is, $Qq\in\ker A$.
+  title: The kernel
+- id: s2
+  output: The rules are exactly the rules $\kappa_k(A)=\{q\in K^k:Aq\in W\}$ with a subspace $W$ of $K^n$, one for
+    each $W$.
+  title: All rules
+- id: s3
+  output: There is no such $m$.
+  title: Not tables

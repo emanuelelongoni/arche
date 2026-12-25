@@ -1,0 +1,48 @@
+id: x.cat.looks.three-points.solution
+kind: solution
+cluster: cat-looks
+status: draft
+title: Exchange a small set with a large one
+gist: The answers of the two test spaces do not say how many points an open set has, so a set with one point can
+  change places with a set with two.
+body: |-
+  *The argument*
+
+  *Step 1.* The spaces $X$ and $Y$ are not homeomorphic. A homeomorphism would send the open set $\{1\}$ of $X$ to an open set of $Y$ with one element, and $Y$ has none.
+
+  *Step 2.* Let $\sigma$ exchange $\{1\}$ with $\{1,2\}$ and $\{2,3\}$ with $\{3\}$, and leave the other four subsets as they are. This $\sigma$ has the properties in (b). The open sets $\varnothing,\{1\},X$ go to $\varnothing,\{1,2\},Y$. The complements of $\{1\}$ and $\{1,2\}$ are $\{2,3\}$ and $\{3\}$, and the other four subsets are two pairs of complements, $\varnothing$ with the whole set and $\{2\}$ with $\{1,3\}$.
+
+  *Step 3.* The maps $\sigma_S$ and $\sigma_I$ satisfy the equation in (c). If $g$ belongs to the subset $B$, then $k\circ g$ belongs to $B$ if $k(0)=0$ and $k(1)=1$, to the complement of $B$ if $k$ exchanges $0$ and $1$, to $\varnothing$ if $k$ is always $0$, and to the whole set if $k$ is always $1$. There are no other maps from $\{0,1\}$ to itself. Since $\sigma$ sends complements to complements, $\varnothing$ to $\varnothing$ and the whole set to the whole set, the two sides of the equation belong to the same subset.
+
+  *Step 4.* For (d): the theorem says when a given continuous map $f:X\to Y$ is a homeomorphism. It does not say that a matching of the maps into $S$ and $I$ comes from a map between the spaces. Here none exists. A bijection of the points would send subsets to subsets with the same number of elements, and $\sigma$ does not. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.looks.three-points
+requires:
+- atom: cat.looks.spaces
+  capability: compare
+  reason: The theorem there speaks of a map that is given.
+- atom: top.limits.continuity
+  capability: apply
+  reason: The continuous maps between the two small spaces are listed.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The spaces $X$ and $Y$ are not homeomorphic.
+  title: Not homeomorphic
+- id: s2
+  output: Let $\sigma$ exchange $\{1\}$ with $\{1,2\}$ and $\{2,3\}$ with $\{3\}$, and leave the other four subsets
+    as they are.
+  title: The exchange
+- id: s3
+  output: The maps $\sigma_S$ and $\sigma_I$ satisfy the equation in (c).
+  title: The test spaces notice nothing
+  after:
+  - s2
+- id: s4
+  output: 'For (d): the theorem says when a given continuous map $f:X\to Y$ is a homeomorphism.'
+  title: What is missing

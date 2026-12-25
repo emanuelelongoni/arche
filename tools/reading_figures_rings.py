@@ -491,3 +491,41 @@ with Fig("hide", 168) as f:
         f.text(ox - 12, oy + s * (b - 1) + 15, str(b), "end", 13)
     for i, a in enumerate(mine):
         f.text(ox + s * i + 10, oy + 6 * s + 13, str(a), size=13)
+
+
+# ---------------------------------------------------------------- What is the value of a ring element at a point?
+folder("dev.ring.points.first.what-is-a-value")
+
+PRIMES = (2, 3, 5, 7, 11, 13)
+
+with Fig("sixty", 184) as f:
+    for i, p in enumerate(PRIMES):
+        x = 20 + 34 * i
+        for v in range(p):
+            f.dot(x, 152 - 11 * v, "a" if v == 60 % p else "c", 4.6 if v == 60 % p else 2)
+        f.text(x, 174, str(p), size=13)
+    f.path("M234 152V12", "h")
+    f.dot(234, 24, "a", 4.6)
+    f.text(242, 29, "60", "start", 13)
+    f.text(234, 174, "{0}", size=13)
+
+with Fig("surface", 184) as f:
+    for i, p in enumerate(PRIMES):
+        x = 24 + 40 * i
+        for v in range(p):
+            zero = (v * v + 1) % p == 0
+            f.dot(x, 152 - 11 * v, "a" if zero else "c", 4.6 if zero else 2)
+            if zero:
+                f.text(x + 9, 156 - 11 * v, str(v), "start", 12)
+        f.text(x, 174, str(p), size=13)
+
+with Fig("fold", 150) as f:
+    f.path("M20 75H240", "l")
+    f.path("M70 12V138", "h")
+    for x, y, t in ((70, 38, "_i_"), (170, 50, "_z_")):
+        f.path(f"M{x} {y + 7}V{150 - y - 7}", "h")
+        f.dot(x, y, "a", 4.6)
+        f.dot(x, 150 - y, "b", 4.6)
+        f.text(x + 10, y + 2, t, "start")
+    f.text(80, 118, "−_i_", "start")
+    f.text(180, 106, "_z̄_", "start")

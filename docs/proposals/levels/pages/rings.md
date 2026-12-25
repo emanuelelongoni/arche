@@ -131,7 +131,7 @@ The prime ideals. An element of a commutative ring has a value at a prime ideal 
 
 *What belongs here.* A reading belongs if it treats elements of a commutative ring as functions and prime ideals as places. The topology on the prime ideals, and the points of a system of equations, come later in this tree. Ideals as equations belong with imposed equations, and prime elements with factorisation.
 
-1. **What is the value of a ring element at a point?** 7 atoms.
+1. **What is the value of a ring element at a point?** **Exists:** `dev.ring.points.first.what-is-a-value`. 7 atoms.
    - *Answer:* Its image in a field, which may be a different field at each point. The elements that a homomorphism from a commutative ring to a field sends to zero form a prime ideal, and every prime ideal arises in this way. If the map is surjective, the ideal is maximal. Different maps with the same kernel give the same information, as the evaluations of real polynomials at a complex number and at its conjugate show.
    - *Opening:* Let the number $60$ be a function whose value at the prime $p$ is $60$ modulo $p$. It is zero at $2$, $3$ and $5$ and nowhere else. Two integers whose values agree at infinitely many primes are equal, just as two polynomials over a field are equal if they agree at infinitely many elements.
    - *Afterwards the reader can* decide whether an ideal is prime or maximal by looking at the quotient, and by finding a map to a field

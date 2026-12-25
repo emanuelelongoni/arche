@@ -108,7 +108,7 @@ There is only one such $\bar f$. It is injective exactly if $f(x) = f(y)$ also i
 [^triangle]: ![triangle]
   First the projection, then $\bar f$: together this is $f$. If there is such an $\bar f$, one says that the rule $[x] \mapsto f(x)$ is *well defined*.
 
-If there is $\bar f$, then from $[x] = [y]$ follows $f(x) = \bar f([x]) = \bar f([y]) = f(y)$. Conversely, let $f$ give the same value to related elements. Then on each class it has exactly one value, because a class is not empty. Let $\bar f$ send the class to this value. There was no choice, so $\bar f$ is the only one. And $\bar f$ is injective if $f(x) = f(y)$ is possible only for $[x] = [y]$, that is, for $x \sim y$.
+If there is $\bar f$, then from $[x] = [y]$ follows $f(x) = \bar f([x]) = \bar f([y]) = f(y)$. Conversely, let $f$ give the same value to related elements. Then on each class it has exactly one value, because a class is not empty. Let $\bar f$ send the class to this value. There was no choice, so $\bar f$ is the only one. And $\bar f([x]) = \bar f([y])$ says $f(x) = f(y)$. So $\bar f$ is injective exactly if $f(x) = f(y)$ is possible only for $[x] = [y]$, that is, for $x \sim y$.
 
 So nobody needs to try all the ways of writing a fraction. It is enough to compare two at a time, if one allows any two. Let $\frac ab = \frac cd$, that is, $ad = bc$. For the rule $\frac ab \mapsto \frac{a+b}{b}$ we have to compare $(a + b)d$ with $b(c + d)$. The first is $ad + bd$, the second $bc + bd$, and they are equal. The rule is safe.
 
@@ -143,7 +143,7 @@ The first is the projection $x \mapsto [x]$, which is surjective. The second is 
 [^stages]: ![stages]
   A digit is sent to the last digit of its square. From above: ten digits, six classes, six values, and the values among all ten digits. The hollow ones are not values.
 
-So all that a map forgets, it forgets in the first step. In the second nothing happens but a change of names, and in the third the values are only seen as elements of $Y$. The sentence returns wherever sets carry calculations, for example [when a subspace is made zero](/read/dev.lin.spaces.quotient.make-it-zero). If $f$ respects the calculations, then all three maps do.
+So all that a map forgets, it forgets in the first step. In the second nothing happens but a change of names, and in the third the values are only seen as elements of $Y$. The sentence returns wherever sets carry calculations, for example [when a subspace is made zero](/read/dev.lin.spaces.quotient.make-it-zero). If $f$ respects the calculations, then one can calculate with classes by means of representatives, because the class of the result depends only on the classes. With these calculations all three maps respect them.
 
 ::drills factor
 

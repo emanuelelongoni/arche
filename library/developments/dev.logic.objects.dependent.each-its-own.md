@@ -55,7 +55,7 @@ $$\prod_{n} \; \sum_{p} \; (n < p) \times \operatorname{Prime}(p) .$$
 
 (Here and below, $n$, $p$ and $q$ run over the natural numbers.) What is an element $h$ of this type? A function. Feed it with $n$. It returns a pair, and the first member of this pair is a number $p$. The rest is a proof that $p$ is prime and larger than $n$. So whoever has proved the sentence in this way has written a program that finds large primes.
 
-And Euclid's proof can be read in this way. *Given $n$, let $p$ be the smallest divisor of $1 \cdot 2 \cdots n + 1$ that is larger than $1$.* Such a divisor is prime, for a divisor of $p$ between $1$ and $p$ would also divide the number, and be smaller. And it is not one of the numbers $2, \dots, n$, for these leave the remainder $1$. Run it:
+And [Euclid's proof](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html), slightly changed, can be read in this way. (Euclid adds $1$ to the least common multiple of some given primes.) *Given $n$, let $p$ be the smallest divisor of $1 \cdot 2 \cdots n + 1$ that is larger than $1$.* Such a divisor is prime, for a divisor of $p$ between $1$ and $p$ would also divide the number, and be smaller. And it is not one of the numbers $2, \dots, n$, for these leave the remainder $1$. Run it:
 
 | $n$ | $1 \cdot 2 \cdots n + 1$ | $p$ |
 |:-:|:-:|:-:|

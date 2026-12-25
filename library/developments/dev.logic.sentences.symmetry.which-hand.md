@@ -161,7 +161,7 @@ And the left hand? All that you have told each other about triangles and spheres
 
 Two ways are left. You can send a glove. This is the red house: one thing at which you can both point. Or you talk about something that [is not symmetric under the mirror][^wu].
 
-[^wu]: For a long time physicists believed that no law of nature distinguishes left from right. In 1956 and 1957 it was found, by Chien-Shiung Wu and others, that certain radioactive decays do. So you could describe the experiment by telephone. (If your friend is made of antimatter, they may well get it the wrong way round.)
+[^wu]: For a long time physicists believed that no law of nature distinguishes left from right. In 1956 and 1957 it was found, [by Chien-Shiung Wu and others](https://www.nist.gov/pml/fall-parity/reversal-parity-law-nuclear-physics), that certain radioactive decays do. So you could describe the experiment by telephone. (If your friend is made of antimatter, they may well get it the wrong way round.)
 
 :::recall guess
 You can be certain, as long as you know of what the talk may be. What can be said in terms of distances is the same for a thing and for its mirror image, whatever you may still think of.

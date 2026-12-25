@@ -55,7 +55,7 @@ No. Let the pieces be $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$. A map from $\
 "Injective" is a statement about *two* points. If no piece contains both, then no piece can compare them.
 :::
 
-So we have to ask how many points a property speaks of. If a property of a map is a condition on *each single point*, such as "no value is $0$", then it may be checked on the pieces. If it speaks of several points at once, the pieces are sure to decide only if any such points lie together in one piece. Otherwise it may fail on the whole, as here, or one needs a further argument. The most interesting properties lie in between. [Continuity][^continuity] is a condition on each point *and its neighbours*, and it may be checked on the pieces if the pieces are chosen with care.
+So we have to ask how many points a property speaks of. If a property of a map is a condition on *each single point*, such as "no value is $0$", then it may be checked on the pieces. If it speaks of several points at once, the pieces decide if any such points lie together in one piece. Otherwise it may fail on the whole, as here, or one needs a further argument. The most interesting properties lie in between. [Continuity][^continuity] is a condition on each point *and its neighbours*, and it may be checked on the pieces if the pieces are chosen with care.
 
 [^continuity]: See [What does a part of a space inherit?](/read/dev.top.built.patching.cut-and-join) Cut the line into $x < 0$ and $x \ge 0$. A function may be continuous on both pieces and jump at $0$. If the pieces are open intervals, this cannot happen.
 

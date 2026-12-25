@@ -144,7 +144,7 @@ Is it *true* that universes are univalent? One has to be careful to keep three t
 
 - *What "univalent" means* is a definition. It costs nothing.
 - *That the universes are univalent* is an axiom, due to Vladimir Voevodsky. It does not follow from the rules that we have. Here one has to add it.
-- *That one may add it* without getting a contradiction is a theorem of Voevodsky. (We only quote it. It assumes that set theory with certain very large sets is free of contradiction.)
+- *That one may add it* without getting a contradiction is [a theorem of Voevodsky](https://arxiv.org/abs/1211.2851). (We only quote it. It assumes that set theory with certain very large sets is free of contradiction.)
 
 Why does the axiom not follow? Because there is a reading of the rules in which it is false, and it is the most usual one.
 

@@ -163,7 +163,7 @@ $C(x, y, q)$ is the claim itself. This time nothing keeps us from writing it dow
 So every $q : a = a'$ is equal to one and the same proof $k(a, a)^{-1} \cdot k(a, a')$, in which $q$ does not occur. Hence any two are equal.
 :::
 
-(More exactly, $k(x, y)$ exists only if there is a proof of $x = y$, and $C(x, y, q)$ has to be written with the case distinction in it. The idea stays the same. The theorem is due to Michael Hedberg.)
+(More exactly, $k(x, y)$ exists only if there is a proof of $x = y$, and $C(x, y, q)$ has to be written with the case distinction in it. The idea stays the same. The theorem is due to [Michael Hedberg](https://doi.org/10.1017/S0956796898003153).)
 
 So $3 = 3$ in exactly one way. And we can turn it round: in a world with many proofs of an equation, as with the sheet of paper, there can be no function that decides equality. Why not simply always answer $\operatorname{refl}$, if there is only one thing? Because a function has to respect every arrow. If one end is turned and the other is not, $\operatorname{refl}$ becomes another proof. *Where things can be told apart by a procedure, there is no room for turning.*
 

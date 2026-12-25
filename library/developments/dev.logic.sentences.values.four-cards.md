@@ -21,7 +21,7 @@ Which cards must you turn over to find out whether this is true of all four? Cho
 Write down the cards, and one line on why.
 :::
 
-The psychologist Peter Wason first put this question to people in the 1960s. Most of them got it wrong, and many chose the same wrong cards. We shall see what is so tempting about them, and what sentence they would be right for.
+The psychologist Peter Wason [first put this question to people in the 1960s](https://doi.org/10.1080/14640746808400161). Most of them got it wrong, and many chose the same wrong cards. We shall see what is so tempting about them, and what sentence they would be right for.
 
 ## Four tables
 

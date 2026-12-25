@@ -332,4 +332,6 @@ import Arche.Drills.Items.Brackets
 import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Items.FourCards
+import Arche.Drills.Items.Postman
 import Arche.Drills.Items.CoinsAndDebts

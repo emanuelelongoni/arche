@@ -1488,3 +1488,31 @@ with Fig("ridge", 150) as f:
         f.line(X(-0.2 / max(m, .5)), Y(-0.2 * m / max(m, .5)), X(1.3), Y(1.3 * m), "l")
         f.dot(X(m), Y(m * m), "a", 3)
     f.raw(f'<circle cx="{n1(X(0))}" cy="{n1(Y(0))}" r="3.4" class="x" fill="none"/>')
+
+
+# ---------------------------------------------------------------- How far apart can two maps with the same derivative be?
+reading("dev.ana.linearise.antiderivatives.two-altimeters")
+
+# The cut plane: two near points, and the way round 0.
+with Fig("ramp", 140) as f:
+    cx, cy, r = 138, 70, 62
+    f.line(20, cy, cx, cy, "x"); f.dot(cx, cy, "x", 3)
+    pts = [(cx + r * math.cos(math.radians(t)), cy - r * math.sin(math.radians(t))) for t in range(-170, 171, 5)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l")
+    for s in (-1, 1):
+        t = math.radians(170 * s)
+        f.dot(cx + r * math.cos(t), cy - r * math.sin(t), "a", 3)
+    f.text(cx + 8, cy + 4, "0", "start", 12)
+    f.text(cx + r * math.cos(math.radians(170)) - 8, cy - 16, "_θ_ ≈ π", "end", 12)
+    f.text(cx + r * math.cos(math.radians(170)) - 8, cy + 24, "_θ_ ≈ −π", "end", 12)
+
+# One curve and its shifts on an interval; two pieces with shifts of their own.
+with Fig("shifts", 150) as f:
+    g = lambda x: 0.5 * math.sin(2.2 * x) + 0.25 * x
+    for c, k in ((-0.75, "l"), (-0.25, "x"), (0.25, "l"), (0.75, "l")):
+        curve(f, lambda x: g(x) + c, lambda x: 14 + 44 * x, lambda y: 84 - 42 * y, 0, 2.2, k)
+    X, Y = (lambda x: 200 + 24 * x), (lambda y: 78 - 21 * y)
+    f.line(X(0), 14, X(0), 140, "h")
+    for c, d, k in ((0.0, 1.3, "x"), (1.3, 0.2, "l")):
+        curve(f, lambda x: math.log(-x) + c, X, Y, -2.6, -0.12, k)
+        curve(f, lambda x: math.log(x) + d, X, Y, 0.12, 2.6, k)

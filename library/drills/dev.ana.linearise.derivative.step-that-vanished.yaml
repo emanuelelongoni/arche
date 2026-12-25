@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after "because the city is small in comparison with the earth"
   note: '*Which terms contain the step once?* Expand the value after the step and sort. Terms without the step are the old
-    value. Terms with the step twice or more are tiny. What is left is the derivative.'
+    value. Terms with the step twice or more are tiny. What is left is the derivative, applied to the step.'
   items:
   - id: dev.ana.linearise.derivative.step-that-vanished/square-a-matrix
     marks: {purpose: find-a-derivative-by-expanding, capability: apply, about: [ana.linearise.eg-square, ana.linearise.derivative],
@@ -59,9 +59,8 @@ piles:
   title: Along lines
   show: 2
   place: after "It is [the promise that we know][^pace], again"
-  note: '*Do the slopes along the lines fit together?* If there is a derivative, the slope in the direction $v + w$ is the
-    sum of the slopes in the directions $v$ and $w$. This can be tested. That they fit is necessary, but it does not prove
-    anything yet.'
+  note: '*Do the slopes along the lines know of each other?* For a function without a derivative perhaps not. If there is
+    a derivative, one linear map gives all of them. Ask what this map does to the directions that you know.'
   items:
   - id: dev.ana.linearise.derivative.step-that-vanished/from-two-slopes
     marks: {purpose: use-that-the-derivative-is-linear, capability: apply, about: [ana.linearise.first-properties], needs: [],
@@ -101,7 +100,7 @@ piles:
 - name: rules
   title: Chains and products
   show: 4
-  place: after "[The inverse of a map](/atom/ana.linearise.eg-inverse)"
+  place: after "The same holds for [the inverse of a map](/atom/ana.linearise.eg-inverse)."
   note: '*Who acts first?* For a chain follow the step through the machines, one after the other. In a product give each
     factor its turn and leave the others where they stand. Exchange factors only if you know that they commute.'
   items:
@@ -113,9 +112,9 @@ piles:
       the derivative that takes a step $(h, k)$ to $4h - k$. How large are the two entries of the velocity at the time $1$?
       How fast does the temperature at the moving point change at this time?
     rows:
-    - first entry
-    - second entry
-    - temperature
+    - first entry of the velocity
+    - second entry of the velocity
+    - change of the temperature
     answer:
     - 2
     - 3
@@ -128,26 +127,24 @@ piles:
       declaration: Arche.Drills.Items.StepThatVanished.through_two_machines
       scope: To be written.
   - id: dev.ana.linearise.derivative.step-that-vanished/the-cube
-    marks: {purpose: keep-the-order-in-a-product, capability: recognise, about: [ana.linearise.product, ana.linearise.eg-square],
-      needs: [], world: numbers, load: 2, belief: For matrices the rule for the slope of a cube is the same as for numbers.}
-    form: choice
-    question: Let $f(A) = A^3$ for square matrices with $n \ge 2$ rows. Which map is the derivative of $f$ at $A$, for *every*
-      such $A$?
-    options:
-    - $H \mapsto 3A^2H$
-    - $H \mapsto 3HA^2$
-    - $H \mapsto A^2H + AHA + HA^2$
-    - $H \mapsto A^2H + HA^2$
-    notes:
-    - Do $A$ and $H$ commute?
-    - Do $A$ and $H$ commute?
-    - ''
-    - How many factors can have their turn?
-    answer: 2
-    explanation: 'In $(A + H)^3$ exactly three terms contain $H$ once: $HAA$, $AHA$ and $AAH$. If $A$ and $H$ commute, their
-      sum is $3A^2H$. In general it is neither $3A^2H$ nor $3HA^2$, for example not for $A = \begin{pmatrix}1 & 0\\0 & 0\end{pmatrix}$
-      and $H = \begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$, where it is $H$, while $3A^2H = 3H$ and $3HA^2 = 0$. (For more
-      rows fill up with zeros.)'
+    marks: {purpose: keep-the-order-in-a-product, capability: apply, about: [ana.linearise.product, ana.linearise.eg-square],
+      needs: [], world: numbers, load: 3, belief: For matrices the rule for the slope of a cube is the same as for numbers.}
+    form: numbers
+    question: Let $f(A) = A^3$ for matrices with two rows and two columns. Find the derivative of $f$ at $A = \begin{pmatrix}1
+      & 0\\0 & 2\end{pmatrix}$, applied to the step $H = \begin{pmatrix}0 & 1\\1 & 0\end{pmatrix}$.
+    rows:
+    - first row, first entry
+    - first row, second entry
+    - second row, first entry
+    - second row, second entry
+    answer:
+    - 0
+    - 7
+    - 7
+    - 0
+    explanation: 'Each factor has its turn: $HAA + AHA + AAH$. In the first row and second column $HAA$ has the entry $4$,
+      $AHA$ the entry $2$ and $AAH$ the entry $1$. That is $7$. In the second row and first column it is $1 + 2 + 4 = 7$,
+      too. The rule $3A^2H$ would give $3$ in one place and $12$ in the other.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/StepThatVanished.lean

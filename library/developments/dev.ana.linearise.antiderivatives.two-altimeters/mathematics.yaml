@@ -1,0 +1,88 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''A bound along the road'''
+  claim: >
+    f differentiable on an open U of a normed space, the segment from a to b in U, |Df| <= M on the segment: u(t) = f(a
+    + t(b - a)) has the velocity Df(a + t(b - a))(b - a), and |f(b) - f(a)| <= M|b - a|. If |Df(x) - A| <= M on the segment,
+    then |f(b) - f(a) - A(b - a)| <= M|b - a|.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim1.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''A bound along the road'', the cut plane'
+  claim: >
+    On the plane without the points (x, 0), x <= 0, the angle in (-pi, pi) is differentiable, its derivative has the norm
+    1/r at the distance r. Its values at (-2, 0.1) and (-2, -0.1) differ by more than 6, although the points have the distance
+    0.2; the segment between them does not lie in the set, and on it, outside the cut, the norm is at most 1/2.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim2.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Exercise 'From ball to ball'
+  claim: >
+    Df = 0 on an open U: f is constant on each ball in U; the set where f = f(a) and its complement in U are open; if U
+    is connected, f is constant. The step function on the numbers except 0 has derivative 0 and is not constant. A function
+    on the numbers except 0 has the slope 1/x everywhere exactly if it is ln x + c for x > 0 and ln(-x) + d for x < 0, with
+    two numbers c and d.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim3.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''One value is enough'''
+  claim: >
+    On a non-empty connected open U the antiderivatives of g, if there are any: f + w is one for each w; for two of them
+    there is exactly one w with f2 = f1 + w; for each a and w0 exactly one has f(a) = w0; f(y) - f(x) is the same for all.
+    On an open interval, for a continuous g with numbers as values, there are antiderivatives, and the integral of g from
+    x to y is f(y) - f(x).
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim4.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''One value is enough'', the rule -yh + xk'
+  claim: >
+    There is no function on the plane that has at each (x, y) the derivative (h, k) -> -yh + xk. On the two ways from (0,0)
+    to (1,1) such a function would gain 1 and -1.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim5.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem 'As far as the road', 1 and 3
+  claim: >
+    If |Df| <= M on U, then |f(b) - f(a)| <= M times the length of each polygon road in U from a to b. In a connected open
+    U any two points are joined by such a road.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim6.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'As far as the road', 2
+  claim: >
+    For a real function on the ring 1 < |x| < 2 of the plane, differentiable with |Df| <= M, any two values differ by at
+    most 8M.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim7.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'Two ways to compare powers'
+  claim: >
+    For square matrices with |A|, |B| <= r in a norm with |XY| <= |X||Y|, and m >= 1: |A^m - B^m| <= m r^(m-1) |A - B|,
+    with the identity A^m - B^m = sum over j < m of A^(m-1-j) (A - B) B^j. The factor cannot be made smaller for all such
+    A and B: for numbers (r^m - (r - s)^m)/s -> m r^(m-1) as s -> 0, s > 0.
+  lean:
+    path: lean/Arche/Developments/TwoAltimeters/Claim8.lean
+    declaration: Arche.Developments.TwoAltimeters.Claim8.certificate
+    scope: To be written.
+    status: open

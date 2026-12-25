@@ -72,6 +72,13 @@ import Arche.Developments.FallingRanks.Claim3
 import Arche.Developments.FallingRanks.Claim4
 import Arche.Developments.FallingRanks.Claim5
 import Arche.Developments.FallingRanks.Claim6
+import Arche.Developments.FiveChairs.Claim1
+import Arche.Developments.FiveChairs.Claim2
+import Arche.Developments.FiveChairs.Claim3
+import Arche.Developments.FiveChairs.Claim4
+import Arche.Developments.FiveChairs.Claim5
+import Arche.Developments.FiveChairs.Claim6
+import Arche.Developments.FiveChairs.Claim7
 import Arche.Developments.ForcedToShare.Claim1
 import Arche.Developments.ForcedToShare.Claim2
 import Arche.Developments.ForcedToShare.Claim3

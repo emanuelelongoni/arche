@@ -1,0 +1,67 @@
+id: ana.linearise.partials.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Change one coordinate at a time
+gist: Go from one corner of a small box to the opposite one along its edges, and control the error on each edge.
+body: |-
+  *The idea*
+
+  A partial derivative says what happens along one axis. A point near $a$ is reached by $n$ steps along the axes. But only the first of them begins at $a$, so one needs to know that the partial derivatives at nearby points are nearly the same.
+
+  *The argument*
+
+  Use the norm $\|h\|=\max|h_i|$ on $\mathbb R^n$, as [[ana.linearise.first-properties]] (d) allows. Let $\varepsilon>0$. Choose $\delta>0$ such that all $x$ with $\|x-a\|<\delta$ are in $U$ and have $\|\partial_if(x)-\partial_if(a)\|\le\varepsilon$ for all $i$. Let $\|h\|<\delta$. Let $a_0=a$ and $a_i=a_{i-1}+h_ie_i$, so that $a_n=a+h$.
+
+  *Step 1.* For each $i$ we have $\|f(a_i)-f(a_{i-1})-h_i\partial_if(a)\|\le\varepsilon|h_i|$. For $s$ between $0$ and $h_i$ the point $a_{i-1}+se_i$ has a distance less than $\delta$ from $a$. So $u(s)=f(a_{i-1}+se_i)-s\,\partial_if(a)$ has the derivative $\partial_if(a_{i-1}+se_i)-\partial_if(a)$, whose length is at most $\varepsilon$. Use [[ana.deriv.mean-inequality]] between $0$ and $h_i$.
+
+  *Step 2.* Part (a) holds. Adding the $n$ estimates gives $\|f(a+h)-f(a)-\sum_ih_i\partial_if(a)\|\le\varepsilon\sum|h_i|\le n\varepsilon\|h\|$. The map $h\mapsto\sum h_i\partial_if(a)$ is linear, and it is bounded by $\sum\|\partial_if(a)\|$.
+
+  *Step 3.* Part (b) holds. If the partial derivatives are continuous on $U$, then $f$ is differentiable at every point by (a), and $\|Df(x)h-Df(y)h\|\le\|h\|\sum_i\|\partial_if(x)-\partial_if(y)\|$. So $\|Df(x)-Df(y)\|\le\sum_i\|\partial_if(x)-\partial_if(y)\|$, and $Df$ is continuous. Conversely, if $f$ is continuously differentiable, then $\partial_if(x)=Df(x)e_i$ exists, and $\|\partial_if(x)-\partial_if(y)\|\le\|Df(x)-Df(y)\|$, since $\|e_i\|=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.partials
+requires:
+- atom: ana.deriv.mean-inequality
+  capability: apply
+  reason: Bound the error along one edge.
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: Partial derivatives are derivatives along lines, and the norm may be chosen.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $i$ we have $\|f(a_i)-f(a_{i-1})-h_i\partial_if(a)\|\le\varepsilon|h_i|$.
+  title: Along the edges
+- id: s2
+  output: Part (a) holds.
+  title: Add the edges
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Continuity of the derivative
+  after:
+  - s2
+hypotheses:
+- hypothesis: The partial derivatives exist near $a$
+  used_in:
+  - s1
+- hypothesis: They are continuous at $a$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Partials.lean
+  declaration: Arche.Lessons.First.W5Linearise.Partials.partials
+  scope: 'Parts (a) and (b) for a map on an open subset of ℝⁿ with values in any real normed space, with the maximum
+    norm and Mathlib''s derivative (HasFDerivAt). As in the prose: the corners of the box, the certified mean value
+    inequality for u(s) on each edge, the sum of the n estimates, and the two norm estimates for (b); Mathlib''s
+    theorems on continuous partial derivatives are not used. The map is a function on all of ℝⁿ of which only the
+    values on U matter, n = 0 is allowed, and the step from the maximum norm to other norms (the cited part (d))
+    is not formalised here.'

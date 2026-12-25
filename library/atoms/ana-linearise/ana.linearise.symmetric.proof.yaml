@@ -1,0 +1,93 @@
+id: ana.linearise.symmetric.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Add up the corners of a small parallelogram
+gist: The alternating sum of the values at the four corners does not know which side came first, and in second order
+  it is the second derivative.
+body: |-
+  *The idea*
+
+  Let $\Delta(h,k)=f(a+h+k)-f(a+h)-f(a+k)+f(a)$. This does not change if $h$ and $k$ are exchanged. On the other hand it is the change of $f(x+h)-f(x)$ when $x$ moves from $a$ to $a+k$. The speed of this change is $\bigl(Df(x+h)-Df(x)\bigr)k$, which is nearly $D^2f(a)(h,k)$.
+
+  *The argument*
+
+  Let $B(h,k)=D^2f(a)(h,k)$, and fix $h$ and $k$.
+
+  *Step 1.* For every $\varepsilon>0$ we have $\|\Delta(th,tk)-t^2B(h,k)\|\le2\varepsilon t^2(\|h\|+\|k\|)\|k\|$ for all small real $t$. Since $Df$ is differentiable at $a$, there is $\delta>0$ such that for $\|x\|<\delta$ the point $a+x$ is in $U$ and
+  $$Df(a+x)=Df(a)+D(Df)(a)x+R(x),\qquad\|R(x)\|\le\varepsilon\|x\|.$$
+  Let $|t|(\|h\|+\|k\|)<\delta$. For $0\le s\le1$ let $u(s)=f(a+th+stk)-f(a+stk)$. Then $\Delta(th,tk)=u(1)-u(0)$, and
+  $$u'(s)=\bigl(Df(a+th+stk)-Df(a+stk)\bigr)tk=\bigl(D(Df)(a)th\bigr)tk+\bigl(R(th+stk)-R(stk)\bigr)tk.$$
+  The first term is $t^2B(h,k)$. The second has at most the length $2\varepsilon|t|(\|h\|+\|k\|)\cdot|t|\|k\|$. The function $u$ is defined on an open interval that contains $[0,1]$. So the claim follows from [[ana.linearise.growth]] (b), applied to $u$ between $0$ and $1$.
+
+  *Step 2.* Part (b) holds. Divide Step 1 by $t^2$. The bound $2\varepsilon(\|h\|+\|k\|)\|k\|$ is as small as one likes.
+
+  *Step 3.* Part (a) holds. The quotient in (b) does not change if $h$ and $k$ are exchanged, so neither does its limit.
+
+  *Step 4.* Part (c) holds. By [[ana.linearise.first-properties]] $\partial_jf(x)=Df(x)e_j$. The map $T\mapsto Te_j$ is linear and bounded on $L(\mathbb R^n,W)$, so $\partial_i\partial_jf(a)=\bigl(D(Df)(a)e_i\bigr)e_j=B(e_i,e_j)$. Use (a). $\blacksquare$
+
+  *Remarks*
+
+  The formula in (b) uses only values of $f$. But the limit in (b) may exist at a point where $Df$ is not differentiable, so it cannot serve as a definition of the second derivative. An example is the function $xy\frac{x^2-y^2}{x^2+y^2}$, with the value $0$ at the origin. There $f(tv)=t^2f(v)$, so the quotient does not depend on $t$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.symmetric
+requires:
+- atom: ana.linearise.growth
+  capability: apply
+  reason: Bound the difference between a map and a linear map along a segment.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: Differentiate along the side of the parallelogram.
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: Partial derivatives are values of the derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ we have $\|\Delta(th,tk)-t^2B(h,k)\|\le2\varepsilon t^2(\|h\|+\|k\|)\|k\|$ for
+    all small real $t$.
+  title: Move one side along the other
+- id: s2
+  output: Part (b) holds.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Symmetry
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Partial derivatives
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ is differentiable near $a$
+  used_in:
+  - s1
+- hypothesis: $Df$ is differentiable at $a$
+  used_in:
+  - s1
+- hypothesis: The scalars are real
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Symmetric.lean
+  declaration: Arche.Lessons.First.W5Linearise.Symmetric.all_parts
+  scope: 'Parts (a), (b) and (c) for real normed spaces, an open set U, f differentiable at every point of U and
+    Df differentiable at the one point a, by the four steps of the prose: the curve u(s) = f(a+th+stk) - f(a+stk),
+    the bound 2ε t²(‖h‖+‖k‖)‖k‖, the limit, the exchange of h and k. The derivative is Mathlib''s Fréchet derivative,
+    the mean value inequality with a linear map subtracted is cited from Mathlib, and Mathlib''s theorems on symmetry
+    are not used. Part (c) is for the Euclidean norm here and for every norm on ℝⁿ in the theorem partials of the
+    same file, which also gives ∂ᵢ∂ⱼf(a) = D²f(a)(eᵢ,eⱼ). The last remark (the limit in (b) may exist where Df is
+    not differentiable) is FalseMixed.limit_without_second_derivative, with the example named there.'

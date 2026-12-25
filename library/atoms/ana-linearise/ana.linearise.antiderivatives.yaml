@@ -1,0 +1,35 @@
+id: ana.linearise.antiderivatives
+kind: statement
+cluster: ana-linearise
+status: draft
+title: Antiderivatives have differences and no origin
+gist: If a derivative is prescribed on a connected open set, the functions with this derivative, if there are any,
+  form an affine space over the constants, and nothing singles out one of them.
+body: |-
+  Let $V$ and $W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$, let $U\subseteq V$ be open, connected and not empty, and let $g:U\to L(V,W)$. Let $P$ be the set of all maps $f:U\to W$ that are differentiable at every point with $Df=g$. For $f\in P$ and $w\in W$ let $f+w$ be the map $x\mapsto f(x)+w$.
+
+  (a) If $P$ is not empty, it is an affine space with the direction $W$. So $f+w\in P$, and for any two $f_1,f_2\in P$ there is exactly one $w\in W$ with $f_2=f_1+w$.
+
+  (b) If $P$ is not empty, then for each $a\in U$ and $w_0\in W$ there is exactly one $f\in P$ with $f(a)=w_0$.
+
+  (c) For $x,y\in U$ the difference $f(y)-f(x)$ is the same for all $f\in P$.
+
+  In particular, let $U=(\alpha,\beta)\subseteq\mathbb R$ and $W=\mathbb R$, and write $g(t)$ also for the number by which the linear map $g(t)$ multiplies. Then every continuous $g$ has antiderivatives, and $f(y)-f(x)=\int_x^yg(t)\,dt$ for each of them if $x\le y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.growth
+  capability: read
+  reason: Connected open sets.
+- atom: geo.affine.space
+  capability: read
+  reason: A set of points on which vectors act as shifts.
+relations:
+- relation: contrasts-with
+  target: ana.forms.false-exact
+  reason: In more than one variable there may be no antiderivative at all.
+- relation: illuminates
+  target: ana.integral.fundamental-two
+  reason: In the difference of two values the choice of the antiderivative cancels.

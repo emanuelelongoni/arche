@@ -1,0 +1,48 @@
+id: ana.linearise.derivative
+kind: definition
+cluster: ana-linearise
+status: draft
+title: The derivative as a linear map
+gist: The derivative of a map at a point is the bounded linear map that the map follows near this point, up to an
+  error that is small compared with the step.
+body: |-
+  Let $V$ and $W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$. A subset $U\subseteq V$ is *open* if around each of its points it contains a ball of positive radius. Let $U\subseteq V$ be open, $f:U\to W$ and $a\in U$. The map $f$ is *differentiable* at $a$ if there is a bounded linear map $A:V\to W$ such that for every $\varepsilon>0$ there is $\delta>0$ with
+  $$\|f(a+h)-f(a)-Ah\|\le\varepsilon\|h\|\qquad\text{for all }h\in V\text{ with }\|h\|<\delta\text{ and }a+h\in U.$$
+  There is at most one such $A$, by [[ana.linearise.first-properties]]. It is called the *derivative* of $f$ at $a$ and written $Df(a)$.
+
+  *How to read it*
+
+  Write $f(a+h)=f(a)+Ah+r(h)$. Then $\frac{\|r(h)\|}{\|h\|}\to0$ for $h\to0$. So the step $h$ in $V$ is turned by $A$ into a step in $W$, and the remaining error is small even in comparison with $\|h\|$. The derivative acts on shifts and gives shifts, while $f$ acts on points and gives points.
+
+  *One variable*
+
+  Let $V=K$. A linear map $A:K\to W$ is known by the vector $A1$, since $Ah=hA1$. The condition says that $\frac1h(f(a+h)-f(a))\to A1$. So $f'(a)=Df(a)1$ is the derivative in the usual sense, a velocity. For $W=K$ it is a number, the slope.
+
+  *Continuously differentiable*
+
+  If $f$ is differentiable at every point of $U$, its derivative is a map $Df:U\to L(V,W)$ into the space of bounded linear maps, which has the operator norm. If $Df$ is continuous, $f$ is called *continuously differentiable*.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The derivative is a bounded linear map.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The case of one real variable.
+relations:
+- relation: illuminates
+  target: ana.linearise.first-properties
+  reason: The definition whose first consequences are collected there.
+- relation: generalises
+  target: ana.contract.total-derivative
+  reason: There the spaces are those of columns of real numbers.
+parts:
+- id: how-to-read-it
+  title: How to read it
+- id: one-variable
+  title: One variable
+- id: continuously-differentiable
+  title: Continuously differentiable

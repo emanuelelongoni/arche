@@ -1,0 +1,61 @@
+id: ana.linearise.product.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: The product of two small steps is very small
+gist: Multiply out. Two terms are linear in the step, and the third is a product of two small things.
+body: |-
+  *The idea*
+
+  If the sides of a rectangle grow a little, the area grows by two thin strips and a tiny corner. The strips are the derivative.
+
+  *The argument*
+
+  Let $k=f(a+h)-f(a)$ and $l=g(a+h)-g(a)$.
+
+  *Step 1.* We have $p(a+h)-p(a)=\beta(k,g(a))+\beta(f(a),l)+\beta(k,l)$. Expand $\beta(f(a)+k,g(a)+l)$.
+
+  *Step 2.* Up to an error that is small compared with $\|h\|$, this is $\beta(Df(a)h,g(a))+\beta(f(a),Dg(a)h)$. Let $k=Df(a)h+r(h)$ and $l=Dg(a)h+s(h)$. The error is $\beta(r(h),g(a))+\beta(f(a),s(h))+\beta(k,l)$. The first two terms have at most the lengths $C\|r(h)\|\|g(a)\|$ and $C\|f(a)\|\|s(h)\|$. For small $h$ the lengths of $k$ and $l$ are at most $M\|h\|$ with a fixed $M$, so $\|\beta(k,l)\|\le CM^2\|h\|^2$. The stated map is linear in $h$, and it is bounded by $C(\|Df(a)\|\|g(a)\|+\|f(a)\|\|Dg(a)\|)\|h\|$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.product
+requires:
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: A differentiable map changes by at most a fixed multiple of the step.
+- atom: ana.operators.bounded
+  capability: read
+  reason: Bounded linear maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $p(a+h)-p(a)=\beta(k,g(a))+\beta(f(a),l)+\beta(k,l)$.
+  title: Multiply out
+- id: s2
+  output: Up to an error that is small compared with $\|h\|$, this is $\beta(Df(a)h,g(a))+\beta(f(a),Dg(a)h)$.
+  title: The errors
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\beta$ is bilinear
+  used_in:
+  - s1
+- hypothesis: $\beta$ is bounded
+  used_in:
+  - s2
+- hypothesis: $f$ and $g$ are differentiable at $a$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Product.lean
+  declaration: Arche.Lessons.First.W5Linearise.Product.product
+  scope: 'The product rule for any bounded bilinear map, from the definition in ε and δ, with the expansion into
+    three terms, the three errors and the bound of the stated map as in the prose. That U is open is not needed
+    and not assumed. The examples of the statement are certified in the same file, the inner product for real scalars
+    only: over ℂ it is not bilinear, which is also proved.'

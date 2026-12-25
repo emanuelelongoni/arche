@@ -1,0 +1,73 @@
+id: ana.linearise.antiderivatives.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: The difference of two antiderivatives stands still
+gist: Two functions with the same derivative differ by a function with derivative zero, and that is a constant.
+body: |-
+  *The idea*
+
+  Differentiation is linear, and its kernel consists of the constant maps. The maps with a prescribed derivative are the solutions of a linear equation, so they are a shifted copy of the kernel.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.linearise.first-properties]] the map $f+w$ has the derivative $g(x)+0$. If $f_1,f_2\in P$, then $f_2-f_1$ has the derivative $0$, so it is a constant $w$ by [[ana.linearise.growth]]. As $U$ is not empty, $w=f_2(x)-f_1(x)$ for a point $x$ is determined. The laws $f+0=f$ and $(f+w)+w'=f+(w+w')$ are clear.
+
+  *Step 2.* Parts (b) and (c) hold. Let $f_1\in P$. By (a) the members of $P$ are the maps $f_1+w$. The condition $f_1(a)+w=w_0$ has exactly one solution $w$. In $f(y)-f(x)$ the constant cancels.
+
+  *Step 3.* On an interval $(\alpha,\beta)$ a continuous $g$ has an antiderivative. Fix a point $c$ with $\alpha<c<\beta$, and let $f(x)=\int_c^xg(t)\,dt$, where for $x<c$ this means $-\int_x^cg(t)\,dt$. By [[ana.integral.fundamental-one]], used on closed intervals inside $(\alpha,\beta)$, $f'=g$. The formula for the difference is [[ana.integral.fundamental-two]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.antiderivatives
+requires:
+- atom: ana.linearise.growth
+  capability: apply
+  reason: A map with derivative zero on a connected open set is constant.
+- atom: ana.linearise.first-properties
+  capability: apply
+  reason: Sums and constants under the derivative.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: On an interval a continuous function has an antiderivative.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The integral is the difference of two values of an antiderivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Shifts by constants
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: One value decides
+  after:
+  - s1
+- id: s3
+  output: On an interval $(\alpha,\beta)$ a continuous $g$ has an antiderivative.
+  title: One real variable
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $U$ is connected and not empty
+  used_in:
+  - s1
+  - s2
+- hypothesis: $P$ is not empty
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Antiderivatives.lean
+  declaration: Arche.Lessons.First.W5Linearise.Antiderivatives.antiderivatives
+  scope: Parts (a), (b), (c) for the set P of functions on U, by the steps of the prose; the derivative of a function
+    on U is that of its extension by 0, and any other extension gives the same. In (a) the two laws and the unique
+    shift are proved, and the definition affineSpace in the same file makes P an AddTorsor of W. The last part is
+    proved for every nonempty open interval, bounded or not, with Mathlib's interval integral and its two fundamental
+    theorems in the place of the cited atoms on the Riemann integral.

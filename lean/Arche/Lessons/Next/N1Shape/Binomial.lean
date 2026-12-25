@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
@@ -11,7 +12,7 @@ Bézout for powers instead. -/
 
 namespace Arche.Lessons.Next.N1Shape.Binomial
 
-open PrimeSpectrum Finset
+open PrimeSpectrum Finset Polynomial
 
 variable {R : Type*} [CommRing R]
 
@@ -128,9 +129,36 @@ theorem example_ideal (P : PrimeSpectrum (ZMod 72)) :
   refine ⟨⟨fun h => two.1 (split.resolve_right h), fun h h3 => ?_⟩, by rw [neg_mem_iff, two]⟩
   exact one 3 (-2) h3 (neg_mem (two.2 h)) (by decide)
 
+/-- The second example: in `ℤ[X]/((X² - X)²)` the values `a = X`, `b = 1 - X` and `n = 2` give the
+idempotent `3X² - 2X³`, but no power `X ^ k` with `k ≥ 1` is idempotent. -/
+theorem second_example (q : ℤ[X] →+* ℤ[X] ⧸ Ideal.span {((X ^ 2 - X) ^ 2 : ℤ[X])})
+    (hq : q = Ideal.Quotient.mk _) :
+    q X + q (1 - X) = 1 ∧ (q X * q (1 - X)) ^ 2 = 0 ∧
+    first (q X) (q (1 - X)) 2 = q (3 * X ^ 2 - 2 * X ^ 3) ∧
+    q (3 * X ^ 2 - 2 * X ^ 3) ^ 2 = q (3 * X ^ 2 - 2 * X ^ 3) ∧
+    ∀ k : ℕ, 1 ≤ k → (q X ^ k) ^ 2 ≠ q X ^ k := by
+  have sum : q X + q (1 - X) = 1 := by rw [← map_add, ← map_one q]; congr 1; ring
+  have zero : (q X * q (1 - X)) ^ 2 = 0 := by
+    rw [← map_mul, ← map_pow, hq]
+    refine Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton.2 (dvd_of_eq ?_))
+    ring
+  have e : first (q X) (q (1 - X)) 2 = q (3 * X ^ 2 - 2 * X ^ 3) := by
+    simp only [first, sum_range_succ, sum_range_zero, map_sub, map_mul, map_pow, map_one, map_ofNat]
+    norm_num
+    ring
+  refine ⟨sum, zero, e, e ▸ (idempotent sum (by norm_num) zero).1, fun k hk h => ?_⟩
+  -- `(X - 1)²` would divide `X ^ (2k) - X ^ k`, whose derivative at `1` is `k`
+  have h0 : q ((X ^ k) ^ 2 - X ^ k) = 0 := by rw [map_sub, map_pow, map_pow, h, sub_self]
+  rw [hq] at h0
+  obtain ⟨g, hg⟩ := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq_zero_iff_mem.1 h0)
+  have h1 := congrArg (fun f : ℤ[X] => (derivative f).eval 1) hg
+  simp [derivative_pow] at h1
+  omega
+
 /-- Certifies `ring.spec.realise.proof-binomial`: each open and closed set is `D e` for an
 idempotent `e`, and `D (1 - e)` is its complement. The idempotent is the first half of the
-binomial expansion, for all `a`, `b`, `n` as in Step 1. The last part is the example in `ℤ/72`. -/
+binomial expansion, for all `a`, `b`, `n` as in Step 1. The last two parts are the
+examples in `ℤ/72` and in `ℤ[X]/((X² - X)²)`. -/
 theorem realise :
     (∀ (R : Type*) [CommRing R] (U : Set (PrimeSpectrum R)), IsClopen U →
       ∃ e : R, e ^ 2 = e ∧ D e = U ∧ D (1 - e) = Uᶜ) ∧
@@ -141,13 +169,18 @@ theorem realise :
       (9 : ZMod 72) ^ 2 = 9 ∧ (3 : ℤ) ^ 5 - 5 * 3 ^ 4 * 2 + 10 * 3 ^ 3 * 2 ^ 2 = 513 ∧
       ∃ P : PrimeSpectrum (ZMod 72), P.asIdeal = Ideal.span {2} ∧ D (9 : ZMod 72) = {P} ∧
         (3 : ZMod 72) ∉ P.asIdeal ∧ (-2 : ZMod 72) ∈ P.asIdeal ∧
-        ∀ Q, Q ≠ P → (3 : ZMod 72) ∈ Q.asIdeal ∧ (-2 : ZMod 72) ∉ Q.asIdeal) := by
+        ∀ Q, Q ≠ P → (3 : ZMod 72) ∈ Q.asIdeal ∧ (-2 : ZMod 72) ∉ Q.asIdeal) ∧
+    (let q := Ideal.Quotient.mk (Ideal.span {((X ^ 2 - X) ^ 2 : ℤ[X])});
+      q X + q (1 - X) = 1 ∧ (q X * q (1 - X)) ^ 2 = 0 ∧
+      first (q X) (q (1 - X)) 2 = q (3 * X ^ 2 - 2 * X ^ 3) ∧
+      q (3 * X ^ 2 - 2 * X ^ 3) ^ 2 = q (3 * X ^ 2 - 2 * X ^ 3) ∧
+      ∀ k : ℕ, 1 ≤ k → (q X ^ k) ^ 2 ≠ q X ^ k) := by
   have sum : (3 : ZMod 72) + -2 = 1 := by decide
   have zero : ((3 : ZMod 72) * -2) ^ 3 = 0 := by decide
   have nine : first (3 : ZMod 72) (-2) 3 = 9 := by decide +kernel
   refine ⟨fun R _ U hU => ?_, fun R _ U a b n sum ha hb hn zero =>
       ⟨(idempotent sum hn zero).1, sides U sum ha hb hn zero⟩,
-    sum, zero, nine, by decide, by norm_num, ?_⟩
+    ⟨sum, zero, nine, by decide, by norm_num, ?_⟩, second_example _ rfl⟩
   · obtain ⟨a, b, sum, ha, hb⟩ := values U hU
     obtain ⟨n, hn, zero⟩ := power U ha hb
     exact ⟨_, (idempotent sum hn zero).1, sides U sum ha hb hn zero⟩

@@ -319,3 +319,14 @@ import Arche.Developments.PointsWithoutOrigin.Claim5
 import Arche.Developments.PointsWithoutOrigin.Claim6
 import Arche.Developments.PointsWithoutOrigin.Claim7
 import Arche.Developments.ProductsComplementHomomorphicSection.Claim1
+import Arche.Developments.SameNumber.Claim1
+import Arche.Developments.SameNumber.Claim2
+import Arche.Developments.SameNumber.Claim3
+import Arche.Developments.SameNumber.Claim4
+import Arche.Developments.SameNumber.Claim5
+import Arche.Developments.HowManyChoices.Claim1
+import Arche.Developments.HowManyChoices.Claim2
+import Arche.Developments.HowManyChoices.Claim3
+import Arche.Developments.HowManyChoices.Claim4
+import Arche.Developments.HowManyChoices.Claim5
+import Arche.Developments.HowManyChoices.Claim6

@@ -37,6 +37,13 @@ import Arche.Developments.ChangingPlaces.Claim4
 import Arche.Developments.ChangingPlaces.Claim5
 import Arche.Developments.ChangingPlaces.Claim6
 import Arche.Developments.ChangingPlaces.Claim7
+import Arche.Developments.DeckOfCards.Claim1
+import Arche.Developments.DeckOfCards.Claim2
+import Arche.Developments.DeckOfCards.Claim3
+import Arche.Developments.DeckOfCards.Claim4
+import Arche.Developments.DeckOfCards.Claim5
+import Arche.Developments.DeckOfCards.Claim6
+import Arche.Developments.DeckOfCards.Claim7
 import Arche.Developments.EquationsOfASubspace.Claim1
 import Arche.Developments.EquationsOfASubspace.Claim2
 import Arche.Developments.EquationsOfASubspace.Claim3
@@ -506,6 +513,12 @@ import Arche.Developments.TwentySevenTerms.Claim4
 import Arche.Developments.TwentySevenTerms.Claim5
 import Arche.Developments.TwentySevenTerms.Claim6
 import Arche.Developments.TwentySevenTerms.Claim7
+import Arche.Developments.TwiceIsNothing.Claim1
+import Arche.Developments.TwiceIsNothing.Claim2
+import Arche.Developments.TwiceIsNothing.Claim3
+import Arche.Developments.TwiceIsNothing.Claim4
+import Arche.Developments.TwiceIsNothing.Claim5
+import Arche.Developments.TwiceIsNothing.Claim6
 import Arche.Developments.TwoForOne.Claim1
 import Arche.Developments.TwoForOne.Claim2
 import Arche.Developments.TwoForOne.Claim3

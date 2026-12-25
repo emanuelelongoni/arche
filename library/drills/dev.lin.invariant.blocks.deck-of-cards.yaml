@@ -1,0 +1,224 @@
+owner: dev.lin.invariant.blocks.deck-of-cards
+piles:
+- name: zeros
+  title: Kept or not
+  show: 2
+  place: before the example with the numbers 4, 1, 7
+  note: '*Read the columns.* A column says where a basis vector goes. For the parallels of a line take the image of a point
+    $(x, y)$, and calculate for it the expression that names the parallel.'
+  items:
+  - id: dev.lin.invariant.blocks.deck-of-cards/which-spans
+    marks: {purpose: reading-zeros, capability: apply, about: [lin.invariant.subspace, lin.invariant.blocks], needs: [],
+      world: a basis of three vectors, load: 1}
+    form: choice
+    many: true
+    question: A linear map $T$ keeps a subspace $U$ if $Tu \in U$ for every $u \in U$. The matrix of $T$ in the basis $b_1,
+      b_2, b_3$ is $\begin{pmatrix} 2 & 1 & 5 \\ 0 & 3 & 0 \\ 0 & 4 & 1 \end{pmatrix}$, with real entries. Which subspaces
+      does $T$ keep?
+    options:
+    - the span of $b_1$
+    - the span of $b_1$ and $b_2$
+    - the span of $b_1$ and $b_3$
+    - the span of $b_3$
+    - the span of $b_2$ and $b_3$
+    answer:
+    - 0
+    - 2
+    explanation: The columns say $Tb_1 = 2b_1$, $Tb_2 = b_1 + 3b_2 + 4b_3$ and $Tb_3 = 5b_1 + b_3$. So the span of $b_1$
+      is kept, and also the span of $b_1$ and $b_3$. Every span of basis vectors with $b_2$ but without $b_1$ or without
+      $b_3$ is not kept. The span of $b_3$ is not kept, since $Tb_3$ contains $b_1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.which_spans
+      scope: 'For every real space with a basis b1, b2, b3 and every T with this matrix: the three columns, the key, and
+        that each of the other three spans is not kept. No span of basis vectors with b2 but without b1 or without b3 is
+        kept.'
+  - id: dev.lin.invariant.blocks.deck-of-cards/where-the-parallels-go
+    marks: {purpose: the-operator-on-the-quotient, capability: apply, about: [lin.invariant.subspace, lin.invariant.blocks],
+      needs: [], world: the plane, load: 2}
+    form: numbers
+    question: The map $T(x, y) = (4x + y,\; 2x + 3y)$ of the real plane keeps the line $U$ through $0$ and $(1, 1)$. Its
+      parallels are the lines $x - y = c$, one for each number $c$. $T$ sends each parallel into a parallel. Into which?
+    rows:
+    - $x - y = 3$ goes into $x - y = c$ with $c =$
+    - $x - y = 0$ goes into $x - y = c$ with $c =$
+    answer:
+    - 6
+    - 0
+    explanation: For the image $(X, Y)$ we have $X - Y = (4x + y) - (2x + 3y) = 2(x - y)$. So the parallel with $c$ goes
+      to the one with $2c$. On the quotient $T$ is multiplication by $2$. Inside $U$ it is multiplication by $5$, since
+      $T(1, 1) = (5, 5)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.where_the_parallels_go
+      scope: The lines x - y = c are the parallels of U. T maps the one with c into the one with d exactly if d = 2c, so
+        3 goes to 6 and 0 to 0. T is multiplication by 5 on U and by 2 on the quotient.
+- name: parts
+  title: Two smaller matrices
+  show: 2
+  place: before "What the two parts do not say"
+  note: '*Take it apart.* Find the kept subspace first. Each part has its own determinant, its own trace and its own eigenvalues.
+    Then ask how the whole is made from them.'
+  items:
+  - id: dev.lin.invariant.blocks.deck-of-cards/four-by-four
+    marks: {purpose: from-blocks-to-the-whole, capability: apply, about: [lin.invariant.blocks], needs: [], world: real
+        matrices, load: 1, belief: The entries in the upper right block change the eigenvalues.}
+    form: numbers
+    question: Find these numbers for the real matrix $\begin{pmatrix} 1 & 2 & 7 & 8 \\ 3 & 2 & 6 & 5 \\ 0 & 0 & 5 & 0 \\
+      0 & 0 & 9 & 2 \end{pmatrix}$.
+    rows:
+    - the determinant
+    - the trace
+    - the largest eigenvalue
+    - the smallest eigenvalue
+    answer:
+    - -40
+    - 10
+    - 5
+    - -1
+    explanation: The two blocks on the diagonal are $\begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix}$, with the polynomial
+      $t^2 - 3t - 4 = (t - 4)(t + 1)$, and $\begin{pmatrix} 5 & 0 \\ 9 & 2 \end{pmatrix}$, with the eigenvalues $5$ and
+      $2$. The determinant is $(-4) \cdot 10$, and the trace is $3 + 7$. The eigenvalues are $4, -1, 5, 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.four_by_four
+      scope: Determinant, trace, the full set of eigenvalues {4,-1,5,2} with its greatest and least element, and the data
+        of the two blocks. Determinant, trace and eigenvalues stay the same for all entries in the upper right block.
+  - id: dev.lin.invariant.blocks.deck-of-cards/the-other-two
+    marks: {purpose: from-blocks-to-the-whole, capability: apply, about: [lin.invariant.blocks], needs: [], world: a space
+        of dimension 3, load: 1}
+    form: numbers
+    question: An operator is a linear map from a vector space to itself. An operator $T$ on a real vector space of dimension
+      $3$ has the trace $9$ and the determinant $24$, and there is a vector $v \ne 0$ with $Tv = 4v$. Find its other two
+      eigenvalues.
+    rows:
+    - the smaller one
+    - the larger one
+    answer:
+    - 2
+    - 3
+    explanation: '$T$ keeps the line of $v$. On the quotient, which has dimension $2$, the operator has the trace $9 - 4
+      = 5$ and the determinant $24 : 4 = 6$. So its polynomial is $t^2 - 5t + 6 = (t - 2)(t - 3)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.the_other_two
+      scope: Every operator with these data on a real space of dimension 3 has exactly the eigenvalues 4, 2, 3. On the quotient
+        by the line of v it has trace 5, determinant 6 and the polynomial (t - 2)(t - 3). Such an operator exists.
+- name: partner
+  title: Is there a partner?
+  show: 2
+  place: before "A whole ladder of kept spaces"
+  note: '*Think of the deck of cards.* Ask what can be read off from the two parts, and test the rest on an example. For
+    kept lines solve $Tw = \lambda w$ with $w \ne 0$.'
+  items:
+  - id: dev.lin.invariant.blocks.deck-of-cards/same-parts
+    marks: {purpose: what-the-parts-say, capability: apply, about: [lin.invariant.blocks, lin.invariant.false-complement],
+      needs: [], world: the real plane, load: 2, belief: 'If T is the identity on U and on the quotient, it is the identity.'}
+    form: choice
+    many: true
+    question: A linear map $T$ keeps a subspace $U$ if $Tu \in U$ for every $u \in U$. Let $T$ be a linear map from the
+      real plane to itself that keeps a line $U$ through $0$. Suppose that $Tu = u$ for all $u \in U$, and that $T$ maps
+      each parallel of $U$ into itself. What follows?
+    options:
+    - The determinant of $T$ is $1$.
+    - $T$ is the identity.
+    - $T$ is invertible.
+    - If $Tv = \lambda v$ with $v \ne 0$, then $\lambda = 1$.
+    - There is a basis of vectors $v$ with $Tv = v$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In a basis that begins with a vector of $U$ the matrix is $\begin{pmatrix} 1 & c \\ 0 & 1 \end{pmatrix}$.
+      The second $1$ is there because each parallel goes into itself. So the determinant is $1$, $T$ is invertible, and
+      the characteristic polynomial is $(t - 1)^2$. But $c$ may be other than $0$. Then $T$ is not the identity, and all
+      eigenvectors lie in $U$, so they form no basis.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.same_parts
+      scope: The three statements of the key hold for every such T and U, with the matrix and the polynomial of the explanation.
+        The shear meets the hypotheses, is not the identity and has no basis of fixed vectors; this refutes the other two.
+  - id: dev.lin.invariant.blocks.deck-of-cards/how-many-lines
+    marks: {purpose: finding-partners, capability: apply, about: [lin.invariant.false-complement, lin.invariant.blocks],
+      needs: [], world: the real plane, load: 1}
+    form: numbers
+    question: How many lines through $0$ does each of these maps of the real plane send into themselves?
+    rows:
+    - $(x + y,\; y)$
+    - $(x + y,\; 2y)$
+    - $(-y,\; x)$
+    answer:
+    - 1
+    - 2
+    - 0
+    explanation: The first map is the shear, and it keeps only the line $y = 0$. The second has the eigenvalues $1$ and
+      $2$. Its eigenvectors are the multiples of $(1, 0)$ and of $(1, 1)$, other than $0$. The third is a turn by a right
+      angle, so no line goes into itself.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.how_many_lines
+      scope: The sets of kept lines are {y = 0}, {the lines of (1,0) and (1,1)} and the empty set, so the numbers are 1,
+        2, 0. All eigenvectors of the second map are determined.
+- name: ladder
+  title: Kept spaces of functions
+  show: 2
+  place: before the proof from memory
+  note: '*Test the vectors that span.* A span is kept exactly if the images of the spanning vectors lie in it. If the dimension
+    grows by one at each step of a ladder of kept spaces, take one new basis vector at each step. What does the matrix look
+    like?'
+  items:
+  - id: dev.lin.invariant.blocks.deck-of-cards/kept-by-the-derivative
+    marks: {purpose: kept-function-spaces, capability: apply, about: [lin.invariant.eg-derivative, lin.invariant.subspace],
+      needs: [], world: functions, load: 1}
+    form: choice
+    many: true
+    question: Consider the real functions that can be differentiated as often as one likes. A subspace is kept by the derivative
+      if with each function $f$ it contains $f^\prime$. Which of these subspaces are kept?
+    options:
+    - the polynomials of degree at most $5$
+    - the multiples of $\sin x$
+    - the span of $\sin x$ and $\cos x$
+    - the functions with $f(0) = 0$
+    - the span of $e^x$ and $xe^x$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The derivative of a polynomial of degree at most $5$ is again one. The derivatives of $\sin x$ and $\cos
+      x$ are $\cos x$ and $-\sin x$. And $(xe^x)^\prime = e^x + xe^x$. But the derivative of $\sin x$ is not a multiple
+      of $\sin x$. And $f(x) = x$ has $f(0) = 0$, but $f^\prime(0) = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.kept_by_the_derivative
+      scope: All five subspaces are decided inside the space of the functions that can be differentiated as often as one
+        likes, with the derivatives that the explanation names.
+  - id: dev.lin.invariant.blocks.deck-of-cards/one-step-to-the-right
+    marks: {purpose: triangular-from-a-ladder, capability: apply, about: [lin.invariant.blocks, lin.invariant.eg-derivative],
+      needs: [], world: polynomials, load: 2}
+    form: numbers
+    question: 'On the real polynomials of degree at most $3$ let $T$ replace $f(x)$ by $f(x + 1)$. Find:'
+    rows:
+    - the determinant of $T$
+    - the number of different eigenvalues
+    - the dimension of the space of all $f$ with $Tf = f$
+    answer:
+    - 1
+    - 1
+    - 1
+    explanation: $T$ sends $x^k$ to $(x + 1)^k = x^k + \cdots$ with smaller powers behind it. So in the basis $1, x, x^2,
+      x^3$ the matrix is triangular, with $1$ in each place of the diagonal. So the determinant is $1$, and the only eigenvalue
+      is $1$. If $f(x + 1) = f(x)$ for all $x$, then $f$ takes the value $f(0)$ infinitely often, so it is constant. The
+      constants form a space of dimension $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeckOfCards.lean
+      declaration: Arche.Drills.Items.DeckOfCards.one_step_to_the_right
+      scope: The matrix of T in the basis 1, x, x^2, x^3, its determinant 1, the set of eigenvalues {1}, and Tf = f exactly
+        for the constant f, a space of dimension 1.

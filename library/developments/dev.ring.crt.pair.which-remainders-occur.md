@@ -25,6 +25,10 @@ There is none. The positive integers with remainder $3$ on division by $8$ are $
 
 So more can go wrong than odd against even. What must two remainders agree on? And if they agree on it, is there always a number that has both?
 
+:::write guess short | A guess
+Which condition on $r$ and $s$ do you expect, for the divisors $8$ and $12$? And how many of the $96$ pairs satisfy it?
+:::
+
 ## What two remainders have in common
 
 Divide by $4$ instead. An integer $8k + 3$ leaves the remainder $3$ on division by $4$, and an integer $12l + 5$ leaves the remainder $1$. No integer does both.
@@ -38,7 +42,11 @@ There are $8 \cdot 12 = 96$ pairs. For each $r$ there are three numbers $s$ that
 
 Count the pairs that occur. Two integers have the same pair of remainders exactly when their difference is divisible by $8$ and by $12$, that is, by their least common multiple $24$. So the numbers $0, 1, \dots, 23$ have $24$ different pairs. All of these pass the test, and only $24$ pairs pass it. So every pair that passes the test occurs.
 
-::check check-01
+:::recall guess
+The condition is that $4$ divides $r - s$, and $24$ pairs satisfy it.
+:::
+
+::drills test
 
 The count is short, but it does not find the number. And it says nothing where there are infinitely many remainders. So let us look for a reason.
 
@@ -82,9 +90,12 @@ If $r - s = i + j$ with $i \in I$ and $j \in J$, then $x = r - i = s + j$ is one
 
 We have seen that the condition is necessary. It is enough, because $r - i$ differs from $r$ by an element of $I$, and it is also $s + j$, which differs from $s$ by an element of $J$.
 
-This finds the numbers as well. For the remainders $3$ and $7$ write $3 - 7 = -4 = 8 - 12$. So $i = 8$, and $x = 3 - 8 = -5$. The others are the numbers $-5 + 24k$, and one of them is $19$.
+This finds the numbers as well. For the remainders $3$ and $7$ write $3 - 7 = -4 = 8 - 12$. So $i = 8$, and [$x = 3 - 8 = -5$][^steps]. The others are the numbers $-5 + 24k$, and one of them is $19$.
 
-::check check-02
+[^steps]: ![steps]
+  From $3$ one step of $8$ leads to $-5$, and from $7$ one step of $12$ leads there too. A step of $24$ leads to the next solution, $19$.
+
+::drills find
 
 Two ideals have come in, and they do different things. To come from $s$ to $r$ you may take two steps, one in $J$ and one in $I$. This is what $I + J$ is made of. To come from one solution to another you take a single step, and it must not change either remainder. So it lies in $I \cap J$.
 
@@ -101,7 +112,7 @@ In general, send the pair $(r + I,\ s + J)$ to the class of $r - s$ modulo $I + 
 
 How often is the value $0$ taken? The pairs that go to $0$ are those with $r - s \in I + J$, and these are the pairs that occur. There are as many of them as classes modulo $I \cap J$. So each value is taken $|R/(I \cap J)|$ times.
 
-::check check-05
+::drills two-ideals
 
 ## When every pair occurs
 
@@ -121,7 +132,7 @@ The last sentence holds because $\varphi$ is now onto, and its kernel is $I \cap
 
 Take the moduli $8$ and $15$. Here $1 = 16 - 15$, so $a = 16$ and $b = -15$, and the formula is $x = -15r + 16s$. For the remainders $3$ and $7$ it gives $-45 + 112 = 67$, and indeed $67 = 8 \cdot 8 + 3 = 4 \cdot 15 + 7$. The equation $1 = 16 - 15$ was found once, and it serves for all $120$ pairs.
 
-::check check-03
+::drills one-line
 
 For integers one can also put the whole question into one equation. A number with the remainder $r$ modulo $m$ is $r + mu$ for some integer $u$. If it also has the remainder $s$ modulo $n$, it is $s + nv$ for some integer $v$.
 
@@ -135,7 +146,7 @@ by $x = r + mu = s + nv$. There is a solution exactly when the greatest common d
 
 For the remainders $3$ and $7$ modulo $8$ and $12$ the equation is $8u - 12v = 4$. One solution is $u = 2$ and $v = 1$, which gives $19$. For $3$ and $5$ it is $8u - 12v = 2$, and the left side is always divisible by $4$. Over the rational numbers one could divide by $8$. Over the integers, divisibility can stand in the way.
 
-::check check-04
+::drills equation
 
 ## Two values of a polynomial
 
@@ -164,7 +175,7 @@ Now allow rational coefficients. Then one can divide by $2$, and $1 = \tfrac12 (
 
 $$f = \tfrac12 r (1 + x) + \tfrac12 s (1 - x) .$$
 
-::check check-07
+::drills values
 
 ## What did we use?
 
@@ -172,13 +183,25 @@ To find out which pairs occur we only added and subtracted. So the answer is the
 
 At the beginning we could count, because the number of pairs was finite. An injective map between two finite sets of the same size reaches everything. For infinite sets this is false. Different classes modulo $(x^2 - 1)$ have different pairs of values, and there are infinitely many of both, and still $(1, 0)$ is not reached.
 
-::check check-06
+::drills what-is-used
 
 ## What to take with you
 
 - Two remainders can be prescribed together exactly when they agree on what they have in common, the remainder modulo $I + J$.
 - Two solutions differ by an element of $I \cap J$.
 - If $1 = a + b$ with $a \in I$ and $b \in J$, then $rb + sa$ has the remainder $r$ modulo $I$ and $s$ modulo $J$.
+
+:::write whole-proof proof | One proof from memory
+Let $I$ and $J$ be ideals of a ring $R$, and let $r, s \in R$. Prove that there is an $x \in R$ with $x - r \in I$ and $x - s \in J$ if and only if $r - s \in I + J$. Then describe all such $x$, if one of them is known.
++++ hint
+Write $r - s$ in two ways: with $x$ in the middle, and as $i + j$.
++++
+Let $x$ be such an element. Then $r - s = (r - x) + (x - s)$. The first part is in $I$ and the second in $J$, so $r - s \in I + J$.
+
+Conversely, let $r - s = i + j$ with $i \in I$ and $j \in J$. Put $x = r - i$. Then $x - r = -i$ is in $I$. And $x = s + j$, so $x - s = j$ is in $J$.
+
+Let $x$ be one solution. If $y$ is another, then $y - x = (y - r) - (x - r)$ is in $I$, and $y - x = (y - s) - (x - s)$ is in $J$. So $y - x \in I \cap J$. Conversely, if $z \in I \cap J$, then $x + z$ is a solution too. So the solutions are the elements of $x + (I \cap J)$.
+:::
 
 ## Problems
 

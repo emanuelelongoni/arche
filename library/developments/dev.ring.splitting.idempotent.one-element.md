@@ -31,6 +31,10 @@ In $\lbrace 0, 3 \rbrace$ it is $3$, since $3 \cdot 3 = 9 = 3$. In $\lbrace 0, 2
 
 The two parts of a product are the products of the parts: $(3r)(3s) = 9rs = 3rs$ and $(4r)(4s) = 16rs = 4rs$. So $\mathbb{Z}/6$ is put together from two smaller rings, and both can be seen inside it. What is special about $3$ and $4$? And if any ring is a product of two rings, is there something inside it that shows this?
 
+:::write guess short | A guess
+The ring $\mathbb{Z}/10$ can be taken apart in the same way. Which two elements do you expect to play the parts of $3$ and $4$?
+:::
+
 ## What a product looks like from inside
 
 A ring here has a $1$, but its multiplication need not commute. Ideals are two-sided. The product $A \times B$ of two rings consists of the pairs $(a, b)$, which are added and multiplied one coordinate at a time. Its $1$ is the pair $(1, 1)$.
@@ -43,7 +47,7 @@ The elements $3$ and $4$ of $\mathbb{Z}/6$ satisfy the same equations. An elemen
 
 $$(1 - e)^2 = 1 - 2e + e^2 = 1 - e .$$
 
-::check check-01
+::drills idempotents
 
 The pair $(1, 0)$ has another property:
 
@@ -79,11 +83,13 @@ Let $R = I \oplus J$ with ideals $I$ and $J$, and let $1 = e + f$ with $e \in I$
 
 We did not ask that $e$ commute with everything. It must, because both ideals absorb products from both sides.
 
-::check check-02
-
 Here is how to find $e$. In $\mathbb{Z}/15$ let $I$ consist of the multiples of $3$, and $J$ of the multiples of $5$. Take $1$ apart into a multiple of $3$ and a multiple of $5$: $1 = 6 + (-5)$. So $e = 6$, and $f = -5 = 10$. And indeed $6 \cdot 6 = 36 = 6$.
 
-::check check-03
+:::recall guess
+In $\mathbb{Z}/10$ one can write $1 = 6 + (-5)$, with a multiple of $2$ and a multiple of $5$. So the two elements are $6$ and $-5 = 5$.
+:::
+
+::drills take-apart
 
 ## From one element to a product
 
@@ -123,7 +129,7 @@ This answers the question. A ring is isomorphic to a product of two nonzero ring
 
 In a commutative ring one has only to solve $x^2 = x$. Often the solutions come from remainders. Let $S$ be a ring with ideals $K$ and $L$, and let $1 = a + b$ with $a \in K$ and $b \in L$. Modulo $K$ the element $b = 1 - a$ is $1$, and modulo $L$ it is $0$. So under [the isomorphism](/atom/ring.crt.preimage) of $S / (K \cap L)$ with $S/K \times S/L$ the class of $b$ goes to $(1, 0)$. In the same way the class of $a$ goes to $(0, 1)$. So both classes are central idempotents, and their sum is $1$. For the ideals $(2)$ and $(3)$ of $\mathbb{Z}$ take $1 = 4 + (-3)$. An integer is divisible by $2$ and by $3$ exactly if it is divisible by $6$, so $K \cap L = (6)$. The classes of $4$ and $-3$ modulo $6$ are $4$ and $3$, the two numbers from the beginning.
 
-::check check-04
+::drills two-parts
 
 ## How much choice is left?
 
@@ -149,9 +155,12 @@ So no other ideal $J'$ satisfies $R = I \oplus J'$.
 
 The elements $j$ of $J$ satisfy the condition, because $ji$ lies in both ideals. No others do: if $ri = 0$ for all $i \in I$, then $re = 0$, and $r = re + rf = rf$ is in $J$.
 
-::check check-05
+::drills one-complement
 
-So the group in the first line has two answers, and the ring has one. With addition instead of multiplication, $V_4$ is also the additive group of the ring $\mathbb{Z}/2 \times \mathbb{Z}/2$. Let $I$ be the ideal of the pairs $(a, 0)$. Two subgroups complete it. One is the ideal of the pairs $(0, b)$. The other is $\lbrace (0,0), (1,1) \rbrace$, and this is not an ideal, because it contains $(1, 1)$ and not $(1, 1)(1, 0) = (1, 0)$.
+So the group in the first line has two answers, and the ring has one. With addition instead of multiplication, $V_4$ is also the additive group of the ring $\mathbb{Z}/2 \times \mathbb{Z}/2$. Let $I$ be the ideal of the pairs $(a, 0)$. [Two subgroups complete it][^complements]. One is the ideal of the pairs $(0, b)$. The other is $\lbrace (0,0), (1,1) \rbrace$, and this is not an ideal, because it contains $(1, 1)$ and not $(1, 1)(1, 0) = (1, 0)$.
+
+[^complements]: ![complements]
+  The four pairs, twice. The coloured row is $I$. The dark dots are the two subgroups that complete it. Only the one on the left is an ideal.
 
 ## An idempotent that does not commute
 
@@ -162,16 +171,17 @@ $$P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad Q = \begin{pmatrix} 0
 Both are idempotent, and $P + Q = 1$. The matrix $XP$ keeps the first column of $X$ and has zeros in the second, and $XQ$ keeps the second column. So every matrix is the sum of two parts. Is the ring a product?
 
 :::atom ring.split.two-sided.witness | A column that is not an ideal
-Let $N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. The matrix $Q$ is in the set of the matrices whose first column is zero. But $QN = N$ is not. So this set is not an ideal of $M_2(\mathbb{Z})$.
+Let $N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. The matrix $Q$ is in the set of the matrices whose first column is zero. But [$QN = N$ is not][^column]. So this set is not an ideal of $M_2(\mathbb{Z})$.
 :::
+
+[^column]: ![column]
+  In the coloured set the first column is zero. $Q$ belongs to it, but multiplication by $N$ from the right brings the $1$ into the first column.
 
 So this splitting of the addition is not a splitting of the ring. The reason is that $P$ is not central: $PN = 0$, but $NP = N$.
 
-::check check-06
-
 In general, suppose that $r \mapsto (re, rf)$ respects products, and apply it to the product of $e$ and $r$. The second part of $er$ is $erf$, and the product of the second parts is $(ef)(rf) = 0$. So $erf = 0$, and $er = ere$. The product of $f$ and $r$ gives $fre = 0$ in the same way, and $re = ere$. So $er = re$. An idempotent that is not central never splits the multiplication.
 
-::check check-07
+::drills central
 
 Could another idempotent split $M_2(\mathbb{Z})$? It would have to be central. Let $X$ have the rows $(a, b)$ and $(c, d)$. If $XP = PX$, then $b = c = 0$. If also $XN = NX$, then $a = d$. So $X = a \cdot 1$, and $X^2 = X$ says that $a^2 = a$. Hence $a$ is $0$ or $1$. The ring has [many idempotents][^many], but no central ones besides $0$ and $1$. It is not a product of two nonzero rings.
 
@@ -200,7 +210,7 @@ Now one sees where the idempotents have gone. If $(u, v)$ is its own square, the
 
 So this ring lies inside the product $\mathbb{Z} \times \mathbb{Z}$, and it is not a product of two nonzero rings itself.
 
-::check check-08
+::drills missing
 
 ## What did we use?
 
@@ -215,13 +225,23 @@ And we took $1$ apart. What if there is no $1$? Take the group $V_4$, written wi
 - One ideal of a splitting determines the other.
 - An idempotent that does not commute splits the addition of the ring, but not its multiplication.
 
+:::write whole-proof proof | One proof from memory
+Let $R$ be a ring with two-sided ideals $I$ and $J$, such that every element of $R$ is a sum $x + y$ with $x \in I$ and $y \in J$ in exactly one way. Let $1 = e + f$ with $e \in I$ and $f \in J$. Prove that $e^2 = e$, that $I = Re$, and that $e$ commutes with every element of $R$.
++++ hint
+What is the product of an element of $I$ and an element of $J$? Then multiply $1 = e + f$ by an element, from the left and from the right.
++++
+Let $z$ be in both ideals. Then $z = z + 0 = 0 + z$ are two ways to write $z$, so $z = 0$. A product of an element of $I$ and an element of $J$, in either order, lies in both ideals. So it is $0$.
+
+Let $x$ be in $I$. Then $x = x(e + f) = xe + xf = xe$. For $x = e$ this says $e = e^2$. It also shows that $I$ is contained in $Re$. And $Re$ is contained in $I$, because $e$ is in the ideal $I$. So $I = Re$.
+
+Let $r$ be in $R$. Then $r = re + rf$ and $r = er + fr$. In both sums the first part lies in $I$ and the second in $J$. There is only one such way to write $r$, so $re = er$.
+:::
+
 ## Problems
 
-First decide for seven rings whether they are products.
+::drills products
 
-::check check-09
-
-Then two problems. In the second, decide also which of the idempotents are central.
+In the second problem, decide also which of the idempotents are central.
 
 ::problem x.ring.ideals.product-ring
 

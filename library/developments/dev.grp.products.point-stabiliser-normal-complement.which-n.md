@@ -24,6 +24,10 @@ are enough: they send $4$ to $4$, $1$, $2$ and $3$, each of them [to a different
 
 So four elements replace twenty-four, as far as the point $4$ is concerned. Can one always do this? Is there in $S_n$ a normal subgroup $K$ that contains, for each place $i$, exactly one element that sends $n$ to $i$?
 
+:::write guess line | A guess
+For which $n$ do you expect such a subgroup: for all, only up to some $n$, or only for special ones?
+:::
+
 ## What we are looking for
 
 Let $P$ be the *stabiliser* of $n$, the subgroup of all permutations that leave $n$ in its place. It is a copy of $S_{n-1}$.
@@ -34,7 +38,12 @@ Show that $K$ has what we want exactly when $K$ is a normal complement of $P$. T
 Two permutations send $n$ to the same place exactly when they lie in the same coset $gP$. So $K$ should have exactly one element in each coset of $P$. Two elements $k$ and $k'$ of a subgroup $K$ lie in the same coset exactly when $k^{-1}k'$ is in $P$. So there is at most one in each coset exactly when $K \cap P = \lbrace e \rbrace$. And $KP = S_n$ says that every coset is met.
 :::
 
-If we do not ask that $K$ is normal, there is always an answer. The powers of the cycle $(1\,2\,\cdots\,n)$ send $n$ to each place exactly once. So the word *normal* carries the question.
+If we do not ask that $K$ is normal, there is always an answer. The powers of the cycle $(1\,2\,\cdots\,n)$ send $n$ to each place exactly once. But for $n = 5$ [they do not form a normal subgroup][^pentagon]. So the word *normal* carries the question.
+
+[^pentagon]: ![pentagon]
+  On the left the cycle $(1\,2\,3\,4\,5)$, on the right its conjugate by $(1\,2)$, in which $1$ and $2$ have exchanged their names. A power of the first cycle moves all points equally far around. The second does not.
+
+::drills without-normal
 
 Small cases are easy. For $n = 1$ and $n = 2$ take $K = S_n$. For $n = 3$ take the three rotations, $K = A_3$. For $n = 4$ take $V$.
 
@@ -65,6 +74,8 @@ So [conjugation by $\sigma$ moves the elements of $K$ as $\sigma$ moves their na
 
 Now remember that conjugation by $\sigma$ is an automorphism of $K$. So *every* permutation of the elements of $K$ other than $e$ is an automorphism. A group must be very small to allow this.
 
+::drills names
+
 ## Too many automorphisms
 
 An automorphism that fixes $a$ and $b$ also fixes $ab$. So it cannot move $ab$ while $a$ and $b$ stay. If $K$ has room for one more element besides $e$, $a$, $b$ and $ab$, this is a contradiction.
@@ -78,8 +89,11 @@ Let $n \ge 5$ and suppose that there is a normal complement $K$. It has $n$ elem
 
 Choose $a \neq e$ in $K$, and then $b$ in $K$ different from $e$, $a$ and $a^{-1}$. Then $ab$ is not $e$, not $a$ and not $b$. Since $K$ has at least five elements, there is a further one $d$, different from $e$, $a$, $b$ and $ab$.
 
-Let $\sigma$ exchange the names of $ab$ and $d$, and leave all other places fixed. Neither of the two is named $n$, so $\sigma$ is in $P$. Conjugation by $\sigma$ fixes $a$ and $b$ and carries $ab$ to $d$. But it is an automorphism, so it must fix $ab$. This is a contradiction.
+Let [$\sigma$ exchange the names of $ab$ and $d$][^room], and leave all other places fixed. Neither of the two is named $n$, so $\sigma$ is in $P$. Conjugation by $\sigma$ fixes $a$ and $b$ and carries $ab$ to $d$. But it is an automorphism, so it must fix $ab$. This is a contradiction.
 :::
+
+[^room]: ![room]
+  Five elements of $K$. Conjugation by $\sigma$ exchanges the two dark ones and leaves $e$, $a$ and $b$ alone.
 
 :::pause
 Why does the same argument not exclude $V$ and $A_3$?
@@ -94,6 +108,12 @@ For $n = 4$, why is $V$ the only normal complement? Which kinds of permutations 
 +++
 Let $K$ be one. Only $e$ in $K$ sends $4$ to $4$. If some $k$ in $K$ fixed another point $i$, then a conjugate of $k$ would fix $4$, and it would also lie in $K$. So the elements of $K$ other than $e$ move all points. They are cycles of length four, or products of two disjoint transpositions. There are six of the first kind, and all are conjugate. If $K$ contained one, it would contain all six. But $K$ has only four elements. So $K$ consists of $e$ and the three of the second kind.
 :::
+
+:::recall guess
+Up to $n = 4$ there is one, and from $n = 5$ on there is none.
+:::
+
+::drills automorphisms
 
 We have found more than we asked for. Let $K$ be a finite group in which every permutation of the elements other than $e$ is an automorphism. The proof shows that $K$ has at most four elements. The cyclic group with four elements is not among them, for in it one element has order two and two have order four. So $K$ is trivial, has two or three elements, or is $V$.
 
@@ -113,12 +133,26 @@ The complements of $A_n$ are the subgroups $\lbrace e, t \rbrace$, one for each 
 For $n = 3, 4, 5$ there are $3$, $6$ and $10$ complements, all conjugate. From $n = 6$ on there is a second class, given by the products of three disjoint transpositions, and from $n = 10$ on a third.
 :::
 
+::drills sign
+
 ## What to take with you
 
 - To show that a subgroup does not exist, suppose that you have it, and ask what the rest of the group would do to it.
 - Conjugation gives automorphisms. If there would be too many of them, or one of an impossible kind, you have a contradiction.
 - Give the elements of a group the names of the points to which they send a fixed point. Then conjugation becomes a permutation of the names.
 - When an argument begins at a certain number, look at the case just before it, and see what is missing there.
+
+:::write whole-proof proof | One proof from memory
+Let $n \ge 5$, and let $P$ be the subgroup of the permutations in $S_n$ that leave $n$ in its place. Prove that no normal subgroup $K$ of $S_n$ satisfies $K \cap P = \lbrace e \rbrace$ and $KP = S_n$.
++++ hint
+Give each element $k$ of $K$ the name $k(n)$. What does conjugation by an element of $P$ do to the names?
++++
+Suppose that there is such a $K$. For each $i$ some $g$ in $S_n$ sends $n$ to $i$. Write $g = kp$ with $k$ in $K$ and $p$ in $P$. Then $k(n) = i$. If also $k'(n) = i$ with $k'$ in $K$, then $k^{-1}k'$ is in $K \cap P$, so $k' = k$. So $K$ has exactly one element $k_i$ with $k_i(n) = i$, for each $i$.
+
+Let $\sigma$ be in $P$. Then $\sigma k_i \sigma^{-1}$ is in $K$, and it sends $n$ to $\sigma(i)$. So it is $k_{\sigma(i)}$.
+
+Now $K$ has $n \ge 5$ elements. Choose $a \neq e$ in $K$, then $b$ in $K$ different from $e$, $a$ and $a^{-1}$. Then $ab$ is different from $e$, $a$ and $b$. Choose $d$ in $K$ different from $e$, $a$, $b$ and $ab$. Let $\sigma$ exchange the names of $ab$ and $d$ and fix all other numbers. Neither name is $n$, because only $e$ has the name $n$, so $\sigma$ is in $P$. Conjugation by $\sigma$ fixes $a$ and $b$, and so it fixes $ab$. But it carries $ab$ to $d \neq ab$. This is a contradiction.
+:::
 
 ## Problems
 

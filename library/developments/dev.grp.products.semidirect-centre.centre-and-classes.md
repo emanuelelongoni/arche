@@ -19,6 +19,10 @@ $$(x, j)(y, k) = (x + t^jy,\ j + k)$$
 
 with $t = -1$ in the first group and $t = 2$ in the second. In which of them does something besides the identity commute with everything?
 
+:::write guess line | A guess
+In the first group, in the second, in both or in neither? Is there an element that you would try first?
+:::
+
 Look at $(0, 2)$. In the first group it acts by $(-1)^2 = 1$, that is, not at all. In the second it acts by $2^2 = 4$, and this is not $1$ modulo $5$. The answer seems to lie in the action. Let us find out how much of the group can be read from it.
 
 ## The centre
@@ -48,6 +52,10 @@ For the first group with $20$ elements this means that $-x = x$ modulo $5$, so $
 [^twenty]: ![twenty]
   The two groups, with $x$ to the right and $j$ upwards. On the left for $t = -1$, on the right for $t = 2$. The dark elements commute with everything.
 
+:::recall guess
+In the first group $(0, 2)$ commutes with everything. In the second only the identity does.
+:::
+
 :::atom grp.products.eg-c5-by-c4-actions | The other two actions
 The generator of $C_4$ can act on $C_5$ as multiplication by $t = 1, 2, 3$ or $4$. We have seen $t = 2$, and $t = 4$, which is $-1$. For $t = 1$ the group is abelian, and its centre has $20$ elements. For $t = 3$ the group is isomorphic to the one for $t = 2$, and its centre is trivial too. So the size of the centre tells the three groups apart.
 :::
@@ -57,6 +65,8 @@ If $N$ is not abelian, a central element may have an $h$ that does act. Let $C_2
 +++
 The element $(n, u)$ is central when $u$ acts as conjugation by $n^{-1}$. So take $n = (1\,2)$, which is its own inverse. It is also fixed by the action. So $((1\,2), u)$ commutes with everything. The action of $u$ and the conjugation by $(1\,2)$ cancel each other.
 :::
+
+::drills centre
 
 ## Powers
 
@@ -71,14 +81,21 @@ In general this is not $(n^m, h^m)$.
 :::
 
 :::atom grp.products.eg-order-21 | In a group with 21 elements
-In $C_7 \rtimes_2 C_3$ we have $(1, 1)^3 = (1 + 2 + 4,\ 3) = (0, 0)$. So $(1, 1)$ has order $3$, although $1$ has order $7$ in $C_7$.
+In $C_7 \rtimes_2 C_3$, where the generator of $C_3$ doubles, we have $(1, 1)^3 = (1 + 2 + 4,\ 3) = (0, 0)$. So $(1, 1)$ has order $3$, although $1$ has order $7$ in $C_7$.
 :::
 
+The first entry walks around the remainders and [comes back][^powers].
+
+[^powers]: ![powers]
+  The first entries of $(1, 1)$, $(1, 1)^2$ and $(1, 1)^3$ modulo $7$. The steps are $1$, $2$ and $4$, and the third leads back to $0$.
+
 :::pause
-Modulo $9$ we have $4^3 = 64 = 1$. What is the order of $(1, 1)$ in $C_9 \rtimes_4 C_3$? And that of $(3, 1)$?
+Modulo $9$ we have $4^3 = 64 = 1$. What is the order of $(1, 1)$ in $C_9 \rtimes_4 C_3$? And what is the order of $(3, 1)$?
 +++
 Here $1 + 4 + 16 = 21 = 3$ modulo $9$, so $(1, 1)^3 = (3, 0)$. This has order $3$, and so $(1, 1)$ has order $9$. For $(3, 1)$ the sum is multiplied by $3$, and $9 = 0$. So $(3, 1)$ has order $3$.
 :::
+
+::drills powers
 
 ## The classes of a group of maps
 
@@ -115,6 +132,13 @@ For $q = 7$ and $U = \lbrace 1, 2, 4 \rbrace$ [there are five classes][^classes]
 [^classes]: ![classes]
   The $21$ maps $x \mapsto cx + k$ modulo $7$, with $k$ to the right. In the lowest row $c = 1$: beside the identity $e$ there are two classes of translations, one dark and one hollow. The two framed rows, $c = 2$ and $c = 4$, are one class each.
 
+One can see the last classes in another way. If $c \neq 1$, then $x = cx + k$ has exactly one solution. So the map $x \mapsto cx + k$ [leaves exactly one $x$ in its place][^fixed]. A shift of the coordinate by $s$ moves this point by $s$, and so it can be moved to any place. A translation other than the identity leaves no $x$ in its place.
+
+[^fixed]: ![fixed]
+  Two conjugate maps modulo $7$. The first leaves $0$ in its place, and the second $6$. The arrows have the same pattern, moved around the circle.
+
+::drills classes
+
 ## Every group of order $pq$
 
 Let $p < q$ be primes. If a group with $pq$ elements is not abelian, then $p$ divides $q - 1$, and [the group is one of these groups of maps](/atom/grp.sylow.nonabelian-order-pq-is-affine), with $d = p$. So we know its classes.
@@ -133,6 +157,8 @@ A normal subgroup is a union of classes, and one of them is $\lbrace e \rbrace$.
 Its size divides $21$, so it is $1$, $3$, $7$ or $21$. For $3$ we would have to add up $1$ and something to $3$, and no class has two elements. For $7$ there is only $1 + 3 + 3$, the elements of order $7$ together with $e$. This is the subgroup with $7$ elements. So the normal subgroups are $\lbrace e \rbrace$, this one, and the whole group.
 :::
 
+::drills unions
+
 ## Subgroups that contain $N$
 
 What else can be read from the parts? A subgroup $K$ that contains all of $N$ is easy to describe. If $nh$ is in $K$, then $h$ is in $K$ too, because $n$ is. So $K$ consists of all $nh$ with $n$ in $N$ and $h$ in $K \cap H$. In the quotient $G/N$, which is a copy of $H$, the subgroup $K/N$ corresponds to $K \cap H$. And a subgroup that contains $N$ is normal in $G$ exactly when its image is normal in $G/N$.
@@ -149,7 +175,12 @@ For subgroups that do not contain $N$ one must be careful.
 In $S_3$ let $N$ be the subgroup of order $3$ and $H = \lbrace e, (1\,2) \rbrace$. The subgroup $K = \lbrace e, (1\,3) \rbrace$ meets both $N$ and $H$ only in $e$.
 :::
 
-The element $(1\,3)$ is a product $nh$, as every element is. But neither $n$ nor $h$ is in $K$.
+The element $(1\,3)$ is a product $nh$, [as every element is][^diagonal]. But neither $n$ nor $h$ is in $K$.
+
+[^diagonal]: ![diagonal]
+  The six products $nh$, where $h$ is applied first. The coloured row is $N$, the framed column is $H$, and the dark dots are $K$.
+
+::drills parts
 
 ## What to take with you
 
@@ -157,6 +188,18 @@ The element $(1\,3)$ is a product $nh$, as every element is. But neither $n$ nor
 - A pair is not computed part by part. In a power, each step of the action leaves its trace in the first entry.
 - Conjugation is a change of coordinates. Ask which changes you have, and what each of them can move.
 - The class equation is a tool: a normal subgroup is made of whole classes, and its size must be a divisor.
+
+:::write whole-proof proof | One proof from memory
+Let $N$ and $H$ be abelian groups, and let $H$ act on $N$ by automorphisms $\varphi_h$. Prove that an element $(n, h)$ of $N \rtimes_\varphi H$ commutes with every element if and only if $\varphi_h$ is the identity and $\varphi_k(n) = n$ for every $k$ in $H$.
++++ hint
+It is enough to test the elements $(m, e)$ and $(e, k)$. Why?
++++
+Every element $(m, k)$ is the product $(m, e)(e, k)$. If $(n, h)$ commutes with two elements, it commutes with their product. So $(n, h)$ commutes with every element if and only if it commutes with all $(m, e)$ and all $(e, k)$.
+
+We have $(n, h)(m, e) = (n\,\varphi_h(m), h)$ and $(m, e)(n, h) = (mn, h)$. Since $N$ is abelian, $mn = nm$, and the two are equal if and only if $\varphi_h(m) = m$. For all $m$ together this says that $\varphi_h$ is the identity.
+
+We have $(n, h)(e, k) = (n, hk)$, because $\varphi_h(e) = e$, and $(e, k)(n, h) = (\varphi_k(n), kh)$. Since $H$ is abelian, $hk = kh$, and the two are equal if and only if $\varphi_k(n) = n$. This must hold for every $k$.
+:::
 
 ## Problems
 

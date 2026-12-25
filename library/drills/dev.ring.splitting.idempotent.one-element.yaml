@@ -1,0 +1,129 @@
+owner: dev.ring.splitting.idempotent.one-element
+piles:
+- name: idempotents
+  title: New ones from old
+  show: 1
+  place: after the partner of an idempotent
+  note: '*Square it.* For each expression multiply out, and use $e^2 = e$, $g^2 = g$ and $eg = ge$. If a term is left over,
+    look for $e$ and $g$ among $0$ and $1$ that refute it.'
+  items:
+  - id: dev.ring.splitting.idempotent.one-element/new-idempotents-from-old
+    marks: {purpose: new-idempotents-from-old, capability: apply, about: [ring.split.notation], needs: [], world: any ring,
+      load: 2, belief: The sum of two idempotents is idempotent.}
+    form: choice
+    many: true
+    question: In a ring let $e^2 = e$, $g^2 = g$ and $eg = ge$. Which of these elements are always equal to their own squares?
+    options:
+    - $1 - e$
+    - $eg$
+    - $e + g$
+    - $e + g - eg$
+    - $e - g$
+    notes:
+    - ''
+    - ''
+    - Try $e = g = 1$ in $\mathbb{Z}$.
+    - ''
+    - Try $e = 0$ and $g = 1$ in $\mathbb{Z}$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'We have $(1 - e)^2 = 1 - 2e + e = 1 - e$, and $(eg)^2 = e^2g^2 = eg$. And $1 - (1 - e)(1 - g) = e + g
+      - eg$, so this is one minus a product of two such elements, and it has the property too. In $\mathbb{Z}$ take $e =
+      g = 1$: then $e + g = 2$, and $2^2 \ne 2$. For $e = 0$ and $g = 1$ we get $e - g = -1$, and $(-1)^2 = 1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneElement.lean
+      declaration: Arche.Drills.Items.OneElement.new_idempotents_from_old
+      scope: To be written.
+- name: take-apart
+  title: Find the identity of an ideal
+  show: 1
+  place: after the example modulo $15$
+  note: '*Take $1$ apart.* You can solve this without trying all elements. Which remainders must the identity of $I$ leave,
+    if it changes nothing in $I$ and kills everything in $J$?'
+  items:
+  - check: dev.ring.splitting.idempotent.one-element.check-03
+    marks: {purpose: identity-of-an-ideal, needs: [], world: Z/n, load: 3}
+- name: two-parts
+  title: The two parts of an element
+  show: 1
+  place: after the central idempotent that splits the ring
+  note: '*There and back.* To go from the element to its parts, multiply. To go back, add. The second is much easier than
+    looking for two remainders at once.'
+  items:
+  - id: dev.ring.splitting.idempotent.one-element/parts-and-back
+    marks: {purpose: two-parts-of-an-element, capability: apply, about: [ring.split.coordinates], needs: [], world: Z/n,
+      load: 1, belief: To find an element from its parts one has to try all elements.}
+    form: numbers
+    question: In $\mathbb{Z}/30$ let $e = 6$ and $f = 25$. Then $e^2 = e$, $f^2 = f$ and $e + f = 1$. Give each answer as
+      a number from $0$ to $29$.
+    rows:
+    - $17e$
+    - $17f$
+    - the $r$ with $re = 18$ and $rf = 20$
+    answer:
+    - 12
+    - 5
+    - 8
+    explanation: 'Modulo $30$ we have $17 \cdot 6 = 102 = 12$ and $17 \cdot 25 = 425 = 5$, and indeed $12 + 5 = 17$. An
+      element is the sum of its two parts, so the last one is $18 + 20 = 38 = 8$. Test: $8 \cdot 6 = 48 = 18$ and $8 \cdot
+      25 = 200 = 20$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneElement.lean
+      declaration: Arche.Drills.Items.OneElement.parts_and_back
+      scope: To be written.
+- name: one-complement
+  title: Subgroups or ideals?
+  show: 1
+  place: after the theorem that the other ideal is determined
+  note: '*Count twice.* First forget the multiplication, and count the subgroups that complete $I$. Then ask which of them
+    absorb products. In the last line look at the elements of small order.'
+  items:
+  - check: dev.ring.splitting.idempotent.one-element.check-05
+    marks: {purpose: subgroups-or-ideals, needs: [], world: small rings, load: 3}
+- name: central
+  title: Does it commute?
+  show: 2
+  place: after the proof that a splitting of products needs a central idempotent
+  note: '*When is there a reason to commute?* In a commutative ring there is nothing to check. Otherwise look for an element
+    that is moved. If there are only few idempotents, this can be a reason too.'
+  items:
+  - check: dev.ring.splitting.idempotent.one-element.check-07
+    marks: {purpose: central-or-not, needs: [], world: matrices, load: 3}
+  - id: dev.ring.splitting.idempotent.one-element/only-four-idempotents
+    marks: {purpose: central-or-not, capability: explain, about: [ring.split.criterion], needs: [], world: any ring, load: 3,
+      belief: 'In a ring that is not commutative such an element need not commute, however few there are.'}
+    form: yesno
+    question: 'A ring $R$, not assumed commutative, has exactly four elements that are equal to their own squares: $0$,
+      $1$, $e$ and $1 - e$. Must $e$ commute with every element of $R$?'
+    answer: true
+    explanation: Let $f = 1 - e$, let $r$ be in $R$, and put $u = e + erf$. Since $fe = 0$, we get $u^2 = e + erf = u$.
+      So $u$ is one of the four. Now $ue = e$ and $eu = u$. If $u$ were $0$, then $e = ue = 0$. If $u$ were $1$, then $eu
+      = u$ would give $e = 1$. If $u$ were $f$, then $u = eu = ef = 0$. So $u = e$, that is, $erf = 0$ and $er = ere$. In
+      the same way $e + fre$ is equal to its square, and one finds $fre = 0$ and $re = ere$. So $er = re$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneElement.lean
+      declaration: Arche.Drills.Items.OneElement.only_four_idempotents
+      scope: To be written.
+- name: missing
+  title: Read it from two values
+  show: 1
+  place: after the ring in which the idempotents are missing
+  note: '*Two numbers are enough.* Do not square the polynomials. Put in $1$ and $-1$, and ask when a pair of rational numbers
+    is equal to its own square.'
+  items:
+  - check: dev.ring.splitting.idempotent.one-element.check-08
+    marks: {purpose: idempotent-from-its-values, needs: [], world: polynomials, load: 2}
+- name: products
+  title: Product or not?
+  show: 1
+  place: at the beginning of the problems
+  note: '*One element decides.* In each ring look for an element, other than $0$ and $1$, that is its own square. If there
+    is one, ask whether it commutes with everything.'
+  items:
+  - check: dev.ring.splitting.idempotent.one-element.check-09
+    marks: {purpose: is-it-a-product, needs: [], world: several, load: 3}

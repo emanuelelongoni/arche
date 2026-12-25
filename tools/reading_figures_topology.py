@@ -1046,3 +1046,60 @@ with Fig("tags", 116) as f:
             assert a <= t <= b
             f.dot(X(t), y, "a", 4)
     f.arrow(108, 40, 108, 76, 0, cut=(0, 0)); f.arrow(148, 76, 148, 40, 0, cut=(0, 0))
+
+# ---------------------------------------------------------------- What if a filter decides about every set?
+reading("dev.top.filters.compact-tests.every-set-decided")
+
+# Halving: the large half is thick, and is cut again below. The limit is 5/7 here.
+with Fig("halves", 150) as f:
+    a, b, x = 0.0, 1.0, 5 / 7
+    X = lambda t: 18 + 220 * t
+    for k in range(5):
+        y = 20 + 24 * k
+        f.line(X(a), y, X(b), y, "h")
+        c = (a + b) / 2
+        u, v = (a, c) if x <= c else (c, b)
+        f.raw(f'<line class="l" style="stroke-width:3.4" x1="{n1(X(u))}" y1="{y}" x2="{n1(X(v))}" y2="{y}"/>')
+        for t in (a, c, b): f.line(X(t), y - 5, X(t), y + 5, "l")
+        assert u <= x <= v
+        a, b = u, v
+    dashed(f, X(x), 122, X(x), 130, "h"); f.dot(X(x), 134, "a", 4); f.text(X(x) + 14, 139, "_x_", size=13)
+
+# The first three binary digits of eight numbers: lamp k/8 is on in picture n if its n-th digit is 1.
+with Fig("digits", 150) as f:
+    for n in range(1, 4):
+        y = 20 + 24 * (n - 1)
+        f.text(16, y + 5, str(n), size=13)
+        for k in range(8):
+            f.dot(44 + 26 * k, y, "a" if (k >> (3 - n)) & 1 else "c", 5)
+    for k in range(8):
+        for n in range(1, 4):
+            f.text(44 + 26 * k, 96 + 16 * (n - 1), str((k >> (3 - n)) & 1), size=12)
+
+# ---------------------------------------------------------------- What does "equally close everywhere" mean?
+reading("dev.top.filters.extend.settling-down")
+
+# Left: the pairs of reals with |x - y| < r. Right: the pairs of integers with a difference divisible by 4.
+with Fig("strips", 132) as f:
+    a, s, r = 10, 108, 20
+    y0 = 12
+    f.raw(f'<path class="wash" d="M{a} {y0 + s}L{a} {y0 + s - r}L{a + s - r} {y0}L{a + s} {y0}L{a + s} {y0 + r}L{a + r} {y0 + s}Z"/>')
+    f.raw(f'<rect class="h" fill="none" x="{a}" y="{y0}" width="{s}" height="{s}"/>')
+    f.line(a, y0 + s, a + s, y0, "l")
+    dashed(f, a, y0 + s - r, a + s - r, y0, "h"); dashed(f, a + r, y0 + s, a + s, y0 + r, "h")
+    n, x1 = 11, 148
+    for i in range(n):
+        for j in range(n):
+            x, y = x1 + 9.8 * i, y0 + s - 5 - 9.8 * j
+            if (i - j) % 4 == 0: f.dot(x, y, "a", 3.4)
+            else: f.dot(x, y, "a", .9)
+
+# A third point p near both x and y.
+with Fig("third", 150) as f:
+    c = (118, 76)
+    disc(f, *c, 33); ring(f, *c, 66); ring(f, *c, 33)
+    x, y = (140, 58), (161, 40)
+    assert math.dist(c, x) < 33 and math.dist(x, y) < 33 and math.dist(c, y) < 66
+    f.line(*c, *x, "l"); f.line(*x, *y, "l")
+    for (u, v), t, dx, dy in ((c, "_p_", -12, 4), (x, "_x_", 2, 17), (y, "_y_", -9, -3)):
+        f.dot(u, v, "a", 4); f.text(u + dx, v + dy, t, size=13)

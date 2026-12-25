@@ -644,3 +644,55 @@ with Fig("plane", 250) as f:
             elif n <= 50:
                 f.dot(X + s * x, Y - s * y, "c", 1.3)
     assert on[5] == on[13] == on[17] == 8 and on[9] == on[49] == on[2] == 4
+
+
+# ------------------------------------------------- what does a prime split into if there is no number to divide it?
+into("dev.nt.whole.splitting.no-number-to-divide")
+
+with Fig("missing", 224) as f:
+    s, X, Y, r = 25, 128, 112, math.sqrt(5)
+    P = lambda a, b: (X + s * a, Y - s * r * b)
+    f.line(6, Y, 250, Y, "h")
+    f.line(X, 4, X, 220, "h")
+    corners = ((0, 0), (3, 0), (4, -1), (1, -1))  # 3 and 1 - s span the ideal
+    assert all((a + b) % 3 == 0 for a, b in corners)
+    f.raw('<path class="wash" d="M' + "L".join(f"{n1(P(*c)[0])} {n1(P(*c)[1])}" for c in corners) + 'Z"/>')
+    for c, d in zip(corners, corners[1:] + corners[:1]):
+        f.line(*P(*c), *P(*d), "l")
+    for a in range(-4, 5):
+        for b in range(-1, 2):
+            hit = (a + b) % 3 == 0
+            f.dot(*P(a, b), "a" if hit else "c", 5 if hit else 3)
+    f.text(P(3, 0)[0] + 4, P(3, 0)[1] - 10, "3", size=13)
+    f.text(P(2, 1)[0], P(2, 1)[1] - 11, "2 + _s_", size=13)
+    f.text(P(0, 0)[0] - 9, P(0, 0)[1] + 18, "0", size=13)
+
+with Fig("ways", 96) as f:
+    names = {"P": (0, 0), "P'": (1, 0), "Q": (0, 1), "Q'": (1, 1)}
+    numbers = {frozenset(("P", "P'")): "3", frozenset(("Q", "Q'")): "7", frozenset(("P", "Q")): "1+2_s_", frozenset(("P'", "Q'")): "1−2_s_",
+               frozenset(("P'", "Q")): "4+_s_", frozenset(("P", "Q'")): "4−_s_"}
+    for k, pairs in enumerate(((("P", "P'"), ("Q", "Q'")), (("P", "Q"), ("P'", "Q'")), (("P'", "Q"), ("P", "Q'")))):
+        at = lambda n: (26 + 86 * k + 32 * names[n][0], 18 + 40 * names[n][1])
+        for u, v in pairs:
+            f.line(*at(u), *at(v), "l")
+        for n in names:
+            x, y = at(n)
+            f.dot(x, y, "a", 4.6)
+            left = names[n][0] == 0
+            f.text(x + (-8 if left else 8), y + 5, "_" + n[0] + "_", "end" if left else "start", 12)
+            if len(n) == 2:
+                f.line(x + 9, y - 7, x + 16, y - 7, "l")
+        f.text(42 + 86 * k, 88, " · ".join(numbers[frozenset(q)] for q in pairs) if k == 0 else "(" + ")(".join(numbers[frozenset(q)] for q in pairs) + ")", size=11)
+
+with Fig("types", 178) as f:
+    unit = 62
+    for k, (p, blocks) in enumerate(((2, (3,)), (5, (1, 2)), (23, (1, 1, 1)), (59, (1, 1, 1)))):
+        assert sum(blocks) == 3
+        y, x = 10 + 42 * k, 48
+        f.text(36, y + 20, str(p), "end")
+        for i, d in enumerate(blocks):
+            twice = p == 23 and i > 0
+            f.box(x, y, unit * d - 5, 30, "wash", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{x}" y="{y}" width="{unit * d - 5}" height="30" rx="5"/>')
+            f.text(x + (unit * d - 5) / 2, y + 20, "_Q_" + ("₂" if twice else "₁₂₃"[i] if len(blocks) > 1 else ""), size=13)
+            x += unit * d

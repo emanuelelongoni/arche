@@ -59,7 +59,7 @@ A map between sets with elements can be undone afterwards if it never gives a va
    - *Needs* [What does a map do to the subsets of a set?](#maps): The members of the family are the preimages of single indices.
    - *Helped by* [What does a map forget?](#maps): Gluing can also be read as a map out of a set of classes.
    - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The property that describes a product by the maps into it describes it completely. This is a theorem for every kind of object, not only for sets.
-   - *Leads to* [What is a sheaf?](topology.md#sheaves): On open pieces, continuous and differentiable functions can be glued like maps, and bounded functions cannot. The statement for sets is the model of the definition of a sheaf.
+   - *Leads to* [Which properties can be checked near each point?](topology.md#sheaves): On open pieces, continuous and differentiable functions can be glued like maps, and bounded functions cannot. The statement for sets is the model of the definition of a sheaf.
    - *Leads to* [What do maps to two points say?](topology.md#opens): A map of two variables is known if one variable at a time is held fixed. Openness is not known in this way. A set in the plane may meet every vertical and every horizontal line in an open set without being open.
    - *For the writer:* Three ideas should be named here. The universal property was met in the last reading and returns twice. Duality: turn every arrow round and a product becomes a disjoint union. From places to the whole: what is known on pieces and agrees on overlaps is known everywhere. The picture for families is a set $E$ drawn above a line $I$, with a column above each point. A section picks one point in each column. Do the empty family with care, because it is where the two statements look least alike: an empty product has one element, an empty disjoint union none. The argument that injectivity can be checked on pieces breaks for two points in different pieces, since no piece sees both. That a map of two variables is a map to a set of maps is best seen in a table: a table is a list of rows, and each row is a list. It is used whenever one variable is held fixed, first when a group acts on a set. Problem to use: `x.set.maps.constant-on-pieces`. Constancy too is checked on two points at once, and the problem shows what hangs together must mean for it to be checked on pieces.
 5. **What does a choice function give?** **Exists:** `dev.set.maps.choice.hats-in-a-line`. 2 atoms.
@@ -306,9 +306,9 @@ What a sentence can and cannot see.
 2. **How does an ultraproduct prove it again?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice) · [Is the compactness of logic the compactness of spaces?](#compactness)
 3. **How large can models be?** 1 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [How are two injections turned into a bijection?](#sizes)
+   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
 4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [How are two injections turned into a bijection?](#sizes) · [Why does a consistent theory have a model?](#truth)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes) · [Why does a consistent theory have a model?](#truth)
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
 5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
@@ -440,21 +440,120 @@ How large, in what order, and at what price.
 
 ### When do two infinite sets have the same size?
 
-1. **What fits into a list?** 7 atoms.
-2. **How are two injections turned into a bijection?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](#choice) · [What is missing between the fractions?](analysis.md#line-gaps) · [What fits into a list?](#sizes)
-3. **What is always larger?** 3 atoms.
-   - *Needs, traced:* [What does it take to name a function?](categories.md#functions-objects) · [How are two injections turned into a bijection?](#sizes) · [Do all the maps into a thing together determine it?](categories.md#through-maps)
+When their elements can be matched, and for this it is enough that each of the two sets fits into the other. Whatever can be named by finite words in a finite alphabet fits into one list. The points of a line do not, but those of a plane, all sequences of numbers and all continuous functions are no more than the points of a line. The set of all subsets of a set is always larger, so there is no largest size. Endless sequences may enlarge an infinite set or not. With the axiom of choice, one more element, a second copy and pairs never do.
+
+*What belongs here.* A reading belongs if it compares sets by maps between them and by nothing else. That a set can match a part of itself, and what a map can be, come before, in *The numbers* and *Sets and maps*. What it costs to choose and lines that are longer than every list have inquiries of their own. So has the question which sets of real numbers have one of the sizes that one hopes for.
+
+1. **What fits into a list?** 4 atoms.
+   - *Answer:* Whatever can be given names, that is, finite words in a finite alphabet, different words for different things. So pairs and finite sequences of natural numbers, and all the members of countably many lists, fit into one list. The positive fractions do too, although no fraction has a next larger one, and one short formula leads from each to the next in the list.
+   - *Opening:* Take $1$ and repeat one step, calculating with fractions. From $x$ go to $\frac1{2\lfloor x\rfloor+1-x}$, where $\lfloor x\rfloor$ is the whole part of $x$. You get $1,\frac12,2,\frac13,\frac32,\frac23,3,\frac14,\frac43,\frac35,\ldots$ If you go on for ever, will every positive fraction appear? Does one appear twice? You cannot wait and see.
+   - *Afterwards the reader can* show that a set is countable by giving names to its elements
+   - *Afterwards the reader can* find the place of a fraction in the list, and the fraction before it
+   - *Afterwards the reader can* say where a proof about countably many countable sets makes infinitely many choices, and when a rule avoids them
+   - *Needs* [When can a map be undone?](#maps): Injective and surjective maps, and that a bijection is both.
+   - *Needs* [What are the natural numbers, if all we know is what comes next?](#numbers): Definition by recursion, and that the natural numbers match a part of themselves.
+   - *Needs* [What must one remember about the real numbers?](#numbers): Between any two real numbers there is a fraction, for the last problem.
+   - *Helped by* [Which numbers can be reached from two?](numbers.md#division): The way back to the root of the tree is Euclid's algorithm, done by subtraction.
+   - *Helped by* [What does a choice function give?](#maps): Infinitely many choices without a rule need an axiom.
+   - *Leads to* [What is always larger?](#sizes): Are there things that cannot be listed, whatever names one invents?
+   - *Leads to* [Which numbers can be reached from two?](numbers.md#division): The way from a fraction back to $1$ subtracts the smaller number from the larger one again and again. This is Euclid's algorithm. A division with remainder does several of these steps at once.
+   - *Leads to* [Why must a program be allowed to run for ever?](computation.md#little-machine): Programs are texts, so they can be numbered. There one asks what this list can miss.
+   - *For the writer:* The wrong turn is to write the whole numbers first and then the halves. It breaks at $\frac12$, which has infinitely many numbers before it and so no place. A list gives every element a finite place. Then show the table of all pairs walked through by diagonals, which works but meets $\frac12$ and $\frac24$. The proof that teaches most is that of set.size.calkin-wilf. It starts from an arbitrary fraction and walks back, and so it shows that a list is complete although nobody can see the end. The picture is the tree with four rows, the binary number of each entry, and a thread running along the rows. The place of $\frac{22}7$ is $519$. A pocket calculator that rounds leaves the list at the sixteenth term or before, since the whole part jumps at whole numbers, and every row ends with one. This makes a good remark in the margin. Say where the formula comes from. It is the way from one entry of a row in the tree to its right neighbour. The proof of set.size.countable-union uses powers of $2$ and $3$, which needs that numbers factor in one way; the walk by diagonals does not. Close with x.set.size.figure-eights, up to the remark that disjoint circles can be uncountably many, which waits for the next page.
+2. **What is always larger?** 3 atoms.
+   - *Answer:* The set of all subsets. If a subset is attached to each element of a set, then the elements that do not lie in their own subset form a subset that is attached to none. For the natural numbers this says that no list contains all sequences of zeros and ones, and so none contains all real numbers. As it holds for every set, there is no largest one.
+   - *Opening:* A game with a pencil. In each of six rounds I write a row of six signs, each $0$ or $1$, and then you write one more sign of a single row of your own. I win if your row is one of mine at the end. Play it twice and you will see how never to lose. Now let the rows and the game have no end. In each round I write a whole endless row, whichever I like. Will all possible rows be on my list one day?
+   - *Afterwards the reader can* find a subset or a sequence that a given list has missed
+   - *Afterwards the reader can* decide whether a given diagonal argument is complete
+   - *Afterwards the reader can* prove that things of some kind exist by counting those of the other kind
+   - *Needs* [What fits into a list?](#sizes): Lists, also called countable sets, and that the union of two countable sets is countable.
+   - *Needs* [What must one remember about the real numbers?](#numbers): Decimals name real numbers, and some numbers have two names.
+   - *Needs* [What does a map do to the subsets of a set?](#maps): A subset is a map to a set with two elements.
+   - *Needs* [Do its values determine a polynomial?](rings.md#polynomial-choices): A polynomial that is not zero has only finitely many roots.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): Another proof that the line is not countable, by the lengths of intervals.
+   - *Leads to* [How are two injections turned into a bijection?](#sizes): Smaller and larger are defined by maps in one direction. Do two maps in opposite directions give a matching?
+   - *Leads to* [Why must a program be allowed to run for ever?](computation.md#little-machine): The same diagonal, with the word computable kept all the way. A list of programs that all stop is not complete, if it can be run.
+   - *Leads to* [Which collections are too large to be sets?](categories.md#size): If there were a set of all sets, all its subsets would be among its elements. So there is none. Attach to each set $x$ that is one of its subsets this subset, and to any other the empty set. Then no subset is missed, against part (a) of the theorem.
+   - *For the writer:* Begin with the finite table and let the reader find the strategy. The first wrong turn is to read the rows as binary numbers. The new row is new, but the number need not be, since $0.0111\ldots=\frac12=0.1000\ldots$ (set.match.false-binary-flip). Reading them as decimals repairs it. The second is to put the missing row into the list. Then the new list misses another one, and all rows found in this way still form a list. The proof that teaches most is that of set.match.missing-set for an arbitrary set. There is no table and no list any more, only an element and its own subset. The picture is the table with its diagonal marked, and beside it another choice of one place in each row that uses no column twice. The transcendental numbers show what counting can prove. Only a few lines are needed. Do not say that most real numbers have no description. Correct is that for each fixed way to read texts as numbers some number has no text. Do not say either that the argument names no transcendental number: applied to a definite list of the algebraic numbers, the diagonal gives a definite one. Close with x.set.match.row-game, whose part (b) shows how much it matters who sees what when.
+3. **How are two injections turned into a bijection?** 2 atoms.
+   - *Answer:* By cutting. Each of the two sets is divided into two parts, so that one map matches the first parts and the other map, read backwards, matches the second ones. So the bijection is as good on each part as the given maps are. It need not respect an order or a sum, because these join elements of different parts.
+   - *Opening:* Sometimes one set fits into a second one, and the second fits into the first. Must the two then match? Try it with figures. A disc fits into a square, and a smaller square fits into the disc. Can one cut the disc and the square into two parts each, so that each part of the disc is a copy of one part of the square, perhaps on another scale? The parts may be as ragged as you like. But only two each, although one figure has corners and the other has none.
+   - *Afterwards the reader can* show that two sets have the same size without writing down a matching
+   - *Afterwards the reader can* find the two parts for two given maps
+   - *Afterwards the reader can* say why the theorem fails for ordered sets and for groups
+   - *Needs* [What fits into a list?](#sizes): What it means that sets have the same size.
+   - *Needs* [What does a map do to the subsets of a set?](#maps): Images of unions of sets.
+   - *Helped by* [When can a map be undone as well as possible?](algebra.md#two-orders): Maps that respect the order between subsets. In the margin one can see the cut as a set that such a map leaves fixed.
+   - *Leads to* [Has a square more points than its side?](#sizes): The theorem makes such comparisons easy. Now one can compare the line with the plane.
+   - *Leads to* [How can a ball be cut into two balls?](groups.md#amenable): If the two given maps move finitely many pieces by motions, so does the bijection. This is Banach's form of the theorem, and with it one passes from one ball to every bounded body with an interior point.
+   - *Leads to* [What can be ignored?](categories.md#factorise): The two groups of the counterexample have chains of subgroups of every length. In an abelian category, objects of finite length that embed into each other in both directions are isomorphic, because a length can be counted.
+   - *For the writer:* Let the reader make the bijection. Try to use $g$ backwards wherever possible and $f$ elsewhere. No element of $Y$ is missed, but $x$ and $g(f(x))$ clash if $x$ is not a value of $g$. With $f(n)=g(n)=n+1$ on the natural numbers $0$ and $2$ both go to $1$. So $2$ must use $f$, then $4$, and so on, and after these repairs nothing is wrong. This is the proof of set.match.two-parts. Then the disc. The proof of set.size.schroeder-bernstein by lines of ancestors is the same cut, except that the lines which never end go to the other map. On them both maps work. The centre of the disc is such a line, and it makes a good pause. This proof gets one picture, three kinds of chains. For the opening draw the disc and the square with ever smaller copies inside, in two colours. One colour does not move, the other is shrunk once. Say that shrinking is allowed here. Without it the question is another one and much harder, even for equal areas. The refuted claim comes at the end. The maps between $(0,1)$ and $[0,1]$ respect the order on each part, and an inequality between elements of different parts is not under control. Of the groups in the witness say only one sentence with a link. Close with x.set.match.two-bodies, and say there that a similarity takes lines to lines.
+4. **Has a square more points than its side?** 3 atoms.
+   - *Answer:* No. Space has no more points either, and there are no more sequences of real numbers and no more continuous functions than real numbers. Each of these things is known from countably many yes-or-no answers, so it can be coded by a set of natural numbers. Such sets are as many as the real numbers. All functions from the line to itself are more.
+   - *Opening:* A point of a square needs two numbers, a point of its side needs one. So the square seems to have far more points. Now weave two decimals into one. From $\frac13=0.3333\ldots$ and $\frac17=0.1428\ldots$ make $0.31343238\ldots$ Can both numbers be read off again? Cantor wrote to Dedekind in 1877 about a result of this kind "I see it, but I do not believe it".
+   - *Afterwards the reader can* decide for sets made of numbers, sequences and functions whether they have the size of the line
+   - *Afterwards the reader can* find where a given way of coding is not injective or not onto, and repair it with two injective maps
+   - *Afterwards the reader can* explain why a square is not a line although it has as many points
+   - *Needs* [How are two injections turned into a bijection?](#sizes): Two injective maps are enough.
+   - *Needs* [What is always larger?](#sizes): There are more subsets than elements.
+   - *Needs* [What must one remember about the real numbers?](#numbers): Two decimals for one number, and fractions between any two real numbers.
+   - *Needs* [What can be said with distances alone?](analysis.md#nearness): What it means that a function is continuous.
+   - *Needs* [Why is no value skipped?](analysis.md#continuity): A continuous function on an interval takes every value between two of its values.
+   - *Leads to* [How many infinite sets of natural numbers can have almost nothing in common?](#sizes): Sets of natural numbers are as many as real numbers. How far can so many of them keep out of each other's way?
+   - *Leads to* [Why is a cube not a square?](topology.md#dimension-top): Nearness tells the line from the plane, as this page shows for injective maps to the line. For cubes of other dimensions the same is true and takes a new tool.
+   - *Leads to* [Do they have the size one hopes for?](#real-sets): Is there a set of real numbers that is larger than every list and smaller than the line? The sets that one can describe by open sets and countable operations are never of this kind.
+   - *For the writer:* Weaving looks like a matching and is none. First, $\frac12$ has two decimals, so forbid those that end in nines. Then $\frac1{11}=0.0909\ldots$ comes from no pair, since the second member would be $0.999\ldots$ One can go on patching. The page before makes this needless, since weaving is injective and so is $x\mapsto(x,0)$. Do it for numbers $x$ with $0\le x<1$. Two injective maps put the ends back. The proof that teaches most is the third step of set.size.continuum.proof. The continuous functions look far too many, and one fact on nearness makes them few. If the word continuous is dropped, they are too many at once. ana.cont.changing-places gives the other half of the answer, that no continuous function from a square to the line is injective. Show parts (a) to (c), and leave the tripod for a drill. top.compact.peano-curve is only quoted: a continuous curve can pass through every point of a square, and it must then meet some points more than once. The picture is a square and a segment, with four small squares sent to scattered pieces of the segment. Close with x.set.match.how-many.
+5. **How many infinite sets of natural numbers can have almost nothing in common?** *(tangent)* 1 atoms.
+   - *Answer:* If no two of them may have a common member, only as many as fit into a list. If any two may have finitely many common members, there can be as many as real numbers. If of any two one must contain the other, there can again be as many as real numbers.
+   - *Opening:* People found clubs. Each club has infinitely many of the numbers $0,1,2,\ldots$ as members, and any two clubs have only finitely many members in common. If the first two clubs are the even and the odd numbers, no third club is possible. Now suppose that infinitely many clubs have been founded, one after the other, and that somebody has printed the list. Can it be that again no further club is possible?
+   - *Afterwards the reader can* carry a question on sets of natural numbers to another countable set with a better shape
+   - *Afterwards the reader can* find the word that fails in a proof that some family of sets is countable
+   - *Afterwards the reader can* construct a new club from any list of infinitely many
+   - *Needs* [What fits into a list?](#sizes): Fractions and finite words are as good as natural numbers.
+   - *Needs* [Has a square more points than its side?](#sizes): The set of all subsets of a countable set has the size of the line.
+   - *Helped by* [In how many forms does choice appear?](#choice): Zorn's lemma, for the last part of the closing problem.
+   - *Leads to* [What does Martin's axiom decide?](#forcing): Such a family is used there to code many sets by single sets of natural numbers.
+   - *Leads to* [What is the Cantor space?](topology.md#recognise): The endless branches of the tree of words are the points of a space. There it is known by its shape.
+   - *For the writer:* The wrong turn is the proof that a chain of sets is countable, because each larger set contains a new number. It breaks where each set is given a number that is new in the next one, since there need be no next one. The sets of fractions below $x$, one for each real number $x$, form a chain in which no set has a next one. Where each set but the last has a next one, the proof is right. The proof that teaches most is that by branches. The tree of the first page returns, now with its endless branches, and two branches that have parted never meet again. Everything is given by a rule. The proof by approximation chooses a sequence for each number, which a rule could do. The picture is the tree with two branches in colour. Close with x.set.match.one-more-club. Its first part surprises, since even numbers and odd numbers leave no room for a third club. For its last part the reader is told that a maximal family exists by Zorn's lemma, which *In how many forms does choice appear?* explains.
+6. **When do endless sequences make a set larger?** 1 atoms.
+   - *Answer:* For the natural numbers they do, for the real numbers they do not, and beyond every size there are sets of both kinds. One reason is König's inequality. If each of many sets is smaller than its partner, then all these sets together are smaller than the product of the partners. So a set that is made of countably many smaller ones has more sequences than elements.
+   - *Opening:* There are more sequences of natural numbers than natural numbers. But there are only as many sequences of real numbers as real numbers. Which of the two is the rule? One guesses that the natural numbers are the exception, since they are the smallest infinite set, and that a set as large as the line has room enough for its own sequences. Is that so?
+   - *Afterwards the reader can* prove that some set is not a union of countably many smaller ones
+   - *Afterwards the reader can* find a set, larger than a given one, that has more sequences than elements, and another one that has not
+   - *Afterwards the reader can* recognise the diagonal argument when a place belongs to a whole set of rows
+   - *Needs* [What fits into a list?](#sizes): The pairs of natural numbers form a list, for the closing problem.
+   - *Needs* [What is always larger?](#sizes): The diagonal, which returns with one place for each set.
+   - *Needs* [How are two injections turned into a bijection?](#sizes): Two injective maps are enough.
+   - *Needs* [Has a square more points than its side?](#sizes): The sequences of real numbers are as many as the real numbers.
+   - *Needs* [What does a choice function give?](#maps): A choice from every set of a family, and a surjective map can be undone beforehand.
+   - *Leads to* [Is there a line that is too long for every list, or for any given set?](#ordinals): Is there a next larger size after a given one? The lines that are too long for a set give an answer.
+   - *Leads to* [Are two copies of an infinite set more than one?](#sizes): Sequences can enlarge a set. Can pairs?
+   - *For the writer:* The wrong turn is the guess in the opening. The tower of set.match.eg-tower refutes it. Begun with the natural numbers it is larger than the line, and begun with any other set it is larger than that set. Show König's proof first with two or three sets drawn as columns, the part of each column that is reached shaded, and one point marked in each column that is not reached. With one-element sets $\{0\}$ as the parts and $\{0,1\}$ as the partners the sum is a copy of the index set, the product is the set of its subsets, and the proof is the diagonal of the second page. Two small steps must be said aloud. A surjective map from $X_i$ to $Y_i$ would give an injective map back, by a choice, and then the two would have the same size by the page on two injections. The line is not a union of countably many smaller sets. It does not say whether there is a size between the natural numbers and the line. Do not claim the converse. Close with x.set.match.calm.
+7. **Are two copies of an infinite set more than one?** 3 atoms.
+   - *Answer:* No, if one may choose. An infinite set is not enlarged by one more element, by a second copy, by pairs or by finite subsets. For a set that one can code by numbers this is a trick with digits. For an arbitrary set one matches a part with its own pairs and lets the part grow until it cannot grow any more.
+   - *Opening:* Somebody knows the points of the plane only by their sums. They may ask what $p+q$ is, as often as they like, but they do not see the plane. Can they find out that it is not the line?
+   - *Afterwards the reader can* compare unions, products and sets of finite words made from infinite sets
+   - *Afterwards the reader can* prove that something exists by letting a partial solution grow as far as possible
+   - *Afterwards the reader can* say which further structure tells the plane from the line, although sums do not
+   - *Needs* [How are two injections turned into a bijection?](#sizes): Two injective maps are enough.
+   - *Needs* [What is always larger?](#sizes): The real numbers do not fit into a list, so a basis of the line over the fractions is infinite.
+   - *Needs* [In how many forms does choice appear?](#choice): Zorn's lemma, and that of two sets one always fits into the other.
+   - *Needs* [Why is there always a basis?](linear.md#basis): Every vector space has a basis, also the line as a space over the rational numbers.
+   - *Needs* [What may a linear map do on a basis?](linear.md#basis): A linear map is given by its values on a basis.
+   - *Needs* [What does a set of elements generate?](groups.md#subgroups): What it means that elements generate a group, for the last problem.
+   - *Helped by* [What does equal dimension buy?](linear.md#dimension): Spaces over one field with bases of the same size are isomorphic.
+   - *Leads to* [What do all algebraically closed fields have in common?](fields.md#transcendence): One uncountable size and the characteristic together determine an algebraically closed field. The proof counts a basis, as here, but one for polynomial relations.
+   - *Leads to* [In how many forms does choice appear?](#choice): Seen from here, that page gains one more form of the axiom of choice, that every infinite set matches its own pairs. This is a theorem of Tarski, quoted without proof.
+   - *For the writer:* The way from the opening to the theorem has to be drawn. Allow only multiples by rational numbers. Then line and plane are vector spaces, the line has a basis $B$, and the plane has two copies of $B$ as a basis. About $B$ one knows only that it is infinite. So the question of the title has to be answered for a set that nobody can see. The wrong turn is to weave as with decimals, or to walk through the table of pairs by diagonals. The elements of $B$ are real numbers and have digits, but the number woven from two of them need not lie in $B$. And a walk through a table is a list, while $B$ need not fit into one. The new idea is to match a part and to continue as long as possible. In set.size.square.proof one may replace a map by its set of pairs, so that Zorn's lemma is needed only for sets under inclusion. Pause at the question if the maximal part is the whole set. It need not be, but it has the same size. The picture is a square with an L-shaped border that is filled by three pieces. At the end say that no bijection between line and plane that respects sums is continuous. Without the axiom of choice one can prove neither the statements for all infinite sets nor that line and plane match with their sums, and the page says where it is used. Say in step 4 of set.size.square.proof that one fixed bijection serves for all powers, since the atom leaves this out. Close with x.set.match.generators.
 
 <a id="choice"></a>
 
 ### What does it cost to choose?
 
-1. **In how many forms does choice appear?** 8 atoms.
+1. **In how many forms does choice appear?** 9 atoms.
 2. **What does choice make that nobody can show?** 6 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice)
 3. **Which theorems of other fields are choice in disguise?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [How do local facts become finite ones?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What does a choice function give?](#maps)
+   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [Is a limit of solvable problems solvable?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What does a choice function give?](#maps)
    - Joins: [What does compactness let one do?](topology.md#compact) · [What shape do the prime ideals of a ring make?](rings.md#spectrum) · [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
 
 <a id="order-laws"></a>
@@ -469,9 +568,10 @@ How large, in what order, and at what price.
 ### How does one count beyond the finite?
 
 1. **What is an ordinal?** 5 atoms.
-2. **What does an uncountable order allow?** 6 atoms.
+2. **Is there a line that is too long for every list, or for any given set?** 1 atoms.
+3. **What does an uncountable order allow?** 6 atoms.
    - *Needs, traced:* [What is an ordinal?](#ordinals)
-3. **What do the axioms make of the continuum in the plane?** *(tangent)* 2 atoms.
+4. **What do the axioms make of the continuum in the plane?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What is an ordinal?](#ordinals)
 
 <a id="real-sets"></a>
@@ -481,7 +581,7 @@ How large, in what order, and at what price.
 1. **How are Borel sets made?** 4 atoms.
    - *Needs, traced:* [What is an ordinal?](#ordinals)
 2. **Do they have the size one hopes for?** 4 atoms.
-   - *Needs, traced:* [How are two injections turned into a bijection?](#sizes)
+   - *Needs, traced:* [How are two injections turned into a bijection?](#sizes) · [Has a square more points than its side?](#sizes)
 3. **What do infinite games decide?** 3 atoms.
 
 <a id="forcing"></a>
@@ -495,4 +595,4 @@ How large, in what order, and at what price.
 3. **How does a condition decide a formula?** 6 atoms.
    - *Needs, traced:* [What do dense sets ask of a filter?](#forcing)
 4. **Which universe holds nothing that it need not hold?** 2 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [How are two injections turned into a bijection?](#sizes)
+   - *Needs, traced:* [How large can models be?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)

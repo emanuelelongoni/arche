@@ -2,11 +2,10 @@ id: grp.foundations.finite-cancellative-semigroup.proof-idempotent-power-is-iden
 kind: proof
 cluster: foundations
 status: draft
-body: 'Choose an idempotent e. For every b, e(eb) = eb and (be)e = be. Left cancellation of e in the first
-  equality and right cancellation of e in the second give eb = b = be. Apply the repeated-power argument
-  inside the finite subsemigroup of positive powers of b: some bᵐ is idempotent. Every idempotent is an
-  identity by the same cancellation argument, hence bᵐ = e. If m = 1 then b = e is its own inverse. Otherwise
-  bᵐ⁻¹ is a two-sided inverse of b.'
+body: 'Choose an idempotent e. For every b, e(eb) = eb and (be)e = be. Left cancellation of e in the first equality
+  and right cancellation of e in the second give eb = b = be. Apply the repeated-power argument inside the finite
+  subsemigroup of positive powers of b: some bᵐ is idempotent. Every idempotent is an identity by the same cancellation
+  argument, hence bᵐ = e. If m = 1 then b = e is its own inverse. Otherwise bᵐ⁻¹ is a two-sided inverse of b.'
 source:
   path: migration/source/blueprint/grp.foundations.yaml
   first: 179
@@ -16,6 +15,13 @@ proves: grp.foundations.finite-cancellative-semigroup
 requires:
 - atom: grp.foundations.idempotent-in-finite-semigroup
   capability: apply
-  reason: Apply the existence theorem first in the whole semigroup and then in the finite subsemigroup
-    of positive powers.
+  reason: Apply the existence theorem first in the whole semigroup and then in the finite subsemigroup of positive
+    powers.
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteCancellation.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteCancellation.semigroup_idempotent_power_is_identity
+  scope: A nonempty finite semigroup with both cancellation laws has a two-sided identity e and a two-sided inverse
+    for every element. As in the prose, every idempotent is an identity by cancellation, the subsemigroup of positive
+    powers of b contains an idempotent, so a positive power of b is e, and the case of exponent 1 is separate. The
+    cited existence of an idempotent in a finite semigroup is taken from Mathlib.

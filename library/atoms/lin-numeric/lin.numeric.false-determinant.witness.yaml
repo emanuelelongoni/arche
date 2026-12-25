@@ -1,0 +1,33 @@
+id: lin.numeric.false-determinant.witness
+kind: witness
+cluster: lin-numeric
+status: draft
+title: A tiny multiple of the identity
+gist: The determinant depends on the unit of length and the condition number does not.
+body: |-
+  For $c\ne0$ we have $\det(cI)=c^n$ and $\kappa(cI)=1$, which is the smallest possible value. For $n=2$ and $c=\frac1{1000}$ the determinant is one millionth, and the system $cIx=b$ is as easy as possible.
+
+  Compare it with $B=\begin{pmatrix}1000&0\\0&\frac1{1000}\end{pmatrix}$. Here the determinant is $1$, and $\kappa(B)=1\,000\,000$.
+
+  *What is true*
+
+  Multiplying the whole system by a number changes the determinant and leaves the condition number as it is. What counts is not whether the determinant is small, but whether a *relatively* small change of the matrix can make it $0$. This is what $\frac1{\kappa(A)}$ measures.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: lin.numeric.false-determinant
+requires:
+- atom: lin.numeric.distance
+  capability: apply
+  reason: The condition number is a relative distance to the matrices without inverse.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Refuted.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Refuted.false_determinant
+  scope: The claim is refuted by I/1000 and B, with their determinants and condition numbers. In the same file,
+    multiple proves det(cI) = cⁿ and κ(cI) = 1 for every n ≥ 1, one_le_kappa that 1 is the smallest value, scaling
+    that a factor leaves κ unchanged, and relative_change that 1/κ is the smallest relative change that makes the
+    determinant 0.

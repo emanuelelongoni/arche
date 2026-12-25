@@ -1,0 +1,63 @@
+id: lin.numeric.rounding.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: The grid is as fine as the number is large
+gist: Between two powers of the base the kept numbers stand at equal distances, and this distance is small compared
+  with the power.
+body: |-
+  *The idea*
+
+  Between $\beta^{t-1+e}$ and $\beta^{t+e}$ the numbers of $F$ are the multiples of $\beta^e$. So the error is at most half of $\beta^e$, and the number itself is at least $\beta^{t-1}$ times as large as $\beta^e$.
+
+  *The argument*
+
+  If $x=0$, then $\hat x=0$ and $\delta=\delta'=0$ will do. As $F$ is symmetric about $0$, let $x>0$. There is exactly one integer $e$ with $\beta^{t-1+e}\le x<\beta^{t+e}$.
+
+  *Step 1.* There is a nearest number in $F$, every nearest number $\hat x$ satisfies $|\hat x-x|\le\frac12\beta^e$, and $\hat x\ge\beta^{t-1+e}$. All multiples $m\beta^e$ with $\beta^{t-1}\le m\le\beta^t$ lie in $F$, because $\beta^t\cdot\beta^e=\beta^{t-1}\cdot\beta^{e+1}$. The number $x$ lies between two neighbours among them, so one of the two is at most $\frac12\beta^e$ away. In $F$ there is no further number between $\beta^{t-1+e}$ and $\beta^{t+e}$: a number $m'\beta^{e'}$ with $e'>e$ is a multiple of $\beta^e$, and one with $e'<e$ is less than $\beta^{t+e'}\le\beta^{t-1+e}$. So the numbers of $F$ that are outside this interval are not nearer to $x$ than its ends. Hence a nearest number exists, its distance is at most $\frac12\beta^e$, and none that is nearest is less than $\beta^{t-1+e}$, since this end is nearer to $x$.
+
+  *Step 2.* Part (a) holds. By the first step $\frac{|\hat x-x|}{x}\le\frac{\beta^e}{2\beta^{t-1+e}}=\frac12\beta^{1-t}=u$. Put $\delta=\frac{\hat x-x}x$.
+
+  *Step 3.* Part (b) holds. By the first step also $\hat x\ge\beta^{t-1+e}$, so in the same way $\frac{|x-\hat x|}{\hat x}\le u$. Put $\delta'=\frac{x-\hat x}{\hat x}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.rounding
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a nearest number in $F$, every nearest number $\hat x$ satisfies $|\hat x-x|\le\frac12\beta^e$,
+    and $\hat x\ge\beta^{t-1+e}$.
+  title: The neighbours of a number
+- id: s2
+  output: Part (a) holds.
+  title: The first estimate
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The other way round
+  after:
+  - s1
+hypotheses:
+- hypothesis: The numbers have t digits to the base β
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The rounded number is a nearest one
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Rounding.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Rounding.rounding
+  scope: 'The full statement for all β ≥ 2, t ≥ 1 and real x, with the floating-point numbers defined as in lin.numeric.floating:
+    a nearest number exists, (a) and (b) hold for each nearest number, and 0 ≤ u < 1, so results nearest to the
+    exact ones have the accuracy u. The proof follows the prose: the two neighbouring multiples of β^e, no nearer
+    number elsewhere in F, then division by x and by the rounded number; the case x < 0 follows by symmetry.'

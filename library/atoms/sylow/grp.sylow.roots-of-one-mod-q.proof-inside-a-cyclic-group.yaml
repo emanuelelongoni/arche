@@ -22,11 +22,11 @@ source:
   last: 298
 cited_uses:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
-  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves
-    the lemma again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves the lemma
+    again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves
-    the lemma again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
+  citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves the lemma
+    again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
 proves: grp.sylow.roots-of-one-mod-q
 scope_review: reconciled
 references:
@@ -34,8 +34,8 @@ references:
 - grp.cosets.lagrange
 annotations:
   uses_note:
-  - '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves the
-    lemma again from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
+  - '[[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.cosets.lagrange]]. Exercise 17 proves the lemma again
+    from the bound on the number of roots of a polynomial, without using that $U$ is cyclic.'
   packaging:
   - Direct, in two cases.
 requires:
@@ -45,3 +45,12 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: The order of a generator converts an equality of powers into divisibility of exponents.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/RootsOfOneModQ.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.RootsOfOneModQ.insideACyclicGroup
+  scope: 'For primes p and q, all claims of the lemma: R is a subgroup, it is trivial if p does not divide q - 1,
+    and otherwise it is cyclic of order p, consists of the powers 1, u, ..., u^(p-1) of each u other than 1, and
+    any two elements other than 1 are powers of each other with exponent from 1 to p - 1; also the two sentences
+    about integers of order p modulo q. The route is that of the prose, with a generator g of the units and the
+    criterion that g^i lies in R exactly when q - 1 divides ip; that the units modulo q are cyclic is taken from
+    Mathlib.'

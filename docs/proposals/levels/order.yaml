@@ -373,10 +373,6 @@ flags/how-many-double-cosets-triangular:
 flags/which-axioms-this-pattern-satisfy:
   cycles/what-generates-symmetric-group: grp.linear.bn-pair-of-gl uses grp.permutations.generators-of-sn
   flags/how-many-double-cosets-triangular: grp.linear.bn-pair-of-gl uses grp.linear.bruhat
-reflections/what-element-turns-everything-over:
-  reflections/how-shortest-words-found: grp.reflections.longest uses grp.reflections.length
-  reflections/which-mirrors-can-meet: grp.root-systems.coxeter-number uses grp.root-systems.classification, and 1 more
-  spectral/why-has-symmetric-matrix-orthonormal: grp.root-systems.coxeter-number uses lin.spectral.real-spectral
 integer-matrices/what-integer-matrices-determinant-one:
   homs/kernels: grp.free.psl2z-cyclic-factor-map-injective uses grp.homs.injective-iff-trivial-kernel, and 1 more
   quotient-group/cosets-form-a-group: grp.free.psl2z-cyclic-factor-map-injective uses grp.cosets.quotient-group, and 1 more
@@ -500,8 +496,8 @@ negative/what-at-infinity:
   hyperbolic/what-hyperbolic-plane-look-like: grp.hyperbolic.plane uses geo.hyperbolic.geodesics
 amenable/which-groups-allow-mean:
   amenable/how-can-ball-cut-into: grp.amenable.means uses grp.amenable.equidecomposable
+  compact/can-all-wishes-be-granted: grp.amenable.means uses comb.order.hall-infinite
   compact/why-products-compact-spaces-compact: grp.amenable.means uses top.compact.tychonoff
-  matching-c/what-prevents-matching: grp.amenable.means uses comb.order.hall-infinite
 amenable/can-group-amenable-without-being:
   amenable/which-groups-allow-mean: grp.amenable.intermediate uses grp.geometric.amenable-closure
 braids/how-braid-act-on-loops:
@@ -509,13 +505,6 @@ braids/how-braid-act-on-loops:
 braids/which-braids-close-same-knot:
   knots/what-polynomial-attached-knot-detect: grp.braids.jones uses top.knots.bracket
   series-memory/what-last-step-tells: grp.braids.temperley-lieb uses comb.paths.objects
-complete-reducibility/what-can-commute-with-irreducible:
-  complete-reducibility/what-averaging-buy: grp.extensions.irreducibles-of-abelian-groups uses grp.extensions.complete-reducibility, and 2 more
-complete-reducibility/what-group-algebra:
-  characters/how-character-table-filled: grp.chars.group-algebra uses grp.extensions.permutation-character
-  complete-reducibility/what-averaging-buy: grp.chars.group-algebra uses grp.extensions.complete-reducibility
-  complete-reducibility/what-can-commute-with-irreducible: grp.chars.group-algebra uses grp.extensions.schur-lemma
-  semisimple/what-schur-s-lemma-say: ring.noncomm.maschke uses ring.noncomm.semisimple, and 1 more
 characters/why-characters-orthogonal:
   complete-reducibility/what-averaging-buy: grp.extensions.character-determines-representation uses grp.extensions.complete-reducibility, and 1 more
   complete-reducibility/what-can-commute-with-irreducible: grp.extensions.character-orthogonality uses grp.extensions.schur-endomorphisms-are-scalars, and 1 more
@@ -595,32 +584,6 @@ modular-reps/what-reduction-modulo-p-remember:
 modular-reps/when-there-finitely-many-modules:
   modular-reps/how-projective-modules-sized: grp.modular-representations.finite-type uses grp.modular-representations.relative
   pid-modules/what-modules-over-principal-ideal: grp.modular-representations.finite-type uses mod.pid.structure
-larger-specimens/what-tetrahedron-show:
-  index/index-two: grp.zoo.a4-has-no-subgroup-of-order-six uses grp.cosets.index-two-normal, and 2 more
-larger-specimens/what-cube-show:
-  cycles/what-sign: grp.permutations.klein-four-in-s4 uses grp.permutations.alternating-group, and 2 more
-  cycles/when-two-permutations-conjugate: grp.permutations.klein-four-in-s4 uses grp.permutations.conjugacy-is-cycle-type, and 3 more
-  fibres/equal-cosets: grp.zoo.s4-action-on-pairings uses grp.cosets.lagrange, and 3 more
-  fixed-points/congruence: grp.zoo.s4-cube uses grp.actions.orbit-stabiliser-finite-count, and 2 more
-larger-specimens/what-icosahedron-show:
-  cycles/when-two-permutations-conjugate: grp.permutations.a5-census uses grp.permutations.conjugation-relabels, and 2 more
-  fibres/equal-cosets: grp.permutations.a5-census uses grp.cosets.lagrange, and 2 more
-  fixed-points/congruence: grp.zoo.a5-classes uses grp.actions.orbit-stabiliser-finite-count, and 2 more
-  small-groups/data-sheets: grp.actions.dodecahedron-is-a5 uses grp.zoo.s5-classes, and 2 more
-larger-specimens/which-groups-hide-between-s:
-  fibres/equal-cosets: grp.zoo.gl2-f3-data-sheet uses grp.permutations.a4-no-subgroup-of-order-6, and 2 more
-  larger-specimens/what-cube-show: grp.zoo.gl2-f3-acts-on-four-lines uses grp.zoo.s4-normal-series, and 2 more
-larger-specimens/what-plane-with-seven-points:
-  fibres/equal-cosets: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.lagrange
-  fixed-points/congruence: grp.zoo.psl2-f7-classes-and-simplicity uses grp.actions.orbit-stabiliser-finite-count
-  fixed-points/conjugating-itself: grp.zoo.psl2-f7-classes-and-simplicity uses grp.actions.class-equation
-  gl/how-elements-mathrmgl-2-over: grp.zoo.psl2-f7-classes-and-simplicity uses grp.zoo.two-by-two-normal-form
-  gl/how-group-act-on-lines: grp.linear.fano-plane uses grp.linear.centre-of-gl
-  gl/how-many-invertible-matrices-there: grp.linear.fano-plane uses grp.linear.order-of-gl
-  gl/what-transvections-generate: grp.zoo.psl2-f7-presentation uses grp.linear.transvections-generate
-  larger-specimens/which-groups-hide-between-s: grp.zoo.psl2-f7-classes-and-simplicity uses grp.zoo.sl2-trace-count
-  presentations/what-largest-group-obeys-given: grp.zoo.psl2-f7-fano-model uses grp.free.von-dyck, and 1 more
-  quotient-group/testing-normality: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.normal-union-of-classes
 at-the-identity/from-small-steps:
   bracket/how-group-matrices-become-vector: grp.lie.homomorphisms uses grp.lie.products
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
@@ -714,15 +677,6 @@ positive-matrices/why-there-one-dominant-direction:
   loops-first/what-can-turning-number-prove: top.loops.perron uses top.loops.brouwer
 positive-matrices/what-becomes-this-when-plus:
   matching-c/what-prevents-matching: geo.tropical.determinant uses comb.order.hall
-numerics/how-errors-enlarged:
-  svd/which-axes-map-prefer: ana.approx.condition uses lin.svd.existence
-numerics/how-can-eigenvalues-found-at:
-  exponential/what-powers-matrix-long-run: ana.approx.power-iteration uses lin.positive.powers-vanish
-  invariant/when-there-basis-eigenvectors: lin.further.qr uses lin.operator.diagonalisable
-  nearest/what-gram-schmidt-s-procedure: lin.further.qr uses lin.spectral.orthonormal-basis
-numerics/how-large-system-solved-by:
-  optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
-  orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
 noetherian/what-finite-generation-give:
   order-laws/what-parts-quotients-order: ring.chains.finite-ideals uses grp.order.finite-poset-has-maximal, and 1 more
 noetherian/why-one-more-variable-no:
@@ -1021,7 +975,9 @@ transcendence/what-all-algebraically-closed-fields:
   adjoin/there-field-where-nothing-missing: logic.models.closed-fields uses fld.galois.closure
   choice/how-many-forms-choice-appear: fld.transcendental.closed-extension uses grp.order.zorn, and 1 more
   compactness/what-compactness-what-build: logic.models.closed-fields uses logic.models.compactness
-  sizes/how-two-injections-turned-into: fld.transcendental.complex-automorphisms uses set.size.schroeder-bernstein, and 2 more
+  sizes/are-two-copies-more-than-one: fld.transcendental.complex-automorphisms uses set.size.square, and 2 more
+  sizes/how-two-injections-turned-into: fld.transcendental.complex-automorphisms uses set.size.schroeder-bernstein, and 1 more
+  sizes/what-always-larger: fld.transcendental.steinitz uses set.size.algebraic
   transcendence/what-algebraic-independence: fld.transcendental.steinitz uses fld.transcendental.basis
   truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 transcendence/every-field-between-k-kt:
@@ -1135,7 +1091,8 @@ weights/what-happens-for-three-by:
   lie-solvable/how-semisimplicity-tested: ring.lie-representations.highest uses ring.lie-representations.weyl
   lie-solvable/what-nilpotent-operators-share: ring.lie-representations.highest uses ring.lie.engel
   polynomial-groups/fixed-flag: ring.lie-representations.highest uses ring.lie.lie
-  reflections/which-mirrors-can-meet: ring.lie-structure.highest-weight uses grp.root-systems.weyl-group, and 1 more
+  reflections/one-room: ring.lie-structure.highest-weight uses grp.root-systems.weyl-group, and 1 more
+  reflections/which-mirrors-can-meet: ring.lie-structure.weyl-character uses grp.root-systems.simple
   sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2, and 2 more
   sl2/where-appear-without-being-invited: ring.lie-structure.weyl-character uses ring.lie-representations.casimir
   tableaux/how-many-tableaux-there: ring.lie-structure.weyl-character uses comb.tableaux.jacobi-trudi
@@ -1273,12 +1230,12 @@ compactness/how-ultraproduct-prove-again:
   compactness/compactness-logic-compactness-spaces: logic.models.los uses top.compact.ultrafilter
 compactness/how-large-can-models:
   compactness/what-compactness-what-build: logic.models.lowenheim-skolem uses logic.models.compactness
-  sizes/how-two-injections-turned-into: logic.models.lowenheim-skolem uses set.size.square
+  sizes/are-two-copies-more-than-one: logic.models.lowenheim-skolem uses set.size.square
 compactness/why-injective-polynomial-maps-hit:
   adjoin/there-field-where-nothing-missing: logic.models.closed-fields uses fld.galois.closure
   choice/how-many-forms-choice-appear: logic.models.closed-fields uses grp.order.zorn
   compactness/what-compactness-what-build: logic.models.closed-fields uses logic.models.compactness
-  sizes/how-two-injections-turned-into: logic.models.closed-fields uses set.size.square
+  sizes/are-two-copies-more-than-one: logic.models.closed-fields uses set.size.square
   truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 compactness/what-finite-pieces-tell-group:
   compactness/what-compactness-what-build: logic.models.ordered-groups uses logic.models.compactness
@@ -1352,19 +1309,11 @@ undecidable-math/which-sets-equations-describe:
 undecidable-math/what-words-hide:
   one-argument/what-can-theory-arithmetic-not: logic.diagonal.rewriting uses logic.diagonal.halting-listable
   undecidable-math/which-sets-equations-describe: logic.diagonal.rewriting uses logic.diagonal.register-machine
-sizes/how-two-injections-turned-into:
-  choice/how-many-forms-choice-appear: set.size.square uses grp.order.zorn
-  line-gaps/what-missing-between-fractions: set.size.continuum uses ana.line.dense
-  sizes/what-fits-into-list: set.size.square uses set.size.countable-subset
-sizes/what-always-larger:
-  functions-objects/what-take-name-function: cat.transpose.cantor uses cat.exponentials.set
-  sizes/how-two-injections-turned-into: set.size.konig-sum uses set.size.continuum
-  through-maps/known-by-maps: cat.transpose.cantor uses cat.points.sets
 choice/what-choice-make-nobody-can:
   choice/how-many-forms-choice-appear: set.size.delta-system uses grp.order.zorn, and 1 more
 choice/which-theorems-other-fields-choice:
   basis/why-there-always-basis: lin.coords.maximal uses lin.coords.adjoin
-  compact/how-local-facts-become-finite: top.compact.tychonoff-choice uses top.tube.fip
+  compact/when-limit-solvable: top.compact.tychonoff-choice uses top.tube.fip
   ideal-points/when-are-ideals-points: ring.maximal.existence uses ring.maximal.above
   maps/choose: grp.order.finite-choice uses grp.order.product-empty-cases
 ordinals/what-uncountable-order-allow:
@@ -1376,7 +1325,8 @@ ordinals/what-axioms-make-continuum-plane:
 real-sets/how-borel-sets-made:
   ordinals/what-ordinal: logic.games.hierarchy uses logic.sets.omega-one
 real-sets/they-have-size-one-hopes:
-  sizes/how-two-injections-turned-into: logic.games.analytic-size uses set.size.continuum
+  sizes/how-two-injections-turned-into: logic.games.analytic-size uses set.size.schroeder-bernstein
+  sizes/which-sets-are-as-large-as-line: logic.games.analytic-size uses set.size.continuum
 forcing/what-dense-sets-ask-filter:
   choice/what-choice-make-nobody-can: logic.forcing.ccc uses set.size.delta-system
 forcing/what-martin-s-axiom-decide:
@@ -1388,11 +1338,7 @@ forcing/how-condition-decide-formula:
   forcing/what-dense-sets-ask-filter: logic.forcing.cohen uses logic.forcing.dense, and 2 more
 forcing/which-universe-is-smallest:
   compactness/how-large-can-models: logic.sets.constructible-gch uses logic.models.lowenheim-skolem
-  sizes/how-two-injections-turned-into: logic.sets.constructible-gch uses set.size.square
-compact/why-products-compact-spaces-compact:
-  choice/how-many-forms-choice-appear: top.compact.subbase uses grp.order.zorn, and 1 more
-compact/what-compactness-mean-for-distance:
-  compact/how-local-facts-become-finite: top.compact.cantor uses top.tube.fip, and 1 more
+  sizes/are-two-copies-more-than-one: logic.sets.constructible-gch uses set.size.square
 connected/what-map-two-colours-detect:
   functions-objects/which-spaces-have-function-spaces: top.trace.forward uses top.exponential.composite, and 1 more
 connected/what-lies-one-piece-without:
@@ -1424,7 +1370,7 @@ recognise/what-cantor-space:
 recognise/what-interval-line-rationals:
   categorical/how-one-go-back-forth: top.characterisations.line uses logic.models.dense-orders
   recognise/what-cantor-space: top.characterisations.rationals uses top.characterisations.cantor
-  sizes/how-two-injections-turned-into: top.characterisations.rationals uses set.size.continuum
+  sizes/which-sets-are-as-large-as-line: top.characterisations.rationals uses set.size.continuum
 recognise/how-strange-can-continuum:
   connected/what-pieces-space: top.metrisation.hahn-mazurkiewicz uses top.windows.criterion, and 1 more
 dimension-top/why-cube-not-square:
@@ -1441,6 +1387,7 @@ dimension-top/how-dimension-add:
   opens/what-countable-lists-buy: top.dimension.product uses top.base.equivalence
 dimension-top/where-space-dimension-n-fit:
   baire/why-can-small-sets-not: top.dimension.embedding uses top.baire.nested
+  compact/what-can-added-space-make: geo.manifolds.whitney uses top.infinity.bijection
   compact/what-compactness-mean-for-distance: top.dimension.embedding uses top.compact.countable-product
   functions-enough/how-local-functions-added-up: geo.manifolds.whitney uses geo.manifolds.partition
   manifolds/what-true-almost-every-value: geo.manifolds.whitney uses geo.manifolds.sard
@@ -1507,9 +1454,6 @@ cohomology/why-closed-manifold-look-same:
   homology/why-count-ignores-triangles: top.cohomology.duality-all-dimensions uses top.singular.excision
   homology/why-has-boundary-no-boundary: top.cohomology.alexander uses top.simplicial.cone, and 2 more
   symplectic/why-there-only-even-dimensions: top.cohomology.duality uses lin.forms.alternating
-sheaves/where-surjectivity-lost:
-  continuation/what-functions-with-given-zeros: top.sheaves.exponential uses ana.conformal.star
-  sheaves/what-sheaf: top.sheaves.exact uses top.sheaves.stalks
 degree/how-often-map-cover-sphere:
   implicit/what-invertible-derivative-give: top.degree.degree uses ana.contract.inverse-function, and 1 more
   manifolds/what-charts-for: geo.manifolds.degree-two uses geo.manifolds.one-manifolds, and 1 more
@@ -1554,7 +1498,7 @@ manifolds/what-can-be-integrated:
   measure/what-determinant-volume: geo.manifolds.stokes uses ana.lebesgue.change-of-variables
 bundles/what-clutching-map-glue:
   bundles/where-all-bundles-come-from: top.bundles.homotopy uses top.bundles.complement, and 1 more
-  compact/what-compactness-mean-for-distance: top.bundles.homotopy uses top.compact.closed-projection
+  compact/when-limit-solvable: top.bundles.homotopy uses top.compact.closed-projection
   continuity/why-no-value-skipped: top.bundles.homotopy uses ana.cont.intermediate
   degree/how-often-map-cover-sphere: top.bundles.tangent uses top.degree.hairy-ball
 bundles/how-twist-measured:
@@ -2236,31 +2180,13 @@ gauss-sums/how-many-points-has-curve:
 diophantine/which-chains-solutions-grow-from:
   arithmetic-functions/what-mobius-undo: nt.functions.cubes uses nt.functions.divisor-functions
   diophantine/how-factors-decide-equation: nt.diophantine.double-cube uses nt.diophantine.cube-form
-hasse/when-approximate-root-become-root:
-  hasse/what-p-adic-number: nt.padic.equations-modulo-powers uses nt.padic.inverse-limit, and 2 more
-hasse/local-solutions-fit-together:
-  division/what-remainders-keep: nt.quadratic.hasse-minkowski uses grp.products.crt-congruences, and 1 more
-  hasse/what-all-places-together-know: nt.quadratic.hasse-minkowski uses nt.quadratic.formulas, and 3 more
-  quadratic/how-form-made-diagonal: nt.quadratic.hasse-minkowski uses lin.forms.diagonal, and 1 more
-  witt/when-may-part-cancelled: nt.quadratic.hasse-minkowski uses lin.forms.cancellation, and 1 more
-hasse/what-all-places-together-know:
-  gaussian/what-does-the-p-th-power-know: nt.quadratic.product uses nt.reciprocity.two
-  gaussian/which-primes-stay-prime: nt.quadratic.formulas uses nt.reciprocity.minus-one, and 1 more
-  hasse/when-approximate-root-become-root: nt.quadratic.formulas uses nt.padic.squares
-  reciprocity/how-one-see-law-quadratic: nt.quadratic.product uses nt.reciprocity.reciprocity
-hasse/where-principle-fail:
-  division/what-remainders-keep: nt.padic.local-global-fails uses grp.products.crt-congruences
-  hasse/what-p-adic-number: nt.padic.local-global-fails uses nt.padic.inverse-limit
-  hasse/when-approximate-root-become-root: nt.padic.local-global-fails uses nt.padic.squares
-  reciprocity/which-numbers-squares: nt.padic.local-global-fails uses nt.reciprocity.half
-  symmetric-extension/seen-from-itself: fld.galois.theorem-90 uses fld.galois.independence
 sums-squares/why-four-squares-suffice:
   determinant/what-without-division: nt.squares.euler-four uses grp.linear.determinant-laws
   rotations/why-must-full-turn-sometimes: geo.quaternions.composition uses geo.quaternions.algebra
 sums-squares/what-about-three:
-  hasse/local-solutions-fit-together: nt.quadratic.three-squares uses nt.quadratic.hasse-minkowski
-  hasse/what-all-places-together-know: nt.quadratic.three-squares uses nt.quadratic.formulas
+  hasse/what-changes-with-four: nt.quadratic.three-squares uses nt.quadratic.hasse-minkowski
   hasse/when-approximate-root-become-root: nt.quadratic.three-squares uses nt.padic.squares
+  hasse/when-such-equation-fail-at-prime: nt.quadratic.three-squares uses nt.quadratic.formulas
 sums-squares/how-many-ways:
   continuation/why-has-zeta-function-symmetry: nt.modforms.four-squares uses ana.gamma.theta
   holomorphic/where-can-it-be-largest: nt.modforms.four-squares uses ana.complex.open-mapping
@@ -2850,12 +2776,6 @@ share-secret/how-large-prime-found-certified:
 convince/what-interactive-proof-add:
   polynomial-choices/when-do-values-decide: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand
-large-systems/where-digits-go:
-  svd/which-axes-map-prefer: ana.approx.condition uses lin.svd.existence
-large-systems/without-touching-matrix:
-  orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
-large-systems/all-eigenvalues:
-  exponential/what-powers-matrix-long-run: ana.approx.power-iteration uses lin.positive.powers-vanish
 grid/how-fast-may-grid-hear:
   riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
 finite-pieces/best-up-to-factor:

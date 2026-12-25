@@ -48,3 +48,9 @@ requires:
 - atom: grp.order.zorn
   capability: apply
   reason: Every chain has an upper bound given by its union, so there is a maximal member of the subfamily.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ZornsLemma.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ZornsLemma.zorn_for_families
+  scope: For a nonempty family of subsets closed under unions of nonempty chains, every member lies in a maximal
+    one, and a maximal member exists. As in the prose, Zorn's lemma is applied to the members that contain A, with
+    the union as upper bound. Zorn's lemma itself is the one proved in the same file, not Mathlib's.

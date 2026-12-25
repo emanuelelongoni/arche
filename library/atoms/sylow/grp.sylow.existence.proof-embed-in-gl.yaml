@@ -3,7 +3,8 @@ kind: proof
 cluster: sylow
 status: draft
 title: Borrow a Sylow subgroup from a group of matrices
-gist: The unitriangular matrices are a Sylow subgroup that can be written down, and every finite group sits among matrices.
+gist: The unitriangular matrices are a Sylow subgroup that can be written down, and every finite group sits among
+  matrices.
 body: |-
   *The idea*
 
@@ -41,30 +42,25 @@ source:
   last: 332
 cited_uses:
 - atom: grp.linear.order-of-gl
-  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
-    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
-    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
-    done here directly, so there is no circle.'
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
+    3 is the order count that unit starts from, done here directly, so there is no circle.'
 - atom: grp.linear.triangular-and-diagonal-groups
-  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
-    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
-    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
-    done here directly, so there is no circle.'
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
+    3 is the order count that unit starts from, done here directly, so there is no circle.'
 - atom: grp.permutations.cayley
-  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
-    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
-    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
-    done here directly, so there is no circle.'
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
+    3 is the order count that unit starts from, done here directly, so there is no circle.'
 - atom: grp.sylow.sylow-descends-to-subgroup
-  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
-    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
-    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
-    done here directly, so there is no circle.'
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
+    3 is the order count that unit starts from, done here directly, so there is no circle.'
 - atom: grp.sylow.sylow-of-gl
-  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
-    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
-    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
-    done here directly, so there is no circle.'
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
+    3 is the order count that unit starts from, done here directly, so there is no circle.'
 proves: grp.sylow.existence
 scope_review: reconciled
 references:
@@ -77,24 +73,31 @@ references:
 annotations:
   uses_note:
   - '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
-    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]:
-    Step 3 is the order count that unit starts from, done here directly, so there is no circle.'
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step
+    3 is the order count that unit starts from, done here directly, so there is no circle.'
   packaging:
   - 'Direct: embed, then descend.'
 relations:
 - relation: uses
   target: grp.sylow.sylow-descends-to-subgroup
-  reason: All the group theory of the embedding proof is in the descent step from GL_N(F_p), where U_N(F_p)
-    has the full p-power order, to the image of G.
+  reason: All the group theory of the embedding proof is in the descent step from GL_N(F_p), where U_N(F_p) has
+    the full p-power order, to the image of G.
 requires:
 - atom: grp.permutations.cayley
   capability: apply
   reason: The left regular permutation action embeds the finite group in the group of permutation matrices.
 - atom: grp.sylow.sylow-of-gl
   capability: apply
-  reason: The upper unitriangular matrices have the full p-part of the order of the ambient general linear
-    group.
+  reason: The upper unitriangular matrices have the full p-part of the order of the ambient general linear group.
 - atom: grp.sylow.sylow-descends-to-subgroup
   capability: apply
-  reason: Intersecting the embedded group with a conjugate of the upper unitriangular subgroup gives a
-    subgroup of its full p-part.
+  reason: Intersecting the embedded group with a conjugate of the upper unitriangular subgroup gives a subgroup
+    of its full p-part.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ExistenceByMatrices.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ExistenceByMatrices.certificate
+  scope: 'A finite group of order p^n m, with p prime and not dividing m, has a subgroup of order p^n. It follows
+    the prose: left multiplication, permutation matrices over the integers modulo p, the unitriangular matrices,
+    and descent to the image of the group. The orders of the matrix groups and the descent by orbits on cosets are
+    lemmas already proved in this library for the reading on flags. The remarks of the statement atom around the
+    theorem are not included.'

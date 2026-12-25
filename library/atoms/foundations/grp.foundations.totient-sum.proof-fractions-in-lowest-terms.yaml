@@ -22,8 +22,8 @@ source:
   last: 258
 cited_uses:
 - atom: grp.foundations.totient
-  citation: The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors;
-    no group theory.
+  citation: The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors; no group
+    theory.
 proves: grp.foundations.totient-sum
 scope_review: reconciled
 references:
@@ -31,11 +31,16 @@ references:
 - tech.count-two-ways
 annotations:
   uses_note:
-  - The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors; no group
-    theory.
+  - The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors; no group theory.
   packaging:
   - 'Direct: an explicit bijection, then a count of the target by its first coordinate ([[tech.count-two-ways]]).'
 requires:
 - atom: grp.foundations.totient
   capability: apply
   reason: Count the allowed numerators for a fixed denominator d among the reduced fractions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TotientIdentity.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TotientIdentity.identity_by_fractions
+  scope: The identity for every n at least 1, with the terms of the example n = 12. As in the prose, k is sent to
+    the denominator and numerator of k/n in lowest terms, and this is shown to be a bijection from 1 to n onto the
+    pairs counted by the sum.

@@ -1,0 +1,214 @@
+owner: dev.lin.annihilate.equation.one-more-than-itself
+piles:
+- name: equation
+  title: One equation
+  show: 2
+  place: before "The shortest equation"
+  note: '*Calculate as with a number.* Use the equation to replace a high power by lower ones. For the inverse bring everything
+    with $T$ to one side, and look for a factor $T$.'
+  items:
+  - id: dev.lin.annihilate.equation.one-more-than-itself/find-the-inverse
+    marks: {purpose: inverse-from-an-equation, capability: apply, about: [lin.annihilate.equation], needs: [], world: any
+        real space, load: 1}
+    form: numbers
+    question: An operator is a linear map from a vector space to itself. In equations between operators a number stands
+      for that multiple of the identity. Let $T$ be an operator on a real vector space with $T^3 = 2T + 1$. Then $T^{-1}
+      = a\,T^2 + b\,T + c$ with numbers $a, b, c$ that are right for every such $T$. Find them.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 1
+    - 0
+    - -2
+    explanation: $T^3 - 2T = 1$, so $T(T^2 - 2) = 1$, and the factors commute. So $T^{-1} = T^2 - 2$. No other choice is
+      right for every such $T$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.find_the_inverse
+      scope: On every real space T^2 - 2 is the two-sided inverse of every T with T^3 = 2T + 1, and the only one. One such
+        T on R^3 forces the numbers 1, 0, -2. T - 1 is not right for every such T.
+  - id: dev.lin.annihilate.equation.one-more-than-itself/which-eigenvalues
+    marks: {purpose: eigenvalues-from-an-equation, capability: apply, about: [lin.annihilate.equation], needs: [], world: any
+        real space, load: 1}
+    form: choice
+    many: true
+    question: An operator is a linear map from a vector space to itself. In equations between operators a number stands
+      for that multiple of the identity. An operator $T$ on a real vector space satisfies $T^3 = 4T$. Nothing else is known.
+      Which numbers $\lambda$ can occur with $Tv = \lambda v$ for some $v \ne 0$?
+    options:
+    - $0$
+    - $1$
+    - $2$
+    - $4$
+    - $-2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: '$T^3v = \lambda^3v$ and $4Tv = 4\lambda v$. As $v \ne 0$, $\lambda^3 = 4\lambda$, and $\lambda$ is $0$,
+      $2$ or $-2$. Each of them occurs: on a line the operator $v \mapsto \lambda v$ satisfies the equation.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.which_eigenvalues
+      scope: On every real space other than {0} the eigenvalues that occur for operators with T^3 = 4T are exactly 0, 2
+        and -2, so 1 and 4 do not occur. Each occurs for the operator that multiplies by it.
+- name: shortest
+  title: The shortest equation
+  show: 2
+  place: before "Nothing more the second time"
+  note: '*Think of whole numbers.* If two exponents give the identity, so does their greatest common divisor. With polynomials
+    it is the same. For a given matrix try products of few factors $t - \lambda$, beginning with a single one. If this does
+    not help, calculate the powers of the matrix.'
+  items:
+  - id: dev.lin.annihilate.equation.one-more-than-itself/two-equations
+    marks: {purpose: dividing-equations, capability: apply, about: [lin.annihilate.equation], needs: [], world: any real
+        space, load: 2}
+    form: choice
+    many: true
+    question: An operator is a linear map from a vector space to itself. In equations between operators a number stands
+      for that multiple of the identity. Let $T$ be an operator on a real vector space other than $\{0\}$, with $f(T) =
+      0$ for $f = (t - 1)^2(t - 2)$ and also for $f = (t - 1)(t - 2)(t - 3)$. Which polynomials can be the monic polynomial
+      of smallest degree that gives $0$ at $T$?
+    options:
+    - $t - 1$
+    - $t - 2$
+    - $t - 3$
+    - $(t - 1)(t - 2)$
+    - $(t - 1)^2$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The polynomial of smallest degree divides every polynomial that gives $0$ at $T$. So it divides both, and
+      hence $(t - 1)(t - 2)$. It is not the constant $1$, because the space is not $\{0\}$. So three are left. They occur
+      for $T = 1$, for $T = 2$, and for the diagonal matrix with $1$ and $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.two_equations
+      scope: On every real space other than {0} the monic polynomial of smallest degree divides (t - 1)(t - 2) and is t
+        - 1, t - 2 or (t - 1)(t - 2), never t - 3 or (t - 1)^2. The three occur, for T = 1, for T = 2 and for the diagonal
+        matrix with 1 and 2.
+  - id: dev.lin.annihilate.equation.one-more-than-itself/degree-of-the-shortest
+    marks: {purpose: finding-the-shortest, capability: apply, about: [lin.annihilate.equation], needs: [], world: real matrices,
+      load: 2, belief: For a matrix of size 3 the degree is always 3.}
+    form: numbers
+    question: For each of these real matrices $A$ find the smallest degree of a polynomial $f \ne 0$ with $f(A) = 0$. (The
+      constant term of $f$ stands for that multiple of the identity matrix.)
+    rows:
+    - $\begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 5 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$
+    answer:
+    - 2
+    - 2
+    - 3
+    explanation: The first satisfies $(t - 2)(t - 5)$. The second satisfies $(t - 3)^2$. Neither is a multiple of the identity,
+      so degree $1$ is not enough. The third exchanges the coordinates in a circle and satisfies $t^3 - 1$. The columns
+      $v, Av, A^2v$ for $v = (1, 0, 0)$ are the three unit columns, so they are independent, and no smaller degree is possible.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.degree_of_the_shortest
+      scope: The smallest degrees 2, 2 and 3 of the three matrices, among all real polynomials other than 0. Also the three
+        equations of the explanation, that the first two matrices are no multiples of the identity, and that v, Av, A^2v
+        are the three unit columns, which are independent.
+- name: projection
+  title: The second time
+  show: 2
+  place: before "No equation at all"
+  note: '*Two parts.* Write $v = Pv + (v - Pv)$, and see what the operator in question does with each part. In a basis made
+    of the two parts the matrix is very simple.'
+  items:
+  - id: dev.lin.annihilate.equation.one-more-than-itself/what-follows
+    marks: {purpose: calculating-with-projections, capability: apply, about: [lin.annihilate.eg-projection], needs: [],
+      world: any real space, load: 2, belief: From P(P - 1) = 0 it follows that P is 0 or 1.}
+    form: choice
+    many: true
+    question: An operator is a linear map from a vector space to itself. In equations between operators a number stands
+      for that multiple of the identity. Let $P$ be an operator on a real vector space with $P^2 = P$. What is always true?
+    options:
+    - $(1 - P)^2 = 1 - P$
+    - $P = 0$ or $P = 1$
+    - $(2P - 1)^2 = 1$
+    - $P$ is injective.
+    - The image of $1 - P$ is the kernel of $P$.
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $(1 - P)^2 = 1 - 2P + P = 1 - P$, and $(2P - 1)^2 = 4P - 4P + 1 = 1$. $P(1 - P) = 0$, and if $Pw = 0$,
+      then $w = (1 - P)w$. So the image of $1 - P$ is the kernel of $P$. But $P(x, y) = (x, 0)$ on the plane is neither
+      $0$ nor $1$, and it is not injective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.what_follows
+      scope: 'The three true statements for every P with P^2 = P on every real space. The operator (x, y) to (x, 0) on the
+        plane refutes the other two. Also, beyond the drill: the image of 1 - P is the kernel of P, and an injective or
+        surjective P is 1.'
+  - id: dev.lin.annihilate.equation.one-more-than-itself/trace-two
+    marks: {purpose: projections-in-numbers, capability: apply, about: [lin.annihilate.eg-projection], needs: [], world: dimension
+        5, load: 1}
+    form: numbers
+    question: 'An operator is a linear map from a vector space to itself. In equations between operators a number stands
+      for that multiple of the identity. Let $P$ be an operator with $P^2 = P$ on a real vector space of dimension $5$,
+      and let the trace of $P$ be $2$. Find:'
+    rows:
+    - the dimension of the image
+    - the dimension of the kernel
+    - the determinant of $1 + P$
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: In a basis made of a basis of the image and one of the kernel, the matrix of $P$ is diagonal with ones
+      and zeros. The trace counts the ones, so the image has dimension $2$ and the kernel $5 - 2 = 3$. The matrix of $1
+      + P$ is diagonal with two entries $2$ and three entries $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.trace_two
+      scope: On every real space of dimension 5 each P with P^2 = P and trace 2 has an image of dimension 2, a kernel of
+        dimension 3 and det(1 + P) = 4, and has the diagonal matrix of the explanation. Such a P exists.
+- name: none
+  title: Is there an equation?
+  show: 1
+  place: before the proof from memory
+  note: '*Apply the powers to well-chosen elements.* If the images of an element under $1, T, \dots, T^m$ are independent,
+    there is no equation of degree at most $m$. The element may depend on $m$. If you suspect an equation, calculate the
+    first powers of $T$.'
+  items:
+  - id: dev.lin.annihilate.equation.one-more-than-itself/which-have-one
+    marks: {purpose: equation-or-none, capability: apply, about: [lin.annihilate.false-always, lin.annihilate.false-vector-by-vector],
+      needs: [], world: real polynomials, load: 2}
+    form: choice
+    many: true
+    question: Which of these linear maps $T$ on the space of all real polynomials $f(x)$ satisfy an equation $a_0 + a_1T
+      + \dots + a_mT^m = 0$, in which not all of the real numbers $a_i$ are $0$? (Here $a_0$ stands for $a_0$ times the
+      identity.)
+    options:
+    - $f(x)$ goes to $f(-x)$
+    - $f(x)$ goes to $f^\prime(x)$
+    - $f(x)$ goes to $x\,f(x)$
+    - $f(x)$ goes to the constant $f(0)$
+    - $f(x)$ goes to $f(x + 1)$
+    answer:
+    - 0
+    - 3
+    explanation: 'The first satisfies $T^2 = 1$, and the fourth $T^2 = T$. The powers of multiplication by $x$ send $1$
+      to $1, x, x^2, \dots$, and these are independent. For the derivative apply an equation to $1, x, x^2, \dots$ one after
+      the other: all $a_i$ must be $0$. For $f(x + 1)$ an equation would give $a_0f(0) + a_1f(1) + \dots + a_mf(m) = 0$
+      for every polynomial $f$. Take one that is $0$ at all of $0, 1, \dots, m$ except $k$. So $a_k = 0$, and this for each
+      $k$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneMoreThanItself.lean
+      declaration: Arche.Drills.Items.OneMoreThanItself.which_have_one
+      scope: 'All five operators on the real polynomials are decided: f(-x) and f(0) satisfy T^2 = 1 and T^2 = T, the other
+        three satisfy no equation. Also the independence of 1, x, x^2, ... and of f(x), f(x + 1), ..., f(x + m) for every
+        f of degree m.'

@@ -496,7 +496,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
 
 *What belongs here.* A reading belongs if it draws conclusions from an equation $f(T)=0$, or finds one. Splitting the space by the factors of the polynomial, and normal forms, belong with canonical. Modules over other principal ideal domains belong with pid-modules. Power series of an operator belong with exponential.
 
-1. **What does one equation tell about an operator?** 1 atoms.
+1. **What does one equation tell about an operator?** **Exists:** `dev.lin.annihilate.equation.one-more-than-itself`. 1 atoms.
    - *Answer:* Which numbers can be eigenvalues, and how to write the inverse. An equation means $f(T)=0$ with a nonzero polynomial $f$. If it holds, every eigenvalue is a root of $f$. If the constant term of $f$ is not zero, solving the equation for it gives the inverse as a polynomial in $T$. If $T$ has an equation, it has a smallest one, all others are multiples of it, and all of its roots in the field are eigenvalues. In finite dimension there is always an equation. In infinite dimension there may be none, even if each vector has one of its own.
    - *Opening:* An operator satisfies $T^2=T+1$. What is its inverse? What can its eigenvalues be? Nothing else about it is known, not even the space.
    - *Afterwards the reader can* find the inverse and all possible eigenvalues from an equation

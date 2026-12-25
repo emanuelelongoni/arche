@@ -3,8 +3,8 @@ kind: proof
 cluster: ring-gaussian
 status: draft
 title: Three classes are too few
-gist: An element of least size would leave at most three classes, so its norm would be at most three, and only units
-  and zero are so small.
+gist: A nonunit of least size would leave at most three classes, so its norm would be at most three. That is too
+  small, except for the square root of −3, where unique factorisation fails.
 body: |-
   *The argument*
 
@@ -25,7 +25,8 @@ proves: ring.quadratic.no-size
 requires:
 - atom: ring.euclid.side-minimum
   capability: apply
-  reason: In a Euclidean ring some nonunit z has a unit or zero in each class modulo z.
+  reason: In a Euclidean domain that is not a field, some nonzero nonunit z has zero or a unit in each class modulo
+    z.
 - atom: ring.quadratic.residue-count
   capability: apply
   reason: The number of classes modulo z is the norm of z.
@@ -60,3 +61,12 @@ steps:
   output: For $n=1,2$ the squared absolute value is a Euclidean norm by [[ring.quadratic.division]], and for $m=3,7,11$
     by [[ring.quadratic.discs]].
   title: The five rings
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/NoSize.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.NoSize.no_size
+  scope: 'Everything, for an arbitrary function with the two properties of ring.euclid.norm: neither family of rings
+    is Euclidean for n >= 3 and m >= 15, exactly the rings with n = 1, 2 and m = 3, 7, 11 are Euclidean domains,
+    and for these the squared absolute value is a Euclidean norm. It follows the four steps of the prose: small
+    elements, three classes against the count N(z), the two factorisations of 4 for n = 3, and the classification.
+    The rings are rings of integer pairs; Discs.lean and Shared.lean identify them with subrings of the complex
+    numbers. The two cases of Step 1 are treated together by 4N(z) >= 15 for z not real.'

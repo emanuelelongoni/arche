@@ -13,7 +13,7 @@ body: |-
 
   *Step 3.* We solve (b). We have $(2+i)^2=3+4i$ and $-i(1+i)(3+4i)=7+i$. So $7+i$ has $n_5=2$, and $m\beta+n\gamma$ has the exponent $-m+2n$. Exactly the pairs $(2n,n)$ occur. For $n=1$ we get $(3+i)^2(7+i)=(8+6i)(7+i)=50+50i$, and so
   $$2\arctan\tfrac13+\arctan\tfrac17=\tfrac\pi4,$$
-  because the left side lies between $0$ and $\pi$ as well.
+  because the left side lies between $0$ and $\pi$ as well. So the pair $(2n,n)$ gives $n\cdot\frac\pi4$, and only $(2,1)$ gives $\frac\pi4$.
 
   *Step 4.* We answer (c). The number $4+i$ has the norm $17$, so with $\pi_{17}=4+i$ it has $n_{17}=1$ and $n_5=0$. Then $m\alpha+n\arctan\frac14$ has the exponents $n_5=m$ and $n_{17}=n$. It is a multiple of $\frac\pi4$ only for $m=n=0$, and then it is $0$. So there is no such formula. $\blacksquare$
 source:
@@ -47,3 +47,13 @@ steps:
   title: No formula with 1/4
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Arctangents.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Arctangents.arctangents
+  scope: 'The three arctangents are the angles of 2+i, 3+i, 7+i. (a) Euler''s formula, m·arctan(1/2) + n·arctan(1/3)
+    is a whole multiple of π/4 exactly if m = n, and it is then m·π/4. (b) 2·arctan(1/3) + arctan(1/7) = π/4, the
+    pairs are exactly (2n,n), with the value n·π/4. (c) m·arctan(1/2) + n·arctan(1/4) is a multiple of π/4 only
+    for m = n = 0, so it is never π/4. The route is that of the prose: the exponents at 5 and 17 are read off and
+    the directions theorem is used, for a choice with π_5 = 2+i and π_17 = 4+i. In (b) the bound used for the left
+    side is a whole turn instead of π. The question which formula is the simplest is answered only by the formula
+    for n = 1.'

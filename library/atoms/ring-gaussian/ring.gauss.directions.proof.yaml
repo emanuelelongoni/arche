@@ -7,7 +7,7 @@ gist: If a product of the chosen primes were real, a Gaussian prime would divide
 body: |-
   *The argument*
 
-  *Step 1.* Existence in (a). Let $w$ be a nonzero Gaussian integer. It is a unit times a product of Gaussian primes by [[ring.quadratic.gaussian-unique]]. The units $1,i,-1,-i$ have the directions of $(1+i)^0,(1+i)^2,(1+i)^4,(1+i)^6$, because $(1+i)^2=2i$. By [[nt.whole.gaussian-table]] each Gaussian prime is a unit times $1+i$, or a prime number $p\equiv3\pmod4$, or one of $\pi_p$ and $\bar\pi_p$ for a prime number $p\equiv1\pmod4$. A positive number does not change the direction, and $\bar\pi_p$ has the direction of $\pi_p^{-1}$, since $\pi_p\bar\pi_p=p>0$. So a product as in (a) with some integer $e$ has the direction of $w$. As $(1+i)^8=16$, we may replace $e$ by its remainder modulo $8$.
+  *Step 1.* Existence in (a). Each $\pi_p$ is a Gaussian prime by [[ring.gauss.prime-norm]], because its norm is a prime number. So is $\bar\pi_p$. Let $w$ be a nonzero Gaussian integer. It is a unit times a product of Gaussian primes by [[ring.quadratic.gaussian-unique]]. The units $1,i,-1,-i$ have the directions of $(1+i)^0,(1+i)^2,(1+i)^4,(1+i)^6$, because $(1+i)^2=2i$. By [[nt.whole.gaussian-table]] each Gaussian prime is a unit times $1+i$, or a prime number $p\equiv3\pmod4$, or one of $\pi_p$ and $\bar\pi_p$ for a prime number $p\equiv1\pmod4$. A positive number does not change the direction, and $\bar\pi_p$ has the direction of $\pi_p^{-1}$, since $\pi_p\bar\pi_p=p>0$. So a product as in (a) with some integer $e$ has the direction of $w$. As $(1+i)^8=16$, we may replace $e$ by its remainder modulo $8$.
 
   *Step 2.* Suppose that $(1+i)^e\prod\pi_p^{n_p}$ has the direction of $1$, for some integer $e$. Put
   $$P=\prod_{n_p>0}\pi_p^{\,n_p},\qquad Q=\prod_{n_p<0}\pi_p^{-n_p}.$$
@@ -35,10 +35,13 @@ requires:
   reason: All Gaussian primes are known up to units.
 - atom: ring.gauss.conjugate
   capability: apply
-  reason: The prime π and its mirror image are not associated if the norm is 1 modulo 4.
+  reason: The prime π and its mirror image are not associated if the norm is a prime number that is 1 modulo 4.
 - atom: ring.gauss.one-prime
   capability: apply
   reason: A Gaussian prime divides only one prime number.
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: A number whose norm is a prime number is a Gaussian prime.
 parts:
 - id: argument
   title: The argument
@@ -72,3 +75,17 @@ steps:
   title: Rational angles
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Directions.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Directions.directions_theorem
+  scope: 'For every choice of Gaussian integers π_p of norm p, all of (a), (b), (c): each nonzero w is a positive
+    real multiple of (1+i)^e ∏ π_p^{n_p} for exactly one e in {0,...,7} and one finitely supported family of integers
+    n_p; the directions of the nonzero Gaussian integers form a subgroup of the nonzero complex numbers modulo the
+    positive real ones, isomorphic to Z/8 times the free abelian group on the primes p ≡ 1 mod 4, with 1+i and the
+    π_p as generators; the angle (principal argument) of a+bi is a rational multiple of π exactly if a = 0, b =
+    0 or |a| = |b|. Also: a choice of the π_p exists, the direction of the conjugate of π_p is inverse to that of
+    π_p, and the two examples. The proof takes the six steps of the prose, with P and Q and the fourth power in
+    Step 2; unique factorisation, the table of Gaussian primes and the two facts on the prime below and on conjugates
+    are cited from Mathlib and certified files. Two small differences: that the products lie in the group in (b)
+    follows from closure under conjugates and products, and for the converse in (c) the eighth power of a number
+    on an axis or a diagonal is computed directly.'

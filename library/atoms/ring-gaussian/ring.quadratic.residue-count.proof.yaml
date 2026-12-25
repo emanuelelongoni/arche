@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* For nonzero $z,v$ we have $c(zv)=c(z)\,c(v)$. Indeed $(zv)\subseteq(v)\subseteq R$. Each of the $c(v)$ classes modulo $v$ is a translate of $(v)$, and it splits into as many classes modulo $zv$ as $(v)$ does. Multiplication by $v$ is a one-to-one map of $R$ onto $(v)$ that respects sums and carries $(z)$ onto $(zv)$. So $(v)$ splits into $c(z)$ classes modulo $zv$.
 
-  *Step 3.* Conjugation is a one-to-one map of $R$ onto itself that respects sums and carries $(z)$ onto $(\bar z)$. So $c(\bar z)=c(z)$.
+  *Step 3.* Since $\bar\theta=t-\theta$ lies in $R$, conjugation is a one-to-one map of $R$ onto itself that respects sums and carries $(z)$ onto $(\bar z)$. So $c(\bar z)=c(z)$.
 
   *Step 4.* Therefore $c(z)^2=c(z)\,c(\bar z)=c(z\bar z)=N(z)^2$, and $c(z)=N(z)$. $\blacksquare$
 source:
@@ -29,7 +29,7 @@ proves: ring.quadratic.residue-count
 requires:
 - atom: ring.quadratic.prime-from-root
   capability: apply
-  reason: Conjugation maps the ring to itself, and the norm is a positive integer.
+  reason: The rings and the formula for the norm are taken from there.
 parts:
 - id: idea
   title: The idea
@@ -45,7 +45,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Conjugation is a one-to-one map of $R$ onto itself that respects sums and carries $(z)$ onto $(\bar z)$.
+  output: Since $\bar\theta=t-\theta$ lies in $R$, conjugation is a one-to-one map of $R$ onto itself that respects
+    sums and carries $(z)$ onto $(\bar z)$.
   title: Conjugation
 - id: s4
   output: Therefore $c(z)^2=c(z)\,c(\bar z)=c(z\bar z)=N(z)^2$, and $c(z)=N(z)$.
@@ -54,3 +55,11 @@ steps:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/ResidueCount.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.ResidueCount.residue_count
+  scope: 'Everything: for z not 0 the ring R/(z) is finite and has exactly N(z) = |z|^2 elements. The four steps
+    of the prose: c(n) = n^2, finiteness from z zbar = N(z), c(zv) = c(z)c(v) by multiplication with v, c(zbar)
+    = c(z) by conjugation, and the comparison of squares. The number of classes is the index of the group of multiples.
+    R is the ring of pairs x + y theta of Shared.lean, embedded in the complex numbers by any root theta. The three
+    examples with Gaussian integers are the theorem examples in the same file.'

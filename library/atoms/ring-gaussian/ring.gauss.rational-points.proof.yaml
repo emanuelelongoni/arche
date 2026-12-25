@@ -16,7 +16,7 @@ body: |-
   $$N(w)=t^2\,2^e\prod_pp^{\,n_p}.$$
   This is the square of a rational number exactly if $e$ and all $n_p$ are even.
 
-  *Step 4.* So the elements of $C$ correspond to $e\in\{0,2,4,6\}$ and to families $n_p=2m_p$. The direction of $(1+i)^2$ is that of $i$. The direction of $\pi_p^2$ is that of $\pi_p^2/p=\pi_p/\bar\pi_p$. This gives the products in the statement, and by the uniqueness in [[ring.gauss.directions]] each point has only one such expression. There are infinitely many prime numbers $p\equiv1\pmod4$, so the rank is infinite. $\blacksquare$
+  *Step 4.* So the elements of $C$ correspond to $e\in\{0,2,4,6\}$ and to families $n_p=2m_p$. The direction of $(1+i)^2$ is that of $i$. The direction of $\pi_p^2$ is that of $\pi_p^2/p=\pi_p/\bar\pi_p$. This gives the products in the statement, and by the uniqueness in [[ring.gauss.directions]] each point has only one such expression. There are infinitely many prime numbers $p\equiv1\pmod4$ by [[nt.primes.one-mod-four]], so the rank is infinite. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -26,6 +26,9 @@ requires:
 - atom: ring.gauss.directions
   capability: apply
   reason: Each direction has one exponent modulo 8 and one exponent for each prime number that is 1 modulo 4.
+- atom: nt.primes.one-mod-four
+  capability: apply
+  reason: There are infinitely many prime numbers of this kind.
 parts:
 - id: argument
   title: The argument
@@ -48,3 +51,13 @@ steps:
   title: The basis
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/RationalPoints.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.RationalPoints.rational_points
+  scope: 'C is a subgroup of the nonzero complex numbers; for every choice of the π_p each element of C is i^k ∏
+    (π_p / conjugate of π_p)^{m_p} for exactly one k in {0,1,2,3} and one finitely supported family of integers
+    m_p, and all these products lie in C; C is isomorphic to Z/4 times the free abelian group on the primes p ≡
+    1 mod 4 by this formula, and the rank is countably infinite; the examples 3,4,5 and 7,24,25. The proof has the
+    four steps of the prose: the direction of w comes from C exactly if N(w) is a square, N(w) = t^2 2^e ∏ p^{n_p}
+    with rational t is a square exactly if e and all n_p are even, and uniqueness comes from the uniqueness of directions.
+    The infinitely many primes p ≡ 1 mod 4 are cited from Mathlib.'

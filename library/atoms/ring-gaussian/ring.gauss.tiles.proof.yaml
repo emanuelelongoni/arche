@@ -42,3 +42,12 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Tiles.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Tiles.tiles
+  scope: 'Everything, for every integer r >= 0: each Gaussian integer is qz + s with s in B_r in exactly one way,
+    the translates of B_r by the multiples of z cover the grid and are pairwise disjoint, and B_r has 2r^2 + 2r
+    + 1 = N(z) points. The three steps of the prose: the points of size m are counted as four sides of m points
+    each, nonzero multiples of z have size at least 2r + 1 by the same three cases, and the count of the classes
+    from ResidueCount.lean gives surjectivity. The Gaussian integers are the pairs x + yi with i^2 = -1 of Shared.lean.
+    The tiles for r = 1 and r = 2 are the theorem examples in the same file.'

@@ -1,0 +1,46 @@
+id: x.ring.quadratic.fill-the-middles.solution
+kind: solution
+cluster: ring-gaussian
+status: draft
+title: Three classes, and the nearest of the new points
+gist: The centres of the rectangles are too far away, only three elements of R are small, and adding the centres
+  gives a ring with division.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). By [[ring.quadratic.lattice]] with $n=7$ the squared distance is at most $\frac{1+7}4=2$, with equality at the centres of the rectangles. Elsewhere it is less, since rounding gives the squared distance $s^2+7t^2$ with $|s|,|t|\le\frac12$. So the farthest points are $\frac{a+b\sqrt{-7}}2$ with $a,b$ odd, at the distance $\sqrt2$.
+
+  *Step 2.* We solve (b). An element $x+y\sqrt{-7}$ of $R$ has the norm $x^2+7y^2$. This is at most $3$ only for $0$, $1$ and $-1$. A unit has norm $1$, so the units are $1$ and $-1$. In particular $2$ is not a unit and $R$ is not a field. If $R$ had a Euclidean norm, then by [[ring.euclid.side-minimum]] there would be $z\ne0$, not a unit, such that each class modulo $z$ contains $0$, $1$ or $-1$. There would be at most three classes, and $N(z)\le3$ by [[ring.quadratic.residue-count]]. So $z$ would be $0$, $1$ or $-1$, a contradiction.
+
+  *Step 3.* We solve (c). Since $-7\equiv1\pmod4$, the set $S$ is a ring by [[ring.quadratic.halves]]. We have $x+yw=\frac{(2x+y)+y\sqrt{-7}}2$. For even $y$ these are the elements of $R$. For odd $y$ the numbers $2x+y$ and $y$ are any two odd numbers, so these are the points of (a).
+
+  *Step 4.* We solve (d). Put $a=1+\sqrt{-7}=2w$ with $N(a)=8$. Then $\frac5a=\frac{5(1-\sqrt{-7})}8$. The point $q=\frac{1-\sqrt{-7}}2=1-w$ of $S$ is near, and $qa=\frac{(1-\sqrt{-7})(1+\sqrt{-7})}2=4$. So $5=qa+1$, and the remainder $1$ has norm $1<8$. In $R$ the point $\frac58-\frac58\sqrt{-7}$ is rounded to $1-\sqrt{-7}$ by [[ring.quadratic.lattice]], and the squared distance is $\frac9{64}+7\cdot\frac9{64}=\frac98$. So for every $q\in R$ the remainder has the norm $N(5-qa)=N(a)\,|\frac5a-q|^2\ge8\cdot\frac98=9$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.quadratic.fill-the-middles
+requires:
+- atom: ring.quadratic.halves
+  capability: apply
+  reason: The half-integral numbers form a ring because −7 leaves the remainder 1 modulo 4.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: The farthest points
+- id: s2
+  output: We solve (b).
+  title: No size
+- id: s3
+  output: We solve (c).
+  title: The new ring
+  after:
+  - s1
+- id: s4
+  output: We solve (d).
+  title: A division
+  after:
+  - s1

@@ -21,6 +21,10 @@ Turn it over twice, in whatever way, and the white side is up again. Turn it ove
 
 The same happens for permutations, where half are even and half are odd, and for real numbers other than $0$ under multiplication, where one half is positive. Is this an accident, or does every subgroup with just two cosets behave like this?
 
+:::write guess short | A guess
+In each of the three examples the elements of one kind form a subgroup, and those of the other kind are the rest. Let $H$ be any subgroup with exactly two left cosets. Which rules for products do you expect? And what do you expect for a subgroup with three cosets?
+:::
+
 ## No choice
 
 Let $H$ be a subgroup of $G$ with only two left cosets, $[G : H] = 2$. The group $G$ may be infinite.
@@ -58,6 +62,8 @@ So we cannot expect normality for three cosets.
 In $S_3$ the subgroup $H = \lbrace e, (1\,2) \rbrace$ has index $3$. But $(1\,3)H(1\,3)^{-1} = \lbrace e, (2\,3) \rbrace$, which is not $H$.
 :::
 
+::drills left-is-right
+
 ## Even and odd
 
 Call an element *even* if it lies in $H$ and *odd* if it does not. We have seen that all odd elements together are one coset.
@@ -87,6 +93,12 @@ Each of these subgroups consists of the elements that a map onto $\lbrace 1, -1 
 
 We can also go the other way. Of the $2n$ symmetries of a polygon $n$ are rotations, so the rotations have index $2$. Hence two reflections, one after the other, always give a rotation. We know this from counting alone.
 
+:::recall guess
+Compare this with the rule of signs. For three cosets we have seen only that left and right may differ. More will follow.
+:::
+
+::drills signs
+
 ## Squares
 
 Multiply an element with itself. Both factors are even or both are odd, so the result is even. With elements of odd order there is a similar argument, and with products $aba^{-1}b^{-1}$ as well, because $a$ and $a^{-1}$ are both even or both odd.
@@ -111,10 +123,10 @@ One can also count signs. If $g$ were odd, then $g^k$ would be a product of an o
 
 If more than half of the elements of a finite group are squares, there is no room for a subgroup of index $2$.
 
-:::pause
+:::pause no
 Has the group of all rotations of the plane about one point a subgroup of index $2$?
 +++
-No. Each rotation is the square of the rotation by half the angle. So a subgroup of index $2$ would contain everything.
+Each rotation is the square of the rotation by half the angle. So a subgroup of index $2$ would contain everything.
 :::
 
 Can we turn this round? *A proper subgroup that contains all squares has index $2$.* This is false.
@@ -123,9 +135,14 @@ Can we turn this round? *A proper subgroup that contains all squares has index $
 In $V = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ every square is $e$. So $\lbrace e \rbrace$ contains all squares. Its index is $4$.
 :::
 
+::drills squares
+
 ## Half or all
 
-What does a subgroup $K$ of $G$ see of the division into even and odd? In $S_5$ take the six powers of $(1\,2\,3)(4\,5)$. Three are even and three are odd. Among the powers of $(1\,2\,3\,4\,5)$ all five are even. It never happens that a third are odd.
+What does a subgroup $K$ of $G$ see of the division into even and odd? In $S_5$ take [the six powers][^half] of $(1\,2\,3)(4\,5)$. Three are even and three are odd. Among the powers of $(1\,2\,3\,4\,5)$ all five are even. It never happens that a third are odd.
+
+[^half]: ![half]
+  The powers of $(1\,2\,3)(4\,5)$ and of $(1\,2\,3\,4\,5)$. Each step is one more factor. A dark dot is an even permutation, a hollow dot an odd one.
 
 :::atom grp.cosets.index-two-meets-subgroup | Half of $K$, or all of it
 Let $H$ have index $2$ in $G$, and let $K$ be any subgroup of $G$. Then either $K$ lies in $H$, or $K \cap H$ has index $2$ in $K$.
@@ -146,6 +163,8 @@ This too belongs to the number two. *If $H$ has index $3$, then $K$ lies in $H$ 
 :::atom grp.cosets.false-index-three-meets-subgroup.witness | A half where a third was expected
 In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then $H$ has index $3$ in $S_3$, but $K \cap H = \lbrace e \rbrace$ has index $2$ in $K$.
 :::
+
+::drills half-or-all
 
 ## Two such subgroups give a third
 
@@ -168,6 +187,8 @@ For the index of $H \cap K$: since $K$ does not lie in $H$, half of $K$ does, an
 If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ and that of $H$, which is $1$ everywhere. But $K$ has odd elements. In the same way $L$ is not $K$.
 :::
 
+::drills two-signs
+
 So no group has exactly two subgroups of index $2$. Among the symmetries of the square there are three.
 
 :::atom grp.cosets.eg-index-two-in-v4-d4-q8 | Three questions about a square
@@ -183,8 +204,11 @@ That there are no others is part of a problem below.
 :::pause
 The first subgroup asks whether the card has been turned over. What do the other two ask? The two diagonals of the square may help, and the two lines through the middles of its sides.
 +++
-The second consists of the symmetries that send each diagonal to itself, and the others exchange the two diagonals. The third does the same for the two middle lines.
+The second consists of the symmetries that send each diagonal to itself, and the others exchange [the two diagonals][^questions]. The third does the same for the two middle lines.
 :::
+
+[^questions]: ![questions]
+  What each subgroup looks at: the side that is up, the two diagonals, the two middle lines.
 
 ## What to take with you
 
@@ -192,6 +216,20 @@ The second consists of the symmetries that send each diagonal to itself, and the
 - A subgroup of index two is the same as a map onto $\lbrace 1, -1 \rbrace$ that respects products. Signs can be restricted to a subgroup, and multiplied.
 - To show that there is no subgroup of index two, look for squares and for elements of odd order.
 - For each of these facts ask what happens at three. That shows what was special about two.
+
+:::write whole-proof proof | Two proofs from memory
+Let $H$ be a subgroup of index $2$ in a group $G$, which may be infinite.
+
+(a) Prove that $aH = Ha$ for every $a$ in $G$.
+
+(b) Prove that $g^2$ lies in $H$ for every $g$ in $G$.
++++ hint
+In (a) say what the other coset is, on the left and on the right. In (b) suppose that $g$ lies outside $H$, and ask in which left coset $g^{-1}$ lies.
++++
+(a) If $a$ lies in $H$, then $aH = H = Ha$. Let $a$ lie outside $H$. There are two left cosets. One is $H$, the other is $aH$, and together they fill $G$ without overlap. So $aH = G \setminus H$. Taking inverses turns left cosets into right cosets, so there are two right cosets as well, namely $H$ and $Ha$. So $Ha = G \setminus H = aH$.
+
+(b) If $g$ lies in $H$, then so does $g^2$. Let $g$ lie outside $H$. Then $g^{-1}$ lies outside $H$ too, for $H$ contains the inverses of its elements. So $g$ and $g^{-1}$ both lie in the left coset $G \setminus H$. Two elements $x$ and $y$ of one left coset satisfy $x^{-1}y \in H$. With $x = g^{-1}$ and $y = g$ this says $g^2 \in H$.
+:::
 
 ## Problems
 

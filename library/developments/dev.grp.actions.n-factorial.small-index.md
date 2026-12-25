@@ -27,13 +27,20 @@ Let $N$ consist of the elements that move no coset. It is a normal subgroup, and
 If $g$ and $h$ are different and move the cosets in the same way, then $g^{-1}h$ moves none. So $N$ contains more than $e$. Its order divides $9$ and is not $1$, so it is $3$ or $9$.
 :::
 
-This normal subgroup has been found without multiplying any two elements. Let us see how far such counting goes. Here is a second case.
+This normal subgroup has been found without multiplying any two elements. Let us see how far such counting goes.
 
-::check check-01
+:::write guess short | A guess
+What made this work? Say in one or two sentences which numbers were compared. Then guess: would the same work for a subgroup of order $6$ in a group of order $24$? And for a subgroup with four cosets in an infinite group?
+:::
+
+::drills too-many-elements
 
 ## Between $n$ and $n!$
 
-Let $H$ be a subgroup of any group $G$, and let it have $n$ cosets. The elements that move no coset form a subgroup $N$, the *core* of $H$. It is the largest normal subgroup of $G$ inside $H$. Two elements move the cosets in the same way exactly when they lie in the same coset of $N$. So $[G : N]$ is the number of different permutations of the cosets that occur.
+Let $H$ be a subgroup of any group $G$, and let it have $n$ cosets. The elements that move no coset form a subgroup $N$, [the *core* of $H$][^chain]. It is the largest normal subgroup of $G$ inside $H$. Two elements move the cosets in the same way exactly when they lie in the same coset of $N$. So $[G : N]$ is the number of different permutations of the cosets that occur.
+
+[^chain]: ![chain]
+  From $G$ down to the core $N$. The index of $H$ is $n$, and that of $N$ is at most $n!$.
 
 :::pause
 What can you say about $[G : N]$ if you know only $n$? Look for one fact that holds because $N$ lies in $H$, and for one that holds because the cosets are $n$ things.
@@ -51,9 +58,7 @@ The group $G$ may be infinite.
 
 Why may $G$ be infinite, if we used Lagrange's theorem? Because we used it in $S_n$, which is always finite.
 
-::check check-07
-
-It is enough to know the two orders, and that $H$ is not normal. We do not know which group it is.
+::drills from-both-sides
 
 ## The same count inside $H$
 
@@ -78,9 +83,9 @@ For $n = 2$ this says that $[H : N]$ divides $1$. So $H$ is its own core. In oth
 
 If $H$ is finite, then $[H : N]$ also divides $|H|$. Often the two numbers $(n - 1)!$ and $|H|$ have little in common.
 
-::check check-05
+Take a subgroup of order $25$ in a group of order $75$. Its index is $3$, so $[H : N]$ divides $2$ and $25$. Nothing is left but $1$. So in a group of order $75$ every subgroup of order $25$ is normal.
 
-In the third row nothing is left but $1$. So in a group of order $75$ every subgroup of order $25$ is normal.
+::drills inside-h
 
 ## A group that does not fit
 
@@ -93,9 +98,11 @@ Let $H$ be a subgroup of finite index $n > 1$ in $G$. In each of these two cases
 - $G$ is infinite.
 :::
 
-::check check-06
-
 If $|G|$ divides $n!$, this test does not decide whether the core is $\lbrace e \rbrace$.
+
+:::recall guess
+Look again at order $24$ with four cosets, and at the infinite group. What do you say now?
+:::
 
 A group is called *simple* if it has more than one element and no normal subgroups except $\lbrace e \rbrace$ and itself. In such a group the core of a subgroup other than $G$ can only be $\lbrace e \rbrace$. So the group must fit.
 
@@ -111,23 +118,29 @@ A subgroup of order $15$ has index $4$, and $60$ does not divide $24$. A subgrou
 A subgroup of order $12$ has index $5$, and $60$ divides $120$. The count does not exclude it, and it occurs: the group $A_5$ is simple of order $60$, and the elements that leave the point $5$ in its place form a subgroup of order $12$.
 :::
 
+::drills fit
+
 ## What the count leaves open
 
 The index of the core lies between $n$ and $n!$. It is $n$ exactly when $H$ is normal. One might think that there is nothing in between:
 
 *"If $H$ has index $n$ and is not normal, then $G/N$ is isomorphic to $S_n$."*
 
-For $n = 3$ this is so. The only multiples of $3$ that divide $6$ are $3$ and $6$.
-
-::check check-08
-
-In the group of the square one sees best what happens.
+For $n = 3$ this is so. The only multiples of $3$ that divide $6$ are $3$ and $6$. If $H$ is not normal, it is $6$, and $G/N$ is all of $S_3$. For $n = 4$ [the group of the square][^square] shows what may happen.
 
 :::atom grp.actions.false-non-normal-index-n-gives-all-of-sn.witness | Neither normal nor everything
 In the group $D_4$ of the eight symmetries of a square let $r$ be a quarter turn and $s$ a reflection, and let $H = \lbrace e, s \rbrace$. Its index is $4$. It is not normal, since $rsr^{-1} = r^2s$ does not lie in it. The core is $\lbrace e \rbrace$, and its index is $8$. This is neither $4$ nor $24$.
 :::
 
-And not every number that the two conditions allow needs to occur. For $n = 5$ they allow $40$, which is a multiple of $5$ and divides $120$. But the permutations of the cosets form a subgroup of $S_5$.
+[^square]: ![square]
+  Let $s$ be the reflection in the broken line. A coset of $\lbrace e, s \rbrace$ consists of the symmetries that carry corner $1$ to a given corner. So there are four cosets, and they are moved like the corners. Of the $24$ permutations of the corners only eight are symmetries.
+
+::drills neither-nor
+
+And not every number that the two conditions allow needs to occur. For $n = 5$ [they allow][^allowed] $40$, which is a multiple of $5$ and divides $120$. But the permutations of the cosets form a subgroup of $S_5$.
+
+[^allowed]: ![allowed]
+  The sixteen divisors of $120$. The multiples of $5$ among them are dark, with a ring around $40$.
 
 :::atom grp.permutations.false-sn-has-subgroups-of-every-order.witness | An order that is missing
 The group $S_5$ has $120$ elements, and $40$ divides $120$. But $S_5$ has no subgroup of order $40$.
@@ -144,6 +157,18 @@ A subgroup of order $40$ would have index $3$. So the index of its core would be
 - If you know a subgroup of finite index $n > 1$, let the group move its cosets, and compare the order of the group with $n!$. If the group does not fit, it has a normal subgroup other than $\lbrace e \rbrace$ and itself.
 - To use Lagrange's theorem, look for the group in which it says something. Here it was $S_n$.
 - When a number is squeezed between two conditions, list what they allow. Then ask which of these values really occur.
+
+:::write whole-proof proof | A proof from memory
+Let $H$ be a subgroup of index $n > 1$ in a finite group $G$, and suppose that $|G|$ does not divide $n!$. Prove that $G$ has a normal subgroup other than $\lbrace e \rbrace$ and $G$.
++++ hint
+Let $G$ move the $n$ left cosets of $H$. What do you know about the elements that move none of them?
++++
+Each $g$ in $G$ permutes the $n$ left cosets of $H$ by $xH \mapsto gxH$. Sending $g$ to this permutation is a homomorphism from $G$ to the group of permutations of the $n$ cosets. Let $N$ be its kernel. It is a normal subgroup of $G$.
+
+An element of $N$ leaves the coset $H$ in its place, so $gH = H$ and $g$ lies in $H$. So $N \subseteq H$. Since $n > 1$, $H$ is not $G$, and so $N \neq G$.
+
+By the first isomorphism theorem $G/N$ is isomorphic to a subgroup of a group with $n!$ elements. By Lagrange's theorem $[G : N]$ divides $n!$. If $N$ were $\lbrace e \rbrace$, then $|G|$ would divide $n!$, and it does not. So $N \neq \lbrace e \rbrace$.
+:::
 
 ## Problems
 

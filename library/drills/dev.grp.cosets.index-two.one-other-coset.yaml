@@ -1,0 +1,253 @@
+owner: dev.grp.cosets.index-two.one-other-coset
+piles:
+- name: left-is-right
+  title: Left against right
+  show: 1
+  place: after index three
+  note: '*Compare set with set.* That $aH = Ha$ does not ask $a$ to commute with every element of $H$. It asks that the
+    two sets agree. For $a$ in $H$ this is always so.'
+  items:
+  - id: dev.grp.cosets.index-two.one-other-coset/how-often-left-is-right
+    marks: {purpose: how-often-left-is-right, capability: apply, about: [grp.cosets.index-two-normal], needs: [], world: several,
+      load: 2, belief: Left and right cosets agree for all elements or for none.}
+    form: numbers
+    question: For how many elements $a$ of the group is $aH = Ha$? Permutations are composed from right to left.
+    rows:
+    - the permutations of $1, 2, 3$, with $H = \lbrace e, (1\,2) \rbrace$
+    - the permutations of $1, 2, 3$, with $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$
+    - the eight symmetries of a square, with $H = \lbrace e, s \rbrace$ and $s$ a reflection
+    - the residues modulo $12$ under addition, with $H = \lbrace 0, 4, 8 \rbrace$
+    answer:
+    - 2
+    - 6
+    - 4
+    - 12
+    explanation: In the first group only $a$ in $H$ will do, for $(1\,3)H$ contains $(1\,2\,3)$ and $H(1\,3)$ contains $(1\,3\,2)$,
+      and for the other three it is similar. In the second $H$ has index $2$, so every $a$ will do. In the third $aH = Ha$
+      says that $as = sa$. This is true for $e$, $s$, $r^2$ and $r^2s$, and for no other element. In the last the group
+      is abelian. The second and the last subgroup are normal, although the last has index $4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.how_often_left_is_right
+      scope: To be written.
+- name: signs
+  title: Even and odd factors
+  show: 2
+  place: after the signs in many groups
+  note: '*Count the factors outside.* Nothing else about the elements matters, not their order and not how they are multiplied.
+    An inverse counts like the element itself.'
+  items:
+  - id: dev.grp.cosets.index-two.one-other-coset/count-the-odd-factors
+    marks: {purpose: count-the-odd-factors, capability: apply, about: [grp.cosets.index-two-parity], needs: [], world: any,
+      load: 1, belief: A product with a factor outside the subgroup lies outside.}
+    form: choice
+    many: true
+    question: Let $H$ have index $2$ in $G$. The element $a$ lies in $H$, and $b$ and $c$ do not. Which elements lie in
+      $H$?
+    options:
+    - $bac$
+    - $bab^{-1}$
+    - $abcb$
+    - $b^{-1}c$
+    - $b^3a$
+    notes:
+    - ''
+    - ''
+    - How many of the four factors lie outside $H$?
+    - ''
+    - How many factors lie outside $H$ if you write $b^3$ as a product?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Count the factors outside $H$. In $bac$ there are two. In $bab^{-1}$ there are two as well, for $b^{-1}$
+      lies outside $H$ with $b$. In $abcb$ there are three. In $b^{-1}c$ there are two, and in $b^3a$ there are three.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.count_the_odd_factors
+      scope: To be written.
+  - id: dev.grp.cosets.index-two.one-other-coset/conjugate-halves
+    marks: {purpose: conjugates-at-index-two, capability: apply, about: [grp.cosets.index-two-normal], needs: [], world: any,
+      load: 1, belief: Subgroups of the same index are conjugate.}
+    form: yesno
+    question: Can a group have two different subgroups $H$ and $K$ of index $2$ with $K = gHg^{-1}$ for some element $g$?
+    answer: false
+    explanation: A subgroup of index $2$ is normal, so $gHg^{-1} = H$ for every $g$. A group can have several subgroups
+      of index $2$, but none is carried to another by conjugation.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.conjugate_halves
+      scope: To be written.
+- name: squares
+  title: No room for a half
+  show: 1
+  place: after all squares, and index four
+  note: '*Is everything a square?* In a group written with a plus sign the square of $x$ is $x + x$. So ask there whether
+    every element can be halved.'
+  items:
+  - id: dev.grp.cosets.index-two.one-other-coset/no-half-at-all
+    marks: {purpose: no-subgroup-of-index-two, capability: recognise, about: [grp.cosets.index-two-contains-squares], needs: [],
+      world: several, load: 2, belief: Every large group has a half.}
+    form: choice
+    many: true
+    question: Which of these groups have no subgroup of index $2$?
+    options:
+    - the residues modulo $15$ under addition
+    - $\mathbb{Z}$ under addition
+    - $\mathbb{Q}$ under addition
+    - the real numbers other than $0$ under multiplication
+    - the positive real numbers under multiplication
+    notes:
+    - ''
+    - What about the even numbers?
+    - ''
+    - What about the sign?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the first, third and fifth group every element is a square, so a subgroup of index $2$ would contain
+      everything. Modulo $15$ each residue is $2$ times another one, for $x = 2 \cdot 8x$. Every rational number is twice
+      its half. Every positive real number has a positive square root. But the even integers have index $2$ in $\mathbb{Z}$,
+      and the positive numbers have index $2$ among the real numbers other than $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.no_half_at_all
+      scope: To be written.
+- name: half-or-all
+  title: What a subgroup sees
+  show: 2
+  place: after a half where a third was expected
+  note: '*Restrict the signs.* A subgroup contains elements of one sign only, or of both. If both occur, multiplication
+    by one odd element exchanges the two kinds.'
+  items:
+  - id: dev.grp.cosets.index-two.one-other-coset/odd-powers
+    marks: {purpose: odd-elements-of-a-subgroup, capability: apply, about: [grp.cosets.index-two-meets-subgroup], needs: [],
+      world: permutations, load: 2, belief: Half of every group of permutations is odd.}
+    form: numbers
+    question: How many of the powers of each permutation are odd permutations? Powers that are equal count only once.
+    rows:
+    - $(1\,2\,3\,4)$
+    - $(1\,2\,3)(4\,5\,6)$
+    - $(1\,2\,3\,4\,5\,6)$
+    - $(1\,2)(3\,4\,5\,6)$
+    answer:
+    - 2
+    - 0
+    - 3
+    - 0
+    explanation: 'If the permutation is even, all its powers are even. If it is odd, exactly half of its powers are odd.
+      A cycle of length $k$ is odd exactly when $k$ is even. So $(1\,2\,3\,4)$ is odd and has $4$ powers, and $(1\,2\,3\,4\,5\,6)$
+      is odd and has $6$. The other two are even: the second is a product of two even cycles, the last a product of two
+      odd ones.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.odd_powers
+      scope: To be written.
+  - id: dev.grp.cosets.index-two.one-other-coset/at-index-three
+    marks: {purpose: what-index-three-allows, capability: apply, about: [grp.cosets.false-index-three-meets-subgroup], needs: [],
+      world: any, load: 2, belief: The index in a subgroup divides the index in the group.}
+    form: choice
+    many: true
+    question: Let $H$ have index $3$ in a group $G$, and let $K$ be another subgroup. Which numbers can be the index of
+      $K \cap H$ in $K$?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    notes:
+    - ''
+    - ''
+    - ''
+    - How many left cosets of $H$ can $K$ meet?
+    - How many left cosets of $H$ can $K$ meet?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Two elements $k$ and $k'$ of $K$ lie in the same left coset of $K \cap H$ exactly when $kH = k'H$. So the
+      index is the number of left cosets of $H$ that contain an element of $K$, and it is $1$, $2$ or $3$. In the group
+      of permutations of $1, 2, 3$ let $H = \lbrace e, (1\,2) \rbrace$. Then $K = H$ gives $1$, $K = \lbrace e, (1\,3) \rbrace$
+      gives $2$, and the whole group gives $3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.at_index_three
+      scope: To be written.
+- name: two-signs
+  title: Multiply two signs
+  show: 2
+  place: after the third subgroup
+  note: '*Two signs at once.* Every element has a sign for each of the two subgroups. So there are four kinds of elements,
+    and you can ask how large each kind is.'
+  items:
+  - id: dev.grp.cosets.index-two.one-other-coset/the-third-sign
+    marks: {purpose: the-third-sign, capability: apply, about: [grp.cosets.two-subgroups-of-index-two], needs: [], world: Q,
+      load: 2, belief: What lies in neither of two subgroups lies in no subgroup made from them.}
+    form: choice
+    many: true
+    question: Take the rational numbers other than $0$ under multiplication. Let $H$ consist of the positive ones, and $K$
+      of those in which the prime $2$ occurs with an even exponent, as in $\tfrac34 = 2^{-2} \cdot 3$. Let $L$ consist of
+      the numbers that lie in both or in neither. Which of these numbers lie in $L$?
+    options:
+    - $3$
+    - $-3$
+    - $-6$
+    - $\tfrac12$
+    - $-8$
+    notes:
+    - ''
+    - In which of the two does it lie?
+    - ''
+    - In which of the two does it lie?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The number $3$ is positive, and $2$ occurs in it with the exponent $0$. So it lies in both. The numbers
+      $-6 = -2 \cdot 3$ and $-8 = -2^3$ are negative, and the exponent of $2$ is odd. So they lie in neither. The number
+      $-3$ lies only in $K$, and $\tfrac12 = 2^{-1}$ only in $H$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.the_third_sign
+      scope: To be written.
+  - id: dev.grp.cosets.index-two.one-other-coset/orders-with-two-halves
+    marks: {purpose: two-halves-and-the-order, capability: apply, about: [grp.cosets.two-subgroups-of-index-two], needs: [],
+      world: any, load: 2, belief: Every group of even order can have several subgroups of index two.}
+    form: choice
+    many: true
+    question: Which numbers are the order of some group that has two different subgroups of index $2$?
+    options:
+    - $6$
+    - $8$
+    - $10$
+    - $12$
+    - $14$
+    notes:
+    - What is the index of the intersection?
+    - ''
+    - What is the index of the intersection?
+    - ''
+    - What is the index of the intersection?
+    answer:
+    - 1
+    - 3
+    explanation: 'Two different subgroups $H$ and $K$ of index $2$ have an intersection of index $4$. So $4$ divides the
+      order. This excludes $6$, $10$ and $14$. The symmetries of a square form a group of order $8$ with three subgroups
+      of index $2$. For $12$ take the pairs of a residue modulo $2$ and a residue modulo $6$: the pairs with first entry
+      $0$ form one such subgroup, the pairs with an even second entry another.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/OneOtherCoset.lean
+      declaration: Arche.Drills.Items.OneOtherCoset.orders_with_two_halves
+      scope: To be written.

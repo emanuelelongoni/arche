@@ -22,6 +22,10 @@ It may be $9$, or $21$, or $-3$. Any two such numbers differ by a multiple of $4
 
 With $3$ and $4$ in place of $4$ and $6$ you would know the number modulo $12$ again, and now $12$ is the full product $3 \cdot 4$. What gets lost in one case and not in the other?
 
+:::write guess short | A guess
+Let $H$ and $K$ be two subgroups with finitely many cosets in a group $G$, and suppose that you know in which coset of $H$ and in which coset of $K$ an element lies. When do you think that nothing gets lost? Would two numbers be enough to tell?
+:::
+
 ## The index measures what we know
 
 To know the remainder of $x$ modulo $4$ is to know in which coset of $4\mathbb{Z}$ it lies. In any group $G$ we can ask of an element in which coset of $H$ it lies. The answer is one of $[G : H]$ possible answers. So a large index means a sharp question.
@@ -47,8 +51,13 @@ $$[G : H \cap K] \le [G : H]\,[G : K] .$$
 :::pause
 Modulo $4$ and $6$ there are $24$ pairs of answers, and only $12$ occur. Name a pair that does not occur, and say what the first answer already tells about the second.
 +++
-The pair $0$ modulo $4$ and $1$ modulo $6$ does not occur, for such a number would be even and odd. The first answer tells whether the number is even or odd, and the second tells it again. This is what is lost: something is said twice.
+The pair $0$ modulo $4$ and $1$ modulo $6$ does not occur, for such a number would be even and odd. The first answer tells whether the number is even or odd, and the second tells it again. This is what is lost: [something is said twice][^grids].
 :::
+
+[^grids]: ![grids]
+  On the left the remainders modulo $4$ (rows) and $6$ (columns), on the right those modulo $3$ and $4$. A dark dot is a pair that occurs.
+
+::drills pairs-of-answers
 
 We have equality exactly when every pair of answers occurs, and this is the case exactly when $HK = G$. To check it one must know the elements of $HK$. Is there a test that uses only the two indices?
 
@@ -60,7 +69,7 @@ Let $m = [G : H]$ and $n = [G : K]$ be finite. Then $[G : H \cap K]$ is finite t
   The index from top to bottom is $m$ times something, and also $n$ times something.
 
 :::pause
-Suppose that $m$ and $n$ have no common factor. Then what can $[G : H \cap K]$ be?
+Suppose that $m$ and $n$ have no common factor except $1$. Then what can $[G : H \cap K]$ be?
 +++
 A number that is a multiple of $m$ and of $n$ is a multiple of $mn$, because $m$ and $n$ are coprime. So the index is at least $mn$. But we know that it is at most $mn$. So it is $mn$.
 :::
@@ -83,13 +92,30 @@ and $S_4 = DA_4 = DT$.
 
 So $D \cap A_4$ has $4$ elements and $D \cap T$ has $2$, and we did not have to look for them.
 
-*If $G = HK$, then the indices of $H$ and $K$ are coprime.* This is false.
+::drills coprime
+
+Now read the theorem backwards.
+
+:::pause no
+Let $G = HK$, with $H$ and $K$ of finite index. Must the two indices be coprime?
++++
+Two questions can be independent of each other although both have the same number of answers. The smallest example has two questions of two answers each.
+:::
 
 :::atom grp.cosets.false-converse-of-coprime-indices.witness | Two halves of a group of four
 Let $V = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$, and let $H = \lbrace e, a \rbrace$ and $K = \lbrace e, b \rbrace$. Both have index $2$, and $HK = V$.
 :::
 
-Here the first question tells whether $b$ occurs in an element, and the second whether $a$ does. Neither answer says anything about the other, although both have two values. In the integers this cannot happen: $m\mathbb{Z} + n\mathbb{Z}$ consists of the multiples of $\gcd(m, n)$, so there $HK = G$ does force the indices to be coprime.
+Here the first question tells whether $b$ occurs in an element, and the second whether $a$ does. [Neither answer][^four] says anything about the other, although both have two values. In the integers this cannot happen: $m\mathbb{Z} + n\mathbb{Z}$ consists of the multiples of $\gcd(m, n)$, so there $HK = G$ does force the indices to be coprime.
+
+[^four]: ![four]
+  The rows are the cosets of $H$, the columns those of $K$. Every place is filled, once.
+
+:::recall guess
+What would you say now? The two indices are enough to tell in one case. In which one?
+:::
+
+::drills fill
 
 ## Many questions
 
@@ -109,9 +135,11 @@ A coset $gD$ determines the list $(gH_1, \dots, gH_r)$. If $g$ and $g'$ give the
 For the second proof, take the intersection of the first two. It has finite index, at most $[G : H_1]\,[G : H_2]$. Intersect it with $H_3$, and so on. After $r - 1$ steps we are done.
 :::
 
+The two proofs do not show the same. The first one describes a coset of $D$ by a list, and this description works for infinitely many subgroups as well. The second one is built from finite steps.
+
 If every two of the indices are coprime, we have equality again, by the same argument: the index of $D$ is a multiple of each of them, and so of their product.
 
-What if there are infinitely many questions? The second proof takes one step after the other, and after each step the index is finite. This does not say that anything is finite at the end.
+What if there are infinitely many questions? The second proof takes one step after the other, and after each step the index is finite. This does not say that anything is finite at the end. The first proof still gives a list for each coset. But now there may be infinitely many lists.
 
 *The intersection of any number of subgroups of finite index has finite index.* This is false.
 
@@ -132,12 +160,26 @@ Take $n = |x - y| + 1$. It does not divide $x - y$, which is not $0$ and smaller
 No $n$ serves for all pairs, since $0$ and $n$ have the same remainder modulo $n$.
 :::
 
+::drills many-questions
+
 ## What to take with you
 
 - Think of the index as the number of answers to one question, "in which coset?". A chain makes the question sharper, and an intersection asks two at once.
 - A positive multiple of $mn$ that is at most $mn$ is $mn$. A bound from above and divisibility together often fix a number.
 - Coprime indices are enough for $G = HK$, but not necessary.
 - An induction over the number of subgroups reaches every finite number, and not infinity.
+
+:::write whole-proof proof | A proof from memory
+Let $H$ and $K$ be subgroups of a group $G$ with finite indices $m$ and $n$, and let $m$ and $n$ be coprime. Prove that $[G : H \cap K] = mn$, and then that $G = HK$.
++++ hint
+For the index you need a bound from above and a divisibility. For $G = HK$ count pairs of cosets.
++++
+Let $D = H \cap K$. Send $gD$ to the pair $(gH, gK)$. This does not depend on the choice of $g$ in its coset, because $D$ lies in $H$ and in $K$. If $(gH, gK) = (g'H, g'K)$, then $g^{-1}g'$ lies in $H$ and in $K$, so $gD = g'D$. So there are at most as many cosets of $D$ as pairs, and $[G : D] \le mn$.
+
+Along the chain $D \le H \le G$ we have $[G : D] = m\,[H : D]$, and along $D \le K \le G$ we have $[G : D] = n\,[K : D]$. So $[G : D]$ is a multiple of $m$ and of $n$. Since these are coprime, it is a multiple of $mn$. It is positive and at most $mn$, so it is $mn$.
+
+So different cosets of $D$ give different pairs, and there are as many cosets as pairs. Hence every pair occurs. Let $x$ be in $G$. The pair $(H, xK)$ occurs, so there is a $g$ with $gH = H$ and $gK = xK$. Then $g$ lies in $H$, and $x = gk$ for some $k$ in $K$. So $G = HK$.
+:::
 
 ## Problems
 

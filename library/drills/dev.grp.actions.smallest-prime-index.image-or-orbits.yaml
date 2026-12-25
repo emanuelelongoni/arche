@@ -1,0 +1,178 @@
+owner: dev.grp.actions.smallest-prime-index.image-or-orbits
+piles:
+- name: own-cosets
+  title: A subgroup moves its own cosets
+  show: 2
+  place: after normality seen on the cosets
+  note: '*Who moves, and what is moved?* The elements of $H$ move, and the left cosets of $H$ are moved. One coset always
+    stays in its place. What the others do depends on $H$.'
+  items:
+  - check: dev.grp.actions.smallest-prime-index.image-or-orbits.check-05
+    marks: {purpose: orbits-of-h-on-its-cosets, needs: [permutations], world: permutations, load: 2}
+  - id: dev.grp.actions.smallest-prime-index.image-or-orbits/what-h-does
+    marks: {purpose: orbits-of-h-on-its-cosets, capability: recognise, about: [grp.actions.normality-on-the-coset-space],
+      needs: [], world: any, load: 2, belief: All orbits of one group are equally large.}
+    form: choice
+    many: true
+    question: A finite subgroup $H$ of a group $G$ moves its own left cosets by $aH \mapsto haH$. What is sure to hold,
+      whatever $G$ and $H$ are?
+    options:
+    - $H$ leaves the coset $H$ in its place.
+    - The number of cosets in each orbit divides $|H|$.
+    - If $H$ leaves $aH$ in its place, then $a$ lies in $H$.
+    - If $|H| = 2$, then no orbit has more than two cosets.
+    - All orbits have the same number of cosets.
+    notes:
+    - ''
+    - ''
+    - What happens in an abelian group?
+    - ''
+    - One orbit is always known. How large is it?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'For $h$ in $H$ we have $hH = H$. The number of cosets in an orbit divides $|H|$. If $|H| = 2$, this number
+      is $1$ or $2$. But $H$ may leave $aH$ in its place although $a$ is not in $H$: in an abelian group it leaves all cosets
+      in their places. And in the group of permutations of $1, 2, 3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has an orbit
+      of one coset and an orbit of two.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallestPrime.lean
+      declaration: Arche.Drills.Items.SmallestPrime.what_h_does
+      scope: To be written.
+- name: two-limits
+  title: Two limits for an orbit
+  show: 1
+  place: after the smallest prime index
+  note: '*First the order of $H$.* It is the order of $G$ divided by the index. An orbit must fit among the cosets that
+    are left, and its size must divide $|H|$.'
+  items:
+  - id: dev.grp.actions.smallest-prime-index.image-or-orbits/largest-possible-orbit
+    marks: {purpose: two-limits-for-an-orbit, capability: apply, about: [grp.actions.smallest-prime-index], needs: [], world: any,
+      load: 2, belief: An orbit can have any size for which there is room.}
+    form: numbers
+    question: A subgroup $H$ of index $n$ in a finite group $G$ moves its left cosets. The coset $H$ stays. An orbit among
+      the other $n - 1$ cosets has a size that is at most $n - 1$ and divides $|H|$. What is the largest number with these
+      two properties?
+    rows:
+    - $|G| = 21$ and $n = 3$
+    - $|G| = 20$ and $n = 5$
+    - $|G| = 45$ and $n = 5$
+    - $|G| = 77$ and $n = 7$
+    answer:
+    - 1
+    - 4
+    - 3
+    - 1
+    explanation: 'The orders of $H$ are $7$, $4$, $9$ and $11$. In the first row at most $2$ cosets are left, and in the
+      last at most $6$. So only $1$ remains, and $H$ is normal in every such group. In the second row $4$ is at most $4$
+      and divides $4$. In the third the divisors of $9$ are $1$, $3$ and $9$, and at most $4$ cosets are left. If the number
+      is greater than $1$, nothing is decided: $H$ may be normal or not.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallestPrime.lean
+      declaration: Arche.Drills.Items.SmallestPrime.largest_possible_orbit
+      scope: To be written.
+- name: two-facts
+  title: What each fact excludes
+  show: 2
+  place: after the bound for the index of the core
+  note: '*Use the facts one at a time.* One of them bounds a prime from above, the other from below. Only together do they
+    leave nothing.'
+  items:
+  - check: dev.grp.actions.smallest-prime-index.image-or-orbits.check-04
+    marks: {purpose: one-prime-two-bounds, needs: [], world: any, load: 2}
+  - id: dev.grp.actions.smallest-prime-index.image-or-orbits/order-of-the-core
+    marks: {purpose: one-prime-two-bounds, capability: apply, about: [grp.actions.prime-index-quotient], needs: [], world: any,
+      load: 3, belief: 'Either the subgroup is normal, or its core is trivial.'}
+    form: choice
+    many: true
+    question: A subgroup $H$ with $14$ elements has index $5$ in a group $G$. Let $N$ be the core of $H$, the largest normal
+      subgroup of $G$ inside $H$. Which numbers can be the order of $N$, in a suitable group $G$?
+    options:
+    - $1$
+    - $2$
+    - $7$
+    - $14$
+    notes:
+    - 'Then $[H : N]$ would be $14$. Does it divide $24$?'
+    - 'Then $[H : N]$ would be $7$. Does it divide $24$?'
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: 'The index $[H : N]$ divides $4! = 24$ and $14$, so it is $1$ or $2$. Hence $|N|$ is $14$ or $7$. In an
+      abelian group $N = H$. The value $7$ occurs in the group of pairs $(x, y)$ of a symmetry $x$ of a regular pentagon
+      and a residue $y$ modulo $7$. There let $H$ consist of the pairs in which $x$ is $e$ or a given reflection.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallestPrime.lean
+      declaration: Arche.Drills.Items.SmallestPrime.order_of_the_core
+      scope: To be written.
+- name: no-prime-needed
+  title: When the index is not a prime
+  show: 2
+  place: after nothing in between
+  note: '*Look at the primes in $|H|$.* The index says how much room there is, the order of $H$ says which orbits are possible.
+    And ask of a prime index what it gives that other indices do not.'
+  items:
+  - id: dev.grp.actions.smallest-prime-index.image-or-orbits/primes-below-the-index
+    marks: {purpose: primes-below-the-index, capability: apply, about: [grp.actions.small-primes-missing-from-h], needs: [],
+      world: any, load: 2, belief: Only a prime index can force normality.}
+    form: choice
+    many: true
+    question: $H$ is a subgroup of index $n$ in a finite group $G$. In which cases must $H$ be normal, whatever the groups
+      are?
+    options:
+    - $|H| = 25$ and $n = 4$
+    - $|H| = 15$ and $n = 4$
+    - $|H| = 77$ and $n = 6$
+    - $|H| = 10$ and $n = 3$
+    - $|H| = 49$ and $n = 7$
+    notes:
+    - ''
+    - Could three cosets form an orbit?
+    - ''
+    - Could two cosets form an orbit?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'If no prime smaller than $n$ divides $|H|$, an orbit of $H$ on its other left cosets can only have size
+      $1$, and $H$ is normal. This is so for $25$ and $4$, for $77$ and $6$, and for $49$ and $7$. Now take pairs $(x, y)$
+      with $y$ a residue modulo $5$. If $x$ runs through the even permutations of $1, 2, 3, 4$, let $H$ consist of the pairs
+      in which $x$ is a power of $(1\,2\,3)$. It has $15$ elements and index $4$, and is not normal. If $x$ runs through
+      the permutations of $1, 2, 3$, take $x$ in $\lbrace e, (1\,2) \rbrace$: this gives $10$ elements and index $3$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallestPrime.lean
+      declaration: Arche.Drills.Items.SmallestPrime.primes_below_the_index
+      scope: To be written.
+  - id: dev.grp.actions.smallest-prime-index.image-or-orbits/index-four-between
+    marks: {purpose: nothing-in-between, capability: recognise, about: [grp.cosets.prime-index-maximal], needs: [], world: permutations,
+      load: 2, belief: A factor of the index is the index of some subgroup.}
+    form: yesno
+    question: If a subgroup $H$ has prime index in $G$, then no subgroup lies strictly between $H$ and $G$. Let $H$ have
+      index $4$. Must there be a subgroup strictly between $H$ and $G$?
+    answer: false
+    explanation: Let $G$ consist of all permutations of $1, 2, 3, 4$, and $H$ of those that leave $4$ in its place. The
+      index is $4$. A subgroup $M$ that is larger than $H$ contains some $g$ that carries $4$ to another number. The elements
+      of $H$ carry this number to each of $1$, $2$ and $3$. So $M$ carries $4$ to all four numbers. It contains the six
+      elements of $H$, which leave $4$ in its place, and so it has $4 \cdot 6 = 24$ elements.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SmallestPrime.lean
+      declaration: Arche.Drills.Items.SmallestPrime.index_four_between
+      scope: To be written.
+- name: it-breaks
+  title: Where the size is allowed
+  show: 1
+  place: after the heading on where the proofs break
+  note: '*A smaller prime is there.* Now an orbit of two is not forbidden. To see whether it occurs, one has to look at
+    the group.'
+  items:
+  - check: dev.grp.actions.smallest-prime-index.image-or-orbits.check-07
+    marks: {purpose: orbits-that-occur, needs: [], world: small, load: 3}

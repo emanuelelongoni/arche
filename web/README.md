@@ -69,10 +69,13 @@ Progress, comments, analytics, dark mode. What the owner sets up for accounts an
 
 A reader may ask for a review of an answer, typed or written by hand. A model looks for faults in it. It never says that an answer is correct. Only the readers named in `REVIEW_READERS` have reviews, until the reviewer has been measured, and nobody has them without `ANTHROPIC_API_KEY`.
 
-- `lib/review/exercise.ts` finds the question, a good answer and the rubric ([library/rubrics](../library/rubrics/README.md)) by the exercise's id. The browser sends only the id and what was typed.
+- `lib/review/exercise.ts` finds the question, a good answer and the rubric ([library/rubrics](../library/rubrics/README.md)) by the exercise's id. Where the library has no answer, the text before the exercise is sent too. The browser sends only the id and what was typed.
 - `lib/review/judge.ts` holds the instructions, the request to Claude and the checks on its reply. A remark must quote the answer; one that quotes something else is dropped. The outcome is worked out from the remarks that are left. A refusal, a reply cut short or one out of form is no review.
 - `app/api/review/route.ts` lets in who may ask, 20 times in 24 hours, and keeps each review with the answer it was about in the table `study_reviews`. Nothing that says who the reader is goes to Anthropic. Deleting everything in the account deletes the reviews too.
-- `components/study/Review.tsx` shows it with the renderer for readers' words, never with the one for the library, which lets HTML through.
+- Before its remarks the model lists what the answer only states, tests each entry and says whether it holds. A fact that it found false and then did not mention becomes an error (`withFacts`).
+- Slips of the pen are remarks of their own kind: the passage and how it should be. They have no weight in the outcome.
+- The instructions are kept by Anthropic for five minutes (prompt caching), so that a second review in that time costs less. The exercise and the answer are not marked for it.
+- `lib/study/marked.ts` puts the marks into the answer, and `components/study/Review.tsx` shows it with the renderer for readers' words, never with the one for the library, which lets HTML through.
 - `node scripts/eval-review.mjs` runs the same code on answers whose faults are known, and says first what that would cost. See [docs/proposals/ai-review](../docs/proposals/ai-review/README.md). Run it whenever the model or the instructions change.
 
 The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
@@ -85,7 +88,7 @@ The strokes are what is kept. What a model reads in them is a proposal beside th
 - `lib/handwriting/lines.ts` sorts the strokes into rows and ties each line that was read to the names of its strokes. A line stays as the reader left it for as long as its strokes stay. Any new or missing stroke makes the reading out of date.
 - `lib/handwriting/page.ts` draws the rows with numbers in the margin, in the browser. The model names the rows of each line, so nothing depends on it finding places in a picture.
 - `lib/handwriting/transcribe.ts` holds the instructions and the request, and `app/api/handwriting/route.ts` lets in who may ask, 40 times in 24 hours. Neither pictures nor words are kept there; the table `study_handwriting` counts the requests.
-- `components/study/InkRead.tsx` shows each line under its ink. Only confirmed words go to a review (`inWords`), and `Review.tsx` shows the ink of the passage a remark quotes.
+- `components/study/InkRead.tsx` shows each line under its ink. Only confirmed words go to a review (`inWords`), and `Review.tsx` marks the lines of ink that a remark is about.
 - `node scripts/measure-reading.mjs <copy>` counts what a reader had to put right, from a copy downloaded from the desk.
 
 ## The connector

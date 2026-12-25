@@ -14,6 +14,8 @@ export interface Exercise {
   question: string;
   answer: string;
   rubric?: Rubric;
+  /** What stands before the exercise on its page or in its reading, without pictures, drills and other exercises. */
+  before?: string;
 }
 
 let rubrics: Map<string, Rubric> | undefined;
@@ -32,6 +34,19 @@ const plain = (s: string) =>
     .replace(/\[([^\]]+)\]\[\^[^\]]+\]/g, "$1")
     .trim();
 
+/** The text that a reader has met before the exercise: it holds the words and the results that the question takes for granted. */
+const readBefore = (lines: string[]) =>
+  plain(
+    lines
+      .join("\n")
+      .replace(/^---\n[\s\S]*?\n---\n/, "")
+      .replace(/^:::(?:write|recall)\b[\s\S]*?^:::[ \t]*$/gm, "")
+      .replace(/^\[\^[^\]]+\]: !\[[^\]]*\](?:\([^)]*\))?[ \t]*$/gm, "")
+      .replace(/^::(?!:).*$/gm, "")
+      .replace(/^:::(?:atom|claim) \S+(?: \| (.*))?$/gm, (_, title?: string) => (title ? `**${title}**` : ""))
+      .replace(/^(?::::.*|\+\+\+.*)$/gm, ""),
+  ).replace(/\n{3,}/g, "\n\n");
+
 /** What stands in `:::write <name> …` on a page or in a reading: the question, hints, and one good answer. */
 function written(page: string, name: string): Omit<Exercise, "id"> | null {
   for (const folder of ["pages", "developments"]) {
@@ -41,7 +56,7 @@ function written(page: string, name: string): Omit<Exercise, "id"> | null {
     if (from < 0) continue;
     const text = lines.slice(from + 1, lines.findIndex((l, i) => i > from && l.trim() === ":::")).join("\n");
     const [question, ...rest] = text.split(/^(?=\+\+\+)/m);
-    return { question: plain(question), answer: plain(rest.filter((t) => !t.startsWith("+++ hint")).map((t) => t.slice(3)).join("\n")) };
+    return { before: readBefore(lines.slice(0, from)), question: plain(question), answer: plain(rest.filter((t) => !t.startsWith("+++ hint")).map((t) => t.slice(3)).join("\n")) };
   }
   return null;
 }

@@ -1,0 +1,30 @@
+id: top.dimension.opposite-points-collide
+kind: statement
+cluster: top-dimension
+status: draft
+title: Too few coordinates bring opposite points together
+gist: A continuous map to a space with fewer coordinates takes the same value at two opposite points of every small
+  sphere.
+body: |-
+  Let $1\le m<n$, let $U\subseteq\mathbb R^n$ be open and $f:U\to\mathbb R^m$ continuous.
+
+  (a) Let $c\in U$ and $r>0$ be such that the sphere $\{x:|x-c|=r\}$ lies in $U$. There is $v\in\mathbb R^n$ with $|v|=r$ and $f(c+v)=f(c-v)$.
+
+  (b) If $U$ is not empty, $f$ is not injective.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: read
+  reason: Know the theorem for a sphere and a space of the same dimension.
+relations:
+- relation: illuminates
+  target: top.dimension.invariance
+  reason: Part (b) is the statement about injective maps there, for target spaces with at least one coordinate; (a)
+    says which points have the same value.
+- relation: same-idea-as
+  target: ana.cont.changing-places
+  reason: For one coordinate two points change places on a circle; here all pairs of opposite points of a sphere take
+    the part of the moving pair.

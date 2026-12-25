@@ -1,0 +1,54 @@
+id: lin.second.reflections.proof-by-what-moves
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Count the dimensions that move
+gist: The number of reflections is the dimension of what moves, with two more in a case that needs at least that
+  much room.
+body: |-
+  *The idea*
+
+  Ask not whether $T$ can be done with $n$ reflections, but how many it needs. The answer depends on the space $W$ of all differences $Tv-v$, and it is never more than $n$.
+
+  *The argument*
+
+  *Step 1.* Every isometry is a product of at most $n$ reflections. Let $d$ be the dimension of $W=\{Tv-v:v\in V\}$. By [[lin.second.reflection-length]] $T$ is a product of $d$ reflections, and $d\le n$, or it is a product of $d+2$ reflections, and then $d+2\le n$.
+
+  *Step 2.* The map $-1$ is not a product of fewer than $n$ reflections. Here $Tv-v=-2v$, so $W=V$ and $d=n$. Use part (a) of the same theorem. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-one.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: lin.second.reflections
+steps:
+- id: s1
+  title: At most n
+  output: Every isometry is a product of at most $n$ reflections.
+- id: s2
+  title: The number is best possible
+  output: $-1$ is not a product of fewer than $n$ reflections.
+hypotheses:
+- hypothesis: $q$ is nondegenerate.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s1
+  - s2
+requires:
+- atom: lin.second.reflection-length
+  capability: apply
+  reason: It gives the exact number of reflections.
+lean:
+  path: lean/Arche/Lessons/LinearSecond/WhatMoves.lean
+  declaration: Arche.Lessons.LinearSecond.WhatMoves.reflections
+  scope: 'The full statement over every field with 1 + 1 ≠ 0, isotropic spaces and dimension 0 included, with the
+    quadratic form given as q(v) = B(v,v) for a symmetric nondegenerate B. The route of the prose: the certified
+    theorem on the exact number (ReflectionLength.lean) gives d or d + 2 reflections, and both numbers are at most
+    n; for -1 the differences -2v fill V, so part (a) gives n. The induction on n of Reflections.lean is not used.'

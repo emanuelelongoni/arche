@@ -27,7 +27,7 @@ export interface MemberIn {
   dev: string | null;
   gathered: boolean;
   /** Only their ids, unless one can go into a reading. */
-  atoms: (AtomIn | string)[];
+  atoms: AtomIn[] | number;
 }
 export interface InquiryIn {
   tree: string;
@@ -498,7 +498,7 @@ function climb(q: InquiryIn): Spot[] {
 // ── Level 0: the atoms of one development ────────────────────────────────────────────────────
 
 function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, screen: Screen, scene: Scene): Dev {
-  const atoms = m.atoms.map((a): AtomIn => (typeof a === "string" ? { id: a, kind: "", title: "", name: "", needs: [], on: null } : a));
+  const atoms = typeof m.atoms === "number" ? Array.from({ length: m.atoms }, (_, i): AtomIn => ({ id: `${m.handle}.${i}`, kind: "", title: "", name: "", needs: [], on: null })) : m.atoms;
   const mode = screen.tall ? "tall" : "wide";
   const r = chance(m.handle + (m.dev ?? ""));
   const size = FOOT[mode];

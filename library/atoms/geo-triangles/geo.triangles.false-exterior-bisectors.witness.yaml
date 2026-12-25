@@ -1,0 +1,53 @@
+id: geo.triangles.false-exterior-bisectors.witness
+kind: witness
+cluster: geo-triangles
+status: draft
+title: A triangle with the sides $19+\sqrt{41}$, $50$ and $40$
+gist: A triangle with three different sides and two equal exterior bisectors is found by setting one factor of an
+  identity equal to zero.
+body: |-
+  *The triangle*
+
+  Let $a=19+\sqrt{41}$, $b=50$ and $c=40$. So $a\approx25.4$. The sum of any two of these numbers is larger than the third, so there is a triangle with these sides, and the three sides are different.
+
+  *The exterior bisectors are equal*
+
+  The vectors $b(B-A)$ and $-c(C-A)$ have the same length $bc$, so their sum has the direction of the exterior bisector at $A$. This bisector meets the line $BC$ in $D=\frac{bB-cC}{b-c}$, and
+
+  $$|AD|^2=\frac{bc\,\bigl(a^2-(b-c)^2\bigr)}{(b-c)^2} .$$
+
+  With the numbers above this is $20\,\bigl((19+\sqrt{41})^2-100\bigr)=40\,(151+19\sqrt{41})$. In the same way
+
+  $$|BE|^2=\frac{ac\,\bigl(b^2-(a-c)^2\bigr)}{(a-c)^2} .$$
+
+  Here $(a-c)^2=(21-\sqrt{41})^2=482-42\sqrt{41}$. Multiply this by $40\,(151+19\sqrt{41})$: the result is $40\,(40064+2816\sqrt{41})$. And $a\,\bigl(b^2-(a-c)^2\bigr)=(19+\sqrt{41})(2018+42\sqrt{41})=40064+2816\sqrt{41}$. So $|BE|^2=40\,(151+19\sqrt{41})$ too, and the claim is false.
+
+  *Where the numbers come from*
+
+  In [[geo.triangles.steiner-lehmus.proof-by-factoring-the-difference]] the difference of the squared bisectors has the factor $Q=ab(a+b)+3abc+(a+b)c^2+c^3$. With $-c$ in the place of $c$ the same identity holds for the exterior bisectors. For $b=50$ and $c=40$ the factor becomes $50\,(a^2-38a+320)$, and one of its zeros is $19+\sqrt{41}$.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references:
+- geo.triangles.steiner-lehmus.proof-by-factoring-the-difference
+refutes: geo.triangles.false-exterior-bisectors
+parts:
+- id: the-triangle
+  title: The triangle
+- id: the-exterior-bisectors-are-equal
+  title: The exterior bisectors are equal
+- id: where-the-numbers-come-from
+  title: Where the numbers come from
+requires:
+- atom: geo.triangles.false-exterior-bisectors
+  capability: read
+  reason: Know the claim that is to be tested.
+lean:
+  path: lean/Arche/Lessons/Triangles/ExteriorBisectors.lean
+  declaration: Arche.Lessons.Triangles.ExteriorBisectors.witness
+  scope: Three points of the Euclidean plane, not on one line, with the sides 19+√41, 50 and 40, which are different;
+    D and E exist and are unique, and |AD|²=|BE|²=40(151+19√41). D is the point of the line BC for which AD makes
+    equal angles with AB and with the extension of CA beyond A; this is shown to be the line orthogonal to the interior
+    bisector. As in the prose, D=(bB-cC)/(b-c), and the length formula is proved for every triangle with b≠c. Separate
+    theorems of the file say that the claim is false (refuted), that the identity with -c for c is the one for the
+    exterior bisectors (exterior_identity), and where the numbers come from (origin).

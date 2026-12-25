@@ -1,0 +1,70 @@
+id: ana.cont.injective-monotone.proof-by-moving-a-pair
+kind: proof
+cluster: ana-continuity
+status: draft
+title: Move one pair of points to another
+gist: Any two points in order can be moved to any other two in order without meeting on the way, and the difference
+  of their values never vanishes.
+body: |-
+  *The idea*
+
+  A pair $x<y$ goes up if $f(x)<f(y)$, and down if $f(x)>f(y)$. We want all pairs to do the same. Take two pairs and move the first one to the second. The two points never meet on the way, so their values never agree, and the pair cannot change from up to down.
+
+  *The argument*
+
+  *Step 1.* For $x<y$ and $x'<y'$ in $[a,b]$ the numbers $f(y)-f(x)$ and $f(y')-f(x')$ have the same sign. For $0\le t\le1$ let
+  $$x_t=(1-t)x+tx',\qquad y_t=(1-t)y+ty'.$$
+  Both points lie in $[a,b]$, and $y_t-x_t=(1-t)(y-x)+t(y'-x')>0$. So $x_t\ne y_t$, and $h(t)=f(y_t)-f(x_t)$ is not $0$, because $f$ is injective. The function $h$ is continuous. By [[ana.cont.intermediate]] it cannot take a positive and a negative value without the value $0$. So $h(0)$ and $h(1)$ have the same sign.
+
+  *Step 2.* Part (a) holds. By the first step $f(y)-f(x)$ has the sign of $f(b)-f(a)$ for every pair $x<y$.
+
+  *Step 3.* Part (b) holds. Let $f$ be increasing. If $f$ is decreasing, apply the result to $-f$; the inverse of $-f$ is $t\mapsto f^{-1}(-t)$. All values lie in $[f(a),f(b)]$, and all numbers of this interval are values by [[ana.cont.intermediate]]. Let $t_0=f(x_0)$ and $\varepsilon>0$. If $x_0-\varepsilon\ge a$, then $f(x_0-\varepsilon)<t_0$, and $f^{-1}(t)>x_0-\varepsilon$ for all $t>f(x_0-\varepsilon)$ in the interval. If $x_0-\varepsilon<a$, this holds for all $t$. The same is true on the other side. So $|f^{-1}(t)-x_0|<\varepsilon$ for all $t$ close to $t_0$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references: []
+proves: ana.cont.injective-monotone
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: All pairs go the same way
+  output: For $x<y$ and $x'<y'$ in $[a,b]$ the numbers $f(y)-f(x)$ and $f(y')-f(x')$ have the same sign.
+- id: s2
+  title: The function is monotone
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The inverse function
+  output: Part (b) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $f$ is injective.
+  used_in:
+  - s1
+techniques:
+- atom: tech.move-a-pair-that-never-meets
+  citation: Step 1
+  span:
+  - s1
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that is never zero on an interval keeps its sign.
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/MovingPair.lean
+  declaration: Arche.Lessons.ContinuousFunctions.MovingPair.orderInverse
+  scope: 'The full statement for a < b and f continuous and injective on [a, b]. Part (a) follows the prose: sameSign
+    moves the first pair steadily to the second, the two points keep their order, the difference of the values is
+    never 0, and the intermediate value theorem (from Mathlib) keeps its sign; order compares every pair with the
+    pair a, b. For part (b), the image and the continuous inverse, where the prose has the same argument as the
+    other proof, the certificate takes the result from Injective.lean.'

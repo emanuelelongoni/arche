@@ -223,6 +223,9 @@
   margin-top: 6px;
   max-width: 40rem;
 }
+.page #reach .atom__body {
+  max-width: 40rem;
+}
 
 /* The statement among its neighbours. Up is stronger, down is weaker. */
 .compass {
@@ -1102,32 +1105,182 @@ ul.finder {
   font-size: 14px;
   color: var(--ink-3);
 }
-/* Nothing that a remark contains can reach out of it. */
+/* ── An answer given back ────────────────────────────────────────────────────────────────── */
+/* The learner's work on its own paper, and what the reviewer says in red beside it. Nothing that a
+   remark contains can reach out of it. */
 .review {
   contain: paint;
-  margin-top: 18px;
-  padding: 14px 18px;
-  background: var(--air-2);
+  container: review / inline-size;
+  clear: right;
+  margin-top: 22px;
+  background: var(--air);
   border: var(--hairline) solid var(--rule-strong);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
 }
-.page .review p {
-  margin: 0 0 6px;
+.review__in {
+  padding: 18px 20px 14px;
 }
-.review__remark {
-  margin-top: 14px;
+.redpen {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--redpen);
+}
+.page .redpen p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.page .redpen p + p {
+  margin-top: 6px;
+}
+/* Letters and figures by the same hand; the signs it does not have stay as they are. */
+.page .redpen .katex {
+  font-size: 1em;
+  font-family: var(--font-hand), KaTeX_Main, serif;
+}
+.redpen .katex :is(.mathnormal, .mathbf, .mathit) {
+  font-family: var(--font-hand), KaTeX_Math, serif;
+}
+.redpen .katex-display {
   overflow-x: auto;
+  margin: 4px 0;
 }
-.page .review__kind {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-3);
+.review .review__says {
+  margin: 0 0 10px;
 }
-.page .review blockquote {
-  margin: 0 0 6px;
-  padding-left: 12px;
-  border-left: 2px solid var(--rule-strong);
-  color: var(--ink-3);
+.paper {
+  line-height: 2.15;
+}
+.paper__p {
+  margin-bottom: 14px;
+}
+.paper__p::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.paper .katex-display {
+  margin: 0.3em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* Drawn as a background, since a line under the text would leave the formulas out. */
+.mark {
+  padding-bottom: 5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6'%3E%3Cpath d='M0 3.4C14 1.8 24 4.6 40 3.2S66 2 82 3.6s26 1 38-.2' fill='none' stroke='%23b8261c' stroke-width='1.7'/%3E%3C/svg%3E") 0 100% / 120px 6px repeat-x;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mark--gap,
+.mark--unclear {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M1 3.4c2-.6 4-.5 6 0' fill='none' stroke='%23b8261c' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 12px 6px;
+}
+.paper__sign {
+  margin: 0 1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.paper__no {
+  display: inline-block;
+  min-width: 21px;
+  margin-left: 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 50% 46% 52% 48%;
+  font-size: 18px;
+  line-height: 18px;
+  text-align: center;
+}
+.slip {
+  white-space: nowrap;
+}
+.slip rt {
+  font-size: 21px;
+  line-height: 0.9;
+  ruby-align: center;
+}
+.slip del {
+  text-decoration: none;
+  background: linear-gradient(-3deg, transparent calc(50% - 0.9px), var(--redpen) calc(50% - 0.7px) calc(50% + 0.7px), transparent calc(50% + 0.9px));
+}
+.paper__ink {
+  margin: 0 0 14px;
+}
+.paper__ink .handview {
+  max-width: 100%;
+}
+.paper__ink > .mark {
+  display: inline-block;
+  max-width: 100%;
+}
+/* The words begin beside their number. */
+.paper__note :is(.paper__no, p) {
+  margin: 0 4px 0 0;
+}
+.page .paper__note p:first-child {
+  display: inline;
+}
+.page .paper__note p + p {
+  display: block;
+}
+.paper__ink > .slip {
+  margin-left: 18px;
+}
+.paper__quote {
+  display: block;
+  font: italic 15px/1.35 var(--font-body);
+  opacity: 0.85;
+}
+/* Between the lines: a float as wide as the paper goes under the line its passage ends on, and the
+   line itself runs on. In a margin, where there is one: beside that line. */
+.paper__note {
+  display: block;
+  float: left;
+  clear: both;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 2px 0 12px;
+  padding-left: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.paper__note--end {
+  float: none;
+  padding-left: 0;
+}
+@container review (min-width: 640px) {
+  .review__in {
+    padding: 22px 28px 16px;
+  }
+  .paper {
+    padding-right: 268px;
+    background: linear-gradient(90deg, transparent calc(100% - 253px), color-mix(in srgb, var(--redpen) 45%, transparent) 0 calc(100% - 252px), transparent 0);
+  }
+  .paper::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  .paper__p::after {
+    content: none;
+  }
+  .paper__note:not(.paper__note--end) {
+    float: right;
+    clear: right;
+    width: 236px;
+    margin: 6px -268px 14px 0;
+    padding-left: 0;
+  }
+}
+@media (min-width: 1000px) {
+  .page--reading .review {
+    margin-right: calc(-1 * (var(--gap) + var(--aside)));
+  }
+}
+.review__foot {
+  clear: both;
 }
 
 /* ── A live object ───────────────────────────────────────────────────────────────────────── */

@@ -1,0 +1,30 @@
+id: ana.cont.changing-places
+kind: statement
+cluster: ana-continuity
+status: draft
+title: Two points that change places
+gist: If two points of a space can be exchanged without meeting, the space has no continuous injective function to
+  the real line.
+body: |-
+  Let $X$ be a topological space and $f:X\to\mathbb R$ continuous.
+
+  (a) Let $p,q:[0,1]\to X$ be continuous with $q(0)=p(1)$ and $q(1)=p(0)$. Then $f(p(t))=f(q(t))$ for some $t\in[0,1]$.
+
+  (b) Suppose that two points of $X$ can change places without meeting: there are $p$ and $q$ as in (a) with $p(t)\ne q(t)$ for all $t$. Then $f$ is not injective.
+
+  (c) This is possible in the circle, in $\mathbb R^n$ for $n\ge2$, and in the tripod, which consists of three segments with one common end and no other common points. So none of these spaces has a continuous injective function to $\mathbb R$.
+
+  (d) In an interval it is not possible.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Know what a continuous map between spaces is.
+relations:
+- relation: same-idea-as
+  target: ana.cont.injective-monotone
+  reason: Both follow the difference of two values while two points move without meeting; in the interval this gives
+    a direction, and an exchange gives a contradiction.

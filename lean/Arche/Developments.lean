@@ -72,6 +72,16 @@ import Arche.Developments.EquationsOfASubspace.Claim3
 import Arche.Developments.EquationsOfASubspace.Claim4
 import Arche.Developments.EquationsOfASubspace.Claim5
 import Arche.Developments.EquationsOfASubspace.Claim6
+import Arche.Developments.EverySecondNumber.Claim1
+import Arche.Developments.EverySecondNumber.Claim10
+import Arche.Developments.EverySecondNumber.Claim2
+import Arche.Developments.EverySecondNumber.Claim3
+import Arche.Developments.EverySecondNumber.Claim4
+import Arche.Developments.EverySecondNumber.Claim5
+import Arche.Developments.EverySecondNumber.Claim6
+import Arche.Developments.EverySecondNumber.Claim7
+import Arche.Developments.EverySecondNumber.Claim8
+import Arche.Developments.EverySecondNumber.Claim9
 import Arche.Developments.FallingRanks.Claim1
 import Arche.Developments.FallingRanks.Claim2
 import Arche.Developments.FallingRanks.Claim3

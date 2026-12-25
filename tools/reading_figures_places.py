@@ -81,3 +81,30 @@ with Fig("stem", 262) as f:
             f.text(to + (-10 if i == 0 else 10), up + 4, str(r), "end" if i == 0 else "start", 13)
         f.text(16, up + 4, f"mod {m}", "start", 11)
         lives, x, y = good[0], nxt, up
+
+
+# ---------------------------------------------------------------- when z^2 = ax^2 + by^2 has only the solution zero
+page("dev.nt.quadratic.formulas.every-second-number")
+
+
+def symbol(a, b, p):
+    """(a, b)_p for integers other than 0, by the formulas."""
+    i, j = exponent(p, a), exponent(p, b)
+    u, w = a // p ** i, b // p ** j
+    if p == 2:
+        e, o = (lambda n: n % 4 != 1), (lambda n: n % 8 not in (1, 7))
+        return (-1) ** (e(u) * e(w) + i * o(w) + j * o(u))
+    square = lambda n: 1 if pow(n % p, (p - 1) // 2, p) == 1 else -1
+    return (-1) ** (i * j * (p - 1) // 2) * square(u) ** j * square(w) ** i
+
+
+with Fig("tables", 328) as f:
+    for p, top, side, classes in ((3, 22, 21, (1, -1, 3, -3)), (2, 136, 23, (1, 5, -1, -5, 2, 10, -2, -10))):
+        left = 48
+        for i, a in enumerate(classes):
+            f.text(left + side * i + side / 2, top - 5, str(a).replace("-", "−"), size=11)
+            f.text(left - 8, top + side * i + side / 2 + 4, str(a).replace("-", "−"), "end", 11)
+            assert sum(symbol(a, b, p) == -1 for b in classes) in ((0,) if i == 0 else (len(classes) // 2,))
+            for j, b in enumerate(classes):
+                x, y = left + side * j + 1, top + side * i + 1
+                f.raw(f'<rect x="{x}" y="{y}" width="{side - 2}" height="{side - 2}" rx="2" class="{"a" if symbol(a, b, p) == -1 else "wash"}"/>')

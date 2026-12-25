@@ -42,6 +42,7 @@ import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
+import Arche.Drills.Items.EverySecondNumber
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare

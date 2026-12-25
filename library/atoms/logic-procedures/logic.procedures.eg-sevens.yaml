@@ -1,0 +1,34 @@
+id: logic.procedures.eg-sevens
+kind: example
+cluster: logic-procedures
+status: draft
+title: A decidable question that nobody can answer
+gist: There is a program that is always right about rows of sevens in the digits of pi, although nobody knows which
+  program it is.
+body: |-
+  Let $S$ be the set of all $n\in\mathbb N$ such that somewhere in the decimal expansion of $\pi$ there are $n$ digits $7$ in a row.
+
+  *It is decidable*
+
+  If $n+1\in S$, then $n\in S$, because a row of $n+1$ sevens contains a row of $n$ sevens. So there are only two possibilities. Either $S=\mathbb N$, and the program that always says yes is right. Or some $m$ is not in $S$. Then no $k\ge m$ is in $S$, and $S=\{0,1,\ldots,c\}$ for some $c$. In this case the program that says yes exactly for $n\le c$ is right. In each case there is a program that decides $S$.
+
+  *What is not known*
+
+  The proof does not say which of these programs is the right one. It uses nothing about $\pi$, not even that its digits can be computed. The same argument holds for every set $S\subseteq\mathbb N$ that contains with $n+1$ also $n$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: recognise
+  reason: Decidable means that some program gives the right answers.
+relations:
+- relation: non-example-of
+  target: logic.diagonal.halting
+  reason: That an answer is not known does not make a question undecidable.
+parts:
+- id: it-is-decidable
+  title: It is decidable
+- id: what-is-not-known
+  title: What is not known

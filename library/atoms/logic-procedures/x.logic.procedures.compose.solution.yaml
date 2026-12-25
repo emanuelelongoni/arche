@@ -1,0 +1,40 @@
+id: x.logic.procedures.compose.solution
+kind: solution
+cluster: logic-procedures
+status: draft
+title: Run them, and build the numbers in
+gist: The universal program carries out both computations, and the two numbers become a part of the program.
+body: |-
+  *The answer*
+
+  (a) Build the pair of $d$ and $e$ into the program that first runs $\varphi_d$ and then $\varphi_e$. (b) Take a number of the universal function.
+
+  *The argument*
+
+  *Step 1.* The function $c$ in (a) exists. The partial function $g(\langle d,e\rangle,x)=\varphi_e(\varphi_d(x))$ is computable, since $(e,x)\mapsto\varphi_e(x)$ is computable by part (a) of [[logic.diagonal.universal]], and compositions are computable. By part (b) there is a total computable $s$ with $\varphi_{s(z)}(x)=g(z,x)$. Let $c(d,e)=s(\langle d,e\rangle)$.
+
+  *Step 2.* The number $u$ in (b) exists. The partial function that sends $z=\langle e,x\rangle$ to $\varphi_e(x)$ is computable, because $e$ and $x$ can be computed from $z$. So it is in the list. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.procedures.compose
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: One program carries out all others, and an input can be built in.
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Compositions are computable, and pairs are represented by numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $c$ in (a) exists.
+  title: The composition
+- id: s2
+  output: The number $u$ in (b) exists.
+  title: One number for the universal program

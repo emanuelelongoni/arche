@@ -1,0 +1,20 @@
+id: logic.procedures.in-order
+kind: statement
+cluster: logic-procedures
+status: draft
+title: A list in order decides
+gist: A set can be decided exactly if a program can list it without ever going back.
+body: A nonempty set $S\subseteq\mathbb N$ is decidable if and only if it is the set of values of a total computable
+  function $f:\mathbb N\to\mathbb N$ with $f(n)\le f(n+1)$ for all $n$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Compare with sets that a program can list in any order.
+relations:
+- relation: contrasts-with
+  target: logic.diagonal.listable
+  reason: Without the order one gets all listable sets.

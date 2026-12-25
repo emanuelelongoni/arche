@@ -1,0 +1,58 @@
+id: x.logic.procedures.four-questions.solution
+kind: solution
+cluster: logic-procedures
+status: draft
+title: From a clock to a question that never settles
+gist: The first is decided by a clock, two can be confirmed on one side, and the last on neither side.
+body: |-
+  *The answer*
+
+  (a) Decidable. (b) Not decidable, but listable. (c) Not decidable, not listable, but the complement is listable. (d) Neither the set nor its complement is listable.
+
+  *The argument*
+
+  Let $T$ be the function of [[logic.diagonal.universal]] and $K$ the set of all $x$ for which $\varphi_x(x)$ is defined. By [[logic.diagonal.halting-listable]] $\mathbb N\setminus K$ is not listable. By [[logic.procedures.reduction]] no set to which it is reducible is listable.
+
+  *Step 1.* The set in (a) is decidable. One computes $T(e,0,100)$ and looks whether it is greater than $0$.
+
+  *Step 2.* The set in (b) is listable and not decidable. It is the domain of the computable partial function $e\mapsto\varphi_e(0)$. Let $s$ be total and computable with $\varphi_{s(x)}(y)=\varphi_x(x)$ for all $y$. Then $\varphi_{s(x)}(0)$ is not defined if and only if $x\notin K$. So the complement of the set is not listable.
+
+  *Step 3.* The complement of the set in (c) is listable, and the set itself is not. A value greater than $100$ shows itself, since $T(e,x,t)>101$ for some $x$ and $t$. So the complement is listable by [[logic.procedures.together]]. Let $r$ be total and computable such that $\varphi_{r(x)}(y)=101$ if $\varphi_x(x)$ is defined, and not defined otherwise. Then $\varphi_{r(x)}$ has no value greater than $100$ if and only if $x\notin K$.
+
+  *Step 4.* Neither the set in (d) nor its complement is listable. With $s$ as in Step 2, $\varphi_{s(x)}$ is defined everywhere if $x\in K$ and nowhere if $x\notin K$. So it is defined at finitely many places if and only if $x\notin K$. Let $q$ be total and computable such that $\varphi_{q(x)}(y)=0$ if $T(x,x,y)=0$, and not defined otherwise. If $x\notin K$, this is defined everywhere. If $x\in K$, then $T(x,x,y)>0$ for all large $y$, so it is defined at finitely many places only. So it is defined at infinitely many places if and only if $x\notin K$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.procedures.four-questions
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: It gives the clock and builds numbers into programs.
+- atom: logic.procedures.reduction
+  capability: apply
+  reason: Translations from the complement of K show that a set is not listable.
+- atom: logic.procedures.together
+  capability: apply
+  reason: A search over inputs and times lists the harmful cases.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: The complement of K is not listable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set in (a) is decidable.
+  title: Within a hundred steps
+- id: s2
+  output: The set in (b) is listable and not decidable.
+  title: Defined at zero
+- id: s3
+  output: The complement of the set in (c) is listable, and the set itself is not.
+  title: Only small values
+- id: s4
+  output: Neither the set in (d) nor its complement is listable.
+  title: Finitely many places

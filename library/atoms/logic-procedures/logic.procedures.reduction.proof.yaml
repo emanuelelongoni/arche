@@ -1,0 +1,44 @@
+id: logic.procedures.reduction.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: First translate, then ask
+gist: Composition with the translation proves three parts, and the last part writes the question into a program.
+body: |-
+  *The argument*
+
+  *Step 1.* Parts (a), (b) and (c) hold. If $c$ is the computable function that is $1$ on $R$ and $0$ outside, then $c\circ h$ does the same for $S$. If $R$ is the domain of the computable partial function $g$, then $S$ is the domain of $g\circ h$. So $S$ is listable by [[logic.diagonal.listable]]. Part (c) is the definition, with both sides negated.
+
+  *Step 2.* If $A$ is listable, then it is reducible to $K$. Let $A$ be the domain of the computable partial function $g$. The function $(x,y)\mapsto g(x)$ is computable. By [[logic.diagonal.universal]] there is a total computable $s$ with $\varphi_{s(x)}(y)=g(x)$ for all $x,y$. So $\varphi_{s(x)}(s(x))$ is defined if and only if $x\in A$. This means that $s(x)\in K$ if and only if $x\in A$.
+
+  *Step 3.* If $A$ is reducible to $K$, then it is listable. The set $K$ is listable by [[logic.diagonal.halting-listable]]. Use Step 1. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.reduction
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Listable sets are the domains of computable partial functions.
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: An input can be built into a program by a computable function.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: The set K is listable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a), (b) and (c) hold.
+  title: Composition
+- id: s2
+  output: If $A$ is listable, then it is reducible to $K$.
+  title: Every listable set is reducible to K
+- id: s3
+  output: If $A$ is reducible to $K$, then it is listable.
+  title: The converse
+  after:
+  - s1

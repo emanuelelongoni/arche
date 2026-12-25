@@ -1,0 +1,37 @@
+id: logic.procedures.false-wrong-way.witness
+kind: witness
+cluster: logic-procedures
+status: draft
+title: Always ask the same question
+gist: An easy question can be translated into a hard one by using only two cases of it.
+body: |-
+  Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. Let $e_0$ be a number of the partial function that is defined nowhere. Then $e_0\notin K$. The constant function $h(x)=e_0$ is computable, and $x\in\varnothing$ if and only if $h(x)\in K$, since both are false. So $\varnothing$ is reducible to $K$. The set $\varnothing$ is decidable, and $K$ is not.
+
+  *Every easy question*
+
+  Let $S$ be any decidable set. Take also a number $e_1\in K$, for example a number of a constant function. The function that sends $x\in S$ to $e_1$ and $x\notin S$ to $e_0$ is computable. So every decidable set is reducible to $K$. The translation itself has done all the work.
+
+  *What is true*
+
+  If $R$ is decidable, then so is $S$ [[logic.procedures.reduction]]. To prove that $R$ is not decidable, one translates a question that is known to be undecidable into the question about $R$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.procedures.false-wrong-way
+requires:
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: It gives a set that is not decidable.
+- atom: logic.procedures.reducible
+  capability: apply
+  reason: A constant function is a translation of the empty set.
+relations:
+- relation: contrasts-with
+  target: logic.procedures.reduction
+  reason: In the other direction the conclusion is right.
+parts:
+- id: every-easy-question
+  title: Every easy question
+- id: what-is-true
+  title: What is true

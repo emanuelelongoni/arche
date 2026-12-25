@@ -1,0 +1,34 @@
+id: logic.procedures.no-completion.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: The completed function meets its own number
+gist: A completion would have a number, and there it would have to differ from itself.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[logic.diagonal.universal]] the partial function $x\mapsto\varphi_x(x)$ is computable, and so is $\psi$. Let $f$ be total and computable, and let $e$ be a number with $\varphi_e=f$. Then $\varphi_e(e)=f(e)$ is defined, so $\psi(e)$ is defined, and $\psi(e)=f(e)+1\ne f(e)$.
+
+  *Step 2.* Part (b) holds. Let $\theta(x)=1$ if $\varphi_x(x)=0$, let $\theta(x)=0$ if $\varphi_x(x)=1$, and let $\theta(x)$ not be defined in all other cases. This is computable. Suppose that a total computable function $f$ has the same values as $\theta$ wherever $\theta$ is defined. Let $C$ be the set of all $x$ with $f(x)=1$. It is decidable, it contains all $x$ with $\varphi_x(x)=0$, and it contains no $x$ with $\varphi_x(x)=1$. By [[logic.diagonal.inseparable]] there is no such set. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.no-completion
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: It makes the diagonal computable and gives a number to the completion.
+- atom: logic.diagonal.inseparable
+  capability: apply
+  reason: A completion with two values would separate the two sets of this theorem.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The diagonal
+- id: s2
+  output: Part (b) holds.
+  title: Two values

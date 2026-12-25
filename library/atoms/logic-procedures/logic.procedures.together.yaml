@@ -1,0 +1,23 @@
+id: logic.procedures.together
+kind: statement
+cluster: logic-procedures
+status: draft
+title: Watching many programs at once
+gist: Sets that a program can list may be united, intersected and projected, but not turned into their complements.
+body: |-
+  (a) If $S,S'\subseteq\mathbb N$ are listable, then so are $S\cup S'$ and $S\cap S'$.
+
+  (b) If $R$ is a listable set of pairs, then the set of all $x$ for which there is $y$ with $(x,y)\in R$ is listable.
+
+  (c) There is a listable set whose complement is not listable.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Know listable sets.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Pairs are represented by numbers.

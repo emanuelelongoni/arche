@@ -1,0 +1,40 @@
+id: logic.procedures.together.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: Give every candidate a little time
+gist: A search over pairs consisting of a candidate and a time never gets stuck on one candidate.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[logic.diagonal.listable]] there are decidable sets $Q,Q'$ of pairs such that $x\in S$ if and only if $(x,t)\in Q$ for some $t$, and the same for $S'$ and $Q'$. Then $x\in S\cup S'$ if and only if $(x,t)\in Q\cup Q'$ for some $t$, and $Q\cup Q'$ is decidable. For the intersection let $S$ and $S'$ be the domains of the computable partial functions $g$ and $g'$. The function $x\mapsto g(x)+g'(x)$, defined where both are defined, is computable, and its domain is $S\cap S'$.
+
+  *Step 2.* Part (b) holds. There is a decidable set $Q$ such that $(x,y)\in R$ if and only if $((x,y),t)\in Q$ for some $t$. So $x$ belongs to the new set if and only if there is a number $z$ that represents a pair $(y,t)$ with $((x,y),t)\in Q$. The set of these $(x,z)$ is decidable. Use [[logic.diagonal.listable]] again.
+
+  *Step 3.* Part (c) holds. The set $K$ of all $e$ for which $\varphi_e(e)$ is defined is listable, and its complement is not, by [[logic.diagonal.halting-listable]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.together
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Listable sets are the domains of computable partial functions, and they are given by a decidable set of
+    pairs.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: It gives the example for part (c).
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Union and intersection
+- id: s2
+  output: Part (b) holds.
+  title: Projection
+- id: s3
+  output: Part (c) holds.
+  title: Complement

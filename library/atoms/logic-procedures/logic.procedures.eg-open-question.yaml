@@ -1,0 +1,34 @@
+id: logic.procedures.eg-open-question
+kind: example
+cluster: logic-procedures
+status: draft
+title: Goldbach's conjecture is about one program
+gist: A search for a counterexample stops exactly if a conjecture is false.
+body: |-
+  Let $P\subseteq\mathbb N$ be a decidable set. Consider the program that ignores its input, tests $0,1,2,\ldots$ one after the other, and stops at the first $n$ that is not in $P$. It computes a partial function, so there is a number $e$ such that for every input $x$
+  $$\varphi_e(x)\text{ is defined}\iff\text{there is }n\in\mathbb N\text{ with }n\notin P.$$
+  Each single test comes to an end, because $P$ is decidable. So the program goes on for ever exactly if $P=\mathbb N$.
+
+  *A conjecture*
+
+  Let $P$ be the set of all $n$ such that $2n+4$ is a sum of two prime numbers. One can decide this for every $n$, since there are only finitely many pairs to try. Goldbach's conjecture says that $P=\mathbb N$. It is not known whether it is true. It is true exactly if the program for this $P$ never stops.
+
+  *What follows*
+
+  A program that decides for all $e$ and $x$ whether $\varphi_e(x)$ is defined would answer this question and every other one of this form. There is no such program [[logic.diagonal.halting]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Each computable partial function has a number in the list.
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: A search looks for the least number with a decidable property.
+parts:
+- id: a-conjecture
+  title: A conjecture
+- id: what-follows
+  title: What follows

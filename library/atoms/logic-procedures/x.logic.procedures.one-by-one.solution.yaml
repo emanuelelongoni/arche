@@ -1,0 +1,44 @@
+id: x.logic.procedures.one-by-one.solution
+kind: solution
+cluster: logic-procedures
+status: draft
+title: A program for each case is not a program for all cases
+gist: A single yes or no hides in each row.
+body: |-
+  *The answer*
+
+  Three times no.
+
+  *The argument*
+
+  Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. It is not decidable by [[logic.diagonal.halting]].
+
+  *Step 1.* The set in (a) need not be decidable. Let $S_n=\mathbb N$ if $n\in K$, and $S_n=\varnothing$ otherwise. Each $S_n$ is decidable. If the set of the pairs $(n,x)$ with $x\in S_n$ were decidable, one could ask whether $(n,0)$ belongs to it. The answer is yes if and only if $n\in K$, so $K$ would be decidable.
+
+  *Step 2.* The union in (b) need not be decidable. Let $S_n=\{n\}$ if $n\in K$, and $S_n=\varnothing$ otherwise. Each $S_n$ is finite, so it is decidable. The union is $K$.
+
+  *Step 3.* The function in (c) need not be computable. Let $f$ be $1$ on $K$ and $0$ outside. For every $N$ the function that agrees with $f$ on $0,\ldots,N$ and is $0$ afterwards is computable, since it differs from $0$ only at finitely many places. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.procedures.one-by-one
+requires:
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: It gives a set that is not decidable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set in (a) need not be decidable.
+  title: The table
+- id: s2
+  output: The union in (b) need not be decidable.
+  title: The union
+- id: s3
+  output: The function in (c) need not be computable.
+  title: Beginnings of a function

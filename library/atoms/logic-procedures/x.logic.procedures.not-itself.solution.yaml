@@ -1,0 +1,40 @@
+id: x.logic.procedures.not-itself.solution
+kind: solution
+cluster: logic-procedures
+status: draft
+title: Listable on one side only
+gist: A translation from a set to its complement would make both of them listable.
+body: |-
+  *The answer*
+
+  (b) If $S$ is neither empty nor $\mathbb N$, to all $R$ except $\varnothing$ and $\mathbb N$. The empty set is reducible to all $R\ne\mathbb N$, and $\mathbb N$ to all $R\ne\varnothing$.
+
+  *The argument*
+
+  *Step 1.* Neither $K$ nor $\mathbb N\setminus K$ is reducible to the other. If $\mathbb N\setminus K$ were reducible to $K$, it would be listable by [[logic.procedures.reduction]], since $K$ is. It is not by [[logic.diagonal.halting-listable]]. If $K$ were reducible to $\mathbb N\setminus K$ by $h$, then by part (c) of [[logic.procedures.reduction]] the same $h$ would reduce $\mathbb N\setminus K$ to $K$.
+
+  *Step 2.* The answer to (b) is right. Let $S$ be decidable. Suppose that $R$ has an element $r$ and that some $q$ is not in $R$. The function that sends $x\in S$ to $r$ and $x\notin S$ to $q$ is computable and reduces $S$ to $R$. If $R=\varnothing$, then $h(x)\in R$ is never true, so only $S=\varnothing$ is reducible to $R$. If $R=\mathbb N$, it is always true, so only $S=\mathbb N$ is. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.procedures.not-itself
+requires:
+- atom: logic.procedures.reduction
+  capability: apply
+  reason: It carries listability from the second set to the first.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: The set K is listable and its complement is not.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Neither $K$ nor $\mathbb N\setminus K$ is reducible to the other.
+  title: A set and its complement
+- id: s2
+  output: The answer to (b) is right.
+  title: From a decidable set

@@ -361,3 +361,16 @@ import Arche.Developments.DistancesAlone.Claim10
 import Arche.Developments.DistancesAlone.Claim11
 import Arche.Developments.DistancesAlone.Claim12
 import Arche.Developments.DistancesAlone.Claim13
+import Arche.Developments.WhatFixedPointsKnow.Claim1
+import Arche.Developments.WhatFixedPointsKnow.Claim2
+import Arche.Developments.WhatFixedPointsKnow.Claim3
+import Arche.Developments.WhatFixedPointsKnow.Claim4
+import Arche.Developments.WhatFixedPointsKnow.Claim5
+import Arche.Developments.WhatFixedPointsKnow.Claim6
+import Arche.Developments.WhatFixedPointsKnow.Claim7
+import Arche.Developments.WhatFixedPointsKnow.Claim8
+import Arche.Developments.WhatFixedPointsKnow.Claim9
+import Arche.Developments.WhatFixedPointsKnow.Claim10
+import Arche.Developments.WhatFixedPointsKnow.Claim11
+import Arche.Developments.WhatFixedPointsKnow.Claim12
+import Arche.Developments.WhatFixedPointsKnow.Claim13

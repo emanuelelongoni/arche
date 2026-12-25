@@ -1,0 +1,60 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions assert are in lean/Arche/Drills/Claims/:
+# WholeDistances.lean and MirrorsAndStrips.lean.
+- id: whole-distances
+  title: Only whole distances
+  question: |-
+    Somebody wants to place trees in the plane so that the distance between any two of them is a whole number of metres.
+
+    1. Place four trees, no three on a line. Then place five that are not all on one line.
+    2. Is it possible with a hundred trees that are not all on one line? And if no three may be on a line?
+    3. On a line there is room for infinitely many. Is there an infinite set with whole distances that does *not* lie on a line?
+    4. Now allow fractions, too, such as $\frac{7}{5}$. Which of your answers change, and which step of your proofs is lost?
+    5. Try to find sets with whole distances in which no three points are on a line and no four on a circle. How far do you get?
+  good:
+    - "For a hundred trees there is a rule that gives the places, and a proof that all distances are whole."
+    - "The answer to the third part is a proof for all sets, or one set that is checked completely."
+    - "It is said what whole numbers have that fractions do not have."
+    - "The search in the last part is described so that somebody else can continue it."
+  note: |-
+    Finitely many distances that are fractions all become whole if the picture is made larger by the right factor. For the third part take three trees $A, B, C$ that are not on one line, and a further tree $P$. How many values can $|PA| - |PB|$ have? For the last part: in 2008 Tobias Kreisel and Sascha Kurz published two such sets with seven points, found by a long search with computers. We quote this.
+  why: |-
+    *Distances know more than one expects.* If one knows how far apart any two points of a set are, one knows the set up to a map that keeps distances. Here one asks only that these numbers are whole, and this already says something about the whole set.
+- id: two-mirrors
+  title: Two mirrors, and a third
+  question: |-
+    Two mirrors stand upright on a table and meet at an angle. A coin lies between them and touches neither. In the mirrors one sees images of the coin, and images of these images. Take the coin as a point on paper, reflect it in the two lines, and reflect each new point again, as often as you like. Count every point that you can reach, the coin included.
+
+    1. How many points are there for the angles $90°$, $60°$ and $45°$? Does it matter where the coin lies? What if it lies on a mirror?
+    2. For which angles is the number of points finite?
+    3. The angles $36°$ and $72°$ both give finitely many points. Now draw a large letter R into the region between the mirrors, and reflect the whole region with its letter instead of a coin. What goes well for one of the angles and not for the other? For which angles does it go well?
+    4. Put a third mirror so that all three meet in one point, like two walls and the floor in the corner of a room, but with the angles $\frac{180°}p$, $\frac{180°}q$ and $\frac{180°}r$, measured inside the corner between any two of its walls, with whole numbers $p, q, r \ge 2$. For which $p, q, r$ is there such a corner?
+    5. Lay a small ball into such a corner. How are its images arranged? Compare them with the regular solids.
+  good:
+    - "The number of points is found with the turns that one gets from two reflections."
+    - "In the third part it is said for each angle which picture comes to lie in which place."
+    - "The condition on the three numbers has a proof, and it is said which solutions there are, up to their order."
+    - "If you had two real mirrors, you say what you saw in them, and which of the points on paper you did not see."
+  note: |-
+    Reflect in one line and then in the other: which map is this? For three mirrors, look at the triangle that the corner cuts out of a sphere around the common point. You may quote that its angles add up to more than $180°$. Or take the three directions at right angles to the walls, and use what you know about the corner of a convex solid.
+  why: |-
+    *Few mirrors, a whole group.* Two or three reflections already know the group that they make. To see how large it is, one looks at the angles between the mirrors.
+- id: strip
+  title: Patterns on a strip
+  question: |-
+    A strip is the part of the plane between two parallel lines. A pattern on a strip has no end on the left and on the right, and it repeats: there is a shortest shift, not by $0$, that sends it to itself. Think of a railing, of the border of a carpet, or of a row of equal letters such as $\dots LLLLL \dots$
+
+    1. Collect at least six such patterns. For each of them describe all maps of the plane that keep distances and send both the strip and the pattern to themselves.
+    2. Which maps of the plane that keep distances send the strip to itself?
+    3. When should two patterns be of the same kind? Give a definition that does not depend on how long the shift is or on what is drawn. Then find all kinds, and prove that your list is complete.
+    4. For each kind, look only at the group of its maps, and forget how the maps move the strip. Which kinds can you still tell apart?
+    5. Make a list of questions with yes or no as the answer that lead somebody from a pattern to its kind. Each question may depend on the answers before it. How many must one ask at most?
+  good:
+    - "Each kind comes with a pattern that somebody can draw, for example with letters."
+    - "The proof goes through the kinds of maps one after the other, and says which of them force others."
+    - "Glides are not forgotten."
+    - "In the fourth part, for two kinds with the same group a bijection between the groups is given that respects doing one map after the other. For two groups that differ, a property is named that tells them apart."
+  note: |-
+    Ask about four things: a half turn, a mirror across the strip, a mirror along the strip, a glide along the strip. Which answers can occur together? A glide is a mirror followed by a shift along it, not by $0$. If there is a mirror along the strip, there are always glides, too. Decide whether you count these, and say so.
+  why: |-
+    *What does "the same" mean?* The definition in the third part is the real work. Another definition would give another list, and somebody who looks only at the groups has chosen a different one again.

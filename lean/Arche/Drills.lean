@@ -309,4 +309,9 @@ import Arche.Drills.Items.WhatAMapForgets
 import Arche.Drills.Items.KnownInPieces
 import Arche.Drills.Items.OverTheEdge
 import Arche.Drills.Items.ThreePentagons
+import Arche.Drills.Claims.StraightWays
+import Arche.Drills.Claims.ExactlyTwo
+import Arche.Drills.Claims.OnlyARuler
+import Arche.Drills.Claims.WholeDistances
+import Arche.Drills.Claims.MirrorsAndStrips
 import Arche.Drills.Items.TheHeadStart

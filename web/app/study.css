@@ -1820,6 +1820,7 @@ ul.finder {
 .next__offers [data-first] {
   border-top: 0;
 }
+.next__one[data-first] .next__title,
 .next__offers [data-first] .next__title {
   font-size: 34px;
   line-height: 1.15;
@@ -1841,6 +1842,7 @@ ul.finder {
 .page .next__goal {
   margin-top: 26px;
 }
+.next__subjects select,
 .next__goal select {
   max-width: 100%;
   min-height: 42px;
@@ -1857,6 +1859,97 @@ ul.finder {
 .next .next__acts .rows__let {
   margin-left: 0;
   min-height: 34px;
+}
+.page .next__subjects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.next__subjects li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.next__subjects .opt {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .next__subjects li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .next__subjects li > span {
+    grid-column: 1 / -1;
+  }
+}
+.next__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+.page .next__form h2 {
+  margin: 0 auto 0 0;
+}
+.next__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.next__pick button {
+  min-height: 34px;
+  padding: 0;
+  font: inherit;
+  font-size: 16.5px;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+}
+.next__pick button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--canopy);
+}
+.page .next__plan {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.next__plan > li {
+  margin: 22px 0 0;
+}
+.page .next__plan h3,
+.page .next__one > .quiet {
+  margin: 0;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.page .next__what {
+  margin: 0;
+}
+.next__one {
+  margin-top: 26px;
+}
+.next__one > * + * {
+  margin-top: 12px;
+}
+.next__one .next__what {
+  font-size: 23px;
+  font-style: italic;
+}
+.next__plan [data-done] .next__what {
+  color: var(--ink-3);
+}
+.next__compare {
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 2px solid var(--moss);
 }
 .next__all {
   margin-top: 18px;

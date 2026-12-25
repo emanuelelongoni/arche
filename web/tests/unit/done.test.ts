@@ -8,7 +8,7 @@ import type { Paper } from "../../lib/study/store.ts";
 
 const T = Date.UTC(2026, 11, 24);
 const answer = (at: number, drill: string, more: Partial<Logged> = {}): Logged => ({ drill, result: "right", given: null, at, ...more });
-const said = (more: Partial<Said>): Said => ({ v: 1, from: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
+const said = (more: Partial<Said>): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {}, ...more });
 const done = (log: Logged[], more: Partial<Done["kept"]> = {}, s: Said | null = null): Done => ({ kept: { v: 1, piles: {}, met: {}, log, ...more }, said: s });
 const nothing = done([]);
 const put = (papers: Paper[], store: Paper[]) => [...papers.filter((p) => !store.some((s) => s.id === p.id)), ...store];

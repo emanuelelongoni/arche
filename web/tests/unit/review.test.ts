@@ -137,3 +137,11 @@ test("a fact that the model found false is told as an error, unless it was told 
   assert.deepEqual(withFacts(source, [fact], [told]), [told]);
   assert.deepEqual(withFacts(source, [{ ...fact, holds: true }, { ...fact, quote: "not there" }], [gap]), [gap]);
 });
+
+test("a statement written from memory is reviewed against itself and its proof, each time anew", () => {
+  const [first, third] = ["grp.sylow.containment/from-memory", "grp.sylow.containment/from-memory~3"].map((id) => exercise(id)!);
+  assert.match(first.question, /^Without looking: what does “.+” say/);
+  assert.match(first.answer, /\*\*Proof\.\*\*/);
+  assert.deepEqual({ ...third, id: "" }, { ...first, id: "" });
+  assert.equal(exercise("grp.sylow.containment/from-memory~"), null);
+});

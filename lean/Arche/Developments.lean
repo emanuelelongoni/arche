@@ -88,6 +88,12 @@ import Arche.Developments.OneAndAll.Claim4
 import Arche.Developments.OneAndAll.Claim5
 import Arche.Developments.OneAndAll.Claim6
 import Arche.Developments.OneAndAll.Claim7
+import Arche.Developments.OneInFive.Claim1
+import Arche.Developments.OneInFive.Claim2
+import Arche.Developments.OneInFive.Claim3
+import Arche.Developments.OneInFive.Claim4
+import Arche.Developments.OneInFive.Claim5
+import Arche.Developments.OneInFive.Claim6
 import Arche.Developments.OneName.Claim1
 import Arche.Developments.OneName.Claim2
 import Arche.Developments.OneName.Claim3

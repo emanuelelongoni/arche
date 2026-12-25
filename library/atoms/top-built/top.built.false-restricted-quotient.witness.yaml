@@ -1,0 +1,33 @@
+id: top.built.false-restricted-quotient.witness
+kind: witness
+cluster: top-built
+status: draft
+title: Leave out one end of the interval
+gist: The point that seems superfluous keeps the two ends together.
+body: |-
+  Let $e:[0,1]\to S^1$ be the map $e(t)=(\cos2\pi t,\sin2\pi t)$, which is a quotient map by [[top.built.eg-circle]]. Let $A=[0,1)$. Then $e(A)=S^1$, and $e$ is injective on $A$. Let $V=e([0,\frac12))$. The inverse image of $V$ in $A$ is $[0,\frac12)$, which is open in $A$. But $V$ is not open in $S^1$. It contains $e(0)$, and the points $e(1-\frac1n)$ with $n\ge3$ tend to $e(0)$ and do not lie in $V$. So $e|_A$ is not a quotient map.
+
+  *Where the argument breaks*
+
+  The set $q^{-1}(V)$ may fail to be open at a point that does not belong to $A$. Here $e^{-1}(V)=[0,\frac12)\cup\{1\}$ is not open in $[0,1]$, and the reason is the point $1$.
+
+  *What is true*
+
+  If $q$ is an open map and $A$ is open in $X$, then $q|_A:A\to q(A)$ is an open map, and so it is a quotient map.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-restricted-quotient
+requires:
+- atom: top.built.false-restricted-quotient
+  capability: read
+  reason: Find a quotient map with a superfluous point.
+- atom: top.built.eg-circle
+  capability: apply
+  reason: The interval with its ends glued is the circle.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

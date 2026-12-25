@@ -1,0 +1,38 @@
+id: top.built.final
+kind: statement
+cluster: top-built
+status: draft
+title: The topology for maps out
+gist: Given maps into a set, the finest topology that makes them continuous is the one for which maps out of the
+  set can be tested by them.
+body: |-
+  Let $X$ be a set, and for each $j$ in an index set $J$ let $g_j:Y_j\to X$ be a function from a topological space. In the *final topology* on $X$ a set $U\subseteq X$ is open if $g_j^{-1}(U)$ is open in $Y_j$ for every $j$.
+
+  (a) This is a topology. It is the finest topology on $X$ for which all $g_j$ are continuous.
+
+  (b) For every topological space $Z$, a function $k:X\to Z$ is continuous if and only if $k\circ g_j$ is continuous for every $j$.
+
+  (c) It is the only topology on $X$ with the property (b).
+
+  The quotient topology is the final topology for one surjective function, and the topology of a disjoint union is the final topology for the inclusions of the pieces.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Know finer and coarser topologies.
+relations:
+- relation: generalises
+  target: top.choice.map-out
+  reason: There two maps are given.
+- relation: contrasts-with
+  target: top.built.initial
+  reason: All arrows are reversed, and coarsest becomes finest.
+- relation: generalises
+  target: top.built.quotient-map
+  reason: For one surjective function one obtains the quotient topology.
+- relation: generalises
+  target: top.built.sum-map
+  reason: For the inclusions of the pieces one obtains the disjoint union.

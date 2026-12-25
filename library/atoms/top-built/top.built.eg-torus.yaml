@@ -1,0 +1,44 @@
+id: top.built.eg-torus
+kind: example
+cluster: top-built
+status: draft
+title: The square with opposite sides glued
+gist: Gluing both pairs of opposite sides of a square gives the product of two circles.
+body: |-
+  Let $Q=[0,1]\times[0,1]$. Glue $(0,y)$ with $(1,y)$ for each $y$, and $(x,0)$ with $(x,1)$ for each $x$. That is, take the smallest equivalence relation $\sim$ for which these points are equivalent. A point in the interior is equivalent only to itself, a point on a side that is no corner to the opposite point as well, and the four corners are equivalent.
+
+  *The claim*
+
+  $Q/{\sim}$ is homeomorphic to the *torus* $S^1\times S^1$.
+
+  *The argument*
+
+  Let $e(t)=(\cos2\pi t,\sin2\pi t)$ and $f:Q\to S^1\times S^1$ with $f(x,y)=(e(x),e(y))$. Both coordinates are continuous, so $f$ is continuous, and it is surjective. We have $f(x,y)=f(x',y')$ if and only if $x$ and $x'$ are equal or the two ends $0,1$, and the same holds for $y$ and $y'$. This is the relation $\sim$. The square is compact as a product of compact spaces. Two different points of $S^1\times S^1$ differ in one coordinate. Disjoint open sets around the two values of this coordinate have disjoint open inverse images under the projection. So $S^1\times S^1$ is a Hausdorff space. The claim follows from [[top.built.recognise]].
+
+  *Another gluing*
+
+  If only the left and the right side are glued, and $(0,y)$ is glued with $(1,1-y)$, one gets the *Möbius band*.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.recognise
+  capability: apply
+  reason: The square is compact and the product of two circles is a Hausdorff space.
+- atom: top.built.product-map
+  capability: apply
+  reason: A map into a product is continuous if its two coordinates are.
+- atom: top.built.eg-circle
+  capability: apply
+  reason: The map of the interval onto the circle identifies the two ends only.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: The product of two compact intervals is compact.
+parts:
+- id: the-claim
+  title: The claim
+- id: argument
+  title: The argument
+- id: another-gluing
+  title: Another gluing

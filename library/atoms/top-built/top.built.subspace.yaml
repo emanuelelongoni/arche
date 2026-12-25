@@ -1,0 +1,22 @@
+id: top.built.subspace
+kind: definition
+cluster: top-built
+status: draft
+title: The topology of a part
+gist: The open sets of a part are the traces that the open sets of the whole leave on it.
+body: |-
+  Let $X$ be a topological space and $A\subseteq X$. In the *subspace topology* a set $V\subseteq A$ is open in $A$ if there is an open set $U$ of $X$ with $V=U\cap A$. With this topology $A$ is a *subspace* of $X$. The *inclusion* is the map $i:A\to X$ with $i(a)=a$. For it $i^{-1}(U)=U\cap A$.
+
+  A subset of a space always carries this topology unless another one is named. One has to say in which space a set is open. The set $[0,1)$ is open in the space $[0,2]$, because it is $(-1,1)\cap[0,2]$. It is not open in $\mathbb R$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Take intersections of the open sets with a subset.
+relations:
+- relation: specialises
+  target: top.infinity.embedding
+  reason: The inclusion of a subspace is an embedding.

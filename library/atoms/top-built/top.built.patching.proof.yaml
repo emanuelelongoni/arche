@@ -1,0 +1,60 @@
+id: top.built.patching.proof
+kind: proof
+cluster: top-built
+status: draft
+title: Collect the inverse images
+gist: The inverse image under the whole map is the union of the inverse images under the pieces.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f$ is continuous, so is each restriction. The restriction is the composite of $f$ with the inclusion of $A_j$.
+
+  *Step 2.* If all $A_j$ are open and all restrictions are continuous, then $f$ is continuous. Let $V\subseteq Y$ be open. Since the pieces cover $X$, the set $f^{-1}(V)$ is the union of the sets $(f|_{A_j})^{-1}(V)$. Each of them is open in $A_j$, so it is open in $X$. Hence the union is open.
+
+  *Step 3.* If there are finitely many $A_j$, all closed, and all restrictions are continuous, then $f$ is continuous. Let $C\subseteq Y$ be closed. The set $f^{-1}(C)$ is the union of the sets $(f|_{A_j})^{-1}(C)$. Each of them is closed in $A_j$, so it is closed in $X$. A union of finitely many closed sets is closed. By [[top.limits.closed-test]] $f$ is continuous.
+
+  *Step 4.* Continuous maps $f_j$ that agree on the intersections come from exactly one function $f$, and $f$ is continuous. Each $x\in X$ lies in some $A_j$, and $f(x)$ has to be $f_j(x)$. This value does not depend on the choice of $j$. So there is exactly one such function, and it is continuous by Step 2 or Step 3. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.patching
+requires:
+- atom: top.built.subspace-map
+  capability: apply
+  reason: In an open part the open sets are open in the whole, and in a closed part the closed sets are closed in
+    the whole.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: For closed pieces continuity is read on closed sets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is continuous, so is each restriction.
+  title: Restrictions are continuous
+- id: s2
+  output: If all $A_j$ are open and all restrictions are continuous, then $f$ is continuous.
+  title: Open pieces
+- id: s3
+  output: If there are finitely many $A_j$, all closed, and all restrictions are continuous, then $f$ is continuous.
+  title: Finitely many closed pieces
+- id: s4
+  output: Continuous maps $f_j$ that agree on the intersections come from exactly one function $f$, and $f$ is continuous.
+  title: From pieces to a map
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The pieces cover X
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: All pieces are open
+  used_in:
+  - s2
+- hypothesis: There are finitely many pieces and all are closed
+  used_in:
+  - s3

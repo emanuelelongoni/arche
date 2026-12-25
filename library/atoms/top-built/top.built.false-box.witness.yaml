@@ -1,0 +1,39 @@
+id: top.built.false-box.witness
+kind: witness
+cluster: top-built
+status: draft
+title: The same number in every coordinate
+gist: Infinitely many small restrictions on one number leave no room.
+body: |-
+  Take a copy of $\mathbb R$ for each $n=1,2,3,\dots$, and let $f:\mathbb R\to\prod_n\mathbb R$ be $f(t)=(t,t,t,\dots)$. Each coordinate function is the identity of $\mathbb R$. The set
+  $$U=(-1,1)\times\bigl(-\tfrac12,\tfrac12\bigr)\times\bigl(-\tfrac13,\tfrac13\bigr)\times\cdots$$
+  is a product of open sets. But $f(t)\in U$ means that $|t|<\frac1n$ for all $n$. So $f^{-1}(U)=\{0\}$, and this is not open in $\mathbb R$.
+
+  *Where the argument breaks*
+
+  We have $f^{-1}\bigl(\prod_iU_i\bigr)=\bigcap_i(p_i\circ f)^{-1}(U_i)$. This is an intersection of open sets, and it is open if only finitely many of the sets differ from $\mathbb R$.
+
+  *What is true*
+
+  For finitely many factors the two topologies are the same. In general every open set of the product topology is open here. This finer topology is called the *box topology*.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-box
+requires:
+- atom: top.built.false-box
+  capability: read
+  reason: Find a map into an infinite product.
+- atom: top.nearness.base-criterion
+  capability: apply
+  reason: The products of open sets are a base, since the intersection of two of them is one of them.
+relations:
+- relation: contrasts-with
+  target: top.built.product-map
+  reason: There only finitely many coordinates are restricted at a time.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

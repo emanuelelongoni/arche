@@ -1,0 +1,43 @@
+id: top.built.initial.proof
+kind: proof
+cluster: top-built
+status: draft
+title: Test on the generating sets
+gist: The generating sets are inverse images, so testing a map on them means testing its composites.
+body: |-
+  *The argument*
+
+  *Step 1.* The initial topology is the coarsest one for which all $f_i$ are continuous. The $f_i$ are continuous for a topology exactly if all sets $f_i^{-1}(U)$ are open. By [[top.nearness.generated]] (a) the initial topology is the coarsest one with this property.
+
+  *Step 2.* A function $h:W\to X$ is continuous if and only if all $f_i\circ h$ are continuous. By [[top.nearness.generated]] (b) it is continuous exactly if all sets $h^{-1}(f_i^{-1}(U))=(f_i\circ h)^{-1}(U)$ are open.
+
+  *Step 3.* A topology $\tau$ on $X$ with the property (b) is the initial topology $\sigma$. The identity from $(X,\tau)$ to $(X,\tau)$ is continuous. By (b) for $\tau$ all $f_i$ are continuous for $\tau$, so $\tau$ contains $\sigma$ by Step 1. All $f_i$ are continuous for $\sigma$. So by (b) for $\tau$, the identity from $(X,\sigma)$ to $(X,\tau)$ is continuous, and $\sigma$ contains $\tau$.
+
+  *Step 4.* The subspace topology and the product topology are initial. For an inclusion $i:A\to X$ the sets $i^{-1}(U)=U\cap A$ already form a topology, so they are all the sets that they generate. For the projections the generating sets are those in the definition of the product topology. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.initial
+requires:
+- atom: top.nearness.generated
+  capability: apply
+  reason: The generated topology is the coarsest one, and maps are tested on the generating sets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The initial topology is the coarsest one for which all $f_i$ are continuous.
+  title: The coarsest topology
+- id: s2
+  output: A function $h:W\to X$ is continuous if and only if all $f_i\circ h$ are continuous.
+  title: Maps in
+- id: s3
+  output: A topology $\tau$ on $X$ with the property (b) is the initial topology $\sigma$.
+  title: Uniqueness
+  after:
+  - s2
+- id: s4
+  output: The subspace topology and the product topology are initial.
+  title: Two cases

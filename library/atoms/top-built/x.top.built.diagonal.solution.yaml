@@ -1,0 +1,50 @@
+id: x.top.built.diagonal.solution
+kind: solution
+cluster: top-built
+status: draft
+title: Small rectangles beside the diagonal
+gist: A rectangle that misses the diagonal is a pair of disjoint sets, and equality of two maps is an inverse image
+  of the diagonal.
+body: |-
+  *The answer*
+
+  (c) Let $X=\{0,1\}$ with the indiscrete topology and $W=\mathbb R$. Let $f$ be constantly $0$, and let $g(w)=0$ for rational and $g(w)=1$ for irrational $w$.
+
+  *The argument*
+
+  *Step 1.* The diagonal is closed if and only if $X$ is a Hausdorff space. The products $U\times V$ of open sets form a base of $X\times X$. So $\Delta$ is closed exactly if for each $(x,y)$ with $x\ne y$ there are open sets $U\ni x$ and $V\ni y$ with $(U\times V)\cap\Delta=\varnothing$. A point $(z,z)$ lies in $U\times V$ exactly if $z\in U\cap V$. So the condition says that $U$ and $V$ are disjoint.
+
+  *Step 2.* If $X$ is a Hausdorff space, the set where $f$ and $g$ agree is closed. The map $h:W\to X\times X$ with $h(w)=(f(w),g(w))$ is continuous, because its coordinates are. The set in question is $h^{-1}(\Delta)$, and $\Delta$ is closed by Step 1.
+
+  *Step 3.* If $f$ and $g$ agree on a dense set $D$, then $f=g$. The set where they agree is closed and contains $D$. A closed set that contains a dense set is the whole space, since its complement is open and contains no point of $D$.
+
+  *Step 4.* The maps in the answer are continuous, they agree on the dense set $\mathbb Q$, and they are different. Every function into an indiscrete space is continuous. The maps differ at $\sqrt2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.built.diagonal
+requires:
+- atom: top.built.product-map
+  capability: apply
+  reason: Products of two open sets form a base, and a pair of continuous maps is continuous.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: Pull the closed diagonal back.
+- atom: ana.line.dense
+  capability: apply
+  reason: The rational numbers are dense in the line.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The diagonal is closed if and only if $X$ is a Hausdorff space.
+- id: s2
+  output: If $X$ is a Hausdorff space, the set where $f$ and $g$ agree is closed.
+- id: s3
+  output: If $f$ and $g$ agree on a dense set $D$, then $f=g$.
+- id: s4
+  output: The maps in the answer are continuous, they agree on the dense set $\mathbb Q$, and they are different.

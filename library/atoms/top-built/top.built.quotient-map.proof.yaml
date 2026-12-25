@@ -1,0 +1,57 @@
+id: top.built.quotient-map.proof
+kind: proof
+cluster: top-built
+status: draft
+title: Pull back twice
+gist: Everything follows because an inverse image under a composite is taken in two steps.
+body: |-
+  *The argument*
+
+  *Step 1.* The sets $V$ with $q^{-1}(V)$ open form a topology, and it is the finest one for which $q$ is continuous. Inverse images respect unions and intersections, $q^{-1}(\varnothing)=\varnothing$ and $q^{-1}(S)=X$. If $q$ is continuous for some topology on $S$, each of its open sets $V$ has an open inverse image, so it is open in the quotient topology.
+
+  *Step 2.* For a quotient map $q$ a function $g$ is continuous if and only if $g\circ q$ is. For an open $W\subseteq Z$ the set $g^{-1}(W)$ is open exactly if $q^{-1}(g^{-1}(W))=(g\circ q)^{-1}(W)$ is open.
+
+  *Step 3.* A continuous $f$ that is constant on the sets $q^{-1}(y)$ factors through $q$ in exactly one way. Each $y\in Y$ is $q(x)$ for some $x$, and $g(y)$ has to be $f(x)$. By assumption this does not depend on the choice of $x$. The function $g$ is continuous by Step 2.
+
+  *Step 4.* A continuous surjective map $f:X\to Z$ that is open or closed is a quotient map. If $V\subseteq Z$ is open, so is $f^{-1}(V)$. Conversely let $f^{-1}(V)$ be open. As $f$ is surjective, $V=f(f^{-1}(V))$ and $Z\setminus V=f(X\setminus f^{-1}(V))$. If $f$ is open, the first equation shows that $V$ is open. If $f$ is closed, the second one shows that $Z\setminus V$ is closed.
+
+  *Step 5.* If $q:X\to Y$ and $r:Y\to Z$ are quotient maps, so is $r\circ q$. It is surjective. A set $V\subseteq Z$ is open exactly if $r^{-1}(V)$ is open, and this holds exactly if $q^{-1}(r^{-1}(V))$ is open. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.quotient-map
+requires:
+- atom: top.built.quotient
+  capability: apply
+  reason: A set below is open exactly if its inverse image above is open.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: For a closed map compare the complements.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $V$ with $q^{-1}(V)$ open form a topology, and it is the finest one for which $q$ is continuous.
+  title: The finest topology
+- id: s2
+  output: For a quotient map $q$ a function $g$ is continuous if and only if $g\circ q$ is.
+  title: The test for maps
+- id: s3
+  output: A continuous $f$ that is constant on the sets $q^{-1}(y)$ factors through $q$ in exactly one way.
+  title: Factoring a map
+  after:
+  - s2
+- id: s4
+  output: A continuous surjective map $f:X\to Z$ that is open or closed is a quotient map.
+  title: Open and closed maps
+- id: s5
+  output: If $q:X\to Y$ and $r:Y\to Z$ are quotient maps, so is $r\circ q$.
+  title: Composites
+hypotheses:
+- hypothesis: q is surjective
+  used_in:
+  - s3
+  - s4
+  note: Without surjectivity the function in Step 3 would not be determined.

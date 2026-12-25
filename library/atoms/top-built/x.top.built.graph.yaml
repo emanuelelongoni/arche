@@ -1,0 +1,33 @@
+id: x.top.built.graph
+kind: problem
+cluster: top-built
+status: draft
+title: The graph of a function as a space
+gist: Compare a space with the graph of a function on it, and find out what a closed graph says.
+body: |-
+  Let $X$ and $Y$ be topological spaces and $f:X\to Y$ a function. The *graph* of $f$ is the subspace $\Gamma=\{(x,f(x)):x\in X\}$ of $X\times Y$. Let $\gamma:X\to\Gamma$ be the map $\gamma(x)=(x,f(x))$.
+
+  (a) Show that $f$ is continuous if and only if $\gamma$ is a homeomorphism.
+
+  (b) Let $Y$ be a Hausdorff space and $f$ continuous. Show that $\Gamma$ is closed in $X\times Y$.
+
+  (c) Is a function $\mathbb R\to\mathbb R$ with a closed graph always continuous?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.product
+  capability: read
+  reason: The graph lies in a product.
+- atom: top.built.subspace
+  capability: read
+  reason: The graph carries the subspace topology.
+exercises:
+- atom: top.built.product-map
+  capability: apply
+- atom: top.built.subspace-map
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,50 @@
+id: top.built.recognise.proof
+kind: proof
+cluster: top-built
+status: draft
+title: A bijection and a compact space
+gist: The induced bijection exists by the property of quotients, and compactness makes its inverse continuous.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $\bar f$ is a continuous bijection. It exists and is continuous by [[top.built.quotient-map]] (c), applied to the quotient map $q:X\to X/{\sim}$. It is surjective because $f$ is, and injective by the definition of $\sim$.
+
+  *Step 2.* The bijection $\bar f$ is a homeomorphism if and only if $f$ is a quotient map. For $V\subseteq Z$ we have $f^{-1}(V)=q^{-1}(\bar f^{-1}(V))$. So $f^{-1}(V)$ is open exactly if $\bar f^{-1}(V)$ is open in $X/{\sim}$. Hence $f$ is a quotient map exactly if the following holds: $V$ is open if and only if $\bar f^{-1}(V)$ is open. For a bijection this says that it is a homeomorphism.
+
+  *Step 3.* If $X$ is compact and $Z$ is a Hausdorff space, then $\bar f$ is a homeomorphism. The space $X/{\sim}$ is compact: if open sets $V_j$ cover it, the open sets $q^{-1}(V_j)$ cover $X$, finitely many of them suffice, and the corresponding $V_j$ cover $X/{\sim}$. Now [[top.infinity.bijection]] applies. By Step 2 the map $f$ is a quotient map. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.recognise
+requires:
+- atom: top.built.quotient-map
+  capability: apply
+  reason: The map factors through the quotient.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\bar f$ is a continuous bijection.
+  title: The induced bijection
+- id: s2
+  output: The bijection $\bar f$ is a homeomorphism if and only if $f$ is a quotient map.
+  title: When it is a homeomorphism
+  after:
+  - s1
+- id: s3
+  output: If $X$ is compact and $Z$ is a Hausdorff space, then $\bar f$ is a homeomorphism.
+  title: Compact and Hausdorff
+  after:
+  - s2
+hypotheses:
+- hypothesis: f is continuous and surjective
+  used_in:
+  - s1
+- hypothesis: X is compact and Z is a Hausdorff space (in part b)
+  used_in:
+  - s3

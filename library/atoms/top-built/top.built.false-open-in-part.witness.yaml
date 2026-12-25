@@ -1,0 +1,33 @@
+id: top.built.false-open-in-part.witness
+kind: witness
+cluster: top-built
+status: draft
+title: An interval seen from inside
+gist: Points on the rim of the part have neighbours outside, which the part does not see.
+body: |-
+  Let $X=\mathbb R$ and $A=[0,2]$. The set $V=[0,1)$ is equal to $(-1,1)\cap A$, so it is open in $A$. It is not open in $\mathbb R$, because every interval around $0$ contains negative numbers.
+
+  *Where the argument breaks*
+
+  There is an open set $U$ of $X$ with $V=U\cap A$. An intersection with $A$ is open in $X$ if $A$ is open in $X$, and here it is not.
+
+  *What is true*
+
+  If $A$ is open in $X$, the open sets of $A$ are open in $X$, by [[top.built.subspace-map]] (d).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-open-in-part
+requires:
+- atom: top.built.false-open-in-part
+  capability: read
+  reason: Find a part with a rim.
+- atom: top.built.subspace-map
+  capability: state
+  reason: Know for which parts the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

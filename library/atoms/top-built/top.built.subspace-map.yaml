@@ -1,0 +1,36 @@
+id: top.built.subspace-map
+kind: statement
+cluster: top-built
+status: draft
+title: What the topology of a part does
+gist: Maps into a part are tested in the whole, closed sets and closures are traces as well, and a part of a part
+  is a part.
+body: |-
+  Let $A$ be a subspace of a topological space $X$ with the inclusion $i:A\to X$.
+
+  (a) The subspace topology is a topology on $A$, and $i$ is continuous.
+
+  (b) Let $W$ be a topological space. A function $f:W\to A$ is continuous if and only if $i\circ f:W\to X$ is continuous.
+
+  (c) A set $C\subseteq A$ is closed in $A$ if and only if $C=F\cap A$ for a closed set $F$ of $X$. The closure in $A$ of a set $B\subseteq A$ is $\overline B\cap A$, where $\overline B$ is the closure in $X$.
+
+  (d) If $A$ is open in $X$, a subset of $A$ is open in $A$ if and only if it is open in $X$. If $A$ is closed in $X$, a subset of $A$ is closed in $A$ if and only if it is closed in $X$.
+
+  (e) If $B\subseteq A$, then $B$ has the same subspace topology from $A$ as from $X$.
+
+  (f) If $X$ is a metric space, the distance restricted to $A$ gives the subspace topology.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.subspace
+  capability: read
+  reason: Know the open sets of a part.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Compare closures in the part and in the whole.
+relations:
+- relation: generalises
+  target: top.limits.quoted-subspace
+  reason: The test for maps is quoted there and proved here.

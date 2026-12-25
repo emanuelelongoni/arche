@@ -1,0 +1,49 @@
+id: top.built.sum-map.proof
+kind: proof
+cluster: top-built
+status: draft
+title: Look at one piece at a time
+gist: Every question on the disjoint union is by definition a question on each piece.
+body: |-
+  *The argument*
+
+  *Step 1.* Each $i_j$ is an embedding with an open and closed image. It is injective. If $U$ is open in $S$, then $i_j^{-1}(U)$ is open by definition. If $V\subseteq X_j$ is open, then $i_j(V)$ is open in $S$, since its inverse image in $X_j$ is $V$ and its inverse images in the other pieces are empty. As $V=i_j^{-1}(i_j(V))$, the open sets of $X_j$ are exactly the inverse images of open sets of $S$. For $V=X_j$ we see that the image is open. Its complement is the union of the images of the other pieces, so it is open too.
+
+  *Step 2.* A function $k:S\to Z$ is continuous if and only if all $k\circ i_j$ are continuous. For an open $V\subseteq Z$ the set $k^{-1}(V)$ is open exactly if $i_j^{-1}(k^{-1}(V))=(k\circ i_j)^{-1}(V)$ is open for all $j$. Given $k_j$, the only function with $k\circ i_j=k_j$ is $k(j,x)=k_j(x)$.
+
+  *Step 3.* If $X$ is the union of disjoint open sets $A_j$, then $(j,x)\mapsto x$ is a homeomorphism $\bigsqcup_jA_j\to X$. It is bijective, since each point lies in exactly one $A_j$. It is continuous by Step 2, because it is the inclusion on each piece. It is open: an open set of the disjoint union consists of an open set $V_j$ of $A_j$ for each $j$, its image is $\bigcup_jV_j$, and each $V_j$ is open in $X$ because $A_j$ is. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.sum-map
+requires:
+- atom: top.built.sum
+  capability: apply
+  reason: A set is open if its inverse image in each piece is open.
+- atom: top.built.subspace-map
+  capability: apply
+  reason: In an open part the open sets are the open sets of the whole that lie in it.
+- atom: top.nearness.homeomorphism-tests
+  capability: apply
+  reason: A continuous open bijection is a homeomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $i_j$ is an embedding with an open and closed image.
+  title: The pieces
+- id: s2
+  output: A function $k:S\to Z$ is continuous if and only if all $k\circ i_j$ are continuous.
+  title: Maps out
+- id: s3
+  output: If $X$ is the union of disjoint open sets $A_j$, then $(j,x)\mapsto x$ is a homeomorphism $\bigsqcup_jA_j\to
+    X$.
+  title: Disjoint open pieces
+  after:
+  - s2
+hypotheses:
+- hypothesis: The sets A_j are open and disjoint and cover X (in part c)
+  used_in:
+  - s3

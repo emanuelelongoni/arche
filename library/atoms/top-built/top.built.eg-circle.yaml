@@ -1,0 +1,45 @@
+id: top.built.eg-circle
+kind: example
+cluster: top-built
+status: draft
+title: The circle, glued from an interval and from the line
+gist: Gluing the ends of an interval and rolling up the whole line give the same space.
+body: |-
+  Let $S^1\subset\mathbb R^2$ be the circle with radius $1$ around the origin and $e(t)=(\cos2\pi t,\sin2\pi t)$. The map $e:\mathbb R\to S^1$ is continuous and surjective, and $e(t)=e(t')$ if and only if $t-t'$ is an integer.
+
+  *From the interval*
+
+  Let $e_0$ be the restriction of $e$ to $[0,1]$. It is continuous and surjective. For $t\ne t'$ in $[0,1]$ we have $e_0(t)=e_0(t')$ only if $\{t,t'\}=\{0,1\}$. The interval is compact, and the circle is a Hausdorff space. By [[top.built.recognise]] $e_0$ is a quotient map, and the interval with its two ends glued is homeomorphic to $S^1$.
+
+  *From the line*
+
+  Let $t\sim t'$ if $t-t'$ is an integer. The quotient space is written $\mathbb R/\mathbb Z$. It is homeomorphic to $S^1$. To see this we show that $e$ is a quotient map. Let $V\subseteq S^1$ and let $e^{-1}(V)$ be open in $\mathbb R$. Then $e_0^{-1}(V)=e^{-1}(V)\cap[0,1]$ is open in $[0,1]$. Since $e_0$ is a quotient map, $V$ is open.
+
+  *What lies above a point*
+
+  The points of the line above one point of the circle are $t,t\pm1,t\pm2,\dots$ Any two of them differ by exactly one shift by an integer, and none of them is distinguished. So they form a torsor under $\mathbb Z$, see [[grp.actions.torsor]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.recognise
+  capability: apply
+  reason: The interval is compact and the circle is a Hausdorff space.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Closed bounded intervals are compact.
+- atom: grp.actions.torsor
+  capability: recognise
+  reason: Shifts by integers act on the points of the line above one point of the circle.
+relations:
+- relation: illuminates
+  target: top.compact.eg-circle
+  reason: There the half-open interval is wound around the circle, and no gluing takes place.
+parts:
+- id: from-the-interval
+  title: From the interval
+- id: from-the-line
+  title: From the line
+- id: what-lies-above-a-point
+  title: What lies above a point

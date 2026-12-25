@@ -1,0 +1,35 @@
+id: top.built.false-separately.witness
+kind: witness
+cluster: top-built
+status: draft
+title: Approach along the diagonal
+gist: A function can be 0 on both axes and still take the value one half as close to the origin as one likes.
+body: |-
+  Let $f:\mathbb R\times\mathbb R\to\mathbb R$ be given by
+  $$f(x,y)=\frac{xy}{x^2+y^2}\ \text{ for }(x,y)\ne(0,0),\qquad f(0,0)=0.$$
+  For fixed $b\ne0$ the function $x\mapsto f(x,b)$ is a quotient of polynomials, and the denominator is never $0$. For $b=0$ it is constantly $0$. So it is continuous in every case. The formula is symmetric in $x$ and $y$, so the same holds for the other variable. But $f(t,t)=\frac12$ for all $t\ne0$. Every ball around the origin contains such points, and $f(0,0)=0$. So $f$ is not continuous at the origin.
+
+  *Where the argument breaks*
+
+  A map *into* a product is known by its coordinates. A map *out of* a product is not known in the same way from its restrictions to the lines, because an open set around a point of the product contains more than the two lines through this point.
+
+  *What is true*
+
+  If $f$ is continuous, it is continuous in each variable, because $x\mapsto(x,b)$ is a continuous map into the product.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-separately
+requires:
+- atom: top.built.false-separately
+  capability: read
+  reason: Find a function that behaves well on horizontal and vertical lines.
+- atom: top.nearness.at-a-point
+  capability: apply
+  reason: Test continuity at the origin with balls.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

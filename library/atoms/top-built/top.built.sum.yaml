@@ -1,0 +1,23 @@
+id: top.built.sum
+kind: definition
+cluster: top-built
+status: draft
+title: The disjoint union of a family of spaces
+gist: The pieces are put side by side, and a set is open if its part in each piece is open.
+body: Let $(X_j)_{j\in J}$ be a family of topological spaces. Their *disjoint union* $\bigsqcup_{j\in J}X_j$ is
+  the set of all pairs $(j,x)$ with $j\in J$ and $x\in X_j$. The label $j$ keeps the pieces apart even if they have
+  common elements. Let $i_j:X_j\to\bigsqcup_jX_j$ be the map $x\mapsto(j,x)$. A subset $U$ of the disjoint union
+  is open if $i_j^{-1}(U)$ is open in $X_j$ for every $j\in J$. This is a topology, because inverse images respect
+  unions and intersections.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Name the open sets of the new space.
+relations:
+- relation: generalises
+  target: top.limits.coproduct
+  reason: There two spaces are put side by side.

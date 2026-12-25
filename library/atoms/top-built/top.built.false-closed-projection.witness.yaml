@@ -1,0 +1,37 @@
+id: top.built.false-closed-projection.witness
+kind: witness
+cluster: top-built
+status: draft
+title: The shadow of a hyperbola
+gist: A curve can run off to infinity above a point and leave the point out of its shadow.
+body: |-
+  Let $X=Y=\mathbb R$ and $C=\{(x,y):xy=1\}$. The map $(x,y)\mapsto xy$ is continuous, and $C$ is the inverse image of the closed set $\{1\}$. So $C$ is closed. Its projection to the first coordinate is $\mathbb R\setminus\{0\}$, because for $x\ne0$ the point $(x,\frac1x)$ lies in $C$. This set is not closed.
+
+  *Where the argument breaks*
+
+  The points $(\frac1n,n)$ lie in $C$, and their first coordinates tend to $0$. Their second coordinates have no limit, so there is no point of $C$ above $0$.
+
+  *What is true*
+
+  By [[top.compact.closed-projection]] the projection $X\times Y\to X$ is closed for every $X$ exactly if $Y$ is compact.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-closed-projection
+requires:
+- atom: top.built.false-closed-projection
+  capability: read
+  reason: Find a closed set in the plane whose shadow is not closed.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: The hyperbola is the inverse image of a closed set.
+relations:
+- relation: contrasts-with
+  target: top.compact.closed-projection
+  reason: If the factor that is projected away is compact, the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

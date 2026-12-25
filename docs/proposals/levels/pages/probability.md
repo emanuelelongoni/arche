@@ -48,7 +48,7 @@ Expectation, variance and independence.
 2. **What does a rare event look like?** 4 atoms.
    - *Needs, traced:* [How is uncertainty measured?](#entropy) · [What is a typical message?](#entropy)
 3. **How does the rate move through a map?** 3 atoms.
-   - *Needs, traced:* [What does its sign say?](analysis.md#derivative-first) · [How fast do the chances of a coin decay?](#rare)
+   - *Needs, traced:* [What does the sign of a slope say?](analysis.md#derivative-first) · [How fast do the chances of a coin decay?](#rare)
 
 ## Processes
 
@@ -200,7 +200,7 @@ What data can say.
 1. **What does a class of finite dimension allow?** 6 atoms.
    - *Needs, traced:* [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral)
 2. **How are weak rules made strong?** 4 atoms.
-   - *Needs, traced:* [How are single changes bounded?](#concentration) · [What does its sign say?](analysis.md#derivative-first) · [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [May one integrate in either order?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
+   - *Needs, traced:* [How are single changes bounded?](#concentration) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [May one integrate in either order?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
 
 <a id="sparse"></a>
 

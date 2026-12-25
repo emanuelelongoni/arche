@@ -1,0 +1,156 @@
+owner: dev.lin.nearest.best.three-points
+piles:
+- name: equations
+  title: Find the best answer
+  show: 2
+  place: before "When many are best"
+  note: '*One right angle for each column.* The errors must be perpendicular to each column of the matrix. For a line $y
+    = c + dx$ there are two columns: one consists of ones, the other of the first coordinates of the points.'
+  items:
+  - id: dev.lin.nearest.best.three-points/one-unknown
+    marks: {purpose: solving-normal-equations, capability: apply, about: [lin.svd.least-squares], needs: [], world: one
+        unknown, load: 1}
+    form: numbers
+    question: The equations $x = 2$, $x = 3$ and $2x = 2$ have no common solution. Which real number $x$ makes the sum of
+      the squares $(x - 2)^2 + (x - 3)^2 + (2x - 2)^2$ least? And how large is this sum then?
+    rows:
+    - $x$
+    - sum of the squares
+    answer:
+    - 3/2
+    - 7/2
+    explanation: The errors $x - 2$, $x - 3$, $2x - 2$ must be perpendicular to the column $(1, 1, 2)$ of the coefficients.
+      So $6x = 2 + 3 + 4 = 9$ and $x = \frac{3}{2}$. The sum is $\frac{1}{4} + \frac{9}{4} + 1 = \frac{7}{2}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissedPoints.lean
+      declaration: Arche.Drills.Items.MissedPoints.one_unknown
+      scope: The three equations have no common solution, the sum of the squares is least exactly for x = 3/2, and then
+        it is 7/2. The errors are perpendicular to the column (1, 1, 2) exactly for the same x.
+  - id: dev.lin.nearest.best.three-points/a-line-for-three-points
+    marks: {purpose: solving-normal-equations, capability: apply, about: [lin.svd.least-squares, lin.svd.eg-line-through-points],
+      needs: [], world: three points, load: 1}
+    form: numbers
+    question: For which line $y = c + dx$ is the sum of the squares of the three differences in height to the points $(-1,
+      1)$, $(0, 0)$ and $(1, 5)$ least?
+    rows:
+    - $c$
+    - $d$
+    answer:
+    - 2
+    - 2
+    explanation: The errors must be perpendicular to the column of ones $(1, 1, 1)$ and to the column $(-1, 0, 1)$ of the
+      first coordinates. These two are perpendicular to each other, so $3c = 1 + 0 + 5 = 6$ and $2d = -1 + 5 = 4$. The errors
+      of this line are $1, -2, 1$, and they are perpendicular to both columns.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissedPoints.lean
+      declaration: Arche.Drills.Items.MissedPoints.a_line_for_three_points
+      scope: Among all lines y = c + dx with real c and d the sum of the squares is least exactly for c = 2 and d = 2. The
+        matrix, the two perpendicular columns, the two equations and the errors 1, -2, 1 of the explanation are proved too.
+- name: undo
+  title: Only one, or the shortest?
+  show: 4
+  place: before the proof from memory
+  note: '*Look at the kernel.* If $Ah = 0$ for some $h \ne 0$, then $x$ and $x + h$ are equally good. The shortest of the
+    best is perpendicular to the kernel.'
+  items:
+  - id: dev.lin.nearest.best.three-points/when-is-the-best-unique
+    marks: {purpose: finding-all-best-solutions, capability: apply, about: [lin.svd.least-squares], needs: [], world: small
+        matrices, load: 1, belief: 'If $Ax = b$ has no solution, there is only one best $x$.'}
+    form: choice
+    many: true
+    question: For which of these real matrices $A$ is there, for every column $b$, exactly one $x$ for which $\|Ax - b\|$
+      is least? (The length is the usual one.)
+    options:
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    - 5
+    explanation: 'There is exactly one for every $b$ exactly if the columns are independent: if $Ah = 0$ and $h \ne 0$,
+      then $x$ and $x + h$ are equally good. In the second matrix the second column is twice the first. In the third $A(1,
+      -1) = 0$. For the zero matrix each $x$ is best.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissedPoints.lean
+      declaration: Arche.Drills.Items.MissedPoints.when_is_the_best_unique
+      scope: All six matrices are decided, with the usual length. For real matrices of every size there is exactly one best
+        x for every b exactly if the columns are independent, and with dependent columns there is no b with only one. The
+        right angles in the note and the reasons of the explanation are proved too.
+  - id: dev.lin.nearest.best.three-points/shortest-solution
+    marks: {purpose: finding-all-best-solutions, capability: apply, about: [lin.svd.pseudo-inverse], needs: [], world: one
+        equation, load: 1}
+    form: numbers
+    question: Among all real solutions of $x + 2y + 2z = 18$ find the one for which $x^2 + y^2 + z^2$ is least.
+    rows:
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - 2
+    - 4
+    - 4
+    explanation: It is perpendicular to all $h$ with $h_1 + 2h_2 + 2h_3 = 0$, so it is $t(1, 2, 2)$ for some number $t$.
+      From $9t = 18$ follows $t = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissedPoints.lean
+      declaration: Arche.Drills.Items.MissedPoints.shortest_solution
+      scope: 'Among all real solutions the sum of the squares is least exactly for (2, 4, 4). The reason of the explanation
+        is proved too: the shortest solution is the one that is perpendicular to all h with h1 + 2h2 + 2h3 = 0, and the
+        vectors with this property are the multiples of (1, 2, 2).'
+  - id: dev.lin.nearest.best.three-points/undo-one-arrow
+    marks: {purpose: calculating-a-pseudo-inverse, capability: apply, about: [lin.svd.pseudo-inverse], needs: [], world: size
+        two, load: 2, belief: 'One transposes the matrix, or one takes the reciprocal of each entry that is not $0$.'}
+    form: choice
+    question: Let $A = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$. For each $b \in \mathbb{R}^2$ let $Xb$ be the shortest
+      of all $x \in \mathbb{R}^2$ for which $\|Ax - b\|$ is least, with the usual length. Which matrix is $X$?
+    options:
+    - $\begin{pmatrix} 0 & 0 \\ \frac{1}{2} & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & \frac{1}{2} \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 2 & 0 \end{pmatrix}$
+    - There is no such matrix, because $A$ is not invertible.
+    answer: 0
+    explanation: $Ax = (2x_2, 0)$. The error is least exactly for $x_2 = \frac{1}{2}b_1$, and the shortest such $x$ has
+      $x_1 = 0$. So $Xb = \left(0, \frac{1}{2}b_1\right)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissedPoints.lean
+      declaration: Arche.Drills.Items.MissedPoints.undo_one_arrow
+      scope: The first matrix is the only one that sends every b to the shortest best x, so the other three options are
+        wrong. All best x are found for every b, as in the explanation.
+  - id: dev.lin.nearest.best.three-points/rules-of-the-pseudo-inverse
+    marks: {purpose: calculating-a-pseudo-inverse, capability: explain, about: [lin.svd.pseudo-inverse], needs: [], world: all
+        real matrices, load: 2, belief: The matrix $A^+$ has all the properties of an inverse.}
+    form: choice
+    many: true
+    question: For a real matrix $A$ let $A^+$ be the matrix that sends each $b$ to the shortest of all $x$ for which $\|Ax
+      - b\|$ is least, with the usual length. Which statements hold for every real matrix $A$?
+    options:
+    - If $b$ is perpendicular to every column of $A$, then $A^+b = 0$.
+    - $AA^+$ is the identity.
+    - $(2A)^+ = 2A^+$
+    - $A^+$ has the same rank as $A$.
+    - Each column of $A^+$, written as a row, is a combination of the rows of $A$.
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: '$AA^+$ is the projection onto the image of $A$, so it is the identity only if the image is everything.
+      If $b$ is perpendicular to the image, each best $x$ has $Ax = 0$, and the shortest of these is $0$. If $A$ is doubled,
+      one goes back with half the factor: $(2A)^+ = \frac{1}{2}A^+$. The image of $A^+$ is the space perpendicular to the
+      kernel of $A$, and its dimension is the rank of $A$. The rows of $A$ span this space, so all values of $A^+$ are combinations
+      of the rows of $A$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissedPoints.lean
+      declaration: Arche.Drills.Items.MissedPoints.rules_of_the_pseudo_inverse
+      scope: The matrix is defined as in the drill, and it is proved that there is exactly one. The first, the fourth and
+        the fifth statement hold for real matrices of every size, and each of the other two fails for some matrix. The claims
+        of the explanation are proved for every real matrix.

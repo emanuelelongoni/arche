@@ -1,0 +1,57 @@
+id: logic.typed.eg-lists
+kind: example
+cluster: logic-typed
+status: draft
+title: Lists that know their length
+gist: If the length is part of the type, one can take the first element without asking whether there is one, and
+  the types follow the laws of arithmetic only as far as these are computed.
+body: |-
+  Let $A$ be a type in the universe $\mathsf U$. By recursion define types $V(n)$ for $n:\mathsf N$ with
+  $$V(0)\equiv\mathbf 1,\qquad V(s\,n)\equiv A\times V(n).$$
+  An element of $V(3)$ is $(a_1,(a_2,(a_3,\star)))$.
+
+  *The first element*
+
+  For ordinary lists one has to say what the first element of the empty list is, and if $A$ is empty there is no answer. Here
+  $$\lambda n.\lambda v.\pi_1v\ :\ \prod_{n:\mathsf N}V(s\,n)\to A$$
+  is one. The empty list does not have the type $V(s\,n)$, and so the question does not come up.
+
+  *Joining two lists*
+
+  Let $m+n$ be defined by recursion on $n$, so that $m+0\equiv m$ and $m+s\,n\equiv s(m+n)$. For $u:V(m)$ define $L_n(v):V(m+n)$ for $v:V(n)$ by
+  $$L_0(v)=u,\qquad L_{s\,n}(v)=(\pi_1v,\,L_n(\pi_2v)).$$
+  The second line has the right type, because $V(m+s\,n)\equiv V(s(m+n))\equiv A\times V(m+n)$. The list $L_n(v)$ begins with the elements of $v$, followed by those of $u$.
+
+  *Where a proof is needed*
+
+  One would like to say that the empty list joined to $v$ is $v$. But for $m=0$ the joined list has the type $V(0+n)$ and $v$ has the type $V(n)$. For a variable $n$ these types are not equal by computation. There is a proof $p:0+n=n$ ([[logic.lambda.eg-dependent-types]]), and the claim must be written $p_*L_n(v)=v$. So the transport, which seemed to be a subtlety, appears in the first program with lists.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: read
+  reason: Families of types over the natural numbers are used.
+- atom: logic.lambda.eg-dependent-types
+  capability: recognise
+  reason: Addition is defined there by recursion on the second number.
+- atom: logic.typed.inductive
+  capability: recognise
+  reason: Ordinary lists are an inductive type.
+parts:
+- id: the-first-element
+  title: The first element
+- id: joining-two-lists
+  title: Joining two lists
+- id: where-a-proof-is-needed
+  title: Where a proof is needed
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Inductive.lean
+  declaration: Arche.Lessons.First.W1Types.Inductive.eg_lists
+  scope: 'The types V(n) with their computation rules, the form of the elements of V(3), the first element as a
+    function on V(s n), the joined list with its two rules, its type and the order of its elements, and a proof
+    p of 0 + n = n for which the transport of the empty list joined to v is equal to v. That ordinary lists have
+    no first element is formalised as: no function gives an element of A for every type A and every list over A.
+    That V(0 + n) and V(n) are not equal by computation for a variable n is a statement about the syntax and is
+    not formalised here.'

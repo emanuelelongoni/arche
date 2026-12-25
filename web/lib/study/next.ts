@@ -47,6 +47,13 @@ export interface NextData {
   background: { id: string; title: string }[];
 }
 
+/** What the belief about a reader needs, without what `/next` shows: for other pages, at `/next/known`. */
+export interface Placing {
+  readings: Pick<NextReading, "id" | "needs" | "questions">[];
+  owner: Record<string, number>;
+  devs: Record<string, number>;
+}
+
 export interface Said {
   v: 1;
   /** How far they say they have come, from 0 to 1; null before they were asked. */
@@ -92,7 +99,7 @@ export function say(change: (s: Said) => void): Said {
 }
 
 /** The place of the reading that an answer speaks about, or -1. */
-export function readingOf(d: NextData, drill: string): number {
+export function readingOf(d: Placing, drill: string): number {
   if (drill in d.owner) return d.owner[drill];
   const page = drill.includes("/") ? drill.slice(0, drill.indexOf("/")) : drill.replace(/\.check-\d+$/, "");
   return d.devs[page] ?? -1;
@@ -104,7 +111,7 @@ const ON_ITS_PAGE = 0.5;
 /** Of the answers about one reading only the latest count: what was not known a month ago may be known now. */
 const LATEST = 5;
 
-export function evidence(d: NextData, log: Logged[], s: Said): Evidence[] {
+export function evidence(d: Placing, log: Logged[], s: Said): Evidence[] {
   const out: Evidence[] = [];
   d.readings.forEach((r, of) => {
     const own = log.filter((l) => readingOf(d, l.drill) === of);
@@ -122,7 +129,7 @@ export function evidence(d: NextData, log: Logged[], s: Said): Evidence[] {
   return out;
 }
 
-export const beliefOf = (d: NextData, log: Logged[], s: Said): Belief => believe(d.readings, s.from ?? 0, evidence(d, log, s));
+export const beliefOf = (d: Placing, log: Logged[], s: Said, many?: number): Belief => believe(d.readings, s.from ?? 0, evidence(d, log, s), many);
 
 /** The readings on the way to an inquiry, itself included. */
 export function wayTo(d: NextData, goal: string): Set<number> {
@@ -153,6 +160,13 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
 
 /** So much must speak for a reading before something is built on it that is not on the way through the plan. */
 const FIRM = 0.7;
+/** Whether the reader firmly has all of these readings together. */
+export function hasAll(b: Belief, needs: number[]): boolean {
+  const N = b.nodes.length;
+  let n = 0;
+  for (let s = 0; s < b.many; s++) if (needs.every((i) => b.sets[s * N + i])) n++;
+  return n >= FIRM * b.many;
+}
 /** A number from 0 to 1 that stays the same for a day, so that a proposal does not change while one looks at it. */
 function lot(id: string, day: number) {
   let h = 2166136261 ^ day;

@@ -1,0 +1,49 @@
+# How a triangle becomes a diagonal, and how one basis serves several operators. Every strut is a true dependence.
+alt: >-
+  Two stems rise from the ground. Left: an eigenvector of the adjoint, put last, gives a triangular matrix in an orthonormal basis. Right: the products T*T and TT* are equal, so each row is as long as the column with the same number. The two together make the matrix diagonal.
+  From there two stems go on: the adjoint is a polynomial in T, so whatever commutes with T keeps the eigenspaces of T and commutes with the adjoint too. This and the diagonal form give one orthonormal basis for any set of normal operators that commute with each other.
+caption: 'Read from the roots upwards. The left stem holds for every operator on a complex space of finite dimension other than $\{0\}$. The right one uses $T^*T = TT^*$. The room at the top is about several operators, and all bases are orthonormal.'
+height: {wide: 790, narrow: 900}
+ground: {wide: 634, narrow: 730}
+rooms:
+  common:
+    text: 'one basis for normal<br>operators that commute'
+    wide: [50, 48, 52, 84]
+    narrow: [50, 52, 68, 96]
+    tone: goal
+  poly:
+    text: '$T^* = p(T)$'
+    wide: [78, 196, 30, 76]
+    narrow: [78, 216, 38, 84]
+  diagonal:
+    text: 'the matrix<br>is diagonal'
+    wide: [45, 350, 42, 84]
+    narrow: [45, 392, 50, 96]
+    tone: goal
+  triangle:
+    text: 'triangular, in an<br>orthonormal basis'
+    wide: [22, 512, 38, 88]
+    narrow: [24, 584, 46, 108]
+  lengths:
+    text: 'row $k$ is as long<br>as column $k$'
+    wide: [76, 512, 38, 88]
+    narrow: [76, 584, 46, 108]
+  root:
+    text: '$T^*$ has an<br>eigenvector'
+    wide: [24, 716, 38, 84]
+    narrow: [24, 818, 44, 100]
+    tone: ground
+  normal:
+    text: '$T^*T = TT^*$'
+    wide: [76, 716, 38, 76]
+    narrow: [76, 818, 44, 84]
+    tone: ground
+struts:
+  - [diagonal, common, 14, -20]
+  - [poly, common, 14, 20]
+  - [diagonal, poly, 14, 20]
+  - [triangle, diagonal, 14, -20]
+  - [lengths, diagonal, 14, 20]
+  - [root, triangle, 14, 0]
+  - [normal, lengths, 14, 0]
+routes: []

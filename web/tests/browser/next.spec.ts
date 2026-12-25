@@ -156,3 +156,46 @@ for (const width of [1280, 390])
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     expect(await page.locator(".katex-error").count()).toBe(0);
   });
+
+const fixedCoset = "grp.sylow.containment.proof-fixed-coset";
+const enlarge = "grp.sylow.containment.proof-enlarge-then-conjugate";
+const proofs = (page: Page) => page.locator(".route").evaluateAll((all) => all.map((x) => x.id));
+/** Somebody who has what the second proof needs, with everything below it, and not what the first one needs. */
+const reads = async (page: Page) => {
+  const { readings } = (await (await page.request.get("/next/known")).json()) as { readings: { id: string; needs: number[] }[] };
+  const has = new Set<string>();
+  const add = (r: { id: string; needs: number[] }) => {
+    has.add(r.id);
+    r.needs.forEach((i) => add(readings[i]));
+  };
+  for (const id of ["fibres/equal-cosets", "coset-actions/every-transitive-action", "fixed-points/congruence", "sylow/existence"]) add(readings.find((r) => r.id === id)!);
+  const says = Object.fromEntries([...[...has].map((r) => [r, { has: true, at: 1 }]), ["sylow/conjugacy", { has: false, at: 1 }]]);
+  const text = JSON.stringify({ v: 1, from: 0.7, lacks: [], began: null, ended: null, says, later: {}, goal: null, set: {} });
+  await page.addInitScript((t) => localStorage.setItem("arche-next", t), text);
+};
+
+for (const width of [1280, 390])
+  test(`a theorem begins with the proof the reader has the means for (${width})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await reads(page);
+    await page.goto("/atom/grp.sylow.containment");
+    await expect(page.locator(".route__ready")).toHaveCount(1);
+    expect(await proofs(page)).toEqual([fixedCoset, enlarge]);
+    await expect(page.locator(".route").first().locator("> summary")).toContainText("You seem to have what it needs");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.locator(".route > summary").last().click();
+    await expect(page.locator(".route").last()).toHaveAttribute("open", "");
+  });
+
+test("whoever has not been at /next sees the proofs as they are listed, and so does whoever was sent to one", async ({ page, browser }) => {
+  let asked = 0;
+  page.on("request", (r) => void (r.url().endsWith("/next/known") && asked++));
+  await page.goto("/atom/grp.sylow.containment", { waitUntil: "networkidle" });
+  expect(await proofs(page)).toEqual([enlarge, fixedCoset]);
+  await expect(page.locator(".route__ready")).toHaveCount(0);
+  expect(asked).toBe(0);
+  const sent = await (await browser.newContext({ baseURL: new URL(page.url()).origin })).newPage();
+  await reads(sent);
+  await sent.goto(`/atom/grp.sylow.containment#${enlarge}`, { waitUntil: "networkidle" });
+  expect(await proofs(sent)).toEqual([enlarge, fixedCoset]);
+});

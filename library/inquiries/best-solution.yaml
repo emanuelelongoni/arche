@@ -1,0 +1,63 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: sets-and-graphs
+  title: Sets and graphs, back and forth
+  question: |-
+    A *graph* is here a set of points, some of which are joined. Every point counts as joined to itself. If $x$ is joined to $y$, then $y$ is joined to $x$. The arrows are the maps that send joined points to joined points. Two functors are at hand. $V$ sends a graph to the set of its points. $D$ sends a set to the graph with these points, in which no two different points are joined.
+
+    1. Let $S$ be a set. Find a universal arrow from $S$ to $V$. Now turn the arrows round: find a graph $X$ with a map $V(X) \to S$, such that every map $V(B) \to S$, for any graph $B$, is an arrow $B \to X$, followed by this map, for exactly one arrow. Which two graphs do you get?
+    2. Now let $\Gamma$ be a graph, and take $D$ in the place of $V$. Which set is the best solution for $\Gamma$, once with the arrows $\Gamma \to D(X)$, and once with the arrows $D(X) \to \Gamma$?
+    3. In both parts new functors have turned up. Ask both questions for each of them, too. How far does the row go on in one direction and in the other? Where it ends, prove that it ends.
+    4. Do the same for another pair, for instance for sets and ordered sets (say which orders you mean, and which maps), for sets and topological spaces, or for groups and monoids. Does the row have the same length?
+  good:
+    - "For each best solution it says what the solutions are, and in which direction the arrows go."
+    - "It is shown that exactly one arrow does it, not only that one does it."
+    - "Where there is no best solution, a small example shows that no candidate can do it."
+    - "The functors are put into one row, and it says what one sees in it."
+  note: |-
+    For the second part draw a graph, and ask what an arrow from it to $D(X)$ does with two joined points.
+
+    To show that a row ends, try a set with one element, a graph with two joined points, and three points in a line.
+  why: |-
+    *Constructions that look unrelated stand in one row.* Such rows are found in topology, algebra and logic, and the place where they end says something about the subject.
+- id: the-right-arrows
+  title: The right arrows
+  question: |-
+    A construction can be the best one for some arrows and not for others. Find the arrows that fit.
+
+    1. The integers lie in the field of the fractions. Show that every *injective* homomorphism from $\mathbb{Z}$ to a field comes from the inclusion $\mathbb{Z} \to \mathbb{Q}$ in exactly one way. What about all homomorphisms from $\mathbb{Z}$ to a field? (Homomorphisms of rings send $1$ to $1$.)
+    2. Which commutative rings have an injective homomorphism to some field? For those that have one, build the best one.
+    3. Now ask otherwise: a commutative ring $B$ and a homomorphism $\mathbb{Z} \to B$ that sends every integer except $0$ to an element with an inverse. What is the best solution? And what do you get if you demand this only for the number $2$, or only for the numbers that are not divisible by $5$?
+    4. The fractions lie in the real numbers. Look at maps from $\mathbb{Q}$ to other complete metric spaces: all continuous maps, the uniformly continuous ones, those that keep distances. For which of them is the inclusion $\mathbb{Q} \to \mathbb{R}$ the best solution?
+    5. Take a construction that you know from another place, and find arrows for which it is best. Then change the arrows a little, and see what happens.
+  good:
+    - "Each time it says what the objects are, what the arrows are, and that the construction itself is one of the solutions."
+    - "For arrows that do not fit, one map is given that does not come from the construction."
+    - "It is compared what the first and the third part have in common, and where they differ."
+    - "The last part is a construction of the reader's own choice, with a proof."
+  note: |-
+    For the second part: in a field a product is $0$ only if one factor is $0$, and $1$ is not $0$.
+
+    For the fourth part ask what a continuous function on $\mathbb{Q}$ can do near a place where there is no fraction. A metric space is *complete* if every sequence of the following kind has a limit in it: for each $\varepsilon > 0$, from some place on any two members are closer than $\varepsilon$. A map is *uniformly continuous* if for each $\varepsilon > 0$ there is a $\delta > 0$, the same for all points, such that points closer than $\delta$ have images closer than $\varepsilon$. As arrows between complete spaces take maps of the same kind.
+  why: |-
+    *Fractions and real numbers fill gaps, each in its own way.* One learns more about a construction if one asks for which maps it is best, than if one looks at how it is made.
+- id: endless-digits
+  title: Numbers with digits without end
+  question: |-
+    A clock with $10^k$ hours shows the last $k$ digits of a number $0, 1, 2, \dots$ Take all the clocks with $10$, $100$, $1000$ and so on hours at once. A *hand position* is one element $a_k$ of $\mathbb{Z}/10^k$ for every $k \ge 1$, such that $a_{k+1}$, reduced modulo $10^k$, is always $a_k$.
+
+    1. Show that a hand position is the same as a row of digits that goes on to the left without end. One adds and multiplies on each clock. Which row of digits is $-1$?
+    2. Find the row of digits $x$ with $3x = 1$. For which integers $m$ is there an $x$ with $mx = 1$?
+    3. Begin with $5$ and square again and again: $5, 25, 625, 390625, \dots$ Show that more and more digits at the end no longer change. So one gets a hand position $e$. Show that $e^2 = e$, and that $e$ is neither $0$ nor $1$. What is $e(1 - e)$?
+    4. Let $G$ be a group with a homomorphism $f_k : G \to \mathbb{Z}/10^k$ for every $k$, such that $f_{k+1}$, reduced modulo $10^k$, is $f_k$. Say in which category the group of the hand positions, together with its homomorphisms to the clocks, is the terminal object.
+    5. Take the clocks with $7, 49, 343, \dots$ hours instead. Is there an $e$ as in the third part? Is there an $x$ with $x^2 = 2$? Try other primes, and other numbers in the place of $2$. Say what you can prove, and what you only suspect.
+  good:
+    - "It is shown that sums and products of hand positions are hand positions again."
+    - "The digits are calculated for some places, and then it is proved that it goes on without end."
+    - "The category in the fourth part is described with its objects and its arrows."
+    - "The difference between the clocks for $10$ and for $7$ is explained, and not only observed."
+  note: |-
+    For the third part look at the difference of two neighbours, $5^{2^{k+1}} - 5^{2^k} = 5^{2^k}(5^{2^k} - 1)$, and count the factors $5$ and $2$ in it.
+
+    For the fifth part begin with $3^2 = 9$, and improve the solution clock by clock: if $x$ is right modulo $7^k$, try $x + 7^k t$.
+  why: |-
+    *There is no best clock, but all clocks together make a new kind of number.* The solutions one finds clock by clock are the beginning of the $p$-adic numbers, with which number theory works every day.

@@ -1,0 +1,202 @@
+owner: dev.alg.laws.derivation.rock-scissors-paper
+piles:
+- name: chain
+  title: Step by step
+  show: 2
+  place: after "It does not mention a single algebra"
+  note: '*Name what is inserted.* For each step say which part of the term is exchanged, which law is used, and what stands
+    for each of its letters.'
+  items:
+  - id: dev.alg.laws.derivation.rock-scissors-paper/one-step-away
+    marks: {purpose: derive, capability: apply, about: [alg.laws.deduction], needs: [], world: terms, load: 1, belief: 'If
+        two terms are equal by a law, one step is enough.'}
+    form: choice
+    many: true
+    question: The law is $x(yz) = (xy)z$. In one step a part of a term, or the whole term, is exchanged by this law, from
+      left to right or from right to left. Which terms arise from $(ab)(cd)$ in one step?
+    options:
+    - $a(b(cd))$
+    - $((ab)c)d$
+    - $a((bc)d)$
+    - $(a(bc))d$
+    - $(ab)(dc)$
+    notes:
+    - ''
+    - ''
+    - How many steps do you need?
+    - How many steps do you need?
+    - Does the law change the order of the letters?
+    answer:
+    - 0
+    - 1
+    explanation: Take $a$, $b$ and $cd$ for $x$, $y$ and $z$, from right to left, and get $a(b(cd))$. Take $ab$, $c$ and
+      $d$, from left to right, and get $((ab)c)d$. The parts $ab$ and $cd$ have only two factors, so nothing can be done
+      in them. The third and the fourth can be reached, but only in more steps. The last one needs another law.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RockScissorsPaper.lean
+      declaration: Arche.Drills.Items.RockScissorsPaper.one_step_away
+      scope: One step with the associative law leads from (ab)(cd) to the first and the second term and to no other term
+        at all. The third and the fourth need two steps, and the last cannot be reached, because the law never changes the
+        order of the letters.
+  - id: dev.alg.laws.derivation.rock-scissors-paper/how-many-steps
+    marks: {purpose: derive, capability: apply, about: [alg.laws.deduction], needs: [], world: terms, load: 2, belief: Between
+        two terms there is only one chain.}
+    form: numbers
+    question: The law is $x(yz) = (xy)z$. In one step a part of a term, or the whole term, is exchanged by this law, in
+      one of the two directions. What is the smallest number of steps from the first term to the second?
+    rows:
+    - from $((ab)c)d$ to $a(b(cd))$
+    - from $(a(bc))d$ to $a((bc)d)$
+    - from $(ab)(cd)$ to $(a(bc))d$
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: 'With four letters in a fixed order there are five terms, and the steps join them in a pentagon: $((ab)c)d$,
+      $(ab)(cd)$, $a(b(cd))$, $a((bc)d)$, $(a(bc))d$, and back to the first. Two corners of a pentagon are never more than
+      two steps apart.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RockScissorsPaper.lean
+      declaration: Arche.Drills.Items.RockScissorsPaper.how_many_steps
+      scope: The three smallest numbers of steps are 2, 1 and 2. There are exactly five terms with a, b, c, d in this order,
+        the steps join them in the pentagon of the explanation, and any two of them are at most two steps apart.
+- name: refute
+  title: Find an example
+  show: 2
+  place: after the paragraph on silly algebras
+  note: '*First the simplest operations.* The first argument, the second argument, always the same element, the smaller
+    of two numbers, the sum modulo $2$.'
+  items:
+  - id: dev.alg.laws.derivation.rock-scissors-paper/must-it-be-commutative
+    marks: {purpose: refute-by-example, capability: apply, about: [alg.laws.derivation], needs: [], world: zero and one,
+      load: 1, belief: Every example in which the given laws hold refutes.}
+    form: choice
+    many: true
+    question: An operation on the set $\{0, 1\}$ is to show that $xy = yx$ does not follow from $(xy)z = x(yz)$ and $xx
+      = x$. Which of these operations show it?
+    options:
+    - $xy = x$
+    - $xy$ is the smaller of $x$ and $y$
+    - $xy = y$
+    - $xy$ is $x + y$ modulo $2$
+    - $xy = 0$
+    notes:
+    - ''
+    - Does the equation fail here?
+    - ''
+    - Does the equation fail here?
+    - Does the equation fail here?
+    answer:
+    - 0
+    - 2
+    explanation: In the example both given laws must hold, and $xy = yx$ must fail. If the product is always the first factor,
+      both sides of the first law are $x$, and $0 \cdot 1 = 0$, $1 \cdot 0 = 1$. The second factor works in the same way.
+      The other three operations are commutative, so they show nothing.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RockScissorsPaper.lean
+      declaration: Arche.Drills.Items.RockScissorsPaper.must_it_be_commutative
+      scope: The first and the third operation satisfy both given laws and are not commutative. The other three are commutative,
+        so they do not show it. The values in the explanation are proved too.
+  - id: dev.alg.laws.derivation.rock-scissors-paper/what-follows-for-words
+    marks: {purpose: refute-by-example, capability: apply, about: [alg.laws.derivation], needs: [], world: words, load: 2,
+      belief: What cannot be seen at once does not follow.}
+    form: choice
+    many: true
+    question: An operation satisfies $(xy)z = x(yz)$ and $xx = x$, so we leave out brackets. Which equations follow for
+      all $x, y, z$?
+    options:
+    - $xyxy = xy$
+    - $xyx = xy$
+    - $xyyz = xyz$
+    - $xyx = x$
+    - $xyyx = xyx$
+    notes:
+    - ''
+    - Try an operation that returns one of its arguments.
+    - ''
+    - Try the smaller of two numbers.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'In the first, $xyxy$ is the product of $xy$ with itself. In the third and in the fifth $yy$ is replaced
+      by $y$. The second fails if each product is its second factor: then $xyx = x$ and $xy = y$. The fourth fails if the
+      product is the smaller of two numbers: with $x = 1$ and $y = 0$ one gets $0$ on the left.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RockScissorsPaper.lean
+      declaration: Arche.Drills.Items.RockScissorsPaper.what_follows_for_words
+      scope: The first, third and fifth equation hold for every operation with the two laws, on any set. The second fails
+        for the second factor and the fourth for the smaller of two numbers, where both laws hold.
+- name: both
+  title: A derivation or an example
+  show: 2
+  place: after the theorem of Birkhoff
+  note: '*Two ways to be sure.* A chain shows that an equation follows. An algebra in which the given laws hold and the
+    equation fails shows that it does not. That nobody has found either is only a hint.'
+  items:
+  - id: dev.alg.laws.derivation.rock-scissors-paper/what-is-a-refutation
+    marks: {purpose: derivation-or-example, capability: recognise, about: [alg.laws.derivation], needs: [], world: any,
+      load: 2, belief: What nobody can find does not exist.}
+    form: choice
+    many: true
+    question: You are given some equations $E$ and one more, $p = q$. By a derivation we mean a chain of steps, each of
+      which uses an equation of $E$. Which of these facts show that there is no derivation of $p = q$ from $E$?
+    options:
+    - In some algebra in which $E$ holds, $p = q$ fails for one choice of values.
+    - In some algebra $p = q$ fails.
+    - Many people have looked for a derivation for years, without success.
+    - In some infinite algebra $E$ holds, and $p = q$ fails.
+    - $p = q$ holds in every finite algebra in which $E$ holds.
+    notes:
+    - ''
+    - Does $E$ hold there?
+    - ''
+    - ''
+    - Would this not also be so if there were a derivation?
+    answer:
+    - 0
+    - 3
+    explanation: If there is a derivation, then $p = q$ holds in every algebra in which $E$ holds, finite or not, and for
+      every choice of values. So one choice in one such algebra is enough, but $E$ must hold there. That nobody has found
+      something proves nothing. And an equation can hold in all finite algebras with $E$ and fail in an infinite one. If
+      it does, there is no derivation, but the finite ones do not tell.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RockScissorsPaper.lean
+      declaration: Arche.Drills.Items.RockScissorsPaper.what_is_a_refutation
+      scope: 'For equations between terms of any signature, the first and the fourth fact exclude a derivation. The second
+        and the fifth do not: an example is given where they hold and there is a derivation. It is also proved that an equation
+        can hold in all finite algebras with E and fail in an infinite one. That a long search without success proves nothing
+        is left to judgement.'
+  - id: dev.alg.laws.derivation.rock-scissors-paper/terms-up-to-the-laws
+    marks: {purpose: derivation-or-example, capability: apply, about: [alg.laws.derivation], needs: [], world: words, load: 2,
+      belief: Without commutativity infinitely many products are left.}
+    form: numbers
+    question: Form all products of the letters $a$ and $b$, with at least one factor and any brackets. Two of them count
+      as the same if one can be changed into the other by the given laws. How many are left?
+    rows:
+    - $(xy)z = x(yz)$ and $xy = x$
+    - $(xy)z = x(yz)$, $xy = yx$ and $xx = x$
+    - $(xy)z = x(yz)$ and $xx = x$
+    answer:
+    - 2
+    - 3
+    - 6
+    explanation: 'With $xy = x$ each product becomes its first letter. In the second case one only sees which letters occur.
+      In the third case leave out brackets. Neighbours that are equal become one, so $a$ and $b$ alternate. And $abab$ becomes
+      $ab$, so there are at most three letters: $a, b, ab, ba, aba, bab$. No two of these are equal by the laws. To see
+      it, multiply pairs by $(u, v)(w, z) = (u, z)$: the laws hold, and the first and the last letter are seen. To distinguish
+      $a$ from $aba$ and $b$ from $bab$, look at the set of letters.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RockScissorsPaper.lean
+      declaration: Arche.Drills.Items.RockScissorsPaper.terms_up_to_the_laws
+      scope: The numbers are 2, 3 and 6, for all products of a and b with any brackets, where the products that are inserted
+        into the laws are also made of a and b. In the first row the first letter decides, in the second the set of letters,
+        in the third the first letter, the last letter and the set of letters together. The six words of the explanation
+        are what is left, and the laws hold for the pairs.

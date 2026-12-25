@@ -22,7 +22,9 @@ Today's order is an accident: `web/lib/repo.ts` sorts the ids, so the proofs of 
 
 **Limits.** The readers are invented. Only needs that were written down and have a place in the plan are counted. It concerns theorems with several proofs, about one in eleven.
 
-**Proposal for the site, not made.** Where a theorem has several proofs, mark those whose needs the reader has, and put one of them first. Everyone still sees all of them. A reader about whom nothing is known sees today's page.
+**Proposal for the site.** Where a theorem has several proofs, mark those whose needs the reader has, and put one of them first. Everyone still sees all of them. A reader about whom nothing is known sees today's page.
+
+**Built the same evening, for the owner to judge.** `web/components/study/Routes.tsx` marks the ready proofs and puts them first. It uses what `/next` knows, and that covers 91 readings on groups. So it can speak about 94 of the 613 theorems with several proofs; of the others at least one need lies outside those readings, or no need is recorded. For an invented reader who has the first 30 of the 91 readings, 81 of the 94 have a marked proof, and in 34 another proof than today's comes first. It grows by itself when `/next` learns about more subjects.
 
 ### 2. Can the circles between readings be cut?
 
@@ -65,7 +67,7 @@ The search was by words and by reading the atoms nearest to each entry, so "not 
 
 **What this says about dictionaries.** The pairs are not the right thing to store. Both sides describe the transitive actions of one group, and the library already has both translations as theorems: `fld.descent.split-algebras` for fields (finite actions, with arrows reversed) and `top.coverings.equivalence` for coverings. A fact about actions, carried through them, gives the statement on fields and the one on coverings at once. So a likeness should name the theorem that makes it, and the facts on the common side form the list of questions.
 
-**Proposal, not made.** A ticket for the entries above, and a relation from the Galois correspondence and the classification of coverings to those two theorems.
+**Proposal.** A ticket for the entries above ([issue 1566](https://github.com/emanuelelongoni/arche/issues/1566)), and a relation from the Galois correspondence and the classification of coverings to those two theorems.
 
 ### Also tried
 

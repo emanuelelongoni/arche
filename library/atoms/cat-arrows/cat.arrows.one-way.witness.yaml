@@ -2,19 +2,25 @@ id: cat.arrows.one-way.witness
 kind: witness
 cluster: cat-arrows
 status: draft
+title: One integer written as a pair
+gist: Doubling is written beside the number, so the number can be read off, and most pairs never occur.
 body: |-
-  Take f(n) = (n, 2n) on integers and g(x, y) = y − x on integer pairs.
-  By the slip calculation both are additive, and reading any written
-  slip restores n. Writing after reading (4, 7) gives (3, 6).
+  Take $f(n)=(n,2n)$ from $\mathbb Z$ to $\mathbb Z\times\mathbb Z$ and $g(x,y)=y-x$ back. Both functions respect addition, so they are homomorphisms of groups. For every integer $n$ we have
+  $$g(f(n))=2n-n=n.$$
+  The other composite fails at the pair $(4,7)$, because
+  $$f(g(4,7))=f(3)=(3,6)\ne(4,7).$$
 source:
   path: library/sources/S.p029-032.arrows.json
   part: one-way.witness
 references: [arche.round-trips.slips.answer]
 refutes: cat.arrows.one-way
 requires:
-- atom: cat.arrows.slips.solution
+- atom: cat.products.arrows
   capability: apply
-  reason: Use its addition checks, the general integer identity and the failed pair identity.
+  reason: Test each of the two composites against an identity.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Both functions must respect addition.
 lean:
   declaration: Arche.RoundTrips.slips
   path: lean/Arche/Lessons/Category/RoundTrips.lean

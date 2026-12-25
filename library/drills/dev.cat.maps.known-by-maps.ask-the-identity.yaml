@@ -1,0 +1,210 @@
+owner: dev.cat.maps.known-by-maps.ask-the-identity
+piles:
+- name: looks
+  title: What can one learn by counting maps?
+  show: 2
+  place: after "of whom"
+  note: '*Compute both sides.* Work out the number of maps for each possible answer. A question is a good one if different
+    things give different numbers.'
+  items:
+  - id: dev.cat.maps.known-by-maps.ask-the-identity/hidden-set
+    marks: {purpose: counting-looks, capability: apply, about: [cat.points.generalised], needs: [], world: finite sets,
+      load: 2, belief: Every object sees every other one equally well.}
+    form: choice
+    many: true
+    question: A finite set $A$ is hidden. You are told how many maps of one kind there are. In which cases do you always
+      learn the number of elements of $A$?
+    options:
+    - Maps from the empty set to $A$
+    - Maps from a set with one element to $A$
+    - Maps from a set with two elements to $A$
+    - Maps from $A$ to a set with one element
+    - Maps from $A$ to a set with two elements
+    notes:
+    - Is there such a map? How many?
+    - ''
+    - ''
+    - How many choices does each element of $A$ have?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: There are $|A|^{|X|}$ maps from $X$ to $A$ and $|X|^{|A|}$ maps from $A$ to $X$. From the empty set there
+      is one map to every $A$. From one or two elements there are $|A|$ or $|A|^2$ maps. To a set with one element there
+      is always one map, and to a set with two elements there are $2^{|A|}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AskTheIdentity.lean
+      declaration: Arche.Drills.Items.AskTheIdentity.hidden_set
+      scope: For every finite set A, the maps from the empty set to A and the maps from A to a set with one element are
+        always exactly one, so they do not tell the size of A. The maps from a set with one or two elements are |A| and
+        |A|^2, the maps to a set with two elements are 2^|A|, and each of these numbers decides |A|.
+  - id: dev.cat.maps.known-by-maps.ask-the-identity/which-to-ask
+    marks: {purpose: counting-looks, capability: apply, about: [grp.products.hom-counts-determine-group], needs: [], world: small
+        groups, load: 3, belief: 'The larger the group from which one looks, the more one sees.'}
+    form: choice
+    many: true
+    question: Write $C_n$ for the cyclic group with $n$ elements. A hidden group is one of $C_8$, $C_4 \times C_2$ and $C_2
+      \times C_2 \times C_2$. You may ask for the number of homomorphisms from one group $X$ to it. Which $X$ tell you the
+      hidden group in every case?
+    options:
+    - The integers with addition
+    - $C_2$
+    - $C_4$
+    - $C_8$
+    - $C_2 \times C_2$
+    notes:
+    - How many elements has each of the three groups?
+    - ''
+    - Which elements satisfy $x^4 = 1$?
+    - Which elements satisfy $x^8 = 1$?
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: From the integers there are $8$ each time, and from $C_8$ too, because every element $x$ of the three groups
+      has $x^8 = 1$. From $C_4$ there are as many as elements with $x^4 = 1$, that is, $4$, $8$ and $8$. From $C_2$ there
+      are $2$, $4$ and $8$. From $C_2 \times C_2$ there are the squares of these numbers, $4$, $16$ and $64$, since the
+      groups are commutative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AskTheIdentity.lean
+      declaration: Arche.Drills.Items.AskTheIdentity.which_to_ask
+      scope: The numbers of homomorphisms to C8, C4 x C2 and C2 x C2 x C2 are 8, 8, 8 from the integers, 2, 4, 8 from C2,
+        4, 8, 8 from C4, 8, 8, 8 from C8 and 4, 16, 64 from C2 x C2. So exactly C2 and C2 x C2 give three different numbers.
+- name: moving
+  title: Can one see the difference from here?
+  show: 1
+  place: after "one that does nothing"
+  note: '*Stand at the given place.* List all looks from there, and ask whether two different arrows can agree on all of
+    them.'
+  items:
+  - id: dev.cat.maps.known-by-maps.ask-the-identity/tell-apart
+    marks: {purpose: one-look-is-enough, capability: apply, about: [cat.points.all-probes], needs: [], world: any groups,
+      load: 2, belief: One must look from all groups to tell two homomorphisms apart.}
+    form: choice
+    many: true
+    question: 'Let $f$ and $g$ be two different homomorphisms from a group $A$ to a group $B$. For which $X$ is there surely
+      a homomorphism $x : X \to A$ with $f \circ x \ne g \circ x$, whatever $A$, $B$, $f$ and $g$ are?'
+    options:
+    - The group with one element
+    - The integers with addition
+    - The group with two elements
+    - The pairs of integers, with addition entry by entry
+    - The group $A$ itself
+    notes:
+    - Where does the only element go?
+    - ''
+    - Take the integers for $A$.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: 'The maps differ at some $a$ in $A$. There is a homomorphism from the integers that sends $1$ to $a$, and
+      one from the pairs of integers that sends $(m, n)$ to $a^m$. From $A$ itself the identity does it. From one element
+      one sees only $1$. From two elements one sees only $x$ with $x^2 = 1$: if $A$ is the group of integers, this is only
+      $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AskTheIdentity.lean
+      declaration: Arche.Drills.Items.AskTheIdentity.tell_apart
+      scope: For all groups A and B and any two different homomorphisms from A to B, some homomorphism from the integers,
+        some from the pairs of integers and the identity of A show the difference. For every group X with one or two elements
+        there are A, B, f and g for which no homomorphism from X to A shows it; there A is the group of integers.
+- name: respect
+  title: Does the rule respect composition?
+  show: 2
+  place: after "that is not isomorphic to it"
+  note: '*Move first, or change first?* A rule that respects composition does not care. Try a map from a set with one point,
+    and compare the two ways of reaching the same value.'
+  items:
+  - id: dev.cat.maps.known-by-maps.ask-the-identity/which-rules
+    marks: {purpose: respects-composition, capability: apply, about: [cat.maps.known-by-maps], needs: [], world: functions,
+      load: 3, belief: Every rule that is stated in the same words for all objects respects composition.}
+    form: choice
+    many: true
+    question: 'A rule turns every function $x : X \to \mathbb{R}$, on every non-empty finite set $X$, into a function $\tau(x)
+      : X \to \mathbb{R}$. Which rules satisfy $\tau(x \circ h) = \tau(x) \circ h$ for all maps $h : Y \to X$?'
+    options:
+    - Add $1$ to all values
+    - Subtract the smallest value of $x$ from all values
+    - Square all values
+    - Multiply all values by the number of elements of $X$
+    - Replace all values by $0$
+    notes:
+    - ''
+    - Can the smallest value change when one moves to a smaller set?
+    - ''
+    - What if $Y$ has fewer elements than $X$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the first, third and fifth case the new value at a point depends only on the old value at this point.
+      So it does not matter when one moves. In the other two it depends on all of $X$. Take $X$ with two points and $x =
+      0, 1$, and let $h$ send a single point to the one with value $1$. Subtracting the smallest value gives $0$ on one
+      way and $1$ on the other. Multiplying by the number of points gives $1$ and $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AskTheIdentity.lean
+      declaration: Arche.Drills.Items.AskTheIdentity.which_rules
+      scope: On all non-empty finite sets, adding 1, squaring and replacing by 0 respect composition; subtracting the smallest
+        value and multiplying by the number of elements do not. The numbers of the example in the explanation are checked
+        too.
+  - id: dev.cat.maps.known-by-maps.ask-the-identity/same-divisors
+    marks: {purpose: one-look-is-enough, capability: apply, about: [cat.maps.known-by-maps], needs: [], world: divisors,
+      load: 2, belief: Different numbers can have the same divisors.}
+    form: numbers
+    question: In each line a positive integer $n$ is described by what is said about every positive integer $x$. Find $n$.
+    rows:
+    - $x$ divides $n$ exactly if $x$ divides both $24$ and $36$
+    - $n$ divides $x$ exactly if both $4$ and $10$ divide $x$
+    - $x$ divides $n$ exactly if $x^2$ divides $72$
+    answer:
+    - 12
+    - 20
+    - 6
+    explanation: A number is known by its divisors, because it divides itself, and likewise by its multiples. The common
+      divisors of $24$ and $36$ are the divisors of $12$. The common multiples of $4$ and $10$ are the multiples of $20$.
+      The squares that divide $72$ are $1, 4, 9, 36$, so $x$ is $1, 2, 3$ or $6$, and these are the divisors of $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AskTheIdentity.lean
+      declaration: Arche.Drills.Items.AskTheIdentity.same_divisors
+      scope: For a positive integer n, each of the three descriptions holds for all positive integers x exactly if n is
+        12, 20 and 6 respectively.
+- name: counting
+  title: Where does the tempting proof fail?
+  show: 1
+  place: after "one can surely match them"
+  note: '*Read each line for what it uses.* For each line name the hypothesis or the earlier line from which it follows.
+    The first line for which you find none is the one.'
+  items:
+  - id: dev.cat.maps.known-by-maps.ask-the-identity/chosen-matchings
+    marks: {purpose: counting-is-not-matching, capability: explain, about: [cat.maps.false-counting], needs: [], world: any
+        category, load: 2, belief: Equally many maps from everywhere make two objects isomorphic.}
+    form: fault
+    question: Let $A$ and $B$ be objects of a category. From each object $X$ there are as many arrows to $A$ as to $B$,
+      a finite number. Someone wants to show that $A$ and $B$ are isomorphic. Which is the first line that does not follow?
+    lines:
+    - For each $X$ choose a one-to-one matching $\tau_X$ of the arrows $X \to A$ with the arrows $X \to B$.
+    - Let $j = \tau_A(1_A)$. This is an arrow from $A$ to $B$.
+    - 'For every arrow $x : X \to A$ one has $\tau_X(x) = j \circ x$.'
+    - 'So some $i : B \to A$ has $j \circ i = 1_B$, and $j \circ (i \circ j) = j \circ 1_A$ gives $i \circ j = 1_A$.'
+    - Hence $j$ is an isomorphism.
+    answer: 2
+    explanation: One may choose a matching for each $X$. But the third line is true only if the matchings respect composition,
+      and matchings that are chosen one by one need not do so. There are objects that are not isomorphic with equal finite
+      numbers from everywhere.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AskTheIdentity.lean
+      declaration: Arche.Drills.Items.AskTheIdentity.chosen_matchings
+      scope: 'In every category the matchings of the first line exist, and the fourth and fifth line follow from the lines
+        before them. The third line does not follow: in a category with two objects that are not isomorphic, with equal
+        finite numbers from everywhere, it fails for every choice of the matchings. It is true if the matchings respect
+        composition. The second line only gives a name to an arrow, which is no statement to prove.'

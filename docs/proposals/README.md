@@ -9,6 +9,7 @@ Plans to think about. Nothing here is decided, and no agent builds from this fol
 | [ai-review/](ai-review/README.md) | How to measure an AI that reviews written answers, with a first set of answers whose faults are known |
 | [connector/](connector/README.md) | Archē for the reader's own assistant, over MCP. The library part is online by the owner's decision of 24 December 2026; the part about a reader is not |
 | [shape/](shape/README.md) | Which mathematics can shape Archē itself, measured on the library, how the monthly research on it runs, and its record |
+| [illuminating-proofs/](illuminating-proofs/README.md) | A programme that looks for simpler proofs, or proofs that explain more, of what the library already proves, with a first trial on four theorems |
 | [course-of-work.md](course-of-work.md) | How we get there: small iterations that grow three to five times after each success |
 
 The older plans are in [docs/vision](../vision/), chiefly [the strategy](../vision/strategy.md).

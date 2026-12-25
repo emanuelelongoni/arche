@@ -2,9 +2,12 @@ id: cat.forget.full.witness
 kind: witness
 cluster: cat-forget
 status: draft
-body: Take the press permutation of S. It undoes itself at e and p, but s(ee) = p and s(e)s(e)
-  = e are distinct. A homomorphism with this table would equate those results. Thus the function
-  on arrows misses s at the pair S, S.
+title: Exchange the two elements
+gist: In a group with two elements the exchange of the elements moves the neutral element.
+body: |-
+  Let $S=\{e,p\}$ be the group with two elements, with neutral element $e$ and $pp=e$. Let $s:S\to S$ be the function that exchanges $e$ and $p$. It is bijective, and it is its own inverse. But
+  $$s(ee)=s(e)=p,\qquad s(e)s(e)=pp=e.$$
+  So $s$ is not a homomorphism, and there is no homomorphism $f:S\to S$ with $U(f)=s$.
 source:
   path: library/sources/S.p270-273.tests.json
   part: full.witness

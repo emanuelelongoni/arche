@@ -1,0 +1,119 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Three towns with a fault"'
+  claim: >-
+    A town is a set with an element 0 and a map s to itself. The three postulates: 0 is not a value of s; s is injective; every subset that contains 0 and with each
+    n also s(n) is everything. The circle 0->1->2->0 violates only the first, 0->1->2->3->4->2 only the second, the natural numbers with one more element that is
+    its own next one only the third. The first two postulates imply that the set is infinite. All three imply s(n) != n for all n.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim1.lean
+    declaration: Arche.Developments.Postman.Claim1.certificate
+    scope: All parts of the claim, for towns on sets of any universe. For each of the three examples it is proved that the named postulate fails and the two others
+      hold.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Why does the order succeed?": the proof from above'
+  claim: >-
+    Recursion theorem with a rule g : N x Y -> Y for every set with the postulates: the intersection R of all closed sets of pairs (containing (0,c), and with (n,y)
+    also (s n, g(n,y))) is closed; every n has at least one value in R (using the third postulate only); every n has at most one. So there is exactly one map with
+    the two equations.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim2.lean
+    declaration: Arche.Developments.Postman.Claim2.certificate
+    scope: 'All parts of the claim, for every rule g on pairs. That R is closed is proved without any postulate, at least one value from the third postulate alone,
+      at most one value from all three. Also proved: R consists exactly of the pairs (n, r(n)).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Why does the order succeed?": the proof from below'
+  claim: >-
+    The second proof. A correct list is a map on a set D of numbers with 0 in D and with s(n) in D only if n in D, satisfying the two equations as far as it goes
+    (r(s n) = g(n, r n) whenever s(n) in D). Every n lies in the domain of some correct list; two correct lists agree wherever both are defined; so their union is
+    the map.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim3.lean
+    declaration: Arche.Developments.Postman.Claim3.certificate
+    scope: 'All parts of the claim, for every rule g on pairs, without use of the recursion theorem. That the union of the lists is the map is stated as: f(n) = y
+      exactly if some correct list has the value y at n. Also proved: f satisfies the two equations and is the only map that does.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What all journeys have in common"'
+  claim: >-
+    For every set Y, c in Y and g : Y -> Y there is exactly one map r from the natural numbers with r(0) = c, r(n+1) = g(r(n)). If r(m) = r(n) then r(m+k) = r(n+k)
+    for all k. If Y is finite, two values are equal. If nothing is left over in (Y, c, g), then r is surjective. If the three postulates hold for (N, 0, s) and (M,
+    e, t), there is exactly one structure preserving map, and it is bijective.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim4.lean
+    declaration: Arche.Developments.Postman.Claim4.certificate
+    scope: All parts of the claim. The walks start from Lean's natural numbers, which satisfy the three postulates; the last part is about any two sets with the postulates.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Every order, and no empty door"
+  claim: >-
+    Let N be a set with 0 and s. If for every set Y (in the universe of N is enough), every c in Y and every g : Y -> Y there is exactly one map r with r(0) = c and
+    r(s n) = g(r n), then N satisfies the three postulates. Conversely the postulates imply this.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim5.lean
+    declaration: Arche.Developments.Postman.Claim5.certificate
+    scope: All parts of the claim. For the first direction it is enough that the orders have values in sets of the universe of N; the converse is proved for sets
+      of every universe.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "The towns with nothing left over"
+  claim: >-
+    Let (X, 0, s) satisfy the third postulate and r(n) = s^n(0). r is surjective. If r is not injective, let n be least such that r(n) = r(m) for some m < n: then
+    X has exactly n elements, r(0), ..., r(n-1). If m = 0, s is injective and 0 is a value of s; if m >= 1, s is not injective and 0 is not a value of s. If r is
+    injective, both of the first two postulates hold. So at least one of the first two postulates always holds, and both hold exactly if r is injective.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim6.lean
+    declaration: Arche.Developments.Postman.Claim6.certificate
+    scope: 'All parts of the claim, for every set with the third postulate. Also proved: if r is not injective, such a least n exists, and the signs lead from r(0)
+      on to r(n-1) and from there back to r(m).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Why the decimals of a fraction repeat"
+  claim: >-
+    For q >= 2 and 0 <= p < q let x_0 = p, x_{i+1} = 10 x_i mod q and let the digit d_i be the whole part of 10 x_i / q. Then p/q is the sum of the d_i / 10^{i+1};
+    the sequence (x_i), and so (d_i), is periodic from some place on; if q and 10 are coprime, x -> 10x mod q is injective on {0,...,q-1} and the sequence is periodic
+    from the beginning: there is k >= 1 with x_{i+k} = x_i for all i. For 1/7 the remainders are 1,3,2,6,4,5,1 and the digits 1,4,2,8,5,7; for 1/12 the digits are
+    0,8,3,3,... and never 0 or 8 again.
+  lean:
+    path: lean/Arche/Developments/Postman/Claim7.lean
+    declaration: Arche.Developments.Postman.Claim7.certificate
+    scope: 'All parts of the claim. The sum is the convergent series in the real numbers. Also proved: the digits are at most 9, the digits of 1/7 repeat after six
+      places for ever, those of 1/12 are 3 from the third place on, and the digits of 1/12 are not periodic from the beginning.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

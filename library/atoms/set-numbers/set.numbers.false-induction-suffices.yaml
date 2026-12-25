@@ -1,0 +1,23 @@
+id: set.numbers.false-induction-suffices
+kind: refuted-claim
+cluster: set-numbers
+status: draft
+title: Where induction holds, one may define by recursion
+gist: On a circle of three numbers induction is valid, and a definition by recursion can contradict itself.
+body: |-
+  Let $N$ be a set with an element $0$ and a map $s:N\to N$ such that every subset of $N$ that contains $0$, and with each $n$ also $s(n)$, is all of $N$. Then for every set $Y$, every $c\in Y$ and every map $g:Y\to Y$ there is a map $r:N\to Y$ with $r(0)=c$ and $r(s(n))=g(r(n))$ for all $n\in N$.
+
+  *Why it is tempting*
+
+  The value at $0$ is given, and from the value at $n$ one gets the value at $s(n)$. By induction every element of $N$ gets a value.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.recursion
+  capability: recognise
+  reason: The theorem uses the other postulates too.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

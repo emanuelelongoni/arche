@@ -1,0 +1,105 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Each answer in its own type"'
+  claim: >-
+    For a family that does not change, the product is the function type and the sum is the pair type; elements of the sum are the total space, elements of the product
+    are sections of its projection. There is a function giving a list of length n for every n, by recursion.
+  lean:
+    path: lean/Arche/Developments/EachItsOwn/Claim1.lean
+    declaration: Arche.Developments.EachItsOwn.Claim1.certificate
+    scope: 'All parts of the claim, for all types and families. Also proved: each picture over A is the sum of its columns, the rule of recursion for types and for
+      statements, and that all the lists with their lengths form the sum of the L(n). The function that gives a list of length n is made from a supply of names, so
+      there must be names; without any there is no list of length 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A proof that can be run"'
+  claim: >-
+    For every n the least divisor > 1 of n! + 1 is a prime larger than n; the values for n = 1..6 are 2, 3, 7, 5, 11, 7 (and 721 = 7 * 103); so for n = 3 it is not
+    the next prime. A next-prime function with the stronger type exists.
+  lean:
+    path: lean/Arche/Developments/EachItsOwn/Claim2.lean
+    declaration: Arche.Developments.EachItsOwn.Claim2.certificate
+    scope: 'All parts of the claim, by the argument of the page: the least divisor larger than 1 is prime, and the numbers 2, ..., n leave the remainder 1. The existence
+      of the function with the stronger type is proved by a search for the least prime larger than n, and the values of every such function are the next primes.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Moving things about"'
+  claim: >-
+    The functions of the four laws for all types and families (Type-valued Pi and Sigma, no classical axioms; reuse the certificate of logic.typed.quantifiers), with
+    the terms of the page.
+  lean:
+    path: lean/Arche/Developments/EachItsOwn/Claim3.lean
+    declaration: Arche.Developments.EachItsOwn.Claim3.certificate
+    scope: 'All parts of the claim, with the terms of the page, for types of Lean in any universes. The functions of the first two laws are also shown to be inverse
+      to each other. Also proved, for the section "An answer for each": a function back in the fourth law for all types would give one from ¬¬A to A for every type
+      A, and so, with the element of ¬¬(P + ¬P), an element of P + ¬P for every type P; that there is no such element for a basic type is not part of this theorem.
+      The certificate depends on no axioms at all. That the same terms have their types in the calculus of the library is a separate theorem of the file, terms_in_calculus,
+      taken from the certificate of logic.typed.quantifiers; it does use axioms.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"An answer for each" and the machine'
+  claim: >-
+    Classically every 0-1 sequence is constantly 0 or has a 1. There is no function h from 0-1 sequences to Bool that is right about "there is a 1" for every sequence
+    and is locally determined by finitely many members (for every s there is N such that every t that agrees with s in the first N members has h t = h s). For bounded
+    questions (a 1 among the first thousand) there is one.
+  lean:
+    path: lean/Arche/Developments/EachItsOwn/Claim4.lean
+    declaration: Arche.Developments.EachItsOwn.Claim4.certificate
+    scope: 'All parts of the claim, for a bound k in general and for the first thousand members. The machine that is wrong is wrong at the sequence of noughts or
+      at a sequence with exactly one 1. The impossibility is also proved for a machine that hands back a proof or a place, if the side that it names is determined
+      by finitely many members. Also proved, for part 4 of the exercise "Six programs and a machine": no such machine is right about "infinitely many ones" for every
+      sequence; it is wrong at the sequence of noughts or at one with N noughts and then ones only. That each function which can be written down in the language of
+      types is of this kind is quoted by the page and not proved.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "May every and some change places?"
+  claim: >-
+    The function of part 1 without classical axioms; for the two-element type with equality the product-sum has an element and the sum-product is empty; hence no
+    uniform function back.
+  lean:
+    path: lean/Arche/Developments/EachItsOwn/Claim5.lean
+    declaration: Arche.Developments.EachItsOwn.Claim5.certificate
+    scope: All parts of the claim, for all types in any universes. The certificate depends on no axioms at all. The third part of the problem, a sentence in words
+      about the rota, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "How far must the machine read?"
+  claim: >-
+    If h from 0-1 sequences to the natural numbers is locally determined by finitely many members, there is one N that serves for all sequences, and h has finite
+    range. For sequences of natural numbers the function s -> s_(s_1 + 2) (places numbered from 1) is locally determined, but no N serves for all.
+  lean:
+    path: lean/Arche/Developments/EachItsOwn/Claim6.lean
+    declaration: Arche.Developments.EachItsOwn.Claim6.certificate
+    scope: 'All parts of the claim, by the argument of the page with good and bad beginnings. Also proved: if the first N members are enough, there are at most 2^N
+      different answers. The remark that the same idea proves the covering of an interval is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

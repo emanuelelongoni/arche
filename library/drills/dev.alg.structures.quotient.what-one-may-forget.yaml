@@ -1,0 +1,246 @@
+owner: dev.alg.structures.quotient.what-one-may-forget
+piles:
+- name: forget
+  title: What may one forget?
+  show: 2
+  place: after "in which one adds and multiplies without the carry"
+  note: '*Two names for each input.* To refute, find one input with two names and two answers. To confirm, look for the
+    rule by which the answer can be found from the heaps alone.'
+  items:
+  - id: dev.alg.structures.quotient.what-one-may-forget/forget-and-add
+    marks: {purpose: related-inputs-related-outputs, capability: recognise, about: [alg.structures.quotient], needs: [],
+      world: natural numbers, load: 2, belief: Whatever is a natural feature of a number can be calculated with.}
+    form: choice
+    many: true
+    question: An equivalence relation is a *congruence* for an operation if related inputs always give related results.
+      Two of the numbers $0, 1, 2, \dots$ are related if they agree in the way described. For which descriptions is this
+      a congruence for $+$?
+    options:
+    - the same last digit
+    - the same first digit
+    - the same remainder modulo $7$
+    - the same number of digits
+    - both are $0$, or neither is
+    notes:
+    - ''
+    - Compare $5 + 5$ with $5 + 50$.
+    - ''
+    - Compare $1 + 1$ with $5 + 5$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The last digit of a sum is found from the last digits, and the remainder modulo $7$ from the remainders.
+      And $x + y = 0$ exactly if $x = 0$ and $y = 0$, so "zero or not" of the sum is known from "zero or not" of the two
+      numbers. For the first digit, compare $5 + 5 = 10$ with $5 + 50 = 55$. For the number of digits, compare $1 + 1$ with
+      $5 + 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.forget_and_add
+      scope: For + on 0, 1, 2, … the same last digit, the same remainder modulo 7 and “both are 0, or neither is” are congruences;
+        the same first digit and the same number of digits are not, by the numbers in the explanation. The digits are the
+        decimal ones, and 0 has one digit.
+  - id: dev.alg.structures.quotient.what-one-may-forget/sign-of-a-result
+    marks: {purpose: related-inputs-related-outputs, capability: recognise, about: [alg.structures.quotient], needs: [],
+      world: real numbers, load: 1, belief: A relation that goes well with one operation goes well with all.}
+    form: choice
+    many: true
+    question: Two real numbers are related if both are positive, or both are negative, or both are $0$. Which operations
+      give related results for related inputs?
+    options:
+    - the sum $x + y$
+    - the product $xy$
+    - the change of sign $-x$
+    - the difference $x - y$
+    - the larger of $x$ and $y$
+    notes:
+    - Try a positive and a negative number.
+    - ''
+    - ''
+    - Try two positive numbers.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The sign of a product is the product of the signs, the sign of $-x$ is the opposite sign, and the sign
+      of the larger of two numbers is the larger of the signs, if one orders them as negative, zero, positive. But $2 +
+      (-1)$ is positive and $1 + (-2)$ is negative, and in the same way $2 - 1$ and $1 - 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.sign_of_a_result
+      scope: For all real numbers the product, the change of sign and the larger of two numbers give related results for
+        related inputs, by the three rules on signs in the explanation. The sum and the difference do not, by its examples.
+- name: places
+  title: Each place is tested
+  show: 2
+  place: after the pause on morning and afternoon
+  note: '*Exchange one thing, and leave the rest.* Then look at what has been tested, and at what has not.'
+  items:
+  - id: dev.alg.structures.quotient.what-one-may-forget/only-the-first-place
+    marks: {purpose: test-each-place, capability: explain, about: [alg.structures.quotient], needs: [], world: small set,
+      load: 2, belief: What holds for the first place holds for the second.}
+    form: yesno
+    question: 'An operation $*$ on a set takes two elements. An equivalence relation passes the following test: if $a \sim
+      a''$, then $a * c \sim a'' * c$ for all $c$. Does it follow that $a \sim a''$ and $b \sim b''$ together give $a *
+      b \sim a'' * b''$?'
+    answer: false
+    explanation: Only the first place was tested. On $\{0, 1, 2\}$ let $x * y$ be the remainder of $2y$ modulo $3$, and
+      let $0 \sim 1$, with $2$ alone. The result does not depend on $x$, so the test is passed. But $0 * 0 = 0$ and $0 *
+      1 = 2$, and these are not related. If $x * y = y * x$ for all $x$ and $y$, the test in one place is enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.only_the_first_place
+      scope: 'It does not follow: the operation and the relation on {0, 1, 2} in the explanation pass the test and are a
+        counterexample. On every set, if x * y = y * x for all x and y, the test in the first place is enough.'
+  - id: dev.alg.structures.quotient.what-one-may-forget/broken-line
+    marks: {purpose: test-each-place, capability: apply, about: [alg.structures.quotient], needs: [], world: clock, load: 2,
+      belief: Two classes of equal size are enough.}
+    form: fault
+    question: On the hours $0, 1, \dots, 11$ with addition modulo $12$, let $a \sim b$ if both are among $0, \dots, 5$ or
+      both among $6, \dots, 11$. Somebody "proves" that this is a congruence. Which is the first line that does not follow?
+    lines:
+    - The relation is an equivalence relation with two classes of six hours.
+    - Let $a \sim a'$ and $b \sim b'$.
+    - Then $a + b \sim a' + b$, and $a' + b \sim a' + b'$, because one adds the same hour to related ones.
+    - So $a + b \sim a' + b'$.
+    answer: 2
+    explanation: From $a \sim a'$ it does not follow that $a + b \sim a' + b$. For $a = 1$, $a' = 4$ and $b = 4$ these are
+      $5$ and $8$. The first two lines are correct, and the last one would follow from the line before it, because the relation
+      is transitive.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.broken_line
+      scope: The relation is an equivalence relation whose classes are two sets of six hours. The third line is false, and
+        so is the conclusion, for a = 1, a' = 4 and b = b' = 4. The fourth line would follow from the third.
+- name: one-class
+  title: How many congruences?
+  show: 2
+  place: after the remark on ideals and subrings
+  note: '*Count subsets, not relations.* With a group among the keys it is enough to ask which subsets can be the class
+    of the neutral element. Each further key may exclude some.'
+  items:
+  - id: dev.alg.structures.quotient.what-one-may-forget/group-or-ring
+    marks: {purpose: one-class-knows-all, capability: apply, about: [alg.structures.one-class], needs: [], world: pairs
+        of remainders, load: 2, belief: More operations leave the number of congruences as it was.}
+    form: numbers
+    question: A *congruence* is an equivalence relation for which related inputs always give related results, under all
+      the named operations. Equality is one, and so is the relation in which all elements are related. How many congruences
+      are there in all? The pairs $(x, y)$ of remainders modulo $2$ are added and multiplied entry by entry.
+    rows:
+    - the pairs with $+$, change of sign and $(0,0)$
+    - the pairs as a ring
+    - the rational numbers as a ring
+    answer:
+    - 5
+    - 4
+    - 2
+    explanation: 'A congruence is known from the class of $(0, 0)$. For $+$ alone this can be any subgroup: $\{(0,0)\}$,
+      everything, and the three subgroups with two elements. For the ring it must be an ideal. The subgroup $\{(0,0), (1,1)\}$
+      is none, for it contains $(1,1)$ and not $(1,0) \cdot (1,1)$. In the rational numbers an ideal that contains some
+      $x \neq 0$ contains $\frac1x \cdot x = 1$ and so everything.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.group_or_ring
+      scope: The three numbers. For every abelian group and every ring a congruence is known from the class of 0, and the
+        classes that occur are all subgroups, or all two-sided ideals. For the pairs these are the sets in the explanation,
+        and an ideal of the rational numbers other than {0} contains 1 and is everything.
+  - id: dev.alg.structures.quotient.what-one-may-forget/sizes-in-a-group
+    marks: {purpose: one-class-knows-all, capability: recognise, about: [alg.structures.one-class], needs: [], world: groups
+        of order 12, load: 1, belief: The classes of a congruence can have any sizes.}
+    form: choice
+    many: true
+    question: A group with $12$ elements is cut into the classes of a congruence, that is, of an equivalence relation in
+      which related factors give related products. Which lists of class sizes can occur for some group with $12$ elements?
+    options:
+    - $4, 4, 4$
+    - $1, 11$
+    - $6, 6$
+    - twelve classes with one element
+    - $2, 4, 6$
+    notes:
+    - ''
+    - How large is the class of an element other than the neutral one?
+    - ''
+    - ''
+    - All classes have the same size as the class of the neutral element.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: All classes are as large as the class of the neutral element. The group of the remainders modulo $12$ has
+      the congruences "same remainder modulo $3$", with three classes of four, "same remainder modulo $2$", with two classes
+      of six, and equality.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.sizes_in_a_group
+      scope: The first, third and fourth lists occur for the remainders modulo 12 with the congruences in the explanation.
+        The other two occur for no group with 12 elements, because in every group, finite or not, n ↦ an matches the class
+        of the neutral element with the class of a, one to one.
+- name: spread
+  title: What else is glued?
+  show: 2
+  place: after "Whoever glues 0 and 2 in the chain must glue 1 as well"
+  note: '*Press the keys on what you have glued.* Take the new pair, combine both of its members with a third element, and
+    see which new pair comes out. Two elements that are related to a third are related. Go on until nothing new comes.'
+  items:
+  - id: dev.alg.structures.quotient.what-one-may-forget/glue-divisors
+    marks: {purpose: gluing-spreads, capability: apply, about: [alg.structures.quotient], needs: [], world: divisors, load: 3,
+      belief: One can glue two elements and leave all the others alone.}
+    form: numbers
+    question: 'Take the divisors $1, 2, 3, 4, 6, 12$ of $12$, with two operations: the greatest common divisor and the least
+      common multiple. A congruence is an equivalence relation for which related inputs always give related results, under
+      both. In each line start afresh: glue the two divisors, and nothing but what is then forced. How many classes are
+      left?'
+    rows:
+    - $1$ and $3$ are glued
+    - $2$ and $4$ are glued
+    - $4$ and $6$ are glued
+    answer:
+    - 3
+    - 4
+    - 2
+    explanation: 'A divisor is $2^i 3^j$. If $1 \sim 3$, take the least common multiple with $2$ and with $4$: $2 \sim 6$
+      and $4 \sim 12$. Three classes are left, and they forget $j$. If $2 \sim 4$, the least common multiple with $3$ gives
+      $6 \sim 12$, and $1$ and $3$ stay alone. If $4 \sim 6$, the greatest common divisor with $4$ gives $4 \sim 2$, the
+      least common multiple with $4$ gives $4 \sim 12$, and the greatest common divisor with $3$ gives $1 \sim 3$. Two classes
+      are left, $\{1, 3\}$ and $\{2, 4, 6, 12\}$. In each case the classes are the kernel of a map that keeps minimum and
+      maximum of the exponents, so no more has to be glued.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.glue_divisors
+      scope: In each of the three cases there is exactly one least congruence that glues the two divisors, and it has 3,
+        4 and 2 classes. The further pairs in the explanation are glued in every such congruence. The classes are those
+        stated, and they are the kernels of maps to minimum and maximum of the exponents.
+  - id: dev.alg.structures.quotient.what-one-may-forget/same-heap-of-zero
+    marks: {purpose: gluing-spreads, capability: apply, about: [alg.structures.false-one-class], needs: [], world: chain,
+      load: 2, belief: 'The class of the least element decides the others, as in a group.'}
+    form: numbers
+    question: Take the chain $1 < 2 < 3 < 4$ with the two operations "the smaller" and "the larger" of two elements. For
+      how many equivalence relations do related inputs always give related results, under both operations? In how many of
+      them is $1$ related to no other element?
+    rows:
+    - all of them
+    - those in which $1$ is alone
+    answer:
+    - 8
+    - 4
+    explanation: 'The classes must be intervals: if $i \sim k$ and $i < j < k$, then the larger of $i$ and $j$ is related
+      to the larger of $k$ and $j$, so $j \sim k$. And every cut into intervals will do. At each of the three gaps one may
+      cut or not, which gives $8$. If there has to be a cut after $1$, two gaps remain free, which gives $4$. So the class
+      of the least element does not decide the rest.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatOneMayForget.lean
+      declaration: Arche.Drills.Items.WhatOneMayForget.same_heap_of_zero
+      scope: The two numbers. On every chain an equivalence relation respects both operations exactly if its classes are
+        intervals. On four elements the congruences match the ways to cut or not at the three gaps, one to one, and 1 is
+        alone exactly if there is a cut after it.

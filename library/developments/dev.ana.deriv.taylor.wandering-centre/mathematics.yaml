@@ -1,0 +1,159 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, the pause on the sine of 1 and the recalled guess
+  claim: >
+    0.1 - 0.001/6 + 0.00001/120 and sin 0.1 agree in the first ten digits after the point (both begin 0.0998334166). sin
+    1 < 1 - 1/6 + 1/120, the difference is less than 1/5040, and 0.84146 < sin 1 < 0.84167.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim1.lean
+    declaration: Arche.Developments.WanderingCentre.Claim1.certificate
+    scope: 'All parts of the claim. The ten equal digits are proved as equal whole parts after multiplication by 10^10.
+      Also proved: the three terms are the Taylor polynomials of the degrees 5 and 6 at 1, and the sine of 1 lies between
+      0.84147 and 0.841471. The bounds come from Taylor''s theorem with the cosine at a point in between, as on the page.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '''What one point knows'''
+  claim: >
+    For any f with n derivatives at a, there is exactly one polynomial of degree at most n whose value and first n derivatives
+    at a are those of f; its coefficient of (x - a)^k is f^(k)(a)/k!.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim2.lean
+    declaration: Arche.Developments.WanderingCentre.Claim2.certificate
+    scope: All parts of the claim, for every function, every centre a and every n. The polynomial is also written out in
+      powers of x - a, and for every polynomial the k-th derivative at a is k! times the coefficient of (x - a)^k, which
+      is the calculation of the pause. The proof does not need that f has the n derivatives; this is only needed to read
+      the numbers f^(k)(a) as derivatives.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '''The centre goes for a walk'', the slope of the error'
+  claim: >
+    Let f have n + 1 derivatives on an open interval that contains x. The function E(t) = f(x) - sum over k <= n of f^(k)(t)/k!
+    (x - t)^k has at every t of the interval the slope -f^(n+1)(t)/n! (x - t)^n, and E(x) = 0.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim3.lean
+    declaration: Arche.Developments.WanderingCentre.Claim3.certificate
+    scope: 'All parts of the claim, for every open interval, bounded or not, and every n >= 0. The proof is the walk of
+      the page: every new term cancels what the one before has left. The cases n = 1 and n = 2 of the pause are contained
+      in it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Exercise 'Two ways to say it'
+  claim: >
+    From the slope of E: (1) if f^(n+1) is continuous, E(a) is the integral from a to x of (x-t)^n/n! f^(n+1)(t); (2) without
+    this, by the mean value theorem for two functions, there is xi strictly between a and x with E(a) = f^(n+1)(xi)/(n+1)!
+    (x-a)^(n+1). For x < a as well.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim4.lean
+    declaration: Arche.Developments.WanderingCentre.Claim4.certificate
+    scope: Both parts, for a on either side of x, on an open interval, bounded or not. Part 1 comes from the area under
+      the slope of E, part 2 from the mean value theorem for E and (x - t)^(n+1), as in the exercise. An interval that ends
+      at a or x, with one-sided derivatives there, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '''When the polynomials never arrive'', the sine and e^x'
+  claim: >
+    For every real x, x^n/n! goes to 0, and the errors of the Taylor polynomials at 0 of sin and of exp go to 0; so sin
+    x and e^x are the sums of their series.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim5.lean
+    declaration: Arche.Developments.WanderingCentre.Claim5.certificate
+    scope: All parts of the claim, for every real x. Included are the reason of the footnote (the factor |x|/(n+1) from
+      one step to the next is less than 1/2 from some step on) and the series of the sine with its odd powers written out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '''When the polynomials never arrive'', the flat function'
+  claim: >
+    f(x) = e^(-1/x^2), f(0) = 0, has derivatives of all orders on the whole line, all are 0 at 0, f(x)/x^k goes to 0 for
+    every k, and f(x) > 0 for x != 0. e^(-100) has exactly 43 zeros after the point before its first other digit. For every
+    b > 0 some derivative of f of some order is negative at some point between 0 and b.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim6.lean
+    declaration: Arche.Developments.WanderingCentre.Claim6.certificate
+    scope: 'All parts of the claim. The 43 zeros are proved as 10^(-44) < e^(-100) < 10^(-43), with f(0.1) = e^(-100). The
+      negative derivative is found by the argument of the pause: with 0 in the place of f on the left the function is smooth,
+      and Bernstein''s theorem would make it 0. That each derivative is a sum of terms c/x^k e^(-1/x^2) is not stated here;
+      it is a step in the certificate of ana.deriv.false-taylor, which this one uses.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Exercise 'Why the signs are enough'
+  claim: >
+    Let f have derivatives of all orders on (a, b), none negative at any point, c in (a, b). For c < x < y < b and every
+    n: 0 <= R_n(y) <= f(y), R_n(x)/(x-c)^(n+1) <= R_n(y)/(y-c)^(n+1), and R_n(x) goes to 0. Also for a < x < c with c -
+    x < b - c the errors go to 0.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim7.lean
+    declaration: Arche.Developments.WanderingCentre.Claim7.certificate
+    scope: All parts of the claim, for a bounded interval (a, b), together with the integral of the second part and the
+      bound of the third. On the left of c the point x has to lie in (a, b), too. The substitution and the step to the left
+      come from the certificate of ana.second-proofs.bernstein.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem 'Is e a fraction?'
+  claim: >
+    e is irrational, by the proof of the page: for n >= 2 the number n! (e - sum over k <= n of 1/k!) is positive and less
+    than 3/(n+1) <= 1. For the sum of 1/2^k the same rest multiplied by 2^n is exactly 1.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim8.lean
+    declaration: Arche.Developments.WanderingCentre.Claim8.certificate
+    scope: All parts of the claim, by the proof of the page. That the terms up to 1/n! become whole numbers after the multiplication
+      by n!, and that the sum of the halves is 2, is included. That e < 3 is taken from Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem 'Peak, valley or neither?'
+  claim: >
+    Let f have continuous derivatives of all orders, f'(0) = 0, and let m >= 2 be the first order with f^(m)(0) != 0. If
+    m is even and f^(m)(0) > 0, then f(x) > f(0) for all x != 0 near 0; if m is even and f^(m)(0) < 0, then f(x) < f(0);
+    if m is odd, both signs occur in every neighbourhood of 0.
+  lean:
+    path: lean/Arche/Developments/WanderingCentre/Claim9.lean
+    declaration: Arche.Developments.WanderingCentre.Claim9.certificate
+    scope: All parts of the claim, by the proof of the page. It is enough that the derivatives up to the order m exist and
+      are continuous near 0, so functions with continuous derivatives of all orders are included. For odd m every neighbourhood
+      of 0 contains a point with a smaller and one with a larger value than f(0). What the problem says about e^(-1/x^2)
+      is not part of this certificate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

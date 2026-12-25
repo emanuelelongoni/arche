@@ -2,8 +2,10 @@ id: cat.bidual.undo
 kind: statement
 cluster: cat-bidual
 status: draft
+title: A natural isomorphism can be undone
+gist: If every component has an inverse, then the inverses are natural as well.
 body: |-
-  **Theorem (a natural isomorphism can be undone).** Let $F, G : \mathcal C \to \mathcal D$ be functors between any two categories, and let $\alpha : F \Rightarrow G$ be a natural transformation each of whose components $\alpha_X : FX \to GX$ has a two-sided inverse in $\mathcal D$. Then $\alpha_X$ has only one inverse, written $\alpha_X^{-1} : GX \to FX$, and the following hold.
+  Let $F, G : \mathcal C \to \mathcal D$ be functors between any two categories, and let $\alpha : F \Rightarrow G$ be a natural transformation each of whose components $\alpha_X : FX \to GX$ has a two-sided inverse in $\mathcal D$. Then $\alpha_X$ has only one inverse, written $\alpha_X^{-1} : GX \to FX$, and the following hold.
 
   1. *The inverses form a natural transformation.* For every arrow $f : X \to Y$ of $\mathcal C$,
   $$F(f) \circ \alpha_X^{-1} = \alpha_Y^{-1} \circ G(f) \quad\text{as arrows } GX \to FY.$$

@@ -8,10 +8,12 @@ import { Reading } from "../../../components/Reading";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
+import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
+import { restsOn } from "../../../lib/next";
 import { pageOf } from "../../../lib/pages";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
@@ -57,6 +59,7 @@ function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean
       <summary>
         <b dangerouslySetInnerHTML={{ __html: p.title || (named ? "Another proof" : "The proof") }} />
         {p.gist && <span dangerouslySetInnerHTML={{ __html: p.gist }} />}
+        {named && <Ready id={p.id} />}
       </summary>
       <div className="route__in">
         <div>
@@ -221,11 +224,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         {proofs.length > 0 && (
           <section className="folio__part" id="proofs">
             <h2>{page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? `${["Two", "Three", "Four", "Five", "Six"][proofs.length - 2] ?? proofs.length} proofs` : "The proof"}</h2>
-            <div className="routes">
-              {proofs.map((p) => (
-                <Proof key={p.id} p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} />
-              ))}
-            </div>
+            <Routes proofs={proofs.map((p) => ({ id: p.id, needs: proofs.length > 1 ? restsOn(p.id) : null, view: <Proof p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} /> }))} />
             {comparisons.length > 0 && (
               <details className="apart">
                 <summary>{proofs.length > 1 ? "How they differ" : "Compared with other proofs"}</summary>

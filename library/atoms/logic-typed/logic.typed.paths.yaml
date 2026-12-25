@@ -1,0 +1,28 @@
+id: logic.typed.paths
+kind: statement
+cluster: logic-typed
+status: draft
+title: Proofs of equality can be reversed, joined and used
+gist: From the one rule for equality it follows that proofs of equations behave like paths, and that everything
+  can be carried along them.
+body: |-
+  Let $A$ be a type and $a,b,c,d:A$. From the rule for equations one gets the following functions and equations.
+
+  (a) For $p:a=_Ab$ there is $p^{-1}:b=_Aa$, and for $q:b=_Ac$ also $p\cdot q:a=_Ac$, such that $\operatorname{refl}_a^{-1}\equiv\operatorname{refl}_a$ and $\operatorname{refl}_a\cdot q\equiv q$.
+
+  (b) For $p:a=_Ab$, $q:b=_Ac$ and $r:c=_Ad$ the following types have elements:
+  $$p\cdot\operatorname{refl}_b=p,\qquad p^{-1}\cdot p=\operatorname{refl}_b,\qquad p\cdot p^{-1}=\operatorname{refl}_a,\qquad(p\cdot q)\cdot r=p\cdot(q\cdot r).$$
+
+  (c) Let $B(x)$ be a type for $x:A$. For $p:a=_Ab$ there is a function $p_*:B(a)\to B(b)$, the *transport* along $p$, such that $(\operatorname{refl}_a)_*u\equiv u$. For $u:B(a)$ there is an element of $(p\cdot q)_*u=q_*(p_*u)$.
+
+  *The picture.* Think of $A$ as a space and of $p:a=_Ab$ as a path from $a$ to $b$. A path can be run backwards, and two paths can be joined. What stands over $a$ can be carried along the path to $b$. An equation between two paths is a deformation of one into the other.
+
+  *What it is for.* The transport is the rule that equals may be replaced by equals. Here it is a function, and it may depend on the proof $p$ that is used.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.equations
+  capability: read
+  reason: The rule J for the type of equations is given there.

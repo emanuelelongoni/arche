@@ -1,0 +1,122 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "By hand"
+  claim: >-
+    5 + 3 + 6 in binary as on the page. If f has g with g (f a) = a and h with f (h b) = b, then g = h. An operation m on A carried along a bijection f to m' with
+    m'(f a, f a') = f (m (a, a')): m' is associative (commutative) if m is. Strokes: lists over a one-element type and appending; adding binary numbers (Mathlib Num
+    or lists of digits, or an own function that adds in columns) is the operation carried over, hence associative.
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim1.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim1.certificate
+    scope: All parts of the claim. The dictionary f with g and h, the unique carried operation and the two laws are proved for arbitrary types. Strokes are lists
+      over a one-element type, the friend's numbers are lists of digits without a needless 0 (zero is the empty row, not a single 0), and they are added by a function
+      that goes from column to column with a carry; this addition is shown to be the one that is carried over.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Once for all"'
+  claim: >-
+    For an identity type with values in Type used only through J, and a universe assumed univalent (as a hypothesis on that identity type; do not add an axiom): to
+    each equivalence there is p with p_* = f; the formula for the operation carried along p; for every C(X, m) an element of C(A, m) gives one of C(B, m'). Reuse
+    the certificate of logic.typed.univalence.
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim2.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim2.certificate
+    scope: For the type of equations used only through J, the formula and the carrying of every C(X, m) are proved for all Lean types. Univalence cannot be assumed
+      for that type, because in Lean the assumption would be false; it is a hypothesis on the universes with a restricted rule J of logic.typed.univalence. There
+      the theorem holds for each family C(X, m) that belongs to the reading, that is, for which J may be used. It is shown that the sets of natural numbers with the
+      bijections are such a universe and that every family on which the bijections act belongs to it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"And becomes or"'
+  claim: >-
+    Carrying "and" along the exchange gives "or". In a univalent universe p : 2 = 2 with p_* tt = ff is not equal to refl. There is then no function deciding equality
+    of types in the universe (with Hedberg's theorem, Arche.Developments.FingerOnTheCorner.Claim3).
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim3.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim3.certificate
+    scope: All parts of the claim, for a univalent universe in the sense of logic.typed.univalence that contains a type with exactly two elements. That no function
+      decides equality of types is proved by Hedberg's argument for functions that belong to the reading, that is, for which the one use of J in that argument is
+      allowed; a bare function of Lean, made with the axiom of choice, is not excluded. For the groupoid of sets of natural numbers it is also proved from Hedberg's
+      theorem for groupoids, for functions that all arrows respect.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What kind of sentence is this?"'
+  claim: >-
+    In the reading by sets the function from A = A (at most one element) to the bijections of A is not a bijection for a set with exactly two elements; {0} and {1}
+    are in bijection and different. In the groupoid of sets of natural numbers with bijections as arrows the arrows X -> Y are exactly the bijections; {0} = {1} in
+    one way, {0,1} = {0,1} in two, {0} = {0,1} in none; the maps N -> N cannot be numbered. Reuse the certificate of logic.typed.false-sets-univalent.
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim4.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim4.certificate
+    scope: All parts of the claim. The reading by sets is the model of logic.lambda.set-model, and the statement about A = A is proved for every set with exactly
+      two elements and every function to its bijections. The small world is also shown to be univalent in the sense of logic.typed.univalence. That univalence does
+      not follow from the rules of the calculus, and Voevodsky's theorem that it may be added, are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The whole proof, part 2
+  claim: >-
+    A neutral element e on the left is carried to p_* e. (Univalence and uniqueness of proofs of equations contradict each other if 2 is in the universe.)
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim5.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim5.certificate
+    scope: 'All parts of the claim. The neutral element is carried by the rule J alone for all Lean types, and also in the universes of logic.typed.univalence. The
+      contradiction between univalence and uniqueness of proofs is proved for each such universe that contains a type with exactly two elements. Also proved: the
+      equivalence of refl does nothing, and in a univalent universe the proofs of A = B correspond exactly to the equivalences.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "How many ways?"
+  claim: >-
+    6, 0 and 1 bijections; for fixed q each r is p q for exactly one p; two exchanges of three elements that do not commute (first p then p' sends 1 to 3, the other
+    order sends 1 to 2).
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim6.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim6.certificate
+    scope: All parts of the claim, in the groupoid of sets of natural numbers with bijections as arrows. The second part is proved for all sets of natural numbers.
+      The comparison with arrows of which none does nothing (part 4 of the problem) is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "What becomes of if?"
+  claim: >-
+    The operations carried along the exchange: or, if, equal; the second distributive law from the first; exactly four operations on 2 stay as they are: a, b, not
+    a, not b.
+  lean:
+    path: lean/Arche/Developments/StrokesAndDigits/Claim7.lean
+    declaration: Arche.Developments.StrokesAndDigits.Claim7.certificate
+    scope: All parts of the claim. The distributive law is carried for any two operations on the truth values by the general argument, and the law for or and and
+      is obtained from the one for and and or in this way. The four operations that stay as they are are found by going through all sixteen.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

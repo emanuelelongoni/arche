@@ -1,0 +1,50 @@
+# Two proofs of one bound. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, at most n eigenvalues in dimension n. Left stem, from the determinant: a number is an eigenvalue exactly if it is a root of the characteristic polynomial,
+  which has degree n, and a polynomial of degree n over a field has at most n roots. Right stem, from the definition of an eigenvector: a relation can be made shorter with T, so eigenvectors
+  for different eigenvalues are independent, and more than n independent vectors have no room.
+caption: 'Read each proof from the bottom, step by step. The left proof needs a determinant, and so a finite dimension from the beginning. The right one uses the dimension only in its last step.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  goal:
+    text: 'At most $n$<br>eigenvalues'
+    wide: [50, 46, 40, 72]
+    narrow: [50, 44, 70, 72]
+    tone: goal
+  roots:
+    text: '$\chi_T$ has degree $n$,<br>so at most $n$ roots'
+    wide: [22, 196, 40, 84]
+    narrow: [25, 190, 48, 104]
+  poly:
+    text: 'Eigenvalues are the<br>roots of $\chi_T$'
+    wide: [22, 344, 40, 84]
+    narrow: [25, 364, 48, 124]
+  room:
+    text: '$m$ eigenvalues give $m$<br>independent vectors'
+    wide: [78, 196, 40, 84]
+    narrow: [75, 190, 48, 104]
+  indep:
+    text: 'Eigenvectors for different<br>eigenvalues are independent'
+    wide: [78, 344, 40, 84]
+    narrow: [75, 364, 48, 124]
+  det:
+    text: 'Not injective means<br>$\det(T - \lambda) = 0$'
+    wide: [22, 506, 40, 84]
+    narrow: [25, 578, 48, 104]
+    tone: ground
+  shorter:
+    text: '$T - \mu$ removes one<br>term from a relation'
+    wide: [78, 506, 40, 84]
+    narrow: [75, 578, 48, 104]
+    tone: ground
+struts:
+  - [roots, goal, 15, -30]
+  - [room, goal, 15, 30]
+  - [poly, roots, 14, 0]
+  - [indep, room, 14, 0]
+  - [det, poly, 14, 0]
+  - [shorter, indep, 14, 0]
+routes:
+  - {text: a determinant, wide: [8, 430], narrow: [14, 472]}
+  - {text: a relation, wide: [92, 430], narrow: [85, 472]}

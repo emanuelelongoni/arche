@@ -1,0 +1,112 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The bullets after the first theorem
+  claim: (1) Let K be a field and V a vector space over K. The linear isomorphisms from K^n to V match the ordered bases
+    of V with n vectors, by sending an isomorphism to the images of the standard basis vectors. (2) An infinite cyclic group
+    C has exactly two generators, and the isomorphisms from the integers to C match them by f -> f(1).
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim1.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim1.certificate
+    scope: The whole claim, for every field, every vector space and every n, and for every infinite cyclic group. An ordered
+      basis is a list of n vectors that is independent and spans V.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A puzzle that is not a group"'
+  claim: Four cells form a ring and three tiles lie in three of them. A move slides a tile that is next to the empty cell
+    into it. The ways to rearrange the tiles that can be reached by moves, from one place of the empty cell to another,
+    form a groupoid with four objects. From each place to each place there are exactly 3 of them, 48 together. At one place
+    they are the powers of the rearrangement that one round of the empty cell makes, and this moves the three tiles in a
+    circle.
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim2.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim2.certificate
+    scope: 'The whole claim. The moves are modelled step by step: a tile next to the empty cell slides into it, and an arrow
+      is a rearrangement reached by finitely many moves. An arrow is written as a permutation of all four cells, the empty
+      place included, and it is proved that the three tiles decide it.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The reasons why two points belong together"'
+  claim: If all permutations of three things act on the three things, the action groupoid has 18 arrows, two from each object
+    to each object. In general, if a group G acts on X, then the stabiliser of k.x is k G_x k^{-1}.
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim3.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim3.certificate
+    scope: The whole claim, for the permutations of any set with three elements, and for every action of every group, infinite
+      ones included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The answer to "Twelve arrows"
+  claim: If a groupoid has two objects and 12 arrows, and p and q are the numbers of arrows from the first and from the
+    second object to itself, then p = q = 3 and there are arrows between the two, or p + q = 12 and there are none. Both
+    p = q = 3 with arrows between the objects, and every pair p, q >= 1 with p + q = 12 without such arrows, occur.
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim4.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim4.certificate
+    scope: The whole claim. Where there are arrows between the objects, there are some in both directions, and otherwise
+      none in either.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The answer to "Multiplied the other way round"
+  claim: For a monoid M the operation a o b = ba is associative with the same neutral element, and it agrees with ab for
+    all a, b if and only if M is commutative. For a group, a -> a^{-1} is a bijection t with t(ab) = t(b)t(a).
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim5.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim5.certificate
+    scope: The whole claim, for every monoid and every group.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "Matchings that one can count"
+  claim: Let C be the group of pairs of remainders modulo 3 and B a group isomorphic to C. The isomorphisms f from C to
+    B match the pairs (x, y) of elements of B with x not neutral and y not a power of x, by f -> (f(1,0), f(0,1)). There
+    are 48 of them, and B has 48 automorphisms.
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim6.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim6.certificate
+    scope: The whole claim, for every group B isomorphic to the group of pairs. A power of x may have any whole number as
+      exponent.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The pause before "With a single object"
+  claim: 'Let A and B be isomorphic objects of a category. The isomorphisms of groups c_j : Aut(A) -> Aut(B), c_j(a) = j
+    o a o j^{-1}, are the same for all isomorphisms j : A -> B if and only if Aut(A) is commutative, and also if and only
+    if Aut(B) is commutative.'
+  lean:
+    path: lean/Arche/Developments/WhichDoesNothing/Claim7.lean
+    declaration: Arche.Developments.WhichDoesNothing.Claim7.certificate
+    scope: The whole claim, for every category and any two isomorphic objects, with infinite groups of symmetries allowed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

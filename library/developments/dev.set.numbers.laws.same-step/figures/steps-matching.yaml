@@ -1,0 +1,35 @@
+# Two proofs that m + n = n + m. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, m + n = n + m. The ground: the three postulates, no way back, no meeting, nothing left over. Left stem, step by step: 0 + n = n, and
+  s(n) + m = s(n + m); so both sides begin alike and step alike. Right stem, by matching: a row of m dark and n light points is read from both ends; this uses that a
+  finite collection has only one number.
+caption: 'The ground is the same, the three postulates about the next number: that a collection has only *one* number, however one counts it, is itself proved by induction. The left stem says what happens when one more point is added. The right stem shows all points at once.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: '$m + n = n + m$'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  steps:
+    text: '$0 + n = n$ and<br>$s(n) + m = s(n + m)$:<br>same beginning, same step'
+    wide: [24, 240, 40, 112]
+    narrow: [25, 250, 48, 134]
+  match:
+    text: 'A row has one number,<br>from whichever end<br>it is counted'
+    wide: [76, 240, 40, 112]
+    narrow: [75, 250, 48, 134]
+  ground:
+    text: 'The numbers: no way back,<br>no meeting,<br>nothing left over'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 542, 84, 112]
+    tone: ground
+struts:
+  - [steps, goal, 14, -20]
+  - [match, goal, 14, 20]
+  - [ground, steps, 14, -20]
+  - [ground, match, 14, 20]
+routes:
+  - {text: step by step, wide: [18, 136], narrow: [14, 142]}
+  - {text: by matching, wide: [82, 136], narrow: [86, 142]}

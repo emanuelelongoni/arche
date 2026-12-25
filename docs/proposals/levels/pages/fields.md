@@ -148,7 +148,7 @@ For an extension of finite degree: that it has as many automorphisms as its degr
    - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): An origin in the torsor is an embedding, and choosing one identifies the group with the set of embeddings.
    - *Leads to* [What do coverings, field extensions and actions have in common?](topology.md#coverings): A covering space has a group that acts freely on the points over a base point, and it is called normal if this action is transitive. That reading asks what the two theories share.
    - *For the writer:* The picture is a row of dots for the embeddings, with an arrow for each automorphism: for $\mathbb Q(\sqrt[3]2)$ three dots and no arrow between different ones, for $\mathbb Q(\sqrt2,\sqrt3)$ four dots that are all joined. The number $2\cos40^\circ$ is a root of $X^3-3X+1$ (fld.galois.eg-cubics); with a root $a$ also $a^2-2$ is one. For the page only this is needed, not the discriminant used in that atom. Define Galois by the fixed field, as the definition does, and give the rest as the theorem. Number the parts of the statement as separate results. From the torsor atom only "exactly one group element" is used.
-3. **What does an extension look like from inside itself?** 2 atoms.
+3. **What does an extension look like from inside itself?** **Exists:** `dev.fld.symmetry.tensor.one-coordinate-each`. 2 atoms.
    - *Answer:* Extend the scalars from the small field to a larger one. The equation of a generator stays the same, but it may now have factors, and the field falls apart as the equation does. If a Galois extension is used as its own new base, it falls apart completely: there is one coordinate for each automorphism.
    - *Opening:* Take two copies of $\mathbb Q(\sqrt2)$ and multiply numbers of one with numbers of the other. A rational factor may be moved from one side to the other, and nothing else may. Now there are two square roots of 2, one from each copy, and nobody has said that they are the same. Then $(s-s')(s+s')=0$, and neither factor is zero.
    - *Afterwards the reader can* find the factors of a tensor product of two fields by factoring a polynomial
@@ -226,7 +226,7 @@ Reversal: small group, large field.
    - *Needs, traced:* [What do all eighth roots of unity look like at once?](#galois)
 3. **What do all eighth roots of unity look like at once?** 6 atoms.
 4. **What is common to all such reversals?** *(bridge)* 11 atoms.
-   - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [When is there a smallest closed set around every set?](algebra.md#two-orders)
    - Joins: [What does an adjunction look like when there is at most one arrow each way?](categories.md#adjoint-order) · [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
 
 <a id="group-of-equation"></a>
@@ -246,7 +246,7 @@ Reversal: small group, large field.
 1. **What does a radical step look like in the group?** 5 atoms.
    - *Needs, traced:* [Why is nothing lost in either direction?](#galois) · [Which subgroups are kernels?](groups.md#homs) · [What does an extension look like from inside itself?](#symmetric-extension)
 2. **Why does the fifth degree fail?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [What are the rules?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
    - *Needs, traced:* [What does the cubic show?](#group-of-equation) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
@@ -326,7 +326,7 @@ Free parameters, orders, valuations.
 1. **What prevents an order?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 2. **What is special about the real numbers among all fields?** 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Which polynomials survive every permutation?](rings.md#invariants) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [What prevents an order?](#ordered) · [Which statements about real numbers can be decided?](logic.md#real-algebra) · [When is one element enough to generate an extension?](#separable)
+   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Which polynomials survive every permutation?](rings.md#invariants) · [What is missing between the fractions, and how is it added?](logic.md#numbers) · [What prevents an order?](#ordered) · [Which statements about real numbers can be decided?](logic.md#real-algebra) · [When is one element enough to generate an extension?](#separable)
 3. **When is a function that is never negative a sum of squares?** 3 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What can be defined with addition, multiplication and order?](logic.md#definable) · [What prevents an order?](#ordered) · [What is special about the real numbers among all fields?](#ordered)
 

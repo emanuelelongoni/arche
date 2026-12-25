@@ -1,0 +1,152 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "What stands at a given place?"
+  claim: >-
+    For all r in {0,1,2,3} and s in {0,1,2} exactly one x in {0,...,11} has the remainders r on division by 4 and s on division by 3, namely the remainder of 9r +
+    4s on division by 12. In the table for 6 and 2 every place (r,s) holds exactly two hours if r - s is even, and none otherwise.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim1.lean
+    declaration: Arche.Developments.ThreeCorners.Claim1.certificate
+    scope: 'All parts of the claim, for every pair of remainders. Also proved: the examples of the text, that is, "three" and "one" give 7, "one" and "one" in the
+      second table can be 1 or 7, "one" and "zero" cannot occur, and the places of the hours 9 and 4.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on counting places
+  claim: >-
+    A map between two finite sets with the same number of elements is injective iff it is surjective. So if the finite set A has as many elements as there are pairs
+    (class of alpha, class of beta), then a -> ([a]_alpha,[a]_beta) is injective iff it is surjective.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim2.lean
+    declaration: Arche.Developments.ThreeCorners.Claim2.certificate
+    scope: 'All parts of the claim, for all finite sets and for congruences on any finite algebra, the empty one included. The two halves are also stated as in the
+      text: no place holds two elements exactly when no place is empty.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What stands at a given place?", the vector space'
+  claim: >-
+    Let U, W be subspaces of a vector space V, a alpha b iff b - a in U, a beta b iff b - a in W. There is b with a alpha b beta c iff c - a = u + w with u in U,
+    w in W. So no place is empty iff U + W = V, and every place holds exactly one vector iff every vector is a sum u + w in exactly one way. In R^2 with "same second
+    coordinate" and "same first coordinate" each place holds exactly one point.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim3.lean
+    declaration: Arche.Developments.ThreeCorners.Claim3.certificate
+    scope: 'All parts of the claim, for vector spaces of any dimension over any field. Also proved: the two relations are congruences for addition, change of sign,
+      0 and multiplication by numbers, and in the plane they are of the kind described, with one subspace for each relation.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What stands at a given place?", the divisors of twelve'
+  claim: >-
+    The divisors of 12 are 2^i 3^j, i = 0,1,2, j = 0,1. "Same power of 2" and "same power of 3" are congruences for gcd and lcm, and every pair of classes has exactly
+    one divisor in common.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim4.lean
+    declaration: Arche.Developments.ThreeCorners.Claim4.certificate
+    scope: All parts of the claim. The divisors are listed as 1, 2, 3, 4, 6, 12, and the table is proved to have three rows and two columns.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Too good to be true" and the text after it'
+  claim: >-
+    On the chain 0 < 1 < 2 with min and max let alpha have the classes {0,1},{2} and beta the classes {0},{1,2}. Both are congruences, their intersection is equality,
+    any element is reached from any other by steps of alpha and beta, the table has four places, three are taken, and the place in the row of 2 and the column of
+    0 is empty. There is a way 0 alpha b beta 2 and none 2 alpha b beta 0.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim5.lean
+    declaration: Arche.Developments.ThreeCorners.Claim5.certificate
+    scope: All parts of the claim. The classes are found exactly, and the place in the row of 2 and the column of 0 is proved to be the only empty one. "Any element
+      is reached from any other" is stated with finite sequences of steps.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"In a group three corners give the fourth", and the short cut for every zigzag'
+  claim: >-
+    Let alpha, beta be congruences on a group (or on an algebra with a group among its operations). If a alpha b beta c, then d = a b^-1 c satisfies d alpha c and
+    d beta a. So alpha o beta = beta o alpha. If any two elements are joined by a finite sequence of steps of alpha and beta, then alpha o beta relates any two elements,
+    so a -> ([a]_alpha,[a]_beta) is onto; if moreover alpha n beta is equality, it is an isomorphism. For normal subgroups N, M of G with N n M = {e} and NM = G the
+    group G is isomorphic to G/N x G/M.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim6.lean
+    declaration: Arche.Developments.ThreeCorners.Claim6.certificate
+    scope: 'All parts of the claim, for every algebra with a group among its operations and any further operations. Also proved: groups, rings and vector spaces are
+      such algebras, the last two with addition; and for normal subgroups N and M, no double places means that N and M share only e, and no empty places means that
+      every element is a product nm. The isomorphism sends g to the pair of its cosets.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"The taken places of a group form blocks"'
+  claim: >-
+    For congruences alpha, beta on a group the relation alpha o beta is a congruence. If a and c are related by it, the place (row of a, column of c) is taken; if
+    not, it is empty. For the hours with "same modulo 6" and "same modulo 2" there are two classes, the even and the odd hours.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim7.lean
+    declaration: Arche.Developments.ThreeCorners.Claim7.certificate
+    scope: 'All parts of the claim, for groups and for every algebra with a group among its operations. Also proved: a whole row and a whole column lie in one block.
+      The two classes of hours are found exactly. The algebra formed by the blocks, to which the text links, is not treated.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "A table of functions"
+  claim: >-
+    For functions R -> R let f alpha g iff f - g is even, f beta g iff f - g is odd. These are congruences for addition, only equal functions are related by both,
+    and for all f, g there is exactly one h with f alpha h beta g. For f = 0, g = exp it is cosh; for f = exp, g = 0 it is sinh.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim8.lean
+    declaration: Arche.Developments.ThreeCorners.Claim8.certificate
+    scope: 'All parts of the claim, for all functions from the real numbers to the real numbers, without any continuity. Also proved: cosh and sinh are given by the
+      formulas of the solution, and their sum is the exponential function.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problems "Three divisions of four" and "Without any keys"
+  claim: >-
+    On pairs (x,y) of remainders modulo 2 the relations "same x", "same y", "same x + y" are congruences for addition; for any two of them every pair of classes meets
+    in exactly one element; the map to the product of the three quotients is injective and not onto; an element with x = r, y = s, x + y = t exists iff t = r + s.
+    A group with six elements has no two different normal subgroups with three elements. A set with six elements can be arranged in m rows and n columns with one
+    element in each place iff mn = 6.
+  lean:
+    path: lean/Arche/Developments/ThreeCorners/Claim9.lean
+    declaration: Arche.Developments.ThreeCorners.Claim9.certificate
+    scope: 'All parts of the claim. In the group with six elements normality is not needed: any two subgroups with three elements are equal. Also proved: the group
+      of pairs has 4 elements and the product of the quotients has 8, every equivalence relation on a set without keys is a congruence, and mn = 6 leaves exactly
+      the four pairs of the solution.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

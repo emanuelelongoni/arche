@@ -2,38 +2,64 @@ id: grp.order.image-and-preimage.proof-chase-one-element
 kind: proof
 cluster: order
 status: draft
+title: Ask where one element lies
 body: |-
-  **Proof A of the theorem on images and preimages: chase one element.**
+  *The idea*
 
-  *Idea.* $x \in f^{-1}(B)$ says exactly $f(x) \in B$, so a Boolean statement about subsets of $Y$, evaluated at $f(x)$, becomes the same statement about their preimages, evaluated at $x$. For images there is an existential quantifier, "$y = f(a)$ for some $a$", which commutes with "or" and not with "and".
+  That $x$ lies in $f^{-1}(B)$ says exactly that $f(x)$ lies in $B$. So a question about preimages at $x$ is the same question about the sets themselves at $f(x)$. For images one must find an element with a given value, and different sets may offer different ones.
 
-  *Statement 1.* For $x \in X$:
+  *The argument*
 
-  $$x \in f^{-1}\Bigl(\bigcup_i B_i\Bigr) \iff f(x) \in \bigcup_i B_i \iff f(x) \in B_i \text{ for some } i \iff x \in f^{-1}(B_i) \text{ for some } i \iff x \in \bigcup_i f^{-1}(B_i) .$$
+  *Step 1. Preimages respect unions, intersections and complements.* Let $x\in X$. Then $x\in f^{-1}(\bigcup_iB_i)$ says that $f(x)\in B_i$ for some $i$. This says that $x\in f^{-1}(B_i)$ for some $i$, that is, $x\in\bigcup_if^{-1}(B_i)$. With "for every $i$" in place of "for some $i$" the same sentences prove the law for intersections. For complements, $x\in f^{-1}(Y\setminus B)$ says that $f(x)\notin B$, that is, $x\notin f^{-1}(B)$.
 
-  Replacing "for some $i$" by "for every $i$" throughout gives the law for intersections. For complements: $x \in f^{-1}(Y \setminus B)$ iff $f(x) \notin B$ iff $x \notin f^{-1}(B)$ iff $x \in X \setminus f^{-1}(B)$. Each step is the definition of preimage, union, intersection or complement.
+  *Step 2. Images respect unions, and the image of an intersection lies in the intersection of the images.* An element $y$ lies in $f(\bigcup_iA_i)$ if $y=f(a)$ for some $a$ that lies in some $A_i$. This is the same as to say that for some $i$ there is an $a\in A_i$ with $y=f(a)$, so $y\in\bigcup_if(A_i)$. If $y=f(a)$ with $a$ in every $A_i$, then $y\in f(A_i)$ for every $i$.
 
-  *Statement 2.* $y \in f(\bigcup_i A_i)$ iff $y = f(a)$ for some $a$ that lies in some $A_i$, iff for some $i$ there is $a \in A_i$ with $y = f(a)$, iff $y \in \bigcup_i f(A_i)$; two existential quantifiers can be exchanged. For intersections: if $y = f(a)$ with $a$ in every $A_i$, then $y \in f(A_i)$ for every $i$. The converse would need one $a$ that works for every $i$, and the hypothesis $y \in f(A_i)$ gives an $a_i$ for each $i$ separately: the existential quantifier does not commute with "for every".
+  *Step 3. If $f$ is injective, the image of $A\cap A'$ is the intersection of the images.* Let $y\in f(A)\cap f(A')$, say $y=f(a)=f(a')$ with $a\in A$ and $a'\in A'$. Then $a=a'$, and this element lies in $A\cap A'$. So $y\in f(A\cap A')$. The other inclusion is in Step 2.
 
-  *Statement 3.* Suppose $f$ is injective and $y \in f(A) \cap f(A')$, say $y = f(a) = f(a')$ with $a \in A$, $a' \in A'$. Injectivity gives $a = a'$, which lies in $A \cap A'$, so $y \in f(A \cap A')$; with statement 2 this gives equality. Conversely suppose $f$ is not injective, say $f(x) = f(x')$ with $x \ne x'$. With $A = \lbrace x \rbrace$ and $A' = \lbrace x' \rbrace$, the set $f(A \cap A') = f(\varnothing)$ is empty and $f(A) \cap f(A')$ contains $f(x)$. $\blacksquare$
+  *Step 4. If $f$ is not injective, the law fails for some subsets.* Let $f(x)=f(x')$ with $x\ne x'$, and take $A=\{x\}$ and $A'=\{x'\}$. Then $f(A\cap A')=f(\varnothing)$ is empty, and $f(A)\cap f(A')$ contains $f(x)$. $\blacksquare$
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 255
   last: 272
+references:
+- grp.order.binary-relation
+proves: grp.order.image-and-preimage
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: A map assigns a single value at each argument, giving the membership conditions used in the proof.
+steps:
+- id: s1
+  output: Preimages respect unions, intersections and complements.
+- id: s2
+  output: Images respect unions, and the image of an intersection lies in the intersection of the images.
+- id: s3
+  output: If $f$ is injective, the image of $A\cap A'$ is the intersection of the images.
+- id: s4
+  output: If $f$ is not injective, the law fails for some subsets.
+hypotheses:
+- hypothesis: $f$ is a map
+  used_in:
+  - s1
+  - s2
+- hypothesis: the index set is not empty
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is injective, in one direction of statement 3
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedImages.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedImages.image_and_preimage
+  scope: All three statements, for a map between sets in any universes and families over any non-empty index set.
+    Each law follows the membership of one element, and the converse in statement 3 uses the two singletons.
 cited_uses:
 - atom: grp.order.binary-relation
   citation: '[[grp.order.binary-relation]] only for the notion of map.'
-proves: grp.order.image-and-preimage
 scope_review: reconciled
-references:
-- grp.order.binary-relation
 annotations:
   uses_note:
   - '[[grp.order.binary-relation]] only for the notion of map.'
   packaging:
   - 'Direct: chains of equivalences, and a witness for the converse in statement 3.'
-requires:
-- atom: grp.order.binary-relation
-  capability: apply
-  reason: A map assigns a single value at each argument, giving the membership conditions used in the
-    proof.

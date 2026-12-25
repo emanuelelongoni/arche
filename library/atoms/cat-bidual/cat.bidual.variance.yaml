@@ -2,8 +2,10 @@ id: cat.bidual.variance
 kind: statement
 cluster: cat-bidual
 status: draft
-body: Taking algebraic duals over a field K sends f ∶ V → W to f* ∶ W* → V*. This is contravariant.
-  Applying it twice defines a covariant functor D with D(f) = f**.
+title: Dual spaces turn arrows round
+gist: Taking the dual space reverses linear maps, and taking it twice restores the direction.
+body: |-
+  Let $K$ be a field. For a linear map $f:V\to W$ let $f^*:W^*\to V^*$ be the map $k\mapsto k\circ f$. Then $V\mapsto V^*$, $f\mapsto f^*$ is a contravariant functor from the category of vector spaces over $K$ to itself. Taking duals twice gives a covariant functor $D$ with $D(V)=V^{**}$ and $D(f)=f^{**}$.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: variance

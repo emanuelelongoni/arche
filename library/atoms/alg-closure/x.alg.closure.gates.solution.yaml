@@ -1,0 +1,59 @@
+id: x.alg.closure.gates.solution
+kind: solution
+cluster: alg-closure
+status: draft
+title: One circuit and three relations
+gist: The first can be built, and the others are forbidden by a single element, by the pairs of opposite values
+  and by the rows with an even sum.
+body: |-
+  *Answer*
+
+  (a) Yes. (b), (c), (d) No.
+
+  *The argument*
+
+  *Step 1.* $x\vee y=(x\to y)\to y$. If $y=1$, both sides are $1$. If $y=0$, then $x\to0$ is $1-x$, and $(1-x)\to0$ is $x$.
+
+  *Step 2.* Implication preserves the relation $\{1\}$, since $1\to1$ is $1$. Negation does not. So negation cannot be composed from implication.
+
+  *Step 3.* Negation and majority preserve the relation $\rho=\{(0,1),(1,0)\}$, and $\wedge$ does not. A row belongs to $\rho$ if its second entry is the negation of the first. Negation turns $(0,1)$ into $(1,0)$ and back. For the majority note that $m(1-x,1-y,1-z)=1-m(x,y,z)$. But $\wedge$ sends the rows $(0,1)$ and $(1,0)$ to $(0,0)$.
+
+  *Step 4.* The sum modulo $2$ and the constant $1$ preserve the relation $\rho$ of all rows $(a,b,c,d)$ with $a+b+c+d$ even, and $\wedge$ does not. The sum of two such rows is such a row, and so is $(1,1,1,1)$. But $\wedge$ sends $(0,0,1,1)$ and $(0,1,0,1)$ to $(0,0,0,1)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.alg.closure.gates
+requires:
+- atom: alg.closure.invariant
+  capability: apply
+  reason: Check a relation row by row.
+- atom: alg.closure.pol-inv
+  capability: apply
+  reason: Composites preserve every relation that the given operations preserve.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $x\vee y=(x\to y)\to y$.
+  title: Disjunction from implication
+- id: s2
+  output: Implication preserves the relation $\{1\}$, since $1\to1$ is $1$.
+  title: Negation from implication
+- id: s3
+  output: Negation and majority preserve the relation $\rho=\{(0,1),(1,0)\}$, and $\wedge$ does not.
+  title: Conjunction from negation and majority
+- id: s4
+  output: The sum modulo $2$ and the constant $1$ preserve the relation $\rho$ of all rows $(a,b,c,d)$ with $a+b+c+d$
+    even, and $\wedge$ does not.
+  title: Conjunction from sums
+lean:
+  path: lean/Arche/Lessons/First/W2Closure/Gates.lean
+  declaration: Arche.Lessons.First.W2Closure.Gates.gates
+  scope: All four parts, where "composed from" means membership in the least clone that contains the given operations.
+    In (a) the formula of Step 1 gives the composite; in (b), (c) and (d) the relation of the prose is preserved
+    by the given operations and not by the wanted one, with the same rows as in the prose, so the wanted operation
+    is not a composite.

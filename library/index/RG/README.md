@@ -24,9 +24,9 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [11. Symmetric Groups](chapter-11.md) | 96 | 90 | 5 | 1 | 0 | 26 of 46 | 32 of 34 | 21 of 25 | 17 of 96 | 0 of 96 | 24 |
 | [12. Group Actions](chapter-12.md) | 91 | 90 | 1 | 0 | 0 | 20 of 45 | 26 of 26 | 21 of 23 | 34 of 91 | 1 of 91 | 10 |
 | [13. Sylow Theory](chapter-13.md) | 83 | 81 | 2 | 0 | 0 | 15 of 25 | 37 of 39 | 9 of 13 | 11 of 83 | 1 of 83 | 11 |
-| [Appendix A. Background](chapter-A.md) | 14 | 14 | 0 | 0 | 0 | 0 of 0 | 3 of 3 | 0 of 0 | 3 of 14 | 0 of 14 | 1 |
+| [Appendix A. Background](chapter-A.md) | 14 | 14 | 0 | 0 | 0 | 0 of 0 | 3 of 3 | 0 of 0 | 4 of 14 | 0 of 14 | 1 |
 | [Appendix B. Partially Ordered Sets and Lattices](chapter-B.md) | 63 | 62 | 0 | 1 | 0 | 18 of 20 | 12 of 12 | 8 of 8 | 1 of 63 | 2 of 63 | 11 |
-| **Whole book** | 1229 | 1189 | 34 | 6 | 0 | 280 of 444 | 334 of 352 | 182 of 217 | 220 of 1229 | 123 of 1229 | 179 |
+| **Whole book** | 1229 | 1189 | 34 | 6 | 0 | 280 of 444 | 334 of 352 | 182 of 217 | 221 of 1229 | 123 of 1229 | 179 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

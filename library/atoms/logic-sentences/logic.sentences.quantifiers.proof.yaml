@@ -1,0 +1,53 @@
+id: logic.sentences.quantifiers.proof
+kind: proof
+cluster: logic-sentences
+status: draft
+title: Read off the definition of truth
+gist: The order of the quantifiers says whether the second element may depend on the first, and a dependence is
+  a map.
+body: |-
+  *Step 1.* Statement (a) holds. That $\forall x\,\varphi$ is not true means that $\varphi$ is not true for all $a[x\mapsto m]$. So there is $m\in M$ for which $\varphi$ is not true, that is, $\neg\varphi$ is true. The second claim follows in the same way.
+
+  *Step 2.* Statement (b) holds. If $x$ and $y$ are the same variable, the inner quantifier overwrites the outer one, and $\exists x\,\forall x\,\varphi$ says that $\varphi$ is true for all elements. Since $M$ is not empty, $\varphi$ is then true for some element. If they are different, let $m_0$ be an element such that $\varphi$ is true for $a[x\mapsto m_0][y\mapsto m]$ for every $m$. For each $m$ the element $m_0$ shows that $\exists x\,\varphi$ is true for $a[y\mapsto m]$.
+
+  *Step 3.* $\forall y\,\exists x\,\varphi$ is true if and only if there is a map $g$ as in (c). If $\forall y\,\exists x\,\varphi$ is true, the set of the $n\in M$ for which $\varphi$ is true for $a[y\mapsto m][x\mapsto n]$ is not empty, for each $m\in M$. By the axiom of choice there is a map $g$ that chooses an element $g(m)$ of this set for every $m$. Conversely such a map gives a suitable $n=g(m)$ for each $m$.
+
+  *Step 4.* $\exists x\,\forall y\,\varphi$ is true if and only if there is a constant map $g$ as in (c). Since $x\ne y$, the assignments $a[x\mapsto n][y\mapsto m]$ and $a[y\mapsto m][x\mapsto n]$ are the same. The formula says that one $n$ serves for all $m$, and this is the constant map with the value $n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.sentences.quantifiers
+requires:
+- atom: logic.sentences.truth
+  capability: apply
+  reason: Both quantifiers are replaced by their meaning.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: A witness has to be chosen for every m at once.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Denials
+- id: s2
+  output: Statement (b) holds.
+  title: One for all
+- id: s3
+  output: $\forall y\,\exists x\,\varphi$ is true if and only if there is a map $g$ as in (c).
+  title: The map
+- id: s4
+  output: $\exists x\,\forall y\,\varphi$ is true if and only if there is a constant map $g$ as in (c).
+  title: The constant map
+hypotheses:
+- hypothesis: $x\ne y$
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Quantifiers.lean
+  declaration: Arche.Lessons.First.W1Sentences.Quantifiers.quantifiers
+  scope: Parts (a), (b) and (c) for every language, every nonempty structure, every formula and assignment, by the
+    four steps of the prose; x and y may be the same variable in (b) and are different in (c). Also the rule for
+    denying a formula with any row of quantifiers in front. So is the denial of quantifiers with a condition ψ,
+    for all formulas ψ and φ; x > 0 is the case in the text. The example of a bounded map is proved as a statement
+    on maps from ℝ to ℝ, not as a formula of a language.

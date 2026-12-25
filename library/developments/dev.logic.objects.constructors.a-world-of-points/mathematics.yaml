@@ -1,0 +1,105 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A world of points"'
+  claim: >-
+    The reading in which each type is empty or a point: the rules for functions, pairs, equations, numbers and the empty type hold there, and (0 = 1) -> 0 is empty;
+    hence no closed term. Reuse the certificate of logic.typed.one-point. On a clock with three hours what holds for 0 and passes on to the next number holds for
+    all, and s(2) = 0.
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim1.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim1.certificate
+    scope: 'All parts of the claim, for the rules of the library''s calculus of dependent types without the type U. Proved: which types are empty and which are a
+      point; a type does not change when something is put for its variables, so C(n) is the same for all n and C(a, a'', q) the same as C(x, x, refl_x); whatever
+      has an element under assumptions that are points is a point, and types equal by computation are both points or both empty; nobody can write down an element
+      of (0 = 1) -> 0. For the clocks with three hours and with one hour, induction or the single number and the value after the last hour are proved; that all the
+      other rules hold on a clock is not claimed.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What was missing"'
+  claim: >-
+    For an identity type with values in Type used only through J, and types tt/ff, A + B, N given by their recursors: tt = ff, 0 = s n, inl a = inr b each lead to
+    the empty type; s m = s n gives m = n; and there is a function deciding (m = n) + not (m = n) for all numbers. Reuse the certificate of logic.typed.disjoint.
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim2.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim2.certificate
+    scope: All parts of the claim, for every universe that contains 0 and 1, and Lean's type of small types is one. The equations are the inductive type of logic.typed.paths,
+      used only through J, and the types tt/ff, A + B and N are used through their recursors. The deciding function is made by the recursion of the page, and its
+      answers in the four cases are proved. The certificate depends on no axioms.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One rule for all"'
+  claim: >-
+    The rules for 0, N and lists and the length of a list. In trees made of leaves and forks there is one leaf more than there are forks (hence w - 1 games for w
+    players in a knock-out tournament).
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim3.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim3.certificate
+    scope: All parts of the claim. The rules for 0, N, lists and trees with any labels and branches are proved with their computations, and the length is the only
+      function with its two equations. That the general definition of an inductive type yields a rule for every permitted list of constructors is not covered. A tournament
+      is taken to be a tree with the players as leaves and the games as forks; that every drawing-up is such a tree is left to judgement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A list that knows its length"'
+  claim: >-
+    With L(0) = 1, L(s n) = A x L(n): the first element is a function L(s n) -> A; joining (v in L(n) in front of u in L(m), values in L(m + n)); for the empty u
+    the joined list, carried along a proof of 0 + n = n, is v.
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim4.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim4.certificate
+    scope: All parts of the claim, for every type A. The equations between lists are elements of the inductive type of logic.typed.paths, used only through J, and
+      the proof of 0 + n = n is the one by induction. The certificate depends on no axioms. That 'the joined list = v' cannot be written down without the transport
+      is a matter of the rules for types and is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What harm can there be in giving names?"'
+  claim: >-
+    No type D has a map c : (D -> 0) -> D and a map r with r (c f) = f: the term w (c w) with w x = r x x; w (c w) computes to itself. Reuse the certificate of logic.typed.false-constructors.
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim5.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim5.certificate
+    scope: 'All parts of the claim. Lean refuses the type D, so it stands as an assumption, once with c and r and once as a type with the constructor c and definitions
+      by cases. That w (c w) computes to itself is proved for terms with one variable: the only step leads to (r (c w)) (c w), the only step from there leads back,
+      and the computation never ends. Why K -> T does no harm in general is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Three suspicious constructors"
+  claim: >-
+    (1) c : (D -> 2) -> D and r with r (c f) = f lead to a contradiction. (2) The inductive type with c : (2 -> D) -> D is empty. (3) There is no injective map from
+    the set of all maps (D -> 2) -> 2 to D.
+  lean:
+    path: lean/Arche/Developments/AWorldOfPoints/Claim6.lean
+    declaration: Arche.Developments.AWorldOfPoints.Claim6.certificate
+    scope: All parts of the claim, by the arguments of the page. In (1) and (2) the equations are the inductive type of logic.typed.paths, used only through J; (1)
+      is also proved for a type with the constructor c and definitions by cases, and (2) for Lean's inductive type and for every type with this constructor and its
+      rule. In (3) D is any type of Lean, equality is Lean's own, and Cantor's theorem and the maps e_s are proved as well.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -42,7 +42,7 @@ For comparison, a study of Mathlib found that [50.9% of its dependencies cross t
 
 ## How the programme runs
 
-The owner asked on 25 December 2026 for one run at once and then one each month. The research on illuminating proofs is a programme of its own, with a weekly run and its own folder ([pull request 1560](https://github.com/emanuelelongoni/arche/pull/1560)).
+The owner asked on 25 December 2026 for one run at once and then one each month. The research on illuminating proofs is a programme of its own, with a weekly run and its own [folder](../illuminating-proofs/README.md).
 
 | | |
 |---|---|

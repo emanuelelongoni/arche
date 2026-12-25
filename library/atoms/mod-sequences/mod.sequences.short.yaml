@@ -1,0 +1,23 @@
+id: mod.sequences.short
+kind: statement
+cluster: mod-sequences
+status: draft
+title: Short exact sequences are submodules with their quotients
+gist: Up to isomorphism a short exact sequence says that one module is a submodule of the second and the third is
+  the quotient, so sizes multiply and generators add.
+body: |-
+  Let $0\to A\xrightarrow fB\xrightarrow gC\to0$ be a short exact sequence of left $R$-modules, and let $N=f(A)$.
+
+  (a) There are isomorphisms $\alpha:A\to N$ and $\gamma:C\to B/N$ such that $\alpha(a)=f(a)$ and $\gamma(g(b))=b+N$. So the sequence is the sequence $0\to N\to B\to B/N\to0$ in other names.
+
+  (b) If $B$ is finite, then $|B|=|A|\cdot|C|$. If $A$ and $C$ are finite, $B$ is finite.
+
+  (c) Let $a_1,\ldots,a_m$ generate $A$, let $c_1,\ldots,c_n$ generate $C$, and let $b_j\in B$ be elements with $g(b_j)=c_j$. Then $f(a_1),\ldots,f(a_m),b_1,\ldots,b_n$ generate $B$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know what a short exact sequence is.

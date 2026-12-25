@@ -1,0 +1,28 @@
+id: x.alg.closure.gates
+kind: problem
+cluster: alg-closure
+status: draft
+title: Build it or say why not
+gist: 'Four boxes of gates and one wanted gate for each: give a circuit or a relation that forbids it.'
+body: |-
+  All operations are on $\{0,1\}$. Can the operation on the right be composed from those on the left? Give a composite, or a relation that the operations on the left preserve and the one on the right does not.
+
+  (a) $\vee$ from $x\to y$, which is $0$ only for $x=1$, $y=0$.
+
+  (b) negation from $x\to y$.
+
+  (c) $\wedge$ from negation and the majority $m(x,y,z)$, the value that occurs at least twice.
+
+  (d) $\wedge$ from the sum $x+y$ modulo $2$ and the constant $1$, as an operation with one place.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: alg.closure.pol-inv
+  capability: apply
+- atom: alg.closure.invariant
+  capability: apply
+cue: hinted
+difficulty:
+- idea

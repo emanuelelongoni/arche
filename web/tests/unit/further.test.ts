@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DAY, type Belief } from "../../lib/study/known.ts";
-import { further, type Further, type NextData, type Said } from "../../lib/study/next.ts";
+import { further, hasAll, type Further, type NextData, type Said } from "../../lib/study/next.ts";
 
 const step = (id: string, from: number[], more: Partial<Further> = {}): Further => ({ id, kind: "deepen", href: `/atom/${id}`, title: id, why: "", from, needs: [], ...more });
 const reading = (id: string, needs: number[]) => ({ id, slug: id, title: id, href: "", inquiry: "q", written: true, needs, opens: 0, questions: [] });
@@ -33,4 +33,13 @@ test("a step stays for the day, and over the days each has its turn", () => {
   const b = has(0.9, 0, 0.9);
   assert.equal(chosen(data, b, said()), chosen(data, b, said(), now + 1000));
   assert.deepEqual([...new Set(Array.from({ length: 60 }, (_, k) => chosen(data, b, said(), now + k * DAY)))].sort(), ["x", "y", "z"]);
+});
+
+test("a reader has several readings only if they are probably held together", () => {
+  // Each is held in 7 of 10 sets, but both together only in 4.
+  const sets = Uint8Array.from([...Array(4).fill([1, 1]), ...Array(3).fill([1, 0]), ...Array(3).fill([0, 1])].flat());
+  const b = { nodes: [{}, {}], sets, many: 10 } as unknown as Belief;
+  assert.equal(hasAll(b, [0]), true);
+  assert.equal(hasAll(b, [1]), true);
+  assert.equal(hasAll(b, [0, 1]), false);
 });

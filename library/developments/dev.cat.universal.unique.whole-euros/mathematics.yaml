@@ -1,0 +1,102 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What is wrong with it?"'
+  claim: 'Let H be a group, H_ab the quotient by the derived subgroup, p the projection, and u : H -> H_ab x Z/2 with u(x)
+    = (p(x), 0). Every homomorphism f from H to a commutative group B is h after u for some h. For B = Z/2 and f = 0 there
+    are at least two such h.'
+  lean:
+    path: lean/Arche/Developments/WholeEuros/Claim1.lean
+    declaration: Arche.Developments.WholeEuros.Claim1.certificate
+    scope: The whole claim, for every group H and commutative groups B of any universe. The map u(x) = (p(x), 0) is a homomorphism
+      to a commutative group, every f = h after p is (a,b) to h(a) after u, and the trivial homomorphism to Z/2 comes from
+      u by the two different homomorphisms (a,b) to 0 and (a,b) to b. That p itself is best is proved as well.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One sentence for all" and "a set with two elements"'
+  claim: The map {1} -> Z, 1 -> 1, and the map of a set with two elements to the free group on two letters, are universal
+    arrows to the functor from groups to sets.
+  lean:
+    path: lean/Arche/Developments/WholeEuros/Claim2.lean
+    declaration: Arche.Developments.WholeEuros.Claim2.certificate
+    scope: 'The whole claim, for the functor from the groups to the sets of any universe: the map of a set with one element
+      to Z with the value 1, and for every set with two elements the map to the free group on it, are universal arrows.
+      Both are also stated in elements, as exactly one homomorphism with the given values.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"the others with this object are the F(k) o u"'
+  claim: 'If (X,u) is a universal arrow from A to F : D -> C, then k -> F(k) o u is a bijection from the isomorphisms X
+    -> X to the arrows v : A -> F(X) for which (X,v) is universal. For the integers and a marked element these are 1 and
+    -1.'
+  lean:
+    path: lean/Arche/Developments/WholeEuros/Claim3.lean
+    declaration: Arche.Developments.WholeEuros.Claim3.certificate
+    scope: The whole claim, for every functor between any two categories. For the integers the marked element n is universal
+      exactly for n = 1 and n = -1, and these two are different; they are all universal arrows from a set with one element
+      with the object Z.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "Without looking inside"
+  claim: 'If p : H -> Q is a homomorphism of groups, Q is commutative, and every homomorphism from H to a commutative group
+    is h after p for exactly one homomorphism h from Q, then p is surjective.'
+  lean:
+    path: lean/Arche/Developments/WholeEuros/Claim4.lean
+    declaration: Arche.Developments.WholeEuros.Claim4.certificate
+    scope: The whole claim, by the argument of the reading. The property is assumed only for commutative groups in the universe
+      of Q.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Best groups on both sides"
+  claim: 'For a monoid M the group of the invertible elements with its inclusion is the best group with a homomorphism to
+    M: every homomorphism from a group to M factors through it by exactly one homomorphism. For (0, 1, 2, ..., +) this is
+    the group with one element, and the inclusion in Z is the best homomorphism to a group. For the real 2 x 2 matrices
+    with multiplication every homomorphism to a group is trivial, so the best homomorphism to a group is the one to the
+    group with one element.'
+  lean:
+    path: lean/Arche/Developments/WholeEuros/Claim5.lean
+    declaration: Arche.Developments.WholeEuros.Claim5.certificate
+    scope: The whole claim, for every monoid M and groups of any universe. The invertible elements are those with an inverse
+      on both sides; for 0, 1, 2, ... they form a group with one element, and the inclusion in Z is best. Every homomorphism
+      from the real 2 x 2 matrices to a group is trivial, by the zero matrix, and the homomorphism to the group with one
+      element is best.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"In both cases one takes the intersection of all solutions"'
+  claim: For a set of points in the plane the intersection of all convex sets that contain it is convex, contains it, and
+    lies in each convex set that contains it. The same holds for the subsets of a group and the subgroups.
+  lean:
+    path: lean/Arche/Developments/WholeEuros/Claim6.lean
+    declaration: Arche.Developments.WholeEuros.Claim6.certificate
+    scope: The whole claim, for every set of points in the plane and every subset of a group, the empty set included. Convex
+      is shown to mean that the set contains the segment between any two of its points, and the intersection of the subgroups
+      is the generated subgroup.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

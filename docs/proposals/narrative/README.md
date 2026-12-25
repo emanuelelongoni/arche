@@ -20,7 +20,7 @@ The test tried here: **a level earns a page when it has something to say that no
 | Page | What carries it | What it says that no part says |
 |---|---|---|
 | [Groups](pages/groups.md) | its history | What a group acts on has changed, and parts of the subject began with the changes. |
-| [The same number over every point](pages/uniform-fibres.md) | an argument in five stages, and a cube that gives up one thing at each | The five inquiries know less and less about one action. |
+| [The same number over every point](pages/uniform-fibres.md) | an argument in five stages | The five inquiries know less and less about one action. |
 | [Uniform fibres](pages/fibres.md) | a painted cube | One object can be asked all eight questions. |
 | [Coset actions](pages/coset-actions.md) | three cups and a ball | What one sees is a coset, and what one forgets is the core. |
 | [Counting orbits](pages/orbit-counting.md) | a pane of glass and a table of marks | One table answers for paintings, for corners, and for the symmetries themselves. |
@@ -37,7 +37,7 @@ The test tried here: **a level earns a page when it has something to say that no
 - `` `id` `` links an inquiry, treatise, subject or arc of the plan.
 - `[^name]` is a source, set in the margin.
 - `## 1845 | Heading` opens an event, `## Fields | Heading` a neighbour.
-- `::cube`, `::ladder`, `::cups`, `::marks`, `::chairs`, `::ring` and `::fading` stand for figures.
+- `::cube`, `::ladder`, `::cups`, `::marks`, `::chairs` and `::ring` stand for figures.
 
 `histories/<unit>.yaml` holds dated events with their sources: `id`, `year`, optional `until`, `date`, `where`, then `who`, `what`, `source` (`cite`, `url`, `at`, and `kind`, which is `original` or `study`), the parts they bear on, and `sure`. An event is entered only when somebody has read the source it names. A map of mathematics in time can use the same files.
 

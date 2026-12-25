@@ -171,7 +171,7 @@ theorem m3 (G X : Type*) [Group G] [MulAction G X] (hG : Nat.card G = 9) (hX : N
   omega
 
 open Fibres in
-/-- The passage "The figure of the cube, at the opening", for the rotation group `R` of the cube and the
+/-- Counts on the cube for the pictures that are tried beside the text, for the rotation group `R` of the cube and the
 faces, corners and `about d` (the rotations that leave the point `d` where it is) of the module
 `Fibres`. Of the 24 rotations 1, 9 and 14 leave exactly 6, 2 and 0 faces where they are, and the
 numbers of faces left add up to 24. Each face is left where it is by 4 rotations. For each long

@@ -1,0 +1,24 @@
+id: x.ana.plane.area-as-integral
+kind: problem
+cluster: ana-plane
+status: draft
+title: A function that measures area
+gist: Find all functions whose integral round a triangle is the area of the triangle.
+body: Let $D$ be an open disc. Find all continuous functions $f:D\to\mathbb C$ such that $\int_{\partial\Delta}f(z)\,dz$
+  is the area of $\Delta$ for every triangle $\Delta\subseteq D$, where $\partial\Delta$ is run through counterclockwise.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.plane.loop-area
+  capability: state
+  reason: What the conjugate gives round a triangle.
+exercises:
+- atom: ana.plane.loop-area
+  capability: apply
+- atom: ana.complex.morera
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

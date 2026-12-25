@@ -2,8 +2,11 @@ id: grp.products.dihedral-splitting-twice-odd.proof-split-off-the-central-half-t
 kind: proof
 cluster: products
 status: draft
-body: |-
-  The half-turn $r^m$ commutes with $r$ and with $s$, since $sr^ms^{-1}=r^{-m}=r^m$. The subgroup $\langle r^2,s\rangle$ consists of the $m$ even powers of $r$ and their products with $s$, so has index two. Its generators satisfy the dihedral relations with rotation of order $m$, giving $D_m$. Since $m$ is odd, $r^m$ is neither an even power of $r$ nor a reflection. Hence the factors have trivial intersection. Their orders multiply to the order of $D_{2m}$, so they give the internal direct product.
+body: The half-turn $r^m$ commutes with $r$ and with $s$, since $sr^ms^{-1}=r^{-m}=r^m$. The subgroup $\langle r^2,s\rangle$
+  consists of the $m$ even powers of $r$ and their products with $s$, so has index two. Its generators satisfy the
+  dihedral relations with rotation of order $m$, giving $D_m$. Since $m$ is odd, $r^m$ is neither an even power
+  of $r$ nor a reflection. Hence the factors have trivial intersection. Their orders multiply to the order of $D_{2m}$,
+  so they give the internal direct product.
 source:
   path: lessons/groups/products/02-internal-direct-product.md
   first: 846
@@ -21,3 +24,11 @@ requires:
   reason: Use the normality, trivial intersection and order product of the two factors.
 proves: grp.products.dihedral-splitting-twice-odd
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/DihedralSplitting.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.DihedralSplitting.splitOffTheCentralHalfTurn
+  scope: 'For every odd m at least 3, with D_2m and D_m as the symmetry groups of regular polygons: the two subgroups
+    are normal, meet trivially and have the whole group as their product, the multiplication map is an isomorphism
+    from their direct product, and they are isomorphic to C_2 and D_m. The proof follows the text: the half-turn
+    is central, the second subgroup has index two and satisfies the relations of D_m, the parity of m gives the
+    trivial intersection, and the orders multiply to 4m.'

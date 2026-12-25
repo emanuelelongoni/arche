@@ -22,17 +22,13 @@ source:
   last: 189
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-power]].'
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
 proves: grp.abelian.cauchy-abelian
 scope_review: reconciled
 references:
@@ -58,3 +54,11 @@ requires:
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: Taking a power of the corresponding element gives order p.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/Cauchy.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.Cauchy.by_product_of_orders
+  scope: Same statement as for the first proof. The homomorphism from the product of the cyclic groups C_{ord(g)},
+    one factor for each g in G, onto G is built in Shared.lean (ZMod.lift in each factor, product in G), shown onto
+    by its values on the generators; first isomorphism theorem and Lagrange give |ker f| |G| = product of the orders,
+    so p divides one order and a power of that element has order p. Mathlib supplies the isomorphism theorem in
+    the form of card_ker_mul_card_of_surjective.

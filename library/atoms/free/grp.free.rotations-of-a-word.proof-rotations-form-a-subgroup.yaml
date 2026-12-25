@@ -37,5 +37,11 @@ requires:
   reason: Compare word lengths, prefixes and suffixes when counting copies of one block.
 - atom: grp.foundations.subgroups-of-cyclic-are-cyclic
   capability: apply
-  reason: Take the least positive period of a word as the generator of the subgroup of periods in the
-    integers.
+  reason: Take the least positive period of a word as the generator of the subgroup of periods in the integers.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/Rotations.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.Rotations.periods_of_a_word
+  scope: 'All three statements for words over any alphabet, with the rotation by any integer defined as in the text.
+    The proof follows the text: rotations move the places modulo N, the integers that fix c form a subgroup of the
+    integers with generator d, the letters repeat with period d, and the powers and the commuting words are read
+    off from this. That subgroups of the integers are cyclic comes from Mathlib.'

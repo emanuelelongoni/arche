@@ -1,0 +1,61 @@
+id: ring.gauss.three-worlds.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Solving for i
+gist: Everything depends on whether some ordinary number has the square −1 modulo p.
+body: |-
+  *The argument*
+
+  *Step 1.* The multiples of $p$ in $\mathbb Z[i]$ are the numbers $px+pyi$. So two Gaussian integers lie in one class exactly if their coordinates agree modulo $p$, and there are $p^2$ classes.
+
+  *Step 2.* Let $p\equiv3\pmod4$ and let $x+yi$ be a class other than $0$. Then $n=x^2+y^2$ is not $0$ in $\mathbb F_p$. Suppose it is. One of $x,y$ is not $0$. By symmetry let it be $y$. Then $(x/y)^2=-1$, against [[nt.reciprocity.minus-one]]. Hence $n$ has an inverse $m$ in $\mathbb F_p$, and $(x+yi)\cdot m(x-yi)=mn=1$ by [[ring.residues.gaussian-norm]]. So every nonzero element of the commutative ring $R_p$ is a unit.
+
+  *Step 3.* Let $p\equiv1\pmod4$. By [[nt.reciprocity.minus-one]] there is $a$ with $a^2=-1$. For $c=a$ and for $c=-a$ the map $x+yi\mapsto x+yc$ respects sums and sends $1$ to $1$. It respects products, since
+  $$(x+yc)(u+vc)=xu+yvc^2+(xv+yu)c=(xu-yv)+(xv+yu)c.$$
+  So the map in (b) is a homomorphism of rings. If $x+ya=0$ and $x-ya=0$, then $2x=0$ and $2ya=0$, so $x=y=0$, because $2$ and $a$ are not $0$ in $\mathbb F_p$. Hence the map is one-to-one. Both sides have $p^2$ elements, so it is an isomorphism.
+
+  *Step 4.* Let $p=2$. By Step 1 the four classes are $0,1,i,1+i$, and $i=1+\varepsilon$ since $2=0$. Moreover $(1+i)^2=2i=0$.
+
+  *Step 5.* A field with $p^2$ elements has $p^2-1$ units. An element of $\mathbb F_p\times\mathbb F_p$ is a unit exactly if both entries are not $0$, which gives $(p-1)^2$. In $R_2$ we have $1\cdot1=1$ and $(1+\varepsilon)^2=1+2\varepsilon+\varepsilon^2=1$, while $0$ and $\varepsilon$ are not units, because $\varepsilon^2=0\ne1$ and a unit $\varepsilon$ could be cancelled in $\varepsilon\cdot\varepsilon=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.three-worlds
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: For odd p the number −1 is a square exactly if p leaves the remainder 1 modulo 4.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: A number times its conjugate is the norm.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The multiples of $p$ in $\mathbb Z[i]$ are the numbers $px+pyi$.
+  title: The classes
+- id: s2
+  output: Let $p\equiv3\pmod4$ and let $x+yi$ be a class other than $0$.
+  title: The first case
+  after:
+  - s1
+- id: s3
+  output: Let $p\equiv1\pmod4$.
+  title: The second case
+  after:
+  - s1
+- id: s4
+  output: Let $p=2$.
+  title: The case of two
+  after:
+  - s1
+- id: s5
+  output: A field with $p^2$ elements has $p^2-1$ units.
+  title: Units
+  after:
+  - s2
+  - s3
+  - s4

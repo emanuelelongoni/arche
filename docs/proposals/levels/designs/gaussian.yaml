@@ -1,0 +1,186 @@
+title: Prime numbers in the plane
+question: What becomes of the prime numbers among the Gaussian integers?
+answer: >-
+  Modulo $p$ the Gaussian integers are a field, two copies of a field, or a ring in which a square is zero, and one ordinary equation $a^2=-1$ decides which. A prime number that is $3$ modulo $4$ stays prime and gives the plane no new direction. The number $2$ gives an eighth of a turn. Every prime number that is $1$ modulo $4$ gives an angle of its own, and no two such angles have anything to do with each other.
+  All this rests on division with remainder, and only five imaginary quadratic rings have it.
+belongs: >-
+  A reading belongs if it asks what the prime numbers, the remainders or the division become when a square root of a negative number is admitted, and answers with numbers and not with ideals or class groups. The table of the primes and the number 1105 are on the page about whole numbers in larger fields. How many ways there are to write a number as a sum of two squares belongs with sums of squares, and how ideals factor belongs with ideals.
+readings:
+  - id: which-primes-stay-prime
+    question: Which primes stay prime?
+    role: spine
+    answer: >-
+      Those that leave the remainder $3$ modulo $4$. Admit $i$ and calculate modulo $p$. If no ordinary number has the square $-1$, one can divide by everything except $0$, and $p$ is prime. If there is such a number $a$, then $a+i$ and $a-i$ have a product divisible by $p$, and $p$ is not prime. To get a factor of $p$ from this one needs more, namely a single generator for the multiples of $p$ and $a+i$ together.
+    opening: >-
+      Calculate with $a+bi$ modulo $3$. There are nine numbers, and one can divide by each except $0$. Modulo $5$ there are twenty-five, and $(2+i)(2-i)=0$. Modulo $2$ there are four, and $(1+i)^2=0$. Three small primes give three different worlds. Which one does $7$ give?
+    able:
+      - decide what kind of ring $\mathbb Z[i]/(p)$ is and count its units
+      - write a prime number as a sum of two squares by one power and Euclid's algorithm
+      - say which half of the argument fails for $\sqrt{-5}$
+    needs:
+      ideal-points/what-is-a-value: Calculating modulo an ideal, and prime ideals.
+      split-ring/which-remainders-occur: A ring can be a product of two others.
+      unique-factorisation/what-prime-what-only-irreducible: Prime and irreducible are two different words.
+      unique-factorisation/how-division-with-remainder-make: Division with remainder gives one generator for every ideal.
+      division/what-powers-do: When a power is $1$ modulo $p$.
+    helps:
+      whole-numbers/what-becomes-of-a-prime: The same table by another way, with the nearest grid point. This page can be read without it.
+      kill/adjoin-root: The ring $\mathbb Z[i]/(p)$ is a ring of polynomials modulo $X^2+1$.
+    atoms: [ring.gauss.quotients, ring.gauss.three-worlds, nt.reciprocity.minus-one, ring.gauss.integer, ring.quadratic.gaussian-principal, ring.quadratic.prime-from-root]
+    shows:
+      terms: [ring.gauss.language]
+      proofs: [ring.gauss.three-worlds.proof, nt.reciprocity.minus-one.proof-by-eulers-criterion, ring.quadratic.prime-from-root.proof]
+      refutes: [ring.factors.false-converse]
+    leaves:
+      ring.gauss.polynomial-test: The prime number stays prime exactly if $X^2+1$ has no root modulo $p$. The page reads this off the three worlds.
+      ring.gauss.root-product: A root of $X^2+1$ modulo $p$ prevents that $p$ is prime. One line of the page.
+      ring.gauss.split: Being prime and being a sum of two squares exclude each other. Proved on the page about whole numbers in larger fields.
+      ring.gauss.alternative: The same alternative in other words, a line.
+      ring.gauss.fermat: The primes that are sums of two squares. Its six proofs are in the inquiry on sums of squares.
+      ring.gauss.half-factorial: Another square root of $-1$, a factorial. The page takes a power, because it can be calculated.
+      ring.residues.gaussian-units: The four units, known from the needs. A line.
+    leads:
+      gaussian/when-i-is-an-ordinary-number: Modulo $5$ the number $i$ is not an ordinary number. And modulo $2+i$?
+      gaussian/which-quadratic-rings-allow-division: For which other rings does division give the generator?
+      finite-fields/why-there-one-field-for: Fields with $9$, $49$ and $121$ elements have appeared. Is there one with $25$?
+      whole-numbers/when-factors-are-ideals: What are the factors of $3$ if no number has the norm $3$?
+    note: >-
+      The wrong turn is "$5$ is not prime any more, so it has a factor". The first half needs only a product. In general one knows that $p$ divides $(a+i)(a-i)$ and neither factor. Among the numbers $a+b\sqrt{-5}$ the number $3$ divides $(1+\sqrt{-5})(1-\sqrt{-5})=6$ and neither factor, and yet $3$ cannot be split, because $a^2+5b^2=3$ has no solution. So the page has two halves, a calculation with remainders and a generator, and it should say where the second begins. Order: the three small tables of products, the three worlds with proof, the root of $-1$ as a recipe, the generator, the number 1009, $\sqrt{-5}$. The recipe is that some $c$ has $c^{(p-1)/2}\equiv-1$, and then $a=c^{(p-1)/4}$. For $p=1009$ take $c=11$, which gives $a=469$, and Euclid's algorithm ends after three divisions with $28^2+15^2$. Do not repeat the page about whole numbers in larger fields. A reader who knows its table gets a second reason for it here.
+
+  - id: when-i-is-an-ordinary-number
+    question: What is left if a Gaussian integer is set to zero?
+    role: spine
+    answer: >-
+      As many classes as the norm says, so $a^2+b^2$ classes for $a+bi$. If $a$ and $b$ have no common factor, then $i$ becomes an ordinary number and one gets the remainders modulo $a^2+b^2$. If they have a common factor, $i$ stays a number of its own. The classes can be seen as a tiling of the grid.
+    opening: >-
+      Let $2+i$ be $0$. Then $i=-2$, so $-1=i^2=4$, so $5=0$. Every Gaussian integer is now one of $0,1,2,3,4$. Write $x-2y$ modulo $5$ into the square $(x,y)$ of a chessboard without edge. Now every cross of five squares contains each number once. Why?
+    able:
+      - find the ordinary number that $i$ becomes modulo $a+bi$, or show that there is none
+      - count the classes modulo $a+bi$ without listing them
+      - tile the grid with diamonds of a given radius
+    needs:
+      gaussian/which-primes-stay-prime: Calculating with Gaussian integers modulo $5$.
+      kill/maps-out: A ring map that sends $a+bi$ to $0$ is a map from the residue ring.
+      fibres/equal-cosets: The classes modulo $a+bi$ are translates of its multiples, all of one size.
+    atoms: [ring.gauss.residues, ring.quadratic.residue-count, ring.gauss.tiles]
+    shows:
+      proofs: [ring.gauss.residues.proof, ring.quadratic.residue-count.proof, ring.gauss.tiles.proof]
+    leads:
+      gaussian/what-does-the-p-th-power-know: Modulo $7$ the number $i$ stays a number of its own. What do ordinary calculations know about it?
+      gaussian/which-quadratic-rings-allow-division: Counting classes will show that some rings have no division at all.
+      incidence/how-much-area-lattice-polygon: The square on $0$ and $a+bi$ has the area $a^2+b^2$. Is an area always a number of points?
+    note: >-
+      The wrong turn is "what is left are the remainders modulo the norm". The numbers $5$ and $3+4i$ both have the norm $25$. Setting $3+4i$ to zero leaves the remainders modulo $25$, with $i=18$. Setting $5$ to zero leaves twenty-five classes too, but adding $1$ five times gives $0$. The attempt breaks where one solves $a+bi=0$ for $i$, because $b$ must have an inverse. The count is the best proof here. One cannot list the classes modulo $z$, but one can list those modulo $z\bar z$, and $z$ and $\bar z$ leave equally many. In the atom the count is made for all rings of numbers $x+y\theta$ at once. The page proves it for $\theta=i$ and says in the margin that no step used more than conjugation. The picture is the plane tiled by crosses with one cross coloured and the tilted square on $0$ and $2+i$ drawn over it. The proof for the tiles needs one estimate with three cases, and the reader should do $r=1$ by hand first. Close with the tile of thirteen points and $3+2i$.
+
+  - id: what-does-the-p-th-power-know
+    question: What does the $p$-th power do to a Gaussian integer?
+    role: spine
+    answer: >-
+      Modulo an odd prime number $p$ it does nothing if $p$ is $1$ modulo $4$, and it reflects $x+yi$ to $x-yi$ if $p$ is $3$ modulo $4$. So a reflection of the plane is, modulo $7$, a power. And one power of $1+i$, calculated in two ways, tells for which $p$ the number $2$ is a square.
+    opening: >-
+      $(2+i)^7=-278-29i$. Modulo $7$ this is $2-i$. Try another number, for example $(1+3i)^7$. Modulo $7$ you always get the mirror image. Modulo $5$ the fifth power gives the number itself. How can a power know about left and right?
+    able:
+      - calculate a large power of a Gaussian integer modulo $p$ in one line
+      - decide whether $2$ is a square modulo $p$, with proof
+      - count the solutions of $x^2+y^2=c$ modulo a prime number that is $3$ modulo $4$
+    needs:
+      gaussian/which-primes-stay-prime: The three worlds modulo $p$, and when $-1$ is a square.
+      first-rings/wrong-formula: Modulo $p$ the $p$-th power of a sum is the sum of the $p$-th powers.
+      division/what-powers-do: An ordinary number is its own $p$-th power modulo $p$.
+    atoms: [ring.characteristic.additive-power, ring.gauss.power, nt.reciprocity.euler-criterion, nt.reciprocity.two]
+    shows:
+      proofs: [ring.gauss.power.proof, nt.reciprocity.two.proof-a-power-of-one-plus-i]
+    leads:
+      reciprocity/which-numbers-squares: The question for $2$ is answered. And for $3$, for $5$?
+      frobenius/what-frobenius-element-prime: The $p$-th power picks one of the two symmetries of the numbers $a+bi$. Other fields have more symmetries.
+      fibres/orbit-map: Every circle modulo $7$ has eight points, because a map of groups takes each of its values equally often.
+    note: >-
+      The wrong turn is "by Fermat $z^p$ is $z$". Fermat's proof goes from $1$ to $2$ to $3$ and never reaches $i$. What one knows is $(x+yi)^p\equiv x+y\,i^p$, so everything depends on $i^p$. The second half is the best part of the page. The square of $1+i$ is $2i$, so $(1+i)^p$ contains $2^{(p-1)/2}$, and the first half says what $(1+i)^p$ is. Do $p=7$ and $p=5$ with numbers before the general case. The factor $1+i$ may be cancelled because $(1+i)(1-i)=2$ is invertible modulo the odd number $p$. Say Euler's criterion in one sentence with its link. The picture is the forty-nine points modulo $7$ with arrows from $z$ to $z^7$, which is a reflection, and beside it the twenty-five points modulo $5$, all at rest. The closing problem is x.ring.gauss.count-by-power. Its solution uses that a polynomial of degree $d$ has at most $d$ roots in a field.
+
+  - id: which-angles-never-close
+    question: If one turns again and again by the angle of $a+bi$, does one ever look in the first direction again?
+    role: spine
+    answer: >-
+      Only if $a+bi$ lies on an axis or on a diagonal. Every prime number that is $1$ modulo $4$ brings an angle of its own. No combination of such angles with whole coefficients is a rational part of a turn, unless all coefficients are $0$. Together with an eighth of a turn these angles give every direction of a grid point, each in one way only.
+    opening: >-
+      Go one step forward and one to the left, always as seen from where you look, and turn into the direction in which you went. After eight turns you look again as at the beginning. Now go two steps forward and one to the left. How many turns does it take?
+    able:
+      - write the direction of a grid point as an eighth of a turn and one exponent for each prime number
+      - decide whether a formula for $\frac\pi4$ with arctangents of fractions can exist, and prove it by adding exponents
+      - prove that the angle of $a+bi$ is not a rational part of a turn
+      - multiply two right triangles with whole sides
+    needs:
+      whole-numbers/what-becomes-of-a-prime: The list of the Gaussian primes, and that every Gaussian integer is a product of them in one way.
+      order-of-element/divides: What it means that a power of an element is the identity.
+    helps:
+      division/why-one-factorisation: One prime number divides a product only through a factor.
+    atoms: [nt.whole.gaussian-table, ring.gauss.conjugate, ring.gauss.one-prime, ring.gauss.directions, ring.gauss.rational-points]
+    shows:
+      terms: [grp.abelian.free-abelian-group]
+      proofs: [ring.gauss.directions.proof, ring.gauss.rational-points.proof]
+    leaves:
+      ring.quadratic.gaussian-unique: Unique factorisation, taken from the needs. The page uses it in every step and says so.
+    leads:
+      gaussian/can-one-walk-to-infinity: The directions of the primes are known one by one. How do the primes lie in the plane?
+      diophantine/which-triples-pythagorean: The rational points of the circle were multiplied here. Can one also draw them, with lines through one point?
+      sums-squares/how-many-ways: Changing the sign of one exponent gives another way to write the same number as a sum of two squares.
+    note: >-
+      This is the heart of the inquiry. The wrong turn is to calculate. The angle of $2+i$ is $26.565\ldots$ degrees, and no decimal expansion can show that a multiple is never a full turn. After $27$ turns one is less than $3$ degrees from the first direction. The second attempt is that $(2+i)^n$ is not real for $n=1,2,\dots,10$. It becomes a proof by factors. If $(2+i)^n$ is real, it equals $(2-i)^n$, and then $2+i$ divides a power of $2-i$. Do this case first, then the theorem. Recall that angles add when complex numbers are multiplied. The picture has two halves, the eight rays of the powers of $1+i$ and forty rays of the powers of $2+i$, no two equal. Under it stands a table with one line each for $3$, $2$ and $5$, saying nothing, an eighth of a turn, and an angle for ever. Then the rational points of the circle in one paragraph, as the directions with even exponents. The triangle $3,4,5$ times itself is $7,24,25$. Close with x.ring.gauss.arctangents. Machin's formula is a problem on the page about whole numbers in larger fields. Here it is one line, an equation between exponents.
+
+  - id: can-one-walk-to-infinity
+    question: Can one walk to infinity on the Gaussian primes with steps of bounded length?
+    role: tangent
+    answer: >-
+      Not with steps up to $\sqrt2$, up to $2$ or up to $\sqrt8$. A computer finds the whole island on which one starts. For steps of any bounded length the question was open for more than sixty years. In September 2026 a proof that one cannot was announced, checked by the proof assistant Lean. This page proves much less. There are discs of every size without Gaussian primes, and it shows why this alone does not stop a walker.
+    opening: >-
+      Start at $1+i$ and step from one Gaussian prime to the next, never farther than $\sqrt2$. You reach $11+4i$ and nothing beyond it. With steps up to $2$ you reach $42+17i$, with steps up to $\sqrt8$ you reach $84+41i$. Does it always end?
+    able:
+      - decide quickly whether a grid point is a Gaussian prime
+      - build a disc of given radius without Gaussian primes
+      - say why a hole stops a walker on a line and not in the plane
+    needs:
+      gaussian/which-primes-stay-prime: Which points on the axes are prime.
+      split-ring/many-ideals: Several congruences can be solved together.
+    helps:
+      primes-first/how-large-can-gap: On the number line there are gaps of every length.
+    atoms: [ring.gauss.axes, ring.gauss.off-axis, nt.primes.gaps, ring.gauss.holes]
+    shows:
+      proofs: [ring.gauss.holes.proof]
+    leaves:
+      ring.gauss.prime-norm: A number whose norm is a prime number is prime. Half of the test for points off the axes, a line.
+    leads:
+      thresholds/how-critical-point-found: If the stones were laid by chance, how dense would they have to be for a path to infinity?
+      primes-first/which-classes-contain-infinitely-many: The Gaussian primes $x+i$ belong to the prime numbers $x^2+1$. Are there infinitely many?
+    note: >-
+      The wrong turn is "there are holes of every size, so every walk ends". On the number line this is right, since a gap separates what lies left of it from what lies right of it. In the plane one walks around a hole. A ring of water around the origin would be needed, and the theorem on holes gives no ring. The reader builds one hole, for the nine points with coordinates $-1,0,1$, with one Gaussian prime for each point. The picture shows all Gaussian primes with norm up to $1000$ and the island for steps up to $\sqrt2$ in colour. The three islands were computed for this design. Compute them again for the page. The question was posed by Basil Gordon in 1962, and rings of water for steps up to $\sqrt{26}$ and up to $6$ were found by computer (Gethner, Wagon and Wick in 1998, Tsuchimura in 2004). The proof of September 2026 was found by a machine (OpenAI, Bounded-Step Walks on Gaussian Primes). When the page is written, look up what has become of it, and claim no more than the sources do.
+
+  - id: which-quadratic-rings-allow-division
+    question: Which quadratic rings allow division?
+    role: tangent
+    answer: >-
+      Among the rings with a square root of a negative number that are met here, exactly five. In these the grid is so dense that the open discs of radius $1$ around its points cover the plane. In all others not only the usual size fails, but every size that anyone could invent. In the five rings, division decides which prime numbers have the form $x^2+2y^2$ or $x^2+xy+3y^2$.
+    opening: >-
+      Among the numbers $a+b\sqrt{-3}$ one has $2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})$, two different factorisations of $4$. Draw a disc of radius $1$ around each of these numbers. They cover the plane except the middle of each rectangle. Put a point exactly there. What happens to the two factorisations?
+    able:
+      - find the point of the plane that is farthest from a given grid
+      - prove for a given ring that no size makes division possible
+      - decide which prime numbers have one of the five forms $x^2+y^2$, $x^2+2y^2$, $x^2+xy+y^2$, $x^2+xy+2y^2$, $x^2+xy+3y^2$
+    needs:
+      gaussian/which-primes-stay-prime: A root modulo $p$ and a generator give an element of norm $p$.
+      gaussian/when-i-is-an-ordinary-number: The number of classes modulo $z$ is the norm of $z$.
+      unique-factorisation/how-division-with-remainder-make: Euclidean norms, and an element of least size leaves very few classes.
+    helps:
+      unique-factorisation/why-principal-ideal-domains-factorial: Division gives unique factorisation.
+    atoms: [ring.quadratic.lattice, ring.quadratic.division, ring.quadratic.halves, ring.quadratic.discs, ring.quadratic.no-size, ring.quadratic.five-forms]
+    shows:
+      proofs: [ring.quadratic.discs.proof, ring.quadratic.no-size.proof, ring.quadratic.five-forms.proof]
+    leaves:
+      ring.quadratic.obstruction: The usual size fails for $n\ge3$. The page proves that every size fails.
+      ring.quadratic.integers: That these numbers form a ring, a line.
+      ring.quadratic.norm: The norm $a^2+nb^2$ and that it respects products, known from the needs for $n=1$.
+    leads:
+      diophantine/how-factors-decide-equation: Division for $\sqrt{-2}$ finds all solutions of $y^2+2=x^3$.
+      ideals/how-many-classes-ideals-there: Four rings of this kind without division still have one generator for every ideal, those of $\sqrt{-19}$, $\sqrt{-43}$, $\sqrt{-67}$ and $\sqrt{-163}$.
+      quadratic/how-form-made-diagonal: Which numbers a form takes was decided here by a root modulo $p$, for five forms. What can be said about all forms?
+    note: >-
+      The wrong turn is "so one always fills the holes". For $\sqrt{-5}$ the middle of the rectangle is $\frac{1+\sqrt{-5}}2$, and its square $-1+\frac12\sqrt{-5}$ is neither an old point nor a new one, so the new set is not closed under multiplication. For $\sqrt{-15}$ it is closed, and the finer grid still has holes. Draw five grids with their discs, and these two. For the proof that no size works, count. An element of least size among those that are neither $0$ nor units would leave at most three classes, those of $0$, $1$ and $-1$. So its norm would be at most $3$, and there is no such element. The ring of $\sqrt{-3}$ escapes this argument, since modulo $\sqrt{-3}$ there are three classes, and there the two factorisations of $4$ help. The page on division without generators treats $\sqrt{-19}$. Mention it in one line. Say clearly that only roots of negative numbers are meant, and only the grids with and without the middle points. For roots of positive numbers the norm is no distance in this plane. Close with x.ring.quadratic.seven.

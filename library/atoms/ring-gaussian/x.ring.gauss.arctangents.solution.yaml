@@ -1,0 +1,49 @@
+id: x.ring.gauss.arctangents.solution
+kind: solution
+cluster: ring-gaussian
+status: draft
+title: Read the exponents
+gist: A combination is a multiple of an eighth of a turn exactly if the exponent at every prime number is zero.
+body: |-
+  *The argument*
+
+  *Step 1.* The whole multiples of $\frac\pi4$ are the angles of the powers of $1+i$. So by [[ring.gauss.directions]] the angle of a product of Gaussian integers and inverses of such numbers is a multiple of $\frac\pi4$ exactly if all its exponents $n_p$ are $0$.
+
+  *Step 2.* We solve (a). With $\pi_5=2+i$ we have $3+i=(1+i)(2-i)$. So $2+i$ has $n_5=1$ and $3+i$ has $n_5=-1$. Also $(2+i)(3+i)=5(1+i)$, so $\alpha+\beta$ and $\frac\pi4$ differ by whole turns. Both lie between $0$ and $\pi$, so they are equal. The combination $m\alpha+n\beta$ has the exponent $m-n$. So exactly the pairs with $m=n$ occur, and they give $m\cdot\frac\pi4$. All relations are multiples of Euler's.
+
+  *Step 3.* We solve (b). We have $(2+i)^2=3+4i$ and $-i(1+i)(3+4i)=7+i$. So $7+i$ has $n_5=2$, and $m\beta+n\gamma$ has the exponent $-m+2n$. Exactly the pairs $(2n,n)$ occur. For $n=1$ we get $(3+i)^2(7+i)=(8+6i)(7+i)=50+50i$, and so
+  $$2\arctan\tfrac13+\arctan\tfrac17=\tfrac\pi4,$$
+  because the left side lies between $0$ and $\pi$ as well.
+
+  *Step 4.* We answer (c). The number $4+i$ has the norm $17$, so with $\pi_{17}=4+i$ it has $n_{17}=1$ and $n_5=0$. Then $m\alpha+n\arctan\frac14$ has the exponents $n_5=m$ and $n_{17}=n$. It is a multiple of $\frac\pi4$ only for $m=n=0$, and then it is $0$. So there is no such formula. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.gauss.arctangents
+requires:
+- atom: ring.gauss.directions
+  capability: apply
+  reason: The exponents of a direction are unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The whole multiples of $\frac\pi4$ are the angles of the powers of $1+i$.
+  title: The rule
+- id: s2
+  output: We solve (a).
+  title: Euler's formula
+  after:
+  - s1
+- id: s3
+  output: We solve (b).
+  title: The formula with 1/7
+  after:
+  - s1
+- id: s4
+  output: We answer (c).
+  title: No formula with 1/4
+  after:
+  - s1

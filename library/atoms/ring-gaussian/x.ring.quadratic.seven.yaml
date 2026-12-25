@@ -1,0 +1,29 @@
+id: x.ring.quadratic.seven
+kind: problem
+cluster: ring-gaussian
+status: draft
+title: Primes of the form x²+7y²
+gist: Decide which odd prime numbers have the form x²+7y², although the ring with the square root of −7 has no unique
+  factorisation.
+body: |-
+  (a) Show that $8$ has two essentially different factorisations into irreducible elements of $\mathbb Z[\sqrt{-7}]$.
+
+  (b) Show that nevertheless an odd prime number $p$ has the form $x^2+7y^2$ with integers $x,y$ if and only if $-7$ is a square modulo $p$.
+
+  (c) Conclude that these are $p=7$ and the prime numbers $p\equiv1,2,4\pmod7$ other than $2$.
+
+  *Hint for (b).* Look at the form $x^2+xy+2y^2$ modulo $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.five-forms
+  capability: apply
+  reason: The larger ring decides which prime numbers have the form x²+xy+2y².
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: Reciprocity turns the condition on −7 into remainders modulo 7.
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,53 @@
+id: ring.gauss.residues.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Solve a+bi=0 for i
+gist: One can solve for i if b has an inverse modulo the norm, and counting shows that nothing else has been identified.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $a,b$ be coprime. A prime number that divides $b$ and $N=a^2+b^2$ divides $a^2$, so also $a$. This is impossible. Hence $b$ and $N$ are coprime, and there is an integer $c$ with $bc\equiv-a\pmod N$.
+
+  *Step 2.* We have $b^2c^2\equiv a^2\equiv-b^2\pmod N$, so $c^2\equiv-1\pmod N$. Therefore $\varphi(x+yi)=x+cy$ modulo $N$ respects sums and products and sends $1$ to $1$. It is onto, since $\varphi(x)=x$ for integers $x$. Moreover $\varphi(z)=a+cb\equiv0$, so $\varphi$ sends every multiple of $z$ to $0$ and gives a homomorphism of $\mathbb Z[i]/(z)$ onto $\mathbb Z/N$.
+
+  *Step 3.* By [[ring.quadratic.residue-count]] the ring $\mathbb Z[i]/(z)$ has $N$ elements, as many as $\mathbb Z/N$. So the map is one-to-one.
+
+  *Step 4.* An integer $x$ with $x\equiv\varphi(w)\pmod N$ has the same image as $w$, so it lies in the class of $w$. This proves (b) from (a), and (c) follows from (b) for the class of $i$.
+
+  *Step 5.* Let $i\equiv c\pmod z$ with an integer $c$, and let $d$ be a positive common divisor of $a$ and $b$. Then $d$ divides $z$, and so $d$ divides $c-i$ in $\mathbb Z[i]$. The coefficient of $i$ is $-1$, so $d=1$. Hence (c) implies (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.residues
+requires:
+- atom: ring.quadratic.residue-count
+  capability: apply
+  reason: Modulo a+bi there are a²+b² classes.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a,b$ be coprime.
+  title: The coefficient b is invertible
+- id: s2
+  output: We have $b^2c^2\equiv a^2\equiv-b^2\pmod N$, so $c^2\equiv-1\pmod N$.
+  title: A homomorphism
+  after:
+  - s1
+- id: s3
+  output: By [[ring.quadratic.residue-count]] the ring $\mathbb Z[i]/(z)$ has $N$ elements, as many as $\mathbb
+    Z/N$.
+  title: An isomorphism
+  after:
+  - s2
+- id: s4
+  output: An integer $x$ with $x\equiv\varphi(w)\pmod N$ has the same image as $w$, so it lies in the class of $w$.
+  title: Integers in every class
+  after:
+  - s3
+- id: s5
+  output: Let $i\equiv c\pmod z$ with an integer $c$, and let $d$ be a positive common divisor of $a$ and $b$.
+  title: A common factor

@@ -1,0 +1,53 @@
+id: ring.gauss.holes.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: One prime for each point of the disc
+gist: By the Chinese remainder theorem one centre can be chosen so that each point of the disc is divisible by a
+  prime of its own.
+body: |-
+  *The argument*
+
+  Let $d_1,\dots,d_m$ be the Gaussian integers with $|d_j|\le R$. There are finitely many.
+
+  *Step 1.* Choose different prime numbers $p_1,\dots,p_m$, which is possible by [[nt.primes.infinite]], and for each $j$ a Gaussian prime $\pi_j$ that divides $p_j$. For $j\ne k$ the ideal $(\pi_j)+(\pi_k)$ has one generator $g$ by [[ring.quadratic.gaussian-principal]]. If $g$ is not a unit, then a Gaussian prime divides $g$, so it divides $p_j$ and $p_k$, against [[ring.gauss.one-prime]]. So $(\pi_j)+(\pi_k)=\mathbb Z[i]$.
+
+  *Step 2.* By [[ring.crt.family]] there is a Gaussian integer $w$ with $w\equiv-d_j\pmod{\pi_j}$ for all $j$. Adding a multiple of $p_1\cdots p_m$ does not change these congruences. So we may choose $w$ with $|w|>R+|\pi_j|$ for all $j$.
+
+  *Step 3.* Let $z$ be a Gaussian integer with $|z-w|\le R$. Then $z=w+d_j$ for some $j$, and $\pi_j$ divides $z$. Moreover $|z|\ge|w|-R>|\pi_j|$. So $z=\pi_jq$ with $|q|>1$, and $q$ is not a unit. A product of two nonunits is not a prime element of a domain. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.holes
+requires:
+- atom: ring.crt.family
+  capability: apply
+  reason: Congruences modulo pairwise coprime ideals can be solved together.
+- atom: ring.gauss.one-prime
+  capability: apply
+  reason: Gaussian primes that divide different prime numbers are not associated.
+- atom: ring.quadratic.gaussian-principal
+  capability: apply
+  reason: Every ideal of the Gaussian integers has one generator.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: There are enough prime numbers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Choose different prime numbers $p_1,\dots,p_m$, which is possible by [[nt.primes.infinite]], and for each
+    $j$ a Gaussian prime $\pi_j$ that divides $p_j$.
+  title: Coprime primes
+- id: s2
+  output: By [[ring.crt.family]] there is a Gaussian integer $w$ with $w\equiv-d_j\pmod{\pi_j}$ for all $j$.
+  title: The centre
+  after:
+  - s1
+- id: s3
+  output: Let $z$ be a Gaussian integer with $|z-w|\le R$.
+  title: No prime in the disc
+  after:
+  - s2

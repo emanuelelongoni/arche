@@ -1,0 +1,50 @@
+id: ring.gauss.rational-points.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Even exponents
+gist: A direction meets the circle in a rational point exactly if the norm is a square, and then all exponents are
+  even.
+body: |-
+  *The argument*
+
+  *Step 1.* If $s,s'\in C$, then $ss'$ and $s^{-1}=\bar s$ have rational coordinates and absolute value $1$. So $C$ is a group. A point $s\in C$ is a Gaussian integer divided by a positive integer, so it has a direction in the sense of [[ring.gauss.directions]]. Different points of the circle have different directions, and products go to products.
+
+  *Step 2.* The direction of a nonzero Gaussian integer $w$ comes from $C$ exactly if $N(w)$ is the square of an integer. The point of the circle with this direction is $w/|w|$. Its coordinates are rational if $|w|$ is an integer. Conversely, if they are rational, then so is $|w|$, because $w$ has a coordinate that is not $0$. As $|w|^2=N(w)$ is an integer, $|w|$ is then an integer.
+
+  *Step 3.* Let $w$ have the direction of $(1+i)^e\prod\pi_p^{n_p}$. Then $w=t\,(1+i)^e\prod\pi_p^{n_p}$ with a positive number $t$, and $t$ is rational, since all other numbers here have rational coordinates. So
+  $$N(w)=t^2\,2^e\prod_pp^{\,n_p}.$$
+  This is the square of a rational number exactly if $e$ and all $n_p$ are even.
+
+  *Step 4.* So the elements of $C$ correspond to $e\in\{0,2,4,6\}$ and to families $n_p=2m_p$. The direction of $(1+i)^2$ is that of $i$. The direction of $\pi_p^2$ is that of $\pi_p^2/p=\pi_p/\bar\pi_p$. This gives the products in the statement, and by the uniqueness in [[ring.gauss.directions]] each point has only one such expression. There are infinitely many prime numbers $p\equiv1\pmod4$, so the rank is infinite. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.rational-points
+requires:
+- atom: ring.gauss.directions
+  capability: apply
+  reason: Each direction has one exponent modulo 8 and one exponent for each prime number that is 1 modulo 4.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $s,s'\in C$, then $ss'$ and $s^{-1}=\bar s$ have rational coordinates and absolute value $1$.
+  title: Points and directions
+- id: s2
+  output: The direction of a nonzero Gaussian integer $w$ comes from $C$ exactly if $N(w)$ is the square of an integer.
+  title: Which directions occur
+  after:
+  - s1
+- id: s3
+  output: Let $w$ have the direction of $(1+i)^e\prod\pi_p^{n_p}$.
+  title: The exponents are even
+  after:
+  - s2
+- id: s4
+  output: So the elements of $C$ correspond to $e\in\{0,2,4,6\}$ and to families $n_p=2m_p$.
+  title: The basis
+  after:
+  - s3

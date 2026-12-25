@@ -1,0 +1,28 @@
+id: ring.gauss.tiles
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: Tiling the grid with diamonds
+gist: The grid points at most r steps from the origin form a tile, and its translates by the multiples of (r+1)+ri
+  cover the grid exactly once.
+body: |-
+  For an integer $r\ge0$ let $B_r$ be the set of the Gaussian integers $x+yi$ with $|x|+|y|\le r$, and let $z=(r+1)+ri$. Then every Gaussian integer can be written in exactly one way as
+  $$w=qz+s,\qquad q\in\mathbb Z[i],\ s\in B_r .$$
+  So the translates of $B_r$ by the multiples of $z$ cover the grid without overlap. In particular $B_r$ has $2r^2+2r+1=N(z)$ points.
+
+  For $r=1$ the tile is a cross of five points and $z=2+i$. For $r=2$ it has $13$ points and $z=3+2i$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: Grid points are written as Gaussian integers.
+relations:
+- relation: illuminates
+  target: ring.quadratic.residue-count
+  reason: The tile contains exactly one point from each class.
+- relation: illuminates
+  target: prob.codes.hamming
+  reason: There too balls of equal size fill a space without overlap.

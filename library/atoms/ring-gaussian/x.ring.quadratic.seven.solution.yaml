@@ -1,0 +1,42 @@
+id: x.ring.quadratic.seven.solution
+kind: solution
+cluster: ring-gaussian
+status: draft
+title: An odd value forces an even coordinate
+gist: If x²+xy+2y² is odd, then y is even, and completing the square gives x²+7y².
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). Let $u=\sqrt{-7}$. We have $8=2\cdot2\cdot2=(1+u)(1-u)$. The norm $x^2+7y^2$ does not take the value $2$, and it takes the value $1$ only at $\pm1$, which are the units. The number $2$ has the norm $4$, and a proper factor would have the norm $2$. The numbers $1\pm u$ have the norm $8$, and a proper factorisation would have a factor of norm $2$. So all factors are irreducible. One product has three factors and the other has two, so they are essentially different.
+
+  *Step 2.* We solve (b). Let $-7$ be a square modulo $p$. By [[ring.quadratic.five-forms]] there are integers $x,y$ with $p=x^2+xy+2y^2$. If $y$ were odd, then $x^2+xy=x(x+y)$ would be a product of two numbers of different parity, so $p$ would be even. Hence $y=2v$, and
+  $$p=x^2+2xv+8v^2=(x+v)^2+7v^2 .$$
+  Conversely let $p=x^2+7y^2$. If $p$ divided $y$, then $p$ would divide $x$ and $p^2$ would divide $p$. So $y$ is invertible modulo $p$, and $-7\equiv(x/y)^2$.
+
+  *Step 3.* We solve (c). For $p=7$ the number $-7\equiv0$ is a square. Let $p\ne7$ be odd. By [[nt.reciprocity.minus-one]] and [[nt.reciprocity.reciprocity]], since $\frac{7-1}2=3$ is odd,
+  $$\Bigl(\frac{-7}p\Bigr)=(-1)^{\frac{p-1}2}\Bigl(\frac7p\Bigr)=(-1)^{\frac{p-1}2}(-1)^{\frac{p-1}2}\Bigl(\frac p7\Bigr)=\Bigl(\frac p7\Bigr).$$
+  The nonzero squares modulo $7$ are $1,2,4$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.quadratic.seven
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: The sign of −1 modulo p cancels the sign in the reciprocity law.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: Two factorisations of 8
+- id: s2
+  output: We solve (b).
+  title: From one form to the other
+- id: s3
+  output: We solve (c).
+  title: Remainders modulo 7
+  after:
+  - s2

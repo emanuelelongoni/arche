@@ -1,0 +1,37 @@
+id: x.ring.gauss.cyclic-units.solution
+kind: solution
+cluster: ring-gaussian
+status: draft
+title: One world at a time
+gist: The group is cyclic for a field and for p=2, and in two copies of a field there are too many square roots
+  of 1.
+body: |-
+  *The argument*
+
+  *Step 1.* We begin with (a). If $p=2$, then $U_2=\{1,i\}$ has two elements and is cyclic. If $p\equiv3\pmod4$, then $\mathbb Z[i]/(p)$ is a finite field by [[ring.gauss.three-worlds]], and $U_p$ is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]].
+
+  *Step 2.* If $p\equiv1\pmod4$, then $\mathbb Z[i]/(p)\cong\mathbb F_p\times\mathbb F_p$. Here $(1,1)$, $(1,-1)$, $(-1,1)$ and $(-1,-1)$ are four different elements with square $1$, since $p\ne2$. So $U_p$ is not cyclic. The answer is that $U_p$ is cyclic exactly for $p=2$ and $p\equiv3\pmod4$.
+
+  *Step 3.* We solve (b). The group $U_3$ has $8$ elements. Modulo $3$ we have $(1+i)^2=2i=-i$ and $(1+i)^4=(-i)^2=-1\ne1$. So the order of $1+i$ does not divide $4$. It divides $8$, so it is $8$ and $1+i$ is a generator. Moreover $(1+i)^6=(-i)^3=i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.gauss.cyclic-units
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The units of a finite field form a cyclic group.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We begin with (a).
+  title: Two and three
+- id: s2
+  output: If $p\equiv1\pmod4$, then $\mathbb Z[i]/(p)\cong\mathbb F_p\times\mathbb F_p$.
+  title: Primes that are 1 modulo 4
+- id: s3
+  output: We solve (b).
+  title: Powers of 1+i modulo 3

@@ -1,0 +1,40 @@
+id: x.ring.gauss.count-by-power.solution
+kind: solution
+cluster: ring-gaussian
+status: draft
+title: Two upper bounds that must both be equalities
+gist: The kernel has at most p+1 elements and the image at most p−1, while the group has p²−1.
+body: |-
+  *The argument*
+
+  *Step 1.* We prove (a). By [[ring.gauss.three-worlds]] the ring $F$ is a field with $p^2$ elements, so it has $p^2-1$ units. The norm is multiplicative and sends $1$ to $1$, so it sends units to units and is a homomorphism of groups. By [[ring.gauss.power]] we have $N(z)=z^{p+1}$ in $F$. So the units with $N(z)=1$ are roots of $X^{p+1}-1$, and by [[ring.free.roots]] there are at most $p+1$ of them.
+
+  *Step 2.* We prove (b). Units with the same norm differ by a factor of norm $1$. So each value is attained equally often, at most $p+1$ times. There are at most $p-1$ values. As $(p-1)(p+1)=p^2-1$ is the number of units, each of the $p-1$ values $c\ne0$ is attained exactly $p+1$ times.
+
+  *Step 3.* We prove (c). There are $p^2$ pairs in all, and $p^2-1$ of them have $c\ne0$. So only $(0,0)$ is left for $c=0$. For $p=3$ the squares are $0,1,1$. The sum is $1$ for $(0,\pm1)$ and $(\pm1,0)$, and it is $2$ for $(\pm1,\pm1)$. These are $4$ solutions each, and $(0,0)$ is the ninth pair. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.gauss.count-by-power
+requires:
+- atom: ring.free.roots
+  capability: apply
+  reason: Over a field a polynomial of degree d has at most d roots.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We prove (a).
+  title: The kernel is small
+- id: s2
+  output: We prove (b).
+  title: Everything is attained
+  after:
+  - s1
+- id: s3
+  output: We prove (c).
+  title: The case c=0 and the check
+  after:
+  - s2

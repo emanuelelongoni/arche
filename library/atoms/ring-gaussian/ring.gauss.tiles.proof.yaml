@@ -1,0 +1,44 @@
+id: ring.gauss.tiles.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Too far apart to overlap, and equal in number
+gist: Two points of a tile are at most 2r steps apart, while a nonzero multiple of z is at least 2r+1 steps from
+  the origin.
+body: |-
+  *The argument*
+
+  Write $\|x+yi\|=|x|+|y|=\max(|x+y|,|y-x|)$.
+
+  *Step 1.* The set $B_r$ has $2r^2+2r+1$ points. There is one point with $\|w\|=0$, and for $m\ge1$ there are $4m$ points with $\|w\|=m$. The sum is $1+4(1+\dots+r)=1+2r(r+1)=(r+1)^2+r^2$, which is $N(z)$.
+
+  *Step 2.* If $q\ne0$, then $\|qz\|\ge2r+1$. Let $q=u+vi$ and $qz=x+yi$. Then $x=(r+1)u-rv$ and $y=ru+(r+1)v$, so
+  $$x+y=(2r+1)u+v,\qquad y-x=(2r+1)v-u .$$
+  If $|u|>|v|$, then $|x+y|\ge(2r+1)|u|-|v|\ge2r|u|+1\ge2r+1$. If $|v|>|u|$, the same holds for $|y-x|$. If $|u|=|v|$, both are at least $1$. For $u=v$ we get $|x+y|=(2r+2)|u|$, and for $u=-v$ we get $|y-x|=(2r+2)|u|$.
+
+  *Step 3.* Two points $s,s'$ of $B_r$ satisfy $\|s-s'\|\le2r$. By Step 2 they lie in different classes modulo $z$ if $s\ne s'$. So the $N(z)$ points of $B_r$ lie in $N(z)$ different classes. By [[ring.quadratic.residue-count]] there are no more classes. Hence for every $w$ there is exactly one $s\in B_r$ with $w-s\in(z)$, and $q=(w-s)/z$ is then determined as well. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.tiles
+requires:
+- atom: ring.quadratic.residue-count
+  capability: apply
+  reason: There are exactly N(z) classes modulo z.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $B_r$ has $2r^2+2r+1$ points.
+  title: Counting the tile
+- id: s2
+  output: If $q\ne0$, then $\|qz\|\ge2r+1$.
+  title: Multiples of z are far from the origin
+- id: s3
+  output: Two points $s,s'$ of $B_r$ satisfy $\|s-s'\|\le2r$.
+  title: One point for each class
+  after:
+  - s1
+  - s2

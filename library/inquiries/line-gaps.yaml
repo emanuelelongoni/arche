@@ -1,0 +1,62 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: maker
+  title: Make them yourself
+  question: |-
+    In both readings we took for granted that there *is* a system of numbers without gaps. Make one, with nothing but fractions.
+
+    1. A real number was known by the fractions below it. So let it *be* these fractions. Call a set $A$ of fractions a *cut* if it is neither empty nor everything, if with each fraction it contains all smaller ones, and if it has no largest element. Which cut is the number $2$? Which is $\sqrt2$? When is one cut smaller than another? Show that a set of cuts that is not empty and has an upper bound has a least one. You can write it down in one line. Then check that it is a cut.
+    2. Now calculate. What is the sum of two cuts? What is the cut $-A$? Test your answer on $2$ and on $\sqrt2$. What is a product? Decide which of the rules of an ordered field you want to check, and which you would leave to somebody else.
+    3. Somebody else says: a real number is an infinite decimal. For them the order is easy, once they have agreed that $0.3999\dots$ and $0.4000\dots$ are the same number. Let them add $0.333\dots$ and $0.666\dots$, where the dots may later turn out to be other digits. Can they say, after some number of digits, which digit of the sum stands before the point?
+    4. Do it again. Begin with your new numbers in the place of the fractions, and make cuts of them. What do you get?
+    5. Begin with other things that have an order, and make cuts of them. Try the whole numbers, and then an ordered field in which somebody is infinitely large. What still works, and what breaks? Which part of your work was about numbers at all?
+  good:
+    - "The least upper bound is shown to be a cut: all three conditions are checked."
+    - "The opposite of a fraction and the opposite of $\\sqrt2$ are both cuts, by the same definition."
+    - "It is said which rules were checked, and which were not."
+    - "The last part names the first step that fails."
+  note: |-
+    In an ordered field in which somebody is infinitely large, let $A$ be the set of all elements that are smaller than some natural number. Let the sum of two cuts be the set of all sums. What is the sum of $A$ and the cut of $1$? What would follow, if one could subtract?
+
+    Among the whole numbers no set satisfies all three conditions. Which one fails? What do you get without it?
+  why: |-
+    *To make and to know.* We know the real numbers by what they promise. Somebody must have kept the promise once. Afterwards one may forget how.
+- id: dictionary
+  title: A dictionary without gaps
+  question: |-
+    Take an alphabet with the two letters $a$ and $b$, and call every finite row of letters a word, also the empty one. Put the words in the order of a dictionary: at the first place where two words differ, $a$ comes before $b$, and a word comes before all its continuations.
+
+    1. Find a set of words that is not empty and has an upper bound, but no least one.
+    2. Allow words that go on for ever as well. Show that now every set of words has a least upper bound. How do you find its letters?
+    3. And yet there are words with nothing between them. Find all such pairs of neighbours. Does this dictionary have gaps? How many different things have we called a gap?
+    4. Nobody can add words. Which of the six promises can still be stated, if only an order is given? You must say what *converges* means. Which of them does the dictionary with the infinite words keep? And the one with the finite words only?
+    5. Describe the real line to somebody who sees only the order and knows nothing of adding. Which properties do you list? Collect orders that have some of them and are not the line: the dictionary, the fractions, the points of a square in the order of a dictionary, and others that you invent. Is your list long enough?
+  good:
+    - "The pairs of neighbours are of two kinds, and it is shown that there are no others."
+    - "The limit is defined with the order alone, and gives the usual limits for real numbers."
+    - "For each property on the list there is an order that lacks only this one, or a remark that none was found."
+    - "It is clear what is proved about the list and what is hoped."
+  note: |-
+    Georg Cantor found a list that is long enough, and we quote it. Nobody is first or last. Between any two there is another. Every set that is not empty and has an upper bound has a least one. And there is a sequence such that between any two there is a member of it. Every order like this can be matched with the real line. (The second property follows from the last. But it is needed below, when the last one is replaced.)
+
+    In 1920 a question by Mikhail Suslin was printed. Put a weaker demand in the place of the last one: *whenever no two of some intervals without their ends have a point in common, these intervals can be written in a list.* Is it still only the line? The usual axioms of mathematics do not decide this. That is a theorem too.
+  why: |-
+    *Order alone.* In the first reading nobody asked how to add the borders. How much of the line is order, and how much is arithmetic?
+- id: room
+  title: How much room does a set take?
+  question: |-
+    The fractions lie everywhere, and still they fit under umbrellas that are together $2$ millimetres wide. Say that a set of points on the line *takes no room* if for every $\varepsilon > 0$ it can be covered by a list of open intervals whose lengths add up to less than $\varepsilon$.
+
+    1. Show that every set that fits into a list takes no room. Show that a list of sets, each of which takes no room, takes no room together.
+    2. Look at the numbers from $0$ to $1$ that can be written as an infinite decimal without the digit $7$. How much room do they take? Do they fit into a list?
+    3. One writes a decimal by throwing a die with ten sides, again and again. What is the chance that $7$ never comes? A set takes no room, an event has the chance $0$: how far does this comparison go? Does an event with the chance $0$ never happen?
+    4. Return to the rain. The wet points contain no interval. Do they take no room? And the dry ones?
+    5. Now you want to say of *every* set between $0$ and $1$ how much room it takes. Write down the rules that you expect: for intervals, for shifted sets, for two sets without a common point, for a whole list of such sets. Which of your rules follow from others? How much room do the fractions *have* to take, by your rules? Can all sets be measured?
+  good:
+    - "The second statement of the first part says how the widths are divided among infinitely many sets."
+    - "The covers of the second part are written down, with their total length after $n$ digits, and it is said how they become open intervals."
+    - "It is noticed where only finitely many sets are added up, and where a whole list."
+    - "What the rules imply is kept apart from the question whether any measure obeys them."
+  note: |-
+    The wet points take room, and so do the dry ones. For the last question we only quote an answer. Let the measure of an interval be its length, let shifted sets have the same measure, and let the measures of a list of sets without common points add up. Then not every set can have a measure. This was found by Giuseppe Vitali, and the proof makes infinitely many choices at once.
+  why: |-
+    *Length and chance.* To lie everywhere, to be many, and to take much room are three different things.

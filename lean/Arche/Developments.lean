@@ -964,6 +964,7 @@ import Arche.Developments.TheCar.Claim4
 import Arche.Developments.TheCar.Claim5
 import Arche.Developments.TheCar.Claim6
 import Arche.Developments.TheCar.Claim7
+import Arche.Developments.SixPromises.Assignments
 import Arche.Developments.SixPromises.Claim1
 import Arche.Developments.SixPromises.Claim2
 import Arche.Developments.SixPromises.Claim3

@@ -1,0 +1,241 @@
+owner: dev.ana.near.nested.nowhere-to-meet
+piles:
+- name: missing
+  title: Is something missing?
+  show: 2
+  place: after "all other complete spaces from"
+  note: '*Look for a sequence.* To show that something is missing, one sequence is enough. It must settle in the space,
+    and its limit must lie outside.'
+  items:
+  - id: dev.ana.near.nested.nowhere-to-meet/which-are-complete
+    marks: {purpose: find-the-missing-limit, capability: recognise, about: [top.baire.complete, ana.near.closed], needs: [],
+      world: real line, load: 1, belief: A set is complete if it has no visible holes.}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers are complete, with the usual distance?
+    options:
+    - The whole numbers
+    - The positive numbers
+    - The numbers $1, \tfrac12, \tfrac13, \tfrac14, \dots$, and $0$
+    - The irrational numbers
+    notes:
+    - ''
+    - Where do $1, \tfrac12, \tfrac13, \dots$ go?
+    - ''
+    - Can irrational numbers converge to a fraction?
+    answer:
+    - 0
+    - 2
+    explanation: 'Whole numbers that are closer than $1$ are equal, so a sequence that settles there stands still. In the
+      third set only $0$ can be a limit without being a term again and again, and $0$ is in the set. The positive numbers
+      lack the limit of $1, \tfrac12, \tfrac13, \dots$ And irrational numbers can converge to a fraction: $\sqrt2, \tfrac{\sqrt2}2,
+      \tfrac{\sqrt2}3, \dots$ converge to $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.which_are_complete
+      scope: To be written.
+  - id: dev.ana.near.nested.nowhere-to-meet/powers-and-area
+    marks: {purpose: for-the-given-distance, capability: explain, about: [ana.near.eg-missing-function, top.baire.complete],
+      needs: [], world: functions, load: 2, belief: 'If the values at each point converge to something with a jump, there
+        is no continuous limit for the area.'}
+    form: yesno
+    question: Look at the curves of $x, x^2, x^3, \dots$ for $0 \le x \le 1$. At $x = 1$ they all have the value $1$, and
+      at each other $x$ the values go to $0$. Measure with the area between two curves. Do these curves converge to a continuous
+      curve?
+    answer: true
+    explanation: The area under $x^n$ is $\tfrac1{n + 1}$, and it goes to $0$. So they converge to the curve that is $0$
+      everywhere. The area does not notice a single point. The jump of the values at $x = 1$ proves nothing, because for
+      the area it is not the values at each $x$ that must converge to the limit.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.powers_and_area
+      scope: To be written.
+- name: fences
+  title: Inside the fences
+  show: 1
+  place: after "left out by some fence"
+  note: '*Three conditions.* Not empty, closed, and shrinking to size zero. And the space must be complete. When a common
+    point is missing, ask which of these has failed.'
+  items:
+  - id: dev.ana.near.nested.nowhere-to-meet/who-is-inside
+    marks: {purpose: which-condition-failed, capability: recognise, about: [ana.near.nested, ana.near.false-nested], needs: [],
+      world: real line, load: 2, belief: Shrinking sets always have a common point.}
+    form: choice
+    many: true
+    question: In which cases does some point of the space lie in all the sets $A_1, A_2, A_3, \dots$?
+    options:
+    - The space is the real line, and $A_n$ consists of the $x$ with $0 \le x \le \tfrac1n$.
+    - The space is the real line, and $A_n$ consists of the $x$ with $0 < x < \tfrac1n$.
+    - The space consists of the fractions, and $A_n$ of the fractions $x$ with $|x - \sqrt2| \le \tfrac1n$.
+    - The space is the real line, and $A_n$ consists of the $x$ with $0 \le x \le 1 + \tfrac1n$.
+    notes:
+    - ''
+    - Is $0$ in these sets?
+    - Which point would it have to be?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'In the first case it is $0$, and in the last each $x$ from $0$ to $1$, although these sets do not shrink
+      to size zero. The second sets are not closed on the line: $0$ is missing. For the third only $\sqrt2$ would do, and
+      it is not a fraction. These sets are closed among the fractions and shrink, but the space is not complete.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.who_is_inside
+      scope: To be written.
+- name: steps
+  title: A walk of finite length
+  show: 2
+  place: after "sequences that hurry"
+  note: '*Two sums.* The sum of the lengths is a number, and the sum of the steps is a vector. If the first is finite, a
+    complete space has the second.'
+  items:
+  - id: dev.ana.near.nested.nowhere-to-meet/turn-left
+    marks: {purpose: sum-of-steps, capability: apply, about: [ana.near.absolute-series], needs: [], world: plane, load: 2,
+      belief: A walk with infinitely many steps has no end point.}
+    form: numbers
+    question: A snail starts at $(0, 0)$ in the plane and crawls $5$ metres in the direction of $(1, 0)$. Then it turns
+      left by a right angle and crawls half as far, then it turns left again and crawls half as far as before, and so on.
+      To which point does it come closer and closer?
+    rows:
+    - the first coordinate
+    - the second coordinate
+    answer:
+    - 4
+    - 2
+    explanation: The way is $5 + \tfrac52 + \tfrac54 + \cdots = 10$ metres long, so it leads somewhere. The first coordinate
+      changes by $5, -\tfrac54, \tfrac5{16}, \dots$, each time $-\tfrac14$ of the last change. The sum is $\frac5{1 + 1/4}
+      = 4$. The second changes by $\tfrac52, -\tfrac58, \dots$, and the sum is $\frac{5/2}{1 + 1/4} = 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.turn_left
+      scope: To be written.
+  - id: dev.ana.near.nested.nowhere-to-meet/only-the-lengths
+    marks: {purpose: finite-length, capability: recognise, about: [ana.near.absolute-series], needs: [], world: normed spaces,
+      load: 2, belief: 'If the steps go to zero, the walk converges.'}
+    form: choice
+    many: true
+    question: In a complete normed space somebody takes steps $v_1, v_2, v_3, \dots$ You know only their lengths. In which
+      cases can you be sure that the walk converges?
+    options:
+    - $\|v_n\| = \frac1{2^{n - 1}}$
+    - $\|v_n\| = \frac1n$
+    - $\|v_n\| = \frac1{n(n + 1)}$
+    - $\|v_n\| = \frac1{\sqrt n}$
+    notes:
+    - ''
+    - What if all steps go in the same direction?
+    - ''
+    - What if all steps go in the same direction?
+    answer:
+    - 0
+    - 2
+    explanation: It is sure if the lengths have a finite sum. In the first case the sum is $2$. In the third $\tfrac1{n(n
+      + 1)} = \tfrac1n - \tfrac1{n + 1}$, so it is $1$. In the two other cases the sum is infinite. If all steps go in the
+      same direction, the walk leaves every ball.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.only_the_lengths
+      scope: To be written.
+- name: inside
+  title: Parts of a complete space
+  show: 1
+  place: after "in every larger one"
+  note: '*Can a limit escape?* In a complete space every sequence that settles has a limit. Of a part you need to know only
+    whether the limit stays in it.'
+  items:
+  - id: dev.ana.near.nested.nowhere-to-meet/which-parts
+    marks: {purpose: can-a-limit-escape, capability: recognise, about: [ana.near.closed], needs: [], world: metric spaces,
+      load: 2, belief: What is left when a complete part is taken away from a complete space is complete.}
+    form: choice
+    many: true
+    question: Let $A$ and $B$ be complete subsets of a complete space $X$. Which of these are then always complete?
+    options:
+    - The points in $A$ or in $B$
+    - The points in $A$ and in $B$
+    - The points of $X$ that are not in $A$
+    - The points whose distance from a given point $p$ is at most $1$
+    notes:
+    - ''
+    - ''
+    - Take away one point.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If a sequence lies in $A$ or $B$, infinitely many of its terms lie in one of the two. If it settles, these
+      have a limit there, and the whole sequence has the same limit. A sequence in both has its limit in both. The set of
+      the points at a distance of at most $1$ from $p$ is closed, because distances pass to the limit. But on the line take
+      away the point $0$, which is complete by itself. The rest is not complete.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.which_parts
+      scope: To be written.
+- name: walls
+  title: Distance from a wall
+  show: 1
+  place: after "show what can happen"
+  note: '*What controls a coordinate?* Not the length of its basis vector, but how far this vector is from the wall that
+    the others span.'
+  items:
+  - id: dev.ana.near.nested.nowhere-to-meet/how-large-a-coordinate
+    marks: {purpose: coordinate-as-distance, capability: apply, about: [ana.near.finite-dimension], needs: [], world: plane,
+      load: 2, belief: A short vector has coordinates no larger than its length.}
+    form: numbers
+    question: In the plane, with the usual length, let $b_1 = (1, 0)$ and $b_2 = (3, 4)$. The vector $t_1b_1 + t_2b_2$ has
+      a length of at most $8$. What is the largest possible value of $|t_1|$, and of $|t_2|$?
+    rows:
+    - the largest $\lvert t_1\rvert$
+    - the largest $\lvert t_2\rvert$
+    answer:
+    - 10
+    - 2
+    explanation: The distance of $b_2$ from the line through $b_1$ is $4$. So $4|t_2| \le 8$. The line through $b_2$ consists
+      of the points with $4x = 3y$, and the distance of $b_1$ from it is $\tfrac45$. So $\tfrac45|t_1| \le 8$. Vectors of
+      length $8$ at a right angle to the wall reach these values.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.how_large_a_coordinate
+      scope: To be written.
+- name: strip
+  title: For which distance?
+  show: 1
+  place: after "for a distance"
+  note: '*Look at the picture.* If a distance is measured on an image of the line, ask whether the image has all its limits.'
+  items:
+  - id: dev.ana.near.nested.nowhere-to-meet/line-in-other-clothes
+    marks: {purpose: complete-for-a-distance, capability: apply, about: [ana.near.false-same-limits], needs: [], world: real
+        line, load: 2, belief: Distances with the same limits are complete together.}
+    form: choice
+    many: true
+    question: For which of these distances are the real numbers complete?
+    options:
+    - $|x^3 - y^3|$
+    - $|2^x - 2^y|$
+    - $5\,|x - y|$
+    - $|x - y|$, but $1$ if this is larger than $1$
+    notes:
+    - ''
+    - Where does $-1, -2, -3, \dots$ go?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'Measuring $|x^3 - y^3|$ means to measure on the image under $x \mapsto x^3$. This is again the whole line,
+      and the way back is continuous. The image under $x \mapsto 2^x$ consists of the positive numbers: $-1, -2, -3, \dots$
+      settles, and nothing is at $0$. For the last two a sequence settles exactly if it settles in the usual sense.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NowhereToMeet.lean
+      declaration: Arche.Drills.Items.NowhereToMeet.line_in_other_clothes
+      scope: To be written.

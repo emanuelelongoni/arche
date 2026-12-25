@@ -668,3 +668,60 @@ with Fig("last", 92) as f:
     f.path("M158 56C158 18 252 18 252 56", "l")
     f.dot(20, 56, "a", 4); f.dot(238, 56, "a", 4); f.dot(158, 56, "c", 4)
     f.text(20, 80, "_a_"); f.text(158, 80, "_u_"); f.text(236, 80, "_b_"); f.text(252, 80, "_v_")
+
+
+# ---------------------------------------------------------------- What if points come closer and closer, and there is nothing where they should meet?
+reading("dev.ana.near.nested.nowhere-to-meet")
+
+with Fig("ramps", 150) as f:
+    X, Y = lambda t: 16 + 228 * t, lambda v: 120 - 96 * v
+    ramp = lambda n: [(0, 0), (.5, 0), (.5 + 1 / (n + 1), 1), (1, 1)]
+    way = lambda P: "L".join(f"{n1(X(x))} {n1(Y(y))}" for x, y in P)
+    f.path("M" + way([(.5, 0), (1, 1), (5 / 6, 1)]) + "Z", "wash")
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    for n in (1, 2, 4, 11):
+        f.path("M" + way(ramp(n)), "l")
+    f.text(X(.5), 142, "8:00", size=12); f.text(X(0) + 8, 142, "7:30", size=12); f.text(X(1) - 8, 142, "8:30", size=12)
+
+with Fig("tails", 150) as f:
+    P = [(128 + 104 * .66 ** k * math.cos(2.1 * k + 2.6), 76 + 74 * .66 ** k * math.sin(2.1 * k + 2.6)) for k in range(9)]
+    for n in (1, 3, 5):
+        q = P[n:]
+        x0, x1, y0, y1 = min(x for x, _ in q), max(x for x, _ in q), min(y for _, y in q), max(y for _, y in q)
+        f.box(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16, "wash", r=8)
+        f.box(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16, "l", r=8)
+    for x, y in P:
+        f.dot(x, y, "a", 3)
+    f.dot(128, 76, "b", 3)
+
+with Fig("hesitate", 128) as f:
+    X = lambda t: 16 + 224 * t
+    s, y = 0.0, 14
+    f.line(X(math.log(2)), 4, X(math.log(2)), 124, "h")
+    f.dot(X(0), y, "a", 3)
+    for n in range(1, 11):
+        t = s + (1 if n % 2 else -1) / n
+        f.line(X(s), y, X(t), y); f.line(X(t), y, X(t), y + 11, "h"); f.dot(X(t), y, "a", 2.4)
+        s, y = t, y + 11
+
+with Fig("wall", 150) as f:
+    O, b1, b2 = (40, 122), (62, 0), (24, -32)
+    for k in range(4):
+        x, y = O[0] + k * b2[0], O[1] + k * b2[1]
+        f.line(6, y, 250, y, "l" if k == 0 else "h")
+    f.line(*O, O[0] + b1[0], O[1]); f.line(*O, O[0] + 3 * b2[0], O[1] + 3 * b2[1])
+    for k in (1, 2, 3):
+        f.dot(O[0] + k * b2[0], O[1] + k * b2[1], "a", 3.4)
+    f.dot(O[0] + b1[0], O[1], "a", 3.4); f.dot(*O, "c", 3.4)
+    f.line(208, O[1], 208, O[1] - 32); f.line(204, O[1] - 32, 212, O[1] - 32)
+    f.text(222, O[1] - 12, "_δ_"); f.text(O[0] + b1[0], O[1] + 20, "_b_₁"); f.text(O[0] + b2[0] - 14, O[1] - 38, "_b_₂")
+
+with Fig("squeeze", 74) as f:
+    X = lambda u: 128 + 112 * u
+    f.line(X(-1), 34, X(1), 34)
+    for x in range(-60, 61):
+        f.line(X(x / (1 + abs(x))), 27, X(x / (1 + abs(x))), 41, "l" if abs(x) < 6 else "h")
+    for x in (-2, -1, 0, 1, 2):
+        f.text(X(x / (1 + abs(x))), 60, str(x).replace("-", "−"), size=12)
+    for u in (-1, 1):
+        f.raw(f'<circle class="c" cx="{n1(X(u))}" cy="34" r="3.6"/>')

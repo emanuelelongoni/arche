@@ -1,0 +1,42 @@
+# Two proofs that short vectors have small coordinates. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Two proofs of one theorem, drawn as one body with two roots. Top: vectors converge exactly if their coordinates do. It stands on the inequality that a short vector has small coordinates. The inequality has two legs. The left leg:
+  bounded vectors pile up, which stands on the ground that bounded numbers pile up. The right leg: no basis vector is close to its wall, which stands on complete walls, and these on the ground that numbers which settle converge.
+caption: 'Read it from the bottom. The two proofs meet in the inequality, and above it they are the same. Each leg can carry it alone. The easy half, that small coordinates make a short vector, is not drawn.'
+height: {wide: 560, narrow: 640}
+ground: {wide: 400, narrow: 470}
+rooms:
+  top:
+    text: 'Vectors converge exactly<br>if their coordinates do'
+    wide: [50, 60, 40, 104]
+    narrow: [50, 62, 66, 106]
+    tone: goal
+  heart:
+    text: 'A short vector has<br>small coordinates'
+    wide: [50, 190, 36, 100]
+    narrow: [50, 206, 50, 104]
+  pile:
+    text: 'Bounded vectors<br>pile up'
+    wide: [22, 325, 32, 90]
+    narrow: [24, 366, 42, 98]
+  walls:
+    text: '$b_i$ is not close<br>to its wall<br>*walls are complete*'
+    wide: [78, 325, 34, 96]
+    narrow: [76, 366, 46, 104]
+  bounded:
+    text: 'Bounded numbers<br>pile up'
+    wide: [22, 484, 36, 92]
+    narrow: [24, 566, 50, 98]
+    tone: ground
+  settle:
+    text: 'Numbers that settle<br>converge'
+    wide: [78, 484, 36, 98]
+    narrow: [76, 566, 50, 102]
+    tone: ground
+struts:
+  - [heart, top, 16, 0]
+  - [pile, heart, 14, 20]
+  - [walls, heart, 14, -20]
+  - [bounded, pile, 16, 0]
+  - [settle, walls, 16, 0]

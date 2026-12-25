@@ -319,3 +319,16 @@ import Arche.Developments.PointsWithoutOrigin.Claim5
 import Arche.Developments.PointsWithoutOrigin.Claim6
 import Arche.Developments.PointsWithoutOrigin.Claim7
 import Arche.Developments.ProductsComplementHomomorphicSection.Claim1
+import Arche.Developments.DistancesAlone.Claim1
+import Arche.Developments.DistancesAlone.Claim2
+import Arche.Developments.DistancesAlone.Claim3
+import Arche.Developments.DistancesAlone.Claim4
+import Arche.Developments.DistancesAlone.Claim5
+import Arche.Developments.DistancesAlone.Claim6
+import Arche.Developments.DistancesAlone.Claim7
+import Arche.Developments.DistancesAlone.Claim8
+import Arche.Developments.DistancesAlone.Claim9
+import Arche.Developments.DistancesAlone.Claim10
+import Arche.Developments.DistancesAlone.Claim11
+import Arche.Developments.DistancesAlone.Claim12
+import Arche.Developments.DistancesAlone.Claim13

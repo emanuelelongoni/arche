@@ -428,3 +428,68 @@ with Fig("follow", 170) as f:
         f.arrow(*spot[a], *spot[b], {3: 0, 4: 0}.get(a, 0))
     for k, p in spot.items():
         f.dot(*p, "a" if k == 0 else "b")
+
+
+# ------------------------------------------------- why is m + n = n + m?
+into("dev.set.numbers.laws.same-step")
+
+with Fig("walk", 132) as f:
+    X = lambda n: 16 + 28 * n
+    for y, m, n in ((44, 3, 5), (106, 5, 3)):
+        for k in range(m, m + n):
+            f.arrow(X(k), y, X(k + 1), y, -16, cut=(6, 6), head=3.4)
+        assert m + n == 8
+        for k in range(9):
+            f.dot(X(k), y, "a" if k == m else "b" if k == 8 else "c")
+            f.text(X(k), y + 21, str(k), size=13)
+
+with Fig("row", 92) as f:
+    m, n = 3, 5
+    X = lambda k: 30 + 28 * k
+    for k in range(m + n):
+        f.dot(X(k), 44, "a" if k < m else "b", 6)
+        f.text(X(k), 20, str(k + 1), size=13); f.text(X(k), 78, str(m + n - k), size=13)
+
+with Fig("rect", 118) as f:
+    for x0, cut in ((22, None), (150, 2)):
+        for i in range(5):
+            for j in range(3):
+                f.dot(x0 + 20 * i + (12 if cut and i >= cut else 0), 26 + 26 * j, "a" if cut and i < cut else "b", 5.4)
+        if not cut:
+            f.text(x0 + 40, 108, "3 · 5")
+    f.text(160, 108, "3 · 2"); f.text(222, 108, "3 · 3")
+
+
+# ------------------------------------------------- what can a proof by induction use?
+into("dev.set.numbers.least.nobody-in-the-middle")
+
+with Fig("payable", 74) as f:
+    can = {3 * a + 5 * b for a in range(6) for b in range(4)}
+    assert [n for n in range(15) if n not in can] == [1, 2, 4, 7]
+    X = lambda n: 14 + 16.3 * n
+    for n in range(15):
+        f.dot(X(n), 26, "a" if n in can else "c")
+        if n < 9 or n == 14:
+            f.text(X(n), 54, str(n), size=13)
+
+with Fig("links", 70) as f:
+    X = lambda n: 24 + 38 * (n - 1)
+    for n in range(1, 7):
+        middle = set(range(1, n + 1)) & set(range(2, n + 2))
+        assert bool(middle) == (n >= 2)
+        if middle:
+            f.arrow(X(n), 28, X(n + 1) if n < 6 else X(6) + 26, 28)
+        f.dot(X(n), 28, "a" if n == 1 else "b"); f.text(X(n), 56, str(n), size=13)
+
+with Fig("sweets", 170) as f:
+    X, Y = lambda b: 40 + 27 * b, lambda r: 128 - 36 * r
+    path = [(3, 1), (2, 5), (2, 4), (1, 6), (1, 5), (0, 7), (0, 6), (0, 5)]
+    assert all(v[0] < u[0] or (v[0] == u[0] and v[1] < u[1]) for u, v in zip(path, path[1:]))
+    for r in range(4):
+        for b in range(8):
+            f.dot(X(b), Y(r), "a" if (r, b) == path[0] else "b" if (r, b) in path else "c", 4.6 if (r, b) in path else 2.4)
+        f.text(16, Y(r) + 5, str(r), size=13)
+    for b in range(8):
+        f.text(X(b), 158, str(b), size=13)
+    for (r, b), (q, c) in zip(path, path[1:]):
+        f.arrow(X(b), Y(r), X(c), Y(q), 0, cut=(6, 6), head=3.6)

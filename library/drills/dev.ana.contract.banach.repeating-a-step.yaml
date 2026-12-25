@@ -74,10 +74,10 @@ piles:
   - id: dev.ana.contract.banach.repeating-a-step/way-to-go
     marks: {purpose: bound-the-rest, capability: apply, about: [ana.contract.banach], needs: [], world: any, load: 1, belief: The bound uses the length of the first step only.}
     form: numbers
-    question: 'A contraction with $q = \tfrac12$ moves the starting point $x$ by $8$. What does the bound $\frac{q^nc}{1-q}$ allow for the way still to go?'
+    question: 'A contraction with $q = \tfrac12$ moves the starting point $x$ by $c = 8$. After $n$ steps, what does the bound $\frac{q^nc}{1-q}$ allow for the way still to go?'
     rows: ['From the start', 'After two steps', 'After four steps']
     answer: [16, 4, 1]
-    explanation: 'Here $c = 8$ and $\frac1{1-q} = 2$. So the bound is $16$ at the start, and each step halves it: $16, 8, 4, 2, 1$.'
+    explanation: 'Here $\frac1{1-q} = 2$. So the bound is $16$ at the start, and each step halves it: $16, 8, 4, 2, 1$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/RepeatingAStep.lean
@@ -146,8 +146,7 @@ piles:
   title: When may one stop?
   show: 2
   place: after "however it was found"
-  note: '*An answer can vouch for itself.* One more step tells you how large the error can be, if you know $q$. Without $q$ a
-    short step tells you nothing, as the second question shows.'
+  note: '*An answer can vouch for itself.* One more step tells you how large the error can be, if you know $q$. In the second question, ask what you know and what you do not.'
   items:
   - id: dev.ana.contract.banach.repeating-a-step/vouch
     marks: {purpose: error-from-one-step, capability: apply, about: [ana.contract.banach.proof-by-almost-fixed-points], needs: [], world: real line, load: 1, belief: The error is at most the length of the next step.}
@@ -176,17 +175,16 @@ piles:
   title: Beyond the numbers
   show: 2
   place: after "determine what follows"
-  note: '*What was used?* The first question carries the walk into a space of functions. The second asks for a hypothesis
-    you may have added without being told.'
+  note: '*What was used?* The first question carries the walk into a space of functions. The second is about a map of which you know only what it does when applied twice. Ask what this says about a single step.'
   items:
   - id: dev.ana.contract.banach.repeating-a-step/next-function
     marks: {purpose: a-walk-of-functions, capability: apply, about: [ana.contract.banach, ana.contract.picard], needs: [], world: functions, load: 2, belief: The walk must begin at a good guess.}
     form: choice
     question: 'With $(Tf)(t) = 1 + \int_0^t f(s)\,ds$, begin at the function $0$ instead of $1$. Which functions come next, and where does this walk end for $0 \le t \le \tfrac12$?'
-    options: ['$1$, then $1 + t$, and it ends at the same function as before', '$1$, then $1 + t$, but it ends at a different function', '$0$ again, since the integral of $0$ is $0$', '$t$, then $\tfrac12t^2$, and it ends at $0$']
+    options: ['$1$, then $1 + t$, and it ends at the same function as the walk from $1$', '$1$, then $1 + t$, but it ends at a different function than the walk from $1$', '$0$ again, since the integral of $0$ is $0$', '$t$, then $\tfrac12t^2$, and it ends at $0$']
     notes: ['', 'How many fixed points can $T$ have?', 'Do not forget the $1$ in front.', 'Do not forget the $1$ in front.']
     answer: 0
-    explanation: 'The first step gives $1 + 0 = 1$, and from there on it is the walk of the text, one step late. It could not end anywhere else: a contraction has only one fixed point, and every walk leads to it.'
+    explanation: 'The first step gives $1 + 0 = 1$, and from there on it is the walk from $1$, one step late. It could not end anywhere else: a contraction has only one fixed point, and every walk leads to it.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/RepeatingAStep.lean

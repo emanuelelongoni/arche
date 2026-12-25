@@ -126,7 +126,7 @@ For the congruence, $0$ and $2$ are the same number when $p = 2$. In fact here i
 
 Every element fixes equally many points in both actions. But the whole group fixes none in the first and two in the second.
 
-So the congruence proves that there is a fixed point, or a further one, when $p$ does not divide the size of the set, or when a first fixed point is in our hands. If it reads $0 \equiv 0$ and we have nothing else, we know only that the number of fixed points is a multiple of $p$, and it may be zero.
+So the congruence proves that there is a fixed point when $p$ does not divide the size of the set, and that there is a further one when $p$ divides the size and a first fixed point is in our hands. If it reads $0 \equiv 0$ and we have nothing else, we know only that the number of fixed points is a multiple of $p$, and it may be zero.
 
 ## A group whose order is not a power of $p$
 

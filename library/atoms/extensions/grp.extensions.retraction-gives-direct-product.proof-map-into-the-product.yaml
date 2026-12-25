@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof B: map $G$ into $N \times Q$ by its two components.**
+  **Proof: map $G$ into $N \times Q$ by its two components.**
 
   *Idea.* A retraction $r$ and the quotient map $\pi$ are two homomorphisms out of $G$, so together they give one homomorphism $G \to N \times Q$; it is an isomorphism compatible with both ends.
 
@@ -13,9 +13,9 @@ body: |-
 
   *(b) implies (c).* Let $\theta : G \to N \times Q$ be an equivalence. The subgroup $\lbrace e \rbrace \times Q$ is normal in $N \times Q$, meets $N \times \lbrace e \rbrace$ only in $(e, e)$, and with it gives all of $N \times Q$. The isomorphism $\theta^{-1}$ carries $N \times \lbrace e \rbrace = \theta(\bar N)$ to $\bar N$ and carries these three properties along, so $K = \theta^{-1}(\lbrace e \rbrace \times Q)$ is a normal complement of $\bar N$.
 
-  *(c) implies (a).* As in Proof A: a normal complement commutes elementwise with $\bar N$, and $r(ak) = i^{-1}(a)$ is a retraction.
+  *(c) implies (a).* As in the kernel proof: a normal complement commutes elementwise with $\bar N$, and $r(ak) = i^{-1}(a)$ is a retraction.
 
-  *The rest of the statement.* For a retraction $r$, the equivalence $\theta$ built from it in the step from (a) to (b) has $\theta^{-1}(\lbrace e \rbrace \times Q) = \lbrace g \in G : r(g) = e \rbrace = \ker r$, since $\theta(g) = (r(g), \pi(g))$; so the normal complement that the step from (b) to (c) finds from this $\theta$ is $\ker r$. That $r \mapsto \ker r$ is a bijection from retractions to normal complements is proved by Proof A's argument, repeated here: every element of $G$ is $i(n)\, k$ with $n \in N$ and $k \in K = \ker r$, and $r(i(n)\, k) = n$, so $r$ is determined by its kernel; and the retraction $r(ak) = i^{-1}(a)$ built from a normal complement $K$ in the step from (c) to (a) has kernel $K$. Finally, a normal complement is a complement, so the extension splits by [[grp.extensions.split-iff-complement]]. $\blacksquare$
+  *The rest of the statement.* For a retraction $r$, the equivalence $\theta$ built from it in the step from (a) to (b) has $\theta^{-1}(\lbrace e \rbrace \times Q) = \lbrace g \in G : r(g) = e \rbrace = \ker r$, since $\theta(g) = (r(g), \pi(g))$; so the normal complement that the step from (b) to (c) finds from this $\theta$ is $\ker r$. That $r \mapsto \ker r$ is a bijection from retractions to normal complements is proved by the kernel proof's argument, repeated here: every element of $G$ is $i(n)\, k$ with $n \in N$ and $k \in K = \ker r$, and $r(i(n)\, k) = n$, so $r$ is determined by its kernel; and the retraction $r(ak) = i^{-1}(a)$ built from a normal complement $K$ in the step from (c) to (a) has kernel $K$. Finally, a normal complement is a complement, so the extension splits by [[grp.extensions.split-iff-complement]]. $\blacksquare$
 source:
   path: lessons/groups/extensions/02-split-extensions.md
   first: 207
@@ -46,7 +46,7 @@ annotations:
     [[grp.extensions.split-iff-complement]].'
   packaging:
   - Direct; a cycle of three implications, then the bijection and the splitting by the same argument as
-    in Proof A.
+    in the kernel proof.
 requires:
 - atom: grp.extensions.extension
   capability: interpret

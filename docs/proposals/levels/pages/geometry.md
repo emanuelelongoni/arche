@@ -165,11 +165,11 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
 ### What survives when circles may become lines?
 
 1. **What does inversion keep?** 4 atoms.
-   - *Needs, traced:* [Which maps of the sphere are these?](#circles) · [How does the group act on lines?](groups.md#gl) · [What does the right angle prove?](#plane-motions)
+   - *Needs, traced:* [Which maps of the sphere are these?](#circles) · [How much of a matrix can be read off from lines?](groups.md#gl) · [What does the right angle prove?](#plane-motions)
 2. **How do circles fit together?** 5 atoms.
    - *Needs, traced:* [What does inversion keep?](#circles)
 3. **Which maps of the sphere are these?** 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [How many invertible matrices are there?](groups.md#gl) · [Which groups are sharply transitive on triples?](groups.md#multiply)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Which groups are sharply transitive on triples?](groups.md#multiply)
 
 <a id="incidence"></a>
 
@@ -442,7 +442,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 ### How tightly can balls be packed?
 
 1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
+   - *Needs, traced:* [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What does a determinant do to volume?](analysis.md#measure) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
 2. **Which lattices are best?** 5 atoms.
 
 ## Equations
@@ -461,7 +461,7 @@ Shapes given by polynomials.
 4. **Why are there twenty-seven lines?** 4 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials)
 5. **Which classical curves and surfaces should one know?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How does the group act on lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
+   - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How much of a matrix can be read off from lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
 
 <a id="bezout"></a>
 
@@ -494,9 +494,9 @@ Shapes given by polynomials.
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 3. **What corrects the first count of functions with given poles?** 3 atoms.
-   - *Needs, traced:* [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+   - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 4. **Which points can be the zeros and poles of one function?** 2 atoms.
-   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+   - *Needs, traced:* [How do complex coordinates split the holes?](#harmonic-forms) · [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 
 <a id="schemes"></a>
 
@@ -520,3 +520,59 @@ Shapes given by polynomials.
    - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities)
 2. **What survives of the classical theorems?** 3 atoms.
    - *Needs, traced:* [What is a tropical curve?](#tropical)
+
+## Spaces with a form, spaces over the complex numbers
+
+Where mechanics, complex analysis and algebra give a manifold its structure.
+
+<a id="phase-space"></a>
+
+### What is left of mechanics when all coordinates are forgotten?
+
+1. **Why has a symplectic space no local shape?** 2 atoms.
+   - *Needs, traced:* [What does an invertible derivative give?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Missing, statement:* Darboux's theorem: near every point a symplectic form has the standard form in suitable coordinates. It is the contrast to curvature.
+2. **What happens to a phase space when a symmetry is divided out?** 1 atoms.
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction)
+   - *Missing, statement:* The reduction of Marsden and Weinstein for a free and proper action at a regular value of the moment map. It explains why each symmetry removes two dimensions.
+
+<a id="harmonic-forms"></a>
+
+### Which form represents a hole best?
+
+1. **Why does every class contain exactly one harmonic form?** 1 atoms.
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [How are local functions added up?](topology.md#functions-enough) · [Why does the count not depend on the triangles?](topology.md#homology) · [What does a determinant do to volume?](analysis.md#measure)
+   - *Missing, statement:* Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form. The method of the nearest point, for cohomology.
+2. **How do complex coordinates split the holes?** 1 atoms.
+   - *Needs, traced:* [When do families of functions have limits?](analysis.md#conformal) · [What does a circle know about its inside?](analysis.md#holomorphic)
+   - *Missing, statement:* The Hodge decomposition of the cohomology of a compact Kähler manifold. May have to be quoted; Riemann surfaces are the case that the library proves.
+
+<a id="coherent"></a>
+
+### How many functions with given poles has a variety of any dimension?
+
+1. **What is the cohomology of projective space?** 2 atoms.
+   - *Needs, traced:* [Can an element be put together from fractions?](rings.md#spectrum)
+   - *Missing, statement:* The cohomology of the line bundles on projective space over a field. The calculation on which all finiteness theorems rest.
+2. **Why is it always finite?** 1 atoms.
+   - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What does finite generation give?](rings.md#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](rings.md#noetherian) · [Why does one more variable do no harm?](rings.md#noetherian)
+   - *Missing, statement:* Serre's theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite dimension and vanishes after enough twisting. It gives the Hilbert polynomial its meaning.
+
+<a id="curves-on-surface"></a>
+
+### How can a curve meet itself a negative number of times?
+
+1. **How does one count when nothing can be moved?** 2 atoms.
+   - *Needs, traced:* [What does a curve look like at a bad point?](#bezout) · [Why are there twenty-seven lines?](#varieties-dict)
+   - *Missing, statement:* There is one symmetric bilinear intersection number for divisors on a smooth projective surface that respects linear equivalence and counts the points of transversal curves. It makes sense of the self-intersection minus one.
+2. **What does a picture of cones know about a variety?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a set without lattice points be thick?](#lattice-points)
+   - *Missing, statement:* A fan of rational cones determines a normal toric variety, complete exactly if the cones fill the space. The dictionary between polytopes and varieties.
+
+<a id="points-and-holes"></a>
+
+### What do solutions modulo $p$ know about the complex solutions?
+
+1. **How can one count points by a trace?** 2 atoms.
+   - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [How many points are there modulo a prime?](numbers.md#elliptic-curves) · [What does counting branch points give?](#riemann-surfaces)
+   - *Missing, statement:* The Weil conjectures for curves: rationality, functional equation and the bound for the zeros of the zeta function. Proved for elliptic curves here; the general case may have to be quoted.

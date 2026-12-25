@@ -5,7 +5,7 @@ status: draft
 title: Can algebra count the pieces of a space?
 gist: The equation that says that a square is one is solved by the continuous functions on a space.
 body: |-
-  Let $X$ be a topological space and $C(X)$ the ring of all continuous functions $X\to\mathbb R$, with values added and multiplied.
+  Let $X$ be a topological space and $C(X)$ the ring of all continuous functions $X\to\mathbb R$, with values added and multiplied. Call $X$ connected if it is not empty and is not the union of two disjoint nonempty open subsets.
 
   (a) Let $f\in C(X)$ with $f^2=1$. Show that the set $U$ on which $f$ is $1$ is open and closed, and that each open and closed subset of $X$ comes from exactly one such $f$.
 
@@ -17,9 +17,9 @@ source:
   original: true
 references: []
 requires:
-- atom: top.characterisations.words
-  capability: read
-  reason: A space is connected if it is not empty and not the union of two disjoint nonempty open subsets.
+- atom: top.trace.connected
+  capability: recognise
+  reason: That definition also allows the empty space, which is excluded here.
 exercises:
 - atom: ring.cancel.square-roots
   capability: apply

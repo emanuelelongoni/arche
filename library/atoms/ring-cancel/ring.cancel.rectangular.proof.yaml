@@ -13,7 +13,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Both products of $1-uv$ and $1+uwv$ are $1$. From $(1-vu)w=1$ we get $vuw=w-1$. So
+  *Step 1.* Both products of $1-uv$ and $1+uwv$ are $1$. Products of matrices of matching sizes satisfy the associative and the distributive laws, whether or not the matrices are square. In both cases the entries are the same finite sums of products. From $(1-vu)w=1$ we get $vuw=w-1$. So
   $$(1-uv)(1+uwv)=1-uv+uwv-u(vuw)v=1-uv+uwv-u(w-1)v=1.$$
   From $w(1-vu)=1$ we get $wvu=w-1$. So
   $$(1+uwv)(1-uv)=1-uv+uwv-u(wvu)v=1-uv+uwv-u(w-1)v=1.$$
@@ -27,7 +27,7 @@ proves: ring.cancel.rectangular
 requires:
 - atom: ring.divisors.matrices
   capability: apply
-  reason: Multiply out and use that products of matrices do not depend on brackets.
+  reason: Multiply out and use the laws for sums and products of matrices.
 parts:
 - id: idea
   title: The idea

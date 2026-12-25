@@ -17,7 +17,9 @@ body: |-
 
   *Step 3.* If $0\le m<n$, then $b+ea^m\ne b+ea^n$. Suppose they are equal. Then $ea^m=ea^n$. From $ab=1$ we get $a^mb^m=1$, and so $a^nb^m=a^{n-m}$. Multiplying by $b^m$ on the right gives $e=ea^k$ with $k=n-m\ge1$. Multiplying this by $b^k$ on the right gives $eb^k=ea^kb^k=e$. But $eb^k=(eb)b^{k-1}=0$. So $e=0$, a contradiction.
 
-  *Step 4.* An element $a$ of a ring has no right inverse, exactly one, or infinitely many, and it is a unit in the second case. If $a$ has a right inverse $b$, then either $ba=1$, and $a$ is a unit, for which $ax=1$ gives $x=ba x=b$. Or $ba\ne1$, and there are infinitely many. $\blacksquare$
+  *Step 4.* An element $c$ satisfies $ac=1$ if and only if $c=b+ex$ for some $x\in R$. If $c=b+ex$, then $ac=ab+(ae)x=1$. Conversely let $ac=1$ and $d=c-b$. Then $ad=0$, so $ed=d-b(ad)=d$, and $c=b+ed$.
+
+  *Step 5.* An element $a$ of a ring has no right inverse, exactly one, or infinitely many, and it is a unit in the second case. If $a$ has a right inverse $b$, then either $ba=1$, and $a$ is a unit, for which $ax=1$ gives $x=ba x=b$. Or $ba\ne1$, and there are infinitely many. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -50,6 +52,11 @@ steps:
   after:
   - s1
 - id: s4
+  output: An element $c$ satisfies $ac=1$ if and only if $c=b+ex$ for some $x\in R$.
+  title: All right inverses
+  after:
+  - s1
+- id: s5
   output: An element $a$ of a ring has no right inverse, exactly one, or infinitely many, and it is a unit in the
     second case.
   title: None, one or infinitely many
@@ -62,6 +69,7 @@ hypotheses:
   - s1
   - s2
   - s3
+  - s4
 - hypothesis: $ba\ne1$
   used_in:
   - s1

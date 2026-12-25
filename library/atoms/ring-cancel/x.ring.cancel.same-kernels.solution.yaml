@@ -1,0 +1,55 @@
+id: x.ring.cancel.same-kernels.solution
+kind: solution
+cluster: ring-cancel
+status: draft
+title: Go there, come back, divide
+gist: On these vectors going there and back is multiplication by a number that has an inverse.
+body: |-
+  *Answer*
+
+  (a) The inverse map is $y\mapsto\lambda^{-1}by$. (c) Take $a=\begin{pmatrix}1\\0\end{pmatrix}$ and $b=\begin{pmatrix}1&0\end{pmatrix}$, and then $a=J$ and $b=D$.
+
+  *The argument*
+
+  *Step 1.* The map $x\mapsto ax$ is a bijection from $V_\lambda=\{x\in V:bax=\lambda x\}$ to $W_\lambda=\{y\in W:aby=\lambda y\}$. If $bax=\lambda x$, then $ab(ax)=a(bax)=\lambda ax$, so $ax\in W_\lambda$. In the same way $by\in V_\lambda$ for $y\in W_\lambda$. For $x\in V_\lambda$ we have $\lambda^{-1}b(ax)=x$, and for $y\in W_\lambda$ we have $a(\lambda^{-1}by)=y$. So $y\mapsto\lambda^{-1}by$ is the inverse map.
+
+  *Step 2.* A number $\lambda\ne0$ is an eigenvalue of $ab$ if and only if it is one of $ba$, and then $V_\lambda$ and $W_\lambda$ are isomorphic spaces. The number is an eigenvalue of $ba$ exactly if $V_\lambda\ne\{0\}$, and of $ab$ exactly if $W_\lambda\ne\{0\}$. The bijection of the first step is linear, so it is an isomorphism, and one of the spaces is $\{0\}$ exactly if the other is.
+
+  *Step 3.* The number $0$ may be an eigenvalue of $ab$ and not of $ba$, even if $V=W$. For the column $a$ and the row $b$ with the entries $1,0$ the product $ba$ is the number $1$, and $ab=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ sends the second unit vector to $0$. On the real polynomials take $a=J$, integration from $0$, and $b=D$, differentiation. Then $ba=DJ=1$, and $ab=JD$ sends the constant polynomial $1$ to $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.cancel.same-kernels
+requires:
+- atom: ring.cancel.eg-calculus
+  capability: apply
+  reason: Integration after differentiation forgets the constants.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $x\mapsto ax$ is a bijection from $V_\lambda=\{x\in V:bax=\lambda x\}$ to $W_\lambda=\{y\in W:aby=\lambda
+    y\}$.
+  title: The maps between the two sets
+- id: s2
+  output: A number $\lambda\ne0$ is an eigenvalue of $ab$ if and only if it is one of $ba$, and then $V_\lambda$
+    and $W_\lambda$ are isomorphic spaces.
+  title: Eigenvalues
+  after:
+  - s1
+- id: s3
+  output: The number $0$ may be an eigenvalue of $ab$ and not of $ba$, even if $V=W$.
+  title: The exception
+hypotheses:
+- hypothesis: $\lambda\ne0$
+  used_in:
+  - s1
+  note: The inverse map divides by $\lambda$.
+- hypothesis: $a$ and $b$ are linear.
+  used_in:
+  - s1
+  - s2

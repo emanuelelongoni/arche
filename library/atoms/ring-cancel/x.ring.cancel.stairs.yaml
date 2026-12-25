@@ -5,7 +5,7 @@ status: draft
 title: Climbing stairs with a matrix
 gist: Steps of one or two at a time are the arrows of a graph without closed paths.
 body: |-
-  A staircase has the levels $0,1,\dots,n$. From each level one may go up by one step or by two. Let $w_k$ be the number of ways to climb from level $0$ to level $k$, with $w_0=1$.
+  For $k\ge0$ let $w_k$ be the number of ways to climb $k$ levels of a staircase when one goes up by one level or by two at a time, with $w_0=1$. Let $n\ge0$, and consider a staircase with the levels $0,1,\dots,n$.
 
   (a) Let $N$ be the matrix with rows and columns $0,1,\dots,n$ that has $1$ at each place $(i,i+1)$ and $0$ elsewhere. Show that the entry of $(1-N-N^2)^{-1}$ at $(i,j)$ is $w_{j-i}$ if $j\ge i$ and $0$ otherwise.
 

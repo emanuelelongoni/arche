@@ -1006,3 +1006,66 @@ with Fig("heap", 236) as f:
             f.text(156, y - h / 2 + 4, ["1", "1", "1/2", "1/6"][k], "start", 12)
         y -= h
     f.line(56, y0, 158, y0)
+
+
+# ---------------------------------------------------------------- May one add infinitely many numbers in any order?
+reading("dev.ana.exchange.double-sum.coins-and-debts")
+
+# Coins on the diagonal, debts directly to the right of them.
+with Fig("table", 200) as f:
+    c = 31
+    for i in range(6):
+        f.line(8, 8 + i * c, 8 + 6 * c, 8 + i * c, "h")
+        f.line(8 + i * c, 8, 8 + i * c, 8 + 6 * c, "h")
+    for i in range(6):
+        disc(f, 8 + (i + 0.5) * c, 8 + (i + 0.5) * c, 10, "wash")
+        disc(f, 8 + (i + 0.5) * c, 8 + (i + 0.5) * c, 10, "l")
+        if i < 5:
+            f.line(8 + (i + 1.25) * c, 8 + (i + 0.5) * c, 8 + (i + 1.75) * c, 8 + (i + 0.5) * c, "x")
+
+# The staircase: the number 1/2^n stands n times in row n.
+with Fig("stairs", 176) as f:
+    c = 34
+    for n in range(1, 6):
+        for k in range(n):
+            f.box(12 + k * c, 6 + (n - 1) * 30, c, 30, "wash" if k == 0 else "l", r=0)
+            f.box(12 + k * c, 6 + (n - 1) * 30, c, 30, "l", r=0)
+            f.text(12 + (k + 0.5) * c, 6 + (n - 1) * 30 + 19, f"1/{2 ** n}", "middle", 11)
+
+# The curve of corners: first sums, and the sum of ten.
+with Fig("takagi", 176) as f:
+    def takagi(m):
+        def s(x):
+            return abs(x - round(x))
+        return lambda x: sum(s(2**k * x) / 2**k for k in range(m))
+    X, Y = (lambda x: 8 + 204 * x), (lambda y: 160 - 210 * y)
+    f.line(8, 160, 212, 160)
+    for m in (1, 2, 3):
+        curve(f, takagi(m), X, Y, 0, 1, "h", n=64)
+    curve(f, takagi(10), X, Y, 0, 1, "l", n=1024)
+
+
+# ---------------------------------------------------------------- What does a power series do at its border?
+reading("dev.ana.series.abel.fading-weights")
+
+# The borders of the sums of z^n, z^n/n, z^n/n^2.
+with Fig("circles", 100) as f:
+    for i, s in enumerate(["1", "1/_n_", "1/_n_²"]):
+        x, y, r = 44 + 84 * i, 42, 32
+        disc(f, x, y, r, "wash")
+        if i == 0:
+            disc(f, x, y, r, "h")
+        else:
+            f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="{r}" style="stroke-width:3"/>')
+        if i == 1:
+            f.dot(x + r, y, "c")
+        f.text(x, 94, s, size=12)
+
+# Equal weights for ten terms, and the weights (1-x)x^n for x = 0.7, 0.8, 0.9.
+with Fig("weights", 150) as f:
+    X, Y = (lambda k: 54 + 6.7 * k), (lambda w: 138 - 420 * w)
+    f.box(X(-0.5), Y(0.1), 67, 42, "wash", r=0)
+    f.line(48, 138, 250, 138, "h")
+    for x in (0.7, 0.8, 0.9):
+        curve(f, lambda k: (1 - x) * x ** k, X, Y, 0, 29, "l", n=29)
+        f.text(X(0) - 7, Y(1 - x) + 4, f"_x_ = {x}", "end", 11)

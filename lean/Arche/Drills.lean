@@ -9,6 +9,7 @@ import Arche.Drills.Claims.Determinants
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
 import Arche.Drills.Claims.Duals
+import Arche.Drills.Claims.Eigenvalues
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -41,12 +42,14 @@ import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneInFive
+import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlaceForPairs
 import Arche.Drills.Items.PlacementLaws
 import Arche.Drills.Items.PlacementQuotients
+import Arche.Drills.Items.PointLinePlane
 import Arche.Drills.Items.Practise
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
@@ -332,3 +335,7 @@ import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
 import Arche.Drills.Items.TwelvePlaces
 import Arche.Drills.Items.OneNumber
+import Arche.Drills.Items.FourCards
+import Arche.Drills.Items.Postman
+import Arche.Drills.Items.CoinsAndDebts
+import Arche.Drills.Items.FadingWeights

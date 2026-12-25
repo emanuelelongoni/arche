@@ -1,0 +1,70 @@
+id: top.fixed.equilibrium.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Look at the solutions once a second
+gist: At the resting point the map after one unit of time has the exponential of A as its derivative, so an eigenvalue
+  of A with a positive real part gives one outside the unit circle.
+body: |-
+  *The argument*
+
+  For $x\in U$ let $\varphi_t(x)$ be the value at the time $t$ of the solution that begins at $x$.
+
+  *Step 1.* There is a ball $B\subseteq U$ around $p$ such that $\varphi_1(x)$ exists for all $x\in B$. The solution that begins at $p$ is constant and exists for all times. So this follows from [[geo.mechanics.flow-derivative]]. Let $F:\mathbb R^n\to\mathbb R^n$ be the map with $F(x)=\varphi_1(x)$ for $x\in B$ and $F(x)=x$ for all other $x$.
+
+  *Step 2.* $F$ is differentiable at $p$ with $F(p)=p$ and $DF(p)=\exp(A)$. By [[geo.mechanics.flow-derivative]] $M(t)=D\varphi_t(p)$ satisfies $M'(t)=Df(\varphi_t(p))M(t)=AM(t)$ and $M(0)=1$. By [[ana.ode.exponential]] $\exp(tA)$ satisfies the same equation, and so does not differ from $M(t)$: the derivative of $\exp(-tA)M(t)$ is $0$.
+
+  *Step 3.* $p$ is not stable. By [[top.fixed.flow-by-steps]] (c) $\exp(A)$ has an eigenvalue $e^\mu$ with $|e^\mu|=e^{\operatorname{Re}\mu}>1$. By [[top.fixed.eigenvalues]] (b) $p$ is not a stable fixed point of $F$. Suppose that $p$ is a stable equilibrium. Let $\varepsilon>0$ be at most the radius of $B$. There is $\delta$ with $0<\delta\le\varepsilon$ such that every solution with $|x(0)-p|<\delta$ exists for all $t\ge0$ and stays closer than $\varepsilon$ to $p$. Then $x(0),x(1),x(2),\ldots$ lie in $B$, so $F^k(x(0))=x(k)$ for all $k\ge0$. So $|F^k(x)-p|<\varepsilon$ for all $x$ with $|x-p|<\delta$. As $\varepsilon$ can be as small as one likes, $p$ is a stable fixed point of $F$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.equilibrium
+requires:
+- atom: geo.mechanics.flow-derivative
+  capability: apply
+  reason: The derivative of the solution by its start solves a linear equation.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: The exponential is the solution of the linear equation with constant coefficients.
+- atom: top.fixed.flow-by-steps
+  capability: apply
+  reason: The eigenvalues of the exponential of a matrix.
+- atom: top.fixed.eigenvalues
+  capability: apply
+  reason: An eigenvalue of absolute value greater than one spoils stability of a map.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a ball $B\subseteq U$ around $p$ such that $\varphi_1(x)$ exists for all $x\in B$.
+  title: The map after one unit of time
+- id: s2
+  output: $F$ is differentiable at $p$ with $F(p)=p$ and $DF(p)=\exp(A)$.
+  title: Its derivative
+  after:
+  - s1
+- id: s3
+  output: $p$ is not stable.
+  title: Compare the two motions
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuously differentiable
+  used_in:
+  - s1
+  - s2
+- hypothesis: An eigenvalue has a positive real part
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Equilibrium.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Equilibrium.equilibrium
+  scope: The whole statement, for a continuously differentiable field on an open set of any real normed space of
+    finite dimension, so for every norm on ℝⁿ; stable is the word of ana.plane-flows.flow (the solutions exist for
+    all t ≥ 0 and stay near), and equilibrium_matrix states the case of a real matrix and the Euclidean norm. Steps
+    1 to 3 follow the prose with the same map F, equal to φ_1 in a ball and to the identity elsewhere. In Step 2
+    exp(tA) solves the linear equation by ana.ode.exponential (a), and that M(t) is equal to it is taken from the
+    uniqueness in the certificate of geo.mechanics.flow-derivative on [0,1], not column by column.

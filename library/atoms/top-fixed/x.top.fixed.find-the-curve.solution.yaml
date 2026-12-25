@@ -1,0 +1,59 @@
+id: x.top.fixed.find-the-curve.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: The height above the curve is doubled
+gist: The height above the right parabola is multiplied by two in each step, so only the parabola itself comes in.
+body: |-
+  *Answer*
+
+  (b) $c=-\frac47$. (c) $(x,v)$ with $v=y+\frac47x^2$. (d) No $c$ solves the equation, since $\frac14=(\frac12)^2$. Moreover all points tend to $(0,0)$ under $G$, so there is no such curve to find.
+
+  *The argument*
+
+  *Step 1.* The curve $y=cx^2$ is mapped into itself exactly for $c=-\frac47$. The image of $(x,cx^2)$ is $(\frac x2,(2c+1)x^2)$. It lies on the curve for all $x$ exactly if $2c+1=\frac c4$, so $c=-\frac47$.
+
+  *Step 2.* With $v=y+\frac47x^2$ the map becomes $(x,v)\mapsto(\frac x2,2v)$. The new value is $2y+x^2+\frac47\cdot\frac{x^2}4=2y+\frac87x^2=2v$. The coordinates $(x,v)$ are polynomials in $(x,y)$, and $y=v-\frac47x^2$, so also conversely.
+
+  *Step 3.* The orbit of $(x,y)$ tends to $(0,0)$ exactly if $v=0$. After $n$ steps the coordinates are $(2^{-n}x,2^nv)$. As $(x,y)\to(0,0)$ exactly if $(x,v)\to(0,0)$, this happens exactly for $v=0$.
+
+  *Step 4.* No point $(x,0)$ with $x\ne0$ tends to $(0,0)$. There $v=\frac47x^2\ne0$. This proves (a).
+
+  *Step 5.* For $G$ there is no number $c$ such that $v=y+cx^2$ satisfies $v\mapsto\frac v4$. The new value is $\frac y4+x^2+\frac c4x^2=\frac v4+x^2$, whatever $c$ is. The square of the first eigenvalue is the second one, and so the term $x^2$ changes in step with $y$, and no multiple of $x^2$ can absorb it. By induction $G^n(x,y)=\bigl(\frac x{2^n},\frac{y+4nx^2}{4^n}\bigr)$, so every orbit of $G$ tends to $(0,0)$. $\blacksquare$
+
+  *Remarks*
+
+  For $F$ the line $y=0$ belongs to the eigenvalue $\frac12$ of the derivative at the origin. The parabola touches it there, as [[top.hyperbolic-dynamics.stable]] says.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.find-the-curve
+requires:
+- atom: top.hyperbolic-dynamics.stable
+  capability: read
+  reason: Compare the parabola with the curve of the theorem.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The curve $y=cx^2$ is mapped into itself exactly for $c=-\frac47$.
+- id: s2
+  output: With $v=y+\frac47x^2$ the map becomes $(x,v)\mapsto(\frac x2,2v)$.
+- id: s3
+  output: The orbit of $(x,y)$ tends to $(0,0)$ exactly if $v=0$.
+- id: s4
+  output: No point $(x,0)$ with $x\ne0$ tends to $(0,0)$.
+- id: s5
+  output: For $G$ there is no number $c$ such that $v=y+cx^2$ satisfies $v\mapsto\frac v4$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/FindCurve.lean
+  declaration: Arche.Lessons.Next.N14Fixed.FindCurve.find_the_curve
+  scope: Parts (a) to (d) with c = -4/7, the coordinates (x, y + 4/7 x²) with their polynomial inverse, and for
+    G the value v/4 + x² for every c, so that no c gives v/4. The lemmas follow Steps 1 to 5; the remark on the
+    tangent line is not formalised.

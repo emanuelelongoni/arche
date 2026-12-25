@@ -178,3 +178,64 @@ with Fig("mattress", 262) as f:
     f.text(128, 46, "_r_"), f.text(128, 226, "_r_")
     f.text(56, 135, "_t_"), f.text(200, 135, "_t_")
     f.text(142, 128, "_s_")
+
+# ---- the first isomorphism theorem ----
+with Fig("lead", 262) as f:
+    S, X, Y, N = 34, 60, 56, 5                       # scores (a, b), 0 to 4; a to the right, b upwards
+
+    def at(a, b):
+        return X + S * a, Y + S * (N - 1 - b)
+    for d in range(-4, 5):                           # the line of the scores with a - b = d
+        a, b = max(d, 0), max(-d, 0)
+        n = min(N - 1 - a, N - 1 - b)
+        (x, y), (u, v) = at(a - .45, b - .45), at(a + n + .45, b + n + .45)
+        f.line(x, y, u, v, "h")
+        f.text(u + 9, v - 3, str(d).replace("-", "−"), size=13)
+    for a in range(N):
+        for b in range(N):
+            f.dot(*at(a, b), "a" if a == b else "c", 5)
+    f.text(X + S * 2 + 14, Y + S * 5 + 14, "points of the first player", size=12)
+    f.text(10, 16, "points of the second player", "start", 12)
+
+with Fig("threesteps", 150) as f:
+    K = "abc"
+    for i in range(3):
+        y = 34 + 36 * i
+        f.box(8, y - 13, 62, 26, r=13)
+        for j in range(3):
+            f.dot(20 + 19 * j, y, K[i], 4.4)
+        f.arrow(72, y, 112, y, cut=(2, 2))
+        f.box(114, y - 13, 26, 26, r=13)
+        f.dot(127, y, K[i], 5.4)
+        f.arrow(142, y, 184, y, cut=(2, 2))
+        f.dot(196, y, K[i], 5.4)
+    f.box(178, 8, 70, 126, "l", 18)
+    f.box(184, 16, 25, 108, "h", 12)
+    for y in (34, 70, 106):
+        f.dot(230, y, "l", 4)
+    f.text(39, 146, "_G_"), f.text(127, 146, "_G_/_K_"), f.text(213, 148, "_H_")
+
+# ---- subgroups of a cyclic group ----
+with Fig("starpoints", 246) as f:
+    for (cx, cy), n, k in (((62, 62), 5, 2), ((194, 62), 6, 2), ((62, 186), 7, 3), ((194, 186), 8, 3)):
+        def at(j):
+            a = 2 * math.pi * j / n
+            return cx + 46 * math.sin(a), cy - 46 * math.cos(a)
+        f.raw(f'<circle class="h" cx="{cx}" cy="{cy}" r="46" fill="none"/>')
+        m = n // math.gcd(n, k)
+        for i in range(m):
+            f.line(*at(k * i), *at(k * i + k))
+        reached = {k * i % n for i in range(m)}
+        for j in range(n):
+            f.dot(*at(j), "a" if j in reached else "c", 4.6)
+
+with Fig("leftover", 92) as f:
+    m, k, X, S, Y = 5, 17, 14, 13, 52                # a remainder would be smaller than m
+    f.line(X - 6, Y, X + S * k + 12, Y, "h")
+    for j in range(k + 1):
+        f.dot(X + S * j, Y, "c", 1.8)
+    for j in range(k, m - 1, -m):
+        f.arrow(X + S * j, Y - 7, X + S * (j - m), Y - 7, bend=24, cut=(3, 3))
+    for j, s in ((0, "0"), (k % m, "_r_"), (m, "_m_"), (k, "_k_")):
+        f.dot(X + S * j, Y, "b" if s == "_r_" else "a", 4.6)
+        f.text(X + S * j, Y + 24, s, size=13)

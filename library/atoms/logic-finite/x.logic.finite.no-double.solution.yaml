@@ -1,0 +1,53 @@
+id: x.logic.finite.no-double.solution
+kind: solution
+cluster: logic-finite
+status: draft
+title: What the last letter forbids
+gist: One has to remember whether an a has just been read and whether the word is already lost.
+body: |-
+  *The answer*
+
+  (a) Three states: nothing special, just read $a$, and lost. (b) $(\{b\}\cup\{a\}\{b\})^*(\{a\}\cup\{\varepsilon\})$. (c) $c_{10}=144$.
+
+  *The argument*
+
+  *Step 1.* There are exactly three languages $u^{-1}L$. If $u\in L$ does not end with $a$, then $u^{-1}L=L$. If $u\in L$ ends with $a$, then $u^{-1}L$ is the set of the words in $L$ that do not begin with $a$. If $u\notin L$, then $u^{-1}L$ is empty. These three are different, since $a$ is only in the first one, and $\varepsilon$ is in the second one. So the smallest automaton has three states. The letter $b$ leads from the first two to the first. The letter $a$ leads from the first to the second and from the second to the third. The third is never left. The first is initial, and the first two are accepting.
+
+  *Step 2.* We have $L=(\{b\}\cup\{a\}\{b\})^*(\{a\}\cup\{\varepsilon\})$. A product of pieces $b$ and $ab$, with an $a$ at the end or not, contains no $aa$. In a word of $L$ every $a$ except one at the end is followed by a $b$. Put these $ab$ together. The rest are letters $b$ and possibly the last $a$.
+
+  *Step 3.* We have $c_0=1$, $c_1=2$ and $c_{n+2}=c_{n+1}+c_n$, so $c_{10}=144$. A word of length $n+2$ in $L$ ends with $b$ or with $ba$. Before the $b$ there is any word of length $n+1$ in $L$, and before the $ba$ any word of length $n$ in $L$. So the numbers are $1,2,3,5,8,13,21,34,55,89,144$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.finite.no-double
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: The futures of the words are the states of the smallest automaton.
+- atom: logic.automata.kleene
+  capability: read
+  reason: Know the three operations with which languages are built.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly three languages $u^{-1}L$.
+  title: Three futures
+- id: s2
+  output: We have $L=(\{b\}\cup\{a\}\{b\})^*(\{a\}\cup\{\varepsilon\})$.
+  title: An expression
+- id: s3
+  output: We have $c_0=1$, $c_1=2$ and $c_{n+2}=c_{n+1}+c_n$, so $c_{10}=144$.
+  title: The numbers
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/NoDouble.lean
+  declaration: Arche.Lessons.Next.N13Memory.NoDouble.solution
+  scope: (a) The three futures of the prose are the only ones and are different, the automaton of the prose with
+    three states accepts L, and no automaton for L has fewer states. (b) The equality of languages with the union,
+    product and star of Mathlib, by splitting off the pieces b and ab from the front. (c) c_n is the number of words
+    of length n in L; the recurrence comes from the last letters b or ba, and all numbers from c_0 to c_10=144 are
+    given.

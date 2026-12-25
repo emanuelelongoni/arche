@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the splitting theorem: take a largest subgroup that misses $\langle u \rangle$.**
+  **Proof of the splitting theorem: take a largest subgroup that misses $\langle u \rangle$.**
 
   *Idea.* Choose a subgroup $X$ that meets $\langle u \rangle$ only in $e$ and cannot be enlarged with that property. If $\langle u \rangle X$ were not all of $A$, part 3 of the lemma, applied in $A / X$, would give an element of order $p$ that enlarges $X$.
 
@@ -29,24 +29,19 @@ source:
 cited_uses:
 - atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
   citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
-    [[grp.products.internal-direct-product]].'
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2), [[grp.products.internal-direct-product]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
-    [[grp.products.internal-direct-product]].'
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2), [[grp.products.internal-direct-product]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
-    [[grp.products.internal-direct-product]].'
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2), [[grp.products.internal-direct-product]].'
 - atom: grp.homs.correspondence
   citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
-    [[grp.products.internal-direct-product]].'
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2), [[grp.products.internal-direct-product]].'
 - atom: grp.products.internal-direct-product
   citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
-    [[grp.products.internal-direct-product]].'
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2), [[grp.products.internal-direct-product]].'
 proves: grp.abelian.cyclic-of-maximal-order-is-direct-factor
 scope_review: reconciled
 references:
@@ -58,33 +53,36 @@ references:
 annotations:
   uses_note:
   - '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
-    [[grp.products.internal-direct-product]].'
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2), [[grp.products.internal-direct-product]].'
   packaging:
-  - An extremal choice followed by a contradiction. No induction, and nothing about decompositions of
-    smaller groups.
+  - An extremal choice followed by a contradiction. No induction, and nothing about decompositions of smaller groups.
 relations:
 - relation: same-idea-as
   target: grp.abelian.divisible-group
-  reason: A divisible subgroup D is a direct summand because a subgroup maximal among those meeting D
-    only in the identity, chosen by Zorn's lemma, fills the group with D; the argument has the shape of
-    Proof B, with divisibility doing the work of the lemma on roots.
+  reason: A divisible subgroup D is a direct summand because a subgroup maximal among those meeting D only in the
+    identity, chosen by Zorn's lemma, fills the group with D; the argument has the shape of the largest-complement
+    proof, with divisibility doing the work of the lemma on roots.
 requires:
 - atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
   capability: apply
   reason: In the quotient, an element of order p outside the maximal cyclic group supplies the enlargement.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The intersection of the cyclic group of order p with the other factor is trivial because it
-    is proper.
+  reason: The intersection of the cyclic group of order p with the other factor is trivial because it is proper.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: Passing to the quotient by the chosen subgroup preserves the order of the distinguished cyclic
-    generator.
+  reason: Passing to the quotient by the chosen subgroup preserves the order of the distinguished cyclic generator.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: The new cyclic subgroup in the quotient pulls back to a strictly larger subgroup of the original
-    group.
+  reason: The new cyclic subgroup in the quotient pulls back to a strictly larger subgroup of the original group.
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: A covering product with trivial intersection gives the desired direct factor.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/MaximalOrderSplits.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.MaximalOrderSplits.by_largest_subgroup
+  scope: 'Same statement as for proof-extend-the-identity. Route of the atom: X of largest order among the subgroups
+    that meet ⟨u⟩ trivially; if ⟨u⟩X ≠ A, the coset of u has order p^n, the largest in A/X, and does not generate,
+    so the certified part 3 of the lemma on roots gives an element of order p outside; the preimage of the subgroup
+    it generates is larger than X and still meets ⟨u⟩ trivially, a contradiction. The closing remark that every
+    maximal such subgroup is a complement is left out.'

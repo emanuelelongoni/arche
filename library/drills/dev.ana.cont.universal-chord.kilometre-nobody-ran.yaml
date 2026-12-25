@@ -1,0 +1,307 @@
+owner: dev.ana.cont.universal-chord.kilometre-nobody-ran
+piles:
+- name: account
+  title: Find two sides
+  show: 2
+  place: after "Let us now prove the slide"
+  note: '*Add up first.* You know the sum, and nothing about any single number. Ask what the sum forbids. Then try to build
+    a row that avoids what an option claims.'
+  items:
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/four-with-sum-twenty
+    marks: {purpose: average-forces-two-sides, capability: apply, about: [ana.cont.universal-chord], needs: [], world: real
+        line, load: 1, belief: Half of the numbers are above their average.}
+    form: choice
+    many: true
+    question: Four real numbers stand in a row. Their sum is $20$, and none of them is $5$. What is certain?
+    options:
+    - At least one of them is above $5$.
+    - At least one of them is below $5$.
+    - Exactly two of them are above $5$.
+    - There are two neighbours, one above $5$ and one below.
+    notes:
+    - ''
+    - ''
+    - Try $2, 6, 6, 6$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If none were above $5$, all would be below, and the sum would be less than $20$. So one is above, and in
+      the same way one is below. Going along the row from the one to the other, one must change the side between two neighbours.
+      But $2, 6, 6, 6$ has three numbers above $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.four_with_sum_twenty
+      scope: For every row of four real numbers with the sum 20, none of them 5, one is above 5, one is below 5, and two
+        neighbours lie on different sides. That exactly two are above 5 is refuted by 2, 6, 6, 6.
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/three-and-a-half
+    marks: {purpose: same-pattern-same-time, capability: apply, about: [ana.cont.universal-chord], needs: [], world: journeys,
+      load: 2, belief: The average of the whole occurs in some part.}
+    form: numbers
+    question: In a race of three and a half kilometres somebody needs $3$ minutes for the first half of each kilometre and
+      $2$ minutes for the second half, always at a steady speed within each half. The last half kilometre of the race is
+      the first half of a kilometre. How many minutes take
+    rows:
+    - the whole race
+    - the kilometre that begins at $0.3$
+    - the kilometre that begins at $2.5$
+    answer:
+    - 18
+    - 5
+    - 5
+    explanation: There are four slow halves and three fast ones, and $4 \cdot 3 + 3 \cdot 2 = 18$. A stretch of one kilometre
+      contains a slow half and a fast half in all, wherever it begins. So each takes $5$ minutes. But the average for a
+      kilometre is $\frac{18}{3.5} = 5\tfrac17$ minutes, and no kilometre takes so long.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.three_and_a_half
+      scope: For every time function with these paces on a race of 3.5 kilometres the whole race takes 18 minutes and every
+        kilometre, wherever it begins, takes 5, in particular those from 0.3 and from 2.5. The average for a kilometre is
+        5 1/7 minutes, no kilometre takes so long, and such a race exists.
+- name: slide
+  title: What the proof finds
+  show: 3
+  place: after the map of three proofs
+  note: '*Go through the proof with one function.* The set in it, its least upper bound, and the place where continuity
+    is used. Then ask what the theorem does not say.'
+  items:
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/which-zero
+    marks: {purpose: which-solution-is-found, capability: apply, about: [ana.cont.intermediate], needs: [], world: polynomials,
+      load: 2, belief: All proofs find the same solution.}
+    form: numbers
+    question: 'Let $f(x) = (x - 1)(x - 3)(x - 4)$ for $0 \le x \le 5$. So $f(0) < 0 < f(5)$. Find the least upper bound
+      $s$ of all $x$ from $0$ to $5$ with $f(x) \le 0$. Then find the zero $z$ to which halving leads: begin with the interval
+      from $0$ to $5$; if $f \le 0$ in the middle, go on with the right half, otherwise with the left.'
+    rows:
+    - $s$ is
+    - $z$ is
+    answer:
+    - 4
+    - 1
+    explanation: $f \le 0$ holds for $0 \le x \le 1$ and for $3 \le x \le 4$. So $s = 4$, the last zero. The middle is $2.5$,
+      and $f(2.5) = 1.5 \cdot (-0.5) \cdot (-1.5) > 0$. So we go on between $0$ and $2.5$, and there the only zero is $1$.
+      Both ways find a zero, but not the same one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.which_zero
+      scope: The least upper bound of the x in [0, 5] with f(x) <= 0 is 4, which is the last zero. Both ends of the intervals
+        of the halving converge to 1, and 1 is the only point in all of them. The set where f <= 0 and the first step of
+        the halving, as in the explanation, are proved too.
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/where-the-jump-hurts
+    marks: {purpose: where-continuity-enters, capability: explain, about: [ana.cont.intermediate, ana.cont.continuous],
+      needs: [], world: real line, load: 2, belief: The least upper bound is what fails when the function jumps.}
+    form: fault
+    question: Let $f(x) = 0$ for $0 \le x < 1$ and $f(x) = 2$ for $1 \le x \le 2$. Somebody proves that $f$ has the value
+      $1$ somewhere. Which is the first line that does not follow?
+    lines:
+    - Let $S$ be the set of all $x$ from $0$ to $2$ with $f(x) \le 1$. It contains $0$, and $2$ is an upper bound.
+    - So $S$ has a least upper bound $s$, and $0 \le s \le 2$.
+    - If $f(s) > 1$, then $f > 1$ at all points of the interval close to $s$, so a smaller number would be an upper bound
+      of $S$.
+    - If $f(s) < 1$, then $f < 1$ at some points to the right of $s$, a contradiction.
+    - Hence $f(s) = 1$.
+    answer: 2
+    explanation: Here $S$ is the set of all $x$ with $0 \le x < 1$. So $s = 1$, and $f(s) = 2 > 1$. The first two lines
+      are right. But just to the left of $1$ the function is $0$. That a value above $1$ stays above $1$ nearby is what
+      continuity would give, and $f$ is not continuous at $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.where_the_jump_hurts
+      scope: 'The first two lines are true. For the least upper bound s = 1 the third line is false: f(s) = 2 > 1, but f
+        is 0 at points as close to s as one likes, and no smaller number is an upper bound. For a function that is continuous
+        at s the step to the nearby points would be right; this f is not continuous at 1 and never has the value 1.'
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/what-the-ends-tell
+    marks: {purpose: what-the-theorem-says, capability: recognise, about: [ana.cont.intermediate], needs: [], world: real
+        line, load: 2, belief: Between the ends the values stay between the values at the ends.}
+    form: choice
+    many: true
+    question: A function $f$ is continuous on the interval from $0$ to $1$, ends included, with $f(0) = 1$ and $f(1) = 3$.
+      What is certain?
+    options:
+    - $f(x) = 2$ for some $x$
+    - $f(x) = 2$ for exactly one $x$
+    - All values lie between $1$ and $3$.
+    - All numbers from $1$ to $3$ are values.
+    - $f(\tfrac12)$ is between $1$ and $3$.
+    notes:
+    - ''
+    - May the graph go up, down and up again?
+    - May the graph rise above $3$ on the way?
+    - ''
+    - Try $1 + 10x - 8x^2$.
+    answer:
+    - 0
+    - 3
+    explanation: Each number from $1$ to $3$ lies between the values at the ends, so it is a value. But the function may
+      go up and down on the way. For $f(x) = 1 + 10x - 8x^2$ we have $f(0) = 1$ and $f(1) = 3$, but $f(\tfrac12) = 4$. This
+      function takes the value $2$ only once. To take $2$ three times, let the graph go up in a straight line to $4$, down
+      to $1$, and up to $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.what_the_ends_tell
+      scope: For every continuous f on [0, 1] with f(0) = 1 and f(1) = 3 all numbers from 1 to 3, and so 2, are values.
+        The other three options are refuted by 1 + 10x - 8x^2, which is 4 at 1/2 and takes the value 2 once, and by the
+        graph of three straight lines, which takes it exactly three times.
+- name: lengths
+  title: For which lengths?
+  show: 1
+  place: after the theorem on level chords
+  note: '*Lay the windows down.* Put them side by side, from the start, and see where the last one ends. Then ask what this
+    means for the account, and what for the slide.'
+  items:
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/which-lengths
+    marks: {purpose: whole-number-of-windows, capability: recognise, about: [ana.cont.universal-chord], needs: [], world: journeys,
+      load: 2, belief: What holds on average holds somewhere.}
+    form: choice
+    many: true
+    question: Somebody runs $L$ kilometres in $5L$ minutes, never stops and never turns back. For which $L$ is it certain
+      that some stretch of exactly one kilometre takes exactly $5$ minutes?
+    options:
+    - $L = 1$
+    - $L = 1.5$
+    - $L = 4$
+    - $L = 10$
+    - $L = 10.2$
+    notes:
+    - ''
+    - What if the first and the last half kilometre are slow?
+    - ''
+    - ''
+    - Do windows of one kilometre fill the way?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'For $L = 1$ the whole race is such a stretch. For $L = 4$ and $L = 10$ the whole kilometres have the average
+      $5$. So one of them takes $5$ minutes, or one takes more and another less, and between them lies one of exactly $5$,
+      because the time for a kilometre changes without a jump when its beginning moves: nobody stops. For every other length
+      above $1$ let the pace repeat after each kilometre, slow at first and then fast. Then all kilometres take the same
+      time, but the race ends with one more slow part.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.which_lengths
+      scope: For every real L >= 1 it is certain exactly if L is a whole number, and from this the five options. A race
+        is given by the time as a continuous and strictly increasing function of the place; that this is what 'never stops
+        and never turns back' means is left to judgement. For every other L a race with a slow first part and a fast rest
+        in each kilometre is given, in which all kilometres take the same time, less than 5 minutes.
+- name: choose
+  title: Choose the function
+  show: 4
+  place: after the theorem on odd degree
+  note: '*What is $0$ where the claim is true?* Write the claim as an equation, take the difference of its two sides, and
+    look at places where you know the sign without calculating.'
+  items:
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/which-equations
+    marks: {purpose: choose-the-difference, capability: apply, about: [ana.cont.fixed-point, ana.cont.intermediate], needs: [],
+      world: real line, load: 2, belief: Only the equation $f(x) = x$ can be treated in this way.}
+    form: choice
+    many: true
+    question: Let $f$ be any continuous function on the interval $[0, 1]$ whose values lie in $[0, 1]$. Which of these equations
+      are sure to have a solution $x$ in $[0, 1]$?
+    options:
+    - $f(x) = x$
+    - $f(x) = x^2$
+    - $f(x) = 1 - x$
+    - $f(x) = \tfrac x2$
+    - $f(x) = x(1 - x)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Try a constant function.
+    - Try a constant function.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: At $0$ and at $1$ look at $f(x)$ minus the right side. For $x$ and for $x^2$ it is $f(0) \ge 0$ and $f(1)
+      - 1 \le 0$. For $1 - x$ it is $f(0) - 1 \le 0$ and $f(1) \ge 0$. So in these cases it is $0$ somewhere. If $f$ is
+      $1$ everywhere, the other two have no solution, because $\tfrac x2$ and $x(1 - x)$ are less than $1$ in the interval.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.which_equations
+      scope: For every continuous f from [0, 1] to [0, 1] the first three equations have a solution in [0, 1], with the
+        signs at the ends that the explanation gives. The constant function 1 refutes the other two.
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/where-a-point-must-stay
+    marks: {purpose: which-hypothesis-is-needed, capability: recognise, about: [ana.cont.fixed-point], needs: [], world: real
+        line, load: 2, belief: The ends of the interval do not matter.}
+    form: choice
+    many: true
+    question: In which cases must there be an $x$ with $f(x) = x$? In all cases but one $f$ is continuous.
+    options:
+    - $f$ maps $[0, 1]$, with its ends, to itself.
+    - $f$ maps $(0, 1)$, without its ends, to itself.
+    - $f$ maps the whole line to itself.
+    - $f$ maps $[0, 1]$ to itself and need not be continuous.
+    - $f$ maps $[0, 1]$ to the line, with $f(0) \ge 0$ and $f(1) \le 1$.
+    notes:
+    - ''
+    - Try $x^2$.
+    - Try a shift.
+    - Send $0$ somewhere else, and all other points to $0$.
+    - ''
+    answer:
+    - 0
+    - 4
+    explanation: In the first case the theorem on fixed points says it. In the last case $f(x) - x$ is at least $0$ at $0$
+      and at most $0$ at $1$, and this is all that its proof uses. The maps $x \mapsto x^2$ of $(0, 1)$ and $x \mapsto x
+      + 1$ of the line move every point. Without continuity send $0$ to $1$ and all other points to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.where_a_point_must_stay
+      scope: The first and the last case are proved for all such f. The other three are refuted by x^2 on (0, 1), by x +
+        1 on the line, and by the map of [0, 1] that sends 0 to 1 and all other points to 0.
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/even-and-odd
+    marks: {purpose: signs-far-out, capability: apply, about: [ana.cont.odd-degree, ana.cont.intermediate], needs: [], world: polynomials,
+      load: 2, belief: A polynomial of even degree has no real zero.}
+    form: choice
+    many: true
+    question: Which of these polynomials have a real zero?
+    options:
+    - $x^7 - 100x^6 + 3$
+    - $x^6 + x + 1$
+    - $x^4 + 5x^3 - 1$
+    - $x^2 - x + 1$
+    notes:
+    - ''
+    - Look at $x \le -1$, at $-1 < x < 0$ and at $x \ge 0$.
+    - ''
+    - Complete the square.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first has odd degree. The third has even degree, but it is $-1$ at $0$ and positive far out, so it
+      has a zero. For the other two: $x^2 - x + 1 = (x - \tfrac12)^2 + \tfrac34$ is positive. If $x \ge 0$ or $x \le -1$,
+      then $x^6 + x + 1 > 0$, because $x^6 \ge -x$ there. If $-1 < x < 0$, then $x + 1 > 0$ and $x^6 > 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.even_and_odd
+      scope: The first and the third polynomial have a real zero, the second and the fourth have none. The signs, the completed
+        square and the two cases of the explanation are proved. The zero of the first is found from its signs at -1 and
+        0, not from the theorem on odd degree.
+  - id: dev.ana.cont.universal-chord.kilometre-nobody-ran/not-continuous-nothing-skipped
+    marks: {purpose: converse-fails, capability: explain, about: [ana.cont.false-converse], needs: [], world: real line,
+      load: 1, belief: A jump always skips a value.}
+    form: yesno
+    question: A function $f$ on the interval from $0$ to $1$, ends included, is not continuous. Must some number between
+      $f(0)$ and $f(1)$ fail to be a value of $f$?
+    answer: false
+    explanation: Let $f(x) = 2x$ for $x \le \tfrac12$ and $f(x) = 2x - 1$ for $x > \tfrac12$. At $\tfrac12$ it jumps from
+      $1$ down to $0$. But $f(0) = 0$, $f(1) = 1$, and all numbers from $0$ to $1$ are values already in the first half.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/KilometreNobodyRan.lean
+      declaration: Arche.Drills.Items.KilometreNobodyRan.not_continuous_nothing_skipped
+      scope: The function 2x up to 1/2 and 2x - 1 after it is not continuous on [0, 1], with the value 1 at 1/2 and the
+        limit 0 from the right. It is 0 at 0 and 1 at 1, and every number from 0 to 1 is a value on [0, 1/2]. So the answer
+        is no.

@@ -63,9 +63,9 @@ readings:
       examples: [lin.spectral.eg-two-axes, lin.spectral.eg-second-derivative, lin.spectral.false-symmetric-complex.witness]
       refutes: [lin.spectral.false-symmetric-complex]
     leads:
-      spectra/what-powers-matrix-count: A graph has a symmetric matrix, so it has real eigenvalues and perpendicular eigenvectors.
-      fourier-series/why-coefficients-determine-function: The coefficients of a sum of sine functions, and what happens when the sum does not end.
-      compact-operators/which-operators-almost-finite: Finding a direction where $\langle Tv,v\rangle$ is largest works for some operators in infinite dimension.
+      spectra/what-powers-matrix-count: Put $1$ at $(x,y)$ if the vertices $x,y$ of a finite graph are neighbours, and $0$ otherwise. This real symmetric matrix has an orthonormal basis of eigenvectors with real eigenvalues $\lambda_i$. There are $\sum\lambda_i^k$ closed walks of length $k$.
+      fourier-series/why-coefficients-determine-function: The functions $\sin kx$ are perpendicular on the interval from $0$ to $\pi$, as eigenvectors of $f\mapsto-f''$ for different eigenvalues. The waves $e^{inx}$ are perpendicular too, and their coefficients determine every continuous periodic function, also when infinitely many are not zero.
+      compact-operators/which-operators-almost-finite: For a compact self-adjoint operator $T$ on a Hilbert space other than $\{0\}$ the size $|\langle Tv,v\rangle|$ still has a largest value on unit vectors, and it is reached at an eigenvector. So eigenvectors can be found one after the other, as in finite dimension.
       perturb/how-extremal-principle-find-eigenvalue: The largest eigenvalue is a maximum. The others are a maximum of minima.
     note: >-
       The picture is the ellipse of the opening with its two axes. The first proof uses that a continuous function on a closed and bounded set has a largest value, and the page says that this is a theorem of analysis. The second proof uses that a complex polynomial has a root. The page compares them. The page proves the decomposition for real self-adjoint operators. The complex case has the same proof, and the page says that its first step is proved on the next page. It says that $T^2$, $T^3$ and so on are computed by taking powers of the numbers, and that this is the pattern for functions of an operator.
@@ -102,7 +102,7 @@ readings:
       lin.channels.return: A normal operator with $T^4=0$ is zero. The problem x.lin.spectral.squares contains it.
     leads:
       duality-ab/what-orthogonality-relations-for: The matrices that commute with a cyclic shift are normal and commute with each other. Their common eigenvectors are the waves of the finite Fourier transform.
-      duality-ab/how-many-characters-has-finite: Commuting operators of finite order have a common basis of eigenvectors, and the eigenvalues are characters.
+      duality-ab/how-many-characters-has-finite: On the complex functions on a finite abelian group $G$ the shifts $f(x)\mapsto f(xa)$ are normal and commute. So there is a basis of $|G|$ common eigenvectors. Up to factors these are the characters of $G$, so there are $|G|$ of them.
     note: >-
       The picture shows a triangular matrix as a table, with the first column and the first row marked. For a normal operator both have the same length. Problem x.lin.spectral.squares belongs here. The word normal has nothing to do with normal subgroups, and the page says so.
 
@@ -133,9 +133,10 @@ readings:
       grp.linear.fixed-vectors-of-orthogonal-matrices: When an orthogonal matrix has the eigenvalue $1$ or $-1$, in every dimension. The page shows the case of dimension three.
       grp.linear.fixed-space-trace: The average of a finite group of operators is a projection onto the fixed vectors. It belongs with representations and is not about lengths.
     leads:
-      rotations/which-finite-groups-turn-sphere: The finite groups of rotations of space.
+      rotations/which-finite-groups-turn-sphere: Which finite groups can the rotations of space form?
+      plane-motions/which-maps-keep-distances: A map of $\mathbb R^n$ to itself that keeps all distances is an orthogonal map followed by a translation. So the turns in planes and the fixed and reversed lines of an orthogonal map describe every motion of space, up to a shift.
       form-symmetries/how-many-mirrors-symmetry-need: Every orthogonal map is made of reflections, also for other forms.
-      rotations/why-must-full-turn-sometimes: Two complex matrices for every rotation of space.
+      rotations/why-must-full-turn-sometimes: Each rotation of space comes from exactly two unitary $2\times2$ matrices with determinant $1$, namely $U$ and $-U$. If it turns by the angle $t$ about its axis, one of the two has the eigenvalues $e^{it/2}$ and $e^{-it/2}$.
     note: >-
       The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
 
@@ -189,7 +190,7 @@ readings:
       examples: [ana.hilbert.false-eigenvalue.witness]
       refutes: [ana.hilbert.false-eigenvalue]
     leads:
-      compact-operators/which-operators-almost-finite: Integral operators are compact, and this is how the theorem is used for functions.
-      spectral-ana/what-spectral-theorem-say-for: What takes the place of eigenvectors for all self-adjoint operators.
+      compact-operators/which-operators-almost-finite: If $k$ is square integrable on the unit square, $(Tf)(s)=\int_0^1k(s,t)f(t)\,dt$ is a compact operator on $L^2([0,1])$. If also $k(t,s)=\overline{k(s,t)}$, the spectral theorem for compact operators writes $T$ with perpendicular eigenfunctions.
+      spectral-ana/what-spectral-theorem-say-for: 'Multiplication by $t$ on $L^2([0,1])$ is self-adjoint and has no eigenvector. Every self-adjoint operator on a complex Hilbert space is of this kind: a unitary map turns it into multiplication by the real variable $t$ on a sum of spaces $L^2(\mu_i)$.'
     note: >-
       An outline for the bridge between linear algebra and analysis. A lane of analysis may change it. The picture shows two columns: on the left the steps of the proof in finite dimension, on the right what replaces each of them. A closed subspace replaces a subspace, a Cauchy sequence replaces a finite basis, and compactness of the operator replaces compactness of the sphere. The page recalls complete spaces and functions with a square that can be integrated in the margin. It needs analysis that the inquiry itself does not need, so it stands at the end and nothing here depends on it.

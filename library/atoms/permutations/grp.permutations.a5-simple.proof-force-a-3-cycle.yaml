@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B that $A_5$ is simple: force a $3$-cycle.**
+  **Proof that $A_5$ is simple: force a $3$-cycle.**
 
   *Idea.* Start from any element $x \ne e$ of a normal subgroup $N$. For a well-chosen $3$-cycle $g$, the element $g x g^{-1} x^{-1}$ lies in $N$ and is a $3$-cycle. Then the lemma on $3$-cycles finishes.
 
@@ -64,11 +64,11 @@ references:
 - tech.commutate-to-shrink-support
 annotations:
   uses_note:
-  - '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
-    [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
+  - '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.cosets.normal-subgroup]].'
   packaging:
-  - Direct, by cases on the cycle type of one element. The moves are [[tech.commutate-to-shrink-support]]
-    (the element $g x g^{-1} x^{-1}$ moves three points, where $x$ moved four or five) and then [[tech.catch-one-generator-and-conjugate]].
+  - Direct, by cases on the cycle type of one element. The moves are [[tech.commutate-to-shrink-support]] (the element
+    $g x g^{-1} x^{-1}$ moves three points, where $x$ moved four or five) and then [[tech.catch-one-generator-and-conjugate]].
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
@@ -85,3 +85,12 @@ requires:
 - atom: grp.permutations.normal-subgroup-containing-a-3-cycle
   capability: apply
   reason: Conclude that the normal subgroup is all of A5 after finding a 3-cycle.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A5Simple.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A5Simple.byThreeCycle
+  scope: 'Same statement as byClassSizes. The Lean proof follows the atom: w = (g x g^-1) x^-1 lies in N; a 3-cycle
+    x is done, x = (a b)(c d) with g = (a b f) gives (b f)(a b) = (a f b), x = (a b c d f) with g = (a b c) gives
+    (a b d); a normal subgroup with a 3-cycle is A5. The two products are checked for all distinct a, b, c, d, f
+    by finite computation (decide in the kernel), as is the writing of x in cycles. The lemma on 3-cycles, cited
+    in the atom, is proved from Mathlib''s facts that 3-cycles are conjugate in An for n at least 5 and generate
+    An.'

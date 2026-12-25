@@ -4,7 +4,7 @@ By Opus 5.6. These atoms have no Lean certificate and no review. They stay on an
 
 | Theorem | What was found | The idea |
 |---|---|---|
-| Equality in the arm lemma (`geo.cauchy.arm-equality`) | if the ends keep their distance, the second chain is a copy of the polygon, in any dimension | not found |
+| Equality in the arm lemma (`geo.cauchy.arm-equality`) | if the ends keep their distance, the second chain is a copy of the polygon, in any dimension | the theorem is known (Connelly 1982); our proof was not found there |
 | A convex polyhedron cannot be opened (`geo.cauchy.no-opening`) | facets placed in another way, in any dimension, with no smaller angle at any edge: nothing has changed | not found |
 | Automorphisms that preserve 3-cycles or transpositions | one lemma on families of sets, and a comparison of sizes, in place of products of three elements | the lemma is known; this use was not found |
 
@@ -14,7 +14,9 @@ By Opus 5.6. These atoms have no Lean certificate and no review. They stay on an
 
 The theorem does not contain Cauchy's. There some angles may become smaller and others larger, but the second polyhedron is convex.
 
-**Literature: not found.** Four web searches, for the statement with angles at the edges, for the statement at one vertex, for Schur's theorem for surfaces, and for surfaces in higher dimensions. They gave the known theorems of Cauchy, Alexandrov, Pogorelov and Senkin, and Ni's paper. Alexandrov's *Convex Polyhedra* and Connelly's survey were not opened, and they are the places where one should look next. The statement at a vertex follows quickly from Schur's theorem for spherical chains, so somebody may well have noticed it.
+**Literature.** The statement at one vertex is in essence known: R. Connelly, Rigidity and energy, Inventiones Mathematicae 66 (1982), [author's copy](https://pi.math.cornell.edu/~connelly/pdf/10.1007_BF01404753.pdf) (*read*, section IV). He says of his proof of the arm lemma that the distance of the ends "can only stay the same if all the other angles and sides stay the same", also when the second polygon leaves the plane. He then passes from plane polygons to spherical ones by a plane section of the cone. The paper does not draw the conclusion for polyhedra.
+
+The theorem on polyhedra was not found. Five web searches, for the statement with angles at the edges, for the statement at one vertex, for Schur's theorem for surfaces, and for surfaces in higher dimensions. They gave the known theorems of Cauchy, Alexandrov, Pogorelov and Senkin, and Ni's paper. Alexandrov's *Convex Polyhedra* and Connelly's chapter in the Handbook of Convex Geometry were not opened, and they are the places where one should look next. From Connelly's lemma the theorem is a short step, so somebody may well have noticed it.
 
 **Checks.** The angles of the folded octahedron were computed. There is no other computation.
 
@@ -26,4 +28,4 @@ The theorem does not contain Cauchy's. There some angles may become smaller and 
 
 ## What was learned
 
-After an improved lemma, ask at once what the improvement gives where the lemma was used. The first round had stopped at the lemma.
+After an improved lemma, ask at once what the improvement gives where the lemma was used. The first round had stopped at the lemma. Open also the papers that treat the subject by another method: Connelly's paper on frameworks has the stronger lemma, and searches for the lemma's name did not lead there.

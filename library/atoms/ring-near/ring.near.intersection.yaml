@@ -1,0 +1,28 @@
+id: ring.near.intersection
+kind: statement
+cluster: ring-near
+status: draft
+title: A domain is the intersection of its local rings
+gist: A fraction that has, near each maximal ideal, a denominator that is not zero there lies in the ring, and so
+  being integrally closed can be checked near each point.
+body: |-
+  Let $R$ be an integral domain with the field of fractions $K$. For a prime ideal $P$ consider $R_P$ as the subring $\{\frac as:a,s\in R,\ s\notin P\}$ of $K$.
+
+  (a) $R=\bigcap_PR_P$, where $P$ runs through the maximal ideals of $R$.
+
+  (b) Call a domain *integrally closed* if it contains every element of its field of fractions that is integral over it. Then $R$ is integrally closed if and only if $R_P$ is so for every maximal ideal $P$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: read
+  reason: The local rings of a domain consist of the fractions with denominators outside a prime ideal.
+- atom: ring.comm.integral
+  capability: read
+  reason: An integral element is a root of a polynomial with leading coefficient one.
+relations:
+- relation: illuminates
+  target: ring.comm.false-closed
+  reason: A fraction that is missing in the ring is already missing in the local ring at some maximal ideal.

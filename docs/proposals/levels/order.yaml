@@ -810,14 +810,6 @@ numerics/how-can-eigenvalues-found-at:
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
-local/what-fraction:
-  ideal-points/what-does-a-fraction-need: ring.fractions.gaussian uses ring.fractions.smallest, and 4 more
-  ideal-points/what-is-a-value: ring.fractions.inclusion uses ring.fractions.field, and 2 more
-local/which-properties-can-checked-at:
-  ideal-points/when-are-ideals-points: ring.comm.local-zero uses ring.maximal.above
-  pid-modules/what-modules-over-principal-ideal: mod.exact.flat uses mod.pid.torsion-free
-local/when-generators-at-one-point:
-  spectrum/which-functions-vanish-everywhere: ring.comm.nakayama uses ring.jacobson.units, and 4 more
 noetherian/what-finite-generation-give:
   order-laws/what-parts-quotients-order: ring.chains.finite-ideals uses grp.order.finite-poset-has-maximal, and 1 more
 noetherian/why-one-more-variable-no:
@@ -830,12 +822,12 @@ noetherian/what-replaces-prime-factorisation-for:
 noetherian/how-chain-conditions-pass-between:
   noetherian/what-finite-generation-give: ring.chains.field uses ring.chains.finite-ideals, and 2 more
 integral/what-integral-element:
-  local/when-generators-at-one-point: ring.comm.integral uses ring.comm.determinant-trick
+  local/how-far-does-a-point-see: ring.comm.integral uses ring.comm.determinant-trick
 integral/which-primes-lie-over-given:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
   integral/what-integral-element: ring.dimension.going-down uses ring.comm.integral-closure
-  local/when-generators-at-one-point: ring.dimension.going-down uses ring.comm.determinant-trick
+  local/how-far-does-a-point-see: ring.dimension.going-down uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.going-up uses ring.comm.fraction-ideals
   pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
@@ -868,7 +860,6 @@ dimension-ring/what-kahler-s-differential-measure:
   places-for-a-field/when-do-roots-coincide: ring.differentials.etale uses ring.multiple.irreducible, and 2 more
   separable/when-one-element-enough-generate: ring.differentials.separable uses fld.galois.primitive, and 1 more
 completion/what-completion:
-  local/when-generators-at-one-point: ring.comm.krull-intersection uses ring.comm.determinant-trick, and 1 more
   noetherian/what-finite-generation-give: ring.comm.artin-rees uses ring.comm.noetherian-modules, and 3 more
 completion/when-factorisation-lift:
   approximations/digits-to-the-left: nt.padic.hensel uses nt.padic.ultrametric, and 1 more
@@ -910,7 +901,7 @@ dedekind/which-rings-have-this-property:
   completion/what-completion: ring.comm.valuation uses ring.comm.krull-intersection
   ideal-points/what-is-seen-near-a-point: ring.comm.dedekind uses ring.comm.local-zero
   integral/what-integral-element: ring.comm.valuation uses ring.comm.ufd-closed
-  local/when-generators-at-one-point: ring.comm.valuation uses ring.comm.determinant-trick
+  local/how-far-does-a-point-see: ring.comm.valuation uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.dedekind uses ring.comm.fraction-ideals
 dedekind/what-modules-over-such-ring:
   dedekind/which-rings-have-this-property: ring.valuations.steinitz uses ring.valuations.dedekind, and 1 more
@@ -961,7 +952,7 @@ real-roots/what-signs-coefficients-show:
   adjoin/there-field-where-nothing-missing: ring.roots.sum-squares uses ana.complex.fundamental-algebra
 modules-first/what-modules-know-of-ring:
   exact/what-chasing-diagram-really-prove: ring.morita.theorem uses mod.exact.five
-  k0/which-projective-modules-not-free: ring.morita.theorem uses mod.exact.projective
+  local/free-near-every-point: ring.morita.theorem uses mod.exact.projective
   modules-first/what-tensor-product-keep-what: ring.morita.theorem uses mod.tensor.curry
   morita/why-matrices-have-modules-their: ring.morita.theorem uses ring.morita.progenerator
   ring-actions/what-one-element-generates: mod.first.natural uses mod.first.cyclic
@@ -1165,13 +1156,13 @@ extensions-modules/what-pair-extensions-add-up:
   exact/what-chasing-diagram-really-prove: mod.exact.extensions uses mod.exact.five
   factorise/there-enough-objects-catch-every: cat.abelian.yoneda-ext uses cat.abelian.injectives
   factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.elements
-  k0/which-projective-modules-not-free: mod.exact.extensions uses mod.exact.projective
+  local/free-near-every-point: mod.exact.extensions uses mod.exact.projective
 extensions-modules/what-tor-ext-continue:
   exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
 extensions-modules/what-common-extensions-modules-groups:
   cocycle/which-errors-build-group: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
 resolutions/why-may-one-choose-any:
-  k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
+  local/free-near-every-point: mod.exact.schanuel uses mod.exact.projective, and 1 more
   ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient
 resolutions/what-length-measure:
   extensions-modules/what-tor-ext-continue: mod.homological.dimension uses mod.homological.long

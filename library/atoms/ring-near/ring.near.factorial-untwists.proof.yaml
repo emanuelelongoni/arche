@@ -1,0 +1,54 @@
+id: ring.near.factorial-untwists.proof
+kind: proof
+cluster: ring-near
+status: draft
+title: Take out the common divisor
+gist: After division by the greatest common divisor the equation of the determinant shows that what is left generates
+  everything.
+body: |-
+  *The argument*
+
+  *Step 1.* By [[ring.factors.gcd-existence]] $a$ and $b$ have a greatest common divisor $g$. It is not $0$. Write $a=ga'$ and $b=gb'$. By [[ring.gcd.reduce]] $a'$ and $b'$ are relatively prime.
+
+  *Step 2.* From $ad=bc$ we get $a'd=b'c$. So $b'$ divides $a'd$, and by [[ring.gcd.euler]] $b'$ divides $d$, since the greatest common divisors needed there exist. Let $d=b'e$. Then $1=a+d=ga'+eb'$. So $1$ lies in the ideal $(a',b')$.
+
+  *Step 3.* Hence $(a,b)=g\,(a',b')=(g)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.near.factorial-untwists
+requires:
+- atom: ring.factors.gcd-existence
+  capability: apply
+  reason: Two elements have a greatest common divisor.
+- atom: ring.gcd.reduce
+  capability: apply
+  reason: After division by it the quotients are relatively prime.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: An element that divides a product and is relatively prime to one factor divides the other.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[ring.factors.gcd-existence]] $a$ and $b$ have a greatest common divisor $g$.
+  title: The common divisor
+- id: s2
+  output: From $ad=bc$ we get $a'd=b'c$.
+  title: The quotients generate everything
+  after:
+  - s1
+- id: s3
+  output: Hence $(a,b)=g\,(a',b')=(g)$.
+  title: One generator
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/FactorialUntwists.lean
+  declaration: Arche.Lessons.Next.N1Near.FactorialUntwists.untwists
+  scope: 'The whole statement, by the three steps of the prose: a common divisor is taken out, b'' divides d by
+    the lemma of Euclid for relatively prime elements, and 1 lies in (a'', b''). The existence of greatest common
+    divisors, the reduction by one and the lemma are taken from Mathlib.'

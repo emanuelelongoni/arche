@@ -1,0 +1,28 @@
+id: ring.near.minimal-generators
+kind: statement
+cluster: ring-near
+status: draft
+title: Generators over a local ring are found in a vector space
+gist: Elements of a finitely generated module over a local ring generate it exactly if they span it modulo the maximal
+  ideal, and smallest systems of generators are bases there.
+body: |-
+  Let $R$ be a commutative ring with exactly one maximal ideal $\mathfrak m$, let $k=R/\mathfrak m$, and let $M$ be a finitely generated $R$-module. Then $M/\mathfrak mM$ is a vector space over $k$ of finite dimension. Let $x_1,\dots,x_n\in M$.
+
+  (a) The elements $x_1,\dots,x_n$ generate $M$ if and only if their classes span $M/\mathfrak mM$.
+
+  (b) They generate $M$ and none of them can be left out if and only if their classes form a basis of $M/\mathfrak mM$. So the least number of generators of $M$ is $\dim_kM/\mathfrak mM$, and every system of generators from which none can be left out has this number of members.
+
+  (c) A linear map $f:L\to M$ from any $R$-module $L$ is surjective if and only if the map $L/\mathfrak mL\to M/\mathfrak mM$ is surjective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.local
+  capability: read
+  reason: A local ring has exactly one maximal ideal.
+relations:
+- relation: illuminates
+  target: mod.first.false-generating
+  reason: Over the integers a system from which nothing can be left out may have too many members, and over a local
+    ring this does not happen.

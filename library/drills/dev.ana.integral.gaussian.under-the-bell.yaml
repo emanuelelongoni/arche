@@ -4,8 +4,9 @@ piles:
   title: Rules read backwards
   show: 3
   place: after "one hopes that the new one is easier"
-  note: '*What would you like to get rid of?* A factor whose slope is simpler can be moved by parts. If one factor is the
-    slope of something that stands inside, give this something a new name. And sometimes no calculation is needed at all.'
+  note: '*What would you like to get rid of?* A factor whose slope is simpler can be moved by parts, if you know a function
+    with the other factor as its slope. If one factor is the slope of something that stands inside, give this something
+    a new name. And look at the function and at the two ends before you calculate.'
   items:
   - id: dev.ana.integral.gaussian.under-the-bell/three-turns
     marks: {purpose: turn-one-area-into-another, capability: apply, about: [ana.integral.parts], needs: [], world: numbers,
@@ -24,10 +25,12 @@ piles:
       put $t = x^2 + 9$. Then $x\,dx$ becomes $\frac12\,dt$, and one gets $\int_9^{25}\frac{dt}{2\sqrt t} = \sqrt{25} -
       \sqrt9 = 2$. In the third the function has at $-x$ the opposite value of the one at $x$, so the two halves cancel.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.three_turns
-      scope: To be written.
+      scope: 'The three integrals are 1, 2 and 0. The steps of the explanation are proved: the first is e minus the integral
+        of e^x, the second becomes the integral of 1/(2√t) from 9 to 25, and in the third the function has opposite values
+        at x and -x and the two halves cancel.'
   - id: dev.ana.integral.gaussian.under-the-bell/new-ends
     marks: {purpose: move-the-ends, capability: apply, about: [ana.integral.parts], needs: [], world: numbers, load: 2,
       belief: The ends of the integral stay the same when the variable changes.}
@@ -48,10 +51,12 @@ piles:
     explanation: 'With $t = x^2$ the factor $2x$ is the slope of the new variable and goes into $dt$. The ends are now values
       of $t$: for $x = 0$ it is $0$, for $x = 2$ it is $4$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.new_ends
-      scope: To be written.
+      scope: For every function f that is continuous on the numbers from 0 to 4 the integral becomes that of f from 0 to
+        4, and the values of x² for x from 0 to 2 are exactly the numbers from 0 to 4. The three other options are wrong
+        already for the constant function 1.
   - id: dev.ana.integral.gaussian.under-the-bell/inverse-area
     marks: {purpose: see-parts-as-boxes, capability: apply, about: [ana.integral.parts], needs: [], world: numbers, load: 3,
       belief: To integrate the inverse one needs a formula for it.}
@@ -63,10 +68,12 @@ piles:
       is the integral of $g$. Together they fill the large box $3 \cdot 7$ without the small box $1 \cdot 2$. So the area
       is $21 - 2 - 9 = 10$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.inverse_area
-      scope: To be written.
+      scope: For every continuous f that rises from f(1) = 2 to f(3) = 7 with the area 9, and every g with g(f(x)) = x,
+        the integral of g from 2 to 7 is 3 · 7 - 1 · 2 - 9 = 10. No slope of f is assumed. The rule with the two boxes is
+        proved for all numbers a ≤ b, and a function with the numbers of the drill exists.
 - name: bell
   title: Slices and rings
   show: 3
@@ -78,9 +85,9 @@ piles:
     marks: {purpose: choose-the-order, capability: apply, about: [ana.integral.fubini], needs: [], world: numbers, load: 3,
       belief: The order of integration makes no difference for the work.}
     form: numbers
-    question: Let $f(x, y) = 2y\,e^{xy}$ for $0 \le x \le 1$ and $0 \le y \le 1$. One wants to integrate over the whole
-      square. Integrate first over $x$, with $y$ fixed. For $y = 1$ the result has the form $a\,e + b$ with whole numbers
-      $a$ and $b$. The integral over the square has the form $c\,e + d$ with whole numbers $c$ and $d$.
+    question: Let $f(x, y) = 2y\,e^{xy}$ for $0 \le x \le 1$ and $0 \le y \le 1$. Integrate first over $x$, from $0$ to
+      $1$, with $y$ fixed. For $y = 1$ the result has the form $a\,e + b$ with whole numbers $a$ and $b$. Now integrate
+      the result over $y$, from $0$ to $1$. This has the form $c\,e + d$ with whole numbers $c$ and $d$.
     rows:
     - $a$
     - $b$
@@ -91,14 +98,17 @@ piles:
     - -2
     - 2
     - -4
-    explanation: For a fixed $y$ the function $2e^{xy}$ of $x$ has the slope $2y\,e^{xy}$. So the slice at $y$ is $2e^y
+    explanation: 'For a fixed $y$ the function $2e^{xy}$ of $x$ has the slope $2y\,e^{xy}$. So the slice at $y$ is $2e^y
       - 2$, and for $y = 1$ it is $2e - 2$. The integral of the slices is $2(e - 1) - 2 = 2e - 4$. In the other order one
-      would need parts, and then a function without a simple formula.
+      gets the same number with much more work: one needs parts, and then one has to guess that $\frac{2(e^x(x - 1) + 1)}{x^2}$
+      is the slope of $\frac{2(e^x - 1)}x$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.other_order
-      scope: To be written.
+      scope: The slice at y is 2e^y - 2, at y = 1 it is 2e - 2, and the integral over the square is 2e - 4, in either order.
+        The whole numbers a, b, c, d are determined by these values. For x ≠ 0 the slice in the other order is 2(e^x (x
+        - 1) + 1)/x², and this is the slope of 2(e^x - 1)/x. Which order is less work is left to judgement.
   - id: dev.ana.integral.gaussian.under-the-bell/stretched-bell
     marks: {purpose: stretch-the-bell, capability: apply, about: [ana.integral.gaussian, ana.integral.parts], needs: [],
       world: numbers, load: 2, belief: A factor in the exponent becomes the same factor in front of the area.}
@@ -109,17 +119,19 @@ piles:
     explanation: Put $t = 3x$. Then $9x^2 = t^2$, and a step in $x$ is a third of the step in $t$. So the bell $e^{-9x^2}$
       is three times as narrow and has the area $\frac13\sqrt\pi$. Six times this is $2\sqrt\pi$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.stretched_bell
-      scope: To be written.
+      scope: The area under 6e^(-9x²) over the whole line is c√π for c = 2 and for no other number c. It is the limit of
+        the areas from -R to R. The bell e^(-9x²) has the area √π/3, and its area from -R to R is a third of the area under
+        e^(-x²) from -3R to 3R.
   - id: dev.ana.integral.gaussian.under-the-bell/what-makes-it-round
     marks: {purpose: recognise-round-hills, capability: recognise, about: [ana.integral.gaussian], needs: [], world: plane,
       load: 3, belief: The product of two equal hills is always round.}
     form: choice
     many: true
-    question: The volume of a hill over the whole plane is found by cutting it into rings around the centre, each with one
-      height. For which of these hills does this work, with circles as they are?
+    question: A hill over the whole plane can be cut into circular rings around the point $(0, 0)$. This helps to find its
+      volume if the hill has one height on each circle around this point. Which of these hills are like that?
     options:
     - $e^{-x^2} \cdot e^{-y^2}$
     - $e^{-|x|} \cdot e^{-|y|}$
@@ -138,14 +150,16 @@ piles:
       which have the same distance from the centre, the second has the heights $e^{-1}$ and $e^{-\sqrt2}$, and the fourth
       has the heights $\frac12$ and $\frac49$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.what_makes_it_round
-      scope: To be written.
+      scope: The first and the third hill have one height on every circle around the point (0, 0), the second and the fourth
+        have not. The two points of the explanation have the distance 1 from the centre, and the hills have there the heights
+        that it names. That a volume may be found by cutting a round hill into rings is not part of the theorem.
 - name: test
   title: Sums and areas
   show: 3
-  place: after "nowhere is it larger than"
+  place: after "nowhere between $0$ and $1$ is it larger than"
   note: '*Which area is like the sum?* Draw boxes of the width $1$ over the graph. Then ask whether the area is bounded,
     and check that the function really falls.'
   items:
@@ -168,14 +182,17 @@ piles:
     answer:
     - 0
     - 3
-    explanation: The area under $\frac1{x^2}$ from $1$ on is $1$. The function $\frac1{\sqrt x}$ has the area $2\sqrt x
-      - 2$ up to $x$, which passes every bound. $\frac1{x\ln x}$ is the slope of $\ln(\ln x)$, and this passes every bound,
-      too. $x\,e^{-x^2}$ is the slope of $-\frac12e^{-x^2}$, so its area is bounded, and the function falls for $x \ge 1$.
+    explanation: All four functions fall, at least from $2$ on, so the areas decide. The area under $\frac1{x^2}$ from $1$
+      on is $1$. The function $\frac1{\sqrt x}$ has the area $2\sqrt x - 2$ up to $x$, which passes every bound. $\frac1{x\ln
+      x}$ is the slope of $\ln(\ln x)$, and this passes every bound, too. $x\,e^{-x^2}$ is the slope of $-\frac12e^{-x^2}$,
+      so its area is bounded.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.which_sums
-      scope: To be written.
+      scope: 'From n = 2 on the first and the fourth sum have a value, and the second and the third have none. All areas
+        and slopes of the explanation are proved: 1 - 1/X, 2√X - 2, the differences of ln(ln x), which pass every bound,
+        and an area that stays below 1/(2e). The first two functions and the fourth fall for x ≥ 1, the third for x ≥ 2.'
   - id: dev.ana.integral.gaussian.under-the-bell/how-large-is-the-rest
     marks: {purpose: bound-the-rest-with-an-area, capability: apply, about: [ana.integral.integral-test], needs: [], world: numbers,
       load: 2, belief: About the infinitely many missing terms one cannot say anything.}
@@ -187,10 +204,12 @@ piles:
       fits under the graph of $\frac1{x^2}$ between $n - 1$ and $n$. So all missing boxes fit under the graph from $100$
       on, and there the area is $\frac1{100}$. They do not fill it, so they are less.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.how_large_is_the_rest
-      scope: To be written.
+      scope: What is missing after 100 terms is the sum of 1/n² from n = 101 on, and it is less than 1/100. For n ≥ 2 the
+        box of the height 1/n² between n - 1 and n lies under the graph of 1/x² and is smaller than the area there, and
+        the area from 100 to X goes to 1/100.
   - id: dev.ana.integral.gaussian.under-the-bell/growing-gap
     marks: {purpose: enclose-a-sum, capability: apply, about: [ana.integral.integral-test], needs: [], world: numbers, load: 3,
       belief: A sum and the area under the curve have nothing exact to do with each other.}
@@ -208,7 +227,10 @@ piles:
       so these nine are at most $20$. With $f(1) = 5$ the whole sum is at most $25$. Both values are reached by functions
       that are constant between the whole numbers and fall in steps.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.growing_gap
-      scope: To be written.
+      scope: 'Among all functions f ≥ 0 that never rise for x ≥ 1, with f(1) = 5 and the area 20 from 1 to 10, the smallest
+        sum is 20 and the largest is 25, and both are reached: by the function that is 5 before x = 5 and 0 from there on,
+        and by the one that is 5 up to and with x = 5 and 0 after it. The first nine terms are at least 20 and the last
+        nine at most 20.'

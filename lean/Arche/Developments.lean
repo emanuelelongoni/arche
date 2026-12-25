@@ -1704,3 +1704,12 @@ import Arche.Developments.WholeEuros.Claim3
 import Arche.Developments.WholeEuros.Claim4
 import Arche.Developments.WholeEuros.Claim5
 import Arche.Developments.WholeEuros.Claim6
+import Arche.Developments.UnderTheBell.Claim1
+import Arche.Developments.UnderTheBell.Claim2
+import Arche.Developments.UnderTheBell.Claim3
+import Arche.Developments.UnderTheBell.Claim4
+import Arche.Developments.UnderTheBell.Claim5
+import Arche.Developments.UnderTheBell.Claim6
+import Arche.Developments.UnderTheBell.Claim7
+import Arche.Developments.UnderTheBell.Claim8
+import Arche.Developments.UnderTheBell.Claim9

@@ -8,8 +8,15 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim1.lean
     declaration: Arche.Developments.UnderTheBell.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, by the division and the antiderivatives of the text. Beyond the claim: the area under
+      the numerator is 1/630, the bounds 1/1260 and 1/630 are strict, the area lies between 0.00126 and 0.00127, x(1-x)
+      is largest only at 1/2, the function is at most 1/256 from 0 to 1, and pi < 22/7.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The rules, read backwards'', two integrals'
   claim: >
@@ -17,8 +24,14 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim2.lean
     declaration: Arche.Developments.UnderTheBell.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'Both integrals, with the steps of the text: by parts with u = x and v = -cos x, and with the new variable t
+      = x^2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '''A loaf cut in two directions'''
   claim: >
@@ -28,8 +41,17 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim3.lean
     declaration: Arche.Developments.UnderTheBell.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, by the argument of the text, for every function that is continuous on a closed rectangle and
+      every cutting of the rectangle by finitely many lines parallel to its sides (grids of m times n boxes; other ways
+      to cut it into boxes are not treated). On each box the smallest and the largest value exist; both iterated integrals
+      lie between the two sums; if all boxes are small enough the two sums differ by less than any given number; such cuttings
+      exist; so the two iterated integrals are equal.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Under the bell'', there is a limit'
   claim: >
@@ -38,8 +60,16 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim4.lean
     declaration: Arche.Developments.UnderTheBell.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The area from -R to R rises strictly and stays below 4, by the comparison in the footnote.
+      The volume of the hill over the whole plane, as an integral over the plane, is I times I in slices and pi in rings;
+      so I^2 = pi and I = sqrt(pi). That slices and rings may be used is taken from Mathlib (Fubini and polar coordinates);
+      the value of the area under the bell is not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: Exercise 'A proof that stays on the line'
   claim: >
@@ -49,8 +79,15 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim5.lean
     declaration: Arche.Developments.UnderTheBell.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, step by step as in the solution, for every real X and R: the slope of a(X)^2, the exchange
+      of the two integrations, the formula for a(R)^2, the bound e^(-R^2), and the limits pi/4, sqrt(pi)/2 and, for the
+      whole bell, sqrt(pi). The exchange is Mathlib''s theorem; Mathlib''s value of the integral of e^(-x^2) is not used.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''When adding is too much work'''
   claim: >
@@ -59,8 +96,16 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim6.lean
     declaration: Arche.Developments.UnderTheBell.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every real function f on [1, infinity) that is not negative and never rises, by the
+      argument with the pieces. The difference never rises, and lies between f(n) and f(1). For 1/x the area is ln n and
+      the limit is Euler's constant; the sum up to 1000 and ln 1000 + 0.5772 differ by less than 0.001, and both lie within
+      0.0005 of 7.485.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''When adding is too much work'', the pile of books'
   claim: >
@@ -69,8 +114,16 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim7.lean
     declaration: Arche.Developments.UnderTheBell.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim: 272400600 is the smallest n with (1/2)(1 + 1/2 + ... + 1/n) >= 10. The sum is not added up:
+      it is enclosed between ln n and three correction terms, starting from the exact fraction for n = 100, and one logarithm
+      is calculated with proved bounds. Beyond the claim: Euler''s constant lies between 0.5772 and 0.5773, and e^(20 -
+      Euler''s constant) differs from 272400600 by less than 1/2. That n books reach this far is not part of this claim.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'In the mirror'
   claim: >
@@ -79,8 +132,14 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim8.lean
     declaration: Arche.Developments.UnderTheBell.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim, for every real s >= 0, by the mirror of the solution: the two areas are equal and together
+      they are pi/2. For s = 0 every power is 1, also 0^0, as the problem asks.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: Problem 'On the edge'
   claim: >
@@ -89,5 +148,14 @@
   lean:
     path: lean/Arche/Developments/UnderTheBell/Claim9.lean
     declaration: Arche.Developments.UnderTheBell.Claim9.certificate
-    scope: To be written.
-    status: open
+    scope: 'Both parts, for every real p > 0. (1) By the areas of the solution: the function falls from 2 on; for p > 1
+      the areas are less than (ln 2)^(1-p)/(p-1); for p = 1 they are ln(ln n) - ln(ln 2) and pass every bound; for p < 1
+      the terms with n >= 3 are larger than for p = 1. (2) By the function of the solution, a triangle of height 1 and base
+      2^(-n) at each n: it is continuous and not negative, has the value 1 at 1, 2, 3, ..., and its integral from 1 to b
+      is less than 1 for every real b >= 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

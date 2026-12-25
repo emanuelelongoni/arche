@@ -1255,3 +1255,26 @@ if reading("dev.lin.spectral.adjoint.tests-for-an-equation"):
         f.arrow(*O, *B, cut=(0, 0)); f.arrow(*O, 206, 46, k="h", cut=(0, 0)); f.dot(*O, r=3.4)
         f.path("M130 111L141 107.6V119.6", "h"); f.text(216, 44, "_b_\u2032")
         f.text(118, 136, "0", size=14); f.text(200, 112, "_b_"); f.text(98, 32, "tests", size=14); f.text(58, 148, "all _Tv_", size=14)
+
+if reading("dev.lin.spectral.symmetric.tilted-ellipse"):
+    # The curve 5x^2 + 8xy + 5y^2 = 9: half axes 1 along (1, 1) and 3 along (1, -1).
+    with Fig("ellipse", 196) as f:
+        O, u, r = (128, 98), 30, math.sqrt(0.5); Q = lambda x, y: (O[0] + u * x, O[1] - u * y)
+        f.line(*Q(-3.6, 0), *Q(3.6, 0), "h"); f.line(*Q(0, -3), *Q(0, 3), "h")
+        P = [(r * (math.cos(t) + 3 * math.sin(t)), r * (math.cos(t) - 3 * math.sin(t))) for t in (k * math.pi / 40 for k in range(80))]
+        assert all(abs(5 * x * x + 8 * x * y + 5 * y * y - 9) < 1e-9 for x, y in P)
+        f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(x, y)) for x, y in P) + "Z", "l")
+        f.arrow(*O, *Q(r, r), cut=(0, 0)); f.arrow(*O, *Q(3 * r, -3 * r), cut=(0, 0))
+        f.text(Q(r, r)[0] + 12, Q(r, r)[1] - 4, "1", size=14); f.text(Q(0.85, -1.6)[0], Q(0.85, -1.6)[1], "3", size=14)
+
+if reading("dev.lin.spectral.normal.row-and-column"):
+    # A triangular matrix of size four, with its first column and its first row marked.
+    with Fig("corner", 172) as f:
+        s, x0, y0 = 34, 60, 18
+        def square(x, y, w, h): return f"M{x} {y}H{x + w}V{y + h}H{x}Z"
+        f.path(square(x0 + 2, y0 + 2, s - 4, 4 * s - 4), "wash")
+        for i in range(4):
+            for j in range(4):
+                if i == 0 < j: f.path(square(x0 + s * j + 4, y0 + 4, s - 8, s - 8), "h")
+                f.text(x0 + s * (j + 0.5), y0 + s * (i + 0.5) + 5, "0" if i > j else "a" if i == j else "b", size=14)
+        for x, d in ((x0 - 8, 5), (x0 + 4 * s + 8, -5)): f.path(f"M{x + d} {y0}H{x}V{y0 + 4 * s}H{x + d}", "l")

@@ -533,6 +533,14 @@ import Arche.Developments.WhatFixedPointsKnow.Claim10
 import Arche.Developments.WhatFixedPointsKnow.Claim11
 import Arche.Developments.WhatFixedPointsKnow.Claim12
 import Arche.Developments.WhatFixedPointsKnow.Claim13
+import Arche.Developments.MassesAndWater.Claim1
+import Arche.Developments.MassesAndWater.Claim2
+import Arche.Developments.MassesAndWater.Claim3
+import Arche.Developments.MassesAndWater.Claim4
+import Arche.Developments.MassesAndWater.Claim5
+import Arche.Developments.MassesAndWater.Claim6
+import Arche.Developments.MassesAndWater.Claim7
+import Arche.Developments.MassesAndWater.Claim8
 import Arche.Developments.WhatWasDropped.Claim1
 import Arche.Developments.WhatWasDropped.Claim2
 import Arche.Developments.WhatWasDropped.Claim3

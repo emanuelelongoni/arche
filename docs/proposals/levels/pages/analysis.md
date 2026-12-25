@@ -142,7 +142,7 @@ It is a normed space like any other, if one measures a linear map by the least f
 
 *What belongs here.* A reading belongs if its theorems speak about bounded linear maps between normed spaces and need only the definition of completeness and Hahn and Banach's theorem, which is quoted. What completeness forces on a family of such maps, and which unit balls are compact, is asked in *What goes wrong in infinitely many dimensions?* What an operator is made of is asked in the inquiries on spectra.
 
-1. **When is a linear map continuous?** 3 atoms.
+1. **When is a linear map continuous?** **Exists:** `dev.ana.operators.bounded.hairs-breadth`. 3 atoms.
    - *Answer:* Exactly when it stretches all vectors by at most a fixed factor. For this it is enough that it is continuous at one point. In finite dimension every linear map is of this kind, and on every space without a finite basis some linear map is not. For one linear equation the difference can be seen in the solutions. They form a closed set, or they come near every point.
    - *Opening:* Draw a curve over the interval from 0 to 1 that never rises higher than a hair's breadth. How steep can it be at its right end? As steep as one likes. So a tiny change of a function may change its slope at a point by a huge amount, although the slope depends linearly on the function.
    - *Afterwards the reader can* decide whether a given linear map is bounded, and compute its norm in simple cases
@@ -174,7 +174,7 @@ It is a normed space like any other, if one measures a linear map by the least f
    - *Leads to* [Why is a spectrum never empty?](#spectral-ana): The numbers for which a map minus a multiple of the identity has no inverse.
    - *Leads to* [What takes the place of the slope?](#best-linear): The derivative of a map is a point of this space.
    - *For the writer:* The completeness proof should look at a linear map as a function on the unit ball. It then follows from the theorem on bounded functions, and only linearity of the limit is new. In the exponential the reader has met all three exchanges before and should be asked to name each. State that the product rule for differentiable functions holds for $\exp(-tA)y(t)$. Problem: x.ana.operators.volterra, in which $\|T^n\|=\frac1{n!}$ although $\|T\|^n=1$. Picture: the arrows of the equation $x'=Ax$ in the plane for the matrix of a quarter turn, with circles as solutions.
-3. **What is the length of a vector if a subspace counts as zero?** 1 atoms.
+3. **What is the length of a vector if a subspace counts as zero?** **Exists:** `dev.ana.operators.quotient.free-rides`. 1 atoms.
    - *Answer:* It is the distance from the subspace. If the subspace is closed, this is a norm on the quotient, and a bounded map that kills the subspace passes through the quotient with the same norm. A quotient of a complete space is complete. If the subspace is not closed, all its limits are counted as zero too.
    - *Opening:* Two people compare endless lists of measurements and agree that errors which fade away do not matter. When are two lists far apart for them? The beginning of a list says nothing, and a single large entry says nothing. What remains is the largest size to which the differences come as close as one likes, again and again.
    - *Afterwards the reader can* compute the length of a class as a distance from a closed subspace

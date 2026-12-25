@@ -1,0 +1,340 @@
+owner: dev.alg.structures.homomorphisms.which-keys
+piles:
+- name: keys
+  title: Is it a key?
+  show: 2
+  place: after "For divisibility they are the greatest common divisor and the least common multiple"
+  note: '*Always, one, inside.* A rule may fail to be a key in three ways: for some elements nothing comes out, or more
+    than one thing could, or what comes out is not in the set.'
+  items:
+  - id: dev.alg.structures.homomorphisms.which-keys/which-are-operations
+    marks: {purpose: what-is-an-operation, capability: recognise, about: [alg.universal.variety], needs: [], world: any,
+      load: 1, belief: Whatever one can calculate with is an operation.}
+    form: choice
+    many: true
+    question: Which of these rules are operations on the given set? An operation must give, for all elements of the set
+      in all its places, exactly one element of the same set.
+    options:
+    - 'On the numbers $0, 1, 2, \dots$: $(x, y) \mapsto x - y$'
+    - 'On the integers: $(x, y) \mapsto$ the larger of $x$ and $y$'
+    - 'On the integers: $x \mapsto$ an integer greater than $x$'
+    - 'On the points of the plane: $(P, Q) \mapsto$ the midpoint of $P$ and $Q$'
+    - 'On the rational numbers other than $0$: $x \mapsto \frac1x$'
+    notes:
+    - Take $x = 2$ and $y = 5$.
+    - ''
+    - Which one?
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The larger of two integers is an integer, the midpoint of two points of the plane is a point of the plane,
+      and every rational number other than $0$ has an inverse that is a rational number other than $0$. The difference $2
+      - 5$ is not a natural number. And above $x$ there are many integers, so the third rule does not say which one is meant.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.which_are_operations
+      scope: The second, fourth and fifth rules give, for all elements of the set in all places, exactly one element of
+        the set. The first does not, since 2 - 5 is not among 0, 1, 2, …, and the third does not, since above every integer
+        there are infinitely many.
+  - id: dev.alg.structures.homomorphisms.which-keys/bounds-of-divisors
+    marks: {purpose: bounds-in-an-order, capability: apply, about: [grp.order.lattice], needs: [], world: divisors, load: 1,
+      belief: The greatest lower bound is the smaller of the two numbers.}
+    form: numbers
+    question: 'Order the divisors of $60$ by divisibility: $x$ lies below $y$ if $x$ divides $y$. In this order let $x \wedge
+      y$ be the greatest lower bound and $x \vee y$ the least upper bound of $x$ and $y$.'
+    rows:
+    - $4 \wedge 30$
+    - $4 \vee 30$
+    - $(4 \vee 6) \wedge 30$
+    - $4 \vee (15 \vee 6)$
+    answer:
+    - 2
+    - 60
+    - 6
+    - 60
+    explanation: What lies below both $4$ and $30$ divides both, so $4 \wedge 30 = 2$, the greatest common divisor. In the
+      same way $4 \vee 30 = 60$, the least common multiple. Next, $4 \vee 6 = 12$ and $12 \wedge 30 = 6$. Last, $15 \vee
+      6 = 30$ and $4 \vee 30 = 60$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.bounds_of_divisors
+      scope: The four numbers are the only ones with the property of the greatest lower or least upper bound among the divisors
+        of 60, with the steps 12 and 30. For the divisors of any number the bounds are the greatest common divisor and the
+        least common multiple.
+- name: parts
+  title: Which sets does one not leave?
+  show: 3
+  place: after "One says that S generates this part"
+  note: '*Press every key.* A set is a part if no key leads out of it. A key without places leads out if its element is
+    not in the set. And count every subset, not only those that come to mind.'
+  items:
+  - id: dev.alg.structures.homomorphisms.which-keys/count-the-parts
+    marks: {purpose: keys-decide-the-parts, capability: apply, about: [alg.universal.variety], needs: [], world: small set,
+      load: 2, belief: 'The empty set is never a part, or always one.'}
+    form: numbers
+    question: The set $\{0, 1, 2\}$ gets one key with two places, which gives the larger of two numbers. A *subalgebra*
+      is a subset that is closed under the keys, whatever its size. How many are there? How many are left if a second key
+      is added, without places, which names $0$? And how many if the second key names nothing but instead sends $x$ to $2
+      - x$?
+    rows:
+    - the larger of two numbers
+    - the larger of two numbers, and the name of $0$
+    - the larger of two numbers, and $x \mapsto 2 - x$
+    answer:
+    - 8
+    - 4
+    - 4
+    explanation: The larger of two numbers is one of the two. So the first key never leads out of any subset, and all $8$
+      subsets are subalgebras, the empty one included. If $0$ has a name, the subsets that contain $0$ remain, and there
+      are $4$. If $x \mapsto 2 - x$ is a key, a subset has to contain $0$ and $2$ together or neither. This leaves $\varnothing$,
+      $\{1\}$, $\{0, 2\}$ and $\{0, 1, 2\}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.count_the_parts
+      scope: The three numbers, with the empty set counted. With the first key every subset is a subalgebra; with the name
+        of 0 exactly the subsets that contain 0; with x ↦ 2 - x exactly the four sets in the explanation.
+  - id: dev.alg.structures.homomorphisms.which-keys/which-keys-fit
+    marks: {purpose: keys-decide-the-parts, capability: recognise, about: [alg.universal.variety], needs: [], world: rational
+        numbers, load: 1, belief: 'A set is closed or not, whatever the operations are.'}
+    form: choice
+    many: true
+    question: Let $S$ be the set of the numbers $1, 2, 4, 8, 16, \dots$, the powers of $2$, inside the rational numbers.
+      For which lists of operations on the rational numbers is $S$ a subalgebra?
+    options:
+    - the product
+    - the product and the number $1$
+    - the sum
+    - the midpoint $\frac{x + y}{2}$
+    - the smaller and the larger of two numbers
+    - the product, the number $1$, and $x \mapsto \frac1x$ for $x \neq 0$ together with $0 \mapsto 0$
+    notes:
+    - ''
+    - ''
+    - Take $1 + 2$.
+    - Take $1$ and $2$.
+    - ''
+    - Where does $2$ go?
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Products of powers of $2$ are powers of $2$, and $1$ is one of them. The smaller and the larger of two
+      elements of $S$ are in $S$. But $1 + 2 = 3$ and $\frac12$ are not in $S$. The midpoint of $1$ and $2$ is $\frac32$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.which_keys_fit
+      scope: The set 1, 2, 4, 8, … is a subalgebra of the rational numbers for the first, second and fifth lists. It is
+        none for the other three, because 3, 3/2 and 1/2 are not in it.
+  - id: dev.alg.structures.homomorphisms.which-keys/unions-of-parts
+    marks: {purpose: keys-decide-the-parts, capability: explain, about: [alg.universal.variety], needs: [], world: any,
+      load: 2, belief: 'Unions of parts are never parts, as for subgroups.'}
+    form: yesno
+    question: Let $A$ be an algebra whose operations all have *one* place, for example a set with several maps from it to
+      itself. Is the union of two subalgebras of $A$ always a subalgebra?
+    answer: true
+    explanation: 'An operation with one place takes one element, and this element lies in one of the two subalgebras. That
+      one contains the result. With two places it can fail: one argument may come from each. The multiples of $2$ and the
+      multiples of $3$ are closed under $+$, and $2 + 3 = 5$ lies in neither.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.unions_of_parts
+      scope: In every algebra, of any signature whose operations all have one place, the union of any two subalgebras is
+        a subalgebra. For the integers with + the multiples of 2 and of 3 are subalgebras, and their union is none, since
+        it does not contain 2 + 3 = 5.
+- name: maps
+  title: Which keys does the map respect?
+  show: 2
+  place: after "This is why one could once multiply by adding lengths on a slide rule"
+  note: '*First press, then send.* Compare both ways on two small numbers, negative ones too, before you try to prove anything.
+    One pair of numbers that disagrees is enough to say no.'
+  items:
+  - id: dev.alg.structures.homomorphisms.which-keys/respects-what
+    marks: {purpose: keys-decide-the-maps, capability: recognise, about: [alg.universal.variety], needs: [], world: real
+        numbers, load: 1, belief: A map that respects one operation respects them all.}
+    form: choice
+    many: true
+    question: Let $f(x) = x^2$ as a map from the real numbers to themselves. Which of these operations does $f$ respect?
+    options:
+    - the sum
+    - the product
+    - the named number $1$
+    - the change of sign
+    - the larger of two numbers
+    notes:
+    - Take $x = y = 1$.
+    - ''
+    - ''
+    - Take $x = 1$.
+    - Take $-2$ and $1$.
+    answer:
+    - 1
+    - 2
+    explanation: $(xy)^2 = x^2 y^2$ and $1^2 = 1$. For the sum, $(1 + 1)^2 = 4$, but $1^2 + 1^2 = 2$. For the change of
+      sign, $(-1)^2 = 1$, but $-(1^2) = -1$. For the larger of two numbers, the larger of $-2$ and $1$ is $1$, with square
+      $1$, but the larger of $4$ and $1$ is $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.respects_what
+      scope: On the real numbers x ↦ x² respects the product and the number 1. It does not respect the sum, the change of
+        sign or the larger of two numbers, by the numbers in the explanation.
+  - id: dev.alg.structures.homomorphisms.which-keys/zero-map
+    marks: {purpose: keys-decide-the-maps, capability: recognise, about: [alg.universal.variety], needs: [], world: integers,
+      load: 1, belief: A map that forgets everything is a homomorphism whatever the operations are.}
+    form: choice
+    many: true
+    question: Let $f$ be the map from the integers to the integers that sends every number to $0$. For which lists of operations
+      is $f$ a homomorphism?
+    options:
+    - $+$ alone
+    - $+$, the change of sign, and $0$
+    - $+$, the change of sign, $0$, $\cdot$ and $1$
+    - the smaller and the larger of two numbers
+    notes:
+    - ''
+    - ''
+    - What happens to $1$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $f(x + y) = 0 = 0 + 0$ and $f(xy) = 0 = 0 \cdot 0$, and the larger of $0$ and $0$ is $0$. But if $1$ has
+      a name, it has to go to $1$, and it goes to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.zero_map
+      scope: The map that sends every integer to 0 is a homomorphism for the first, second and fourth lists. It is none
+        for the third, although it respects + and the product, because every homomorphism for that list sends 1 to 1.
+- name: few
+  title: Known from a few values
+  show: 2
+  place: after the pause on homomorphisms from the group with four elements
+  note: '*What has to happen to the others?* Choose the value at one element that generates. Then go on, one step after
+    another, until you are back where you began.'
+  items:
+  - id: dev.alg.structures.homomorphisms.which-keys/walk-round
+    marks: {purpose: known-from-few-values, capability: apply, about: [alg.structures.homomorphisms], needs: [], world: cycles,
+      load: 2, belief: A map on a generating element may be chosen at will.}
+    form: numbers
+    question: Let $C_n$ be the set of the remainders $0, 1, \dots, n - 1$ with the operation $s(x) = x + 1$ modulo $n$.
+      How many maps $f$ are there from the first set to the second with $f(s(x)) = s(f(x))$ for all $x$?
+    rows:
+    - $C_6 \to C_3$
+    - $C_6 \to C_4$
+    - $C_6 \to C_1$
+    answer:
+    - 3
+    - 0
+    - 1
+    explanation: Such a map satisfies $f(x + 1) = f(x) + 1$, so $f(0)$ decides everything. After $n$ steps from $0$ one
+      is back at $0$ in $C_n$. So $n$ steps must lead back in the target as well. From $C_6$ to $C_3$ they do, since $6$
+      is a multiple of $3$, and every one of the $3$ values of $f(0)$ is allowed. In $C_4$ six steps do not lead back. In
+      $C_1$ there is only one element.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.walk_round
+      scope: The three numbers. For all m, n ≥ 1 a homomorphism from C_m to C_n is decided by its value at 0, and each of
+        the n values is allowed if m is a multiple of n, and none otherwise. So there are n homomorphisms or none.
+  - id: dev.alg.structures.homomorphisms.which-keys/agree-where
+    marks: {purpose: known-from-few-values, capability: apply, about: [alg.structures.homomorphisms], needs: [], world: integers,
+      load: 2, belief: Agreement at two numbers without a common factor other than 1 and 2 is agreement everywhere.}
+    form: choice
+    many: true
+    question: Let $f$ and $g$ be two homomorphisms from the group of the integers, with $+$, the change of sign and $0$,
+      to some group. They agree at $6$ and at $10$. What follows, whatever the group is?
+    options:
+    - They agree at $2$.
+    - They agree at all even numbers.
+    - They agree at $15$.
+    - They are equal.
+    notes:
+    - ''
+    - ''
+    - Take the remainders modulo $2$ as the target.
+    - Take the remainders modulo $2$ as the target.
+    answer:
+    - 0
+    - 1
+    explanation: The set on which they agree is a subgroup. It contains $6$ and $10$, so it contains $10 - 6 = 4$ and $6
+      - 4 = 2$, and all even numbers. It need not contain $1$. For example, let the group be the remainders modulo $2$,
+      let $f(x) = 0$, and let $g(x)$ be the remainder of $x$. They agree exactly at the even numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.agree_where
+      scope: For any group, commutative or not, two homomorphisms from the integers that agree at 6 and 10 agree at 4, at
+        2 and at all even numbers, and the set on which they agree is a subgroup. The two maps to the remainders modulo
+        2 in the explanation agree exactly at the even numbers, so not at 1 or 15, and they are not equal.
+- name: undo
+  title: Where does it break?
+  show: 2
+  place: after the refuted claim on ordered sets
+  note: '*Repeat the proof word by word* and stop at the first line that you would not sign. The conclusion is false, so
+    there is such a line.'
+  items:
+  - id: dev.alg.structures.homomorphisms.which-keys/first-bad-line
+    marks: {purpose: a-comparison-has-no-output, capability: explain, about: [grp.order.false-monotone-bijection-is-isomorphism],
+      needs: [], world: orders, load: 2, belief: What holds for operations holds for relations.}
+    form: fault
+    question: 'Let $P$ and $Q$ be ordered sets, let $f : P \to Q$ be a bijection such that $x \le y$ always gives $f(x)
+      \le f(y)$, and let $g$ be the inverse of $f$. Somebody proves that $g$ respects the order, too. Which is the first
+      line that does not follow?'
+    lines:
+    - Let $u \le v$ in $Q$, and put $x = g(u)$ and $y = g(v)$. Then $f(x) \le f(y)$.
+    - Since $f$ respects the order, $x \le y$.
+    - So $g(u) \le g(v)$.
+    - This holds for all $u \le v$ in $Q$. So $g$ respects the order.
+    answer: 1
+    explanation: 'From $f(x) \le f(y)$ nothing follows about $x$ and $y$: the assumption goes in the other direction only.
+      With an operation one could compute with $x$ and $y$ first and then send the result. Here there is nothing to compute,
+      for a comparison is not an element. The numbers $1, 2, 3, 6$ with divisibility, sent to the same numbers with their
+      usual order, show that the line is false: $2 \le 3$, but $2$ does not divide $3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.first_bad_line
+      scope: The first line follows for all ordered sets. The second is false for 1, 2, 3, 6 with divisibility, sent to
+        themselves in their usual order, at 2 and 3, and so is the conclusion. The third line would follow from the second,
+        and the fourth from the third.
+  - id: dev.alg.structures.homomorphisms.which-keys/repair
+    marks: {purpose: a-comparison-has-no-output, capability: apply, about: [grp.order.false-monotone-bijection-is-isomorphism,
+        grp.order.lattice], needs: [], world: orders, load: 3, belief: Finiteness or a total order in the target is enough.}
+    form: choice
+    many: true
+    question: 'Let $f : P \to Q$ be a bijection between two *lattices* that respects the order. Which further condition,
+      taken alone, makes sure that the inverse of $f$ respects the order, too?'
+    options:
+    - $f(x \wedge y) = f(x) \wedge f(y)$ for all $x$ and $y$
+    - Any two elements of $Q$ are comparable.
+    - Any two elements of $P$ are comparable.
+    - $P$ and $Q$ are finite.
+    notes:
+    - ''
+    - Order $1, 2, 3, 6$ by divisibility and then by size.
+    - ''
+    - Order $1, 2, 3, 6$ by divisibility and then by size.
+    answer:
+    - 0
+    - 2
+    explanation: If $f$ respects $\wedge$, it is a bijective homomorphism for this operation, so its inverse respects $\wedge$,
+      and then also the order. If any two elements of $P$ are comparable and $f(x) \le f(y)$, then $x \le y$ or $y \le x$.
+      In the second case $f(y) \le f(x)$ too, so $f(x) = f(y)$ and $x = y$. The other two conditions hold for the divisors
+      $1, 2, 3, 6$ of $6$, ordered by divisibility and sent to themselves in their usual order, and there the inverse fails.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichKeys.lean
+      declaration: Arche.Drills.Items.WhichKeys.repair
+      scope: 'For all lattices the first and the third condition each make the inverse respect the order, and under the
+        first it respects ∧ too. The second and the fourth do not, even together: 1, 2, 3, 6 with divisibility and then
+        in the usual order satisfies both, and the inverse fails.'

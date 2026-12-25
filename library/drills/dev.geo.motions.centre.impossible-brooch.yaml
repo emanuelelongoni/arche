@@ -1,0 +1,387 @@
+owner: dev.geo.motions.centre.impossible-brooch
+piles:
+- name: moves
+  title: Do it, and undo it
+  show: 3
+  place: after the paragraph on the shift hidden in two turns
+  note: '*Angles first, then one point.* Add up the angles to see what sort of map it is. Then follow a point for which
+    some of the moves are easy.'
+  items:
+  - id: dev.geo.motions.centre.impossible-brooch/quarter-and-half
+    marks: {purpose: find-the-hidden-shift, capability: apply, about: [grp.linear.translations-normal-in-euclidean-group],
+      needs: [], world: plane, load: 1, belief: Moves that are undone afterwards leave nothing behind.}
+    form: numbers
+    question: Turn the plane by a quarter of a full turn about $(0, 0)$, against the clock. Then turn it by half a turn
+      about $(1, 0)$. Then undo the quarter turn, by a quarter turn with the clock about $(0, 0)$. Then turn it once more
+      by half a turn about $(1, 0)$. In the end every point has been shifted by the same vector. Which one?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 2
+    - 2
+    explanation: Follow $(0, 0)$. The first move leaves it alone. The half turn sends it to $(2, 0)$. The quarter turn with
+      the clock sends this to $(0, -2)$, and the half turn about $(1, 0)$ sends that to $(2 - 0,\ 0 + 2) = (2, 2)$. As the
+      angles add up to $0°$, all points are shifted by the same vector.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.quarter_and_half
+      scope: The four moves together are the shift by (2, 2) and by no other vector, for every point of the plane, and the
+        way of (0, 0) is as in the explanation. The complex plane, with its distance, is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/third-then-half
+    marks: {purpose: find-the-hidden-shift, capability: recognise, about: [grp.linear.translations-normal-in-euclidean-group],
+      needs: [], world: plane, load: 2, belief: Two turns about different points make a shift.}
+    form: choice
+    question: Turn the plane by $120°$ about a point $P$, and then by $180°$ about another point $Q$, both against the clock.
+      What do the two moves make together?
+    options:
+    - A shift
+    - A turn by $300°$ about a third point
+    - A turn by $300°$ about $Q$
+    - A reflection in the line $PQ$
+    notes:
+    - By which angle are arrows turned?
+    - ''
+    - Where does $Q$ go?
+    - Do two turns turn the plane over?
+    answer: 1
+    explanation: 'Arrows are turned by $120° + 180° = 300°$. So this is no shift, and it does not turn the plane over. It
+      is a turn by $300°$ about some point. That point is not $P$: the first move leaves $P$ alone, and the second does
+      not. And it is not $Q$: if the first move sends $Q$ to $Q'' \ne Q$, then the second sends $Q''$ to a point other than
+      $Q$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.third_then_half
+      scope: For any two different points P and Q the two moves are a turn by 300° about exactly one point, which is neither
+        P nor Q. They are no shift, no turn by 300° about Q, and no reflection in any line. The reasons in the explanation
+        are proved too. The complex plane, with its distance, is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/must-be-unbounded
+    marks: {purpose: find-the-hidden-shift, capability: apply, about: [grp.linear.translations-normal-in-euclidean-group],
+      needs: [], world: plane, load: 2, belief: 'Only shifts make a figure unbounded, and turns and mirrors never do.'}
+    form: choice
+    many: true
+    question: A figure in the plane with at least one point is sent onto itself by the two maps that are named. In which
+      cases is it impossible that the figure is bounded?
+    options:
+    - Quarter turns about two different points
+    - Reflections in two different parallel lines
+    - Reflections in two lines at a right angle
+    - A turn by $72°$ about a point, and a reflection in a line through this point
+    - A turn by $72°$ about a point, and a reflection in a line that does not contain this point
+    notes:
+    - ''
+    - ''
+    - Which figure on squared paper has both?
+    - Think of a regular pentagon
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'A shift that is not $0$, done again and again, carries a point of the figure beyond every border. Quarter
+      turns about two different points: do the first, then the second, then undo the first, then undo the second. A shift
+      that is not $0$ is left. Two parallel mirrors: one after the other they make a shift by twice their distance. In the
+      last case the mirror sends the centre to another point, and the figure also has a turn about that point. As in the
+      first case, a shift is left. The other two cases are found in a square and in a regular pentagon, about their centres.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.must_be_unbounded
+      scope: 'For any figure with at least one point: with two quarter turns about different points, in either direction,
+        with reflections in two different parallel lines, or with a turn by 72° and a reflection in a line that does not
+        contain its centre, it is not bounded. For any two lines at a right angle, and for any point and any line through
+        it, the corners of a square and of a regular pentagon are bounded figures with the two maps. The shifts named in
+        the explanation are proved as stated. The complex plane, with its distance, is the model of the Euclidean plane.'
+- name: parts
+  title: What acts on the shift
+  show: 2
+  place: after the pause on two turns that cannot be exchanged
+  note: '*Follow one point.* For moves that are done one after the other, add up the angles, and see where a point goes
+    that is easy to follow. To test whether two maps can be exchanged, do the same for both orders.'
+  items:
+  - id: dev.geo.motions.centre.impossible-brooch/turned-shift
+    marks: {purpose: conjugate-a-shift, capability: apply, about: [grp.linear.translations-normal-in-euclidean-group], needs: [],
+      world: plane, load: 1, belief: Undoing the turn gives the old shift back.}
+    form: choice
+    question: Do three moves, one after the other. First turn the plane by a quarter turn with the clock about $(0, 0)$.
+      Then shift it by $(1, 0)$, one step to the right. Then turn it by a quarter turn against the clock about $(0, 0)$.
+      The second coordinate points upwards. What do the three moves make together?
+    options:
+    - The shift by $(1, 0)$
+    - The shift by $(0, 1)$
+    - The shift by $(0, -1)$
+    - A quarter turn about another point
+    notes:
+    - Where does $(0, 0)$ go?
+    - ''
+    - In which order are the two turns made?
+    - Add up the angles
+    answer: 1
+    explanation: 'The two quarter turns cancel in what they do to arrows, so a shift is left. Follow $(0, 0)$: it stays,
+      goes to $(1, 0)$, and is turned to $(0, 1)$. So it is the shift by $(0, 1)$. In general the shift by $v$ becomes the
+      shift by $Av$, where $A$ is the last turn.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.turned_shift
+      scope: The three moves are the shift by (0, 1). They are not the shift by (1, 0) or by (0, -1), and no quarter turn
+        about any point in either direction. For every angle and every v, the turn backwards, the shift by v and the turn
+        make the shift by the turned v. The complex plane, with its distance, is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/which-commute
+    marks: {purpose: conjugate-a-shift, capability: recognise, about: [grp.linear.translations-normal-in-euclidean-group],
+      needs: [], world: plane, load: 2, belief: Any two turns can be exchanged.}
+    form: choice
+    many: true
+    question: Two maps can be *exchanged* if they give the same result in both orders. Which pairs of maps of the plane
+      can always be exchanged?
+    options:
+    - Two shifts
+    - A shift and a half turn
+    - Two turns about the same point
+    - Two quarter turns about different points
+    - Reflections in two lines through one point
+    notes:
+    - ''
+    - Push a sheet of paper and turn it, and try the other order
+    - ''
+    - Where does the centre of the first go under the second?
+    - Take two lines at an angle of $45°$
+    answer:
+    - 0
+    - 2
+    explanation: Two shifts add their vectors, in any order. For turns about one point the angles add up. First the shift
+      by $v$ and then a half turn is the same as first the half turn and then the shift by $-v$. So the two orders differ
+      if $v \ne 0$. Turns about different points that both move something can never be exchanged. The reflections in two
+      mirrors through a point $O$ make a turn about $O$ by twice the angle between the mirrors, and in the other order the
+      turn backwards. For two mirrors at $45°$ these are a quarter turn against the clock and one with the clock.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.which_commute
+      scope: 'Any two shifts, and any two turns about the same point, can be exchanged. A shift that is not 0 and a half
+        turn, two quarter turns about different points, and reflections in two lines at 45° can never be exchanged. The
+        general sentences on turns about different points and on two mirrors through one point are proved too. For the shift
+        and the half turn the certificate says: first the shift by v and then the half turn is the same as first the half
+        turn and then the shift by -v. The complex plane, with its distance, is the model of the Euclidean plane.'
+- name: kinds
+  title: Which kind is it?
+  show: 3
+  place: after the table of the four kinds
+  note: '*Two questions.* Does the map turn the plane over? Does it leave a point alone? For the second question solve two
+    equations.'
+  items:
+  - id: dev.geo.motions.centre.impossible-brooch/which-centre
+    marks: {purpose: find-the-kind, capability: apply, about: [grp.zoo.euclidean-plane-classification], needs: [], world: plane,
+      load: 1, belief: A turn followed by a shift has the same centre as before.}
+    form: numbers
+    question: The map $f(x, y) = (2 - y,\ x)$ of the plane is a turn. About which point?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 1
+    - 1
+    explanation: The centre is the point that $f$ leaves alone. From $x = 2 - y$ and $y = x$ we get $x = y = 1$. The part
+      without the shift sends $(1, 0)$ to $(0, 1)$ and $(0, 1)$ to $(-1, 0)$. So it is a quarter turn against the clock.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.which_centre
+      scope: The map is a turn about (1, 1), by a quarter turn against the clock, and a turn about no other point. (1, 1)
+        is the only point that it leaves alone, and the images of the two arrows are as stated. The complex plane, with
+        its distance, is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/which-kind
+    marks: {purpose: find-the-kind, capability: recognise, about: [grp.zoo.euclidean-plane-classification], needs: [], world: plane,
+      load: 1, belief: A map with a minus sign is a reflection.}
+    form: choice
+    question: What kind of map of the plane is $f(x, y) = (x + 3,\ 2 - y)$?
+    options:
+    - A reflection in a line
+    - A half turn about a point
+    - A reflection in a line, followed by a shift along this line that is not $0$
+    - A shift
+    notes:
+    - Which points does it leave alone?
+    - What does it do with the arrow $(1, 0)$?
+    - ''
+    - What does it do with the arrow $(0, 1)$?
+    answer: 2
+    explanation: 'The map turns the plane over, since the first coordinate keeps its direction and the second changes it.
+      No point is left alone, since $x + 3 \ne x$. So it is a glide: the reflection in the line $y = 1$, followed by the
+      shift by $(3, 0)$ along this line.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.which_kind
+      scope: The map is a glide, and it is no reflection, no turn about any point by any angle, and no shift. It is the
+        reflection in the line y = 1 followed by the shift by (3, 0), and it leaves no point alone. The complex plane, with
+        its distance, is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/twice-a-glide
+    marks: {purpose: find-the-kind, capability: apply, about: [grp.zoo.euclidean-plane-classification], needs: [], world: plane,
+      load: 2, belief: A map that turns the plane over is undone if it is done twice.}
+    form: numbers
+    question: The map $f(x, y) = (y + 4,\ x + 2)$ of the plane is done twice, one after the other. The result is a shift.
+      By which vector?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 6
+    - 6
+    explanation: We have $f(f(x, y)) = ((x + 2) + 4,\ (y + 4) + 2) = (x + 6,\ y + 6)$. So $f$ is no reflection, as a reflection
+      done twice moves nothing. It is a reflection in a line with the direction $(1, 1)$, followed by the shift by $(3,
+      3)$ along this line, half of $(6, 6)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.twice_a_glide
+      scope: The map done twice is the shift by (6, 6) and by no other vector. It is no reflection, since every reflection
+        done twice moves nothing. It is the reflection in a line in the direction (1, 1), followed by the shift by (3, 3)
+        along it. The complex plane, with its distance, is the model of the Euclidean plane.
+- name: middle
+  title: One point for all
+  show: 2
+  place: after the short answer to the customer
+  note: '*Look for the point that stays.* An average helps when you know where one point goes under every map. A mirror
+    leaves alone its own points, and no others.'
+  items:
+  - id: dev.geo.motions.centre.impossible-brooch/four-images
+    marks: {purpose: find-the-centre-of-a-group, capability: apply, about: [geo.plane.finite-group], needs: [], world: plane,
+      load: 1, belief: One must know the maps to find the point.}
+    form: numbers
+    question: A group consists of four maps of the plane that keep distances. They send a point $X$ to $(4, 2)$, $(1, 3)$,
+      $(0, 0)$ and $(3, -1)$, one map to each. Find a point that all four maps leave alone.
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - 2
+    - 1
+    explanation: 'Take the average of the four points: $\left(\frac{4 + 1 + 0 + 3}4,\ \frac{2 + 3 + 0 - 1}4\right) = (2,
+      1)$. If one does another map of the group after the four, one gets the same four maps in another order. So each map
+      only exchanges the four points with each other. It keeps averages, and so it leaves $(2, 1)$ alone. If a second point
+      stayed, each map would move nothing or be the reflection in the line through the two points. Then $X$ would have at
+      most two images. So there is no second such point.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.four_images
+      scope: For every group of four maps of the plane that keep distances, and every point X with these four images, the
+        point (2, 1) is left alone by all four maps, and no other point is. Each map only exchanges the four points with
+        each other, maps that keep distances keep averages, the four points are not on one line, and there is such a group.
+        The complex plane, with its distance, is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/mirror-and-half-turn
+    marks: {purpose: find-the-centre-of-a-group, capability: recognise, about: [geo.plane.finite-group], needs: [], world: plane,
+      load: 2, belief: The mirrors of a figure need not go through the centre of its turns.}
+    form: choice
+    question: A figure in the plane has only finitely many symmetries. Among them are the half turn about a point $P$ and
+      the reflection in a line $\ell$. What follows? (A symmetry is a map of the plane that keeps distances and sends the
+      figure onto itself.)
+    options:
+    - $P$ lies on $\ell$
+    - $P$ does not lie on $\ell$
+    - The figure has exactly four symmetries
+    - Nothing about where $P$ and $\ell$ lie
+    notes:
+    - ''
+    - Which point do both maps leave alone?
+    - Could a figure with a quarter turn also have these two?
+    - What do we know about a finite group of such maps?
+    answer: 0
+    explanation: For a finite group of maps that keep distances there is a point that all of them leave alone. The half
+      turn leaves only $P$ alone, so it is $P$. The reflection leaves alone only the points of $\ell$. So $P$ is on $\ell$.
+      (If $P$ were not on $\ell$, the figure would also have a half turn about the mirror image of $P$. The two half turns
+      make a shift, and its repetitions are infinitely many symmetries.)
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.mirror_and_half_turn
+      scope: For every figure with finitely many symmetries that has the half turn about P and the reflection in a line,
+        P lies on the line. There are such figures with 4 and with 8 symmetries, so the number does not follow. If P is
+        not on the line, the figure has the half turn about the mirror image of P, a shift that is not 0, and infinitely
+        many symmetries. The complex plane, with its distance, is the model of the Euclidean plane.
+- name: catalogue
+  title: Reading the catalogue
+  show: 3
+  place: after the table of brooches
+  note: '*Count the turns first.* The one that moves nothing is among them. Only then ask whether there is a mirror.'
+  items:
+  - id: dev.geo.motions.centre.impossible-brooch/two-angles
+    marks: {purpose: list-the-symmetries, capability: apply, about: [grp.linear.finite-subgroups-of-o2], needs: [], world: plane,
+      load: 2, belief: The number of turns is the larger of the two numbers 5 and 4.}
+    form: numbers
+    question: A figure in the plane has finitely many symmetries. The turns by $72°$ and by $90°$ about its centre are among
+      them. What is the least number of turns that it can have, the turn by $0°$ included? (A symmetry is a map of the plane
+      that keeps distances and sends the figure onto itself.)
+    rows:
+    - number of turns
+    answer:
+    - 20
+    explanation: 'Do the turn by $90°$ once and the turn by $72°$ once backwards: this is a turn by $18°$. It makes $\frac{360}{18}
+      = 20$ turns. As $72 = 4 \cdot 18$ and $90 = 5 \cdot 18$, these $20$ turns are enough, and a regular polygon with $20$
+      sides has them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.two_angles
+      scope: Among the figures with finitely many symmetries that have the turns by 72° and by 90° about the same point,
+        the least number of turns, the one by 0° included, is 20. It is reached by the corners of a regular polygon with
+        20 corners, and the steps with the turn by 18° are as in the explanation. The complex plane, with its distance,
+        is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/five-mirrors
+    marks: {purpose: list-the-symmetries, capability: apply, about: [grp.linear.finite-subgroups-of-o2], needs: [], world: plane,
+      load: 1, belief: The number of mirrors and the number of turns have nothing to do with each other.}
+    form: numbers
+    question: A figure in the plane has finitely many symmetries. Exactly $5$ of them are reflections. How many symmetries
+      does it have in all, the map that moves nothing included? (A symmetry is a map of the plane that keeps distances and
+      sends the figure onto itself.)
+    rows:
+    - number of symmetries
+    answer:
+    - 10
+    explanation: 'If a finite group of maps of the plane that keep distances contains a reflection $s$, it has as many reflections
+      as turns: if one does $s$ and then a turn of the group, one gets a reflection, and each reflection of the group arises
+      exactly once in this way. So there are $5$ turns, the one by $0°$ included, and $5$ reflections.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.five_mirrors
+      scope: Every figure with finitely many symmetries, exactly 5 of which are reflections, has 10 symmetries and 5 turns,
+        and the corners of a regular pentagon are such a figure. In every finite group of maps of the plane that keep distances,
+        doing a reflection and then each turn gives each reflection exactly once. The complex plane, with its distance,
+        is the model of the Euclidean plane.
+  - id: dev.geo.motions.centre.impossible-brooch/six-symmetries
+    marks: {purpose: list-the-symmetries, capability: recognise, about: [grp.linear.finite-subgroups-of-o2], needs: [],
+      world: plane, load: 1, belief: Any number of mirrors can be added to given turns.}
+    form: choice
+    many: true
+    question: A figure in the plane has exactly $6$ symmetries. The map that moves nothing is one of them, and we count
+      it as a turn. Which of these are possible? (A symmetry is a map of the plane that keeps distances and sends the figure
+      onto itself.)
+    options:
+    - $6$ turns and no reflection
+    - $4$ turns and $2$ reflections
+    - $3$ turns and $3$ reflections
+    - $2$ turns and $4$ reflections
+    - $1$ turn and $5$ reflections
+    notes:
+    - ''
+    - How many reflections does one get from one of them and the $4$ turns?
+    - ''
+    - Do one of the reflections, and then each of the $4$. How many different turns do you get?
+    - What do two different reflections make together?
+    answer:
+    - 0
+    - 2
+    explanation: There are $m$ turns and either no reflection or $m$ of them. For $6$ symmetries this gives $6$ turns, or
+      $3$ turns and $3$ reflections. A pinwheel with six wings has the first, a triangle with equal sides has the second.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ImpossibleBrooch.lean
+      declaration: Arche.Drills.Items.ImpossibleBrooch.six_symmetries
+      scope: The figures with exactly 6 symmetries have either 6 turns and no reflection or 3 turns and 3 reflections, and
+        both occur, so the other three options are impossible. The first is shown by a pinwheel in which each of the six
+        wings is a pair of points, the second by the corners of a triangle with equal sides. The complex plane, with its
+        distance, is the model of the Euclidean plane.

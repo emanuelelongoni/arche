@@ -1,0 +1,134 @@
+/* Benches for the readings on motion: swings, clicks, decks, boat. */
+.motion {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.motion svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 14px auto;
+  overflow: visible;
+}
+.motion__two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 8px 24px;
+  align-items: center;
+}
+.motion__set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.motion__set label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+}
+.motion select,
+.motion__table input {
+  padding: 3px 4px;
+  font: inherit;
+  color: inherit;
+  background: var(--air);
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+.motion select {
+  max-width: 100%;
+}
+.motion__table input {
+  width: 5em;
+}
+.motion__slides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+.motion__slide {
+  display: grid;
+  gap: 2px;
+}
+.motion__set .motion__slide {
+  width: 100%;
+}
+.motion__slide input {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--canopy);
+}
+.motion__do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.page .motion :is(.motion__do, .motion__say) {
+  margin: 10px 0 0;
+}
+.motion__do button {
+  min-height: 36px;
+  padding: 4px 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--canopy);
+  color: var(--canopy-fg);
+  font: inherit;
+  cursor: pointer;
+}
+.motion__do button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.motion__do span {
+  flex: 1 1 220px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.page .motion__table,
+.motion__table {
+  width: 100%;
+  margin: 12px 0 0;
+  border-collapse: collapse;
+}
+.page .motion__table :is(th, td),
+.motion__table :is(th, td) {
+  padding: 5px 12px 5px 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+.motion__table thead th {
+  font-size: 13.5px;
+  color: var(--ink-4);
+}
+.motion__table small {
+  display: block;
+  font-size: 13px;
+  color: var(--miss);
+}
+.motion__table [data-kept] small {
+  color: var(--ink-3);
+}
+.motion__dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--canopy);
+}
+.motion__dot[data-pale] {
+  background: var(--moss);
+}
+@media (max-width: 620px) {
+  .motion__two {
+    grid-template-columns: 1fr;
+  }
+}

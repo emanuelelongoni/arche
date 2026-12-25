@@ -1,0 +1,69 @@
+owner: dev.phys.observers.free-fall.below-decks
+piles:
+- name: agree
+  title: Do they agree?
+  show: 1
+  place: after what all observers agree on
+  note: '*Put yourself into two trains.* A sentence that names a place at two different times, or a speed, needs somebody
+    who says it. A sentence about one moment, or about a change of velocity, does not.'
+  items:
+  - id: dev.phys.observers.free-fall.below-decks/on-what-they-agree
+    marks: {purpose: what-observers-share, capability: recognise, about: [phys.observers.galilei], needs: [], world: trains,
+      load: 2, belief: Rest and speed are properties of a body.}
+    form: choice
+    many: true
+    question: Two observers use the same clock and the same metre, and each moves steadily, as seen by the other. They may
+      move relative to each other. About which kinds of statement will they always agree?
+    options:
+    - A body was at the same place at two different times.
+    - Two bodies touched each other at a certain moment.
+    - At a certain moment two bodies were seven metres apart.
+    - Of two bodies one is faster than the other.
+    - The velocity of a body changed within a certain second by three metres per second to the east.
+    - The path of a body is a straight line.
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'If one observer finds an event at $x$ at the time $t$, the other finds it at $x + tw + b$. Between two
+      events at the same time the shift is the same for both, in particular whether it is $0$. At two different times $tw$
+      differs, so "the same place" is lost. A speed changes with the observer: of two bodies with the velocities $1$ and
+      $2$ the first is the faster one for somebody for whom they are $-3$ and $-2$. A change of velocity is a difference,
+      in which $w$ cancels. A ball that falls straight down for one observer flies in a curve for another.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BelowDecks.lean
+      declaration: Arche.Drills.Items.BelowDecks.on_what_they_agree
+      scope: To be written.
+- name: again
+  title: Let it fall once more
+  show: 1
+  place: after the fall that begins again
+  note: '*Three parts.* What has fallen until now, what the steady lift adds, and the first fall once more. The sum must
+    agree with the square of the whole time.'
+  items:
+  - id: dev.phys.observers.free-fall.below-decks/three-parts
+    marks: {purpose: fall-from-a-lift, capability: apply, about: [phys.observers.free-fall], needs: [], world: fall, load: 2,
+      belief: Seen from the lift the stone goes on as fast as before.}
+    form: numbers
+    question: A stone falls from rest, and its way is proportional to the square of the time. In the first second it falls
+      $5$ metres. At the end of the second second a lift passes it with exactly the velocity that the stone has at this
+      moment. The lift keeps this velocity. How many metres are these ways?
+    rows:
+    - the way of the stone in the first two seconds
+    - the way of the lift in the third second
+    - the way of the stone relative to the lift in the third second
+    - the way of the stone in the first three seconds
+    answer:
+    - 20
+    - 20
+    - 5
+    - 45
+    explanation: The way is $5t^2$ and the velocity $10t$. So it is $20$ metres after two seconds, and the lift has $20$
+      metres per second. From the lift the stone falls in one second as it did in its first second, $5$ metres. The sum
+      is $20 + 20 + 5 = 45 = 5\cdot3^2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BelowDecks.lean
+      declaration: Arche.Drills.Items.BelowDecks.three_parts
+      scope: To be written.

@@ -1,0 +1,69 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"One collision, seen from a boat"'
+  claim: Two equal bodies on a line have the velocities v_1 and v_2. Let a rule R give the velocities after the collision for each pair, with R(v_1 + u,
+    v_2 + u) = R(v_1, v_2) + (u, u) for all real u, and R(v, -v) = (-v, v) for all real v. Then R(v_1, v_2) = (v_2, v_1) for all v_1, v_2.
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim1.lean
+    declaration: Arche.Developments.FromABoat.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"When the balls are not equal"'
+  claim: For the masses 3 and 1 with the velocities 1, -1 before and 0, 2 after, the sum of mass times speed is 4 before and 2 after; if 1 is added to all
+    velocities, it is 6 before and 6 after. The energy half the sum of m v² is 2 before and after.
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim2.lean
+    declaration: Arche.Developments.FromABoat.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Everything turns round in the right boat"'
+  claim: Let m_1, m_2 > 0 and v_1, v_2 be real and c the common velocity (m_1 v_1 + m_2 v_2)/(m_1 + m_2). It is the only u such that m_1 (v_1 - u) + m_2
+    (v_2 - u) = 0. If two bodies have opposite momenta p, -p and afterwards p', -p' with p²/(2 m_1) + p²/(2 m_2) = p'²/(2 m_1) + p'²/(2 m_2), then p' =
+    p or p' = -p. The map (v_1, v_2) -> (2c - v_1, 2c - v_2) is linear, keeps the momentum m_1 v_1 + m_2 v_2, and applied twice is the identity.
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim3.lean
+    declaration: Arche.Developments.FromABoat.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Momentum, with nothing in front of you"'
+  claim: Let finitely many masses m_i > 0 and velocities v_i, v'_i in the reals be given. If the sums of m_i (v_i + u)²/2 and m_i (v'_i + u)²/2 agree for
+    two different values of u, then the sums of m_i v_i and m_i v'_i agree, and then the energies agree for all u.
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim4.lean
+    declaration: Arche.Developments.FromABoat.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"The tennis ball" with loss'
+  claim: Let 0 < m, 0 < M. After the bounce the big ball has the velocity a v with a > 0 and the small one -v, with v > 0. If momentum is kept and the relative
+    velocity is multiplied by -e with 0 <= e <= 1, the small ball leaves with ((M a - m) + e M (a + 1))/(M + m) times v. For M = 600, m = 58, a = 0.75,
+    e = 0.8 the square of the factor lies between 3.50 and 3.51, and for a = e = 1 between 7.00 and 7.01.
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim5.lean
+    declaration: Arche.Developments.FromABoat.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"Who paid for the fuel?"'
+  claim: For a car of 1000 kilograms the kinetic energy grows by 600000 joules from 20 to 40 metres per second, and by 200000 from 0 to 20. If the Earth
+    has the mass M > 0 and the car gains the momentum 20000 which the Earth loses, then the energy of car and Earth together grows by the same number for
+    every steady observer, and for an observer for whom the Earth has the velocity -20 its energy grows by 400000 + 20000²/(2M).
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim6.lean
+    declaration: Arche.Developments.FromABoat.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"Thirty-one clicks"'
+  claim: Let 0 < m, 0 < M, θ = arctan √(m/M). Start with the velocities V = -1, v = 0. While v > V the two bodies collide, and the pair (V, v) is reflected
+    in the common velocity; while v < 0 (and v <= V) the small one meets the wall, and v becomes -v; if 0 <= v <= V there is no further collision. In the
+    plane with the point (√M V, √m v) the first is the reflection in the line of angle θ, the second the reflection in the first axis. The n-th collision
+    (n >= 1) takes place if and only if nθ < π. For M = m there are exactly 3 collisions, for M = 100 m exactly 31.
+  lean:
+    path: lean/Arche/Developments/FromABoat/Claim7.lean
+    declaration: Arche.Developments.FromABoat.Claim7.certificate
+    scope: To be written.
+    status: open

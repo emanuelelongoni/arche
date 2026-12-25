@@ -132,7 +132,7 @@ Let the dimensions of $n$ quantities span a space of dimension $r$. Then there a
 
 This is usually called [Buckingham's theorem][^buckingham]. For the swing with $T$, $l$, $g$, $m$ and $d$ there are $5 - 3 = 2$ of them, for instance $T\sqrt{g/l}$ and $\frac dl$. An experiment with a thin thread and small keys has to find out one function of one number. Without the theorem it would have to vary four quantities.
 
-[^buckingham]: *Reported.* Edgar Buckingham gave it this form in 1914, in [a paper that is free to read](https://doi.org/10.1103/PhysRev.4.345). The way of thinking is older.
+[^buckingham]: *Reported.* Edgar Buckingham gave it this form in 1914, in the paper [*On physically similar systems*](https://doi.org/10.1103/PhysRev.4.345). The way of thinking is older.
 
 ::drills names
 

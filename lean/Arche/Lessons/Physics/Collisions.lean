@@ -257,4 +257,21 @@ theorem stacked {m M v : ℝ} (hm : 0 < m) (hM : m ≤ M) (hv : 0 < v) :
     have two : (3 * (3 * m) - m) / (3 * m + m) = 2 := by field_simp; ring
     exact ⟨by rw [two], fun k h hh => by rw [two, hh]; ring⟩
 
+/-- The number `9` in part (b) is the best one: for every `r < 9` there are masses `0 < m ≤ M` for which
+the small ball rises to more than `r` times the height. -/
+theorem stacked_best {r : ℝ} (hr : r < 9) :
+    ∃ m M : ℝ, 0 < m ∧ m ≤ M ∧ r < ((3 * M - m) / (M + m)) ^ 2 := by
+  -- With `m = 1` the factor is `3 - 4 / (M + 1)`, and its square is more than `9 - 24 / (M + 1)`.
+  have hd : 0 < 9 - r := by linarith
+  refine ⟨1, 24 / (9 - r) + 1, one_pos, by linarith [div_pos (by norm_num : (0 : ℝ) < 24) hd], ?_⟩
+  set q := 24 / (9 - r) with hq
+  have hq0 : 0 < q := div_pos (by norm_num) hd
+  have h24 : q * (9 - r) = 24 := by rw [hq]; field_simp
+  have form : (3 * (q + 1) - 1) / (q + 1 + 1) = 3 - 4 / (q + 2) := by field_simp; ring
+  have small : 24 / (q + 2) < 9 - r := by rw [div_lt_iff₀ (by positivity)]; nlinarith
+  have e : 24 / (q + 2) = 6 * (4 / (q + 2)) := by ring
+  have pos : 0 < 4 / (q + 2) := by positivity
+  rw [form]
+  nlinarith [sq_nonneg (4 / (q + 2))]
+
 end Arche.Lessons.Physics.Collisions

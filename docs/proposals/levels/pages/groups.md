@@ -2279,7 +2279,7 @@ Because in a free group something is always left that nothing can cancel. A word
 
 1. **Which small exponents are safe?** 2 atoms.
 2. **Why are groups of matrices no counterexamples?** 2 atoms.
-   - *Needs, traced:* [What is a completion?](rings.md#completion) · [Why does one more variable do no harm?](rings.md#noetherian) · [Why are maximal ideals points?](rings.md#nullstellensatz)
+   - *Needs, traced:* [What is a completion?](rings.md#completion) · [Can infinitely many equations say more than finitely many?](rings.md#noetherian) · [Why are maximal ideals points?](rings.md#nullstellensatz)
    - *Missing, proof:* Groups of exponent 3 and of exponent 4 with finitely many generators are finite. grp.free.burnside-small-exponents quotes both; exponent 3 has a short proof.
 3. **How does a short list of relations leave an infinite group?** 4 atoms.
    - *Needs, traced:* [When can $n$ words replace the $n$ letters?](#free) · [What do the maximal subgroups of a $p$-group meet in?](#p-groups) · [What is the largest group that obeys given relations?](#presentations)

@@ -1,0 +1,58 @@
+id: x.ring.climb.test-sets.solution
+kind: solution
+cluster: ring-climb
+status: draft
+title: Compare lengths, then cancel
+gist: Equal products with factors of equal length have equal factors, and this finds the letters behind two or three
+  short words.
+body: |-
+  *The answer*
+
+  (a) $aa$ and $bb$. (b) $ab$ and $aab$. (c) $b$ and $aba$. (d) $abaab$.
+
+  *The argument*
+
+  If $pq=p'q'$ for words and $p$ and $p'$ have the same length, then $p=p'$ and $q=q'$.
+
+  *Step 1.* In (a) agreement on $aa$ and $bb$ is enough. From $g(a)g(a)=h(a)h(a)$ we see that $g(a)$ and $h(a)$ have the same length, so they are equal. The same holds for $b$. So $g=h$.
+
+  *Step 2.* In (b) agreement on $ab$ and $aab$ is enough. Let $W=g(ab)=h(ab)$. Then $g(a)W=g(aab)=h(aab)=h(a)W$. So $g(a)$ and $h(a)$ have the same length and are equal, and by $g(a)g(b)=h(a)h(b)$ also $g(b)=h(b)$.
+
+  *Step 3.* In (c) agreement on $b$ and $aba$ is enough. Then $g(b)=h(b)$, and $g(a)g(b)g(a)=h(a)h(b)h(a)$ shows that $g(a)$ and $h(a)$ have the same length. So they are equal.
+
+  *Step 4.* In (d) the word is $abaab$. In each step the larger row shows the letter, and its inverse subtracts the smaller row from it.
+  $$\begin{pmatrix}7&5\\4&3\end{pmatrix}\xrightarrow a\begin{pmatrix}3&2\\4&3\end{pmatrix}\xrightarrow b\begin{pmatrix}3&2\\1&1\end{pmatrix}\xrightarrow a\begin{pmatrix}2&1\\1&1\end{pmatrix}\xrightarrow a\begin{pmatrix}1&0\\1&1\end{pmatrix}\xrightarrow b\begin{pmatrix}1&0\\0&1\end{pmatrix}\qquad\blacksquare$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.climb.test-sets
+requires:
+- atom: ring.climb.words-as-matrices
+  capability: apply
+  reason: The larger row shows the first letter.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) agreement on $aa$ and $bb$ is enough.
+  title: Long words
+- id: s2
+  output: In (b) agreement on $ab$ and $aab$ is enough.
+  title: One letter at the end
+- id: s3
+  output: In (c) agreement on $b$ and $aba$ is enough.
+  title: One letter in the middle
+- id: s4
+  output: In (d) the word is $abaab$.
+  title: A matrix as a word
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/TestWords.lean
+  declaration: Arche.Lessons.Next.N9Climb.TestWords.test_sets
+  scope: All four parts, by the steps of the prose. In (a), (b) and (c) the two words named lie in the set, and
+    codes that agree on them are equal, by comparing lengths and cancelling. In (d) a word has the given matrix
+    exactly if it is abaab; it is read off letter by letter from the larger row, with the matrices of the displayed
+    chain.

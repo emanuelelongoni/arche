@@ -1,0 +1,194 @@
+owner: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime
+piles:
+- name: squares-that-are-one
+  title: Which squares are one
+  show: 1
+  place: after the place where primality is used
+  note: '*Try, do not guess.* For a modulus that is not a prime the number of solutions may be larger than two, but it need
+    not be. Write down the residues and try them.'
+  items:
+  - id: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/squares-that-are-one
+    marks: {purpose: solutions-of-x-squared, capability: apply, about: [grp.foundations.false-units-mod-n-cyclic], needs: [],
+      world: Z/n, load: 2, belief: 'If the modulus is not a prime, there are always more than two solutions.'}
+    form: numbers
+    question: How many residues $x$ satisfy $x^2 = 1$ modulo each of these numbers?
+    rows:
+    - $2$
+    - $9$
+    - $12$
+    - $24$
+    answer:
+    - 1
+    - 2
+    - 4
+    - 8
+    explanation: 'Modulo $2$ only $1$. Modulo $9$ the residues $1$ and $8$. Modulo $12$ the residues $1, 5, 7, 11$. Modulo
+      $24$ all eight numbers without a common divisor with $24$ except $1$: $1, 5, 7, 11, 13, 17, 19, 23$. So for some moduli
+      there are only two solutions, although the modulus is not a prime.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnitsOfAPrime.lean
+      declaration: Arche.Drills.Items.UnitsOfAPrime.squares_that_are_one
+      scope: The four numbers of solutions, the solutions named in the explanation, and that modulo 24 they are exactly
+        the residues without a common divisor with 24 except 1.
+- name: few-roots
+  title: Degree and roots
+  show: 2
+  place: after the proof that splits off a root
+  note: '*The degree modulo $p$.* First leave out what is $0$ modulo $p$. Then each root $r$ gives a factor $x - r$, and
+    the degree of what is left goes down by one.'
+  items:
+  - id: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/degree-modulo-seven
+    marks: {purpose: degree-modulo-p, capability: apply, about: [grp.foundations.root-bound-mod-p], needs: [], world: Z/p,
+      load: 1, belief: The degree as written gives the bound.}
+    form: numbers
+    question: Work modulo $7$, and leave out all terms whose coefficient is a multiple of $7$. The degree of what remains
+      is a bound for the number of roots modulo $7$. What is this bound?
+    rows:
+    - $14X^3 + 3X^2 + 7X + 1$
+    - $X^5 - 6X^4$
+    - $21X^4 + 7X + 3$
+    answer:
+    - 2
+    - 5
+    - 0
+    explanation: 'What remains is $3X^2 + 1$, then $X^5 + X^4$, then the constant $3$. The bound is the degree $2$, $5$
+      and $0$. A constant that is not $0$ has no root. The bound need not be reached: $X^5 + X^4 = X^4(X + 1)$ has only
+      the roots $0$ and $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnitsOfAPrime.lean
+      declaration: Arche.Drills.Items.UnitsOfAPrime.degree_modulo_seven
+      scope: What remains of each of the three integer polynomials modulo 7, and its degree. For every prime the degree
+        of what remains, if something remains, bounds the number of roots. The constant 3 has no root, and X^5 + X^4 has
+        only the roots 0 and 6.
+  - id: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/from-three-roots
+    marks: {purpose: polynomial-from-its-roots, capability: apply, about: [grp.foundations.root-bound-mod-p.proof-split-off-one-root],
+      needs: [], world: Z/p, load: 2, belief: The roots do not determine the other values.}
+    form: numbers
+    question: A polynomial $f$ of degree $3$ with leading coefficient $1$ has the roots $1$, $2$ and $4$ modulo $7$. Find
+      these values modulo $7$, each as a number from $0$ to $6$.
+    rows:
+    - $f(0)$
+    - $f(3)$
+    answer:
+    - 6
+    - 5
+    explanation: 'Split off the three roots, one after the other: $f(x) = (x - 1)(x - 2)(x - 4)$ modulo $7$. So $f(0) =
+      -8 = 6$ and $f(3) = 2 \cdot 1 \cdot (-1) = -2 = 5$. In fact $f(X) = X^3 - 1$ modulo $7$, for this polynomial has the
+      same degree, leading coefficient and roots.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnitsOfAPrime.lean
+      declaration: Arche.Drills.Items.UnitsOfAPrime.from_three_roots
+      scope: 'For every polynomial with integer coefficients, degree 3, leading coefficient 1 and the roots 1, 2 and 4 modulo
+        7: it is (X - 1)(X - 2)(X - 4) = X^3 - 1 modulo 7, with the value 6 at 0 and 5 at 3. In every field, as many different
+        roots as the degree determine a polynomial up to a constant factor.'
+- name: one-generates
+  title: Work in the exponents
+  show: 2
+  place: after the primitive roots modulo eleven
+  note: '*Products become sums.* When you know one primitive root modulo a prime $p$, write every unit as a power of it.
+    An equation between products turns into an equation between exponents, which count modulo $p - 1$.'
+  items:
+  - id: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/primitive-roots-modulo-thirteen
+    marks: {purpose: find-primitive-roots, capability: apply, about: [grp.foundations.primitive-root-mod-p, grp.foundations.generators-of-cyclic],
+      needs: [], world: Z/p, load: 2, belief: A prime number generates the units.}
+    form: choice
+    many: true
+    question: The powers of $2$ modulo $13$ are $2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1$. Which of these numbers also have
+      all twelve as powers?
+    options:
+    - $3$
+    - $5$
+    - $6$
+    - $10$
+    - $11$
+    notes:
+    - $3^3 = 27$.
+    - $5^2 = 25 = -1$.
+    - ''
+    - It is $2^{10}$, and $10$ is even.
+    - ''
+    answer:
+    - 2
+    - 4
+    explanation: $2^k$ generates the group of twelve units exactly when $k$ and $12$ have no common divisor except $1$,
+      so for $k = 1, 5, 7, 11$. These are the numbers $2, 6, 11, 7$. The number $3 = 2^4$ has order $3$, $5 = 2^9$ has order
+      $4$, and $10 = 2^{10}$ has order $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnitsOfAPrime.lean
+      declaration: Arche.Drills.Items.UnitsOfAPrime.primitive_roots_modulo_thirteen
+      scope: The list of powers of 2, and for each of the five numbers whether all twelve units are among its powers. For
+        every k, 2^k has all units as powers exactly when k and 12 have no common divisor except 1. The orders of 3, 5 and
+        10.
+  - id: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/solve-in-the-exponents
+    marks: {purpose: solve-in-the-exponents, capability: apply, about: [grp.foundations.primitive-root-mod-p], needs: [],
+      world: Z/p, load: 2, belief: An equation $x^d = a$ has $d$ solutions.}
+    form: numbers
+    question: The powers of $2$ modulo $11$ are $2, 4, 8, 5, 10, 9, 7, 3, 6, 1$. How many residues $x$ satisfy each equation
+      modulo $11$?
+    rows:
+    - $x^2 = 3$
+    - $x^2 = 2$
+    - $x^3 = 2$
+    - $x^5 = 1$
+    answer:
+    - 2
+    - 0
+    - 1
+    - 5
+    explanation: Write $x = 2^k$ with $k$ modulo $10$; $x = 0$ solves none of the equations. As $3 = 2^8$, the first says
+      $2k = 8$ modulo $10$, so $k = 4$ or $9$. The second says $2k = 1$ modulo $10$, which is impossible. The third says
+      $3k = 1$ modulo $10$, so $k = 7$ and $x = 7$. The last says that $5k$ is a multiple of $10$, so $k$ is even, and there
+      are five such $k$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnitsOfAPrime.lean
+      declaration: Arche.Drills.Items.UnitsOfAPrime.solve_in_the_exponents
+      scope: The list of powers of 2 and the four numbers of solutions modulo 11. For every k, each equation in x = 2^k
+        is the stated equation for k modulo 10, with the stated solutions. For every prime p and every primitive root the
+        exponents count modulo p - 1.
+- name: must-be-cyclic
+  title: Three hypotheses
+  show: 1
+  place: after the identity fails for the quaternions
+  note: '*Finite, commutative, and a product is $0$ only if a factor is.* The proof needs all three. When you meet a group
+    of numbers, check them in turn. If one is missing, the group may still be cyclic, but the proof does not show it.'
+  items:
+  - id: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/which-groups-of-numbers
+    marks: {purpose: finite-groups-in-a-field, capability: recognise, about: [grp.abelian.finite-subgroup-of-field-cyclic],
+      needs: [], world: several, load: 3, belief: Every group of numbers is cyclic.}
+    form: choice
+    many: true
+    question: Which of these groups, with multiplication, are cyclic?
+    options:
+    - any finite group of nonzero rational numbers
+    - the nonzero elements of a field with $49$ elements
+    - the units modulo $21$
+    - the residues modulo $101$ without $0$
+    - all nonzero rational numbers
+    notes:
+    - ''
+    - ''
+    - Compute $8^2$ and $13^2$.
+    - ''
+    - A power of the generator is $-1$. What does this say about the generator?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The rational numbers and the residues modulo $101$ form fields, and in a field every finite group of nonzero
+      elements is cyclic. The first group is just $\lbrace 1 \rbrace$ or $\lbrace 1, -1 \rbrace$. Modulo $21$ the residues
+      $1$, $8$, $13$ and $20$ all have the square $1$, and a cyclic group has at most two such elements. The nonzero rational
+      numbers are not cyclic: if $g^k = -1$, then $k \neq 0$ and $g^{2k} = 1$, so $g$ is $1$ or $-1$, and $2$ is not among
+      its powers.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/UnitsOfAPrime.lean
+      declaration: Arche.Drills.Items.UnitsOfAPrime.which_groups_of_numbers
+      scope: Every finite group of nonzero rational numbers is {1} or {1, -1}. In every field a finite group of nonzero
+        elements is cyclic, so also for every field with 49 elements (one exists) and modulo 101. The units modulo 21 and
+        the nonzero rational numbers are not cyclic. A cyclic group, finite or not, has at most two elements with the square
+        1.

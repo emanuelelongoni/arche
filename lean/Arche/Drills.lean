@@ -75,6 +75,11 @@ import Arche.Drills.Items.Colourings
 import Arche.Drills.Items.Conjugates
 import Arche.Drills.Items.Commuting
 import Arche.Drills.Items.ClassesInNormal
+import Arche.Drills.Items.MultiplyAndMeet
+import Arche.Drills.Items.OneOtherCoset
+import Arche.Drills.Items.SmallIndex
+import Arche.Drills.Items.SmallestPrime
+import Arche.Drills.Items.DoubleCosets
 import Arche.Drills.Items.EveryTransitive
 import Arche.Drills.Items.KernelIsTheCore
 import Arche.Drills.Items.ConjugateSubgroups
@@ -96,3 +101,12 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.ComeBack
+import Arche.Drills.Items.Circles
+import Arche.Drills.Items.TwoOrders
+import Arche.Drills.Items.SubgroupsOfAQuotient
+import Arche.Drills.Items.SecondAndThird
+import Arche.Drills.Items.OneChoice
+import Arche.Drills.Items.CountComplements
+import Arche.Drills.Items.NoCopyInside
+import Arche.Drills.Items.SameTwist

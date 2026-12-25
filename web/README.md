@@ -1,6 +1,6 @@
 # web
 
-The reader of Archē, first version: a garden one zooms into, with a tree for each subject, the inquiries as canopies, the developments as fronds and the atoms as leaves, roots where one subject takes from another, and a page for each development, atom, inquiry and chapter. What it looks like and why is in [DESIGN.md](DESIGN.md).
+The reader of Archē, first version: all of the plan as one crown seen from above, with a leaf for each reading, and a page for each development, atom, inquiry and chapter. What it looks like and why is in [DESIGN.md](DESIGN.md).
 
 With Git and Node 24 or later, from nothing:
 
@@ -28,19 +28,18 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/placement/groups.yaml`, `library/placement/steps/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
 
-The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
+The crown, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
 
 The plan alone says which trees, treatises, inquiries and readings there are, and how they depend on one another ([its README](../docs/proposals/levels/README.md)). `data/garden.json` holds what concerns only this site:
 
-- `places`: where the canopy of an inquiry stands in its tree, on a wide screen and on a phone held upright. Without a place it is put in tiers by what it needs, which is orderly and not beautiful.
 - `shelves`: subjects whose atoms are also given in the order of an index of `library/index`.
 - `moved`: addresses from before the plan, and the page that took the place of each. An address stays there for good.
 
-**The garden and the outline.** An inquiry that is designed (it has a file in `designs/`) stands in the garden, and its tree with it. The others have a page with their questions and statements, under `/plan/<tree>`. When one is designed it moves into the garden without a change here.
+**The crown.** Every inquiry of the plan stands in it, designed or not. `lib/crown/data.ts` makes its data, `layout.ts` places everything, `engine.ts` draws it and answers the pointer, and `components/Crown.tsx` holds the panel and the levels. Nothing is placed by hand.
 
-**Written, gathered, planned.** A development in `library/developments/` is written, and the plan names it under `exists`. A reading of a designed inquiry that is not written and whose atoms are in the library is gathered: it has a frond, and a page at `/read/<inquiry>.<reading>` with its opening, its answer and those atoms. When it is written that address leads to the development. Everything else is a bud.
+**Written, gathered, planned.** A development in `library/developments/` is written, and the plan names it under `exists`. A reading of a designed inquiry that is not written and whose atoms are in the library is gathered: it has a page at `/read/<inquiry>.<reading>` with its opening, its answer and those atoms. When it is written that address leads to the development. Everything else is planned, and has no page of its own.
 
-**Branches and roots.** Within a tree a branch is a need from one inquiry to another. Between trees a strand is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan.
+**Links.** A branch or a thread is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan, and are fetched from `/crown/why` when an inquiry is first chosen. Those of outlines are only traced from proofs and are not shown.
 
 **Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
 

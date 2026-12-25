@@ -1,0 +1,165 @@
+owner: dev.grp.foundations.generalised-associativity.any-bracketing
+piles:
+- name: do-they-matter
+  title: Do the brackets matter?
+  show: 2
+  place: after commuting and associating
+  note: '*Two different questions.* May the brackets be moved? May the factors be exchanged? An operation can allow both,
+    one of them or neither. To show that brackets matter, three small numbers are often enough.'
+  items:
+  - id: dev.grp.foundations.generalised-associativity.any-bracketing/brackets-in-a-difference
+    marks: {purpose: brackets-that-matter, capability: apply, about: [grp.foundations.eg-subtraction], needs: [], world: integers,
+      load: 1, belief: Brackets change nothing in a chain of one operation.}
+    form: numbers
+    question: Put brackets into $8 - 4 - 2 - 1$ so that two numbers are subtracted at a time. What results are obtained?
+    rows:
+    - $((8 - 4) - 2) - 1$
+    - $(8 - 4) - (2 - 1)$
+    - $8 - ((4 - 2) - 1)$
+    - the number of different results of all five ways
+    answer:
+    - 1
+    - 3
+    - 7
+    - 4
+    explanation: The fifth way is $8 - (4 - (2 - 1)) = 5$, and $(8 - (4 - 2)) - 1$ is also $5$. So the five ways give the
+      four results $1, 3, 5, 7$. The usual reading without brackets is the first one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyBracketing.lean
+      declaration: Arche.Drills.Items.AnyBracketing.brackets_in_a_difference
+      scope: The three differences are 1, 3 and 7. There are exactly five ways to put brackets into the chain 8, 4, 2, 1,
+        and the results of subtracting in all of them form exactly the set {1, 3, 5, 7}, which has four elements. That the
+        usual reading without brackets is the first one is a convention and is not proved.
+  - id: dev.grp.foundations.generalised-associativity.any-bracketing/associative-or-not
+    marks: {purpose: which-are-associative, capability: recognise, about: [grp.foundations.associativity, grp.foundations.false-commutative-implies-associative],
+      needs: [], world: integers, load: 2, belief: An operation in which the order does not matter is associative.}
+    form: choice
+    many: true
+    question: Which of these operations on the integers satisfy $(x * y) * z = x * (y * z)$ for all $x$, $y$, $z$?
+    options:
+    - the larger of $x$ and $y$
+    - $xy + 1$
+    - $x + y + xy$
+    - $|x - y|$
+    - $x$, whatever $y$ is
+    notes:
+    - ''
+    - Try $0, 0, 1$.
+    - ''
+    - Try $1, 2, 3$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: For the larger number both sides are the largest of the three. For $x + y + xy$ both sides are $x + y +
+      z + xy + yz + xz + xyz$. If the first number is always taken, both sides are $x$. But with $xy + 1$ we get $(0 * 0)
+      * 1 = 1 * 1 = 2$ and $0 * (0 * 1) = 0 * 1 = 1$. And with $|x - y|$ we get $(1 * 2) * 3 = 1 * 3 = 2$ and $1 * (2 *
+      3) = 1 * 1 = 0$. These two operations do not change when $x$ and $y$ are exchanged, but this does not help.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyBracketing.lean
+      declaration: Arche.Drills.Items.AnyBracketing.associative_or_not
+      scope: The larger number, x + y + xy and 'always x' are associative on the integers, with the values of both sides
+        that the explanation gives. xy + 1 and |x - y| are not, by the numbers 0, 0, 1 and 1, 2, 3, although both stay the
+        same when x and y are exchanged.
+- name: exponents
+  title: Positive, zero, negative
+  show: 2
+  place: after the laws of exponents
+  note: '*Steps on a line.* Each factor $a$ is a step to the right, and each $a^{-1}$ a step to the left. A power of a product
+    you can always write out, factor by factor, before you simplify it.'
+  items:
+  - id: dev.grp.foundations.generalised-associativity.any-bracketing/one-exponent
+    marks: {purpose: integer-powers, capability: apply, about: [grp.foundations.laws-of-exponents], needs: [], world: any,
+      load: 1, belief: A power of a power adds the exponents.}
+    form: numbers
+    question: Let $a$ be an element of a group. Each of these elements is a power $a^k$. Which exponent $k$ do the laws
+      of exponents give?
+    rows:
+    - $(a^{-1})^{-3}$
+    - $a^2 (a^3)^{-2}$
+    - $a^{-5} a^5$
+    answer:
+    - 3
+    - -4
+    - 0
+    explanation: $(-1)(-3) = 3$. Then $2 + 3 \cdot (-2) = -4$. And $-5 + 5 = 0$, so the last element is $a^0 = e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyBracketing.lean
+      declaration: Arche.Drills.Items.AnyBracketing.one_exponent
+      scope: In every group the three elements are a^3, a^(-4) and a^0 = e. For the element 1 of the integers under addition
+        no other exponent is right, so no other exponent serves for every group.
+  - id: dev.grp.foundations.generalised-associativity.any-bracketing/negative-power-of-a-product
+    marks: {purpose: power-of-a-product, capability: apply, about: [grp.foundations.laws-of-exponents, grp.foundations.false-square-of-product],
+      needs: [], world: any, load: 2, belief: An exponent may be given to each factor.}
+    form: choice
+    question: Let $a$ and $b$ be elements of a group. Which of these is $(ab)^{-2}$, whatever the group and the elements
+      are?
+    options:
+    - $a^{-2}b^{-2}$
+    - $b^{-2}a^{-2}$
+    - $b^{-1}a^{-1}b^{-1}a^{-1}$
+    - $a^{-1}b^{-1}a^{-1}b^{-1}$
+    notes:
+    - Here the factors were sorted. Is this allowed?
+    - Here the factors were sorted. Is this allowed?
+    - ''
+    - This is $(ba)^{-2}$.
+    answer: 2
+    explanation: $(ab)^{-2}$ is the product of two factors $(ab)^{-1} = b^{-1}a^{-1}$. So it is $b^{-1}a^{-1}b^{-1}a^{-1}$.
+      If $ab = ba$, all four are equal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyBracketing.lean
+      declaration: Arche.Drills.Items.AnyBracketing.negative_power_of_a_product
+      scope: In every group (ab)^(-2) is the third product, the fourth product is (ba)^(-2), and all four are equal if ab
+        = ba. In S3 with a = (1 2) and b = (1 3) none of the other three is (ab)^(-2).
+- name: same-letters
+  title: Two letters
+  show: 2
+  place: after the square of a product
+  note: '*Write the letters out.* Do not trust a formula that you know from numbers. Write every factor, cancel what stands
+    side by side, and look at what remains. With inverses it can help to invert both sides of an equation.'
+  items:
+  - id: dev.grp.foundations.generalised-associativity.any-bracketing/from-minus-one-to-five
+    marks: {purpose: one-exponent-decides, capability: apply, about: [grp.foundations.laws-of-exponents], needs: [], world: any,
+      load: 2, belief: A law for one exponent says nothing about another.}
+    form: yesno
+    question: Two elements $a$ and $b$ of a group satisfy $(ab)^{-1} = a^{-1}b^{-1}$. Must $(ab)^5 = a^5b^5$?
+    answer: true
+    explanation: 'In every group $(ab)^{-1} = b^{-1}a^{-1}$. So $b^{-1}a^{-1} = a^{-1}b^{-1}$. Take the inverses of both
+      sides: $ab = ba$. For elements that commute the law holds for every exponent.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyBracketing.lean
+      declaration: Arche.Drills.Items.AnyBracketing.from_minus_one_to_five
+      scope: In every group the condition gives ab = ba by the steps of the explanation, and so (ab)^5 = a^5 b^5. For elements
+        that commute the law holds for every integer exponent.
+  - id: dev.grp.foundations.generalised-associativity.any-bracketing/there-and-back-five-times
+    marks: {purpose: power-from-there-and-back, capability: apply, about: [grp.foundations.generalised-associativity], needs: [],
+      world: any, load: 2, belief: An exponent may be given to each factor.}
+    form: choice
+    question: Let $a$ and $b$ be elements of a group. Which of these is $(aba^{-1})^5$, whatever the group and the elements
+      are?
+    options:
+    - $a^5b^5a^{-5}$
+    - $ab^5a^{-1}$
+    - $b^5$
+    - $ab^5a^{-5}$
+    notes:
+    - Write out the square. What stands between the two factors $b$?
+    - ''
+    - May the first $a$ and the last $a^{-1}$ be brought together?
+    - How many factors $a^{-1}$ are not cancelled?
+    answer: 1
+    explanation: 'Write the five factors one after the other: $aba^{-1} \cdot aba^{-1} \cdots aba^{-1}$. Each $a^{-1}a$
+      between two factors $b$ disappears. What remains is $ab^5a^{-1}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AnyBracketing.lean
+      declaration: Arche.Drills.Items.AnyBracketing.there_and_back_five_times
+      scope: In every group the fifth power of aba^(-1), which is the product of the five factors written out, is ab^5a^(-1).
+        In S3 with a = (1 2 3) and b = (1 2) none of the other three options is that power.

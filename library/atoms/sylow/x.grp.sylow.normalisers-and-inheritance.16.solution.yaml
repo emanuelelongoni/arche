@@ -3,11 +3,11 @@ kind: solution
 cluster: sylow
 status: draft
 body: |-
-  (a) $P \le N_G(P) \le N$, and $P$ has the full $p$-power order of $|G|$, so of $|N|$; hence $P \in \operatorname{Syl}_p(N)$. The Frattini argument ([[grp.sylow.frattini-argument]]) gives $G = N \, N_G(P)$. Since $N_G(P) \le N$, $N \, N_G(P) = N$. So $G = N$.
+  (a) $P \le N_G(P) \le N$, and the order of $P$ is the full power $p^n$ of $p$ in $|G| = p^n m$, and so also in $|N|$; hence $P \in \operatorname{Syl}_p(N)$. The Frattini argument ([[grp.sylow.frattini-argument]]) gives $G = N \, N_G(P)$. Since $N_G(P) \le N$, $N \, N_G(P) = N$. So $G = N$.
 
-  (b) Since $p \nmid [G : N]$, $P \le N$ by [[grp.sylow.sylow-of-quotient]] (d). Then $P$ has order $p^n$, which is the full power of $p$ in $|N|$ because $|N|$ divides $p^n m$ and $p^n$ divides $|N|$; so $P \in \operatorname{Syl}_p(N)$, and the Frattini argument gives $G = N \, N_G(P)$.
+  (b) $PN$ is a subgroup of $G$, and $[PN : N] = [P : P \cap N]$ is a power of $p$ that divides $[G : N]$. Since $p \nmid [G : N]$, it is $1$, and so $P \le N$ (this is also [[grp.sylow.sylow-of-quotient]] (d)). Then $P$ has order $p^n$, which is the full power of $p$ in $|N|$ because $|N|$ divides $p^n m$ and $p^n$ divides $|N|$; so $P \in \operatorname{Syl}_p(N)$, and the Frattini argument gives $G = N \, N_G(P)$.
 
-  Part (a) says that the normaliser of a Sylow subgroup is never trapped in a proper normal subgroup; together with [[grp.sylow.normaliser-self-normalising]] it says that a proper subgroup containing $N_G(P)$ is neither normal nor contained in a proper normal subgroup.
+  Part (a) says that the normaliser of a Sylow subgroup is never trapped in a proper normal subgroup. Also no proper subgroup containing $N_G(P)$ is normal, or lies in a proper normal subgroup ([[grp.sylow.normaliser-self-normalising]]).
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 897

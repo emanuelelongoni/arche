@@ -342,15 +342,6 @@ Exactly if it has one over the real numbers and over the $p$-adic numbers for ev
    - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): Solutions near by that do not come from a solution on the whole. There one theorem says by which class this is decided. This is a likeness. For equations with rational coefficients the page has one sign that explains one example, and no such general theorem.
    - *Leads to* [When do differences come from heights?](combinatorics.md#graph-means): A sum that must be zero for something that exists as a whole, and is not zero. The argument has the same form. No theorem connects the two.
    - *For the writer:* The wrong turn: each of the two equations satisfies the principle, so the pair does. It breaks because the rational solutions of the first need not be those of the second. A simpler warning is $(x^2-2)(x^2-17)(x^2-34)=0$: a root at every place, but not always the same factor. Prove the argument with signs in full and fold the elementary proof. That $17$ is not a fourth power gives $y\ne0$. For Selmer's equation show the primes that are $1$ modulo $3$ and fold the rest. That it has no rational solution is quoted from Selmer, Acta Mathematica 85 (1951), 203–362, and the page must say that the proof is not given. The proof known to us computes in the field $\mathbb Q(\sqrt[3]6)$ and needs its units and that its integers have unique factorisation. The equation of degree four is due to Lind (1940) and Reichardt (1942).
-1. **What is a $p$-adic number?** 5 atoms.
-2. **When does an approximate root become a root?** 5 atoms.
-   - *Needs, traced:* [What is a $p$-adic number?](#hasse)
-3. **Do local solutions fit together?** 5 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What do all places together know?](#hasse) · [How is a form made diagonal?](linear.md#quadratic) · [When may a part be cancelled?](linear.md#witt)
-4. **What do all places together know?** 3 atoms.
-   - *Needs, traced:* [What does the $p$-th power do to a Gaussian integer?](rings.md#gaussian) · [Which primes stay prime?](rings.md#gaussian) · [When does an approximate root become a root?](#hasse) · [How does one see the law of quadratic reciprocity?](#reciprocity)
-5. **Where does the principle fail?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What is a $p$-adic number?](#hasse) · [When does an approximate root become a root?](#hasse) · [Which numbers are squares?](#reciprocity) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="sums-squares"></a>
 

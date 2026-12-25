@@ -1,0 +1,26 @@
+id: x.lin.bases.geometric
+kind: problem
+cluster: lin-bases
+status: draft
+title: Geometric sequences are independent
+gist: Sequences of powers of different numbers are compared in the space of all sequences.
+body: |-
+  Let $K$ be a field. For $\lambda\in K$ let $g_\lambda$ be the sequence $1,\lambda,\lambda^2,\lambda^3,\ldots$ (with $\lambda^0=1$ also for $\lambda=0$).
+
+  (a) Show that the family of all $g_\lambda$, $\lambda\in K$, is independent. One way is to look at the shift $T(a)_n=a_{n+1}$ and to see what $T-\mu$ does to $g_\lambda$.
+
+  (b) Is the family a basis of the space of all sequences?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know what independence means for an infinite family.
+exercises:
+- atom: lin.coords.basis
+  capability: apply
+cue: hinted
+difficulty:
+- idea

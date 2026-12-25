@@ -1,0 +1,32 @@
+family: tower
+title: A cut inside a cut
+marks:
+  purpose: cut-inside-a-cut
+  capability: apply
+  about:
+  - grp.cosets.index-multiplicative
+  needs_by_world:
+    Z: []
+  load: 1
+  belief: Only H itself is cut evenly by the cosets of K.
+form: numbers
+cases: a from 2 to 9, b from 2 to 6. K = abZ, H = aZ.
+slots:
+  a: a
+  b: b
+  ab: ab
+rows:
+- 'Cosets of ${ab}\mathbb{Z}$ in ${a}\mathbb{Z}$'
+- 'Cosets of ${ab}\mathbb{Z}$ in $1 + {a}\mathbb{Z}$'
+answer: '[b, b]'
+question: 'Take ${ab}\mathbb{Z} \le {a}\mathbb{Z} \le \mathbb{Z}$, all three infinite.'
+explanation: '$\mathbb{Z}$ is cut into ${a}$ large pieces and into ${ab}$ small ones, and every large piece is cut
+  in the same way: ${ab} / {a} = {b}$.'
+correct: For all a, b > 0 and every c in Z, exactly b cosets of abZ lie in the coset c + aZ.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Tower.lean
+  declaration: Arche.Drills.Tower.certificate
+  scope: For all a, b > 0 and every integer c, exactly b cosets of abZ lie in c + aZ; Z is cut into a cosets of
+    aZ and ab cosets of abZ, and both subgroups are infinite. For each of the 40 rows the key is the number for
+    aZ followed by the number for 1 + aZ. The printed text of the rows is not part of the theorem.

@@ -83,7 +83,23 @@ const toTex = (s: string) => {
 };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const set = (tex: string, displayMode = false) => katex.renderToString(tex, { throwOnError: false, strict: "ignore", displayMode, errorColor: "currentColor" });
+/** Nobody types a formula this long; a pasted one would hold up the page. */
+const LONGEST = 5000;
+/**
+ * One formula that a reader typed. What cannot be set is shown as it was typed, and nothing in it can
+ * break the page, on this device or on another that has the same writing: no size far beyond the
+ * text, no endless macros, and no nesting deeper than KaTeX can follow.
+ */
+export function set(tex: string, displayMode = false): string {
+  if (tex.length <= LONGEST) {
+    try {
+      return katex.renderToString(tex, { throwOnError: false, strict: "ignore", displayMode, errorColor: "currentColor", maxSize: 20, maxExpand: 500 });
+    } catch {
+      // Shown as it was typed, below.
+    }
+  }
+  return `<span class="katex-error">${esc(tex)}</span>`;
+}
 
 const SIGN = "[∈∉⊂⊆⊇∩∪∅∖≤≥≠≅∼≡≈∣→↦⇒⇔↪↠·×∘⊕⊗⋊⊴∀∃∞∑∏√=<>+\\-*/:|]";
 // Short words of English that would otherwise pass for products of elements.

@@ -1,0 +1,69 @@
+id: ana.near.sequences.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Collect the points at which a promise fails
+gist: If no distance is small enough for a promise, the distances 1, 1/2, 1/3 and so on each give a counterexample,
+  and these form a sequence.
+body: |-
+  *The idea*
+
+  One direction inserts the sequence into the promise. For the other direction suppose that the promise fails for some $\varepsilon$. Then it fails for this $\varepsilon$ and each $\delta=\frac1n$. Choose one failure for each $n$.
+
+  *The argument*
+
+  *Step 1.* If $f$ is continuous at $x$ and $x_n\to x$, then $f(x_n)\to f(x)$. Let $\varepsilon>0$, and let $\delta$ belong to it. For all large $n$ we have $d(x_n,x)<\delta$, and so $d(f(x_n),f(x))<\varepsilon$.
+
+  *Step 2.* If $f$ is not continuous at $x$, there is a sequence $x_n\to x$ for which $f(x_n)$ does not tend to $f(x)$. There is $\varepsilon>0$ for which no $\delta>0$ is good enough. So for each $n\ge1$ there is $x_n$ with $d(x_n,x)<\frac1n$ and $d(f(x_n),f(x))\ge\varepsilon$. This sequence has the stated properties, and (a) is proved.
+
+  *Step 3.* Part (b) holds. Let $f$ be uniformly continuous and $d(x_n,y_n)\to0$. For $\varepsilon>0$ take $\delta$ as in the definition. For all large $n$ we have $d(x_n,y_n)<\delta$, and so $d(f(x_n),f(y_n))<\varepsilon$. If $f$ is not uniformly continuous, there are $\varepsilon>0$ and for each $n\ge1$ points $x_n,y_n$ with $d(x_n,y_n)<\frac1n$ and $d(f(x_n),f(y_n))\ge\varepsilon$. Then $d(x_n,y_n)\to0$, but $d(f(x_n),f(y_n))$ does not tend to $0$.
+
+  *Step 4.* A uniformly continuous $f$ carries Cauchy sequences to Cauchy sequences. For $\varepsilon>0$ take $\delta$ as in the definition, and $N$ with $d(x_m,x_n)<\delta$ for all $m,n\ge N$. Then $d(f(x_m),f(x_n))<\varepsilon$ for all $m,n\ge N$. A $\delta$ that depended on the point would be of no use here, because the points change with $m$ and $n$.
+
+  *Step 5.* Part (d) holds. If $f$ is Lipschitz with the constant $L$, then $\delta=\frac\varepsilon{L+1}$ serves for all points, since $L\delta<\varepsilon$. A $\delta$ that serves for all points serves for each single one. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.sequences
+requires:
+- atom: ana.near.maps
+  capability: apply
+  reason: Write out what it means that a promise fails.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is continuous at $x$ and $x_n\to x$, then $f(x_n)\to f(x)$.
+  title: Continuity gives limits
+- id: s2
+  output: If $f$ is not continuous at $x$, there is a sequence $x_n\to x$ for which $f(x_n)$ does not tend to $f(x)$.
+  title: Limits give continuity
+- id: s3
+  output: Part (b) holds.
+  title: Pairs of sequences
+- id: s4
+  output: A uniformly continuous $f$ carries Cauchy sequences to Cauchy sequences.
+  title: Cauchy sequences stay Cauchy
+- id: s5
+  output: Part (d) holds.
+  title: From stronger to weaker
+hypotheses:
+- hypothesis: $X$ and $Y$ are metric spaces
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $f$ is uniformly continuous, in (c)
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Maps.lean
+  declaration: Arche.Lessons.First.W5Near.Maps.sequences
+  scope: All four parts for arbitrary metric spaces. The converses in (a) and (b) choose one failure for each of
+    the distances 1, 1/2, 1/3, … as in the prose (written 1/(n+1), n ≥ 0), and (d) uses δ = ε/(L+1).

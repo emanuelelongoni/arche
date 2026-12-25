@@ -1,0 +1,63 @@
+id: lin.exchange.subspace.proof
+kind: proof
+cluster: lin-exchange
+status: draft
+title: There is no room for another vector
+gist: A list that could be improved would contradict the bound for independent or for spanning lists.
+body: |-
+  *The idea*
+
+  If $n$ independent vectors did not span, one could add another. If $n$ spanning vectors were not independent, one could leave one out. Both are impossible.
+
+  *The argument*
+
+  *Step 1.* If $u_1,\ldots,u_n$ are independent in $V$, then they span $V$. Otherwise there is a vector outside their span, and by [[lin.coords.adjoin]] it could be added. That would give $n+1$ independent vectors in a space that is spanned by $n$ vectors, against [[lin.exchange.steinitz]].
+
+  *Step 2.* If $w_1,\ldots,w_n$ span $V$, then they are independent. Otherwise one of them is a combination of the others, by [[lin.bases.dependent]], and the other $n-1$ vectors would span $V$. But $V$ contains $n$ independent vectors.
+
+  *Step 3.* A subspace $W$ has a basis with at most $n$ vectors, and with exactly $n$ only if $W=V$. Every independent list in $W$ is independent in $V$, so it has at most $n$ members. Choose one with as many members as possible. No vector of $W$ can be added to it, so by [[lin.coords.adjoin]] it spans $W$. So it is a basis of $W$. If it has $n$ members, it spans $V$ by the first step, and $W=V$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.exchange.subspace
+requires:
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: Bound the length of independent lists by $n$, and of spanning lists from below by $n$.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Add a vector outside the span to an independent list.
+- atom: lin.bases.dependent
+  capability: apply
+  reason: Leave out one vector of a dependent spanning list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $u_1,\ldots,u_n$ are independent in $V$, then they span $V$.
+  title: Enough independent vectors
+- id: s2
+  output: If $w_1,\ldots,w_n$ span $V$, then they are independent.
+  title: Enough spanning vectors
+- id: s3
+  output: A subspace $W$ has a basis with at most $n$ vectors, and with exactly $n$ only if $W=V$.
+  title: Subspaces
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ has finite dimension $n$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: In a space of infinite dimension a proper subspace can have the same dimension as the space.
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Dimension.lean
+  declaration: Arche.Lessons.First.L1Dimension.Dimension.subspace
+  scope: Parts (a) and (b), with the dimension n given by a basis with n members. The three steps are those of the
+    prose, with the bound taken from lin.exchange.steinitz; that dim W is the number of members of any finite basis
+    of W is taken from Mathlib.

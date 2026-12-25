@@ -1,0 +1,30 @@
+id: x.lin.invariant.all-ones
+kind: problem
+cluster: lin-invariant
+status: draft
+title: The matrix in which every entry is one
+gist: A matrix of rank one, whose eigenvectors depend on whether the size is zero in the field.
+body: |-
+  Let $K$ be a field, $n\ge2$, and let $J$ be the $n$ by $n$ matrix over $K$ with all entries equal to $1$.
+
+  (a) Find the eigenvalues of $J$ in $K$ and the dimensions of their eigenspaces.
+
+  (b) For which $n$ and $K$ does $K^n$ have a basis of eigenvectors of $J$?
+
+  (c) Compute $\det(aI+bJ)$ for $a,b\in K$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.multiplicity
+  capability: read
+  reason: Know when a basis of eigenvectors exists.
+exercises:
+- atom: lin.invariant.multiplicity
+  capability: apply
+- atom: lin.exterior.rank-one-change
+  capability: select
+cue: unnamed
+difficulty:
+- idea

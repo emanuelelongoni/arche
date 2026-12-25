@@ -1,0 +1,32 @@
+id: x.ring.free.integer-values
+kind: problem
+cluster: ring-free
+status: draft
+title: Polynomials with integer values
+gist: Describe all rational polynomials that send integers to integers, and test the property at finitely many points.
+body: |-
+  For $k\ge0$ let
+  $$\binom Xk=\frac{X(X-1)\cdots(X-k+1)}{k!}\in\mathbb Q[X],\qquad\binom X0=1.$$
+
+  (a) Show that $\binom mk$ is an integer for every integer $m$, also if $m<0$.
+
+  (b) Let $n\ge0$, and let $f\in\mathbb Q[X]$ be $0$ or of degree at most $n$, with $f(0),f(1),\ldots,f(n)\in\mathbb Z$. Show that there are unique integers $c_0,\ldots,c_n$ with $f=\sum_{k=0}^nc_k\binom Xk$.
+
+  (c) Conclude: if a polynomial of degree at most $n$ takes integer values at $n+1$ consecutive integers, then it does so at all integers.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Know the degree of a polynomial.
+- atom: comb.count.binomial
+  capability: read
+  reason: Know binomial coefficients as numbers of subsets.
+exercises:
+- atom: ring.poly.degree
+  capability: apply
+cue: named
+difficulty:
+- idea

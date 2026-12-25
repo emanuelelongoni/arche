@@ -1,0 +1,55 @@
+id: lin.exchange.steinitz.proof-by-exchange
+kind: proof
+cluster: lin-exchange
+status: draft
+title: Put the independent vectors in, one after another
+gist: Each independent vector takes the place of one spanning vector, and the places cannot run out before the vectors
+  do.
+body: |-
+  *The idea*
+
+  Begin with the spanning list $w_1,\ldots,w_n$. Put in $u_1$ and take out some $w$, so that the list still spans. Then put in $u_2$, and so on. Independence makes sure that it is never one of the $u$ that must go.
+
+  *The argument*
+
+  *Step 1.* If $k<m$ and $V$ is spanned by $u_1,\ldots,u_k$ and the $w_i$ with $i$ in a set $W$ of indices, then $W$ is not empty, and $V$ is spanned by $u_1,\ldots,u_{k+1}$ and the $w_i$ with $i$ in $W$ without one of its members. The vector $u_{k+1}$ is a combination of $u_1,\ldots,u_k$ and the $w_i$ with $i\in W$. It is not a combination of $u_1,\ldots,u_k$ alone, because the $u$ are independent. Add these $w_i$ to $u_1,\ldots,u_k$ one after another, and let $w$ be the first one after which $u_{k+1}$ is in the span. By [[lin.exchange.one]] $w$ is in the span of $u_{k+1}$, of $u_1,\ldots,u_k$ and of the $w_i$ that were added before $w$. So $w$ can be left out if $u_{k+1}$ is put in.
+
+  *Step 2.* For every $k\le m$ we have $k\le n$, and $V$ is spanned by $u_1,\ldots,u_k$ and $n-k$ of the vectors $w_1,\ldots,w_n$. For $k=0$ this is the assumption. If it holds for some $k<m$, then the first step shows that $n-k$ is not $0$, and it gives the claim for $k+1$. For $k=m$ this is (a) and (b). An independent family with more than $n$ members, finite or not, would contain $n+1$ independent vectors, against (a). For two finite bases use (a) in both directions. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.exchange.steinitz
+requires:
+- atom: lin.exchange.one
+  capability: apply
+  reason: Exchange one spanning vector for one independent vector without changing the span.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $k<m$ and $V$ is spanned by $u_1,\ldots,u_k$ and the $w_i$ with $i$ in a set $W$ of indices, then $W$
+    is not empty, and $V$ is spanned by $u_1,\ldots,u_{k+1}$ and the $w_i$ with $i$ in $W$ without one of its members.
+  title: One exchange
+- id: s2
+  output: For every $k\le m$ we have $k\le n$, and $V$ is spanned by $u_1,\ldots,u_k$ and $n-k$ of the vectors $w_1,\ldots,w_n$.
+  title: All exchanges
+  after:
+  - s1
+hypotheses:
+- hypothesis: $w_1,\ldots,w_n$ span $V$.
+  used_in:
+  - s2
+- hypothesis: $u_1,\ldots,u_m$ are independent.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Exchange.lean
+  declaration: Arche.Lessons.First.L1Dimension.Exchange.steinitz_by_exchange
+  scope: 'Parts (a) and (b) and both consequences, by exchanging one vector at a time: the members of W are added
+    one after another up to the first one that brings u_(k+1) into the span, and lin.exchange.one lets it go. The
+    chosen w_i are given by a set of n - m indices, so a vector that occurs twice in the list counts twice. The
+    last consequence is proved for an independent family with any index set.'

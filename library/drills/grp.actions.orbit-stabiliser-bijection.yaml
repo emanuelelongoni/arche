@@ -1,0 +1,171 @@
+owner: grp.actions.orbit-stabiliser-bijection
+piles:
+- name: carry
+  title: Who carries what where?
+  show: 4
+  note: '*Read a product as a journey.* The factor on the right acts first. Where is the point when the other one
+    takes over?'
+  items:
+  - id: grp.actions.orbit-stabiliser-bijection/left-or-right
+    marks:
+      purpose: who-carries-x-to-y
+      capability: apply
+      about:
+      - grp.actions.orbit-stabiliser-bijection
+      - grp.actions.transporter-is-coset
+      - grp.actions.transporter-is-right-coset
+      needs: []
+      world: any
+      load: 2
+      belief: The side of the stabiliser does not matter.
+    form: choice
+    question: A group $G$ acts on $X$ from the left, and $h \cdot x = y$. Which of these are *always* the set of all
+      elements that carry $x$ to $y$?
+    options:
+    - $hG_x$
+    - $G_xh$
+    - $hG_y$
+    - $G_yh$
+    notes:
+    - ''
+    - In $sh$ with $s \in G_x$ the $h$ acts first. Then $s$ meets the point $y$, and it need not leave $y$ where it
+      is.
+    - In $ht$ with $t \in G_y$ the $t$ acts first, on $x$, and may move it.
+    - ''
+    many: true
+    answer:
+    - 0
+    - 3
+    explanation: In $hs$ with $s \in G_x$ first $s$ leaves $x$ where it is, and then $h$ carries it to $y$. In $th$
+      with $t \in G_y$ first $h$ carries $x$ to $y$, and then $t$ leaves $y$ where it is.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitStabiliser.lean
+      declaration: Arche.Drills.Items.OrbitStabiliser.left_or_right
+      scope: For every left action and h·x = y, the elements that carry x to y are hG_x and also G_y h. G_x h and
+        hG_y are refuted in S₃ with x = 1, y = 2 and h = (1 2).
+  - id: grp.actions.orbit-stabiliser-bijection/commutative
+    marks:
+      purpose: same-orbit-same-stabiliser
+      capability: apply
+      about:
+      - grp.actions.orbit-stabiliser-bijection
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: A *commutative* group acts on $X$, and $x$ and $y$ lie in one orbit. Must $G_x = G_y$?
+    answer: true
+    explanation: If $y = h \cdot x$ then $G_y = hG_xh^{-1}$, and in a commutative group this is $G_x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitStabiliser.lean
+      declaration: Arche.Drills.Items.OrbitStabiliser.commutative
+      scope: For every action of a commutative group, two points of one orbit have the same stabiliser. For every
+        group, G_y = hG_x h⁻¹ when y = h·x.
+  - id: grp.actions.orbit-stabiliser-bijection/three-points
+    marks:
+      purpose: same-orbit-same-stabiliser
+      capability: explain
+      about:
+      - grp.actions.orbit-stabiliser-bijection
+      needs:
+      - permutations
+      world: S3
+      load: 1
+      belief: Points of one orbit have one stabiliser.
+    form: yesno
+    question: $S_3$ permutes the points $1, 2, 3$, which form one orbit. Do all three points have the same stabiliser?
+    answer: false
+    explanation: The stabiliser of $1$ is $\lbrace e, (2\,3) \rbrace$ and that of $2$ is $\lbrace e, (1\,3) \rbrace$.
+      They are conjugate, as always within one orbit, and so have the same size.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitStabiliser.lean
+      declaration: Arche.Drills.Items.OrbitStabiliser.three_points
+      scope: Under S₃ the three points form one orbit, their stabilisers are not all equal, and those of 1 and 2 are
+        {e, (2 3)} and {e, (1 3)}. In every group the stabilisers of two points of one orbit are conjugate and in
+        bijection. That nothing more can be said in general is not formalised.
+- name: count
+  title: Count with it
+  show: 4
+  note: '*Let one number decide.* An orbit is as large as an index. What does this rule out, and what is left when
+    $G$ is infinite?'
+  items:
+  - id: grp.actions.orbit-stabiliser-bijection/impossible-orbits
+    marks:
+      purpose: count-with-orbits
+      capability: apply
+      about:
+      - grp.actions.orbit-stabiliser-bijection
+      needs: []
+      world: any
+      load: 1
+    form: choice
+    question: A group with $24$ elements acts on a set. Which numbers cannot be the size of an orbit?
+    options:
+    - $3$
+    - $5$
+    - $8$
+    - $9$
+    many: true
+    answer:
+    - 1
+    - 3
+    explanation: The size of an orbit is $[G:G_x]$ and divides $24$. So $5$ and $9$ are impossible. $3$ and $8$ do
+      occur.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitStabiliser.lean
+      declaration: Arche.Drills.Items.OrbitStabiliser.impossible_orbits
+      scope: For every action of a group with 24 elements, the size of an orbit is [G:G_x], divides 24, and is neither
+        5 nor 9. The sizes 3 and 8 occur, for the cyclic group with 24 elements.
+  - id: grp.actions.orbit-stabiliser-bijection/two-conditions
+    marks:
+      purpose: count-with-orbits
+      capability: apply
+      about:
+      - grp.actions.orbit-stabiliser-bijection
+      needs:
+      - permutations
+      world: S5
+      load: 2
+    form: numbers
+    question: $S_5$ permutes $1, 2, 3, 4, 5$.
+    rows:
+    - Elements that leave both $1$ and $2$ alone
+    - Elements that send $1$ to $2$
+    answer:
+    - 6
+    - 24
+    explanation: 'The permutations that leave $1$ and $2$ alone permute the other three: there are $6$. Those that
+      send $1$ to $2$ form a left coset of the stabiliser of $1$, which has $4! = 24$ elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitStabiliser.lean
+      declaration: Arche.Drills.Items.OrbitStabiliser.two_conditions
+      scope: In S₅, 6 elements leave both 1 and 2 alone and 24 send 1 to 2. The latter are the left coset by (1 2)
+        of the stabiliser of 1, which has 24 elements.
+  - id: grp.actions.orbit-stabiliser-bijection/infinite-group
+    marks:
+      purpose: count-with-orbits
+      capability: explain
+      about:
+      - grp.actions.orbit-stabiliser-bijection
+      needs: []
+      world: any
+      load: 1
+    form: numbers
+    question: An infinite group $G$ acts on a set, and the orbit of $x$ has $5$ points.
+    rows:
+    - Left cosets of $G_x$ in $G$
+    answer:
+    - 5
+    explanation: The left cosets of $G_x$ correspond one to one to the points of the orbit. No order had to be divided,
+      so it does not matter that $G$ is infinite.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitStabiliser.lean
+      declaration: Arche.Drills.Items.OrbitStabiliser.infinite_group
+      scope: For every action of an infinite group in which the orbit of x has 5 points, G_x has exactly 5 left cosets,
+        by the bijection gG_x ↦ g·x. An action of ℤ with such an orbit is given.

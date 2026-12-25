@@ -2,7 +2,7 @@
 // Everything drawn is a function of the view (and of the wind); nothing here decides where things
 // stand (layout.ts) or what a mark looks like (paint.ts).
 import { clamp, lerp, onCubic, smooth, turn, type Cubic, type P } from "./geometry";
-import { SKIRT, type Box, type Dev, type Leaf, type Scene } from "./layout";
+import { INTO_READINGS, SKIRT, type Box, type Dev, type Leaf, type Scene } from "./layout";
 import { SHAPES, closed, css, hair, lookOf, mix, readPalette, taper, type Palette, type Rgb } from "./paint";
 import { fly, type Flight, type View } from "./flight";
 
@@ -34,12 +34,6 @@ interface Label {
   shown: boolean;
 }
 
-/**
- * Whether one can go into a reading and see what it is built from. Not now: a reading is the smallest
- * thing of the tree and opens as a page. The opened form is kept for when there are levels above the
- * inquiries, and everything moves one step in.
- */
-const INTO_READINGS: boolean = false;
 const HEADER = 56;
 const same = (a: Spot | null, b: Spot | null) => a === b || (!!a && !!b && a.type === b.type && a.index === b.index);
 
@@ -420,10 +414,16 @@ export class PlantEngine {
         const i = this.scene.trees.findIndex((t, i) => inLabel(`tree${i}`) || (w.x > t.box.x0 && w.x < t.box.x1 && w.y > t.box.y0 && w.y < this.scene.ground));
         return i >= 0 ? { type: "tree", index: i } : null;
       }
-      const i = this.scene.canopies.findIndex((_, i) => this.ctx.isPointInPath(this.canopyPaths[i], w.x, w.y));
+      const i = this.scene.canopies.findIndex((_, i) => this.inside(this.canopyPaths[i], w));
       if (i >= 0) return { type: "canopy", index: i };
     }
     return null;
+  }
+
+  private inside(path: Path2D, p: P) {
+    // The path would be taken through the transform that drawing left behind, and the point would not.
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    return this.ctx.isPointInPath(path, p.x, p.y);
   }
 
   private click(p: P, newTab: boolean) {
@@ -1165,12 +1165,61 @@ export class PlantEngine {
       this.ahead = window.setTimeout(next, 40);
     };
     this.ahead = window.setTimeout(next, 250);
+    this.words.style.setProperty("--names", "1");
     for (const l of this.labels.values()) {
       l.w = l.el.offsetWidth;
       l.h = l.el.offsetHeight;
     }
+    this.hang();
     this.wake();
   }
+
+  private treeName(i: number) {
+    return this.label(`tree${i}`, "word--tree", () => `<b>${this.scene.trees[i].title}</b>`);
+  }
+
+  private shelfName(i: number) {
+    return this.label(`shelf${i}`, "word--shelf", () => `${this.scene.trees[i].chapters!.label}<i aria-hidden="true"></i>`);
+  }
+
+  /** At the ends of a middling screen a name stands a little away from the roots, which fall steeply there. */
+  private aside(i: number) {
+    return this.scene.tall ? 0 : (i === 0 ? -1 : i === this.scene.trees.length - 1 ? 1 : 0) * clamp((1300 - this.W) * 0.12, 0, 40);
+  }
+
+  /**
+   * How the names of the trees hang under them in the garden: as large as neighbours allow, down to a
+   * size that is still a title, and from there on in as many rows as it takes.
+   */
+  private hang() {
+    const { trees, tall } = this.scene;
+    const at = trees.map((t, i) => t.base.x * this.kGarden + this.aside(i));
+    const names = trees.map((_, i) => this.treeName(i));
+    let size = 1;
+    for (let i = 1; i < at.length; i++) size = Math.min(size, (at[i] - at[i - 1] - 8) / ((names[i].w + names[i - 1].w) / 2));
+    this.words.style.setProperty("--names", String(clamp(size, tall ? 0.72 : 0.6, 1)));
+    for (const l of names) {
+      l.w = l.el.offsetWidth;
+      l.h = l.el.offsetHeight;
+    }
+    const left = this.W / 2 - this.home().x * this.kGarden;
+    const rows = (labels: (Label | null)[]) => {
+      const ends: number[] = [];
+      return labels.map((l, i) => {
+        if (!l) return 0;
+        const x = this.whole(at[i] - l.w / 2 + left, l.w);
+        let row = ends.findIndex((end) => end + 6 <= x);
+        if (row < 0) row = ends.length;
+        ends[row] = x + l.w;
+        return row;
+      });
+    };
+    this.nameRow = rows(names);
+    this.shelfRow = tall ? [] : rows(trees.map((t, i) => (t.chapters ? this.shelfName(i) : null)));
+  }
+
+  private nameRow: number[] = [];
+  private shelfRow: number[] = [];
 
   /**
    * Places the words. Each asks for a place in order of importance and is shown only if nothing
@@ -1185,14 +1234,14 @@ export class PlantEngine {
     let fading = false;
     const ease = this.still ? 1 : 1 - Math.exp(-dt / 85);
 
-    const put = (key: string, l: Label, x: number, y: number, strength: number, solid = false) => {
+    const put = (key: string, l: Label, x: number, y: number, strength: number, solid = false, slack = 0) => {
       seen.add(key);
       const inView = x > -l.w && x < this.W && y > HEADER - l.h && y < this.H;
       const m = l.shown ? 0 : 3;
-      const box = { x0: x - m, y0: y - m, x1: x + l.w + m, y1: y + l.h + m };
+      const box = { x0: x - m, y0: y - m + slack, x1: x + l.w + m, y1: y + l.h + m - slack };
       const free = solid || !taken.some((b) => b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0);
       l.shown = inView && strength > 0.02 && free;
-      if (l.shown) taken.push({ x0: x, y0: y, x1: x + l.w, y1: y + l.h });
+      if (l.shown) taken.push({ x0: x, y0: y + slack, x1: x + l.w, y1: y + l.h - slack });
       const want = l.shown ? strength : 0;
       l.alpha += (want - l.alpha) * ease;
       if (Math.abs(want - l.alpha) < 0.012) l.alpha = want;
@@ -1227,24 +1276,27 @@ export class PlantEngine {
         }
         if (near < 1 && !scene.tall) {
           const l = this.label(`name${i}`, "word--inquiry word--brief", () => `<b>${c.title}</b>`);
-          put(`name${i}`, l, ...middle(l), a2 * (1 - near), true);
+          // A line is taller than its letters, so that names one above the other may come near. In a garden of many
+          // trees the crowns are small and close: then fewer names stand, each clear of the next and whole.
+          const [x, y] = middle(l);
+          const many = scene.trees.length > 8;
+          put(`name${i}`, l, x, y, many && (x < 4 || x + l.w > this.W - 4) ? 0 : a2 * (1 - near), false, many ? 2 : 8);
         }
       });
       scene.trees.forEach((t, i) => {
         const x = this.sx(t.base.x);
         const y = this.sy(scene.ground);
-        // A little away from the roots, on a screen where these fall steeply.
-        const aside = scene.tall ? 0 : (i === 0 ? -1 : i === scene.trees.length - 1 ? 1 : 0) * clamp((1300 - this.W) * 0.12, 0, 40);
+        const aside = this.aside(i);
         if (near < 1) {
-          const l = this.label(`tree${i}`, "word--tree", () => `<b>${t.title}</b>`);
+          const l = this.treeName(i);
           // Under its trunk, and whole on the screen; on a phone, where the trunks are near, below the roots as well.
-          put(`tree${i}`, l, this.whole(x - l.w / 2 + aside, l.w), y + (scene.tall ? this.deepest * this.view.k + 14 : 40), a2 * (1 - near), true);
+          put(`tree${i}`, l, this.whole(x - l.w / 2 + aside, l.w), y + (scene.tall ? this.deepest * this.view.k + 14 : 40) + this.nameRow[i] * l.h, a2 * (1 - near), true);
         }
         if (t.chapters && !scene.tall) {
-          const l = this.label(`shelf${i}`, "word--shelf", () => `${t.chapters!.label}<i aria-hidden="true"></i>`);
+          const l = this.shelfName(i);
           l.el.classList.toggle("is-lit", pointed?.type === "shelf" && pointed.index === i);
           // Under the name; and when that is gone, beside the foot of the trunk.
-          put(`shelf${i}`, l, x + (near < 0.5 ? aside - l.w / 2 : 62), y + (near < 0.5 ? 118 : 9), a2 * clamp(Math.abs(near - 0.5) * 5 - 1.2), true);
+          put(`shelf${i}`, l, x + (near < 0.5 ? aside - l.w / 2 : 62), y + (near < 0.5 ? 118 + Math.max(0, ...this.nameRow) * 30 + this.shelfRow[i] * 24 : 9), a2 * clamp(Math.abs(near - 0.5) * 5 - 1.2), true);
         }
       });
       // The two ends of a strand, once there is room between it and the one above.

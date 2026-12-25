@@ -1,0 +1,19 @@
+id: geo.affine.false-thales
+kind: refuted-claim
+cluster: geo-affine
+status: draft
+title: Does an equal ratio make three lines parallel?
+gist: The theorem of Thales has a converse for two lines through one point, and one may expect a converse for three
+  parallels too.
+body: |-
+  Let $A,B,C$ be three different points of a line in the plane $\mathbb R^2$ and $A',B',C'$ three different points of another line, which contains none of $A,B,C$. If
+  $$\frac{C-A}{B-A}=\frac{C'-A'}{B'-A'},$$
+  then the lines $AA'$, $BB'$ and $CC'$ are parallel.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.ratio
+  capability: read
+  reason: The hypothesis is an equality of two ratios.

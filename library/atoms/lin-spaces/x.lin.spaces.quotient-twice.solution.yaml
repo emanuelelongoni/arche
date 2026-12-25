@@ -1,0 +1,57 @@
+id: x.lin.spaces.quotient-twice.solution
+kind: solution
+cluster: lin-spaces
+status: draft
+title: Find the map, and read off its kernel
+gist: Both isomorphisms are the statement that a map without its kernel is its image.
+body: |-
+  *The answer*
+
+  (a) Use $V/U\to V/W$, $v+U\mapsto v+W$. (b) Use $W\to(U+W)/U$, $w\mapsto w+U$. (c) $W/(U\cap W)$ is the plane $x=0$ up to shifts along its line $z=0$, and $(U+W)/U$ is the whole space up to shifts along the plane $z=0$. In both the coset of $(x,y,z)$ is known by the number $z$.
+
+  *The argument*
+
+  *Step 1.* If $U\subseteq W$, then $v+U\mapsto v+W$ is a surjective linear map $V/U\to V/W$ with kernel $W/U$. The projection $V\to V/W$ is zero on $W$, so it is zero on $U$. By [[lin.spaces.quotient-maps]] it gives the map described, with the same image, and its kernel consists of the cosets $v+U$ with $v\in W$. These cosets form $W/U$. As a kernel, $W/U$ is a subspace. By [[lin.spaces.isomorphism]] $(V/U)/(W/U)\cong V/W$.
+
+  *Step 2.* The map $W\to(U+W)/U$, $w\mapsto w+U$, is linear and surjective with kernel $U\cap W$. It is the restriction to $W$ of the projection of $U+W$, whose kernel is $U$. So its kernel is $U\cap W$. The coset of $u+w$ is $w+U$, so every coset is reached. By [[lin.spaces.isomorphism]] $W/(U\cap W)\cong(U+W)/U$.
+
+  *Step 3.* For the two planes, both quotients are isomorphic to $K$ by the coordinate $z$. Here $U+W=K^3$, because $(x,y,z)=(x,y,0)+(0,0,z)$. The map $K^3\to K$, $(x,y,z)\mapsto z$, is surjective with kernel $U$. Restricted to $W$ it is still surjective, and its kernel is $U\cap W$, the line of the vectors $(0,y,0)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.spaces.quotient-twice
+requires:
+- atom: lin.spaces.isomorphism
+  capability: apply
+  reason: Identify the quotient by a kernel with the image.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Define a map on $V/U$ by a map on $V$ that is zero on $U$.
+- atom: lin.spaces.quotient-operations
+  capability: apply
+  reason: Know the kernel of a projection.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U\subseteq W$, then $v+U\mapsto v+W$ is a surjective linear map $V/U\to V/W$ with kernel $W/U$.
+  title: The first map
+- id: s2
+  output: The map $W\to(U+W)/U$, $w\mapsto w+U$, is linear and surjective with kernel $U\cap W$.
+  title: The second map
+- id: s3
+  output: For the two planes, both quotients are isomorphic to $K$ by the coordinate $z$.
+  title: Two planes in space
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Forget.lean
+  declaration: Arche.Lessons.First.L1Spaces.Forget.quotient_twice
+  scope: All three parts. W/U is the set of the cosets w + U and is the kernel of v + U ↦ v + W; the second map
+    is w ↦ w + U into (U + W)/U with kernel U ∩ W, and both isomorphisms come from the certified isomorphism theorem.
+    For the two planes U + W = K³, U ∩ W is the line (0, y, 0), and both quotients are identified with K by the
+    coordinate z.

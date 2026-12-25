@@ -70,7 +70,7 @@ Measure and time.
 
 1. **Which averages along an orbit converge?** 6 atoms.
 2. **Which digits are typical?** 4 atoms.
-   - *Needs, traced:* [Why does the average of coins converge?](probability.md#averages-settle) · [What does a continued fraction give?](numbers.md#continued) · [Which averages along an orbit converge?](#ergodic) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [What do the quotients in Euclid's algorithm know?](numbers.md#approximations) · [Why does the average of coins converge?](probability.md#averages-settle) · [Which averages along an orbit converge?](#ergodic) · [What is length for a complicated set?](analysis.md#measure)
 3. **What is stronger than ergodic?** 2 atoms.
    - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 
@@ -100,7 +100,7 @@ Symbols, entropy, stretching.
 ### What must happen when a map stretches and folds?
 
 1. **What does a horseshoe contain?** 3 atoms.
-   - *Needs, traced:* [Why has a contraction a fixed point?](analysis.md#contraction) · [When is a map the same as its linear part?](#fixed) · [What does an invertible derivative give?](analysis.md#implicit)
+   - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [When is a map the same as its linear part?](#fixed) · [What does an invertible derivative give?](analysis.md#implicit)
 2. **Why does chaos survive small changes?** 5 atoms.
 
 <a id="complex-dyn"></a>

@@ -1,0 +1,37 @@
+id: lin.volume.false-two-spaces.witness
+kind: witness
+cluster: lin-volume
+status: draft
+title: Measuring the goal with another ruler
+gist: The same map has the matrix with entry one or one half, according to the unit chosen in the second space.
+body: |-
+  Let $K=\mathbb Q$, $V=W=\mathbb Q$ and $T(x)=x$. In the basis $1$ of $V$ and the basis $1$ of $W$ the matrix of $T$ is $(1)$. In the basis $1$ of $V$ and the basis $2$ of $W$ we have $T(1)=\frac12\cdot2$, so the matrix is $(\frac12)$. The determinants are $1$ and $\frac12$.
+
+  *Why one space is different*
+
+  If $V$ and $W$ are the same space, one may insist on the same basis on both sides, and then the two changes of basis cancel. For two different spaces there is no such rule.
+
+  *What is true*
+
+  Another choice of bases multiplies the determinant by an invertible number. So it is meaningful to ask whether it is $0$. If a volume $f\ne0$ is chosen on $V$ and a volume $g\ne0$ on $W$, there is exactly one number $\delta$ with $g(Tv_1,\ldots,Tv_n)=\delta f(v_1,\ldots,v_n)$ for all vectors. It depends on $f$ and $g$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.volume.false-two-spaces
+requires:
+- atom: lin.volume.false-two-spaces
+  capability: read
+  reason: Know the claim that is refuted.
+parts:
+- id: why-one-space-is-different
+  title: Why one space is different
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Units.lean
+  declaration: Arche.Lessons.First.L2Volume.Units.falseTwoSpaces
+  scope: The bases 1 and 2 of the rationals, both matrices of the identity map with their determinants 1 and 1/2,
+    and the negation of the claim. Also, over every field, one basis on both sides gives the same determinant, other
+    bases multiply it by a unit, so its vanishing does not depend on them, and nonzero volumes on V and W determine
+    exactly one factor; an example over the rationals shows that this factor changes with f and with g.

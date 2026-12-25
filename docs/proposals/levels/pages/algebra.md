@@ -1,6 +1,6 @@
 <!-- made by tools/levels.py from the files in units/ and arcs.yaml; change those -->
 
-# Homological algebra, Lie algebras and their relatives
+# Algebras
 
 A row of young trees that share a root: linear algebra with extra structure.
 
@@ -37,7 +37,7 @@ What a construction loses, and how to keep account of it.
 ### How long must a resolution be?
 
 1. **Why may one choose any resolution?** 4 atoms.
-   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What are the maps and quotients of modules?](rings.md#modules-first)
+   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What can one element generate?](rings.md#ring-actions)
 2. **What does the length measure?** 3 atoms.
    - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [When does the chain of relations among relations stop?](rings.md#syzygies)
 
@@ -168,7 +168,7 @@ Clifford algebras, Hopf algebras and knots.
 ### How does a solution of the Yang–Baxter equation tie a knot?
 
 1. **What is a braiding?** 4 atoms.
-   - *Needs, traced:* [What do words that never go below zero count?](combinatorics.md#count-first)
+   - *Needs, traced:* [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 2. **How does a knot get a polynomial?** *(bridge)* 6 atoms.
    - *Needs, traced:* [What does it mean for an object to have a dual?](categories.md#monoidal) · [What is a braiding?](#yang-baxter)
    - Joins: [What do strands know that permutations forget?](groups.md#braids) · [How does one prove that a knot cannot be undone?](topology.md#knots) · [Why may brackets be ignored?](categories.md#monoidal)

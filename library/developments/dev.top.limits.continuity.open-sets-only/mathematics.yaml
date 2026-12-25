@@ -1,0 +1,67 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, "What arriving asks", and the sentence after the definition of a topology'
+  claim: >-
+    On the plane let d2 be the usual distance, d1(x, y) = |x1 - y1| + |x2 - y2|, dm(x, y) = max(|x1 - y1|, |x2 - y2|) and
+    d'(x, y) = min(d2(x, y), 1). All four are metrics. From (0,0) to (3,4) the first three give 5, 7 and 4. dm <= d2 <= d1 <= 2 dm. For
+    all four the same sequences converge to the same points, and the same sets are open.
+  lean:
+    path: lean/Arche/Developments/OpenSetsOnly/Claim1.lean
+    declaration: Arche.Developments.OpenSetsOnly.Claim1.certificate
+    scope: "All parts of the claim, with the four distances as explicit functions on pairs of real numbers. Convergence and openness are compared for any two of the four."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What arriving asks", "Continuity without epsilon" and "What do we have to keep?"'
+  claim: >-
+    In a metric space, a set is called open if it contains with each of its points a ball B(p, r), r > 0, around it. Then every
+    ball is open. A sequence converges to p (each ball around p contains all terms from some place on) if and only if every open
+    set that contains p contains all terms from some place on. A map between metric spaces is continuous at every point, in the sense of epsilon and delta, if and only if
+    the inverse image of every open set is open. The empty set, the whole space, all unions and all finite intersections of open sets are open. The
+    intersection of the intervals (-1/n, 1/n) for n = 1, 2, ... is {0}, which is not open in the real line.
+  lean:
+    path: lean/Arche/Developments/OpenSetsOnly/Claim2.lean
+    declaration: Arche.Developments.OpenSetsOnly.Claim2.certificate
+    scope: "All parts of the claim, for every set with a function that satisfies the axioms of a metric. Openness, convergence and continuity are written out as in the text, not taken from the library Mathlib."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The section "What is lost"'
+  claim: >-
+    h(x) = x/(1 + |x|) is a bijection from the real numbers to the interval (-1, 1), continuous, with the continuous inverse y/(1 - |y|).
+    The real line is complete and unbounded. The interval is bounded and not complete: 1/2, 2/3, 3/4, ... is a Cauchy sequence without a limit in it.
+    d_h(x, y) = |h(x) - h(y)| is a metric on the real numbers with the usual open sets. d_h(m, n) = |1/(1+m) - 1/(1+n)| for natural numbers m, n.
+    The sequence 1, 2, 3, ... is a Cauchy sequence for d_h and converges to no real number, for d_h and for the usual distance.
+  lean:
+    path: lean/Arche/Developments/OpenSetsOnly/Claim3.lean
+    declaration: Arche.Developments.OpenSetsOnly.Claim3.certificate
+    scope: "All parts of the claim. The interval is a space of its own. Bounded means that one number bounds all distances."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The section "What is gained"'
+  claim: >-
+    On S = {0, 1} the sets empty, {1}, S form a topology. It comes from no metric. The sequence 1, 1, 1, ... converges to 1 and to 0.
+  lean:
+    path: lean/Arche/Developments/OpenSetsOnly/Claim4.lean
+    declaration: Arche.Developments.OpenSetsOnly.Claim4.certificate
+    scope: "All parts of the claim. That the topology comes from no metric is shown for every function that satisfies the axioms of a metric."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The problems "A clerk who never lies" and "How many limits?"'
+  claim: >-
+    If d is a metric on X, then d/(1 + d) is a metric with the same open sets, and for 0 < r < 1 its ball of radius r is the ball of
+    radius r/(1 - r) for d. If any two different points of a topological space lie in disjoint open sets, a sequence converges to at most one point. On an infinite set
+    the empty set and the sets with finite complement form a topology, and there a sequence of points that are all different converges to every point.
+  lean:
+    path: lean/Arche/Developments/OpenSetsOnly/Claim5.lean
+    declaration: Arche.Developments.OpenSetsOnly.Claim5.certificate
+    scope: "All parts of the claim, for every metric, every topology and every infinite set."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

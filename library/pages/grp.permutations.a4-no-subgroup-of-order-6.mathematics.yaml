@@ -1,0 +1,114 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: five-sizes
+  place: the text
+  claim: 'A4 has 12 elements, and subgroups with 1, 2, 3, 4 and 12 elements: the powers of (1 2)(3 4), those of (1
+    2 3), and the set of e and the three products of two disjoint transpositions are the ones with 2, 3 and 4.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.five_sizes
+    scope: All of the claim, with {e} and A_4 as the subgroups with 1 and 12 elements. The four elements of the subgroup
+      with 4 are named.
+- id: build
+  place: first question
+  claim: With a = (1 2 3) and d = (1 2)(3 4), products read from right to left, ad = (1 3 4) and a²d = (2 3 4), and
+    a and d generate A4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.build
+    scope: All of the claim, by computation in A_4 with products read from right to left.
+- id: index-two-squares
+  place: first proof
+  claim: A subgroup of index 2 contains the square of every element of the group.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.index_two_squares
+    scope: All of the claim, for every group, finite or not, by the argument of the page with the cosets H, gH and
+      g²H.
+- id: three-cycles
+  place: first proof
+  claim: A4 has eight 3-cycles, each is a square, since (a b c) = (a c b)², and the products of two disjoint transpositions
+    are the squares (a c b d)² in S4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.three_cycles
+    scope: All of the claim. A_4 has eight 3-cycles, the 3-cycles of S_4 are the (a b c) with a, b, c different, (a
+      b c) = (a c b)², each 3-cycle is the square of an element of A_4, and (a b)(c d) = (a c b d)² for four different
+      points.
+- id: more-than-half
+  place: comparison
+  claim: A finite group in which more than half of the elements are squares has no subgroup of index 2.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.more_than_half
+    scope: 'All of the claim, for every finite group: if twice the number of squares is larger than |G|, no subgroup
+      has index 2.'
+- id: class-sizes
+  place: second proof
+  claim: The conjugacy classes of A4 have 1, 3, 4 and 4 elements, and the sums of some of these sizes that contain
+    the 1 are 1, 4, 5, 8, 9 and 12.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.class_sizes
+    scope: 'All of the claim: four elements are given such that each element of A_4 is conjugate to exactly one of
+      them, their classes have 1, 3, 4 and 4 elements, and the sums are as listed. It is also proved that the size
+      of every normal subgroup of A_4 is one of these sums.'
+- id: meeting-v
+  place: third proof
+  claim: (1 2 3) commutes with none of the three elements of order 2 of A4; it carries each to another one by conjugation.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.meeting_v
+    scope: A_4 has exactly three elements of order 2. (1 2 3) commutes with none of them, and conjugation by it sends
+      each to a different element of order 2.
+- id: which-group
+  place: fourth proof
+  claim: A4 has no element of order 6, all its elements of order 2 commute with each other, and S3 has two elements
+    of order 2 that do not commute.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.which_group
+    scope: All of the claim, by computation in A_4 and S_3. That a group with 6 elements is cyclic or a copy of S_3
+      is not part of it.
+- id: two-elements
+  place: neighbours, the same
+  claim: Every homomorphism from A4 to a group with two elements is trivial. For every group G, a subgroup H of index
+    2 is the kernel of a homomorphism onto a group with two elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.two_elements
+    scope: All of the claim. In the second part G is any group, finite or not; the homomorphism onto Z/2 has kernel
+      H and sends every element outside H to the other element.
+- id: only-a4
+  place: problem
+  claim: A4 is the only subgroup of S4 with 12 elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.only_a4
+    scope: 'All of the claim: S_4 has 24 elements, and a subgroup of S_4 has 12 elements exactly if it is A_4. The
+      proof is the one of the page, by squares.'
+- id: nothing-between-c3
+  place: neighbours, elsewhere
+  claim: The subgroup of the powers of (1 2 3) has index 4 in A4, and no subgroup lies strictly between.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AlternatingFour.lean
+    declaration: Arche.Drills.Claims.AlternatingFour.nothing_between_c3
+    scope: All of the claim about the groups. The translation to fields by Galois theory is not covered.
+- id: how-related
+  place: How the four are related
+  claim: The three elements of order 2 in V form one conjugacy class of A4, and the classes of A4 have 1, 3, 4 and 4 elements. A normal subgroup H with H ∩ V = {e, d}, d ≠ e, is impossible in A4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EverydayChoices.lean
+    declaration: Arche.Drills.Claims.EverydayChoices.classes_of_a4
+    scope: 'All of the claim, for every normal subgroup H, whatever its size. V is given by its four elements and proved to be a subgroup.'

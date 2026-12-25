@@ -2,8 +2,15 @@ id: top.baire.sequences
 kind: definition
 cluster: top-baire
 status: draft
-body: In a metric space a sequence x₀,x₁,… is Cauchy if for every ε > 0 there is N with d(xᵢ,xⱼ)
-  < ε whenever i,j ≥ N. It converges to p if for every ε > 0 eventually d(xᵢ,p) < ε.
+title: Convergent sequences and Cauchy sequences
+gist: Two ways for a sequence to settle, one near a given point and one only among its own members.
+body: |-
+  Let $X$ be a metric space with the distance $d$, and let $x_0,x_1,x_2,\ldots$ be a sequence of points of $X$. The first index may also be another integer.
+
+  - The sequence *converges* to $p\in X$, written $x_n\to p$, if for every $\varepsilon>0$ there is $N$ such that $d(x_n,p)<\varepsilon$ for all $n\ge N$. The point $p$ is called its *limit*.
+  - The sequence is a *Cauchy sequence* if for every $\varepsilon>0$ there is $N$ such that $d(x_m,x_n)<\varepsilon$ for all $m,n\ge N$.
+
+  To test the first condition one must know the limit $p$. The second condition speaks only of the members of the sequence.
 source:
   path: library/sources/B.x3.10.json
   part: sequences

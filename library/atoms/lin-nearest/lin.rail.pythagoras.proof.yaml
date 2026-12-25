@@ -1,0 +1,36 @@
+id: lin.rail.pythagoras.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: Expand the square
+gist: The two mixed terms of the square are zero.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\|v+w\|^2=\|v\|^2+\|w\|^2$. Expanding gives
+  $$\langle v+w,v+w\rangle=\langle v,v\rangle+\langle v,w\rangle+\langle w,v\rangle+\langle w,w\rangle.$$
+  The two terms in the middle are $0$, because $\langle v,w\rangle=0$ and $\langle w,v\rangle$ is its conjugate. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.rail.pythagoras
+requires:
+- atom: lin.rail.right
+  capability: apply
+  reason: Use that both orders of an inner product of orthogonal vectors are zero.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Expand an inner product of two sums.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|v+w\|^2=\|v\|^2+\|w\|^2$.
+  title: The mixed terms vanish
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Pythagoras.lean
+  declaration: Arche.Lessons.First.L2Nearest.Pythagoras.pythagoras
+  scope: Over the real and the complex numbers, in any dimension, by expanding the bracket of the sum with itself.
+    The bracket is Mathlib's inner product with the two arguments exchanged.

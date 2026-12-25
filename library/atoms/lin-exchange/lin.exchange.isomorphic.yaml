@@ -1,0 +1,22 @@
+id: lin.exchange.isomorphic
+kind: statement
+cluster: lin-exchange
+status: draft
+title: One number decides whether two spaces are isomorphic
+gist: Vector spaces over the same field are the same, up to renaming vectors, exactly when their bases have the
+  same size.
+body: |-
+  Let $V$ and $Y$ be vector spaces over the same field $K$, with bases $(b_i)_{i\in I}$ and $(c_j)_{j\in J}$. Then $V\cong Y$ if and only if there is a bijection from $I$ to $J$. In particular two spaces of finite dimension over $K$ are isomorphic if and only if they have the same dimension, and every space of dimension $n$ is isomorphic to $K^n$.
+
+  If $K$ has $q$ elements and $\dim V=n$, then $V$ has $q^n$ elements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.further.basis-size
+  capability: read
+  reason: Know that all bases of a space have the same size.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Know what isomorphic spaces are.

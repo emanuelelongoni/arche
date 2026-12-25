@@ -1,0 +1,31 @@
+id: lin.annihilate.vector
+kind: statement
+cluster: lin-annihilate
+status: draft
+title: One vector can know the whole equation
+gist: Some vector satisfies no shorter equation than the operator itself, and it spans everything exactly when the
+  two polynomials of the operator agree.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension $n$ over a field $K$. For $v\in V$ let $\mu_v$ be the monic polynomial of least degree with $\mu_v(T)v=0$. For $v=0$ it is the constant $1$.
+
+  (a) A polynomial $h$ satisfies $h(T)v=0$ if and only if $\mu_v$ divides $h$. In particular $\mu_v$ divides $\mu_T$. The vectors $v,Tv,T^2v,\ldots$ span a subspace of dimension $\deg\mu_v$.
+
+  (b) If $\mu_v$ and $\mu_w$ are coprime, then $\mu_{v+w}=\mu_v\mu_w$.
+
+  (c) There is a vector $v\in V$ with $\mu_v=\mu_T$.
+
+  (d) There is a vector $v$ for which $v,Tv,\ldots,T^{n-1}v$ is a basis of $V$ if and only if $\mu_T=\chi_T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.annihilate.equation
+  capability: read
+  reason: Know the minimal polynomial of an operator.
+- atom: lin.cyclic.annihilator
+  capability: read
+  reason: Know the polynomials that annihilate one vector.
+- atom: lin.invariant.roots
+  capability: read
+  reason: Know the characteristic polynomial of an operator.

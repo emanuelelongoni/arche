@@ -1,0 +1,76 @@
+id: geo.affine.map-averages.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Write a sum of shifts as an average
+gist: The sum of two shifts and the multiple of a shift can both be written as averages of points, and so they are
+  respected.
+body: |-
+  *The idea*
+
+  Choose a point $O$. If averages are respected, the shifts from $O$ are treated linearly, since $O+(v+w)$ and $O+\lambda v$ are averages of $O$, $O+v$ and $O+w$.
+
+  *The argument*
+
+  *Step 1.* If $f$ is affine with the linear part $L$, then $f$ respects all averages. Choose a point $O$ and let $v_i=P_i-O$. The average is $O+\sum\lambda_iv_i$, and its image is
+  $$f(O)+\sum\lambda_iL(v_i)=f(O)+\sum\lambda_i\bigl(f(P_i)-f(O)\bigr).$$
+  This is the average of the points $f(P_i)$, computed from the origin $f(O)$.
+
+  For the converse choose a point $O$ and put $L(v)=f(O+v)-f(O)$.
+
+  *Step 2.* If $L(v+w)=L(v)+L(w)$ and $L(\lambda v)=\lambda L(v)$ for all vectors $v,w$ and all $\lambda\in K$, then $f$ is affine. In this case $L$ is linear, and $f(O+v)=f(O)+L(v)$ for all $v$. It is enough to know this for one point $O$, by [[geo.affine.map]].
+
+  *Step 3.* If $f$ respects all averages, then $f$ is affine. We have $O+(v+w)=1\cdot(O+v)+1\cdot(O+w)+(-1)\cdot O$ with the sum of weights $1$. So $f(O+v+w)=f(O+v)+f(O+w)-f(O)$, and this means $L(v+w)=L(v)+L(w)$. In the same way $O+\lambda v=\lambda(O+v)+(1-\lambda)O$ gives $L(\lambda v)=\lambda L(v)$. Use Step 2.
+
+  *Step 4.* If $K$ has more than two elements and $f$ respects all averages of two points, then $f$ is affine. The second equation of Step 3 used only two points, so $L(\lambda v)=\lambda L(v)$ holds. For the sum choose $\mu\in K$ different from $0$ and $1$. Then
+  $$O+(v+w)=\mu\Bigl(O+\frac1\mu v\Bigr)+(1-\mu)\Bigl(O+\frac1{1-\mu}w\Bigr).$$
+  Apply $f$. This gives $L(v+w)=\mu L\bigl(\frac1\mu v\bigr)+(1-\mu)L\bigl(\frac1{1-\mu}w\bigr)=L(v)+L(w)$. Use Step 2. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.map-averages
+requires:
+- atom: geo.affine.map
+  capability: apply
+  reason: It is enough to find a linear part at one point.
+- atom: geo.affine.average
+  capability: apply
+  reason: Rewrite a point with shifts as an average, and an average with shifts from an origin.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is affine with the linear part $L$, then $f$ respects all averages.
+  title: An affine map respects averages
+- id: s2
+  output: If $L(v+w)=L(v)+L(w)$ and $L(\lambda v)=\lambda L(v)$ for all vectors $v,w$ and all $\lambda\in K$, then
+    $f$ is affine.
+  title: What has to be shown
+- id: s3
+  output: If $f$ respects all averages, then $f$ is affine.
+  title: The converse from all averages
+  after:
+  - s2
+- id: s4
+  output: If $K$ has more than two elements and $f$ respects all averages of two points, then $f$ is affine.
+  title: The converse from averages of two points
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ has more than two elements, in part (b).
+  used_in:
+  - s4
+- hypothesis: $f$ respects the averages named in each part.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Averages.lean
+  declaration: Arche.Lessons.First.G1Affine.Averages.map_averages
+  scope: Parts (a) and (b), for a map between affine spaces over any field, where (b) assumes that the field has
+    more than two elements. The four steps of the prose are four lemmas with the same averages. An affine map is
+    one with a linear part, as in the definition.

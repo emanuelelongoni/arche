@@ -1,0 +1,41 @@
+id: top.nearness.false-three-axioms.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: Integers that see only their neighbours
+gist: If near means at most one step away, then near points of near points need not be near.
+body: |-
+  Let $X=\mathbb Z$, and let $\mathcal N(n)$ consist of all sets that contain $n-1$, $n$ and $n+1$. All assumptions of the claim hold.
+
+  Suppose that there is a topology with these neighbourhoods. A nonempty open set $U$ is a neighbourhood of each of its points. So with $n$ it contains $n-1$ and $n+1$, and by induction in both directions it is all of $\mathbb Z$. Therefore the only neighbourhood of $0$ is $\mathbb Z$. But $\{-1,0,1\}\in\mathcal N(0)$, a contradiction.
+
+  *Where the argument breaks*
+
+  Rule (N4) asks for a set $M\in\mathcal N(0)$ such that $\{-1,0,1\}$ belongs to $\mathcal N(y)$ for all $y\in M$. Every set $M\in\mathcal N(0)$ contains $1$, but $\{-1,0,1\}$ does not contain $2$, so it does not belong to $\mathcal N(1)$.
+
+  *What is true*
+
+  A fixed step length measures nearness on one scale. In a space each neighbourhood of a point leaves room for smaller neighbourhoods of the points close to it. In a metric space the triangle inequality provides this room.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-three-axioms
+requires:
+- atom: top.nearness.false-three-axioms
+  capability: read
+  reason: Find families with three of the four rules.
+- atom: top.nearness.neighbourhood
+  capability: apply
+  reason: In a space every neighbourhood contains an open set around the point.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Neighbourhoods.lean
+  declaration: Arche.Lessons.First.W4Topology.Neighbourhoods.false_three_axioms
+  scope: The families of the sets of integers that contain n-1, n and n+1 satisfy (N1) to (N3) and are not the neighbourhoods
+    for any topology, by the induction in both directions of the prose; hence the claim is false. The failure of
+    (N4) at 0 for the set {-1, 0, 1} is also proved. The closing remark on scales is not formalised.

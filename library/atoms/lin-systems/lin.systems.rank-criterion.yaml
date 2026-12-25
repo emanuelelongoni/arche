@@ -1,0 +1,28 @@
+id: lin.systems.rank-criterion
+kind: statement
+cluster: lin-systems
+status: draft
+title: The right side as one more column
+gist: Comparing two ranks tells whether a system has a solution.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$ and let $b\in K^m$. Write $(A\mid b)$ for the $m$ by $n+1$ matrix that has the columns of $A$ and then the column $b$.
+
+  (a) The rank of $(A\mid b)$ is the rank of $A$ or one more.
+
+  (b) The system $Av=b$ has a solution if and only if $A$ and $(A\mid b)$ have the same rank.
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Say when the system $Av=b$ has a solution.
+- atom: lin.systems.rank
+  capability: read
+  reason: Read the rank of $A$ and of $(A\mid b)$ as the dimensions of their images.
+relations:
+- relation: illuminates
+  target: lin.systems.obstruction
+  reason: That statement finds a combination of the equations that cannot hold. This one notices from the ranks
+    alone that such a combination exists.

@@ -1,0 +1,20 @@
+id: lin.volume.false-unsigned
+kind: refuted-claim
+cluster: lin-volume
+status: draft
+title: Do the areas of parallelograms add up without a sign?
+gist: Two sides that cancel would have to enclose twice the area of one.
+body: For $v,w\in\mathbb R^2$ let $A(v,w)\ge0$ be the area of the parallelogram with the sides $v$ and $w$, that
+  is, $A(v,w)=|v_1w_2-v_2w_1|$. Then $A(v,w+w')=A(v,w)+A(v,w')$ for all $v,w,w'\in\mathbb R^2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.volume
+  capability: read
+  reason: Compare with the two properties asked of a volume.
+relations:
+- relation: contrasts-with
+  target: lin.volume.volume
+  reason: Without a sign the first of the two properties is lost.

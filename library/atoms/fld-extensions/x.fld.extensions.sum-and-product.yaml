@@ -1,0 +1,28 @@
+id: x.fld.extensions.sum-and-product
+kind: problem
+cluster: fld-extensions
+status: draft
+title: What the sum and the product tell
+gist: A problem on recovering that two elements are algebraic from their sum and product.
+body: |-
+  Let $L/K$ be an extension of fields and $a,b\in L$.
+
+  (a) Suppose that $a+b$ and $ab$ are algebraic over $K$. Show that $a$ and $b$ are algebraic over $K$.
+
+  (b) Is it enough that $a+b$ is algebraic over $K$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The problem asks which elements are algebraic over $K$.
+exercises:
+- atom: fld.extensions.transitive
+  capability: select
+- atom: fld.indets.algebraic
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,213 @@
+title: Points without an origin
+question: What is geometry before anyone has chosen an origin?
+answer: >-
+  The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. No other sum of multiples of points
+  has a meaning, and these are enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points in the plane serve as
+  coordinates as well as an origin and a basis. Conversely, a plane in which parallels behave well and Desargues's theorem holds has its numbers built in.
+belongs: >-
+  A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where the weights must be
+  positive, have an inquiry of their own.
+readings:
+  - id: averages-need-no-origin
+    question: What can one do with points when none of them is zero?
+    role: spine
+    exists: dev.grp.actions.torsor.points-without-origin
+    answer: >-
+      Subtract two of them, which gives a shift, and take averages with weights of sum 1, which gives a point. Every other combination depends on the origin.
+      An average is the point where the pulls cancel. Averages may be taken step by step, three points can serve as coordinates, and the maps that respect averages are the linear
+      maps followed by a shift. All this is what the solutions of a linear equation have in common.
+    opening: >-
+      Ten and twenty degrees Celsius are 50 and 68 in Fahrenheit. The two scales disagree about the sum and about "twice as warm", and agree about the mean.
+    able:
+      - tell from the weights whether a combination of points is a point, a shift or neither
+      - find balance points step by step, and prove that lines meet by doing it in several ways
+      - find the three weights of a point of the plane, and read its position from their signs
+      - recover the linear part of a map that respects averages
+    atoms: [geo.affine.combination, geo.affine.grouping, geo.affine.map-averages, grp.actions.torsor-difference-laws, geo.plane.varignon]
+    shows:
+      terms: [geo.affine.space, geo.affine.average, geo.affine.map, grp.actions.torsor]
+      proofs: [geo.affine.combination.proof, geo.affine.map-averages.proof]
+      examples: [grp.actions.eg-linear-equation-as-a-torsor]
+    leads:
+      affine/lines-that-meet: Masses in the corners, used with other weights.
+      affine/flats: The sets that contain all averages of their points.
+      affine/three-points: Averages as names of points, and a map known from three images.
+      affine/numbers-from-parallels: One begins with points and lines and asks where the numbers come from.
+      contraction/why-has-contraction-fixed-point: Halving the distance to a point is an average with that point.
+
+  - id: flats
+    question: When do two flat pieces of a space meet?
+    role: spine
+    answer: >-
+      A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift
+      inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being
+      parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
+    opening: >-
+      Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space
+      they cannot. In four dimensions they can.
+    able:
+      - find the direction of a flat, and see whether two flats meet and in what
+      - compute the dimension of the smallest flat around two others, whether they meet or not
+      - write a flat with equations, and count how many are needed
+      - decide whether a set of points is a flat by looking at averages
+    needs:
+      affine/averages-need-no-origin: Points, shifts and averages.
+    helps:
+      elimination/how-many-solutions: Systems of linear equations are where most flats are met.
+    atoms: [geo.affine.flat-averages, geo.affine.meet, geo.affine.equations]
+    shows:
+      terms: [geo.affine.flat, lin.systems.rank]
+      proofs: [geo.affine.flat-averages.proof, geo.affine.meet.proof]
+      examples: [geo.affine.false-disjoint-parallel.witness, geo.affine.false-two-elements.witness]
+      refutes: [geo.affine.false-disjoint-parallel, geo.affine.false-two-elements]
+    leads:
+      projective/what-point-at-infinity: The formula for the dimension has two cases. When points at infinity are added, one is left.
+      positive-weights/what-lies-between: Only the averages with weights from 0 to 1 are kept, and the sets become much richer.
+    note: >-
+      Picture: a line and a plane in space, and two skew lines drawn at two heights. For the argument that is refuted: in the plane "no common point" gives "parallel"
+      because the two directions would fill the plane; the witness shows the place where this fails. Tools from elsewhere: subspaces, their sum, dimension, rank and nullity.
+      Say that the field with two elements needs averages of three points, and do not dwell on it. The first part of geo.affine.flat-averages is a solved problem
+      of the first reading: recall it, and spend the time on the test by lines. Problem: x.geo.affine.planes-in-four.
+
+  - id: three-points
+    question: How much of a map must one know to know all of it?
+    role: spine
+    answer: >-
+      In the plane, the images of three points that are not on one line. They may be chosen freely, because every point has exactly one name made of three
+      weights, and the map must send it to the point with the same name. So exactly one invertible affine map sends the corners of one triangle, in a given order, to those of
+      another: the triangles with ordered corners are a torsor under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
+    opening: >-
+      A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room and a coin that lies on the floor. On the plan the three corners are
+      marked, and the coin is not. Can you mark it?
+    able:
+      - find the barycentric coordinates of a point, and the image of a point from them
+      - write down the affine map with three given images
+      - split an affine map into a linear map and a shift, and say how this depends on the chosen point
+      - find the fixed points of an affine map, or show that there are none
+    needs:
+      affine/averages-need-no-origin: Affine maps respect averages.
+      affine/flats: The points at which one coordinate is 0, and the fixed points of a map, form flats.
+    atoms: [geo.affine.coordinates, geo.affine.determined, geo.affine.group, geo.affine.fixed]
+    shows:
+      terms: [geo.affine.independent, geo.affine.map, grp.actions.torsor]
+      proofs: [geo.affine.determined.proof, geo.affine.group.proof, geo.affine.fixed.proof]
+      examples: [geo.affine.eg-three-images]
+    leads:
+      plane-motions/which-maps-keep-distances: The maps among these that also keep lengths.
+      complements/twist: The affine group is the first group that is put together from two others with a twist.
+      contraction/why-has-contraction-fixed-point: A fixed point found by repetition instead of by an equation.
+    note: >-
+      Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first
+      the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph
+      respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
+
+  - id: ratios
+    question: What can be measured without a ruler?
+    role: spine
+    answer: >-
+      Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to
+      another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
+    opening: >-
+      Is this street longer than that tower is high? Without a ruler, and without turning anything, the question has no answer. Is the tree five times as high as the stick? That
+      question has one, and the two shadows on the ground tell it.
+    able:
+      - say which ratios have a meaning in an affine space
+      - prove the theorem of Thales by disregarding one direction
+      - tell when equal ratios make lines parallel, and give an example in which they do not
+      - prove that points lie on one line with the help of homotheties
+    needs:
+      affine/averages-need-no-origin: Affine maps and their linear part.
+      affine/flats: Lines, directions and parallels.
+    helps:
+      affine/three-points: Fixed points of affine maps, used in the problem.
+    atoms: [geo.affine.thales]
+    shows:
+      terms: [geo.affine.ratio]
+      proofs: [geo.affine.thales.proof]
+      examples: [geo.affine.false-thales.witness]
+      refutes: [geo.affine.false-thales]
+    leads:
+      affine/lines-that-meet: The theorems of Ceva and Menelaus are about products of such ratios.
+      affine/numbers-from-parallels: Read backwards, the theorem of Thales defines the multiplication of numbers.
+      projective/what-photograph-keeps: If the lines of light come from a lamp, ratios change, and a ratio of ratios is kept.
+    note: >-
+      Picture: three parallels across two lines, and beside it what is left when the direction of the parallels is forgotten, a single line with three points. "To disregard
+      a direction" is a quotient, met here in its simplest case; name it. The tempting converse breaks where one passes from "the same ratio" to "the same unit": equal
+      ratios on two lines do not say that parallels carry the unit of one line to the unit of the other. Define a homothety here. For the opening, move the stick until the tips of the two shadows are one point. Problem: x.geo.affine.trapezium.
+
+  - id: lines-that-meet
+    question: When do three lines meet, and what if they are parallel?
+    role: spine
+    answer: >-
+      Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet
+      exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and
+      the lines are parallel.
+    opening: >-
+      Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
+    able:
+      - find masses for given ratios, or show that there are none
+      - prove the theorems of Ceva and Menelaus in this way
+      - say what happens when a sum of masses is 0
+    needs:
+      affine/averages-need-no-origin: Averages step by step.
+    helps:
+      affine/ratios: What the ratios on the sides mean.
+    atoms: [geo.plane.ceva, geo.plane.menelaus, geo.plane.desargues, geo.triangles.routh]
+    shows:
+      terms: [geo.affine.ratio]
+      proofs: [geo.plane.ceva.proof]
+
+  - id: numbers-from-parallels
+    question: Where do the numbers of a plane come from?
+    role: spine
+    answer: >-
+      From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative
+      group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute
+      exactly when Pappus's theorem holds.
+    opening: >-
+      Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
+    able:
+      - construct shifts by parallelograms
+      - find the numbers of a small plane
+      - say what the theorems of Desargues and Pappus mean for calculation
+    needs:
+      affine/averages-need-no-origin: Shifts, and a space on which they act without a preferred point.
+    atoms: [geo.coordinates.rigid, geo.coordinates.translations, geo.coordinates.scalars, geo.coordinates.theorem, geo.coordinates.finite]
+    shows:
+      terms: [geo.coordinates.dilatation, geo.coordinates.desargues]
+      proofs: [geo.coordinates.translations.proof, geo.coordinates.theorem.proof]
+
+  - id: maps-that-keep-lines
+    question: Must a map that keeps straight lines be linear?
+    role: spine
+    answer: >-
+      For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it
+      treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex
+      numbers have others, and conjugation keeps all complex lines.
+    opening: >-
+      Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said
+      about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree. Why?
+    able:
+      - prove that parallels go to parallels, and find where a third number is needed
+      - get a sum from a parallelogram and an automorphism from the multiples of a vector
+      - give a map that keeps lines and is not affine, over the complex numbers and in a space of eight points
+      - prove that the real numbers have only one automorphism
+    needs:
+      affine/averages-need-no-origin: What an affine map is.
+      affine/flats: Two lines of a plane without a common point are parallel.
+    helps:
+      affine/three-points: Counting the affine maps of a plane with four points.
+      affine/numbers-from-parallels: There the numbers are made from the lines, so that it is less surprising that the lines keep them.
+    atoms: [geo.affine.lines]
+    shows:
+      terms: [geo.affine.map]
+      proofs: [geo.affine.lines.proof]
+      examples: [geo.affine.false-lines.witness, geo.affine.false-eight.witness]
+      refutes: [geo.affine.false-lines, geo.affine.false-eight]
+    leads:
+      projective/how-much-must-one-know: The same question for maps that may send a point to infinity.
+      transcendence/what-all-algebraically-closed-fields: Automorphisms of fields, met here as the only freedom that is left.
+    note: >-
+      Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an
+      automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the
+      atom does, and let the reader do the case of dependent vectors. A second exercise: which bijections of a line keep its only line? This shows why the dimension must be at least 2.

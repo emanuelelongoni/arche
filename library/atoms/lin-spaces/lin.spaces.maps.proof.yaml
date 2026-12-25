@@ -1,0 +1,70 @@
+id: lin.spaces.maps.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Check two equations for each new map
+gist: Each claim is one line of computation, and one of them uses that scalars commute.
+body: |-
+  *The idea*
+
+  For a map that is built from linear maps, compute its value at $v+sw$ and compare. To check the inverse, apply $T$ to both sides.
+
+  *The argument*
+
+  *Step 1.* The linear maps $V\to Y$ form a subspace of the space of all functions $V\to Y$. The zero map is linear. For linear $S,T$ and $r\in K$ let $R=S+rT$. Then $R(v+w)=S(v)+S(w)+rT(v)+rT(w)=R(v)+R(w)$. For $s\in K$ we have $R(sv)=sS(v)+rsT(v)=s(S(v)+rT(v))=sR(v)$, because $rs=sr$. So $R$ is linear, and [[lin.spaces.subspace-test]] applies. With $S=0$ or $r=1$ this contains both claims of (a).
+
+  *Step 2.* Composites of linear maps are linear, and composition respects sums and multiples on both sides. We have $S(T(v+w))=S(T(v)+T(w))=S(T(v))+S(T(w))$ and $S(T(rv))=S(rT(v))=rS(T(v))$. The value of $S\circ(T+T')$ at $v$ is $S(T(v)+T'(v))=S(T(v))+S(T'(v))$, by the linearity of $S$. The value of $(S+S')\circ T$ at $v$ is $S(T(v))+S'(T(v))$, by the definition of $S+S'$. Finally $S(rT(v))=rS(T(v))$ is the value of all three maps in the last equation.
+
+  *Step 3.* The inverse of a bijective linear map $T$ is linear. Let $y,y'\in Y$ and $r\in K$, and let $v,v'\in V$ be the vectors with $T(v)=y$ and $T(v')=y'$. Then $T(v+v')=y+y'$ and $T(rv)=ry$. So $T^{-1}(y+y')=v+v'=T^{-1}(y)+T^{-1}(y')$ and $T^{-1}(ry)=rv=rT^{-1}(y)$. $\blacksquare$
+
+  *Remarks*
+
+  The equation $rs=sr$ was used for the multiple $rT$. If one scales by things that do not commute, such as matrices, $rT$ need not be linear.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.maps
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Use and verify the two equations that define a linear map.
+- atom: lin.spaces.functions
+  capability: apply
+  reason: Regard the linear maps as a subset of a space of functions.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Conclude that this subset is a subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The linear maps $V\to Y$ form a subspace of the space of all functions $V\to Y$.
+  title: Sums and multiples
+- id: s2
+  output: Composites of linear maps are linear, and composition respects sums and multiples on both sides.
+  title: Composites
+- id: s3
+  output: The inverse of a bijective linear map $T$ is linear.
+  title: Inverses
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  note: Only $rs=sr$ is used.
+- hypothesis: The given maps are linear.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Maps.lean
+  declaration: Arche.Lessons.First.L1Spaces.Maps.maps
+  scope: 'Parts (a), (b), (c) for functions with pointwise operations: the linear maps are a subspace of all functions,
+    composites are linear and respect sums and multiples, and the inverse of a bijective linear map exists and is
+    linear. The remark on scalars that do not commute is not formalised.'

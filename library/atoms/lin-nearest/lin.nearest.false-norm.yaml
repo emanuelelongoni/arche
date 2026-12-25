@@ -1,0 +1,21 @@
+id: lin.nearest.false-norm
+kind: refuted-claim
+cluster: lin-nearest
+status: draft
+title: Does every way to measure lengths come from an inner product?
+gist: A length can obey the triangle inequality and still not obey the rule of the parallelogram.
+body: Let $V$ be a real vector space, and let $N\colon V\to\mathbb R$ satisfy $N(v)>0$ for $v\ne0$, $N(cv)=|c|\,N(v)$
+  and $N(v+w)\le N(v)+N(w)$ for all $v,w\in V$ and $c\in\mathbb R$. Then there is an inner product on $V$ with $N(v)=\sqrt{\langle
+  v,v\rangle}$ for all $v$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.length
+  capability: read
+  reason: Know how an inner product gives a length.
+relations:
+- relation: contrasts-with
+  target: lin.nearest.polarisation
+  reason: That statement gives a rule that every length from an inner product obeys.

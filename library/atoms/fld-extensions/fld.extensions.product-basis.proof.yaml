@@ -1,0 +1,62 @@
+id: fld.extensions.product-basis.proof
+kind: proof
+cluster: fld-extensions
+status: draft
+title: Coordinates of coordinates
+gist: An element has coordinates in the middle field, and each of these has coordinates in the small field.
+body: |-
+  *The idea*
+
+  Write an element of $L$ with coordinates in $M$. Then write each of these coordinates with coordinates in $K$. For $L=\mathbb Q(\sqrt2,\sqrt3)$ and $M=\mathbb Q(\sqrt2)$ this reads
+  $$(p+q\sqrt2)+(r+s\sqrt2)\sqrt3=p+q\sqrt2+r\sqrt3+s\sqrt6.$$
+
+  *The argument*
+
+  *Step 1.* The products $x_iy_j$ are a basis of $L$ over $K$. Let $z\in L$. There are $c_j\in M$ with $z=\sum_jc_jy_j$, and $c_{ij}\in K$ with $c_j=\sum_ic_{ij}x_i$. So $z=\sum_{i,j}c_{ij}x_iy_j$, and the products span $L$ over $K$. Now let $\sum_{i,j}c_{ij}x_iy_j=0$ with $c_{ij}\in K$. This is $\sum_jc_jy_j=0$ with $c_j=\sum_ic_{ij}x_i\in M$. The $y_j$ are independent over $M$, so all $c_j$ are $0$. The $x_i$ are independent over $K$, so all $c_{ij}$ are $0$. This proves (a).
+
+  *Step 2.* If $[M:K]=m$ and $[L:M]=n$ are finite, then $[L:K]=mn$. The basis from the first step has $mn$ elements.
+
+  *Step 3.* If $[L:K]$ is finite, then $[M:K]$ and $[L:M]$ are finite. The field $M$ is a subspace of $L$ over $K$, so its dimension is not larger. A finite basis of $L$ over $K$ spans $L$ over $M$ too, because $K\subseteq M$. So it contains a basis of $L$ over $M$ [[lin.coords.between]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.product-basis
+requires:
+- atom: lin.coords.between
+  capability: apply
+  reason: A finite family that spans a space contains a basis.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Use that coordinates in a basis exist and are unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The products $x_iy_j$ are a basis of $L$ over $K$.
+  title: The products are a basis
+- id: s2
+  output: If $[M:K]=m$ and $[L:M]=n$ are finite, then $[L:K]=mn$.
+  title: Finite steps give a finite whole
+  after:
+  - s1
+- id: s3
+  output: If $[L:K]$ is finite, then $[M:K]$ and $[L:M]$ are finite.
+  title: A finite whole has finite steps
+hypotheses:
+- hypothesis: $x_1,\ldots,x_m$ is a basis of $M$ over $K$, and $y_1,\ldots,y_n$ one of $L$ over $M$.
+  used_in:
+  - s1
+- hypothesis: $[L:K]$ is finite, for one direction of (b).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/ProductBasis.lean
+  declaration: Arche.Lessons.First.W7Extensions.ProductBasis.product_basis_and_example
+  scope: 'Parts (a) and (b) for every tower of fields K ⊆ M ⊆ L, and the example of the statement: 1, i is a basis
+    of ℂ over ℝ, and a field between ℝ and ℂ is one of these two. The three steps are those of the prose, with coordinates
+    of coordinates written out and the basis over M chosen from a finite basis over K; Mathlib''s theorems on bases
+    and degrees in towers are not used.'

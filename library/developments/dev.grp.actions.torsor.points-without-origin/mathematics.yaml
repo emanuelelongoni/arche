@@ -1,0 +1,84 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening'
+  claim: >-
+    With F(x) = (9/5)x + 32: F(10) = 50, F(20) = 68, F(30) = 86, which is not 50 + 68 = 118, and F(15) = 59 = (50 + 68)/2.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim1.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim1.certificate
+    scope: "All the stated values."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Points and shifts" and "Which sums make sense?"'
+  claim: >-
+    Let V be a vector space over a field K and let the points form an affine space for V: V acts, there is a point, and for points P, Q there is exactly one v with P + v = Q, written Q - P. Then
+    (R - Q) + (Q - P) = R - P. For points P_1, ..., P_n and numbers l_1, ..., l_n with the sum s, let S(O) = O + l_1(P_1 - O) + ... + l_n(P_n - O). Then S(O + c) = S(O) + (1 - s)c. If s = 1, S(O) is the same for every O.
+    If S(O) is the same for every O and there are two different points, then s = 1. If s = 0, the shift l_1(P_1 - O) + ... + l_n(P_n - O) is the same for every O; if there are two different points and this shift is the same for every O, then s = 0.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim2.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim2.certificate
+    scope: "All parts of the claim, over every field, for every vector space and every finite list of points. The converses assume two different points, as stated."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The point where the pulls cancel"'
+  claim: >-
+    In the setting of m2 with s = 1, S(O) is the only point S with l_1(P_1 - S) + ... + l_n(P_n - S) = 0. If some of the points have weights with a sum t that is not 0, and they are replaced by their
+    average with the weights l_i/t, taken with the weight t, the average of the whole stays the same. If 2 and 3 are not 0 in K, the average G of A, B, C with equal weights is 1/3 A + 2/3 M, where M is the midpoint of B and C, and G lies on all three lines from a corner to the midpoint of the opposite side.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim3.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim3.certificate
+    scope: "All parts of the claim, over every field. Any part of the points may be replaced by its average, if its weights do not add up to 0. For the three lines the certificate allows any three points, and takes the line from a corner to a midpoint as the set of all A + t(M - A)."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Three points instead of a zero"'
+  claim: >-
+    Let A, B, C be points of an affine space of dimension 2 over a field that do not lie on one line. Every point P is aA + bB + cC with a + b + c = 1 for exactly one triple (a, b, c). a = 0 holds exactly on the line BC. Over the real numbers a > 0 holds
+    exactly for the points on the same side of the line BC as A, that is, those that are not on the line and can be joined to A by a segment that does not meet it. No point has a, b and c all negative, and each of the other six combinations of signs + and - occurs, and so does + + +.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim4.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim4.certificate
+    scope: "All parts of the claim, the first two over every field, those on signs over the real numbers."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Maps that respect averages"'
+  claim: >-
+    Let f be a map between affine spaces over a field K. f respects all averages of finitely many points if and only if there is a linear map L with f(P + v) = f(P) + L(v) for all P and v. Then L(v) = f(O + v) - f(O) for every point O.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim5.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim5.certificate
+    scope: "All parts of the claim, over every field and in every dimension."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Where does the sum live?"'
+  claim: >-
+    Let V be a vector space over K. In V x K let the height be the second entry. The combination with weights l_i of the vectors (p_i, 1) has the height l_1 + ... + l_n, and if this is 1, it is (p, 1) with p the average of the p_i. If 2 is not 0, the multiples of (p, 1) + (q, 1) with height 1 are exactly the
+    vector ((p + q)/2, 1). Let T be a linear map and let T(x) = b have a solution. The solutions form an affine space for the kernel of T, they contain every average of solutions, and 0 is a solution exactly when b = 0. If b is not 0, no sum of two solutions is a solution.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim6.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim6.certificate
+    scope: "All parts of the claim, over every field."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'The problems'
+  claim: >-
+    (1) Over a field in which 2 is not 0, the midpoints K, L, M, N of AB, BC, CD, DA satisfy L - K = M - N, and the average of A, B, C, D with weights 1/4 is the midpoint of K and M, of L and N, and of the midpoints of AC and BD. (2) A non-empty set F of points that contains all averages of its points is O + W for every O in F, with W a subspace, the set of the P - O with P in F.
+    (3) Over the field with three elements each of the three points P, P + v, P + 2v with v not 0 is the midpoint of the other two. For A, B, C not on one line the lines from the corners to the midpoints of the opposite sides all have the direction (B - A) + (C - A), which is not 0, and they are three different lines.
+  lean:
+    path: lean/Arche/Developments/PointsWithoutOrigin/Claim7.lean
+    declaration: Arche.Developments.PointsWithoutOrigin.Claim7.certificate
+    scope: "All parts of the claim. The third is proved for every field with three elements and in every dimension."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

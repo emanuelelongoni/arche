@@ -1,0 +1,50 @@
+family: same
+title: One product decides
+marks:
+  purpose: one-product-decides
+  capability: apply
+  about:
+  - grp.cosets.coset-equality
+  needs_by_world:
+    S3:
+    - permutations
+    D4:
+    - permutations
+    A4:
+    - permutations
+  load: 1
+  belief: The test for equal left cosets is ab⁻¹ ∈ H.
+form: yesno
+cases: 'G is S3, D4 or A4. H runs over the subgroups other than {e} and G, a over the elements other than e, b over
+  the elements other than a. For A4 only the b with b > a in the order of listing, to keep the list short.'
+slots:
+  G: S_3, D_4 or A_4
+  H: the elements of H
+  a: a
+  b: b
+  p: 'a^{-1}b'
+  q: 'ab^{-1}'
+answer: true when aH = bH
+variants: 'yes, no, and yes-other, no-other when the test ab^{-1} in H gives the opposite answer'
+question: 'In ${G}$ let $H = \lbrace {H} \rbrace$, $a = {a}$ and $b = {b}$. Is $aH = bH$?'
+explanation:
+  'yes': '$a^{-1}b = {p}$, and this is in $H$.'
+  'no': '$a^{-1}b = {p}$, and this is not in $H$.'
+  yes-other: '$a^{-1}b = {p}$, and this is in $H$. The product on the other side, $ab^{-1} = {q}$, is not in $H$.
+    It answers another question, whether $Ha = Hb$.'
+  no-other: '$a^{-1}b = {p}$, and this is not in $H$. The product on the other side, $ab^{-1} = {q}$, is in $H$.
+    It answers another question, whether $Ha = Hb$.'
+correct: 'For every group G, subgroup H and a, b in G: aH = bH exactly when a^{-1}b is in H, and Ha = Hb exactly
+  when ab^{-1} is in H.'
+draw: variant
+world_notes:
+  D4: 'Here $D_4$ is the group of symmetries of a square with corners $1, 2, 3, 4$ in order.'
+question_end: Products are composed from right to left.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Same.lean
+  declaration: Arche.Drills.Same.certificate
+  scope: 'Proves for every group G, subgroup H and a, b in G that aH = bH exactly when a^{-1}b is in H, and Ha =
+    Hb exactly when ab^{-1} is in H. Every printed row is made from a case in which H is a subgroup of the named
+    group, neither trivial nor everything, and its key and variant say whether aH = bH and whether Ha = Hb. The
+    layout of the strings (cycle notation, LaTeX, JSON) is not part of the theorem.'

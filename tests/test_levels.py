@@ -66,3 +66,21 @@ def test_an_inquiry_counts_only_in_the_first_iteration_that_takes_it():
     trees, plan = levels.load()
     ids = [i for group in levels.iterations(trees, plan).values() for i in group]
     assert len(ids) == len(set(ids)) == len(levels.walk(trees))
+
+
+def test_what_can_be_written_now_and_what_is_joined_to_nothing(monkeypatch, tmp_path):
+    def reading(i, **more):
+        return {"id": i, "question": i + "?", "role": "spine", "atoms": ["x.y"], **more}
+
+    def tree(i, *readings):
+        return {"id": i, "treatises": [{"id": "t" + i, "inquiries": [{"id": "q" + i, "designed": True, "readings": list(readings)}]}]}
+
+    trees = [tree("a", reading("one", exists="dev.one"), reading("two", needs={"qa/one": "r"}), reading("three", needs={"qa/two": "r"})),
+             tree("b", reading("four", exists="dev.four"), reading("five", needs={"qa/one": "r"}), reading("six", missing=[{"kind": "statement"}]))]
+    assert [(high, n) for high, _, n, _ in levels.to_write(trees, {"order": {}})] == [(1, "qa/two"), (1, "qb/five")]
+    assert [n for _, _, n, _ in levels.to_write(trees, {"order": {}}, ["b"])] == ["qb/five"]
+    monkeypatch.setattr(levels, "ROOT", tmp_path)
+    (tmp_path / "library/developments").mkdir(parents=True)
+    assert [(n, me) for n, _, me, _, _ in levels.joined(trees)] == [(0, "qb/four"), (1, "qa/one")]
+    (tmp_path / "library/developments/dev.four.md").write_text("As [there](/read/dev.one#part).")
+    assert {me: (out, back) for _, _, me, out, back in levels.joined(trees)} == {"qa/one": (["qb/five"], ["qb/four"]), "qb/four": (["qa/one"], [])}

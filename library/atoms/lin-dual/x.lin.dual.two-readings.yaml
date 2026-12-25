@@ -1,0 +1,28 @@
+id: x.lin.dual.two-readings
+kind: problem
+cluster: lin-dual
+status: draft
+title: Does a vector have a dual vector?
+gist: Two bases of the plane share their first vector, and the first dual vectors are compared.
+body: |-
+  Let $K$ be a field and $t\in K$. In $K^2$ let $b_1=(1,0)$ and $b_2=(t,1)$.
+
+  (a) Show that $(b_1,b_2)$ is a basis, and find $b_1^*(x,y)$ and $b_2^*(x,y)$.
+
+  (b) The vector $b_1$ does not depend on $t$, and $b_2$ does. Which of $b_1^*$ and $b_2^*$ depends on $t$? Explain it with the kernels.
+
+  (c) Conclude that no rule assigns to each nonzero vector $v$ of $K^2$ a functional that is the dual vector $v^*$ in every basis that contains $v$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.dual
+  capability: read
+  reason: Know the dual vectors of a basis.
+exercises:
+- atom: lin.maps.dual
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,40 @@
+family: squeeze
+title: What orders are left?
+marks:
+  purpose: squeeze-an-order
+  capability: apply
+  about:
+  - grp.cosets.lagrange
+  needs_by_world:
+    any: []
+  load: 2
+  belief: The order of H is the product of the orders of two subgroups in it.
+form: choice
+many: true
+cases: n in 24, 30, 36, 40, 48, 60, 72, 84, 90, 120; a < b divisors of n between 2 and 12, a not dividing b, such
+  that n has 2 to 4 divisors that are multiples of both.
+slots:
+  n: n
+  a: a
+  b: b
+  left: the orders that are left
+options: the orders that are left, a + b and ab if they are at most n, and the two smallest divisors of n above
+  b that are not among them; increasing, each once
+answer: the places of the orders that are left
+question: 'A group $G$ has ${n}$ elements. A subgroup $H$ contains a subgroup with ${a}$ elements and another with
+  ${b}$. Which values of $|H|$ does Lagrange’s theorem allow?'
+explanation: 'Use the theorem three times. In $H$ it says that ${a}$ and ${b}$ divide $|H|$; in $G$ it says that
+  $|H|$ divides ${n}$. This leaves ${left}$. Each of these occurs in some group with ${n}$ elements, but whether
+  it occurs in a given $G$ the theorem does not say.'
+correct: For every finite group G of order n and H ≤ G containing subgroups of orders a and b, |H| divides n and
+  is a multiple of a and of b. For each row the answer lists exactly the options with this property, and every number
+  with the property is among the options. Each of them is the order of a subgroup of the cyclic group of order n.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Squeeze.lean
+  declaration: Arche.Drills.Squeeze.certificate
+  scope: 'For every finite group G and A, B inside H inside G, |H| divides |G| and is a multiple of |A| and |B|
+    (Mathlib''s Lagrange theorem, which the question cites). For each of the 70 rows the key holds exactly the options
+    with this property and every number with it is an option. That each order left occurs in some group with n elements,
+    for a subgroup that contains subgroups with a and with b elements, is the theorem occurs in the same file: the
+    cyclic group has them. The printed text of the rows is not part of the theorem.'

@@ -1,0 +1,76 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, and "Two readings"'
+  claim: >-
+    For the numbers n from 0 to 5, every pair of a remainder by 2 and a remainder by 3 belongs to exactly one n, and (1, 2) belongs to 5. For the numbers
+    from 0 to 11, the remainders by 2 and by 6 are both 0 for 0 and for 6, and no number has the remainders 0 and 1; of the twelve pairs six occur, each for two numbers.
+    For the numbers from 0 to 99, every pair of digits belongs to exactly one number.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim1.lean
+    declaration: Arche.Developments.ProductByArrows.Claim1.certificate
+    scope: "All parts of the claim, for whole numbers. The first digit of n is n divided by 10, rounded down."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"From points to arrows"'
+  claim: >-
+    For sets P, X, Y and maps p : P -> X, q : P -> Y the following are equivalent. (a) For every x and y there is exactly one element of P with p = x and q = y.
+    (b) For every set S and all maps a : S -> X, b : S -> Y there is exactly one map u : S -> P with p u = a and q u = b.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim2.lean
+    declaration: Arche.Developments.ProductByArrows.Claim2.certificate
+    scope: "The whole equivalence, for sets P, X, Y and test sets S of any size."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same sentence in other places", first half'
+  claim: >-
+    Among the positive whole numbers with an arrow from a to b when a divides b, P is a product of x and y exactly when P is their greatest common divisor; for 12 and 18 it is 6.
+    Among the real numbers with an arrow when a <= b it is the smaller number. Among the subsets of a set with inclusions it is the intersection.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim3.lean
+    declaration: Arche.Developments.ProductByArrows.Claim3.certificate
+    scope: "All parts of the claim, with the product written out as: P has an arrow to both, and whatever has an arrow to both has one to P. That there is at most one arrow is built in."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The same sentence in other places", second half'
+  claim: >-
+    Let X and Y be groups. If the set of pairs carries a group structure for which both projections are homomorphisms, then (x, y)(x', y') = (x x', y y'). With this
+    multiplication, s -> (a(s), b(s)) is a homomorphism for all homomorphisms a : S -> X, b : S -> Y. Let X and Y be topological spaces. There is exactly one topology on the set of pairs for
+    which both projections are continuous and, for every space S and all continuous a : S -> X, b : S -> Y, the map s -> (a(s), b(s)) is continuous. In it a set is open exactly when around each of its points (x, y) it contains
+    some U x V with U open around x and V open around y. In the plane these are the usual open sets. If every subset of the plane is declared open, the projections are continuous and s -> (s, s) from the real line is not.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim4.lean
+    declaration: Arche.Developments.ProductByArrows.Claim4.certificate
+    scope: "All parts of the claim, for all groups, and for all spaces X, Y and S in one universe. The usual open sets of the plane are those that contain a disc around each of their points. That s -> (a(s), b(s)) is the only homomorphism with these composites is not stated; it is clear from the entries."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What does it know of its factors?"'
+  claim: >-
+    A set with six elements is, with suitable maps, a product of sets with 2 and 3 elements and also of sets with 1 and 6 elements. Let P with p, q be a product of sets X and Y. If Y is not empty, p is onto, and
+    sending a class of elements with the same value of p to this value is a bijection from the classes to X. If Y is empty, P is empty.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim5.lean
+    declaration: Arche.Developments.ProductByArrows.Claim5.certificate
+    scope: "All parts of the claim, in the stronger form that every set with six elements is a product of any two sets with 2 and 3 elements, and of any two with 1 and 6."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'The problems "A factor that asks nothing" and "Turn all the arrows round"'
+  claim: >-
+    In any category, if T is terminal, then X with the identity and the arrow X -> T is a product of X and T. For x dividing 60 the greatest common divisor of x and 60 is x, and 60 is terminal among the divisors of 60.
+    For real numbers with <= as arrows, a sum of x and y is the larger one. For sets, the disjoint union, as pairs (x, 0) and (y, 1), with the two inclusions, is a sum. If X and Y have an element in common, their union with the inclusions is not a sum.
+  lean:
+    path: lean/Arche/Developments/ProductByArrows/Claim6.lean
+    declaration: Arche.Developments.ProductByArrows.Claim6.certificate
+    scope: "All parts of the claim. That x is a product of x and 60 among the divisors of 60 is a case of the first part and is not stated separately."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

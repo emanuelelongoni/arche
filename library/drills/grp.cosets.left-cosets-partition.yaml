@@ -1,0 +1,132 @@
+owner: grp.cosets.left-cosets-partition
+piles:
+- name: which
+  title: Is it a partition?
+  show: 4
+  note: '*Near misses.* Examples of partitions alone would not show what the word excludes. In each case ask two
+    things: is everything covered, and is no element in two different pieces?'
+  items:
+  - id: grp.cosets.left-cosets-partition/conjugates-overlap
+    marks:
+      purpose: partition-or-not
+      capability: recognise
+      about:
+      - grp.cosets.left-cosets-partition
+      - grp.cosets.conjugate-subgroup
+      needs: []
+      world: any
+      load: 2
+      belief: Sets of one size that are moved about form a partition.
+    form: yesno
+    question: '$G$ is a group and $H$ a subgroup, neither equal to $G$ nor to $\lbrace e \rbrace$. Do the different
+      subgroups $gHg^{-1}$ partition $G$?'
+    answer: false
+    explanation: |-
+      They all contain $e$. If $H$ is normal there is only one of them, and it is not all of $G$.
+
+      ![conjugates]
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Partition.lean
+      declaration: Arche.Drills.Items.Partition.conjugates_overlap
+      scope: 'For every group and every subgroup other than the trivial one and the whole group, the family of conjugates
+        is not a partition. Also proved: every conjugate contains e, and if H is normal the family is H alone, which
+        is not all of G.'
+  - id: grp.cosets.left-cosets-partition/conjugacy-classes
+    marks:
+      purpose: partition-or-not
+      capability: recognise
+      about:
+      - grp.order.equivalence-and-partition
+      - grp.actions.conjugacy-class
+      needs: []
+      world: any
+      load: 2
+      belief: The pieces of a partition have one size.
+    form: yesno
+    question: 'Do the sets $\lbrace gxg^{-1} : g \in G \rbrace$, one for each $x$, partition $G$, when repeated
+      sets are counted once?'
+    answer: true
+    explanation: 'They are the classes of the relation “$y = gxg^{-1}$ for some $g$”, which is an equivalence relation.
+      The pieces, the conjugacy classes, usually have different sizes.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Partition.lean
+      declaration: Arche.Drills.Items.Partition.conjugacy_classes
+      scope: For every group, conjugacy is an equivalence relation and its classes partition the group. That sizes
+        can differ is shown in S_3, where the classes of e and (1 2) have 1 and 3 elements; the word “usually” is
+        not proved.
+  - id: grp.cosets.left-cosets-partition/pairs-of-neighbours
+    marks:
+      purpose: partition-or-not
+      capability: recognise
+      about:
+      - grp.cosets.left-cosets-partition
+      - grp.cosets.false-translates-of-any-subset-partition
+      needs: []
+      world: Z
+      load: 1
+      belief: The translates of any set are a partition.
+    form: yesno
+    question: 'In $\mathbb{Z}$, do the translates of $\lbrace 0, 1 \rbrace$ partition $\mathbb{Z}$?'
+    answer: false
+    explanation: '$\lbrace 0, 1 \rbrace$ and $\lbrace 1, 2 \rbrace$ overlap and are different. Every second one
+      of them would do, but then one has chosen.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Partition.lean
+      declaration: Arche.Drills.Items.Partition.pairs_of_neighbours
+      scope: The translates of {0, 1} do not partition the integers, because {0, 1} and {1, 2} are different translates
+        that meet. The translates by even numbers alone do partition them.
+  - id: grp.cosets.left-cosets-partition/odd-integers
+    marks:
+      purpose: partition-or-not
+      capability: recognise
+      about:
+      - grp.cosets.left-cosets-partition
+      - grp.cosets.cosets-characterised
+      needs: []
+      world: Z
+      load: 2
+      belief: Only the translates of a subgroup are a partition.
+    form: yesno
+    question: 'In $\mathbb{Z}$, do the translates of the set of odd integers partition $\mathbb{Z}$?'
+    answer: true
+    explanation: |-
+      There are two: the odd and the even integers. The odd integers are not a subgroup, but they are a coset of one, and their translates are the cosets of the even integers.
+
+      ![odds]
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Partition.lean
+      declaration: Arche.Drills.Items.Partition.odd_integers
+      scope: The translates of the odd integers partition the integers and are exactly two different sets, the odd
+        and the even integers. The odd integers are no subgroup but a coset of the even ones, and their translates
+        are the cosets of the even integers.
+  - id: grp.cosets.left-cosets-partition/both-sides-together
+    marks:
+      purpose: partition-or-not
+      capability: recognise
+      about:
+      - grp.cosets.left-cosets-partition
+      - grp.cosets.false-left-coset-is-right-coset
+      needs:
+      - permutations
+      world: S3
+      load: 2
+      belief: Left and right cosets fit together.
+    form: yesno
+    question: '$H = \lbrace e, (1\,2) \rbrace$ in $S_3$. Take all left cosets and all right cosets together, repeated
+      sets counted once. Products are composed from right to left. Is this a partition of $S_3$?'
+    answer: false
+    explanation: |-
+      $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$ overlap and are different. Each family is a partition by itself.
+
+      ![sides]
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Partition.lean
+      declaration: Arche.Drills.Items.Partition.both_sides_together
+      scope: For H = {e, (1 2)} in S_3 all left and right cosets together are not a partition; (1 3)H and H(1 3)
+        are computed as in the text and differ. For every group and subgroup, the left cosets alone and the right
+        cosets alone are each a partition.

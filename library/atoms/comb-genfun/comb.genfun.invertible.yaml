@@ -1,0 +1,24 @@
+id: comb.genfun.invertible
+kind: statement
+cluster: comb-genfun
+status: draft
+title: Which power series can be inverted
+gist: Only the first coefficient decides, because the others can be corrected one after another.
+body: |-
+  Let $R$ be a commutative ring. An *inverse* of a power series $A$ is a power series $B$ with $AB=1$. There is at most one, since $AB=1=AC$ gives $C=CAB=B$. We write it as $\frac1A$.
+
+  (a) A power series $A=\sum a_nX^n\in R[\![X]\!]$ has an inverse in $R[\![X]\!]$ if and only if $a_0$ has an inverse in $R$.
+
+  (b) If $B\in R[\![X]\!]$ has the constant coefficient $0$, then
+  $$\frac1{1-B}=1+B+B^2+B^3+\cdots$$
+  Here the coefficient of $X^n$ on the right is that of the finite sum $1+B+\cdots+B^n$.
+
+  For example $\frac1{1-X}=1+X+X^2+\cdots$ and $\frac1{1-2X}=\sum2^nX^n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: read
+  reason: The product of two series is the convolution of their coefficients.

@@ -253,3 +253,4 @@ import Arche.Drills.Items.WhatOrdinaryIntegersKnow
 import Arche.Drills.Items.SequencesSee
 import Arche.Drills.Items.CloseEnough
 import Arche.Drills.Items.TheCar
+import Arche.Drills.Items.HaveWeFoundAll

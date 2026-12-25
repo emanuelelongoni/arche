@@ -1,0 +1,51 @@
+id: lin.numeric.self-correction.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Each error is divided again and again
+gist: The errors of all rounds add up to a geometric series.
+body: |-
+  *The idea*
+
+  What was done wrong in one round is only a somewhat different start for the next one.
+
+  *The argument*
+
+  *Step 1.* For $d_k=\|y_k-x\|$ we have $d_{k+1}\le q\,d_k+\eta$. For $y_{k+1}-x=Gy_k+c+e_k-(Gx+c)=G(y_k-x)+e_k$.
+
+  *Step 2.* By induction $d_k\le q^kd_0+\eta(1+q+\cdots+q^{k-1})\le q^kd_0+\frac\eta{1-q}$. For $k=0$ the first inequality is an equality, and $q\bigl(q^kd_0+\eta(1+\cdots+q^{k-1})\bigr)+\eta=q^{k+1}d_0+\eta(1+\cdots+q^k)$. The sum is less than $\frac1{1-q}$. $\blacksquare$
+
+  *Remarks*
+
+  If $q$ is nearly $1$, the number $\frac1{1-q}$ is large. A slow repetition is also a repetition that does not get very close.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.self-correction
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $d_k=\|y_k-x\|$ we have $d_{k+1}\le q\,d_k+\eta$.
+  title: One round
+- id: s2
+  output: By induction $d_k\le q^kd_0+\eta(1+q+\cdots+q^{k-1})\le q^kd_0+\frac\eta{1-q}$.
+  title: All rounds
+  after:
+  - s1
+hypotheses:
+- hypothesis: q < 1
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/SelfCorrection.lean
+  declaration: Arche.Lessons.Next.C4Numeric.SelfCorrection.selfCorrection
+  scope: 'The whole statement for a linear map of a real or complex normed space, without any assumption of completeness
+    or finite dimension. As in the prose: the recursion for d_k, the finite geometric sum by induction, and its
+    bound 1/(1-q).'

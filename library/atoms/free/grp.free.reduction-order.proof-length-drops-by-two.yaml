@@ -36,8 +36,15 @@ annotations:
 requires:
 - atom: grp.free.elementary-reduction
   capability: apply
-  reason: Use inverse-pair removals as the order steps and identify the minimal words as the ones with
-    no such pair.
+  reason: Use inverse-pair removals as the order steps and identify the minimal words as the ones with no such pair.
 - atom: grp.free.word-monoid
   capability: apply
   reason: Compute the change of word length under concatenation and under deleting two letters.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/ReductionOrder.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.ReductionOrder.reduction_order
+  scope: 'All four statements for words over any set, by the count of the text: a removal sequence of length n shortens
+    a word by 2n letters. A removal sequence is a chain of words, without a record of the places of the deletions.
+    Statement 4 says that a sequence from w has at most half the length of w as its number of steps, that a further
+    step exists while the word is not reduced, and that every sequence can be continued to a reduced word within
+    that bound.'

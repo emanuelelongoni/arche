@@ -796,3 +796,32 @@ with Fig("fiveroots", 176) as f:
         a = 2 * math.pi * i / 5
         f.dot(ox + R * math.cos(a), oy - R * math.sin(a), "b" if i == 0 else "a")
     f.text(ox + R + 10, oy - 8, "1", "start", 13)
+
+# Three copies, each halfway to a corner, put together again and again: after one step and after five, beginning with a
+# square and with a disc.
+with Fig("threecopies", 216) as f:
+    for i, form in enumerate(("square", "disc")):
+        for j, n in enumerate((1, 5)):
+            dx, dy = 8 + 128 * i, 6 + 108 * j
+            T = [(dx + 56, dy), (dx, dy + 97), (dx + 112, dy + 97)]
+            at = [(dx + 56, dy + 62)]
+            for _ in range(n):
+                at = [((x + a) / 2, (y + b) / 2) for x, y in at for a, b in T]
+            s = 30 / 2 ** n
+            f.path("".join(f"M{n1(x - s)} {n1(y - s)}h{2 * s:.3g}v{2 * s:.3g}h{-2 * s:.3g}z" if form == "square" else
+                           f"M{n1(x - s)} {n1(y)}a{s:.3g} {s:.3g} 0 1 0 {2 * s:.3g} 0a{s:.3g} {s:.3g} 0 1 0 {-2 * s:.3g} 0z" for x, y in at), "a")
+            for x, y in T:
+                f.dot(x, y, "c", 2)
+
+# A meadow with four corners, and the triangles that the origin forms with its sides.
+with Fig("meadowwalk", 196) as f:
+    at = lambda x, y: (28 + 38 * x, 178 - 32 * y)
+    O, Q = at(0, 0), [at(*p) for p in ((1, 1), (5, 2), (4, 5), (2, 4))]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in Q) + "Z", "wash")
+    for x, y in Q:
+        f.line(*O, x, y, "h")
+    for i in range(4):
+        f.arrow(*Q[i], *Q[(i + 1) % 4], 0, "x" if i in (1, 2) else "h", (4, 4))
+    f.dot(*O, "c"); f.text(O[0] - 12, O[1] + 4, "_O_")
+    for (x, y), n, dx, dy in zip(Q, ("(1, 1)", "(5, 2)", "(4, 5)", "(2, 4)"), (8, 6, 8, -8), (18, 16, -4, -8)):
+        f.dot(x, y, "a", 4); f.text(x + dx, y + dy, n, "end" if dx < 0 else "start", 12)

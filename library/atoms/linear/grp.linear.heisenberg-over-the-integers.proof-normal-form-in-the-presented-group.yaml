@@ -53,8 +53,7 @@ references:
 - grp.linear.unitriangular-group
 annotations:
   uses_note:
-  - '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
-    [[grp.free.presentation]].'
+  - '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
   packaging:
   - Direct; an induction on the length of a word for the normal form.
 requires:
@@ -73,3 +72,16 @@ requires:
 - atom: grp.nilpotent.lower-central-series
   capability: apply
   reason: Stop the lower central series after the nontrivial derived subgroup because that subgroup is central.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/HeisenbergIntegers.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.HeisenbergIntegers.heisenbergOverIntegers
+  scope: 'z = [x,y] and all four parts. 1: x^a y^b z^c = (a, b, c+ab), and each element is such a word for exactly
+    one triple of integers. 2: the homomorphism from Mathlib''s PresentedGroup on two generators with the relators
+    [x,[x,y]] and [y,[x,y]] that sends the generators to x and y is bijective. 3: nilpotent, nilpotency class 2
+    (Mathlib''s Group.nilpotencyClass), and every element of finite order is the identity. 4: for m ≥ 2 the map
+    reducing every matrix entry modulo m is a surjective homomorphism with the stated kernel. The proof follows
+    the prose: Z is central in the presented group, the rules (‡) move X past Y^b, induction on right multiplication
+    by generators and their inverses gives the normal form, and the map is injective on normal forms; γ₃ is trivial
+    because γ₂ is central; the power formula, imported from our certificate of the proof by induction, excludes torsion. Mathlib supplies the
+    universal property of a presented group (von Dyck). The closing remark on two other proofs of part 3 is left
+    out.'

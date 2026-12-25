@@ -71,8 +71,8 @@ annotations:
     [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
     [[grp.sylow.conjugacy]].'
   packaging:
-  - 'Direct, twice: each time a kernel is shown to be $\lbrace e \rbrace$ or $G$ by simplicity, and the
-    wrong one is excluded.'
+  - 'Direct, twice: each time a kernel is shown to be $\lbrace e \rbrace$ or $G$ by simplicity, and the wrong one
+    is excluded.'
 requires:
 - atom: grp.actions.coset-action
   capability: apply
@@ -88,11 +88,19 @@ requires:
   reason: The index of that kernel is at most two, and a faithful action identifies G with its image.
 - atom: grp.permutations.sign
   capability: apply
-  reason: Composing the permutation representation with the sign gives the homomorphism to a group of
-    order two.
+  reason: Composing the permutation representation with the sign gives the homomorphism to a group of order two.
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: The trivial sign puts the image in the alternating group of order n!/2.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of the embedded group divides the order of the alternating group.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SimpleInAlternating.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SimpleInAlternating.signOfTheAction
+  scope: 'For a non-abelian simple group G: the actions on the n > 1 cosets of a subgroup and on the n > 1 Sylow
+    p-subgroups are faithful, for every numbering they give an injective homomorphism to A_n, and the order of G
+    divides n!/2; also that n_p > 1 for every prime divisor of the order if G is finite, and the test for an order
+    p^a m. As in the prose, the kernel of the sign has index 1 or 2, and index 2 would give a group of order 2.
+    That the word non-abelian is needed is a separate theorem of the file (nonabelian_needed), with the group of
+    order 2.'

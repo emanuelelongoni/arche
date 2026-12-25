@@ -55,6 +55,7 @@ import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.ForgettingUnits
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
+import Arche.Drills.Items.GlueThreeWays
 import Arche.Drills.Items.HiddenSix
 import Arche.Drills.Items.HundredBoxes
 import Arche.Drills.Items.HundredthPower
@@ -67,6 +68,7 @@ import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.NearEachPoint
 import Arche.Drills.Items.NeverAlone
+import Arche.Drills.Items.NeverAgain
 import Arche.Drills.Items.NineAtMost
 import Arche.Drills.Items.OddNumber
 import Arche.Drills.Items.OneAndAll
@@ -119,6 +121,7 @@ import Arche.Drills.Items.TwentyFiveExchanges
 import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
+import Arche.Drills.Items.TwoIslands
 import Arche.Drills.Items.TwoHalves
 import Arche.Drills.Items.TwoKinds
 import Arche.Drills.Items.TwoSquares
@@ -130,6 +133,10 @@ import Arche.Drills.Items.WhatWillLast
 import Arche.Drills.Items.WhichPairs
 import Arche.Drills.Items.WhichSignIsWrong
 import Arche.Drills.Items.WhoPays
+import Arche.Drills.Items.WhatOddPrimesKnow
+import Arche.Drills.Items.WhichPairs
+import Arche.Drills.Items.WhichSignIsWrong
+import Arche.Drills.Items.ZeroEverywhere
 import Arche.Drills.Json
 import Arche.Drills.Members
 import Arche.Drills.Missed
@@ -459,6 +466,11 @@ import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.SquareEveryPoint
+import Arche.Drills.Items.KeysOnAString
+import Arche.Drills.Items.FilmWithoutAClock
+import Arche.Drills.Items.BelowDecks
+import Arche.Drills.Items.FromABoat
 import Arche.Drills.Claims.Structures
 import Arche.Drills.Claims.Laws
 import Arche.Drills.Claims.TwoOrders
@@ -496,6 +508,8 @@ import Arche.Drills.Items.RankNullityPage
 import Arche.Drills.Items.ShortestEquation
 import Arche.Drills.Claims.RankNullityPageA
 import Arche.Drills.Claims.RankNullityPageB
+import Arche.Drills.Items.KilometreNobodyRan
+import Arche.Drills.Items.FastestKilometre
 import Arche.Drills.Items.QuotientPage
 import Arche.Drills.Claims.QuotientPageA
 import Arche.Drills.Claims.QuotientPageB
@@ -512,6 +526,13 @@ import Arche.Drills.Claims.SubgroupsOfCyclic
 import Arche.Drills.Claims.DerivativeOfAFunction
 import Arche.Drills.Claims.TwoRemainders
 import Arche.Drills.Items.DerivativeOfAFunction
+import Arche.Drills.Items.AffineMapPage
+import Arche.Drills.Claims.AffineMapPageA
+import Arche.Drills.Claims.AffineMapPageB
+import Arche.Drills.Items.DeterminantPage
+import Arche.Drills.Claims.DeterminantPageA
+import Arche.Drills.Claims.DeterminantPageB
+import Arche.Drills.Claims.DeterminantPageC
 import Arche.Drills.Items.TwoRemainders
 import Arche.Drills.Claims.ConnectedSpaces
 import Arche.Drills.Items.ConnectedSpaces

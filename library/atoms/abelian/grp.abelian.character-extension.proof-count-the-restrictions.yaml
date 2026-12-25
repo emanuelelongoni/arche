@@ -72,3 +72,12 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The index of H and the cardinality of the quotient are equal.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/ExtensionCount.lean
+  declaration: Arche.Lessons.CertFour.AbDual.ExtensionCount.characterExtension
+  scope: 'Shared.ExtensionStatement for every finite abelian G: for all H and ψ in the dual of H an extension exists
+    and exactly [G : H] exist; restriction is onto with kernel H^⊥ of size [G : H]; the dual has card(G) elements;
+    characters separate points in both forms. As in the atom: card(dual G) = card(G) from a cyclic decomposition
+    (Mathlib''s structure theorem, cited by the atom), H^⊥ ≅ dual of G/H, the image of restriction has card(H) elements,
+    fibres are cosets of the kernel. Mathlib''s duality file is not used. The remarks on hypotheses are left out.
+    H^⊥ is Shared.perp, X_⊥ is Shared.coperp, the dual is G →* ℂˣ with Mathlib''s pointwise group structure.'

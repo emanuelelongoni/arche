@@ -1,0 +1,23 @@
+id: set.numbers.false-all-equal
+kind: refuted-claim
+cluster: set-numbers
+status: draft
+title: Any finitely many numbers are equal
+gist: An induction whose step is right for all large numbers and fails at a single small one proves nothing.
+body: |-
+  For every $n\ge1$, any $n$ natural numbers $a_1,\ldots,a_n$ are equal to each other.
+
+  *Why it is tempting*
+
+  For $n=1$ there is only one number. Suppose the claim holds for $n$, and take $a_1,\ldots,a_{n+1}$. By the induction hypothesis the first $n$ numbers $a_1,\ldots,a_n$ are equal, and so are the last $n$ numbers $a_2,\ldots,a_{n+1}$. The numbers in the middle belong to both groups, so all are equal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.least
+  capability: recognise
+  reason: The claim is a warning about proofs by induction.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

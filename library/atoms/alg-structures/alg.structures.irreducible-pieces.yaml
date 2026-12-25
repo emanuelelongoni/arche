@@ -1,0 +1,23 @@
+id: alg.structures.irreducible-pieces
+kind: statement
+cluster: alg-structures
+status: draft
+title: Every algebra is made of irreducible ones
+gist: The algebras that cannot be split any further are those with a least identification, and there are always
+  enough of them to rebuild a given algebra.
+body: |-
+  Let $A$ be an algebra.
+
+  (a) $A$ is subdirectly irreducible if and only if among the congruences on $A$ other than equality there is a least one, that is, one that is contained in all others.
+
+  (b) For any two elements $a\ne b$ of $A$ there is a congruence $\alpha$ on $A$ with $(a,b)\notin\alpha$ such that $A/\alpha$ is subdirectly irreducible.
+
+  (c) (Birkhoff) $A$ is isomorphic to a subdirect product of a family of subdirectly irreducible algebras, each of which is a quotient of $A$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.structures.subdirect
+  capability: read
+  reason: Use subdirect representations and subdirectly irreducible algebras.

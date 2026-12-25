@@ -1,0 +1,49 @@
+id: alg.structures.subdirect
+kind: definition
+cluster: alg-structures
+status: draft
+title: Subdirect products
+gist: An algebra may sit inside a product so that every factor is needed in full, without being the whole product.
+body: |-
+  *Subdirect products*
+
+  Let $(A_i)_{i\in I}$ be a family of algebras of one signature. A *subdirect product* of the family is a subalgebra $B$ of $\prod_{i\in I}A_i$ such that each projection $B\to A_i$ is surjective. A *subdirect representation* of an algebra $A$ is an injective homomorphism $A\to\prod_{i\in I}A_i$ whose image is a subdirect product.
+
+  By the homomorphism theorem the factors are then quotients of $A$. So subdirect representations of $A$ come from families $(\alpha_i)_{i\in I}$ of congruences on $A$ whose intersection is equality: the map $a\mapsto([a]_{\alpha_i})_{i\in I}$ into $\prod_iA/\alpha_i$ is injective, and its components are surjective. As always, the intersection of the empty family is $A\times A$.
+
+  *Algebras that cannot be split in this way*
+
+  An algebra $A$ is *subdirectly irreducible* if the following holds: whenever the intersection of a family of congruences on $A$ is equality, then one member of the family is equality. In other words, in each subdirect representation of $A$ one of the components $A\to A_i$ is already an isomorphism.
+
+  An algebra with at most one element is not subdirectly irreducible: there $A\times A$ is equality, so one can take the empty family.
+
+  *An example*
+
+  $\mathbb Z$ is a subdirect product of the rings $\mathbb Z/p$, one for each prime $p$: only $0$ is divisible by all primes. No component is an isomorphism, so $\mathbb Z$ is not subdirectly irreducible. The image of $\mathbb Z$ is far from being the whole product, whose elements cannot even be listed as a first, a second, and so on.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use products, subalgebras and congruences.
+relations:
+- relation: generalises
+  target: grp.products.subdirect-product
+  reason: There two groups are the factors.
+parts:
+- id: subdirect-products
+  title: Subdirect products
+- id: algebras-that-cannot-be-split-in-this-way
+  title: Algebras that cannot be split in this way
+- id: an-example
+  title: An example
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Subdirect.lean
+  declaration: Arche.Lessons.First.W2Structures.Subdirect.subdirect
+  scope: 'The definitions and all claims of the page: factors of a subdirect representation are quotients, families
+    of congruences with intersection equality give subdirect representations, the two descriptions of subdirectly
+    irreducible algebras agree, algebras with at most one element are not irreducible, and the example ℤ in the
+    product of all ℤ/p, with no component injective and an uncountable product. Irreducibility is stated with sets
+    of congruences, which is proved equivalent to the version with families.'

@@ -1,0 +1,21 @@
+id: logic.sentences.normal-form
+kind: statement
+cluster: logic-sentences
+status: draft
+title: And, or and not can say everything
+gist: Every table of truth values is the table of a formula that lists the rows with the value true.
+body: |-
+  Let $n\ge1$, and let $F$ be a map that assigns to every list $(e_1,\ldots,e_n)$ of zeros and ones a value $0$ or $1$. Then there is a formula $A$, built from $p_1,\ldots,p_n$ with $\neg$, $\land$ and $\lor$ only, such that
+  $$v(A)=F(v(p_1),\ldots,v(p_n))\quad\text{for every valuation }v.$$
+
+  *Example.* "Either $p$ or $q$, but not both" has the value $1$ in the rows $(1,0)$ and $(0,1)$. The formula is $(p\land\neg q)\lor(\neg p\land q)$.
+
+  *A count.* There are $2^n$ lists and therefore $2^{2^n}$ maps $F$. So up to equivalence there are exactly $2^{2^n}$ formulas in $n$ variables, for example $16$ for $n=2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.values
+  capability: read
+  reason: The value of a formula for a valuation is defined there.

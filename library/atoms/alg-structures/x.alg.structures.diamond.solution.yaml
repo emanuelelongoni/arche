@@ -1,0 +1,77 @@
+id: x.alg.structures.diamond.solution
+kind: solution
+cluster: alg-structures
+status: draft
+title: One identification spreads
+gist: In a chain an identification stays inside an interval, and in the diamond it reaches every element.
+body: |-
+  *Answer*
+
+  (a) There are $2^{n-1}$ congruences. (b) There are exactly two.
+
+  *The argument*
+
+  *Step 1.* The classes of a congruence $\alpha$ on a chain are intervals. Let $i\mathrel\alpha j$ with $i<k<j$. Then $k=i\vee k\mathrel\alpha j\vee k=j$.
+
+  *Step 2.* An equivalence relation on the chain whose classes are intervals is a congruence. Let $i\mathrel\alpha j$ with $i\le j$, and let $k$ be any element. For the join we compare $i\vee k$ and $j\vee k$. If $k\le i$, these are $i$ and $j$. If $k\ge j$, both are $k$. If $i<k<j$, they are $k$ and $j$, which lie in the same interval. The meet is treated in the same way. So $\alpha$ passes the test in one place, and it is a congruence.
+
+  *Step 3.* There are $2^{n-1}$ congruences on the chain with $n$ elements. A partition into intervals is given by the set of those $i$ with $1\le i\le n-1$ for which $i$ and $i+1$ are in different classes. Each subset of $\{1,\ldots,n-1\}$ occurs exactly once.
+
+  *Step 4.* If a congruence $\alpha$ on $M_3$ relates two different elements, it relates $0$ to one of $a,b,c$. Let $x\mathrel\alpha y$ with $x\ne y$. We may suppose $x\not\le y$, exchanging the names if necessary. Then $x\ne0$ and $x=x\wedge x\mathrel\alpha y\wedge x$, where $y\wedge x\ne x$. If $x\ne1$, then $y\wedge x=0$, and $0\mathrel\alpha x$. If $x=1$, then $y\mathrel\alpha1$ with $y\ne1$. Choose $z\in\{a,b,c\}$ with $z\wedge y=0$. This is possible: for $y=0$ any $z$ will do, and otherwise one of the two others. Then $z=z\wedge1\mathrel\alpha z\wedge y=0$.
+
+  *Step 5.* If a congruence $\alpha$ on $M_3$ relates two different elements, all elements are related. By Step 4 we have $0\mathrel\alpha x$ for some $x\in\{a,b,c\}$. Let $y,z$ be the other two. Then $y=0\vee y\mathrel\alpha x\vee y=1$. Hence $0=y\wedge z\mathrel\alpha1\wedge z=z$, and in the same way $0\mathrel\alpha y$. With $y\mathrel\alpha1$ we get $0\mathrel\alpha1$. Then $0=u\wedge0\mathrel\alpha u\wedge1=u$ for all $u$. $\blacksquare$
+
+  *Remarks*
+
+  An algebra with at least two elements whose only congruences are equality and the relation with a single class is called *simple*. For groups this is the usual word, since the congruences belong to the normal subgroups.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.alg.structures.diamond
+requires:
+- atom: alg.structures.quotient
+  capability: apply
+  reason: Check a congruence by changing one entry of a meet or a join.
+- atom: grp.order.lattice
+  capability: apply
+  reason: Use the rules for meet and join.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The classes of a congruence $\alpha$ on a chain are intervals.
+  title: Classes in a chain are intervals
+- id: s2
+  output: An equivalence relation on the chain whose classes are intervals is a congruence.
+  title: Interval classes give a congruence
+- id: s3
+  output: There are $2^{n-1}$ congruences on the chain with $n$ elements.
+  title: The number of congruences
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If a congruence $\alpha$ on $M_3$ relates two different elements, it relates $0$ to one of $a,b,c$.
+  title: The diamond, first reduction
+- id: s5
+  output: If a congruence $\alpha$ on $M_3$ relates two different elements, all elements are related.
+  title: The diamond, spreading
+  after:
+  - s4
+hypotheses:
+- hypothesis: n is at least 1
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Diamond.lean
+  declaration: Arche.Lessons.First.W2Structures.Diamond.diamond
+  scope: (a) For every n ≥ 1 the congruences of the chain with n elements are the equivalence relations whose classes
+    are intervals, and there are 2^(n-1), counted by the sets of cuts; (b) equality and the relation with a single
+    class are different, and they are the only congruences of M₃. Steps 1 to 5 of the prose are followed; the chain
+    is written 0 < … < n-1, and the remark on simple algebras is not formalised.

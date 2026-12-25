@@ -1,0 +1,75 @@
+id: cat.natural.preserves.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: Apply the functor to an equation
+gist: Every equation between composites remains true when a functor is applied to it.
+body: |-
+  *The idea*
+
+  A functor turns true equations between composites into true equations. What can be said by such an equation is kept.
+
+  *The argument*
+
+  *Step 1.* If $r\circ s=1_A$, then $F(r)\circ F(s)=1_{F(A)}$. Indeed $F(r)\circ F(s)=F(r\circ s)=F(1_A)=1_{F(A)}$. This is (b).
+
+  *Step 2.* If $f$ is an isomorphism, then $F(f^{-1})$ is an inverse of $F(f)$. Apply the first step to $f^{-1}\circ f=1_A$ and to $f\circ f^{-1}=1_B$. This is (a).
+
+  *Step 3.* If $F$ is faithful and $F(f)$ is monic, then $f$ is monic. Let $f:A\to B$ and let $g,h:X\to A$ satisfy $f\circ g=f\circ h$. Then $F(f)\circ F(g)=F(f)\circ F(h)$, so $F(g)=F(h)$, and $g=h$ because $F$ is faithful. For epic arrows let $g,h:B\to Y$ satisfy $g\circ f=h\circ f$ and argue in the same way, with $F(f)$ first. $\blacksquare$
+
+  *Remarks*
+
+  Being monic is not an equation. It is a statement about all arrows into $A$, and a functor need not see all arrows into $F(A)$. This is why (c) goes only in one direction [[cat.natural.false-monic]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.preserves
+requires:
+- atom: cat.forget.functor
+  capability: apply
+  reason: Identities go to identities and composites to composites.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel a monic arrow that comes last.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel an epic arrow that comes first.
+relations:
+- relation: contrasts-with
+  target: cat.natural.false-monic
+  reason: A functor need not keep monic arrows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $r\circ s=1_A$, then $F(r)\circ F(s)=1_{F(A)}$.
+  title: One-sided inverses
+- id: s2
+  output: If $f$ is an isomorphism, then $F(f^{-1})$ is an inverse of $F(f)$.
+  title: Isomorphisms
+  after:
+  - s1
+- id: s3
+  output: If $F$ is faithful and $F(f)$ is monic, then $f$ is monic.
+  title: Faithful functors
+hypotheses:
+- hypothesis: $F$ keeps identities and composites.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F$ is faithful.
+  used_in:
+  - s3
+  note: Parts (a) and (b) hold for every functor.
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/Equivalences.lean
+  declaration: Arche.Lessons.First.W3Natural.Equivalences.preserves
+  scope: Parts (a), (b) and (c) for any functor, by the three steps of the prose; faithful is written as in the
+    statement, F(u) ≠ F(v) for different arrows u, v with the same ends. In Lean f ≫ g is the prose g ∘ f. The remark
+    that being monic is not an equation, and that (c) goes only in one direction, is not formalised.

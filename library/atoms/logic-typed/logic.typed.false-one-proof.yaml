@@ -1,0 +1,24 @@
+id: logic.typed.false-one-proof
+kind: refuted-claim
+cluster: logic-typed
+status: draft
+title: By the rule for equations every proof of a = a is refl
+gist: It seems enough to look at refl, but a proof from a to a has both ends fixed, and the rule needs one end to
+  move.
+body: |-
+  In every reading of types in which the rule J holds, every element $q$ of $a=_Aa$ is equal to $\operatorname{refl}_a$.
+
+  *Why it is tempting*
+
+  The rule says: to prove something about all $x,y$ and all $q:x=_Ay$, it is enough to treat $x$, $x$ and $\operatorname{refl}_x$. And $\operatorname{refl}_x=\operatorname{refl}_x$ is certainly true.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.equations
+  capability: read
+  reason: The claim is about the rule J.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

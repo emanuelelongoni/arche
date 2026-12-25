@@ -1,0 +1,43 @@
+id: logic.typed.proofs.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: Put the rules side by side
+gist: For each rule about terms there is a rule about formulas, and one passes from one to the other by leaving
+  out or writing down the terms.
+body: |-
+  *Step 1.* From a term $t$ as in (a) one gets a deduction as in (b). Go through the way in which $t$ was formed and replace each line $\Gamma\vdash u:C$ by the line $|\Gamma|\vdash|C|$. The rule for variables becomes the rule for assumptions. The rules for $\lambda x.t$ and $f\,a$ become the two rules for $\to$, those for pairs the rules for $\land$, and those for $\operatorname{inl}$, $\operatorname{inr}$ and $\operatorname{case}$ the rules for $\lor$. The rule for $\operatorname{abort}$ says that everything follows from $\bot$. For $\star$ one deduces $\bot\to\bot$, by assuming $\bot$.
+
+  *Step 2.* From a deduction as in (b) one gets a term as in (a). Regard a formula as a type, with $\bot$ as $\mathbf 0$. We show by induction on the number of steps: if $F$ is deduced from $F_1,\ldots,F_n$, then there is a term of the type $F$ in the context $x_1:F_1,\ldots,x_n:F_n$. An assumption is a variable. If the deduction ends with $C\land D$, obtained from $C$ and $D$, there are terms $c:C$ and $d:D$ by the induction hypothesis, and one takes $(c,d)$. In the same way each of the other rules has its term: $\pi_1$ and $\pi_2$ for the use of $\land$, $\operatorname{inl}$ and $\operatorname{inr}$ and $\operatorname{case}$ for $\lor$, $\lambda x.t$ and $f\,a$ for $\to$, and $\operatorname{abort}$ for $\bot$. In the steps in which a formula is assumed for a while, a new variable is added to the context. A type $A$ that contains $\mathbf 1$ is not the same as its formula, but there are terms from $A$ to $|A|$ and back. For $\mathbf 1$ these are $\lambda x.\lambda z.z$ and $\lambda x.\star$, and for composed types they are put together from the terms for the parts. One applies them to the variables $x_i:A_i$ and to the final term.
+
+  *Step 3.* The statements (a) and (b) are equivalent. This is what the two steps say. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.proofs
+steps:
+- id: s1
+  output: From a term $t$ as in (a) one gets a deduction as in (b).
+  title: Leave out the terms
+- id: s2
+  output: From a deduction as in (b) one gets a term as in (a).
+  title: Write down the terms
+- id: s3
+  output: The statements (a) and (b) are equivalent.
+  title: Both directions
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Terms.lean
+  declaration: Arche.Lessons.First.W1Types.Terms.proofs_are_elements
+  scope: 'The equivalence of (a) and (b) for every finite context and every type, with all the typing rules of logic.typed.types
+    and the intuitionistic deductions of the certificate of logic.lambda.kripke, together with the example term
+    and the fact that ⊥ has no proof and 0 no term without assumptions. Step 1 is an induction on the term and Step
+    2 one on the deduction, with explicit terms from A to |A| and back; these are applied already where an assumption
+    is used. Variables are written as positions in the context instead of names. The last paragraph of the statement
+    is included: irrational a and b with a^b rational exist, by the case distinction of the text; (√2^√2)^√2 = 2;
+    and √2 and 2·log₂3 are irrational with √2^(2·log₂3) = 3, from the certificate of nt.approx.false-power.witness.
+    Its remarks on what such a proof does not say are not formalised. The computation rules for terms play no part
+    and are not formalised, nor is the informal reading of proofs as pairs, choices and functions.'

@@ -1,0 +1,50 @@
+id: logic.sentences.normal-form.proof
+kind: proof
+cluster: logic-sentences
+status: draft
+title: List the rows that should be true
+gist: For each row there is a formula that is true in this row only, and these are joined by or.
+body: |-
+  *Step 1.* For each list $e=(e_1,\ldots,e_n)$ there is a formula $B_e$ that has the value $1$ exactly for the valuations with $v(p_i)=e_i$ for all $i$. Let $L_i$ be $p_i$ if $e_i=1$, and $\neg p_i$ if $e_i=0$. Then $v(L_i)=1$ exactly if $v(p_i)=e_i$. Let $B_e$ be $L_1\land L_2\land\cdots\land L_n$.
+
+  *Step 2.* There is a formula $A$ with the values given by $F$. Suppose first that $F(e)=1$ for at least one list $e$. Join the formulas $B_e$ of all lists with $F(e)=1$ by $\lor$. The result has the value $1$ for $v$ exactly if $v$ belongs to one of these lists, that is, if $F(v(p_1),\ldots,v(p_n))=1$. If $F$ is $0$ everywhere, take $A=p_1\land\neg p_1$.
+
+  *Step 3.* Up to equivalence there are $2^{2^n}$ formulas in $p_1,\ldots,p_n$. Such a formula determines a map $F$, and equivalent formulas determine the same map. By Step 2 every map occurs. There are $2^n$ lists, and a map gives one of two values to each. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.sentences.normal-form
+requires:
+- atom: logic.sentences.values
+  capability: apply
+  reason: The value of a long conjunction is 1 exactly if all parts have the value 1, and similarly for or.
+steps:
+- id: s1
+  output: For each list $e=(e_1,\ldots,e_n)$ there is a formula $B_e$ that has the value $1$ exactly for the valuations
+    with $v(p_i)=e_i$ for all $i$.
+  title: One row
+- id: s2
+  output: There is a formula $A$ with the values given by $F$.
+  title: All rows
+  after:
+  - s1
+- id: s3
+  output: Up to equivalence there are $2^{2^n}$ formulas in $p_1,\ldots,p_n$.
+  title: The count
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$
+  used_in:
+  - s2
+- hypothesis: $F$ takes only the values $0$ and $1$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Values.lean
+  declaration: Arche.Lessons.First.W1Sentences.Values.normal_form
+  scope: 'The whole statement for every n ≥ 1 and every F, with formulas as syntax and ¬A as A → ⊥, by the three
+    steps of the prose: one row, all rows, the count. The example is included. The count is that of the classes
+    under equivalence, both for all formulas in p₁, …, pₙ and for those with ¬, ∧, ∨ only, with 16 for n = 2. The
+    variables are numbered from 0. Nothing is left out.'

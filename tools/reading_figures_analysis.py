@@ -844,3 +844,56 @@ with Fig("waves", 150) as f:
         X, Y = lambda x: 10 + 236 * x / 6.2832, lambda y: 32 + 48 * i - 22 * y
         f.line(X(0), Y(0), X(6.2832), Y(0), "h")
         curve(f, lambda x: math.sin(n * n * x) / n, X, Y, 0, 6.2832, "l", 320)
+
+
+# ---------------------------------------------------------------- When is a linear map continuous?
+reading("dev.ana.operators.bounded.hairs-breadth")
+
+hill = lambda x: .55 + .4 * math.sin(3.6 * x - .4)
+ending = lambda s, n: lambda x: hill(x) + s * x ** n / n
+hill_slope = .4 * 3.6 * math.cos(3.2)
+
+# The curve, made flat at the end, and the same with the slope 4.5 there.
+with Fig("hair", 160) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 150 - 130 * y
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    curve(f, ending(-hill_slope, 26), X, Y, 0, 1, "h", 200)
+    curve(f, ending(4.5 - hill_slope, 26), X, Y, 0, 1, "l", 200)
+
+with Fig("flat", 160) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 150 - 130 * y
+    g = lambda x: .25 + .55 * x ** 2
+    f.line(X(0), Y(0), X(1), Y(0), "h")
+    curve(f, g, X, Y, 0, 1, "h", 200)
+    curve(f, lambda x: g(x) - 1.1 * x ** 14 / 14, X, Y, 0, 1, "l", 200)
+    f.line(X(.93), Y(g(1) - 1.1 / 14), X(1.04), Y(g(1) - 1.1 / 14), "h")
+
+# x = (2.4, 1.2) and a quarter of it; their images under the matrix (0.4 1.1; 0.9 -0.5), drawn at the same scale.
+with Fig("shrink", 150) as f:
+    u = 30
+    for ox, (a, b), name in ((40, (2.4, 1.2), "_x_"), (150, (.4 * 2.4 + 1.1 * 1.2, .9 * 2.4 - .5 * 1.2), "_Tx_")):
+        oy = 120
+        f.line(ox - 16, oy, ox + 92, oy, "h"); f.line(ox, oy + 16, ox, oy - 78, "h")
+        f.line(ox, oy, ox + u * a, oy - u * b); f.dot(ox + u * a, oy - u * b, "a", 3.6)
+        f.dot(ox + u * a / 4, oy - u * b / 4, "b", 3.6)
+        f.text(ox + u * a + 4, oy - u * b - 9, name)
+    f.raw(f'<circle class="h" cx="40" cy="120" r="{n1(30 * math.hypot(2.4, 1.2) / 4)}"/>')
+
+with Fig("image", 236) as f:
+    u = 15
+    P = lambda x, y: f"{n1(128 + u * x)} {n1(118 - u * y)}"
+    A = lambda s, t: (s + 2 * t, 3 * s - 4 * t)
+    C = [(1, 1), (1, -1), (-1, -1), (-1, 1)]
+    f.path("M" + "L".join(P(7 * a, 7 * b) for a, b in C) + "Z", "h")
+    f.path("M" + "L".join(P(*A(a, b)) for a, b in C) + "Z", "wash")
+    f.path("M" + "L".join(P(*A(a, b)) for a, b in C) + "Z", "l")
+    f.path("M" + "L".join(P(a, b) for a, b in C) + "Z", "l")
+    x, y = A(1, -1)
+    f.dot(128 + u, 118 + u, "b", 3.6); f.dot(128 + u * x, 118 - u * y, "b", 3.6)
+
+with Fig("spikes", 150) as f:
+    X, Y = lambda x: 14 + 228 * x, lambda y: 140 - 126 * y
+    f.line(X(0), Y(0), X(1), Y(0), "h"); f.line(X(1), Y(0), X(1), Y(1), "h")
+    for n in (2, 6, 18, 54):
+        curve(f, lambda x: x ** n, X, Y, 0, 1, "l" if n == 54 else "h", 200)
+    f.dot(X(1), Y(1), "b", 3.6)

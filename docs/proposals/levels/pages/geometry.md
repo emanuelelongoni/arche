@@ -121,7 +121,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [How many mirrors does a symmetry need?](linear.md#form-symmetries): The least number of mirrors for a given map.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Maps that make all distances smaller by a factor.
    - *For the writer:* Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it adds to an affine space: lengths in different directions can be compared. The older atoms geo.plane.isometry and grp.linear.isometry-determined-by-three-points are the cases of coordinates and of the plane; say so. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
-2. **Which groups can a figure in the plane have?** 5 atoms.
+2. **Which groups can a figure in the plane have?** **Exists:** `dev.geo.motions.centre.impossible-brooch`. 5 atoms.
    - *Answer:* Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup, and what is left after they are forgotten is the part that fixes a point. If a figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
    - *Opening:* A figure in the plane can be turned into itself by a third of a full turn around one point and by a half turn around another point. Then it is not bounded. Why?
    - *Afterwards the reader can* find the kind of a map from its fixed points and from whether it turns the plane over
@@ -253,7 +253,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Afterwards the reader can* find in the plane of Moulton a figure of Desargues that does not close
    - *Needs* [What if points and equations change places?](#projective): The theorem of Desargues over a field.
    - *Helped by* [Where do the numbers of a plane come from?](#affine): The same in the affine plane, with the construction of the numbers.
-6. **When does a plane made only of points and lines have coordinates?** 4 atoms.
+6. **When does a plane made only of points and lines have coordinates?** **Exists:** `dev.geo.projective.order.one-picture-in-common`. 4 atoms.
    - *Answer:* If the theorem of Desargues holds in it. A finite plane has n squared plus n plus 1 points for some number n. If n is a power of a prime, there is one. For other n none is known, and for some, such as 6, there is a proof that there is none.
    - *Opening:* There is a plane with 7 points and 7 lines, one with 13, one with 21 and one with 31, and in each of them any two lines meet and any two points are joined. The next number would be 43. Is there one?
    - *Afterwards the reader can* translate between finite planes and families of Latin squares

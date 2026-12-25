@@ -1,0 +1,35 @@
+id: cat.natural.false-centre.witness
+kind: witness
+cluster: cat-natural
+status: draft
+title: A swap that goes into the symmetric group and comes back
+gist: The identity of a group with two elements passes through the symmetric group on three letters, which has trivial
+  centre.
+body: |-
+  Let $C=\{1,-1\}$ with multiplication. Let $s:C\to S_3$ send $-1$ to the transposition $(1\,2)$, and let $r:S_3\to C$ be the sign. Both are homomorphisms, and $r\circ s=1_C$ because the sign of a transposition is $-1$.
+
+  Suppose that $F$ is a functor with $F(G)\cong Z(G)$ for every $G$. By part (b) of [[cat.natural.preserves]] $F(r)\circ F(s)$ is the identity of $F(C)$. The group $F(S_3)\cong Z(S_3)$ has only one element. So $F(r)\circ F(s)$ is constant, and $F(C)$ has only one element. But $F(C)\cong Z(C)=C$ has two elements.
+
+  This excludes every choice of $F$ on homomorphisms, not only the restriction of a homomorphism to the centre. The restriction already fails at $s$: the element $-1$ is central in $C$, and $(1\,2)$ is not central in $S_3$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.natural.false-centre
+requires:
+- atom: cat.natural.preserves
+  capability: apply
+  reason: A functor keeps an equation $r\circ s=1$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The centre of $S_3$ is trivial.
+- atom: grp.cosets.centre
+  capability: read
+  reason: An abelian group is its own centre.
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/Groups.lean
+  declaration: Arche.Lessons.First.W3Natural.Groups.falseCentre
+  scope: 'No functor F from groups to groups has F(G) isomorphic to Z(G) for every G, in any universe and with nothing
+    assumed about F on homomorphisms. The route is that of the prose: r ∘ s = 1 is kept, F(S₃) has one element,
+    so F(C) has one element, and Z(C) = C has two. The last sentence, on the restriction at s, is included. That
+    the centre of S₃ is trivial is settled by going through the six permutations; C is the group of units of ℤ.'

@@ -1,0 +1,27 @@
+id: mod.sequences.ends
+kind: statement
+cluster: mod-sequences
+status: draft
+title: What exactness says at each place
+gist: With zeros at the ends exactness turns into injective, surjective and bijective, and every map sits in the
+  middle of an exact sequence of its own.
+body: |-
+  All modules are left modules over a ring $R$ with $1$, and all maps are linear.
+
+  (a) $0\to A\xrightarrow fB$ is exact if and only if $f$ is injective. $A\xrightarrow fB\to0$ is exact if and only if $f$ is surjective. $0\to A\xrightarrow fB\to0$ is exact if and only if $f$ is an isomorphism. $0\to A\to0$ is exact if and only if $A=0$.
+
+  (b) For each map $f:A\to B$ the sequence
+  $$0\to\ker f\to A\xrightarrow fB\to\operatorname{coker}f\to0$$
+  is exact. The first map is the inclusion, and the last one is the projection of $B$ onto $\operatorname{coker}f=B/f(A)$.
+
+  (c) Let $0\to A\xrightarrow fB\xrightarrow gC$ be exact. If $h:M\to B$ satisfies $gh=0$, there is exactly one map $\bar h:M\to A$ with $f\bar h=h$.
+
+  (d) Let $A\xrightarrow fB\xrightarrow gC\to0$ be exact. If $h:B\to M$ satisfies $hf=0$, there is exactly one map $\bar h:C\to M$ with $\bar hg=h$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Use the definition of an exact sequence and of the cokernel.

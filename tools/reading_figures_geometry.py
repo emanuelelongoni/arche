@@ -1083,3 +1083,129 @@ with Fig("seven", 184) as f:
     f.path(f"M{M[0] - r} {M[1]}A{r} {r} 0 1 1 {M[0] + r} {M[1]}A{r} {r} 0 1 1 {M[0] - r} {M[1]}", "l")
     for z in T + m + [M]:
         f.dot(*z, "a")
+
+
+# ---------------------------------------------------------------- when does a plane made only of points have coordinates?
+page("dev.geo.projective.order.one-picture-in-common")
+
+
+def glyph(f, k, x, y, r=8):
+    """One of seven small pictures with the centre (x, y)."""
+    ring = lambda n, a, s=1: [(x + s * r * math.sin(a + 2 * math.pi * i / n), y - s * r * math.cos(a + 2 * math.pi * i / n)) for i in range(n)]
+    if k == 0:
+        f.dot(x, y, "a", .8 * r)
+    elif k == 1:
+        f.dot(x, y, "c", .8 * r)
+    elif k == 2:
+        poly(f, ring(3, 0), "l")
+    elif k == 3:
+        poly(f, ring(4, math.pi / 4), "wash"); poly(f, ring(4, math.pi / 4), "l")
+    elif k == 4:
+        f.line(x - .8 * r, y, x + .8 * r, y); f.line(x, y - .8 * r, x, y + .8 * r)
+    elif k == 5:
+        a, b = ring(5, 0, 1.1), ring(5, math.pi / 5, .45)
+        poly(f, [p for q in zip(a, b) for p in q], "l")
+    else:
+        f.path(f"M{x + .3 * r:.1f} {y - r:.1f}A{r} {r} 0 1 0 {x + .3 * r:.1f} {y + r:.1f}A{1.35 * r:.1f} {1.35 * r:.1f} 0 0 1 {x + .3 * r:.1f} {y - r:.1f}Z", "a")
+
+
+with Fig("deck", 176) as f:
+    cards = [(i, (i + 1) % 7, (i + 3) % 7) for i in range(7)]
+    assert all(len(set(c) & set(d)) == 1 for c in cards for d in cards if c != d)
+    for i, c in enumerate(cards):
+        x, y = (6 + 63 * i, 8) if i < 4 else (38 + 63 * (i - 4), 94)
+        f.path(f"M{x + 6} {y}H{x + 49}q6 0 6 6V{y + 68}q0 6 -6 6H{x + 6}q-6 0 -6 -6V{y + 6}q0 -6 6 -6Z", "h")
+        for k, (u, v) in zip(c, ((17, 19), (38, 39), (17, 60))):
+            glyph(f, k, x + u, y + v)
+
+with Fig("squares", 118) as f:
+    for m, x0 in ((1, 14), (2, 146)):
+        for x in range(3):
+            for y in range(3):
+                u, v, e = x0 + 32 * y, 10 + 32 * x, (m * x + y) % 3
+                if e == 0:
+                    poly(f, ((u, v), (u + 32, v), (u + 32, v + 32), (u, v + 32)), "wash")
+                f.text(u + 16, v + 22, str(e))
+        for i in range(4):
+            f.line(x0 + 32 * i, 10, x0 + 32 * i, 106, "h"); f.line(x0, 10 + 32 * i, x0 + 96, 10 + 32 * i, "h")
+
+
+# ---------------------------------------------------------------- which groups can a figure have?
+page("dev.geo.motions.centre.impossible-brooch")
+
+
+def turn(c, degrees):
+    """The turn about c, against the clock in coordinates that point upwards."""
+    a = math.radians(degrees)
+    return lambda p: (c[0] + math.cos(a) * (p[0] - c[0]) - math.sin(a) * (p[1] - c[1]),
+                      c[1] + math.sin(a) * (p[0] - c[0]) + math.cos(a) * (p[1] - c[1]))
+
+
+def arrow(f, a, b, gap=0, k="l"):
+    d = math.dist(a, b); e = ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+    a, b = (a[0] + gap * e[0], a[1] + gap * e[1]), (b[0] - gap * e[0], b[1] - gap * e[1])
+    f.line(*a, *b, k)
+    for s in (1, -1):
+        f.line(*b, b[0] - 8 * e[0] - s * 4 * e[1], b[1] - 8 * e[1] + s * 4 * e[0], k)
+
+
+# The way of P under the four moves.
+with Fig("walk", 176) as f:
+    P, Q = (0, 0), (1, 0)
+    third, half = turn(P, -120), turn(Q, 180)
+    way = [P, half(P), third(half(P)), half(third(half(P)))]
+    at = lambda p: (62 + 40 * p[0], 90 - 40 * p[1])
+    for a, b in zip(way, way[1:]):
+        dashed(f, at(a), at(b))
+    arrow(f, at(way[0]), at(way[3]), 7)
+    f.dot(*at(P)); f.dot(*at(Q), "c")
+    for p in way[1:]:
+        f.dot(*at(p), "b", 4)
+    label(f, at(P), "_P_", -12, -6); label(f, at(Q), "_Q_", -4, -10)
+    for i, (dx, dy) in ((1, (14, 5)), (2, (-12, 14)), (3, (14, 5))):
+        label(f, at(way[i]), str(i), dx, dy, size=13)
+
+# What the customer ordered: all images of one small shape.
+with Fig("wish", 216) as f:
+    P, Q = (0, 0), (1, 0)
+    third, half = turn(P, 120), turn(Q, 180)
+    shape = [(.2, .1), (.97, 1.5), (.82, .1)]
+    seen, new = {}, [shape]
+    while new:
+        s = new.pop()
+        c = tuple(sum(p[i] for p in s) / 3 for i in (0, 1))
+        key = (round(c[0], 3), round(c[1], 3))
+        if key in seen or math.hypot(*c) > 9:
+            continue
+        seen[key] = s
+        new += [[third(p) for p in s], [half(p) for p in s]]
+    at = lambda p: (113 + 30 * p[0], 108 - 30 * p[1])
+    for s in seen.values():
+        q = [at(p) for p in s]
+        if all(4 < x < 252 and 4 < y < 212 for x, y in q):
+            poly(f, q, "wash"); poly(f, q, "l")
+    f.dot(*at(P)); f.dot(*at(Q), "c")
+
+# Footprints: each is the image of the one before under a glide.
+with Fig("feet", 96) as f:
+    dashed(f, (6, 48), (250, 48))
+    for i in range(6):
+        s = 1 if i % 2 else -1
+        x = 14 + 38 * i
+        t = lambda u, v: f"{x + u:.1f} {48 + s * v:.1f}"
+        f.path(f"M{t(0, 19)}C{t(-2, 10)} {t(8, 9)} {t(14, 12)}C{t(22, 14)} {t(30, 8)} {t(36, 12)}C{t(42, 18)} {t(36, 30)} {t(26, 28)}C{t(18, 27)} {t(2, 30)} {t(0, 19)}Z", "wash")
+        f.path(f"M{t(0, 19)}C{t(-2, 10)} {t(8, 9)} {t(14, 12)}C{t(22, 14)} {t(30, 8)} {t(36, 12)}C{t(42, 18)} {t(36, 30)} {t(26, 28)}C{t(18, 27)} {t(2, 30)} {t(0, 19)}Z", "l")
+
+# Five turns, without and with mirrors.
+with Fig("two", 136) as f:
+    c = (64, 68)
+    for i in range(5):
+        g = turn(c, 72 * i)
+        a, b, d = g(c), g((c[0], c[1] - 56)), g((c[0] + 27, c[1] - 34))
+        poly(f, (a, b, d), "wash"); poly(f, (a, b, d), "l")
+    c = (192, 72)
+    corner5 = [turn(c, 72 * i)((c[0], c[1] - 56)) for i in range(5)]
+    poly(f, corner5, "wash"); poly(f, corner5, "l")
+    for p in corner5:
+        q = mix((1.88, c), (-.88, p))
+        dashed(f, p, q)

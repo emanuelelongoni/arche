@@ -48,6 +48,7 @@ import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
+import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.ThousandRows
@@ -289,3 +290,6 @@ import Arche.Drills.Items.OffThePaper
 import Arche.Drills.Items.SquaredPaper
 import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
+import Arche.Drills.Items.HairsBreadth
+import Arche.Drills.Items.OnePicture
+import Arche.Drills.Items.ImpossibleBrooch

@@ -1,0 +1,31 @@
+id: cat.universal.unique
+kind: statement
+cluster: cat-universal
+status: draft
+title: How unique is a best solution?
+gist: Exactly one isomorphism carries one universal arrow to another, and the object may still have many symmetries.
+body: |-
+  Let $G:\mathcal D\to\mathcal C$ be a functor, $A$ an object of $\mathcal C$ and $(X,u)$ a universal arrow from $A$ to $G$.
+
+  (a) The only arrow $h:X\to X$ with $G(h)\circ u=u$ is $1_X$.
+
+  (b) If $(Y,v)$ is also a universal arrow from $A$ to $G$, there is exactly one arrow $k:X\to Y$ with $G(k)\circ u=v$, and $k$ is an isomorphism.
+
+  (c) If $k:X\to Y$ is any isomorphism of $\mathcal D$, then $(Y,G(k)\circ u)$ is a universal arrow from $A$ to $G$.
+
+  So for a fixed object $Y$ the universal arrows $(Y,v)$ correspond to the isomorphisms $X\to Y$, one to one.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.universal.arrow
+  capability: read
+  reason: Know universal arrows from an object to a functor.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Know isomorphisms.
+relations:
+- relation: contrasts-with
+  target: cat.universal.false-rigid
+  reason: The object alone may have many symmetries.

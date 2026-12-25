@@ -1,0 +1,32 @@
+id: cat.universal.initial
+kind: statement
+cluster: cat-universal
+status: draft
+title: Best means initial
+gist: A universal arrow is an initial object of the category of solutions, and every initial object is a universal
+  arrow.
+body: |-
+  (a) Let $G:\mathcal D\to\mathcal C$ be a functor and $A$ an object of $\mathcal C$. A pair $(X,u)$ with $u:A\to G(X)$ is a universal arrow from $A$ to $G$ if and only if it is an initial object of the comma category $A\downarrow G$.
+
+  (b) Let $\mathbf1$ be the category with one object $\ast$ and one arrow, and let $G:\mathcal D\to\mathbf1$ be the only functor. An object $X$ of $\mathcal D$ is initial if and only if $(X,1_\ast)$ is a universal arrow from $\ast$ to $G$.
+
+  So universal arrows and initial objects are two ways to say one thing. In particular two initial objects of $A\downarrow G$ are joined by exactly one isomorphism [[cat.quotients.initial-iso]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.universal.comma
+  capability: read
+  reason: Know the category of solutions.
+- atom: cat.universal.arrow
+  capability: read
+  reason: Know universal arrows.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Know initial objects.
+relations:
+- relation: illuminates
+  target: cat.quotients.initial-iso
+  reason: Applied to the category of solutions, the uniqueness of initial objects is the uniqueness of universal
+    arrows.

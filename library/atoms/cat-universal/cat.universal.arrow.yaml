@@ -1,0 +1,57 @@
+id: cat.universal.arrow
+kind: definition
+cluster: cat-universal
+status: draft
+title: Universal arrows
+gist: A universal arrow is a best solution, because every other solution comes from it by exactly one arrow.
+body: |-
+  *The definition*
+
+  Let $G:\mathcal D\to\mathcal C$ be a functor and $A$ an object of $\mathcal C$. A *universal arrow* from $A$ to $G$ is a pair $(X,u)$ of an object $X$ of $\mathcal D$ and an arrow $u:A\to G(X)$ with the following property: for every object $B$ of $\mathcal D$ and every arrow $f:A\to G(B)$ there is exactly one arrow $h:X\to B$ with
+  $$f=G(h)\circ u.$$
+
+  With all arrows reversed one gets a universal arrow from $G$ to $A$: an arrow $u:G(X)\to A$ such that every $f:G(B)\to A$ is $f=u\circ G(h)$ for exactly one $h:B\to X$. One says of $X$ in both cases that it has a *universal property*.
+
+  *What it is for*
+
+  The arrows $f:A\to G(B)$ are the solutions of a problem set by $A$. The universal arrow is one solution from which each other one is obtained, and in only one way. So a question about all solutions becomes a question about arrows out of one object.
+
+  *Examples*
+
+  - Let $G$ be the inclusion of the abelian groups into the groups. The projection $A\to A/A'$ onto the abelianisation is a universal arrow from $A$ to $G$ [[grp.solvable.abelianisation-universal-property]].
+  - Let $G$ send a group to its set of elements, and let $S$ be a set. The inclusion of $S$ into the free group on $S$ is a universal arrow from $S$ to $G$ [[grp.free.universal-property]].
+  - The projection of a set onto the classes of an equivalence relation has the same form. The solutions are the maps that agree on related elements [[cat.quotients.class-law]].
+
+  *What belongs to it*
+
+  The object $X$ alone is not a universal arrow. The arrow $u$ belongs to it, and another arrow $A\to G(X)$ may fail to be universal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: The definition is about a functor.
+- atom: cat.quotients.class-law
+  capability: read
+  reason: The projection onto the classes of an equivalence relation is one of the examples.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: read
+  reason: The largest abelian quotient is one of the examples.
+- atom: grp.free.universal-property
+  capability: read
+  reason: The free group is one of the examples.
+relations:
+- relation: same-idea-as
+  target: cat.adjunction.four-forms
+  reason: There a universal arrow for every object is one of four descriptions of a left adjoint.
+parts:
+- id: the-definition
+  title: The definition
+- id: what-it-is-for
+  title: What it is for
+- id: examples
+  title: Examples
+- id: what-belongs-to-it
+  title: What belongs to it

@@ -1,0 +1,26 @@
+id: x.logic.sentences.derivable
+kind: problem
+cluster: logic-sentences
+status: draft
+title: Derivable or not?
+gist: For each of four sentences either prove it in all structures or find a structure in which it fails.
+body: |-
+  Let $P$ and $Q$ be relation symbols with one place. Decide for each sentence whether it is true in every structure.
+
+  (a) $\bigl(\forall x\,(P(x)\lor Q(x))\bigr)\to\bigl(\forall x\,P(x)\lor\forall x\,Q(x)\bigr)$
+
+  (b) $\bigl(\exists x\,P(x)\land\exists x\,Q(x)\bigr)\to\exists x\,(P(x)\land Q(x))$
+
+  (c) $\exists x\,\bigl(P(x)\to\forall y\,P(y)\bigr)$
+
+  (d) $\bigl(\forall x\,(P(x)\to Q(x))\bigr)\to\bigl(\forall x\,P(x)\to\forall x\,Q(x)\bigr)$
+
+  Then decide for each whether it is derivable without assumptions, and give a derivation if it is.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: A single structure shows that a sentence is not derivable.

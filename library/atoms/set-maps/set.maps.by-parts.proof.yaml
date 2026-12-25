@@ -1,0 +1,53 @@
+id: set.maps.by-parts.proof
+kind: proof
+cluster: set-maps
+status: draft
+title: The conditions say what the map must be
+gist: Each condition gives one entry of the value or one part of the source, and together they leave no choice.
+body: |-
+  *The idea*
+
+  In both cases the conditions are read as a formula for the map. If the formula defines a map, it is the only one.
+
+  *The argument*
+
+  *Step 1.* For given maps $a_i:S\to X_i$, exactly one map $a:S\to\prod_iX_i$ satisfies $\pi_i\circ a=a_i$ for all $i$. The condition says that for each $s\in S$ the entry of $a(s)$ at $i$ is $a_i(s)$. So $a(s)$ has to be the family $(a_i(s))_{i\in I}$. This family is an element of the product, since $a_i(s)\in X_i$, and with it the condition holds.
+
+  *Step 2.* For given maps $b_i:X_i\to S$, exactly one map $b:\coprod_iX_i\to S$ satisfies $b\circ\iota_i=b_i$ for all $i$. The condition says $b(i,x)=b_i(x)$ for all $i\in I$ and $x\in X_i$. Every element of the disjoint union is such a pair $(i,x)$, for one $i$ and one $x$ only. So the formula defines $b$ everywhere and without contradiction, and no other map satisfies the condition. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.maps.by-parts
+requires:
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: A family is known when all its entries are known.
+- atom: set.maps.disjoint-union
+  capability: apply
+  reason: Every element is a pair of an index and an element of that set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For given maps $a_i:S\to X_i$, exactly one map $a:S\to\prod_iX_i$ satisfies $\pi_i\circ a=a_i$ for all
+    $i$.
+  title: Into the product
+- id: s2
+  output: For given maps $b_i:X_i\to S$, exactly one map $b:\coprod_iX_i\to S$ satisfies $b\circ\iota_i=b_i$ for
+    all $i$.
+  title: Out of the disjoint union
+hypotheses:
+- hypothesis: $(X_i)_{i\in I}$ is a family of sets and $S$ a set
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/Families.lean
+  declaration: Arche.Lessons.First.W1Maps.Families.by_parts
+  scope: Parts (a) and (b) with exactly one map, and the claims for an empty index set. The product is the type
+    of choice functions and the disjoint union the type of pairs (i,x); each condition is first turned into a formula,
+    as in the prose.

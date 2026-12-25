@@ -454,7 +454,7 @@ An ideal as a place and a ring as the functions there.
 2. **What does a resolution say about the ring?** 5 atoms.
    - *Needs, traced:* [What is a regular sequence?](#depth) · [How can algebra tell that a point is smooth?](#dimension-ring) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [When do generators at one point generate?](#local) · [When does the chain of relations among relations stop?](#syzygies)
 3. **When does a ring have a duality with itself?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is a completion?](#completion) · [What does chasing a diagram really prove?](algebra.md#exact) · [What does an exact sequence say?](algebra.md#exact) · [Which modules lose nothing?](algebra.md#exact) · [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is a completion?](#completion) · [What does chasing a diagram really prove?](algebra.md#exact) · [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [Which modules lose nothing?](algebra.md#exact) · [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
 
 ## Ideals as numbers
 
@@ -485,7 +485,7 @@ Where elements fail to factor, ideals succeed.
 ### When is a projective module free, and what does $K_0$ see of the difference?
 
 1. **Which projective modules are not free?** 3 atoms.
-   - *Needs, traced:* [Which rings have this property?](#dedekind) · [What does an exact sequence say?](algebra.md#exact)
+   - *Needs, traced:* [Which rings have this property?](#dedekind) · [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [When does the middle fall apart into the two ends?](algebra.md#sequences)
 2. **When is a vector bundle a module?** 2 atoms.
    - *Needs, traced:* [What does a clutching map glue?](topology.md#bundles) · [Where do all bundles come from?](topology.md#bundles) · [What does an invertible derivative give?](analysis.md#implicit) · [Which projective modules are not free?](#k0)
 3. **What measures the failure to be free?** 4 atoms.
@@ -542,7 +542,7 @@ Modules, first over good rings and then over all.
 ### What can a ring act on, and what do its actions say about it?
 
 1. **What do all modules together know of their ring?** *(bridge)* 5 atoms.
-   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [Which projective modules are not free?](#k0) · [What does a tensor product keep, and what does it destroy?](#modules-first) · [What can one element generate?](#ring-actions)
+   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [Which projective modules are not free?](#k0) · [What does a tensor product keep, and what does it destroy?](#modules-first) · [Why do matrices have the modules of their entries?](algebra.md#morita) · [What can one element generate?](#ring-actions)
    - Joins: [What is a ring, seen through what it acts on?](#ring-actions) · [When do two different rings have the same modules?](algebra.md#morita) · [When is a map a quotient followed by an inclusion?](categories.md#factorise)
 2. **What does a tensor product keep, and what does it destroy?** 10 atoms.
 

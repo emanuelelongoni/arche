@@ -2,6 +2,13 @@ id: categories
 title: Category theory
 shape: A turntable. It has few theorems of its own at the start; other trees are placed on it and turned.
 treatises:
+  - id: cat-first
+    title: First words
+    about: Categories, functors and universal properties, from the beginning.
+    inquiries:
+      - id: through-maps
+      - id: same-everywhere
+      - id: best-solution
   - id: arrows
     title: Arrows
     about: Thinking with arrows only.
@@ -9,43 +16,6 @@ treatises:
       - id: arrows-first
         question: Is an object anything more than the arrows into it?
         readings:
-          - id: what-arrows-allowed
-            question: What are arrows allowed to be?
-            role: spine
-            atoms:
-              - cat.arrows.composite
-              - cat.arrows.idle
-              - cat.arrows.laws
-              - cat.arrows.regroup
-              - cat.arrows.reversible
-              - cat.examples.concrete-laws
-              - cat.examples.matrices
-              - cat.examples.orders
-              - cat.examples.partial-functions
-              - cat.examples.relations
-              - cat.examples.rings-and-boolean-algebras
-              - cat.order.thin
-            nearby:
-              - cat.examples.choices-of-groups
-              - cat.examples.entailment
-              - cat.examples.operations
-              - cat.order.antisymmetry
-          - id: what-can-cancelled
-            question: What can be cancelled?
-            role: spine
-            atoms:
-              - cat.cancel.epic-rules
-              - cat.cancel.injective
-              - cat.cancel.iso-criteria
-              - cat.cancel.loop
-              - cat.cancel.monic-rules
-              - cat.cancel.retraction
-              - cat.cancel.surjective
-              - cat.cancel.thin-arrows
-              - cat.cancel.unbalanced-functions
-            nearby:
-              - cat.cancel.edges
-              - cat.cancel.set
           - id: points-see-everything
             question: Do points see everything?
             role: spine
@@ -79,50 +49,8 @@ treatises:
               - cat.yoneda.repairs
               - cat.yoneda.singleton
       - id: forgetting
-        question: What does a category forget about its objects?
+        question: What is seen when all arrows are turned round?
         readings:
-          - id: when-two-objects-same
-            question: When are two objects the same?
-            role: spine
-            atoms:
-              - cat.iso.concrete
-              - cat.iso.equivalence-relation
-              - cat.iso.hom-bijections
-              - cat.iso.identity-unique
-              - cat.iso.inverse-unique
-              - cat.iso.isomorphic-examples
-              - cat.forget.conservative
-              - cat.forget.faithful
-              - cat.forget.laws
-            nearby:
-              - cat.forget.marked
-              - cat.forget.paths
-              - cat.forget.routes
-              - cat.forget.unit
-              - cat.iso.arrows-only-equivalent
-              - cat.iso.closure
-          - id: when-two-categories-same
-            question: When are two categories the same?
-            role: spine
-            atoms:
-              - cat.adjunction.equivalence
-              - cat.adjunction.skeleton
-              - cat.examples.opposite-of-sets
-              - cat.examples.preimages
-              - cat.bidual.undo
-            nearby:
-              - cat.examples.atoms
-          - id: group-category
-            question: Is a group a category?
-            role: spine
-            atoms:
-              - cat.group.functors
-              - cat.group.invertible
-              - cat.group.monoid
-              - cat.group.one-object
-              - cat.graphs.category
-              - cat.graphs.underlying
-              - grp.actions.action-as-functor
           - id: what-turning-all-arrows-round
             question: What does turning all the arrows round prove?
             role: tangent
@@ -134,6 +62,10 @@ treatises:
               - cat.duality.principle
               - cat.square.opposite-laws
               - cat.square.twice
+              - cat.examples.opposite-of-sets
+            nearby:
+              - cat.examples.atoms
+              - cat.examples.preimages
       - id: size
         question: How large may a category be?
         readings:
@@ -146,13 +78,10 @@ treatises:
               - cat.size.russell
               - cat.size.sources
               - cat.families.size-limit
+              - cat.size.grothendieck-universe
             nearby:
               - cat.size.groups
               - cat.size.pool
-            missing:
-              - kind: definition
-                what: A Grothendieck universe, and what each convention on size allows
-                why: cat.size proves the obstructions; the choice of convention is explained nowhere.
       - id: build-cats
         question: How are new categories made from old ones?
         readings:
@@ -330,10 +259,8 @@ treatises:
               - cat.abelian.five
               - cat.abelian.snake
               - cat.biproduct.comparison
-            missing:
-              - kind: statement
-                what: The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what it allows)
-                why: The question "what does chasing a diagram really prove?" ends here.
+              - cat.abelian.chasing
+              - cat.abelian.freyd-mitchell
           - id: what-can-ignored
             question: What can be ignored?
             role: spine
@@ -456,10 +383,8 @@ treatises:
             atoms:
               - cat.adjunction.kan
               - grp.chars.frobenius
-            missing:
-              - kind: statement
-                what: Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples
-                why: The library has the pointwise formula only, and three trees need the examples.
+              - cat.adjunction.kan-adjoint
+              - cat.adjunction.eg-kan-three
           - id: which-limits-commute-with-which
             question: Which limits commute with which colimits?
             role: spine
@@ -605,17 +530,13 @@ treatises:
               - cat.classifiers.true-and-false
               - logic.lambda.curry-howard
               - logic.lambda.kripke
+              - cat.topos.topos
+              - cat.topos.examples
+              - cat.topos.slice
             nearby:
               - cat.receipts.order
               - cat.receipts.probes
               - cat.receipts.terminal
-            missing:
-              - kind: definition
-                what: An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples
-                why: cat.power-objects.give-exponentials names it in passing and no atom shows a second example.
-              - kind: statement
-                what: The slice of a topos is a topos; the fundamental theorem
-                why: First theorem about them.
       - id: numbers-cat
         question: Can the numbers be defined by what one can do with them?
         readings:
@@ -723,21 +644,13 @@ treatises:
           - id: when-two-worlds-same-homotopy
             question: When do two worlds have the same homotopy theory?
             role: spine
-            atoms: []
-            missing:
-              - kind: definition
-                what: A model category, and the homotopy category of simplicial sets
-                why: The atlas's "what survives when some arrows are declared invertible?".
-              - kind: statement
-                what: Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with
-                  their unit)
-                why: cat-simplicial/5 has the adjunction.
+            atoms:
+              - cat.model.category
+              - cat.model.homotopy-category
+              - cat.model.quillen-equivalence
           - id: what-lies-between-functors
             question: What lies between two functors?
             role: spine
-            atoms: []
-            missing:
-              - kind: definition
-                what: A two-category, with categories, functors and natural transformations as the example, and the interchange
-                  law
-                why: Several atoms use the law; none states the structure.
+            atoms:
+              - cat.two.category
+              - cat.two.interchange

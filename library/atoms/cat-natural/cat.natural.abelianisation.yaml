@@ -1,0 +1,28 @@
+id: cat.natural.abelianisation
+kind: statement
+cluster: cat-natural
+status: draft
+title: Making groups abelian is a functor
+gist: Every homomorphism passes to the largest abelian quotients, and the projections onto them are natural.
+body: |-
+  For a group $G$ let $G^{\mathrm{ab}}=G/G'$ be its abelianisation and $\pi_G:G\to G^{\mathrm{ab}}$ the projection.
+
+  (a) For every homomorphism $f:G\to H$ there is exactly one homomorphism $f^{\mathrm{ab}}:G^{\mathrm{ab}}\to H^{\mathrm{ab}}$ with $f^{\mathrm{ab}}\circ\pi_G=\pi_H\circ f$. It sends $xG'$ to $f(x)H'$.
+
+  (b) With $G\mapsto G^{\mathrm{ab}}$ and $f\mapsto f^{\mathrm{ab}}$ one gets a functor from groups to abelian groups.
+
+  (c) Read this functor as one from groups to groups. Then the projections $\pi_G$ are the components of a natural transformation from the identity functor to it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Know the quotient $G^{\mathrm{ab}}=G/G'$.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part (b) says that a rule is a functor.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Part (c) says that a family of maps is natural.

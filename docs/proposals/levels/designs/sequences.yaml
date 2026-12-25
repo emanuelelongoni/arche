@@ -1,0 +1,136 @@
+title: Exact sequences
+question: What does an exact sequence say?
+answer: >-
+  At each place that what arrives is exactly what the next arrow kills. With zeros at the ends this says injective, surjective, isomorphic. A short exact sequence is a submodule with its quotient, and a long one is made of short ones.
+  The two ends of a short sequence do not determine the middle, and where a sequence fails to be exact, homology is what is left over.
+belongs: >-
+  A reading belongs if it needs modules, submodules, quotients and direct sums, and at the end the dimension of a vector space. What happens to an exact sequence under Hom and tensor products is the next inquiry, and resolutions come after it.
+readings:
+  - id: arrives-and-dies
+    question: What does it mean that an arrow kills exactly what arrives?
+    role: spine
+    answer: >-
+      That the image of one map is the kernel of the next. At a zero on the left it says that the map is injective, at a zero on the right that it is surjective. Every map stands in the middle of an exact sequence whose ends are its kernel and its cokernel: the elements it kills, and the target modulo what it reaches.
+    opening: >-
+      Double the numbers $0,1,2,3$ modulo $4$. You get $0,2,0,2$. Which numbers does a second doubling kill? Exactly those that the first one gave. Now try it modulo $8$.
+    able:
+      - test a sequence for exactness at one place
+      - translate between zeros at the ends and injective, surjective, bijective
+      - write the kernel and the cokernel of a given map into an exact sequence
+      - use exactness to define a map out of or into a module
+    needs:
+      ring-actions/what-is-a-ring: Modules, submodules and linear maps.
+    helps:
+      homs/dividing-out-the-kernel: Image and kernel of one homomorphism.
+    atoms: [mod.sequences.ends]
+    shows:
+      terms: [mod.exact.sequence]
+      proofs: [mod.sequences.ends.proof]
+      examples: [mod.sequences.eg-multiplication]
+    note: >-
+      The page may use from elsewhere: module, submodule, linear map, quotient module (mod.kernel.quotient) and that a map passes to the quotient by its kernel (mod.kernel.image). A reader who knows only abelian groups takes $R=\mathbb Z$.
+      Of the definition show exactness and the cokernel; the commuting diagram is for a later reading. Picture: ovals side by side, in each the kernel shaded, the image of the oval before landing exactly on the shaded part.
+
+  - id: two-ends-and-a-middle
+    question: How much do the two ends of a short sequence tell about the middle?
+    role: spine
+    answer: >-
+      Its size, if the ends are finite. A short exact sequence is a submodule with its quotient in other names. But the ends do not tell how the pieces are put together: a clock with four hours and a pair of switches both contain two elements with two classes, and they are different groups.
+    opening: >-
+      A group with four elements contains one with two, and dividing by it leaves two classes. Which group was it?
+    able:
+      - recognise a submodule and its quotient behind a short exact sequence
+      - compute the size and generators of the middle module
+      - give two different modules with the same ends
+      - cut a long exact sequence into short ones, and join short ones
+      - find a missing size in a finite exact sequence
+    needs:
+      sequences/arrives-and-dies: Exactness at the ends and in the middle.
+    helps:
+      quotient-group/blocks-that-multiply: The classes of a subgroup as elements of a group.
+    atoms: [mod.sequences.short, mod.sequences.splice]
+    shows:
+      proofs: [mod.sequences.short.proof, mod.sequences.splice.proof]
+      examples: [mod.sequences.eg-cut, mod.sequences.false-ends.witness]
+      refutes: [mod.sequences.false-ends]
+    leads:
+      extensions-modules/what-pair-extensions-add-up: All modules with given ends are sorted there, and they can even be added.
+    note: >-
+      Show the cut of one sequence with four terms before the general statement. Problem: x.mod.sequences.missing. Picture: the four elements of the middle group as two heaps over the two elements of the quotient, once with the carry drawn as an arrow. Say that carrying in ordinary addition is this phenomenon.
+
+  - id: a-way-back
+    question: When does the middle fall apart into the two ends?
+    role: spine
+    answer: >-
+      When there is a way back: a linear map from the quotient that picks one element in each class. For a cyclic group of order $mn$ and its subgroup of order $m$ this happens exactly if $m$ and $n$ have no common factor. Over a quotient with a basis there is always a way back, and any two ways differ by a map into the submodule.
+    opening: >-
+      Twelve hours can be told by the remainders modulo $4$ and modulo $3$. Can eight hours be told by a remainder modulo $4$ and one modulo $2$?
+    able:
+      - find a section or show that there is none by looking at orders
+      - describe all sections from one
+      - split a sequence whose quotient has a basis
+      - pass between a section, a retraction and a direct sum
+    needs:
+      sequences/two-ends-and-a-middle: Short exact sequences.
+      sequences/arrives-and-dies: Maps into the middle that die on the right come from the left.
+      ring-actions/what-ring-has-a-basis: A linear map can be prescribed on a basis.
+    helps:
+      structures/two-quotients: There an algebra is a product of two quotients. Here the second quotient is made from a section.
+    atoms: [mod.exact.split, mod.sequences.coprime, mod.sequences.sections]
+    shows:
+      proofs: [mod.exact.split.proof, mod.sequences.coprime.proof, mod.sequences.sections.proof]
+      examples: [mod.sequences.eg-clocks]
+    leads:
+      exact/which-modules-lose-nothing: The modules over which every sequence splits are the projective ones.
+    note: >-
+      The example answers the opening and comes first. Name the three forms: a section goes back from the quotient, a retraction goes back to the submodule, and $A\oplus C$ consists of the pairs. Problem: x.mod.sequences.split. The page may use that a linear map can be prescribed on a basis (mod.free.extension). Picture: the plane over a line, and lines through the origin that meet each fibre once. All of them are sections, and the difference of two is a shear.
+
+  - id: first-chase
+    question: How does one follow an element through a diagram?
+    role: spine
+    answer: >-
+      One arrow at a time. A commuting square lets one go round the other way, exactness says that an element with image zero comes from before, and at the end an element that is not yet right is corrected by one from the left. In this way one proves that a map between two short sequences that is an isomorphism at both ends is one in the middle.
+    opening: >-
+      A map sends one module to another, a submodule to a submodule, and so classes to classes. On the submodules it is an isomorphism, and on the classes as well. Can it still send a nonzero element to zero?
+    able:
+      - read a commuting diagram and name the two ways round each square
+      - carry out a chase for injectivity and for surjectivity
+      - say at each step which hypothesis is used
+      - explain why the middle map must be given and does not follow from the outer ones
+    needs:
+      sequences/arrives-and-dies: Injective and surjective as exactness.
+      sequences/two-ends-and-a-middle: The two sequences with equal ends and different middles.
+    atoms: [mod.sequences.short-five]
+    shows:
+      terms: [mod.exact.sequence]
+      proofs: [mod.sequences.short-five.proof]
+      examples: [mod.sequences.eg-ladder]
+    leads:
+      exact/what-chasing-diagram-really-prove: Longer rows, the five lemma and the snake.
+    note: >-
+      Show here the last part of the definition, on commuting diagrams. Begin with multiplication by $-1$ and by $3$ from the example. To chase means to move an element along the arrows. Draw the diagram three times and mark the element at each stop. The correction step in the proof of surjectivity is the heart: "not yet right, but wrong only by something from the left".
+
+  - id: what-is-left-over
+    question: What is left over if a sequence is not exact?
+    role: spine
+    answer: >-
+      If two arrows in a row give zero, the kernel contains the image, and their quotient is the homology. It is zero exactly where the sequence is exact. For a network of points and edges the two homology spaces count the pieces and the independent loops.
+    opening: >-
+      A network of wires has nine junctions and twelve wires, in one piece. How many currents can you choose freely if nothing may pile up at a junction?
+    able:
+      - compute the homology of a small complex
+      - write down the boundary map of a graph and find its kernel
+      - count independent loops by the number of edges, vertices and pieces
+      - explain why the walk round a square is a sum of walks round two triangles
+    needs:
+      sequences/arrives-and-dies: Exactness as an equality of image and kernel.
+      dimension/what-equal-dimension-buy: The dimensions of kernel and image add up.
+    atoms: [mod.sequences.graph]
+    shows:
+      terms: [mod.sequences.complex]
+      proofs: [mod.sequences.graph.proof]
+      examples: [mod.sequences.eg-networks]
+    leads:
+      complexes/what-cone-compare: Maps between complexes, and when two complexes have the same homology.
+    note: >-
+      The answer to the opening is $12-9+1=4$, and the example ends with it. Show the triangle before the general statement. The page may use from elsewhere: vector space, basis and dimension, and that the dimensions of kernel and image add up. Picture: a grid of three by three points with its four small squares, each with an arrow going round. The formula for $H_0$ is met again in every homology theory.

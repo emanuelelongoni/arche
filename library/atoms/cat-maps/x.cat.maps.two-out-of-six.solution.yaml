@@ -1,0 +1,63 @@
+id: x.cat.maps.two-out-of-six.solution
+kind: solution
+cluster: cat-maps
+status: draft
+title: The middle arrow first
+gist: The middle arrow gets an inverse on each side, and the outer arrows follow.
+body: |-
+  *Answer*
+
+  (a) First $g$ is shown to be an isomorphism. It has a right inverse because of $g\circ f$ and a left inverse because of $h\circ g$. (b) Take $f:\{0\}\to\{0,1\}$ with $f(0)=0$, and $g:\{0,1\}\to\{0\}$.
+
+  *The argument*
+
+  *Step 1.* The arrow $g$ is an isomorphism. Let $u=(g\circ f)^{-1}$ and $v=(h\circ g)^{-1}$. Then $g\circ(f\circ u)=(g\circ f)\circ u=1_C$, so $f\circ u$ is a right inverse of $g$. And $(v\circ h)\circ g=v\circ(h\circ g)=1_B$, so $v\circ h$ is a left inverse of $g$. By [[cat.iso.inverse-unique]] $g$ is an isomorphism.
+
+  *Step 2.* The arrows $f$ and $h$ are isomorphisms. We can write $f=g^{-1}\circ(g\circ f)$ and $h=(h\circ g)\circ g^{-1}$. Both are composites of isomorphisms [[cat.iso.closure]].
+
+  *Step 3.* For $f:\{0\}\to\{0,1\}$ with $f(0)=0$ and the only map $g:\{0,1\}\to\{0\}$, the composite $g\circ f$ is an isomorphism and $f$ and $g$ are not. The composite is the identity function of $\{0\}$. There is no bijection between a set with one element and a set with two. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.maps.two-out-of-six
+requires:
+- atom: cat.iso.inverse-unique
+  capability: apply
+  reason: An arrow with a left inverse and a right inverse is an isomorphism.
+- atom: cat.iso.closure
+  capability: apply
+  reason: A composite of isomorphisms is an isomorphism.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The arrow $g$ is an isomorphism.
+  title: The middle arrow
+- id: s2
+  output: The arrows $f$ and $h$ are isomorphisms.
+  title: The outer arrows
+  after:
+  - s1
+- id: s3
+  output: For $f:\{0\}\to\{0,1\}$ with $f(0)=0$ and the only map $g:\{0,1\}\to\{0\}$, the composite $g\circ f$ is
+    an isomorphism and $f$ and $g$ are not.
+  title: One composite is not enough
+hypotheses:
+- hypothesis: $g\circ f$ is an isomorphism.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $h\circ g$ is an isomorphism.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W3Maps/Problems.lean
+  declaration: Arche.Lessons.First.W3Maps.Problems.twoOutOfSix
+  scope: Both parts. (a) holds in any category and uses the certified theorems on one-sided inverses and on composites
+    of isomorphisms, as the prose does; (b) is the example of the prose with sets of one and two elements in the
+    category of sets.

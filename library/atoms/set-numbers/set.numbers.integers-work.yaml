@@ -1,0 +1,24 @@
+id: set.numbers.integers-work
+kind: statement
+cluster: set-numbers
+status: draft
+title: Classes of pairs calculate like whole numbers
+gist: The rules for differences do not depend on the pair, and they give an ordered ring in which every equation
+  a+x=b can be solved.
+body: |-
+  (a) The relation $m+n'=m'+n$ between pairs $(m,n)$ and $(m',n')$ of natural numbers is an equivalence relation. The sum, the product and the order of two classes do not depend on the pairs that represent them.
+
+  (b) With these $\mathbb Z$ is an ordered commutative ring. The zero element is $[0,0]$, the element $1$ is $[1,0]$, and $-[m,n]=[n,m]$. If $xy=0$ in $\mathbb Z$, then $x=0$ or $y=0$.
+
+  (c) The map $\mathbb N\to\mathbb Z$, $n\mapsto[n,0]$, is injective and respects sums, products and the order. One writes $n$ for $[n,0]$. Every integer is $n$ or $-n$ for exactly one natural number $n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: set.numbers.integers
+  capability: read
+  reason: Integers and their sum, product and order are defined there.
+- atom: set.numbers.rings
+  capability: read
+  reason: The laws to be checked are listed there.

@@ -1,0 +1,68 @@
+id: alg.laws.boolean-operations.proof
+kind: proof
+cluster: alg-laws
+status: draft
+title: One term for each place where the value is one
+gist: A map with values zero and one is a join over the points where it is one, and each point is singled out by
+  a meet.
+body: |-
+  *The argument*
+
+  Let $\neg x=1-x$.
+
+  *Step 1.* The operations $\neg$, $\wedge$ and $\vee$ are term operations of $\{0,1\}$ with $\mid$. Indeed $x\mid x=\neg x$, $\neg(x\mid y)=x\wedge y$, and $\neg x\mid\neg y=1-(1-x)(1-y)=x\vee y$.
+
+  *Step 2.* Every map $f:\{0,1\}^n\to\{0,1\}$ is a term operation for $\mid$. If $f$ is constantly $0$, then $f(x)=x_1\wedge\neg x_1$. Otherwise let $U$ be the nonempty set of all $u$ with $f(u)=1$. For $u\in\{0,1\}^n$ let $m_u(x)$ be the minimum of the $n$ terms $x_i$ for $u_i=1$ and $\neg x_i$ for $u_i=0$. It is $1$ exactly at $x=u$. So $f$ is the maximum of the $m_u$ with $u\in U$. By Step 1 this is a term operation.
+
+  *Step 3.* Each term operation of the lattice $\{0,1\}$ preserves the order, has the value $0$ at $(0,\ldots,0)$ and the value $1$ at $(1,\ldots,1)$. This is true for the projections. If it is true for $g$ and $h$, it is true for $g\wedge h$ and $g\vee h$. So it holds for all terms.
+
+  *Step 4.* If $f$ preserves the order and is not constant, it is a term operation of the lattice. As $f$ is not constant, $f(0,\ldots,0)=0$ and $f(1,\ldots,1)=1$: these are the least and the greatest value of $f$. Let $U$ be the set of all $u$ with $f(u)=1$. It is not empty, and every $u\in U$ has at least one $i$ with $u_i=1$. For $u\in U$ let $k_u(x)$ be the minimum of the $x_i$ with $u_i=1$. It is $1$ exactly at the $x$ with $u_i\le x_i$ for all $i$. We claim that $f$ is the maximum of the $k_u$ with $u\in U$. If $f(x)=1$, then $x\in U$ and $k_x(x)=1$. If $k_u(x)=1$ for some $u\in U$, then $u\le x$ and $1=f(u)\le f(x)$. $\blacksquare$
+
+  *Remarks*
+
+  So negation cannot be composed from "and" and "or", and no amount of trying is needed to know this: every composite of the two preserves the order, and negation does not. A clone is often described in this way, by something that all its members respect.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.laws.boolean-operations
+requires:
+- atom: alg.laws.clone
+  capability: apply
+  reason: Composites of term operations are term operations.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The operations $\neg$, $\wedge$ and $\vee$ are term operations of $\{0,1\}$ with $\mid$.
+  title: Negation, minimum and maximum from one operation
+- id: s2
+  output: Every map $f:\{0,1\}^n\to\{0,1\}$ is a term operation for $\mid$.
+  title: Every map is a term operation
+  after:
+  - s1
+- id: s3
+  output: Each term operation of the lattice $\{0,1\}$ preserves the order, has the value $0$ at $(0,\ldots,0)$
+    and the value $1$ at $(1,\ldots,1)$.
+  title: Lattice terms preserve the order and are not constant
+- id: s4
+  output: If $f$ preserves the order and is not constant, it is a term operation of the lattice.
+  title: Maps that preserve the order
+  after:
+  - s3
+hypotheses:
+- hypothesis: n is at least 1
+  used_in:
+  - s2
+  - s4
+  note: Without variables the operation gives no term at all.
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Boolean.lean
+  declaration: Arche.Lessons.First.W2Laws.Boolean.boolean_operations
+  scope: 'Both parts for every n ≥ 1, in the four steps of the prose, with the set {0,1} as Fin 2: negation, minimum
+    and maximum from the one operation, a map as the maximum of the minima m_u, induction on lattice terms, and
+    a monotone map as the maximum of the k_u. The remark that negation is not a term operation of the lattice is
+    included; the general remark on describing clones is not formalised.'

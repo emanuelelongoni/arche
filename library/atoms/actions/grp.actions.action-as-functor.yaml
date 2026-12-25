@@ -2,14 +2,13 @@ id: grp.actions.action-as-functor
 kind: statement
 cluster: actions
 status: draft
+title: A group action is a functor to sets
+gist: The object of the group goes to the set, and each element goes to the map by which it acts.
 body: |-
-  Let a group G act on a set X on the left, with permutation representation ρ.
-  Use the category with one object ★, one loop for each element of G, identity e
-  and composite h ≫ g labelled gh (first h, then g). Write F for the associated
-  functor to sets sending ★ to X and k to the map x ↦ k·x.
+  Let $G$ be a group that acts from the left on a set $X$, with permutation representation $\rho$, so $\rho(g)(x)=g\cdot x$. Read $G$ as a category with one object $\star$: the arrows $\star\to\star$ are the elements of $G$, the identity is $e$, and the composite of $h$ followed by $g$ is $gh$.
 
-  For every g, h in G and x in X,
-  F(g)(x) = ρ(g)(x), F(id★)(x) = x and F(h ≫ g)(x) = ρ(g)(ρ(h)(x)).
+  Then there is a functor $F$ from this category to the category of sets with $F(\star)=X$ and $F(g)(x)=\rho(g)(x)$. In detail, for all $g,h\in G$ and $x\in X$
+  $$F(1_\star)(x)=x,\qquad F(g\circ h)(x)=\rho(g)(\rho(h)(x))=F(g)(F(h)(x)).$$
 source:
   path: library/evidence/two-point-action.md
   original: true

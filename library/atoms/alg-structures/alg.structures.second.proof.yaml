@@ -1,0 +1,56 @@
+id: alg.structures.second.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Which classes meet the subalgebra?
+gist: 'Project the subalgebra to the quotient: the image consists of the classes that meet it, and both sides describe
+  this image.'
+body: |-
+  *The argument*
+
+  Let $\pi:A\to A/\alpha$ be the projection.
+
+  *Step 1.* The set $B^\alpha$ is the subalgebra $\pi^{-1}(\pi(B))$, it contains $B$, and for every subalgebra $C$ the relation $\alpha|_C$ is a congruence on $C$. An element $a$ lies in $\pi^{-1}(\pi(B))$ exactly if $\pi(a)=\pi(b)$ for some $b\in B$, which is the condition for $B^\alpha$. Images and inverse images of subalgebras are subalgebras. The relation $\alpha|_C$ is the kernel of the homomorphism $\pi$ restricted to $C$.
+
+  *Step 2.* The map from $B/\alpha|_B$ to $B^\alpha/\alpha|_{B^\alpha}$ that sends the class of $b$ to the class of $b$ is an isomorphism. Restrict $\pi$ to $B$ and to $B^\alpha$. By the homomorphism theorem $[b]\mapsto\pi(b)$ is an isomorphism $B/\alpha|_B\to\pi(B)$, and $[a]\mapsto\pi(a)$ is an isomorphism $B^\alpha/\alpha|_{B^\alpha}\to\pi(B^\alpha)$. By Step 1 $\pi(B^\alpha)=\pi(B)$. The first isomorphism followed by the inverse of the second sends the class of $b$ to the class of $b$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.second
+requires:
+- atom: alg.structures.first
+  capability: apply
+  reason: Identify the quotient by the kernel of the projection, restricted to the subalgebra, with its image.
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: Images and inverse images of subalgebras are subalgebras.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $B^\alpha$ is the subalgebra $\pi^{-1}(\pi(B))$, it contains $B$, and for every subalgebra $C$
+    the relation $\alpha|_C$ is a congruence on $C$.
+  title: The enlarged subalgebra
+- id: s2
+  output: The map from $B/\alpha|_B$ to $B^\alpha/\alpha|_{B^\alpha}$ that sends the class of $b$ to the class of
+    $b$ is an isomorphism.
+  title: The isomorphism
+  after:
+  - s1
+hypotheses:
+- hypothesis: B is a subalgebra
+  used_in:
+  - s1
+  - s2
+- hypothesis: α is a congruence
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Isomorphisms.lean
+  declaration: Arche.Lessons.First.W2Structures.Isomorphisms.second
+  scope: 'Both parts, by the route of the prose: the enlarged subalgebra is the inverse image of the image of B,
+    the restricted congruence is the kernel of the restricted projection, and the isomorphism is the one onto the
+    common image followed by an inverse. The closing remark of the statement on groups is not formalised.'

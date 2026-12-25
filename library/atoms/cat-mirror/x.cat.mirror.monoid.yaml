@@ -1,0 +1,31 @@
+id: x.cat.mirror.monoid
+kind: problem
+cluster: cat-mirror
+status: draft
+title: Three elements that tell left from right
+gist: Find out whether a certain multiplication on three elements is the same as its mirror image, and compare with
+  groups.
+body: |-
+  Let $M=\{1,a,b\}$ with the neutral element $1$ and $xy=x$ for $x,y\in\{a,b\}$.
+
+  (a) Check that this multiplication is associative.
+
+  (b) The opposite $M^{op}$ has the same elements and the product $x\cdot y=yx$. Show that $M$ and $M^{op}$ are not isomorphic.
+
+  (c) Show that every group is isomorphic to its opposite. Why does your argument not apply to $M$?
+
+  (d) Are the categories with one object made from $M$ and from $M^{op}$ equivalent?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.square.opposite
+  capability: apply
+  reason: A monoid is a category with one object, and its opposite multiplies in the other order.
+- atom: cat.group.one-object
+  capability: apply
+  reason: The steps of its proof that use no inverses show that a monoid is a category with one object.
+cue: hinted
+difficulty:
+- idea

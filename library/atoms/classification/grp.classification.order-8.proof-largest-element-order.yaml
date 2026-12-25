@@ -151,6 +151,17 @@ annotations:
   - 'Direct, by cases: first on the largest order $m$, then (for $m = 4$) on the twist $t$, then (for
     $t = 3$) on the common square $w$. Two values of the square are closed by contradiction. The three
     claims of a classification are proved one at a time.'
+techniques:
+- atom: tech.split-cases-by-largest-element-order
+  citation: The largest order of an element is $8$, $4$ or $2$. Order $8$ gives $C_8$, order $2$ gives $C_2^3$,
+    and order $4$ leaves a cyclic subgroup of index $2$ to work with.
+  distance: 1
+  span: whole
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: If $a$ has order $4$ and $b$ lies outside $\langle a\rangle$, then $bab^{-1}$ is $a$ or $a^3$ and $b^2$
+    is an element of $\langle a\rangle$. These two data separate $C_4\times C_2$, $D_4$ and $Q_8$.
+  distance: 2
+  span: whole
 relations:
 - relation: uses
   target: grp.classification.largest-order-dichotomy

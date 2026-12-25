@@ -27,6 +27,19 @@ references:
 - grp.cosets.transversal
 - grp.cosets.transversal-unique-factorisation
 proves: grp.cosets.product-through-transversals
+techniques:
+- atom: tech.absorb-a-subgroup-element
+  citation: Write $h=tx$ with $t$ a representative and $x$ in $H\cap K$. In $hk=txk$ the element $x$ stands next
+    to $k$ and goes into $K$, which leaves $t(xk)$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.separate-the-subgroup-factors
+  citation: If $tk=t'k'$, then $t'=ty$ with one $y$ in $H\cap K$. So $t$ and $t'$ represent the same coset and are
+    equal, and then $k=k'$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: grp.cosets.transversal
   capability: apply

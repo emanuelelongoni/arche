@@ -1,0 +1,61 @@
+id: x.mod.scalars.recognise.solution
+kind: solution
+cluster: mod-scalars
+status: draft
+title: Two are, three are not
+gist: The first and the fourth are tensor products, the sequence of doubling refutes the second and the third, and
+  a presentation of the rational numbers refutes the fifth.
+body: |-
+  *The answer*
+
+  (a) Yes, $P=\mathbb Z\oplus\mathbb Z/6$. (d) Yes, $P=\mathbb Z^3$. (b), (c) and (e) are not of this form. The exact sequence $\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$ refutes (b) and (c), and a presentation of $\mathbb Q$ refutes (e).
+
+  *The argument*
+
+  *Step 1.* (a) and (d) are tensor products with $\mathbb Z\oplus\mathbb Z/6$ and $\mathbb Z^3$. By part (c) of [[mod.scalars.change]] $M/6M\cong\mathbb Z/6\otimes M$, and $M\cong\mathbb Z\otimes M$, and tensor products respect direct sums in the first factor as in the second. A homomorphism $\mathbb Z^3\to M$ is given by three elements of $M$, so $\operatorname{Hom}(\mathbb Z^3,M)\cong M^3\cong\mathbb Z^3\otimes M$. All these isomorphisms respect homomorphisms $M\to N$.
+
+  *Step 2.* (b) is not a tensor product. It makes from $\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$ the sequence $2\mathbb Z\xrightarrow22\mathbb Z\to0\to0$. The first map is not surjective, so this is not exact in the middle.
+
+  *Step 3.* (c) is not a tensor product. As $\mathbb Z/T(\mathbb Z)=\mathbb Z$ and $(\mathbb Z/2)/T(\mathbb Z/2)=0$, the same sequence becomes $\mathbb Z\xrightarrow2\mathbb Z\to0\to0$, which is not exact in the middle.
+
+  *Step 4.* (e) is not a tensor product. A homomorphism $\mathbb Q\to\mathbb Z$ is $0$, since its value at $x$ is $n$ times its value at $\frac xn$ and so is divisible by every $n\ge1$. So the value at $\mathbb Z$ is $0$, and by [[mod.scalars.watts]] all values would be $0$. But $\operatorname{Hom}(\mathbb Q,\mathbb Q)$ contains the identity. The sequence that is not respected is $\mathbb Z^{(J)}\to\mathbb Z^{(I)}\to\mathbb Q\to0$, a presentation of $\mathbb Q$. As a homomorphism $\mathbb Q\to\mathbb Z^{(I)}$ has only entries $0$, it becomes $0\to0\to\operatorname{Hom}(\mathbb Q,\mathbb Q)\to0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.scalars.recognise
+requires:
+- atom: mod.scalars.watts
+  capability: apply
+  reason: A tensor product is known from its value at the integers.
+- atom: mod.scalars.change
+  capability: apply
+  reason: It gives the factor for the quotient modulo six.
+- atom: mod.scalars.right-exact
+  capability: apply
+  reason: A tensor product keeps cokernels and direct sums.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) and (d) are tensor products with $\mathbb Z\oplus\mathbb Z/6$ and $\mathbb Z^3$.
+  title: The two that are
+- id: s2
+  output: (b) is not a tensor product.
+  title: Doubles
+- id: s3
+  output: (c) is not a tensor product.
+  title: Without torsion
+- id: s4
+  output: (e) is not a tensor product.
+  title: Maps from the rational numbers
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/Recognise.lean
+  declaration: Arche.Lessons.Next.N9Scalars.Recognise.recognise
+  scope: All five answers. In (a) and (d) the isomorphisms with (ℤ⊕ℤ/6)⊗M and ℤ³⊗M are natural in M; M/6M≅ℤ/6⊗M,
+    the compatibility with direct sums in the first factor and the right exactness of ⊗ over the integers come from
+    Mathlib. In (b), (c) and (e) the failure of exactness is proved for the sequences named, and that no group P
+    works. In (e) the step from the value 0 at ℤ to all values 0 uses P≅P⊗ℤ directly instead of citing mod.scalars.watts.

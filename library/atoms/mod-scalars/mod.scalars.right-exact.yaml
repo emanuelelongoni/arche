@@ -1,0 +1,30 @@
+id: mod.scalars.right-exact
+kind: statement
+cluster: mod-scalars
+status: draft
+title: What every tensor product keeps
+gist: Tensoring with a fixed module over any ring keeps cokernels and direct sums, and gives back the module at
+  the ring.
+body: |-
+  Let $R$ be a ring with $1$, not necessarily commutative, and $P$ a right $R$-module. For a linear map $f:A\to B$ of left $R$-modules let $1\otimes f:P\otimes_RA\to P\otimes_RB$ be the additive map with $p\otimes a\mapsto p\otimes f(a)$.
+
+  (a) $1\otimes1$ is the identity, $1\otimes(gf)=(1\otimes g)(1\otimes f)$ and $1\otimes(f+f')=1\otimes f+1\otimes f'$.
+
+  (b) If $A\xrightarrow fB\xrightarrow gC\to0$ is exact, then so is
+  $$P\otimes_RA\xrightarrow{1\otimes f}P\otimes_RB\xrightarrow{1\otimes g}P\otimes_RC\to0 .$$
+
+  (c) For every family $(M_i)_{i\in I}$ of left $R$-modules the maps $P\otimes_RM_i\to P\otimes_R\bigoplus_iM_i$ made from the inclusions give an isomorphism $\bigoplus_i(P\otimes_RM_i)\cong P\otimes_R\bigoplus_iM_i$.
+
+  (d) $p\otimes r\mapsto pr$ is an isomorphism $P\otimes_RR\cong P$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.tensor.product
+  capability: read
+  reason: The tensor product of a right and a left module.
+relations:
+- relation: generalises
+  target: mod.exact.tensor
+  reason: There the ring is commutative. The proof by elements does not need this.

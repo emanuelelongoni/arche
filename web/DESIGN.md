@@ -16,6 +16,8 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/treatise/<name>` | A treatise that has a text of its own: one argument beside one scene, which the text moves. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/techniques` | The techniques that serve in every subject, by what one wants to do. What one sees stands on the left, the name on the right, since a reader comes with the first. |
+| `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |

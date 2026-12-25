@@ -50,6 +50,12 @@ annotations:
     it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
   packaging:
   - Direct, as a cycle of implications. The techniques are [[tech.count-elements-by-order]] and [[tech.squeeze-a-sum]].
+techniques:
+- atom: tech.count-elements-by-order
+  citation: The $n$ elements are sorted by their order $d$. At most $\varphi(d)$ have order $d$, and the numbers
+    $\varphi(d)$ add up to exactly $n$, so an element of order $n$ must occur.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.roots-of-identity-among-powers
   capability: apply

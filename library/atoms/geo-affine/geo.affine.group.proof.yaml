@@ -27,6 +27,13 @@ source:
   original: true
 references: []
 proves: geo.affine.group
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: An affine map $f$ may move the point $O$. Followed by the translation from $f(O)$ back to $O$ it fixes
+    $O$, and such a map is known by its linear part. So $f$ is a translation after such a map.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: geo.affine.map
   capability: apply

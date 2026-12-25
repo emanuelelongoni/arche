@@ -46,6 +46,14 @@ steps:
 - id: s4
   output: Part (d) holds, because $(SAS^{-1})^k=SA^kS^{-1}$.
   title: Change of the basis
+techniques:
+- atom: tech.let-the-derivative-judge
+  citation: A second solution $y$ of $x'=Ax$ is multiplied by the inverse exponential. The product has the derivative
+    $0$, so it keeps its value $x_0$ from the time $t_0$.
+  distance: 1
+  span:
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/LinearOde/Exponential.lean
   declaration: Arche.Lessons.LinearOde.Exponential.exponential

@@ -21,6 +21,12 @@ source:
   original: true
 references: []
 proves: nt.approx.e
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: If $e=p/q$, then $q!$ times the rest of the series after the term $\frac1{q!}$ would be an integer.
+    But this number is positive and less than $\frac1q$.
+  distance: 1
+  span: whole
 requires:
 - atom: nt.approx.e
   capability: read

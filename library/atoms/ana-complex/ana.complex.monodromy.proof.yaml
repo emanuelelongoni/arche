@@ -29,6 +29,20 @@ source:
   original: true
 references: []
 proves: ana.complex.monodromy
+techniques:
+- atom: tech.open-and-closed
+  citation: Take the times $t$ at which two continuations along a path agree near $\gamma(t)$. By the identity theorem,
+    near each $t$ they agree at all times or at none. They agree at $0$, and $[0,1]$ is connected.
+  distance: 2
+  span:
+  - s1
+- atom: tech.finitely-many-choices-suffice
+  citation: Each time $t$ has a disc that serves for a while. As $[0,1]$ is compact, finitely many discs serve the
+    whole path, and one $\varepsilon$ is chosen such that all paths nearer than $\varepsilon$ run through the same
+    discs.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: ana.complex.identity
   capability: apply

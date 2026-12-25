@@ -21,6 +21,14 @@ source:
   original: true
 references: []
 proves: lin.spectral.self-adjoint-real
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The number $\langle Tv,w\rangle$ is computed with $T$ on the left and with $T$ on the right. For eigenvectors
+    this gives $\lambda\langle v,w\rangle=\mu\langle v,w\rangle$, so $\langle v,w\rangle=0$ if $\lambda\ne\mu$.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: lin.spectral.self-adjoint-real
   capability: read

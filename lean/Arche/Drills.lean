@@ -442,3 +442,12 @@ import Arche.Drills.Claims.CompactSpaces
 import Arche.Drills.Items.CompactSpaces
 import Arche.Drills.Claims.FixedPointOfAContraction
 import Arche.Drills.Items.FixedPointOfAContraction
+import Arche.Drills.Items.BasisPage
+import Arche.Drills.Claims.BasisPageA
+import Arche.Drills.Claims.BasisPageB
+import Arche.Drills.Items.AveragePage
+import Arche.Drills.Claims.AveragePageA
+import Arche.Drills.Claims.AveragePageB
+import Arche.Drills.Items.RankNullityPage
+import Arche.Drills.Claims.RankNullityPageA
+import Arche.Drills.Claims.RankNullityPageB

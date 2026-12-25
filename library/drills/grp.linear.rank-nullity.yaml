@@ -1,0 +1,222 @@
+owner: grp.linear.rank-nullity
+piles:
+- name: use
+  title: Two numbers give the third
+  show: 3
+  place: ::drills use
+  note: '*Find the easy one.* Three numbers, one equation. Ask first which two of them you can see. The target does not
+    occur in the equation.'
+  items:
+  - id: grp.linear.rank-nullity/seven-unknowns
+    marks: {purpose: third-number, capability: apply, about: [grp.linear.rank-nullity], needs: [], world: matrices, load: 1,
+      belief: Subtract the number of equations.}
+    form: numbers
+    question: A system of $4$ linear equations in $7$ unknowns has the right sides $0$. Its matrix has rank $3$.
+    rows:
+    - Dimension of the space of solutions
+    answer:
+    - 4
+    explanation: The lists of values for the $7$ unknowns form a space of dimension $7$. Three dimensions arrive, so $7
+      - 3 = 4$ are lost, and these are the solutions. At least one of the four equations follows from the other three.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.seven_unknowns
+      scope: 'Over any field: if a matrix with 4 rows and 7 columns has rank 3, the solutions of Av = 0 form a space of
+        dimension 4, and one of the four rows is a combination of the others. Such a matrix exists.'
+  - id: grp.linear.rank-nullity/not-reached
+    marks: {purpose: third-number, capability: apply, about: [grp.linear.rank-nullity], needs: [], world: any, load: 2,
+      belief: Kernel and image add up to the dimension of the target.}
+    form: numbers
+    question: '$T : \mathbb{R}^4 \to \mathbb{R}^6$ is linear, and its kernel has dimension $1$.'
+    rows:
+    - $\dim \operatorname{im} T$
+    - Vectors that one must add to a basis of the image to get a basis of $\mathbb{R}^6$
+    answer:
+    - 3
+    - 3
+    explanation: $4 - 1 = 3$ dimensions arrive. So the image is a subspace of dimension $3$ in a space of dimension $6$,
+      and $6 - 3 = 3$ more vectors complete a basis of it to one of $\mathbb{R}^6$. The equation $\dim V = \dim \ker T +
+      \dim \operatorname{im} T$ gives only the first number. The second also needs the dimension of the target.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.not_reached
+      scope: If the kernel of a linear map from R^4 to R^6 has dimension 1, the image has dimension 3; every basis of the
+        image can be completed to a basis of R^6, and always by exactly 3 vectors. Such a map exists. That rank-nullity
+        alone gives only the first number is left to judgement.
+  - id: grp.linear.rank-nullity/which-kernels
+    marks: {purpose: third-number, capability: explain, about: [grp.linear.rank-nullity], needs: [], world: any, load: 2}
+    form: choice
+    question: 'For which numbers $k$ is there a linear map $T : \mathbb{R}^5 \to \mathbb{R}^3$ whose kernel has dimension
+      $k$?'
+    options:
+    - $0, 1, 2, 3, 4, 5$
+    - $0, 1, 2, 3$
+    - $2, 3, 4, 5$
+    - Only $2$
+    notes:
+    - With $k = 0$ the image would have dimension $5$, inside $\mathbb{R}^3$.
+    - With $k = 0$ the image would have dimension $5$, inside $\mathbb{R}^3$.
+    - ''
+    - This is the case in which $T$ reaches everything.
+    answer: 2
+    explanation: 'The image has the dimension $5 - k$, and it lies in $\mathbb{R}^3$. So $5 - k \le 3$. Each $k$ from $2$
+      to $5$ occurs: send $5 - k$ vectors of a basis to different members of a basis of $\mathbb{R}^3$, and the others to
+      $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.which_kernels
+      scope: The dimensions of the kernels of the linear maps from R^5 to R^3 are exactly 2, 3, 4, 5, and each other option
+        is a different set. The image has dimension 5 - k, at most 3, and k = 2 is exactly the case in which the map is
+        surjective. For each k the map of the explanation, which keeps 5 - k basis vectors and sends the others to 0, has
+        a kernel of dimension k.
+- name: proofs
+  title: What the numbers do not say
+  show: 3
+  place: ::drills proofs
+  note: '*What has been counted?* The theorem compares dimensions. Before you conclude more, ask which sentence allows it,
+    and what that sentence assumes.'
+  items:
+  - id: grp.linear.rank-nullity/same-line
+    marks: {purpose: numbers-not-subspaces, capability: explain, about: [grp.linear.rank-nullity], needs: [], world: plane,
+      load: 2, belief: 'If the dimensions fit, the subspaces fit together.'}
+    form: yesno
+    question: '$V$ is a vector space of finite dimension, and $T : V \to V$ is linear. Then $\dim V = \dim \ker T + \dim
+      \operatorname{im} T$. Must every vector of $V$ be the sum of a vector of the kernel and one of the image?'
+    answer: false
+    explanation: Take $V = \mathbb{R}^2$ and $T(x, y) = (y, 0)$. Both the kernel and the image are the line of all $(x,
+      0)$. The dimensions $1 + 1 = 2$ fit, but together the two reach only this line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.same_line
+      scope: 'Over any field: the dimensions of kernel and image always add up to dim V, but it is false that every vector
+        must be the sum of a vector of the kernel and one of the image. For T(x, y) = (y, 0) both are the line of all (x,
+        0), of dimension 1, and all their sums form this line only.'
+  - id: grp.linear.rank-nullity/infinite
+    marks: {purpose: finite-is-needed, capability: explain, about: [grp.linear.rank-nullity, lin.dimension.injective-iff-surjective],
+      needs: [], world: sequences, load: 2, belief: Equal dimension means equal.}
+    form: fault
+    question: 'Someone claims: *every injective linear map $T$ from a vector space $V$ to itself is surjective.* Which is
+      the first line that does not follow?'
+    lines:
+    - Let $T$ be injective. Then $\ker T = \lbrace 0 \rbrace$.
+    - So $T$ carries a basis of $V$ to a basis of the image.
+    - So $V$ and the image have bases of the same size.
+    - The image is a subspace of $V$ with a basis of the same size. So it is all of $V$.
+    answer: 3
+    explanation: 'In infinite dimension a proper subspace may have a basis of the same size as the whole space. Let $V$
+      be the space of all sequences, and put a $0$ in front of each: $(a_0, a_1, \dots) \mapsto (0, a_0, a_1, \dots)$. This
+      is injective, and $(1, 0, 0, \dots)$ is not reached.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.infinite
+      scope: 'For every injective linear map of any vector space to itself the kernel is 0, and each basis is carried to
+        a basis of the image with the same index set, so the first three lines hold. The last does not follow: over any
+        field the shift of sequences is injective, its image has a basis of the same size as one of the whole space, and
+        (1, 0, 0, ...) is not reached.'
+  - id: grp.linear.rank-nullity/kernel-is-image
+    marks: {purpose: numbers-not-subspaces, capability: apply, about: [grp.linear.rank-nullity], needs: [], world: any,
+      load: 2}
+    form: choice
+    question: '$V$ has finite dimension, $T : V \to V$ is linear, and $\ker T = \operatorname{im} T$. What is necessary
+      for this, and in which spaces does such a $T$ exist?'
+    options:
+    - It never happens
+    - $\dim V$ is even, and there is such a $T$ in every space of even dimension
+    - $\dim V$ is even, but there is such a $T$ only for $\dim V = 2$
+    - $V = \lbrace 0 \rbrace$
+    notes:
+    - Look at $T(x, y) = (y, 0)$.
+    - ''
+    - Put several copies of the plane next to each other.
+    - The zero space is one example, but there are others.
+    answer: 1
+    explanation: $\dim V = 2 \dim \ker T$ is even. Conversely let $a_1, \dots, a_m, b_1, \dots, b_m$ be a basis. Send each
+      $b_i$ to $a_i$ and each $a_i$ to $0$. For $m = 0$ this is the zero space.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.kernel_is_image
+      scope: 'Over any field: if the kernel equals the image, dim V is twice the dimension of the kernel, and a space of
+        finite dimension has such a map exactly when its dimension is even. The map of the explanation works for every m
+        and every basis. Examples in dimensions 0, 2 (T(x, y) = (y, 0)) and 4 refute the other options.'
+- name: partners
+  title: Find a partner
+  show: 3
+  place: ::drills partners
+  note: '*Many partners.* A subspace is a partner of the kernel when $T$ sees all of it, and sees everything there is to
+    see from it.'
+  items:
+  - id: grp.linear.rank-nullity/which-partner
+    marks: {purpose: recognise-a-partner, capability: recognise, about: [grp.linear.rank-nullity], needs: [], world: plane,
+      load: 2, belief: A partner has to be perpendicular.}
+    form: choice
+    many: true
+    question: $T(x, y, z) = x + y + z$ is a linear map from $\mathbb{R}^3$ to $\mathbb{R}$. For which subspaces $C$ is every
+      vector of $\mathbb{R}^3$ the sum of one vector of $\ker T$ and one of $C$, in exactly one way?
+    options:
+    - The multiples of $(1, 0, 0)$
+    - The multiples of $(1, -1, 0)$
+    - The multiples of $(1, 1, 1)$
+    - All $(x, y, 0)$
+    notes:
+    - ''
+    - This line lies in the kernel.
+    - ''
+    - 'Together they reach every vector, but in many ways: $(1, -1, 0)$ lies in both.'
+    answer:
+    - 0
+    - 2
+    explanation: The kernel has dimension $2$. So $C$ must have dimension $1$, and $T$ must not be $0$ on it. For the first
+      two lines $T(1, 0, 0) = 1$ and $T(1, -1, 0) = 0$, for the third $T(1, 1, 1) = 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.which_partner
+      scope: For T(x, y, z) = x + y + z on R^3, the first and the third line are partners of the kernel in the sense of
+        the question, the second line and the plane are not. The kernel has dimension 2, and its partners are exactly the
+        subspaces of dimension 1 on which T is not everywhere 0. The three values of T and the claims of the notes are proved
+        too.
+  - id: grp.linear.rank-nullity/count-the-values
+    marks: {purpose: count-vectors, capability: apply, about: [grp.linear.rank-nullity, lin.systems.count], needs: [], world: F3,
+      load: 2}
+    form: numbers
+    question: $V$ is a space with $3^5$ elements over the field with $3$ elements, and $T$ is a linear map from $V$ to another
+      space over this field. Exactly $9$ vectors are sent to $0$.
+    rows:
+    - $\dim \ker T$
+    - The rank of $T$
+    - Different values of $T$
+    answer:
+    - 2
+    - 3
+    - 27
+    explanation: '$9 = 3^2$, so the kernel has dimension $2$, and the rank is $5 - 2 = 3$. The image has $3^3 = 27$ elements.
+      Each value is taken by $9$ vectors: $27 \cdot 9 = 243 = 3^5$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.count_the_values
+      scope: 'For every field with 3 elements, every space V with 3^5 elements and every linear map from V that sends exactly
+        9 vectors to 0: the kernel has dimension 2, the rank is 3, there are 27 values, and each is taken by exactly 9 vectors.
+        Such a map exists.'
+  - id: grp.linear.rank-nullity/lift-two-ways
+    marks: {purpose: recognise-a-partner, capability: explain, about: [grp.linear.rank-nullity], needs: [], world: any,
+      load: 2, belief: The choice of preimages matters for independence.}
+    form: yesno
+    question: '$T : V \to Y$ is linear, $V$ has finite dimension, and $y_1, \dots, y_m$ is a basis of the image of $T$.
+      For each $j$ two people choose a vector $a_j$ with $T(a_j) = y_j$, and they choose differently. Can the first find
+      that $a_1, \dots, a_m$ is independent, and the second that the other choice is not?'
+    answer: false
+    explanation: 'If $\sum c_j a_j = 0$, apply $T$: $\sum c_j y_j = 0$. So all $c_j$ are $0$, whatever was chosen. But the
+      two families may span different subspaces.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RankNullityPage.lean
+      declaration: Arche.Drills.Items.RankNullityPage.lift_two_ways
+      scope: 'Over any field, and also for V of infinite dimension: every choice of preimages of a basis of the image is
+        independent, so the two people cannot disagree. For T(x, y) = x the choices (1, 0) and (1, 1) span different subspaces.'

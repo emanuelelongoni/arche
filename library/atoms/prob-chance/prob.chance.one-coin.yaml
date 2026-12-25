@@ -1,0 +1,18 @@
+id: prob.chance.one-coin
+kind: statement
+cluster: prob-chance
+status: draft
+title: Every chance from one fair coin
+gist: Compare the tosses with the binary digits of the wanted chance, and stop at the first difference.
+body: |-
+  (a) Let $p\in[0,1]$, and write $p=\sum_{k\ge1}b_k2^{-k}$ with $b_k\in\{0,1\}$. Toss a fair coin, and write $c_k=1$ if toss $k$ is heads and $c_k=0$ if it is tails. Stop at the first $k$ with $c_k\ne b_k$, and answer yes if $b_k=1$ and no if $b_k=0$. The procedure stops at toss $k$ with the probability $2^{-k}$, for each $k\ge1$. The answer is yes with the probability $p$. The expected number of tosses is $2$, whatever $p$ is.
+
+  (b) Let $n\ge0$. If a procedure decides after at most $n$ tosses of a fair coin, then its answer is yes with a probability of the form $\frac a{2^n}$ with an integer $a$. For example it is never $\frac13$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: The procedure has countably many possible ends, with weights whose sum is one.

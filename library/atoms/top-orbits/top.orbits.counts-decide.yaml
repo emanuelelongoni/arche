@@ -1,0 +1,25 @@
+id: top.orbits.counts-decide
+kind: statement
+cluster: top-orbits
+status: draft
+title: Counting returns decides a finite system without tails
+gist: Two bijections of finite sets are the same up to names exactly when, for each number of steps, equally many
+  points are back.
+body: Let $X$ and $Y$ be finite sets, and let $T:X\to X$ and $S:Y\to Y$ be bijective. The systems $(X,T)$ and $(Y,S)$
+  are conjugate if and only if for every $n\ge1$ the number of $x\in X$ with $T^n(x)=x$ is equal to the number of
+  $y\in Y$ with $S^n(y)=y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know what a conjugacy is.
+- atom: top.orbits.no-tail
+  capability: read
+  reason: Know that a bijection of a finite set has only periodic points.
+relations:
+- relation: illuminates
+  target: grp.permutations.conjugacy-is-cycle-type
+  reason: There the lengths of the cycles are compared, here the numbers of points that are back after $n$ steps.

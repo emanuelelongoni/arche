@@ -1,0 +1,23 @@
+id: prob.chance.asking-inside
+kind: statement
+cluster: prob-chance
+status: draft
+title: The average seen from inside
+gist: If groups are asked through their members, large groups answer more often, and the average grows by the variance
+  divided by the mean.
+body: |-
+  Let $N$ be a random variable on a finite probability space with $N\ge0$ and $E(N)>0$. The numbers
+  $$P'(\omega)=\frac{N(\omega)\,P(\omega)}{E(N)}$$
+  are the weights of a second probability on the same outcomes. For its expectation $E'$ we have
+  $$E'(N)=\frac{E(N^2)}{E(N)}=E(N)+\frac{\operatorname{Var}(N)}{E(N)}\ge E(N).$$
+  Equality holds if and only if $N$ has the same value for all outcomes $\omega$ with $P(\omega)>0$.
+
+  Let finitely many groups be given, not all of them empty, such that every member belongs to exactly one group. If a group $\omega$ is chosen uniformly and $N(\omega)$ is its number of members, then $P'(\omega)$ is the chance that a member chosen uniformly among all members belongs to the group $\omega$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Expectation and variance are defined there.

@@ -1,0 +1,19 @@
+id: comb.walks.false-clique
+kind: refuted-claim
+cluster: comb-walks
+status: draft
+title: Are many colours needed only because of cliques?
+gist: A set of mutual neighbours forces as many colours, and no other reason comes to mind at first.
+body: The chromatic number of a graph is the largest number of vertices of a clique. In other words, if a graph
+  needs $q$ colours, then it contains $q$ vertices of which any two are neighbours.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: It defines the chromatic number.
+- atom: comb.walks.names
+  capability: read
+  reason: It defines cliques.

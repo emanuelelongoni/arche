@@ -1,0 +1,44 @@
+id: comb.walks.eg-bridges
+kind: example
+cluster: comb-walks
+status: draft
+title: The seven bridges of Königsberg
+gist: A walk over all bridges does not exist, and one more bridge is enough to make one possible.
+body: |-
+  *The question*
+
+  (Euler, 1736) In Königsberg the river divided the town into four pieces of land: an island $I$, a piece $E$ in the east, the northern bank $N$ and the southern bank $S$. There were seven bridges: two between $I$ and $N$, two between $I$ and $S$, and one each between $I$ and $E$, between $N$ and $E$ and between $S$ and $E$. Is there a walk that crosses each bridge exactly once?
+
+  *The graph*
+
+  Between two vertices of a graph there is at most one edge. So we also take each bridge as a vertex and join it with the two pieces of land at its ends. The graph has $4+7=11$ vertices and $14$ edges. Each bridge has the degree $2$, so to cross it means to use its two edges one after the other. The degrees of the pieces of land are the numbers of their bridges, $5$ for $I$ and $3$ for $N$, $S$ and $E$.
+
+  *The answer*
+
+  Four vertices have odd degree. By [[comb.walks.open-euler]] one walk is not enough, and two walks are. They begin and end at the four pieces of land.
+
+  If one more bridge is built between any two of the pieces of land, only the other two have an odd number of bridges. Then there is a walk that crosses every bridge exactly once. It leads from one of these two pieces to the other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.walks.open-euler
+  capability: apply
+  reason: The number of vertices of odd degree tells how many walks are needed.
+parts:
+- id: the-question
+  title: The question
+- id: the-graph
+  title: The graph
+- id: answer
+  title: The answer
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Bridges.lean
+  declaration: Arche.Lessons.First.W9Graphs.Bridges.bridges
+  scope: The graph with 11 vertices and 14 edges and its degrees; no single walk uses every edge once, two walks
+    do, and the ends of any two such walks are the four pieces of land. After one more bridge between any two different
+    pieces of land exactly the other two have an odd number of bridges, and a walk over all bridges leads from either
+    of them to the other. It is also proved, where the text takes it as clear, that a walk through the town over
+    each bridge once and a walk in the graph over each edge once give each other. The degrees are computed; the
+    history is not formalised.

@@ -1,0 +1,46 @@
+id: ana.near.false-same-limits.witness
+kind: witness
+cluster: ana-near
+status: draft
+title: The line squeezed into an interval
+gist: Measured after a map onto an open interval, the line has the same limits and lacks its two ends.
+body: |-
+  Let $X=\mathbb R$ with $d(x,y)=|x-y|$. Let $h(x)=\frac x{1+|x|}$. This is a strictly increasing continuous function from $\mathbb R$ onto the open interval of all $u$ with $|u|<1$, and its inverse $u\mapsto\frac u{1-|u|}$ is continuous. Let $d'(x,y)=|h(x)-h(y)|$. This is a distance, because $h$ is injective.
+
+  *The same limits*
+
+  If $x_n\to x$ for $d$, then $h(x_n)\to h(x)$, because $h$ is continuous, and this says that $x_n\to x$ for $d'$. Conversely $h(x_n)\to h(x)$ gives $x_n\to x$, because the inverse function is continuous.
+
+  *Complete and not complete*
+
+  The line is complete for $d$. For $d'$ the sequence $1,2,3,\ldots$ is a Cauchy sequence, since $h(n)=\frac n{n+1}\to1$. If it converged to some $x$ for $d'$, then $h(x)=1$, and $h$ does not take this value.
+
+  *Where the argument breaks*
+
+  Which sequences have a limit is the same for both distances. Which sequences ought to have one, the Cauchy sequences, is not. The distance $d'$ brings the large numbers together without giving them a point to settle on.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.near.false-same-limits
+requires:
+- atom: ana.near.false-same-limits
+  capability: read
+  reason: Find a second distance on a complete space.
+- atom: ana.near.same-limits
+  capability: explain
+  reason: Two distances may agree about limits and not about Cauchy sequences.
+parts:
+- id: the-same-limits
+  title: The same limits
+- id: complete-and-not-complete
+  title: Complete and not complete
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W5Near/SameLimits.lean
+  declaration: Arche.Lessons.First.W5Near.SameLimits.same_limits_not_complete
+  scope: 'The line with |x-y| and |h(x)-h(y)|, h(x) = x/(1+|x|): h is strictly increasing and continuous onto |u|
+    < 1 with the stated continuous inverse, the limits agree, only the first distance is complete, and the claim
+    is negated. The sequence 1, 2, 3, … is a Cauchy sequence for the second distance only and has no limit there.
+    That ℝ is complete is taken from Mathlib.'

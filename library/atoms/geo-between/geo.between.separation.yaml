@@ -1,0 +1,32 @@
+id: geo.between.separation
+kind: statement
+cluster: geo-between
+status: draft
+title: A wall between two convex sets
+gist: In a real space of finite dimension there is a hyperplane between any two convex sets without a common point.
+body: |-
+  Let $X$ be an affine space of finite dimension over $\mathbb R$, and let $A$ and $B$ be convex sets in $X$ that are not empty and have no common point.
+
+  (a) There is an affine function $f$ on $X$ that is not constant, with $f\le0$ on $A$ and $f\ge0$ on $B$.
+
+  (b) If $A$ is closed and $B$ is compact, one can choose $f$ such that $f<0$ on $A$ and $f>0$ on $B$.
+
+  Here "closed" and "compact" are meant for the coordinates with respect to some frame. Another frame gives the same closed and the same compact sets, because the coordinates change by an affine map, which is continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.sides
+  capability: read
+  reason: It says what it means that a hyperplane separates two sets.
+relations:
+- relation: generalises
+  target: geo.convex.separation
+  reason: There one of the two sets is a single point.
+- relation: contrasts-with
+  target: ana.duality.separation
+  reason: There the dimension may be infinite, and in return one of the sets must be open or compact.
+- relation: contrasts-with
+  target: geo.between.partition
+  reason: There the two parts need not be the sides of a hyperplane, and the field need not be $\mathbb R$.

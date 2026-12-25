@@ -1,0 +1,42 @@
+id: x.ana.near.hexagon.solution
+kind: solution
+cluster: ana-near
+status: draft
+title: 'Solution: three strips'
+gist: The unit ball is the intersection of three strips, and from every other point of the grid some allowed step
+  lowers the largest of the three numbers by one.
+body: |-
+  *The answer*
+
+  (a) It is a norm. (b) The unit ball is the hexagon with the corners $\pm(1,0)$, $\pm(0,1)$ and $\pm(1,1)$. (c) $C=2$ and $c=1$. (d) See the argument.
+
+  *The argument*
+
+  (a) We have $h(v)=0$ only for $x=y=0$, and $h(tv)=|t|h(v)$. Each of the three functions $|x|$, $|y|$, $|x-y|$ obeys the triangle inequality, for instance $|(x+x')-(y+y')|\le|x-y|+|x'-y'|$. So each of the three numbers for $v+v'$ is at most $h(v)+h(v')$, and so is the largest of them.
+
+  (b) The unit ball consists of the points with $|x|\le1$, $|y|\le1$ and $|x-y|\le1$. The first two conditions give the square with the corners $(\pm1,\pm1)$. The third cuts off the corners $(1,-1)$ and $(-1,1)$ along the lines $x-y=1$ and $x-y=-1$. The first line meets the square in the segment from $(0,-1)$ to $(1,0)$, and the second in the segment from $(-1,0)$ to $(0,1)$. What remains has the six corners $(1,0),(1,1),(0,1),(-1,0),(-1,-1),(0,-1)$.
+
+  (c) Since $|x-y|\le|x|+|y|\le2\|v\|_\infty$, we have $h(v)\le2\|v\|_\infty$. For $v=(1,-1)$ this is an equality, so $C=2$. Clearly $\|v\|_\infty\le h(v)$, with equality for $v=(1,0)$, so $c=1$.
+
+  (d) Each of the six steps $s$ has $h(s)=1$. So after $k$ steps one is at a point $v$ with $h(v)\le k$ by the triangle inequality, and at least $h(x,y)$ steps are needed. Conversely let $(x,y)\ne(0,0)$ be a point with integer coordinates. If $x$ and $y$ are both positive, subtract $(1,1)$. This lowers $|x|$ and $|y|$ by one and does not change $|x-y|$, and $|x-y|<\max(|x|,|y|)$, so $h$ is lowered by one. If both are negative, add $(1,1)$ in the same way. If $x>0\ge y$, then $h(x,y)=x-y=|x|+|y|$, and subtracting $(1,0)$ lowers this by one. If $x\le0<y$, subtract $(0,1)$. If $x<0$ and $y=0$, add $(1,0)$, and if $x=0$ and $y<0$, add $(0,1)$. So in every case one step lowers $h$ by one, and $h(x,y)$ steps lead back to $(0,0)$. The same steps with the opposite sign lead from $(0,0)$ to $(x,y)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.near.hexagon
+requires:
+- atom: ana.near.unit-ball
+  capability: recognise
+  reason: A norm on the plane is known by its unit ball.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Hexagon.lean
+  declaration: Arche.Lessons.First.W5Near.Hexagon.hexagon
+  scope: Parts (a) to (d). The unit ball is the convex hull of the six points, and these are exactly its extreme
+    points; the hull is found by a division into six triangles, while the two segments along which the prose cuts
+    the square are proved apart in the theorem cuts. The constants are a least and a greatest element, and h(x,y)
+    is the least length of a list of allowed steps with the sum (x,y), by the case distinction of the prose.

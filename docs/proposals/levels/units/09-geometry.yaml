@@ -9,36 +9,6 @@ treatises:
     inquiries:
       - id: affine
       - id: plane-motions
-        question: What can be done to the plane without changing any distance?
-        readings:
-          - id: which-maps-keep-distances
-            question: Which maps keep distances?
-            role: spine
-            atoms:
-              - geo.plane.isometry
-              - geo.plane.finite-group
-              - grp.linear.isometry-determined-by-three-points
-              - grp.linear.translations-normal-in-euclidean-group
-          - id: what-right-angle-prove
-            question: What does the right angle prove?
-            role: spine
-            atoms:
-              - geo.plane.pythagoras
-              - geo.plane.lattice-triangle
-              - geo.plane.varignon
-              - geo.plane.ptolemy
-          - id: which-regular-solids-there-why
-            question: Which regular solids are there, and why no others?
-            role: bridge
-            joins:
-              - rotations
-              - inside-surface
-              - euler
-            atoms:
-              - grp.reflections.platonic
-              - grp.reflections.rotations
-              - geo.surfaces.polyhedra
-              - comb.graphs.genus
       - id: triangle
         question: What does a triangle know?
         readings:
@@ -132,33 +102,6 @@ treatises:
     about: Projective geometry and conics.
     inquiries:
       - id: projective
-        question: What survives when only straight lines are kept?
-        readings:
-          - id: what-point-at-infinity
-            question: What is a point at infinity?
-            role: spine
-            atoms:
-              - geo.projective.completion
-              - geo.projective.duality
-              - geo.projective.order
-              - geo.projective.plane-over-field
-              - grp.linear.points-and-hyperplanes
-          - id: what-pappus-desargues-know-about
-            question: What do Pappus and Desargues know about numbers?
-            role: spine
-            atoms:
-              - geo.plane.pappus
-              - geo.plane.desargues
-              - geo.projective.moulton
-              - geo.projective.quadrilateral
-          - id: when-plane-made-only-points
-            question: When does a plane made only of points and lines have coordinates?
-            role: spine
-            atoms:
-              - geo.projective.bruck-ryser
-              - geo.projective.moulton
-              - comb.designs.latin
-              - geo.coordinates.theorem
       - id: conics
         question: What is a conic?
         readings:
@@ -349,6 +292,7 @@ treatises:
     title: Convexity
     about: Flat walls and what they force.
     inquiries:
+      - id: positive-weights
       - id: helly
         question: When must many convex sets share a point?
         readings:

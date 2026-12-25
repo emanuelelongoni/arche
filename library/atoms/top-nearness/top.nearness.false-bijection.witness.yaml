@@ -1,0 +1,52 @@
+id: top.nearness.false-bijection.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: Forgetting open sets
+gist: The identity of a set is continuous whenever every open set of the target is open in the source.
+body: |-
+  Let $X=\{0,1\}$ with the discrete topology and $Y=\{0,1\}$ with the indiscrete topology. The identity $X\to Y$ is a continuous bijection, since every subset of $X$ is open. Its inverse is not continuous, because $\{0\}$ is open in $X$ and not in $Y$.
+
+  An example with familiar spaces is the map that winds the interval $[0,1)$ once around the circle, [[top.compact.eg-circle]].
+
+  *Where the argument breaks*
+
+  For groups, the equation $f(ab)=f(a)f(b)$ can be read backwards, and it says that the inverse respects products. Continuity is not an equation. It says that open sets of $Y$ give open sets of $X$, and it allows $X$ to have more of them.
+
+  *What is true*
+
+  A continuous bijection is a homeomorphism if it is an open map or a closed map, by [[top.nearness.homeomorphism-tests]]. If $X$ is compact and $Y$ is a Hausdorff space, every continuous bijection $X\to Y$ is a homeomorphism, by [[top.infinity.bijection]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-bijection
+requires:
+- atom: top.nearness.false-bijection
+  capability: read
+  reason: Find a bijection that loses open sets.
+- atom: top.limits.continuity
+  capability: apply
+  reason: The identity is continuous exactly if the topology of the source is finer.
+- atom: top.nearness.homeomorphism-tests
+  capability: state
+  reason: Know what makes a continuous bijection a homeomorphism.
+relations:
+- relation: illuminates
+  target: top.compact.eg-circle
+  reason: The same failure for a map between familiar spaces.
+- relation: contrasts-with
+  target: top.infinity.bijection
+  reason: From a compact space to a Hausdorff space the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/HomeomorphismTests.lean
+  declaration: Arche.Lessons.First.W4Topology.HomeomorphismTests.false_bijection
+  scope: 'The identity from the discrete to the indiscrete two-point space refutes the claim (lemma identity_two_points,
+    with the open set {0}). Both statements under "What is true" are proved: open or closed continuous bijections,
+    and continuous bijections from a compact to a Hausdorff space. The example of the circle, which the prose only
+    links, and the remark on groups are not formalised.'

@@ -1,0 +1,34 @@
+id: lin.canonical.square-root
+kind: statement
+cluster: lin-canonical
+status: draft
+title: Which operators are squares
+gist: Squaring cuts each chain into two halves, and the ranks of the powers show whether the halves can be put together
+  again.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$. For $j\ge1$ let
+  $$c_j=\operatorname{rank}T^{j-1}-\operatorname{rank}T^j .$$
+  Consider the condition
+
+  (C) if $c_j=c_{j+1}$ for some $j\ge1$, then this number is even.
+
+  (a) If $T=S^2$ for an operator $S$ on $V$, then (C) holds.
+
+  (b) If (C) holds and $T$ is nilpotent, then $T=S^2$ for an operator $S$ on $V$.
+
+  (c) If (C) holds and $K=\mathbb C$, then $T=S^2$ for an operator $S$ on $V$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the ranks of the powers.
+- atom: lin.operator.chain-lengths
+  capability: read
+  reason: Know that the falls between the ranks count chains.
+relations:
+- relation: generalises
+  target: lin.operator.square-root
+  reason: For an invertible operator all the falls are zero, and the condition holds.

@@ -635,8 +635,8 @@ modular-reps/what-reduction-modulo-p-remember:
   modular-reps/how-projective-modules-sized: grp.modular-representations.projective-characters uses grp.modular-representations.projective
   modular-reps/what-left-simplicity: grp.modular-representations.brauer-characters uses grp.modular-representations.simple, and 1 more
 modular-reps/when-there-finitely-many-modules:
-  canonical/there-normal-form-over-every: grp.modular-representations.finite-type uses mod.pid.structure
   modular-reps/how-projective-modules-sized: grp.modular-representations.finite-type uses grp.modular-representations.relative
+  pid-modules/what-modules-over-principal-ideal: grp.modular-representations.finite-type uses mod.pid.structure
 larger-specimens/what-tetrahedron-show:
   index/index-two: grp.zoo.a4-has-no-subgroup-of-order-six uses grp.cosets.index-two-normal, and 2 more
 larger-specimens/what-cube-show:
@@ -686,22 +686,14 @@ maximal-tori/every-element-in-one:
   several/what-commuting-operators-share: grp.lie.torus uses lin.spectral.normal-commuting
 maximal-tori/what-torus-remembers:
   reflections/which-mirrors-can-meet: grp.root-systems.weyl-group uses grp.root-systems.simple
-canonical/how-factors-polynomial-split-space:
-  invariant/when-there-basis-eigenvectors: lin.operator.jordan-chevalley uses lin.operator.simultaneous
-  split-ring/many-ideals: lin.operator.jordan-chevalley uses ring.crt.family, and 1 more
-canonical/there-normal-form-over-every:
-  pid-modules/which-matrices-equivalent-over-integers: mod.pid.rational-form uses mod.pid.smith, and 1 more
-canonical/which-operators-have-square-roots:
-  canonical/how-factors-polynomial-split-space: lin.operator.square-root uses lin.operator.primary
-  canonical/there-normal-form-over-every: lin.second.transpose uses mod.pid.rational-form
 several/what-commuting-operators-share:
   spectral/what-adjoint-operator: lin.spectral.normal-commuting uses lin.spectral.adjoint
   spectral/which-complex-operators-have-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.spectral.real-spectral
 several/how-large-can-commuting-family:
   adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
+  canonical/can-larger-field-make-similar: lin.further.commuting-bound uses lin.rank.extension-field
   dual/what-subspace-become-among-measurements: lin.further.commuting-bound uses lin.further.annihilators
-  seen-from-below/a-space-with-a-product: lin.further.commuting-bound uses lin.rank.extension-field
   several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 exponential/how-linear-law-change-solved:
   canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels, and 1 more
@@ -733,7 +725,7 @@ witt/when-may-part-cancelled:
 symplectic/why-there-only-even-dimensions:
   quadratic/how-form-made-diagonal: lin.forms.alternating uses lin.forms.orthogonal-split
 symplectic/what-symplectic-matrices-preserve:
-  canonical/what-chains-nilpotent-operator: geo.mechanics.eigenvalues uses lin.operator.jordan
+  canonical/which-numbers-name-operator: geo.mechanics.eigenvalues uses lin.operator.jordan
   symplectic/why-there-only-even-dimensions: geo.mechanics.eigenvalues uses lin.forms.alternating
 form-symmetries/how-many-mirrors-symmetry-need:
   determinant/what-without-division: grp.linear.reflections-generate-orthogonal-groups uses grp.linear.determinant-laws
@@ -1331,8 +1323,8 @@ compactness/why-injective-polynomial-maps-hit:
   sizes/how-two-injections-turned-into: logic.models.closed-fields uses set.size.square
   truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 compactness/what-finite-pieces-tell-group:
-  canonical/there-normal-form-over-every: logic.models.ordered-groups uses mod.pid.structure
   compactness/what-compactness-what-build: logic.models.ordered-groups uses logic.models.compactness
+  pid-modules/what-modules-over-principal-ideal: logic.models.ordered-groups uses mod.pid.structure
 categorical/what-type:
   compactness/how-large-can-models: logic.types.counting uses logic.models.lowenheim-skolem, and 1 more
   compactness/what-compactness-what-build: logic.types.omitting uses logic.models.compactness, and 1 more
@@ -2493,6 +2485,7 @@ padic-analysis/what-bernoulli-numbers-know:
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/wrong-formula: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
+  pid-modules/what-modules-over-principal-ideal: nt.local-fields.extension uses mod.pid.torsion-free, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/what-derivative-detect: nt.local-fields.different uses ring.multiple.finite, and 1 more

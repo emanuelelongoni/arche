@@ -1,0 +1,36 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: rank-the-players
+  title: Who is the best player?
+  question: |-
+    In a tournament each player $i$ has an unknown strength $s_i$, a real number. The model says that $i$ wins a game against $j$ with the chance $\sigma(s_i - s_j)$, and that all games are independent. Somebody hands you a list of games and results.
+
+    1. Which numbers of the list are enough to find the best strengths? Write down the equations that the best strengths satisfy, and say them in words.
+    2. The strengths are never determined completely. What can be added without changing any chance?
+    3. For which lists of results are there best strengths? Draw an arrow from the winner to the loser of each game, and look for a condition on the picture. Begin with three players.
+    4. What does your condition say about a player who has won all games? What would you do about such a player in practice?
+    5. Do you believe the model? Find results of three players that speak against it.
+  good:
+    - "The condition of the third part is stated for pictures with any number of players, and at least one direction is proved."
+    - "The equations are explained as a comparison of observed and expected numbers."
+    - "The last part looks at a circle: the first often beats the second, the second the third, and the third the first."
+  note: |-
+    A check for the third part: with three players and one game for each pair there are eight possible lists of results. For exactly two of them there are best strengths.
+  why: |-
+    *A question about directions in a picture decides about a maximum.* Probability, graphs and inequalities meet here.
+- id: one-family-many-faces
+  title: One function, looked at from outside
+  question: |-
+    For a law on finitely many real numbers $x$ with the weights $w(x) > 0$ let $A(\eta)$ be the logarithm of the sum of all $w(x)e^{\eta x}$.
+
+    1. Calculate $A$ for two independent sums, for example for the total of two dice. What happens to $A$ if independent numbers are added?
+    2. Which functions $A$ can occur? Collect properties that every such $A$ has, and find a convex function that is no $A$.
+    3. The best parameter for the average $\bar x$ is where $\eta\bar x - A(\eta)$ is greatest. Look at this greatest value as a function of $\bar x$. Draw it for one toss of a coin. Where have you seen this curve before?
+    4. In physics the numbers $x$ are energies, and $-\eta$ is the inverse of a temperature. Translate the theorem on slope and curvature into this language. What does it mean that a curvature cannot be negative?
+  good:
+    - "The second part contains a proof that a certain convex function does not occur, and not only the feeling that it does not."
+    - "In the third part the link to entropy is made with a formula."
+    - "It is said which sentences of the last part are mathematics and which are physics."
+  note: |-
+    Two checks. For the total of two dice $A$ is twice the function of one die. For the coin, with both weights $1$, the greatest value in the third part is $\bar x\ln\bar x + (1 - \bar x)\ln(1 - \bar x)$ for $0 < \bar x < 1$.
+  why: |-
+    *The same function was found by people who counted coins and by people who measured heat.*

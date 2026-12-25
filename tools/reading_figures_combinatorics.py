@@ -664,3 +664,131 @@ with Fig("ring", 142) as f:
     for c, (x, y) in R.items():
         d = 1.42 if c != 5 else 1
         f.text(186 + d * (x - 186) + (12 if c == 5 else 0), 70 + d * (y - 70) + 5, str(c), size=12)
+
+# ---------------------------------------------------------------- how few lines hold everything together
+page("dev.comb.graphs.trees.hold-together")
+
+# The two shapes of four carbon atoms with their hydrogen atoms. Every carbon atom gets four bonds.
+with Fig("butane", 186) as f:
+    s = 25
+    shapes = [([(0, 0), (1, 0), (2, 0), (3, 0)], [(0, 1), (1, 2), (2, 3)], 52, 38),
+              ([(0, 0), (1, 0), (2, 0), (1, 1)], [(0, 1), (1, 2), (1, 3)], 52, 112)]
+    for C, B, x0, y0 in shapes:
+        q = lambda c: (x0 + 1.55 * s * c[0], y0 + 1.35 * s * c[1])
+        count = 0
+        for i, c in enumerate(C):
+            used = {(C[b][0] - C[a][0], C[b][1] - C[a][1]) for a, b in B if a == i} | \
+                   {(C[a][0] - C[b][0], C[a][1] - C[b][1]) for a, b in B if b == i}
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if d not in used:
+                    x, y = q(c)
+                    f.line(x, y, x + 19 * d[0], y + 17 * d[1], "h"); f.dot(x + 19 * d[0], y + 17 * d[1], "c", 3.6)
+                    count += 1
+        assert count == 10
+        for a, b in B:
+            f.line(*q(C[a]), *q(C[b]), "l")
+        for c in C:
+            f.dot(*q(c), "a", 6)
+
+# Seven points; the lines on a cycle are red.
+SEVEN = {1: (22, 20), 2: (22, 84), 3: (76, 52), 4: (136, 52), 5: (164, 96), 6: (190, 40), 7: (238, 40)}
+LINES = [(1, 2), (2, 3), (1, 3), (3, 4), (4, 5), (5, 6), (4, 6), (6, 7)]
+
+
+def pieces(points, lines):
+    part = {p: {p} for p in points}
+    for a, b in lines:
+        if part[a] is not part[b]:
+            part[a] |= part[b]
+            for q in part[b]: part[q] = part[a]
+    return len({id(v) for v in part.values()})
+
+
+with Fig("superfluous", 116) as f:
+    free = [e for e in LINES if pieces(SEVEN, [d for d in LINES if d != e]) == 1]
+    assert len(free) == 6 and (3, 4) not in free and (6, 7) not in free
+    graph(f, SEVEN, [e for e in LINES if e not in free], "l")
+    graph(f, SEVEN, free, "x")
+
+# Two paths that part.
+with Fig("part", 112) as f:
+    P = {"x": (18, 56), "p": (62, 56), "u": (100, 24), "v": (152, 24), "q": (190, 56), "y": (236, 56), "r": (126, 90)}
+    graph(f, P, ["xp", "pr", "rq", "qy"], "l")
+    graph(f, P, ["pu", "uv", "vq"], "x")
+    for v in "xyuv":
+        f.text(P[v][0], P[v][1] - 10, f"_{v}_", size=14)
+
+# ---------------------------------------------------------------- when can one walk along every line exactly once
+page("dev.comb.graphs.eulerian.every-line-once")
+HOUSE = ["lr", "lL", "rR", "LR", "lR", "rL", "LT", "RT"]
+degree = lambda E: {v: sum(v in e for e in E) for v in sorted({v for e in E for v in e})}
+assert degree(HOUSE) == {"l": 3, "r": 3, "L": 4, "R": 4, "T": 2}
+
+
+def strokes(v, left):
+    return 1 if not left else sum(strokes(e.replace(v, ""), left - {e}) for e in left if v in e)
+
+
+assert [strokes(v, frozenset(HOUSE)) for v in "lrLRT"] == [44, 44, 0, 0, 0]
+CORNERS = {"l": (88, 156), "r": (168, 156), "L": (88, 76), "R": (168, 76), "T": (128, 24)}
+AWAY = {"l": (-15, 8), "r": (15, 8), "L": (-15, 4), "R": (15, 4), "T": (0, -10)}
+
+with Fig("house", 172) as f:
+    graph(f, CORNERS, HOUSE)
+    for v, d in degree(HOUSE).items():
+        f.text(CORNERS[v][0] + AWAY[v][0], CORNERS[v][1] + AWAY[v][1], str(d), size=14)
+
+# The house with one more point for the two odd corners.
+with Fig("added", 212) as f:
+    more = {**CORNERS, "z": (128, 196)}
+    assert all(d % 2 == 0 for d in degree(HOUSE + ["lz", "rz"]).values())
+    graph(f, CORNERS, HOUSE)
+    f.line(*more["l"], *more["z"], "x"); f.line(*more["r"], *more["z"], "x"); f.dot(*more["z"], "c", 5)
+
+# Two triangles with a common point; the walk 1, 2, 3, 1 is stuck, the common point is 3.
+with Fig("early", 112) as f:
+    P = {"1": (40, 24), "2": (40, 92), "3": (128, 58), "4": (216, 24), "5": (216, 92)}
+    graph(f, P, ["34", "45", "35"]); graph(f, P, ["12", "23", "13"], "x")
+    for v, (x, y) in P.items():
+        f.text(x + {"1": -14, "2": -14, "3": 0, "4": 14, "5": 14}[v], y + (20 if v == "3" else 5), v, size=13)
+
+# The seven bridges, each with a small point.
+with Fig("bridges", 176) as f:
+    P = {"I": (70, 88), "N": (110, 20), "S": (110, 156), "E": (216, 88)}
+    B = [("I", "N", 14), ("I", "N", -14), ("I", "S", 14), ("I", "S", -14), ("I", "E", 0), ("N", "E", 0), ("S", "E", 0)]
+    assert sorted(sum(v in b[:2] for b in B) for v in "INSE") == [3, 3, 3, 5]
+    for a, b, bend in B:
+        (x, y), (u, v) = P[a], P[b]
+        d = math.hypot(u - x, v - y)
+        m = ((x + u) / 2 - (v - y) / d * bend, (y + v) / 2 + (u - x) / d * bend)
+        f.line(x, y, *m, "l"); f.line(*m, u, v, "l"); f.dot(*m, "c", 3.4)
+    for v, (x, y) in P.items():
+        f.dot(x, y, "a", 6)
+        f.text(x + {"I": -17, "E": 17}.get(v, -17), y + 5, f"_{v}_", size=15)
+
+# ---------------------------------------------------------------- how few colours keep neighbours apart
+page("dev.comb.graphs.colouring.how-few-colours")
+
+# The ring of five coloured 1, 2, 1, 2, 3, and the triangle to which this maps it.
+with Fig("map", 150) as f:
+    hours = [1, 2, 1, 2, 3]
+    assert all(hours[i] != hours[(i + 1) % 5] for i in range(5))
+    R = ring(5, 64, 76, 46)
+    K = {1: (186, 50), 2: (242, 50), 3: (214, 104)}
+
+    def sign(x, y, hour):
+        if hour == 1: f.dot(x, y, "a", 6)
+        elif hour == 2: f.dot(x, y, "c", 6)
+        else: f.dot(x, y, "c", 7); f.dot(x, y, "a", 3)
+
+    for i in range(5):
+        f.line(*R[i], *R[(i + 1) % 5], "l")
+    for a, b in ((1, 2), (2, 3), (1, 3)):
+        f.line(*K[a], *K[b], "l")
+    for i in range(5):
+        sign(*R[i], hours[i])
+        d = math.hypot(R[i][0] - 64, R[i][1] - 76)
+        f.text(64 + (R[i][0] - 64) * (d + 17) / d, 81 + (R[i][1] - 76) * (d + 17) / d, str(hours[i]), size=13)
+    for h, (x, y) in K.items():
+        sign(x, y, h); f.text(x, y + (24 if h == 3 else -13), str(h), size=13)
+    f.text(144, 80, "→", size=18)

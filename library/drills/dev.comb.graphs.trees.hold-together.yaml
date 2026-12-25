@@ -1,0 +1,147 @@
+owner: dev.comb.graphs.trees.hold-together
+piles:
+- name: lines
+  title: Can it be missed?
+  show: 2
+  place: after the question on different choices
+  note: '*Look for a second way.* Take the line away in your mind. Can one still come from one of its ends to the other?'
+  items:
+  - id: dev.comb.graphs.trees.hold-together/which-can-go
+    marks: {purpose: edge-on-a-cycle, capability: apply, about: [comb.walks.minimal, comb.graphs.tree], needs: [], world: a
+        graph with seven points, load: 1, belief: An edge can be missed if both ends have other neighbours.}
+    form: choice
+    many: true
+    question: A graph has the vertices $1, \dots, 7$ and the edges $12$, $23$, $31$, $34$, $45$, $56$, $64$, $67$. Which
+      of these edges can be removed, one alone, so that the graph remains connected?
+    options:
+    - $12$
+    - $34$
+    - $45$
+    - $67$
+    notes:
+    - ''
+    - How would one come from $3$ to $4$?
+    - ''
+    - How would one come to $7$?
+    answer:
+    - 0
+    - 2
+    explanation: The edge $12$ lies on the cycle $1, 2, 3, 1$, and $45$ lies on the cycle $4, 5, 6, 4$. The edge $34$ is
+      the only connection between $\lbrace 1, 2, 3 \rbrace$ and the rest, and $67$ is the only edge at $7$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HoldTogether.lean
+      declaration: Arche.Drills.Items.HoldTogether.which_can_go
+      scope: To be written.
+  - id: dev.comb.graphs.trees.hold-together/chocolate
+    marks: {purpose: count-the-pieces, capability: apply, about: [comb.graphs.tree], needs: [], world: chocolate, load: 1,
+      belief: A clever order saves steps.}
+    form: numbers
+    question: A bar of chocolate has $4$ rows with $6$ squares each. In one step you take one piece and break it along a
+      straight line between squares into two pieces. In the end there are $24$ single squares.
+    rows:
+    - How many steps does this take?
+    answer:
+    - 23
+    explanation: Each step makes one more piece, however one breaks. At the beginning there is one piece, at the end there
+      are $24$. So there are always $23$ steps. In the same way every line that joins two components makes one component
+      less.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HoldTogether.lean
+      declaration: Arche.Drills.Items.HoldTogether.chocolate
+      scope: To be written.
+- name: count
+  title: Pieces, points and lines
+  show: 3
+  place: after the note on bases
+  note: '*Start with separate points.* Each line that joins two pieces makes one piece less. What do the other lines do?'
+  items:
+  - id: dev.comb.graphs.trees.hold-together/how-many-superfluous
+    marks: {purpose: count-closing-edges, capability: apply, about: [comb.graphs.tree], needs: [], world: a graph with numbers,
+      load: 2, belief: How many edges can go depends on the choices.}
+    form: numbers
+    question: A connected graph has $20$ vertices and $26$ edges. Edges are removed one after another, and the graph has
+      to remain connected.
+    rows:
+    - How many edges can be removed at most?
+    - How many edges are left then?
+    answer:
+    - 7
+    - 19
+    explanation: As long as there is a cycle, one can remove one of its edges. At the end there is a tree with $20$ vertices,
+      and it has $19$ edges. So one can remove $26 - 19 = 7$ edges, in whatever order one goes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HoldTogether.lean
+      declaration: Arche.Drills.Items.HoldTogether.how_many_superfluous
+      scope: To be written.
+  - id: dev.comb.graphs.trees.hold-together/pieces-without-a-cycle
+    marks: {purpose: count-the-pieces, capability: apply, about: [comb.graphs.tree], needs: [], world: a graph with numbers,
+      load: 2, belief: Without a cycle a graph is connected.}
+    form: numbers
+    question: A graph has $15$ vertices, $11$ edges and no cycle.
+    rows:
+    - How many components does it have?
+    - How many edges must be added at least to make it connected?
+    answer:
+    - 4
+    - 3
+    explanation: Begin with $15$ separate points. Every edge joins two pieces, because no cycle arises. So $15 - 11 = 4$
+      components remain. Each further edge can join two of them, and after three edges one component is left.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HoldTogether.lean
+      declaration: Arche.Drills.Items.HoldTogether.pieces_without_a_cycle
+      scope: To be written.
+  - id: dev.comb.graphs.trees.hold-together/tree-or-not
+    marks: {purpose: recognise-a-tree, capability: recognise, about: [comb.graphs.tree, comb.walks.false-count], needs: [],
+      world: graphs, load: 3, belief: The number of edges is enough.}
+    form: choice
+    many: true
+    question: A graph has $n \ge 3$ vertices. Which of these facts make sure that it is a tree?
+    options:
+    - It is connected and has $n - 1$ edges
+    - It has $n - 1$ edges
+    - It has no cycle
+    - It has no cycle and at least $n - 1$ edges
+    notes:
+    - ''
+    - Try a triangle and one more point.
+    - Try no edges at all.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Of the three properties "connected", "no cycle" and "$n - 1$ edges" two are enough. A triangle with a separate
+      point has $4$ vertices and $3$ edges and is no tree. And three separate points have no cycle. If there is no cycle,
+      there are at most $n - 1$ edges, so in the last case there are exactly $n - 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HoldTogether.lean
+      declaration: Arche.Drills.Items.HoldTogether.tree_or_not
+      scope: To be written.
+- name: leaves
+  title: Degrees in a tree
+  show: 1
+  place: after the paragraph on leaves
+  note: '*Two sums.* The number of edges is known from the number of vertices, and the degrees add up to twice the edges.'
+  items:
+  - id: dev.comb.graphs.trees.hold-together/degrees-of-a-tree
+    marks: {purpose: degrees-and-edges, capability: apply, about: [comb.graphs.tree, comb.count.handshake], needs: [], world: a
+        tree with given degrees, load: 2, belief: The degrees do not determine the number of leaves.}
+    form: numbers
+    question: In a tree one vertex has degree $4$, two vertices have degree $3$, and all others have degree $1$.
+    rows:
+    - How many vertices have degree $1$?
+    - How many vertices are there in all?
+    answer:
+    - 6
+    - 9
+    explanation: Let there be $l$ leaves. There are $l + 3$ vertices and so $l + 2$ edges. The degrees add up to $4 + 3
+      + 3 + l = 2(l + 2)$. So $l = 6$, and there are $9$ vertices.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HoldTogether.lean
+      declaration: Arche.Drills.Items.HoldTogether.degrees_of_a_tree
+      scope: To be written.

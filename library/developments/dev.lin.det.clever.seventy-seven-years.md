@@ -137,7 +137,7 @@ $$\det(I_m + AB) = \det(I_n + BA) .$$
 
 With $A = u$ and $B = u^{\mathsf T}$ the determinant is $1 + 20 = 21$.
 
-The proof puts both products into one matrix of size $m + n$, made of four blocks:
+The proof puts $A$ and $B$ into one matrix of size $m + n$, made of four blocks:
 
 $$M = \begin{pmatrix} I_m & -A \\ B & I_n \end{pmatrix} .$$
 

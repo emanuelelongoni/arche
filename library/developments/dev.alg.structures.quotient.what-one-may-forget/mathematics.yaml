@@ -50,7 +50,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '"Where no heap knows the others", the number of digits'
+  place: '"Where the heap of zero knows too little", the number of digits'
   claim: >-
     On the natural numbers with the operation "the larger of two numbers", the relation "same number of digits" is a congruence; its classes have 10, 90, 900, ...,
     that is 9 * 10^(k-1) elements for k >= 2 digits. The relation with the two classes {0,...,9} and all other numbers is also a congruence for this operation, and
@@ -68,16 +68,14 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '"Where no heap knows the others", why the proof for groups breaks'
+  place: '"Where the heap of zero knows too little", why the proof for groups breaks'
   claim: >-
-    In a lattice let c be an element. If the map x -> x meet c is injective, then x meet c = x for all x. The same holds for x -> x join c. (For x and x meet c are
-    sent to the same element.) If in a group a congruence relates two different elements, then every element is related to some other one; on the chain 0 < 1 < 2
+    In a lattice every map built from x and fixed elements with meet and join keeps the order. So if 0 is the least element and such a map takes an element a different from 0 to 0, then it takes 0 to 0 too, and it is not injective. If in a group a congruence relates two different elements, then every element is related to some other one; on the chain 0 < 1 < 2
     the congruence with classes {0}, {1,2} relates 1 to 2 and 0 to no other element.
   lean:
     path: lean/Arche/Developments/WhatOneMayForget/Claim5.lean
     declaration: Arche.Developments.WhatOneMayForget.Claim5.certificate
-    scope: All parts of the claim, for every lattice, and for every group, also with further keys beside those of the group. The sentence of the page that the keys
-      of a lattice offer no operation that moves something and can be undone is proved for the maps x -> x meet c and x -> x join c only.
+    scope: All parts of the claim, for every lattice and every expression built from x and fixed elements with meet and join, for every group, also with further keys beside those of the group, and for the chain of three elements.
     status: certified
     axioms:
     - propext

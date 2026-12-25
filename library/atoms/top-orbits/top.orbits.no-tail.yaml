@@ -1,0 +1,25 @@
+id: top.orbits.no-tail
+kind: statement
+cluster: top-orbits
+status: draft
+title: When there are no tails
+gist: Tails are where two points become one, so a map that never joins points has none.
+body: |-
+  Let $T:X\to X$ be a map of a set to itself.
+
+  (a) If $T$ is injective, then every eventually periodic point is periodic.
+
+  (b) If every point of $X$ is periodic, then $T$ is bijective.
+
+  (c) Let $X$ be finite. Then $T$ is injective if and only if $T$ is surjective, and if and only if every point is periodic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: read
+  reason: Know the tail and the cycle of a point.
+- atom: set.maps.composite
+  capability: read
+  reason: Know injective, surjective and bijective maps and their composites.

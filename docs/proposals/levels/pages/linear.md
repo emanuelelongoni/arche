@@ -835,7 +835,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Leads to* [How well can a matrix be compressed?](#svd): Which sum of $k$ products is nearest to a given table?
    - *Leads to* [What is entanglement?](physics.md#entangled): States of two systems that are not products. That they exist refutes the claim on this page.
    - *For the writer:* The picture shows a table as the product of a column and a row, and beside it a table as a sum of two such products. The page shows parts (a) of the theorem on bases. Parts (b) and (c) are read on the next page. In the example on tensors that are not products only the first half is needed here. The part on matrix multiplication is a view ahead and is read as a formula with seven products: for three factors no method is known that always finds the least number quickly. Problem x.lin.bilinear.products belongs here.
-3. **How does a linear map become a tensor?** 3 atoms.
+3. **How does a linear map become a tensor?** **Exists:** `dev.lin.tensors.maps.in-and-out`. 3 atoms.
    - *Answer:* A functional and a vector together give a map: measure with the functional, and multiply the vector by the result. In finite dimension every linear map is a sum of such maps, so the maps are the tensors of the dual space with the target. For a map from a space to itself, letting each functional act on its own vector gives the trace, without a basis. A map of two arguments can also take them one after the other.
    - *Opening:* Add the diagonal entries of a matrix. In another basis the entries usually change, and this sum never does. Why?
    - *Afterwards the reader can* write a linear map as a sum of functionals times vectors

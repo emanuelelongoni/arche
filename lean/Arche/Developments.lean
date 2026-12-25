@@ -86,6 +86,11 @@ import Arche.Developments.HundredthPower.Claim3
 import Arche.Developments.HundredthPower.Claim4
 import Arche.Developments.HundredthPower.Claim5
 import Arche.Developments.HundredthPower.Claim6
+import Arche.Developments.InAndOut.Claim1
+import Arche.Developments.InAndOut.Claim2
+import Arche.Developments.InAndOut.Claim3
+import Arche.Developments.InAndOut.Claim4
+import Arche.Developments.InAndOut.Claim5
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03

@@ -1,0 +1,27 @@
+id: grp.foundations.exponents-that-force-commutativity
+kind: statement
+cluster: foundations
+status: draft
+title: For which exponents does the cube law have a counterpart?
+gist: >-
+  If n-th powers respect products and no element except e has n-th power e, must the group be abelian? Yes for four exponents only.
+body: |-
+  Let $n$ be an integer. The following are equivalent.
+
+  1. Every group $G$ is abelian in which $(xy)^n=x^ny^n$ for all $x,y$ and $x^n=e$ holds only for $x=e$.
+  2. Every group in which $x^{n-1}=e$ for all $x$ is abelian.
+  3. $n$ is one of the numbers $-1,0,2,3$.
+
+  For $n=0$ the conditions in 1 hold only in the trivial group, and for $n=2$ and $n=-1$ the second condition in 1 is not needed. For $n=3$ statement 1 belongs to the cube law [[grp.foundations.cube-law]], which gives the case without elements of order $3$.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Know powers with integer exponents.
+relations:
+- relation: illuminates
+  target: grp.foundations.cube-law
+  reason: The case n = 3, and the reason why it is special.

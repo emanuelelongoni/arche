@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of the converse: compare the orders of the cyclic factors.**
+  **Proof of the converse: compare the orders of the cyclic factors.**
 
   *Idea.* If the product of the unit groups of the prime powers is cyclic, every factor is cyclic and any two factors have coprime orders. But $\varphi(q)$ is even for every prime power $q > 2$, so at most one such factor can occur.
 
-  That the listed $n$ give cyclic groups is shown in Proof A. Conversely suppose $(\mathbb{Z}/n)^\times$ is cyclic, and let $q_1, \dots, q_r$ be the prime powers exactly dividing $n$, so that $(\mathbb{Z}/n)^\times \cong P = \prod_i (\mathbb{Z}/q_i)^\times$ by [[grp.homs.units-mod-n-decomposition]].
+  That the listed $n$ give cyclic groups is shown in the involution-counting proof. Conversely suppose $(\mathbb{Z}/n)^\times$ is cyclic, and let $q_1, \dots, q_r$ be the prime powers exactly dividing $n$, so that $(\mathbb{Z}/n)^\times \cong P = \prod_i (\mathbb{Z}/q_i)^\times$ by [[grp.homs.units-mod-n-decomposition]].
 
   *Each factor is cyclic.* The projection of $P$ onto one factor, or onto the product of two factors, is a surjective homomorphism, and the image of a cyclic group $\langle c \rangle$ under a homomorphism $f$ is $\langle f(c) \rangle$, again cyclic ([[grp.homs.hom-preserves-structure]]). So every $(\mathbb{Z}/q_i)^\times$ is cyclic, and by part 3 of [[grp.homs.units-mod-power-of-two]] no $q_i$ is $2^e$ with $e \ge 3$. Each factor is then cyclic of order $\varphi(q_i)$.
 
@@ -44,8 +44,8 @@ references:
 - grp.products.crt
 annotations:
   uses_note:
-  - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
-    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+  - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]], [[grp.homs.hom-preserves-structure]],
+    [[grp.cosets.euler-phi]].'
   packaging:
   - Direct, through the decomposition.
 requires:
@@ -64,3 +64,11 @@ requires:
 - atom: grp.cosets.euler-phi
   capability: apply
   reason: Use the parity of the totient of each prime power to restrict the list of factors.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CyclicUnitGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CyclicUnitGroups.possible_moduli
+  scope: For every positive n with cyclic unit group, n is 1, 2, 4, pᵉ or 2pᵉ with p an odd prime and e ≥ 1, which
+    is the statement this proof is attached to. As in the prose, the units split over the prime powers exactly dividing
+    n, the projections onto one and onto two factors are cyclic, two factors have coprime orders, and the totients
+    of 4 and of odd prime powers are even. The decomposition, the powers of 2 and the coprimality of orders in a
+    cyclic product, which the prose cites, come from Mathlib.

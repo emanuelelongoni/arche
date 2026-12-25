@@ -3,13 +3,13 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the main theorem: by families of orders.**
+  **Proof of the main theorem: by families of orders.**
 
   *Idea.* Six families of orders, each with a theorem of the cluster that gives a normal subgroup, cover every composite order below $60$ except $24, 36, 40, 48, 56$. At $24$, $36$ and $48$ two Sylow subgroups overlap in index $p$ and the overlap is normal; $40$ is forced; $56$ is counted.
 
   Let $G$ be simple of composite order $n < 60$; we derive a contradiction. If $n$ lies in one of the following families, the theorem named gives a normal subgroup other than $\lbrace e \rbrace$ and $G$:
 
-  - $n = p^a$ with $a \ge 2$: as in step (a) of Proof A;
+  - $n = p^a$ with $a \ge 2$: as in step (a) of the order-by-order proof;
   - $n = pq$ with primes $p < q$: the Sylow $q$-subgroup is normal ([[grp.sylow.order-pq-structure]]);
   - $n = p^2 q$ with distinct primes: [[grp.sylow.order-p2q]];
   - $n = pqr$ with primes $p < q < r$: the Sylow $r$-subgroup is normal ([[grp.sylow.order-pqr]]);
@@ -24,7 +24,7 @@ body: |-
 
   *$n = 40 = 2^3 \cdot 5$.* The number $n_5$ divides $8$ and is $1$ modulo $5$; the divisors $1, 2, 4, 8$ leave $1$ only. So the Sylow $5$-subgroup is normal ([[grp.sylow.forced-means-normal]]).
 
-  *$n = 56$.* As in step (f) of Proof A, by [[grp.sylow.mersenne-order]].
+  *$n = 56$.* As in step (f) of the order-by-order proof, by [[grp.sylow.mersenne-order]].
 
   In every case $G$ has a nontrivial proper normal subgroup, contradicting simplicity. Thus a simple group below order $60$ has prime order and is cyclic by [[grp.cosets.prime-order-cyclic]]. $\blacksquare$
 source:
@@ -33,65 +33,65 @@ source:
   last: 367
 cited_uses:
 - atom: grp.actions.cauchy
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.pgroups.centre-nontrivial
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.forced-means-normal
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.index-below-p
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.mersenne-order
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.normal-iff-unique
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.order-p2q
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.order-pq-structure
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.order-pqr
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.sylow-intersection-normaliser
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.sylow-theorems
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 - atom: grp.sylow.twice-odd-order
-  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
 proves: grp.sylow.no-simple-below-60
 scope_review: reconciled
 references:
@@ -111,10 +111,10 @@ references:
 - x.grp.sylow.conjugacy-and-counting.16
 annotations:
   uses_note:
-  - '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.actions.cauchy]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
-    [[grp.sylow.twice-odd-order]], [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]],
-    [[grp.sylow.forced-means-normal]], [[grp.sylow.mersenne-order]].'
+  - '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
+    [[grp.sylow.order-pq-structure]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]], [[grp.sylow.twice-odd-order]],
+    [[grp.sylow.index-below-p]], [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.forced-means-normal]],
+    [[grp.sylow.mersenne-order]].'
   packaging:
   - Contradiction, by cases on the shape of the order.
 requires:
@@ -157,3 +157,10 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: After the composite cases have been excluded, prime order gives a cyclic group.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NoSimpleGroupBelowSixty.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NoSimpleGroupBelowSixty.by_families
+  scope: A finite simple group of order below 60 has prime order, is cyclic and is abelian. The proof sorts the
+    orders 2 to 59 into the primes, the six families and the five orders 24, 36, 40, 48, 56, and excludes each composite
+    case as the prose does, proving the cited theorems on the way; the families pqr and twice odd are settled by
+    a normal complement from Burnside's transfer theorem, taken from Mathlib.

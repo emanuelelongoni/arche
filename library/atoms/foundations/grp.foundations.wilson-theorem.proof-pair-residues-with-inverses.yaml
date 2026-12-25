@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of Wilson's theorem: the product theorem in the group of units.**
+  **Proof of Wilson's theorem: the product theorem in the group of units.**
 
   *Idea.* The numbers $1, \dots, p - 1$ represent the elements of the abelian group $(\mathbb{Z}/p)^\times$, and the only one of them of order $2$ is $-1$.
 
@@ -16,11 +16,11 @@ source:
   last: 213
 cited_uses:
 - atom: grp.foundations.product-of-all-elements
-  citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]];
-    that a prime dividing a product of two integers divides one of them.'
+  citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]]; that a prime
+    dividing a product of two integers divides one of them.'
 - atom: grp.foundations.units-mod-n-form-a-group
-  citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]];
-    that a prime dividing a product of two integers divides one of them.'
+  citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]]; that a prime
+    dividing a product of two integers divides one of them.'
 proves: grp.foundations.wilson-theorem
 scope_review: reconciled
 references:
@@ -28,8 +28,8 @@ references:
 - grp.foundations.units-mod-n-form-a-group
 annotations:
   uses_note:
-  - '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]]; that a
-    prime dividing a product of two integers divides one of them.'
+  - '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]]; that a prime dividing
+    a product of two integers divides one of them.'
   packaging:
   - Direct; the prime $2$ is treated separately.
 requires:
@@ -39,3 +39,10 @@ requires:
 - atom: grp.foundations.product-of-all-elements
   capability: apply
   reason: Compute their product as the unique element of order two for odd p.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WilsonThreeWays.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WilsonThreeWays.wilson_by_product_theorem
+  scope: Wilson's congruence for every prime p, with p = 2 checked separately. The class of (p-1)! is the product
+    of all units modulo p, the class of -1 is the only unit of order 2, and our certified theorem on the product
+    of all elements of a finite abelian group gives the result, as in the prose. The comments after the congruence
+    in the statement are not part of this theorem.

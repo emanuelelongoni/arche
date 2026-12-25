@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of the theorem on the subgroup lattice: build the join from words.**
+  **Proof of the theorem on the subgroup lattice: build the join from words.**
 
   *Idea.* Write down the set $W$ of all finite products of elements of the subgroups in the family. It is a subgroup, it contains each member, and every subgroup that contains each member contains it; so it is the supremum, built from below.
 
@@ -15,7 +15,7 @@ body: |-
 
   $W$ is the least upper bound: a subgroup $L$ containing every $H_i$ contains $S$ and, being closed under products, every finite product of elements of $S$; so $W \subseteq L$.
 
-  So every family has a supremum, $W = \langle S \rangle$. For $I$ empty, $S$ is empty and $W = \lbrace e \rbrace$. The infimum of the family is its intersection when $I$ is non-empty and $G$ when $I$ is empty, by the first paragraph of Proof A, which does not use completeness. So every subset of $\operatorname{Sub}(G)$ has a supremum and an infimum. In particular its least and greatest elements are $\lbrace e\rbrace$ and $G$. $\blacksquare$
+  So every family has a supremum, $W = \langle S \rangle$. For $I$ empty, $S$ is empty and $W = \lbrace e \rbrace$. The infimum of the family is its intersection when $I$ is non-empty and $G$ when $I$ is empty, by the first paragraph of the intersection proof, which does not use completeness. So every subset of $\operatorname{Sub}(G)$ has a supremum and an infimum. In particular its least and greatest elements are $\lbrace e\rbrace$ and $G$. $\blacksquare$
 source:
   path: lessons/groups/order/11-subgroup-lattice.md
   first: 270
@@ -23,12 +23,10 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
-    with the operations product and inverse, where one stage is enough once products of any length are
-    allowed.'
+    with the operations product and inverse, where one stage is enough once products of any length are allowed.'
 - atom: grp.order.generated-from-below
   citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
-    with the operations product and inverse, where one stage is enough once products of any length are
-    allowed.'
+    with the operations product and inverse, where one stage is enough once products of any length are allowed.'
 proves: grp.order.subgroup-lattice
 scope_review: reconciled
 references:
@@ -37,8 +35,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
-    with the operations product and inverse, where one stage is enough once products of any length are
-    allowed.'
+    with the operations product and inverse, where one stage is enough once products of any length are allowed.'
   packaging:
   - Direct; the supremum is constructed from below.
 requires:
@@ -51,3 +48,11 @@ requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
   reason: The intersection supplies infima of nonempty families, with G the empty infimum.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/SubgroupLatticeAndProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Order.SubgroupLatticeAndProducts.build_the_join_from_words
+  scope: For every group and every family of subgroups, empty or not, the infimum and the supremum are identified
+    as in the statement, every set of subgroups has both, and the trivial subgroup and the whole group are least
+    and greatest. The supremum is built as the set of all finite products of elements of the members, as in the
+    prose. The closing remark that suprema of subgroups are usually not unions refers to another atom and is left
+    out.

@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the subgroups of prime power order: translate the subsets of size $p^k$.**
+  **Proof of the subgroups of prime power order: translate the subsets of size $p^k$.**
 
   *Idea.* Wielandt's argument with $p^k$ in place of $p^n$. Now the number of subsets is divisible by $p$ when $k < n$, but by exactly $p^{n-k}$, and the orbits whose stabiliser is smaller than $p^k$ all have sizes divisible by $p^{n-k+1}$.
 
@@ -16,16 +16,16 @@ source:
   last: 344
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
-  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A),
+  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its subset-translation proof),
     [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]].'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A),
+  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its subset-translation proof),
     [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.sylow.binomial-congruence
-  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A),
+  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its subset-translation proof),
     [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.sylow.stabiliser-of-a-subset
-  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A),
+  citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its subset-translation proof),
     [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].'
 proves: grp.sylow.prime-power-subgroups
 scope_review: reconciled
@@ -36,10 +36,10 @@ references:
 - grp.sylow.stabiliser-of-a-subset
 annotations:
   uses_note:
-  - '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A), [[grp.sylow.stabiliser-of-a-subset]],
+  - '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its subset-translation proof), [[grp.sylow.stabiliser-of-a-subset]],
     [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
-  - Contradiction, on the sum of the orbit sizes; the case $k = n$ is Proof A of existence.
+  - Contradiction, on the sum of the orbit sizes; the case $k = n$ is the subset proof of existence.
 requires:
 - atom: grp.sylow.binomial-congruence
   capability: apply
@@ -53,3 +53,11 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: The orbit sizes sum to the subset count, forcing a maximally sized stabiliser.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/PrimePowerSubgroups.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.PrimePowerSubgroups.byTranslation
+  scope: 'Both sentences of the theorem: a subgroup of order p^k for each p^k that divides the order of a finite
+    group, and one inside every subgroup of the full order p^n for each k at most n. The proof is the one of the
+    prose, by the sizes of the orbits on the subsets with p^k elements, and uses the certified binomial congruence
+    and the certified lemma on stabilisers of subsets. The remarks on Cauchy''s theorem and on counterexamples are
+    not part of the theorem.'

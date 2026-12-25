@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on order $12$: act on the four Sylow $3$-subgroups.**
+  **Proof of the theorem on order $12$: act on the four Sylow $3$-subgroups.**
 
   *Idea.* Four Sylow $3$-subgroups are as many as the index allows, so each is its own normaliser; the action on them is then faithful, and a subgroup of order $12$ of $S_4$ is $A_4$.
 
@@ -44,8 +44,8 @@ references:
 - grp.sylow.sylow-count-factorial
 annotations:
   uses_note:
-  - '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
-    [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
+  - '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]], [[grp.sylow.elements-of-order-p]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
   - 'Direct: a faithful action and a comparison of orders.'
 requires:
@@ -67,3 +67,9 @@ requires:
 - atom: grp.zoo.a4-subgroup-lattice
   capability: apply
   reason: The group A_4 has a normal subgroup of order four.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderTwelve.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderTwelve.byFourSylows
+  scope: Both parts; for every numbering of the four Sylow 3-subgroups the conjugation action is shown to be injective
+    with image the alternating group. The kernel lies in all four subgroups, which meet in the identity, as in the
+    prose; that a subgroup of index 2 in S4 is A4, and that A4 has one Sylow 2-subgroup, are taken from Mathlib.

@@ -1,0 +1,68 @@
+id: x.set.match.calm.solution
+kind: solution
+cluster: set-match
+status: draft
+title: Sequences of sequences, towers and partners
+gist: A sequence of sequences is a table and can be read as one sequence, and a tower that starts anywhere gives
+  a set that is not calm.
+body: |-
+  *The answer*
+
+  Beyond every size there are sets of both kinds. So a set need not be calm because it is large.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A sequence in $X^{\mathbb N}$ is a table with entries $x_{mn}\in X$ for $m,n\in\mathbb N$, that is, a map $\mathbb N\times\mathbb N\to X$. By [[set.size.countable-union]] there is a bijection $\mathbb N\to\mathbb N\times\mathbb N$. It turns tables into sequences, and this is a bijection from $(X^{\mathbb N})^{\mathbb N}$ to $X^{\mathbb N}$. For a calm set that is larger than $X$ take the sequences in the set $P$ of all subsets of $X$. The constant sequences are a copy of $P$ in $P^{\mathbb N}$. As $P$ does not fit into $X$, by [[set.match.missing-set]] and [[set.size.schroeder-bernstein]], $P^{\mathbb N}$ does not fit into $X$ either, while $X$ fits into $P$ and so into $P^{\mathbb N}$.
+
+  *Step 2.* Part (b) holds. Let $X_0=X$, let $X_{n+1}$ be the set of all subsets of $X_n$, and let $T$ be the disjoint union of $X_0,X_1,X_2,\ldots$ Then $|X|<|X_1|\le|T|$ by [[set.match.missing-set]], so $T$ is larger than $X$: if $|T|=|X|$ held, $X_1$ would have an injective map to $X$, against $|X|<|X_1|$ and [[set.size.schroeder-bernstein]]. By [[set.size.konig-sum]] with the parts $X_n$ and the partners $X_{n+1}$ the set $T$ is smaller than the product $X_1\times X_2\times\cdots$ The elements of this product are sequences in $T$. So $|T|<|T^{\mathbb N}|$.
+
+  *Step 3.* Part (c) holds. Let $X$ be a union of the sets $X_0,X_1,X_2,\ldots$ with $|X_n|<|X|$ for all $n$. By [[set.size.konig-sum]] with $X$ as the partner of every part, the disjoint union of the $X_n$ is smaller than $X^{\mathbb N}$. It is mapped onto $X$, so $|X|\le|\bigsqcup X_n|<|X^{\mathbb N}|$, and $X$ is not calm. $\blacksquare$
+
+  *Remarks*
+
+  The converse of (c) is not claimed. If there is a size between $\mathbb N$ and $\mathbb R$, then the smallest uncountable size is one, a set of this size is not calm, and it is not a union of countably many smaller sets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.match.calm
+requires:
+- atom: set.size.konig-sum
+  capability: apply
+  reason: It is used in (b) for the floors of the tower, and in (c) with one partner for all parts.
+- atom: set.match.missing-set
+  capability: apply
+  reason: Each floor of the tower is smaller than the next.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The set of pairs of natural numbers is countably infinite.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Two sets that fit into each other have the same size.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Calm sets of any size
+- id: s2
+  output: Part (b) holds.
+  title: Larger sets that are not calm
+- id: s3
+  output: Part (c) holds.
+  title: No union of smaller sets
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/Calm.lean
+  declaration: Arche.Lessons.Next.N8Sizes.Calm.calm
+  scope: 'All three parts, the two examples of the problem (the line is calm, the whole numbers are not) and the
+    answer: above every set there are a calm set and one that is not calm. The proof follows the three steps: tables
+    and a bijection between pairs and numbers, the tower of the sets of subsets with the partners X_{n+1}, and the
+    partner X for every part of a union; the inequality of König is the certified atom, and that a set is smaller
+    than the set of its subsets is taken from Mathlib. The remark on the smallest uncountable size is the separate
+    theorem converse_open, which assumes a size between the whole numbers and the line, as the prose does. That
+    the line is calm is taken from the arithmetic of cardinals.'

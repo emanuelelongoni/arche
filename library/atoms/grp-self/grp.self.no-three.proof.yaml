@@ -1,0 +1,85 @@
+id: grp.self.no-three.proof
+kind: proof
+cluster: grp-self
+status: draft
+title: Three automorphisms that come for nothing
+gist: Conjugations force the group to be abelian, inversion then has order two, and if inversion does nothing a
+  shear has order two.
+body: |-
+  *The argument*
+
+  Let $\operatorname{Aut}(G)$ be cyclic and not trivial.
+
+  *Step 1.* The conjugations form a subgroup $\operatorname{Inn}(G)$ of $\operatorname{Aut}(G)$ by [[grp.homs.inner-automorphisms]], and it is cyclic by [[grp.foundations.subgroups-of-cyclic]]. By [[grp.homs.inn-not-cyclic]] it is trivial and $G$ is abelian. We write $G$ additively.
+
+  *Step 2.* By [[grp.homs.inversion-automorphism]] the map $x\mapsto-x$ is an automorphism, and applied twice it gives the identity. If it is not the identity, it is an element of order $2$ in $\operatorname{Aut}(G)$.
+
+  *Step 3.* If it is the identity, then $x+x=0$ for all $x\in G$. By [[grp.pgroups.elementary-abelian]] $G$ is a vector space over $\mathbb F_2$, and by [[grp.order.basis-exists]] it has a basis. A basis with at most one element would give $|G|\le2$, and then the identity would be the only automorphism, because $0$ is sent to $0$. So the basis has two different elements $u$ and $v$. Let $\varphi(x)\in\mathbb F_2$ be the coefficient of $v$ in $x$, and put
+  $$\alpha(x)=x+\varphi(x)\,u .$$
+  This map respects sums, because $\varphi$ does. As $\varphi(u)=0$, we have $\varphi(\alpha(x))=\varphi(x)$ and $\alpha(\alpha(x))=x+2\varphi(x)u=x$. So $\alpha$ is an automorphism with $\alpha^2=\mathrm{id}$, and $\alpha(v)=v+u\ne v$. Again $\operatorname{Aut}(G)$ has an element of order $2$.
+
+  *Step 4.* An infinite cyclic group has no element of order $2$. So $\operatorname{Aut}(G)$ is finite, and its order is divisible by $2$. A group with $p$ elements, $p$ an odd prime, is cyclic of odd order, so it is no automorphism group, and neither is $\mathbb Z$. $\blacksquare$
+
+  *Remarks*
+
+  The basis in Step 3 needs a form of the axiom of choice when $G$ is infinite. For a finite group one takes a longest list of elements none of which is $0$ or a sum of elements before it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.self.no-three
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The conjugations form a subgroup of the automorphism group.
+- atom: grp.homs.inn-not-cyclic
+  capability: apply
+  reason: If the conjugations form a cyclic group, the group is abelian.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Subgroups of cyclic groups are cyclic.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Inversion is an automorphism of an abelian group.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: An abelian group in which every element is its own inverse is a vector space over the field with two elements.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: This vector space has a basis, also when it is infinite.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The conjugations form a subgroup $\operatorname{Inn}(G)$ of $\operatorname{Aut}(G)$ by [[grp.homs.inner-automorphisms]],
+    and it is cyclic by [[grp.foundations.subgroups-of-cyclic]].
+  title: The group is abelian
+- id: s2
+  output: By [[grp.homs.inversion-automorphism]] the map $x\mapsto-x$ is an automorphism, and applied twice it gives
+    the identity.
+  title: Inversion
+  after:
+  - s1
+- id: s3
+  output: If it is the identity, then $x+x=0$ for all $x\in G$.
+  title: A shear
+  after:
+  - s2
+- id: s4
+  output: An infinite cyclic group has no element of order $2$.
+  title: The number of automorphisms
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/NoThree.lean
+  declaration: Arche.Lessons.Next.N2Self.NoThree.no_three
+  scope: 'For every group G, finite or infinite: if Aut(G) is cyclic and not trivial, it is finite of even order;
+    Aut(G) never has p elements for an odd prime p and is never isomorphic to Z. The four steps are those of the
+    prose: Inn(G) is cyclic, so G is abelian; the inversion; if it is the identity, a basis over the field with
+    two elements and the shear x + φ(x)u; no element of order 2 in an infinite cyclic group. That a cyclic Inn(G)
+    makes G abelian and that vector spaces have bases are taken from Mathlib, as the prose cites them. The remark
+    on the axiom of choice is not formalised.'

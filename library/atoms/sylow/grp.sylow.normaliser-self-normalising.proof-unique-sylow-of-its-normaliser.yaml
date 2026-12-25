@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the normaliser theorem ($P$ is the only Sylow subgroup of its normaliser).**
+  **Proof of the normaliser theorem ($P$ is the only Sylow subgroup of its normaliser).**
 
   *Idea.* For (a): an element normalising $M = N_G(P)$ moves $P$ to a Sylow subgroup of $G$ inside $M$, and $P$ is the only one there. For (b): an element normalising $H$ moves $P$ to a Sylow subgroup of $H$; conjugate it back inside $H$ and land in $M \le H$.
 
@@ -52,5 +52,11 @@ requires:
   reason: The given Sylow subgroup is still Sylow inside any intermediate subgroup that contains it.
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: An ambient element normalising the intermediate subgroup can have its effect on the Sylow subgroup
-    matched by conjugation inside the intermediate subgroup.
+  reason: An ambient element normalising the intermediate subgroup can have its effect on the Sylow subgroup matched
+    by conjugation inside the intermediate subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NormaliserOfASylow.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NormaliserOfASylow.selfNormalisingByUniqueness
+  scope: Parts (a) and (b) and the remark on normal subgroups that follows them. Part (a) uses that P is the only
+    Sylow subgroup of G in its normaliser, and part (b) uses the conjugacy theorem inside H, as in the prose; that
+    P and its conjugate are Sylow in H is seen from their maximality and not from their orders.

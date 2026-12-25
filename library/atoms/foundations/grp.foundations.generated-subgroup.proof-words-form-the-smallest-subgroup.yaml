@@ -62,8 +62,8 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.order.generated-from-below
-  reason: Both describe the smallest closed set containing S from the inside, as everything reached from
-    S by finitely many applications of the operations; here the operations are the product and the inverse.
+  reason: Both describe the smallest closed set containing S from the inside, as everything reached from S by finitely
+    many applications of the operations; here the operations are the product and the inverse.
 requires:
 - atom: grp.foundations.word-in-a-set
   capability: apply
@@ -73,9 +73,15 @@ requires:
   reason: Compute the inverse of a word value by reversing its factors and inverting each one.
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Show that word values form a subgroup and that any subgroup containing S is closed under word
-    evaluation.
+  reason: Show that word values form a subgroup and that any subgroup containing S is closed under word evaluation.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Combine letters on the same generator by adding exponents and interpret integer powers as word
-    values.
+  reason: Combine letters on the same generator by adding exponents and interpret integer powers as word values.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WordsAndGenerators.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WordsAndGenerators.generated_subgroup
+  scope: 'All four parts for an arbitrary subset S of an arbitrary group, with words as lists of signed letters
+    and the generated subgroup as the intersection of all subgroups containing S; a last clause identifies it with
+    Mathlib''s closure. It follows the five steps: words form a subgroup, induction on the length for minimality,
+    then powers as words. The restatement in additive notation is not formalised separately, and the closing remark
+    on intersections and on other kinds of generated objects is left out.'

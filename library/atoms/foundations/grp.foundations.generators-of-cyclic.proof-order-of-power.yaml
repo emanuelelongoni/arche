@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on generators: in the finite case, generators are the elements of largest order.**
+  **Proof of the theorem on generators: in the finite case, generators are the elements of largest order.**
 
   *Idea.* In a cyclic group of order $n$ the generators are exactly the elements of order $n$, and the order of $g^k$ is $n / \gcd(n, k)$.
 
@@ -53,8 +53,7 @@ annotations:
 requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
-  reason: Identify the generators in a finite cyclic group as the elements whose order equals the group
-    order.
+  reason: Identify the generators in a finite cyclic group as the elements whose order equals the group order.
 - atom: grp.foundations.order-of-power-finite
   capability: apply
   reason: Compute the order of every power from the exponent’s gcd with the group order.
@@ -67,3 +66,10 @@ requires:
 - atom: grp.foundations.generating-set
   capability: apply
   reason: Identify the generating singletons with the individual generators.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WordsAndGenerators.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WordsAndGenerators.generators_by_order
+  scope: 'The same full claim as for the other proof, proved through orders: in the finite case generators are the
+    elements of order n, and g^k has order n/gcd(n,k). In the infinite case g being a power of g^k forces k = 1
+    or k = -1, and the inverse of g generates the same subgroup as g. The formula for the order of a power, which
+    the prose cites, comes from Mathlib; the final listing and count is a lemma shared with the other proof.'

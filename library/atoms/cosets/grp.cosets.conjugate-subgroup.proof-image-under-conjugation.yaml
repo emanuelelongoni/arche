@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the theorem on conjugate subgroups: transport along $c_g$.**
+  **Proof of the theorem on conjugate subgroups: transport along $c_g$.**
 
   *Idea.* $c_g$ is a bijection of $G$ that preserves products and inverses, so it carries a subgroup to a subgroup and a coset to a coset; its inverse $c_{g^{-1}}$ carries them back.
 
@@ -51,3 +51,11 @@ requires:
 - atom: grp.cosets.conjugate-of-coset
   capability: apply
   reason: Transports every left coset to a left coset of the conjugate subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugateSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugateSubgroups.conjugate_subgroup
+  scope: 'All four parts for any subgroup H of an arbitrary group: the subgroup gHg⁻¹, the isomorphism given by
+    conjugation with equality of cardinals, the bijection of the sets of left cosets with its formula on representatives
+    and on finite lists of distinct cosets, and the equivalence relation on subgroups. The index is compared as
+    the cardinality of the set of left cosets, so infinite indices are included. The proof follows the prose: the
+    image under conjugation, then injectivity and surjectivity on cosets, then the composition rule.'

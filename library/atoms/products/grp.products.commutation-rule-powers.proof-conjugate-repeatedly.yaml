@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the theorem on moving powers: conjugate repeatedly.**
+  **Proof of the theorem on moving powers: conjugate repeatedly.**
 
   *Idea.* Conjugating by $b$ once raises $a$ to the power $t$; conjugating $j$ times raises it to the power $t$ a total of $j$ times, that is, to the power $t^j$. A power $a^k$ then follows because conjugation respects powers.
 
@@ -40,8 +40,15 @@ requires:
   reason: Use conjugation by a group element as a homomorphism.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Move arbitrary integer powers through this homomorphism in the induction and in the passage
-    to exponent k.
+  reason: Move arbitrary integer powers through this homomorphism in the induction and in the passage to exponent
+    k.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Multiply nested exponents to get the stated power.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect1/CommutationPowers.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect1.CommutationPowers.conjugateRepeatedly
+  scope: 'Both forms of the rule for any group, every integer t and k and every natural number j, by the induction
+    on j of the text followed by the passage to the powers of a. The remarks of the statement are included: the
+    reduction of a negative j modulo the finite order of b, and the two maps of the rationals for which conjugation
+    by the inverse of b gives no power of a.'

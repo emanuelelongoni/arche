@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A (a maximal independent set).**
+  **Proof (a maximal independent set).**
 
   *Idea.* Independence is tested on finitely many vectors at a time, so it passes to unions of chains, and Zorn's lemma gives a maximal independent set between $I$ and $S$. It spans, because a vector of $S$ outside its span could be adjoined.
 
@@ -39,12 +39,17 @@ annotations:
 requires:
 - atom: grp.order.finite-poset-has-maximal
   capability: apply
-  reason: Among finitely many chain members containing vectors of a finite dependence, there is a maximal
-    member.
+  reason: Among finitely many chain members containing vectors of a finite dependence, there is a maximal member.
 - atom: grp.order.maximal-and-greatest
   capability: apply
   reason: That maximal member contains all the chosen vectors because the members are totally ordered.
 - atom: grp.order.zorn-for-set-families
   capability: apply
-  reason: The family of independent subsets between I and S is closed under unions of chains and has a
-    maximal member.
+  reason: The family of independent subsets between I and S is closed under unions of chains and has a maximal member.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/BasesAndMaximalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.BasesAndMaximalSubgroups.basis_by_zorn
+  scope: 'The whole statement over any field: a basis between I and S, the three special cases, and the unique expression
+    of each vector by a basis. Zorn''s lemma, taken from Mathlib, is applied to the independent sets between I and
+    S, and the step that adjoins a vector outside the span is proved as in the prose. The remark that the statement
+    fails over the integers is left out.'

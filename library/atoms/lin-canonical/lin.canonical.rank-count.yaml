@@ -1,0 +1,23 @@
+id: lin.canonical.rank-count
+kind: statement
+cluster: lin-canonical
+status: draft
+title: Ranks count the pieces
+gist: Each step between the ranks of the powers of an irreducible polynomial counts how many cyclic pieces contain
+  that power.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$. Suppose that $V=U_1\oplus\cdots\oplus U_k$, where $U_i$ is the cyclic subspace of a vector $u_i$, and let $f_i$ be the monic polynomial of least degree with $f_i(T)u_i=0$. Let $p\in K[t]$ be irreducible, and let $e\ge1$. Then the number of indices $i$ for which $p^e$ divides $f_i$ is
+  $$\frac{\operatorname{rank}p(T)^{e-1}-\operatorname{rank}p(T)^e}{\deg p}.$$
+
+  The polynomials $f_i$ need not divide each other here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.cyclic.image
+  capability: read
+  reason: Know the cyclic subspace of a vector.
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the rank of a polynomial in the operator.

@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of generalised associativity: let the factors act one at a time.**
+  **Proof of generalised associativity: let the factors act one at a time.**
 
   *Idea.* Multiply a bracketed product into a test element $x$ on the right. Associativity lets the factors act on $x$ one at a time, rightmost first, and a list of steps carried out in turn has no brackets. With $x$ a neutral element the product itself is recovered.
 
@@ -27,13 +27,13 @@ source:
   last: 232
 cited_uses:
 - atom: grp.foundations.neutral-element
-  citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$
-    is associative, and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined
-    in Step 1 if $S$ has none).'
+  citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$ is associative,
+    and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step 1 if $S$
+    has none).'
 - atom: grp.foundations.semigroup
-  citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$
-    is associative, and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined
-    in Step 1 if $S$ has none).'
+  citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$ is associative,
+    and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step 1 if $S$
+    has none).'
 proves: grp.foundations.generalised-associativity
 scope_review: reconciled
 references:
@@ -42,17 +42,17 @@ references:
 - tech.act-on-itself-by-translation
 annotations:
   uses_note:
-  - '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$ is associative,
-    and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step
-    1 if $S$ has none).'
+  - '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$ is associative, and
+    in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step 1 if $S$ has
+    none).'
   packaging:
   - Strong induction on the number of factors; direct.
 relations:
 - relation: same-idea-as
   target: grp.permutations.cayley
   reason: Both let each element act on the whole set by left multiplication, so that products become composites
-    of maps; Cayley's theorem does this for a group and gets permutations, the proof here does it for
-    a monoid (with a neutral element adjoined if need be) and gets maps.
+    of maps; Cayley's theorem does this for a group and gets permutations, the proof here does it for a monoid (with
+    a neutral element adjoined if need be) and gets maps.
 requires:
 - atom: grp.foundations.associativity
   capability: apply
@@ -60,3 +60,12 @@ requires:
 - atom: grp.foundations.neutral-element
   capability: apply
   reason: Evaluate the action at the adjoined or original neutral element to recover the bracketed product.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/GeneralisedAssociativity.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.GeneralisedAssociativity.compose_left_translations
+  scope: For any semigroup and any nonempty finite sequence, given as a list, all bracketed products are equal,
+    each equals the left-normed product, which is itself a bracketed product, and products of consecutive parts
+    join; the cases of three and four factors are included, with the five bracketings of four factors. Bracketed
+    products act on a test element one factor at a time and are evaluated at an adjoined neutral element, as in
+    the prose. The neutral element is adjoined even if one exists, which is harmless; the closing restatement in
+    the language of maps is not formalised.

@@ -3,11 +3,11 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of the presentation of $S_n$: rewrite until the last generator occurs at most once.**
+  **Proof of the presentation of $S_n$: rewrite until the last generator occurs at most once.**
 
   *Idea.* Two occurrences of $s_{n-1}$ in a word, with only smaller generators between them, can be merged: the stretch between them can itself be rewritten to contain $s_{n-2}$ at most once, and then either $s_{n-1}$ commutes across it and cancels, or a braid relation turns $s_{n-1} s_{n-2} s_{n-1}$ into $s_{n-2} s_{n-1} s_{n-2}$. A word with one $s_{n-1}$ can be brought to the shape (word in smaller generators)(descending run), and repeating this for $n-1$, $n-2$, $\dots$ gives $n!$ normal forms.
 
-  Since $s_i^2 = e$ gives $s_i^{-1} = s_i$, every inverse letter may be replaced by the letter, and only words without inverse letters are considered. A *word of level $m$* is a word in $s_1, \dots, s_{m-1}$. The moves are: delete a factor $s_i s_i$; replace $s_i s_j$ by $s_j s_i$ when $\lvert i - j \rvert \ge 2$; replace $s_i s_{i+1} s_i$ by $s_{i+1} s_i s_{i+1}$ or back. All are among the relations of $G_n$ for every $n$ large enough to contain the letters (statement 3, proved at the start of Proof A).
+  Since $s_i^2 = e$ gives $s_i^{-1} = s_i$, every inverse letter may be replaced by the letter, and only words without inverse letters are considered. A *word of level $m$* is a word in $s_1, \dots, s_{m-1}$. The moves are: delete a factor $s_i s_i$; replace $s_i s_j$ by $s_j s_i$ when $\lvert i - j \rvert \ge 2$; replace $s_i s_{i+1} s_i$ by $s_{i+1} s_i s_{i+1}$ or back. All are among the relations of $G_n$ for every $n$ large enough to contain the letters (statement 3, proved at the start of the coset-counting proof).
 
   *Claim $Q_m$ ($m \ge 1$): every word of level $m$ can be turned by moves into a word of level $m$ in which $s_{m-1}$ occurs at most once.* For $m=1$ the only word is empty. For $m=2$, remove successive pairs $s_1s_1$ to leave at most one letter. Let $m\ge3$ and assume $Q_{m-1}$. Argue by induction on the number of occurrences of $s_{m-1}$ in the word. If there are at least two, choose two with no $s_{m-1}$ between them, so that the word is $p\, s_{m-1}\, u\, s_{m-1}\, q$ with $u$ of level $m - 1$. By $Q_{m-1}$, moves turn $u$ into a word $u'$ of level $m-1$ with at most one $s_{m-2}$; this does not change the number of letters $s_{m-1}$ in the whole word.
 
@@ -28,7 +28,7 @@ body: |-
 
   *The normal forms.* Apply $N_n$ to a word of level $n$ to get $u_{n-1}\, \rho_{n,k_n}$; apply $N_{n-1}$ to $u_{n-1}$, which has level $n - 1$, to get $u_{n-2}\, \rho_{n-1,k_{n-1}}\, \rho_{n,k_n}$; and so on down to level $1$, where the remaining word is empty. So every word can be turned into one of the words $\rho_{2,k_2} \rho_{3,k_3} \cdots \rho_{n,k_n}$ with $1 \le k_m \le m$. There are $2 \cdot 3 \cdots n = n!$ of these words, and they form a set of normal forms. By [[grp.free.normal-forms-bound-order]], $\lvert G_n \rvert \le n!$.
 
-  *The model and uniqueness.* As in Proof A, the adjacent transpositions satisfy the relators and generate $S_n$, so $G_n \cong S_n$ by [[grp.free.presentation-recognition]], statement 1. Then $G_n$ has exactly $n!$ elements, each of them is the value of one of the $n!$ normal forms, and $n!$ words that name all of a set of $n!$ elements name each exactly once. This proves statements 1 and 2. $\blacksquare$
+  *The model and uniqueness.* As in the coset-counting proof, the adjacent transpositions satisfy the relators and generate $S_n$, so $G_n \cong S_n$ by [[grp.free.presentation-recognition]], statement 1. Then $G_n$ has exactly $n!$ elements, each of them is the value of one of the $n!$ normal forms, and $n!$ words that name all of a set of $n!$ elements name each exactly once. This proves statements 1 and 2. $\blacksquare$
 source:
   path: lessons/groups/free/09-presentations-of-standard-groups.md
   first: 389
@@ -36,16 +36,16 @@ source:
 cited_uses:
 - atom: grp.free.normal-form-set
   citation: '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
-    [[grp.permutations.generators-of-sn]]; statement 3, proved in Proof A.'
+    [[grp.permutations.generators-of-sn]]; statement 3, proved in the coset-counting proof.'
 - atom: grp.free.normal-forms-bound-order
   citation: '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
-    [[grp.permutations.generators-of-sn]]; statement 3, proved in Proof A.'
+    [[grp.permutations.generators-of-sn]]; statement 3, proved in the coset-counting proof.'
 - atom: grp.free.presentation-recognition
   citation: '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
-    [[grp.permutations.generators-of-sn]]; statement 3, proved in Proof A.'
+    [[grp.permutations.generators-of-sn]]; statement 3, proved in the coset-counting proof.'
 - atom: grp.permutations.generators-of-sn
   citation: '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
-    [[grp.permutations.generators-of-sn]]; statement 3, proved in Proof A.'
+    [[grp.permutations.generators-of-sn]]; statement 3, proved in the coset-counting proof.'
 proves: grp.free.symmetric-presentation-descending-normal-forms
 scope_review: reconciled
 references:
@@ -56,7 +56,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
-    [[grp.permutations.generators-of-sn]]; statement 3, proved in Proof A.'
+    [[grp.permutations.generators-of-sn]]; statement 3, proved in the coset-counting proof.'
   packaging:
   - Two nested inductions (on the level, and inside $Q_m$ on the number of occurrences of the top generator);
     then a model.

@@ -10,7 +10,8 @@ request, under "Edit lint", or undoes it. Paste the table into the pull request.
 
 Rules that read one atom apply to atoms that record a `title`, which is how an atom
 written to library/CONTRACT.md is told from an inherited one. Rules that compare an
-edit with its base apply to every edited atom.
+edit with its base apply to every edited atom, and so does the rule against calling a
+proof by a letter.
 """
 import argparse
 import re
@@ -28,6 +29,7 @@ POSITIONAL = re.compile(
     r"|the (?:above|foregoing)\b|Exercise \d|Proof [A-Z]\b"
     r"|(?:the|this) (?:last|previous|preceding) (?:step|proof|section|exercise|problem|lemma|theorem|example|part))",
     re.I)
+PROOF_LETTER = re.compile(r"\bProofs?\s+[A-H]\b")
 DANGLING = re.compile(r"\b(?:grp\.[a-z-]+|tech|x\.grp\.[a-z-]+)\.(?![a-z0-9])")
 STEP_NUMBER = re.compile(r"\b[Ss]teps? \d")
 STOCK_LIMIT = 4      # the same reason on this many changed atoms is a template, not a reason
@@ -84,6 +86,10 @@ def lint(new, old, shown=None):
         hit = DANGLING.search(flat(atom))
         if hit and not DANGLING.search(flat(before)):
             errors.append((key, "dangling-prefix", f"'{hit.group(0)}' is a cluster prefix with no atom after it"))
+        hit = PROOF_LETTER.search(flat(atom))
+        if hit:
+            errors.append((key, "proof-letter", f"'{hit.group(0)}': a letter tells the reader nothing; "
+                           "say what the proof does (“the counting proof”) or give its established name"))
 
         if "title" in atom:
             hit = POSITIONAL.search(body)

@@ -17,7 +17,7 @@ body: |-
 
   $$[H, K, L] \le [K, L, H]\,[L, H, K] .$$
 
-  Each of the three triple commutators lies in the product of the other two, since the statement may be applied to $(K, L, H)$ and to $(L, H, K)$ as well. This is the form of [[grp.nilpotent.three-subgroups-lemma]] for normal subgroups, proved at the end of its Proof A: the right side is a normal subgroup $N$ containing $[K, L, H]$ and $[L, H, K]$, and the lemma for the triple $(K, L, H)$ gives $[H, K, L] \le N$.
+  Each of the three triple commutators lies in the product of the other two, since the statement may be applied to $(K, L, H)$ and to $(L, H, K)$ as well. This is the form of [[grp.nilpotent.three-subgroups-lemma]] for normal subgroups, proved at the end of its Hall–Witt proof: the right side is a normal subgroup $N$ containing $[K, L, H]$ and $[L, H, K]$, and the lemma for the triple $(K, L, H)$ gives $[H, K, L] \le N$.
 
   *Test.* The normal subgroups of $S_4$ are $1, V_4, A_4, S_4$, with $[S_4, S_4] = [S_4, A_4] = A_4$, $[S_4, V_4] = [A_4, A_4] = [A_4, V_4] = V_4$ and $[V_4, V_4] = 1$. For $(H, K, L) = (S_4, S_4, A_4)$: $[H, K, L] = [A_4, A_4] = V_4$, $[K, L, H] = [A_4, S_4] = A_4$, $[L, H, K] = [A_4, S_4] = A_4$. So $V_4 \le A_4$, an inclusion that is strict; the two bracketings $[[H, K], L] = V_4$ and $[H, [K, L]] = A_4$ differ here too. The check script confirms the inclusion for all $64$ triples.
 

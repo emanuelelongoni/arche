@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B: the quotient map is the sign.**
+  **Proof: the quotient map is the sign.**
 
   *Idea.* A subgroup of index $2$ is the kernel of a homomorphism onto a group of order $2$, and there is only one non-trivial homomorphism from $S_n$ to a group of order $2$.
 
@@ -36,5 +36,12 @@ requires:
   reason: Form the two-element quotient and identify its kernel.
 - atom: grp.permutations.sign-is-unique
   capability: apply
-  reason: Identify the surjective quotient homomorphism with the sign, hence its kernel with the alternating
-    group.
+  reason: Identify the surjective quotient homomorphism with the sign, hence its kernel with the alternating group.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/IndexTwo.lean
+  declaration: Arche.Lessons.CertFour.PermSign.IndexTwo.byQuotientMap
+  scope: 'Statement: for n >= 2 a subgroup of Perm (Fin n) has index 2 if and only if it is alternatingGroup (Fin
+    n), and no subgroup of Perm (Fin 1) has index 2. Proof as in the atom: H of index 2 is normal (Mathlib), the
+    quotient of order 2 is isomorphic to the units of the integers (Mathlib: groups of the same prime order are
+    isomorphic), so the quotient map becomes a homomorphism onto these units with kernel H; by the certificate SignUnique
+    it is sgn, and H is its kernel A_n.'

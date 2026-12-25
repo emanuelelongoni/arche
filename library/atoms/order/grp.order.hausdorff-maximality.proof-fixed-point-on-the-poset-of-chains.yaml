@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of Hausdorff's principle: a fixed point on the poset of chains.**
+  **Proof of Hausdorff's principle: a fixed point on the poset of chains.**
 
   *Idea.* The chains containing $C_0$, ordered by inclusion, have suprema of chains (unions). A choice function lets one enlarge every chain that can be enlarged by one element. A fixed point of that enlargement is a chain that cannot be enlarged.
 
@@ -20,14 +20,11 @@ source:
   last: 290
 cited_uses:
 - atom: grp.order.bourbaki-witt
-  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
-    [[grp.order.chains-and-antichains]].'
+  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$), [[grp.order.chains-and-antichains]].'
 - atom: grp.order.chains-and-antichains
-  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
-    [[grp.order.chains-and-antichains]].'
+  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$), [[grp.order.chains-and-antichains]].'
 - atom: grp.order.choice-formulations
-  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
-    [[grp.order.chains-and-antichains]].'
+  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$), [[grp.order.chains-and-antichains]].'
 proves: grp.order.hausdorff-maximality
 scope_review: reconciled
 references:
@@ -45,8 +42,14 @@ requires:
   reason: Unions of inclusion chains of chains remain chains, supplying their least upper bounds.
 - atom: grp.order.choice-formulations
   capability: apply
-  reason: A choice function on nonempty subsets chooses a single point with which to enlarge each nonmaximal
-    chain.
+  reason: A choice function on nonempty subsets chooses a single point with which to enlarge each nonmaximal chain.
 - atom: grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
   capability: apply
   reason: The choice-free fixed-point proof applies to the inflationary enlargement on the poset of chains.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/HausdorffMaximality.lean
+  declaration: Arche.Lessons.GroupProofs.Order.HausdorffMaximality.hausdorff_by_fixed_point
+  scope: For every poset, each chain lies in a maximal chain, and a non-empty poset has a maximal chain; chains
+    are non-empty as in the library. As in the prose, unions are suprema in the poset of chains containing the given
+    one, and a choice function gives an inflationary enlargement whose fixed point is a maximal chain. The fixed-point
+    theorem of Bourbaki and Witt comes from Mathlib.

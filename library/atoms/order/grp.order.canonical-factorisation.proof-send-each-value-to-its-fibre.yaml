@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of the canonical factorisation: define the inverse first.**
+  **Proof of the canonical factorisation: define the inverse first.**
 
   *Idea.* The map from the image to the fibres, $y \mapsto f^{-1}(y)$, is defined on elements of $Y$, not on classes, so it needs no check of well-definedness. Show it is a bijection; its inverse is $\beta$.
 
@@ -14,14 +14,14 @@ source:
   last: 228
 cited_uses:
 - atom: grp.order.counting-by-classes
-  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided
-    inverse), [[grp.order.counting-by-classes]].'
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided inverse),
+    [[grp.order.counting-by-classes]].'
 - atom: grp.order.kernel-of-a-map
-  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided
-    inverse), [[grp.order.counting-by-classes]].'
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided inverse),
+    [[grp.order.counting-by-classes]].'
 - atom: grp.order.one-sided-inverses
-  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided
-    inverse), [[grp.order.counting-by-classes]].'
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided inverse),
+    [[grp.order.counting-by-classes]].'
 proves: grp.order.canonical-factorisation
 scope_review: reconciled
 references:
@@ -30,8 +30,7 @@ references:
 - grp.order.one-sided-inverses
 annotations:
   uses_note:
-  - '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided inverse),
-    [[grp.order.counting-by-classes]].'
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.one-sided-inverses]] (a bijection has a two-sided inverse), [[grp.order.counting-by-classes]].'
   packaging:
   - 'Direct: an explicit bijection in the direction that needs no check.'
 requires:
@@ -44,3 +43,10 @@ requires:
 - atom: grp.order.counting-by-classes
   capability: apply
   reason: The nonempty fibres form the classes whose sizes give the sum.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FibresOfAMap.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FibresOfAMap.canonical_factorisation
+  scope: The factorisation of any map through the set of classes of its kernel, with the bijection onto the image,
+    the identification of classes with fibres, and the sum of the fibre sizes for a finite domain. As in the prose,
+    the map from the image to the classes is defined first and shown bijective, and the wanted map is its inverse.
+    Counting a finite set by its fibres is Mathlib's.

@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the prime-index theorem: $H\,C_G(x)$ is $H$ or $G$.**
+  **Proof of the prime-index theorem: $H\,C_G(x)$ is $H$ or $G$.**
 
   *Idea.* The subgroup $H\, C_G(x)$ sits between $H$ and $G$, and $H$ has prime index, so it is one of the two. If it is $G$, every conjugation by an element of $G$ can be done by an element of $H$.
 
@@ -77,3 +77,9 @@ requires:
 - atom: grp.actions.class-splitting-in-normal-subgroup
   capability: apply
   reason: Count the equal-size H-class pieces by the index of HC when C lies in H.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/PrimeIndexClasses.lean
+  declaration: Arche.Lessons.Catalogue.Actions.PrimeIndexClasses.prime_index
+  scope: The full statement, for G finite or infinite; equal size means a bijection between the classes. Case (a)
+    follows the prose, with the index form of the second isomorphism theorem from Mathlib. In case (b) the prose
+    cites the general splitting theorem; here the p classes of H are matched directly with the cosets of H.

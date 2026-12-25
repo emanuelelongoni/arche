@@ -3,9 +3,9 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of the theorem on maps on classes: go through a transversal.**
+  **Proof of the theorem on maps on classes: go through a transversal.**
 
-  *Idea.* Choose one representative of each class, define $\bar f$ as $f$ of the chosen representative, and then show that the answer does not depend on the choice. This is the way the induced map is computed in practice, and it costs a choice that Proof A avoids.
+  *Idea.* Choose one representative of each class, define $\bar f$ as $f$ of the chosen representative, and then show that the answer does not depend on the choice. This is the way the induced map is computed in practice, and it costs a choice that the graph proof avoids.
 
   The projection $\pi$ is surjective, so it has a right inverse $s : X/{\sim} \to X$, with $\pi(s(C)) = C$ for every class $C$ ([[grp.order.one-sided-inverses]]). For an arbitrary set $X$ the existence of $s$ is an instance of the axiom of choice ([[grp.order.choice-formulations]]). Its image is a transversal ([[grp.order.transversal]]). Put $g = f \circ s : X/{\sim} \to Y$.
 
@@ -22,17 +22,17 @@ source:
   last: 204
 cited_uses:
 - atom: grp.order.choice-formulations
-  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
-    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for an
+    arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
 - atom: grp.order.one-sided-inverses
-  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
-    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for an
+    arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
 - atom: grp.order.quotient-set
-  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
-    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for an
+    arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
 - atom: grp.order.transversal
-  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
-    and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+  citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for an
+    arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
 proves: grp.order.well-defined-map
 scope_review: reconciled
 references:
@@ -42,8 +42,8 @@ references:
 - grp.order.transversal
 annotations:
   uses_note:
-  - '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for
-    an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
+  - '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]], and for an arbitrary
+    $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
   packaging:
   - 'Direct: a construction, then a check that it does not depend on the choices made.'
 requires:
@@ -59,3 +59,10 @@ requires:
 - atom: grp.order.classes-equal-or-disjoint
   capability: apply
   reason: Equality of outputs is compared with equivalence of representatives to characterise injectivity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/MapsOnClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Order.MapsOnClasses.maps_on_classes
+  scope: 'The three statements for an arbitrary equivalence relation and an arbitrary map: existence, uniqueness,
+    image and surjectivity, and injectivity with the kernel. The induced map is f composed with a chosen right inverse
+    s of the projection, as in the prose; the theorem also says that the image of s is a transversal and that the
+    result does not depend on s. The set of classes is Lean''s quotient type.'

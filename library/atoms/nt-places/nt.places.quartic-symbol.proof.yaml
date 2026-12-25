@@ -1,0 +1,60 @@
+id: nt.places.quartic-symbol.proof
+kind: proof
+cluster: nt-places
+status: draft
+title: Each place forces its sign
+gist: A prime other than 17 can divide y only if 17 is a square there, and modulo 17 the equation makes y a nonsquare.
+body: |-
+  *The argument*
+
+  For $t\ne0$ also $(tx,t^2y,tz)$ is a solution, and $(t^2y,17)_v=(y,17)_v$. As $y\ne0$, $x$ and $z$ are not both $0$. So for a prime $v=p$ we may assume $x,z\in\mathbb Z_p$ and that one of them is a unit.
+
+  *Step 1.* The sign is $1$ for $v=\infty$ and $v=2$. The number $17$ is positive, and since $17\equiv1\pmod8$ it is a square in $\mathbb Q_2$ by [[nt.padic.squares]]. If $17=s^2$, then $s^2=17\cdot1^2+y\cdot0^2$, so the symbol is $1$.
+
+  *Step 2.* The sign is $1$ for every odd prime $p\ne17$. As $2$ is a unit, $y\in\mathbb Z_p$. By [[nt.quadratic.formulas]] (a) the symbol is $1$ if $y$ is a unit or if $17$ is a square modulo $p$. If $y$ is not a unit, then $x^4\equiv17z^4\pmod p$. So both $x$ and $z$ are units, and $17$ is a square modulo $p$.
+
+  *Step 3.* The sign is $-1$ for $p=17$. If $17$ divided $x$, then $17\mid2y^2$, so $17^2\mid2y^2$ and $17^2\mid17z^4$, so $17\mid z$, a contradiction. So $x$ is a unit, and $2y^2\equiv x^4\pmod{17}$ shows that $y$ is one. Since $2\equiv6^2$, we get $6y\equiv\pm x^2$. Modulo $17$ the squares are $1,2,4,8,9,13,15,16$. So $-1$ is a square and $6$ is not. Hence $y$ is not a square modulo $17$, and $(y,17)_{17}=\bigl(\frac y{17}\bigr)=-1$ by [[nt.quadratic.formulas]] (a).
+
+  *Step 4.* There is no rational solution except $(0,0,0)$. Another one would have $y\ne0$, since $17$ is not the fourth power of a rational number. By the first three steps the product of the $(y,17)_v$ would be $-1$, but by [[nt.quadratic.product]] it is $1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+proves: nt.places.quartic-symbol
+requires:
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: They compute the symbol of a number with 17.
+- atom: nt.quadratic.product
+  capability: apply
+  reason: The product of all symbols of two rational numbers is 1.
+- atom: nt.padic.squares
+  capability: apply
+  reason: The number 17 is a square in the 2-adic numbers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sign is $1$ for $v=\infty$ and $v=2$.
+  title: Infinity and 2
+- id: s2
+  output: The sign is $1$ for every odd prime $p\ne17$.
+  title: The other primes except 17
+- id: s3
+  output: The sign is $-1$ for $p=17$.
+  title: The prime 17
+- id: s4
+  output: There is no rational solution except $(0,0,0)$.
+  title: No rational solution
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Places/QuarticSymbol.lean
+  declaration: Arche.Lessons.Places.QuarticSymbol.quarticSymbol
+  scope: The sign of (y,17)_v for every place v and every local solution with y ≠ 0, the product -1 for every choice
+    of local solutions, the product 1 for a rational number y ≠ 0, and that there is no rational solution, which
+    follows from the two products. The steps follow the prose; the product formula and the values of the symbol
+    at odd primes are those certified for nt.quadratic.product and nt.quadratic.formulas.

@@ -8,31 +8,6 @@ treatises:
     inquiries:
       - id: little-machine
       - id: finite-memory
-        question: What can be recognised with a finite memory?
-        readings:
-          - id: why-guessing-not-necessary
-            question: Why is guessing not necessary?
-            role: spine
-            atoms:
-              - logic.automata.determinise
-              - logic.automata.kleene
-              - logic.automata.closure
-              - logic.automata.two-way
-          - id: when-automaton-smallest
-            question: When is an automaton the smallest?
-            role: spine
-            atoms:
-              - logic.automata.myhill-nerode
-              - logic.automata.double-reversal
-              - logic.automata.monoid
-          - id: what-out-reach
-            question: What is out of reach?
-            role: spine
-            atoms:
-              - logic.automata.pumping
-              - logic.automata.context-free-pumping
-              - logic.automata.counting
-              - logic.automata.subwords
       - id: no-procedure
         question: Is there a question that no procedure can answer?
         readings:
@@ -274,39 +249,7 @@ treatises:
     title: Calculating with real numbers
     about: A machine keeps finitely many digits and takes finitely many steps. What can still be promised?
     inquiries:
-      - id: large-systems
-        question: How does a machine solve a large linear system?
-        readings:
-          - id: where-digits-go
-            question: Where do the digits go?
-            role: spine
-            atoms:
-              - ana.approx.condition
-            missing:
-              - kind: statement
-                what: Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of
-                  a nearby system
-                why: Backward stability separates the fault of the method from the difficulty of the problem.
-          - id: without-touching-matrix
-            question: Can one solve a system without changing the matrix?
-            role: spine
-            atoms:
-              - ana.optimisation.conjugate
-            missing:
-              - kind: statement
-                what: A splitting iteration converges from every start exactly if the spectral radius of its matrix is below
-                  one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices
-                why: The stationary methods, of which conjugate gradients are the improvement.
-          - id: all-eigenvalues
-            question: How does a machine find all eigenvalues at once?
-            role: spine
-            atoms:
-              - ana.approx.power-iteration
-            missing:
-              - kind: statement
-                what: The unshifted QR algorithm converges to triangular form for an invertible matrix whose eigenvalues have
-                  different absolute values and whose inverse matrix of eigenvectors has nonzero leading minors
-                why: The method that every program uses, explained as the power method on all subspaces at once.
+      - id: numerics
       - id: small-steps
         question: How can a motion be calculated in steps?
         readings:

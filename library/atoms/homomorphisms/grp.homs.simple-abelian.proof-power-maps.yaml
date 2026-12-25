@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 2: the power maps.**
+  **Proof of part 2: the power maps.**
 
   *Idea.* In an abelian group, raising to the $n$-th power is a homomorphism. Its kernel and its image are normal, so in a simple abelian group each is trivial or everything. That forces prime exponent or a torsion-free group in which everything is an $n$-th power, and the second case cannot be cyclic.
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 2: otherwise $G^n = G$ for every $n \ge 1$.* If no element other than $e$ has finite order, then $G[n] = \lbrace e \rbrace$ for every $n \ge 1$, so $p_n$ is injective. Its image $G^n$ is then not $\lbrace e \rbrace$, since $G$ has more than one element, and so $G^n = G$.
 
-  *Step 3.* Choose $a \ne e$. The subgroup $\langle a \rangle$ is normal and not trivial, so $\langle a \rangle = G$. In the case of Step 2, $a \in G = G^2$, so $a = b^2$ for some $b \in G = \langle a \rangle$, say $b = a^k$; then $a^{2k - 1} = e$ with $2k - 1 \ne 0$, against the assumption of that case that $a$ has infinite order. So the case of Step 1 holds: $a^q = e$ and $a \ne e$, so $a$ has order $q$, and $|G| = |\langle a \rangle| = q$. The converse is as in Proof A. $\blacksquare$
+  *Step 3.* Choose $a \ne e$. The subgroup $\langle a \rangle$ is normal and not trivial, so $\langle a \rangle = G$. In the case of Step 2, $a \in G = G^2$, so $a = b^2$ for some $b \in G = \langle a \rangle$, say $b = a^k$; then $a^{2k - 1} = e$ with $2k - 1 \ne 0$, against the assumption of that case that $a$ has infinite order. So the case of Step 1 holds: $a^q = e$ and $a \ne e$, so $a$ has order $q$, and $|G| = |\langle a \rangle| = q$. The converse is as in the subgroup proof. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/12-simple-groups.md
   first: 283
@@ -39,8 +39,7 @@ requires:
   reason: Make the power maps homomorphisms using commutativity.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
-  reason: Use the kernel and image of each power map as subgroups and thus as normal subgroups in the abelian
-    group.
+  reason: Use the kernel and image of each power map as subgroups and thus as normal subgroups in the abelian group.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: Obtain an element of prime order from a nonidentity element of finite order.
@@ -50,3 +49,9 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: Establish the converse for cyclic groups of prime order from their subgroup structure.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/SimpleAbelianGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.SimpleAbelianGroups.simple_abelian_by_power_maps
+  scope: An abelian group, finite or infinite, is simple if and only if it is cyclic and its order is a prime. The
+    Lean follows the three steps of the prose with the kernels and images of the n-th power maps for natural n;
+    the converse is the argument by Lagrange's theorem shared with the other proof.

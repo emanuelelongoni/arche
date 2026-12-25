@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of part 4: carry the cyclic subgroup across.**
+  **Proof of part 4: carry the cyclic subgroup across.**
 
   *Idea.* The order of $x$ is the number of elements of $\langle x \rangle$, and $c_g$ maps $\langle x \rangle$ one-to-one onto $\langle g x g^{-1} \rangle$.
 
@@ -31,3 +31,10 @@ requires:
 - atom: grp.cosets.conjugation-preserves-structure.proof-inner-factors-cancel
   capability: apply
   reason: The bijection and power identities in parts 1 and 3 transport the cyclic subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugationOfElements.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugationOfElements.conjugation_preserves_order
+  scope: For x and g in an arbitrary group, xgx⁻¹ has finite order exactly when g has, and the orders are equal.
+    As in the prose, conjugation maps the cyclic subgroup of g one-to-one onto that of xgx⁻¹; that the order is
+    the number of elements of the cyclic subgroup, finite or infinite, is taken from Mathlib. The letters are those
+    of the statement, so x and g are exchanged with respect to the proof.

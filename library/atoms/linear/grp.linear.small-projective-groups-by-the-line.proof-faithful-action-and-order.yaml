@@ -55,9 +55,9 @@ annotations:
   packaging:
   - 'Direct. For $q = 2, 3$ this is the argument of [[grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line]],
     repeated so that the three cases stand together. There is a second route for $q = 4$ only: $PSL_2(\mathbb{F}_4)$
-    is simple of order $60$ ([[grp.linear.psl-simple]]), and every simple group of order $60$ is isomorphic
-    to $A_5$ ([[grp.sylow.simple-of-order-60]]). It gives no map, and it is the same as Proof B of the
-    next theorem.'
+    is simple of order $60$ ([[grp.linear.psl-simple]]), and every simple group of order $60$ is isomorphic to $A_5$
+    ([[grp.sylow.simple-of-order-60]]). It gives no map, and it is the same as the uniqueness proof of the next
+    theorem.'
 requires:
 - atom: grp.linear.projective-line-coordinate-action
   capability: apply
@@ -67,18 +67,31 @@ requires:
   reason: Compute the orders of the images and compare them with the orders of the permutation groups.
 - atom: grp.linear.psl-inside-pgl
   capability: apply
-  reason: Identify the special linear projective subgroup and compute its index and the kernel of the original
-    projection.
+  reason: Identify the special linear projective subgroup and compute its index and the kernel of the original projection.
 - atom: grp.permutations.unique-subgroup-of-index-two
   capability: apply
   reason: Name the unique index-two subgroup of each of the relevant symmetric groups.
 - atom: grp.linear.sl-perfect
   capability: apply
-  reason: Use perfectness of the special linear group over even fields with at least four elements to force
-    even permutations.
+  reason: Use perfectness of the special linear group over even fields with at least four elements to force even
+    permutations.
 - atom: grp.solvable.derived-subgroup-functorial
   capability: apply
   reason: Pass perfectness to the projective image in the even-field case.
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: Choose a generator of the multiplicative group to realise an odd cycle over an odd field.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/SmallFields.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.SmallFields.faithfulActionAndOrder
+  scope: 'For a finite field F of order q and moeb the map from PGL(2,F) to the permutations of OnePoint F. q =
+    2: moeb is bijective, PGL ≅ S₃, and the natural maps GL → PGL, SL → GL and SL → PSL are bijective, which is
+    how "the same group" is read. q = 3: moeb is bijective and maps the copy H of PSL onto the even permutations,
+    PGL ≅ S₄, PSL ≅ A₄. q = 4: moeb is injective with image the even permutations, PGL ≅ A₅, H = PGL, and SL → PGL
+    is bijective. q ≥ 5: moeb is injective with image of order (q+1)q(q-1) < (q+1)!/2; for even q, H = PGL is perfect
+    and every permutation in the image is even; for odd q and any generator a of F*, z ↦ az fixes 0 and ∞, is one
+    cycle on all other points, of even length q-1, and is odd, so the image contains an odd permutation. The proof
+    is the one of the atom: faithful action and order, index two of H from the determinant modulo squares, a = (a²)²
+    for q = 4. Mathlib supplies that a subgroup of index two of a symmetric group is the alternating group, that
+    SL(2,F) is perfect when some unit has square different from 1, that F* is cyclic, and the sign of a cycle. The
+    order of PGL(2,F) is proved in Line.lean.'

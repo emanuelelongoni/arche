@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the theorem on the lattice: carry the lattice of $\mathbb{Z}$ across.**
+  **Proof of the theorem on the lattice: carry the lattice of $\mathbb{Z}$ across.**
 
   *Idea.* Send each subgroup $H$ to its set of exponents $E_H$. This is an order isomorphism from $\operatorname{Sub}(G)$ onto the subgroups of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and those are already known: the $c\mathbb{Z}$ with $c \mid n$.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Part 1.* $E_{\langle g^a \rangle}$ consists of the $k$ with $g^k = g^{at}$ for some $t$, that is, with $k - at \in n\mathbb{Z}$ for some $t$ ([[grp.foundations.distinct-powers]]); so it is $a\mathbb{Z} + n\mathbb{Z} = \gcd(n, a)\,\mathbb{Z}$ (part 3 of [[grp.foundations.lattice-of-z]]). Hence $\langle g^a \rangle \subseteq \langle g^b \rangle$ iff $\gcd(n, a)\mathbb{Z} \subseteq \gcd(n, b)\mathbb{Z}$ iff $\gcd(n, b) \mid \gcd(n, a)$.
 
-  *Part 3, indexing by exponent.* $c \mapsto c\mathbb{Z} \mapsto H_{c\mathbb{Z}} = \langle g^c \rangle$ is a composite of order isomorphisms, the first from $D(n)$ onto the subgroups containing $n\mathbb{Z}$ under reverse inclusion (part 5 of [[grp.foundations.lattice-of-z]], restricted), the second the matching above. Part 2 and the indexing by order then follow from $|\langle g^c \rangle| = n/c$ as in Proof A.
+  *Part 3, indexing by exponent.* $c \mapsto c\mathbb{Z} \mapsto H_{c\mathbb{Z}} = \langle g^c \rangle$ is a composite of order isomorphisms, the first from $D(n)$ onto the subgroups containing $n\mathbb{Z}$ under reverse inclusion (part 5 of [[grp.foundations.lattice-of-z]], restricted), the second the matching above. Part 2 and the indexing by order then follow from $|\langle g^c \rangle| = n/c$ as in the gcd proof.
 
   *Part 4.* $E_{A \cap B} = E_A \cap E_B$, since $g^k$ lies in $A \cap B$ exactly when it lies in both. For $c, c' \in D(n)$ this gives $\langle g^c \rangle \cap \langle g^{c'} \rangle = H_{c\mathbb{Z} \cap c'\mathbb{Z}} = \langle g^{\operatorname{lcm}(c, c')} \rangle$ (part 2 of [[grp.foundations.lattice-of-z]]). The join $c\mathbb{Z} \vee c'\mathbb{Z} = \gcd(c, c')\mathbb{Z}$ in $\operatorname{Sub}(\mathbb{Z})$ contains $n\mathbb{Z}$, so it is also the join among the subgroups containing $n\mathbb{Z}$; the matching is an order isomorphism, so it carries this join to the join in $\operatorname{Sub}(G)$ ([[grp.foundations.order-isomorphism-preserves-bounds]]): $\langle g^c \rangle \vee \langle g^{c'} \rangle = \langle g^{\gcd(c, c')} \rangle$. The formulas for orders follow, since $|\langle g^c \rangle| = n/c$ and the indexings correspond. $\blacksquare$
 source:
@@ -24,23 +24,23 @@ source:
   last: 293
 cited_uses:
 - atom: grp.foundations.distinct-powers
-  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.lattice-of-z
-  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.order-isomorphism-preserves-bounds
-  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.subgroup-tests
-  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 - atom: grp.foundations.subgroups-of-z
-  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
-    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  citation: The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
 proves: grp.foundations.subgroup-lattice-of-cyclic
 scope_review: reconciled
 references:
@@ -52,15 +52,15 @@ references:
 - grp.foundations.subgroups-of-z
 annotations:
   uses_note:
-  - Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+  - The pull-back proof of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
   packaging:
   - 'Direct: an order isomorphism onto a lattice already known.'
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Show that exponents mapping into a subgroup and powers of exponents in an additive subgroup
-    again form subgroups.
+  reason: Show that exponents mapping into a subgroup and powers of exponents in an additive subgroup again form
+    subgroups.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Use addition and subtraction of exponents for products and inverses.
@@ -79,3 +79,10 @@ requires:
 - atom: grp.foundations.order-isomorphism-preserves-bounds
   capability: apply
   reason: Carry the join from subgroups of the integers containing nℤ to the subgroup lattice of G.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LatticeOfCyclicGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LatticeOfCyclicGroup.lattice_by_pulling_back
+  scope: The same full claim, all four parts and both order isomorphisms. As in the prose, the subgroups of G are
+    matched, by their sets of exponents, with the subgroups of the integers that contain nZ, and containment, intersections
+    and joins are read off there; the orders follow from the order n/c of the subgroup generated by g^c for a divisor
+    c of n.

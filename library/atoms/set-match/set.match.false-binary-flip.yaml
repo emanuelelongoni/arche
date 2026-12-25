@@ -1,0 +1,20 @@
+id: set.match.false-binary-flip
+kind: refuted-claim
+cluster: set-match
+status: draft
+title: Is the number with the flipped binary digits new?
+gist: It is claimed that Cantor's diagonal argument works for binary digits without any precaution.
+body: Let $x_1,x_2,x_3,\ldots$ be a sequence of real numbers with $0\le x_n<1$, each written in the binary system,
+  $x_n=0.x_{n1}x_{n2}x_{n3}\ldots$ with digits $x_{nk}\in\{0,1\}$. Let $y=0.y_1y_2y_3\ldots$ with $y_n=1-x_{nn}$.
+  Then $y$ is different from all $x_n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.trace.interval-uncountable
+  capability: compare
+  reason: Its proof with a diagonal uses decimals with the digits zero and one only.
+- atom: x.set.numbers.two-decimals
+  capability: read
+  reason: Some numbers have two expansions, and the same happens in the binary system.

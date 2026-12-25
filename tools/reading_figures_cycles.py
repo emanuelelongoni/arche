@@ -162,3 +162,54 @@ if reading("dev.grp.permutations.conjugacy-is-cycle-type.other-names"):
             f.box(x, 14, w, 76, "wash", 8); f.text(x + w / 2, 57, name)
         f.arrow(8, 34, 52, 34, cut=(0, 2)); f.arrow(86, 34, 150, 34, cut=(0, 2))
         f.arrow(150, 70, 86, 70, cut=(0, 2)); f.arrow(52, 70, 8, 70, cut=(0, 2))
+
+if reading("dev.grp.permutations.sign.twenty-five-exchanges"):
+    with Fig("four", 196) as f:
+        steps = [(0, 2), (0, 1), (1, 2), (0, 1)]
+        xs, y0, h = (110, 160, 210), 24, 38
+        at = [0, 1, 2]
+        for r, (p, q) in enumerate(steps):
+            to = [q if a == p else p if a == q else a for a in at]
+            for k in range(3):
+                x, u, y, v = xs[at[k]], xs[to[k]], y0 + r * h, y0 + (r + 1) * h
+                f.path(f"M{x} {y}C{x} {y + h / 2} {u} {y + h / 2} {u} {v}", "l" if at[k] != to[k] else "h")
+            f.text(46, y0 + r * h + h / 2 + 5, f"{p + 1} and {q + 1}", size=13)
+            at = to
+        assert at == [0, 1, 2]
+        for r in range(5):
+            pos = [0, 1, 2]
+            for p, q in steps[:r]:
+                pos = [q if a == p else p if a == q else a for a in pos]
+            for k in range(3):
+                f.dot(xs[pos[k]], y0 + r * h, "abc"[k])
+
+    with Fig("cut", 136) as f:
+        old = {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 0}
+        new = {**old, 0: old[3], 3: old[0]}
+        for m, cx in ((old, 64), (new, 192)):
+            for i, j in m.items():
+                p, q = place(i, 6, cx, 68, 42), place(j, 6, cx, 68, 42)
+                f.arrow(*p, *q, -11 if m[i] == old[i] else 0, k="l" if i in (0, 3) else "h")
+            for i in range(6):
+                f.dot(*place(i, 6, cx, 68, 42), "a" if i in (0, 3) else "c")
+            f.text(cx, 14, "_a_"); f.text(cx, 132, "_b_")
+
+    with Fig("crossings", 112) as f:
+        row = [3, 1, 4, 2]
+        for i, v in enumerate(row):
+            f.line(48 + 54 * i, 26, 48 + 54 * (v - 1), 86)
+        for i, v in enumerate(row):
+            f.dot(48 + 54 * i, 24, "a"); f.dot(48 + 54 * i, 88, "a")
+            f.text(48 + 54 * i, 13, str(i + 1)); f.text(48 + 54 * i, 108, str(i + 1))
+
+    with Fig("board", 172) as f:
+        s, x0, y0 = 38, 52, 10
+        tiles = list(range(1, 14)) + [15, 14]
+        for i in range(16):
+            r, c = divmod(i, 4)
+            if (r + c) % 2:
+                f.box(x0 + c * s, y0 + r * s, s, s, "wash", 0)
+            if i < 15:
+                f.text(x0 + c * s + s / 2, y0 + r * s + s / 2 + 5, str(tiles[i]))
+        for k in range(5):
+            f.line(x0, y0 + k * s, x0 + 4 * s, y0 + k * s, "h"); f.line(x0 + k * s, y0, x0 + k * s, y0 + 4 * s, "h")

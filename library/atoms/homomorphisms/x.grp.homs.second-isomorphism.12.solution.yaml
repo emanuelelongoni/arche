@@ -3,7 +3,7 @@ kind: solution
 cluster: homomorphisms
 status: draft
 body: |-
-  The group $G/N$ has prime order $p$, so its only subgroups are $\lbrace N \rbrace$ and $G/N$ itself ([[grp.cosets.prime-order-cyclic]]). The set $HN/N$ is the image $\rho(H)$ of the homomorphism $\rho : H \to G/N$, $\rho(h) = hN$ (part 3 of [[grp.homs.restriction-of-projection]]), so it is a subgroup of $G/N$ ([[grp.homs.kernel-image-subgroups]]). It is not trivial: choose $h \in H$ with $h \notin N$; then $hN \ne N$ and $hN \in HN/N$. So $HN/N = G/N$.
+  The group $G/N$ has prime order $p$, so its only subgroups are $\lbrace N \rbrace$ and $G/N$ itself ([[grp.cosets.prime-order-cyclic]]). The set $HN/N$ is the image $\rho(H)$ of the homomorphism $\rho : H \to G/N$, $\rho(h) = hN$ ([[grp.homs.restriction-of-projection]]), so it is a subgroup of $G/N$ ([[grp.homs.kernel-image-subgroups]]). It is not trivial: choose $h \in H$ with $h \notin N$; then $hN \ne N$ and $hN \in HN/N$. So $HN/N = G/N$.
 
   Now $HN = G$: for $g \in G$, the coset $gN$ lies in $HN/N$, so $gN = xN$ for some $x \in HN$, and $g \in xN \subseteq HN$ because $HN$ is a subgroup containing $x$ and $N$. Finally, by [[grp.homs.second-isomorphism]] the cosets of $H \cap N$ in $H$ correspond to the elements of $HN/N = G/N$, so $[H : H \cap N] = p$.
 

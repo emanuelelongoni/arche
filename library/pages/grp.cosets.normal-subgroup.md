@@ -179,7 +179,7 @@ Now change its words one at a time.
 | “subset” in place of “subgroup” | also $\lbrace e \rbrace$ with the three swaps in $S_3$. It holds each conjugate of its elements, but not the product of two different swaps |
 | “normal”, and not in which group | no clear question, see below |
 
-Take two moves of the tile that turn it over: $s$ exchanges left and right, and $t$ exchanges near and far. Together, $st$ is half a turn. The three lie with $e$ in a subgroup $V = \lbrace e, s, t, st \rbrace$. It is abelian, so $K = \lbrace e, s \rbrace$ is normal in $V$. And $V$ is normal among all eight moves, since from the next chair $s$ and $t$ only change places, and from below nothing in $V$ changes. But for the first of these reasons $K$ is *not* normal among all eight. Whether a subgroup is normal depends on who is there to look.
+Take two moves of the tile that turn it over: $s$ exchanges left and right, and $t$ exchanges near and far. Together, $st$ is half a turn. The three lie with $e$ in a subgroup $V = \lbrace e, s, t, st \rbrace$. It is abelian, so $K = \lbrace e, s \rbrace$ is normal in $V$. And $V$ is normal among all eight moves, since from each of the eight places $s$ and $t$ either stay as they are or change places, and $st$ stays as it is. But from the next chair $s$ becomes $t$. So $K$ is *not* normal among all eight. Whether a subgroup is normal depends on who is there to look.
 
 ::drills words
 

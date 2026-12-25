@@ -227,6 +227,55 @@ theorem three_moves :
     have h3 : 2 * k = 1 := by exact_mod_cast h2
     omega
 
+open DihedralGroup in
+open scoped Pointwise in
+/-- `grp.cosets.quotient-group#tile`: in the group of the square `r i` are the turns, which form the
+subgroup `turnsOfSquare`, and `sr i` the flips. For each flip `s` the coset of `s` consists of all
+the flips; the product of any two flips is a turn, and all the products together make up the subgroup
+of the turns. Let `s` be any flip, `q` either quarter turn and `H = {e, s}`. Then `e` and `s` lie in
+the coset `H`, `eq` lies in `qH`, `sq = q⁻¹s` lies in `q⁻¹H`, and these two cosets differ. -/
+theorem tile :
+    (∀ i : ZMod 4, (sr i : DihedralGroup 4) • (turnsOfSquare : Set (DihedralGroup 4)) =
+      Set.range sr) ∧
+    (∀ i j : ZMod 4, (sr i * sr j : DihedralGroup 4) ∈ turnsOfSquare) ∧
+    (Set.range sr * Set.range sr : Set (DihedralGroup 4)) = turnsOfSquare ∧
+    ∀ s q : DihedralGroup 4, (∃ i, s = sr i) → (q = r 1 ∨ q = r 3) →
+      ∃ H : Subgroup (DihedralGroup 4), (H : Set (DihedralGroup 4)) = {1, s} ∧
+        1 ∈ (H : Set (DihedralGroup 4)) ∧ s ∈ (H : Set (DihedralGroup 4)) ∧
+        1 * q ∈ q • (H : Set (DihedralGroup 4)) ∧ s * q = q⁻¹ * s ∧
+        s * q ∈ q⁻¹ • (H : Set (DihedralGroup 4)) ∧
+        q • (H : Set (DihedralGroup 4)) ≠ q⁻¹ • (H : Set (DihedralGroup 4)) := by
+  refine ⟨fun i => ?_, fun i j => ⟨j - i, rfl⟩, ?_, ?_⟩
+  · ext x
+    rw [mem_leftCoset_iff]
+    constructor
+    · rintro ⟨k, hk⟩
+      exact ⟨i + k, by rw [← sr_mul_r, ← hk, mul_inv_cancel_left]⟩
+    · rintro ⟨k, rfl⟩
+      exact ⟨k - i, rfl⟩
+  · ext x
+    constructor
+    · rintro ⟨_, ⟨i, rfl⟩, _, ⟨j, rfl⟩, rfl⟩
+      exact ⟨j - i, rfl⟩
+    · rintro ⟨k, rfl⟩
+      exact ⟨sr 0, ⟨0, rfl⟩, sr k, ⟨k, rfl⟩, by simp⟩
+  · rintro s q ⟨i, rfl⟩ hq
+    have e : (sr i : DihedralGroup 4) * q = q⁻¹ * sr i := by
+      rcases hq with rfl | rfl <;> revert i <;> decide
+    let H : Subgroup (DihedralGroup 4) :=
+      { carrier := {1, sr i}
+        one_mem' := Or.inl rfl
+        mul_mem' := by rintro _ _ (rfl | rfl) (rfl | rfl) <;> simp
+        inv_mem' := by rintro _ (rfl | rfl) <;> simp }
+    have hH : ∀ x, x ∈ (H : Set (DihedralGroup 4)) ↔ x = 1 ∨ x = sr i := fun _ => Iff.rfl
+    refine ⟨H, rfl, Or.inl rfl, Or.inr rfl, ?_, e, ?_, fun h => ?_⟩
+    · rw [mem_leftCoset_iff, hH]; simp
+    · rw [mem_leftCoset_iff, hH, e]; simp
+    · have h1 : q ∈ q • (H : Set (DihedralGroup 4)) := by rw [mem_leftCoset_iff, hH]; simp
+      rw [h, mem_leftCoset_iff, hH, inv_inv] at h1
+      clear h e hH H
+      rcases hq with rfl | rfl <;> revert i <;> decide
+
 /-- `grp.cosets.quotient-group#forced`: a homomorphism `π` onto `Q` with kernel `N`. Then `N` is
 normal, there is exactly one map `φ` on `G/N` with `φ (gN) = π g`, and it is a bijection that
 respects products. -/

@@ -29,7 +29,7 @@ neighbours:
     items:
       - atom: grp.foundations.distinct-powers
         name: The number of different powers of $g$
-        says: 'The powers $e, g, \dots, g^{n-1}$ are all different and there are no others. So the order of $g$ is the number of elements of the subgroup $\langle g \rangle$ of all its powers.'
+        says: 'If the order is a finite $n$, the powers $e, g, \dots, g^{n-1}$ are all different and there are no others. If it is infinite, all powers are different. So the order of $g$ is the number of elements of the subgroup $\langle g \rangle$ of all its powers.'
       - name: The $n \ge 0$ whose multiples are the exponents $k$ with $g^k = e$
         says: 'With $n = 0$ when the order is infinite, for the only multiple of $0$ is $0$. For this reason some write $0$ for infinite order.'
   stronger:
@@ -54,7 +54,7 @@ neighbours:
       - atom: grp.homs.primitive-root
         name: A primitive root modulo $m$
         how: a case of this
-        says: A number whose powers give every remainder modulo $m$ that is prime to $m$. So its order under multiplication is the number of these remainders.
+        says: A number prime to $m$ whose powers give every remainder modulo $m$ that is prime to $m$. So its order under multiplication is the number of these remainders.
       - name: The minimal polynomial of a square matrix $A$ over a field
         how: only alike, with the same proof
         says: 'The polynomials $p$ with $p(A) = 0$ are the multiples of one of them, of least degree among those that are not $0$. One takes the least and divides, as here.'
@@ -98,7 +98,7 @@ After $k$ turns the chain has moved by $44k$ links. The marked link is back when
 
 This is worth knowing. A worn tooth always meets the same five links, and wears them out. With $43$ teeth it would take $110$ turns, and each link would take its share.
 
-One thing done again and again: when is everything as it was? The answer is a single number, and it is asked for in many places.
+One thing done again and again: when is everything as it was? The answer is a single number, or “never”, and the question comes up in many places.
 
 | What is done again and again | When all is as before | Order |
 | --- | --- | --- |

@@ -42,16 +42,16 @@ theorem known_iff (f : ℝ → ℝ) : Known f ↔
     have : (k : ℝ) = -f x + f (x + m) := by simpa using hk
     linarith
 
-/-- Drill `grp.cosets.quotient-group/turns-known-up-to-whole-turns`. Up to whole numbers, `2x` and `-x`
-are known when `x + ℤ` is known, and `½x` and `x²` are not. The changes are those of the explanation:
-`2m`, `-m`, `½m` and `2mx + m²`. The number `½m` need not be whole, and neither need `2mx`; if `2mx` is not
+/-- Drill `grp.cosets.quotient-group/turns-known-up-to-whole-turns`. Up to whole numbers, `3x` and `-x`
+are known when `x + ℤ` is known, and `⅓x` and `x²` are not. The changes are those of the explanation:
+`3m`, `-m`, `⅓m` and `2mx + m²`. The number `⅓m` need not be whole, and neither need `2mx`; if `2mx` is not
 whole, then the change `2mx + m²` is not whole either. -/
 theorem turns_known_up_to_whole_turns :
-    (Known (fun x => 2 * x) ∧ ¬ Known (fun x => 1 / 2 * x) ∧ Known (fun x => -x) ∧
+    (Known (fun x => 3 * x) ∧ ¬ Known (fun x => 1 / 3 * x) ∧ Known (fun x => -x) ∧
       ¬ Known (fun x => x ^ 2)) ∧
-    (∀ (x : ℝ) (m : ℤ), 2 * (x + m) = 2 * x + (2 * m : ℤ) ∧ -(x + m) = -x + (-m : ℤ) ∧
-      1 / 2 * (x + m) = 1 / 2 * x + 1 / 2 * m ∧ (x + m) ^ 2 = x ^ 2 + 2 * m * x + (m ^ 2 : ℤ)) ∧
-    (∃ m : ℤ, ¬ ∃ k : ℤ, (1 / 2 * m : ℝ) = k) ∧
+    (∀ (x : ℝ) (m : ℤ), 3 * (x + m) = 3 * x + (3 * m : ℤ) ∧ -(x + m) = -x + (-m : ℤ) ∧
+      1 / 3 * (x + m) = 1 / 3 * x + 1 / 3 * m ∧ (x + m) ^ 2 = x ^ 2 + 2 * m * x + (m ^ 2 : ℤ)) ∧
+    (∃ m : ℤ, ¬ ∃ k : ℤ, (1 / 3 * m : ℝ) = k) ∧
     (∃ (x : ℝ) (m : ℤ), ¬ ∃ k : ℤ, 2 * m * x = k) ∧
     (∀ (x : ℝ) (m : ℤ), (¬ ∃ k : ℤ, 2 * m * x = k) → ¬ ∃ k : ℤ, 2 * m * x + (m : ℝ) ^ 2 = k) := by
   have half : ∀ k : ℤ, (1 / 2 : ℝ) ≠ k := by
@@ -59,17 +59,22 @@ theorem turns_known_up_to_whole_turns :
     have : (1 : ℝ) = ((2 * k : ℤ) : ℝ) := by push_cast; linarith
     have : (1 : ℤ) = 2 * k := by exact_mod_cast this
     omega
-  refine ⟨⟨fun x m => ⟨2 * m, by push_cast; ring⟩, fun h => ?_, fun x m => ⟨-m, by push_cast; ring⟩,
+  have third : ∀ k : ℤ, (1 / 3 : ℝ) ≠ k := by
+    intro k hk
+    have : (1 : ℝ) = ((3 * k : ℤ) : ℝ) := by push_cast; linarith
+    have : (1 : ℤ) = 3 * k := by exact_mod_cast this
+    omega
+  refine ⟨⟨fun x m => ⟨3 * m, by push_cast; ring⟩, fun h => ?_, fun x m => ⟨-m, by push_cast; ring⟩,
     fun h => ?_⟩, fun x m => ⟨by push_cast; ring, by push_cast; ring, by ring, by push_cast; ring⟩,
     ⟨1, ?_⟩, ⟨1 / 4, 1, ?_⟩, ?_⟩
   · obtain ⟨k, hk⟩ := h 0 1
-    exact half k (by norm_num at hk ⊢; linarith)
+    exact third k (by norm_num at hk ⊢; linarith)
   · obtain ⟨k, hk⟩ := h (1 / 4) 1
     refine half (k - 1) ?_
     push_cast at hk ⊢
     linarith
   · rintro ⟨k, hk⟩
-    exact half k (by push_cast at hk; linarith)
+    exact third k (by push_cast at hk; linarith)
   · rintro ⟨k, hk⟩
     exact half k (by push_cast at hk; linarith)
   · rintro x m h ⟨k, hk⟩

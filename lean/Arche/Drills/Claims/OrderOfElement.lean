@@ -32,12 +32,12 @@ theorem turn_pow (t : ℝ) (k : ℕ) :
   rw [turn, ← map_pow, ← Circle.exp_nsmul, ← map_one rotation, rotation_injective.eq_iff,
     Circle.exp_eq_one, nsmul_eq_mul]
 
-/-- `grp.foundations.order-of-element#table`: the six orders of the first table. The angle of 100
-degrees is `100 * π / 180`; the five permuted things are `0, …, 4`, so `(1 2 3)(4 5)` is written
+/-- `grp.foundations.order-of-element#table`: the six orders of the first table. The angle of 80
+degrees is `80 * π / 180`; the five permuted things are `0, …, 4`, so `(1 2 3)(4 5)` is written
 `(0 1 2)(3 4)`; the groups in the last two lines are the units of `ℤ/7` and of `ℝ`. -/
 theorem table :
     addOrderOf (44 : ZMod 110) = 5 ∧
-    orderOf (turn (100 * Real.pi / 180)) = 18 ∧
+    orderOf (turn (80 * Real.pi / 180)) = 9 ∧
     ¬ IsOfFinOrder (turn 1) ∧
     orderOf (c[0, 1, 2] * c[3, 4] : Equiv.Perm (Fin 5)) = 6 ∧
     (∀ u : (ZMod 7)ˣ, (u : ZMod 7) = 10 → orderOf u = 6) ∧
@@ -46,20 +46,20 @@ theorem table :
   · have := ZMod.addOrderOf_coe 44 (n := 110) (by norm_num)
     norm_num at this
     exact this
-  · have key : ∀ k : ℕ, turn (100 * Real.pi / 180) ^ k = 1 ↔ 18 ∣ k := by
+  · have key : ∀ k : ℕ, turn (80 * Real.pi / 180) ^ k = 1 ↔ 9 ∣ k := by
       intro k
       rw [turn_pow]
       have hp := Real.pi_pos
       constructor
       · rintro ⟨m, hm⟩
-        have h : (5 * k : ℝ) = 18 * m := by
-          have : (5 * k : ℝ) * Real.pi = 18 * m * Real.pi := by linarith
+        have h : (2 * k : ℝ) = 9 * m := by
+          have : (2 * k : ℝ) * Real.pi = 9 * m * Real.pi := by linarith
           exact mul_right_cancel₀ hp.ne' this
-        have h' : (5 * k : ℤ) = 18 * m := by exact_mod_cast h
+        have h' : (2 * k : ℤ) = 9 * m := by exact_mod_cast h
         omega
       · rintro ⟨q, rfl⟩
-        exact ⟨5 * q, by push_cast; ring⟩
-    exact Nat.dvd_antisymm (orderOf_dvd_of_pow_eq_one ((key 18).2 dvd_rfl))
+        exact ⟨2 * q, by push_cast; ring⟩
+    exact Nat.dvd_antisymm (orderOf_dvd_of_pow_eq_one ((key 9).2 dvd_rfl))
       ((key _).1 (pow_orderOf_eq_one _))
   · rw [isOfFinOrder_iff_pow_eq_one]
     rintro ⟨k, hk, h⟩
@@ -90,16 +90,18 @@ theorem table :
 
 /-- `grp.foundations.order-of-element#powers`: if `g` has order `n ≥ 1`, two powers of `g` are equal
 exactly when `n` divides the difference of the exponents; `10¹⁰⁰` leaves the remainder `4` modulo
-`7`; and `g¹⁰ = g²¹ = e` forces `g = e`. -/
+`7`; `g⁶ = g¹⁵ = e` forces the order of `g` to be `1` or `3`; and if `g` has infinite order, two powers
+of `g` are equal only if the exponents are. -/
 theorem powers {G : Type*} [Group G] (g : G) :
     (∀ n : ℕ, 1 ≤ n → orderOf g = n → ∀ k l : ℤ, g ^ k = g ^ l ↔ (n : ℤ) ∣ k - l) ∧
     10 ^ 100 % 7 = 4 ∧
-    (g ^ 10 = 1 → g ^ 21 = 1 → g = 1) := by
-  refine ⟨?_, by norm_num, fun h1 h2 => ?_⟩
+    (g ^ 6 = 1 → g ^ 15 = 1 → orderOf g = 1 ∨ orderOf g = 3) ∧
+    (¬ IsOfFinOrder g → ∀ k l : ℤ, g ^ k = g ^ l → k = l) := by
+  refine ⟨?_, by norm_num, fun h1 h2 => ?_, fun h k l e => injective_zpow_iff_not_isOfFinOrder.2 h e⟩
   · rintro n - rfl k l
     rw [orderOf_dvd_iff_zpow_eq_one, zpow_sub, mul_inv_eq_one]
   · have := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one h1) (orderOf_dvd_of_pow_eq_one h2)
-    exact orderOf_eq_one_iff.1 (Nat.dvd_one.1 (by simpa using this))
+    exact (Nat.dvd_prime Nat.prime_three).1 (by simpa using this)
 
 /-- `grp.foundations.order-of-element#prime-test`: if `gⁿ = e` with `n ≥ 1` and `g^(n/p) ≠ e` for
 every prime `p` that divides `n`, then `n` is the order of `g`, that is, the least `k ≥ 1` with

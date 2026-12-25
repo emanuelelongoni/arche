@@ -108,7 +108,7 @@ Between two photographs the wheel has made a quarter turn, whole turns not count
 +++ hint
 Try the answers $\tfrac14$ and $1\tfrac14$ for the turn. Double them, and halve them.
 +++
-Twice the turn is $\tfrac12$ or $2\tfrac12$ or $-1\tfrac12$. All these leave the valve at the bottom. Half the turn is $\tfrac18$ or $\tfrac58$. These differ by half a turn, and so there are two possible places, opposite each other. The question about the double has one answer. The question about the half has two, and nothing in the photographs decides between them.
+Twice the turn is $\tfrac12$ or $2\tfrac12$ or $-1\tfrac12$. All these leave the valve at the bottom. Half the turn is $\tfrac18$ or $\tfrac58$, whole turns not counted. These differ by half a turn, and so there are two possible places, opposite each other. The question about the double has one answer. The question about the half has two, and nothing in the photographs decides between them.
 :::
 
 The turns are real numbers, and they form a group $G = \mathbb{R}$ under addition. What does not count is the subgroup $N = \mathbb{Z}$. “A quarter, whole turns not counted” is the coset $\tfrac14 + \mathbb{Z}$, the set of all the turns that it may have been. These cosets are the elements of the quotient group $\mathbb{R}/\mathbb{Z}$, one for each position of the wheel. So $G/N$ is what is left of $G$ when the elements of $N$ count as nothing.
@@ -151,7 +151,7 @@ Take the moves of the tile, with the four turns as $N$. The four ways to turn it
 You have a group $G$ and some elements that you would like to count as nothing. What do you want from the new group? Say it without the word *coset*.
 :::
 
-Let $N$ be the set of these elements. One wants a group $Q$ and a homomorphism $\pi : G \to Q$ that sends the elements of $N$ to $e$, and no others. For what one does not want is to lose more than one asked for. And $Q$ should have no elements besides those that come from $G$. If $N$ is normal, then $g \mapsto gN$ fulfils them. And there is nothing else to choose from.
+Let $N$ be the set of these elements. One wants a group $Q$ and a homomorphism $\pi : G \to Q$ that sends the elements of $N$ to $e$, and no others. For what one does not want is to lose more than one asked for. And $Q$ should have no elements besides those that come from $G$. If $N$ is a normal subgroup, then $G/N$ with $g \mapsto gN$ does all this. And up to isomorphism there is nothing else to choose from.
 
 :::claim forced | Whoever forgets just $N$ gets $G/N$
 Let $\pi : G \to Q$ be a homomorphism onto a group $Q$, with kernel $N$. Then $N$ is normal, and there is exactly one map $\varphi : G/N \to Q$ with $\varphi(gN) = \pi(g)$ for all $g \in G$. It is an isomorphism.

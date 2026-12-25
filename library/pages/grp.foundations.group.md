@@ -155,16 +155,16 @@ A proof that uses only the three laws holds in every line of the table at once, 
 Suppose you want every equation $ax = b$ and every equation $ya = b$ to have a solution. What do you need? Try to solve $ax = b$, and write down each thing you use.
 :::
 
-To get rid of $a$, one multiplies by something that undoes it. So there must be inverses, and something that they lead to, which does nothing. And in between one has written $a^{-1}(ax) = (a^{-1}a)x$. These are the three laws. Each is used, and in the other direction nothing else is needed: if brackets do not matter and all these equations have solutions, then [there is an identity, and there are inverses](/atom/grp.foundations.division-characterisation). So a group is a non-empty set with an associative product in which one can always divide.
+To get rid of $a$, one multiplies by something that undoes it. So there must be inverses, and something that they lead to, which does nothing. And in between one has written $a^{-1}(ax) = (a^{-1}a)x$. These are the three laws. Each is used, and in the other direction nothing else is needed: if the set is not empty, brackets do not matter and all these equations have solutions, then [there is an identity, and there are inverses](/atom/grp.foundations.division-characterisation). So a group is a non-empty set with an associative product in which one can always divide.
 
 There is a second reason. Take any object, and all the ways to change it that can be undone and that keep what one cares about: the distances, the bed, the sum of two vectors. Doing one after another is again such a change, so is undoing one, and so is doing nothing. Brackets do not matter, since $(ab)c$ and $a(bc)$ both mean: first $c$, then $b$, then $a$. So the symmetries of anything form a group. And [every group arises in this way](/atom/grp.permutations.cayley).
 
-Now leave out the laws one at a time.
+Now change the laws one at a time.
 
-| What is missing | What happens |
+| What is changed | What happens |
 | --- | --- |
-| Brackets matter | Let $e$ do nothing, and let $aa = ab = ba = bb = e$. In this set of three elements $a$ has two inverses, $a$ and $b$. And $(aa)b = b$, but $a(ab) = a$ |
-| No inverses | The whole numbers under multiplication: $2x = 3$ has no solution, and $0x = 0y$ does not give $x = y$ |
+| Brackets may matter | Let $e$ do nothing, and let $aa = ab = ba = bb = e$. In this set of three elements $a$ has two inverses, $a$ and $b$. And $(aa)b = b$, but $a(ab) = a$ |
+| Inverses are not asked for | The whole numbers under multiplication: $2x = 3$ has no solution, and $0x = 0y$ does not give $x = y$ |
 | The laws only from the left: $ea = a$, and $a^{-1}a = e$ | Nothing is lost. [The other halves follow](/atom/grp.foundations.one-sided-axioms) |
 | $ea = a$ from the left, but $aa^{-1} = e$ from the right | Too little. On a set with two elements let $ab = b$ always. Each element is a left identity, and one cannot cancel on the right |
 | One more law: $ab = ba$ | The abelian groups. They are easier, but the permutations of three things are not among them |

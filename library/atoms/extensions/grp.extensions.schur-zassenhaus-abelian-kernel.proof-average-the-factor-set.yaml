@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof A of the Schur–Zassenhaus theorem: average the factor set.**
+  **Proof of the Schur–Zassenhaus theorem: average the factor set.**
 
   *Idea.* Choose any transversal of $A$ and measure its failure to be a subgroup by its factor set $f$. Summing $f$ over one variable gives $n f = dc$; dividing $c$ by $n$, which coprimality allows, gives the cochain that corrects the transversal into a complement. For conjugacy, the same division turns any derivation into a principal one.
 
@@ -68,6 +68,12 @@ annotations:
   packaging:
   - 'Direct and constructive: the complement is $\lbrace \iota(-c''(x))\, s(x) \rbrace$, and the conjugating
     element is $\iota(a'')$.'
+techniques:
+- atom: tech.average-over-the-group
+  citation: The factor set $f$ measures how far chosen representatives are from a subgroup. It is summed over the
+    quotient and divided by its order, which is prime to $|A|$. The result corrects the representatives.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.extensions.extension
   capability: interpret

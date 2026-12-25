@@ -67,7 +67,7 @@ readings:
     needs:
       first-rings/square-one: Elements with $e^2=e$, and why none but $1$ can be cancelled.
     helps:
-      division/what-remainders-keep: Dividing by a number modulo another number.
+      division/what-remainders-keep: There is a $k$ with $dk\equiv1$ modulo $c$ exactly if $d$ and $c$ have no common divisor greater than $1$. This is proved there, and it decides whether the multiples of $d$ on the clock with $dc$ hours have a one of their own.
     atoms: [ring.maps.subring-test, ring.cancel.corner, ring.cancel.multiples, ring.seq.fades-identity]
     shows:
       terms: [ring.seq.roman]
@@ -85,7 +85,7 @@ readings:
       ring.seq.sparse-identity: The sequences that are zero from some place on have no one either, by the same proof.
     leads:
       split-ring/idempotent: If $e$ commutes with everything, then $eRe=Re$ is not only a part but a factor of the ring, by [[ring.split.product]].
-      compact/what-can-added-space-make: The sequences with limit zero, together with all multiples of the constant sequence $1$ added to them, are the convergent ones. If the natural numbers get one more point at infinity, to which they converge, then these are the continuous functions on the larger space. Here this is checked for one space, and the page there says what adding a point does in general.
+      compact/what-can-added-space-make: The convergent sequences are those with limit $0$ and all multiples of $1,1,1,\dots$ added to them. They are the continuous functions on the natural numbers with one point added, to which $n$ converges. There one learns which spaces become compact by adding one point.
       semisimple/when-group-algebra-fall-apart: In the ring of a finite group over a field whose characteristic does not divide the order of the group, idempotents cut out the pieces. Over the complex numbers they are found with characters.
     note: >-
       It starts from the first page, from the elements with $e^2=e$, and the spine does not need it. But who has read it will recognise $1-ba$ on the page about one-sided inverses. The wrong turn is "$e\cdot e=e=e\cdot1$, cancel $e$, so $e=1$". The reader has learnt on the first page to stop at the word cancel: $6\cdot5=0$ modulo ten. The proof that teaches most shows that the sequences with limit zero have no one: test the candidate on the sequence that is $1$ at
@@ -108,8 +108,8 @@ readings:
     needs:
       first-rings/square-one: Zero divisors, units, and the map $x\mapsto ax$ that is injective when $a$ can be cancelled.
     helps:
-      homs/kernels: All nonempty fibres of an additive map have the size of its kernel. The page can prove this in a line.
-      fibres/equal-cosets: The same count for the cosets of a subgroup.
+      homs/kernels: The map $y\mapsto ya$ respects sums. So each of its nonempty fibres is a copy of its kernel, the set of all $y$ with $ya=0$, and has the same size. There this is shown for every homomorphism of groups.
+      fibres/equal-cosets: The elements $k$ of a ring with $ka=0$ form a subgroup for the addition, and all $y$ with one and the same product $ya$ form a coset of it. All cosets have the same size, and so every value $ya$ is taken equally often.
     atoms: [ring.cancel.finite-sides, ring.residues.annihilator, ring.residues.finite-domain, ring.residues.prime-field, ring.cancel.few-divisors]
     shows:
       proofs: [ring.cancel.finite-sides.proof, ring.cancel.few-divisors.proof]
@@ -143,12 +143,12 @@ readings:
     needs:
       first-rings/square-one: Cancelling and zero divisors, now with a left and a right side.
       ring-actions/what-is-a-ring: The linear maps of a space form a ring, and in a product the right factor acts first.
-      basis/when-family-give-every-vector: Linear independence, for the theorem on all such pairs.
+      basis/when-family-give-every-vector: If $ab=1$ and $ba\ne1$ in an algebra over a field, the products $b^ia^j$ with $i,j\ge0$ are linearly independent. So each sum of multiples of them has only one list of coefficients, and these can be read off.
       dimension/how-one-basis-exchanged-for: In a space of finite dimension only finitely many vectors can be independent.
     helps:
       first-rings/what-finite-ring-know-by: There the two sides cannot come apart, and one sees what finiteness did.
       maps/undo: For maps of sets, having a one-sided inverse means to be injective or to be onto, apart from one case with an empty set.
-      basis/what-may-map-on-basis: A linear map may be given on a basis, used in the last step of the theorem.
+      basis/what-may-map-on-basis: If $ab=1$ and $ba\ne1$ in an algebra over a field, the products $b^ia^j$ are a basis of the algebra that $a$ and $b$ generate. So for another such pair $a',b'$ there is exactly one linear map with $b^ia^j\mapsto b'^ia'^j$.
       riemann-integral/why-area-slope-inverse-each: Why integrating and then differentiating gives the function back.
     atoms: [ring.units.left-divisor, ring.cancel.many-inverses, ring.cancel.one-shift, ring.units.superdiagonal]
     shows:
@@ -164,7 +164,7 @@ readings:
       ring.divisors.mixed-sides: Zero divisors on one side in a ring in which $ab=1$ gives $ba=1$. A problem.
       ring.equal-columns.right-identities: Many right identities, in a system without a one. A problem on the page about parts with a one of their own.
     leads:
-      operator-algebras/what-one-isometry-generate: Coburn's theorem [[ana.cstar.coburn]] says the same of an isometry that is not onto, for algebras closed under limits. The two statements have one form, and the algebra here does not prove the analysis there.
+      operator-algebras/what-one-isometry-generate: Let $b$ be a linear map of a complex Hilbert space that keeps all lengths and is not onto, and $a$ its adjoint. Then $ab=1$ and $ba\ne1$. By [[ana.cstar.coburn]] the algebras that such pairs generate, closed under limits, are all isomorphic.
       rank/when-map-computed-from-another: A linear map that is onto has a right inverse, and one that is injective has a left inverse. In finite dimension the two kinds of map differ in the shape of their matrices, and for square matrices they are the same.
       noetherian/what-finite-generation-give: In a ring in which every increasing chain of right ideals stops, $ab=1$ gives $ba=1$. This is the last part of the problem that closes the page. Right ideals are meant here. For two-sided ideals, of which that page speaks, it is false.
     note: >-
@@ -192,8 +192,8 @@ readings:
       ring-actions/what-is-a-ring: Matrices over a ring and their products.
     helps:
       first-rings/what-one-sided-inverse-allow: An inverse on one side may fail on the other. Here both sides are checked.
-      series-memory/when-series-multiply: What the product of two power series is.
-      graph-means/when-can-one-go: Paths in a graph, here with a direction on each edge.
+      series-memory/when-series-multiply: The inverse of $1-x-x^2$ has the coefficients $1,1,2,3,5,8,\dots$ There these numbers count the rows of coins of $1$ and $2$ cents that are worth $n$ cents, and the powers in $1+g+g^2+\cdots$ with $g=x+x^2$ belong to the numbers of coins.
+      graph-means/when-can-one-go: A walk with $n$ steps among $n$ points repeats a point. In a graph one cuts out the piece between the two visits to shorten the walk. Along arrows without round trips there is no such piece, so every walk has fewer than $n$ steps.
     atoms: [ring.divisors.geometric-inverse, ring.cancel.paths, ring.seq.series.unit]
     shows:
       terms: [ring.seq.series]
@@ -202,7 +202,7 @@ readings:
       ring.seq.series.ring: That the power series form a ring is shown where they are used to count.
     leads:
       generating/what-recursion-as-function: A recursion with constant coefficients says that a series times a polynomial with the constant term $1$ is a polynomial. Dividing solves it, as for the ways to climb a staircase.
-      operators/maps-as-points: For bounded linear maps of a complete normed space the sum converges if the norm of $a$ is less than one, and then it is the inverse of $1-a$. Here no size is needed, only that the sum stops, or stops in each coefficient.
+      operators/maps-as-points: In a complete normed space $1+a+a^2+\cdots$ converges to the inverse of $1-a$ if the bounded linear map $a$ has a norm less than $1$. There the series $1+a+\tfrac{a^2}2+\tfrac{a^3}6+\cdots$ is studied, which converges for every bounded $a$.
       approximations/digits-to-the-left: Modulo $2^k$ a power of $2$ is zero, so $1+2+4+\cdots+2^{k-1}$ is the inverse of $1-2$, that is, $-1$. In the $2$-adic numbers the endless sum is $-1$.
       first-rings/two-orders: What if the sum has no meaning at all?
     note: >-
@@ -226,7 +226,7 @@ readings:
       first-rings/sum-without-end: The inverse of $1-a$ as a sum.
       first-rings/what-one-sided-inverse-allow: The products $ab$ and $ba$ can differ, and $ab$ may be a unit when $ba$ is not.
     helps:
-      invariant/which-lines-map-keep: Eigenvalues and eigenvectors, for the problem that closes the page.
+      invariant/which-lines-map-keep: Let $a$ and $b$ be linear maps of a space to itself, and $abx=\lambda x$ with $\lambda\ne0$ and $x\ne0$. Then $bx\ne0$ and $ba(bx)=\lambda\,bx$. So $b$ carries eigenvectors of $ab$ to eigenvectors of $ba$, with the same eigenvalue.
     atoms: [ring.noncomm.unit-one-minus, ring.cancel.rectangular]
     shows:
       proofs: [ring.noncomm.unit-one-minus.proof, ring.cancel.rectangular.proof]
@@ -271,7 +271,7 @@ readings:
       ring.characteristic.finite: A line in the text.
       ring.product-of-multiples: The rule $(ma)(nb)=(mn)(ab)$, used in the calculation with angles and shown there.
     leads:
-      best-solution/one-object-answers: There is exactly one ring homomorphism from the integers to any ring, $k\mapsto k1$, and the characteristic says what it sends to zero. The integers are an initial object among the rings.
+      best-solution/one-object-answers: A ring homomorphism from the integers has no choice, it sends $k$ to $k1$. A group homomorphism from the integers may send $1$ to any element $g$, and then $k$ goes to $g^k$. So there the integers answer the question "give me an element".
       seen-from-below/a-space-with-a-product: A finite field contains the $p$ multiples of $1$ and is a vector space over them. So the number of its elements is a power of $p$, by [[ring.multiple.field-size]].
       first-rings/wrong-formula: In characteristic $3$ a formula is right that costs a mark at school.
     note: >-

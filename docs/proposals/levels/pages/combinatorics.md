@@ -24,7 +24,7 @@ To match a set with an initial piece of the whole numbers. The last number used 
    - *Afterwards the reader can* count a set by the fibres of a map out of it
    - *Afterwards the reader can* match an infinite set with a proper part of itself, and say why no finite set can be matched like that
    - *Leads to* [In how many ways can one choose?](#counting-means): Fibres of equal size turn a sum into a product.
-   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The same rule of fibres, and now a group makes them equal. The theorem carries over word for word.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Send each element of a finite group to its coset by a subgroup. The fibres are the cosets, and all have as many elements as the subgroup. So the order of the group is the order of the subgroup times the number of cosets.
    - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): The numbers from 0 to 35 with their remainders by 4 and 9 stand for pairs. What makes something as good as a set of pairs?
    - *Leads to* [What does new information do to a chance?](probability.md#independence): If finitely many cases are equally likely, a probability is a quotient of two counts.
    - *For the writer:* Used from elsewhere: maps, composition, injective, surjective and bijective maps, and induction. Lane w1 defines them in the first words of sets; link that reading once it is on the base branch, and until then say each in half a line. The picture has the map from three points to four places with the values 2, 1, 3. The places 3 and 4 are exchanged, and then the last point and the last place are taken away. The counts of a set are a torsor under the permutations of the numbers; say it in one sentence and lead to the reading on torsors. For infinite sets use the whole numbers with $n\mapsto n+1$, which matches them with a proper part, and not the group in the second half of the witness. The proof of the second rule breaks at its first sentence, "by a count of $B$": an infinite set has none. Of the technique show only its first section.
@@ -40,6 +40,9 @@ To match a set with an initial piece of the whole numbers. The last number used 
    - *Leads to* [How often is the winner ahead all the time?](#count-first): In how many orders can votes be counted so that the winner leads all the time? Not every question on words is answered letter by letter.
    - *Leads to* [How do indices multiply and intersect?](groups.md#index): Fibres of fibres. If one forgets in two steps, the sizes are multiplied, and so are the indices along a chain of subgroups.
    - *Leads to* [How do you count orbits when the stabilisers differ?](groups.md#orbit-counting): When a group confuses things and the fibres differ in size, one takes the mean number of fixed points. The theorem repairs the failed division.
+   - *Leads to* [How do two counts of one thing prove something?](#count-first): Identities between these numbers, each proved by counting one set twice.
+   - *Leads to* [How do indices multiply and intersect?](groups.md#index): If one forgets in two steps, and in each step all fibres have the same size, then these sizes are multiplied. For subgroups $K \le H \le G$ each coset of $H$ consists of $[H:K]$ cosets of $K$, so $[G:K] = [G:H]\,[H:K]$.
+   - *Leads to* [How do you count orbits when the stabilisers differ?](groups.md#orbit-counting): Two scoops of two flavours give $4$ words but $3$ cups. Exchanging the places leaves $2$ words unchanged, doing nothing leaves $4$, and the mean is $3$. For a finite group acting on a finite set this mean is the number of orbits.
    - *For the writer:* Used from elsewhere: commuting elements of a ring; numbers are enough at a first reading. Show comb.count.binomial after the count of arrangements, on which its formula rests, and leave out its last two sentences, on elements of a field. In stars and bars the letters $n$ and $k$ are exchanged against the selections; say so. The technique of successive choices needs that the number of possibilities does not depend on the earlier choices; the pairs $i<j$ from $1,2,3$ show it. The page tells the problems x.comb.tally.letters and x.comb.tally.compositions in its own words, whose second part is solved by matching a set with itself. The picture is a table with two rows and two columns, order or not and repetition or not, with the case of two letters drawn in each field, and with threads from the words to the selections that show the sizes 1, 2, 1.
 3. **What does one learn by counting the same thing twice?** **Exists:** `dev.comb.tally.double-count.two-ways`. 3 atoms.
    - *Answer:* That a statement about rows is a statement about columns. The marks in a table have one total, however one goes through them. So two averages belong together. If every row has at least $a$ marks and every column at most $b$, the numbers of rows and columns are bound to each other. And some column has at least the average. If there are more objects than boxes, this last remark is the pigeonhole principle.
@@ -94,8 +97,8 @@ Everything, since the sequence is its list of coefficients. What one gains is an
    - *Afterwards the reader can* remove a constant right side by a well chosen solution
    - *Afterwards the reader can* recognise a repeated root, and say what the solutions are then
    - *Needs* [What happens to objects when their series are multiplied?](#series-memory): The inverse of a series, for the fraction that belongs to a recurrence.
-   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): The solutions with a right side form a torsor. Choosing one of them as origin removes the right side.
-   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): Forgetting the first term is a linear map of the space of solutions to itself, and the geometric sequences are its eigenvectors. The roots are the eigenvalues.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): No solution of $a_n = 2a_{n-1} + 1$ is marked as zero, but any two differ by a solution of $h_n = 2h_{n-1}$. So the solutions are a torsor. Choose one of them as origin, and the $1$ is gone.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): On the sequences with $a_n = a_{n-1} + a_{n-2}$, forgetting the first term is a linear map. Its eigenvectors are the geometric sequences, and their ratios solve $\lambda^2 = \lambda + 1$. So there are two eigenvalues over the real numbers and none over the rational ones.
    - *For the writer:* Used from elsewhere: a field, linear maps between spaces of finite dimension, and that an injective one between spaces of equal dimension is surjective. In small cases, $r=2$, one can solve the two equations by hand; do so for the Fibonacci numbers first. Say "torsor" only after the sentence on differences, and explain it there: a set on which a group acts so that exactly one element carries any given point to any other. In the theorem on fractions the polynomial $Q$ is the characteristic polynomial read backwards, so the $\lambda_i$ are its roots, provided that $c_r\ne0$. Take real or complex numbers for the field $K$. In the proof the rule of sums in Pascal's triangle is used once; say it. Putting a number for $X$ is allowed there after multiplying by the denominators, because then both sides are polynomials. Show it with $Q=(1-X)^2$ and the series $\sum(n+1)X^n$ before the general proof, whose third step needs partial fractions and dimension and may be folded. Problem: x.comb.genfun.push. The picture shows the plane of the two initial values $(a_0,a_1)$ for the recurrence of Fibonacci, with the two lines of geometric solutions in the directions $(1,\varphi)$ and $(1,\psi)$, and the point $(0,1)$ as $\frac1{\sqrt5}(1,\varphi)-\frac1{\sqrt5}(1,\psi)$.
 3. **What changes when the objects have names?** **Exists:** `dev.comb.genfun.labelled.names-change`. 4 atoms.
    - *Answer:* The size $n$ is now a set of $n$ different elements, and a pair of objects must also share out the elements. There are $\binom nk$ ways to do this, and dividing the coefficients by $n!$ hides exactly these numbers in the product. The derivative adds one new element. In this way partitions into blocks and permutations are counted by short equations.
@@ -373,11 +376,11 @@ A finite set with a relation that is symmetric and never holds between a point a
    - *Needs* [When can one get from every point to every other?](#graph-means): Walks, closed walks, and that a function with the same value at neighbours is constant on a connected graph.
    - *Needs* [How few lines hold everything together?](#graph-means): Spanning trees and the number of their edges.
    - *Helped by* [How few colours keep neighbours apart?](#graph-means): The theorem on odd cycles is the case of a group with two elements.
-   - *Helped by* [What prevents a system from being solvable?](linear.md#elimination): Heights are the solutions of a system of linear equations, and a bad round trip is a combination that contradicts itself.
-   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Heights are determined up to the choice of a zero.
-   - *Leads to* [What does a section fail by?](groups.md#cocycle): There a value is given for every pair of elements of a group, and one asks whether it comes from a function of single elements. Again a choice can be improved, and what no choice removes is the answer.
+   - *Helped by* [What prevents a system from being solvable?](linear.md#elimination): Each edge of a graph says how much higher its end is than its beginning. To find heights is to solve one linear equation for each edge. If the signs along a round trip add up to $s \ne 0$, these equations add up to $0 = s$.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): If the differences on a connected graph come from heights, one may choose the height of one vertex, and all others follow. Without this choice only differences have a meaning, as for points of a line on which no origin is marked.
+   - *Leads to* [What does a section fail by?](groups.md#cocycle): Choose an element above each element of a quotient group. If the normal subgroup is abelian, the errors $f(x,y)$ of products may come from a function $c$ of single elements, as signs $d(x,y)$ come from heights. Then a better choice removes them.
    - *Leads to* [How does one measure the angle along a path?](topology.md#loops-first): The angle along a path is a sum of small differences, and around a hole it need not return to its beginning.
-   - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): Heights exist near every place and are fixed up to a constant. What the constants do on the way around decides whether they fit together.
+   - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): On a tower where all four signs say $4$ steps up, heights fit at every corner and not all around. In the same way a holomorphic function without zeros has a logarithm near each point, but perhaps none on the whole region.
    - *For the writer:* Asked for in issue 1582 as the first reading for the page of the day "right everywhere, wrong as a whole". The problem on mountain huts in the reading on trees proves the first theorem for closed walks and numbers. New here are cycles, any abelian group, the number of tests with its sharpness, and the hole. Values in a group that is not abelian are left to the assignment "Notes that must fit together". Problems: x.comb.heights.rates, x.comb.heights.camps, x.comb.heights.cube.
 
 <a id="graphs-first"></a>
@@ -396,7 +399,7 @@ A finite set with a relation that is symmetric and never holds between a point a
 
 1. **What do greedy colours cost?** 6 atoms.
 2. **Can a graph need many colours without a reason one can see?** 4 atoms.
-   - *Needs, traced:* [What do greedy colours cost?](#colouring) · [What do combinatorial coverings of a sphere prove?](topology.md#degree) · [Why may expectations always be added?](probability.md#independence)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [What do greedy colours cost?](#colouring) · [What do combinatorial coverings of a sphere prove?](topology.md#degree)
 3. **What does the chromatic polynomial count?** 4 atoms.
    - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 
@@ -459,7 +462,7 @@ Large structures contain small orderly ones.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence)
 2. **What if bad events hardly depend on each other?** 3 atoms.
 3. **What else can chance be made to do?** 4 atoms.
-   - *Needs, traced:* [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
 
 <a id="algebra-counts"></a>
 
@@ -501,4 +504,4 @@ Designs, codes, squares.
 1. **Can votes be added up fairly?** 4 atoms.
 2. **What is a stable bargain?** 6 atoms.
 3. **What makes honesty pay?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Why may expectations always be added?](probability.md#independence) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [May one integrate in either order?](analysis.md#limit-integral)

@@ -23,6 +23,13 @@ source:
   original: true
 references: []
 proves: ana.deriv.chain
+techniques:
+- atom: tech.linearise
+  citation: Near $y=g(x)$ the function $f$ is replaced by $f(y)+f'(y)k$ with an error that is small against $k$.
+    With $k=g(x+h)-g(x)$ the slopes multiply and the error disappears.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.deriv.derivative
   capability: apply

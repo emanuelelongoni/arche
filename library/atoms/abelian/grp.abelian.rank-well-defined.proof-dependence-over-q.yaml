@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the rank theorem: $n + 1$ vectors of $\mathbb{Z}^n$ satisfy a relation.**
+  **Proof of the rank theorem: $n + 1$ vectors of $\mathbb{Z}^n$ satisfy a relation.**
 
   *Idea.* $\mathbb{Z}^n$ sits inside the vector space $\mathbb{Q}^n$ of dimension $n$, where any $n + 1$ vectors are linearly dependent. Clearing denominators turns a rational relation into an integer one. So an independent subset of $\mathbb{Z}^n$ has at most $n$ elements, and the rank is the largest size of an independent subset.
 
@@ -11,7 +11,7 @@ body: |-
 
   *Step 2.* An isomorphism carries independent sets and lists to independent sets and lists, since it carries a relation to a relation with the same coefficients and back. So in any group isomorphic to $\mathbb{Z}^n$, every independent subset has at most $n$ elements, and every independent list at most $n$ entries.
 
-  *Conclusion.* Let $F$ have a basis $b_1, \dots, b_n$, so $F \cong \mathbb{Z}^n$ by consequence 1 of [[grp.abelian.free-abelian-universal-property]], and let $B'$ be another basis. A basis is independent, so by Step 2 every finite subset of $B'$ has at most $n$ elements; hence $B'$ is finite, with $m \le n$ elements. Now $F \cong \mathbb{Z}^m$ by consequence 1 again, and $b_1, \dots, b_n$ is an independent subset of $F$ with $n$ elements, so $n \le m$ by Step 2. Hence $m = n$. The statement about $\mathbb{Z}^n \cong \mathbb{Z}^m$ follows as in Proof A. $\blacksquare$
+  *Conclusion.* Let $F$ have a basis $b_1, \dots, b_n$, so $F \cong \mathbb{Z}^n$ by consequence 1 of [[grp.abelian.free-abelian-universal-property]], and let $B'$ be another basis. A basis is independent, so by Step 2 every finite subset of $B'$ has at most $n$ elements; hence $B'$ is finite, with $m \le n$ elements. Now $F \cong \mathbb{Z}^m$ by consequence 1 again, and $b_1, \dots, b_n$ is an independent subset of $F$ with $n$ elements, so $n \le m$ by Step 2. Hence $m = n$. The statement about $\mathbb{Z}^n \cong \mathbb{Z}^m$ follows as in the counting proof. $\blacksquare$
 source:
   path: lessons/groups/abelian/09-free-abelian.md
   first: 231

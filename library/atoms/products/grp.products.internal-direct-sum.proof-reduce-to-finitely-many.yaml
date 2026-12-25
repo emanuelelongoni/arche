@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the theorem on internal direct sums: reduce to finitely many members.**
+  **Proof of the theorem on internal direct sums: reduce to finitely many members.**
 
   *Idea.* Any one identity in $G$ mentions only finitely many members, and for finitely many members the recognition theorem for $n$ factors applies inside the subgroup they generate.
 
@@ -53,6 +53,12 @@ annotations:
     and for (d) Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
   packaging:
   - Direct; each identity is moved into a finite piece $G_F$, where it is settled.
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: Two expressions of one element name only finitely many members of the family. In the subgroup that these
+    members generate the theorem for finitely many factors holds, and it gives uniqueness.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.finite-internal-product-multiplication-isomorphism
   capability: apply

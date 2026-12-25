@@ -25,6 +25,20 @@ source:
   original: true
 references: []
 proves: lin.spectral.real-spectral
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Among the unit vectors, $u$ is one where $\langle Tu,u\rangle$ is largest. If $Tu$ were not a multiple
+    of $u$, a small step from $u$ in some direction would give a larger value.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.split-off-one-piece
+  citation: The line of the eigenvector $u$ is taken away. Its orthogonal complement is invariant, and $T$ is self-adjoint
+    there too, in one dimension less.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: lin.spectral.self-adjoint-real
   capability: apply

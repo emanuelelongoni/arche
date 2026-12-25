@@ -1,0 +1,24 @@
+id: nt.places.even-sets
+kind: statement
+cluster: nt-places
+status: draft
+title: Exactly the even sets of places occur
+gist: A conic fails at an even number of places, and any finite even set of places is the set where some conic fails.
+body: For rational numbers $a,b\ne0$ let $S(a,b)$ be the set of all places $v$ at which $z^2=ax^2+by^2$ has only
+  the solution $(0,0,0)$ in $\mathbb Q_v$. A set $S$ of places is $S(a,b)$ for some $a,b$ if and only if $S$ is
+  finite and has an even number of elements.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: nt.quadratic.symbol
+  capability: read
+  reason: The places where the equation fails are those with the symbol -1.
+- atom: nt.quadratic.product
+  capability: read
+  reason: It gives one half of the statement.
+relations:
+- relation: generalises
+  target: nt.quadratic.product
+  reason: The product formula is the only condition on the signs.

@@ -1,0 +1,38 @@
+id: prob.independence.false-primes.witness
+kind: witness
+cluster: prob-independence
+status: draft
+title: One to four
+gist: Among the first four numbers there are even ones and a multiple of three, but no number is both.
+body: |-
+  Let $N=4$, $p=2$ and $q=3$. The even numbers $2,4$ have the chance $\frac12$, and $3$ has the chance $\frac14$. No number up to $4$ is a multiple of $6$. So the chance of both events is $0$, and not $\frac18$.
+
+  *What is true*
+
+  If $N$ is a multiple of $pq$, the events are independent, since exactly $\frac N{pq}$ of the numbers are multiples of both. One may also use [[prob.independence.subgroups]] for the multiples of $p$ and of $q$ among the remainders modulo $N$. But for no $N\ge3$ does this work for all prime numbers up to $N$ at once. There is a prime number $q>2$ with $\frac N2<q\le N$: for $N=3$ take $3$, and for $N\ge4$ use [[nt.primes.bertrand]] for the integer part of $\frac N2$. Its only multiple in the list is $q$ itself, which is odd. So the events for $2$ and $q$ have positive chances and exclude each other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.independence.false-primes
+requires:
+- atom: prob.independence.false-primes
+  capability: read
+  reason: A small case with one multiple of three is put into it.
+- atom: prob.independence.subgroups
+  capability: apply
+  reason: It explains why the claim holds if the end of the list fits.
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: There is always a prime number in the upper half of the list.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/FalsePrimes.lean
+  declaration: Arche.Lessons.Next.N12Independence.FalsePrimes.falsePrimes
+  scope: 'The claim is refuted by N = 4, p = 2, q = 3 with the chances 1/2, 1/4 and 0. Also proved: independence
+    if pq divides N, by the count N/(pq) and a second time by the subgroups of multiples among the remainders modulo
+    N; and for every N ≥ 3 a prime number q in the upper half of the list whose event excludes that of 2 (lemma
+    never_all). Bertrand''s postulate is taken from Mathlib; the case N = 3, where it can give the prime number
+    2, is treated separately with q = 3.'

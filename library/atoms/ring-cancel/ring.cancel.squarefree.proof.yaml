@@ -22,6 +22,14 @@ source:
   original: true
 references: []
 proves: ring.cancel.squarefree
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: Each prime $q$ that divides $n$ is shown by itself to divide the characteristic $c$. As $n$ is a product
+    of different primes, all together give $n\mid c$, and so $c=n$.
+  distance: 2
+  span:
+  - s2
+  - s3
 requires:
 - atom: ring.characteristic.divisibility
   capability: apply

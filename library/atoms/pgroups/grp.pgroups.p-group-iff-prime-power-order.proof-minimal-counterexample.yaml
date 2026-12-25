@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the harder direction: a smallest counterexample and the class equation.**
+  **Proof of the harder direction: a smallest counterexample and the class equation.**
 
   *Idea.* An abelian group whose elements have $p$-power order is the image of a product of cyclic $p$-groups, so its order divides a power of $p$. A non-abelian counterexample of least order would have every proper subgroup a $p$-group, so every non-central class would have size divisible by a forbidden prime $q$, and the class equation would push $q$ into $|Z(G)|$.
 
@@ -47,6 +47,12 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.homs.first-isomorphism]], [[grp.actions.class-equation]]; not [[grp.actions.cauchy]].'
   packaging:
   - Minimal counterexample (induction on $|G|$), with the abelian case done first and directly.
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: In a counterexample $G$ of least order all proper subgroups have $p$-power order. In the class equation
+    a prime $q\ne p$ then divides each class size above $1$, and so also the order of the centre.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply

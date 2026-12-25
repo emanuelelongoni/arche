@@ -3,22 +3,22 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 3: the image contains both factors.**
+  **Proof of part 3: the image contains both factors.**
 
   *Idea.* Instead of solving for an element, look at the images of $N$ and of $M$ under $\varphi$: they are the two factors of the product, and a subgroup containing both factors is everything.
 
-  Take part 1 and the homomorphism $\varphi(g) = (gM, gN)$, with kernel $M \cap N$, from Proof A. The image $\operatorname{im} \varphi$ is a subgroup of $G/M \times G/N$. For $n \in N$, $\varphi(n) = (nM, N)$. By [[grp.homs.restriction-of-projection]], part 3, applied to the subgroup $N$ and the normal subgroup $M$, every coset of $M$ contained in $NM$ is $nM$ for some $n \in N$; since $NM = G$, every coset of $M$ in $G$ is of this form. So $\operatorname{im} \varphi$ contains $(aM, N)$ for every $a \in G$. Exchanging the roles, it contains $(M, bN)$ for every $b \in G$. It is closed under products, so it contains $(aM, N)(M, bN) = (aM, bN)$. Hence $\varphi$ is surjective, and the first isomorphism theorem finishes as before. $\blacksquare$
+  Take part 1 and the homomorphism $\varphi(g) = (gM, gN)$, with kernel $M \cap N$, from the element-solving proof. The image $\operatorname{im} \varphi$ is a subgroup of $G/M \times G/N$. For $n \in N$, $\varphi(n) = (nM, N)$. By [[grp.homs.restriction-of-projection]], part 3, applied to the subgroup $N$ and the normal subgroup $M$, every coset of $M$ contained in $NM$ is $nM$ for some $n \in N$; since $NM = G$, every coset of $M$ in $G$ is of this form. So $\operatorname{im} \varphi$ contains $(aM, N)$ for every $a \in G$. Exchanging the roles, it contains $(M, bN)$ for every $b \in G$. It is closed under products, so it contains $(aM, N)(M, bN) = (aM, bN)$. Hence $\varphi$ is surjective, and the first isomorphism theorem finishes as before. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/12-simple-groups.md
   first: 333
   last: 344
 cited_uses:
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
-    homomorphism $\varphi$ from Proof A.'
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
+    $\varphi$ from the element-solving proof.'
 - atom: grp.homs.restriction-of-projection
-  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
-    homomorphism $\varphi$ from Proof A.'
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
+    $\varphi$ from the element-solving proof.'
 proves: grp.homs.quotient-by-intersection-of-normal-factors
 scope_review: reconciled
 references:
@@ -26,18 +26,24 @@ references:
 - grp.homs.restriction-of-projection
 annotations:
   uses_note:
-  - '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
-    $\varphi$ from Proof A.'
+  - '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism $\varphi$
+    from the element-solving proof.'
   packaging:
   - Direct.
 requires:
 - atom: grp.homs.restriction-of-projection
   capability: apply
-  reason: Use every quotient coset's representative in the other factor to place each coordinate factor inside
-    the image.
+  reason: Use every quotient coset's representative in the other factor to place each coordinate factor inside the
+    image.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: Use closure of the image under multiplication to reach all pairs from the two coordinate factors.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Deduce the product isomorphism from surjectivity and the kernel computed in the common argument.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/MaximalNormalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.MaximalNormalSubgroups.quotient_by_intersection
+  scope: 'For normal subgroups M and N whose set product is G, there is an isomorphism from G/(M ∩ N) to G/M × G/N
+    that sends the coset of g to the pair of its cosets. Surjectivity is proved as in the prose: the image contains
+    both factors and is closed under products. The first isomorphism theorem is Mathlib''s.'

@@ -1,0 +1,34 @@
+id: top.finite.induction
+kind: statement
+cluster: top-finite
+status: draft
+title: Induction on a compact space
+gist: What holds near every point, for smaller sets and for unions of two sets holds for a compact space as a whole,
+  and for no other spaces is this always so.
+body: |-
+  Let $X$ be a set. A family $\mathcal P$ of subsets of $X$ is an *ideal of subsets* if
+
+  - $\varnothing\in\mathcal P$,
+  - every subset of a member is a member, and
+  - the union of two members is a member.
+
+  The set $X$ itself may be a member. Now let $X$ be a topological space and $K\subseteq X$. The following are equivalent.
+
+  (a) $K$ is compact.
+
+  (b) Every ideal of subsets of $X$ that contains for each point $x\in K$ some open set around $x$ also contains $K$.
+
+  So to prove something for a whole compact set $K$, one checks three things. It is true for the empty set and for all subsets of a set for which it is true. It is true for a union of two sets if it is true for both. And each point of $K$ has an open set around it for which it is true.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Compactness is the finite choice from any covering by open sets.
+relations:
+- relation: illuminates
+  target: top.filters.compact-tests
+  reason: The complements of the sets of an ideal form a filter, and (b) says for K = X that every proper filter
+    has a cluster point.

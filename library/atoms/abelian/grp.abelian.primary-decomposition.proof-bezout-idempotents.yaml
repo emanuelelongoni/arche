@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the primary decomposition: one Bezout identity for all the primes.**
+  **Proof of the primary decomposition: one Bezout identity for all the primes.**
 
   *Idea.* The numbers $q_i = n / p_i^{e_i}$ have no common prime factor, so $1 = \sum_i c_i q_i$. Raising $a$ to both sides splits $a$ into the pieces $a^{c_i q_i}$, and the $q_i$-th powers then separate the pieces.
 
@@ -54,6 +54,12 @@ annotations:
     for part 2 also unique factorisation of integers.'
   packaging:
   - Direct; existence and uniqueness separately.
+techniques:
+- atom: tech.split-the-one
+  citation: The numbers $q_i=n/p_i^{e_i}$ have no common prime factor, so $1=\sum c_iq_i$. Then $a$ is the product
+    of the powers $a^{c_iq_i}$, and the order of each is a power of one prime.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.abelian.primary-component-properties
   capability: apply

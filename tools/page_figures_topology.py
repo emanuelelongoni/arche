@@ -156,3 +156,63 @@ with Fig("roof-boxes", 158) as f:
     f.path(f"M14 {n1(up(2))}L206 {n1(up(2))}", "h", ' stroke-dasharray="3 4"')
     f.path(f"M14 {n1(up(2.5))}L206 {n1(up(2.5))}", "x")
     f.text(229, up(2) + 5, "2 m", size=13); f.text(229, up(2.5) + 5, "2.5 m", size=13)
+
+# Time across, position up: your way, and cars with a steady speed that are level with you now.
+with Fig("overtaking", 168) as f:
+    you = lambda t: .9 * t + .32 * t * t + .1 * t ** 3
+    at = lambda t, p: (112 + 74 * t, 82 - 40 * p)
+    for b in (0, .45, 1.65, 2.6):
+        t = min(1.25, 1.75 / b) if b else 1.25
+        f.line(*at(-t, -b * t), *at(t, b * t), "h")
+    curve(f, [at(-1.25 + i * 2.5 / 80, you(-1.25 + i * 2.5 / 80)) for i in range(81)], "x")
+    f.dot(112, 82)
+    f.line(14, 156, 218, 156, "h"); f.line(112, 152, 112, 160)
+    f.text(112, 146, "now", size=13); f.text(234, 160, "time", size=12)
+
+# A bent curve under a glass that enlarges five times, and again five times.
+with Fig("zoom", 104) as f:
+    g = lambda x: .75 * x + .5 * x * x - .28 * x ** 3
+    for i, z in enumerate((1, 5, 25)):
+        cx = 44 + 84 * i
+        f.raw(f'<circle class="h" cx="{cx}" cy="50" r="36"/>')
+        ps = [(u / 200, z * g(u / 200 / z)) for u in range(-200, 201)]
+        curve(f, [(cx + 36 * u, 50 - 36 * v) for u, v in ps if u * u + v * v <= 1])
+        f.dot(cx, 50, "a", 3)
+        f.text(cx, 101, ("", "5 ×", "25 ×")[i], size=12)
+
+# A disc, and the ring that is added when the radius grows.
+with Fig("ring", 124) as f:
+    f.raw('<circle class="wash" cx="66" cy="62" r="54"/><circle class="c" cx="66" cy="62" r="46"/>')
+    f.line(66, 62, 112, 62); f.text(88, 56, "_r_")
+    f.path("M138 58h108l-6 8h-96z", "wash"); f.path("M144 66h96", "l")
+    f.text(192, 86, "2π_r_"); f.text(192, 50, "2π(_r_ + _h_)")
+
+# A lamp that goes on: the moment of the change belongs to the time before or to the time after.
+with Fig("lamp", 112) as f:
+    for y, first in ((34, False), (86, True)):
+        f.line(14, y, 242, y, "h")
+        f.path(f"M14 {y}H128", "l", THICK); f.path(f"M128 {y}H242", "x", THICK)
+        f.text(66, y - 10, "off", size=13); f.text(190, y - 10, "on", size=13)
+        if not first:
+            f.dot(128, y, "a", 4.4)
+        else:
+            f.path(f"M128 {y}h.01", "x", ' style="stroke-width:9;stroke-linecap:round"')
+
+# Open sets that lead from one point to another.
+with Fig("stepping-stones", 124) as f:
+    stones = ((40, 82, 30), (80, 62, 26), (120, 70, 27), (160, 48, 28), (204, 44, 30))
+    for x, y, r in ((70, 104, 18), (120, 22, 20), (186, 92, 24)):
+        f.raw(f'<circle class="h" cx="{x}" cy="{y}" r="{r}"/>')
+    for x, y, r in stones:
+        f.raw(f'<circle class="wash" cx="{x}" cy="{y}" r="{r}"/>')
+    for x, y, r in stones:
+        f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="{r}"/>')
+    f.dot(32, 88, "a", 3.4); f.dot(214, 40, "a", 3.4)
+    f.text(32, 78, "_x_"); f.text(214, 30, "_y_")
+
+# The curve y = sin(1/x), and the wall that it comes near to.
+with Fig("wall", 116) as f:
+    at = lambda x, y: (20 + 210 * x, 58 - 44 * y)
+    ts = [1.9 + (150 - 1.9) * (i / 4000) for i in range(4001)]
+    curve(f, [at(1.9 / t, math.sin(t)) for t in ts], "l", ' style="stroke-width:.8"')
+    f.path(f"M20 {58 - 44}V{58 + 44}", "x", ' style="stroke-width:3"')

@@ -1,0 +1,109 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The best one, if there is one
+  claim: Let the place at the time t be t^2 for 0 <= t <= 1. For 0 <= u < v <= 1 the average speed (v^2 - u^2)/(v - u) is
+    u + v and less than 2, the least upper bound of these speeds is 2, and no pair u < v attains it. If N is a whole number
+    >= 1 that is at least as large as every whole number, then N = 1; and there is no such N.
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim1.lean
+    declaration: Arche.Developments.FastestKilometre.Claim1.certificate
+    scope: The whole claim. The least upper bound is that of the set of all average speeds over 0 <= u < v <= 1. The statement
+      about N is proved for the integers; as there is no such N, it is a statement about an empty case, as the text intends.
+      That N^2 > N for every N > 1 is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The three conditions after the theorem
+  claim: 'None of these functions has a largest value: x on [0,1); x on the whole line; the function on [0,1] that is x
+    for x < 1 and 0 at 1.'
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim2.lean
+    declaration: Arche.Developments.FastestKilometre.Claim2.certificate
+    scope: The whole claim. The third function is any function with these values on [0, 1].
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: How often must the watch look?
+  claim: For 0 < x <= 1 the number x^2/(1+x) is the largest delta such that |1/y - 1/x| < 1 for all y in (0,1] with |y -
+    x| < delta. It is positive and tends to 0 as x tends to 0. For x = 1, 1/2, 1/4 it is 1/2, 1/6, 1/20.
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim3.lean
+    declaration: Arche.Developments.FastestKilometre.Claim3.certificate
+    scope: 'The whole claim. "Largest" means: this number is good at x, and no larger number is.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: So the watch may look at regular times, and its note
+  claim: Let s be a continuous function on [0, L] with L > 0 and let epsilon > 0. Then there is tau > 0 such that for every
+    t in [0, L] there is a whole number k >= 0 with k tau in [0, L] and |s(t) - s(k tau)| < epsilon. If |s(t) - s(t')| <=
+    v |t - t'| with v > 0, every tau <= epsilon/v will do. The function sqrt x on [0,1] is uniformly continuous, and there
+    is no M with |sqrt x - sqrt y| <= M |x - y| for all x, y in [0,1].
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim4.lean
+    declaration: Arche.Developments.FastestKilometre.Claim4.certificate
+    scope: 'The whole claim, and a little more: every tau > 0 up to some bound will do, not only one. For the function with
+      |s(t) - s(t'')| <= v|t - t''| the tolerance delta = epsilon/v of the note is proved too, without assuming continuity
+      separately.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The note on something that holds near each point; the note on coverings of (0,1]
+  claim: If a function f on [a,b] (not assumed continuous) is bounded near each point of [a,b], it is bounded on [a,b].
+    The open intervals (1/n, 2) with n >= 1 cover (0,1], and no finite number of them does.
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim5.lean
+    declaration: Arche.Developments.FastestKilometre.Claim5.certificate
+    scope: The whole claim, for every function on [a, b], continuous or not, and for every finite set of the intervals.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: A rest at the start
+  claim: Let T(0) = 0 and T(x) = 1 + 4x + x^2 for 0 < x <= 2. Then T(1) - T(0) = 6 and T(x+1) - T(x) = 5 + 2x for 0 < x
+    <= 1; the greatest lower bound of these numbers for 0 <= x <= 1 is 5, and it is not attained.
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim6.lean
+    declaration: Arche.Developments.FastestKilometre.Claim6.certificate
+    scope: The whole claim, for every function T with these values on [0, 2].
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: A lowest point of the whole line; Is the end needed?
+  claim: A continuous function f on the real line such that for every c there is R with f(x) > c whenever |x| > R has a
+    least value; this applies to x^4 - 3x^3 + 2x + 7. A uniformly continuous function on (0,1] is bounded, and sin(1/x)
+    on (0,1] is continuous and bounded but not uniformly continuous.
+  lean:
+    path: lean/Arche/Developments/FastestKilometre/Claim7.lean
+    declaration: Arche.Developments.FastestKilometre.Claim7.certificate
+    scope: The whole claim. For the polynomial the condition on large |x| is proved with the estimate |x|^3(|x| - 12) of
+      the solution, and then the least value. The bound for a uniformly continuous function on (0, 1] is proved with the
+      steps of the solution.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the seven characterisations: through the normaliser of a Sylow subgroup.**
+  **Proof of the seven characterisations: through the normaliser of a Sylow subgroup.**
 
   *Idea.* Go round the cycle (a) $\Rightarrow$ (c) $\Rightarrow$ (b) $\Rightarrow$ (d) $\Rightarrow$ (e) $\Rightarrow$ (f) $\Rightarrow$ (a), and attach (g) by (f) $\Rightarrow$ (g) $\Rightarrow$ (e). The one step with content is (d) $\Rightarrow$ (e): a subgroup that contains the normaliser of a Sylow subgroup is its own normaliser, so it cannot be a normal maximal subgroup; hence the normaliser of a Sylow subgroup lies in no maximal subgroup, and must be all of $G$.
 
@@ -166,6 +166,12 @@ annotations:
   packaging:
   - 'A cycle of implications. Step 4 is by contradiction, with an extremal choice: a largest proper subgroup
     containing $N_G(P)$. Step 8 is an induction on the number of primes.'
+techniques:
+- atom: tech.frattini-argument
+  citation: Let H contain the normaliser of a Sylow subgroup P, and let g normalise H. Then $gPg^{-1}$ is conjugate
+    to P inside H, so g can be corrected by some h in H to normalise P. Hence g lies in H.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.nilpotent.subgroups-subnormal
   capability: apply

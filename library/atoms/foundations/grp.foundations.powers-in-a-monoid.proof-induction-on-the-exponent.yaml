@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the laws of powers: induction on the exponent.**
+  **Proof of the laws of powers: induction on the exponent.**
 
   *Idea.* Fix $m$ and add one factor at a time, using the recursive definition $a^{n+1} = a^n a$ and one use of associativity per step.
 
@@ -32,11 +32,11 @@ source:
   last: 258
 cited_uses:
 - atom: grp.foundations.generalised-associativity
-  citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
-    in the last display).'
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets in
+    the last display).'
 - atom: grp.foundations.monoid
-  citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
-    in the last display).'
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets in
+    the last display).'
 proves: grp.foundations.powers-in-a-monoid
 scope_review: reconciled
 references:
@@ -44,8 +44,8 @@ references:
 - grp.foundations.monoid
 annotations:
   uses_note:
-  - '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
-    in the last display).'
+  - '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets in the last
+    display).'
   packaging:
   - Induction on the exponent, with a lemma ($b a^n = a^n b$) proved by its own induction for law 3.
 requires:
@@ -55,3 +55,11 @@ requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
   reason: Regroup the four factors in the product-power step to swap b past aⁿ.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LawsOfMonoidPowers.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LawsOfMonoidPowers.laws_by_induction
+  scope: The recursion, the description of a power as a product of n factors and the three laws in every monoid,
+    the laws for exponents at least 1 in every semigroup, and the additive form. Each law is proved by induction
+    on n with m fixed, law 3 after the separate induction that b commutes with the powers of a, and the semigroup
+    inductions start at 1, as in the prose. The remark that law 3 needs its hypothesis belongs to another atom and
+    is left out.

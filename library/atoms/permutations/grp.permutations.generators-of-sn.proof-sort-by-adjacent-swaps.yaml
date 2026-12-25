@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of parts (i) to (iii): sort the row.**
+  **Proof of parts (i) to (iii): sort the row.**
 
   *Idea.* Multiplying on the right by $s_i$ swaps two neighbouring entries of the row. Swaps that carry the largest entry to the last place leave a permutation of the first $n - 1$ points, and induction finishes the sorting.
 
@@ -36,6 +36,17 @@ annotations:
     Not the cycle decomposition.'
   packaging:
   - Induction on $n$, by an explicit procedure.
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: A permutation is written as a row of numbers and sorted by swaps of neighbours until it is the identity.
+    Undoing the swaps writes the permutation as a product of them.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: Swaps of neighbours carry the largest entry $n$ to the last place. The rest is a permutation of $n-1$
+    points, which is sorted by induction.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.symmetric-group
   capability: apply

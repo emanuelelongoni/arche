@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on coprime order and index: squeeze the order of a coset.**
+  **Proof of the theorem on coprime order and index: squeeze the order of a coset.**
 
   *Idea.* If $g^m = e$, the coset $gH$ has order dividing $m$ in $G/H$, and also dividing $\lvert G/H \rvert$, which is coprime to $m$; so $gH$ is trivial.
 
@@ -49,5 +49,11 @@ requires:
   reason: Relate vanishing powers of elements and cosets to divisibility of their orders.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
-  reason: Use the subgroup image under an automorphism and uniqueness at its order to identify it with the
-    original subgroup.
+  reason: Use the subgroup image under an automorphism and uniqueness at its order to identify it with the original
+    subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CoprimeOrderAndIndex.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CoprimeOrderAndIndex.by_order_of_a_coset
+  scope: The same three parts as for the other proof of this theorem. As in the prose, the order of the coset gH
+    divides both the order and the index of H, so g lies in H; parts 2 and 3 follow from part 1. The remarks on
+    the need of the hypotheses and on full invariance are left out.

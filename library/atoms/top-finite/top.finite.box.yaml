@@ -1,0 +1,25 @@
+id: top.finite.box
+kind: statement
+cluster: top-finite
+status: draft
+title: Which boxes with infinitely many edges are compact?
+gist: In the space of square-summable sequences a box is compact exactly if the squares of its edges have a finite
+  sum, and edges that tend to zero are not enough.
+body: |-
+  Let $\ell^2$ be the space of all real sequences $x=(x_1,x_2,\dots)$ with $\sum x_n^2<\infty$, with the distance $|x-y|=\bigl(\sum(x_n-y_n)^2\bigr)^{1/2}$. Let $a_1,a_2,\dots\ge0$ be real numbers, and let
+  $$Q=\{x\in\ell^2:0\le x_n\le a_n\text{ for all }n\}.$$
+  The box $Q$ is compact if and only if $\sum a_n^2<\infty$.
+
+  For example the box with the edges $1,\frac12,\frac13,\dots$ is compact. The box with the edges $1,\frac1{\sqrt2},\frac1{\sqrt3},\dots$ is not, although its edges tend to $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.three-forms
+  capability: read
+  reason: Compact is the same as complete and totally bounded.
+relations:
+- relation: illuminates
+  target: top.compact.false-bounded-closed
+  reason: The unit ball there has the same extent in all directions, and here the directions become thinner.

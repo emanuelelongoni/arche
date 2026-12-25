@@ -55,6 +55,12 @@ hypotheses:
   - s2
   - s3
   note: If the two zeros are equal, each step halves the distance from the zero.
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the coordinate $w=\frac{z-a}{z-b}$ the zeros $a$ and $b$ sit at $0$ and $\infty$, and a step of Newton's
+    method is $w\mapsto w^2$. So all depends on whether $|w|$ is below, above or equal to $1$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/ComplexDynamics/Newton.lean
   declaration: Arche.Lessons.ComplexDynamics.Newton.newton

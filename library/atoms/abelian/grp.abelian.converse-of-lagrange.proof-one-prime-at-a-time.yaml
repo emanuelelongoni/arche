@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the converse: one prime at a time.**
+  **Proof of the converse: one prime at a time.**
 
   *Idea.* Split $G$ into its parts for each prime. Inside an abelian group of prime power order, small subgroups are spanned by elements of order $p$, which behave like vectors over the field with $p$ elements, and large subgroups are pulled back along the map $x \mapsto x^p$. Then multiply one subgroup from each prime part.
 
@@ -57,15 +57,20 @@ references:
 - grp.pgroups.elementary-abelian
 annotations:
   uses_note:
-  - '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
-    [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
+  - '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
   packaging:
   - A reduction to groups of prime power order, a strong induction on $n$ for those, and an assembly.
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: The group is the product of its parts for the different primes. In the part for $p$ a subgroup of order
+    $p^k$ is found by induction, and one subgroup from each part is multiplied.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.abelian.primary-decomposition
   capability: apply
-  reason: The group is a direct product of its primary subgroups, allowing one subgroup to be chosen for
-    each prime.
+  reason: The group is a direct product of its primary subgroups, allowing one subgroup to be chosen for each prime.
 - atom: grp.abelian.cauchy-abelian
   capability: apply
   reason: Cauchy's theorem rules out any other prime dividing the size of a primary subgroup.
@@ -77,5 +82,14 @@ requires:
   reason: Coset counts give the sizes of the kernel and the increasing chain of small subgroups.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The order of a preimage under the p-th power homomorphism is the order of its image times the
-    order of the kernel.
+  reason: The order of a preimage under the p-th power homomorphism is the order of its image times the order of
+    the kernel.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/ConverseLagrange.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.ConverseLagrange.by_primes
+  scope: 'Same statement as for proof-from-cyclic-factors. Step 1: G is the direct product of the subgroups G_p
+    of elements of p-power order (proved here with a Bezout identity for the numbers |G|/p^a), and |G_p| is a power
+    of p by the certified Cauchy theorem, the highest one dividing |G| by unique factorisation. Step 2: strong induction
+    on n for groups of order p^n, with P[p] and P^p; small orders by adding one coset generator x at a time inside
+    P[p], large orders by preimages under x ↦ x^p. Step 3: the chosen subgroups multiply to one of order d. That
+    the cosets x^t S are p in number is read from the order of the coset of x in P/S, not from the Bezout computation.'

@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 proves: nt.primes.prime-divisor
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The candidates are the divisors of $n$ greater than $1$, and the least one, $d$, is taken. A divisor
+    of $d$ between $1$ and $d$ would be a smaller candidate, so $d$ is prime.
+  distance: 1
+  span: whole
 requires:
 - atom: nt.primes.prime-divisor
   capability: read

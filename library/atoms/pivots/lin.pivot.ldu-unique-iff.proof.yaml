@@ -29,6 +29,14 @@ source:
   part: unique-iff.proof
 references:
 - arche.pivot.ldu
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: If only the last entry of $D$ may be 0, a multiple of the matrix $E$ with a single 1 in the last corner
+    makes $A$ invertible. There the factors are unique, and then the multiple is taken away.
+  distance: 2
+  span:
+  - corner
+  - transfer
 requires:
 - atom: lin.pivot.ldu-unique
   capability: apply

@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A of the theorem on cyclic orders: a minimal counterexample.**
+  **Proof of the theorem on cyclic orders: a minimal counterexample.**
 
   *Idea.* A smallest group that satisfies the condition and is not cyclic has all its proper subgroups and quotients cyclic. A normal subgroup would split it as a direct product of cyclic groups of coprime orders, so it has none; then its maximal subgroups are self-normalising and meet only in $e$, and their conjugates need more elements than the group has.
 
@@ -60,6 +60,12 @@ annotations:
     [[grp.actions.orbit-stabiliser-index]], and for 1 implies 2 [[x.grp.classification.orders-16-to-31-and-counting.13]].'
   packaging:
   - Minimal counterexample, ending in a contradiction by counting.
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: Take a non-cyclic group $G$ of least order $n$ with $\gcd(n,\varphi(n))=1$. All its proper subgroups
+    and proper quotients are cyclic, and this first shows that $G$ has no proper nontrivial normal subgroup.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.self-normalising
   capability: read

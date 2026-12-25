@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of part 3: count each class through a centraliser.**
+  **Proof of part 3: count each class through a centraliser.**
 
   *Idea.* For a finite group, the size of a class is the index of a centraliser. An element with a single fixed point can commute only with elements fixing that point, and the stabiliser of a point is abelian; so the centraliser is the stabiliser, of order $q - 1$, and the class has $q$ elements.
 
@@ -47,8 +47,8 @@ annotations:
 requires:
 - atom: grp.products.affine-group
   capability: apply
-  reason: Use the multiplier homomorphism and conjugacy formula, identify translations and identify the
-    point stabiliser at zero.
+  reason: Use the multiplier homomorphism and conjugacy formula, identify translations and identify the point stabiliser
+    at zero.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Use transitivity to count each point stabiliser.
@@ -60,5 +60,12 @@ requires:
   reason: Calculate the two nonidentity class sizes from the orders of their centralisers.
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
-  reason: Identify the whole multiplier fibre or nonidentity translation set with one class once the sizes
-    agree.
+  reason: Identify the whole multiplier fibre or nonidentity translation set with one class once the sizes agree.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect1/AffineClassesCentraliser.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect1.AffineClassesCentraliser.centraliserIsAPointStabiliser
+  scope: 'For every finite field of q elements: the list of the conjugacy classes of Aff(F), their sizes, their
+    number q and the class equation, together with the two centralisers used in the text. The proof follows the
+    text: the stabilisers have order q-1 by orbit and stabiliser and are abelian as conjugates of the stabiliser
+    of 0, the centralisers are a point stabiliser and the group of translations, and each class lies in a set of
+    its own size. The size of a class comes from the certified class size theorem.'

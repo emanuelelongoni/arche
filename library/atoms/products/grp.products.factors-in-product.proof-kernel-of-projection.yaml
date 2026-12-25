@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the theorem on the factors: each factor is the kernel of a projection.**
+  **Proof of the theorem on the factors: each factor is the kernel of a projection.**
 
   *Idea.* $G \times 1$ is the set of pairs that the projection $p_2$ sends to $e$. A kernel is a normal subgroup, and the first isomorphism theorem identifies the quotient with the image $H$.
 
@@ -18,29 +18,29 @@ source:
   last: 345
 cited_uses:
 - atom: grp.foundations.subgroup
-  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
-    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
-    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
-    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
-    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
-    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
-    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.kernel-normal
-  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
-    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
-    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
-    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
-    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.product-universal-property
-  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
-    and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
-    subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
+    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]],
+    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 proves: grp.products.factors-in-product
 scope_review: reconciled
 references:
@@ -52,9 +52,9 @@ references:
 - grp.products.product-universal-property
 annotations:
   uses_note:
-  - '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$
-    are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup),
-    [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  - '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$ and $p_2$ are homomorphisms),
+    [[grp.foundations.subgroup]] (that the image of a homomorphism is a subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
 requires:
@@ -70,3 +70,11 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify each quotient with the image of its projection.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect3/KernelOfProjection.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect3.KernelOfProjection.factors_in_product
+  scope: 'All four parts of the theorem for any two groups: the inclusions are injective homomorphisms with images
+    G x 1 and 1 x H and give isomorphisms onto them, both images are normal, they commute elementwise, meet trivially
+    and give each pair as a product in exactly one way, and the quotients are H and G. The proof follows the text:
+    each factor is the kernel of the projection to the other, and the first isomorphism theorem, taken from Mathlib,
+    gives the quotients, with the isomorphisms induced by the projections.'

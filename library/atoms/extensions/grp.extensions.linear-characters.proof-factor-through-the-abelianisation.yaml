@@ -16,29 +16,23 @@ source:
   last: 540
 cited_uses:
 - atom: grp.abelian.dual-group
-  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
-    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
-    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
 - atom: grp.extensions.character
-  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
-    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
-    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
 - atom: grp.solvable.abelianisation-universal-property
-  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
-    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
-    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
 - atom: tech.abelianise
-  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
-    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
-    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
 - atom: tech.pass-to-the-character-group
-  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
-    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
-    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
 - atom: x.grp.extensions.representations-and-maschke.09
-  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]],
-    [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]].
-    The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
+  citation: '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
 proves: grp.extensions.linear-characters
 scope_review: reconciled
 references:
@@ -52,15 +46,14 @@ references:
 annotations:
   uses_note:
   - '[[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]].
-    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that
-    of [[x.grp.extensions.representations-and-maschke.09]].'
+    Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.extensions.character-basic-properties
   capability: apply
-  reason: Identify degree-one characters with multiplicative scalar actions and use character equality for
-    isomorphic representations.
+  reason: Identify degree-one characters with multiplicative scalar actions and use character equality for isomorphic
+    representations.
 - atom: grp.solvable.abelianisation-universal-property
   capability: apply
   reason: Factor every multiplicative scalar action through the abelianisation and read constancy on the derived
@@ -74,3 +67,13 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Use the order of the derived subgroup to show the number of degree-one characters divides the group order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/LinearCharacters.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.LinearCharacters.linear_characters
+  scope: 'For a finite group: the characters of degree 1 are the homomorphisms to the non-zero complex numbers,
+    one-dimensional representations are irreducible and are isomorphic exactly when their characters agree, the
+    number of characters of degree 1 is the index of the derived subgroup, they are constant on its cosets, the
+    index divides the order, and the group is abelian if and only if all irreducible characters have degree 1. The
+    count goes through the abelianisation as in the text; that a finite abelian group has as many characters as
+    elements is Mathlib''s theorem. For the direction from degrees to commutativity the hypothesis is asked only
+    of representations on coordinate spaces.'

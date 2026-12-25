@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of the theorem on products: a power isolates each coordinate.**
+  **Proof of the theorem on products: a power isolates each coordinate.**
 
   *Idea.* With coprime orders there is an exponent $u$ that is $1$ modulo $|G|$ and $0$ modulo $|H|$. Raising $(g, h)$ to it kills the second coordinate and keeps the first, so a subgroup contains the coordinates of each of its elements separately.
 
@@ -46,3 +46,10 @@ requires:
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
   reason: The order isomorphism between the lattices preserves meets and joins.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/SubgroupLatticeAndProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Order.SubgroupLatticeAndProducts.a_power_isolates_each_coordinate
+  scope: For finite groups of coprime orders every subgroup of the product is the product of its projections, the
+    map from pairs of subgroups is an order isomorphism and so an isomorphism of lattices, and both coordinate formulas
+    for meets and joins hold. The proof uses the two exponents given by the Bezout identity, as in the prose. The
+    closing remark that statement 1 fails when the orders are not coprime refers to other atoms and is left out.

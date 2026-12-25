@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the matching: through the dual group.**
+  **Proof of the matching: through the dual group.**
 
   *Idea.* $H \mapsto H^\perp$ turns subgroups of $G$ into subgroups of $\widehat{G}$ upside down, exchanging the roles of $H$ and $G/H$; an isomorphism $\widehat{G} \to G$ brings them back into $G$.
 
@@ -36,6 +36,12 @@ annotations:
   - '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: an explicit bijection on the set of subgroups.'
+techniques:
+- atom: tech.dualise-the-statement
+  citation: A subgroup $H$ goes to the characters that are $1$ on $H$. Inclusions turn round, and $H$ and $G/H$
+    exchange their parts. An isomorphism of $G$ with its group of characters leads back to $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.abelian.annihilator-correspondence
   capability: apply
@@ -46,3 +52,11 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The quotient by the annihilator corresponds to the dual of the original subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/SubgroupsAndQuotients.lean
+  declaration: Arche.Lessons.CertFour.AbDual.SubgroupsAndQuotients.throughTheDual
+  scope: 'For finite abelian G: an isomorphism φ from G to its dual exists, and for every such φ the map σ(H) =
+    φ⁻¹(H^⊥) is a bijection of the set of subgroups, H ≤ K iff σ(K) ≤ σ(H), σ(H) ≅ G/H and G/σ(H) ≅ H. Consequences
+    1, 2 (for every group A) and 3 (for every d dividing card(G)) are stated and deduced from σ. As in the atom,
+    from the annihilator correspondence and the self-duality of G/H and of H. The closing remarks with examples
+    are left out.'

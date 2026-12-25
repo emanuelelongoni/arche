@@ -1,0 +1,110 @@
+id: tech.solve-for-one-piece-at-a-time
+kind: technique
+cluster: techniques
+status: draft
+title: Solve for one piece at a time
+gist: Put the unknown pieces in a row so that each condition contains one new piece. Solve for it and go on to the next.
+body: |-
+  *What one sees*
+
+  An unknown thing consists of many pieces, perhaps infinitely many: the digits of a number, the coefficients of a series, the images of some points. All conditions together look difficult. But the first condition contains only the first piece. The second one contains the first two pieces, and by then the first is known.
+
+  *The move*
+
+  (a) Put the pieces in a row.
+
+  (b) Suppose that all pieces before a certain place are found. Write down what is still required of the next one. Everything earlier is now a known quantity.
+
+  (c) Show that this one condition can be solved. Often it has the form: a fixed factor times the new piece equals something known. Then the factor must be invertible.
+
+  (d) Check that the new piece does not spoil the conditions that were already satisfied.
+
+  (e) If there are infinitely many pieces, say why all of them together form one thing. For a power series there is nothing to do. Digits need a space in which they converge.
+
+  The hard step is (a) together with (c): find an order in which every condition can be solved, whatever was chosen before. If there is always exactly one solution, one gets uniqueness as well.
+
+  *The same move in different places*
+
+  | | The pieces | What the next one must satisfy | Why this is possible |
+  |---|---|---|---|
+  | [[comb.graphs.colouring.proof|A colouring of a graph]] with all degrees at most $D$ | the colours of the vertices | it differs from the colours of finished neighbours | at most $D$ of $D+1$ colours are forbidden |
+  | [[comb.genfun.invertible.proof|The inverse of a power series]] | the coefficients $b_0,b_1,\ldots$ | $a_0b_n$ equals something known | $a_0$ is invertible |
+  | [[geo.motions.congruence.proof|A motion between equal figures]] | the places of $P_1,\ldots,P_m$ | $P_k$ goes to $Q_k$, earlier points stay | the mirror contains the earlier points |
+  | [[nt.padic.simple-root.proof-one-digit-at-a-time|A root in the]] $p$-adic integers | its digits | $u+t\,f'(c)\equiv0$ modulo $p$ | $f'(c)$ is not $0$ modulo $p$ |
+  | [[fld.embeddings.extend.proof|An embedding of a field]] | the images of the generators | it is a root of one known polynomial | that polynomial splits in the target |
+
+  In the second and the fourth row there is exactly one possible next piece. In the first and the last there may be several, and any of them will do. This is a part of the proof: no choice may lead into a dead end.
+
+  *Where it fails*
+
+  *In step (c) the factor may not be invertible.* The series $2+X$ has no inverse with integer coefficients, because the first condition is $2b_0=1$. In the same way let $f=X^2-2$ and $p=2$. Modulo $2$ there is the root $0$. For the next digit $t$ one needs $f(2t)=4t^2-2\equiv0$ modulo $4$, and this is impossible. Here $f'(0)=0$. The same happens for $X^2-p$ with every prime $p$ [[nt.padic.false-any-root.witness]].
+
+  *In step (c) an early choice may block a later piece.* Look for an embedding of the field $\mathbb Q(\sqrt[4]2)$ into $\mathbb R$. Choose the images of two elements, first of $\sqrt2$ and then of $\sqrt[4]2$. The first condition allows $\sqrt2\mapsto-\sqrt2$. Then $\sqrt[4]2$ needs an image whose square is $-\sqrt2$, and no real number has one. The choice $\sqrt2\mapsto\sqrt2$ would have worked. The last row of the table is safe because there the given polynomials split in the target, and $X^4-2$ does not split over $\mathbb R$. See [[fld.embeddings.false-extend.witness]].
+
+  *The result need not be the best one.* Pay the amount $6$ with coins of $1$, $3$ and $4$, and always take the largest coin that fits. This gives $4+1+1$. But $3+3$ needs fewer coins [[comb.algorithms.false-greedy.witness]].
+
+  *Not the same*
+
+  Ask what happens to the earlier pieces. If they are changed again in every round, see [[tech.iterate-until-it-settles]]. If the object is already there and one proves something about it part by part, see [[tech.follow-the-way-it-is-built]]. If the conditions have no useful order and one compares them all, see [[tech.let-the-conditions-force-it]].
+
+  *Try it*
+
+  In each case say what the pieces are, in which order you take them, and what the condition for the next piece looks like.
+
+  - [[comb.genfun.solutions]]: a linear recurrence has exactly one solution with given first terms. Which equation determines which term?
+  - [[nt.functions.poset-inversion]], part (a): one integer has to be found for each pair $x\le y$ of a finite ordered set. Which pairs come first?
+  - [[logic.models.random-graph]], part (a): two nonempty countable graphs with the extension property are isomorphic. How do you make sure that in the end no vertex of either graph is left out?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- comb.algorithms.false-greedy.witness
+- comb.genfun.invertible.proof
+- comb.genfun.solutions
+- comb.graphs.colouring.proof
+- fld.embeddings.extend.proof
+- fld.embeddings.false-extend.witness
+- geo.motions.congruence.proof
+- logic.models.random-graph
+- nt.functions.poset-inversion
+- nt.padic.false-any-root.witness
+- nt.padic.simple-root.proof-one-digit-at-a-time
+- tech.follow-the-way-it-is-built
+- tech.iterate-until-it-settles
+- tech.let-the-conditions-force-it
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.solve-for-one-piece-at-a-time
+  name: Solve for one piece at a time
+  cue: The thing is made of pieces in a row, and each condition contains only one piece that is not yet known.
+  move: Put the unknown pieces in a row so that each condition contains one new piece. Solve for it and go on to the
+    next.
+  near:
+  - tech.iterate-until-it-settles
+  - tech.follow-the-way-it-is-built
+  - tech.let-the-conditions-force-it
+relations:
+- relation: confusable-with
+  target: tech.iterate-until-it-settles
+  reason: There every round changes the whole guess. Here a piece that has been found stays as it is.
+- relation: confusable-with
+  target: tech.follow-the-way-it-is-built
+  reason: There the object is given, and a property is carried along its construction. Here the object is wanted, and
+    its next piece has to be found.
+- relation: confusable-with
+  target: tech.let-the-conditions-force-it
+  reason: There one collects what every solution must satisfy until one is left. Here the conditions come in an order,
+    and each of them is an equation for one new piece.

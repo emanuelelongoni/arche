@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of statement 1 for sets of automorphisms closed under inverses, and of statement 2: fixed points of lattice automorphisms.**
+  **Proof of statement 1 for sets of automorphisms closed under inverses, and of statement 2: fixed points of lattice automorphisms.**
 
   *Idea.* An automorphism of $G$ moves subgroups around by an automorphism of the complete lattice $\operatorname{Sub}(G)$, and a lattice automorphism carries meets and joins to meets and joins. So whatever it fixes, it fixes the meet and the join of.
 
@@ -13,7 +13,7 @@ body: |-
 
   This holds for each $\alpha \in A$, so the $A$-fixed subgroups form a complete sublattice.
 
-  Statement 1 is about $A$-invariant subgroups, with $\alpha(H) \subseteq H$, and these are the $A$-fixed subgroups when $A$ is closed under inverses: if $\alpha(H) \subseteq H$ for every $\alpha \in A$, then applying this to $\alpha^{-1} \in A$ gives $\alpha^{-1}(H) \subseteq H$, that is $H \subseteq \alpha(H)$, as in the remark after the theorem. So the argument proves statement 1 for every set of automorphisms closed under inverses. Without that hypothesis the two notions differ: for $G = \mathbb{Q}$, written additively, and $A = \lbrace \alpha \rbrace$ with $\alpha(x) = 2x$, the subgroup $\mathbb{Z}$ is $A$-invariant, as $2\mathbb{Z} \subseteq \mathbb{Z}$, and not $A$-fixed. Statement 1 in general, for any set of endomorphisms, is Proof A, or the argument with pre-fixed points in the comparison below.
+  Statement 1 is about $A$-invariant subgroups, with $\alpha(H) \subseteq H$, and these are the $A$-fixed subgroups when $A$ is closed under inverses: if $\alpha(H) \subseteq H$ for every $\alpha \in A$, then applying this to $\alpha^{-1} \in A$ gives $\alpha^{-1}(H) \subseteq H$, that is $H \subseteq \alpha(H)$, as in the remark after the theorem. So the argument proves statement 1 for every set of automorphisms closed under inverses. Without that hypothesis the two notions differ: for $G = \mathbb{Q}$, written additively, and $A = \lbrace \alpha \rbrace$ with $\alpha(x) = 2x$, the subgroup $\mathbb{Z}$ is $A$-invariant, as $2\mathbb{Z} \subseteq \mathbb{Z}$, and not $A$-fixed. Statement 1 in general, for any set of endomorphisms, is the factor-by-factor proof, or the argument with pre-fixed points in the comparison below.
 
   The inner automorphisms are closed under inverses, since $c_g^{-1} = c_{g^{-1}}$, so taking $A$ to be the inner automorphisms gives statement 2: $c_g(H) = H$ for every $g$ is normality. Taking $A = \operatorname{Aut}(G)$, which is closed under inverses, gives the characteristic subgroups in statement 4. $\blacksquare$
 source:
@@ -39,6 +39,12 @@ annotations:
   - '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct; the property is transported along a lattice automorphism ([[tech.transport-structure-along-an-isomorphism]]).
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: An automorphism of $G$ moves the subgroups and respects inclusion, so it carries joins to joins and
+    meets to meets. If it fixes each subgroup of a family, it fixes their join and their meet.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.order.subgroup-lattice
   capability: apply
@@ -55,3 +61,11 @@ requires:
 - atom: grp.homs.characteristic-subgroup
   capability: apply
   reason: Characteristicity is exactly being fixed by all automorphisms.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/NormalSubgroupLattice.lean
+  declaration: Arche.Lessons.GroupProofs.Order.NormalSubgroupLattice.fixed_subgroups
+  scope: For any set of automorphisms of any group the fixed subgroups form a complete sublattice; if the set is
+    closed under inverses they are the subgroups carried into themselves; normal and characteristic subgroups are
+    the cases of inner and of all automorphisms. As in the prose, each automorphism acts as an automorphism of the
+    lattice of subgroups, and Mathlib supplies that such a map preserves suprema and infima. The example of the
+    integers in the rational numbers under doubling is included.

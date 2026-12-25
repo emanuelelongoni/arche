@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the shifted law: regroup the word.**
+  **Proof of the shifted law: regroup the word.**
 
   *Idea.* For $n \ge 1$ the word $abab\cdots ab$ with $2n$ letters is $a$, then $n - 1$ copies of $ba$, then $b$. For $n \le 0$ there is no word to regroup, and inverses do the work.
 
@@ -65,3 +65,10 @@ requires:
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: Cancel b from the right of the rewritten equality.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/RootBoundShiftedLaw.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.RootBoundShiftedLaw.shifted_by_regrouping
+  scope: The shifted law for all a and b in any group and every integer n, and the equivalence that follows from
+    it. As in the prose, for n at least 1 the word abab...ab, taken as a list of letters, is regrouped as a, then
+    n - 1 pairs ba, then b; the cases n = 0 and n negative use the inverse of a product; the outer factors are then
+    cancelled.

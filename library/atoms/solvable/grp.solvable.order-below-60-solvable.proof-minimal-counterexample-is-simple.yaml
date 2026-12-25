@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B for orders below 60: a smallest counterexample would be simple.**
+  **Proof for orders below 60: a smallest counterexample would be simple.**
 
   *Idea.* Take a non-solvable group of least order below $60$. Splitting it along a normal subgroup would give two smaller solvable pieces, so it cannot be split: it is simple, which the Sylow cluster rules out.
 
@@ -27,6 +27,12 @@ annotations:
   - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the
     induction written as a least counterexample.
 proves: grp.solvable.order-below-60-solvable
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: Among the non-solvable groups with fewer than $60$ elements one of least order is taken. A proper normal
+    subgroup and its quotient would be solvable, and then so would the group. So it is simple.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply

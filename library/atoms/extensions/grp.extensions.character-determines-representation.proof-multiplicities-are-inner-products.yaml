@@ -56,12 +56,21 @@ requires:
   reason: Choose decompositions into irreducible summands for both representations being compared.
 - atom: grp.extensions.character-basic-properties
   capability: apply
-  reason: Add the characters of the summands, identify those of isomorphic summands and place all irreducible
-    characters in the space of class functions.
+  reason: Add the characters of the summands, identify those of isomorphic summands and place all irreducible characters
+    in the space of class functions.
 - atom: grp.extensions.character-orthogonality
   capability: apply
   reason: Isolate each multiplicity, show linear independence and obtain the norm-squared criterion for irreducibility.
 - atom: grp.extensions.character
   capability: interpret
-  reason: Use that the space of class functions has one basis vector per conjugacy class to bound the number
-    of irreducibles.
+  reason: Use that the space of class functions has one basis vector per conjugacy class to bound the number of
+    irreducibles.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters1/CharacterDetermines.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters1.CharacterDetermines.character_determines
+  scope: 'All four parts are certified for finite-dimensional complex representations of a finite group, together
+    with the independence of the multiplicities from the decomposition and the existence of a finite complete list
+    of irreducible representations. The proof follows the text: orthogonality gives the multiplicities, linear independence
+    and the bound by the number of classes, and matching the summands by a bijection gives the isomorphism in part
+    2. The two formulas of part 1 are proved for any finite family of pairwise non-isomorphic irreducible representations
+    that contains the types of the summands, which includes a complete list.'

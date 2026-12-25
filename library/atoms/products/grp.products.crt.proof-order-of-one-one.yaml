@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of Theorem 1: the order of $(1, 1)$.**
+  **Proof of Theorem 1: the order of $(1, 1)$.**
 
   *Idea.* $\theta$ is "take multiples of $(1, 1)$", and $(1, 1)$ has order $\operatorname{lcm}(m, n)$, which is $mn$ exactly when the gcd is $1$. Conversely every element is killed by the lcm, so nothing can have order $mn$ unless the lcm is $mn$.
 
@@ -35,6 +35,12 @@ annotations:
   - '[[grp.products.order-in-product]], [[grp.foundations.order-of-element]].'
   packaging:
   - A cycle of implications, (1) ⇒ (2) ⇒ (3) ⇒ (1); the last is direct.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: For coprime $m$ and $n$ the element $(1,1)$ has order $mn$. Its multiples are then as many as the elements
+    of $\mathbb{Z}/m \times \mathbb{Z}/n$, so they are all of them.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply

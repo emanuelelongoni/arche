@@ -1,0 +1,115 @@
+id: tech.open-and-closed
+kind: technique
+cluster: techniques
+status: draft
+title: Let it spread until nothing is left
+gist: The places where the claim holds form a nonempty set that is open and closed. In a connected space this is everything.
+body: |-
+  *What one sees*
+
+  A claim is made for all points of an interval, of a region or of a graph. At one place it can be checked. And where it is true, it is also true a little farther on. If the derivative of a function is $0$ everywhere in a region, the function is constant on each small disc. Is it constant on the whole region? The value is handed on from disc to disc, and the question is whether something can stop it.
+
+  *The move*
+
+  (a) Let $A$ be the set of the places where the claim holds.
+
+  (b) Find one place in $A$.
+
+  (c) Show that $A$ is open: with each place it contains all places near it.
+
+  (d) Show that $A$ is closed: a place outside $A$ has no places of $A$ near it.
+
+  (e) The space is connected, that is, it is not the union of two disjoint nonempty open sets. So $A$ is everything.
+
+  On an interval $[a,b]$ one can take the points $x$ for which the claim holds on all of $[a,x]$, and their supremum $s$. By (d) the claim holds up to $s$, and by (c) one could go beyond $s$ if $s<b$. So $s=b$. In a graph "near" means "joined by an edge". There (c) and (d) say the same, because an edge can be walked in both directions.
+
+  Step (d) is easily forgotten, and often it is the hard one. Much depends on (a). Two functions may agree at a point by chance. That they agree on a whole disc around the point is a better claim, because it spreads by itself.
+
+  *The same move in different places*
+
+  | | The claim at a place | Why it spreads | Why it does not stop |
+  |---|---|---|---|
+  | [[comb.walks.connected.proof|Every vertex can be reached]] | a walk leads from $x$ to this vertex | one more edge leads to a neighbour | an edge from outside into the set could be walked back |
+  | [[ana.line.heine-borel.proof-by-a-supremum|Covering an interval]] | finitely many of the sets cover $[a,x]$ | the set that contains $x$ contains a little more | the set around the supremum contains a point already reached |
+  | [[ana.complex.identity.proof|Two holomorphic functions]] | $f=g$ on some disc around $z$ | the other points of the disc have smaller discs | elsewhere $f-g$ has no zeros near $z$, except perhaps $z$ |
+  | [[top.coverings.unique-lift.proof|Two lifts of one map]] | the lifts agree at $y$ | near $y$ both stay in one sheet | where they differ, they stay in disjoint sheets |
+  | [[geo.lattice.dani.proof|A sign that a number is rational]] | at the time $t$ a fixed vector is shorter than $1$ | its length changes continuously | elsewhere another vector is short, and two cannot be short together |
+  | [[ana.control.routh-hurwitz.proof|Stable polynomials]] | all zeros of $p_s$ have negative real parts | zeros do not jump over the axis when $s$ changes a little | a zero could stop only on the axis, and there it never is |
+
+  The reasons in the third column are much alike, and most of them are short. The last column has a new idea in nearly every row. There the subject itself must say what can happen at the edge.
+
+  *Where it fails*
+
+  *The space may fall apart.* Let $f$ be $0$ on $(0,1)$ and $1$ on $(2,3)$. Its derivative is $0$ everywhere, but $f$ is not constant. For the claim "$f(x)=0$" all of (b), (c) and (d) are true, and (e) is false. The rational numbers fall apart as well, at $\sqrt2$ for example. See [[geo.between.false-rational-wall.witness]].
+
+  *It may spread for ever and not arrive.* The equation $x'=x^2$ with $x(0)=1$ has the solution $\frac1{1-t}$ on $[0,t_1]$ for every $t_1<1$. From each such $t_1$ one can go a little farther. But there is no solution on $[0,1]$. Step (d) fails at $t=1$. See [[ana.ode.false-forever.witness]].
+
+  *It may hold at a place and not near it.* Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. The points where $f$ and all its derivatives are $0$ form the set $\{0\}$. It is closed and not open, so (c) fails. See [[ana.deriv.false-taylor.witness]].
+
+  *Not the same*
+
+  Ask whether the border interests you. If it does, see [[tech.go-to-the-border]]. If a number is carried along instead of a claim, see [[tech.deform-and-watch]]. If the claim holds near every place already, and only one size for all is missing, see [[tech.finitely-many-choices-suffice]].
+
+  *Try it*
+
+  - [[top.coverings.sheets]]: over a connected space all fibres of a covering have the same size. Which set is $A$, and why is nothing to be done for its complement?
+  - [[ana.potential.maximum]], part (a): a subharmonic function that takes its largest value is constant. Which set is closed for a cheap reason, and what makes it open?
+  - [[ana.deriv.mean-inequality]]: who never goes faster than $M$ does not get farther than $M(b-a)$. Why does the proof first allow the speed $M+\varepsilon$?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.complex.identity.proof
+- ana.control.routh-hurwitz.proof
+- ana.deriv.false-taylor.witness
+- ana.deriv.mean-inequality
+- ana.line.heine-borel.proof-by-a-supremum
+- ana.ode.false-forever.witness
+- ana.potential.maximum
+- comb.walks.connected.proof
+- geo.between.false-rational-wall.witness
+- geo.lattice.dani.proof
+- tech.deform-and-watch
+- tech.finitely-many-choices-suffice
+- tech.go-to-the-border
+- top.coverings.sheets
+- top.coverings.unique-lift.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.open-and-closed
+  name: Let it spread until nothing is left
+  cue: It is true at one place, and if it is true at a place it is true near by.
+  move: The places where the claim holds form a nonempty set that is open and closed. In a connected space this is everything.
+  near:
+  - tech.go-to-the-border
+  - tech.finitely-many-choices-suffice
+  - tech.deform-and-watch
+  - tech.follow-the-way-it-is-built
+relations:
+- relation: confusable-with
+  target: tech.go-to-the-border
+  reason: There the border number is what one wants to know. Here one shows that there is no border.
+- relation: confusable-with
+  target: tech.finitely-many-choices-suffice
+  reason: There something is known near every place from the beginning, and one common choice is wanted. Here the claim
+    is known at one place only.
+- relation: confusable-with
+  target: tech.deform-and-watch
+  reason: There a number is watched along a path, and it cannot change. Here the claim itself is carried along.
+- relation: confusable-with
+  target: tech.follow-the-way-it-is-built
+  reason: There the places are formulas or words, and each arises from simpler ones. Here each place has neighbours,
+    and none is simpler than another.

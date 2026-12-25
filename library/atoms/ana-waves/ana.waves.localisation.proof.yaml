@@ -1,0 +1,47 @@
+id: ana.waves.localisation.proof
+kind: proof
+cluster: ana-waves
+status: draft
+title: The difference is flat near the point
+gist: A function that is zero near a point has a derivative there.
+body: |-
+  *The idea*
+
+  Taking partial sums is linear. So only the difference matters, and it could not be smoother near $x$.
+
+  *The argument*
+
+  *Step 1.* The claim holds. Let $h=f-g$. Then $S_Nh(x)=S_Nf(x)-S_Ng(x)$. As $h$ is $0$ near $x$, it is differentiable at $x$. By [[ana.fourier.pointwise]] $S_Nh(x)\to h(x)=0$. $\blacksquare$
+
+  *Remarks*
+
+  The coefficients of $f$ and $g$ can all be different. Each of them depends on the whole function.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.waves.localisation
+requires:
+- atom: ana.waves.localisation
+  capability: read
+  reason: Prove the statement.
+- atom: ana.fourier.pointwise
+  capability: apply
+  reason: The partial sums converge where there is a derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Look at the difference
+  output: The claim holds.
+lean:
+  path: lean/Arche/Lessons/Next/CxWaves/Localisation.lean
+  declaration: Arche.Lessons.Next.CxWaves.Localisation.localisation
+  scope: The difference of the partial sums tends to 0, and the partial sums of f at x have the limit l if and only
+    if those of g have it, for every complex l. As in the prose, the certified theorem on convergence at a point with
+    a derivative is used for f - g. The remark that all coefficients of f and g can be different is not covered.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **A fourth proof of the existence theorem: a $p$-subgroup of largest order has index prime to $p$.**
 
-  *Idea.* A maximal $p$-subgroup exists for free. Proof A above shows its order is $p^n$.
+  *Idea.* A maximal $p$-subgroup exists for free. The subset proof above shows its order is $p^n$.
 
   The statement to prove is [[grp.sylow.existence]]: a finite group $G$ of order $p^n m$ with $p \nmid m$ has a subgroup of order $p^n$. The set of $p$-subgroups of $G$ is finite and not empty, since it contains $\lbrace e \rbrace$. Choose a $p$-subgroup $S$ of largest order. A $p$-subgroup that properly contained $S$ would have larger order, so there is none: $S$ is a Sylow $p$-subgroup in the sense of formulation (A). By [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], $|S| = p^n$. $\blacksquare$
 
@@ -38,15 +38,21 @@ references:
 - grp.sylow.maximal-has-full-order.proof-index-factorisation
 annotations:
   uses_note:
-  - '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
-    (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  - '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]], (F2),
+    [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: an extremal choice, then a computation of an index.'
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The candidates are the $p$-subgroups of $G$, and one of largest order is taken. No larger $p$-subgroup
+    contains it, and a $p$-subgroup with this property has the full order $p^n$.
+  distance: 1
+  span: whole
 relations:
 - relation: uses
   target: grp.sylow.maximal-has-full-order
-  reason: A p-subgroup of largest order is a maximal p-subgroup, and the index factorisation, which does
-    not use the existence theorem, shows that its order is p^n.
+  reason: A p-subgroup of largest order is a maximal p-subgroup, and the index factorisation, which does not use
+    the existence theorem, shows that its order is p^n.
 proves: grp.sylow.existence
 scope_review: reconciled
 requires:
@@ -56,3 +62,10 @@ requires:
 - atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
   capability: apply
   reason: The independent index-factorisation proof gives the full p-power order of a maximal p-subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ExistenceByLargestSubgroup.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ExistenceByLargestSubgroup.certificate
+  scope: A finite group of order p^n m, with p prime and not dividing m, has a subgroup of order p^n, and every
+    p-subgroup of largest order is one. As in the prose, the index of such a subgroup is factored through its normaliser;
+    that the number of Sylow subgroups is 1 modulo p and that p does not divide the index in the normaliser are
+    taken from Mathlib. The remarks of the statement atom around the theorem are not included.

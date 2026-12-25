@@ -2,8 +2,9 @@ id: grp.linear.two-by-two-trace-determinant-identity.proof-multiply-the-entries
 kind: proof
 cluster: linear
 status: draft
-body: |-
-  Write the rows of $A$ as $(a,b)$ and $(c,d)$. The diagonal entries of $A^2$ are $a^2+bc$ and $cb+d^2$, and the off-diagonal entries are $(a+d)b$ and $(a+d)c$. Hence $A^2-(a+d)A$ is diagonal with both diagonal entries $bc-ad$, so adding $\det A\,I$ gives zero.
+body: Write the rows of $A$ as $(a,b)$ and $(c,d)$. The diagonal entries of $A^2$ are $a^2+bc$ and $cb+d^2$, and
+  the off-diagonal entries are $(a+d)b$ and $(a+d)c$. Hence $A^2-(a+d)A$ is diagonal with both diagonal entries
+  $bc-ad$, so adding $\det A\,I$ gives zero.
 source:
   path: lessons/groups/linear/10-psl-simple.md
   first: 397
@@ -18,3 +19,9 @@ requires:
 - atom: grp.linear.general-linear-group
   capability: interpret
   reason: Read matrix multiplication as composition of the coordinate maps.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/TraceIdentity.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.TraceIdentity.identity
+  scope: 'For every 2 x 2 matrix A over a commutative ring: det A = a11 a22 - a12 a21 and A^2 - (a11 + a22) A +
+    det A I = 0. As in the atom: the entries of A^2 are computed, A^2 - tA is found to be (bc - ad) I, and det A
+    I is added. Cayley-Hamilton is not used.'

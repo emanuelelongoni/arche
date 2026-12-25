@@ -46,6 +46,13 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: The geometric series
+techniques:
+- atom: tech.split-into-few-and-small
+  citation: The numbers $x_n$ are averaged with the weights $e^{-t}\frac{t^n}{n!}$. Those with $n\ge m$ are within
+    $\varepsilon$ of $x$, and each of the finitely many others loses its weight for large $t$.
+  distance: 2
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Tauberian/Borel.lean
   declaration: Arche.Lessons.Tauberian.Borel.borel

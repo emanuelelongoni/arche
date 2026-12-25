@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of part 1: raise to the $n$-th power to remove $b$.**
+  **Proof of part 1: raise to the $n$-th power to remove $b$.**
 
   *Idea.* Raising $(ab)^k = e$ to the power $n$ kills the factor $b$ and leaves $a^{kn} = e$. So $m$ divides $kn$, and, being coprime to $n$, divides $k$.
 
@@ -38,12 +38,22 @@ annotations:
     Euclid''s lemma and the fact that coprime divisors multiply.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.kill-all-but-one
+  citation: The equation $(ab)^k=e$ speaks of $a$ and $b$ together. Since they commute, raising it to the power
+    $n$ turns the factor from $b$ into $e$, and $a^{kn}=e$ is left.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Raise the commuting product to mn and then split and iterate the powers to remove one factor
-    at a time.
+  reason: Raise the commuting product to mn and then split and iterate the powers to remove one factor at a time.
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
-  reason: Use the two remaining identity equations to see that both factor orders divide the original
-    exponent.
+  reason: Use the two remaining identity equations to see that both factor orders divide the original exponent.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CoprimeOrders.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CoprimeOrders.product_order_by_killing
+  scope: The product order mn for commuting elements of finite positive coprime orders in an arbitrary group. As
+    in the prose, raising (ab)^k = e to the power n and using Euclid's lemma gives that m divides k, and the symmetric
+    argument gives that n divides k.

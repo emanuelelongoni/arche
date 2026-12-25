@@ -1098,6 +1098,15 @@ import Arche.Developments.NoNumberToDivide.Claim5
 import Arche.Developments.NoNumberToDivide.Claim6
 import Arche.Developments.NoNumberToDivide.Claim7
 import Arche.Developments.NoNumberToDivide.Claim8
+import Arche.Developments.TheHorizon.Assignments
+import Arche.Developments.TheHorizon.Claim1
+import Arche.Developments.TheHorizon.Claim2
+import Arche.Developments.TheHorizon.Claim3
+import Arche.Developments.TheHorizon.Claim4
+import Arche.Developments.TheHorizon.Claim5
+import Arche.Developments.TheHorizon.Claim6
+import Arche.Developments.TheHorizon.Claim7
+import Arche.Developments.TheHorizon.Claim8
 import Arche.Developments.SevenTrees.Claim1
 import Arche.Developments.SevenTrees.Claim2
 import Arche.Developments.SevenTrees.Claim3

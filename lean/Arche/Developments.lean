@@ -129,6 +129,12 @@ import Arche.Developments.DoubleCosetsCount.Check05
 import Arche.Developments.DoubleCosetsCount.Check06
 import Arche.Developments.DoubleCosetsCount.Check07
 import Arche.Developments.DoubleCosetsCount.Check08
+import Arche.Developments.SixteenMatrices.Claim1
+import Arche.Developments.SixteenMatrices.Claim2
+import Arche.Developments.SixteenMatrices.Claim3
+import Arche.Developments.SixteenMatrices.Claim4
+import Arche.Developments.SixteenMatrices.Claim5
+import Arche.Developments.SixteenMatrices.Claim6
 import Arche.Developments.ThreeHeights.Claim1
 import Arche.Developments.ThreeHeights.Claim2
 import Arche.Developments.ThreeHeights.Claim3

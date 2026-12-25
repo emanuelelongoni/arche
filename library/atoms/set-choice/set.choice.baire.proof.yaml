@@ -1,0 +1,52 @@
+id: set.choice.baire.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: A space whose points are endless sequences
+gist: In the space of all sequences of squares, almost all points contain an endless walk.
+body: |-
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b). Let $M$ be a complete metric space, let $U_0,U_1,\ldots$ be dense open sets, and let $V$ be a non-empty open set. Consider the triples $(n,x,\varrho)$ of a number $n\in\mathbb N$, a point $x\in M$ and a real number $\varrho$ with $0<\varrho\le2^{-n}$, for which the closed ball $K(x,\varrho)$ of all points with distance at most $\varrho$ from $x$ is contained in $V\cap U_0\cap\cdots\cap U_{n-1}$. There is such a triple with $n=0$. Relate $(n,x,\varrho)$ to $(n+1,y,\sigma)$ if $K(y,\sigma)\subseteq K(x,\varrho)$. For each triple there is a related one, because $U_n$ is open and dense, so it meets the open ball with centre $x$ and radius $\varrho$. By dependent choice there is an endless sequence of related triples. The centres form a Cauchy sequence, since the radii tend to $0$. Its limit lies in all the closed balls, so in $V$ and in every $U_n$.
+
+  *Step 2.* For the other direction let $X$ be a non-empty set with a relation $R$ such that every $x$ has some $y$ with $x\mathrel Ry$; then the set $M$ of all sequences $s=(s_0,s_1,\ldots)$ in $X$ is a complete metric space, if the distance of two different sequences is $2^{-k}$ for the first place $k$ at which they differ. If $s$ and $t$ agree before the place $k$, and so do $t$ and $u$, then so do $s$ and $u$. This gives the triangle inequality. In a Cauchy sequence of sequences the entries at each place are constant from some term on, and these constant values form the limit.
+
+  *Step 3.* For each $n$ let $U_n$ be the set of all sequences $s$ for which there is some $m$ with $s_n\mathrel Rs_m$. This set is open and dense. It is open, because $s\in U_n$ is seen from the entries at $n$ and $m$, and these are the same for all sequences near $s$. Let $s$ be any sequence and $k\in\mathbb N$. Take a place $m$ that is at least $k$ and larger than $n$, and take some $b$ with $s_n\mathrel Rb$. Replace the entry of $s$ at the place $m$ by $b$. The new sequence lies in $U_n$ and agrees with $s$ before the place $k$.
+
+  *Step 4.* Statement (b) implies (a). By (b) there is a sequence $s$ that lies in all $U_n$, since $M$ is not empty. Let $n_0=0$, and let $n_{j+1}$ be the least $m$ with $s_{n_j}\mathrel Rs_m$. This is a rule. The sequence $s_{n_0},s_{n_1},s_{n_2},\ldots$ is a walk as the axiom of dependent choice demands. $\blacksquare$
+
+  *Remarks*
+
+  This was proved by Blair in 1977.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.baire
+requires:
+- atom: set.choice.dependent
+  capability: apply
+  reason: It gives the sequence of balls.
+- atom: top.baire.nested
+  capability: compare
+  reason: The same balls inside one another.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: Smaller and smaller balls
+- id: s2
+  output: For the other direction let $X$ be a non-empty set with a relation $R$ such that every $x$ has some $y$
+    with $x\mathrel Ry$; then the set $M$ of all sequences $s=(s_0,s_1,\ldots)$ in $X$ is a complete metric space,
+    if the distance of two different sequences is $2^{-k}$ for the first place $k$ at which they differ.
+  title: The space of all sequences
+- id: s3
+  output: For each $n$ let $U_n$ be the set of all sequences $s$ for which there is some $m$ with $s_n\mathrel Rs_m$.
+  title: Dense open sets
+- id: s4
+  output: Statement (b) implies (a).
+  title: The walk

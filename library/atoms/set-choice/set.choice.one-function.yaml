@@ -1,0 +1,26 @@
+id: set.choice.one-function
+kind: statement
+cluster: set-choice
+status: draft
+title: What one choice function gives
+gist: From one choice function on the subsets of a set one gets a well-ordering of the set and maximal elements
+  for its orders.
+body: |-
+  Let $X$ be a non-empty set, and let $c$ be a choice function on its non-empty subsets, so $c(A)\in A$ for each non-empty $A\subseteq X$. No other form of choice is used.
+
+  (a) There is a well-ordering of $X$ in which every $x\in X$ is the element that $c$ chooses from all elements that do not come before $x$.
+
+  (b) Let $\le$ be a partial order on $X$ in which every chain has an upper bound. Then $X$ has a maximal element.
+
+  With the axiom of choice there is such a function $c$ for every non-empty set. So (a) gives the theorem that every set can be well-ordered, and (b) gives Zorn's lemma.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: Both parts follow the climb of a suitable rule.
+- atom: grp.order.zorn
+  capability: compare
+  reason: Part (b) is Zorn's lemma for one set.

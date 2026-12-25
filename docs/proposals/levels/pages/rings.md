@@ -1045,7 +1045,6 @@ A module over a commutative ring can be looked at in four ways, at a point, near
 ### What can be proved about a ring whose ideals cannot climb for ever?
 
 1. **What does finite generation give?** 8 atoms.
-   - *Needs, traced:* [What are the parts and quotients of an order?](logic.md#order-laws)
 2. **Why does one more variable do no harm?** 5 atoms.
    - *Needs, traced:* [How do chain conditions pass between rings?](#noetherian)
 3. **What if ideals cannot descend either?** 10 atoms.
@@ -1063,7 +1062,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
 1. **What is an integral element?** 3 atoms.
    - *Needs, traced:* [What can a calculation modulo $2$ say about real numbers?](#local)
 2. **Which primes lie over a given one?** 4 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="nullstellensatz"></a>
 

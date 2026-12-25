@@ -1,0 +1,27 @@
+id: x.set.choice.small-steps
+kind: problem
+cluster: set-choice
+status: draft
+title: However small the steps are
+gist: A climb among the real numbers that always goes upwards passes every bound after countably many steps.
+body: |-
+  (a) For a non-empty set $A\subseteq[0,1]$ with least upper bound $s$ let $f(A)=\frac{1+s}2$, and let $f(\varnothing)=0$. Find the set $W$ in which the climb ends, and its order. Which two sets have the same value?
+
+  (b) Now let $f$ assign to every set of real numbers a real number. If $A$ has an upper bound, let $f(A)$ be larger than all elements of $A$. Nothing else is known. The steps may become smaller as fast as one likes. Show that the climb passes every bound, and that it does so after countably many steps: $W$ has an initial part that is countable and has no upper bound.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.climb
+  capability: apply
+  reason: The set where the climb ends.
+- atom: set.choice.well-ordered-reals
+  capability: apply
+  reason: It says how many steps there can be.
+exercises:
+- atom: set.choice.climb
+  capability: apply
+cue: named
+difficulty:
+- idea

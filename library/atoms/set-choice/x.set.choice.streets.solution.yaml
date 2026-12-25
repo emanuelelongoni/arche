@@ -1,0 +1,56 @@
+id: x.set.choice.streets.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: First a rational interval, then its first point
+gist: A closed bounded set of numbers has a least element, and intervals with rational ends can be listed.
+body: |-
+  *The answer*
+
+  In each case there is a rule that chooses an element $c(S)$ from every non-empty set $S$ of the given kind.
+
+  *The argument*
+
+  *Step 1.* It is enough to find a rule $S\mapsto c(S)\in S$. Then $x_0=0$ and $x_{n+1}=c(S_{x_n})$ is an endless walk, defined by recursion.
+
+  *Step 2.* Part (a) holds. Fix a list of all rational numbers. An open non-empty set contains an interval, and so a rational number. Let $c(S)$ be the first number in the list that lies in $S$.
+
+  *Step 3.* Part (b) holds. Let $m\ge0$ be the least whole number for which $S\cap[-m,m]$ is not empty. This set is closed and bounded, so it contains its greatest lower bound. Let $c(S)$ be this number.
+
+  *Step 4.* Part (c) holds. Let $S=U\cap F$ with $U$ open and $F$ closed. Fix a list of all intervals $[p,q]$ with rational numbers $p<q$. A point $s\in S$ lies in such an interval that is contained in $U$. Let $J$ be the first interval in the list with $J\subseteq U$ and $J\cap F\ne\varnothing$. But the rule may use $S$ only and not $U$ and $F$, since many pairs $U,F$ belong to one $S$. So take instead the first $J$ for which $J\cap S$ is closed and not empty. There is one, because $J\cap S=J\cap F$ for the interval above. Let $c(S)$ be the least element of $J\cap S$. $\blacksquare$
+
+  *Remarks*
+
+  Part (c) contains (a) and (b). For arbitrary non-empty sets of real numbers no rule is known. It is quoted here that without an axiom of choice one cannot even prove that every sequence of non-empty sets of real numbers has a choice function, if the axioms are consistent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.choice.streets
+requires:
+- atom: set.match.names
+  capability: apply
+  reason: Pairs of rational numbers have names, so they can be listed.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Closed sets, and that a limit of points of a closed set belongs to it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: It is enough to find a rule $S\mapsto c(S)\in S$.
+  title: A rule is enough
+- id: s2
+  output: Part (a) holds.
+  title: Open sets
+- id: s3
+  output: Part (b) holds.
+  title: Closed sets
+- id: s4
+  output: Part (c) holds.
+  title: Both

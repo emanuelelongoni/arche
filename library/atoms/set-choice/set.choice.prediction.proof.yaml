@@ -1,0 +1,59 @@
+id: set.choice.prediction.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: The first history that fits
+gist: Each error makes the forecaster go on to a later history in a fixed list of all histories.
+body: |-
+  *The idea*
+
+  Think of the well-ordering as an order of preference among all histories. The forecaster always believes the most preferred one that agrees with the past.
+
+  *The argument*
+
+  *Step 1.* There is a forecaster who works as follows. Fix a well-ordering of the set of all histories. Given $t$ and $g:T_{<t}\to C$, let $h_t$ be the first history that agrees with $g$ on $T_{<t}$, and name $h_t(t)$. There is such a history, because $C$ is not empty.
+
+  *Step 2.* For a fixed true history $h$, if $s<t$ and the forecaster is wrong at $s$, then $h_s$ comes before $h_t$ and is different from it. The history $h_t$ agrees with $h$ before $t$, so also before $s$. As $h_s$ is the first history of this kind, it is $h_t$ or comes before it. And $h_t(s)=h(s)\ne h_s(s)$.
+
+  *Step 3.* Part (a) holds. Let $E$ be a non-empty set of moments at which the forecaster is wrong. Among the histories $h_t$ with $t\in E$ there is a first one, say $h_r$ with $r\in E$. If some $s\in E$ were smaller than $r$, then $h_s$ would come before $h_r$ by Step 2. So $r$ is the least element of $E$.
+
+  *Step 4.* Part (b) holds. A set of real numbers that is well-ordered by the usual order is countable, by [[set.choice.well-ordered-reals]]. $\blacksquare$
+
+  *Remarks*
+
+  This is a theorem of Hardin and Taylor (2008). Nobody can carry out the method, because no well-ordering of the set of all histories on the line is known.
+
+  The theorem fixes a history and speaks of almost all moments. It does not fix a moment and speak of almost all histories. If the colours at all moments are decided by independent fair coins, then at a fixed moment no forecaster should have a better chance than one half. No contradiction arises. But it follows that the set of all pairs of a history and a moment between $0$ and $1$ at which the forecaster is wrong cannot be measured, since the two orders of taking averages would give $\frac12$ and $0$. See [[set.size.hats.proof]] for the same remark on hats.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.prediction
+requires:
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: It puts all histories into an order in which each non-empty set of histories has a first one.
+- atom: set.choice.well-ordered-reals
+  capability: apply
+  reason: It turns (a) into (b).
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a forecaster who works as follows.
+  title: The forecaster
+- id: s2
+  output: For a fixed true history $h$, if $s<t$ and the forecaster is wrong at $s$, then $h_s$ comes before $h_t$
+    and is different from it.
+  title: Going on
+- id: s3
+  output: Part (a) holds.
+  title: The errors
+- id: s4
+  output: Part (b) holds.
+  title: The real line

@@ -1,0 +1,49 @@
+id: set.choice.pairs-to-four.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Six votes for four candidates
+gist: Four things have six pairs, and six votes cannot be shared equally among four.
+body: |-
+  *The idea*
+
+  Let every pair vote for one of its two members. The votes make the four things different.
+
+  *The argument*
+
+  *Step 1.* In a set $X$ with four elements, in which one element has been chosen from every pair, the set $M$ of the elements that are chosen most often has one, two or three elements. For $x\in X$ let $v(x)$ be the number of pairs from which $x$ is chosen. There are six pairs, so the four numbers $v(x)$ have the sum $6$. As $6$ is not a multiple of $4$, they are not all equal.
+
+  *Step 2.* Part (a) holds. Let $(X_i)_{i\in I}$ be a family of sets with four elements. By assumption the family of all pairs $P\subseteq X_i$, with the pairs $(i,P)$ as indices, has a choice function $c$. For each $i$ form the set $M_i\subseteq X_i$ of Step 1. If $M_i$ has one element, take this element. If $M_i$ has two elements, take $c(i,M_i)$. If $M_i$ has three elements, take the element of $X_i$ outside $M_i$. This is a rule, and it chooses from all $X_i$.
+
+  *Step 3.* Part (b) holds, and with $k=n=2$ it is the converse of (a). Let $(X_i)_{i\in I}$ be a family of sets with $n$ elements. The sets $X_i\times\{1,\ldots,k\}$ have $kn$ elements. Choose a pair $(x_i,m_i)$ from each of them, and keep $x_i$. $\blacksquare$
+
+  *Remarks*
+
+  A knockout does not work. If $a$ plays against $b$, and the winner against $c$, somebody must say who plays first. For infinitely many sets this is again a choice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.pairs-to-four
+requires:
+- atom: grp.order.finite-choice
+  capability: compare
+  reason: For finitely many sets no assumption would be needed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In a set $X$ with four elements, in which one element has been chosen from every pair, the set $M$ of
+    the elements that are chosen most often has one, two or three elements.
+  title: Counting votes
+- id: s2
+  output: Part (a) holds.
+  title: Using the votes
+- id: s3
+  output: Part (b) holds, and with $k=n=2$ it is the converse of (a).
+  title: Copies

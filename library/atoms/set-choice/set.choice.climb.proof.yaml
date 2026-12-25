@@ -1,0 +1,55 @@
+id: set.choice.climb.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Of two climbs one continues the other
+gist: Two climbs with the same rule agree until one of them ends, so all climbs together are one climb.
+body: |-
+  *The idea*
+
+  Collect everything that can be reached by following the rule. If the result did not contain the next element, one could go one step further.
+
+  *The argument*
+
+  Call a subset $A\subseteq X$ with a well-ordering a *climb* if $f(A_{<x})=x$ for every $x\in A$. The empty set is a climb.
+
+  *Step 1.* Of two climbs $A$ and $B$ one is an initial part of the other, with the same order. Let $C$ be the set of all $x\in A\cap B$ for which $A_{<x}=B_{<x}$ and the two orders agree on this set. Let $x\in C$, and let $y$ come before $x$ in $A$ or in $B$. Then $y$ lies in $A_{<x}=B_{<x}$, and since the orders agree there, $A_{<y}=B_{<y}$ and $y\in C$. So $C$ is an initial part of $A$ and of $B$. On $C$ the two orders agree, because for $x,y\in C$ both say that $y$ is smaller than $x$ exactly if $y\in A_{<x}=B_{<x}$. Suppose that $C$ is neither $A$ nor $B$. Then $C=A_{<a}=B_{<b}$ with some $a\in A$ and $b\in B$. As both are climbs, $a=f(C)=b$. So $a\in A\cap B$ and $A_{<a}=B_{<a}$ with the same order, that is, $a\in C$. But $a\notin A_{<a}=C$.
+
+  *Step 2.* The union $W$ of all climbs is a climb, and every climb is an initial part of it. Any two or three elements of $W$ lie in one climb, by Step 1, and on it the orders of all climbs that contain them agree. So $W$ has a total order. If $A$ is a climb, $x\in A$ and $y\in W$ comes before $x$, then $y$ lies in some climb $B$. Either $B$ is an initial part of $A$, or $A$ is one of $B$. In both cases $y\in A$. So $A$ is an initial part of $W$, and $W_{<x}=A_{<x}$ for $x\in A$. This gives $f(W_{<x})=x$. Let $S\subseteq W$ be a non-empty set and $s\in S$, and let $A$ be a climb with $s\in A$. All elements of $S$ before $s$ lie in $A$. So the least element of $S\cap A$ is the least element of $S$.
+
+  *Step 3.* The union $W$ satisfies (b). Suppose $f(W)\notin W$. Put $f(W)$ behind all elements of $W$. The set $W\cup\{f(W)\}$ is then well-ordered, and it is a climb. By Step 2 it is contained in $W$, which is a contradiction.
+
+  *Step 4.* No other set satisfies (a) and (b). Let $V$ be a climb with $f(V)\in V$. By Step 2 it is an initial part of $W$. If it were not $W$, it would be $W_{<x}$ for some $x\in W$. Then $f(V)=x\notin V$. $\blacksquare$
+
+  *Remarks*
+
+  This is the main part of the first proof that every set can be well-ordered, by Zermelo in 1904. He used a map $f$ that comes from a choice function.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.choice.climb
+requires:
+- atom: set.choice.well-order
+  capability: apply
+  reason: Every initial part is the whole set or consists of the elements before one element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Of two climbs $A$ and $B$ one is an initial part of the other, with the same order.
+  title: Two climbs
+- id: s2
+  output: The union $W$ of all climbs is a climb, and every climb is an initial part of it.
+  title: All climbs together
+- id: s3
+  output: The union $W$ satisfies (b).
+  title: The end
+- id: s4
+  output: No other set satisfies (a) and (b).
+  title: Only one

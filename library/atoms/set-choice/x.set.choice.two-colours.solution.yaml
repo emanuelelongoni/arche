@@ -1,0 +1,51 @@
+id: x.set.choice.two-colours.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: Every component has two colourings
+gist: The two good colourings of a connected graph are themselves a pair, and a pair joined by an edge is a graph.
+body: |-
+  *The answer*
+
+  (a) In every component one vertex is chosen. (b) A component has exactly two good colourings. (c) This is the step from pairs to sets of four.
+
+  *The argument*
+
+  *Step 1.* The proof of [[comb.graphs.bipartite]] chooses one vertex $a$ in every component and colours the others by the parity of walks from $a$. For one component this is one choice, and no axiom is needed. For infinitely many components it is a choice function.
+
+  *Step 2.* If the statement is true, every family $(X_i)_{i\in I}$ of sets with two elements has a choice function. Take all pairs $(i,x)$ with $x\in X_i$ as vertices, and join the two that belong to the same $i$. This graph has no cycle at all. By the statement it has a good colouring. From each $X_i$ choose the red element.
+
+  *Step 3.* If every family of sets with two elements has a choice function, the statement is true. Let $K$ be a component of a graph without cycles of odd length. Take a vertex $a$ in $K$. In a good colouring of $K$ the colour of $a$ decides all others, since the colours alternate along each walk. For each of the two colours of $a$ there is a good colouring, by the parity of walks from $a$. So the set $F_K$ of the good colourings of $K$ has exactly two elements. By assumption one can choose one element from every $F_K$. Together the chosen colourings are a good colouring of the graph.
+
+  *Step 4.* Part (c) holds. By (b) the statement gives choices from pairs, and [[set.choice.pairs-to-four]] gives choices from sets of four. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.choice.two-colours
+requires:
+- atom: comb.graphs.bipartite
+  capability: read
+  reason: Its proof colours a component by the parity of walks.
+- atom: set.choice.pairs-to-four
+  capability: apply
+  reason: From pairs to sets of four.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The proof of [[comb.graphs.bipartite]] chooses one vertex $a$ in every component and colours the others
+    by the parity of walks from $a$.
+  title: Where a choice is made
+- id: s2
+  output: If the statement is true, every family $(X_i)_{i\in I}$ of sets with two elements has a choice function.
+  title: From colours to choices
+- id: s3
+  output: If every family of sets with two elements has a choice function, the statement is true.
+  title: From choices to colours
+- id: s4
+  output: Part (c) holds.
+  title: Sets of four

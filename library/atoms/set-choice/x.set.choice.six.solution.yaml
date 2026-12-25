@@ -1,0 +1,63 @@
+id: x.set.choice.six.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: No symmetry of order two or three
+gist: A symmetry of order two exchanges the members of some pair, and one of order three turns some triple, so the
+  choices forbid both.
+body: |-
+  *The answer*
+
+  (a) Two exchanges at once are a symmetry of some choices. (b) Only $1$ or $5$ symmetries are possible. (c) Choose once for every type.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $S=\{1,2,3,4\}$, and let $g$ exchange $1$ with $2$ and $3$ with $4$. Then $g$ exchanges the triples $123$ and $124$, and also $134$ and $234$. Choose $1$ from $123$ and $2$ from $124$, and choose $1$ from $134$ and $2$ from $234$. These choices are respected by $g$, and $g$ leaves nobody in place. A fair rule would name an element that $g$ leaves in place.
+
+  *Step 2.* A bijection $g\ne1$ that respects all choices from pairs and triples has neither order $2$ nor order $3$. If $g$ has order $2$, it exchanges two elements $a$ and $b$. The one that is chosen from $\{a,b\}$ would have to go to itself. If $g$ has order $3$, there are three elements that it turns in a circle, and the same holds for the choice from this triple.
+
+  *Step 3.* Part (b) holds. The bijections that respect all choices form a group $H$. Its size divides $6!=720=2^4\cdot3^2\cdot5$, by [[grp.cosets.lagrange]]. By Step 2 and [[grp.actions.cauchy]] neither $2$ nor $3$ divides it. So $H$ has $1$ or $5$ elements. In the second case $H$ consists of the powers of an element of order $5$. On six elements this is a circle of five, and it leaves the sixth element in place.
+
+  *Step 4.* Part (c) holds. On the set $\{1,\ldots,6\}$ there are only finitely many systems of choices from all pairs and triples. Call two of them of the same type if a bijection carries one to the other. For each type take one system and an element that is fixed by all its symmetries. These are finitely many choices, so [[grp.order.finite-choice]] suffices. Now let $(X_i)_{i\in I}$ be a family of sets with six elements. By assumption there are choice functions for the pairs and for the triples in all $X_i$. So each $X_i$ carries a system of choices. A bijection from $\{1,\ldots,6\}$ to $X_i$ carries the system of the right type to it. It carries the fixed element to an element $x_i\in X_i$. Two such bijections differ by a symmetry of the system on $\{1,\ldots,6\}$, so they give the same $x_i$. So $x_i$ is given by a rule. $\blacksquare$
+
+  *Remarks*
+
+  The first three steps show a general fact. Choices give a fair rule exactly if every possible system of choices has symmetries with a common fixed element.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.choice.six
+requires:
+- atom: set.choice.fair-rule
+  capability: read
+  reason: The obstacle in its proof is used in part (a).
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If a prime number divides the size of a finite group, the group has an element of this order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The size of the group of symmetries divides 720.
+- atom: grp.order.finite-choice
+  capability: apply
+  reason: One choice for each of finitely many types.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Four elements
+- id: s2
+  output: A bijection $g\ne1$ that respects all choices from pairs and triples has neither order $2$ nor order $3$.
+  title: Which symmetries remain
+- id: s3
+  output: Part (b) holds.
+  title: Six elements
+- id: s4
+  output: Part (c) holds.
+  title: The rule

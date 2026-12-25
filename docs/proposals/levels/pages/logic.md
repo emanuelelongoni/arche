@@ -549,12 +549,105 @@ When their elements can be matched, and for this it is enough that each of the t
 
 ### What does it cost to choose?
 
-1. **In how many forms does choice appear?** 9 atoms.
-2. **What does choice make that nobody can show?** 6 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](#choice)
-3. **Which theorems of other fields are choice in disguise?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [Is a limit of solvable problems solvable?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What does a choice function give?](#maps)
-   - Joins: [What does compactness let one do?](topology.md#compact) · [What shape do the prime ideals of a ring make?](rings.md#spectrum) · [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
+Nothing, if a rule does it. A rule may use everything that is there, but no names that were not given. For an endless walk, where each step depends on the one before, one pays with an axiom, and for choosing from any family of sets with a stronger one. That every set can be well-ordered, Zorn's lemma, that of two sets one fits into the other, and that every connected graph has a spanning tree all have this higher price. What one buys are objects that exist and that nobody can show, such as sets of numbers without a length.
+
+*What belongs here.* A reading belongs if its subject is what a choice needs or what it gives. What a choice function is comes before, in *Sets and maps*. The names of the steps of a long climb are the ordinals, which have their own inquiry. What the axiom costs in topology is told where compact spaces are.
+
+1. **If one can choose from every pair, can one choose from every set of three or four?** 2 atoms.
+   - *Answer:* From every four, yes. Six pairs cannot share their votes equally among four things, and so the votes make a difference. For three things the votes can form a circle, and then no rule that is fair to all can name one of them. Such a rule exists for one, two or four things and for no other finite number.
+   - *Opening:* Two people decide by a coin, once and for all, for every two things in the world, which one of them is to be taken. Now somebody needs one thing out of four. And somebody else needs one out of three. For whom is the coin's work of more use?
+   - *Afterwards the reader can* decide whether a proposed rule uses names that were not given
+   - *Afterwards the reader can* show with a symmetry that no fair rule exists
+   - *Afterwards the reader can* pass from choices for sets of one size to choices for sets of another size
+   - *Needs* [What does a choice function give?](#maps): Choice functions, pairs of shoes and pairs of socks, and that finitely many choices need no axiom.
+   - *Helped by* [What can a language say about the elements of a structure?](#sentences): What a symmetry moves cannot be described. There this is said for sentences, here for rules.
+   - *Helped by* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points): A symmetry of order two or three, for the closing problem.
+   - *Leads to* [If one can always take one more step, can one walk for ever?](#choice): Here all choices are made at once. What if each depends on the one before?
+   - *Leads to* [When are cases equally likely?](probability.md#chance-means): Symmetry decides there which chances are equal. Here it decides what cannot be named.
+   - *For the writer:* The wrong turn is a knockout. On rock, paper and scissors its winner depends on who plays first, and for infinitely many sets the order of play would again have to be chosen. The proof that teaches most is the count of six votes for four things. For three things draw the circle and turn it. The picture shows both, with the votes written at the points. Say clearly that the theorem on fair rules is not a proof that choices from triples cannot be had from choices from pairs. That is a quoted theorem. Close with x.set.choice.six.
+2. **If one can always take one more step, can one walk for ever?** 2 atoms.
+   - *Answer:* Induction gives walks of every length, and nothing more. That there is one endless walk is an axiom, called dependent choice. It follows from the axiom of choice. If a rule names the next step, no axiom is needed. For endless lists of choices that do not depend on each other a still weaker axiom is enough.
+   - *Opening:* A town with infinitely many squares. From every square at least one street leads on. You can walk for ever, of course. Now write the walk down as a map that gives a square for each of the numbers $0,1,2,\ldots$
+   - *Afterwards the reader can* say whether an argument needs a rule, countable choice or dependent choice
+   - *Afterwards the reader can* replace choices that depend on each other by independent ones
+   - *Afterwards the reader can* find a rule for choosing from closed or from open sets of real numbers
+   - *Needs* [What does a choice function give?](#maps): The axiom of choice, and that finitely many choices need no axiom.
+   - *Needs* [What are the natural numbers, if all we know is what comes next?](#numbers): A rule for the next step defines a sequence.
+   - *Needs* [What fits into a list?](#sizes): The rational numbers can be listed.
+   - *Needs* [What can be said with distances alone?](analysis.md#nearness): Open and closed sets of real numbers, for the closing problem.
+   - *Leads to* [How does one go on after infinitely many steps?](#choice): An endless walk has infinitely many steps. What comes after all of them?
+   - *Leads to* [What can a proof by induction use?](#numbers): No descending sequence of natural numbers is endless. For other orders this and the least element of every non-empty part are the same only with dependent choice.
+   - *Leads to* [Which closures come from operations?](algebra.md#two-orders): There an infinite set of reasons has to be avoided, and here an infinite set of choices.
+   - *For the writer:* The wrong turn is to let the length of the walk go to infinity. Show the point with one branch of each finite length. Walks of every length begin there, and none is endless. The proof that teaches most is that of set.choice.list-inside. Usually one takes one element after another out of an infinite set. If one chooses whole lists instead, all choices are independent, and countable choice is enough. The picture is the tree of branches beside a street plan. That neither axiom gives the next stronger one is quoted. Close with x.set.choice.streets.
+3. **How does one go on after infinitely many steps?** 2 atoms.
+   - *Answer:* With a rule that looks at the set of everything collected so far, and not at the last step. Two people who follow the same rule never part. So everything that can be reached forms one well-ordered set, and the climb ends only where the rule names something that is there already. If the rule comes from a choice function and always names something new, nothing is left over at the end.
+   - *Opening:* Write one of the numbers $1,2,3$ beside each of the eight subsets of $\{1,2,3\}$. I find two sets with the same number, and I look at four of your numbers at most. Start with the empty set.
+   - *Afterwards the reader can* follow a rule past a limit, and say where the climb ends
+   - *Afterwards the reader can* find two sets with the same name, for a given way of naming subsets by elements
+   - *Afterwards the reader can* prove that a set can be well-ordered from a choice function on its subsets
+   - *Needs* [If one can always take one more step, can one walk for ever?](#choice): A rule for the next step makes choices unnecessary.
+   - *Needs* [What does a map do to the subsets of a set?](#maps): Subsets, and unions of many sets.
+   - *Needs* [What can a proof by induction use?](#numbers): Every non-empty set of natural numbers has a least element, and what a proof can do with this.
+   - *Helped by* [What is always larger?](#sizes): That no set matches its set of subsets, by a diagonal.
+   - *Leads to* [In how many forms does choice appear?](#choice): What does one get if the rule comes from a choice function?
+   - *Leads to* [What is an ordinal?](#ordinals): The stages of all climbs have common names.
+   - *Leads to* [What is always larger?](#sizes): The same theorem of Cantor by a diagonal. The climb needs more steps and points to two sets.
+   - *For the writer:* Play the opening. If $\varnothing$ has the number $2$, ask for $\{2\}$, and so on, always adding the number that was named. After at most four answers a number comes that is there already. Then ask the same for sets of real numbers. The wrong turn is that one is finished after the steps $0,1,2,\ldots$ In set.choice.eg-past-the-end the rule goes on calmly with the odd numbers. So "the element after" has to be replaced by "the element after a set". The proof that teaches most is the first step of set.choice.climb.proof, which shows that two climbs with one rule agree until one of them ends. The refuted claim says why each climb must be an initial part of the next. The union of orders that grow downwards need not be a well-ordering. The picture shows two climbs as rows of points, equal up to a cut. Close with x.set.choice.small-steps.
+4. **In how many forms does choice appear?** 5 atoms.
+   - *Answer:* In very many. That every set can be well-ordered, that an order in which every chain is bounded has a maximal element, and that of two sets one always fits into the other are three theorems that sound different. Each follows from the axiom of choice, and the axiom follows from each. The first two come from the same climb with two rules.
+   - *Opening:* Two heaps of stones. Take one stone from each, again and again, until a heap is empty. So of two heaps one always fits into the other. Is this true for any two sets?
+   - *Afterwards the reader can* use Zorn's lemma in its three steps, that the order is not empty, that chains are bounded, and what a maximal element gives
+   - *Afterwards the reader can* say which form of the axiom suits an argument
+   - *Afterwards the reader can* prove the axiom of choice from another statement about all sets
+   - *Needs* [How does one go on after infinitely many steps?](#choice): The climb and where it ends.
+   - *Needs* [What fits into a list?](#sizes): Sets are compared by injective maps.
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](#ordinals): For every set there is a well-ordered set that does not fit into it. It is quoted here.
+   - *Needs* [When does every set have a best bound?](algebra.md#two-orders): Partial orders and upper bounds.
+   - *Leads to* [Can every set be made into a group?](groups.md#group-laws): One more form, that every non-empty set can be made into a group.
+   - *Leads to* [Why is there always a basis?](linear.md#basis): Zorn's lemma is used there for families of vectors. Here it gets its proof.
+   - *Leads to* [What does choice make that nobody can show?](#choice): The orders and maximal elements exist. Can anybody show one?
+   - *For the writer:* Begin with Zorn's lemma. The first attempt climbs $x_0<x_1<x_2<\cdots$, takes an upper bound and calls it maximal. In the interval from $0$ to $1$ the numbers $\frac12-\frac1{n+3}$ have the bound $\frac12$, and it is not maximal. One has to go on, and the page before says how. The proof that teaches most is Steps 2 and 3 of set.choice.one-function.proof. The climb can end only at a chain that has nothing above it. The refuted claim shows that bounds for sequences are not enough, since the climb may be longer than every sequence. Then the circle, from the axiom to Zorn's lemma, from there to the comparison of two sets, then to well-orderings and back by taking least elements. The picture is this circle, with one word at each arrow. Close with x.grp.order.zorn-equivalents.14.
+5. **Can the past tell what happens now, if there is no law at all?** *(tangent)* 3 atoms.
+   - *Answer:* Almost always, in a strange sense. With a well-ordering of all possible histories somebody who knows the past can name the present and is wrong at only countably many moments, whatever the history is. The moments of error form a well-ordered set, and no method does better. But nobody can carry out this one.
+   - *Opening:* At each moment a lamp has a colour. There is no rule, and the colours may jump from moment to moment. You have seen all of the past and must name the colour now. How often can you be right?
+   - *Afterwards the reader can* use a well-ordering to replace many choices by the first element of a set
+   - *Afterwards the reader can* prove that a set of moments is well-ordered by mapping it upwards into a well-ordered set
+   - *Afterwards the reader can* keep apart what holds for each history at almost all moments and what holds at each moment for almost all histories
+   - *Needs* [In how many forms does choice appear?](#choice): Every set can be well-ordered.
+   - *Needs* [What fits into a list?](#sizes): A set is countable if its elements get different rational numbers.
+   - *Helped by* [What does a choice function give?](#maps): The hats, a similar game in which one sees everybody else.
+   - *Leads to* [Is there a line that is too long for every list, or for any given set?](#ordinals): The well-ordered sets of real numbers are countable. Which lengths do they have?
+   - *Leads to* [How can something happen that has the chance zero?](probability.md#chance-means): With fair coins as colours each single guess has the chance one half, and yet the errors are few. This is no contradiction, but some set of cases has no chance at all.
+   - *For the writer:* The wrong turn is to look for a law or for some continuity. Nothing of this kind is given. Then test the question with the moments $0,1,2,\ldots$, where every method can be made wrong at every moment. On the line things are different, because each moment has infinitely many before it. The proof that teaches most is that of set.choice.prediction. Believe the first history that fits, and each error forces a later one. The picture has three histories above one another, each following the true one a little longer. Say who proved it, Hardin and Taylor in 2008. Close with x.set.choice.forecast, whose last part lets the forecaster look ahead.
+6. **What does choice make that nobody can show?** 2 atoms.
+   - *Answer:* For instance sets of numbers that have no length. One gets such a set by taking one number from each class of numbers with rational differences. It is enough to choose from pairs, if the pairs are sets of numbers that are mirror images of each other. So no rule that deals only with sets that have a length can tell these pairs apart.
+   - *Opening:* Add all rational numbers to $\sqrt2$, and add them to $-\sqrt2$. This gives two sets, and each is the mirror image of the other. Both come into every interval. Which one is the left sock?
+   - *Afterwards the reader can* prove from its symmetries that a set has no length
+   - *Afterwards the reader can* decide whether a proposed rule for such pairs is one
+   - *Afterwards the reader can* keep apart that no rule is known, that no rule gives a set with a length, and that a statement cannot be proved without an axiom
+   - *Needs* [If one can choose from every pair, can one choose from every set of three or four?](#choice): Choosing from pairs, and what a fair rule may use.
+   - *Needs* [What does a map forget?](#maps): Classes and sets of representatives.
+   - *Needs* [What is length for a complicated set?](analysis.md#measure): Borel sets, their lengths, and that a set of positive length almost fills some interval.
+   - *Needs* [What fits into a list?](#sizes): The rational numbers can be listed.
+   - *Leads to* [Which sets have no length?](analysis.md#measure): Which sets are kept if one wants lengths? The same example opens the question there.
+   - *Leads to* [How can a ball be cut into two balls?](groups.md#amenable): Representatives of the orbits of a group of rotations cut a ball into finitely many pieces that form two balls.
+   - *For the writer:* The wrong turn is to take the class of the positive one of $x$ and $-x$. Each class contains positive and negative numbers. With $\mathbb Z$ in place of $\mathbb Q$ there is a rule, the numbers from $0$ to $1$ without $1$, and the example shows why it does not carry over. Then Vitali's set. The proof that teaches most is that with the socks. A set and its mirror image cannot both have more than half of an interval. The picture shows an interval with the set dark in it, and its mirror image pushed over it. That the usual axioms with dependent choice do not give a set without a length is a quoted theorem of Solovay, and he assumes that a stronger list of axioms is consistent. Close with x.set.choice.infinite-switch.
+7. **Which theorems of other fields are choice in disguise?** *(bridge)* 3 atoms.
+   - *Answer:* That every connected graph has a spanning tree gives back the whole axiom of choice, and so does the theorem that every product of compact spaces is compact. Baire's theorem on complete spaces gives back exactly dependent choice. To see it one builds an object of which every solution contains the choices.
+   - *Opening:* A railway joins many towns with the capital. Each town has several stations, and every station has a line to its town and a line to the capital. Close lines until there is no round trip left and every place can still be reached. Then each town has chosen a station.
+   - *Afterwards the reader can* prove the axiom of choice from a theorem that says that something exists
+   - *Afterwards the reader can* keep apart that a theorem was proved with choice and that it needs choice
+   - *Afterwards the reader can* find the choice in a proof that treats infinitely many separate parts at once
+   - *Needs* [In how many forms does choice appear?](#choice): Zorn's lemma.
+   - *Needs* [If one can always take one more step, can one walk for ever?](#choice): Dependent choice.
+   - *Needs* [How few lines hold everything together?](combinatorics.md#graph-means): Spanning trees of finite graphs.
+   - *Needs* [Why can small sets not fill a complete space?](topology.md#baire): Baire's theorem. It is proved here once more in a few lines.
+   - *Helped by* [What does it cost that every product of compact spaces is compact?](topology.md#compact): The same for compact spaces, told in full.
+   - *Helped by* [How few colours keep neighbours apart?](combinatorics.md#graph-means): Graphs that can be coloured with two colours, for the closing problem.
+   - *Leads to* [What does it cost that every product of compact spaces is compact?](topology.md#compact): There one point is added to every set, and compactness carries the choices from finitely many places to all.
+   - *Leads to* [What exists because most things are like it?](topology.md#baire): Baire's theorem proves that things exist without naming one. Its price is now known.
+   - *Leads to* [What do two notions of independence share?](combinatorics.md#matroids): Sets of edges without a cycle and independent sets of vectors obey the same rules. Both existence theorems of this page, for trees and for bases, are about largest sets of this kind.
+   - *For the writer:* The wrong turn is to conclude from a proof that uses Zorn's lemma that the theorem needs it. A maximal subgroup of a finitely generated group is usually found with Zorn's lemma, and no choice is needed there (grp.order.finitely-generated-maximal-subgroup-in-zf). To see that a theorem needs choice one has to prove the axiom from it. The proof that teaches most is the railway, Step 1 of set.choice.spanning-tree.proof. Then Baire's theorem in the space of all sequences of squares of a town. A sequence that lies in all the dense open sets is not a walk, but it contains one. The picture is the railway with three towns, before and after. For compact spaces say one sentence and link. Close with x.set.choice.two-colours, which returns to the pairs of the first page.
 
 <a id="order-laws"></a>
 
@@ -583,6 +676,7 @@ When their elements can be matched, and for this it is enough that each of the t
 2. **Do they have the size one hopes for?** 4 atoms.
    - *Needs, traced:* [How are two injections turned into a bijection?](#sizes) · [Has a square more points than its side?](#sizes)
 3. **What do infinite games decide?** 3 atoms.
+   - *Needs, traced:* [In how many forms does choice appear?](#choice)
 
 <a id="forcing"></a>
 

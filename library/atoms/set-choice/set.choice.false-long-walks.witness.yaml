@@ -1,0 +1,42 @@
+id: set.choice.false-long-walks.witness
+kind: witness
+cluster: set-choice
+status: draft
+title: A dead end of every length
+gist: From one point there is a branch of every finite length, and each of them ends.
+body: |-
+  *The example*
+
+  *Step 1.* The claim is false for the set $X$ that consists of a point $a$ and all pairs $(n,k)$ of whole numbers with $1\le k\le n$, where $a\mathrel R(n,1)$ for all $n\ge1$ and $(n,k)\mathrel R(n,k+1)$ for $1\le k<n$. The walk $a,(n,1),(n,2),\ldots,(n,n)$ has $n$ steps. A walk that begins at $a$ must enter some branch $n$, or it has no step. After $n$ steps it is at the end of this branch. So no walk is endless.
+
+  *Where the argument stops*
+
+  *Step 2.* The walks for different $n$ need not continue one another. The words "as $n$ grows" suggest one walk that becomes longer. The assumption only gives, for each $n$, some walk of this length. Even if there are no dead ends, induction gives no more than this. That there is one endless walk is then what the axiom of dependent choice says.
+
+  *Remarks*
+
+  If only finitely many streets begin at each square, the claim is true by [[comb.ramsey.konig]], applied to the tree of all finite walks from $a$. Its proof uses choices too, unless the streets at each square have an order.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: set.choice.false-long-walks
+requires:
+- atom: comb.ramsey.konig
+  capability: compare
+  reason: With finitely many streets at each square the claim is true.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The claim is false for the set $X$ that consists of a point $a$ and all pairs $(n,k)$ of whole numbers
+    with $1\le k\le n$, where $a\mathrel R(n,1)$ for all $n\ge1$ and $(n,k)\mathrel R(n,k+1)$ for $1\le k<n$.
+  title: The town
+- id: s2
+  output: The walks for different $n$ need not continue one another.
+  title: The word that fails

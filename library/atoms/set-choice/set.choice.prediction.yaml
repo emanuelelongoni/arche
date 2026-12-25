@@ -1,0 +1,29 @@
+id: set.choice.prediction
+kind: statement
+cluster: set-choice
+status: draft
+title: To know the present from the past
+gist: Somebody who sees all of the past can name the present and is wrong only at moments that form a well-ordered
+  set.
+body: |-
+  Let $T$ be a totally ordered set, whose elements are called moments, and let $C$ be a non-empty set of colours. A *history* is a map $h:T\to C$. A *forecaster* $G$ gives for every moment $t$ and every map $g:T_{<t}\to C$ a colour $G(t,g)\in C$, where $T_{<t}$ is the set of all moments before $t$. The forecaster is *wrong* at $t$ for the history $h$ if $G(t,h|_{T_{<t}})\ne h(t)$.
+
+  Assume the axiom of choice.
+
+  (a) There is a forecaster such that for every history the set of all moments at which the forecaster is wrong is well-ordered by the order of $T$.
+
+  (b) For $T=\mathbb R$ this forecaster is wrong at most at countably many moments, whatever the history is.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: The moments of error form such a set.
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: The set of all histories is well-ordered.
+- atom: set.size.hats
+  capability: compare
+  reason: A similar game, with sight of all other hats.

@@ -1,0 +1,18 @@
+id: set.choice.prediction-sharp
+kind: statement
+cluster: set-choice
+status: draft
+title: No forecaster makes fewer errors
+gist: For every forecaster and every well-ordered set of moments there is a history in which all these moments are
+  errors.
+body: Let $T$ be a totally ordered set and $C$ a set with at least two colours. Let $G$ be any forecaster, and let
+  $E\subseteq T$ be a set that is well-ordered by the order of $T$. Then there is a history $h$ for which $G$ is
+  wrong at every moment of $E$. The axiom of choice is not used.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.prediction
+  capability: read
+  reason: Forecasters, histories and errors.

@@ -869,3 +869,16 @@ import Arche.Developments.TwoClimbers.Claim2
 import Arche.Developments.TwoClimbers.Claim3
 import Arche.Developments.TwoClimbers.Claim4
 import Arche.Developments.TwoClimbers.Claim5
+import Arche.Developments.MissingBorder.Claim1
+import Arche.Developments.MissingBorder.Claim2
+import Arche.Developments.MissingBorder.Claim3
+import Arche.Developments.MissingBorder.Claim4
+import Arche.Developments.MissingBorder.Claim5
+import Arche.Developments.MissingBorder.Claim6
+import Arche.Developments.MissingBorder.Claim7
+import Arche.Developments.MissingBorder.Claim8
+import Arche.Developments.MissingBorder.Claim9
+import Arche.Developments.MissingBorder.Claim10
+import Arche.Developments.MissingBorder.Claim11
+import Arche.Developments.MissingBorder.Claim12
+import Arche.Developments.MissingBorder.Claim13

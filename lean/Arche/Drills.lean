@@ -21,6 +21,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AllLampsOn
+import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues

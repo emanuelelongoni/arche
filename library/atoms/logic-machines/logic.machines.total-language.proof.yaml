@@ -1,0 +1,63 @@
+id: logic.machines.total-language.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Ask each program about its own number
+gist: Change the values on the diagonal, and see what this demands of a program that computes the changed function.
+body: |-
+  *The idea*
+
+  This is Cantor's diagonal. In a table of values one goes down the diagonal and changes each entry. If all entries exist, the new row is not in the table. If the new row is in the table all the same, then an entry on the diagonal was missing.
+
+  *The argument*
+
+  *Step 1.* If $d=F_e$, then $F(e,e)$ is not defined. Suppose that $F(e,e)$ is defined. Then $d(e)=F(e,e)+1$, but $d(e)=F_e(e)=F(e,e)$. This is a contradiction, so (c) holds.
+
+  *Step 2.* If $F$ is total, then $d$ is total and is none of the $F_e$, and if $F$ is also computable, then $d$ is computable. If $F$ is total, then $F(e,e)$ is defined for all $e$, so $d$ is total, and Step 1 excludes $d=F_e$. This is (a). If $F$ is computable, then $d$ is obtained by composition from $F$, the function $n\mapsto(n,n)$ and the addition of $1$, so it is computable. So $d$ is a total computable function that is not in the list. This is (b). $\blacksquare$
+
+  *Remarks*
+
+  A language in which every program stops may still be useful. But a program that carries out all its programs cannot be written in it, provided that the language has composition and the addition of $1$ and may use an input twice. The list of all computable partial functions escapes by (c): in [[logic.diagonal.universal]] the function $d$ has a number $e$, and $\varphi_e(e)$ is not defined.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.total-language
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Composition with computable functions gives computable functions.
+relations:
+- relation: illuminates
+  target: logic.diagonal.universal
+  reason: The list of all computable partial functions escapes the diagonal by a value that is not defined.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $d=F_e$, then $F(e,e)$ is not defined.
+  title: A program for the changed diagonal
+- id: s2
+  output: If $F$ is total, then $d$ is total and is none of the $F_e$, and if $F$ is also computable, then $d$ is
+    computable.
+  title: Total lists miss a function
+  after:
+  - s1
+hypotheses:
+- hypothesis: The function F is total
+  used_in:
+  - s2
+- hypothesis: The function F is computable
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/TotalLanguage.lean
+  declaration: Arche.Lessons.Next.N13Machines.TotalLanguage.main
+  scope: Parts (a), (b), (c) for a partial function F of two natural numbers, with computable meaning partial recursive
+    in Mathlib. As in the prose, F(e,e) is first shown to be undefined if d = F_e, then d is total and new for total
+    F, and computable by composition. The remarks on programming languages are not formalised.

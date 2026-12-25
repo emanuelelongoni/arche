@@ -974,3 +974,90 @@ The delta: differential equations and best functions.
    - *Needs, traced:* [What does convergence of laws mean?](probability.md#bell) · [Can polynomials imitate every function?](#function-limits) · [How does orthogonality make a recursion?](#orthogonal-polys) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **Where should one sample a function?** *(tangent)* 5 atoms.
    - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)
+
+## When no formula helps
+
+Equations and integrals with a very large or a very small number in them, and equations held at two ends.
+
+<a id="second-order"></a>
+
+### What does a function of several variables do where its derivative vanishes?
+
+1. **What does the second derivative decide?** 2 atoms.
+   - *Needs, traced:* [What takes the place of the slope?](#best-linear) · [How far apart can two maps with the same derivative be?](#best-linear) · [What does an invertible derivative give?](#implicit) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Missing, statement:* Taylor's formula of order two for a real function on an open set of a normed space, with an error smaller than the square of the step. The library has the formula in one variable and the symmetry of the second derivative, but not this step between them.
+   - *Missing, statement:* At a critical point of a twice differentiable function on an open set of n-space, a positive definite second derivative gives a strict local minimum, a negative definite one a strict local maximum, and an indefinite one neither. The test by the Hessian matrix is in every first course on several variables.
+2. **When is a lowest point nearby the lowest of all?** 1 atoms.
+   - *Missing, statement:* A twice differentiable function on an open convex set of n-space is convex exactly if its second derivative is positive semidefinite at every point. The test in one variable is here; the test in several is used by the pages on descent.
+3. **What do peaks, passes and pits count together?** *(bridge)* 1 atoms.
+   - Joins: [What do the critical points of a function say about its domain?](topology.md#morse)
+
+<a id="two-ends"></a>
+
+### What if a motion is held at both ends?
+
+1. **What does a push at one place do everywhere?** 1 atoms.
+   - *Missing, statement:* A regular linear boundary problem of second order whose homogeneous problem has only the zero solution is solved, for every continuous right-hand side, by integration against one continuous kernel. Green's function is here for a loaded string only.
+2. **Which tones does an uneven string have?** 2 atoms.
+   - *Needs, traced:* [Which operators are almost finite?](#compact-operators)
+   - *Missing, statement:* The eigenfunctions of a regular Sturm–Liouville problem form an orthogonal basis of the weighted space of square integrable functions, and the eigenvalues are simple and tend to infinity. It carries the spectral theorem for compact operators to all separated equations.
+3. **What do solutions do near a point where the equation breaks down?** 0 atoms.
+   - *Missing, statement:* At a regular singular point a linear equation of second order has a solution that is a power times a convergent power series, and the second one may need a logarithm. Frobenius's method; Bessel's and the hypergeometric equation are its examples.
+
+<a id="to-algebra"></a>
+
+### What turns a differential equation into algebra?
+
+1. **What does a weighted sum over all times remember?** 0 atoms.
+   - *Missing, statement:* Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal. Lerch's theorem lets one calculate with transforms at all.
+   - *Missing, statement:* The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product. The rules that solve linear equations with a source.
+2. **How does a system answer a sudden push?** 1 atoms.
+   - *Needs, traced:* [How is a linear law of change solved?](linear.md#exponential)
+   - *Missing, statement:* The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse. It joins the transform to the variation of constants.
+
+<a id="large-parameter"></a>
+
+### What is left of an integral when a number in it grows?
+
+1. **Which place wins?** 2 atoms.
+   - *Needs, traced:* [What is the Gamma function?](#continuation) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+2. **What is left when almost everything cancels?** 3 atoms.
+   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does complex differentiability say about directions?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+3. **Which way leads through the pass?** 1 atoms.
+   - *Needs, traced:* [What are the three theorems?](#limit-integral)
+   - *Missing, statement:* For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle. The method of steepest descent joins the two methods before it.
+4. **What does a fast wave do in a medium that changes slowly?** 1 atoms.
+   - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Missing, statement:* A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error. The WKB method away from turning points.
+
+<a id="thin-layers"></a>
+
+### What if the small term cannot be left out?
+
+1. **Where does the solution hurry?** 0 atoms.
+   - *Missing, statement:* For the linear problem with a small positive coefficient before the second derivative and a coefficient of the first derivative that is bounded below by a positive number, the solution is close to the reduced solution outside a thin layer at one end, and the layer has the width of the small coefficient. The simplest boundary layer that can be proved in full.
+2. **What if a motion has two clocks?** 1 atoms.
+   - *Needs, traced:* [When does a law of change fix the future?](#contraction) · [What does the sign of a slope say?](#derivative-first)
+
+<a id="cheapest-heap"></a>
+
+### What is the cheapest way to move a heap?
+
+1. **What do prices prove about the cheapest plan?** 2 atoms.
+   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities) · [What prevents a matching?](combinatorics.md#matching-c)
+   - *Missing, statement:* Kantorovich's duality: for a continuous cost on compact metric spaces the least cost of a plan is the greatest value of a pair of prices. The infinite form of the duality of linear programs.
+2. **How far apart are two heaps?** 0 atoms.
+   - *Missing, statement:* On a compact metric space the least cost of transport, with the distance as cost, is a metric for the convergence of laws. It gives the space of probability measures a geometry.
+   - *Missing, statement:* Brenier's theorem: for the square of the distance and a source with a density, the cheapest plan is the gradient of a convex function. The theorem that joins transport to convexity and to the Monge–Ampère equation.
+3. **Is the spreading of heat a way downhill?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Missing, statement:* The heat equation is the steepest descent of the entropy in the metric of transport with squared distance (Jordan, Kinderlehrer and Otto). May have to be quoted.
+
+<a id="solitons"></a>
+
+### Which waves survive a collision?
+
+1. **Why does a lonely wave keep its shape?** 0 atoms.
+   - *Missing, statement:* The travelling waves of the Korteweg–de Vries equation that vanish at infinity with their derivatives, and their speed as a function of their height. A calculation that shows the balance between steepening and spreading.
+2. **What stays constant in a pair of operators that move together?** 0 atoms.
+   - *Missing, statement:* If a self-adjoint family satisfies Lax's equation with a skew-adjoint partner that generates a unitary propagator, its spectrum does not change. It explains the infinitely many conserved quantities.

@@ -1,0 +1,231 @@
+owner: ana.line.supremum
+piles:
+- name: ceiling
+  title: The lowest ceiling
+  show: 3
+  note: '*Two questions, in this order.* Is there an upper bound at all? And if you lower it a little, does something in
+    the set stick out? Whether the set contains the bound is a third question.'
+  items:
+  - id: ana.line.supremum/find-them
+    marks: {purpose: find-the-bound, capability: apply, about: [ana.line.supremum], needs: [real-numbers], world: R, load: 2,
+      belief: The least upper bound is the largest element.}
+    form: numbers
+    question: Find the least upper bound of each set of real numbers.
+    rows:
+    - all numbers $5 - \tfrac1n$ with $n = 1, 2, 3, \dots$
+    - all numbers $6x - x^2$ with $x$ real
+    - all $x$ with $x^2 < 3x$
+    answer:
+    - 5
+    - 9
+    - 3
+    explanation: The numbers $5 - \tfrac1n$ are all below $5$, and they come as near to it as one likes. Since $6x - x^2
+      = 9 - (x - 3)^2$, the largest of these values is $9$, for $x = 3$. And $x^2 < 3x$ means $0 < x < 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.find_them
+      scope: 'The least upper bounds of the three sets are 5, 9 and 3. Also proved: the numbers 5 - 1/n are below 5 and
+        come as near to it as one likes, 6x - x² = 9 - (x - 3)² is 9 only for x = 3, and x² < 3x means 0 < x < 3.'
+  - id: ana.line.supremum/contains-it
+    marks: {purpose: find-the-bound, capability: recognise, about: [ana.line.supremum], needs: [real-numbers], world: R,
+      load: 2, belief: A set contains its least upper bound if it is described with the sign ≤.}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers contain their least upper bound?
+    options:
+    - the numbers $\tfrac1n$ for $n = 1, 2, 3, \dots$
+    - the numbers $1 - \tfrac1n$ for $n = 1, 2, 3, \dots$
+    - all $x$ with $x^2 \le 2$
+    - all fractions $x$ with $x^2 \le 2$
+    notes:
+    - ''
+    - No number $1 - \tfrac1n$ is equal to $1$.
+    - ''
+    - There are fractions below $\sqrt2$ as near to it as one likes. But $\sqrt2$ is not a fraction.
+    answer:
+    - 0
+    - 2
+    explanation: The largest of the numbers $\tfrac1n$ is $1$. The largest $x$ with $x^2 \le 2$ is $\sqrt2$. In the other
+      two cases the least upper bound is $1$ and $\sqrt2$, and it does not belong to the set.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.contains_it
+      scope: 'The first and the third set contain their least upper bound, the second and the fourth do not. Also proved:
+        the largest elements 1 and √2, the least upper bounds 1 and √2 of the other two sets, that √2 is not a fraction,
+        and that there are fractions below √2 as near to it as one likes.'
+  - id: ana.line.supremum/empty-set
+    marks: {purpose: find-the-bound, capability: apply, about: [ana.line.supremum], needs: [], world: any, load: 1, belief: 'The
+        empty set has no upper bounds, or only 0.'}
+    form: choice
+    question: Which real numbers are upper bounds of the empty set?
+    options:
+    - none
+    - only $0$
+    - all that are at least $0$
+    - all
+    notes:
+    - If a number $b$ were not an upper bound, some element of the set would be greater than $b$. There is none.
+    - What would be wrong with $-1$? Nothing in the set is greater than $-1$.
+    - Nothing in the set is greater than $-1$ either.
+    - ''
+    answer: 3
+    explanation: A number $b$ would fail only if some element of the set were greater than $b$. There is no element. So
+      every number is an upper bound, also every negative one, and there is no least.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.empty_set
+      scope: 'The upper bounds of the empty set in the real numbers are all real numbers, and none of the three other options
+        is this set. Also proved: a number fails to be an upper bound of a set exactly if some element is greater, and the
+        empty set has no least upper bound among the real numbers.'
+- name: compare
+  title: One comparison for all
+  show: 4
+  note: '*Do not hunt for the bound.* Take any number $b$ and ask when all elements are at most $b$. The answer has the
+    form “when something is at most $b$”, and this something is what you want.'
+  items:
+  - id: ana.line.supremum/all-below-five
+    marks: {purpose: compare-bounds, capability: apply, about: [ana.line.supremum], needs: [real-numbers], world: R, load: 1,
+      belief: A strict inequality for all elements gives a strict inequality for the least upper bound.}
+    form: yesno
+    question: Let $S$ be a set of real numbers, not empty, with $x < 5$ for all $x$ in $S$. Must $\sup S < 5$?
+    answer: false
+    explanation: 'One gets $\sup S \le 5$, for $5$ is an upper bound. But equality can occur: take for $S$ all numbers that
+      are less than $5$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.all_below_five
+      scope: 'It does not follow that sup S < 5: the set of all numbers less than 5 has the least upper bound 5. For every
+        non-empty set of numbers less than 5 the least upper bound exists and is at most 5.'
+  - id: ana.line.supremum/someone-above
+    marks: {purpose: compare-bounds, capability: apply, about: [ana.line.supremum], needs: [], world: any, load: 1, belief: To
+        compare two bounds one must compare all elements with all.}
+    form: yesno
+    question: In an ordered set, each of the subsets $S$ and $T$ has a least upper bound. For each $x$ in $S$ there is a
+      $y$ in $T$ with $x \le y$. Must $\sup S \le \sup T$?
+    answer: true
+    explanation: Each $x$ in $S$ has some $y$ in $T$ with $x \le y \le \sup T$. So $\sup T$ is an upper bound of $S$, and
+      $\sup S$ is the least of these.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.someone_above
+      scope: 'In every ordered set, also if some elements cannot be compared: if S and T have least upper bounds and each
+        x in S has a y in T with x ≤ y, then sup T is an upper bound of S and sup S ≤ sup T.'
+  - id: ana.line.supremum/sums-and-differences
+    marks: {purpose: compare-bounds, capability: apply, about: [ana.line.supremum], needs: [real-numbers], world: R, load: 2,
+      belief: The least upper bound of the differences is the difference of the least upper bounds.}
+    form: numbers
+    question: The set $A$ of real numbers has the greatest lower bound $-1$ and the least upper bound $3$. The set $B$ has
+      the greatest lower bound $2$ and the least upper bound $5$.
+    rows:
+    - the least upper bound of all $a + b$ with $a$ in $A$ and $b$ in $B$
+    - the least upper bound of all $a - b$ with $a$ in $A$ and $b$ in $B$
+    - the greatest lower bound of all $a - b$ with $a$ in $A$ and $b$ in $B$
+    answer:
+    - 8
+    - 1
+    - -6
+    explanation: All $a + b$ are at most $c$ exactly if $\sup A + \sup B \le c$. A difference $a - b$ is large if $a$ is
+      large and $b$ is small, so its bounds are $3 - 2$ and $-1 - 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.sums_and_differences
+      scope: 'For all sets A and B with the given bounds the three numbers are 8, 1 and -6, and there are such sets. Also
+        proved for all sets that have the bounds in question: a + b ≤ c for all a and b exactly if sup A + sup B ≤ c, and
+        the bounds of the differences are sup A - inf B and inf A - sup B.'
+  - id: ana.line.supremum/products
+    marks: {purpose: compare-bounds, capability: explain, about: [ana.line.supremum], needs: [real-numbers], world: R, load: 2,
+      belief: Inequalities may always be multiplied.}
+    form: fault
+    question: Let $A$ and $B$ be sets of real numbers, not empty, with least upper bounds $s$ and $t$. Somebody wants to
+      prove that the least upper bound of all products $xy$ with $x$ in $A$ and $y$ in $B$ is at most $st$. Which is the
+      first line that does not follow?
+    lines:
+    - Let $x$ be in $A$ and $y$ in $B$. Then $x \le s$ and $y \le t$.
+    - So $xy \le st$.
+    - This holds for all $x$ in $A$ and $y$ in $B$. So $st$ is an upper bound of all these products.
+    - So the least upper bound of the products is at most $st$.
+    answer: 1
+    explanation: Let $A$ and $B$ both consist of $-1$ and $-2$. Then $s = t = -1$ and $st = 1$, but $(-2) \cdot (-2) = 4$.
+      If all numbers in $A$ and $B$ are at least $0$, the line is right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.products
+      scope: Line 0 follows from the assumptions, line 1 does not, and lines 2 and 3 each follow from the line before. Refuted
+        by the sets of -1 and -2. If all numbers in A and B are at least 0, line 1 is right. That a line counts as following
+        when it follows from the lines before it is the reading of the question.
+- name: words
+  title: Where nobody measures
+  show: 3
+  note: '*The definition speaks only of the order.* So you may read it word for word in another ordered set. Say first what
+    “at most” means there, and what an upper bound is.'
+  items:
+  - id: ana.line.supremum/divisibility
+    marks: {purpose: read-in-an-order, capability: apply, about: [ana.line.supremum], needs: [], world: integers, load: 2,
+      belief: 'The least upper bound belongs to the set, or is its largest number.'}
+    form: numbers
+    question: 'Order the positive whole numbers by divisibility: $a$ counts as at most $b$ if $a$ divides $b$. Find the
+      bounds of the set $\lbrace 4, 6, 10 \rbrace$ in this order.'
+    rows:
+    - the least upper bound
+    - the greatest lower bound
+    answer:
+    - 60
+    - 2
+    explanation: The upper bounds are the common multiples of $4$, $6$ and $10$. These are the multiples of $60$. The lower
+      bounds are the common divisors, $1$ and $2$, and $1$ divides $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.divisibility
+      scope: In the positive whole numbers ordered by divisibility the set of 4, 6 and 10 has the least upper bound 60 and
+        the greatest lower bound 2. Its upper bounds are exactly the multiples of 60, its lower bounds exactly 1 and 2.
+  - id: ana.line.supremum/whole-numbers
+    marks: {purpose: read-in-an-order, capability: explain, about: [ana.line.supremum], needs: [real-numbers], world: R,
+      load: 2, belief: 'A least upper bound is in general not in the set, so it need not be here.'}
+    form: yesno
+    question: Let $S$ be a set of whole numbers that is not empty and has an upper bound among the real numbers. Must $\sup
+      S$ belong to $S$?
+    answer: true
+    explanation: Let $s = \sup S$. Then $s - 1$ is not an upper bound, so some $n$ in $S$ is greater than $s - 1$. Every
+      whole number greater than $n$ is at least $n + 1$, which is greater than $s$. So $n$ is the largest element of $S$,
+      and $s = n$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.whole_numbers
+      scope: 'Every non-empty set S of whole numbers with a real upper bound has a least upper bound s among the real numbers,
+        and s belongs to S. The steps of the explanation are proved too: some n in S is greater than s - 1, and each such
+        n is the largest element of S and equal to s.'
+  - id: ana.line.supremum/refute-least
+    marks: {purpose: read-in-an-order, capability: recognise, about: [ana.line.supremum], needs: [], world: any, load: 2,
+      belief: 'If the bound is not in the set, it is not the least.'}
+    form: choice
+    question: In an ordered set, $s$ is an upper bound of $S$. Which statement says exactly that $s$ is *not* the least
+      upper bound?
+    options:
+    - $s$ does not belong to $S$
+    - Some element of $S$ is not equal to $s$
+    - Some upper bound $b$ of $S$ does not satisfy $s \le b$
+    - $S$ has an upper bound different from $s$
+    notes:
+    - Among the real numbers, $2$ is the least upper bound of all $x < 2$, and it is not one of them.
+    - This holds for all sets with two or more elements, whether $s$ is the least upper bound or not.
+    - ''
+    - Among the real numbers there are always greater upper bounds.
+    answer: 2
+    explanation: The least upper bound is an upper bound that is at most every upper bound. So $s$ fails exactly if some
+      upper bound $b$ does not satisfy $s \le b$. If any two elements can be compared, this means $b < s$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastUpperBounds.lean
+      declaration: Arche.Drills.Items.LeastUpperBounds.refute_least
+      scope: In every ordered set an upper bound s of S is not the least one exactly if some upper bound b does not satisfy
+        s ≤ b. Each of the other three statements can hold among the real numbers although s is the least upper bound. The
+        facts in the notes are proved, and that not s ≤ b means b < s if any two elements can be compared.

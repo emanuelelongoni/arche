@@ -10,7 +10,7 @@ readings:
     question: How does one calculate with slopes, and what do they force?
     role: spine
     answer: >-
-      A function has the slope $c$ at a point if it is $c$ times the step, up to an error that is small compared with the step. If one calculates with such errors, the rules for products, composites and inverses come out in one line each. That is why the slope of a composite is a product: two enlargements, one after the other. The rule that leads from single points to a whole interval is of another kind.
+      A function has the slope $c$ at a point if its change is $c$ times the step, up to an error that is small compared with the step. If one calculates with such errors, the rules for products and composites come out in one line each. That is why the slope of a composite is a product: two enlargements, one after the other. The rule that leads from single points to a whole interval is of another kind.
       A smooth path that returns to its height is level somewhere on the way, and so on every way the average slope is the slope at some moment.
     opening: >-
       Two cameras hang over a motorway, ten kilometres apart. A car passes the first at noon and the second four minutes later. Nobody has measured its speed at any moment. The driver is fined for 150 kilometres an hour all the same. Must the needle have stood at 150 at some moment, exactly? And would the same proof work for two hikers, or for a train of thought?
@@ -34,10 +34,10 @@ readings:
       best-linear/slope-becomes-map: A step in a space has many directions. Then the slope is no longer a number but a linear map.
       riemann-integral/why-area-slope-inverse-each: The average speed becomes the height of a rectangle.
       exchange/limit-and-slope: May one take the slope of an infinite sum term by term?
-      separable/what-derivative-detect: The product rule alone defines a derivative for polynomials over any field, without a limit.
+      separable/what-derivative-detect: The formula for the slope of a polynomial makes sense over any field, without a limit.
     note: >-
       Two halves: calculating at a point, and passing from points to an interval. Say at the turn that nothing in the first half can give the second. The error is written $r(h)$ with $\frac{r(h)}h\to0$, and *small compared with the step* is the phrase of the page. The chain rule is found by putting one approximation into the other. Then show the short proof with its zero in the denominator, with $h^2\sin\frac\pi h$.
-      Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose direction is somewhere parallel to its chord. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, both resting on the approximation.
+      Leibniz' rule for higher derivatives is an exercise: the same rule of counting as for $(a+b)^n$. The mean value theorem for two functions is the first exercise after the theorem, a path in the plane whose velocity is somewhere parallel to its chord, or zero. Problem: x.ana.deriv.exponential-and-polynomial. Pictures: magnified pieces of a graph that become straight; the road with its chord and the parallel tangent. Map: rules on the left, highest point, Rolle and mean value on the right, both resting on the approximation.
 
   - id: what-sign-say
     question: What does its sign say?
@@ -46,7 +46,7 @@ readings:
       If the slope is nowhere negative on an interval, the function never falls, and if it is 0 everywhere, the function is constant. At a single point the sign says much less: a function can have the slope 1 at a point and still go up and down as near to it as one likes. The slope of the slope says how the graph bends. A slope need not change continuously, but it cannot skip a value.
       If the values are vectors, there may be no moment with the average velocity, but a bound for the speed still bounds the distance.
     opening: >-
-      You walk on a hilly path and at every moment you know only whether it goes up or down under your feet. In the end, do you know whether you are higher than at the start? If it never went down, surely. But why? At each single moment you know something only about this moment.
+      You walk on a hilly path and at every moment you know only whether it goes up or down under your feet. In the end, do you know whether you are higher or lower than at the start? If it never went down, you are surely not lower. But why? At each single moment you know something only about this moment.
     able:
       - prove that a function whose slope is 0 on an interval is constant, and say why the word interval is needed
       - find the functions that are their own slope
@@ -70,14 +70,14 @@ readings:
       contraction/when-law-change-fix-future: The function that is its own slope is the first example.
     note: >-
       Begin with why. The theorem needs a line without gaps: on the fractions a function can have the slope 0 at every point and still jump, 0 below the square root of 2 and 1 above. This example is not an atom and is a claim of the page with a certificate. Then the four uses. The motion on a circle returns to its start with constant speed, so there is no moment with average velocity 0.
-      For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is the first proof again without order. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
+      For vectors give the proof of [[ana.deriv.mean-inequality]] that creeps along with a little extra speed, and say that it is another proof, which needs no order. Problem: x.ana.deriv.own-derivative. Pictures: the function $x+2x^2\sin\frac1x$ between two parabolas; the chord that turns from one tangent into the other.
 
   - id: how-well-polynomial-follow-function
     question: How well does a polynomial follow a function?
     role: spine
     answer: >-
       The polynomial of degree at most $n$ that has the same value and the same first $n$ derivatives at a point is the best one near this point. Its error is small compared with the $n$-th power of the distance, and it has the form of the next term, taken at a point in between, or of an integral over all points in between. For a fixed point and growing $n$ the error need not go to 0. There is a function that is not 0 and
-      whose derivatives at a point are all 0. If no derivative of a function is ever negative, this cannot happen.
+      whose derivatives at a point are all 0. If no derivative of a function is ever negative, the series gives the function near the point.
     opening: >-
       Take a calculator that can only add, subtract, multiply and divide. How does it find the sine of one tenth? It writes $0.1-\frac{0.001}6$ and has nine correct digits after one more term. What must one know about the sine at the single point 0 to calculate it elsewhere, and how does one know which digits are right?
     able:
@@ -101,7 +101,7 @@ readings:
       refutes: [ana.deriv.false-taylor]
     leads:
       riemann-integral/how-sum-compared-with-integral: The same integration by parts, done with sums.
-      holomorphic/what-circle-know-about-inside: For functions of a complex variable the series always gives back the function near the point.
+      holomorphic/what-circle-know-about-inside: For functions with a complex slope the series always gives back the function near the point.
       series-memory/what-names-change: The derivatives at one point can also be the answers to a question of counting.
     note: >-
       Move the centre: keep $x$ and let the centre $t$ walk from $a$ to $x$. The error as a function of $t$ has a derivative that collapses to one term. This one observation gives both forms of the error, by the mean value theorem and by the integral, and the map shows them side by side. Do not present them as two theorems.

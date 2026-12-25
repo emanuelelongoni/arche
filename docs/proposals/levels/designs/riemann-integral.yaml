@@ -1,8 +1,8 @@
 title: Adding up what changes
 question: What does an integral add up?
 answer: >-
-  Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself. So an area can be found by guessing
-  a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends.
+  Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself, wherever this is continuous. So an area can be found by guessing
+  a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends, and a small rest.
 belongs: >-
   A reading belongs if it encloses, calculates or uses the integral of a function on a closed interval of real numbers, or a limit of such integrals. Sets that are no intervals, and limits under the integral in general, belong to *What can be measured, and what cannot?* and the inquiry after it. Integrals along paths in the plane belong to the functions of a complex variable.
 readings:
@@ -13,7 +13,7 @@ readings:
       Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. The first needs a graph without a jump at this place,
       the second a slope that can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
     opening: >-
-      The milometer of a car is broken, but the needle for the speed works. A passenger writes down the speed every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely too small, and one that is surely too large. Now they look every second.
+      The milometer of a car is broken, but the needle for the speed works. A passenger writes down the lowest and the highest speed of every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely too small, and one that is surely too large. Now they do it for every second.
     able:
       - enclose an area between lower and upper sums and make the difference small
       - give a bounded function that has no integral, and one with infinitely many jumps that has one
@@ -38,7 +38,7 @@ readings:
       derivative-first/how-well-polynomial-follow-function: Repeat the theorem on the slope of the slope, and so on.
       exchange/limit-and-slope: May a limit be taken under the integral?
       best-linear/what-same-derivative-means: All functions with one slope form a set without a preferred member.
-      contraction/when-law-change-fix-future: A law of change is written as an integral, and then it is a contraction.
+      contraction/when-law-change-fix-future: A law of change is written as an integral, and then it is a contraction on a short time, if the law is tame enough.
       measure/what-length-for-complicated-set: The function that is 1 on the fractions has no integral here. With another idea of length it has one.
     note: >-
       Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. For a rising function the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity.
@@ -49,7 +49,7 @@ readings:
     role: spine
     answer: >-
       Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula.
-      Often a comparison is enough: a sum of falling terms has a value exactly if the area under the curve has a bound.
+      Often a comparison is enough: a sum of falling terms that are not negative has a value exactly if the area under the curve has a bound.
     opening: >-
       Archimedes was proud of a bound: the number $\pi$ is a little less than twenty-two sevenths. He needed polygons with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
     able:
@@ -100,9 +100,9 @@ readings:
       proofs: [ana.gamma.bernoulli.proof, ana.gamma.euler-maclaurin.proof, ana.series.wallis.proof, ana.series.stirling.proof, ana.gamma.stirling.proof]
       examples: [ana.gamma.eg-euler-constant]
     leads:
-      continuation/what-gamma-function: A function that has the value $n!$ at the whole numbers.
+      continuation/what-gamma-function: A function that has the value $n!$ at $n+1$.
       pnt/how-analysis-return-counting: Sums over primes are compared with integrals in the same way.
       walks/depend-on-dimension: How often is a random walk back at its start? The formula for $n!$ decides it.
     note: >-
-      Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number; the other one does.
-      The map has both ways, and Wallis at the end of both. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.
+      Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number and finds the constant with Wallis. The proof in the cluster of the Gamma function ends with the bell curve.
+      The map has both ways. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.

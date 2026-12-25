@@ -3,9 +3,9 @@ piles:
 - name: rules
   title: At one point
   show: 4
-  place: after "tells which roots fall together"
-  note: '*Where does each slope have to be taken?* For one function after the other, follow the point: the second function
-    starts where the first one arrives. And to test an error, divide it by the step and let the step go to $0$.'
+  place: after "are zeros more than once"
+  note: '*Go back to the definition.* A slope belongs to a function and to a point, so ask each time: which function, and
+    at which point? And a small error is not enough. Ask what it is compared with, and look at steps to both sides.'
   items:
   - id: dev.ana.deriv.mean-value.two-cameras/small-with-the-step
     marks: {purpose: small-compared-with-the-step, capability: recognise, about: [ana.deriv.derivative], needs: [], world: numbers,
@@ -40,19 +40,19 @@ piles:
     marks: {purpose: take-the-slope-at-the-right-place, capability: apply, about: [ana.deriv.chain, ana.deriv.inverse],
       needs: [], world: numbers, load: 3, belief: In the chain rule both slopes are taken at the same point.}
     form: numbers
-    question: Two functions have slopes everywhere, $f$ takes no value twice, and $f(1) = 1$, $f'(1) = -1$, $f(2) = 5$,
-      $f'(2) = 4$, $g(1) = 2$, $g'(1) = 3$. Give these slopes.
+    question: Two functions have slopes everywhere, $f$ takes no value twice, and $f(1) = 1$, $f'(1) = 1$, $f(2) = 5$, $f'(2)
+      = \frac12$, $g(1) = 2$, $g'(1) = 6$. Give these slopes.
     rows:
     - $f(x)\,g(x)$ at $1$
     - $f(g(x))$ at $1$
     - $f^{-1}$ at $5$
     answer:
-    - 1
-    - 12
-    - 0.25
-    explanation: 'The product: $f''(1)g(1) + f(1)g''(1) = -2 + 3 = 1$. For $f(g(x))$ the function $f$ starts at $g(1) =
-      2$, so its slope there counts: $f''(2) \cdot g''(1) = 4 \cdot 3 = 12$. The inverse of $f$ leads from $5$ back to $2$,
-      and the slope is the reciprocal of $f''(2) = 4$.'
+    - 8
+    - 3
+    - 2
+    explanation: 'The product: $f''(1)g(1) + f(1)g''(1) = 2 + 6 = 8$. For $f(g(x))$ the function $f$ starts at $g(1) = 2$,
+      so its slope there counts: $f''(2) \cdot g''(1) = \frac12 \cdot 6 = 3$. The inverse of $f$ leads from $5$ back to
+      $2$, and the slope is the reciprocal of $f''(2) = \frac12$.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoCameras.lean
@@ -93,7 +93,8 @@ piles:
       close enough to $0$?
     answer: true
     explanation: We have $\frac{g(h) - g(0)}h \to c$ with $c \ne 0$. So for small $h \ne 0$ this quotient is closer to $c$
-      than $0$ is, and it is not $0$. A function can come back to its value again and again only where its slope is $0$.
+      than $0$ is, and it is not $0$. If a function has a slope at a point and comes back to its value there as near to
+      the point as one likes, this slope is $0$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoCameras.lean
@@ -103,8 +104,8 @@ piles:
   title: On a whole interval
   show: 4
   place: after "wherever the point may be"
-  note: '*Look for a function that has the same value twice.* Between two such places there is a level point. If you compare
-    two motions, take their difference. And check that there is a slope at every point inside.'
+  note: '*Which function shall come back?* The theorems speak about one function on one interval, so choose both. Then go
+    through the conditions, one after the other. If a condition fails, look for a function that uses the freedom.'
   items:
   - id: dev.ana.deriv.mean-value.two-cameras/how-many-zeros
     marks: {purpose: count-zeros-with-slopes, capability: apply, about: [ana.deriv.rolle], needs: [], world: numbers, load: 2,
@@ -161,9 +162,9 @@ piles:
     answer:
     - 1
     - 3
-    explanation: 'What is needed: continuous on the whole interval, and a slope at every point inside. Slopes at the ends
-      are not needed, and the slope may jump about as it likes. In the first case take $|x|$. In the third take $f(x) =
-      x$ inside and the value $0$ at both ends.'
+    explanation: It is enough that the function is continuous on the whole interval and has a slope at every point inside.
+      Slopes at the ends are not needed, and the slope need not be continuous. In the first case take $|x|$. In the third
+      take $f(x) = x$ inside and the value $0$ at both ends.
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoCameras.lean
@@ -173,16 +174,16 @@ piles:
     marks: {purpose: bound-the-change, capability: apply, about: [ana.deriv.mean-value], needs: [], world: numbers, load: 1,
       belief: To know a change one must know the slope at every point.}
     form: numbers
-    question: A function has a slope at every point, and all its slopes lie between $-1$ and $2$. We know $f(0) = 3$. Between
-      which two numbers does $f(5)$ lie, and can it reach both?
+    question: A function has a slope at every point, and no slope is smaller than $-1$ or larger than $2$. We know $f(0)
+      = 3$. What are the smallest and the largest value that $f(5)$ can have?
     rows:
     - smallest possible $f(5)$
     - largest possible $f(5)$
     answer:
     - -2
     - 13
-    explanation: The average slope from $0$ to $5$ is a slope somewhere, so it lies between $-1$ and $2$. So $f(5) - 3$
-      lies between $-5$ and $10$. The straight lines $3 - x$ and $3 + 2x$ reach the two bounds.
+    explanation: The average slope from $0$ to $5$ is a slope somewhere, so it is at least $-1$ and at most $2$. So $f(5)
+      - 3$ is at least $-5$ and at most $10$. The straight lines $3 - x$ and $3 + 2x$ reach the two bounds.
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoCameras.lean

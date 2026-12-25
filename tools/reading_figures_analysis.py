@@ -1105,7 +1105,9 @@ with Fig("zoom", 96) as f:
         w, x0 = 1.9 / 4 ** i, 5 + 85 * i
         X, Y = (lambda x: x0 + 38 + 38 * (x - p) / w), (lambda y: 48 - 38 * (y - g(p)) / w)
         f.box(x0, 10, 76, 76, "wash", r=0)
-        curve(f, g, X, Y, p - w, p + w, "l", n=60)
+        # only the part inside the window
+        run = [p + w * k / 200 for k in range(-200, 201) if abs(g(p + w * k / 200) - g(p)) <= w]
+        curve(f, g, X, Y, run[0], run[-1], "l", n=60)
         f.dot(x0 + 38, 48, "c")
 
 # The rectangle f times g grows by two strips and a corner.

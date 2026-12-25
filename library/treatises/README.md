@@ -1,6 +1,6 @@
 # The treatises
 
-Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens`, `game`, `roots` and `horizon` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
+Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. The first five are the third round; `planes`, `bells`, `squares`, `lens`, `game`, `roots`, `horizon` and `grids` followed the same night. Their address is `/treatise/<name>`, and each page says that it is a draft. Nothing here goes online before an independent review (the owner, 25 December 2026).
 
 A subject, the level above, has its own folder, [`library/subjects`](../subjects/groups.md): it tells a history beside one scene, so its front matter has `tree` in place of `treatise`, and `::treatises` lists its parts.
 
@@ -18,6 +18,7 @@ A subject, the level above, has its own folder, [`library/subjects`](../subjects
 | [game](game.md) | logic | rows of points, and a page that plays against the reader | What can be defended in the game, no sentence can see. |
 | [roots](roots.md) | fields | five points that change places, the braid they spin, and clocks | What a root forgets after there and back, five points still remember. |
 | [horizon](horizon.md) | geometry | a tiled floor in a picture frame that one can pull at a corner and walk on | If the line at infinity is a line like any other, two lines always meet and three curves are one. |
+| [grids](grids.md) | rings | grids of numbers, discs that cover them or leave holes | Ideals are missing numbers, and discs show that there are only two kinds of them. |
 
 ## What we propose as the rule for a treatise
 

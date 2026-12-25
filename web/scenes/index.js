@@ -14,6 +14,7 @@ const SCENES = {
   horizon: () => import("./horizon.js"),
   lens: () => import("./lens.js"),
   game: () => import("./game.js"),
+  grids: () => import("./grids.js"),
   groups: () => import("./groups.js"),
 };
 

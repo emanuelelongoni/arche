@@ -1,5 +1,26 @@
 /* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
 @font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/fraunces-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Fraunces;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/fraunces-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/fraunces-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
   font-family: Caslon;
   font-style: normal;
   font-weight: 400;
@@ -291,6 +312,12 @@
   --c: #1D1736;
   --k: #C4311E;
   --ff: Brygada,serif;
+}
+.treatise[data-style=grids] {
+  --b: #BFE6D3;
+  --c: #1C1836;
+  --k: #B01850;
+  --ff: Fraunces,serif;
 }
 .treatise[data-style=horizon] {
   --b: #BCD9E4;

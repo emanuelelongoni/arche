@@ -180,8 +180,8 @@ with Fig("mattress", 262) as f:
     f.text(142, 128, "_s_")
 
 # ---- the first isomorphism theorem ----
-with Fig("lead", 250) as f:
-    S, X, Y, N = 34, 60, 40, 5                       # scores (a, b), 0 to 4; a to the right, b upwards
+with Fig("lead", 262) as f:
+    S, X, Y, N = 34, 60, 56, 5                       # scores (a, b), 0 to 4; a to the right, b upwards
 
     def at(a, b):
         return X + S * a, Y + S * (N - 1 - b)

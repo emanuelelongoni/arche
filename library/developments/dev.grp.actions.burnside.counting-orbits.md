@@ -17,7 +17,7 @@ assumes:
 Paint each corner of a square black or white. There are $2^4 = 16$ ways to do it. Now let the square be turned, and count two colourings as one if a turn carries the first into the second. How many are left?
 
 :::pause
-The square has four positions. Is the answer $16/4$? Decide first, and then draw them.
+The square has four positions. Is the answer $16/4$? Decide first, and then draw the colourings.
 +++
 It is not. The square with four white corners looks the same after every turn, so it stands alone, and is not one of four. If you draw them all, you find six.
 :::
@@ -32,7 +32,7 @@ The points of one orbit are easy to count. If a finite group $G$ acts on a set a
 So the orbits have different sizes, and there is no size to divide by. How can one know their number without drawing them all?
 
 :::write guess short | A guess
-The number $16/4$ is wrong for the square. Which of the sixteen colourings spoil the division, and in which direction: does it give too few kinds, or too many? What could one count instead?
+The number $16/4$ is wrong for the square. Which of the sixteen colourings spoil the division? What could one count instead?
 :::
 
 ## A grid of marks
@@ -76,7 +76,7 @@ Is this an accident?
 It holds for every orbit. If the orbit has $m$ points, each of them has a stabiliser of $|G|/m$ elements. So there are $m$ columns with $|G|/m$ marks in each, and these are $|G|$ marks together.
 :::
 
-A large orbit has many columns with few marks, a small one has few columns with many, and [the product is always $|G|$][^marks].
+A large orbit has many columns with few marks, a small one has few columns with many. An orbit of $m$ points has $m$ columns with $|G|/m$ marks each, and [these are always $|G|$ marks][^marks].
 
 [^marks]: ![marks]
   The twelve marks. Each shaded strip is one orbit, and has four of them.
@@ -101,7 +101,7 @@ The number of orbits is the average number of points that an element of $G$ leav
 
 In the example, $12/4 = 3$.
 
-One can also say it with weights. Give each point the weight $\frac1m$, where $m$ is the number of points in its orbit. Then every orbit has the weight $1$, and all points together have the weight $N$. Now $\frac1m$ is $|G_x|/|G|$. So the sum of the numbers $|G_x|$ is the natural thing to look at. The marks add the second half: the same sum can be found by rows, and for this one need not know any orbit. To count one set of pairs in two ways is called *double counting*.
+One can also say it with weights. Give each point $x$ the weight $\frac1m$, where $m$ is the number of points in its orbit. Then every orbit has the weight $1$, and all points together have the weight $N$. Now $\frac1m$ is $|G_x|/|G|$. So the sum of the numbers $|G_x|$ is the natural thing to look at. The grid adds one more idea: the same sum can be found by rows, and for this one need not know any orbit. To count one set of pairs in two ways is called *double counting*.
 
 In the end we did divide. What was it that fell into equal parts?
 
@@ -136,7 +136,7 @@ Dividing the number of points by the number of elements was wrong for the square
 The number of orbits is the average of the numbers $|\mathrm{Fix}(g)|$. The element $e$ leaves every point alone, so one of these numbers is $|X|$. If no other element leaves any point alone, all the others are $0$, and there are $|X| / |G|$ orbits. If some other element does leave a point alone, their sum is larger, and there are more orbits than $|X| / |G|$. It does not help if $|X| / |G|$ is a whole number. For the square it is $4$, and there are six orbits.
 
 :::recall guess
-Too few or too many? Look again at what you wrote.
+Which colourings did you blame? Look again at what you wrote.
 :::
 
 There is a case in between. Suppose that all stabilisers have the same number $s$ of elements. Then every column has $s$ marks, and
@@ -151,11 +151,13 @@ All orbits have the same size $|G|/s$ here, and one divides by that size.
 
 Let $H$ and $K$ be subgroups of a finite group $G$. The [double coset](/atom/grp.cosets.double-coset) of $g$ is the set $HgK$ of all products $hgk$ with $h$ in $H$ and $k$ in $K$. The double cosets divide $G$ into parts, and these may have different sizes. How many are there?
 
-We can answer this if the parts are orbits of something.
+We can answer this if the parts correspond to orbits.
 
 :::atom grp.actions.orbits-on-cosets-are-double-cosets | Double cosets as orbits
 Let $H$ act on the left cosets of $K$ by $h \cdot gK = hgK$. The cosets in the orbit of $gK$ together make up $HgK$. So there are as many double cosets as there are orbits.
 :::
+
+For two left cosets of $K$ are equal or have no element in common. So different orbits give different double cosets.
 
 Now we need to know which cosets an element of $H$ leaves alone.
 
@@ -177,7 +179,7 @@ So take the elements $h$ of $H$ one at a time, and for each go through the coset
 
 :::note
 ![double]
-The second case. The element $(1\,2)$ of $H$ exchanges two of the three left cosets of $K$ and leaves the third alone. Each frame is a double coset.
+The second case. The element $(1\,2)$ of $H$ exchanges two of the three left cosets of $K$ and leaves the third alone. Each frame is a double coset, with the number of its elements below.
 :::
 
 Look at the three cases. In the first case no element of $H$ except $e$ leaves a coset alone. There is one double coset, and so $HK$ is the whole of $S_3$.
@@ -201,15 +203,15 @@ Let $G$ be a finite group with $k$ conjugacy classes. Then there are $k \cdot |G
 In $S_3$ there are $3 \cdot 6 = 18$ such pairs. There are $36$ pairs in all, so [half of them commute][^commute].
 
 [^commute]: ![commuting]
-  The grid of $S_3$, with a strip for each conjugacy class. The columns stand in the same order as the rows. The grid does not change when rows and columns are exchanged.
+  The grid of $S_3$, with a strip for each conjugacy class. Each strip has six marks. The columns stand in the same order as the rows. The grid does not change when rows and columns are exchanged.
 
 ## What did we use?
 
-That rows and columns give the same sum is true of any grid. A group was needed at two points. Since the moves can be undone and put one after the other, the points fall into orbits that do not overlap. And in an orbit of $m$ points each column has $|G|/m$ marks.
+That rows and columns give the same sum is true of any grid. A group was needed in two places. Since the moves can be undone and put one after the other, the points fall into orbits that do not overlap. And in an orbit of $m$ points each column has $|G|/m$ marks.
 
 What happens without this? Take three points $p, q, r$ and three maps: the identity, the map $c_q$ that sends every point to $q$, and the map $c_r$ that sends every point to $r$. The last two cannot be undone, so the three maps are not a group. The identity leaves three points alone, and each of the others leaves one. That makes five marks for three maps, and $5/3$ is not the number of anything.
 
-What goes wrong first? [From $p$ one can reach all three points][^maps], and from $q$ only $q$ and $r$. These two sets are different, and yet they overlap. The points do not fall into orbits, and there is nothing to be counted.
+What goes wrong first? [From $p$ one can reach all three points][^maps], and from $q$ only $q$ and $r$. These two sets are different, and yet they overlap. The points do not fall into orbits, and there are no orbits to be counted.
 
 [^maps]: ![maps]
   What the two constant maps do, for points that they move. From $q$ and $r$ one reaches the shaded part, from $p$ all three points.

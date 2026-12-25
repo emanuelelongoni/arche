@@ -4,8 +4,9 @@ piles:
   title: From classes to pairs
   show: 1
   place: after the classes of the square
-  note: '*First the classes.* For all permutations of $n$ things the classes are the possible lengths of the cycles, and
-    one can write them down. Pairs are ordered: $(x, y)$ and $(y, x)$ are different if $x \neq y$.'
+  note: '*First the classes.* Two permutations of $n$ things are conjugate exactly when their cycles have the same lengths,
+    if things that stay count as cycles of length $1$. Pairs are ordered: $(x, y)$ and $(y, x)$ are different if $x \neq
+    y$.'
   items:
   - id: dev.grp.actions.orbit-counting.commuting/pairs-that-commute
     marks:
@@ -37,14 +38,14 @@ piles:
       path: lean/Arche/Drills/Items/Commuting.lean
       declaration: Arche.Drills.Items.Commuting.pairs_that_commute
       scope: 'The three numbers, for all permutations of four and of five points and for the residues modulo 10. Also the
-        reasons: pairs are classes times order in every group, two permutations are conjugate exactly if their cycles have
-        the same lengths, the five lists of lengths for four points, and 5 and 7 classes.'
+        reasons: pairs are classes times order in every finite group, two permutations are conjugate exactly if their cycles
+        have the same lengths, the five lists of lengths for four points, and 5 and 7 classes.'
 - name: the-gap
   title: Use the bound
   show: 2
   place: after the square that is at most five eighths full
   note: '*Full rows and other rows.* The bound is reached only if the centre is as large as it can be and every other row
-    is half full. The rows can be emptier. Then count them, one kind after the other.'
+    is half full. The rows can be emptier. Then count the marks, first in the full rows and then in the others.'
   items:
   - id: dev.grp.actions.orbit-counting.commuting/possible-chances
     marks:
@@ -138,8 +139,8 @@ piles:
       load: 3
       belief: There are infinitely many ways, since denominators can be as large as one likes.
     form: numbers
-    question: Write the number as a sum $\frac1c + \frac1d$ with positive integers $c \le d$. In how many ways can this
-      be done, and what is the largest $d$ that occurs?
+    question: Write $\frac14$, and then $\frac16$, as a sum $\frac1c + \frac1d$ with positive integers $c \le d$. In how
+      many ways can this be done, and what is the largest $d$ that occurs?
     rows:
     - the number of ways for $\frac14$
     - the largest $d$ for $\frac14$
@@ -178,7 +179,7 @@ piles:
       belief: The largest class has the largest denominator.
     form: numbers
     question: Choose one element from each conjugacy class of a finite group, and count for each how many elements commute
-      with it. The numbers are $3, 3, 4, 12$. Find these numbers.
+      with it. The results are $3, 3, 4, 12$. What follows for the group?
     rows:
     - the number of elements of the group
     - the size of the largest class

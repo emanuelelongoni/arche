@@ -38,7 +38,7 @@ Compare $(1\,2\,3)$ and $(1\,2)(3\,4)$. The class of the first falls into two wh
 
 ## A normal subgroup cuts evenly
 
-Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. Then all conjugates $gxg^{-1}$ lie in $N$. So the class of $x$ in $G$ is a subset of $N$. Now conjugate only by elements of $N$. Then one may get less, and the class of $G$ is a union of one or more classes of $N$. How large are they?
+Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. Then all conjugates $gxg^{-1}$ lie in $N$. So the class of $x$ in $G$ is a subset of $N$. Now conjugate only by elements of $N$. Then one may get less, and the class of $x$ in $G$ is a union of one or more classes of $N$. How large are they?
 
 It helps to forget the conjugation for a moment. A group $G$ moves the points of a set $X$, and it can carry each point to each other one. We say that $G$ acts *transitively*. A subgroup alone may reach fewer points from a given one. So $X$ is a union of orbits of the subgroup, perhaps of only one.
 
@@ -77,12 +77,12 @@ For the subgroup $\lbrace e, (1\,2) \rbrace$ the element $g = (1\,3)$ carries th
 
 ## How many pieces?
 
-Now let $X$ be the class of $x$ in $G$, and let $G$ act on it by conjugation. The orbits of $N$ are the classes of $N$ that lie in it. We call them the pieces. They have the same size, and $G$ permutes them transitively. So their number is the index of the stabiliser of one piece.
+Now let $X$ be the class of $x$ in $G$, and let $G$ act on it by conjugation. The orbits of $N$ are the classes of $N$ that lie in it. We call them the pieces. They have the same size, and $G$ permutes them transitively. So they are one orbit of $G$, and their number is the index of the stabiliser of one piece, that is, of the subgroup of those $g$ that carry this piece to itself.
 
 :::pause
 Which $g$ carry the piece of $x$ to itself?
 +++
-As $g$ carries pieces to pieces, one only has to see where $x$ goes. So we need those $g$ for which $gxg^{-1}$ lies in the piece, so $gxg^{-1} = nxn^{-1}$ for some $n$ in $N$. This says that $n^{-1}g$ commutes with $x$. So $g = nc$ with $n$ in $N$ and $c$ in the centraliser $C_G(x)$. Conversely, each such product carries the piece to itself.
+As $g$ carries pieces to pieces, one only has to see where $x$ goes. So we need those $g$ for which $gxg^{-1}$ lies in the piece, so $gxg^{-1} = nxn^{-1}$ for some $n$ in $N$. This says that $n^{-1}g$ commutes with $x$. So $g = nc$ with $n$ in $N$ and $c$ in the centraliser $C_G(x)$. Conversely, each such product carries the piece to itself, since $(nc)x(nc)^{-1} = nxn^{-1}$.
 :::
 
 :::atom grp.actions.class-splitting-in-normal-subgroup | The centraliser counts the pieces
@@ -124,7 +124,7 @@ If $C_G(x)$ lies in $H$, then $K = H$. There are $[G : H] = p$ pieces.
 The two cases. As the index is a prime, $K$ cannot stand between $H$ and $G$. On the left some element outside $H$ commutes with $x$, on the right none.
 :::
 
-Let $n \ge 2$, and let $x$ be an even permutation of $n$ points. Its class in $S_n$ stays whole in $A_n$, or it *splits*, that is, it falls into two classes. To decide this, look for an odd permutation that commutes with $x$. For $x = (1\,2)(3\,4)$ there is one, namely $(1\,2)$. For $x = (1\,2\,3)$ in $S_4$ there is none, since its class has eight elements, and so only $24/8 = 3$ elements commute with it: $e$, $x$ and $x^{-1}$.
+Let $n \ge 2$, and let $x$ be an even permutation of $n$ points. Its class in $S_n$ stays whole in $A_n$, or it *splits*, that is, it falls into two classes. To decide this, look for an odd permutation that commutes with $x$. For $x = (1\,2)(3\,4)$ there is one, namely $(1\,2)$. For $x = (1\,2\,3)$ in $S_4$ there is none, since its class has eight elements, and so only $24/8 = 3$ elements commute with it: $e$, $x$ and $x^{-1}$. All three are even.
 
 :::pause
 Show that the class of $x$ in $S_n$ does not split in $A_n$ if $x$ has a cycle of even length, or if $x$ leaves two points where they are.
@@ -138,7 +138,7 @@ A cycle of $x$ commutes with $x$. A cycle of even length is an odd permutation. 
 Let $n \ge 3$, let $D_n$ be the group of the symmetries of a regular polygon with $n$ corners, let $r$ be the turn by one corner, and let $R$ be the group of the turns. It has index $2$. A reflection conjugates $r^j$ into $r^{-j}$. So a reflection commutes with $r^j$ only if $r^j = r^{-j}$.
 
 - If $r^j \neq r^{-j}$, nothing outside $R$ commutes with $r^j$. The class $\lbrace r^j, r^{-j} \rbrace$ of $D_n$ falls into two classes of $R$ with one element each.
-- If $n$ is even, the half turn $r^{n/2}$ commutes with everything. Its class has only one element and stays whole. So has the class of $e$.
+- If $n$ is even, the half turn $r^{n/2}$ commutes with everything. Its class has only one element and stays whole. So does the class of $e$.
 :::
 
 ## Conjugate to its inverse
@@ -158,9 +158,9 @@ Let $G$ be a finite group.
 2. If $|G|$ is even, some element different from $e$ is conjugate to its inverse. Each element of order $2$ is an example.
 :::
 
-In the first part one uses the pause: $x = x^{-1}$ says $x^2 = e$, and in a group of odd order this holds only for $e$. For the second part put each element together with its inverse. The elements with $x = x^{-1}$ stay alone, and their number is even like $|G|$. As $e$ is one of them, there is another one.
+For the first part use the question above. In a group of odd order the order of each $g$ is odd. So $gxg^{-1} = x^{-1}$ gives $x = x^{-1}$. This says $x^2 = e$, and in a group of odd order this holds only for $e$. For the second part put each element together with its inverse. The elements with $x = x^{-1}$ stay alone, and their number is even like $|G|$. As $e$ is one of them, there is another one.
 
-So one can see from the classes whether the order is even. This is a small sign of how special the prime $2$ is.
+So the order is even exactly when some class other than $\lbrace e \rbrace$ contains the inverses of its elements.
 
 ::drills odd-order
 
@@ -179,7 +179,7 @@ Let $G$ be a finite group with more than one element, and let $p$ be the smalles
 :::
 
 :::atom grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper | Too few elements
-The size of a class divides $|G|$. So it is $1$ or at least $p$, for every divisor of $|G|$ greater than $1$ is divisible by some prime that divides $|G|$. The subgroup $N$ has $p$ elements, and one of them is $e$, a class by itself. So only $p - 1$ elements are left, and a class with at least $p$ elements does not fit. So all classes in $N$ have one element.
+The size of a class divides $|G|$. So it is $1$ or at least $p$, for every divisor of $|G|$ greater than $1$ is divisible by some prime that divides $|G|$. The subgroup $N$ has $p$ elements, and one of them is $e$, a class by itself. So only $p - 1$ elements are left, and a class with at least $p$ elements does not fit. So each class of $G$ in $N$ has only one element. This says that $N$ lies in the centre.
 :::
 
 :::atom grp.zoo.false-normal-subgroup-of-prime-order-is-central | Another prime
@@ -188,11 +188,11 @@ The size of a class divides $|G|$. So it is $1$ or at least $p$, for every divis
 Take the maps $z \mapsto az + b$ of the residues modulo $7$, with $a$ in $\lbrace 1, 2, 4 \rbrace$ and $b$ arbitrary. They form a group with $21$ elements, for $\lbrace 1, 2, 4 \rbrace$ is closed under multiplication modulo $7$. The seven maps $z \mapsto z + b$ form a subgroup. It is normal, since conjugation by $z \mapsto az + c$ turns $z \mapsto z + b$ into $z \mapsto z + ab$. But $z \mapsto 2z$ does not commute with $z \mapsto z + 1$: one order gives $2z + 1$, the other gives $2z + 2$.
 :::
 
-Here $7$ is not the smallest prime. The six maps $z \mapsto z + b$ with $b \neq 0$ fall into two classes with three elements each, $b = 1, 2, 4$ and $b = 3, 5, 6$, and $1 + 3 + 3 = 7$.
+Here $7$ is not the smallest prime that divides $21$. The six maps $z \mapsto z + b$ with $b \neq 0$ fall into two classes with three elements each, $b = 1, 2, 4$ and $b = 3, 5, 6$, and $1 + 3 + 3 = 7$.
 
 :::note
 ![seven]
-The residues modulo $7$. The arrows show the multiplication by $2$. The dark dots are one class of maps $z \mapsto z + b$, the light ones the other.
+The residues modulo $7$. The dot $b$ stands for the map $z \mapsto z + b$, and the arrows show the multiplication by $2$. The dark dots are one class, the green ones another. The hollow dot is the identity, a class by itself.
 :::
 
 ::drills small-normal
@@ -200,8 +200,8 @@ The residues modulo $7$. The arrows show the multiplication by $2$. The dark dot
 ## What to take with you
 
 - If a group moves everything to everything, a normal subgroup cuts the set into equal pieces. For other subgroups this can fail.
-- The elements that commute with $x$ decide into how many pieces its class falls: there are $[G : N\,C_G(x)]$.
-- If the index of $N$ is a prime, there is nothing between $N$ and $G$. So there are only two cases, and one element outside $N$ that commutes with $x$ keeps the class whole.
+- Let $N$ be normal, and let $x$ be in $N$. The elements that commute with $x$ decide into how many pieces its class falls: there are $[G : N\,C_G(x)]$.
+- If the index of $N$ is a prime, there is no other subgroup between $N$ and $G$. So there are only two cases, and one element outside $N$ that commutes with $x$ keeps the class of $x$ whole.
 - To show that something lies in the centre, show that its class has no room to be larger than one element.
 
 :::write whole-proof proof | Two proofs, with nothing in front of you
@@ -211,14 +211,14 @@ The residues modulo $7$. The arrows show the multiplication by $2$. The dark dot
 +++ hint
 In (a) take $g$ with $g \cdot x = y$ and look at where it carries the orbit of $x$. In (b) ask which sizes a class of $G$ can have.
 +++
-(a) Let $g \cdot x = y$. For $n$ in $N$ we have $g \cdot (n \cdot x) = (gng^{-1}) \cdot y$. As $n$ runs through $N$, so does $gng^{-1}$, because $gNg^{-1} = N$. So $g$ carries the orbit $Nx$ onto the orbit $Ny$. It moves the points by a bijection, so the two orbits have the same size.
+(a) Let $Nx$ and $Ny$ be two orbits of $N$. As $G$ can carry each point to each other one, there is a $g$ with $g \cdot x = y$. For $n$ in $N$ we have $g \cdot (n \cdot x) = (gng^{-1}) \cdot y$. As $n$ runs through $N$, so does $gng^{-1}$, because $gNg^{-1} = N$. So $g$ carries the orbit $Nx$ onto the orbit $Ny$. It moves the points by a bijection, so the two orbits have the same size.
 
 (b) Let $N$ be such a subgroup. It is normal, so with each element it contains the whole class of this element in $G$. The size of a class divides $|G|$, so it is $1$ or at least $p$. The class of $e$ is $\lbrace e \rbrace$. So a class of another element of $N$ has at most $p - 1$ elements, and therefore only one. This says that the element commutes with all of $G$.
 :::
 
 ## Problems
 
-In the third problem $\operatorname{Cl}_H(h)$ is the class of $h$ in $H$. There $H$ need not be normal.
+Here $k(G)$ is the number of conjugacy classes of $G$, and the *centre* of $G$ consists of the elements that commute with all others. In the third problem $\operatorname{Cl}_H(h)$ is the class of $h$ in $H$, and $H$ need not be normal.
 
 ::problem x.grp.actions.classes-and-subgroups.04
 

@@ -58,7 +58,7 @@ piles:
   show: 1
   place: at the beginning of the return to the square
   note: '*Ask each turn, not each colouring.* When does a colouring look the same after a quarter turn? What must be equal,
-    and how many colours can then still be chosen freely?'
+    and for how many corners can the colour then still be chosen freely?'
   items:
   - check: dev.grp.actions.burnside.counting-orbits.check-04
     marks:
@@ -112,10 +112,10 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/CountingOrbits.lean
       declaration: Arche.Drills.Items.CountingOrbits.exactly_when_to_divide
-      scope: 'For every finite group and every finite set, also the empty one: options 0, 2 and 3 are each necessary and
-        sufficient; options 1 and 4 are necessary, and not sufficient. The counterexamples are those of the explanation,
-        the four turns of a square on 16 colourings with 6 orbits, and a group with two elements that leaves both of two
-        points alone.'
+      scope: 'For every finite group and every finite set, also the empty one: that only the identity leaves a point alone,
+        that every stabiliser is {e}, and that every orbit has |G| points are each necessary and sufficient; that |G| divides
+        |X| and that all orbits have the same size are necessary, and not sufficient. The counterexamples are the four turns
+        of a square on 16 colourings with 6 orbits, and a group with two elements that leaves both of two points alone.'
   - id: dev.grp.actions.burnside.counting-orbits/possible-lists
     marks:
       purpose: possible-numbers-of-fixed-points
@@ -153,9 +153,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/CountingOrbits.lean
       declaration: Arche.Drills.Items.CountingOrbits.possible_lists
-      scope: For every group with the four elements e, g, g², g³ and every finite set the lists 1, 2 and 4 are impossible,
-        with the reasons that the explanation gives. The lists 0 and 3 occur, for orbits with 4 and 2 points and for orbits
-        with 4, 2 and 1 points.
+      scope: For every group with the four elements e, g, g², g³ and every finite set the lists 5, 1, 3, 1 and 8, 3, 2,
+        3 and 6, 2, 3, 1 are impossible. The lists 6, 0, 2, 0 and 7, 1, 3, 1 occur, for orbits with 4 and 2 points and for
+        orbits with 4, 2 and 1 points.
 - name: double-cosets
   title: Count the parts
   show: 1

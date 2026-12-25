@@ -46,13 +46,14 @@ piles:
       path: lean/Arche/Drills/Items/ClassesInNormal.lean
       declaration: Arche.Drills.Items.ClassesInNormal.sizes_of_orbits
       scope: For every transitive action on 12 points the orbits of a normal subgroup have equal size, which divides 12,
-        so 5 and 8 are impossible. The sizes 1, 6 and 12 occur for the three named subgroups of the residues modulo 12.
+        so 5 and 8 are impossible. The sizes 1, 6 and 12 occur for the subgroups {0}, {0, 2, 4, 6, 8, 10} and the whole
+        group of the residues modulo 12.
 - name: number-of-pieces
   title: How many pieces
   show: 1
   place: after the number of pieces
-  note: '*Compare what commutes.* Elements of $N$ that commute with $x$ change nothing. So count first those in the whole
-    group, and then ask how many of them lie outside $N$.'
+  note: '*Compare what commutes.* Elements of $N$ that commute with $x$ change nothing. Count those in $G$ and those in
+    $N$. The quotient of the two numbers says how many cosets of $N$ contain an element that commutes with $x$.'
   items:
   - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/count-the-pieces
     marks:
@@ -85,14 +86,14 @@ piles:
       path: lean/Arche/Drills/Items/ClassesInNormal.lean
       declaration: Arche.Drills.Items.ClassesInNormal.count_the_pieces
       scope: The numbers 3, 1 and 2, counted as the classes of N that lie in the class of x in G. Also that the subgroups
-        are normal, that V and A_3 are abelian, the classes themselves, and that (1 2) is odd and commutes with (1 2)(3
-        4).
+        are normal, that V and A₃ are abelian, the classes themselves, and that (1 2) is odd and commutes with (1 2)(3 4).
 - name: all-or-nothing
   title: Whole or split
   show: 2
   place: after the permutations that do not split
   note: '*Look for a witness outside.* If the index is a prime, one element that commutes with $x$ and lies outside the
-    subgroup is enough to keep the class whole. To show that there is none, count all that commute with $x$.'
+    subgroup is enough to keep the class whole. To show that there is none, find all that commute with $x$, and check that
+    they lie in the subgroup.'
   items:
   - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/which-classes-split
     marks:
@@ -132,9 +133,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/ClassesInNormal.lean
       declaration: Arche.Drills.Items.ClassesInNormal.which_classes_split
-      scope: The classes of the first and fourth permutation fall into two classes of A_8, the other three stay whole. Also
-        the criterion by odd commuting permutations for all of S_8, the three odd witnesses, and that exactly 15 products
-        of powers and exactly 7 powers commute with the first and the fourth.
+      scope: The classes of the first and fourth permutation fall into two classes of A₈, the other three stay whole. Also
+        the criterion by odd commuting permutations for all of S₈, an odd commuting permutation for each of these three,
+        and that exactly 15 products of powers and exactly 7 powers commute with the first and the fourth.
   - id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/index-five
     marks:
       purpose: only-two-cases
@@ -207,9 +208,8 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/ClassesInNormal.lean
       declaration: Arche.Drills.Items.ClassesInNormal.conjugate_to_the_square
-      scope: The maps z -> az + b modulo 7 with a in {1, 2, 4} form a group with 21 elements in which z -> z + 1 is conjugate
-        to its square, with the calculation of the explanation. For every finite group of odd order, no x other than e is
-        conjugate to its inverse.
+      scope: The maps z ↦ az + b modulo 7 with a in {1, 2, 4} form a group with 21 elements in which z ↦ z + 1 is conjugate
+        to its square. For every finite group of odd order, no x other than e is conjugate to its inverse.
 - name: small-normal
   title: Is there room?
   show: 1

@@ -1,0 +1,57 @@
+id: x.lin.bilinear.products.solution
+kind: solution
+cluster: lin-bilinear
+status: draft
+title: One functional reads the factor
+gist: A linear functional on one factor turns a product into a multiple of the other factor.
+body: |-
+  *The answer*
+
+  (b) $\frac{(q^m-1)(q^n-1)}{q-1}+1$. (c) For $q=2$ there are $10$ products among $16$ elements. The proportion tends to $0$.
+
+  *The argument*
+
+  *Step 1.* The statement in (a) holds. If $x'=cx$ and $y'=c^{-1}y$, then $x'\otimes y'=cc^{-1}\,x\otimes y$. Conversely let $x\otimes y=x'\otimes y'$. Choose a linear functional $f$ on $U$ with $f(x)=1$. There is a linear map $U\otimes V\to V$ that sends $u\otimes v$ to $f(u)v$. It gives $y=f(x')y'$. As $y\ne0$, the number $c=f(x')$ is not $0$, and $y'=c^{-1}y$. So $x\otimes y=c^{-1}x'\otimes y$, that is, $(x-c^{-1}x')\otimes y=0$. A product of two nonzero vectors is part of a basis of $U\otimes V$ and not $0$. So $x=c^{-1}x'$.
+
+  *Step 2.* The number in (b) is correct. There are $(q^m-1)(q^n-1)$ pairs of nonzero vectors. By step 1 each product comes from exactly $q-1$ of them. None of these products is $0$, and all other pairs give $0$. This adds one element.
+
+  *Step 3.* For $m=n=2$ the number is $(q^2-1)(q+1)+1=q^3+q^2-q$, and there are $q^4$ elements. For $q=2$ these are $10$ and $16$. The quotient is less than $\frac1q+\frac1{q^2}$, which tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.bilinear.products
+requires:
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: Define a map that lets a functional act on the first factor.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Know that a product of two nonzero vectors is part of a basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The statement in (a) holds.
+  title: Equal products
+- id: s2
+  output: The number in (b) is correct.
+  title: Counting
+  after:
+  - s1
+- id: s3
+  output: For $m=n=2$ the number is $(q^2-1)(q+1)+1=q^3+q^2-q$, and there are $q^4$ elements.
+  title: The plane
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Products.lean
+  declaration: Arche.Lessons.First.L2Tensors.Products.solution
+  scope: 'With Mathlib''s TensorProduct: (a) for spaces of any dimension; (b) as the cardinality of the set of products
+    over a field with q elements, together with the divisibility by q - 1; (c) the numbers for m = n = 2, 10 and
+    16 for q = 2, the bound 1/q + 1/q^2, and the limit in the form that the proportion is below any positive number
+    for all large finite fields. The proof uses the functional of the prose and counts pairs of nonzero vectors
+    as products times nonzero scalars.'

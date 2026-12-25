@@ -1,0 +1,47 @@
+id: lin.bilinear.only-one.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: Go there and back
+gist: The composite of the two maps does the same as the identity, and only one map may do this.
+body: |-
+  *The argument*
+
+  *Step 1.* There are linear maps $\varphi\colon X\to Y$ and $\psi\colon Y\to X$ with $\varphi(s(u,v))=t(u,v)$ and $\psi(t(u,v))=s(u,v)$, and $\varphi$ is the only one of its kind. The map $t$ is bilinear, so the property of $(X,s)$ gives exactly one $\varphi$. The map $s$ is bilinear, so the property of $(Y,t)$ gives $\psi$.
+
+  *Step 2.* We have $\psi\varphi=1$ and $\varphi\psi=1$. The map $\psi\varphi$ sends $s(u,v)$ to $s(u,v)$, and so does the identity of $X$. Both are linear, and the property of $(X,s)$ allows only one linear map with these values. So they are equal. The other equation follows in the same way from the property of $(Y,t)$.
+
+  *Step 3.* The converse holds. The map $t$ is bilinear, because $s$ is bilinear and $\varphi$ is linear. Let $f\colon U\times V\to W$ be bilinear. A linear map $\tau\colon Y\to W$ satisfies $\tau(t(u,v))=f(u,v)$ for all $u,v$ exactly when $\tau\varphi$ satisfies $\tau\varphi(s(u,v))=f(u,v)$. There is exactly one linear map $\sigma\colon X\to W$ with $\sigma(s(u,v))=f(u,v)$. So $\tau=\sigma\varphi^{-1}$ is the only possibility, and it works. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.only-one
+requires:
+- atom: lin.tensor.universal
+  capability: apply
+  reason: Use existence and uniqueness of linear maps for given bilinear maps.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are linear maps $\varphi\colon X\to Y$ and $\psi\colon Y\to X$ with $\varphi(s(u,v))=t(u,v)$ and
+    $\psi(t(u,v))=s(u,v)$, and $\varphi$ is the only one of its kind.
+  title: The two maps
+- id: s2
+  output: We have $\psi\varphi=1$ and $\varphi\psi=1$.
+  title: The composites
+  after:
+  - s1
+- id: s3
+  output: The converse holds.
+  title: Moving the property
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/OnlyOne.lean
+  declaration: Arche.Lessons.First.L2Tensors.OnlyOne.onlyOne
+  scope: 'Both parts, for arbitrary pairs with the universal property of lin.tensor.universal: exactly one linear
+    φ with φ(s(u,v)) = t(u,v), it is an isomorphism, and the property moves along every isomorphism. In the first
+    part X, Y and the targets of the universal property lie in one universe of Lean; in the converse the universes
+    of X, of Y and of the targets are arbitrary. The proof follows the three steps, and adds to step 3 the check
+    that (u,v) ↦ φ(s(u,v)) is bilinear, which the prose does not mention.'

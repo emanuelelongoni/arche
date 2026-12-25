@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { parse } from "yaml";
 import { exercise } from "../../lib/review/exercise.ts";
 import { askFor, checked, passage } from "../../lib/review/judge.ts";
-import { markedUp } from "../../lib/study/marked.ts";
+import { markedUp, mendsMaths } from "../../lib/study/marked.ts";
 import { compared, countOf, foundBy, type Known } from "../../lib/review/measure.ts";
 
 const used = { model: "m", input: 1, output: 1 };
@@ -114,4 +114,13 @@ test("a formula is marked whole, and slips in one formula are mended together", 
   assert.ok(slip?.type === "slip" && slip.now.includes("x^2 + y^2 + z^2 = n") && slip.was.includes("x^2 + y^2 + y^2 = n"));
   const other = markedUp(source, [{ kind: "error", quote: "y^2 = n", text: "No." }]);
   assert.ok(other.blocks[0].type === "words" && other.blocks[0].parts.some((p) => p.type === "words" && p.mark === "error" && p.html.includes("x^2 + y^2 + y^2 = n")));
+});
+
+test("a slip mended in the mathematics is told from one in the language", () => {
+  const slip = (quote: string, fix: string) => mendsMaths({ kind: "slip", quote, text: "", fix });
+  assert.ok(slip("namely C_2 and C_2 × C_2", "namely C_4 and C_2 × C_2"));
+  assert.ok(slip("$uf + vf = 1$", "$uf + vf' = 1$"));
+  assert.ok(slip("it has 3 elements", "it has 6 elements"));
+  assert.ok(!slip("a group of ordre $4$", "a group of order $4$"));
+  assert.ok(!slip("must be be $1$", "must be $1$"));
 });

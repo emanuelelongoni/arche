@@ -1,0 +1,56 @@
+id: grp.permutations.sets-that-meet-in-all-but-one.proof
+kind: proof
+cluster: permutations
+status: draft
+title: Two members decide what the others can be
+gist: >-
+  A third member contains the intersection of two members or lies in their union. The two kinds of third members do not go together.
+body: |-
+  *The idea*
+
+  Take two members $A$ and $B$. A third one that does not contain $A\cap B$ has to lie in $A\cup B$. If there is such a member, a member that leaves $A\cup B$ would be too far away from it.
+
+  *The argument*
+
+  Let $A\ne B$ be members, $K=A\cap B$ and $Q=A\cup B$. Then $|K|=k-1$ and $|Q|=k+1$.
+
+  *Step 1.* A member $C$ that does not contain $K$ is $Q\setminus\{x\}$ for some $x\in K$. Let $x\in K\setminus C$. Then $C\ne A$ and $|C\cap A|=k-1$, so $C$ contains all elements of $A$ except $x$. In the same way it contains all elements of $B$ except $x$. So $C\supseteq Q\setminus\{x\}$, and both sets have $k$ elements.
+
+  *Step 2.* A member $D$ that is not contained in $Q$ is $K\cup\{z\}$ for some $z\notin Q$. By Step 1 it contains $K$, and it has one more element.
+
+  *Step 3.* Members as in Step 1 and as in Step 2 do not both occur, so (a) or (b) holds. For $C=Q\setminus\{x\}$ and $D=K\cup\{z\}$ we have $C\cap D=K\setminus\{x\}$. This set has only $k-2$ elements. So all members contain $K$, or all are contained in $Q$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+proves: grp.permutations.sets-that-meet-in-all-but-one
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    A member $C$ that does not contain $K$ is $Q\setminus\{x\}$ for some $x\in K$.
+  title: Inside the union
+- id: s2
+  output: >-
+    A member $D$ that is not contained in $Q$ is $K\cup\{z\}$ for some $z\notin Q$.
+  title: Outside the union
+  after:
+  - s1
+- id: s3
+  output: >-
+    Members as in Step 1 and as in Step 2 do not both occur, so (a) or (b) holds.
+  title: Not both
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: >-
+    Two different members have $k-1$ common elements
+  used_in:
+  - s1
+  - s3

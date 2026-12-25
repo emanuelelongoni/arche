@@ -1,0 +1,96 @@
+id: geo.cauchy.no-opening.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: One vertex at a time
+gist: >-
+  Around each vertex the edges form a convex polygon on a small sphere. The arm lemma says that its image is a copy, and neighbouring copies fit together.
+body: |-
+  *The idea*
+
+  Look at one vertex. The directions of its edges form a convex spherical polygon, and their images form a closed chain with the same sides, because the sides are angles of facets. If no angle becomes smaller, the chain is a copy of the polygon. So $f$ is an isometry around each vertex. Two neighbouring vertices have two facets in common, and so the isometries are the same.
+
+  *The argument*
+
+  *Step 1.* Let $v$ be a vertex, let $e_1,\ldots,e_n$ be the edges at $v$ in the order around $v$, and let $p_i$ be the unit vector from $v$ along $e_i$; then in one of the two directions $p_1,\ldots,p_n$ is a convex spherical polygon, its side $|p_ip_{i+1}|$ is the angle at $v$ of the facet with the edges $e_i$ and $e_{i+1}$, and its angle at $p_i$ is $\theta_{e_i}$. The facet with the edges $e_i,e_{i+1}$ lies in a plane through $v$, and $P$ lies on one side of this plane. No other edge at $v$ lies in it. So the numbers $\det(p_i,p_{i+1},p_j)$ with $j\ne i,i+1$ are different from $0$, and all have the same sign if the direction around $v$ is kept. By [[geo.cauchy.polygon]] (b) the polygon is convex in one of the two directions. The components of $p_{i-1}$ and $p_{i+1}$ perpendicular to $p_i$ point into the two facets at $e_i$. So the angle between them is $\theta_{e_i}$.
+
+  *Step 2.* Let $p'_i$ be the unit vector from $f(v)$ in the direction of the image of $e_i$; then $|p'_ip'_{i+1}|=|p_ip_{i+1}|$ for all $i$ modulo $n$, and the angle at $p'_i$ is $\theta'_{e_i}$. The map $f$ is an isometry on each facet. So it preserves the angles of the facets, and it sends the direction from $e_i$ into a facet to the direction from the image of $e_i$ into the image of the facet.
+
+  *Step 3.* Under the assumption in (b) there is an isometry $g_v:\mathbb R^3\to E$ that agrees with $f$ on all vertices of the facets at $v$. All angles of the chain $p'_1,\ldots,p'_n$ are at least as large as those of the polygon, except perhaps at edges of one facet at $v$. These are at most two neighbouring corners. By [[geo.cauchy.arm-equality]] there is a linear map $T$ that preserves lengths, with $Tp_i=p'_i$ for all $i$. Let $g_v(x)=f(v)+T(x-v)$. On the facet with the edges $e_i,e_{i+1}$ the isometry $f_F$ and $g_v$ agree at $v$ and in the two directions $p_i,p_{i+1}$. So they agree on the whole facet.
+
+  *Step 4.* All $g_v$ are equal, and (b) holds. Let $v$ and $w$ be the ends of an edge. The two facets at this edge contain both $v$ and $w$. On their vertices $g_v$ and $g_w$ both agree with $f$. These vertices do not lie in one plane, so $g_v=g_w$. By [[geo.polytopes.balinski]] any two vertices are connected by a path of edges. So all $g_v$ are the same isometry $g$, and $g(v)=g_v(v)=f(v)$ for all $v$.
+
+  *Step 5.* Part (a) holds. If no angle becomes smaller, the assumption in (b) is satisfied. $\blacksquare$
+
+  *Remarks*
+
+  In Cauchy's theorem both polyhedra are convex, and some angles may become larger while others become smaller [[geo.cauchy.rigidity]]. Its proof needs a count of signs on the whole surface. Here only one direction is allowed, and each vertex is treated on its own. In return nothing is required of the second surface.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+proves: geo.cauchy.no-opening
+requires:
+- atom: geo.cauchy.arm-equality
+  capability: apply
+  reason: A closed chain with the same sides and no smaller angles is a copy.
+- atom: geo.cauchy.polygon
+  capability: apply
+  reason: Recognise a convex polygon by its sides.
+- atom: geo.polytopes.balinski
+  capability: apply
+  reason: Any two vertices are connected by edges.
+- atom: geo.cauchy.rigidity
+  capability: read
+  reason: Compare the hypotheses.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: >-
+    Let $v$ be a vertex, let $e_1,\ldots,e_n$ be the edges at $v$ in the order around $v$, and let $p_i$ be the unit vector from $v$ along $e_i$; then in one of the two directions $p_1,\ldots,p_n$ is a convex spherical polygon, its side $|p_ip_{i+1}|$ is the angle at $v$ of the facet with the edges $e_i$ and $e_{i+1}$, and its angle at $p_i$ is $\theta_{e_i}$.
+  title: The polygon at a vertex
+- id: s2
+  output: >-
+    Let $p'_i$ be the unit vector from $f(v)$ in the direction of the image of $e_i$; then $|p'_ip'_{i+1}|=|p_ip_{i+1}|$ for all $i$ modulo $n$, and the angle at $p'_i$ is $\theta'_{e_i}$.
+  title: Its image
+  after:
+  - s1
+- id: s3
+  output: >-
+    Under the assumption in (b) there is an isometry $g_v:\mathbb R^3\to E$ that agrees with $f$ on all vertices of the facets at $v$.
+  title: An isometry around each vertex
+  after:
+  - s1
+  - s2
+- id: s4
+  output: >-
+    All $g_v$ are equal, and (b) holds.
+  title: Neighbours agree
+  after:
+  - s3
+- id: s5
+  output: >-
+    Part (a) holds.
+  title: No angle becomes smaller
+  after:
+  - s4
+hypotheses:
+- hypothesis: >-
+    $P$ is convex
+  used_in:
+  - s1
+- hypothesis: >-
+    $f$ preserves distances in each facet
+  used_in:
+  - s2
+  - s3
+- hypothesis: >-
+    The condition on the angles in (b)
+  used_in:
+  - s3

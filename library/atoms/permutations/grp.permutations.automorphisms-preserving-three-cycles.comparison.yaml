@@ -1,0 +1,56 @@
+id: grp.permutations.automorphisms-preserving-three-cycles.comparison
+kind: comparison
+cluster: permutations
+status: draft
+title: Exclude one element, or a whole family
+gist: >-
+  One proof looks at the images one after the other and computes the order of a product. The other knows all families that could occur and compares sizes of groups.
+body: |-
+  *What each proof does*
+
+  Both proofs read from the order of a product that two images move a common pair of points in the same direction. The question is whether it is the same pair for all images.
+
+  [[grp.permutations.automorphisms-preserving-three-cycles.proof-overlap-in-two-points]] fixes the pair of the first two images and excludes for each further image that it misses the pair. For this it computes a product of three elements, which has order $5$ before and not after the automorphism.
+
+  [[grp.permutations.automorphisms-preserving-three-cycles.proof-too-large-for-four-points]] asks which families of triples meet in pairs at all. There are two kinds [[grp.permutations.sets-that-meet-in-all-but-one]]. One is the wanted one, and the other lies in four points and so has room for $12$ even permutations only. No product of three elements is computed.
+
+  *How far it reaches*
+
+  The same argument, with pairs in place of triples, proves the theorem on automorphisms that preserve transpositions [[grp.permutations.automorphisms-preserving-transpositions]]. There the second family is a triangle.
+
+  The families are known in combinatorics. Join two sets with $k$ elements if they differ in one element. The families of the theorem are the sets of vertices that are all joined to each other in this graph, the Johnson graph. The theorem has a counterpart for subspaces of a vector space: if subspaces of dimension $k$ meet in dimension $k-1$ each, they have a common subspace of dimension $k-1$, or they lie in one of dimension $k+1$. It holds for the same reason.
+
+  *Where it stops*
+
+  The first step, that an automorphism preserves the $3$-cycles, is assumed here. It fails for $S_6$ [[grp.permutations.outer-automorphism-of-s6]].
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-26-second-lane-two.md
+  original: true
+references: []
+compares:
+- grp.permutations.automorphisms-preserving-three-cycles.proof-overlap-in-two-points
+- grp.permutations.automorphisms-preserving-three-cycles.proof-too-large-for-four-points
+requires:
+- atom: grp.permutations.automorphisms-preserving-three-cycles.proof-overlap-in-two-points
+  capability: read
+  reason: The proof that treats one image after the other.
+- atom: grp.permutations.automorphisms-preserving-three-cycles.proof-too-large-for-four-points
+  capability: read
+  reason: The proof that uses the two families.
+- atom: grp.permutations.sets-that-meet-in-all-but-one
+  capability: read
+  reason: The two kinds of families.
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+relations:
+- relation: illuminates
+  target: grp.permutations.automorphisms-preserving-transpositions
+  reason: The same proof with pairs in place of triples.
+- relation: illuminates
+  target: grp.permutations.outer-automorphism-of-s6
+  reason: An automorphism that does not preserve the 3-cycles.

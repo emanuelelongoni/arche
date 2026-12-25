@@ -179,6 +179,13 @@ import Arche.Developments.SixteenMatrices.Claim3
 import Arche.Developments.SixteenMatrices.Claim4
 import Arche.Developments.SixteenMatrices.Claim5
 import Arche.Developments.SixteenMatrices.Claim6
+import Arche.Developments.TenTimes.Claim1
+import Arche.Developments.TenTimes.Claim2
+import Arche.Developments.TenTimes.Claim3
+import Arche.Developments.TenTimes.Claim4
+import Arche.Developments.TenTimes.Claim5
+import Arche.Developments.TenTimes.Claim6
+import Arche.Developments.TenTimes.Claim7
 import Arche.Developments.ThousandRows.Claim1
 import Arche.Developments.ThousandRows.Claim2
 import Arche.Developments.ThousandRows.Claim3

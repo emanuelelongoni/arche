@@ -1,0 +1,140 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Along the diagonals"'
+  claim: For m, n >= 0 and d = m + n one has ((m+n)^2 + 3m + n)/2 = d(d+1)/2 + m, a natural number; on the diagonal d these
+    are the d + 1 consecutive numbers from d(d+1)/2 on, and (d+1)(d+2)/2 = d(d+1)/2 + d + 1. The pair with the number 17
+    is (2,3), the pair with the number 12 is (2,2).
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim1.lean
+    declaration: Arche.Developments.OneNumber.Claim1.certificate
+    scope: 'The whole claim: the divisions by 2 are exact, on the diagonal d the numbers are the d + 1 consecutive ones
+      from d(d+1)/2 on, each for one pair, and the next diagonal begins directly after them. The pairs with the numbers
+      17 and 12 are the only ones.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause "Can one hide three numbers in one?"
+  claim: With c the pairing by diagonals, (a,b,e) -> c(c(a,b),e) and (a,b,e) -> c(a,c(b,e)) are bijections from the triples
+    of natural numbers to the natural numbers, and they are not equal.
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim2.lean
+    declaration: Arche.Developments.OneNumber.Claim2.certificate
+    scope: The whole claim. The two bijections differ at (1, 0, 0), where they give 5 and 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause about finite sets
+  claim: For a finite set X there is a bijection between X and the set of pairs X x X iff X has at most one element.
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim3.lean
+    declaration: Arche.Developments.OneNumber.Claim3.certificate
+    scope: 'The whole claim, by the argument of the text: a bijection exists exactly if n^2 = n, and exactly if n is at
+      most 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause "Is a pairing scheme a product of X and Y among sets?"
+  claim: 'For sets, maps p1 : O -> X and p2 : O -> Y belong to a pairing scheme (there is pr with both rules) iff O with
+    p1, p2 is a product of X and Y in the category of sets. Between two schemes for the same sets there is exactly one map
+    that respects the projections, and it is a bijection. For the diagonals and 2^m 3^n it takes 17 to 108.'
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim4.lean
+    declaration: Arche.Developments.OneNumber.Claim4.certificate
+    scope: The whole claim, for sets of any size, where the three sets of the first part lie in the same universe. The product
+      is the one of the margin note, in the category of sets. The maps that respect the projections are those with the given
+      projections as components, and the one from the diagonals to the numbers 2^m 3^n takes 17 to 108.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"One argument is enough" and "Copy and exchange"'
+  claim: With the pairing by diagonals the map that belongs to addition takes 17 to 5, and in general a number to its diagonal;
+    copying takes 0, 1, 2, 3 to 0, 4, 12, 24; the exchange takes 17 to 18.
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim5.lean
+    declaration: Arche.Developments.OneNumber.Claim5.certificate
+    scope: The whole claim. The maps for addition, copying and exchange are given by their defining properties, and each
+      is the only one with them. The map for addition takes N to the d with d(d+1)/2 <= N < (d+1)(d+2)/2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"What the code has and the pair has not", the margin note and "Reading the sets"'
+  claim: 'For sets of elements of any type, {{m},{m,n}} = {{m''},{m'',n''}} iff m = m'' and n = n''; m is the only thing
+    that belongs to every element of k, and the things that belong to some element are m and n. With 0 the empty set, 1
+    = {0}, 2 = {0,1}: k(0,1) = {1,2}.'
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim6.lean
+    declaration: Arche.Developments.OneNumber.Claim6.certificate
+    scope: The whole claim. The equality of codes and the reading of m and n are proved for elements of any type. The equality
+      of codes is also proved where everything is a set, in Mathlib's model of Zermelo-Fraenkel set theory, and there k(0,
+      1) = {1, 2} is computed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"For the remainders modulo 6 as codes"'
+  claim: The remainders modulo 6 with the remainders modulo 2 and modulo 3 are a pairing scheme for Z/2 and Z/3, and the
+    operation on the codes that adds entry by entry is the addition modulo 6.
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim7.lean
+    declaration: Arche.Developments.OneNumber.Claim7.certificate
+    scope: 'The whole claim: the two projections are the remainders modulo 2 and modulo 3 of the numbers 0 to 5, they belong
+      to a pairing scheme, and with any such scheme adding entry by entry is addition modulo 6.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The answer to "A whole book"
+  claim: Let L(empty list) = 0 and L(a followed by l) = 1 + c(a, L(l)), with c the pairing by diagonals. Then L is a bijection
+    from the finite lists of natural numbers to the natural numbers, r <= c(a,r) always, and the list with the number 5
+    is [1, 0].
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim8.lean
+    declaration: Arche.Developments.OneNumber.Claim8.certificate
+    scope: The whole claim, by the induction of the text. [1, 0] is the only list with the number 5.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: The answer to "Is it the only way?"
+  claim: Let c be a bijection from the pairs of natural numbers to the natural numbers. Then s -> s o c is a bijection from
+    the permutations of the natural numbers to the set of all such bijections, and there are infinitely many.
+  lean:
+    path: lean/Arche/Developments/OneNumber/Claim9.lean
+    declaration: Arche.Developments.OneNumber.Claim9.certificate
+    scope: The whole claim. Also that the bijections from the pairs to the numbers are the same as the pairing schemes in
+      which every number is a code, with the projections determined, and that there are infinitely many permutations.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

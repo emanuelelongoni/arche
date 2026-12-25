@@ -285,13 +285,13 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* pass from two factors to finitely many, and to none
    - *Needs* [What does a product know of its factors?](#uniqueness): The definition, and the comparison of two products.
    - *Helped by* [What is an end of a category?](#uniqueness): The product of no factors.
-4. **What does a product look like in twelve places?** *(tangent)* 9 atoms.
+4. **What does a product look like in twelve places?** *(tangent)* **Exists:** `dev.cat.product-examples.slice.twelve-places`. 9 atoms.
    - *Answer:* In sets with structure it is the set of pairs, with the structure that the projections force. In an order it is the greatest lower bound, among sentences it is "and", and over a fixed object it is the set of matching pairs. Reversed, it is the disjoint union, the least upper bound, "or" and the sum of numbers. In some categories it is missing.
    - *Opening:* "It rains and it is cold" follows from the same sentences as "it rains" and "it is cold" together. This is the definition of a product, word for word.
    - *Afterwards the reader can* compute products and sums in a new category from the definition
    - *Afterwards the reader can* show that a category lacks a product
    - *Needs* [What does a product know of its factors?](#uniqueness): The definition, which is only translated here.
-5. **What can a pair encode?** *(tangent)* 8 atoms.
+5. **What can a pair encode?** *(tangent)* **Exists:** `dev.cat.pairing.cantor.one-number-two-answers`. 8 atoms.
    - *Answer:* Two things in one, so that a function of two arguments becomes a function of one. Any code will do if both entries can be read off it. Single numbers can encode all pairs of numbers, and sets can encode pairs of sets. The code itself has properties that nobody asked for, and no theorem should use them.
    - *Opening:* List all pairs of natural numbers along the diagonals, $(0,0), (0,1), (1,0), (0,2), \dots$ Each pair gets a number, and no number is left over.
    - *Afterwards the reader can* compute the number of a pair and find the pair from its number

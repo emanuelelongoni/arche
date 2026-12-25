@@ -564,7 +564,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
 
 *What belongs here.* A reading belongs if it cuts a space into pieces that one operator keeps, or compares two operators by such pieces. One equation of an operator belongs with annihilate. Several operators at once belong with several, and perpendicular pieces with spectral. The theorem on modules that covers operators and abelian groups together belongs with pid-modules.
 
-1. **How do the factors of a polynomial split a space?** 3 atoms.
+1. **How do the factors of a polynomial split a space?** **Exists:** `dev.lin.canonical.primary.four-derivatives`. 3 atoms.
    - *Answer:* If the product of two polynomials without a common factor gives zero at an operator, the space is the direct sum of what the one factor kills and what the other one kills. The equation $af+bg=1$ is a recipe for the two parts of each vector. Going on in this way gives one piece for each irreducible factor of the minimal polynomial. If all these factors have degree one, the operator is a diagonalisable operator plus a nilpotent one, in exactly one way.
    - *Opening:* A function returns after four derivatives: $y^{(4)}=y$. Nothing else is known about it. Put $p=\frac12(y+y'')$ and $q=\frac12(y-y'')$. Then $y=p+q$, and $p''=p$ and $q''=-q$. Where does this recipe come from, and why does it work without solving anything?
    - *Afterwards the reader can* write a vector as a sum of parts that are killed by coprime polynomials
@@ -580,7 +580,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
    - *Leads to* [How is a linear law of change solved?](#exponential): A linear equation with constant coefficients asks for the kernel of a polynomial in the derivative, and here this kernel is cut into pieces.
    - *Leads to* [What are the chains of a nilpotent operator?](#canonical): What is left inside one piece after the eigenvalue is subtracted.
    - *For the writer:* The wrong turn is to cut $(t-1)^2$ as well. For $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ both factors $T-1$ kill the same line, and the plane is not the sum of the two kernels. The recipe fails because no combination of $t-1$ and $t-1$ is $1$. The picture shows a plane with two kept lines that are not perpendicular and one vector with its two parts, and beside it the shear, for which both lines have fallen together. The uniqueness in the last theorem uses that commuting diagonalisable operators share a basis, lin.operator.simultaneous. The page may avoid it: $D$ is a number on each $V_i$, and $D'$ maps $V_i$ into itself and is diagonalisable there, so $D-D'$ is diagonalisable on $V_i$. Fact from elsewhere: coprime polynomials over a field have a combination that is $1$. Problem x.lin.operator.cube belongs here.
-2. **What are the chains of a nilpotent operator?** 2 atoms.
+2. **What are the chains of a nilpotent operator?** **Exists:** `dev.lin.canonical.chains.impossible-ranks`. 2 atoms.
    - *Answer:* In finite dimension, lists in which the operator pushes each vector to the next one and the last one to zero. Together they form a basis. The basis can be chosen in many ways, but the lengths of the chains cannot: the fall from the rank of one power to the rank of the next is the number of chains that are long enough. So these falls never become larger.
    - *Opening:* Somebody has a nilpotent matrix $N$ of size seven and reports that $N$ has rank $5$ and $N^2$ has rank $2$. Without seeing the matrix one can say that this is a mistake. Why?
    - *Afterwards the reader can* find a basis of chains for a nilpotent matrix
@@ -594,7 +594,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
    - *Leads to* [What does a diagram show?](combinatorics.md#partitions): The lengths of the chains form a partition of the dimension, and the falls of the ranks form the partition with rows and columns exchanged.
    - *Leads to* [Which numbers decide whether two matrices are similar?](#canonical): The same count around each eigenvalue.
    - *For the writer:* The picture shows the chains as rows of dots, pushed to the right, with the last dot of each row falling off. The columns are the falls of the ranks. The wrong turn is to choose any basis of the kernel and to look for vectors that are sent to it. For $a\to b\to c\to0$ and $d\to0$ the kernel has the basis $c+d,d$, and neither vector is in the image. One must first choose what lies in the image. The proof through the image is shown in full. The proof by duality is told as the answer to a question: which vectors form the complement? The page after the next one uses it again. Partial derivatives in two variables are the example, with the surprise that the derivatives $\partial_x$ and $\partial_x+\partial_y$ have chains of the same lengths. Problem x.lin.operator.ranks belongs here, and its second part is the opening, so the page uses the first part or other numbers.
-3. **Which numbers decide whether two matrices are similar?** 3 atoms.
+3. **Which numbers decide whether two matrices are similar?** **Exists:** `dev.lin.canonical.jordan.one-tiny-entry`. 3 atoms.
    - *Answer:* If all eigenvalues lie in the field, the ranks of the powers $(A-\lambda)^k$ for the eigenvalues $\lambda$. They count the Jordan blocks of each size, and two matrices with equal blocks are similar. The characteristic and the minimal polynomial are enough up to size three, and from size four on they are not.
    - *Opening:* The matrices $\begin{pmatrix}1&\varepsilon\\0&1\end{pmatrix}$ with $\varepsilon\ne0$ are all similar to each other, for $\varepsilon=1$ and for $\varepsilon=10^{-100}$. Only for $\varepsilon=0$ something else happens. What does not change while $\varepsilon$ becomes smaller, and what jumps?
    - *Afterwards the reader can* find the Jordan form of a matrix from ranks, without finding a basis
@@ -608,7 +608,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
    - *Leads to* [Where must the eigenvalues lie?](#perturb): The eigenvalues of a slightly changed matrix stay near the old ones, although the blocks can change at once.
    - *Leads to* [What does the hyperbolic plane look like from inside?](geometry.md#hyperbolic): The real matrices of size two with trace $0$ and determinant $1$ form two sheets of a surface. If only matrices of determinant $1$ may change the basis, each sheet is one class. Such a matrix moves the upper half plane and fixes one point there, and this makes each sheet a copy of that plane.
    - *For the writer:* The picture shows the real matrices $\begin{pmatrix}x&y\\z&-x\end{pmatrix}$ as points of space, with the surfaces on which $x^2+yz$ is constant. For every value that is not zero the surface is one class of similar matrices. For the value $0$ it is a cone, and it consists of two classes: the tip, and all the rest. So the class of the shear comes as near to the zero matrix as one likes. The wrong turn is that the two polynomials decide, tested on sizes one, two and three, where it is true, and broken at size four by the blocks $2,2$ and $2,1,1$. The proof of the theorem on sizes up to three is given here for eigenvalues in the field, by the sizes of the blocks. The general case follows from the next page, and the page says so.
-4. **Is there a normal form when the eigenvalues are missing?** 2 atoms.
+4. **Is there a normal form when the eigenvalues are missing?** **Exists:** `dev.lin.canonical.cyclic.six-of-168`. 2 atoms.
    - *Answer:* Yes. A vector that needs the whole minimal polynomial spans a piece, and a linear function that sees only the end of its chain gives a complement that the operator keeps. So the space is a sum of cyclic pieces whose polynomials divide each other. There is only one such list, and it decides whether two matrices are similar.
    - *Opening:* There are $168$ invertible matrices of size three with entries $0$ and $1$, calculated modulo $2$. How many of them are really different, if a change of basis does not count? Six. One can name the six without looking at a single matrix.
    - *Afterwards the reader can* split off a cyclic piece with a complement that the operator keeps
@@ -623,7 +623,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
    - *Leads to* [How many invertible matrices are there?](groups.md#gl): The classes of similar matrices are the conjugacy classes of the group of invertible matrices, and $1+21+42+56+24+24=168$ is its class equation.
    - *Leads to* [Can more numbers make two matrices similar?](#canonical): The ranks that make the list unique also compare two fields.
    - *For the writer:* The picture shows a chain $v,Tv,\ldots,T^{d-1}v$ and a linear function $\varphi$ that is $0$ at all its members but the last. The wrong turn is to treat an irreducible polynomial $p$ like an eigenvalue and to split off the kernel of $p(T)$. For the companion matrix of $(t^2+1)^2$ over the real numbers this plane is the only kept subspace except $\{0\}$ and the whole space, so it has no kept complement. The page proves parts (a) and (b) of the theorem and leaves (c) and (d) to the next page. That the list is unique rests on the rank count lin.canonical.rank-count, whose proof stands on the next page. This page gives the idea in the case of one irreducible polynomial, or shows by a count of ranks that the six matrices of the opening are really different. The proof through modules, mod.pid.rational-form.proof, is named in the margin.
-5. **Can more numbers make two matrices similar?** 4 atoms.
+5. **Can more numbers make two matrices similar?** **Exists:** `dev.lin.canonical.fields.a-real-one`. 4 atoms.
    - *Answer:* No. Two matrices are similar exactly if every polynomial has the same rank at both, and a rank does not change when the field becomes larger. For the same reason every matrix is similar to its transpose. If only whole numbers are allowed in the change of basis and in its inverse, the answer is different.
    - *Opening:* Two real matrices are connected by a complex change of basis $P=X+iY$. Is there a real one? Try $X$: it may fail to be invertible, and so may $Y$. But $\det(X+zY)$ is a polynomial in $z$ that is not zero at $z=i$. So it has only finitely many roots, and some real number $r$ gives an invertible matrix $X+rY$.
    - *Afterwards the reader can* test two matrices for similarity by finitely many ranks
@@ -637,7 +637,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
    - *Leads to* [What becomes of a prime number?](numbers.md#ideals): The two integer matrices with square $-5$ belong to two classes of ideals in the numbers $a+b\sqrt{-5}$. A theorem of Latimer and MacDuffee, quoted, matches such classes of matrices with classes of ideals.
    - *Leads to* [How is a form made diagonal?](#quadratic): The matrix $S$ with $SA=A^{\mathsf T}S$ can be chosen symmetric. So every operator is self-adjoint for some symmetric form.
    - *For the writer:* The proof of the opening needs infinitely many numbers. The wrong turn is to use it over every field: with two elements in $K$ and four in $L$, the matrix $P$ with $1,\omega,\omega^2$ on the diagonal connects $I$ with $I$, and no member of its family over $K$ is invertible (problem x.lin.canonical.real-similar). The theorem stays true, and ranks prove it. The picture is a table of ranks of $p(A)^e$ that does not change when the field grows, and for the integers the two lattices of the points $v,Av$: one contains a pair with area $1$, the other does not. The integer example is computed with $x^2+5y^2$ and $2x^2+2xy+3y^2$. The page shows Frobenius's symmetric $S$ for one cyclic piece only.
-6. **Which operators have square roots?** *(tangent)* 2 atoms.
+6. **Which operators have square roots?** *(tangent)* **Exists:** `dev.lin.canonical.squares.a-few-zeros`. 2 atoms.
    - *Answer:* Over the complex numbers in finite dimension, every invertible one, and of the others exactly those for which no odd number occurs twice in a row among the falls of the ranks of $1,T,T^2,\ldots$. Squaring cuts a chain into two halves that are equal or differ by one, and the condition says that the halves can be put together again.
    - *Opening:* The matrix $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has no square root, not even with complex entries. Add a row and a column of zeros. The new matrix of size three has one. What did the zeros contribute?
    - *Afterwards the reader can* decide from ranks whether a complex matrix is a square
@@ -831,9 +831,63 @@ In finite dimension over the complex numbers, exactly those that commute with th
 
 ### What does a linear map do to the unit sphere?
 
-1. **Which axes does a map prefer?** 4 atoms.
-   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](#nearest) · [How does an extremal principle find an eigenvalue?](#perturb) · [What is the square root of a positive operator?](#spectral)
-2. **How well can a matrix be compressed?** 10 atoms.
+It makes an ellipsoid of it, which may be flat. There are perpendicular directions whose images are perpendicular again, and the lengths of the half axes are numbers that depend only on the map. They say how much the map stretches, how far it is from maps of smaller rank, and which few numbers of a large table are worth keeping.
+
+*What belongs here.* A reading belongs if it uses two orthonormal bases, one before the map and one after it. One basis for both sides belongs with spectral. The nearest point of a subspace belongs with nearest, the errors of a calculation with numerics, and the eigenvalues of a matrix that moves with perturb.
+
+1. **Which axes does a map prefer?** **Exists:** `dev.lin.svd.axes.cross-on-rubber`. 3 atoms.
+   - *Answer:* Some orthonormal basis goes to vectors that are perpendicular to each other. One finds it by looking for the vector of length one with the longest image, and then going on among the vectors perpendicular to it. The lengths of the images are the singular values. They depend only on the map, and their squares are the largest eigenvalues of $A^*A$. They are not the absolute values of the eigenvalues of $A$.
+   - *Opening:* Draw a cross of two perpendicular lines on a sheet of rubber, and pull the sheet in any linear way. The angle changes. But one can turn the cross before pulling so that it is a right angle afterwards. Why is there always such a position?
+   - *Afterwards the reader can* find the two orthonormal bases and the singular values of a small matrix
+   - *Afterwards the reader can* say how much a map stretches at most, and on which vectors
+   - *Afterwards the reader can* explain why eigenvalues do not show how much a matrix stretches
+   - *Afterwards the reader can* decide when two matrices differ only by maps that keep all lengths
+   - *Needs* [What does the procedure of Gram and Schmidt give?](#nearest): Orthonormal bases, and how to complete one.
+   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): A symmetric matrix has an orthonormal basis of eigenvectors, and the proof by a maximum.
+   - *Needs* [What is the adjoint of an operator?](#spectral): The adjoint moves a map to the other side of an inner product.
+   - *Leads to* [How many products does a tensor need?](#tensors): For two factors the decomposition writes a tensor as a sum of products of perpendicular vectors. For three factors there is in general no such sum.
+   - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): A compact operator between Hilbert spaces has such axes too, and its singular values tend to zero.
+   - *Leads to* [What is an arbitrary action made of?](groups.md#coset-actions): Two matrices are related if one is the other multiplied on both sides by maps that keep lengths. This is an action of a group, and the list of singular values names its orbits.
+   - *For the writer:* The picture shows a circle with a cross and its image, an ellipse with a cross. The opening is proved for the plane by turning the cross through a right angle: the inner product of the images changes its sign. This proof does not reach dimension three, and the longest image takes its place. The wrong turn is to read the stretching from the eigenvalues; the matrix with rows $1,100$ and $0,1$ has only the eigenvalue one. The spectral theorem is not needed for existence, only for the uniqueness and for calculating.
+2. **How can turning and stretching be told apart?** **Exists:** `dev.lin.svd.polar.hidden-turn`. 1 atoms.
+   - *Answer:* Every square matrix is $A=UP$, where $P$ stretches along perpendicular axes and $U$ keeps all lengths. The stretching $P$ is the positive root of $A^*A$, and there is no other. If $A$ is invertible, $U$ is determined too, and among all maps that keep lengths it is the one nearest to $A$.
+   - *Opening:* A shear moves every point of the plane along horizontal lines, and nobody would say that it turns. But it is a stretch along two perpendicular axes, followed by a turn through about $26.6$ degrees. How can one see the turn?
+   - *Afterwards the reader can* calculate the two factors of a small invertible matrix
+   - *Afterwards the reader can* find the map without stretching that is nearest to a given matrix
+   - *Afterwards the reader can* say when the two factors commute
+   - *Afterwards the reader can* move every invertible matrix through invertible matrices to one that keeps lengths
+   - *Needs* [Which axes does a map prefer?](#svd): The two bases and the singular values.
+   - *Needs* [What is the square root of a positive operator?](#spectral): A positive operator has exactly one positive root.
+   - *Needs* [What does an orthogonal map look like?](#spectral): Maps that keep lengths.
+   - *Leads to* [What can a turning number prove?](topology.md#loops-first): The factor $P$ can be drawn back to the identity through positive matrices. So a closed path of real matrices of size two with positive determinant can be moved to a closed path of rotations, and it has a turning number.
+   - *Leads to* [Can what a group keeps always be split off?](groups.md#complete-reducibility): For a finite group of matrices $g$ the average of all $g^*g$ is positive, and its root $P$ makes every $PgP^{-1}$ keep lengths.
+   - *For the writer:* For matrices of size one this is $z=re^{i\varphi}$, and the page begins from there. The wrong turn is to read the turn from the image of one vector. In the picture a square goes to a rectangle first and is then turned. The proof that $U$ is nearest compares the images of $v_1,\ldots,v_n$ one by one.
+3. **How well can a matrix be compressed?** **Exists:** `dev.lin.svd.compress.fifty-terms`. 1 atoms.
+   - *Answer:* As well as its singular values fall. Among all matrices of rank at most $k$ the first $k$ terms of the decomposition come nearest, and the distance is the next singular value. No cleverer choice of rows, columns or products does better, because the kernel of a matrix of small rank must meet the directions that $A$ stretches strongly.
+   - *Opening:* A photograph of a thousand by a thousand points is a table of a million numbers. If the table is a sum of fifty products of a column and a row, a hundred thousand numbers are enough. The table of a photograph is not such a sum. How near does one come?
+   - *Afterwards the reader can* write a matrix as a sum of products of a column and a row, ordered by size
+   - *Afterwards the reader can* give the distance of a matrix to the matrices of rank at most $k$, and prove that nothing is nearer
+   - *Afterwards the reader can* say how near an invertible matrix is to one without inverse, and why the determinant does not show it
+   - *Afterwards the reader can* recognise tables that compress well and tables that do not
+   - *Needs* [Which axes does a map prefer?](#svd): The two bases, the singular values and the norm.
+   - *Needs* [When can one map be computed from another?](#rank): Rank as the smallest dimension through which a map passes.
+   - *Needs* [How much must two subspaces share?](#dimension): Two subspaces whose dimensions are too large must share a vector.
+   - *Leads to* [Whose fault is a wrong answer?](computation.md#numerics): The distance to the nearest matrix without inverse, compared with the norm, says how much an equation with this matrix enlarges errors.
+   - *Leads to* [What is $e$?](analysis.md#series): The table of the values $e^{xy}$ for many $x$ and $y$ between $0$ and $1$ is near to a table of small rank, because each term of the exponential series is a product of a function of $x$ and a function of $y$.
+   - *Leads to* [Can a few products show a whole matrix?](#svd): How one finds an approximation without calculating the decomposition.
+   - *For the writer:* The wrong turn is the determinant as a measure of the distance to the matrices without inverse. The triangular matrix with $1$ on the diagonal and $-1$ above it has the determinant one, and a change of one entry by $2^{2-n}$ takes its inverse away. The problem proves the statement for the sum of the squares of the entries, from the statement for the norm. The picture shows the singular values as falling bars, with the first $k$ marked.
+4. **Can a few products show a whole matrix?** *(tangent)* **Exists:** `dev.lin.svd.random.black-box`. 2 atoms.
+   - *Answer:* Nearly always. If a matrix has rank $k$, then its products with $k$ random vectors span its whole image with probability one. If it is only near to a matrix of rank $k$, some more random vectors find a subspace that is on average nearly as good as the best one. One must choose the vectors at random, because every fixed choice fails for some matrix.
+   - *Opening:* A matrix with a million rows and a million columns is hidden in a box. You may give the box a vector, and it gives back the product. You are told that the rank is ten. How many questions do you need to know the image?
+   - *Afterwards the reader can* find the image of a matrix of small rank from a few products
+   - *Afterwards the reader can* bound the error of a projection by comparing it with one good combination
+   - *Afterwards the reader can* say why random questions are better than clever ones that are fixed in advance
+   - *Afterwards the reader can* test a product of two large matrices without multiplying them
+   - *Needs* [How well can a matrix be compressed?](#svd): The best approximation and its error.
+   - *Needs* [How is the shadow of a vector computed?](#nearest): The nearest point of a subspace.
+   - *Leads to* [What does a large random matrix look like?](probability.md#concentration): The error is large only if the random matrix has a row that is nearly a combination of the others. How rare this is, is a question about random matrices.
+   - *Leads to* [How can one test with chance?](computation.md#coins-help): A product of matrices can be tested with a random vector, which is quicker than any known way to calculate it.
+   - *For the writer:* The theorem on the average, ana.sparse.matrix-mean, is quoted, and the page says so. It needs normal distributions, because their law does not change when the coordinates are turned. The wrong turn is to ask with the vectors of the standard basis.
 
 <a id="perturb"></a>
 

@@ -1,0 +1,105 @@
+owner: dev.lin.canonical.squares.a-few-zeros
+piles:
+- name: pairs
+  title: Halves of chains
+  show: 2
+  place: before "A test without chains"
+  note: '*Cut and join.* Squaring cuts a chain of length $m$ into halves that are equal or differ by one. To find a root,
+    join two chains whose lengths are equal or differ by one.'
+  items:
+  - id: dev.lin.canonical.squares.a-few-zeros/halves
+    marks: {purpose: halves-of-chains, capability: apply, about: [lin.operator.chain-lengths], needs: [], world: square
+        roots of operators, load: 1}
+    form: numbers
+    question: A chain of length $m$ of an operator $N$ is a list $v, Nv, \dots, N^{m-1}v$ of vectors that are not $0$, with
+      $N^mv = 0$. An operator $S$ has a basis made of two chains, of lengths $7$ and $4$. The operator $S^2$ has a basis
+      made of chains too. Give their lengths, beginning with the longest.
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    answer:
+    - 4
+    - 3
+    - 2
+    - 2
+    explanation: The chain of length $7$ falls into $4$ and $3$, and the chain of length $4$ into $2$ and $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AFewZeros.lean
+      declaration: Arche.Drills.Items.AFewZeros.halves
+      scope: To be written.
+  - id: dev.lin.canonical.squares.a-few-zeros/which-have-roots
+    marks: {purpose: roots-from-chain-lengths, capability: explain, about: [lin.canonical.square-root], needs: [], world: square
+        roots of operators, load: 2, belief: A chain of length one always helps.}
+    form: choice
+    many: true
+    question: A chain of length $m$ of an operator $N$ is a list $v, Nv, \dots, N^{m-1}v$ of vectors that are not $0$, with
+      $N^mv = 0$. Nilpotent operators $T$ have a basis made of chains with the following lengths. For which of them is there
+      an $S$ with $S^2 = T$?
+    options:
+    - $2$
+    - $2, 1$
+    - $3, 1$
+    - $2, 2$
+    - $3, 2, 1$
+    answer:
+    - 1
+    - 3
+    - 4
+    explanation: The chains must be put together in pairs with equal lengths or lengths that differ by one. Only chains
+      of length one may stay alone. In the first list, $2$ is alone. In the second, join $2$ and $1$. In the third, $3$
+      and $1$ differ by two. In the fourth, join $2$ and $2$. In the fifth, join $3$ and $2$, and $1$ stays alone.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AFewZeros.lean
+      declaration: Arche.Drills.Items.AFewZeros.which_have_roots
+      scope: To be written.
+- name: falls
+  title: No odd number twice
+  show: 2
+  place: before "Where one may divide"
+  note: '*Look for a repeated odd number.* Write the falls of the ranks in a row, down to the first $0$. If an odd number
+    stands there twice, one after the other, there is no root.'
+  items:
+  - id: dev.lin.canonical.squares.a-few-zeros/read-the-ranks
+    marks: {purpose: roots-from-ranks, capability: explain, about: [lin.canonical.square-root, lin.operator.square-root],
+      needs: [], world: square roots of operators, load: 2, belief: An operator with a root must be nilpotent or invertible.}
+    form: choice
+    many: true
+    question: The ranks of $T, T^2, T^3, \dots$ for a complex operator $T$ on a space of dimension $9$ are given. After
+      the last number they do not change. For which of them is there an $S$ with $S^2 = T$?
+    options:
+    - $5, 2, 0$
+    - $6, 3, 2$
+    - $7, 5$
+    - $9$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The falls begin with $9$ minus the first rank. They are $4, 3, 2$ for the first list, $3, 3, 1$ for the
+      second, $2, 2$ for the third, where the rank stays $5$, and none for the last. Only the second has an odd number twice
+      in a row. The last $T$ is invertible, and $0$ is even.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AFewZeros.lean
+      declaration: Arche.Drills.Items.AFewZeros.read_the_ranks
+      scope: To be written.
+  - id: dev.lin.canonical.squares.a-few-zeros/least-zeros
+    marks: {purpose: zeros-that-do-not-help, capability: apply, about: [lin.canonical.square-root], needs: [], world: square
+        roots of operators, load: 2}
+    form: numbers
+    question: The matrix $J$ of size $5$ sends $e_1 \to e_2 \to e_3 \to e_4 \to e_5 \to 0$. Add $k$ rows and columns of
+      zeros. The new matrix sends the $k$ new basis vectors to $0$. For how many $k$ from $0$ to $100$ has it a square root
+      over $\mathbb{C}$?
+    answer: 0
+    explanation: 'The falls of the ranks are $1 + k, 1, 1, 1, 1$. The odd number $1$ occurs twice in a row, whatever $k$
+      is. In chains: the chain of length $5$ needs a partner of length $4$, $5$ or $6$, and zeros give only chains of length
+      one. For a chain of length two they are enough.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AFewZeros.lean
+      declaration: Arche.Drills.Items.AFewZeros.least_zeros
+      scope: To be written.

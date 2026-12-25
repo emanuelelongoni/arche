@@ -1,0 +1,165 @@
+owner: dev.lin.canonical.primary.four-derivatives
+piles:
+- name: recipe
+  title: Taking a vector apart
+  show: 2
+  place: before "Where the recipe stops"
+  note: '*Look for the equation with a one.* If you can write $1$ as a combination of the two factors, you have the two
+    parts. If both factors are $0$ at the same number, you cannot.'
+  items:
+  - id: dev.lin.canonical.primary.four-derivatives/two-parts
+    marks: {purpose: split-a-vector, capability: apply, about: [lin.operator.coprime-kernels], needs: [], world: real matrices,
+      load: 2}
+    form: numbers
+    question: The operator $T = \begin{pmatrix} 1 & 3 \\ 2 & 0 \end{pmatrix}$ on the real plane satisfies $(T - 3)(T + 2)
+      = 0$. Write $v = \begin{pmatrix} 5 \\ 0 \end{pmatrix}$ as $x + y$ with $Tx = 3x$ and $Ty = -2y$. Find the coordinates
+      $x_1, x_2$ of $x$ and $y_1, y_2$ of $y$.
+    rows:
+    - $x_1$
+    - $x_2$
+    - $y_1$
+    - $y_2$
+    answer:
+    - 3
+    - 2
+    - 2
+    - -2
+    explanation: '$1 = \frac15(t + 2) - \frac15(t - 3)$. So $x = \frac15(Tv + 2v)$ and $y = \frac15(3v - Tv)$. Here $Tv$
+      has the coordinates $5, 10$. So $x$ has $3, 2$ and $y$ has $2, -2$. Check: $Tx$ has $9, 6$ and $Ty$ has $-4, 4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourDerivatives.lean
+      declaration: Arche.Drills.Items.FourDerivatives.two_parts
+      scope: To be written.
+  - id: dev.lin.canonical.primary.four-derivatives/which-products-split
+    marks: {purpose: when-it-splits, capability: recognise, about: [lin.operator.coprime-kernels], needs: [], world: polynomials,
+      load: 2, belief: 'If the product of two factors is zero, the space splits along them.'}
+    form: choice
+    many: true
+    question: Let $T$ be an operator on a real vector space with $f(T)g(T) = 0$. For which pairs $f, g$ does it follow,
+      for every such space and every such $T$, that each vector is $x + y$ with $f(T)x = 0$ and $g(T)y = 0$, in exactly
+      one way?
+    options:
+    - $t^2$ and $t - 1$
+    - $t^2 - 1$ and $t^2 + 1$
+    - $t - 1$ and $(t - 1)(t + 1)$
+    - $t^2 + 1$ and $t^3 + t$
+    - $t^2 + t + 1$ and $t^2 + t$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'It follows if $f$ and $g$ have no common factor. In the third pair both contain $t - 1$. In the fourth
+      $t^3 + t = t(t^2 + 1)$ contains $t^2 + 1$. In both cases there is an operator for which it fails: on a space where
+      the common factor gives $0$, both kernels are the whole space, and the parts are not determined. In the last pair
+      the two are never $0$ together, since their difference is $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourDerivatives.lean
+      declaration: Arche.Drills.Items.FourDerivatives.which_products_split
+      scope: To be written.
+- name: pieces
+  title: Counting the pieces
+  show: 2
+  place: before "You have met this theorem before"
+  note: '*First factor, then count.* One piece belongs to each irreducible factor, however often it occurs. Which factors
+    are irreducible depends on the field, so the number of pieces does too.'
+  items:
+  - id: dev.lin.canonical.primary.four-derivatives/how-large
+    marks: {purpose: dimension-of-a-piece, capability: apply, about: [lin.operator.primary], needs: [], world: real operators,
+      load: 1}
+    form: numbers
+    question: An operator $T$ on a real space of dimension $9$ has the characteristic polynomial $(t - 1)^2(t + 2)^3(t^2
+      + 1)^2$. Find the dimensions of the kernels of $(T - 1)^2$, of $(T + 2)^3$ and of $(T^2 + 1)^2$.
+    rows:
+    - $\ker(T - 1)^2$
+    - $\ker(T + 2)^3$
+    - $\ker(T^2 + 1)^2$
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: The space is the direct sum of these three, because the factors are coprime and their product gives $0$
+      at $T$. On each piece the characteristic polynomial is a power of one irreducible polynomial, and the product of the
+      three is the whole one. So the dimensions are the degrees $2$, $3$ and $2 \cdot 2 = 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourDerivatives.lean
+      declaration: Arche.Drills.Items.FourDerivatives.how_large
+      scope: To be written.
+  - id: dev.lin.canonical.primary.four-derivatives/over-which-field
+    marks: {purpose: factors-and-field, capability: apply, about: [lin.operator.primary], needs: [], world: fields, load: 2}
+    form: numbers
+    question: The minimal polynomial of an operator $T$ on a space $V$ of finite dimension over a field $K$ is $t^4 - 1$.
+      Then $V$ is the direct sum of one kept piece for each different monic irreducible factor of this polynomial over $K$.
+      How many pieces are there over these fields?
+    rows:
+    - the rational numbers
+    - the complex numbers
+    - the remainders modulo $5$
+    - the remainders modulo $2$
+    answer:
+    - 3
+    - 4
+    - 4
+    - 1
+    explanation: 'Over $\mathbb{Q}$ the factors are $t - 1$, $t + 1$ and $t^2 + 1$. Over $\mathbb{C}$ the last one is $(t
+      - i)(t + i)$. Modulo $5$ the numbers $1, 2, 3, 4$ all have the fourth power $1$, so there are four factors of degree
+      one. Modulo $2$ we have $t^4 - 1 = (t + 1)^4$: only one irreducible factor, and nothing splits off.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourDerivatives.lean
+      declaration: Arche.Drills.Items.FourDerivatives.over_which_field
+      scope: To be written.
+- name: disturbed
+  title: A number and a small rest
+  show: 2
+  place: before the last proof
+  note: '*Subtract the eigenvalue.* If there is only one, what remains is nilpotent, and high powers cost nothing. If there
+    are several, ask first whether the two parts commute.'
+  items:
+  - id: dev.lin.canonical.primary.four-derivatives/hundredth-power
+    marks: {purpose: powers-from-the-parts, capability: apply, about: [lin.operator.jordan-chevalley], needs: [], world: real
+        matrices, load: 2}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$. Find the four entries of $A^{100}$.
+    rows:
+    - first row, left
+    - first row, right
+    - second row, left
+    - second row, right
+    answer:
+    - -99
+    - 100
+    - -100
+    - 101
+    explanation: The characteristic polynomial is $t^2 - 2t + 1 = (t - 1)^2$. So $N = A - I = \begin{pmatrix} -1 & 1 \\
+      -1 & 1 \end{pmatrix}$ has $N^2 = 0$, and $A^{100} = (I + N)^{100} = I + 100N$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourDerivatives.lean
+      declaration: Arche.Drills.Items.FourDerivatives.hundredth_power
+      scope: To be written.
+  - id: dev.lin.canonical.primary.four-derivatives/right-pair
+    marks: {purpose: the-commuting-pair, capability: explain, about: [lin.operator.jordan-chevalley], needs: [], world: real
+        matrices, load: 1, belief: The diagonalisable part of a triangular matrix is its diagonal.}
+    form: choice
+    question: The matrix $T = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ is $D + N$ with a diagonalisable $D$ and a nilpotent
+      $N$ that commute. Which is $D$?
+    options:
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$
+    - $T$ itself
+    - $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$
+    notes:
+    - Look at the product of this matrix with the rest, in both orders.
+    - ''
+    - Its difference from $T$ is not nilpotent.
+    answer: 1
+    explanation: $T$ has two different eigenvalues, $1$ and $2$, so it is diagonalisable itself. Then $D = T$ and $N = 0$
+      is such a pair, and there is only one. For the diagonal matrix with $1, 2$ the rest $\begin{pmatrix} 0 & 1 \\ 0 &
+      0 \end{pmatrix}$ is nilpotent too, but the two do not commute.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourDerivatives.lean
+      declaration: Arche.Drills.Items.FourDerivatives.right_pair
+      scope: To be written.

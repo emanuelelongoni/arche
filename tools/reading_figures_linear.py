@@ -1360,3 +1360,118 @@ if reading("dev.lin.tensors.rings.cube-and-tetrahedron"):
         f.text(128, 34, "=")
         f.text(182, 34, "_m_ ⊗ _r_ _n_")
         f.path("M64 44Q122 76 190 46", "h")
+
+if reading("dev.lin.canonical.primary.four-derivatives"):
+    # Left: two kept lines and one vector with a part on each. Right: the shear, both lines are one.
+    with Fig("shear", 158) as f:
+        O, s = (62, 100), 13
+        a, b = (1.0, 0.25), (0.45, 1.0)
+        at = lambda c, d: (O[0] + s * (c * a[0] + d * b[0]), O[1] - s * (c * a[1] + d * b[1]))
+        f.line(*at(-3.6, 0), *at(4, 0)); f.line(*at(0, -3.2), *at(0, 5.6))
+        x, y, v = at(3, 0), at(0, 4), at(3, 4)
+        f.line(*x, *v, "h"); f.line(*y, *v, "h")
+        for q in (x, y): f.dot(*q, "b")
+        f.dot(*v); f.dot(*O, "a", 3)
+        f.text(v[0] + 11, v[1] + 4, "_v_"); f.text(x[0] + 6, x[1] + 18, "_x_"); f.text(y[0] - 12, y[1] + 2, "_y_")
+        P = (190, 100)
+        f.line(132, 100, 248, 100)
+        f.dot(*P, "a", 3)
+        w = (P[0] + 6, P[1] - 48)
+        f.dot(*w); f.arrow(*w, w[0] + 48, w[1]); f.dot(w[0] + 48, w[1], "b")
+        f.text(w[0] - 11, w[1] + 4, "_v_"); f.text(w[0] + 48, w[1] - 10, "_Tv_")
+
+if reading("dev.lin.canonical.chains.impossible-ranks"):
+    ROWS = (("_x_²", "2_x_", "2"), ("_xy_", "_y_"), ("_y_²",))
+    with Fig("rows", 142) as f:
+        for i, names in enumerate(ROWS):
+            for j, name in enumerate(names):
+                x, y = 48 + 72 * j, 30 + 46 * i
+                f.dot(x, y, "b" if j == 0 else "a")
+                f.text(x, y + 20, name)
+                f.arrow(x, y, x + 60, y)
+    with Fig("end", 74) as f:
+        for j, name in enumerate(("_v_", "_Nv_", "_N_²_v_")):
+            x = 46 + 64 * j
+            f.dot(x, 26, "b" if j == 2 else "a")
+            f.text(x, 50, name)
+            if j < 2: f.arrow(x, 26, x + 64, 26)
+        f.text(214, 31, "_φ_ = 1")
+
+if reading("dev.lin.canonical.jordan.one-tiny-entry"):
+    # Section of the surfaces x² + yz = c: with y = s + t and z = s - t it is x² + s² - t² = c, drawn for s = 0.
+    with Fig("cone", 172) as f:
+        O, u = (128, 86), 26
+        at = lambda x, t: (O[0] + u * x, O[1] - u * t)
+        for sx, st in ((1, 1), (1, -1)):
+            f.line(*at(-2.7 * sx, -2.7 * st), *at(2.7 * sx, 2.7 * st), "l")
+        span = [-2.4 + 0.2 * k for k in range(25)]
+        curve = lambda pts: f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), "h")
+        for sign in (1, -1):
+            curve([at(sign * math.sqrt(1 + t * t), t) for t in span])
+            curve([at(x, sign * math.sqrt(1 + x * x)) for x in span])
+        f.dot(*O, "b", 5)
+        f.text(224, 91, "_c_ > 0"); f.text(128, 22, "_c_ < 0"); f.text(216, 26, "_c_ = 0")
+
+if reading("dev.lin.canonical.cyclic.six-of-168"):
+    with Fig("path", 78) as f:
+        for j, name in enumerate(("_v_", "_Tv_", "_T_²_v_", "_T_³_v_")):
+            x = 30 + 62 * j
+            f.dot(x, 30, ("a", "a", "b", "c")[j])
+            f.text(x, 54, name)
+            if j < 3: f.arrow(x, 30, x + 62, 30)
+        f.text(154, 16, "_φ_ = 1")
+
+if reading("dev.lin.canonical.fields.a-real-one"):
+    # The lattices with the squared lengths x² + 5y² and 2x² + 2xy + 3y².
+    with Fig("lattices", 132) as f:
+        u = 21
+        for cx, a, b in ((62, (1, 0), (0, math.sqrt(5))), (194, (math.sqrt(2), 0), (1 / math.sqrt(2), math.sqrt(2.5)))):
+            f.raw(f'<circle class="h" fill="none" cx="{cx}" cy="66" r="{u}"/>')
+            for x in range(-5, 6):
+                for y in range(-2, 3):
+                    X, Y = u * (x * a[0] + y * b[0]), u * (x * a[1] + y * b[1])
+                    if abs(X) < 56 and abs(Y) < 58:
+                        f.dot(cx + X, 66 - Y, "b" if x == y == 0 else "a", 4)
+
+if reading("dev.lin.canonical.squares.a-few-zeros"):
+    with Fig("steps", 84) as f:
+        xs = [32 + 48 * j for j in range(5)]
+        for j in range(3):
+            a, b = xs[j], xs[j + 2]
+            s = -1 if j % 2 == 0 else 1
+            f.path(f"M{a + 5} {42 + 7 * s}Q{(a + b) / 2} {42 + 36 * s} {b - 5} {42 + 7 * s}", "l")
+        for j, x in enumerate(xs): f.dot(x, 42, "a" if j % 2 == 0 else "b")
+
+if reading("dev.lin.svd.axes.cross-on-rubber"):
+    # The matrix (3 0; 4 5) / 5: its cross (1, 1), (1, -1) goes to (3, 9), (3, -1).
+    with Fig("cross", 150) as f:
+        A, r = ((0.6, 0.0), (0.8, 1.0)), 38
+        for cx, m in ((58, ((1, 0), (0, 1))), (190, A)):
+            at = lambda x, y: (cx + r * (m[0][0] * x + m[0][1] * y), 74 - r * (m[1][0] * x + m[1][1] * y))
+            pts = [at(math.cos(math.pi * k / 40), math.sin(math.pi * k / 40)) for k in range(81)]
+            f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), "h")
+            h = math.sqrt(0.5)
+            f.line(*at(h, h), *at(-h, -h)); f.line(*at(h, -h), *at(-h, h))
+            f.dot(*at(h, h)); f.dot(*at(h, -h), "b")
+        f.arrow(106, 74, 146, 74)
+
+if reading("dev.lin.svd.polar.hidden-turn"):
+    with Fig("steps", 96) as f:
+        def frame(cx, a, b, turn):
+            c, s = math.cos(turn), math.sin(turn)
+            at = lambda x, y: (cx + c * x + s * y, 48 - (c * y - s * x))
+            q = [at(a, b), at(-a, b), at(-a, -b), at(a, -b)]
+            f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in q) + "Z", "h")
+            f.line(*at(0, 0), *at(a, 0)); f.line(*at(0, 0), *at(0, b))
+            f.dot(*at(a, 0)); f.dot(*at(0, b), "b")
+        frame(36, 20, 20, 0); frame(124, 34, 12, 0); frame(218, 34, 12, 0.6)
+        f.arrow(60, 48, 88, 48); f.arrow(160, 48, 186, 48)
+        f.text(74, 36, "_P_"); f.text(173, 36, "_U_")
+
+if reading("dev.lin.svd.compress.fifty-terms"):
+    with Fig("bars", 122) as f:
+        for i, v in enumerate((82, 55, 40, 19, 11, 7, 4)):
+            x = 30 + 30 * i
+            f.raw(f'<rect class="{"a" if i < 3 else "b"}" x="{x}" y="{96 - v}" width="16" height="{v}"/>')
+            if i in (0, 3): f.text(x + 8, 115, "_σ_₁" if i == 0 else "_σ_₄")
+        f.line(20, 96, 236, 96, "h")

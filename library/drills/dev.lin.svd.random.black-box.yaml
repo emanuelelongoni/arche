@@ -1,0 +1,48 @@
+owner: dev.lin.svd.random.black-box
+piles:
+- name: questions
+  title: Questions to the box
+  show: 2
+  place: before "The price on average"
+  note: '*Only the products count.* The answers span a part of the image. For a matrix of rank $k$ this is everything as
+    soon as $k$ of the answers are independent.'
+  items:
+  - id: dev.lin.svd.random.black-box/which-questions-suffice
+    marks: {purpose: questions-that-suffice, capability: apply, about: [ana.sparse.matrix], needs: [], world: random products,
+      load: 1}
+    form: choice
+    many: true
+    question: Let $A = \begin{pmatrix} 1 & 1 & 0 \\ 2 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}$. For which pairs $x, y$ do $Ax$
+      and $Ay$ span the image of $A$?
+    options:
+    - $x = (1, 0, 0),\ y = (0, 1, 0)$
+    - $x = (1, 0, 0),\ y = (0, 0, 1)$
+    - $x = (1, 0, 1),\ y = (0, 1, 0)$
+    - $x = (1, -1, 0),\ y = (0, 0, 1)$
+    answer:
+    - 1
+    - 2
+    explanation: The image has dimension $2$, and the kernel is spanned by $(1, -1, 0)$. So the question is whether $Ax$
+      and $Ay$ are independent. In the first pair both images are $(1, 2, 0)$. In the second they are $(1, 2, 0)$ and $(0,
+      0, 1)$. In the third they are $(1, 2, 1)$ and $(1, 2, 0)$. In the last pair $x$ is sent to $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BlackBox.lean
+      declaration: Arche.Drills.Items.BlackBox.which_questions_suffice
+      scope: To be written.
+  - id: dev.lin.svd.random.black-box/error-from-one-point
+    marks: {purpose: error-of-a-projection, capability: apply, about: [ana.sparse.matrix], needs: [], world: random products,
+      load: 2}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$. The question $x = (1, 2)$ gives the answer $Ax$. Every
+      column of $A$ is replaced by its nearest point on the line of $Ax$. This gives a matrix $PA$. What is the sum of the
+      squares of the entries of $A - PA$, multiplied by $2$?
+    answer: 5
+    explanation: $Ax = (2, 2)$, so the line is spanned by $(1, 1)$. The nearest points to $(2, 0)$ and $(0, 1)$ are $(1,
+      1)$ and $(\frac12, \frac12)$. The differences are $(1, -1)$ and $(-\frac12, \frac12)$, with the squares $2$ and $\frac12$.
+      The sum is $\frac52$. The best line, the first axis, would give $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/BlackBox.lean
+      declaration: Arche.Drills.Items.BlackBox.error_from_one_point
+      scope: To be written.

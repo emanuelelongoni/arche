@@ -1,0 +1,106 @@
+owner: dev.lin.svd.axes.cross-on-rubber
+piles:
+- name: lengths
+  title: Lengths of images
+  show: 2
+  place: before "How to find them"
+  note: '*Write the vector in the first basis.* The square of the length of the image is the sum of the numbers $\sigma_i^2|c_i|^2$,
+    where the $c_i$ are the coordinates of the vector.'
+  items:
+  - id: dev.lin.svd.axes.cross-on-rubber/perpendicular-to-the-first
+    marks: {purpose: lengths-from-singular-values, capability: apply, about: [lin.svd.norm, lin.svd.existence], needs: [],
+      world: singular values, load: 1}
+    form: numbers
+    question: A real matrix $A$ of size three has the singular values $5$, $3$ and $0$, with $Av_i = \sigma_iu_i$ for orthonormal
+      $v_1, v_2, v_3$. What is the greatest length of $Av$ for vectors $v$ of length $1$ that are perpendicular to $v_1$?
+      What is the smallest length of $Av$ for vectors $v$ of length $1$ in the span of $v_1$ and $v_2$?
+    rows:
+    - greatest
+    - smallest
+    answer:
+    - 3
+    - 3
+    explanation: For $v = c_2v_2 + c_3v_3$ the length of the image is $3|c_2|$, at most $3$. For $v = c_1v_1 + c_2v_2$ the
+      square of the length is $25c_1^2 + 9c_2^2$ with $c_1^2 + c_2^2 = 1$. It is at least $9$, and it is $9$ for $v = v_2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrossOnRubber.lean
+      declaration: Arche.Drills.Items.CrossOnRubber.perpendicular_to_the_first
+      scope: To be written.
+  - id: dev.lin.svd.axes.cross-on-rubber/two-and-one
+    marks: {purpose: recognise-singular-values, capability: explain, about: [lin.svd.existence, lin.svd.norm], needs: [],
+      world: singular values, load: 2, belief: Singular values stand on the diagonal of a triangular matrix.}
+    form: choice
+    many: true
+    question: Which of these matrices have the singular values $2$ and $1$?
+    options:
+    - $\begin{pmatrix} -2 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -2 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the first, second and fourth matrix the vectors $e_1$ and $e_2$ go to perpendicular vectors of the lengths
+      $2$ and $1$, in some order. The third has the determinant $2$ too, but it sends $e_1$ to $e_1$ and $e_2$ to a vector
+      whose length is $\sqrt5$, greater than $2$. The last has the determinant $1$, and the product of the singular values
+      is the absolute value of the determinant.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrossOnRubber.lean
+      declaration: Arche.Drills.Items.CrossOnRubber.two_and_one
+      scope: To be written.
+- name: compare
+  title: Singular values and eigenvalues
+  show: 2
+  place: before the last proof
+  note: '*Two different matrices.* Singular values come from $A^*A$, and eigenvalues from $A$. Test a sentence about both
+    with the matrix that sends $e_2$ to $e_1$ and $e_1$ to $0$.'
+  items:
+  - id: dev.lin.svd.axes.cross-on-rubber/squares-of-singular-values
+    marks: {purpose: calculate-singular-values, capability: apply, about: [lin.svd.uniqueness], needs: [], world: singular
+        values, load: 1}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 4 & 0 \\ 3 & 5 \end{pmatrix}$. Find the squares of its singular values, the greater
+      one first.
+    rows:
+    - $\sigma_1^2$
+    - $\sigma_2^2$
+    answer:
+    - 40
+    - 10
+    explanation: '$A^{\mathsf T}A = \begin{pmatrix} 25 & 15 \\ 15 & 25 \end{pmatrix}$ has the eigenvectors $(1, 1)$ and
+      $(1, -1)$ with the eigenvalues $40$ and $10$. Check: the product $400$ is the square of the determinant $20$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrossOnRubber.lean
+      declaration: Arche.Drills.Items.CrossOnRubber.squares_of_singular_values
+      scope: To be written.
+  - id: dev.lin.svd.axes.cross-on-rubber/true-for-all
+    marks: {purpose: singular-values-and-eigenvalues, capability: explain, about: [lin.svd.uniqueness, lin.svd.norm, lin.svd.false-absolute-eigenvalues],
+      needs: [], world: singular values, load: 2, belief: Singular values behave like eigenvalues when one calculates with
+        the matrix.}
+    form: choice
+    many: true
+    question: Which statements are true for every square complex matrix $A$?
+    options:
+    - Every eigenvalue $\lambda$ of $A$ satisfies $|\lambda| \le \sigma_1$.
+    - $A$ is invertible exactly if $0$ is not a singular value.
+    - The singular values of $A^2$ are the squares of those of $A$.
+    - $A$ and $A^*$ have the same singular values.
+    - The singular values of $A + I$ are those of $A$ plus $1$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If $Av = \lambda v$ with $\|v\| = 1$, then $|\lambda| = \|Av\| \le \sigma_1$. The rank is the number of
+      singular values that are not $0$. $A$ and $A^*$ have the same singular values. But for $A = \begin{pmatrix} 0 & 1
+      \\ 0 & 0 \end{pmatrix}$ we have $A^2 = 0$, although $A$ has the singular value $1$. And for $A = -I$ the matrix $A
+      + I$ is $0$, so its singular values are not $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CrossOnRubber.lean
+      declaration: Arche.Drills.Items.CrossOnRubber.true_for_all
+      scope: To be written.

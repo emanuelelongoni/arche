@@ -1,0 +1,38 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: your-own-photograph
+  title: Compress a photograph
+  question: |-
+    Take a photograph in grey as a table of numbers from $0$ to $1$, and a program that calculates singular values.
+
+    1. Draw the singular values in order of size. How many terms do you need until you cannot tell the picture from the original? How many numbers do you store?
+    2. Do the same for four tables of the same size: a page of printed text, a slanted black line on white, random numbers, and the table $\frac1{i+j}$. Before you calculate, order them by how well you expect them to compress. Where were you wrong?
+    3. Exchange the rows of the photograph at random. What happens to the picture, and what happens to the singular values? Prove your answer.
+    4. Turn the slanted line until it is horizontal. What happens to the singular values now? What does this say about singular values as a way to compress pictures?
+    5. Cut the photograph into squares of $8$ by $8$ points and write each square as one row of a new table. Compress this table instead. What do the first few vectors $v_i$ look like?
+  good:
+    - "The comparison counts the numbers that are stored, and not only the terms."
+    - "Part 3 has a proof, and it says which maps before and after the table change nothing."
+    - "What was seen in these pictures is kept apart from what is true for all tables."
+  note: |-
+    Two checks. For a table of size $m$ by $n$, storing $k$ terms saves something only if $k(m+n) < mn$. The table with the entry $1$ in row $i$ and column $j$ for $i \ge j$ and $0$ otherwise has an inverse, so none of its singular values is $0$.
+  why: |-
+    *A best answer to one question may be a poor answer to another.* The theorem says that nothing of rank $k$ is nearer. It does not say that small rank is what a picture has. Part 5 looks for other tables in the same data.
+- id: two-clouds
+  title: Turn one cloud onto another
+  question: |-
+    Two people have measured the same $k$ points of a stiff body, each in their own coordinates with the same origin. The results are the columns $x_1, \dots, x_k$ and $y_1, \dots, y_k$ of two real $n$ by $k$ matrices $X$ and $Y$. The measurements have small errors. Which orthogonal map $Q$ takes the first cloud best onto the second?
+
+    1. Make "best" precise with the sum of the numbers $\|Qx_i - y_i\|^2$. Which part of this sum depends on $Q$?
+    2. Let $M = YX^{\mathsf T}$. Show that one has to make the trace of $Q^{\mathsf T}M$ as large as possible, and do this with the axes of $M$.
+    3. When is there exactly one best $Q$?
+    4. In space the body was turned and not reflected. So $\det Q = 1$ is wanted. What do you do if your answer in part 2 has the determinant $-1$?
+    5. Now the origins are different too, and one also has to move the cloud. Which shift is the best one?
+    6. Test your recipe with a cloud that you have turned yourself, with small random errors.
+  good:
+    - "The answer to part 2 is proved to be best, and not only calculated."
+    - "Part 4 gives a proof, or an example in which the simple recipe fails."
+    - "Clouds that lie in a plane or on a line are considered."
+  note: |-
+    Two checks. If $Y = Q_0X$ exactly and $X$ has rank $n$, then $Q_0$ is the only best answer. If all points lie in a plane in space, at least two maps $Q$ are equally good, and one of them has the determinant $1$.
+  why: |-
+    *One theorem about matrices, many clouds.* This problem is solved every day when molecules are compared, when satellites find their direction from the stars, and when a robot looks at an object from two sides.

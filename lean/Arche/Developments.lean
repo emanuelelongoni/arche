@@ -837,6 +837,17 @@ import Arche.Developments.DigitsToTheLeft.Claim5
 import Arche.Developments.DigitsToTheLeft.Claim6
 import Arche.Developments.DigitsToTheLeft.Claim7
 import Arche.Developments.DigitsToTheLeft.Claim8
+import Arche.Developments.NoDents.Claim1
+import Arche.Developments.NoDents.Claim2
+import Arche.Developments.NoDents.Claim3
+import Arche.Developments.NoDents.Claim4
+import Arche.Developments.NoDents.Claim5
+import Arche.Developments.NoDents.Claim6
+import Arche.Developments.NoDents.Claim7
+import Arche.Developments.NoDents.Claim8
+import Arche.Developments.NoDents.Claim9
+import Arche.Developments.NoDents.Claim10
+import Arche.Developments.NoDents.Claim11
 import Arche.Developments.WhichNumbersAreWhole.Claim1
 import Arche.Developments.WhichNumbersAreWhole.Claim10
 import Arche.Developments.WhichNumbersAreWhole.Claim2

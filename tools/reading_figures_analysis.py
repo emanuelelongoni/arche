@@ -472,3 +472,65 @@ with Fig("mountain", 250) as f:
         X, Y = (lambda x: 14 + 228 * x), (lambda v, b=base: b - 74 * v)
         f.line(X(0), base, X(1), base, "h")
         curve(f, part(n), X, Y, 0, 1, n=256)
+
+
+# ---------------------------------------------------------------- When does a distance come from a length?
+reading("dev.ana.near.unit-ball.no-dents")
+
+
+def reach(steps, n):
+    """All places within n steps from (0, 0)."""
+    seen = {(0, 0)}
+    for _ in range(n):
+        seen |= {(x + a, y + b) for x, y in seen for a, b in steps}
+    return seen
+
+
+STREETS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+with Fig("cities", 92) as f:
+    for i, more in enumerate(([], [(1, 1), (-1, -1)], [(1, 1), (-1, -1), (1, -1), (-1, 1)])):
+        cx, cy = 43 + 85 * i, 46
+        f.raw('<path class="a" stroke="none" d="' + "".join(
+            f"M{cx + 3.7 * x - 1:.1f} {cy - 3.7 * y - 1:.1f}h2v2h-2z" for x, y in sorted(reach(STREETS + more, 10))) + '"/>')
+
+STAR = [(3, 0), (-3, 0), (0, 3), (0, -3), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+with Fig("fills", 92) as f:
+    for i, n in enumerate((1, 2, 6)):
+        cx, cy = 43 + 85 * i, 46
+        u, r = 34 / (3 * n), (3.4, 2.2, 1.0)[i]
+        for x, y in sorted(reach(STAR, n)):
+            f.dot(cx + u * x, cy - u * y, "a", r)
+
+with Fig("star", 190) as f:
+    P, v, w = (56, 142), (168, 22), (30, -116)
+    at = lambda a, b: (P[0] + a * v[0] + b * w[0], P[1] + a * v[1] + b * w[1])
+    f.line(*P, *at(1, 0), "h"); f.line(*P, *at(0, 1), "h"); f.line(*at(1, 0), *at(0, 1), "h")
+    for s in (.25, .75):
+        f.line(*at(1 - s, 0), *at(1 - s, s), "h"); f.dot(*at(1 - s, s), "c", 3.6)
+    f.arrow(*P, *at(.5, 0), cut=(6, 2)); f.arrow(*at(.5, 0), *at(.5, .5), cut=(2, 6))
+    f.dot(*P); f.dot(*at(1, 0), "b"); f.dot(*at(0, 1), "b"); f.dot(*at(.5, .5))
+    f.text(P[0] - 14, P[1] + 8, "_P_"); f.text(at(1, 0)[0] - 6, at(1, 0)[1] + 20, "_P_ + _v_"); f.text(at(0, 1)[0] - 6, at(0, 1)[1] - 10, "_P_ + _w_")
+
+with Fig("balls", 210) as f:
+    cx, cy, R = 128, 105, 88
+    pol = lambda N, k: f.path("M" + "L".join(
+        f"{cx + R * math.cos(t) / N(math.cos(t), math.sin(t)):.1f} {cy - R * math.sin(t) / N(math.cos(t), math.sin(t)):.1f}"
+        for t in (2 * math.pi * i / 240 for i in range(240))) + "Z", k)
+    pol(lambda x, y: (math.sqrt(abs(x)) + math.sqrt(abs(y))) ** 2, "wash")
+    pol(lambda x, y: abs(x) + abs(y), "l"); pol(lambda x, y: math.hypot(x, y), "l"); pol(lambda x, y: max(abs(x), abs(y)), "l")
+    f.line(cx - R - 14, cy, cx + R + 14, cy, "h"); f.line(cx, cy - R - 12, cx, cy + R + 12, "h")
+    f.dot(cx + R, cy, "a", 3.6); f.dot(cx, cy - R, "a", 3.6)
+
+with Fig("inside", 180) as f:
+    cx, cy, r = 128, 90, 41
+    for s, k in ((2, "h"), (1, "l")):
+        f.path(f"M{cx + s * r} {cy}L{cx} {cy - s * r}L{cx - s * r} {cy}L{cx} {cy + s * r}Z", k)
+    f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="{r}"/>')
+    f.box(cx - r, cy - r, 2 * r, 2 * r, "l", r=0)
+
+with Fig("thin", 150) as f:
+    X, Y = (lambda x: 28 + 200 * x), (lambda v: 132 - 112 * v)
+    f.line(X(0), Y(0), X(1), Y(0), "h"); f.line(X(1), Y(0), X(1), Y(1), "h"); f.line(X(0), Y(1), X(1), Y(1), "h")
+    for n in (1, 3, 9, 27):
+        curve(f, lambda x, n=n: x ** n, X, Y, 0, 1, "l", 120)
+    f.dot(X(1), Y(1)); f.text(X(0) - 12, Y(1) + 5, "1"); f.text(X(0) - 12, Y(0) + 5, "0")

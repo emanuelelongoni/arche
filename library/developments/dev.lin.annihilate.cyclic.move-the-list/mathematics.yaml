@@ -1,0 +1,78 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Moving is an operator"
+  claim: Let e be the real sequence with e_0 = 0, e_1 = 1 and e_(m+2) = 5e_(m+1) - 6e_m. Then e_m = 3^m - 2^m. Every real sequence x with x_(m+2) = 5x_(m+1)
+    - 6x_m for all m is (x_1 - 5x_0) e + x_0 Se, where S is the shift. The solutions of Sx = 2x are the multiples of (2^m), and those of Sx = 3x the multiples
+    of (3^m).
+  lean:
+    path: lean/Arche/Developments/MoveTheList/Claim1.lean
+    declaration: Arche.Developments.MoveTheList.Claim1.certificate
+    scope: The whole claim. A list is a function from the natural numbers to the real numbers, and the shift is an operator on all of them. That the solutions
+      of Sx = 2x and Sx = 3x are the multiples of the two lists of powers is proved in both directions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What one vector reaches", the example'
+  claim: If Tv = v and Tw = 2w with v, w not 0 in a vector space of dimension 2 over the real numbers, then v + w and T(v + w) are a basis.
+  lean:
+    path: lean/Arche/Developments/MoveTheList/Claim2.lean
+    declaration: Arche.Developments.MoveTheList.Claim2.certificate
+    scope: The whole claim, for every real vector space of dimension 2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The matrix that belongs to one vector"'
+  claim: Let T be an operator on a space of dimension n at least 1 over a field, v a vector for which v, Tv, ..., T^(n-1)v is a basis, and mu_v = t^n +
+    a_(n-1)t^(n-1) + ... + a_0 the monic polynomial of least degree with mu_v(T)v = 0. In this basis the matrix of T has ones just below the diagonal, the
+    last column -a_0, ..., -a_(n-1), and zeros elsewhere.
+  lean:
+    path: lean/Arche/Developments/MoveTheList/Claim3.lean
+    declaration: Arche.Developments.MoveTheList.Claim3.certificate
+    scope: The whole claim, for every field. It is also shown that the monic polynomial of least degree exists, that there is only one, and that its degree
+      is n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "A field made of matrices"
+  claim: Let T be an operator on a space of finite dimension n at least 1 over a field K whose characteristic polynomial is irreducible. Then v, Tv, ...,
+    T^(n-1)v is a basis for every v not 0, and every polynomial in T that is not 0 has an inverse that is a polynomial in T. For (0 1; 1 1) over the field
+    with two elements there are exactly 4 polynomials in T.
+  lean:
+    path: lean/Arche/Developments/MoveTheList/Claim4.lean
+    declaration: Arche.Developments.MoveTheList.Claim4.certificate
+    scope: The whole claim, for every field. That n is at least 1 is not assumed, because it follows from the irreducibility. It is also shown that the
+      characteristic polynomial of the matrix over the field with two elements is irreducible, and that the four polynomials in it are 0, 1, T and 1 + T.
+      The quarter turn of the real plane, which the problem mentions too, is not part of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A step to the right, written with derivatives"
+  claim: On the real polynomials of degree at most n let D be the derivative and E f(x) = f(x+1). Then x^n, D x^n, ..., D^n x^n are a basis, ED = DE, and
+    E is the sum of D^k/k! for k from 0 to n.
+  lean:
+    path: lean/Arche/Developments/MoveTheList/Claim5.lean
+    declaration: Arche.Developments.MoveTheList.Claim5.certificate
+    scope: The whole claim, for every n, 0 included. The zero polynomial belongs to the space. It is also shown that the two operators do what the claim
+      says at every polynomial of the space.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

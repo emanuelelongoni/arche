@@ -42,6 +42,7 @@ import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
+import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself
@@ -356,5 +357,8 @@ import Arche.Drills.Items.CoinsAndDebts
 import Arche.Drills.Items.SameStep
 import Arche.Drills.Items.NobodyInTheMiddle
 import Arche.Drills.Items.FadingWeights
+import Arche.Drills.Items.ThroughAndBack
+import Arche.Drills.Items.RuleForEveryone
 import Arche.Drills.Items.DoublingForEver
 import Arche.Drills.Items.TwoCameras
+import Arche.Drills.Items.ComputerMisses

@@ -1,0 +1,140 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: 'For C = {1,-1}, the map s : C -> S_3 that sends -1 to the exchange of the first two of three things and the sign
+    r : S_3 -> C are homomorphisms with r o s = 1. The centre of C has two elements, and that of S_3 one.'
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim1.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim1.certificate
+    scope: The whole claim. The values of s are those of the text, and the sign r is -1 on each exchange of two things and
+      1 on the other three rearrangements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause "Send each group G to itself, and each homomorphism to the trivial one"
+  claim: The rule that sends each group to itself and each homomorphism to the trivial one keeps composites, and it sends
+    the identity of G to the identity of G iff G has only one element.
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim2.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim2.certificate
+    scope: The whole claim, for all groups.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"From order to order" and "From a group to the sets"'
+  claim: 'For (pre)ordered sets read as categories the functors correspond to the maps that keep the order: each such map
+    comes from exactly one functor. For a group G read as a category with one object the functors to the category of sets
+    correspond to the sets with an action of G.'
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim3.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim3.certificate
+    scope: The whole claim, for all preordered sets and all groups. The correspondence with the actions is a bijection between
+      the functors and the pairs of a set and an action on it, under which an action belongs to the functor that sends g
+      to the map x -> g.x.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The other direction is not true"'
+  claim: Z/4 and Z/2 x Z/2 are not isomorphic groups, and their sets of elements are isomorphic.
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim4.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim4.certificate
+    scope: The whole claim. The groups are not isomorphic in the category of groups, and the functor from groups to sets
+      sends them to isomorphic sets. In Z/4 the element 1 comes to 0 after four steps and not before, and in Z/2 x Z/2 each
+      element is its own inverse.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What becomes of S_3" and the pause after the false claim'
+  claim: 'The derived subgroup of S_3 is A_3, S_3^ab has two elements, and there is no homomorphism r : S_3 -> A_3 with
+    r(x) = x for all x in A_3.'
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim5.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim5.certificate
+    scope: The whole claim. That there is no r is proved as in the text, with the functor that makes groups commutative.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The answer to "When the centre does come along"
+  claim: 'If f : G -> H is a surjective homomorphism, it sends the centre of G into the centre of H. With the surjective
+    homomorphisms as arrows the restriction to the centre is a functor from this category to groups. The homomorphism s
+    : C -> S_3 of the opening is not surjective.'
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim6.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim6.certificate
+    scope: The whole claim, for all groups. The category with the surjective homomorphisms as arrows and the functor on
+      it are constructed. s is the only homomorphism from C that sends -1 to the exchange of the first two things, and it
+      reaches two of the six elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The answer to "Forwards and backwards"
+  claim: Images of subsets keep identities and composites; inverse images satisfy 1^{-1}(B) = B and (g o f)^{-1}(B) = f^{-1}(g^{-1}(B))
+    and keep intersections; if f(a) = f(b) with a != b, then the image of the intersection of {a} and {b} is not the intersection
+    of the images.
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim7.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim7.certificate
+    scope: The whole claim, for sets of any size. The images give a functor from sets to sets, and the inverse images one
+      from the category of sets with all arrows turned round.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The answer to "The symmetries do not come along either"
+  claim: For V_n = (Z/2)^n, Aut(V_2) has 6 elements and Aut(V_3) has 168 elements and is simple, and no functor F from groups
+    to groups has F(G) isomorphic to Aut(G) for every G.
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim8.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim8.certificate
+    scope: 'The whole claim, with nothing assumed: the order 168 and the simplicity are proved too. For the simplicity Aut(V_3)
+      is identified with the invertible matrices with three rows modulo 2, and these with the simple group PSL_2 modulo
+      7. That there is no functor is proved as in the text, whatever F does with the homomorphisms.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '"What can be read back"'
+  claim: 'The functor from groups to sets is faithful and not full: the exchange of the two elements of C is no homomorphism.
+    A homomorphism that is one-to-one is monic in the category of groups.'
+  lean:
+    path: lean/Arche/Developments/ThroughAndBack/Claim9.lean
+    declaration: Arche.Developments.ThroughAndBack.Claim9.certificate
+    scope: The whole claim. Faithful is stated for all groups. That a one-to-one homomorphism is monic is proved as in the
+      text, from the same fact for sets and because the functor is faithful.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

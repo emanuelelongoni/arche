@@ -1,0 +1,64 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: what-agrees-with-everything
+  title: What agrees with everything
+  question: |-
+    In a category $\mathcal C$ choose for every object $X$ an arrow $z_X : X \to X$, such that $f \circ z_X = z_Y \circ f$ for every arrow $f : X \to Y$. So $z$ is a natural transformation from the identity functor of $\mathcal C$ to itself. Let $Z(\mathcal C)$ be the collection of all these $z$.
+
+    1. Read a group as a category with one object. What is $Z$ then?
+    2. Find $Z$ for the sets with all maps, for the real vector spaces of finite dimension with the linear maps, for all commutative groups, and for all groups.
+    3. Show that two members $z$ and $z'$ of $Z(\mathcal C)$ can be composed, and that always $z \circ z' = z' \circ z$. Which equation do you use, and for which arrow $f$?
+    4. Let $\mathcal C$ and $\mathcal D$ be equivalent. Show that $Z(\mathcal C)$ and $Z(\mathcal D)$ correspond to each other one to one, and that composites are kept. What does this say about a groupoid with at least one object, in which there is an arrow between any two objects?
+    5. Take a single space $\mathbb{R}^n$, and as arrows all its linear maps to itself. Find $Z$, and compare with the second part. Can one see from $Z$ how large $n$ is? Look for other questions about a category that $Z$ answers, and for some that it does not answer.
+  good:
+    - "For each category it is shown that the members found are natural, and that there are no others."
+    - "In the fourth part the way there and the way back are both given, and it is checked that they undo each other."
+    - "It says which objects and arrows were used as tests, and why they are enough."
+    - "It ends with something that $Z$ sees, and with two categories that $Z$ cannot tell apart although they are not equivalent."
+  note: |-
+    Look for one object that tests all others: a set with one element, the line $\mathbb{R}$, the group $\mathbb{Z}$.
+
+    For all groups the rule must also be a homomorphism from each group to itself. For the fourth part carry $z$ over with $F$, and then move it along the isomorphisms $F(G(B)) \to B$.
+  why: |-
+    *The centre of a group need not come along with homomorphisms. But it is a special case of something that does come along with equivalences.* The question can be asked of every category, and the answers are often old acquaintances.
+- id: one-page-of-actions
+  title: All transitive actions of a group on one page
+  question: |-
+    An action of a group $G$ on a set $X$ is called transitive if $X$ is not empty and one can get from every point to every other one with some $g$. The arrows between actions are the maps $\varphi$ with $\varphi(g \cdot x) = g \cdot \varphi(x)$. There are far too many transitive actions for a list. But one of each kind is enough.
+
+    1. Show that each transitive action is isomorphic to the action of $G$ on the cosets $gH$ of a subgroup $H$. When do two subgroups give isomorphic actions?
+    2. Let $G$ be the group of the rearrangements of three things. Keep one transitive action of each kind. Write a table: for any two of them the number of arrows from the one to the other. Where did you have to choose, and what is kept although you have left out so much?
+    3. Which of these arrows are isomorphisms? For each object find the group of the isomorphisms to itself. How can one see this group in $G$, from the subgroup $H$ alone?
+    4. Make the tables for the cyclic groups with $4$ and with $6$ elements, and for $\mathbb{Z}/2 \times \mathbb{Z}/2$. Find a rule for all finite cyclic groups.
+    5. Suppose that somebody shows you only the table of a finite group, and not the group. What can you read off? Number of elements, number of subgroups, whether the group is commutative? Say what you can prove and what you only suspect.
+  good:
+    - "An arrow between two actions is described by the image of one point, and it is said which images are allowed."
+    - "The tables are complete: it is shown that no kind of action was forgotten and none occurs twice."
+    - "What is read off from the table is proved for all finite groups, or it is said that it was only seen in the examples."
+    - "It says what the smaller category keeps, and where a choice was made."
+  note: |-
+    A map from the cosets of $H$ is known by the image of the coset $H$ itself. This image has to stay where it is under every $h$ in $H$.
+
+    In the second part there are four objects. A test for every table: every object has exactly one arrow to the set with one element. And from $G$, acting on itself, there are as many arrows to $X$ as $X$ has elements.
+  why: |-
+    *Subgroups up to conjugation and transitive actions up to isomorphism are two languages for one thing.* For a small group the category that is left if one keeps one object of each kind has room on a sheet of paper, and still nothing that one can say with arrows is lost.
+- id: how-many-natural-maps
+  title: How many natural maps are there?
+  question: |-
+    For a set $X$ let $P(X)$ be the set of its subsets. A map $f : X \to Y$ sends a pair $(x, y)$ to $(f(x), f(y))$ and a subset $A$ to $f(A)$. In this way $X$, $X \times X$ and $P(X)$ are functors from the sets to the sets.
+
+    1. Find all natural transformations from $X$ to $X$, from $X \times X$ to $X$, from $X$ to $X \times X$ and from $X \times X$ to itself.
+    2. Find all natural transformations from $X$ to $P(X)$ and from $X \times X$ to $P(X)$.
+    3. What about $P(X)$ to $X$? And $P(X)$ to itself?
+    4. Take only the finite sets as objects, and only the bijections as arrows. Can a natural transformation get lost by this? Can new ones appear? Find some new ones from $P(X)$ to itself. Can you describe them all?
+    5. Invent a functor of your own from the sets to the sets, and count the natural transformations to and from the functors above. For which functors is the counting easy, and why?
+  good:
+    - "For each count there is a proof that nothing was forgotten."
+    - "It is clear on which set, and on which element of it, everything is decided."
+    - "The difference between all maps and the bijections is explained, not only stated."
+    - "The last part ends with a sentence about many functors at once, with a proof or as a guess."
+  note: |-
+    For the transformations that begin at $X$ or at $X \times X$ there is a set with one or two elements in which one question decides everything. For those that begin at $P(X)$ this does not work directly. But a subset $A$ of $X$ is the image of the whole set $A$ under the inclusion of $A$ in $X$.
+
+    Do not forget the empty set, as an object and as a subset.
+  why: |-
+    *With the same objects, more arrows can only remove natural transformations.* Counting them shows how strong the condition is, and it leads to the general theorem behind the rule for all groups.

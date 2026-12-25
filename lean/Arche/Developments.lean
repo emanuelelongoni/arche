@@ -318,6 +318,15 @@ import Arche.Developments.PointsWithoutOrigin.Claim4
 import Arche.Developments.PointsWithoutOrigin.Claim5
 import Arche.Developments.PointsWithoutOrigin.Claim6
 import Arche.Developments.PointsWithoutOrigin.Claim7
+import Arche.Developments.WhenFlatsMeet.Claim1
+import Arche.Developments.WhenFlatsMeet.Claim2
+import Arche.Developments.WhenFlatsMeet.Claim3
+import Arche.Developments.WhenFlatsMeet.Claim4
+import Arche.Developments.WhenFlatsMeet.Claim5
+import Arche.Developments.WhenFlatsMeet.Claim6
+import Arche.Developments.WhenFlatsMeet.Claim7
+import Arche.Developments.WhenFlatsMeet.Claim8
+import Arche.Developments.WhenFlatsMeet.Claim9
 import Arche.Developments.ReachedFromTwo.Claim1
 import Arche.Developments.ReachedFromTwo.Claim2
 import Arche.Developments.ReachedFromTwo.Claim3

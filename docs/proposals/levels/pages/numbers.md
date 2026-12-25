@@ -215,7 +215,7 @@ What can be decided by finitely many cases.
 ### What do remainders know about an equation?
 
 1. **What do powers do modulo $n$?** 5 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials)
 2. **How many solutions must there be?** 4 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does equal dimension buy?](linear.md#dimension) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What are Gauss and Jacobi sums?](#gauss-sums) · [Which numbers are squares?](#reciprocity) · [What do powers do modulo $n$?](#remainders)
 3. **What does a sum of $n$ of them know?** *(tangent)* 3 atoms.
@@ -503,7 +503,7 @@ Cubic curves and functions with many symmetries.
 3. **Why do finitely many points generate all?** 5 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [One theorem, two uses: abelian groups and operators](rings.md#pid-modules)
 4. **How many points are there modulo a prime?** 2 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What does the content of a polynomial carry?](rings.md#polynomials)
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [Can fractions help to factor an integer polynomial?](rings.md#polynomials)
 
 <a id="modular-forms"></a>
 

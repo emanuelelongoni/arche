@@ -1,0 +1,28 @@
+id: x.ring.factoring.twelve
+kind: problem
+cluster: ring-factoring
+status: draft
+title: Another polynomial that no prime betrays
+gist: The polynomial X⁴−X²+1 does not factor over the integers but factors modulo every prime.
+body: |-
+  Let $f=X^4-X^2+1$.
+
+  (a) Show that $f$ is irreducible in $\mathbb Z[X]$.
+
+  (b) Show that for every prime $p$ the polynomial $f$ is a product of two quadratic polynomials in $\mathbb F_p[X]$.
+
+  *Hint.* Let $x$ be a root of $f$. Calculate $x^6$ and $x^{12}$, and look at the squares of the numbers prime to $12$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.everywhere-split
+  capability: read
+  reason: The polynomial with this property found there.
+exercises:
+- atom: ring.reduction.everywhere-split.proof-odd-squares
+  capability: apply
+cue: hinted
+difficulty:
+- idea

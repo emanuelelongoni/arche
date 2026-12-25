@@ -24,6 +24,10 @@ Now draw the subgroups of $\mathbb{Z}$ that contain $12\mathbb{Z}$. They are the
 
 The quotient was made out of $\mathbb{Z}$, and here we see something of $\mathbb{Z}$ in it. Is this so for every quotient $G/N$? Can we find all its subgroups by looking at $G$?
 
+:::write guess short | A guess
+Which subgroups of $G$ will you meet again in $G/N$? And what becomes of the others when one passes to the quotient: are they lost, or do they leave a trace?
+:::
+
 :::pause
 In $\mathbb{Z}/12\mathbb{Z}$ the cosets of $0$, $4$ and $8$ form a subgroup. Each of the three is a set of integers. Which integers do they contain, taken together?
 +++
@@ -42,28 +46,27 @@ Every homomorphism allows this, not only $\pi$.
 Let $f \colon G \to Q$ be a homomorphism and $B$ a subgroup of $Q$. The elements that $f$ sends into $B$ form a subgroup $f^{-1}(B)$ of $G$, and it contains the kernel of $f$. If $B$ is normal in $Q$, then $f^{-1}(B)$ is normal in $G$.
 :::
 
-The last statement takes one line. If $f(x)$ lies in $B$ and $B$ is normal, then $f(gxg^{-1}) = f(g)f(x)f(g)^{-1}$ lies in $B$ too.
+The last statement takes one line. If $f(x)$ lies in $B$ and $B$ is normal, then $f(gxg^{-1}) = f(g)f(x)f(g)^{-1}$ lies in $B$ too. And the elements of the kernel go to $e$, which lies in $B$.
 
 So what comes up always contains the kernel. A subgroup of $G$ that does not contain the kernel cannot be reached. What happens if a subgroup $A$ goes down and comes up again?
 
-An element $x$ comes back if it has the same value as some $a$ in $A$. This means that $x$ lies in the coset $aK$, where $K$ is the kernel. So we get $AK$, that is, $A$ with everything that the map confuses with it.
+An element $x$ is among those that come up exactly when it has the same value as some $a$ in $A$. This means that $x$ lies in the coset $aK$, where $K$ is the kernel. So we get $AK$, that is, [$A$ with everything that the map confuses with it][^columns].
+
+[^columns]: ![columns]
+  The map $x \mapsto 3x$ from $\mathbb{Z}/12$ to itself. Each column is sent to the number below it, and the first column is the kernel $K$. The two dark elements in the upper rows form $A = \lbrace 0, 6 \rbrace$. What comes back is the two shaded columns.
 
 :::atom grp.homs.image-preimage-formulas | There and back
-Let $f$ be a homomorphism with kernel $K$.
+Let $f \colon G \to Q$ be a homomorphism with kernel $K$.
 
 - For a subgroup $A$ of $G$, or any other subset, down and up gives $f^{-1}(f(A)) = AK$. If $A$ is a subgroup, this is $A$ itself exactly when $A$ contains $K$.
 - For a subgroup $B$ of $Q$, up and down gives $f(f^{-1}(B)) = B \cap \operatorname{im} f$. This is $B$ itself if $f$ reaches everything.
 :::
 
-::check check-02
-
-::check check-03
+::drills there-and-back
 
 ## The same picture
 
 The map $\pi$ reaches everything, and its kernel is $N$. So up and down changes nothing, and down and up changes nothing either, if we only send down subgroups that contain $N$. The two journeys undo each other.
-
-::check check-05
 
 :::atom grp.homs.correspondence | The correspondence theorem
 Let $N$ be a normal subgroup of $G$. Send each subgroup $H$ of $G$ that contains $N$ to $H/N$, the set of cosets $hN$ with $h$ in $H$. This is a bijection from the subgroups of $G$ that contain $N$ to all subgroups of $G/N$. If $H$ and $L$ contain $N$:
@@ -80,9 +83,9 @@ Show in the same way that normality is the same above and below.
 Let $x$ lie in $L$ and $h$ in $H$. The conjugate of $hN$ by $xN$ is $xhx^{-1}N$. It lies in $H/N$ exactly when $xhx^{-1}$ lies in $H$, again because $H$ contains $N$.
 :::
 
-In a finite group orders shrink on the way down, all by the same factor $|N|$. Indices do not change.
+If $G$ is finite, the orders of the subgroups that contain $N$ are all divided by $|N|$ on the way down.
 
-::check check-10
+::drills ask-below
 
 :::atom grp.homs.pair-integers-mod-12-and-d4-mod-half-turn | The square and its half turn
 In the group $D_4$ of the symmetries of a square, let $r$ be a quarter turn and $s$ a reflection. The half turn $r^2$ commutes with everything, so $N = \lbrace e, r^2 \rbrace$ is normal.
@@ -91,21 +94,24 @@ Of the ten subgroups of $D_4$, [five contain $N$][^square]. The quotient $D_4/N$
 :::
 
 [^square]: ![square]
-  The ten subgroups of $D_4$, by order: $8$, $4$, $2$ and $1$. The dark ones contain the half turn. The one in the middle consists of the rotations, and under it stands $N$.
+  The ten subgroups of $D_4$, by order: $8$, $4$, $2$ and $1$. The dark ones contain the half turn. The middle one of the three dark ones of order $4$ consists of the rotations, and under it stands $N$.
 
-::check check-06
+::drills match
 
-What use is this? A question about subgroups that contain $N$ can be asked in $G/N$, where fewer things are left. Is there a subgroup between $12\mathbb{Z}$ and $4\mathbb{Z}$, for instance? Modulo $12\mathbb{Z}$ we are asked for a subgroup strictly between $\lbrace 0 \rbrace$ and a group with three elements. There is none, since $3$ is prime.
+What use is this? A question about inclusions, indices or normality among subgroups that contain $N$ can be asked in $G/N$, where fewer things are left. Is there a subgroup strictly between $12\mathbb{Z}$ and $4\mathbb{Z}$, for instance? Modulo $12\mathbb{Z}$ we are asked for a subgroup strictly between $\lbrace 0 \rbrace$ and a group with three elements. There is none, since $3$ is prime.
 
 :::atom grp.homs.eg-chain-in-s4 | Normal subgroups of $S_4$
-Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. This is a normal subgroup, the kernel of a homomorphism from $S_4$ onto $S_3$: let a permutation act on the three splittings $12|34$, $13|24$ and $14|23$. So $S_4/V$ is a copy of $S_3$, and $S_3$ has three normal subgroups, of orders $1$, $3$ and $6$. So exactly three normal subgroups of $S_4$ contain $V$. Their orders are $4$, $12$ and $24$, and they are $V$, $A_4$ and $S_4$.
+Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. This is a normal subgroup, the kernel of a homomorphism from $S_4$ onto $S_3$: a permutation of $1, 2, 3, 4$ also permutes the three splittings into pairs, $12|34$, $13|24$ and $14|23$. So $S_4/V$ is a copy of $S_3$, and $S_3$ has three normal subgroups, of orders $1$, $3$ and $6$. So exactly three normal subgroups of $S_4$ contain $V$. Their orders are $4$, $12$ and $24$, and they are $V$, $A_4$ and $S_4$.
 :::
 
 We did not have to look through the subgroups of $S_4$.
 
 ## What the quotient does not show
 
-And the subgroups that do not contain $N$? They have an image in the quotient too. But several of them may share it.
+And the subgroups that do not contain $N$? They have an image in the quotient too. But [several of them may share it][^trace].
+
+[^trace]: ![trace]
+  The eight elements of $D_4$, three times. The columns are the cosets $N$, $rN$, $sN$ and $rsN$, with $r^2$ below $e$ and $r^2s$ below $s$. The dark elements form three different subgroups. The shaded columns are the cosets that each of them meets, and they are the same three times.
 
 :::atom grp.homs.false-correspondence-all-subgroups | Too many subgroups
 *"Different subgroups of $G$ go to different subgroups of $G/N$."*
@@ -113,15 +119,19 @@ And the subgroups that do not contain $N$? They have an image in the quotient to
 In $D_4$ with $N = \lbrace e, r^2 \rbrace$, the subgroups $\lbrace e, s \rbrace$ and $\lbrace e, r^2s \rbrace$ both go to $\lbrace N, sN \rbrace$. So does $\lbrace e, r^2, s, r^2s \rbrace$.
 :::
 
-Of a subgroup $H$ the quotient shows only $HN$. This is the smallest subgroup that contains both, and all subgroups with the same $HN$ look alike from below.
+Of a subgroup $H$ the quotient shows only $HN$. This is what comes up again when $H$ has gone down, and it is the smallest subgroup that contains $H$ and $N$. So all subgroups with the same $HN$ look alike from below.
 
-::check check-07
+:::recall guess
+The subgroups above $N$ are met again, each exactly once and in the same arrangement. Of the others only $HN$ is left. Did you expect that something would be left?
+:::
+
+::drills shadow
 
 ## Other maps
 
 Let $f$ be a homomorphism from $G$ onto a group $Q$, with kernel $K$. The elements with the same value as $x$ form the coset $xK$. So $xK \mapsto f(x)$ matches the cosets of $K$ with the elements of $Q$, and it respects products. So $Q$ is a copy of $G/K$, and the correspondence can be read off from $f$, and one need not speak of cosets.
 
-:::atom grp.homs.correspondence-for-surjections | For any map onto a group
+:::atom grp.homs.correspondence-for-surjections | For any homomorphism onto a group
 Let $f$ be a homomorphism from $G$ onto $Q$. The subgroups of $Q$ correspond to the subgroups of $G$ that contain the kernel of $f$: go down by taking images, and up by taking preimages. Inclusions, indices and normality are the same above and below.
 :::
 
@@ -130,20 +140,35 @@ It is important that $f$ reaches all of $Q$.
 :::atom grp.homs.false-correspondence-without-surjectivity | If the map is not onto
 *"For every homomorphism $f \colon G \to Q$, the subgroups of $Q$ correspond to the subgroups of $G$ that contain the kernel."*
 
-Take the rotations $\lbrace e, r, r^2, r^3 \rbrace$ and send each to itself in $D_4$. The subgroup of the rotations and the whole of $D_4$ both come up as the group of all rotations.
+Take the rotations $\lbrace e, r, r^2, r^3 \rbrace$ and send each to itself in $D_4$. The subgroup of the rotations and the whole of $D_4$ [both come up as the group of all rotations][^missed]. And no other matching can help: $D_4$ has ten subgroups, and the group of the rotations has only three.
 :::
 
-::check check-09
+[^missed]: ![missed]
+  Above the four rotations, below the eight elements of $D_4$. No arrow ends at a reflection, so it makes no difference on the way up whether a subgroup of $D_4$ contains reflections.
+
+::drills not-onto
 
 The remedy is easy. Forget what the map does not reach, and put $\operatorname{im} f$ in the place of $Q$.
 
-::check check-04
-
 ## What to take with you
 
-- To find the subgroups of a quotient, look above $N$.
+- To find the subgroups of a quotient, look at the subgroups of $G$ that contain $N$.
 - When a map is given, send a subgroup there and back, and ask what has changed. Down and up adds the kernel. Up and down cuts away what lies outside the image.
-- If a question is about inclusions, indices or normality among subgroups that contain $N$, divide by $N$ first and ask it in the quotient. Other properties may change: $H/N$ can be cyclic when $H$ is not.
+- If a question is about inclusions, indices or normality among subgroups that contain $N$, divide by $N$ first and ask it in the quotient. Other properties may change: $H/N$ can be cyclic when $H$ is not. In $D_4$ take $H = \lbrace e, r^2, s, r^2s \rbrace$ and $N = \lbrace e, r^2 \rbrace$.
+
+:::write whole-proof proof | The bijection from memory
+Let $N$ be a normal subgroup of $G$, and let $\pi \colon G \to G/N$ be the projection. Prove that $H \mapsto H/N$ is a bijection from the subgroups of $G$ that contain $N$ to all subgroups of $G/N$. Mark the place where you use that $H$ contains $N$.
++++ hint
+Write down the way back. Then follow both journeys, there and back, from each end.
++++
+$H/N$ is the image of $H$ under $\pi$, so it is a subgroup of $G/N$. For the way back let $S$ be a subgroup of $G/N$, and let $\pi^{-1}(S)$ be the set of all $x$ in $G$ with $xN$ in $S$. It is a subgroup: it contains $e$, and if $xN$ and $yN$ lie in $S$, then so do $xyN$ and $x^{-1}N$. It contains $N$, because $nN = N$ lies in $S$ for each $n$ in $N$.
+
+Start with $H$, go down and up. We get all $x$ with $xN = hN$ for some $h$ in $H$. Then $x = hn$ with $n$ in $N$. **Since $N$ lies in $H$**, $x$ lies in $H$. And every $h$ in $H$ comes back. So we get $H$.
+
+Start with $S$, go up and down. We get the cosets $xN$ with $xN$ in $S$. Every element of $S$ is some $xN$, because $\pi$ reaches everything. So we get $S$.
+
+The two maps undo each other, and so both are bijections.
+:::
 
 ## Problems
 

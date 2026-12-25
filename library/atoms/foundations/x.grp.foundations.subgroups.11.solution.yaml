@@ -3,13 +3,18 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  **Answer.** (a) $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$.
+  **Answer.** (a) $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$ is an example.
 
-  (a) $HK = \lbrace e,\ (1\,3),\ (1\,2),\ (1\,2)(1\,3) \rbrace = \lbrace e, (1\,3), (1\,2), (1\,3\,2) \rbrace$. It does not contain $(1\,3)(1\,2) = (1\,2\,3)$, a product of two of its elements, so it is not a subgroup.
+  *Reasons for (a).* We have $HK = \lbrace e,\ (1\,3),\ (1\,2),\ (1\,2)(1\,3) \rbrace = \lbrace e, (1\,3), (1\,2), (1\,3\,2) \rbrace$. It does not contain $(1\,3)(1\,2) = (1\,2\,3)$, a product of two of its elements, so it is not a subgroup.
 
-  (b) $HK$ contains $e = ee$. For $hk, h'k' \in HK$, since $G$ is abelian, $(hk)(h'k')^{-1} = h k k'^{-1} h'^{-1} = (h h'^{-1})(k k'^{-1}) \in HK$. By the one-step test $HK \le G$.
+  (b) $HK$ contains $e = ee$. For $hk, h'k' \in HK$, since $G$ is abelian, $(hk)(h'k')^{-1} = h k k'^{-1} h'^{-1} = (h h'^{-1})(k k'^{-1}) \in HK$. So $HK \le G$, by [[grp.foundations.subgroup-tests]].
 
-  (c) Every group with at most five elements is abelian. A group of order $1$ is. A group of prime order $p \in \lbrace 2, 3, 5 \rbrace$ consists of the powers of any element $g \ne e$, because $|g|$ divides $p$ and is not $1$, so $|g| = p$ and $g$ has $p$ different powers; powers of one element commute. In a group of order $4$, each element has order $1$, $2$ or $4$, since its order divides $4$. If some element has order $4$, the group is the set of its powers and is abelian; if not, every square is $e$, and a group in which every square is $e$ is abelian. So by (b), in every group with fewer than six elements $HK$ is a subgroup for all subgroups $H, K$, and an example in (a) has at least $6$ elements; $S_3$ is a smallest one.
+  (c) *Every group with fewer than six elements is abelian.* Suppose that $ab \ne ba$ for some $a, b \in G$. Then the five elements $e, a, b, ab, ba$ are different: if two of them were equal, then $a$ or $b$ would be $e$, or $b$ would be $a$ or $a^{-1}$, or $ab = ba$, and in each case $a$ and $b$ would commute. We find a sixth.
+
+  - If $a^2 \ne e$, take $a^2$. It is not $a$, since $a \ne e$. It is not $b$, since $a$ commutes with $a^2$. It is not $ab$ or $ba$, since $a \ne b$.
+  - If $a^2 = e$, take $aba$. If $aba = e$, then $b = a^{-2} = e$. If $aba = a$, then $ba = e$. If $aba = b$, multiply by $a$ from the left: $ba = ab$. If $aba = ab$ or $aba = ba$, then $a = e$. None of this is the case.
+
+  So $G$ has at least six elements. By (b), then, $HK$ is a subgroup for all subgroups $H, K$ of a group with fewer than six elements, and an example in (a) has at least $6$. The group $S_3$ has exactly $6$.
 source:
   path: lessons/groups/foundations/07-subgroups.md
   first: 835

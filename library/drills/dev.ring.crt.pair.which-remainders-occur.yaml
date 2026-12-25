@@ -1,0 +1,162 @@
+owner: dev.ring.crt.pair.which-remainders-occur
+piles:
+- name: test
+  title: Which pairs occur?
+  show: 1
+  place: after the count of the pairs for $8$ and $12$
+  note: '*Two numbers become one.* First find the greatest common divisor of the moduli. Then ask of each pair what it says
+    about the difference of the remainders. You need not find an integer to know that there is one.'
+  items:
+  - id: dev.ring.crt.pair.which-remainders-occur/which-pairs-occur
+    marks: {purpose: which-pairs-occur, capability: apply, about: [ring.crt.image], needs: [], world: Z, load: 1, belief: For
+        moduli that are not coprime no pair can be prescribed.}
+    form: choice
+    many: true
+    question: For which pairs $(r, s)$ is there an integer that leaves the remainder $r$ on division by $10$ and $s$ on
+      division by $15$?
+    options:
+    - $(3, 8)$
+    - $(7, 12)$
+    - $(4, 6)$
+    - $(0, 10)$
+    - $(9, 1)$
+    notes:
+    - ''
+    - ''
+    - What are the remainders on division by $5$?
+    - ''
+    - What are the remainders on division by $5$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: There is one if and only if the greatest common divisor $5$ divides $r - s$. The differences are $-5$,
+      $-5$, $-2$, $-10$ and $8$. Integers with the first two pairs and the fourth are $23$, $27$ and $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
+      declaration: Arche.Drills.Items.WhichRemaindersOccur.which_pairs_occur
+      scope: The pairs (3, 8), (7, 12) and (0, 10) occur, and (4, 6) and (9, 1) do not. In general, for a remainder r on
+        division by 10 and s on division by 15, the pair occurs if and only if 5 divides r − s. The differences, the examples
+        23, 27 and 10, and the remainders on division by 5 that rule out the two wrong options are proved too.
+- name: find
+  title: Find the number
+  show: 1
+  place: after the theorem on the pairs that occur
+  note: '*From one remainder to the other.* Write the difference of the remainders as a multiple of the first modulus plus
+    a multiple of the second. The sign decides whether you arrive at the right place.'
+  items:
+  - id: dev.ring.crt.pair.which-remainders-occur/find-a-common-number
+    marks: {purpose: find-a-common-number, capability: apply, about: [ring.crt.image], needs: [], world: Z, load: 2, belief: Two
+        solutions differ by a multiple of the product of the moduli.}
+    form: numbers
+    question: Find the smallest integer $x \ge 0$ with the two remainders.
+    rows:
+    - $4$ on division by $9$, and $10$ on division by $15$
+    - $3$ on division by $14$, and $10$ on division by $21$
+    - $5$ on division by $6$, and $1$ on division by $8$
+    answer:
+    - 40
+    - 31
+    - 17
+    explanation: In the first line $4 - 10 = -6 = 9 - 15$. So $x = 4 - 9 = 10 - 15 = -5$ is one solution. The others differ
+      from it by multiples of the least common multiple $45$, and the smallest one that is not negative is $40$. In the
+      second $3 - 10 = -7 = 14 - 21$, so $x = 3 - 14 = -11$, and $-11 + 42 = 31$. In the third $5 - 1 = 4 = 12 - 8$, so
+      $x = 5 - 12 = -7$, and $-7 + 24 = 17$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
+      declaration: Arche.Drills.Items.WhichRemaindersOccur.find_a_common_number
+      scope: The smallest integers x ≥ 0 with the two remainders are 40, 31 and 17. In each row all integers with the two
+        remainders are exactly −5 + 45k, −11 + 42k and −7 + 24k, and 45, 42 and 24 are the least common multiples. The splittings
+        of the differences are checked.
+- name: two-ideals
+  title: Sum and intersection
+  show: 1
+  place: after the reason for the product formula
+  note: '*Which of the two contains the other?* The larger ideal has at most as many classes. If the numbers are finite,
+    $|R/(I \cap J)| \cdot |R/(I + J)| = |R/I| \cdot |R/J|$, and this is a good test.'
+  items:
+  - check: dev.ring.crt.pair.which-remainders-occur.check-05
+    marks: {purpose: sum-and-intersection, needs: [], world: Z, load: 2}
+- name: one-line
+  title: One line for all pairs
+  show: 2
+  place: after the example with $8$ and $15$
+  note: '*Which of the two numbers is which?* One is $1$ for the first ideal and $0$ for the second. For the other it is
+    the other way round. Test each on both sides before you put in $r$ and $s$.'
+  items:
+  - check: dev.ring.crt.pair.which-remainders-occur.check-03
+    marks: {purpose: one-line-of-algebra, needs: [], world: Z, load: 2}
+  - id: dev.ring.crt.pair.which-remainders-occur/one-pair-decides
+    marks: {purpose: one-pair-decides, capability: explain, about: [ring.crt.preimage], needs: [], world: any ring, load: 2,
+      belief: 'If one pair with different entries occurs, then all do.'}
+    form: yesno
+    question: Let $I$ and $J$ be ideals of a commutative ring $R$. Some element of $R$ is $2$ modulo $I$ and $0$ modulo
+      $J$. Is there for all $r$ and $s$ in $R$ an element that is $r$ modulo $I$ and $s$ modulo $J$?
+    answer: false
+    explanation: We only know that $2$ lies in $I + J$. Take $I = J = (2)$ in $\mathbb{Z}$. There $0$ is $2$ modulo $I$
+      and $0$ modulo $J$. But no integer is $1$ modulo $2$ and $0$ modulo $2$. If the element were $1$ modulo $I$ and $0$
+      modulo $J$, then $1$ would lie in $I + J$, and the answer would be yes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
+      declaration: Arche.Drills.Items.WhichRemaindersOccur.one_pair_decides
+      scope: 'The answer is no: it fails for I = J = (2) in the integers, where 0 is 2 modulo I and 0 modulo J, and no integer
+        is 1 modulo I and 0 modulo J. For all ideals of any commutative ring, the hypothesis says exactly that 2 lies in
+        I + J. If some element is 1 modulo I and 0 modulo J, then 1 lies in I + J and every pair occurs.'
+- name: equation
+  title: Can it be solved?
+  show: 1
+  place: after the two remainders in one equation
+  note: '*What always divides the left side?* Before you look for solutions, ask which numbers can come out at all. Negative
+    multipliers are allowed, and so is zero.'
+  items:
+  - id: dev.ring.crt.pair.which-remainders-occur/solvable-in-integers
+    marks: {purpose: solvable-in-integers, capability: apply, about: [ring.crt.as-one-equation], needs: [], world: Z, load: 1,
+      belief: Only multiples of the two coefficients can come out.}
+    form: choice
+    many: true
+    question: For which $c$ are there integers $u$ and $v$ with $15u - 21v = c$?
+    options:
+    - $c = 1$
+    - $c = 3$
+    - $c = 6$
+    - $c = 10$
+    - $c = -9$
+    notes:
+    - Which number divides the left side?
+    - ''
+    - ''
+    - Which number divides the left side?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The left side is always a multiple of $3$. And $15 \cdot 3 - 21 \cdot 2 = 3$, so every multiple of $3$
+      comes out, if one multiplies $u$ and $v$ by the same number. Neither $1$ nor $10$ is a multiple of $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichRemaindersOccur.lean
+      declaration: Arche.Drills.Items.WhichRemaindersOccur.solvable_in_integers
+      scope: There are integers u and v with 15u − 21v = c for c = 3, 6 and −9, and none for c = 1 and 10. In general they
+        exist if and only if 3 divides c. The solution for 3 and its multiples are as in the explanation.
+- name: values
+  title: Two values of a polynomial
+  show: 1
+  place: after the formula with rational coefficients
+  note: '*The same question with other ideals.* The value $f(c)$ is the remainder of $f$ modulo $(x - c)$. Look at the difference
+    of the two values, and ask what every term contributes to it.'
+  items:
+  - check: dev.ring.crt.pair.which-remainders-occur.check-07
+    marks: {purpose: values-of-integer-polynomials, needs: [], world: polynomials, load: 2}
+- name: what-is-used
+  title: What does counting need?
+  show: 1
+  place: after the remark on infinite sets
+  note: '*Compare or find.* For each statement ask whether it only compares two elements that are given, or whether it claims
+    that a new one exists. Test the second kind in $\mathbb{Z}$.'
+  items:
+  - check: dev.ring.crt.pair.which-remainders-occur.check-06
+    marks: {purpose: injective-or-onto, needs: [], world: any ring, load: 2}

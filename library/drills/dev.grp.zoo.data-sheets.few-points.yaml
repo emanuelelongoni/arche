@@ -1,0 +1,201 @@
+owner: dev.grp.zoo.data-sheets.few-points
+piles:
+- name: sort-by-points
+  title: Carry the picture along
+  show: 2
+  place: after the class equation of the group with twenty elements
+  note: '*Conjugation is a change of names.* If $f$ does something at the point $z$, then $gfg^{-1}$ does the same at the
+    point $g(z)$. Use this instead of multiplying out three maps.'
+  items:
+  - id: dev.grp.zoo.data-sheets.few-points/conjugate-a-map
+    marks: {purpose: conjugate-by-renaming, capability: apply, about: [grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps],
+      needs: [], world: Z/q, load: 2, belief: Conjugate maps have the same fixed points.}
+    form: numbers
+    question: Calculate modulo $5$. Let $f(x) = 2x + 1$ and $g(x) = 3x + 1$, and let $h = gfg^{-1}$, that is, first $g^{-1}$,
+      then $f$, then $g$.
+    rows:
+    - Which point does $f$ leave in its place?
+    - Which factor does $h$ have, that is, which $c$ in $h(x) = cx + k$?
+    - Which point does $h$ leave in its place?
+    - What is $k$ in $h(x) = cx + k$?
+    answer:
+    - 4
+    - 2
+    - 3
+    - 2
+    explanation: From $2x + 1 = x$ one gets $x = -1 = 4$. The factors are multiplied, and those of $g$ and $g^{-1}$ cancel,
+      so $h$ has the factor $2$. Its fixed point is $g(4) = 13 = 3$. So $h(x) = 2x + k$ with $6 + k = 3$, which gives $k
+      = -3 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewPoints.lean
+      declaration: Arche.Drills.Items.FewPoints.conjugate_a_map
+      scope: The four numbers are proved, and that f and h leave no other point in its place. For all permutations f and
+        g of any set, gfg^-1 does at g(z) what f does at z, and it leaves g(z) in its place exactly if f leaves z. Over
+        every field gfg^-1 has the factor of f.
+  - id: dev.grp.zoo.data-sheets.few-points/possible-class-equations
+    marks: {purpose: check-a-class-equation, capability: recognise, about: [grp.actions.orbit-stabiliser-finite-count],
+      needs: [], world: small, load: 2, belief: Each sum of divisors belongs to a group.}
+    form: choice
+    many: true
+    question: For which of these sums is there a group whose conjugacy classes have exactly these sizes?
+    options:
+    - $12 = 1 + 3 + 4 + 4$
+    - $10 = 1 + 2 + 2 + 5$
+    - $20 = 1 + 1 + 6 + 6 + 6$
+    - $12 = 1 + 1 + 1 + 1 + 1 + 3 + 4$
+    - $8 = 1 + 1 + 2 + 2 + 2$
+    notes:
+    - ''
+    - ''
+    - Does $6$ divide $20$?
+    - The classes with one element form a subgroup.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'Each size divides the order of the group, and $6$ does not divide $20$. The classes with one element form
+      the centre, which is a subgroup, and $5$ does not divide $12$. The other three occur: for the even permutations of
+      four things, for the symmetries of a regular pentagon, and for the symmetries of a square.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewPoints.lean
+      declaration: Arche.Drills.Items.FewPoints.possible_class_equations
+      scope: The first, second and fifth sums are proved to be the class sizes of the even permutations of four things,
+        of the symmetries of a regular pentagon and of those of a square. No group has the class sizes of the third or the
+        fourth. In every group each class size divides the order and the classes with one element correspond to the elements
+        of the centre, so 6 is no class size in a group with 20 elements, and no group with 12 elements has exactly five
+        classes with one element.
+- name: unions
+  title: What the sizes allow
+  show: 1
+  place: after the sheet of the group with twenty elements
+  note: '*A quick test.* A normal subgroup of a finite group is a union of classes that contains $\lbrace e \rbrace$, and
+    its order divides the order of the group. This can exclude a lot, but passing the test does not prove that a union is
+    a subgroup.'
+  items:
+  - id: dev.grp.zoo.data-sheets.few-points/largest-union
+    marks: {purpose: normal-subgroups-from-class-sizes, capability: apply, about: [grp.cosets.normal-union-of-classes],
+      needs: [], world: any, load: 2, belief: Every group has a normal subgroup between the trivial ones.}
+    form: numbers
+    question: The sizes of the conjugacy classes of a group $G$ are given. A union of classes passes the test if it contains
+      the class $\lbrace e \rbrace$ and its number of elements divides the order of $G$. Except for $G$ itself, how many
+      elements has the largest union that passes?
+    rows:
+    - $12 = 1 + 3 + 4 + 4$
+    - $10 = 1 + 2 + 2 + 5$
+    - $24 = 1 + 3 + 6 + 6 + 8$
+    - $168 = 1 + 21 + 24 + 24 + 42 + 56$
+    answer:
+    - 4
+    - 5
+    - 12
+    - 1
+    explanation: For $12$ the sums with the $1$ are $1, 4, 5, 8, 9, 12$. Of these $1$, $4$ and $12$ divide $12$. For $10$
+      only $1$, $5 = 1 + 2 + 2$ and $10$ do. For $24$ one finds $4 = 1 + 3$ and $12 = 1 + 3 + 8$. For $168$ no sum that
+      contains the $1$ divides $168$, except $1$ and $168$. So a group with these classes has no normal subgroups but the
+      two trivial ones.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewPoints.lean
+      declaration: Arche.Drills.Items.FewPoints.largest_union
+      scope: For every group with the given class sizes the largest union that passes, other than the group itself, has
+        4, 5, 12 and 1 elements, and all sizes that pass are found. Groups with each of the four lists exist, and one with
+        the last list has only the two trivial normal subgroups. In every group a normal subgroup is a union of classes
+        that contains the class of e, and in a finite group its order divides the order of the group. A union that passes
+        need not be a subgroup.
+- name: which-shifts
+  title: Same look, different class
+  show: 1
+  place: after the two shifts that are not conjugate
+  note: '*Two elements that look alike.* The same order and the same number of fixed points are necessary for being conjugate.
+    Whether they are conjugate depends on which $g$ the group contains.'
+  items:
+  - id: dev.grp.zoo.data-sheets.few-points/conjugate-shifts
+    marks: {purpose: which-shifts-are-conjugate, capability: apply, about: [grp.zoo.c7-c3-data-sheet], needs: [], world: Z/q,
+      load: 2, belief: An element is conjugate to its inverse.}
+    form: choice
+    many: true
+    question: Calculate modulo $11$, and take the group of the maps $x \mapsto cx + k$ in which $c$ is $1$, $3$, $4$, $5$
+      or $9$. Which of these maps are conjugate in this group to $x \mapsto x + 1$?
+    options:
+    - $x \mapsto x + 2$
+    - $x \mapsto x + 3$
+    - $x \mapsto x + 5$
+    - $x \mapsto x + 10$
+    - $x \mapsto x + 9$
+    notes:
+    - Is $2$ one of the factors?
+    - ''
+    - ''
+    - Is $10$ one of the factors?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: If $g$ has the factor $c$, then $gfg^{-1}$ is $x \mapsto x + c$ for $f(x) = x + 1$. So one gets the shifts
+      by $1, 3, 4, 5$ and $9$. The shifts by $2, 6, 7, 8$ and $10$ form a second class. In particular the shift by $10 =
+      -1$, which is the inverse of $f$, is not conjugate to $f$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewPoints.lean
+      declaration: Arche.Drills.Items.FewPoints.conjugate_shifts
+      scope: In the group of the question the shifts by 3, 5 and 9 are conjugate to the shift by 1, and those by 2 and 10
+        are not. The class of the shift by 1 consists of the shifts by 1, 3, 4, 5 and 9, and the shifts by 2, 6, 7, 8 and
+        10 form another class. Conjugating the shift by 1 with a map with the factor c gives the shift by c, and the shift
+        by 10 is the inverse of the shift by 1.
+- name: cycles
+  title: From sizes to commuting elements
+  show: 2
+  place: after the union that is no subgroup
+  note: '*Divide.* In a finite group the size of the class of $f$, times the number of elements that commute with $f$, is
+    the order of the group. So one of the numbers gives the other, without any search.'
+  items:
+  - id: dev.grp.zoo.data-sheets.few-points/how-many-commute
+    marks: {purpose: commuting-from-class-size, capability: apply, about: [grp.zoo.s5-classes], needs: [], world: permutations,
+      load: 2, belief: Only the powers of an element commute with it.}
+    form: numbers
+    question: The group of all permutations of five things has $120$ elements. How many of them commute with the permutation
+      given?
+    rows:
+    - $(1\,2)$
+    - $(1\,2\,3)(4\,5)$
+    - $(1\,2)(3\,4)$
+    - $(1\,2\,3\,4\,5)$
+    answer:
+    - 12
+    - 6
+    - 8
+    - 5
+    explanation: 'Two permutations are conjugate in this group exactly when their cycles have the same lengths. There are
+      $10$ exchanges of two things, $20$ permutations like $(1\,2\,3)(4\,5)$, $15$ like $(1\,2)(3\,4)$ and $24$ five-cycles.
+      So the numbers are $120 : 10$, $120 : 20$, $120 : 15$ and $120 : 24$. In the second and the fourth case only the powers
+      of the permutation commute with it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewPoints.lean
+      declaration: Arche.Drills.Items.FewPoints.how_many_commute
+      scope: The four numbers 12, 6, 8 and 5 and the class sizes 10, 20, 15 and 24 are proved, and that two permutations
+        of five things are conjugate exactly if their cycles have the same lengths. In every finite group the size of the
+        class of f, times the number of elements that commute with f, is the order of the group. Only the powers commute
+        with the second and the fourth permutation; for the first and the third this is false.
+  - id: dev.grp.zoo.data-sheets.few-points/conjugate-in-the-smaller-group
+    marks: {purpose: conjugate-in-a-subgroup, capability: apply, about: [grp.zoo.a5-normal-subgroups], needs: [], world: permutations,
+      load: 2, belief: What is conjugate in a group is conjugate in each subgroup that contains both.}
+    form: yesno
+    question: In the group $S_4$ of all permutations of $1, 2, 3, 4$ the permutations $(1\,2\,3)$ and $(1\,3\,2)$ are conjugate.
+      Are they also conjugate in the group $A_4$ of the even permutations?
+    answer: false
+    explanation: If $g(1\,2\,3)g^{-1} = (1\,3\,2)$, then $g$ leaves $4$ in its place and carries the cycle $1, 2, 3$ to
+      the cycle $1, 3, 2$. So $g$ is $(2\,3)$, $(1\,2)$ or $(1\,3)$, and all these are odd. With a fifth number at hand
+      one could take $(2\,3)(4\,5)$, which is even. So in the group $A_5$ of the even permutations of $1, 2, 3, 4, 5$ the
+      two are conjugate.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FewPoints.lean
+      declaration: Arche.Drills.Items.FewPoints.conjugate_in_the_smaller_group
+      scope: The two permutations are conjugate in the group of all permutations of four things and not in the group of
+        the even ones. The g that carry one to the other are exactly (2 3), (1 2) and (1 3); each leaves 4 in its place
+        and is odd. In the group of the even permutations of five things the two are conjugate, by (2 3)(4 5).

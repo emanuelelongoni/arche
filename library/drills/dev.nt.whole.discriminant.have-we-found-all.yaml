@@ -1,0 +1,256 @@
+owner: dev.nt.whole.discriminant.have-we-found-all
+piles:
+- name: traces
+  title: A determinant of traces
+  show: 2
+  place: after the proof of (a)
+  note: '*Multiply every two members of the list and take the traces.* The products off the diagonal often have the trace
+    zero. If the list is written in terms of another one, use the square of the determinant and calculate no trace at all.'
+  items:
+  - id: dev.nt.whole.discriminant.have-we-found-all/two-discriminants
+    marks: {purpose: discriminant-from-traces, capability: apply, about: [nt.whole.discriminant, nt.whole.trace-form], needs: [],
+      world: real numbers, load: 1, belief: The discriminant is multiplied by the determinant and not by its square.}
+    form: numbers
+    question: In $\mathbb Q(\sqrt7)$ the trace is $\operatorname{Tr}(x + y\sqrt7) = 2x$, and the discriminant of a list
+      $b_1, b_2$ is $\det\begin{pmatrix} \operatorname{Tr}(b_1b_1) & \operatorname{Tr}(b_1b_2)\\ \operatorname{Tr}(b_2b_1)
+      & \operatorname{Tr}(b_2b_2) \end{pmatrix}$. Find the discriminants of these two lists.
+    rows:
+    - $1, \sqrt7$
+    - $2, 3\sqrt7$
+    answer:
+    - 28
+    - 1008
+    explanation: 'For $1, \sqrt7$ the traces are $2, 0, 0, 14$, so the discriminant is $28$. The second list comes from
+      the first by a matrix with the determinant $6$. So its discriminant is $6^2 \cdot 28 = 1008$. The traces say the same:
+      $8 \cdot 126 = 1008$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.two_discriminants
+      scope: In Q(sqrt 7) the trace of x + y sqrt 7 is 2x, the discriminant of 1, sqrt 7 is 28 and the one of 2, 3 sqrt
+        7 is 1008. All traces of the explanation are proved, and so are the matrix with the determinant 6, 6^2 * 28 = 1008
+        and 8 * 126 = 1008. Nothing is left out.
+  - id: dev.nt.whole.discriminant.have-we-found-all/which-vanish
+    marks: {purpose: discriminant-zero, capability: recognise, about: [nt.whole.trace-form], needs: [], world: real numbers,
+      load: 2, belief: The discriminant is zero if some trace is zero.}
+    form: choice
+    many: true
+    question: The discriminant of a list $b_1, b_2$ in $\mathbb Q(\sqrt2)$ is the determinant of the matrix with the entries
+      $\operatorname{Tr}(b_ib_j)$. For which lists is it $0$?
+    options:
+    - $1, \sqrt2$
+    - $1 + \sqrt2,\ 2 + 2\sqrt2$
+    - $1 + \sqrt2,\ 1 - \sqrt2$
+    - $\sqrt2,\ 3\sqrt2$
+    notes:
+    - It is $8$.
+    - ''
+    - It is $32$. The two are independent over $\mathbb Q$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: It is $0$ exactly if the list is not a basis over $\mathbb Q$, that is, if one member is a rational multiple
+      of the other. Here $2 + 2\sqrt2 = 2(1 + \sqrt2)$ and $\sqrt2 = \frac13 \cdot 3\sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.which_vanish
+      scope: In Q(sqrt 2) the four discriminants are 8, 0, 32 and 0. For every list of two numbers of this field the discriminant
+        is 0 exactly if the list is not a basis over Q, and exactly if one member is a rational multiple of the other. The
+        two multiples of the explanation and the independence of the third list are proved. Nothing is left out.
+- name: finer
+  title: The square of an index
+  show: 2
+  place: after "Did you guess that the integer measures the size of a cell?"
+  note: '*Divide by squares only.* A finer grid of whole numbers divides the discriminant by the square of the index, and
+    an integer must remain. This leaves a short list of indices that pass the test.'
+  items:
+  - id: dev.nt.whole.discriminant.have-we-found-all/possible-indices
+    marks: {purpose: index-squared, capability: apply, about: [nt.whole.index], needs: [], world: integers, load: 2, belief: Every
+        divisor of the discriminant can be the index.}
+    form: choice
+    many: true
+    question: A basis of a number field consists of whole numbers. Its discriminant is $2160 = 2^4 \cdot 3^3 \cdot 5$. Its
+      integer combinations have the index $f$ in the group of all whole numbers of the field. Which of these values of $f$
+      does the formula $2160 = f^2d$ with an integer $d$ exclude?
+    options:
+    - $f = 2$
+    - $f = 5$
+    - $f = 8$
+    - $f = 9$
+    - $f = 12$
+    notes:
+    - Here $d$ would be $540$.
+    - ''
+    - ''
+    - ''
+    - Here $d$ would be $15$.
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: The square of $f$ must divide $2^4 \cdot 3^3 \cdot 5$. So $f$ divides $2^2 \cdot 3 = 12$. For $5$, $8$
+      and $9$ the squares are $25$, $64$ and $81$, and none of them divides $2160$. The formula alone does not say which
+      of the others occurs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.possible_indices
+      scope: An integer d with 2160 = f^2 d exists for f = 2 (d = 540) and f = 12 (d = 15) and not for f = 5, 8 and 9; in
+        general it exists exactly if f divides 12. In every number field, for every basis of whole numbers with the discriminant
+        2160, the index satisfies the formula, and a field with such a basis exists. That the formula alone does not say
+        which index occurs is left to judgement.
+  - id: dev.nt.whole.discriminant.have-we-found-all/new-member
+    marks: {purpose: one-new-member, capability: apply, about: [nt.whole.trace-form], needs: [], world: any field, load: 2,
+      belief: Every coordinate of the new member changes the discriminant.}
+    form: choice
+    question: The basis $\omega_1, \omega_2, \omega_3$ of a number field over $\mathbb Q$ has the discriminant $D$. We replace
+      $\omega_1$ by $\frac12\omega_1 + \omega_2 + \frac13\omega_3$. What is the discriminant of the new basis?
+    options:
+    - $\frac12D$
+    - $\frac14D$
+    - $\frac1{36}D$
+    - $\frac19D$
+    notes:
+    - The determinant enters with its square.
+    - ''
+    - The coordinate $\frac13$ belongs to $\omega_3$, which is still in the list.
+    - What counts is the coordinate of the member that was removed.
+    answer: 1
+    explanation: 'The matrix that writes the new list in terms of the old one is triangular, with $\frac12, 1, 1$ on the
+      diagonal. Its determinant is $\frac12$, and the discriminant is multiplied by the square. The coordinates $1$ and
+      $\frac13$ do not matter: they move the side of the cell parallel to the other two.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.new_member
+      scope: For every basis of every number field of degree 3 the new list is a basis with the discriminant D/4, and this
+        is different from D/2, D/36 and D/9. The matrix of the new list has the determinant 1/2, and with any rational coordinates
+        the factor is the square of the first one. The picture of the cell is left to judgement.
+- name: polynomial
+  title: From the polynomial alone
+  show: 2
+  place: after the note on the sign
+  note: '*First ask if the polynomial is irreducible.* Then look for squares in the discriminant. If there is none, all
+    whole numbers are found. If there is one, nothing is decided yet.'
+  items:
+  - id: dev.nt.whole.discriminant.have-we-found-all/nothing-missing
+    marks: {purpose: squarefree-discriminant, capability: apply, about: [nt.whole.index, nt.whole.trace-form], needs: [],
+      world: real numbers, load: 3, belief: 'A discriminant without square factors is enough, also for a reducible polynomial.'}
+    form: choice
+    many: true
+    question: A complex number is whole if it is a root of a polynomial with integer coefficients and leading coefficient
+      $1$. The discriminant of $X^3 + pX + q$ is $-4p^3 - 27q^2$. If a polynomial $f$ of degree $3$ with integer coefficients
+      and leading coefficient $1$ is irreducible over $\mathbb Q$, and no square of a prime divides its discriminant, then
+      for a root $\theta$ of $f$ the numbers $1, \theta, \theta^2$ are an integral basis of $\mathbb Q(\theta)$. For which
+      polynomials does this apply?
+    options:
+    - $X^3 + X + 1$
+    - $X^3 - X + 2$
+    - $X^3 + 2X + 1$
+    - $X^3 - 2X + 1$
+    notes:
+    - ''
+    - The number $4$ divides its discriminant.
+    - ''
+    - Look for a rational root.
+    answer:
+    - 0
+    - 2
+    explanation: The discriminants are $-31$, $-104$, $-59$ and $5$. Since $-104 = -2^3 \cdot 13$ is divisible by $4$, the
+      second is not covered. The last polynomial has the root $1$, so it is not irreducible. The first and the third have
+      no rational root, because $1$ and $-1$ are not roots, so they are irreducible, and $31$ and $59$ are prime numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.nothing_missing
+      scope: The rule is proved for every polynomial of degree 3 with integer coefficients and leading coefficient 1 and
+        every number field generated by one of its roots. It applies to X^3 + X + 1 and X^3 + 2X + 1 and not to X^3 - X
+        + 2 and X^3 - 2X + 1. The formula, the discriminants -31, -104, -59 and 5 and all reasons of the explanation are
+        proved. Nothing is left out.
+  - id: dev.nt.whole.discriminant.have-we-found-all/real-roots
+    marks: {purpose: sign-of-discriminant, capability: apply, about: [ring.roots.discriminant], needs: [], world: real numbers,
+      load: 2, belief: A discriminant is a square and so it is never negative.}
+    form: numbers
+    question: The discriminant of $X^3 + pX + q$ is $-4p^3 - 27q^2$. How many real roots do these polynomials have?
+    rows:
+    - $X^3 - 4X + 1$
+    - $X^3 - X + 1$
+    answer:
+    - 3
+    - 1
+    explanation: The discriminants are $256 - 27 = 229 > 0$ and $4 - 27 = -23 < 0$. If all roots are real and different,
+      the discriminant is a product of squares of real numbers, so it is positive. If two roots are $z$ and $\bar z$ and
+      not real, it is negative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.real_roots
+      scope: X^3 - 4X + 1 has exactly three real roots and X^3 - X + 1 exactly one, and the discriminants are 229 and -23.
+        For three different complex roots of any polynomial of degree 3 with real coefficients and leading coefficient 1
+        the discriminant is positive if all three are real and negative otherwise. Nothing is left out.
+- name: search
+  title: A finite search
+  show: 2
+  place: 'before "From memory: there is a finest grid"'
+  note: '*One prime at a time.* If the prime $p$ divides the index, some whole number has the denominator $p$ and numerators
+    between $0$ and $p - 1$, not all $0$. If the norm or the trace of a candidate is not an integer, drop it. From degree
+    $3$ on, look at all coefficients.'
+  items:
+  - id: dev.nt.whole.discriminant.have-we-found-all/halves
+    marks: {purpose: candidates-by-norm, capability: apply, about: [nt.whole.index, nt.whole.norm-integral], needs: [],
+      world: real numbers, load: 2, belief: A number with a denominator is never whole.}
+    form: choice
+    many: true
+    question: A complex number is whole if it is a root of a polynomial with integer coefficients and leading coefficient
+      $1$. Which of these numbers are whole?
+    options:
+    - $\frac12$
+    - $\frac{\sqrt{13}}2$
+    - $\frac{1 + \sqrt{13}}2$
+    - $\frac{3 + \sqrt{13}}2$
+    - $\frac{2 + \sqrt{13}}2$
+    notes:
+    - A rational number is whole only if it is an integer.
+    - Its square is $\frac{13}4$.
+    - ''
+    - ''
+    - Its norm is $-\frac94$.
+    answer:
+    - 2
+    - 3
+    explanation: A number of degree $2$ is whole exactly if its trace and its norm are integers. The norms in $\mathbb Q(\sqrt{13})$
+      are $\frac14$, $-\frac{13}4$, $\frac{1 - 13}4 = -3$, $\frac{9 - 13}4 = -1$ and $\frac{4 - 13}4 = -\frac94$. In the
+      third and the fourth case the traces are $1$ and $3$. For the rational number $\frac12$ it is enough that it is not
+      an integer.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.halves
+      scope: Of the five numbers exactly (1 + sqrt 13)/2 and (3 + sqrt 13)/2 are whole. It is proved that a rational number
+        is whole exactly if it is an integer, that a complex number of degree 2 is whole exactly if its trace and its norm
+        are integers, and that the norms in Q(sqrt 13), the two traces and the square 13/4 are as written. Nothing is left
+        out.
+  - id: dev.nt.whole.discriminant.have-we-found-all/how-many-candidates
+    marks: {purpose: size-of-search, capability: apply, about: [nt.whole.index], needs: [], world: any field, load: 1, belief: Infinitely
+        many fractions have to be tested.}
+    form: numbers
+    question: Let $b_1, \dots, b_n$ be a basis of a number field over $\mathbb Q$ and $p$ a prime number. How many numbers
+      $\frac{a_1b_1 + \dots + a_nb_n}p$ are there with $a_i$ in $\{0, 1, \dots, p - 1\}$ that are not all $0$?
+    rows:
+    - $n = 3$, $p = 3$
+    - $n = 2$, $p = 5$
+    answer:
+    - 26
+    - 24
+    explanation: 'There are $p$ choices for each $a_i$, so $p^n$ lists, and one of them is excluded. Different lists give
+      different numbers, because the $b_i$ are independent over $\mathbb Q$. So there are $p^n - 1$ numbers: $3^3 - 1 =
+      26$ and $5^2 - 1 = 24$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HaveWeFoundAll.lean
+      declaration: Arche.Drills.Items.HaveWeFoundAll.how_many_candidates
+      scope: For every basis of a number field of degree n and every prime p there are p^n lists of numerators, different
+        lists give different numbers, and exactly p^n - 1 numbers come from lists that are not all 0. This gives 26 for
+        n = 3, p = 3 and 24 for n = 2, p = 5. Nothing is left out.

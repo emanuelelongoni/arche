@@ -945,3 +945,9 @@ import Arche.Developments.TheCar.Claim4
 import Arche.Developments.TheCar.Claim5
 import Arche.Developments.TheCar.Claim6
 import Arche.Developments.TheCar.Claim7
+import Arche.Developments.HaveWeFoundAll.Claim1
+import Arche.Developments.HaveWeFoundAll.Claim2
+import Arche.Developments.HaveWeFoundAll.Claim3
+import Arche.Developments.HaveWeFoundAll.Claim4
+import Arche.Developments.HaveWeFoundAll.Claim5
+import Arche.Developments.HaveWeFoundAll.Claim6

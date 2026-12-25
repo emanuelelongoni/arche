@@ -237,7 +237,7 @@ Number theory at work.
 ### How can one be convinced without being shown why?
 
 1. **What does an interactive proof add?** 1 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [How far is it to the next prime?](numbers.md#primes-first)
    - *Missing, definition:* An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring. No atom on the inquiry.
    - *Missing, statement:* The sum-check protocol. The one algebraic idea behind the strong theorems.
 

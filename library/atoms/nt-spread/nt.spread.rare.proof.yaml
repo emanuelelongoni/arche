@@ -1,0 +1,46 @@
+id: nt.spread.rare.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: A prime avoids all smaller primes
+gist: Apart from finitely many exceptions the primes avoid any given finite set of primes, and the share that avoids
+  it can be made small because the reciprocals have no finite sum.
+body: |-
+  *The argument*
+
+  Let $\varepsilon>0$.
+
+  *Step 1.* There is a finite set $T$ of primes with $\prod_{p\in T}\bigl(1-\frac1p\bigr)<\frac\varepsilon3$. By [[nt.primes.reciprocals]] the sums of $\frac1p$ over finite sets of primes are not bounded. So for the set $S$ of all primes $\delta_S=0$ by part (b) of [[nt.spread.avoiding]]. This number is the greatest lower bound of the finite products.
+
+  *Step 2.* We have $\pi(x)\le\varepsilon x$ for all large $x$. A prime outside $T$ is not divisible by any prime of $T$. So $\pi(x)\le|T|+A_T(x)$. By part (a) of [[nt.spread.avoiding]], applied to the finite set $T$, we have $A_T(x)\le\frac{2\varepsilon}3x$ for all large $x$. If also $x\ge\frac{3|T|}\varepsilon$, then $\pi(x)\le\varepsilon x$. $\blacksquare$
+
+  *Remarks*
+
+  The set $S$ of all primes itself is of no use in the second step, since only the number $1$ avoids it. One has to stop after finitely many primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.rare
+requires:
+- atom: nt.spread.avoiding
+  capability: apply
+  reason: It gives the share of the numbers that avoid a finite set of primes, and says when these shares come near
+    zero.
+- atom: nt.primes.reciprocals
+  capability: apply
+  reason: The reciprocals of all primes have no bounded sum.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a finite set $T$ of primes with $\prod_{p\in T}\bigl(1-\frac1p\bigr)<\frac\varepsilon3$.
+  title: A finite set with a small share
+- id: s2
+  output: We have $\pi(x)\le\varepsilon x$ for all large $x$.
+  title: Only finitely many primes are not counted
+  after:
+  - s1

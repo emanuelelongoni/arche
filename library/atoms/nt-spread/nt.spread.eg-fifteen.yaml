@@ -1,0 +1,46 @@
+id: nt.spread.eg-fifteen
+kind: example
+cluster: nt-spread
+status: draft
+title: Fifteen primes that nobody has looked for
+gist: The least common multiple of the numbers up to one hundred is so large that at least fifteen primes must lie
+  below one hundred.
+body: |-
+  *A large number*
+
+  Let $L$ be the least number that all of $1,2,\ldots,100$ divide. By part (b) of [[nt.elementary-primes.chebyshev]] $L\ge2^{98}$, and the proof looks at an integral and at no prime.
+
+  *Small building stones*
+
+  In the factorisation of $L$ only primes up to $100$ occur. If $p^k$ is the power of $p$ in it, then $p^k$ divides one of the numbers up to $100$. So $p^k\le100$.
+
+  *The conclusion*
+
+  If there are $r$ primes up to $100$, then $2^{98}\le L\le100^r$. Now $100^7=10^{14}<2^{47}$, since $2^{47}=140737488355328$. So $100^{14}<2^{94}$, and $r\ge15$.
+
+  *The truth*
+
+  There are $25$ primes up to $100$, and
+  $$L=2^6\cdot3^4\cdot5^2\cdot7^2\cdot11\cdot13\cdots97=69720375229712477164533808935312303556800$$
+  has $41$ digits, while $2^{98}$ has $30$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.elementary-primes.chebyshev
+  capability: apply
+  reason: It bounds the least common multiple from below without using a prime.
+relations:
+- relation: illuminates
+  target: nt.elementary-primes.chebyshev
+  reason: The two bounds are compared for the number one hundred.
+parts:
+- id: a-large-number
+  title: A large number
+- id: small-building-stones
+  title: Small building stones
+- id: the-conclusion
+  title: The conclusion
+- id: the-truth
+  title: The truth

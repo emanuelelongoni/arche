@@ -1,0 +1,48 @@
+id: nt.spread.prime-order.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: A cycle of prime length
+gist: The powers of x return to one after q steps, and since q is prime they return no earlier unless x is one.
+body: |-
+  *The argument*
+
+  Write $s(x)=1+x+\cdots+x^{q-1}$.
+
+  *Step 1.* If $p$ divides $s(x)$, then $x^q\equiv1\pmod p$. This follows from $(x-1)\,s(x)=x^q-1$. In particular $p$ does not divide $x$.
+
+  *Step 2.* If $p$ divides $s(x)$, then $p=q$ or $p\equiv1\pmod q$. Suppose that $q$ does not divide $p-1$. As $q$ is prime, $q$ and $p-1$ are coprime, and there are integers $u,v$ with $qu+(p-1)v=1$ [[nt.division.euclid]]. By the first step $x^q\equiv1$, and $x^{p-1}\equiv1$ by [[grp.cosets.fermat-euler]]. The number $x$ is invertible modulo $p$, so negative exponents are allowed too, and $x=x^{qu+(p-1)v}\equiv1\pmod p$. Then $s(x)\equiv q$, so $p$ divides $q$ and $p=q$. This proves (a).
+
+  *Step 3.* There are infinitely many primes $p\equiv1\pmod q$. The polynomial $1+X+\cdots+X^{q-1}$ is not constant, since $q\ge2$. By [[nt.spread.values]] infinitely many primes divide some value of it, and by (a) all of them except possibly $q$ leave the remainder $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.prime-order
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: The power with exponent p minus one is one modulo p.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Two coprime exponents can be combined to the exponent one.
+- atom: nt.spread.values
+  capability: apply
+  reason: Infinitely many primes divide values of a polynomial that is not constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p$ divides $s(x)$, then $x^q\equiv1\pmod p$.
+  title: The power q gives one
+- id: s2
+  output: If $p$ divides $s(x)$, then $p=q$ or $p\equiv1\pmod q$.
+  title: Which primes divide the sum
+  after:
+  - s1
+- id: s3
+  output: There are infinitely many primes $p\equiv1\pmod q$.
+  title: Infinitely many
+  after:
+  - s2

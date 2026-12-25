@@ -1,0 +1,83 @@
+id: nt.spread.avoiding.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: Count one period, then cut the set
+gist: For finitely many primes the pattern repeats, and the primes that were cut off cost at most the sum of their
+  reciprocals.
+body: |-
+  *The idea*
+
+  For finitely many primes the numbers that avoid them form a periodic pattern, and one period can be counted. If $S$ is infinite, one looks at a finite part of it first. Each prime $p$ that was left out removes at most the share $\frac1p$.
+
+  *The argument*
+
+  For a finite set $T$ of primes write $\delta_T=\prod_{p\in T}\bigl(1-\frac1p\bigr)$.
+
+  *Step 1.* Let $T$ be a finite set of primes with the product $D$. Then $|A_T(x)-x\,\delta_T|\le D$ for every real $x\ge1$. Whether a prime of $T$ divides $n$ depends only on the remainder of $n$ on division by $D$. Among $D$ consecutive integers exactly $\varphi(D)$ are coprime to $D$, and $\varphi(D)=D\,\delta_T$ by [[grp.foundations.totient-multiplicative]]. Let $x=kD+y$ with an integer $k\ge0$ and $0\le y<D$. Up to $kD$ there are $kD\,\delta_T$ numbers of the kind that is counted. Between $kD$ and $x$ there are at most $y$ more. So both $A_T(x)$ and $x\,\delta_T$ lie between $kD\,\delta_T$ and $kD\,\delta_T+D$.
+
+  *Step 2.* For every real $t$ with $0\le t\le\frac12$ we have $4^{-t}\le1-t\le e^{-t}$. The second inequality is [[ana.ineq.exponential-tangent]]. The function $4^{-t}$ is convex. For $t=0$ and $t=\frac12$ it has the values $1$ and $\frac12$, the same as $1-t$. So between these points its graph does not lie above the line $1-t$.
+
+  *Step 3.* Part (b) holds. By the second step with $t=\frac1p\le\frac12$ every finite $T\subseteq S$ satisfies
+  $$4^{-\sigma_T}\le\delta_T\le e^{-\sigma_T},\qquad\sigma_T=\sum_{p\in T}\frac1p.$$
+  If all $\sigma_T$ are at most $C$, then $\delta_S\ge4^{-C}>0$. If they are not bounded, then $\delta_T$ comes as near to $0$ as we like, and $\delta_S=0$.
+
+  *Step 4.* For every $\varepsilon>0$ there is an $x_0$ such that $\frac{A_S(x)}x\le\delta_S+\varepsilon$ for all $x\ge x_0$. Choose a finite $T\subseteq S$ with $\delta_T\le\delta_S+\frac\varepsilon2$. A number that avoids $S$ avoids $T$. By the first step $A_S(x)\le A_T(x)\le x\,\delta_T+D$. For $x\ge\frac{2D}\varepsilon$ the last term is at most $\frac\varepsilon2x$.
+
+  *Step 5.* For every $\varepsilon>0$ there is an $x_0$ such that $\frac{A_S(x)}x\ge\delta_S-\varepsilon$ for all $x\ge x_0$. If $\delta_S=0$, this is clear. Otherwise the finite sums $\sigma_T$ are bounded by the third step. Let $\sigma$ be their least upper bound, and choose a finite $T\subseteq S$ with $\sigma_T>\sigma-\frac\varepsilon2$. Then every finite set of primes in $S$ outside $T$ has a sum of reciprocals less than $\frac\varepsilon2$. A number counted by $A_T(x)$ and not by $A_S(x)$ is a multiple of a prime $p\le x$ in $S$ outside $T$. For one $p$ there are at most $\frac xp$ such numbers. Hence
+  $$A_S(x)\ge A_T(x)-\sum_{\substack{p\in S\setminus T\\p\le x}}\frac xp\ge x\,\delta_T-D-\frac\varepsilon2x\ge\bigl(\delta_S-\varepsilon\bigr)x$$
+  for $x\ge\frac{2D}\varepsilon$. The last two steps together are (a). $\blacksquare$
+
+  *Remarks*
+
+  The share is not a probability in the full sense. Each single integer has the share $0$, and all of them together have the share $1$. So shares of infinitely many sets may not simply be added, and the fifth step needs its own estimate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.avoiding
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The integers from one to D that avoid all primes dividing D are counted by Euler's function.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: One minus t is at most the exponential of minus t.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $T$ be a finite set of primes with the product $D$.
+  title: Finitely many primes
+- id: s2
+  output: For every real $t$ with $0\le t\le\frac12$ we have $4^{-t}\le1-t\le e^{-t}$.
+  title: Two exponential bounds
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s2
+- id: s4
+  output: For every $\varepsilon>0$ there is an $x_0$ such that $\frac{A_S(x)}x\le\delta_S+\varepsilon$ for all
+    $x\ge x_0$.
+  title: The upper bound in (a)
+  after:
+  - s1
+- id: s5
+  output: For every $\varepsilon>0$ there is an $x_0$ such that $\frac{A_S(x)}x\ge\delta_S-\varepsilon$ for all
+    $x\ge x_0$.
+  title: The lower bound in (a)
+  after:
+  - s1
+  - s3
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: An infinite set of primes is replaced by a finite part.
+  span:
+  - s4
+  - s5

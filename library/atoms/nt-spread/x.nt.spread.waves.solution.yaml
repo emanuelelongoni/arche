@@ -1,0 +1,50 @@
+id: x.nt.spread.waves.solution
+kind: solution
+cluster: nt-spread
+status: draft
+title: The antiderivative of a wave is a wave
+gist: On the logarithmic scale the deviation is a sine curve, and its integral stays bounded because the waves cancel.
+body: |-
+  *The answer*
+
+  The claims (a), (b) and (c) hold as stated. For (d): from a bounded error in the weighted sum alone one cannot conclude that a limit exists.
+
+  *The argument*
+
+  *Step 1.* The function $F$ is strictly increasing. Its derivative is $1+\frac1{10}\sin\ln x+\frac1{10}\cos\ln x\ge1-\frac2{10}>0$.
+
+  *Step 2.* We have $\int_1^x\frac{F(t)}{t^2}\,dt=\ln x+\frac1{10}\bigl(1-\cos\ln x\bigr)$. The integrand is $\frac1t+\frac1{10}\cdot\frac{\sin\ln t}t$, and $-\cos\ln t$ has the derivative $\frac{\sin\ln t}t$. The last term lies between $0$ and $\frac15$.
+
+  *Step 3.* The quotient $\frac{F(x)}x$ has no limit. For $x=e^{2\pi k+\pi/2}$ it is $1.1$, and for $x=e^{2\pi k+3\pi/2}$ it is $0.9$, for every integer $k\ge0$.
+
+  *Step 4.* A bounded error in the weighted sum does not imply that there is a limit. The function $F$ increases, as $\vartheta$ does, and by the second step its weighted integral is $\ln x$ up to a bounded error, as Mertens' theorem says of the primes. By the third step $F$ has no limit after division by $x$. So a proof that $\frac{\vartheta(x)}x$ has a limit has to use more about the primes than this. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.spread.waves
+requires:
+- atom: nt.spread.only-limit
+  capability: explain
+  reason: The last part compares the function with the sum of the logarithms of the primes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $F$ is strictly increasing.
+  title: The function increases
+- id: s2
+  output: We have $\int_1^x\frac{F(t)}{t^2}\,dt=\ln x+\frac1{10}\bigl(1-\cos\ln x\bigr)$.
+  title: The integral
+- id: s3
+  output: The quotient $\frac{F(x)}x$ has no limit.
+  title: No limit
+- id: s4
+  output: A bounded error in the weighted sum does not imply that there is a limit.
+  title: What it shows
+  after:
+  - s2
+  - s3

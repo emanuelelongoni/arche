@@ -1,0 +1,78 @@
+id: nt.spread.only-limit.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: A sum with weights that knows the mean
+gist: Mertens' first theorem fixes a weighted sum over the primes up to a bounded error, and a constant excess or
+  deficit would make this sum grow at the wrong rate.
+body: |-
+  *The idea*
+
+  Mertens' theorem says that $\sum_{p\le n}\frac{\ln p}p$ is $\ln n$ up to a bounded error. If $\vartheta(m)$ were at least $1.01\,m$ from some point on, this sum would grow at least like $1.01\ln n$.
+
+  *The argument*
+
+  Put $M(n)=\sum_{p\le n}\frac{\ln p}p$ and $\vartheta(1)=0$.
+
+  *Step 1.* For every integer $n\ge1$ we have $M(n)=\dfrac{\vartheta(n)}{n+1}+\displaystyle\sum_{m=1}^n\frac{\vartheta(m)}{m(m+1)}$. For $n=1$ both sides are $0$. Going from $n-1$ to $n$, the right side changes by
+  $$\frac{\vartheta(n)}{n+1}-\frac{\vartheta(n-1)}n+\frac{\vartheta(n)}{n(n+1)}=\frac{\vartheta(n)-\vartheta(n-1)}n.$$
+  This is $\frac{\ln n}n$ if $n$ is a prime and $0$ otherwise, and $M(n)$ changes by the same amount.
+
+  *Step 2.* If $a>1$, then $\vartheta(x)\ge ax$ does not hold for all large $x$. Suppose that it holds for all $x\ge x_0$, where $x_0\ge2$ is an integer. All terms in the first step are at least $0$. So for $n\ge x_0$
+  $$M(n)\ge a\sum_{m=x_0}^n\frac1{m+1}\ge a\bigl(\ln n-1-\ln x_0\bigr),$$
+  because the sum is the harmonic sum up to $n+1$ minus that up to $x_0$, and [[nt.functions.harmonic-sum]] bounds both. By [[nt.functions.mertens-first]] $M(n)\le\ln n+4$. So $(a-1)\ln n\le4+a(1+\ln x_0)$ for all $n\ge x_0$, which is false for large $n$.
+
+  *Step 3.* If $b<1$, then $\vartheta(x)\le bx$ does not hold for all large $x$. We may suppose $0<b<1$, since for a smaller $b$ the inequality says more. Suppose that it holds for all $x\ge x_0$. Let $C$ be the sum of the terms with $m<x_0$ in the first step. Then for $n\ge x_0$
+  $$M(n)\le b+C+b\sum_{m=1}^n\frac1{m+1}\le b+C+b(1+\ln n).$$
+  By [[nt.functions.mertens-first]] $M(n)\ge\ln n-4$. So $(1-b)\ln n\le4+2b+C$ for all $n\ge x_0$, which is false for large $n$. This proves (a).
+
+  *Step 4.* If $\frac{\pi(x)\ln x}x$ tends to a real number $L$, then $L=1$. Let $0<\varepsilon<1$ and $x\ge2$. Each of the $\pi(x)$ primes contributes at most $\ln x$ to $\vartheta(x)$. Those larger than $x^{1-\varepsilon}$ contribute at least $(1-\varepsilon)\ln x$ each, and at most $x^{1-\varepsilon}$ primes are not larger. So
+  $$(1-\varepsilon)\ln x\,\bigl(\pi(x)-x^{1-\varepsilon}\bigr)\le\vartheta(x)\le\pi(x)\ln x.$$
+  Divide by $x$ and note that $\frac{\ln x}{x^\varepsilon}\to0$. If $L<1$, then the right inequality gives $\vartheta(x)\le\frac{1+L}2x$ for all large $x$, against (a). If $L>1$, choose $\varepsilon$ with $(1-\varepsilon)L>1$ and a number $a$ with $1<a<(1-\varepsilon)L$. The left inequality gives $\vartheta(x)\ge ax$ for all large $x$, against (a). $\blacksquare$
+
+  *Remarks*
+
+  This is not the prime number theorem. The quotient could rise above $1$ and fall below $1$ again and again without approaching anything. To exclude this is the work of the theorem [[nt.analytic.prime-number-theorem]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.only-limit
+requires:
+- atom: nt.functions.mertens-first
+  capability: apply
+  reason: The sum of the terms ln p over p differs from ln x by at most four.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: The harmonic sum lies between ln x and one more.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every integer $n\ge1$ we have $M(n)=\dfrac{\vartheta(n)}{n+1}+\displaystyle\sum_{m=1}^n\frac{\vartheta(m)}{m(m+1)}$.
+  title: Summation by parts
+- id: s2
+  output: If $a>1$, then $\vartheta(x)\ge ax$ does not hold for all large $x$.
+  title: Too many primes
+  after:
+  - s1
+- id: s3
+  output: If $b<1$, then $\vartheta(x)\le bx$ does not hold for all large $x$.
+  title: Too few primes
+  after:
+  - s1
+- id: s4
+  output: If $\frac{\pi(x)\ln x}x$ tends to a real number $L$, then $L=1$.
+  title: From one count to the other
+  after:
+  - s2
+  - s3
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: Mertens' theorem comes from calculating a factorial twice, and the two answers are compared here.
+  span: whole

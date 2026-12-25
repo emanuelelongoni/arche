@@ -1,0 +1,34 @@
+id: nt.spread.gap.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: Each of these numbers shares a prime with the product
+gist: The number j has a prime divisor that is at most k, and this prime divides the product as well.
+body: |-
+  *The argument*
+
+  *Step 1.* For $2\le j\le k$ the number $P+j$ is composite. By [[nt.primes.prime-divisor]] $j$ has a prime divisor $q$. Then $q\le j\le k$, so $q$ divides $P$ and $P+j$. Since $1<q\le j<P+j$, the number $P+j$ has a divisor other than $1$ and itself.
+
+  *Step 2.* We have $P\le4^k$. This is [[nt.primes.chebyshev-upper]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.gap
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Every number from two on has a prime divisor.
+- atom: nt.primes.chebyshev-upper
+  capability: apply
+  reason: It bounds the product of the primes up to k.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $2\le j\le k$ the number $P+j$ is composite.
+  title: The numbers are composite
+- id: s2
+  output: We have $P\le4^k$.
+  title: The product is not large

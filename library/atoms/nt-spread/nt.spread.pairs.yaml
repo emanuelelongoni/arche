@@ -1,0 +1,22 @@
+id: nt.spread.pairs
+kind: statement
+cluster: nt-spread
+status: draft
+title: The numbers up to 2n in pairs with prime sums
+gist: However large n is, the first 2n numbers can be matched so that the two numbers of each pair add up to a prime.
+body: |-
+  For every integer $n\ge1$ the numbers $1,2,\ldots,2n$ can be divided into $n$ pairs so that the sum of the two numbers in each pair is a prime.
+
+  For $n=5$ the pairs $\{1,10\},\{2,9\},\{3,8\},\{4,7\},\{5,6\}$ all have the sum $11$. For $n=4$ one can take $\{3,8\},\{4,7\},\{5,6\}$ with the sum $11$ and $\{1,2\}$ with the sum $3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: The statement speaks of prime numbers.
+relations:
+- relation: illuminates
+  target: nt.primes.bertrand
+  reason: One prime between a number and its double is used to build a complete matching.

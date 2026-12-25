@@ -1,0 +1,34 @@
+id: nt.spread.false-copy.witness
+kind: witness
+cluster: nt-spread
+status: draft
+title: One hundred and thirty-three
+gist: The number after the list with the single member thirteen is seven times nineteen.
+body: |-
+  *The example*
+
+  Let $Q=13$. Then $10Q+3=133=7\cdot19$, and its two prime divisors end in $7$ and $9$.
+
+  *Where the copy breaks*
+
+  Modulo $4$ the proof works because a product of numbers with the remainder $1$ has the remainder $1$ again [[nt.primes.mod-four]]. So a number with the remainder $3$ cannot be built from them. Modulo $10$ the other endings do not stay among themselves: $7\cdot9=63$ ends in $3$.
+
+  *What is true*
+
+  A number that ends in $3$ has a prime divisor that ends in $3$ or in $7$. The reason is that the endings $1$ and $9$ do stay among themselves.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.spread.false-copy
+requires:
+- atom: nt.primes.mod-four
+  capability: compare
+  reason: The proof there uses that the other odd class is closed under multiplication.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-copy-breaks
+  title: Where the copy breaks
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,47 @@
+id: x.nt.spread.eight.solution
+kind: solution
+cluster: nt-spread
+status: draft
+title: Three subgroups of order two
+gist: In a group in which every square is one, a single element generates at most two elements, so one class is
+  not enough.
+body: |-
+  *The answer*
+
+  In (a) the group has no single generator, in (b) one takes the subgroup with one element, and in (c) the subgroup of the squares.
+
+  *The argument*
+
+  *Step 1.* At least two of the classes $3,5,7$ modulo $8$ contain infinitely many primes. The units modulo $8$ are $1,3,5,7$, and the squares $1,9,25,49$ are all $1$ modulo $8$. If at most one of the classes $3,5,7$ contained infinitely many primes, then this class, together with the class of $1$, would generate a subgroup with at most two elements. By part (b) of [[nt.spread.outside]] the subgroup has four elements.
+
+  *Step 2.* For $m\ge3$ infinitely many primes are not $1$ modulo $m$. The class of $-1$ is a unit different from $1$, so $H=\{1\}$ is a proper subgroup of the units, and part (a) of [[nt.spread.outside]] applies.
+
+  *Step 3.* For an odd prime $q$ infinitely many primes are not congruent to a square modulo $q$. The squares of units form a subgroup $H$ of the units modulo $q$, since a product of squares is a square. By [[nt.reciprocity.half]] it contains only half of the units. So $H$ is proper, and part (a) of [[nt.spread.outside]] gives infinitely many primes whose class is a unit and not a square. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.spread.eight
+requires:
+- atom: nt.spread.outside
+  capability: apply
+  reason: The classes with infinitely many primes generate the group, and there are infinitely many primes outside
+    each proper subgroup.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Only half of the classes that are not zero are squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At least two of the classes $3,5,7$ modulo $8$ contain infinitely many primes.
+  title: Part (a)
+- id: s2
+  output: For $m\ge3$ infinitely many primes are not $1$ modulo $m$.
+  title: Part (b)
+- id: s3
+  output: For an odd prime $q$ infinitely many primes are not congruent to a square modulo $q$.
+  title: Part (c)

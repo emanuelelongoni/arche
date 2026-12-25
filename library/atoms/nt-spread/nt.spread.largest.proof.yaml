@@ -1,0 +1,60 @@
+id: nt.spread.largest.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: A power of five minus one is divisible by four
+gist: If five were the largest prime divisor, the number would be a power of five, and one less would contain the
+  factor two twice.
+body: |-
+  *The argument*
+
+  Write $Q_k=q_1q_2\cdots q_k$.
+
+  *Step 1.* The primes $q_1,q_2,\ldots$ are all different. If $q_{k+1}=q_j$ with $j\le k$, then this prime would divide both $Q_k$ and $Q_k+1$, and so it would divide $1$.
+
+  *Step 2.* For every $k\ge1$ the number $Q_k$ is even and not divisible by $4$. The factor $q_1$ is $2$. By the first step the other factors are primes different from $2$, so they are odd.
+
+  *Step 3.* No $q_k$ is equal to $5$. We have $q_1=2$, $q_2=3$ and $q_3=7$. Suppose that $q_{k+1}=5$ with $k\ge3$. Then $2$ and $3$ divide $Q_k$, so they do not divide $Q_k+1$. The largest prime divisor of $Q_k+1$ is $5$, so $5$ is its only prime divisor, and $Q_k+1=5^a$ with $a\ge1$. But $5^a-1$ is divisible by $5-1=4$. So $4$ divides $Q_k$, against the second step. $\blacksquare$
+
+  *Remarks*
+
+  The argument uses only that $2$ and $3$ come early. If one takes the smallest prime divisor instead, the sequence begins $2,3,7,43,13,53,5$, and $5$ is its seventh member.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.largest
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: A number from two on has a prime divisor.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: A number whose only prime divisor is five is a power of five.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The primes $q_1,q_2,\ldots$ are all different.
+  title: All members are different
+- id: s2
+  output: For every $k\ge1$ the number $Q_k$ is even and not divisible by $4$.
+  title: The prime two occurs once
+- id: s3
+  output: No $q_k$ is equal to $5$.
+  title: Five is never the largest
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Each $q_{k+1}$ is the largest prime divisor
+  used_in:
+  - s3
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: The exponent of two in the product is compared with that in a power of five minus one.
+  span:
+  - s3

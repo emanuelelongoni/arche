@@ -1,0 +1,49 @@
+id: nt.spread.eg-hundred
+kind: example
+cluster: nt-spread
+status: draft
+title: The primes in the middle of the hundredth row
+gist: The primes above ten in one binomial coefficient with thirty digits form a pattern of stripes that can be
+  written down without calculating it.
+body: |-
+  *The large primes*
+
+  Take $n=50$, so $2n=100$. The rule of [[nt.spread.stripes]] holds for the primes above $10$. The quotient $\lfloor\frac{100}p\rfloor$ is
+
+  - $1$ for $51\le p\le100$. All ten primes $53,59,61,67,71,73,79,83,89,97$ divide $\binom{100}{50}$.
+  - $2$ for $34\le p\le50$. The primes $37,41,43,47$ do not divide it.
+  - $3$ for $26\le p\le33$. The primes $29$ and $31$ divide it.
+  - $4$ for $21\le p\le25$. The prime $23$ does not divide it.
+  - $5$ for $17\le p\le20$. The primes $17$ and $19$ divide it.
+  - $7$ for $p=13$ and $9$ for $p=11$. Both divide it.
+
+  *The small primes*
+
+  For $2,3,5,7$ add $50+50$ in the base and count the carries [[nt.primes.kummer]]. In base $2$ we have $50=110010$ with three digits $1$, and doubling carries exactly at these places. In base $3$ it is $50=1212$, and doubling carries at all four places. In base $5$ it is $50=200$ and in base $7$ it is $50=101$, and doubling carries nowhere.
+
+  *The number*
+
+  Together
+  $$\binom{100}{50}=2^3\cdot3^4\cdot11\cdot13\cdot17\cdot19\cdot29\cdot31\cdot53\cdot59\cdot61\cdot67\cdot71\cdot73\cdot79\cdot83\cdot89\cdot97.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.spread.stripes
+  capability: apply
+  reason: It decides for each prime above ten whether it divides the coefficient.
+- atom: nt.primes.kummer
+  capability: apply
+  reason: Carries give the exponents of the small primes.
+relations:
+- relation: illuminates
+  target: nt.spread.stripes
+  reason: The case in which n is fifty is worked out.
+parts:
+- id: the-large-primes
+  title: The large primes
+- id: the-small-primes
+  title: The small primes
+- id: the-number
+  title: The number

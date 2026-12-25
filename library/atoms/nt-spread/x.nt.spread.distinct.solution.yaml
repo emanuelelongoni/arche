@@ -1,0 +1,47 @@
+id: x.nt.spread.distinct.solution
+kind: solution
+cluster: nt-spread
+status: draft
+title: An interval that grows by the next prime
+gist: If the sums of the first primes fill an interval that is at least as long as the next prime, then adding this
+  prime makes the interval longer without a hole.
+body: |-
+  *The answer*
+
+  In both parts these are $1$, $4$ and $6$.
+
+  *The argument*
+
+  Let $p_1<p_2<\cdots$ be the primes, so $p_5=11$ and $p_6=13$.
+
+  *Step 1.* The numbers $1,4,6$ are not sums of different primes, and $2,3,5$ and all numbers from $7$ to $19$ are sums of different primes from $2,3,5,7,11$. The sums of different primes that use only $2,3,5$ are $2,3,5,7,8,10$, and any other prime is larger than $6$. So $1,4,6$ are not possible. For the others take $7$, $3+5$, $2+7$, $3+7$, $11$, $5+7$, $2+11$, $3+11$, $3+5+7$, $5+11$, $2+3+5+7$, $7+11$, $3+5+11$.
+
+  *Step 2.* Let $k\ge5$ and $s\ge p_{k+1}$, and suppose that every number from $7$ to $6+s$ is a sum of different primes among $p_1,\ldots,p_k$. Then every number from $7$ to $6+s+p_{k+1}$ is a sum of different primes among $p_1,\ldots,p_{k+1}$. Adding $p_{k+1}$ to the sums that we have gives every number from $7+p_{k+1}$ to $6+s+p_{k+1}$. Since $p_{k+1}\le s$, this interval begins at $7+s$ or before, so no number is left out between the two intervals.
+
+  *Step 3.* Every integer from $7$ on is a sum of different primes. By the first step we can begin with $k=5$ and $s=13=p_6$. After one application of the second step we have $k+1$ primes and the length $s'=s+p_{k+1}\ge2p_{k+1}$. By [[nt.primes.bertrand]] there is a prime between $p_{k+1}$ and $2p_{k+1}$, so $p_{k+2}\le2p_{k+1}\le s'$. So the second step can be applied again and again, and the interval grows beyond every bound. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.spread.distinct
+requires:
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Each prime is less than twice the one before it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $1,4,6$ are not sums of different primes, and $2,3,5$ and all numbers from $7$ to $19$ are
+    sums of different primes from $2,3,5,7,11$.
+  title: The first interval
+- id: s2
+  output: Let $k\ge5$ and $s\ge p_{k+1}$, and suppose that every number from $7$ to $6+s$ is a sum of different
+    primes among $p_1,\ldots,p_k$.
+  title: The interval grows
+- id: s3
+  output: Every integer from $7$ on is a sum of different primes.
+  title: The next step is possible

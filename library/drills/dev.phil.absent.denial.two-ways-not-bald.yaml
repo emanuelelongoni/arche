@@ -1,0 +1,161 @@
+owner: dev.phil.absent.denial.two-ways-not-bald
+piles:
+- name: three
+  title: One, no other, and so
+  show: 2
+  place: after "Both solutions are odd, but there are two"
+  note: '*Count first.* Before you look at the property, find out how many things fit the description. If it is not exactly
+    one, you are done.'
+  items:
+  - id: dev.phil.absent.denial.two-ways-not-bald/which-are-true
+    marks: {purpose: three-claims, capability: apply, about: [logic.descriptions.the], needs: [], world: whole numbers,
+      load: 2, belief: A sentence about the F is true if everything that is F is G.}
+    form: choice
+    many: true
+    question: Read "the $F$ is $G$" as "exactly one element is $F$, and it is $G$". Speak of the whole numbers $\dots, -2,
+      -1, 0, 1, 2, \dots$ Which of these sentences are true?
+    options:
+    - The even prime number is smaller than $3$.
+    - The number with the square $9$ is odd.
+    - The smallest whole number greater than $0$ is odd.
+    - The prime number between $24$ and $28$ is odd.
+    notes:
+    - ''
+    - How many numbers have the square $9$?
+    - ''
+    - Which number would this be?
+    answer:
+    - 0
+    - 2
+    explanation: The only even prime number is $2$, and $2 < 3$. The smallest whole number greater than $0$ is $1$, and
+      it is odd. Two whole numbers have the square $9$, namely $3$ and $-3$, so the second sentence is false, although both
+      are odd. Between $24$ and $28$ there is no prime number, since $25$, $26$ and $27$ are not prime, so the last sentence
+      is false too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWaysNotBald.lean
+      declaration: Arche.Drills.Items.TwoWaysNotBald.which_are_true
+      scope: 'In the integers, negative ones included, the first and the third sentence are true and the second and the
+        fourth are false. The reasons of the explanation are proved too: 2 is the only even prime number, exactly 3 and
+        -3 have the square 9 and both are odd, 1 is the smallest integer greater than 0, and 25, 26 and 27 are not prime.
+        That "whole numbers" includes the negative ones is a reading of the words.'
+  - id: dev.phil.absent.denial.two-ways-not-bald/three-lamps
+    marks: {purpose: three-claims, capability: apply, about: [logic.descriptions.the, logic.descriptions.denials], needs: [],
+      world: lamps, load: 2, belief: The two denials say the same.}
+    form: numbers
+    question: Three lamps stand in a row. Each is off, or shines red, or shines green, so there are $3 \cdot 3 \cdot 3 =
+      27$ states of the row. Read "the $F$ is $G$" as "exactly one is $F$, and it is $G$". In how many states is each sentence
+      true?
+    rows:
+    - The lamp that is on is green.
+    - Exactly one lamp is on, and it is not green.
+    - It is not so that exactly one lamp is on and that it is green.
+    answer:
+    - 3
+    - 3
+    - 24
+    explanation: For the first sentence one chooses the lamp that is on, and it must be green, while the other two are off.
+      That is $3$ states. The second sentence claims too that exactly one lamp is on, and that it is not green, so it is
+      red. That is again $3$ states. The third sentence is true exactly if the first is false, so in $27 - 3 = 24$ states.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWaysNotBald.lean
+      declaration: Arche.Drills.Items.TwoWaysNotBald.three_lamps
+      scope: Of the 27 states of the row, the three sentences are true in 3, 3 and 24. The first is true exactly where one
+        lamp is green and the others are off, the second exactly where one is red and the others are off, and the third
+        exactly where the first is false.
+- name: denials
+  title: Which denial?
+  show: 2
+  place: after the proof about the two denials
+  note: '*Not opposites after all.* If two sentences are false together, neither is the denial of the other. Often there
+    is a claim that both of them make, and it is this claim that fails.'
+  items:
+  - id: dev.phil.absent.denial.two-ways-not-bald/what-follows
+    marks: {purpose: when-denials-agree, capability: apply, about: [logic.descriptions.denials], needs: [], world: any properties,
+      load: 2, belief: 'If the king is not bald, there is a king.'}
+    form: choice
+    question: 'For certain properties $F$ and $G$ of the elements of a set this is known: the sentence "exactly one element
+      is $F$, and it is not $G$" is false, and the sentence "it is not so that exactly one element is $F$ and that it is
+      $G$" is true. What follows?'
+    options:
+    - Exactly one element is $F$, and it is $G$.
+    - No element is $F$.
+    - No element is $F$, or at least two elements are.
+    - No element is $G$.
+    notes:
+    - Then the second sentence would be false.
+    - Could there also be two?
+    - ''
+    - Take $F$ true of nothing, and look at $G$.
+    answer: 2
+    explanation: If exactly one element were $F$, it would be $G$ or not $G$. In the first case the second sentence would
+      be false, and in the second case the first sentence would be true. So it is not so that exactly one element is $F$.
+      It is open whether there is none or whether there are several, and nothing follows about $G$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWaysNotBald.lean
+      declaration: Arche.Drills.Items.TwoWaysNotBald.what_follows
+      scope: For all properties of the elements of any set, the narrow denial is false and the wide denial is true if and
+        only if no element is F or at least two are. The first option is then false, and examples show that the second and
+        the fourth do not follow. If no element is F, what is known holds for every G.
+  - id: dev.phil.absent.denial.two-ways-not-bald/false-step
+    marks: {purpose: when-denials-agree, capability: explain, about: [logic.descriptions.denials], needs: [], world: real
+        numbers, load: 2, belief: To deny a sentence with "and" one denies the last part.}
+    form: fault
+    question: Somebody wants to prove for each real number $a$ that exactly one real number has the square $a$. Which is
+      the first line that does not follow from the lines before?
+    lines:
+    - 'Let $S$ be this sentence: exactly one real number $x$ has the square $a$, and $x < 10$.'
+    - $S$ is true or $S$ is false.
+    - If $S$ is false, then exactly one real number $x$ has the square $a$, and it is not smaller than $10$.
+    - So in both cases exactly one real number has the square $a$.
+    answer: 2
+    explanation: That $S$ is false does not tell which part of it fails. It may be that not exactly one real number has
+      the square $a$. This is what happens for $a = -1$ and for $a = 4$, and in fact for every $a \ne 0$. The line puts
+      the "not" into the second part of $S$ only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWaysNotBald.lean
+      declaration: Arche.Drills.Items.TwoWaysNotBald.false_step
+      scope: 'For real numbers a: the second line always holds; the third does not follow and is false for a = -1 and a
+        = 4, and in fact for every a except 0; the fourth follows from the lines before it. If S is false, then not exactly
+        one real number has the square a, or exactly one has and it is not smaller than 10. That the first line only introduces
+        a name is left to the reader.'
+- name: scope
+  title: Then or now?
+  show: 1
+  place: after "is hard to avoid"
+  note: '*Look twice.* Find the person now, and then find the person of each year. Only after that ask what the sentence
+    says about them.'
+  items:
+  - id: dev.phil.absent.denial.two-ways-not-bald/the-director
+    marks: {purpose: inside-or-outside, capability: explain, about: [logic.descriptions.the], needs: [], world: everyday
+        sentences, load: 1, belief: 'A sentence has one meaning, and only the facts decide.'}
+    form: choice
+    question: 'A school has had three directors: Mr Alt until 2010, Mrs Berg until 2020, and since then Mrs Cramer. Mr,
+      Mrs and the names tell who is a man and who is a woman. Somebody says: "The director has always been a woman." Which
+      is right?'
+    options:
+    - It is true, whether one looks for the director once, now, or anew at each time.
+    - It is true if one looks for the director once, now, and false if one looks anew at each time.
+    - It is false if one looks for the director once, now, and true if one looks anew at each time.
+    - It is false, whether one looks for the director once, now, or anew at each time.
+    notes:
+    - Who was director just before 2010?
+    - ''
+    - Who is director now?
+    - What is said of Mrs Cramer, if one looks once?
+    answer: 1
+    explanation: If the phrase stands outside of "always", one looks for the director first, and this is Mrs Cramer. She
+      has always been a woman, so the sentence is true. If it stands inside, one looks for the director anew at each time,
+      and before 2010 one finds Mr Alt. So the sentence is false.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoWaysNotBald.lean
+      declaration: Arche.Drills.Items.TwoWaysNotBald.the_director
+      scope: 'With three persons and time as a real line, a start before 2010 and a present from 2020 on: looked for once,
+        now, the sentence is true, and looked for anew at each time from the start to now it is false, so the other three
+        options are wrong. Mrs Cramer is the only director now, and before 2010 the only one is Mr Alt. That each person
+        is a woman at all times or at none is built into the model, and that the English sentence has these two readings
+        is left to judgement.'

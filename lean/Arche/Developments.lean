@@ -2060,3 +2060,8 @@ import Arche.Developments.PercentsAdd.Claim5
 import Arche.Developments.PercentsAdd.Claim6
 import Arche.Developments.PercentsAdd.Claim7
 import Arche.Developments.PercentsAdd.Claim8
+import Arche.Developments.TwoWaysNotBald.Claim1
+import Arche.Developments.TwoWaysNotBald.Claim2
+import Arche.Developments.TwoWaysNotBald.Claim3
+import Arche.Developments.TwoWaysNotBald.Claim4
+import Arche.Developments.TwoWaysNotBald.Claim5

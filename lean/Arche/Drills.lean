@@ -436,3 +436,4 @@ import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Items.TwoWaysNotBald

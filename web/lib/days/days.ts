@@ -78,9 +78,9 @@ export const POSTS: Record<PostId, Post> = {
     family: "play",
     title: "Every window switches its neighbours too. Can you light the whole house?",
     say: "Press a window. Its light changes, and so do the lights above, below and beside it.",
-    read: { href: "/read/dev.lin.dual.transpose.all-lamps-on", text: "Read why it always works" },
+    read: { href: "#story", text: "Read the story" },
     ways: [
-      way(ON, "dev.lin.dual.second.baskets-and-prices", "square", "Why does only the second dual come for free?", "The proof looks at the lamps through measurements. Here the measurements are measured."),
+      way(ON, "dev.lin.dual.transpose.all-lamps-on", "square", "What does a map become among the measurements?", "The house again, with the whole reason why a plan always exists."),
       way(UNDER, "dev.lin.systems.obstruction.no-solution", "landings", "What prevents a system from being solvable?", "Nobody has to find a plan if one can show that nothing stands in its way."),
       way(ALIKE, "dev.comb.graphs.eulerian.every-line-once", "bridges", "When can one walk along every line exactly once?", "There, too, only odd and even count."),
     ],

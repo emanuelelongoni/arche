@@ -28,7 +28,7 @@ For comparison, a study of Mathlib found that [50.9% of its dependencies cross t
 ## What did not hold up
 
 - **Open squares as predictions.** The functor test does better than chance, but most of the 54 needs that were not carried along are no omissions. Of the ones looked at, many only say that two proofs go different ways. It finds places to look, and may not add links by itself.
-- **Choosing proofs to remove circles.** It was a hope, and it removes 2 of 44.
+- **Choosing proofs to remove circles.** It was a hope. It removes 2 of the 44 links that were left out, and it opens 5 of the 44 circles if the link in the other direction may go instead.
 - **One foundation underneath.** Archē's order is an order of understanding. Set theory comes first in a foundation and not in a course, and the list of axioms that Lean prints mostly shows the habits of its library.
 - **The levels as dimensions.** Levels 0 to 6 are sizes. A treatise is no arrow between inquiries, so higher category theory says nothing about them.
 

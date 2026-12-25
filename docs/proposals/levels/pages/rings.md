@@ -196,16 +196,113 @@ The trunk: rings one can compute in.
 
 ### What may go wrong when one adds and multiplies?
 
-1. **Which laws survive in matrices, functions and residues?** 11 atoms.
-2. **How are a subring and its identity recognised?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings)
-3. **What rings do sequences form?** 11 atoms.
-4. **What does a one-sided inverse allow?** 11 atoms.
-   - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings) · [What do adding, shuffling and turning have in common?](groups.md#group-laws)
-5. **What is the characteristic?** 10 atoms.
-6. **What does a finite ring know by counting?** 9 atoms.
-7. **What can be said from one side only?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What does a finite ring know by counting?](#first-rings)
+Multiplying by an element $a$ is an additive map of the ring to itself. That $a$ can be cancelled says that this map is injective, and that one can divide by $a$ says that it is onto. Nothing in the laws of a ring gives either. In a finite ring the two come to the same thing, and even a few zero divisors keep the ring small. In an infinite ring they can come apart, on one side only, and over a field this happens in essentially one way. The element $1$ is watched in the same manner: how often it must be added to itself to give $0$ governs the whole addition, and a part of the ring may have a one of its own.
+
+*What belongs here.* A reading belongs if it asks what a single element of a ring does when one multiplies or adds with it: whether it can be cancelled, undone, or used up. That a ring falls into pieces belongs with products, primes and factors belong with factorisation, and what all ideals together say belongs with spectra and radicals.
+
+1. **How many numbers have the square one?** 5 atoms.
+   - *Answer:* In an integral domain only $1$ and $-1$, because there everything except $0$ can be cancelled. In other rings there may be four or infinitely many. The step that fails is always the same, a product that is zero although neither factor is. If $2$ can be inverted, each solution $x$ gives the element $e=\frac12(1+x)$ with $e^2=e$, and each such $e$ comes from one solution.
+   - *Opening:* On a clock with eight hours $1$, $3$, $5$ and $7$ all have the square $1$, since $9$, $25$ and $49$ leave the remainder $1$. Among the $2\times2$ matrices there is one for every real $t$, with the rows $(t,\,1-t^2)$ and $(1,\,-t)$. At school there were two.
+   - *Afterwards the reader can* find all square roots of one modulo a small number, and say why a list of two is not complete
+   - *Afterwards the reader can* decide for an element of $\mathbb Z/n$, of a product or of a ring of functions whether it can be cancelled, inverted, both or neither
+   - *Afterwards the reader can* name the step in the solution of an equation that needs a domain
+   - *Afterwards the reader can* turn a square root of one into an idempotent and back, and say what the inverse of two is needed for
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): What a ring is, that it need not commute, and that each element acts on the ring by multiplication.
+   - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): A polynomial over a field has at most as many roots as its degree. Here one sees which law of a field this uses.
+   - *Helped by* [When can a map be undone?](logic.md#maps): Injective and surjective maps, and which of them can be undone.
+   - *Leads to* [What does a map to two colours detect?](topology.md#connected): The equation $f^2=1$, asked for the continuous real functions on a space with at least one point, has exactly two solutions if and only if the space is connected. This is a theorem, proved in the problem on pieces of a space.
+   - *Leads to* [What inside a ring shows that it is a product?](#split-ring): An element with $e^2=e$ that commutes with everything cuts the ring into two factors, by [[ring.split.product]]. So in a commutative ring in which $2$ has an inverse, square roots of one are ways to cut the ring in two.
+   - *Leads to* [What does a finite ring know by counting?](#first-rings): Among the continuous functions some can be cancelled and not inverted. Can this happen among finitely many elements?
+   - *For the writer:* Zero is not called a zero divisor in this inquiry. Say it once, here. The wrong turn is the school solution $(x-1)(x+1)=0$, "so one factor is zero". Let the reader write it, test it with $x=3$ modulo $8$, where $2\cdot4=0$, and find the word "so". Then say cancelling with maps: $x\mapsto ax$ is injective exactly if $a$ kills only $0$. The table to build has the columns "can be cancelled" and "can be inverted": $2$ in $\mathbb Z$ (yes, no), $3$ modulo $8$ (yes, yes), $2$ modulo $8$ (no, no). In a commutative ring the fourth line, inverted and not cancelled, stays empty. It returns on the page about one-sided inverses. The proof that teaches most is the one for continuous functions: a single zero is not seen by the algebra, an interval of zeros is. The picture shows two bumps over disjoint intervals, whose product is zero, beside the function $x-m$ that crosses zero once. For the continuous functions one needs only that a continuous function which is not zero at a point is not zero nearby. The problem x.ring.cancel.connected closes the page, for readers who know what an open set is. The idea of an idempotent is met here for the first time in this tree.
+2. **What does a finite ring know by counting?** 5 atoms.
+   - *Answer:* That whatever can be cancelled can be inverted, on both sides, even if the ring does not commute. So each element other than $0$ is a unit or a zero divisor. Zero divisors, in turn, cannot be few in a large ring: if there are exactly $n\ge1$ of them on one side, the ring is finite and has at most $(n+1)^2$ elements.
+   - *Opening:* Someone tells you only this about a ring: exactly two of its elements are zero divisors. Then it has at most nine elements. Nobody said that the ring was finite, and the integers, which are infinitely many, have no zero divisors at all.
+   - *Afterwards the reader can* prove that an element of a finite ring which can be cancelled on one side is a unit
+   - *Afterwards the reader can* bound the size of a ring by its zero divisors, and find rings that reach the bound
+   - *Afterwards the reader can* list the units and the zero divisors of $\mathbb Z/n$ and say when it is a field
+   - *Afterwards the reader can* say what finiteness is used for, and what replaces it for matrices over a field
+   - *Needs* [How many numbers have the square one?](#first-rings): Zero divisors, units, and the map $x\mapsto ax$ that is injective when $a$ can be cancelled.
+   - *Helped by* [Which subgroups are kernels?](groups.md#homs): All nonempty fibres of an additive map have the size of its kernel. The page can prove this in a line.
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The same count for the cosets of a subgroup.
+   - *Leads to* [What does equal dimension buy?](linear.md#dimension): For a linear map from a space of finite dimension to itself, injective and surjective are again the same, now by counting a basis. So in a ring that is a space of finite dimension over a field and whose multiplication is linear in each factor, each element other than $0$ is a unit or a zero divisor on both sides. The proof is the same, with [[lin.dimension.injective-iff-surjective]] in place of the count.
+   - *Leads to* [Why is a finite division ring commutative?](fields.md#finite-fields): Counting knows more than this page shows. If every element other than $0$ of a finite ring with $1\ne0$ has an inverse, then the ring commutes, by [[ring.witt.wedderburn]].
+   - *Leads to* [What if $ab=1$, but $ba$ is not $1$?](#first-rings): Without finiteness $ab=1$ need not give $ba=1$.
+   - *For the writer:* The wrong turn is to look for a counterexample to the bound: take a large ring and add one small accident, as in $\mathbb Z\times\mathbb Z/2$, where $(0,1)(2,0)=(0,0)$. It fails at once, because $(0,1)$ also kills $(4,0)$, $(6,0)$ and so on. Let the reader discover that this failure is the proof: from $ab=0$ follows $(ya)b=0$ for every $y$. Then count. The elements $y$ with $ya=0$ are few, and the products $ya$ are few, and the ring is as large as the product of the two numbers. The proof uses left zero divisors only, and the order of the factors matters, so do not write it for commutative rings and add "similarly". The picture is $\mathbb Z/9$ in three columns over $0$, $3$ and $6$, for the map $x\mapsto3x$: kernel and image are the same three numbers, and the bound is reached. The proof that $\mathbb Z/n$ is a field exactly for primes uses that $\gcd(a,n)=1$ gives $ax+ny=1$. The problem x.ring.cancel.four-elements belongs to the next page.
+3. **What does the number one know about addition?** 5 atoms.
+   - *Answer:* Almost everything. If $1$ added to itself $c$ times gives $0$, then so does every element, since $c\,r=(c1)r$. The least such $c\ge1$, or $0$ if there is none, is the characteristic. In a domain it is $0$ or a prime. It decides which additions can belong to a ring with a one at all, and if the number $n$ of elements is not divisible by the square of a prime, it leaves no choice: the ring is $\mathbb Z/n$.
+   - *Opening:* Two angles can be added: a third of a turn and three quarters of a turn make a twelfth, since full turns do not count. Nobody ever multiplies two angles. Has nobody thought of it, or is it impossible? Two lines show that no multiplication with a one can follow the usual rules, and the culprit is the half turn.
+   - *Afterwards the reader can* find the characteristic of a ring, also of a product, and say what it says about each element
+   - *Afterwards the reader can* prove that some groups are not the addition of any ring with a one
+   - *Afterwards the reader can* show that a ring with $6$, $10$ or $30$ elements is a ring of residues, and find the four rings with $4$ elements
+   - *Afterwards the reader can* explain why a finite field has a prime characteristic
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): The integers act on every abelian group, and the distributive laws.
+   - *Needs* [How many numbers have the square one?](#first-rings): Integral domains, for the characteristic of a domain.
+   - *Helped by* [When do the powers of an element come back?](groups.md#order-of-element): The characteristic is the order of the element $1$ for the addition, if this order is finite.
+   - *Helped by* [What does a finite ring know by counting?](#first-rings): The bound by zero divisors is used in the last part of the problem on rings with four elements.
+   - *Leads to* [Which questions about all groups does one group answer?](categories.md#best-solution): There is exactly one ring homomorphism from the integers to any ring, $k\mapsto k1$, and the characteristic says what it sends to zero. The integers are an initial object among the rings.
+   - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): A finite field contains the $p$ multiples of $1$ and is a vector space over them. So the number of its elements is a power of $p$, by [[ring.multiple.field-size]].
+   - *Leads to* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $3$ a formula is right that costs a mark at school.
+   - *For the writer:* Begin with the angles, measured as parts of a turn: $\frac13+\frac34=\frac{13}{12}$, which is $\frac1{12}$. Suppose there were a multiplication with a one. The one is an angle, so it can be halved, $1=u+u$. Let $t$ be the half turn. Then $t=t\cdot1=t(u+u)=tu+tu=(t+t)u=0u=0$. Which demand can be dropped? Without a one, the product that is always zero satisfies all other laws. This is the wrong turn to take on purpose: "one could at least define some product". Say rings have a one here. The proof that teaches most is the one for squarefree $n$: each prime factor of $n$ is the order of some element (Cauchy's theorem for abelian groups, quoted), and the one has to kill this element too. The picture is the circle of angles with the half turn marked, and beside it the additive group of four elements that carries three rings. The problem x.ring.cancel.four-elements closes the page. Its answer to (b) counts $\mathbb Z/4$ and three rings on the pairs of bits, one of which is a field. Lagrange's theorem is quoted in the form that $n$ times any element of a group with $n$ elements is zero.
+4. **When is the power of a sum the sum of the powers?** 4 atoms.
+   - *Answer:* Fix the characteristic $m\ge2$ and an exponent $n\ge2$. The formula $(a+b)^n=a^n+b^n$ holds for all elements of all commutative rings of this characteristic exactly when $m$ is a prime and $n$ is a power of it. In characteristic $0$ it never holds for $n\ge2$. In a single ring it may hold by accident.
+   - *Opening:* Everybody has once written $(a+b)^3=a^3+b^3$ and lost a mark. On a clock with three hours it is right. On a clock with six hours it is right too, although $6$ is not a prime: $1+4=5$, and $5^3=125$ leaves $5$, just as $1+64=65$ does.
+   - *Afterwards the reader can* prove that taking $p$-th powers respects sums in every commutative ring of prime characteristic $p$
+   - *Afterwards the reader can* derive Fermat's little theorem from it
+   - *Afterwards the reader can* tell a law from an accident by putting a letter in place of a number
+   - *Afterwards the reader can* find the greatest common divisor of the inner numbers in any row of Pascal's triangle
+   - *Needs* [What does the number one know about addition?](#first-rings): The characteristic, and the multiples of $1$.
+   - *Needs* [Do its values determine a polynomial?](#polynomial-choices): A polynomial is more than the function it defines, and two polynomials are equal if their coefficients are.
+   - *Helped by* [In how many ways can one choose?](combinatorics.md#counting-means): The binomial coefficients as numbers of subsets.
+   - *Leads to* [How is a large prime found and certified?](computation.md#share-secret): By [[nt.computation.aks-identity]] a number $n\ge2$ is a prime exactly if $(X+1)^n=X^n+1$ holds for polynomials with coefficients modulo $n$. A test for large primes begins with this sentence, and has to avoid calculating all the coefficients.
+   - *Leads to* [What do the orbits of Frobenius count?](fields.md#finite-fields): In a finite field of characteristic $p$ taking $p$-th powers respects sums and products and can be undone. So it is a symmetry of the field, and it leaves exactly the $p$ multiples of $1$ alone.
+   - *Leads to* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field): In an infinite field of characteristic $p$ taking $p$-th powers respects sums too, but it need not be onto. The elements that it misses make the difference between perfect fields and others.
+   - *For the writer:* Two guesses to make and to break. "It holds when $n$ is the characteristic": modulo $4$, $(1+1)^4=0$ and $1+1=2$. "It needs a prime": modulo $6$ the exponent $3$ works. The second is an accident, since every number has the same remainder modulo $6$ as its cube. The page turns when a letter takes the place of the number: $(X+1)^3=X^3+3X^2+3X+1$, and $3$ is not zero modulo $6$. The proof of the theorem has three uses of coefficients. Show the first two in the text, and the last one, that $p^2$ never divides the whole row, in a fold. The picture is Pascal's triangle with the numbers marked that are not divisible by $3$: the rows $3$ and $9$ are empty except for their ends. Close with x.ring.cancel.binomial-gcd and x.ring.cancel.fermat. Its last part shows where commuting is used.
+5. **What if $ab=1$, but $ba$ is not $1$?** 4 atoms.
+   - *Answer:* Then $a$ has infinitely many right inverses, and $1-ba$ measures what is lost. Over a field all such pairs look alike: $a$ and $b$ generate a ring in which one calculates as with the two shifts of a sequence, whatever they were. So this cannot happen among square matrices over a field, nor in a finite ring.
+   - *Opening:* Take $3x^2+5$. Integrate from $0$, and then differentiate: nothing has happened. Differentiate first and then integrate from $0$, and the $5$ is gone. So for polynomials $D$ after $J$ is the identity and $J$ after $D$ is not. The constant of integration is hidden in the ring element $1-JD$.
+   - *Afterwards the reader can* calculate with words in $a$ and $b$ when $ab=1$
+   - *Afterwards the reader can* write down infinitely many right inverses of an element that has two
+   - *Afterwards the reader can* prove that $ab=1$ gives $ba=1$ in finite rings and for square matrices over a field
+   - *Afterwards the reader can* read a coefficient off a sum by multiplying with $1-ba$ on both sides
+   - *Needs* [How many numbers have the square one?](#first-rings): Cancelling and zero divisors, now with a left and a right side.
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): The linear maps of a space form a ring, and in a product the right factor acts first.
+   - *Helped by* [What does a finite ring know by counting?](#first-rings): There the two sides cannot come apart, and one sees what finiteness did.
+   - *Helped by* [When can a map be undone?](logic.md#maps): For maps of sets, having a one-sided inverse means to be injective or to be onto.
+   - *Helped by* [When does a family give every vector exactly one name?](linear.md#basis): Linear independence, for the last theorem.
+   - *Helped by* [Why are area and slope inverse to each other?](analysis.md#riemann-integral): Why integrating and then differentiating gives the function back.
+   - *Leads to* [What does one isometry generate?](analysis.md#operator-algebras): Coburn's theorem [[ana.cstar.coburn]] says the same of an isometry that is not onto, for algebras closed under limits. The two statements have one form, and the algebra here does not prove the analysis there.
+   - *Leads to* [When can one map be computed from another?](linear.md#rank): A linear map that is onto has a right inverse, and one that is injective has a left inverse. In finite dimension the two kinds of map differ in the shape of their matrices, and for square matrices they are the same.
+   - *Leads to* [What does finite generation give?](#noetherian): In a ring in which every increasing chain of right ideals stops, $ab=1$ gives $ba=1$. This is the last problem of the page.
+   - *For the writer:* The wrong turn is a calculation: $(ba)(ba)=b(ab)a=ba$, "so $ba=1$". In a group one cancels $ba$ and is finished. Here one may not cancel. Let the reader find what stands in the way, $e=1-ba$, and collect what one knows of it: $e^2=e$, $ae=0$, $eb=0$. These three equations do all the work of the page. Write products of maps with the right factor first, as before, and say so again, since $ab$ and $ba$ are the subject. An algebra over a field $K$ is a ring that is also a vector space over $K$ such that scalars may be moved through a product; define it in two lines. The picture is a ladder: $b$ climbs one rung, $a$ descends one, and on the lowest rung $a$ falls off to $0$. With the rungs $x^k/k!$ these are literally $J$ and $D$. For the theorem show the reading of one coefficient first on an example such as $2+3ba+5b^2a$, multiplied by $e$ on both sides. The number of right inverses comes in three cases, none, one, or infinitely many, and the reader should be asked before they are told. The problem x.ring.cancel.matrix-units closes the page.
+6. **When can one divide by $1-a$?** 5 atoms.
+   - *Answer:* When the sum $1+a+a^2+\cdots$ has a meaning, for example because some power of $a$ is zero, or because in a power series each coefficient is a finite sum. And even where the sum has no meaning it can suggest the right inverse, which one then checks by multiplying out. In this way one finds that $1-ab$ and $1-ba$ are units together.
+   - *Opening:* A matrix with a hundred rows and columns has $2$ on the diagonal and $1$ everywhere else. Its inverse can be found in the head: subtract $\frac1{101}$ from every entry of the identity matrix. Where does the $101$ come from?
+   - *Afterwards the reader can* invert $1-a$ when a power of $a$ is zero, and a power series whose first coefficient is a unit
+   - *Afterwards the reader can* count the paths in a network without closed paths by inverting a matrix
+   - *Afterwards the reader can* invert one plus a column times a row
+   - *Afterwards the reader can* show that $AB$ and $BA$ have the same eigenvalues other than $0$, and say what is different about $0$
+   - *Needs* [What if $ab=1$, but $ba$ is not $1$?](#first-rings): The products $ab$ and $ba$ can differ, and $ab$ may be a unit when $ba$ is not.
+   - *Needs* [What does it mean that a ring acts?](#ring-actions): Matrices over a ring.
+   - *Helped by* [What happens to objects when their series are multiplied?](combinatorics.md#series-memory): What the product of two power series is.
+   - *Helped by* [When can one get from every point to every other?](combinatorics.md#graph-means): Graphs, here with a direction on each edge.
+   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): A recursion with constant coefficients says that a series times $1-(\ldots)$ is a polynomial. Dividing solves it, as for the ways to climb a staircase.
+   - *Leads to* [What can one do in a space whose points are maps?](analysis.md#operators): For bounded linear maps of a complete normed space the sum converges if the norm of $a$ is less than one, and then it is the inverse of $1-a$. Here no size is needed, only that the sum stops.
+   - *Leads to* [What happens if the digits go on to the left?](numbers.md#approximations): Modulo $2^k$ the element $2$ has a power that is zero. So $1+2+4+\cdots+2^{k-1}$ is the inverse of $1-2$, that is, $-1$. In the numbers with infinitely many digits to the left the endless sum is $-1$.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): If $A$ is invertible, $BA=A^{-1}(AB)A$ is $AB$ in another basis. This page finds what is left when $A$ is not invertible. For square matrices over a field $AB$ and $BA$ still have the same eigenvalues other than $0$.
+   - *For the writer:* One method in four places, so keep one sentence visible: guess with the series, prove by multiplying out. The wrong turn is to believe the series. With $J$ the matrix of ones, $1-J+J^2-J^3+\cdots$ has entries that swing without end, for $J^2=100J$. Regroup it all the same: $J$ is a column times a row, and in the other order the product is the number $100$. So the bracket in the middle is $1-100+100^2-\cdots$, which "is" $\frac1{101}$. This guess is wrong as a statement on sums and right as a formula, and two lines prove it. Order of the page: a power that is zero, first as numbers modulo $32$, then for paths; series; then the series that has no meaning. The proof that teaches most is the last. The picture is the small network with four points and its three paths from $1$ to $4$, beside the matrix whose powers list them by length. The statement ring.noncomm.unit-one-minus is borrowed from the inquiry on radicals, which uses it for its own purpose. Eigenvalues are used only in one problem. The problem x.ring.cancel.stairs joins the matrix and the series.
+7. **Can a part of a ring have another one?** *(tangent)* 4 atoms.
+   - *Answer:* Yes. The elements that can serve as a one for some part are exactly those with $e^2=e$, and the largest part that $e$ serves is $eRe$. In a domain only $0$ and $1$ are left. A part may also have no one at all, and one can be added from outside.
+   - *Opening:* Multiply an even number by $6$ and look at the last digit: $6\cdot2=12$, $6\cdot4=24$, $6\cdot8=48$. The last digit does not change. So among the even remainders modulo ten, $6$ is the one. Among the even remainders modulo eight no number does this.
+   - *Afterwards the reader can* test whether a subset is a subring, with the same one or with another
+   - *Afterwards the reader can* find the one of the multiples of $d$ modulo $n$, or show that there is none
+   - *Afterwards the reader can* recognise $eRe$ among matrices and among functions
+   - *Afterwards the reader can* add a one to a system that has none
+   - *Needs* [How many numbers have the square one?](#first-rings): Elements with $e^2=e$, and why they cannot be cancelled.
+   - *Helped by* [What can one still do when only remainders are kept?](numbers.md#division): Dividing by a number modulo another number.
+   - *Leads to* [What inside a ring shows that it is a product?](#split-ring): If $e$ commutes with everything, then $eRe=Re$ is not only a part but a factor of the ring, by [[ring.split.product]].
+   - *Leads to* [What can be added to a space to make it compact?](topology.md#compact): The sequences with limit zero, with a one added, are the convergent ones. If the natural numbers get one more point at infinity, to which they converge, then these are the continuous functions on the larger space. Here this is checked for one space, and the page there says what adding a point does in general.
+   - *Leads to* [When does a group algebra fall apart?](#semisimple): In the ring of a finite group over a field, idempotents cut out the pieces, and these pieces are found with characters.
+   - *For the writer:* It starts from the first page, from the elements with $e^2=e$, and comes back before the split of a ring as a product. The spine does not need it. The wrong turn is "$e\cdot e=e=e\cdot1$, cancel $e$, so $e=1$". The reader has learnt on the first page to stop at the word cancel: $6\cdot5=0$ modulo ten. The proof that teaches most shows that the sequences with limit zero have no one: test the candidate on the sequence that is $1$ at one place and $0$ elsewhere, for every place, and it is forced to be $1,1,1,\dots$. The picture is a ladder of the sequences $1$, then $1,1$, then $1,1,1$, continued by zeros. Each is a one for more sequences, and none is a one for all. The problem x.ring.cancel.adjoin-one closes the page.
 
 <a id="kill"></a>
 
@@ -338,13 +435,13 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 4. **When do two polynomials share a root?** 11 atoms.
    - *Needs, traced:* [What is a polynomial ring for?](#kill)
 5. **Which values determine a polynomial?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What can be said from one side only?](#first-rings) · [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials)
+   - *Needs, traced:* [How many numbers have the square one?](#first-rings) · [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials)
 6. **What can be divided when the coefficients form only a ring?** 8 atoms.
    - *Needs, traced:* [How does division with remainder make every ideal principal?](#unique-factorisation)
 7. **How is an integer polynomial factored by hand?** *(tangent)* 8 atoms.
    - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
 8. **How are repeated factors removed?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](#first-rings) · [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When do two polynomials share a root?](#polynomials)
+   - *Needs, traced:* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When do two polynomials share a root?](#polynomials)
 
 <a id="gaussian"></a>
 
@@ -353,7 +450,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 1. **Which primes stay prime?** 17 atoms.
    - *Needs, traced:* [What is a prime, and what is only irreducible?](#unique-factorisation)
 2. **Which quadratic rings allow division?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [What can be said from one side only?](#first-rings)
+   - *Needs, traced:* [How many numbers have the square one?](#first-rings)
 
 ## Rings as spaces
 
@@ -439,7 +536,7 @@ An ideal as a place and a ring as the functions there.
 2. **When does a factorisation lift?** 5 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](numbers.md#approximations)
 3. **What does a power series look like near a zero?** 4 atoms.
-   - *Needs, traced:* [What is a completion?](#completion) · [What rings do sequences form?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
+   - *Needs, traced:* [What is a completion?](#completion) · [When can one divide by $1-a$?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
    - *Needs, traced:* [When does a factorisation lift?](#completion)
 5. **What does a complete ring contain?** *(tangent)* 2 atoms.

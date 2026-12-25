@@ -350,7 +350,7 @@ Objects that become matrices over a larger field.
 ### Which objects become the same over a larger field?
 
 1. **What does a form of an object look like?** 4 atoms.
-   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [How does one recognise a category of algebras?](categories.md#monads) · [What does an extension look like from inside itself?](#symmetric-extension) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [What is a tensor?](linear.md#tensors)
+   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [How does one recognise a category of algebras?](categories.md#monads) · [What does an extension look like from inside itself?](#symmetric-extension) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [How many products does a tensor need?](linear.md#tensors)
 2. **Which rings are finite sets with a symmetry?** *(bridge)* 5 atoms.
-   - *Needs, traced:* [What is a tensor?](linear.md#tensors)
+   - *Needs, traced:* [How many products does a tensor need?](linear.md#tensors)
    - Joins: [When does a ring come apart as a product, and how can one tell from inside?](rings.md#split-ring) · [What makes an extension symmetric?](#symmetric-extension)

@@ -14,7 +14,7 @@ assumes:
   - {atom: grp.foundations.commuting-coprime-orders, capability: apply}
 ---
 
-There is only one group with $15$ elements, the cyclic one. Here and below, isomorphic groups count as one. The same is true for $33$, $35$ and $51$. But there is more than one group with $21$ elements, and with $39$ and $55$.
+There is only one group with $15$ elements, the cyclic one, if isomorphic groups count as one. The same is true for $33$, $35$ and $51$. But there is more than one group with $21$ elements, and with $39$ and $55$.
 
 :::pause
 All these numbers are products of two different odd primes. What do $21$, $39$ and $55$ have that the others have not?

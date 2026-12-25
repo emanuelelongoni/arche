@@ -2,8 +2,11 @@ id: cat.bidual.invertible
 kind: statement
 cluster: cat-bidual
 status: draft
-body: When V is finite-dimensional, E_V is a linear isomorphism V → V**. For every finite basis
-  B it equals J_(B*) ∘ J_B.
+title: A finite-dimensional space is its own second dual
+gist: Each functional on the measurements is the evaluation at exactly one vector.
+body: Let $V$ be a vector space of finite dimension over a field. Then the evaluation $E_V\colon V\to V^{**}$ is
+  an isomorphism. If $B$ is a basis of $V$, $B^*$ is the dual basis of $V^*$, and $J_B\colon V\to V^*$ and $J_{B^*}\colon
+  V^*\to V^{**}$ are the matchings of a basis with its dual basis, then $E_V=J_{B^*}\circ J_B$.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: invertible

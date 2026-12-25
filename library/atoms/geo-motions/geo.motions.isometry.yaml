@@ -1,0 +1,27 @@
+id: geo.motions.isometry
+kind: statement
+cluster: geo-motions
+status: draft
+title: Maps that keep distances are affine
+gist: One asks only that distances stay the same, and finds that lines, parallels, midpoints and right angles stay,
+  too.
+body: |-
+  Let $X$ and $Y$ be Euclidean spaces with the directions $V$ and $W$, and let $f:X\to Y$ be a map with $|f(P)f(Q)|=|PQ|$ for all points $P,Q$ of $X$. Then $f$ is affine, and its linear part $L$ satisfies $L(v)\cdot L(w)=v\cdot w$ for all $v,w\in V$.
+
+  Such a map is called an *isometry*. It is injective. If $X=Y$ has finite dimension, it is bijective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: It says what the distance of two points is.
+- atom: geo.affine.map
+  capability: read
+  reason: It says what an affine map and its linear part are.
+relations:
+- relation: generalises
+  target: geo.plane.isometry
+  reason: There both spaces are $\mathbb R^n$, and the map is given by an orthogonal matrix. Here the second space
+    may be larger, and the dimensions may be infinite.

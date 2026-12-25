@@ -1,0 +1,65 @@
+id: lin.nearest.gram.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: Expand both arguments
+gist: Everything follows from the values at pairs of basis vectors, and a missing vector is a relation between rows
+  or columns.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $b(v,w)=x^{\mathsf T}Gy$, and every matrix belongs to exactly one form. Linearity in both arguments gives $b(v,w)=\sum_{i,j}x_iy_jb(e_i,e_j)$. So $G$ determines $b$. Conversely, for a given matrix $G$ the formula $x^{\mathsf T}Gy$ is linear in $x$ and in $y$, and its value at $e_i,e_j$ is the entry of $G$ at $(i,j)$.
+
+  *Step 2.* In the second basis the Gram matrix is $P^{\mathsf T}GP$. Its entry at $(i,j)$ is $b$ of the $i$-th and the $j$-th vector of the second basis. By step 1 this is $p_i^{\mathsf T}Gp_j$, where $p_i$ and $p_j$ are columns of $P$. An invertible matrix on the left maps the space of columns bijectively to the new one, and by transposing the same holds for rows on the right. So the rank stays the same. By the product rule and $\det P^{\mathsf T}=\det P$ we have $\det(P^{\mathsf T}GP)=(\det P)^2\det G$.
+
+  *Step 3.* The conditions in (c) hold. If $b$ is symmetric, then $b(e_i,e_j)=b(e_j,e_i)$. Conversely let $G^{\mathsf T}=G$. A number is its own transpose, so $x^{\mathsf T}Gy=(x^{\mathsf T}Gy)^{\mathsf T}=y^{\mathsf T}Gx$. If $b$ is alternating, then $b(e_i,e_i)=0$ and $b(e_j,e_i)=-b(e_i,e_j)$. Conversely, let $G$ have these properties. In $b(v,v)=\sum_{i,j}x_ix_jb(e_i,e_j)$ the terms with $i=j$ are $0$, and the terms for $(i,j)$ and $(j,i)$ cancel.
+
+  *Step 4.* The four conditions in (d) are equivalent. A vector $v$ has $b(v,w)=0$ for all $w$ exactly when the row $x^{\mathsf T}G$ is $0$, which is a relation between the rows of $G$. A vector $w$ has $b(v,w)=0$ for all $v$ exactly when $Gy=0$, which is a relation between the columns. So the second condition says that the rows are independent, and the third that the columns are. Since the row rank is the column rank, each of them says that $G$ has rank $n$, that is, that $G$ is invertible. The linear maps $V\to K$ are the maps $w\mapsto r\,y$ for a row $r$, and different rows give different maps. So the last condition says that $x^{\mathsf T}G=r$ has exactly one solution for each $r$. This holds if $G$ is invertible. Conversely, if it holds, then $x^{\mathsf T}G=0$ only for $x=0$, which is the second condition. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.nearest.gram
+requires:
+- atom: lin.pivot.unit
+  capability: read
+  reason: Know invertible matrices over a field.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute the determinant of a product.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Pass from dependent rows to dependent columns, and see that invertible factors keep the rank.
+- atom: lin.nearest.form
+  capability: apply
+  reason: Expand a form in both arguments.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $b(v,w)=x^{\mathsf T}Gy$, and every matrix belongs to exactly one form.
+  title: The matrix gives the form
+- id: s2
+  output: In the second basis the Gram matrix is $P^{\mathsf T}GP$.
+  title: Change of basis
+  after:
+  - s1
+- id: s3
+  output: The conditions in (c) hold.
+  title: Symmetric and alternating
+  after:
+  - s1
+- id: s4
+  output: The four conditions in (d) are equivalent.
+  title: Nothing is perpendicular to everything
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Forms.lean
+  declaration: Arche.Lessons.First.L2Nearest.Forms.gram_matrix
+  scope: 'Parts (a), (b), (c) and (d) for a space with a basis of n ≥ 0 vectors over any field, characteristic 2
+    included. The proof follows the four steps: both arguments are expanded in the basis, the second Gram matrix
+    is read off from the columns of P, the terms for (i,j) and (j,i) cancel, and a vector perpendicular to everything
+    is a relation between the rows or between the columns of G. That the row rank is the column rank, that invertible
+    factors keep the rank, and that independent columns mean an invertible matrix are taken from Mathlib.'

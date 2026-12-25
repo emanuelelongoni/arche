@@ -2,8 +2,10 @@ id: lin.channels.spectral
 kind: statement
 cluster: channels
 status: draft
-body: A normal operator on any finite-dimensional complex inner product space admits an orthonormal
-  eigenbasis.
+title: A normal operator has an orthonormal basis of eigenvectors
+gist: One direction of the spectral theorem for normal operators.
+body: Let $T$ be a normal operator on a complex inner product space $V$ of finite dimension. Then $V$ has an orthonormal
+  basis whose vectors are eigenvectors of $T$.
 source:
   path: library/sources/L.p314-317.eigenbasis.json
   part: spectral
@@ -12,8 +14,7 @@ references:
 requires:
 - atom: lin.channels.normal
   capability: read
-  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
-    product space.
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner product space.
 - atom: lin.channels.basis
   capability: read
   reason: Interpret an orthonormal basis of eigenvectors and the diagonal entries.

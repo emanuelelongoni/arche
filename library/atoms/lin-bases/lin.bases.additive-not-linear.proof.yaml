@@ -1,0 +1,66 @@
+id: lin.bases.additive-not-linear.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Choose the values on a basis over the rational numbers
+gist: One and the square root of two are independent over the rational numbers, so their images can be chosen.
+body: |-
+  *The idea*
+
+  Over $\mathbb Q$ the numbers $1$ and $\sqrt2$ are independent. A $\mathbb Q$-linear map can send them where one wants, and such a map respects sums.
+
+  *The argument*
+
+  *Step 1.* The numbers $1$ and $\sqrt2$ are independent over $\mathbb Q$. Let $a+b\sqrt2=0$ with $a,b\in\mathbb Q$. If $b\ne0$, then $\sqrt2=-\frac ab$ would be rational. So $b=0$, and then $a=0$.
+
+  *Step 2.* There is a $\mathbb Q$-linear map $f\colon\mathbb R\to\mathbb R$ with $f(1)=1$ and $f(\sqrt2)=0$. By [[lin.coords.between]], with the independent set $\{1,\sqrt2\}$ inside the spanning set $\mathbb R$, there is a basis of $\mathbb R$ over $\mathbb Q$ that contains $1$ and $\sqrt2$. By [[lin.maps.extension]] there is a linear map that sends $1$ to $1$ and all other members of the basis to $0$.
+
+  *Step 3.* The map $f$ respects sums, and there is no $c$ with $f(x)=cx$ for all $x$. It respects sums because it is linear over $\mathbb Q$. If $f(x)=cx$, then $c=f(1)=1$ and $f(\sqrt2)=\sqrt2\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  The basis comes from Zorn's lemma, and no formula for $f$ is given. A map $\mathbb R\to\mathbb R$ that respects sums and is continuous is always $x\mapsto cx$, since it agrees with $x\mapsto f(1)x$ at all rational numbers, and every real number is a limit of rational numbers.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.additive-not-linear
+requires:
+- atom: lin.coords.between
+  capability: apply
+  reason: Complete two independent numbers to a basis of $\mathbb R$ over $\mathbb Q$.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Prescribe the values on that basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The numbers $1$ and $\sqrt2$ are independent over $\mathbb Q$.
+  title: Two independent numbers
+- id: s2
+  output: There is a $\mathbb Q$-linear map $f\colon\mathbb R\to\mathbb R$ with $f(1)=1$ and $f(\sqrt2)=0$.
+  title: The map
+  after:
+  - s1
+- id: s3
+  output: The map $f$ respects sums, and there is no $c$ with $f(x)=cx$ for all $x$.
+  title: It is not a multiple
+  after:
+  - s2
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: Two independent real numbers become the first two members of a basis over $\mathbb Q$.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Maps.lean
+  declaration: Arche.Lessons.First.L1Bases.Maps.additive_not_linear
+  scope: One map f that respects sums, is no multiple of the identity and has f(1) = 1 and f(√2) = 0, by completing
+    {1, √2} to a basis of ℝ over ℚ as in the prose. The remark that a continuous map that respects sums is x ↦ f(1)x
+    is the separate theorem continuous_additive.

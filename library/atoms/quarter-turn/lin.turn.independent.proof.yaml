@@ -2,6 +2,8 @@ id: lin.turn.independent.proof
 kind: proof
 cluster: quarter-turn
 status: draft
+title: A shortest relation becomes shorter
+gist: Apply the operator to a relation and subtract a multiple of it, and one term is lost.
 body: |-
   *Idea.* Take a linear relation that involves as few of the vectors as possible. The operator multiplies its terms by different scalars, so the relation and its image can be combined to remove exactly one term. What is left is a shorter relation, and it is still not trivial.
 
@@ -22,7 +24,9 @@ body: |-
 
   *Step 5: the shorter relation is not trivial.* The set $I \setminus \lbrace r \rbrace$ has fewer elements than $I$, so it is not dependent, and every coefficient in (2) is zero. By step 3 there is an index $j \in I$ with $j \ne r$. For it, $c_j(\lambda_j - \lambda_r) = 0$. But $c_j \ne 0$ by step 2, and $\lambda_j - \lambda_r \ne 0$ because the eigenvalues are distinct. A product of two nonzero elements of a field is not zero, so this is a contradiction. Hence the family $v_1, \dots, v_m$ is linearly independent. $\blacksquare$
 
-  *Where the hypotheses enter.* That the eigenvectors are nonzero is used only in step 3. It is what guarantees that a term survives the cancellation. That the eigenvalues are distinct is used only in step 5, where it keeps the coefficient of that term nonzero. Linearity of $T$ is used in step 4, to apply $T$ term by term. The choice in step 1 takes the place of an induction on $m$: it says that all smaller sets of indices are independent, which is what an induction hypothesis would supply. No basis of $V$ is chosen, so the dimension of $V$ plays no part.
+  *Remarks*
+
+  That the eigenvectors are nonzero is used only in step 3. It is what guarantees that a term survives the cancellation. That the eigenvalues are distinct is used only in step 5, where it keeps the coefficient of that term nonzero. Linearity of $T$ is used in step 4, to apply $T$ term by term. The choice in step 1 takes the place of an induction on $m$: it says that all smaller sets of indices are independent, which is what an induction hypothesis would supply. No basis of $V$ is chosen, so the dimension of $V$ plays no part.
 source:
   path: library/sources/L.p175-178.independent.json
   part: independent.proof
@@ -32,12 +36,11 @@ proves: lin.turn.independent
 requires:
 - atom: lin.turn.eigen
   capability: apply
-  reason: Use that each eigenvector is nonzero in step 3 and that T multiplies it by its eigenvalue in step
-    4.
+  reason: Use that each eigenvector is nonzero in step 3 and that T multiplies it by its eigenvalue in step 4.
 - atom: lin.coords.basis
   capability: apply
-  reason: Turn failure of independence into a relation whose coefficients are not all zero, and conclude
-    independence at the end.
+  reason: Turn failure of independence into a relation whose coefficients are not all zero, and conclude independence
+    at the end.
 - atom: lin.maps.linear
   capability: apply
   reason: Apply T to the relation term by term in step 4.
@@ -46,20 +49,19 @@ requires:
   reason: Cancel a nonzero scalar in step 3, and scale and subtract relations in step 4.
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: Step 1 chooses a dependent set of indices with the fewest elements, and step 5 contradicts that
-    choice.
+  citation: Step 1 chooses a dependent set of indices with the fewest elements, and step 5 contradicts that choice.
 lean:
   path: lean/Arche/Lessons/Linear/IndependentEigenvectors.lean
   declaration: Arche.Lessons.Linear.IndependentEigenvectors.eigenvectors_independent
-  scope: The full statement, for a linear operator on a vector space of any dimension over any field and
-    every finite indexed family of eigenpairs with pairwise distinct eigenvalues, m = 0 and m = 1 included.
-    The predicate Dependent is the word dependent of the proof. The haves choose, nonzero, two, cancel and
-    conclude are the five steps in order. Inside cancel, mapped is the image of the relation under T, scaled
-    is its multiple by λᵣ and diff is their difference before the zero term is dropped.
+  scope: The full statement, for a linear operator on a vector space of any dimension over any field and every finite
+    indexed family of eigenpairs with pairwise distinct eigenvalues, m = 0 and m = 1 included. The predicate Dependent
+    is the word dependent of the proof. The haves choose, nonzero, two, cancel and conclude are the five steps in
+    order. Inside cancel, mapped is the image of the relation under T, scaled is its multiple by λᵣ and diff is
+    their difference before the zero term is dropped.
 steps:
 - id: choose
-  output: A dependent set of indices I with the fewest elements, and a relation on it whose coefficients
-    are not all zero.
+  output: A dependent set of indices I with the fewest elements, and a relation on it whose coefficients are not
+    all zero.
   technique: tech.choose-an-extremal-object
 - id: nonzero
   output: Every coefficient of this relation is nonzero, since a zero term could be dropped.
@@ -70,14 +72,17 @@ steps:
   after:
   - choose
 - id: cancel
-  output: Applying T and subtracting λᵣ times the relation removes the term of index r and multiplies each
-    other coefficient by λᵢ − λᵣ.
+  output: Applying T and subtracting λᵣ times the relation removes the term of index r and multiplies each other
+    coefficient by λᵢ − λᵣ.
   after:
   - choose
 - id: conclude
-  output: The shorter relation has only zero coefficients, yet at an index j ≠ r its coefficient cⱼ(λⱼ −
-    λᵣ) is nonzero.
+  output: The shorter relation has only zero coefficients, yet at an index j ≠ r its coefficient cⱼ(λⱼ − λᵣ) is
+    nonzero.
   after:
   - nonzero
   - two
   - cancel
+parts:
+- id: remarks
+  title: Remarks

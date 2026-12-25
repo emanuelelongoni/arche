@@ -2,6 +2,8 @@ id: lin.cyclic.annihilator
 kind: definition
 cluster: cyclic-spaces
 status: draft
+title: The annihilator of a vector
+gist: The polynomials in an operator that send one given vector to zero.
 body: |-
   Let $T$ be a linear operator on a vector space $V$ over a field $K$, and let $v \in V$. A polynomial $p \in K[x]$ *annihilates* $v$ when $p(T)v = 0$. The *annihilator* of $v$ is the set of all such polynomials:
   $$\operatorname{ann}(v) = \lbrace p \in K[x] : p(T)v = 0 \rbrace.$$
@@ -19,5 +21,5 @@ requires:
 relations:
 - relation: contrasts-with
   target: lin.maps.annihilator
-  reason: That annihilator is a set of linear functionals vanishing on a set of vectors. This one is a set
-    of polynomials, and it depends on an operator.
+  reason: That annihilator is a set of linear functionals vanishing on a set of vectors. This one is a set of polynomials,
+    and it depends on an operator.

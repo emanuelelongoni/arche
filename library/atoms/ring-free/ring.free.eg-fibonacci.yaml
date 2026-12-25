@@ -1,0 +1,70 @@
+id: ring.free.eg-fibonacci
+kind: example
+cluster: ring-free
+status: draft
+title: One computation, carried out in four rings
+gist: The powers of X modulo X² − X − 1 contain the Fibonacci numbers, and every element with s² = s + 1 in any
+  ring has its powers computed at once.
+body: |-
+  Let $F_0=0$, $F_1=1$ and $F_{n+1}=F_n+F_{n-1}$ for $n\ge1$. So the sequence begins $0,1,1,2,3,5,8,13,21,34,55,89$.
+
+  *One computation*
+
+  For every $n\ge1$ there is a polynomial $q_n\in\mathbb Z[X]$ with
+  $$X^n=F_nX+F_{n-1}+q_n\cdot(X^2-X-1).$$
+  For $n=1$ take $q_1=0$. If it holds for $n$, multiply by $X$ and replace $X^2$ by $X+1+(X^2-X-1)$. This gives $X^{n+1}=(F_n+F_{n-1})X+F_n+(Xq_n+F_n)(X^2-X-1)$.
+
+  Now let $S$ be any ring and $s\in S$ with $s^2=s+1$. The integers have exactly one homomorphism to $S$, and its values commute with $s$. So there is a homomorphism $\mathbb Z[X]\to S$ with $X\mapsto s$, and it gives
+  $$s^n=F_ns+F_{n-1}\qquad(n\ge1).$$
+
+  *Real numbers*
+
+  The numbers $\alpha=\frac{1+\sqrt5}2$ and $\beta=\frac{1-\sqrt5}2$ satisfy $s^2=s+1$. Subtracting $\beta^n=F_n\beta+F_{n-1}$ from $\alpha^n=F_n\alpha+F_{n-1}$ gives $F_n=\dfrac{\alpha^n-\beta^n}{\sqrt5}$.
+
+  *Matrices*
+
+  The matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ satisfies $A^2=\begin{pmatrix}2&1\\1&1\end{pmatrix}=A+1$, where $1$ is the identity matrix. So $A^n=\begin{pmatrix}F_n+F_{n-1}&F_n\\F_n&F_{n-1}\end{pmatrix}=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$.
+
+  *Residues modulo 11*
+
+  In $\mathbb Z/11$ both $4$ and $8$ satisfy $s^2=s+1$, because $16=5=4+1$ and $64=9=8+1$ there. So $8^n-4^n=4F_n$. Since $4^5=1024=1$ and $8^{10}=(8^5)^2=(-1)^2=1$, the residue of $4F_n$ does not change if $n$ grows by $10$. The same holds for $F_n$, since $3\cdot4=1$. Indeed $F_{10}=55=0$ and $F_{11}=89=1$ modulo $11$.
+
+  *Maps on sequences*
+
+  Let $V$ be the abelian group of all integer sequences $(a_0,a_1,\ldots)$ with $a_{n+2}=a_{n+1}+a_n$ for all $n\ge0$, and let $D:V\to V$ drop the first entry. Then $D^2=D+1$ in $\operatorname{End}(V)$. So $D^n=F_nD+F_{n-1}$, and the first entry on both sides gives $a_n=F_na_1+F_{n-1}a_0$ for every such sequence and all $n\ge1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.free.universal
+  capability: apply
+  reason: Substitute an element of any ring for X in an identity between integer polynomials.
+- atom: comb.count.fibonacci
+  capability: recognise
+  reason: Recognise the recursion of the Fibonacci numbers.
+relations:
+- relation: illuminates
+  target: ring.free.universal
+  reason: An identity between polynomials is an instruction that every ring can carry out.
+- relation: illuminates
+  target: mod.operator.structure
+  reason: Sequences form a module over the polynomials through the shift.
+parts:
+- id: one-computation
+  title: One computation
+- id: real-numbers
+  title: Real numbers
+- id: matrices
+  title: Matrices
+- id: residues-modulo-11
+  title: Residues modulo 11
+- id: maps-on-sequences
+  title: Maps on sequences
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Fibonacci.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Fibonacci.fibonacci
+  scope: 'All five sections: the identity in ℤ[X] by the induction of the prose, its transport to every ring by
+    the certified ring.free.universal, and the formulas for real numbers, for the integer matrix A, modulo 11 with
+    the period 10, and for the integer sequences through the map D. The numbers F_n are Mathlib''s Nat.fib, with
+    the recursion and the listed values checked.'

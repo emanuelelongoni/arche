@@ -1,0 +1,72 @@
+id: x.lin.pivot.smaller-index.solution
+kind: solution
+cluster: pivots
+status: draft
+title: Count what two rows of ones have in common
+gist: The matrix is the product of two triangles filled with ones.
+body: |-
+  *The answer*
+
+  (a) $M=LU$, where $L$ has the entry $1$ on and below the diagonal, $U$ has the entry $1$ on and above it, and all other entries are $0$. (b) $\det M=1$. (c) By $n-1$.
+
+  *The argument*
+
+  *Step 1.* If $L$ has the entry $1$ at $(i,j)$ for $j\le i$ and $U$ has the entry $1$ at $(i,j)$ for $i\le j$, and all other entries are $0$, then $LU=M$. The entry of $LU$ at $(i,j)$ is $\sum_k l_{ik}u_{kj}$. A term is $1$ if $k\le i$ and $k\le j$, and otherwise $0$. So the sum counts the numbers $k$ from $1$ to the smaller of $i$ and $j$. Elimination finds these factors: subtract the first row from all others, and what is left in the lower right is the same kind of matrix with one row less. So one goes on in the same way, and every multiplier is $1$.
+
+  *Step 2.* The determinant of $M$ is $1$. The determinant of a triangular matrix, upper or lower, is the product of its diagonal entries. Both factors have ones there, so $\det M=\det L\cdot\det U=1$.
+
+  *Step 3.* If the corner entry $n$ of $M$ is replaced by $c$, then the determinant becomes $c-n+1$, and it is $0$ exactly for $c=n-1$. Let $U'$ be $U$ with the corner entry $1$ replaced by $1+c-n$. In the product $LU'$ this entry is only used at the position $(n,n)$, since column $n$ of $L$ is zero above its last entry. There the sum becomes $(n-1)+(1+c-n)=c$. So $LU'$ is the new matrix, and its determinant is the product of the diagonal entries of $U'$, which is $1+c-n$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+solves: x.lin.pivot.smaller-index
+requires:
+- atom: lin.pivot.lu
+  capability: apply
+  reason: Check the shapes of the two factors.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Compute an entry of the product as a sum over $k$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Multiply the determinants of $L$ and $U$.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Compute the determinants of triangular matrices.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L$ has the entry $1$ at $(i,j)$ for $j\le i$ and $U$ has the entry $1$ at $(i,j)$ for $i\le j$, and
+    all other entries are $0$, then $LU=M$.
+  title: Find the factors
+- id: s2
+  output: The determinant of $M$ is $1$.
+  title: Compute the determinant
+  after:
+  - s1
+- id: s3
+  output: If the corner entry $n$ of $M$ is replaced by $c$, then the determinant becomes $c-n+1$, and it is $0$
+    exactly for $c=n-1$.
+  title: Change the corner
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s3
+- hypothesis: The entries lie in a field.
+  used_in: []
+  note: Only additions and multiplications are used, so the factorisation holds over the integers as well.
+lean:
+  path: lean/Arche/Lessons/Linear/SmallerIndex.lean
+  declaration: Arche.Lessons.Linear.SmallerIndex.smallerIndex
+  scope: All three parts for every field and every n ≥ 1, with the shape of LU from Pivots.lean; indices start at
+    zero, so the corner is the position n - 1, and n and n - 1 are read in the field. The lemmas count, product
+    and factors are step 1, det_smaller is step 2, and corner_product and det_corner are step 3, with the changed
+    factor U' of the prose. The companion theorem four is the display for n = 4, and eliminate is one round of the
+    elimination in step 1; that repeating the round yields exactly L and U is not formalised separately.

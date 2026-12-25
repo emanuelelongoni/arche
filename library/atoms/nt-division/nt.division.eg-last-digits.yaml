@@ -1,0 +1,43 @@
+id: nt.division.eg-last-digits
+kind: example
+cluster: nt-division
+status: draft
+title: The last two digits of two large powers
+gist: The powers of seven are found with Euler's theorem, and those of two need the modulus to be split first.
+body: |-
+  *A base that is coprime to the modulus*
+
+  What are the last two digits of $7^{2027}$? We calculate modulo $100$. We have $\varphi(100)=\varphi(4)\varphi(25)=2\cdot20=40$, and $7$ and $100$ are coprime. So $7^{40}\equiv1\pmod{100}$, and $2027=50\cdot40+27$ gives $7^{2027}\equiv7^{27}\pmod{100}$. Moreover $7^4=2401\equiv1\pmod{100}$, and $27=6\cdot4+3$. So $7^{2027}\equiv7^3=343\equiv43\pmod{100}$. The last two digits are $43$.
+
+  This also shows that $\varphi(m)$ need not be the least exponent that works. Here $4$ is enough.
+
+  *A base that is not*
+
+  What are the last two digits of $2^{2027}$? Euler's theorem does not apply to $2$ modulo $100$, and no power of $2$ with a positive exponent is congruent to $1$ modulo $100$, because it is even. Split the modulus into $4\cdot25$. Modulo $4$ the power is $0$. Modulo $25$ the base is coprime to the modulus, and $\varphi(25)=20$. From $2027=101\cdot20+7$ we get $2^{2027}\equiv2^7=128\equiv3\pmod{25}$.
+
+  The numbers from $0$ to $99$ with remainder $3$ modulo $25$ are $3,28,53,78$, and only $28$ is divisible by $4$. By [[grp.products.crt-congruences]] the two remainders determine the class modulo $100$. So the last two digits are $28$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Reduce the exponent when the base is coprime to the modulus.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Put the remainders modulo 4 and modulo 25 together again.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Calculate the values 40 and 20 of Euler's function.
+parts:
+- id: a-base-that-is-coprime-to-the-modulus
+  title: A base that is coprime to the modulus
+- id: a-base-that-is-not
+  title: A base that is not
+lean:
+  path: lean/Arche/Lessons/First/W8Division/CongruenceExamples.lean
+  declaration: Arche.Lessons.First.W8Division.CongruenceExamples.last_digits
+  scope: 'Both parts. For 7^2027: φ(100) = 40 from the product and prime power rules, 7^40 ≡ 1 by Euler, 7^4 ≡ 1
+    and the result 43. For 2^2027: no positive power of 2 is 1 modulo 100, φ(25) = 20, the remainders 0 modulo 4
+    and 3 modulo 25, the four candidates and the result 28.'

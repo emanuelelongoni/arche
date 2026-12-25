@@ -1,0 +1,28 @@
+id: lin.spectral.normal
+kind: statement
+cluster: lin-spectral
+status: draft
+title: The spectral theorem for normal operators
+gist: Over the complex numbers, exactly the operators that commute with their adjoint have an orthonormal basis
+  of eigenvectors.
+body: |-
+  Let $T$ be an operator on a complex inner product space $V$ of finite dimension. The following are equivalent.
+
+  (a) $T$ is normal, that is, $T^*T=TT^*$.
+
+  (b) $V$ has an orthonormal basis of eigenvectors of $T$.
+
+  (c) In every orthonormal basis in which the matrix of $T$ is upper triangular, this matrix is diagonal.
+
+  In particular all three hold if $T$ is self-adjoint, and also if $T^*T=1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.channels.normal
+  capability: read
+  reason: Know what a normal operator is.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know eigenvectors of an operator.

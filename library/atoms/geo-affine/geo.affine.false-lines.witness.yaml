@@ -1,0 +1,36 @@
+id: geo.affine.false-lines.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Complex conjugation of both coordinates
+gist: Conjugation respects sums and products, so it cannot be noticed by looking at lines.
+body: |-
+  Let $K=\mathbb C$ and $f(z,w)=(\overline z,\overline w)$. This is a bijection. The line $p+\mathbb Cv$ with $v\ne0$ is sent to the set of all $f(p)+\overline\lambda f(v)$ with $\lambda\in\mathbb C$. This is the line $f(p)+\mathbb Cf(v)$.
+
+  But $f$ is not affine. Since $f(0)=0$, it would be linear. But $f(i,0)=(-i,0)$ and $i\,f(1,0)=(i,0)$.
+
+  *What is true*
+
+  By [[geo.affine.lines]] a bijection that sends lines to lines is affine up to an automorphism of the field. So the claim holds for every field that has no automorphism except the identity, for example for $\mathbb R$. It fails for every other field with the same example: apply an automorphism to both coordinates.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-lines
+requires:
+- atom: geo.affine.map
+  capability: apply
+  reason: Test whether a map has a linear part.
+- atom: geo.affine.lines
+  capability: read
+  reason: It says that such automorphisms are the only reason for the claim to fail.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/LinesWitnesses.lean
+  declaration: Arche.Lessons.First.G1Affine.LinesWitnesses.conjugation
+  scope: 'Conjugation of both coordinates of the complex plane is a bijection, sends the line p + Kv onto the line
+    f(p) + Kf(v), and is not affine, so the claim is false. Also the last part: for a field with more than two elements
+    the claim holds if and only if the identity is its only automorphism, any other automorphism applied to both
+    coordinates is an example, and the claim holds for the real numbers.'

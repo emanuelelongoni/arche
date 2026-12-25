@@ -166,7 +166,7 @@ This was for finite $H$ and $K$. One can also see it without counting, and then 
 
 - When an argument works for a product $hk$, try it for $hgk$. Carry the argument through and see where $g$ enters. Here it changed $K$ into $gKg^{-1}$, and nothing else.
 - If a set is cut into pieces, ask whether something carries each piece to each other one. If nothing does, the pieces may differ in size, and you have to add.
-- A double coset can be seen in two ways through an action: as an orbit of $H \times K$ on the elements of $G$, or as the union of the cosets in one orbit of $H$ on the cosets of $K$. In the second picture there are fewer points to follow.
+- A double coset can be seen in two ways through an action: as an orbit of $H \times K$ on the elements of $G$, or as the union of the cosets in one orbit of $H$ on the cosets of $K$. If $G$ is finite and $K$ has more than one element, there are fewer points to follow in the second picture.
 
 ## Problems
 

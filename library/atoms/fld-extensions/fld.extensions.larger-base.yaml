@@ -1,0 +1,29 @@
+id: fld.extensions.larger-base
+kind: statement
+cluster: fld-extensions
+status: draft
+title: The degree of an element over a larger base
+gist: When more coefficients are allowed, the minimal polynomial can only lose factors, so the degree does not grow.
+body: |-
+  Let $K\subseteq M\subseteq L$ be fields, and let $a\in L$ be algebraic over $K$.
+
+  (a) The element $a$ is algebraic over $M$. Its minimal polynomial over $M$ divides its minimal polynomial over $K$ in the ring $M[X]$.
+
+  (b) $[M(a):M]\le[K(a):K]$.
+
+  (c) If $[M:K]$ is finite, then $[M(a):K]\le[M:K]\cdot[K(a):K]$.
+
+  The inequalities can be strict, and in (b) the smaller number need not divide the larger one. Let $c=\sqrt[3]2$ be the real root, let $\omega=e^{2\pi i/3}$ and $a=\omega c$. Over $K=\mathbb Q$ the minimal polynomial of $a$ is $X^3-2$. Over $M=\mathbb Q(c)$ we have
+  $$X^3-2=(X-c)(X^2+cX+c^2),$$
+  and $a$ is a root of the second factor, which has no root in $M$ since $M\subseteq\mathbb R$ and its discriminant is $-3c^2<0$. So the degree of $a$ is $3$ over $\mathbb Q$ and $2$ over $M$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: The statement compares minimal polynomials over two fields.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: It compares degrees over $M$ and over $K$.

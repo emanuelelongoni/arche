@@ -2,9 +2,12 @@ id: lin.turn.minimal
 kind: definition
 cluster: quarter-turn
 status: draft
-body: Substitute A for t and cI for each constant c. When a nonzero polynomial gives zero, the
-  minimal polynomial mA is the monic polynomial of smallest degree giving zero. Monic means leading
-  coefficient 1. Use the usual uniqueness of this polynomial.
+title: The minimal polynomial of a matrix
+gist: The monic polynomial of least degree that gives the zero matrix when the matrix is put in for the variable.
+body: |-
+  Let $A$ be a square matrix over a field $K$. To put $A$ into a polynomial means to replace $t$ by $A$ and each constant $c$ by $cI$. The *minimal polynomial* $\mu_A$ of $A$ is the monic polynomial of least degree that gives the zero matrix when $A$ is put in. *Monic* means that the leading coefficient is $1$.
+
+  Such a polynomial exists, because the powers of $A$ lie in a space of finite dimension and so are dependent. There is only one: the difference of two of them also gives the zero matrix and has a smaller degree. If it were not $0$, dividing it by its leading coefficient would give a monic polynomial of smaller degree.
 source:
   path: library/sources/L.p281-284.minimal.json
   part: minimal
@@ -13,5 +16,5 @@ references:
 requires: []
 annotations:
   entry:
-  - Assume matrix multiplication and elementary polynomial arithmetic. The worked checks use the
-    uniqueness criterion for monic annihilators of least degree.
+  - Assume matrix multiplication and elementary polynomial arithmetic. The worked checks use the uniqueness criterion
+    for monic annihilators of least degree.

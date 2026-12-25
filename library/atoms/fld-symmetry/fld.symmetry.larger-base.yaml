@@ -1,0 +1,33 @@
+id: fld.symmetry.larger-base
+kind: statement
+cluster: fld-symmetry
+status: draft
+title: What remains of the symmetry over a larger base
+gist: When the base of a Galois extension grows, the extension stays Galois, and its group becomes the subgroup
+  that fixes what the new base already contains.
+body: |-
+  Let $K\subseteq\Omega$ be fields, and let $L$ and $E$ be fields between them, where $L/K$ is a finite Galois extension. Let $LE$ be the smallest subfield of $\Omega$ that contains $L$ and $E$.
+
+  (a) $LE/E$ is a finite Galois extension.
+
+  (b) For $\sigma\in\operatorname{Aut}(LE/E)$ let $\sigma|_L$ be the restriction, the same map on the elements of $L$ only. Then $\sigma\mapsto\sigma|_L$ is an isomorphism
+  $$\operatorname{Aut}(LE/E)\to\operatorname{Aut}\bigl(L/(L\cap E)\bigr).$$
+
+  (c) So $[LE:E]=[L:L\cap E]$, and this number divides $[L:K]$.
+
+  For example, let $L=\mathbb Q(\sqrt[4]2,i)$, the splitting field of $X^4-2$ over $\mathbb Q$, with a group of $8$ elements, and $E=\mathbb R$. Then $LE=\mathbb C$ and $L\cap E=\mathbb Q(\sqrt[4]2)$. Of the eight symmetries of the square of the roots there remain two, the identity and the conjugation.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: The statement compares two Galois groups.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The consequence is about degrees.
+relations:
+- relation: illuminates
+  target: fld.symmetry.base-change
+  reason: There one ring falls apart into factors, here one looks at one of the factors.

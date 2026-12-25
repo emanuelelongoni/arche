@@ -1,0 +1,23 @@
+id: fld.symmetry.false-larger-base
+kind: refuted-claim
+cluster: fld-symmetry
+status: draft
+title: Does the degree over a larger base always divide the old one?
+gist: The claim leaves out the hypothesis that the extension is Galois.
+body: Let $K\subseteq\Omega$ be fields, and let $L$ and $E$ be fields between them, with $[L:K]$ finite. Then $[LE:E]$
+  divides $[L:K]$, where $LE$ is the smallest subfield of $\Omega$ that contains $L$ and $E$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The claim compares two degrees.
+relations:
+- relation: illuminates
+  target: fld.symmetry.larger-base
+  reason: The claim is true for Galois extensions.
+- relation: illuminates
+  target: fld.extensions.larger-base
+  reason: What always holds is an inequality.

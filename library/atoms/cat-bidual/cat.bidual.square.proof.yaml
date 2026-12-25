@@ -2,14 +2,17 @@ id: cat.bidual.square.proof
 kind: proof
 cluster: cat-bidual
 status: draft
-body: Choose v in V and k in W*. Across then down gives E_W(f(v))(k) = k(f(v)). Down then across
-  gives f**(E_V(v))(k) = E_V(v)(f*(k)) = k(f(v)). Equal readings at all k give equal functionals.
-  Vary v to conclude.
+title: Test with a functional
+gist: Both routes give the value of the functional at the image of the vector.
+body: Let $v\in V$ and $k\in W^*$. On the left, $E_W(f(v))(k)=k(f(v))$. On the right, $f^{**}(E_V(v))(k)=E_V(v)(f^*(k))=f^*(k)(v)=k(f(v))$.
+  The two functionals on $W^*$ have the same value at every $k$, so they are equal. This holds for every $v\in V$.
+  $\blacksquare$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: square.proof
 references:
 - S.p305-308.paths
+proves: cat.bidual.square
 requires:
 - atom: cat.bidual.linear
   capability: apply
@@ -26,7 +29,6 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Use equality on inputs twice.
-proves: cat.bidual.square
 steps:
 - id: across
   output: Read the result of f at k.
@@ -41,5 +43,4 @@ steps:
 lean:
   declaration: Arche.Bidual.square
   path: lean/Arche/Lessons/Category/Bidual.lean
-  scope: readings checks both routes. Two linear-map extensionalities turn readings into the
-    equality.
+  scope: readings checks both routes. Two linear-map extensionalities turn readings into the equality.

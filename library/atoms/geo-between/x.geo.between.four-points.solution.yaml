@@ -1,0 +1,74 @@
+id: x.geo.between.four-points.solution
+kind: solution
+cluster: geo-between
+status: draft
+title: The signs in the only relation
+gist: Four points of a plane satisfy one relation, and the number of its positive coefficients decides between the
+  two cases.
+body: |-
+  *The answer*
+
+  Write the relation between the four points with coefficients of sum $0$. If one coefficient has a sign different from the other three, its point lies in the triangle of the others. If two are positive and two negative, the segments between points with equal signs cross.
+
+  *The argument*
+
+  *Step 1.* There are numbers $c_1,\ldots,c_4$, not all $0$, with
+  $$c_1+c_2+c_3+c_4=0,\qquad c_1P_1+c_2P_2+c_3P_3+c_4P_4=0,$$
+  where the second sum is a vector. None of the $c_i$ is $0$, and every other such list is a multiple of $c$. The four points are not independent, because the plane has dimension $2$. This gives the list. If, for example, $c_4=0$, then $P_1,P_2,P_3$ would not be independent, so they would lie on one line. If $d$ is another list, then $d-\frac{d_4}{c_4}c$ is a list whose last number is $0$. By what was just shown, it is $0$.
+
+  *Step 2.* One of the statements is true. The numbers $c_i$ have the sum $0$, so not all have the same sign. After multiplying by $-1$ if necessary there are either one positive and three negative ones, or two of each. In the first case let $c_1>0$. Then $P_1$ is the average of $P_2,P_3,P_4$ with the weights $\frac{-c_i}{c_1}>0$, and (i) holds. In the second case let $c_1,c_2>0$ and $s=c_1+c_2=-c_3-c_4$. Then
+  $$\frac{c_1}sP_1+\frac{c_2}sP_2=\frac{-c_3}sP_3+\frac{-c_4}sP_4$$
+  is a common point of $[P_1,P_2]$ and $[P_3,P_4]$, and (ii) holds.
+
+  *Step 3.* If $P_i$ lies in the hull of the others, subtract the average from $P_i$. This gives a relation with one coefficient $1$ and three that are at most $0$. By Step 1 it is a multiple of $c$, so exactly one of the $c_j$ has a sign that is different from the others, and it is $c_i$. If the segments $[P_i,P_j]$ and $[P_k,P_l]$ have a common point, subtract its two expressions. This gives a relation, not all of whose coefficients are $0$, with two that are at least $0$ and two that are at most $0$. By Step 1 it is a multiple of $c$, so $c_i,c_j$ have one sign and $c_k,c_l$ the other. The signs of $c$ allow only one of these possibilities, and they determine the point or the division. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.between.four-points
+requires:
+- atom: geo.affine.independent
+  capability: apply
+  reason: Four points of a plane are not independent, three points not on a line are.
+- atom: geo.between.hull
+  capability: apply
+  reason: The hull consists of averages with weights at least 0.
+relations:
+- relation: specialises
+  target: geo.convex.radon
+  reason: For four points in the plane the two sets of indices are found from the signs, and there is only one way
+    to divide them.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are numbers $c_1,\ldots,c_4$, not all $0$, with $c_1+c_2+c_3+c_4=0,\qquad c_1P_1+c_2P_2+c_3P_3+c_4P_4=0$.
+  title: There is one relation
+- id: s2
+  output: One of the statements is true.
+  title: The two cases
+  after:
+  - s1
+- id: s3
+  output: If $P_i$ lies in the hull of the others, subtract the average from $P_i$.
+  title: Nothing else is possible
+  after:
+  - s1
+hypotheses:
+- hypothesis: No three of the points lie on one line.
+  used_in:
+  - s1
+  note: Otherwise a coefficient may be 0.
+- hypothesis: The points lie in a plane.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/G1Between/FourPoints.lean
+  declaration: Arche.Lessons.First.G1Between.FourPoints.four_points
+  scope: 'The whole problem, for four points of a space of dimension 2 over any linearly ordered field, no three
+    of them on a flat of dimension 1: exactly one of (i) and (ii) holds, and the point or the division is unique.
+    The three steps are those of the prose: the relation and its uniqueness up to a factor, the two cases by signs,
+    and the relation read off from a hull or a common point. A division is a set of two pairs of indices.'

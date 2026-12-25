@@ -1,0 +1,84 @@
+id: lin.volume.shears.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: Reducing every list to stretched basis vectors
+gist: The difference of the two functions obeys the same two rules and vanishes at the basis, and sliding carries
+  every other list to that case.
+body: |-
+  *The idea*
+
+  Slides change a list of vectors without changing the value. They are strong enough to carry any independent list to multiples of the basis vectors, as in elimination, and to produce a zero vector in any dependent one.
+
+  *The argument*
+
+  Call a map $E\colon V^n\to K$ *good* if it satisfies (a) and (b).
+
+  *Step 1.* A good map $E$ is $0$ at every linearly dependent list. One of the vectors, say $v_i$, is a combination of the others. Subtract the terms of this combination from $v_i$ one after another. By (b) the value does not change. Now the argument at the place $i$ is $0=0\cdot0$, so by (a) with $c=0$ the value is $0$.
+
+  *Step 2.* A good map $E$ changes its sign when two arguments are exchanged. Write only the two arguments. By (b), used three times, and then by (a),
+  $$E(v,w)=E(v+w,w)=E(v+w,-v)=E(w,-v)=-E(w,v).$$
+  In the second equation the first argument was subtracted from the second, and in the third equation the second was added to the first.
+
+  *Step 3.* If $v_1,\ldots,v_n$ are independent and $E$ is good, there are $d_1,\ldots,d_n\in K$, all different from $0$, and a sign with $E(v_1,\ldots,v_n)=\pm d_1\cdots d_n\,E(b_1,\ldots,b_n)$. We change the list by slides and exchanges. For $i=1,\ldots,n$ in turn do the following. Suppose that for each $r<i$ only the vector at the place $r$ has a coordinate at $b_r$ that is not $0$. Then the $n-i+1$ vectors at the places $i,\ldots,n$ are combinations of $b_i,\ldots,b_n$. If none of them had a coordinate at $b_i$, they would be combinations of the $n-i$ vectors $b_{i+1},\ldots,b_n$. More than $k$ combinations of $k$ vectors are dependent, so the list would be dependent. But slides and exchanges can be undone by slides and exchanges, so they keep a list independent. So one of them has a coordinate at $b_i$ that is not $0$, and an exchange brings it to the place $i$. By slides subtract suitable multiples of it from all other vectors, so that these lose their coordinate at $b_i$. Since it has no coordinates at $b_1,\ldots,b_{i-1}$, what was reached for $r<i$ remains true. After $i=n$ the vector at the place $r$ is $d_rb_r$ for each $r$. By (b) and step 2 the value has changed at most by its sign, and (a) takes out the factors $d_r$.
+
+  *Step 4.* We have $D(v_1,\ldots,v_n)=\det X\cdot D(b_1,\ldots,b_n)$, and $D$ is a volume. The map $\Delta(v_1,\ldots,v_n)=\det X$ is linear in each argument and alternating. So it satisfies (a), and it satisfies (b), because $\Delta(\ldots,v_i+cv_j,\ldots,v_j,\ldots)$ differs from $\Delta(\ldots,v_i,\ldots,v_j,\ldots)$ by $c$ times a value with two equal arguments. Hence $E=D-D(b_1,\ldots,b_n)\,\Delta$ is good as well. Since $\Delta(b_1,\ldots,b_n)=1$, we have $E(b_1,\ldots,b_n)=0$. By step 1 $E$ is $0$ at dependent lists, and by step 3 at independent ones. So $E=0$. A multiple of $\Delta$ is a volume. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.shears
+requires:
+- atom: lin.volume.exchange
+  capability: apply
+  reason: Obtain the rules (a) and (b) for the determinant, which is linear in each column and alternating.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Tell apart lists that can be reduced to one with a zero vector and lists that cannot.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A good map $E$ is $0$ at every linearly dependent list.
+  title: A list with a relation has the value zero
+- id: s2
+  output: A good map $E$ changes its sign when two arguments are exchanged.
+  title: Exchanging two arguments changes the sign
+- id: s3
+  output: If $v_1,\ldots,v_n$ are independent and $E$ is good, there are $d_1,\ldots,d_n\in K$, all different from
+    $0$, and a sign with $E(v_1,\ldots,v_n)=\pm d_1\cdots d_n\,E(b_1,\ldots,b_n)$.
+  title: An independent list slides to stretched basis vectors
+  after:
+  - s2
+- id: s4
+  output: We have $D(v_1,\ldots,v_n)=\det X\cdot D(b_1,\ldots,b_n)$, and $D$ is a volume.
+  title: Compare with the determinant
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $D$ satisfies (a) and (b).
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $V$ has a basis of $n$ elements, as many as $D$ has arguments.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Shears.lean
+  declaration: Arche.Lessons.First.L2Volume.Shears.shears
+  scope: 'For an arbitrary map D with stretching and sliding, D equals an alternating multilinear map and is the
+    determinant of the coordinate matrix times D(b); additivity is not assumed, and n = 0 is included. The proof
+    has the four steps of the prose: dependent lists, exchange by three slides, elimination with a pivot found by
+    counting, and the difference E = D - D(b) det; that the determinant is multilinear, alternating and 1 at the
+    basis is taken from Mathlib.'

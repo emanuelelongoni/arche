@@ -1,0 +1,28 @@
+id: x.lin.factor.falling-ranks
+kind: problem
+cluster: lin-factor
+status: draft
+title: How fast can the ranks of powers fall?
+gist: The ranks of the powers of a square matrix fall by smaller and smaller amounts.
+body: |-
+  Let $A$ be an $n$ by $n$ matrix over a field, let $A^0=I$, and let $r_k$ be the rank of $A^k$ for $k\ge0$.
+
+  (a) Show that $r_k-r_{k+1}\ge r_{k+1}-r_{k+2}\ge0$ for all $k\ge0$. Frobenius's inequality helps.
+
+  (b) Show that $r_k=r_{k+1}$ implies $r_k=r_l$ for all $l\ge k$, and that $r_n=r_{n+1}$.
+
+  (c) Can the ranks of $I,A,A^2,A^3,A^4$ be $5,3,2,0,0$? Can they be $5,3,1,0,0$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rank.frobenius
+  capability: read
+  reason: Know an inequality for the ranks of products of three matrices.
+exercises:
+- atom: lin.rank.frobenius
+  capability: apply
+cue: hinted
+difficulty:
+- idea

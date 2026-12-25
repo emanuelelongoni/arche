@@ -4,6 +4,176 @@
 
 A tree from ruler and compass to groups of infinite extensions, with division algebras as its last branch.
 
+## Small fields in large ones
+
+Where the subject begins. A larger field is a space over a smaller one, and it is known by its places in a still larger one.
+
+<a id="seen-from-below"></a>
+
+### What is a larger field, seen from a smaller one?
+
+A vector space whose vectors can also be multiplied. If its dimension is finite, linear algebra answers questions about numbers: a ring without zero divisors is already a field, every element satisfies an equation, and degrees multiply. An element outside such a finite extension may satisfy no equation at all, and then it behaves like a variable. The elements that do satisfy one form a field of their own. An element of the larger field that is a root of a polynomial over that field already lies in it.
+
+*What belongs here.* A reading belongs if it looks at the larger field from the smaller one, by dimension or by equations over the small field. Maps from one extension to another, and symmetries, are the next inquiries. What can be reached with ruler and compass, and the systematic use of the degree, belong to the inquiry on adjoining a root.
+
+1. **What does a small field see in a larger one?** 3 atoms.
+   - *Answer:* A vector space, and for each element a linear map, the multiplication by it. If a ring that contains the small field has no zero divisors and only finitely many coordinates, this is enough to divide: a multiplication that loses nothing reaches everything. The space alone does not tell $\mathbb Q(\sqrt2)$ from $\mathbb Q(\sqrt3)$, the multiplications do. With two coordinates the larger field comes from one square root, at least when $1+1\ne0$.
+   - *Opening:* Is $\frac1{1+\sqrt2+\sqrt3}$ of the form $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$? One can be certain that it is before knowing a single one of the four numbers.
+   - *Afterwards the reader can* find a basis and the degree of a field reached in two steps
+   - *Afterwards the reader can* invert an element by solving linear equations over the small field, and say beforehand why they have a solution
+   - *Afterwards the reader can* decide when two square roots generate the same field
+   - *Afterwards the reader can* say why $K[X]$ and $K\times K$ are not fields although each satisfies one of the two hypotheses
+   - *Afterwards the reader can* say why the field with four elements is not made by a square root
+   - *Needs* [When does a family give every vector exactly one name?](linear.md#basis): What a basis is.
+   - *Needs* [How is one basis exchanged for another?](linear.md#dimension): All bases have the same size.
+   - *Helped by* [What else becomes zero?](rings.md#kill): Rings that are not fields, for comparison.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): $K\times K$ is a finite-dimensional ring with zero divisors. There such rings are taken apart.
+   - *Leads to* [What can one new element satisfy?](#seen-from-below): The second proof for inverses uses one equation. Which elements have one?
+   - *Leads to* [What does equal dimension buy?](linear.md#dimension): The theorem on injective and surjective maps, used here for one multiplication, is proved and explored there. It is the theorem itself that is carried over.
+   - *For the writer:* The picture is multiplication by $1+i$ on the plane $\mathbb C$ over $\mathbb R$: the grid is turned and stretched, nothing is folded together, and so every point is reached. Order the page so that the product of two bases comes before the four numbers. The facts from elsewhere are the notion of a basis, that all bases have the same size, that in a space of dimension 2 two independent vectors are a basis, and that an injective linear map of a finite-dimensional space to itself is surjective. Basis and dimension are defined in the inquiries *basis* and *dimension*, which the page links. The field with four elements is given by its two tables. That it is a quotient of a polynomial ring is explained in the next reading. The word characteristic is new to a beginner. Say "$1+1\ne0$", and give the name afterwards. The problem on cube roots in a denominator (x.fld.extensions.denominator) belongs at the end.
+2. **What can one new element satisfy?** 4 atoms.
+   - *Answer:* Either no polynomial equation over the small field, and then it generates a copy of the rational functions. Or exactly one irreducible monic equation, of which all others are multiples. Then the polynomials in the element already form a field, and the number of coordinates is the degree of that equation.
+   - *Opening:* Of a number $a$ you know only that $a^3=2$. Which equations for $a$ with rational coefficients are true? You need not ask whether $a$ is the real root or one of the two others: the answer is the same, and one equation decides them all.
+   - *Afterwards the reader can* decide whether a given polynomial is the minimal polynomial of an element, in four ways
+   - *Afterwards the reader can* compute in $K(a)$ with the powers of $a$ below the degree
+   - *Afterwards the reader can* say how the minimal polynomial changes when the base becomes larger
+   - *Afterwards the reader can* explain why two roots of one irreducible polynomial cannot be told apart over the small field, though they may generate different fields
+   - *Needs* [What does a small field see in a larger one?](#seen-from-below): The degree, and why finite dimension gives inverses.
+   - *Needs* [What is a polynomial ring for?](rings.md#kill): Substituting an element in polynomials is a ring map, and it is free to send the variable anywhere.
+   - *Needs* [How does one adjoin a root?](rings.md#kill): The quotient by an irreducible polynomial is a field. Here one asks which subfields of a given field look like this.
+   - *Helped by* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): The kernel of a map and the ring that remains.
+   - *Leads to* [Why is there no preferred square root of minus one?](#places-for-a-field): Two roots of one irreducible polynomial give two embeddings of one field.
+   - *Leads to* [What is algebraic independence?](#transcendence): The same alternative for several elements at once.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A vector and an operator have a shortest equation too. The theorem is the same one, for modules over $K[X]$.
+   - *For the writer:* The minimal polynomial is defined inside the first statement (the older definition is fld.choices.generator). The picture is a table for $a^3=2$: the rows $1,a,a^2$, and below them $a^3=2$, $a^4=2a$, which fall back on the first rows. Division with remainder does this for every polynomial. For a transcendental element the table never folds back. The statement calls a polynomial irreducible: for polynomials over a field say that it is not constant and not a product of two polynomials of smaller degree. Give (a) and (b) of the first statement as two results on the page, the algebraic case first. The kernel of a ring map, the theorem that its classes are the image, and the fact that every ideal of $K[X]$ has one generator (ring.ideals.polynomial-pid) are used from elsewhere and must be named, with division with remainder. The existence of transcendental numbers is only mentioned: set.size.algebraic proves it. The problem on odd degree (x.fld.extensions.square) belongs here.
+3. **Why does the sum of two roots satisfy an equation too?** 4 atoms.
+   - *Answer:* Because both roots live in one extension of finite degree, and there every element has an equation: its powers have no room to be independent. The equation can be written down as well. Multiplication by the sum is a matrix over the small field, and its characteristic polynomial does it. So the algebraic elements form a field, and an element of the larger field that satisfies an equation with algebraic coefficients is algebraic itself.
+   - *Opening:* $\sqrt2$ is a root of $X^2-2$ and $\sqrt[3]3$ of $X^3-3$. Of which polynomial with rational coefficients is $\sqrt2+\sqrt[3]3$ a root? It is not clear that there is one. The smallest has degree 6.
+   - *Afterwards the reader can* prove that an element is algebraic without finding its equation
+   - *Afterwards the reader can* find an equation for a sum or a product by a matrix
+   - *Afterwards the reader can* bound a degree from above by a product and from below by divisibility
+   - *Afterwards the reader can* give an algebraic extension that is not finite, and say what goes wrong in the attempt to prove that there is none
+   - *Needs* [What can one new element satisfy?](#seen-from-below): Algebraic means that the element generates an extension of finite degree.
+   - *Needs* [What does a small field see in a larger one?](#seen-from-below): Degrees multiply in a tower.
+   - *Leads to* [How do degrees multiply?](#adjoin): The degree used as an obstruction.
+   - *Leads to* [Which lengths are out of reach?](#constructible): The first famous use. A length that ruler and compass reach has a power of 2 as its degree.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): An operator satisfies its characteristic polynomial. Here this gives the equation of a number, and the theorem itself is used.
+   - *For the writer:* The passage from the finite degree to an infinite extension is where a closure is met: inside a fixed larger field, the elements that are algebraic over the algebraic elements are algebraic, so taking them twice gives nothing new. Name the idea of a closure operator here. Lane w2 defines the word. The picture is the grid of the products $a^ib^j$ with an arrow for multiplication by $a$ to the right and one for $b$ upwards, and with the last column and the last row folded back by the two equations. For $\sqrt2$ and $\sqrt[3]3$ it has six points. The second proof and the matrix need determinants, the adjugate matrix and eigenvalues. The page recalls each in one sentence, and a reader without determinants can leave this part out. Eisenstein's criterion is stated in the refuted claim. Trace and norm are the trace and the determinant of the matrix $M_a$. Lane w8 defines them, and this page should not. The problems are x.fld.extensions.coprime and x.fld.extensions.sum-and-product.
+
+<a id="places-for-a-field"></a>
+
+### How does a field fit into a larger one?
+
+By sending roots to roots. A finite extension $L$ of $K$ has at most as many embeddings over $K$ into a field $\Omega$ as its degree. Two things can go wrong. A root may be missing in $\Omega$, or two roots may coincide. If in every larger field all embeddings have the same image, the extension is normal. If the full number of embeddings occurs somewhere, it is separable. Two splitting fields of one polynomial are isomorphic, but in general there is more than one isomorphism, and then one has to choose.
+
+*What belongs here.* A reading belongs if it asks which embeddings an extension has, how many, and where their images lie. The automorphisms as a group that acts, and Galois extensions, are the next inquiry.
+
+1. **Why is there no preferred square root of minus one?** 4 atoms.
+   - *Answer:* Because the field generated by one root of an irreducible polynomial can be embedded with that root going to any other root, and nothing said over the small field distinguishes them. So the field generated by all roots of a polynomial is determined up to isomorphism, but in general there are several isomorphisms. The isomorphisms between two copies are a torsor under the automorphisms of one copy.
+   - *Opening:* You build the complex numbers from the real ones and a letter $x$ with $x^2=-1$. A friend builds them from the real ones and a letter $y$ with $y^2+y+1=0$. You both have the same field. You ask which of your friend's numbers is your $x$. There are two right answers, and no reason to prefer one of them.
+   - *Afterwards the reader can* find all embeddings of a field generated by one element, by finding roots
+   - *Afterwards the reader can* extend an embedding step by step, and say when it gets stuck
+   - *Afterwards the reader can* explain what is unique about a splitting field and what is not
+   - *Afterwards the reader can* bound the degree of a splitting field by a factorial
+   - *Needs* [What can one new element satisfy?](#seen-from-below): The minimal polynomial says which equations an element satisfies, and every element of the field is a polynomial in it.
+   - *Needs* [How does one adjoin a root?](rings.md#kill): How a field with a root is made.
+   - *Helped by* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): A torsor, a group without a chosen origin, met in many other places.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): The isomorphisms between two objects of any kind are a torsor under the automorphisms of one of them, if there is one at all. This is a theorem, and it is the same theorem for sets, spaces and fields.
+   - *Leads to* [When does a field have only one place in every larger one?](#places-for-a-field): Which extensions have only one image in every larger field?
+   - *For the writer:* The picture is two copies of the plane of complex numbers, each with its two square roots of $-1$ marked, and two pairs of arrows between them. This is a first meeting with a torsor inside field theory: say that a group acts so that any two points differ by exactly one group element, give the two isomorphisms as the set of two points, and name the word then. Use only this: the set is not empty, and exactly one group element takes any point to any other. Say here in one sentence what $\operatorname{Aut}(L/K)$ is. Define the splitting field of one polynomial as the field generated by its roots, in a field where it splits. That it is the smallest such field is one more line. The bound by a factorial is a last section, an extra beside the question. Group is prior knowledge. The refuted claim comes after the second statement and shows the extension getting stuck. The first problem (x.fld.embeddings.isomorphic) belongs after the statement on one root.
+2. **When does a field have only one place in every larger one?** 3 atoms.
+   - *Answer:* When it contains, with one root of an irreducible polynomial, all of its roots. For finite extensions this is the same as to be generated by all roots of one polynomial. Such an extension is called normal. Every finite extension lies in a smallest normal one, generated by all its possible images.
+   - *Opening:* The real field $\mathbb Q(\sqrt[3]2)$ has two companions among the complex numbers that look exactly like it when one calculates over $\mathbb Q$. The field $\mathbb Q(\sqrt2)$ has none. What makes the difference?
+   - *Afterwards the reader can* decide in three ways whether a finite extension is normal
+   - *Afterwards the reader can* find the normal closure of an extension and its degree
+   - *Afterwards the reader can* carry automorphisms from a middle field up to a normal extension
+   - *Afterwards the reader can* say which steps of a tower are normal if the whole is, and why two normal steps are not enough
+   - *Needs* [Why is there no preferred square root of minus one?](#places-for-a-field): Embeddings extend where polynomials split.
+   - *Leads to* [Which subgroups are kernels?](groups.md#homs): A normal subgroup is one that all conjugations preserve, and a normal middle field is one that all automorphisms preserve. The correspondence of Galois turns one into the other.
+   - *Leads to* [In how many ways does a field embed?](#places-for-a-field): The images may agree, but are there as many embeddings as the degree?
+   - *For the writer:* The refuted claim fld.galois.false-tower says the same for Galois extensions, a word that comes later, so it is not shown here. Say once that a place is an image and an embedding is a map: $\mathbb Q(\sqrt2)$ has two embeddings into $\mathbb C$ and one place there. Put the example $\mathbb Q(\sqrt[3]2,\omega)$ before the statement on the fields between. The picture is the complex plane with the three cube roots of 2 at the corners of a triangle: one corner lies on the real line and generates a real field, and the two others generate two more fields. From the atom fld.galois.group only the notation $\operatorname{Aut}(L/K)$ for the group of the automorphisms that fix each element of $K$ is used here. Say it in a sentence. The rest of that atom belongs to the next inquiry. The problems are x.fld.embeddings.fourth-root, which contains the counterexample for two normal steps, and x.fld.embeddings.normal-lattice.
+3. **In how many ways does a field embed?** 1 atoms.
+   - *Answer:* In at most as many ways as its degree. In a large enough field the full number occurs exactly if the minimal polynomials of the elements have no multiple roots, and it is enough to check this for generators. For extensions of the rational numbers it is always so. In characteristic $p$ there is an extension of degree $p$ with a single embedding.
+   - *Opening:* $\mathbb Q(\sqrt2,\sqrt3)$ has degree 4. It can be mapped into the complex numbers in four ways: one may change the sign of each root, or not. Is the number of ways always the degree?
+   - *Afterwards the reader can* count the embeddings of an extension generated by several elements
+   - *Afterwards the reader can* decide whether an extension is separable from its generators
+   - *Afterwards the reader can* recognise a generator by its images, when the full number of embeddings exists
+   - *Needs* [Why is there no preferred square root of minus one?](#places-for-a-field): An embedding of one more element is the choice of a root.
+   - *Needs* [What does a small field see in a larger one?](#seen-from-below): Degrees multiply.
+   - *Leads to* [When can two roots of an irreducible polynomial coincide?](#places-for-a-field): Over which fields can this happen at all?
+   - *Leads to* [When is one element enough to generate an extension?](#separable): A generator is an element that all embeddings send to different places. Over an infinite field one finds one among the combinations of any generators.
+   - *For the writer:* The picture is a tree that grows from the one embedding of $K$: at each step an embedding branches into as many as there are roots, and the leaves are the embeddings of $L$. For $\mathbb Q(\sqrt2,\sqrt3)$ it has four leaves, for the $p$th root of $t$ a single line. Give $p=5$ in words before the letter: in a field where $1+1+1+1+1=0$ a number has at most one fifth root, because $(x-y)^5=x^5-y^5$. The part on extensions of $\mathbb Q$ uses that every nonconstant polynomial over $\mathbb C$ is a product of factors of degree 1, a fact from analysis that is named, and that irreducible polynomials over $\mathbb Q$ have no multiple roots, which the next reading proves. The problem is x.fld.embeddings.generator.
+4. **When can two roots of an irreducible polynomial coincide?** 3 atoms.
+   - *Answer:* Only in characteristic $p$, and only if some element of the base field has no $p$th root there. In all other fields, which are called perfect, every algebraic extension is separable. Where it can happen, the elements for which it does not happen form a field, and separable steps compose.
+   - *Opening:* A graph touches the axis where the function and its derivative vanish together. The derivative of a polynomial can be written down over any field, without limits. For an irreducible polynomial it can share a root only by being zero altogether.
+   - *Afterwards the reader can* test a polynomial for multiple roots with its derivative
+   - *Afterwards the reader can* decide which fields are perfect, and give one that is not
+   - *Afterwards the reader can* show that sums and products of separable elements are separable without computing their equations
+   - *Needs* [In how many ways does a field embed?](#places-for-a-field): Separable means that the full number of embeddings occurs.
+   - *Needs* [Why does the sum of two roots satisfy an equation too?](#seen-from-below): The same two facts for algebraic elements.
+   - *Leads to* [What replaces symmetry when there are no automorphisms?](#separable): What one can do where the embeddings do not see the extension.
+   - *Leads to* [Why does the sum of two roots satisfy an equation too?](#seen-from-below): Separable elements form a field for the same kind of reason as algebraic ones. Both times one finite extension that contains the two elements is enough.
+   - *For the writer:* Characteristic is a word from rings: the smallest number of ones with the sum 0, and 0 if there is none. The test with the derivative is shown with its proof in lines: by the product rule a multiple root of $f$ is a root of $f'$. If $f$ is irreducible and $f'\ne0$, then $f$ cannot divide $f'$, whose degree is smaller, so the two have no common root. If $f'=0$, every root is multiple. The picture is a parabola that touches the axis, beside $X^p-t=(X-b)^p$. The problem is x.fld.embeddings.perfect-up. Its second part uses that every field lies in an algebraically closed one, a fact from elsewhere that must be named.
+
+<a id="symmetric-extension"></a>
+
+### What makes an extension symmetric?
+
+For an extension of finite degree: that it has as many automorphisms as its degree. The automorphisms permute the roots of polynomials over the small field, and they act freely on the embeddings into a large field. For some extensions this action reaches every embedding, and there are as many of them as the degree. These are the Galois extensions. The embeddings are then a torsor, and if the extension is used as its own new base, it falls apart into equal copies, one for each automorphism.
+
+*What belongs here.* A reading belongs if a group of automorphisms acts in it, on roots, on embeddings or on a tensor product. Which fields lie between the two, and how they match the subgroups, is the inquiry on the correspondence. Finding the group of a given equation is the inquiry on the group of an equation.
+
+1. **Which permutations of the roots are symmetries?** 2 atoms.
+   - *Answer:* Those that keep every equation between the roots true, as long as its coefficients lie in the small field. Each root of an irreducible factor can be sent to every other root of this factor, and never to a root of another factor. But where one root goes may decide where the others go.
+   - *Opening:* Write down the four complex roots of $X^4=2$: $c$, $ic$, $-c$, $-ic$. Four things can be permuted in 24 ways. The roots $c$ and $-c$ add up to zero, and so do $ic$ and $-ic$. How many of the 24 permutations keep these two pairs together?
+   - *Afterwards the reader can* find the orbits of the automorphisms on the roots by factoring the polynomial
+   - *Afterwards the reader can* find an equation that forbids a given permutation
+   - *Afterwards the reader can* say what the group of $X^4-2$ does to the square of its roots
+   - *Needs* [When does a field have only one place in every larger one?](#places-for-a-field): A splitting field contains all roots, and embeddings of a middle field extend to automorphisms.
+   - *Needs* [In how many ways does a field embed?](#places-for-a-field): The number of automorphisms of the examples.
+   - *Helped by* [How do you count orbits when the stabilisers differ?](groups.md#orbit-counting): Groups that act on finite sets, with their orbits.
+   - *Leads to* [What does the cubic show?](#group-of-equation): The same question for three roots, with a test for the group.
+   - *Leads to* [When are there as many symmetries as the degree?](#symmetric-extension): The square has as many symmetries as the degree of its field. When does this happen?
+   - *For the writer:* The picture is the square of the four roots in the complex plane with its two diagonals, and the quarter turn and one reflection drawn on it. Say that automorphism over $K$ means that every element of $K$ stays fixed. The word faithful is avoided in the statement: only the identity fixes every root. Polynomials in several variables appear only as expressions in the roots. The problem is x.fld.symmetry.three-pairs.
+2. **When are there as many symmetries as the degree?** 1 atoms.
+   - *Answer:* When nothing is missing and nothing coincides, that is, when the extension is normal and separable. Then there are as many embeddings into a large field as the degree, any two of them differ by exactly one automorphism, and only the elements of the small field stay fixed under all automorphisms. The last property is the definition of a Galois extension, and for finite extensions the others are equivalent to it.
+   - *Opening:* $\mathbb Q(\sqrt[3]2)$ and $\mathbb Q(2\cos40^\circ)$ both have degree 3 over the rational numbers. The first has no symmetry except the trivial one. The second has three. What does the second one have that the first has not?
+   - *Afterwards the reader can* say in four ways when a finite extension is Galois, and use the one that fits
+   - *Afterwards the reader can* find the number of automorphisms and of embeddings of a given extension
+   - *Needs* [When does a field have only one place in every larger one?](#places-for-a-field): Normal means that all embeddings have the same image.
+   - *Needs* [In how many ways does a field embed?](#places-for-a-field): Separable means that the full number of embeddings occurs.
+   - *Needs* [Why is there no preferred square root of minus one?](#places-for-a-field): A torsor, met there with two isomorphisms.
+   - *Helped by* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): Torsors in general.
+   - *Leads to* [What does a group of automorphisms fix?](#galois): Start from a group of automorphisms instead of from a small field.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): An origin in the torsor is an embedding, and choosing one identifies the group with the set of embeddings.
+   - *Leads to* [What do coverings, field extensions and actions have in common?](topology.md#coverings): A covering space has a group that acts freely on the points over a base point, and it is called normal if this action is transitive. That reading asks what the two theories share.
+   - *For the writer:* The picture is a row of dots for the embeddings, with an arrow for each automorphism: for $\mathbb Q(\sqrt[3]2)$ three dots and no arrow between different ones, for $\mathbb Q(\sqrt2,\sqrt3)$ four dots that are all joined. The number $2\cos40^\circ$ is a root of $X^3-3X+1$ (fld.galois.eg-cubics); with a root $a$ also $a^2-2$ is one. For the page only this is needed, not the discriminant used in that atom. Define Galois by the fixed field, as the definition does, and give the rest as the theorem. Number the parts of the statement as separate results. From the torsor atom only "exactly one group element" is used.
+3. **What does an extension look like from inside itself?** 2 atoms.
+   - *Answer:* Extend the scalars from the small field to a larger one. The equation of a generator stays the same, but it may now have factors, and the field falls apart as the equation does. If a Galois extension is used as its own new base, it falls apart completely: there is one coordinate for each automorphism.
+   - *Opening:* Take two copies of $\mathbb Q(\sqrt2)$ and multiply numbers of one with numbers of the other. A rational factor may be moved from one side to the other, and nothing else may. Now there are two square roots of 2, one from each copy, and nobody has said that they are the same. Then $(s-s')(s+s')=0$, and neither factor is zero.
+   - *Afterwards the reader can* find the factors of a tensor product of two fields by factoring a polynomial
+   - *Afterwards the reader can* give a tensor product of fields that is a field, one that is a product, and one with an element whose square is zero
+   - *Afterwards the reader can* explain what it means that an extension becomes a product after a change of base
+   - *Needs* [When are there as many symmetries as the degree?](#symmetric-extension): Galois means as many automorphisms as the degree.
+   - *Needs* [What can one new element satisfy?](#seen-from-below): A field with one generator is a quotient of the polynomial ring.
+   - *Needs* [What do many coprime ideals give?](rings.md#split-ring): Coprime factors split a quotient into a product.
+   - *Needs* [What is a tensor?](linear.md#tensors): Bilinear maps, and the basis of a tensor product.
+   - *Leads to* [What does a form of an object look like?](#descent): Going back from the larger base to the smaller one.
+   - *Leads to* [Which rings are finite sets with a symmetry?](#descent): All rings that fall apart in this way over a Galois extension are described by finite sets on which the group acts.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The element that is one in one factor and zero in the others can be written down in the tensor product.
+   - *For the writer:* This is the reading in which an extension is a torsor in the sense of geometry: $L\otimes_KL\cong\prod_GL$ is the statement that pairs of points are the same as pairs of a point and a group element, written for rings of functions. Say it at the end, beside the bijection $G\times X\to X\times X$. The picture is this pair of squares: a square array of points with the graphs of the group elements as its diagonals. The three examples are the Galois, the not normal and the inseparable case, in this order. The refuted claim is the opening. The tensor product is met here over a field only: a space with a basis of the pairs of basis elements. Say how pairs multiply. Begin with the refuted claim, then $\mathbb C\otimes\mathbb C$, then the two statements. A family $(c_g)$ is a function on the group, which is what "rings of functions" means here. A reader may stop after the examples; the last part is for those who know torsors. That a tensor product exists (lin.tensor.quotient) and has the basis of pairs (lin.multilinear.tensor-basis) is quoted, and $u\otimes v$ is introduced there. The independence of automorphisms is stated for automorphisms only.
+4. **What remains of the symmetry when the base grows?** 3 atoms.
+   - *Answer:* The automorphisms that fix what the new base already contains. A Galois extension stays Galois over every larger base, and its group becomes this subgroup. Two Galois extensions together have as symmetries the pairs that agree on the common part.
+   - *Opening:* The four roots of $X^4-2$ form a square, and all eight symmetries of the square come from automorphisms over the rational numbers. Now allow all real numbers as coefficients. Only two symmetries are left. Which ones, and what do the real numbers contain that forbids the other six?
+   - *Afterwards the reader can* find the group over a larger base from the intersection
+   - *Afterwards the reader can* find the group of two Galois extensions together
+   - *Afterwards the reader can* explain why the number of automorphisms of a finite extension divides its degree
+   - *Afterwards the reader can* say where the argument uses that the extension is Galois, and give an example without this
+   - *Needs* [When are there as many symmetries as the degree?](#symmetric-extension): The equivalent ways to say Galois.
+   - *Leads to* [What does the diamond of subgroups say?](groups.md#homs): The two theorems have the shape of the second isomorphism theorem. The correspondence turns one into the other.
+   - *Leads to* [What does a radical step look like in the group?](#radicals): Before one takes roots one adjoins roots of unity. This theorem says what that does to the group.
+   - *For the writer:* The picture is the parallelogram of the fields $L$, $E$, $LE$ and $L\cap E$, with equal marks on the two opposite sides that have the same group. The theorem of Artin is quoted, with its proof in the inquiry on the correspondence. The group of two extensions together is a second section with its own question: which pairs of symmetries fit together? Say that $LE$ consists of the quotients of sums of products of elements of $L$ and $E$. The problem x.fld.symmetry.how-many belongs here, because its first part uses the theorem of Artin, and x.fld.symmetry.equal-degrees continues the last remark of the refuted claim.
+
 ## Adjoining numbers
 
 Degrees, roots and what a drawing can reach.
@@ -15,11 +185,11 @@ Degrees, roots and what a drawing can reach.
 1. **How do degrees multiply?** 7 atoms.
    - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis)
 2. **What does one algebraic number generate?** 5 atoms.
-   - *Needs, traced:* [What can be divided when the coefficients form only a ring?](rings.md#polynomials)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [How many elements does a basis have?](rings.md#ring-actions)
 3. **When are two ways of adding the roots the same?** 10 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin)
+   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [Do its values determine a polynomial?](rings.md#polynomial-choices)
 4. **Is there a field where nothing is missing?** 5 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What can be divided when the coefficients form only a ring?](rings.md#polynomials) · [When do two polynomials share a root?](rings.md#polynomials) · [What is a prime, and what is only irreducible?](rings.md#unique-factorisation) · [Why are principal ideal domains factorial?](rings.md#unique-factorisation)
+   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [When do two polynomials share a root?](rings.md#polynomials) · [What is a prime, and what is only irreducible?](rings.md#unique-factorisation) · [Why are principal ideal domains factorial?](rings.md#unique-factorisation)
 
 <a id="constructible"></a>
 
@@ -27,9 +197,9 @@ Degrees, roots and what a drawing can reach.
 
 1. **What does each stroke of the pencil solve?** 9 atoms.
 2. **Which lengths are out of reach?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin)
+   - *Needs, traced:* [Why does the sum of two roots satisfy an equation too?](#seen-from-below)
 3. **Which polygons can be drawn?** 3 atoms.
-   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
+   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [When does a power return to 1?](numbers.md#division) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
 4. **What can one tool do alone?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible)
 
@@ -38,10 +208,10 @@ Degrees, roots and what a drawing can reach.
 ### How can an irreducible polynomial have a repeated root?
 
 1. **What does the derivative detect?** 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](rings.md#first-rings)
+   - *Needs, traced:* [What is the characteristic?](rings.md#first-rings) · [How are repeated factors removed?](rings.md#polynomials)
 2. **When is one element enough to generate an extension?** 2 atoms.
 3. **What replaces symmetry when there are no automorphisms?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [What does Kähler's differential measure?](rings.md#dimension-ring) · [What does a group of automorphisms fix?](#galois) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable)
+   - *Needs, traced:* [What does Kähler's differential measure?](rings.md#dimension-ring) · [What can one new element satisfy?](#seen-from-below) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 
 ## Fields and groups
 
@@ -65,20 +235,20 @@ Reversal: small group, large field.
 
 1. **What does the cubic show?** 9 atoms.
 2. **How can the group be found without finding the roots?** 3 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow)
+   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Which expressions survive when the roots are permuted?** 3 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the action on cosets forget?](groups.md#coset-actions) · [What does a group of automorphisms fix?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [What is algebraic independence?](#transcendence)
 
 <a id="radicals"></a>
 
 ### Which equations can be solved by radicals?
 
 1. **What does a radical step look like in the group?** 5 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Which subgroups are kernels?](groups.md#homs)
+   - *Needs, traced:* [Why is nothing lost in either direction?](#galois) · [Which subgroups are kernels?](groups.md#homs) · [What does an extension look like from inside itself?](#symmetric-extension)
 2. **Why does the fifth degree fail?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [What are the rules?](analysis.md#derivative-first) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable)
+   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [What are the rules?](analysis.md#derivative-first) · [Why is nothing lost in either direction?](#galois) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [What do commutators measure?](groups.md#solvable) · [Which groups are built from abelian layers?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What does the cubic show?](#group-of-equation)
+   - *Needs, traced:* [What does the cubic show?](#group-of-equation) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable)
 5. **What do the roots do when the coefficients go round a loop?** 4 atoms.
@@ -89,9 +259,9 @@ Reversal: small group, large field.
 ### What does a field that contains the roots of unity know about its $n$th roots?
 
 1. **Which extensions are made of $n$th roots?** 5 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What is a profinite group?](#infinite-galois) · [Why is a topology needed?](#infinite-galois) · [What can be said about an element of norm one?](#kummer)
+   - *Needs, traced:* [What is a profinite group?](#infinite-galois) · [Why is a topology needed?](#infinite-galois) · [What can be said about an element of norm one?](#kummer) · [What does an extension look like from inside itself?](#symmetric-extension)
 2. **What can be said about an element of norm one?** 3 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What does dividing out the kernel leave?](groups.md#homs) · [Why is a topology needed?](#infinite-galois)
+   - *Needs, traced:* [What does dividing out the kernel leave?](groups.md#homs) · [Why is a topology needed?](#infinite-galois) · [What does an extension look like from inside itself?](#symmetric-extension)
 3. **Which fields are made of roots of unity?** 6 atoms.
    - *Needs, traced:* [What does the content of a polynomial carry?](rings.md#polynomials)
 
@@ -100,7 +270,7 @@ Reversal: small group, large field.
 ### Which finite groups are Galois groups over $\mathbb{Q}$?
 
 1. **Which groups come easily?** 7 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [What does counting branch points give?](geometry.md#riemann-surfaces) · [When is one element enough to generate an extension?](#separable)
+   - *Needs, traced:* [Why is nothing lost in either direction?](#galois) · [What does counting branch points give?](geometry.md#riemann-surfaces) · [When is one element enough to generate an extension?](#separable) · [When are there as many symmetries as the degree?](#symmetric-extension)
 
 ## Finite fields and infinite extensions
 
@@ -115,7 +285,7 @@ Where one automorphism generates everything, and what continuity adds.
 2. **Which contains which?** 5 atoms.
    - *Needs, traced:* [Why is there one field for every prime power?](#finite-fields)
 3. **What do the orbits of Frobenius count?** 3 atoms.
-   - *Needs, traced:* [What does Möbius undo?](numbers.md#arithmetic-functions) · [What does a group of automorphisms fix?](#galois) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials)
+   - *Needs, traced:* [What does Möbius undo?](numbers.md#arithmetic-functions) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials) · [When are there as many symmetries as the degree?](#symmetric-extension)
 4. **Why is a finite division ring commutative?** *(bridge)* 6 atoms.
 
 <a id="infinite-galois"></a>
@@ -129,7 +299,7 @@ Where one automorphism generates everything, and what continuity adds.
 3. **What is a profinite group?** 2 atoms.
    - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [How many characters has a finite abelian group?](groups.md#duality-ab)
 4. **Which fields are almost algebraically closed?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [How many subgroups of each order are there?](groups.md#p-groups) · [What does a radical step look like in the group?](#radicals)
+   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [How many subgroups of each order are there?](groups.md#p-groups) · [What does a radical step look like in the group?](#radicals) · [When are there as many symmetries as the degree?](#symmetric-extension)
 
 ## Fields with extra structure
 
@@ -143,11 +313,11 @@ Free parameters, orders, valuations.
 2. **What do all algebraically closed fields have in common?** 4 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is algebraic independence?](#transcendence) · [Why does a consistent theory have a model?](logic.md#truth)
 3. **Is every field between $k$ and $k(t)$ again a field of rational functions?** 2 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the content of a polynomial carry?](rings.md#polynomials)
+   - *Needs, traced:* [What does the content of a polynomial carry?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
 4. **What do derivations see?** 2 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [When are two ways of adding the roots the same?](#adjoin) · [In how many ways does a field embed?](#places-for-a-field) · [What does a small field see in a larger one?](#seen-from-below) · [What is algebraic independence?](#transcendence)
 5. **Which integrals have no formula?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What does a group of automorphisms fix?](#galois)
+   - *Needs, traced:* [When are there as many symmetries as the degree?](#symmetric-extension)
 
 <a id="ordered"></a>
 
@@ -180,4 +350,7 @@ Objects that become matrices over a larger field.
 ### Which objects become the same over a larger field?
 
 1. **What does a form of an object look like?** 4 atoms.
-   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [What does a group of automorphisms fix?](#galois) · [How does one recognise a category of algebras?](categories.md#monads) · [What is a tensor?](linear.md#tensors)
+   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [How does one recognise a category of algebras?](categories.md#monads) · [What does an extension look like from inside itself?](#symmetric-extension) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [What is a tensor?](linear.md#tensors)
+2. **Which rings are finite sets with a symmetry?** *(bridge)* 5 atoms.
+   - *Needs, traced:* [What is a tensor?](linear.md#tensors)
+   - Joins: [When does a ring come apart as a product, and how can one tell from inside?](rings.md#split-ring) · [What makes an extension symmetric?](#symmetric-extension)

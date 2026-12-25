@@ -1,0 +1,39 @@
+id: ana.near.finite-dimension.comparison
+kind: comparison
+cluster: ana-near
+status: draft
+title: Compactness or completeness of the scalars
+gist: Both proofs bound the coordinates, one by a vector of length zero that cannot exist and the other by distances
+  from hyperplanes, and they need different properties of the scalars.
+body: |-
+  *What both prove*
+
+  The heart is the inequality $c\sum|t_i|\le\|\sum t_ib_i\|$. It says that a short vector has small coordinates. Everything else follows from it in the same way in both proofs.
+
+  *What each uses*
+
+  The [[ana.near.finite-dimension.proof-by-compactness]] treats all coordinates at once. It uses that bounded sequences of real numbers have convergent subsequences. The [[ana.near.finite-dimension.proof-by-hyperplanes]] treats one coordinate at a time and goes from dimension $n-1$ to $n$. It uses only that Cauchy sequences of scalars converge.
+
+  *How they are related*
+
+  In the second proof the best possible $\delta_i$ is the distance of $b_i$ from the hyperplane $H_i$, and $\frac1{\delta_i}$ is the least upper bound of $|t_i|$ on the unit ball. The first proof bounds the sum of all $|t_i|$ on the unit ball in one stroke. So both measure how far the unit ball reaches in the coordinates. With infinitely many basis vectors both break down. The numbers $\delta_i$ can be arbitrarily small, or even $0$. And if every single coordinate of the $v_k$ converges, the limits can all be $0$, although each $v_k$ has the coordinate sum $1$.
+
+  *What one gains*
+
+  The first proof is shorter and shows an idea that often returns when a best element is wanted. The second holds for every complete field with an absolute value, and so for vector spaces over the $p$-adic numbers and their complete extensions.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+compares:
+- ana.near.finite-dimension.proof-by-compactness
+- ana.near.finite-dimension.proof-by-hyperplanes
+parts:
+- id: what-both-prove
+  title: What both prove
+- id: what-each-uses
+  title: What each uses
+- id: how-they-are-related
+  title: How they are related
+- id: what-one-gains
+  title: What one gains

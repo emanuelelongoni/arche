@@ -1,0 +1,25 @@
+id: lin.bases.change
+kind: statement
+cluster: lin-bases
+status: draft
+title: Changing the bases
+gist: The same map seen through other bases has a matrix that arises by multiplying with two invertible matrices.
+body: |-
+  Let $V$ and $Y$ be vector spaces over a field $K$. Let $b$ and $b'$ be bases of $V$ with $n$ vectors, and let $c$ and $c'$ be bases of $Y$ with $m$ vectors. Let $P=[\mathrm{id}_V]_{b,b'}$, the matrix whose columns are the coordinates of the vectors $b'_j$ in the basis $b$. Let $Q=[\mathrm{id}_Y]_{c,c'}$.
+
+  (a) $P$ is invertible, and $[v]_b=P\,[v]_{b'}$ for every $v\in V$. So $[v]_{b'}=P^{-1}[v]_b$.
+
+  (b) For every linear map $T\colon V\to Y$ we have $[T]_{c',b'}=Q^{-1}\,[T]_{c,b}\,P$. For $V=Y$, $c=b$ and $c'=b'$ this is $[T]_{b'}=P^{-1}[T]_bP$.
+
+  (c) Conversely let $b$ be a basis of $V$ and let $P$ be any invertible $n$ by $n$ matrix. Then the vectors $b'_j=\sum_ip_{ij}b_i$ form a basis of $V$, and $P=[\mathrm{id}_V]_{b,b'}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.matrix
+  capability: read
+  reason: Know the matrix of a map with respect to two bases.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Know what an invertible matrix is.

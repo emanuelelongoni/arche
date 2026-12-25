@@ -1,0 +1,55 @@
+id: x.lin.exchange.magic.solution
+kind: solution
+cluster: lin-exchange
+status: draft
+title: Three numbers decide everything
+gist: The centre is a third of the sum, and then each line gives one more entry.
+body: |-
+  *The answer*
+
+  (b) $b=3e-a-c$, $d=e-a+c$, $f=e+a-c$, $g=2e-c$, $h=a+c-e$, $i=2e-a$. (c) $\dim M=3$. A basis consists of the squares with $(a,c,e)=(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. The square with first row $2,7,6$ has $a=2$, $c=6$, $e=5$, and its rows are $2,7,6$ and $9,5,1$ and $4,3,8$.
+
+  *The argument*
+
+  *Step 1.* The set $M$ is a subspace, and $s=3e$ for every square in $M$. If two squares have equal sums $s$ and $s'$ on all lines, then the first plus $r$ times the second has the sum $s+rs'$ on all lines. The zero square is in $M$ too. Add the middle row, the middle column and the two diagonals. This gives $4s$. It counts every entry once and the centre three more times. All entries together have the sum $3s$. So $4s=3s+3e$.
+
+  *Step 2.* A square is in $M$ if and only if its entries are given by $a,c,e$ through the formulas in the answer. If the square is in $M$, the diagonals give $i=2e-a$ and $g=2e-c$. The first row gives $b=3e-a-c$. The first column gives $d=3e-a-g=e-a+c$, the last column gives $f=3e-c-i=e+a-c$, and the last row gives $h=3e-g-i=a+c-e$. Conversely, with these formulas the middle row has the sum $(e-a+c)+e+(e+a-c)=3e$ and the middle column has the sum $(3e-a-c)+e+(a+c-e)=3e$. The other lines have the sum $3e$ by the way the formulas were found.
+
+  *Step 3.* The space $M$ has dimension $3$. By the second step the map $M\to\mathbb Q^3$ that sends a square to $(a,c,e)$ is linear and bijective. Its inverse sends the standard basis to a basis of $M$. A square with first row $2,7,6$ has $3e=15$, so $e=5$. For $a=2$, $c=6$, $e=5$ the formulas give $b=7$, $d=9$, $f=1$, $g=4$, $h=3$, $i=8$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.exchange.magic
+requires:
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Check the condition for sums and multiples.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Obtain a basis of $M$ from the standard basis by an isomorphism.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $M$ is a subspace, and $s=3e$ for every square in $M$.
+  title: The centre
+- id: s2
+  output: A square is in $M$ if and only if its entries are given by $a,c,e$ through the formulas in the answer.
+  title: All entries from three
+  after:
+  - s1
+- id: s3
+  output: The space $M$ has dimension $3$.
+  title: The dimension
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Examples.lean
+  declaration: Arche.Lessons.First.L1Dimension.Examples.magic
+  scope: 'Parts (a), (b) and (c) by the three steps of the prose: M is a subspace and s = 3e; the squares in M are
+    those given by the formulas, with a, c, e free; dim M = 3 with the stated basis written out, and the only square
+    in M with first row 2, 7, 6 is the one of the answer.'

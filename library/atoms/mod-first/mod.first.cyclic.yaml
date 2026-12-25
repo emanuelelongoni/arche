@@ -1,0 +1,35 @@
+id: mod.first.cyclic
+kind: statement
+cluster: mod-first
+status: draft
+title: Modules with one generator are the ring modulo a left ideal
+gist: A linear map out of the ring is the choice of one element, and what it kills is the annihilator of that element.
+body: |-
+  Let $R$ be a ring with $1$ and $M$ a left $R$-module.
+
+  (a) For each $m\in M$ there is exactly one linear map $\varphi:R\to M$ with $\varphi(1)=m$, namely $\varphi(r)=rm$. So linear maps $R\to M$ correspond to elements of $M$.
+
+  (b) The *annihilator* $\operatorname{ann}(m)=\{r\in R:rm=0\}$ is a left ideal, and $r+\operatorname{ann}(m)\mapsto rm$ is an isomorphism of left modules
+  $$R/\operatorname{ann}(m)\cong Rm.$$
+
+  (c) A left module is cyclic if and only if it is isomorphic to $R/I$ for some left ideal $I$.
+
+  (d) If $R$ is commutative and $I,J$ are ideals with $R/I\cong R/J$ as modules, then $I=J$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.kernel.image
+  capability: read
+  reason: Divide a linear map by its kernel.
+- atom: mod.first.generated
+  capability: read
+  reason: Know cyclic modules and left ideals.
+relations:
+- relation: same-idea-as
+  target: grp.actions.orbit-stabiliser-bijection
+  reason: A transitive set is the group modulo a stabiliser, and a cyclic module is the ring modulo an annihilator.
+- relation: generalises
+  target: lin.cyclic.quotient
+  reason: There the ring is a polynomial ring over a field, acting through one operator.

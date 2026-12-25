@@ -2,9 +2,11 @@ id: top.infinity.tail
 kind: definition
 cluster: top-infinity
 status: draft
-body: A sequence in X is indexed by the natural numbers starting at zero. It converges to x if,
-  for every open set about x, there is a cutoff N such that the term at each n ≥ N belongs to
-  that set.
+title: Convergent sequences in a space
+gist: A sequence converges to a point if every open set around the point contains all but finitely many terms.
+body: A *sequence* in a space $X$ is a function that assigns a point $a_n\in X$ to each natural number $n=0,1,2,\dots$.
+  It *converges* to $x\in X$ if for every open set $U$ that contains $x$ there is a number $N$ such that $a_n\in U$ for
+  all $n\ge N$. A sequence may converge to several points.
 source:
   path: library/sources/B.p094-097.infinity.json
   part: tail

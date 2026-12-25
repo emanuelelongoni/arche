@@ -1,0 +1,30 @@
+id: lin.bases.matrix-laws
+kind: statement
+cluster: lin-bases
+status: draft
+title: Calculating with matrices is calculating with maps
+gist: Matrices are multiplied in the way they are because maps are composed.
+body: |-
+  Let $V$, $Y$ and $Z$ be vector spaces over a field $K$ with finite bases $b$, $c$ and $d$, of $n$, $m$ and $l$ vectors.
+
+  (a) For a linear map $T\colon V\to Y$ and $v\in V$ we have $[T(v)]_c=[T]_{c,b}\,[v]_b$.
+
+  (b) $T\mapsto[T]_{c,b}$ is an isomorphism from $L(V,Y)$ to the space $K^{m\times n}$ of all $m$ by $n$ matrices.
+
+  (c) For linear maps $T\colon V\to Y$ and $S\colon Y\to Z$ we have $[S\circ T]_{d,b}=[S]_{d,c}\,[T]_{c,b}$. The matrix $[\mathrm{id}_V]_b$ is the identity matrix.
+
+  (d) $T$ is an isomorphism if and only if there is an $n$ by $m$ matrix $B$ for which $B[T]_{c,b}$ and $[T]_{c,b}B$ are identity matrices. Then $B=[T^{-1}]_{b,c}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.bases.matrix
+  capability: read
+  reason: Know the matrix of a map with respect to two bases.
+- atom: lin.pivot.product
+  capability: read
+  reason: Know the product of two matrices.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Add, scale and compose linear maps.

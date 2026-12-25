@@ -1,0 +1,21 @@
+id: ana.near.completion-normed
+kind: statement
+cluster: ana-near
+status: draft
+title: The completion of a normed space is a Banach space
+gist: Addition and scaling extend to the completion, and the laws of a normed space survive because they hold on
+  a dense set.
+body: Let $V$ be a normed space over $K=\mathbb R$ or $\mathbb C$, and let $i:V\to Y$ be a completion of $V$ as
+  a metric space. There is exactly one way to make $Y$ a vector space over $K$ with a norm such that $i$ is linear
+  and the distance of $Y$ is $d(y,y')=\|y-y'\|$. With this structure $Y$ is a Banach space.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.completion
+  capability: read
+  reason: Every normed space has a completion as a metric space.
+- atom: ana.near.norm
+  capability: read
+  reason: Know normed spaces and Banach spaces.

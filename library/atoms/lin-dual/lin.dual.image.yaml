@@ -1,0 +1,28 @@
+id: lin.dual.image
+kind: statement
+cluster: lin-dual
+status: draft
+title: Image and kernel of the dual map
+gist: A map is injective exactly when its dual is surjective, and the other way round.
+body: |-
+  Let $T\colon V\to Y$ be a linear map between vector spaces over a field, of any dimension, and let $T^*\colon Y^*\to V^*$, $T^*(g)=g\circ T$.
+
+  (a) $\operatorname{im}T^*=(\ker T)^0$. So a functional on $V$ has the form $g\circ T$ if and only if it is zero on $\ker T$.
+
+  (b) $T^*$ is surjective if and only if $T$ is injective.
+
+  (c) $T^*$ is injective if and only if $T$ is surjective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.bidual.pull
+  capability: read
+  reason: Know the dual map as composition with the map.
+- atom: lin.maps.annihilator
+  capability: read
+  reason: Know the functionals that vanish on a subspace.
+- atom: lin.maps.dual-kernel
+  capability: read
+  reason: Know the kernel of the dual map.

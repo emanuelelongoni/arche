@@ -1,7 +1,11 @@
 ---
 id: grp.actions.torsor
 status: draft
-reading: dev.grp.actions.torsors.fibre-of-multiplication
+reading:
+  - id: dev.grp.actions.torsor.points-without-origin
+    says: How to calculate with points when nobody has said where zero is.
+  - id: dev.grp.actions.torsors.fibre-of-multiplication
+    says: A family of torsors, one over each element of a set of products.
 says: |-
   Let $G$ be a group. A *$G$-torsor* is a non-empty set $X$ on which $G$ acts, such that for any two points $x, y \in X$ there
   is **exactly one** $g \in G$ with $g \cdot x = y$. This $g$ is called the *difference* of $y$ from $x$.

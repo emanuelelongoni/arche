@@ -1,0 +1,31 @@
+id: geo.affine.thales
+kind: statement
+cluster: geo-affine
+status: draft
+title: The theorem of Thales
+gist: Parallel lines cut all lines that cross them in the same ratios, and lengths are not needed to say so.
+body: |-
+  Let $X$ be an affine space with the direction $V$ over a field $K$.
+
+  (a) Let $W$ be a subspace of $V$. Let $A,B,C$ be points of a line $\ell$ with $A\ne B$, whose direction is not contained in $W$, and let $A',B',C'$ be points of a line $\ell'$ such that $A'-A$, $B'-B$ and $C'-C$ lie in $W$. Then $A'\ne B'$ and
+  $$\frac{C-A}{B-A}=\frac{C'-A'}{B'-A'}.$$
+  In a plane, with a subspace $W$ of dimension $1$, this says that three parallel lines cut any two lines that cross them in the same ratio.
+
+  (b) Let $\ell$ and $\ell'$ be two different lines through a point $O$. Let $A,B$ be points of $\ell$ and $A',B'$ points of $\ell'$, all different from $O$. The lines $AA'$ and $BB'$ are parallel if and only if
+  $$\frac{B-O}{A-O}=\frac{B'-O}{A'-O}.$$
+  In this case $B'-B=t(A'-A)$, where $t$ is the common value of the two ratios.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.ratio
+  capability: read
+  reason: The theorem compares two ratios.
+- atom: geo.affine.flat
+  capability: read
+  reason: Know when lines are parallel.
+relations:
+- relation: illuminates
+  target: geo.coordinates.scalars
+  reason: In a plane made of points and lines this theorem becomes the way to define numbers.

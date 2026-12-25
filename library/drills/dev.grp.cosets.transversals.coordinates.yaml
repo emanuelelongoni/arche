@@ -1,0 +1,197 @@
+owner: dev.grp.cosets.transversals.coordinates
+piles:
+- name: two-names
+  title: Name an element
+  show: 3
+  place: after the statement that every element is written in one way
+  note: '*Which piece, and where in it.* The family of questions uses transversals that are not the remainders one is used
+    to. The point comes first, then the way from it.'
+  items:
+  - family: place
+  - use: grp.cosets.transversal/three-residues
+  - use: grp.cosets.transversal/how-many
+- name: along-a-chain
+  title: Along a chain
+  show: 2
+  place: after the transversals multiply
+  note: '*A choice inside a choice.* A date names a day, an hour in it and a minute in that, and numbers may be added in
+    any order. In a group the order can matter. So ask how the two chosen points have to stand.'
+  items:
+  - id: dev.grp.cosets.transversals.coordinates/calendar
+    marks: {purpose: name-along-a-chain, capability: apply, about: [grp.cosets.transversal-product], needs: [], world: time,
+      load: 1, belief: The hours are counted from the beginning and not from the last midnight.}
+    form: numbers
+    question: Count the minutes from the midnight with which day $0$ begins. The minute $4000$ lies in
+    rows:
+    - which day?
+    - which hour of that day, from $0$ to $23$?
+    - which minute of that hour, from $0$ to $59$?
+    answer:
+    - 2
+    - 18
+    - 40
+    explanation: A day has $1440$ minutes, and $4000 = 2 \cdot 1440 + 1120$. An hour has $60$, and $1120 = 18 \cdot 60 +
+      40$. The minute $40$ names a coset of the whole hours, $40 + 60\mathbb{Z}$. The hour $18$ names a coset of the whole
+      days inside it, $1120 + 1440\mathbb{Z}$. The day says where in that coset $4000$ lies.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TransversalCoordinates.lean
+      declaration: Arche.Drills.Items.TransversalCoordinates.calendar
+      scope: '4000 minutes are 2 days, 18 hours and 40 minutes, and with hours from 0 to 23 and minutes from 0 to 59 in
+        no other way; the two divisions of the explanation are proved. Also proved: 0 to 59 is a transversal of the whole
+        hours in the integers, the 24 multiples of 60 from 0 on are one of the whole days in the whole hours, and the coset
+        1120 + 1440Z lies inside the coset 40 + 60Z and not the other way round.'
+  - id: dev.grp.cosets.transversals.coordinates/which-order
+    marks: {purpose: name-along-a-chain, capability: recognise, about: [grp.cosets.transversal-product], needs: [permutations],
+      world: S3, load: 2, belief: The order of the two factors does not matter.}
+    form: choice
+    question: Let $K \le H$ be subgroups of a group $G$. Let $S$ be a left transversal of $H$ in $G$, and $T$ a left transversal
+      of $K$ in $H$. Which set is always a left transversal of $K$ in $G$?
+    options:
+    - the set of all $st$
+    - the set of all $ts$
+    - the set of all $s^{-1}t$
+    - the union of $S$ and $T$
+    notes:
+    - ''
+    - The element of $H$ has to stand beside the element of $K$.
+    - The points $s^{-1}$ belong to the right cosets.
+    - Count it, if everything is finite.
+    answer: 0
+    explanation: Every $g$ is $sh$, and $h$ is $tk$, so $g = stk$. In $S_3$, multiplying from right to left, let $K = \lbrace
+      e \rbrace$, $H = T = \lbrace e, (1\,2) \rbrace$ and $S = \lbrace e, (1\,3), (1\,3\,2) \rbrace$. A left transversal
+      of $K$ has six elements. But there are only four different products $ts$, only four different products $s^{-1}t$,
+      and the union of $S$ and $T$ has four elements too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TransversalCoordinates.lean
+      declaration: Arche.Drills.Items.TransversalCoordinates.which_order
+      scope: 'For K ≤ H ≤ G in every group, infinite ones included, the products st form a left transversal of K in G, and
+        every g is stk in exactly one way. The other three sets are not always left transversals of K: all three fail in
+        the example of the explanation, where a left transversal of K has six elements and each of the three sets has four.
+        The points s⁻¹ form a right transversal of H.'
+- name: three-factors
+  title: Three factors
+  show: 2
+  place: after the three factors of a cycle
+  note: '*Put one number right at a time.* Where does $4$ go? This decides the first factor. Undo it, and ask the same of
+    $3$. The product is read from right to left.'
+  items:
+  - id: dev.grp.cosets.transversals.coordinates/sort-1324
+    marks: {purpose: factor-a-permutation, capability: apply, about: [grp.cosets.transversal-product], needs: [permutations],
+      world: S4, load: 2, belief: The factor on the left acts first.}
+    form: numbers
+    question: Products of permutations are read from right to left. Write $\sigma = (1\,3\,2\,4)$ as $\sigma = (i\,4)(j\,3)(k\,2)$,
+      with $i < 4$, $j < 3$ and $k < 2$.
+    rows:
+    - $i$
+    - $j$
+    - $k$
+    answer:
+    - 1
+    - 2
+    - 1
+    explanation: $\sigma$ sends $4$ to $1$, so $i = 1$. Then $(1\,4)\sigma = (1\,3\,2)$. This sends $3$ to $2$, so $j =
+      2$. Then $(2\,3)(1\,3\,2) = (1\,2)$, so $k = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TransversalCoordinates.lean
+      declaration: Arche.Drills.Items.TransversalCoordinates.sort_1324
+      scope: Read from right to left, (1 3 2 4) = (1 4)(2 3)(1 2), and this is the only choice of i, j, k with i ≤ 4, j
+        ≤ 3 and k ≤ 2, where a pair of equal numbers stands for e. Without these bounds there is exactly one other choice
+        among the numbers from 1 to 4, namely (1 4)(1 3)(3 2). The steps of the explanation are proved.
+  - id: dev.grp.cosets.transversals.coordinates/how-many-factors
+    marks: {purpose: factor-a-permutation, capability: apply, about: [grp.cosets.transversal-product], needs: [], world: any,
+      load: 1, belief: The names repeat.}
+    form: numbers
+    question: 'Let $1 < H_1 < H_2 < G$ be a chain of subgroups with $|H_1| = 2$, $[H_2 : H_1] = 3$ and $[G : H_2] = 4$.
+      Choose a left transversal at each step, so that every $g$ in $G$ is $abc$ with $c \in H_1$, $b$ in the transversal
+      of $H_1$ in $H_2$ and $a$ in that of $H_2$ in $G$.'
+    rows:
+    - How many elements has $G$?
+    - How many of them have a given $a$?
+    - How many have a given $a$ and a given $b$?
+    answer:
+    - 24
+    - 6
+    - 2
+    explanation: Every $g$ has exactly one name $abc$, so $|G| = 4 \cdot 3 \cdot 2 = 24$. With $a$ fixed there are $3 \cdot
+      2 = 6$, and these form the coset $aH_2$. With $a$ and $b$ fixed there are $2$, the coset $abH_1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TransversalCoordinates.lean
+      declaration: Arche.Drills.Items.TransversalCoordinates.how_many_factors
+      scope: For every group with such a chain and every choice of the two left transversals, each g is abc in exactly one
+        way, G has 24 elements, those with a given a are the coset aH₂ and number 6, and those with given a and b are the
+        coset abH₁ and number 2. Such a chain with transversals exists.
+- name: each-once
+  title: Each product once
+  show: 1
+  place: after the products without repetition
+  note: '*First find what repeats, then forbid it.* All numbers can be found from three. Say in words what the transversal
+    is chosen from, before you divide.'
+  items:
+  - id: dev.grp.cosets.transversals.coordinates/no-repetition
+    marks: {purpose: each-product-once, capability: apply, about: [grp.cosets.product-through-transversals], needs: [],
+      world: any, load: 1, belief: One has to choose from K as well.}
+    form: numbers
+    question: $H$ and $K$ are subgroups of a group, with $12$ and $10$ elements, and $H \cap K$ has $2$. Let $T$ be a left
+      transversal of $H \cap K$ in $H$.
+    rows:
+    - In how many ways is an element of $HK$ a product $hk$?
+    - How many elements has $T$?
+    - How many products $tk$ with $t \in T$ and $k \in K$ are there?
+    answer:
+    - 2
+    - 6
+    - 60
+    explanation: Each element of $HK$ is $hk$ in $|H \cap K| = 2$ ways. $T$ has one element in each of the $12 / 2 = 6$
+      left cosets of $H \cap K$ in $H$. The $6 \cdot 10 = 60$ products $tk$ are all different, and they are all of $HK$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TransversalCoordinates.lean
+      declaration: Arche.Drills.Items.TransversalCoordinates.no_repetition
+      scope: 'For all subgroups H and K with these sizes, in a finite or infinite group, and every left transversal T of
+        H ∩ K in H: each element of HK is hk for exactly 2 pairs, T has 6 elements, and the 60 products tk are all different
+        and are all of HK. Such H, K and T exist.'
+- name: without-carrying
+  title: Without carrying
+  show: 2
+  place: after the three examples of index 2
+  note: '*Look for elements that undo themselves.* The subgroup has two cosets, so there is one point to choose outside
+    it. Go through the candidates and square them.'
+  items:
+  - id: dev.grp.cosets.transversals.coordinates/count-involutions
+    marks: {purpose: transversal-that-is-a-subgroup, capability: apply, about: [grp.products.eg-which-transversals-are-subgroups],
+      needs: [], world: several, load: 2, belief: The index decides whether there is one.}
+    form: numbers
+    question: In each case $N$ has index $2$. How many left transversals of $N$ are subgroups?
+    rows:
+    - the eight symmetries of a square, $N$ the four turns
+    - the non-zero real numbers under multiplication, $N$ the positive ones
+    - the integers, $N$ the even ones
+    answer:
+    - 4
+    - 1
+    - 0
+    explanation: Such a transversal is $\lbrace e, x \rbrace$ with $x$ outside $N$ and $x^2 = e$, and different $x$ give
+      different ones. In a square each of the four reflections will do. Among the negative numbers only $-1$ has the square
+      $1$. An odd number $x$ has $x + x \neq 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TransversalCoordinates.lean
+      declaration: Arche.Drills.Items.TransversalCoordinates.count_involutions
+      scope: The numbers of left transversals of N that are subgroups are 4, 1 and 0, and N has index 2 in each case. For
+        every subgroup N of index 2 they are the sets {e, x} with x outside N and x² = e; these x are the four reflections
+        of the square, and -1 alone among the real numbers, and an odd x has x + x ≠ 0. The symmetries of the square are
+        the dihedral group with 8 elements, given by its turns and reflections and not as maps of the plane.
+  - use: grp.cosets.transversal/subgroup-both-sides
+- name: both-sides
+  title: Left and right
+  show: 2
+  place: after the inverses of the points
+  note: '*Which way does the point stand?* Turn an element round by taking its inverse, and see what happens to its name.
+    Then ask what else can be done to a transversal.'
+  items:
+  - use: grp.cosets.transversal/inverses
+  - use: grp.cosets.transversal/moving-it

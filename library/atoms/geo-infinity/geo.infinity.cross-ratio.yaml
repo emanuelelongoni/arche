@@ -1,0 +1,39 @@
+id: geo.infinity.cross-ratio
+kind: definition
+cluster: geo-infinity
+status: draft
+title: The cross ratio
+gist: Three points of a line are a full system of coordinates for it, and the cross ratio is the coordinate of a
+  fourth point.
+body: |-
+  *Three points choose the vectors*
+
+  Let $A,B,C$ be three different points on one line $\mathbb P(L)$ of a projective space, so $\dim L=2$. There are vectors $a,b\in L$ with
+  $$A=Ka,\qquad B=Kb,\qquad C=K(a+b),$$
+  and they are unique up to a common factor. To see this, take any vectors with $A=Ka_1$, $B=Kb_1$, $C=Kc$. Then $a_1,b_1$ is a basis of $L$, and $c=\alpha a_1+\beta b_1$. Here $\alpha,\beta\ne0$, because $C\ne A,B$. The pairs $(a,b)$ with the property are exactly the pairs $(\mu\alpha a_1,\mu\beta b_1)$ with $\mu\ne0$.
+
+  *The fourth point*
+
+  Let $D$ be a point of the same line with $D\ne A$. Then $D=K(\lambda a+b)$ for exactly one $\lambda\in K$, and $\lambda$ does not change if $a$ and $b$ are multiplied by the same factor. The number $\lambda$ is called the *cross ratio* of the four points and written $\operatorname{cr}(A,B,C,D)$. It is $0$ for $D=B$ and $1$ for $D=C$, and otherwise it is any other element of $K$. For $D=A$ one writes $\operatorname{cr}(A,B,C,A)=\infty$.
+
+  So $D\mapsto\operatorname{cr}(A,B,C,D)$ is a bijection from the points of the line to $K\cup\{\infty\}$, with $A\mapsto\infty$, $B\mapsto0$, $C\mapsto1$. The order of the four points matters, and different books use different orders.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: The points of a projective line are given by vectors.
+relations:
+- relation: equivalent-to
+  target: grp.linear.cross-ratio
+  reason: There the first three points are moved to ∞, 0 and 1, and the cross ratio is the image of the fourth.
+- relation: contrasts-with
+  target: geo.affine.ratio
+  reason: On an affine line two points are enough for a coordinate.
+parts:
+- id: three-points-choose-the-vectors
+  title: Three points choose the vectors
+- id: the-fourth-point
+  title: The fourth point

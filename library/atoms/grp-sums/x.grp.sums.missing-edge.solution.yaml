@@ -1,0 +1,50 @@
+id: x.grp.sums.missing-edge.solution
+kind: solution
+cluster: grp-sums
+status: draft
+title: One number modulo eight
+gist: The diagonal form is 1, 1, 8, 0, and all that no move changes can be read from the total and from the sum
+  of the first number, five times the second and twice the third modulo 8.
+body: |-
+  *The argument*
+
+  *Step 1.* If each friend takes one coin from each neighbour, the four moves are the rows
+  $$\begin{pmatrix}2&0&-1&-1\\0&2&-1&-1\\-1&-1&3&-1\\-1&-1&-1&3\end{pmatrix}.$$
+  The sum of the rows is zero and the sum of the columns is zero. So we may add the first three rows to the last one and the first three columns to the last one, and the last row and the last column become zero. There remains
+  $$\begin{pmatrix}2&0&-1\\0&2&-1\\-1&-1&3\end{pmatrix}.$$
+  Subtract the first row from the second, and add three times the first row to the third. The rows are now $(2,0,-1)$, $(-2,2,0)$, $(5,-1,0)$. The entry $-1$ in the first row clears this row by column operations, and $\begin{pmatrix}-2&2\\5&-1\end{pmatrix}$ remains. Add twice the second row to the first. This gives $(8,0)$ and $(5,-1)$, and the entry $-1$ clears the second row. So the diagonal form is $1,1,8,0$, up to signs and the order. By [[grp.abelian.quotient-from-the-diagonal]] the group is isomorphic to $\mathbb Z/8\times\mathbb Z$.
+
+  *Step 2.* Let $f(c_1,c_2,c_3,c_4)=c_1+5c_2+2c_3$ modulo $8$. On the four rows it has the values $2-2=0$, $10-2=8$, $-1-5+6=0$ and $-1-5-2=-8$. So no move changes $f$. The total $c_1+c_2+c_3+c_4$ does not change either. Together they give a homomorphism of $\mathbb Z^4$ onto $\mathbb Z/8\times\mathbb Z$, since $(1,0,0,-1)$ goes to $(1,0)$ and $(0,0,0,1)$ to $(0,1)$. It induces a homomorphism of the group of Step 1 onto $\mathbb Z/8\times\mathbb Z$. Let $T$ be the set of the eight classes of finite order. The total is a homomorphism to $\mathbb Z$ that is not zero everywhere, and the group is isomorphic to $\mathbb Z/8\times\mathbb Z$. So the classes with total $0$ are exactly those in $T$. The class of $(1,0,0,-1)$ is one of them, and $f$ sends it to $1$. So its order is $8$, it generates $T$, and $f$ is injective on $T$. A class in the kernel has the total $0$, so it lies in $T$, and $f$ is $0$ on it. So the kernel is trivial. Two positions can be changed into each other exactly if they have the same total and the same $f$.
+
+  *Step 3.* The values of $f$ at one coin of the friends $1,2,3,4$ are $1,5,2,0$. A friend can hand $c$ coins to another exactly if $c$ times the difference of the two values is divisible by $8$. The difference is $4$ for the pair $1,2$, and $2$ for the pair $3,4$. For the other four pairs it is $1$, $1$, $3$ and $5$ up to the sign. So $c$ must be even for the pair $1,2$, divisible by $4$ for the pair $3,4$, and divisible by $8$ for two neighbours of whom one is $1$ or $2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.sums.missing-edge
+requires:
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: It turns the diagonal into a product of cyclic groups.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If each friend takes one coin from each neighbour, the four moves are the rows $\begin{pmatrix}2&0&-1&-1\\0&2&-1&-1\\-1&-1&3&-1\\-1&-1&-1&3\end{pmatrix}$.
+  title: The matrix
+- id: s2
+  output: Let $f(c_1,c_2,c_3,c_4)=c_1+5c_2+2c_3$ modulo $8$.
+  title: What no move changes
+- id: s3
+  output: The values of $f$ at one coin of the friends $1,2,3,4$ are $1,5,2,0$.
+  title: The pairs
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/MissingEdge.lean
+  declaration: Arche.Lessons.Next.N2Sums.MissingEdge.missingEdge
+  scope: 'Both parts, for the friends 0, 1, 2, 3 in place of 1, 2, 3, 4: the matrix of the moves, its diagonal form
+    1, 1, 8, 0 by the row and column operations of the prose as explicit matrices, the group ℤ/8 × ℤ, the classes
+    of positions by the total and f, and the condition on c for every ordered pair. As in the prose, the induced
+    homomorphism is injective because it is so on the eight elements of finite order, which are the classes with
+    total 0. The definition of a move and the passage from the diagonal form to the group are imported from the
+    certificate of grp.sums.coins.proof.'

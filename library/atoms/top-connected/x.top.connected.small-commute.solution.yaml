@@ -1,0 +1,57 @@
+id: x.top.connected.small-commute.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: Generators decide
+gist: Two generated elements commute if the generators do, and two homomorphisms that agree on generators are equal.
+body: |-
+  *The answer*
+
+  Everything in (a), (b) and (d) is decided on the neighbourhood $V$ or by one value. In (c) the rotations form an open subgroup different from $O(2)$, so what holds for them need not hold for the reflections.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $x$ commutes with $y$, it commutes with $y^{-1}$. So all elements of $V$ and their inverses commute with each other. By [[top.connected.group]] (a) every element of $G$ is a product of such elements, and products of elements that commute with each other commute.
+
+  *Step 2.* Part (b) holds. The elements $x$ with $f(x)=g(x)$ form a subgroup of $G$, and it contains $V$. By [[top.connected.group]] (a) it is $G$.
+
+  *Step 3.* In $O(2)$ both fail. The rotations form an open subgroup, the set where the determinant is greater than $0$. So it is a neighbourhood of $1$, and any two rotations commute. But a reflection $s$ and the rotation $r$ by $90$ degrees do not, since $srs^{-1}=r^{-1}\ne r$. The determinant and the homomorphism with the constant value $1$ agree on all rotations and differ on the reflections.
+
+  *Step 4.* Part (d) holds. By [[top.trace.image]] the image is connected, and a connected subset of a discrete space has one element. The image contains the neutral element. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.small-commute
+requires:
+- atom: top.connected.group
+  capability: apply
+  reason: Every element is a product of elements of V and their inverses.
+- atom: top.trace.image
+  capability: apply
+  reason: The image of a connected group in a discrete space is one point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Commuting generators
+- id: s2
+  output: Part (b) holds.
+  title: Homomorphisms that agree on generators
+- id: s3
+  output: In $O(2)$ both fail.
+  title: Two pieces
+- id: s4
+  output: Part (d) holds.
+  title: Discrete targets
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/SmallCommute.lean
+  declaration: Arche.Lessons.Next.N4Pieces.SmallCommute.small_commute
+  scope: 'All four parts by the steps of the prose; (a) and (b) use top.connected.group (a) from the file Group.
+    In (c) O(2) is the group of the real 2×2 matrices with AᵀA = 1: the elements with positive determinant are shown
+    to be the rotations by an angle, and the counterexamples hold for every s in O(2) that is not a rotation. That
+    these s are the reflections in lines is not formalised.'

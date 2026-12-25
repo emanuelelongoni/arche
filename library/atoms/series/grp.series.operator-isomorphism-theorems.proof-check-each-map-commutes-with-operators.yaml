@@ -33,26 +33,26 @@ source:
   last: 247
 cited_uses:
 - atom: grp.homs.butterfly
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 - atom: grp.homs.kernel-normal
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 - atom: grp.homs.third-isomorphism
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 - atom: grp.series.butterfly-grid
-  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
-    [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
 proves: grp.series.operator-isomorphism-theorems
 scope_review: reconciled
 references:
@@ -90,16 +90,25 @@ requires:
   reason: Use the ordinary isomorphism as the underlying map and check that its defining rule is equivariant.
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: Use the ordinary product, intersection and induced quotient map before checking admissibility and
-    equivariance.
+  reason: Use the ordinary product, intersection and induced quotient map before checking admissibility and equivariance.
 - atom: grp.homs.third-isomorphism
   capability: apply
   reason: Use the ordinary quotient-of-quotient map and verify commutation with each operator.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Restrict the ordinary subgroup correspondence to operator subgroups using preservation under images
-    and preimages.
+  reason: Restrict the ordinary subgroup correspondence to operator subgroups using preservation under images and
+    preimages.
 - atom: grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell
   capability: apply
-  reason: Use the product and intersection identities to identify each wing factor with the body quotient by
-    an equivariant second isomorphism.
+  reason: Use the product and intersection identities to identify each wing factor with the body quotient by an
+    equivariant second isomorphism.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/OperatorIsomorphisms.lean
+  declaration: Arche.Lessons.GroupSeries.OperatorIsomorphisms.isomorphism_theorems
+  scope: 'All seven parts, for two arbitrary groups with operators from any set: closure, quotients, the three isomorphism
+    theorems, the correspondence with maximal normal and simple, and the butterfly lemma. Every isomorphism is given
+    with the rule of the prose and commutes with the operators. It follows the prose: each part checks the operators
+    on the ordinary subgroup or map, the third theorem comes from the first, and the butterfly isomorphisms come
+    from the second with the two equalities of the grid proof, which are proved in the file. The example after the
+    theorem, a kernel of an operator that is not admissible, is the separate theorem kernel_of_an_operator; the
+    remark on the centre, which belongs to an exercise, is not formalised.'

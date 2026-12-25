@@ -23,6 +23,20 @@ source:
   original: true
 references: []
 proves: lin.spectral.real-spectral
+techniques:
+- atom: tech.enlarge-the-problem
+  citation: A real polynomial may have no real root, so the matrix is read over $\mathbb C$, where an eigenvalue
+    exists. Symmetry shows that it is real, and so it has a real eigenvector.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.split-off-one-piece
+  citation: The line of one eigenvector is taken away. Its orthogonal complement is invariant and has one dimension
+    less, so it has an orthonormal basis of eigenvectors by induction.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: lin.spectral.self-adjoint-real
   capability: apply

@@ -209,7 +209,7 @@ Multiplying by an element $a$ is an additive map of the ring to itself. That $a$
    - *Needs* [What does it mean that a ring acts?](#ring-actions): What a ring is, that it need not commute, and that each element acts on the ring by multiplication.
    - *Helped by* [Do its values determine a polynomial?](#polynomial-choices): A polynomial over a field, other than $0$, has at most as many roots as its degree. Here one sees which law of a field this uses.
    - *Helped by* [When can a map be undone?](logic.md#maps): Injective and surjective maps, and which of them can be undone.
-   - *Leads to* [What does a map to two colours detect?](topology.md#connected): The equation $f^2=1$, asked for the continuous real functions on a space with at least one point, has exactly two solutions if and only if the space is connected. This is a theorem, proved in the problem on pieces of a space.
+   - *Leads to* [Can a space be painted in two colours so that nobody lives at a border?](topology.md#connected): The equation $f^2=1$, asked for the continuous real functions on a space with at least one point, has exactly two solutions if and only if the space is connected. This is a theorem, proved in the problem on pieces of a space.
    - *Leads to* [What inside a ring shows that it is a product?](#split-ring): An element with $e^2=e$ that commutes with everything cuts the ring into two factors, by [[ring.split.product]]. So in a commutative ring in which $2$ has an inverse, square roots of one are ways to cut the ring in two.
    - *Leads to* [What does a finite ring know by counting?](#first-rings): Among the continuous functions some can be cancelled and not inverted. Can this happen among finitely many elements?
    - *For the writer:* Zero is not called a zero divisor in this inquiry. Say it once, here. The wrong turn is the school solution $(x-1)(x+1)=0$, "so one factor is zero". Let the reader write it, test it with $x=3$ modulo $8$, where $2\cdot4=0$, and find the word "so". Then say cancelling with maps: $x\mapsto ax$ is injective exactly if $a$ kills only $0$. The table to build has the columns "can be cancelled" and "can be inverted": $2$ in $\mathbb Z$ (yes, no), $3$ modulo $8$ (yes, yes), $2$ modulo $8$ (no, no). In a commutative ring the fourth line, inverted and not cancelled, stays empty. It returns on the page about one-sided inverses. The proof that teaches most is the one for continuous functions: a single zero only prevents inverting, an interval of zeros also prevents cancelling. The picture shows two bumps over disjoint intervals, whose product is zero, beside the function $x-m$ that crosses zero once. For the hard direction one needs only that a continuous function which is not zero at a point is not zero nearby. The problem x.ring.cancel.connected closes the page, for readers who know what an open set is. Matrices satisfy the same factorisation $(x-1)(x+1)=0$, so say what lets them have more solutions: again two factors that are not zero. The formula $e=\frac12(1+x)$ comes last, for functions first, where $e$ is $1$ where $x$ is $1$ and $0$ where $x$ is $-1$.
@@ -663,7 +663,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant of a product is the product of the determinants.
    - *Helped by* [What if a prime divides almost all coefficients?](#polynomials): Many cases follow from the drawing alone.
    - *Leads to* [Which extensions are made of $n$th roots?](fields.md#kummer): Which fields come from adjoining an $n$th root?
-   - *Leads to* [How do degrees multiply?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
+   - *Leads to* [Does a root of one equation help with another?](fields.md#adjoin): The table of the products of powers at the end of the proof is a general rule about degrees.
    - *For the writer:* The exponent $4$ is settled by the first page, and so is the wrong turn "check that $a$ is not a power". So begin with $X^9-2$ and take the root in two steps, $\beta^3=2$ and then $\alpha^3=\beta$. The new wrong turn is "if $a$ is no power, its root is none in the larger field". But $2i=(1+i)^2$, with $a=-4$. If the square root $\beta$ of $a$ is a square $(x+y\beta)^2$, then $a=-4x^4$, and so $-4$ is found and not guessed. For odd primes the determinant of the multiplication by $\beta$ decides. Say early that the theorem has to be proved for all fields at once, because the proof changes the field. This is the hardest page of the inquiry. The problem x.ring.factoring.sixty-four belongs here, and also the question why $\sqrt[3]4$ is a square in the field that it generates.
 8. **Do two polynomials share a root, if nobody can find the roots?** 6 atoms.
    - *Answer:* Division with remainder tells. It finds the greatest common divisor with the given coefficients, and this does not change in any larger field. For two polynomials with whole coefficients one number, the resultant, says modulo which primes they meet, apart from the primes that divide a leading coefficient.
@@ -675,7 +675,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Needs* [What does a determinant say where one cannot divide?](linear.md#determinant): A matrix times its adjugate is the determinant times the unit matrix.
    - *Helped by* [What do the remainders of a polynomial say about its factors?](#polynomials): Reducing coefficients modulo a prime.
    - *Leads to* [How does one count a meeting point?](geometry.md#bezout): With polynomials in $Y$ as coefficients the resultant finds the points where two curves meet.
-   - *Leads to* [What does the derivative detect?](fields.md#separable): What do a polynomial and its derivative have in common?
+   - *Leads to* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field): What do a polynomial and its derivative have in common?
    - *For the writer:* The wrong turn is "in a larger field the two may get a new common factor". They get new factors, but the equation $uf+vg=1$ stays true wherever one goes. Over the integers there may be another number in the place of $1$. For $X^2+1$ and $X^3-X-1$ it is $5$, and modulo $5$ both have the root $2$. Say why a second method is needed at all: repeated division answers for one field at a time, and the determinant for all primes at once. Show the matrix of $(u,v)\mapsto uf+vg$ once with whole numbers and once modulo $5$, where its rank drops.
 9. **Can one see that a factor occurs twice without finding it?** 6 atoms.
    - *Answer:* Yes. Compare the polynomial with its derivative. A factor that occurs twice divides both. In characteristic $0$ the quotient by the greatest common divisor contains each irreducible factor once. Over a finite field some factors can disappear. Divide the common divisor by the factors that were found, as often as possible. What is left is a $p$th power, and one can take the root.
@@ -685,7 +685,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Afterwards the reader can* give a field and an irreducible polynomial over it that has a double root in a larger field
    - *Needs* [Do two polynomials share a root, if nobody can find the roots?](#polynomials): A common divisor can be found without roots, and does not change in larger fields.
    - *Needs* [When is the power of a sum the sum of the powers?](#first-rings): In characteristic $p$ the $p$th power of a sum is the sum of the $p$th powers.
-   - *Leads to* [What does the derivative detect?](fields.md#separable): What happens over fields in which not every element is a $p$th power?
+   - *Leads to* [How often can a root of an irreducible polynomial be repeated?](fields.md#separable): What happens over fields in which not every element is a $p$th power?
    - *Leads to* [Why is Fermat's equation easy for polynomials?](#real-roots): Counting what $f$ and $f'$ have in common proves Fermat's theorem for polynomials.
    - *Leads to* [Can one count the factors modulo a prime before finding any?](#polynomials): Without repeated factors one can count the factors.
    - *For the writer:* The wrong turn is "only constants have the derivative $0$, so dividing by the common divisor always works". For $X^2+1$ over $\mathbb F_2$ the common divisor is everything, and what remains is $1$. The place where it fails is the factor $m$ in $m(X-a)^{m-1}$. The derivative is defined by its rule here, without limits. The picture is a real graph that touches the axis. State the characteristic in each sentence of this page.
@@ -882,7 +882,7 @@ They make a space in which one point can touch another. A prime ideal touches a 
    - *Needs* [Can a function be zero at every point and not be zero?](#spectrum): An element that is zero at every point is nilpotent.
    - *Needs* [Which primes touch a given set of primes?](#spectrum): Closed sets without a common point belong to ideals whose sum is the whole ring.
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): An idempotent makes a ring a product.
-   - *Helped by* [What does a map to two colours detect?](topology.md#connected): A space is in one piece exactly if every continuous map to two colours is constant.
+   - *Helped by* [Can a space be painted in two colours so that nobody lives at a border?](topology.md#connected): A space is in one piece exactly if every continuous map to two colours is constant.
    - *Leads to* [Can an element be put together from fractions?](#spectrum): The sum of the two halves is $1$. What else can a sum equal to $1$ do?
    - *Leads to* [Which lattices come from Boolean spaces?](algebra.md#lattices): In a ring in which every element is an idempotent, every set $D(a)$ is open and closed.
    - *Leads to* [What does $ab=0$ say about the shape?](#spectrum): If only $ab=0$ is known, does the space still fall into two pieces?
@@ -1034,7 +1034,7 @@ A module over a commutative ring can be looked at in four ways, at a point, near
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): An element with $e^2=e$ divides the ring into a product.
    - *Needs* [Can an element be put together from fractions?](#spectrum): If pieces cover everything, then finitely many of them do, and a combination of their denominators, or of powers of these, is $1$.
    - *Needs* [When does a module have a basis?](#ring-actions): A linear map may be prescribed on generators if it respects the relations.
-   - *Helped by* [What does a map to two colours detect?](topology.md#connected): If the space of primes is in one piece, the rank is the same at every point, like any function that is constant near each point of such a space.
+   - *Helped by* [Can a space be painted in two colours so that nobody lives at a border?](topology.md#connected): If the space of primes is in one piece, the rank is the same at every point, like any function that is constant near each point of such a space.
    - *Leads to* [Which projective modules are not free?](#k0): How far are these modules from having a basis?
    - *Leads to* [When is a vector bundle a module?](#k0): For the ring of continuous functions on a compact Hausdorff space, these modules are the same as the vector bundles.
    - *Leads to* [What is an affine scheme?](geometry.md#schemes): The pieces $D(f)$ with the rings $R_f$ make the primes of a ring into a space with functions.
@@ -1152,6 +1152,16 @@ That every ideal has a finite list of generators, that every climb of ideals sto
    - *Leads to* [Do two complete dismantlings give the same pieces?](groups.md#jordan-holder): The number of steps of a way that leaves nothing out does not depend on the way. For groups on which a ring acts the theorem of Jordan and Hölder says this.
    - *Leads to* [Which rings have this property?](#dedekind): In the integers every quotient by an ideal other than $0$ has this property. Which domains are like this?
    - *For the writer:* The wrong turn is a group. The fractions with a power of $2$ as denominator, modulo the integers, have only finite proper subgroups. So every way down ends, and the subgroups generated by $\frac12,\frac14,\frac18$ and so on go up for ever. Give this group a multiplication and there is the example. Every product turns out to be $0$. For $2^na=0$ and $b=2^nc$ give $ab=2^na\cdot c=0$. So it is a ring without a $1$, and it has the wanted property. So the proof must use the $1$, and the reader should look for the place. Begin with $(a)\supseteq(a^2)\supseteq\cdots$. Where it stops one finds $a^k(1-ar)=0$, so each element is a unit or kills something other than $0$. A domain of this kind is a field, so every prime ideal is maximal. The proof that teaches most cuts the ring into layers. In the opening the way down is a product of maximal ideals that grows factor by factor, since $72=2\cdot2\cdot2\cdot3\cdot3$. Take away one maximal ideal after the other from the product that is $0$. Each layer is a vector space. In a space of infinite dimension choose $v_0,v_1,v_2,\dots$, each outside the span of the ones before. The spans of $v_0,\dots,v_n$ climb and those of $v_n,v_{n+1},\dots$ descend. So for vector spaces up and down are the same. A strict step is strict in some layer, so the number of steps in the ring is at most the sum of the dimensions, and bases of the layers give a way with exactly this number. In $K[x,y]/(x^2,xy,y^2)$ a layer has the dimension $2$, and there are as many slowest ways down as lines through $0$ in a plane. The product that is $0$ comes from the page on pieces if the ring is Noetherian, and from a smallest product of maximal ideals if ideals cannot descend. Set the two side by side. Only the first move is a mirror image, a largest bad ideal and a smallest product. The step from $a=ab$ to $a=0$ has no partner. That every prime ideal is maximal is not enough alone, since the sequences of zeros and ones have this property and climb for ever. There $a^2=a$ for each element, so a quotient that is a domain has two elements. The picture is a parabola that is cut by horizontal lines, over the complex numbers. The functions on the cut $x^2=c$ always form a ring with chains of two steps. For $c\ne0$ there are two points, and for $c=0$ one thick one. Close with x.ring.climb.steps.
+1. **What does finite generation give?** 8 atoms.
+2. **Why does one more variable do no harm?** 5 atoms.
+   - *Needs, traced:* [How do chain conditions pass between rings?](#noetherian)
+3. **What if ideals cannot descend either?** 10 atoms.
+   - *Needs, traced:* [What do the maximal ideals of an Artinian ring decide?](#noetherian)
+4. **What replaces prime factorisation for an ideal that is not a product of primes?** 4 atoms.
+   - *Needs, traced:* [What may be checked near each point?](#local) · [What does finite generation give?](#noetherian)
+5. **How do chain conditions pass between rings?** *(tangent)* 9 atoms.
+   - *Needs, traced:* [What does finite generation give?](#noetherian)
+6. **What do the maximal ideals of an Artinian ring decide?** 9 atoms.
 
 <a id="integral"></a>
 
@@ -1160,7 +1170,7 @@ That every ideal has a finite list of generators, that every climb of ideals sto
 1. **What is an integral element?** 3 atoms.
    - *Needs, traced:* [What can a calculation modulo $2$ say about real numbers?](#local)
 2. **Which primes lie over a given one?** 4 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What is an integral element?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 
 <a id="nullstellensatz"></a>
 
@@ -1198,7 +1208,7 @@ That every ideal has a finite list of generators, that every climb of ideals sto
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
    - *Needs, traced:* [When does a factorisation lift?](#completion)
 5. **What does a complete ring contain?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [When does a factorisation lift?](#completion) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [When does a factorisation lift?](#completion) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 
 <a id="depth"></a>
 
@@ -1284,7 +1294,7 @@ Existence theorems turned into procedures.
 ### How are the real roots of a polynomial counted?
 
 1. **What do signs of coefficients show?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin)
 2. **Where do the roots of the derivative lie?** 1 atoms.
 3. **Why is Fermat's equation easy for polynomials?** *(tangent)* 2 atoms.
 

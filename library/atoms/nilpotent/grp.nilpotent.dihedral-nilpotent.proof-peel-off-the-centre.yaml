@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the nilpotency criterion and the class in Consequence 1: peel off the centre.**
 
-  *Idea.* The centre of $D_n$ is trivial when $n$ is odd and is $\langle r^{n/2} \rangle$ when $n$ is even, and the quotient by it is $D_{n/2}$. So climbing the upper series of $D_n$ halves $n$ at each step, until $n$ becomes $2$ (nilpotent) or odd (stuck).
+  *Idea.* For $n \ge 3$ the centre of $D_n$ is trivial when $n$ is odd and is $\langle r^{n/2} \rangle$ when $n$ is even, and in the even case the quotient by it is $D_{n/2}$. So climbing the upper series of $D_n$ halves $n$ at each step, until $n$ becomes $2$ (nilpotent) or odd (stuck).
 
   *The centre.* Let $n \ge 3$. A rotation $r^j$ commutes with $s$ exactly when $r^{-j} = s^{-1} r^j s = r^j$, that is when $n$ divides $2j$. A reflection $r^j s$ never commutes with $r$: $r^{-1}(r^j s) r = r^{j-1}(s r s^{-1}) s = r^{j-2} s$, which differs from $r^j s$ because $r^2 \neq e$. So $Z(D_n) = 1$ for $n$ odd and $Z(D_n) = \langle r^{n/2} \rangle$, of order $2$, for $n$ even.
 
@@ -35,11 +35,19 @@ annotations:
 requires:
 - atom: grp.zoo.dn
   capability: apply
-  reason: The defining rotation and reflection relations give the centre and identify the quotient by
-    central half-turns.
+  reason: The defining rotation and reflection relations give the centre and identify the quotient by central half-turns.
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
   reason: A group with trivial centre has upper series constantly trivial.
 - atom: grp.nilpotent.central-quotient-criterion
   capability: apply
   reason: Quotienting by the centre lowers the class by one and detects nilpotence.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/DihedralCentralQuotients.lean
+  declaration: Arche.Lessons.Nilpotent.DihedralCentralQuotients.peel_off_the_centre
+  scope: 'The whole of the statement that this proof proves, grp.nilpotent.dihedral-nilpotence-and-class: for n
+    at least 1, D_n is nilpotent exactly when n is a power of two, D_(2^k) has order 2^(k+1) and class k for k at
+    least 1, and D_1 has class 1. The centre is computed as in the prose and the induction halves n. The quotient
+    by the centre is identified with D_(n/2) by the explicit map that reduces exponents modulo n/2, instead of by
+    recognising a dihedral group from its generators; that dividing by the centre lowers the class by one is taken
+    from Mathlib.'

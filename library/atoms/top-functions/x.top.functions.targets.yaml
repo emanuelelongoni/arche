@@ -1,0 +1,32 @@
+id: x.top.functions.targets
+kind: problem
+cluster: top-functions
+status: draft
+title: Into which spaces can one always extend?
+gist: Coordinates extend one by one, a retract inherits the property, and a space in two pieces does not have it.
+body: |-
+  Call a nonempty space $Y$ a *good target* if for every normal space $X$ and every closed $A\subseteq X$ each continuous map $A\to Y$ is the restriction of a continuous map $X\to Y$.
+
+  (a) Show that $\mathbb R^n$ and the cube $[0,1]^n$ are good targets for $n\ge1$.
+
+  (b) Let $Y$ be a subspace of a good target $Z$, and let $r:Z\to Y$ be continuous with $r(y)=y$ for all $y\in Y$. Show that $Y$ is a good target.
+
+  (c) Show that the cross, the union of the two coordinate axes in $\mathbb R^2$, is a good target.
+
+  (d) Show that any two points $y_0,y_1$ of a good target $Y$ are joined by a path, a continuous map $[0,1]\to Y$ with $0\mapsto y_0$ and $1\mapsto y_1$. So a space with two points and the discrete topology is not one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.normal-tests
+  capability: read
+  reason: The property (d) is asked for other targets than the line.
+exercises:
+- atom: top.functions.normal-tests
+  capability: apply
+- atom: top.compact.tietze
+  capability: apply
+cue: hinted
+difficulty:
+- idea

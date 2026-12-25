@@ -1,0 +1,29 @@
+id: x.geo.shapes.four-orthocentres
+kind: problem
+cluster: geo-shapes
+status: draft
+title: Four points on a circle and four orthocentres
+gist: Each three of four points on a circle have an orthocentre, and one looks for the figure that the four orthocentres
+  form.
+body: |-
+  Four different points $a,b,c,d$ lie on a circle around $0$. Let $h_d$ be the orthocentre of the triangle $abc$, and define $h_a$, $h_b$, $h_c$ in the same way.
+
+  (a) Compare the figure of the four points $h_a,h_b,h_c,h_d$ with that of $a,b,c,d$.
+
+  (b) Show that the four lines from each point to the orthocentre of the other three have a common point, if none of the points is equal to this orthocentre.
+
+  (c) Show that the nine-point circles of the four triangles have a common point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: With the centre of the circle as origin orthocentres are sums.
+exercises:
+- atom: geo.plane.euler-line
+  capability: apply
+cue: hinted
+difficulty:
+- idea

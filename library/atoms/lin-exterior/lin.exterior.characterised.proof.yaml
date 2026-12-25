@@ -21,6 +21,19 @@ source:
   original: true
 references: []
 proves: lin.exterior.characterised
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The function $f$ is linear in each column and zero if two columns are equal. These conditions fix its
+    value at all matrices once the value at the identity matrix is given.
+  distance: 1
+  span:
+  - s1
+- atom: tech.pair-off-with-an-involution
+  citation: If the columns $j$ and $k$ are equal, each permutation $\sigma$ has the partner $\sigma\tau$, where
+    $\tau$ exchanges $j$ and $k$. The two products are equal with opposite signs and cancel.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: lin.exterior.determinant
   capability: apply

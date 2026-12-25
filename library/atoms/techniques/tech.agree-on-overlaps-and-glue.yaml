@@ -1,0 +1,119 @@
+id: tech.agree-on-overlaps-and-glue
+kind: technique
+cluster: techniques
+status: draft
+title: Agree on the overlaps, then glue
+gist: Solve the problem on pieces that cover everything. Show that two solutions agree wherever both are defined. Then
+  together they are one solution.
+body: |-
+  *What one sees*
+
+  A map, a solution or a number is wanted for the whole of something. No single formula or argument reaches everywhere. But near each place, or on each part, there is an answer. The function $\lvert x\rvert$ is $x$ for $x\ge0$ and $-x$ for $x\le0$. Both formulas can be used at $0$, and there both give $0$. So nobody has to decide which of them is the right one.
+
+  *The move*
+
+  (a) Choose pieces that together are everything, such that the problem can be solved on each piece.
+
+  (b) Solve it on each piece.
+
+  (c) Show that two solutions agree wherever both are defined.
+
+  (d) At each point take the value that the pieces around it give. By (c) it does not depend on the piece. So there is one map, and only one, that agrees with all the solutions: see [[set.maps.gluing]].
+
+  (e) Check that the whole has the property that was wanted. For open pieces this follows if the property can be tested near each point.
+
+  The hard step is (c). The best help is uniqueness: if only one solution is possible on the common part, the two solutions agree there. If they do not agree, look at their differences and try to correct each solution on its piece. Sheaves make this into a theory: see [[top.choices.classes]].
+
+  *The same move in different places*
+
+  | | The pieces | What one has on a piece | Why two of them agree |
+  |---|---|---|---|
+  | [[geo.coordinates.translations.proof|A shift of a plane]] | the plane without a line $\ell$, and without a parallel line $m$ | the fourth corner of a parallelogram | Desargues: both parallelograms lead to the same point |
+  | [[nt.digits.units.proof|The inverse of a $p$-adic integer]] | the powers $p,p^2,p^3,\ldots$ as moduli | an inverse modulo $p^n$ | modulo $p^n$ there is only one |
+  | [[geo.manifolds.flow.proof|A motion that goes on as long as it can]] | open intervals of time around $0$ | a solution with the given start | two solutions with the same start never separate |
+  | [[fld.infinite-galois.profinite.proof|A symmetry of an infinite field extension]] | the finite Galois extensions inside it | a symmetry of each | given: a larger one restricts to the smaller one |
+  | [[prob.ising.gibbs-existence.proof|Chance for infinitely many spins]] | the finite sets of places | a probability for the spins there | the chance of a pattern is the sum over its extensions |
+  | [[top.sheaves.exact.proof|Lifting a section]] | the open sets of a finite cover | a lift on each | at first they do not; corrections from the kernel make them agree |
+
+  The middle column needs only what is known in the small. All that concerns the whole stands in the last column. There the reason is uniqueness, a hypothesis, a calculation or a correction, and in the last row the correction is not always possible.
+
+  *Where it fails*
+
+  *Each piece may agree with the next, and the last not with the first.* Around a square tower there are four flights of stairs, and each leads up by $4$ when one walks around in one direction. At every corner one can give heights to this corner and its two neighbours. Adding constants makes the second list fit the first, the third the second and the fourth the third. But after one round one is $16$ higher. In (c) every two pieces have to be compared. See [[comb.heights.false-near.witness]].
+
+  *The property may not pass to the whole.* The function $x$ is bounded on each interval $(-n,n)$, and these functions agree. Glued together they are the function $x$ on $\mathbb R$, which is not bounded. See [[top.sheaves.eg-functions]]. In a similar way $n\mapsto n^2$ is one-to-one on the integers $n\ge0$ and on the integers $n\le0$, but not on all integers. Step (e) fails, because some pairs of integers lie in no common piece. See [[set.maps.false-glue-injective.witness]].
+
+  *The pieces may be too thin.* Every function on $\mathbb R$ is continuous on each set $\{x\}$ with one point. This says nothing about the whole. Open pieces are enough for continuity, and so are finitely many closed ones. See [[top.built.false-closed-patching.witness]].
+
+  *Not the same*
+
+  Ask whether the local answers agree. If they do not, and sums of answers are allowed, mix them with weights: see [[tech.split-the-one]]. If each place has its own tolerance and one tolerance is wanted for all, see [[tech.finitely-many-choices-suffice]].
+
+  *Try it*
+
+  - [[ring.spec.glue]]: if $36r$, $100r$ and $225r$ are integers, so is $r$. What are the pieces here, and what does it mean that two answers agree?
+  - [[lin.maps.glue]]: linear maps are given on $U$ and on $W$, and $V=U\oplus W$. Where do the two meet, and who defines the map at a vector that lies in neither?
+  - [[top.sheaves.stalks]], part (d): a map between sheaves is bijective on every stalk. Why must one know first that it is injective, before one can show that it is surjective?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- comb.heights.false-near.witness
+- fld.infinite-galois.profinite.proof
+- geo.coordinates.translations.proof
+- geo.manifolds.flow.proof
+- lin.maps.glue
+- nt.digits.units.proof
+- prob.ising.gibbs-existence.proof
+- ring.spec.glue
+- set.maps.false-glue-injective.witness
+- set.maps.gluing
+- tech.finitely-many-choices-suffice
+- tech.split-the-one
+- top.built.false-closed-patching.witness
+- top.choices.classes
+- top.sheaves.eg-functions
+- top.sheaves.exact.proof
+- top.sheaves.stalks
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.agree-on-overlaps-and-glue
+  name: Agree on the overlaps, then glue
+  cue: Everywhere in the small there is a solution, and one solution for the whole is wanted.
+  move: Solve the problem on pieces that cover everything. Show that two solutions agree wherever both are defined. Then
+    together they are one solution.
+  near:
+  - tech.split-the-one
+  - tech.finitely-many-choices-suffice
+  - tech.let-the-conditions-force-it
+  - tech.look-at-the-difference
+relations:
+- relation: confusable-with
+  target: tech.split-the-one
+  reason: There the local answers may differ, and weights with the sum 1 mix them into one. Here they are equal where
+    they meet, and nothing is mixed.
+- relation: confusable-with
+  target: tech.finitely-many-choices-suffice
+  reason: There each place has its own number or its own set, and one is wanted that serves all places. Here each place
+    keeps its own answer, and the answers are put side by side.
+- relation: confusable-with
+  target: tech.let-the-conditions-force-it
+  reason: There the conditions leave one possible value at each place, and one checks that these values work. Such uniqueness
+    is often the reason why pieces agree.
+- relation: confusable-with
+  target: tech.look-at-the-difference
+  reason: The difference of two local solutions is often simpler than the solutions. It says how to correct them when
+    they do not agree.

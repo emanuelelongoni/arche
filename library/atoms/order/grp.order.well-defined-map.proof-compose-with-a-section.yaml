@@ -46,6 +46,17 @@ annotations:
     $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
   packaging:
   - 'Direct: a construction, then a check that it does not depend on the choices made.'
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: $f$ takes the same value on equivalent elements, so it gives a map on the classes. The value at a class
+    is $f$ of one chosen element of the class.
+  distance: 1
+  span: whole
+- atom: tech.check-well-definedness
+  citation: The value at a class is computed from a chosen representative. Two choices give related elements of
+    the same class, and $f$ takes the same value at both.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.order.one-sided-inverses
   capability: apply

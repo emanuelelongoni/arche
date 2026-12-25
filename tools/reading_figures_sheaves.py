@@ -179,3 +179,91 @@ with Fig("mobius", 92) as f:
     f.box(28, 22, 200, 48, "wash", r=2)
     f.line(28, 22, 228, 22, "h"); f.line(28, 70, 228, 70, "h")
     f.arrow(28, 74, 28, 18, 0, cut=(4, 4)); f.arrow(228, 18, 228, 74, 0, cut=(4, 4))
+
+
+# ---------------------------------------------------------------- when is there nothing to obstruct
+page("dev.top.sheaves.partition.everybody-gives-way")
+
+
+def written(x):
+    """What stands at the direction x, from -45 to 405, after the first friend has given way."""
+    x = (x + 45) % 360 - 45
+    return x + 4 * (45 - x) if x < 45 else x
+
+
+with Fig("flat", 190) as f:
+    X, Y = (lambda x: 22 + 212 * (x + 45) / 405), (lambda v: 150 - 126 * v / 360)
+    f.line(22, Y(0), 236, Y(0), "h")
+    for v in (45, 180, 315):
+        f.line(22, Y(v), 236, Y(v), "h"); f.text(18, Y(v) + 4, str(v), "end", 10)
+    curve(f, lambda x: x, 45, 315, X, Y)
+    curve(f, written, -45, 44.99, X, Y, "x")
+    curve(f, written, 315, 360, X, Y, "x")
+    for x in (-45, 45, 180, 315):
+        f.text(X(x), 168, str(x).replace("-", "−"), size=11)
+
+with Fig("weights", 150) as f:
+    sets = [(0, 4.4), (3, 8), (6.8, 11)]
+    X, Y = (lambda x: 16 + 224 * x / 11), (lambda v: 86 - 62 * v)
+    # the ends 0 and 11 are the ends of the picture, not of the first and the last interval
+    def dist(k, x):
+        a, b = sets[k]
+        return max(0, min([1] + ([x - a] if k else []) + ([b - x] if k < 2 else [])))
+    def weight(k, x):
+        a = [dist(i, x) for i in range(3)]
+        cut = [max(0, v - max(a) / 2) for v in a]
+        return cut[k] / sum(cut)
+    f.line(16, Y(0), 240, Y(0), "h")
+    for k, (a, b) in enumerate(sets):
+        assert all(abs(sum(weight(i, x / 50) for i in range(3)) - 1) < 1e-9 for x in range(551))
+        assert weight(k, b - .05 if k < 2 else a + .05) == 0
+        lo, hi = max(0, a), min(11, b)
+        curve(f, lambda x: weight(k, x), lo, hi, X, Y, "lx"[k == 1], 240)
+        y = 104 + 15 * k
+        f.line(X(lo), y, X(hi), y, "lx"[k == 1])
+        f.text(X((lo + hi) / 2), y - 4, f"_U_{'₁₂₃'[k]}", size=11)
+
+
+# ---------------------------------------------------------------- what the pattern of the overlaps knows
+page("dev.top.sheaves.nerve.impossible-triangle")
+
+with Fig("triangle", 226) as f:
+    # x1 + x2 + x3 = S, and x_k is the distance from the k-th side, counted in half widths of a bar
+    S, far = 10, 112
+    V = [(128 + far * math.sin(t) * 1.16, 140 - far * math.cos(t) * 1.16) for t in (0, 2 * math.pi / 3, 4 * math.pi / 3)]
+
+    def at(x):
+        assert sum(x) == S
+        return sum(x[k] * V[k][0] for k in range(3)) / S, sum(x[k] * V[k][1] for k in range(3)) / S
+
+    face = [(0, S - 1, 1), (0, 1, S - 1), (S - 3, 1, 2), (S - 4, 2, 2), (1, 2, S - 3), (1, S - 1, 0)]
+    for turn, k in enumerate(("wash", None, "a")):
+        pts = [at(tuple(x[(i - turn) % 3] for i in range(3))) for x in face]
+        d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+        if k:
+            f.path(d, k)
+        f.path(d, "l", ' fill="none"')
+
+with Fig("stars", 150) as f:
+    P = {"a": (40, 40), "b": (128, 24), "c": (112, 112), "d": (208, 92)}
+    edges = ("ab", "bc", "ca", "bd", "cd")
+    for e in edges:
+        f.line(*P[e[0]], *P[e[1]], "h")
+    for e in edges:
+        if "b" in e:
+            (x, y), (u, v) = P["b"], P[e.replace("b", "")]
+            f.line(x, y, u + (x - u) * .07, v + (y - v) * .07, "x")
+    for n, (x, y) in P.items():
+        f.dot(x, y, "b" if n == "b" else "a", 4.4 if n == "b" else 3.4)
+    f.text(128, 14, "_v_", size=13)
+    assert len(edges) - len(P) + 1 == 2
+
+with Fig("twoarcs", 128) as f:
+    def arc(o, r, a, b, k):
+        pts = [(o[0] + r * math.cos(math.radians(a + (b - a) * i / 40)), o[1] - r * math.sin(math.radians(a + (b - a) * i / 40))) for i in range(41)]
+        f.path("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts), k)
+    o = (62, 56)
+    arc(o, 40, -20, 200, "l"); arc(o, 46, 160, 380, "x")
+    f.line(136, 53, 204, 53, "l"); f.line(180, 59, 244, 59, "x")
+    for x in (62, 190):
+        f.line(x - 22, 120, x + 22, 120, "l"); f.dot(x - 22, 120, "a", 3.4); f.dot(x + 22, 120, "a", 3.4)

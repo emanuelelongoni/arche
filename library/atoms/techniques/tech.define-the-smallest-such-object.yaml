@@ -2,19 +2,94 @@ id: tech.define-the-smallest-such-object
 kind: technique
 cluster: techniques
 status: draft
-body: Define an object as the smallest one of a kind that contains given data, or the largest one inside
-  it; prove that it exists because the kind is closed under intersections, or under joins; then look for
-  an explicit description from the inside.
+title: Take the smallest that contains it
+gist: Intersect all things of the right kind that contain what is given. Then find out what lies in the result, or use
+  that nothing smaller would do.
+body: |-
+  *What one sees*
+
+  Some things are given, and they do not yet form what one needs. Two points are not a convex set. Two vectors are not a subspace. One wants to add what is missing, and nothing else. It is not clear at first where the adding ends, because each new element may require others.
+
+  *The move*
+
+  (a) Say what must be contained, and of which kind the result must be: convex, closed, a subgroup.
+
+  (b) Check that at least one thing of this kind contains what is given. Often it is the whole space.
+
+  (c) Check that the intersection of any family of things of this kind is again of this kind, also for infinite families. Then the intersection of all that contain the given is the smallest one.
+
+  (d) Look at it from the inside. Collect what every thing of this kind must contain, and show that the collection is already of this kind.
+
+  The hard step is (d). To find the collection, start with the given and carry out the required steps again and again. Try to write everything that arises in one form. If no such form exists, one can still use the smallness: a part that contains the given and is of the right kind must be everything. In the same way there is a largest thing inside a given one if the kind is closed under unions, or, for subgroups, if any family of them generates one of the same kind.
+
+  *The same move in different places*
+
+  | | It must contain | It must be | What lies in it, or follows |
+  |---|---|---|---|
+  | [[lin.spaces.span-closure.proof|The span]] | a set $S$ of vectors | a subspace | all linear combinations of vectors of $S$ |
+  | [[geo.between.hull.proof|The convex hull]] | a set $S$ of points | convex | all averages of points of $S$ with weights at least $0$ |
+  | [[top.nearness.touching.proof|The closure]] | a set $A$ in a space | closed | the points whose neighbourhoods all meet $A$ |
+  | [[set.numbers.exists.proof|The natural numbers]] | one element $e$ | closed under one injective map that misses $e$ | a copy of $0,1,2,\ldots$, with proof by induction |
+  | [[logic.automata.kleene.proof|Regular languages]] | $\varnothing$, $\{\varepsilon\}$ and each one-letter language | closed under union, concatenation and repetition | the languages that finite automata recognise |
+  | [[ana.measure.generator.proof|Sets on which two measures agree]] | a system $\mathcal E$ closed under $\cap$, with the whole space | closed under differences $B\setminus A$, $A\subseteq B$, and growing unions | it is closed under $\cap$ too |
+
+  The first two columns after the name are a wish list, and if (b) and (c) hold, the wish is granted. The last column is where the subjects differ, and it holds the content of the theorem. In the last row no list of the members is given. The proof collects the members that behave well, sees that they contain $\mathcal E$ and are of the right kind, and concludes that they are all. This is the same reasoning as induction in the fourth row.
+
+  *Where it fails*
+
+  *Two at a time is not enough.* Is there a smallest subgroup of finite index in $\mathbb Z$? The intersection of two such subgroups has finite index. But the subgroups are $\mathbb Z,2\mathbb Z,3\mathbb Z,\ldots$, and the intersection of all of them is $\{0\}$, which has infinite index. So (c) fails for infinite families. See [[tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index.witness]].
+
+  *"Not trivial" gets lost.* In the group $\{e,a,b,ab\}$ with $a^2=b^2=e$ and $ab=ba$ there are three subgroups with two elements. Any two of them share only $e$. So among the subgroups other than $\{e\}$ none is smallest, though each of the three is minimal. See [[tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup.witness]].
+
+  *There may be no largest one either.* The group of the $8$ symmetries of a square has commutative normal subgroups with $4$ elements, among them the rotations. Two different ones of them together generate the whole group, and it is not commutative. So no commutative normal subgroup contains all others. See [[tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup.witness]].
+
+  *Not the same*
+
+  Is there a thing that lies inside all others, or only one that contains no smaller one? In the second case see [[tech.choose-an-extremal-object]]. Is the generated thing already there, and do you want to prove something about it? Then see [[tech.check-on-generators]] and [[tech.follow-the-way-it-is-built]].
+
+  *Try it*
+
+  - [[set.numbers.recursion]]: a map is to be defined step by step. A map is a set of pairs. Which pairs must be in it, and why has no number two values?
+  - [[alg.closure.congruences]], part (b): some equivalence relations that respect the operations are given. Put all their pairs together. What may still be missing?
+  - [[cat.universal.best-quotient]], part (a): where does the proof need products of infinitely many groups?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- alg.closure.congruences
+- ana.measure.generator.proof
+- cat.universal.best-quotient
+- geo.between.hull.proof
+- lin.spaces.span-closure.proof
+- logic.automata.kleene.proof
+- set.numbers.exists.proof
+- set.numbers.recursion
+- tech.check-on-generators
+- tech.choose-an-extremal-object
+- tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup.witness
+- tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup.witness
+- tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index.witness
+- tech.follow-the-way-it-is-built
+- top.nearness.touching.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.define-the-smallest-such-object
-  name: Define the smallest (or largest) object with a property
-  move: Define an object as the smallest one of a kind that contains given data, or the largest one inside
-    it; prove that it exists because the kind is closed under intersections, or under joins; then look
-    for an explicit description from the inside.
-  cue: A phrase such as 'the subgroup generated by', 'the normal closure of' or 'the largest normal subgroup
-    contained in'.
+  name: Take the smallest that contains it
+  move: Intersect all things of the right kind that contain what is given. Then find out what lies in the result, or
+    use that nothing smaller would do.
+  cue: Something must contain certain things and be closed under certain steps, and nothing more is wanted.
   instances:
   - grp.foundations.generated-subgroup
   - grp.cosets.normal-closure
@@ -26,27 +101,21 @@ details:
   - grp.solvable.derived-subgroup
   - grp.nilpotent.fitting-subgroup
   near:
+  - tech.choose-an-extremal-object
   - tech.check-on-generators
+  - tech.follow-the-way-it-is-built
   - tech.combine-all-conjugates
   - tech.measure-the-failure-with-a-subgroup
-  - tech.choose-an-extremal-object
-requires:
-- atom: grp.order.lattice
-  capability: read
-  reason: Explains how the least object above the data or greatest one below it is represented.
-references: []
 relations:
 - relation: catalogue-instance
   target: grp.nilpotent.fitting-subgroup
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: catalogue-instance
   target: grp.cosets.normal-closure
-  reason: The technique author lists this mathematical unit as an instance of the
-    move.
+  reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: catalogue-instance
   target: grp.cosets.core
-  reason: The technique author lists this mathematical unit as an instance of the
-    move.
+  reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: catalogue-instance
   target: grp.foundations.generated-subgroup
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -66,14 +135,20 @@ relations:
   target: grp.solvable.derived-subgroup
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.check-on-generators
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
-  target: tech.choose-an-extremal-object
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.combine-all-conjugates
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.measure-the-failure-with-a-subgroup
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There one chooses a minimal member, and there may be several. Here the smallest lies inside all others, and
+    there is only one.
+- relation: confusable-with
+  target: tech.check-on-generators
+  reason: There a thing is already generated by some elements, and a claim is proved for all of it. Here the generated
+    thing is made.
+- relation: confusable-with
+  target: tech.follow-the-way-it-is-built
+  reason: There one uses that everything in a smallest set comes from the start by the permitted steps. It is one use
+    of what is made here.

@@ -1,0 +1,28 @@
+id: x.set.choice.streets
+kind: problem
+cluster: set-choice
+status: draft
+title: A walk over the real numbers
+gist: When the allowed next steps form a closed or an open set, a rule can take the place of an axiom.
+body: |-
+  The squares of a town are the real numbers. For each $x\in\mathbb R$ let $S_x$ be the set of all $y$ to which a street leads from $x$. No $S_x$ is empty. Find an endless walk from $0$ without any axiom of choice, if
+
+  (a) every $S_x$ is open,
+
+  (b) every $S_x$ is closed,
+
+  (c) every $S_x$ is the intersection of an open and a closed set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.choice.dependent
+  capability: read
+  reason: The town and its streets.
+exercises:
+- atom: set.choice.dependent
+  capability: apply
+cue: hinted
+difficulty:
+- idea

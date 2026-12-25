@@ -1,0 +1,68 @@
+id: x.geo.shapes.excentres.solution
+kind: solution
+cluster: geo-shapes
+status: draft
+title: The old circle is the nine-point circle of the new triangle
+gist: The excentres are the midpoints of the arcs, enlarged by two from the incentre, and so all centres of the
+  new triangle are known by sums.
+body: |-
+  *The answer*
+
+  The orthocentre is $I$. The circumcentre is the point $I'$ for which $O$ is the midpoint of $I$ and $I'$. The circumradius is $2R$. The nine-point circle is the circumcircle of the given triangle.
+
+  *The argument*
+
+  Choose the scale and the origin so that $O=0$ and $R=1$. Let $j$ be the incentre and $m_a,m_b,m_c$ the midpoints of the arcs. By [[geo.shapes.arcs]] we have $j=m_a+m_b+m_c$, and the excentres are $2m_a-j$, $2m_b-j$, $2m_c-j$.
+
+  *Step 1.* The circumcentre of the new triangle is $-j$, and its circumradius is $2$. The arrows from $-j$ to the three excentres are $2m_a$, $2m_b$, $2m_c$, and they have the length $2$. The three points are different, so they are three points of a circle and not on one line.
+
+  *Step 2.* The orthocentre is $j$. Seen from the circumcentre the orthocentre is the sum of the corners, by [[geo.plane.euler-line]]. So it is $-j+2m_a+2m_b+2m_c=-j+2j=j$.
+
+  *Step 3.* The nine-point circle is the unit circle. Its centre is the midpoint of $-j$ and $j$, and its radius is half of $2$. $\blacksquare$
+
+  *Remarks*
+
+  So the unit circle contains the midpoints between each two of the excentres. The feet of the altitudes of the new triangle are the corners of the given one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.shapes.excentres
+requires:
+- atom: geo.shapes.arcs
+  capability: apply
+  reason: The incentre is the sum of the three midpoints of arcs, and each of these is the midpoint of the incentre
+    and an excentre.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: With the circumcentre at zero the orthocentre is the sum of the corners, and the nine-point centre is
+    half of it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The circumcentre of the new triangle is $-j$, and its circumradius is $2$.
+  title: The circumcircle
+- id: s2
+  output: The orthocentre is $j$.
+  title: The orthocentre
+  after:
+  - s1
+- id: s3
+  output: The nine-point circle is the unit circle.
+  title: The nine-point circle
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Excentres.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Excentres.excentres
+  scope: All four answers for every triangle in the complex plane, each as an equivalence (a point is the orthocentre
+    if and only if it is I, and so on), and that the excentres form a triangle. The three steps of the prose, written
+    with the circumcentre o and the radius R instead of 0 and 1. The arcs and the Euler line with the nine-point
+    circle are taken from the certified geo.shapes.arcs and geo.plane.euler-line. Both remarks are proved.

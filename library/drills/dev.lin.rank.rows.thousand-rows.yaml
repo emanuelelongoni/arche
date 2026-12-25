@@ -1,0 +1,110 @@
+owner: dev.lin.rank.rows.thousand-rows
+piles:
+- name: width
+  title: How thin can it be?
+  show: 2
+  place: before "One product, read twice"
+  note: '*Separate the row from the column.* Try to write the entry as a sum of products, each with one factor for the row
+    and one for the column. That bounds the rank from above. For the other direction look for independent columns.'
+  items:
+  - id: dev.lin.rank.rows.thousand-rows/ranks-of-tables
+    marks: {purpose: rank-of-a-formula, capability: apply, about: [lin.rank.factorisation, lin.factor.eg-tables], needs: [],
+      world: tables of numbers, load: 1}
+    form: numbers
+    question: Look at tables of rational numbers with ten rows and ten columns. The number in row $i$ and column $j$ is
+      given by a formula, with $i$ and $j$ from $1$ to $10$.
+    rows:
+    - What is the rank for $2^{i+j}$?
+    - What is the rank for $i^2 + j^2$?
+    - What is the rank for $(ij + 1)^2$?
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: We have $2^{i+j} = 2^i \cdot 2^j$, one product, and the table is not $0$. $i^2 + j^2 = i^2 \cdot 1 + 1
+      \cdot j^2$ has two products, and the first two columns are independent. $(ij + 1)^2 = i^2 \cdot j^2 + 2i \cdot j +
+      1 \cdot 1$ has three products, and the first three columns are independent.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThousandRows.lean
+      declaration: Arche.Drills.Items.ThousandRows.ranks_of_tables
+      scope: The three tables of rational numbers with ten rows and ten columns have the ranks 1, 2 and 3. The three identities
+        of the explanation are proved, and that the first column, the first two columns and the first three columns of the
+        three tables are independent.
+  - id: dev.lin.rank.rows.thousand-rows/numbers-to-store
+    marks: {purpose: storing-a-table, capability: apply, about: [lin.rank.factorisation], needs: [], world: tables of numbers,
+      load: 1}
+    form: numbers
+    question: A table of rational numbers has $1000$ rows, $2000$ columns and the rank $5$. It is written as a product of
+      a matrix with $1000$ rows and a matrix with $2000$ columns, and the first has as few columns as possible.
+    rows:
+    - How many entries do the two matrices have together?
+    answer:
+    - 15000
+    explanation: The first matrix has $1000$ rows and $5$ columns, the second $5$ rows and $2000$ columns. Together these
+      are $5000 + 10000 = 15000$ entries, instead of two million.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThousandRows.lean
+      declaration: Arche.Drills.Items.ThousandRows.numbers_to_store
+      scope: Over every field there is a matrix of rank 5 with 1000 rows and 2000 columns, and for each one the least possible
+        number of columns of the first factor is 5. With this number the two factors have 5000 and 10000 entries, together
+        15000, and the table has two million.
+- name: both
+  title: Rows and columns
+  show: 2
+  place: before "Three proofs side by side"
+  note: '*Which space is it?* The solutions of $Ax = 0$ and the span of the rows belong to one space, the span of the columns
+    to the other. Count in each space by itself, and use what the two have in common.'
+  items:
+  - id: dev.lin.rank.rows.thousand-rows/four-dimensions
+    marks: {purpose: both-ranks, capability: apply, about: [lin.rank.row-is-column], needs: [], world: any matrix, load: 2,
+      belief: 'The rows span a space of dimension 5, since there are 5 of them.'}
+    form: numbers
+    question: A matrix $A$ over a field $K$ has $5$ rows and $7$ columns. The solutions $x$ of $Ax = 0$ form a space of
+      dimension $4$.
+    rows:
+    - What is the dimension of the span of the rows?
+    - What is the dimension of the space of all $y = (y_1, \dots, y_5)$ with $yA = 0$?
+    - How many vectors must be added to a basis of the span of the columns, to get a basis of $K^5$?
+    answer:
+    - 3
+    - 2
+    - 2
+    explanation: 'The rank is $7 - 4 = 3$, and this is the dimension of the span of the rows. So among the $5$ rows are
+      $3$ that span all, and there are $5 - 3 = 2$ independent relations between the rows: these are the $y$ with $yA =
+      0$. The columns span a subspace of dimension $3$ in a space of dimension $5$, so $2$ more vectors complete a basis.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThousandRows.lean
+      declaration: Arche.Drills.Items.ThousandRows.four_dimensions
+      scope: For every such matrix over every field the span of the rows has dimension 3 and the space of the y with yA
+        = 0 has dimension 2. Every basis of the span of the columns can be completed to a basis of K⁵, and always by exactly
+        2 vectors. It is proved too that the rank is 3, that 3 independent rows span all rows, and that such a matrix exists.
+  - id: dev.lin.rank.rows.thousand-rows/from-rows-to-columns
+    marks: {purpose: both-ranks, capability: explain, about: [lin.rank.row-is-column], needs: [], world: any matrix, load: 1,
+      belief: What holds for the rows of a matrix holds for its columns.}
+    form: choice
+    many: true
+    question: Let $A$ be a matrix over a field. Which conclusions are right for every such $A$?
+    options:
+    - If the rows span a space of dimension at most $2$, then so do the columns.
+    - If the rows are independent, then the columns are independent.
+    - If $A$ is square, then its rows and its columns span the same space.
+    - If $A$ is square and its rows are independent, then its columns are independent.
+    answer:
+    - 0
+    - 3
+    explanation: 'In the first one the assumption says that the row rank is at most $2$. The column rank is the same number,
+      so the columns span a space of dimension at most $2$ too. For a square matrix independent rows mean that the rank
+      is the number of rows, and this is also the number of columns. Without "square" it is false: a matrix with one row
+      and two columns, not both $0$, has independent rows and dependent columns. The span of the rows and that of the columns
+      have the same dimension, but already for $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ they are different.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThousandRows.lean
+      declaration: Arche.Drills.Items.ThousandRows.from_rows_to_columns
+      scope: Over every field and for every size of matrix the two keyed conclusions hold; where two columns of the matrix
+        itself are asked for, it must have at least two columns. The second option fails for every matrix with one row and
+        two columns that are not both 0, and the third for the matrix of the explanation. It is proved too that the span
+        of the rows and that of the columns always have the same dimension.

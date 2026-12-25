@@ -1,0 +1,39 @@
+id: nt.mutual.false-smaller-modulus.witness
+kind: witness
+cluster: nt-mutual
+status: draft
+title: Three, seen from seven and from thirteen
+gist: Seven and thirteen leave the same remainder on division by three, and three is a square only for the second.
+body: |-
+  *The example*
+
+  Take $a=3$, $p=7$ and $q=13$. Both primes leave the remainder $1$ on division by $3$.
+
+  *The check*
+
+  Modulo $7$ the nonzero squares are $1$, $2$ and $4$, so $3$ is not a square. Modulo $13$ we have $4^2=16\equiv3$.
+
+  *What is true*
+
+  The remainders modulo $12$ are $7$ and $1$. They are neither equal nor opposite, and [[nt.mutual.euler-form]] says nothing about this pair. The claim does hold for $a=5$ [[nt.mutual.eg-four-primes]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: nt.mutual.false-smaller-modulus
+requires:
+- atom: nt.reciprocity.symbol
+  capability: apply
+  reason: The squares modulo the two primes are listed.
+parts:
+- id: the-example
+  title: The example
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Examples.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Examples.smallerModulus
+  scope: 'The claim is refuted by a = 3, p = 7, q = 13, with the squares modulo 7 and 4² = 3 modulo 13. Also proved:
+    13 is neither 7 nor -7 modulo 12, and the claim holds for a = 5.'

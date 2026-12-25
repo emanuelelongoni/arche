@@ -1,0 +1,80 @@
+id: nt.reciprocity.reciprocity.proof-by-difference
+kind: proof
+cluster: nt-mutual
+status: draft
+title: Each prime sees four times the same number
+gist: The difference or the sum of the two primes is four times a number a, and modulo each prime the other one
+  is 4a up to a sign.
+body: |-
+  *The idea*
+
+  If $p-q=4a$, then $p$ leaves $4a$ modulo $q$, and $q$ leaves $-4a$ modulo $p$. The factor $4$ is a square. So both questions are about the same number $a$, except for the sign.
+
+  *The argument*
+
+  Let $p>q$ be the two primes. They are odd, so $4$ divides $p-q$ if they are congruent modulo $4$, and $4$ divides $p+q$ if they are not. Let $a\ge1$ be the integer with $4a=p-q$ in the first case and $4a=p+q$ in the second.
+
+  *Step 1.* Neither $p$ nor $q$ divides $a$. If one of the primes divided $a$, it would divide $p-q$ or $p+q$, and so it would divide the other prime.
+
+  *Step 2.* If $p-q=4a$, then $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=\bigl(\frac{-1}p\bigr)$. The symbol depends only on the class, and by [[nt.reciprocity.half]] it respects products, so squares can be left out. Therefore
+  $$\Bigl(\frac pq\Bigr)=\Bigl(\frac{4a}q\Bigr)=\Bigl(\frac aq\Bigr),\qquad \Bigl(\frac qp\Bigr)=\Bigl(\frac{-4a}p\Bigr)=\Bigl(\frac{-1}p\Bigr)\Bigl(\frac ap\Bigr).$$
+  Since $p\equiv q\pmod{4a}$, the symbols $\bigl(\frac ap\bigr)$ and $\bigl(\frac aq\bigr)$ are equal [[nt.mutual.euler-form]]. Their product is $1$.
+
+  *Step 3.* If $p+q=4a$, then $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=1$. Now $\bigl(\frac pq\bigr)=\bigl(\frac{4a}q\bigr)=\bigl(\frac aq\bigr)$ and $\bigl(\frac qp\bigr)=\bigl(\frac{4a}p\bigr)=\bigl(\frac ap\bigr)$. Since $p\equiv-q\pmod{4a}$, these are equal by [[nt.mutual.euler-form]].
+
+  *Step 4.* The product $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)$ is $-1$ if both primes are $3$ modulo $4$, and $1$ otherwise. If the primes are not congruent modulo $4$, the third step gives $1$, and one of them is $1$ modulo $4$. If they are congruent, the second step gives $\bigl(\frac{-1}p\bigr)$, and by [[nt.reciprocity.minus-one]] this is $1$ if $p\equiv1$ and $-1$ if $p\equiv3\pmod4$. This is the law, because $\frac{p-1}2\cdot\frac{q-1}2$ is odd exactly if both primes are $3$ modulo $4$. $\blacksquare$
+
+  *Remarks*
+
+  For $107-103=4$ the number is $a=1$. So $\bigl(\frac{107}{103}\bigr)=1$ and $\bigl(\frac{103}{107}\bigr)=\bigl(\frac{-1}{107}\bigr)=-1$. For $13+7=20$ it is $a=5$, and both symbols are those of $5$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: nt.mutual.euler-form
+  capability: apply
+  reason: The symbols of a for the two primes are equal, since the primes are equal or opposite modulo 4a.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: The symbol of a product is the product of the symbols.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: It decides when minus one is a square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Neither $p$ nor $q$ divides $a$.
+  title: The number a is divisible by neither prime
+- id: s2
+  output: If $p-q=4a$, then $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=\bigl(\frac{-1}p\bigr)$.
+  title: The difference is a multiple of four
+  after:
+  - s1
+- id: s3
+  output: If $p+q=4a$, then $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=1$.
+  title: The sum is a multiple of four
+  after:
+  - s1
+- id: s4
+  output: The product $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)$ is $-1$ if both primes are $3$ modulo $4$, and
+    $1$ otherwise.
+  title: The two cases together
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/ByDifference.lean
+  declaration: Arche.Lessons.Next.N5Mutual.ByDifference.certificate
+  scope: 'The law for two different odd primes, that the exponent is odd exactly if both primes are 3 modulo 4,
+    parts (a) and (b), and the examples of the statement. The proof has the four steps of the prose: a is divisible
+    by neither prime, the cases p - q = 4a and p + q = 4a by Euler''s form, and the value of (-1/p). It uses our
+    certificates of Euler''s form, of the product rule and of the symbol of -1, and neither Mathlib''s reciprocity
+    law nor Eisenstein''s lemma. The remarks on 107 and 103 and on 13 and 7 are included.'

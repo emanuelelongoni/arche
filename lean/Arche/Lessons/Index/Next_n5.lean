@@ -1,3 +1,14 @@
+import Arche.Lessons.Next.N5Mutual.ByDifference
+import Arche.Lessons.Next.N5Mutual.Counts
+import Arche.Lessons.Next.N5Mutual.Deceiver
+import Arche.Lessons.Next.N5Mutual.EndingNine
+import Arche.Lessons.Next.N5Mutual.EulerForm
+import Arche.Lessons.Next.N5Mutual.Examples
+import Arche.Lessons.Next.N5Mutual.JacobiCards
+import Arche.Lessons.Next.N5Mutual.LongRuns
+import Arche.Lessons.Next.N5Mutual.PerfectShuffle
+import Arche.Lessons.Next.N5Mutual.Polygons
+import Arche.Lessons.Next.N5Mutual.Shuffle
 import Arche.Lessons.Next.N5Primes.Avoiding
 import Arche.Lessons.Next.N5Primes.Blocks
 import Arche.Lessons.Next.N5Primes.ByShares

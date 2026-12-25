@@ -1,0 +1,87 @@
+// The search on the library itself. How good it is on many questions says `npm run eval:search`.
+import "../../scripts/hooks.mjs";
+import { strict as assert } from "node:assert";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+
+const web = path.join(import.meta.dirname, "..", "..");
+const { index } = await import("../../lib/search/index.ts");
+const { search } = await import("../../lib/search/search.ts");
+const { formulasIn, partsOf, signs } = await import("../../lib/search/formula.ts");
+const { distance, stem } = await import("../../lib/search/words.ts");
+const { cut } = await import("../../lib/search/meaning.ts");
+const first = (q: string, most = 3) => search(q, { most, typing: true }).hits.map((h) => h.doc.id);
+const ids = new Set(index().docs.map((d) => d.id));
+
+test("words that differ only in their endings or spelling are one word", () => {
+  for (const [a, b] of [["cosets", "coset"], ["factorisation", "factorization"], ["colour", "color"], ["matrices", "matrix"], ["centre", "center"]]) assert.equal(stem(a), stem(b), `${a}, ${b}`);
+  assert.notEqual(stem("normal"), stem("norm"));
+  assert.equal(distance("lagrnage", "lagrange", 2), 1);
+  assert.ok(distance("group", "module", 2) > 2);
+});
+
+test("a formula is the same however it is typed", () => {
+  const same = signs("x^2+y^2=z^2").join(" ");
+  for (const other of ["x^{2} + y^{2} = z^{2}", "x²+y²=z²", "x^2 + y^2 = z^2"]) assert.equal(signs(other).join(" "), same, other);
+  assert.equal(formulasIn("Let $G$ be a group and $|G|=12$.").length, 2);
+  for (const [q, formula, text] of [
+    ["solve ax + by = c in integers", "ax + by = c", "solve in integers"],
+    ["find a + b in the ring", "a + b", "find in the ring"],
+    ["what is a group", undefined, "what is a group"],
+  ]) {
+    const parts = partsOf(q!);
+    assert.equal(parts.formulas[0], formula);
+    assert.equal(parts.text.replace(/\s+/g, " ").trim(), text);
+  }
+});
+
+test("finds by name, by another name, with a typing error, half typed, by formula and by a question", () => {
+  for (const [q, id] of [
+    ["Lagrange's theorem", "grp.cosets.lagrange"],
+    ["burnside's lemma", "grp.actions.orbit-counting"],
+    ["lagrnage theorem", "grp.cosets.lagrange"],
+    ["yoneda le", "cat.yoneda.core"],
+    ["ax+by=c", "nt.division.linear-equation"],
+    ["are there infinitely many primes?", "nt.primes.infinite"],
+  ])
+    assert.ok(first(q).includes(id), `${q}: ${first(q)}`);
+});
+
+test("an atom without a title is found", () => {
+  const { docs } = index();
+  assert.ok(docs.filter((d) => d.href.startsWith("/atom/")).length > 25_000);
+  assert.ok(docs.every((d) => d.plain && d.href));
+});
+
+test("says what it took a word for, and says nothing about words that nobody knows", () => {
+  assert.match(search("eigenvlaue").instead[0].taken, /^eigenvalues?$/);
+  assert.deepEqual(search("zzzzqqq").hits, []);
+  assert.deepEqual(search("").hits, []);
+  // Nothing that somebody types may break it.
+  for (const q of ["$", "\\frac{", "((((", "<script>alert(1)</script>", "🙂", "a".repeat(5000), "^_^", "$$$$", "|||", "\\"]) assert.ok(Array.isArray(search(q, { typing: true }).hits), q);
+});
+
+test("keeps to the kinds that are asked for", () => {
+  const hits = search("sylow", { kinds: new Set(["problem"]) }).hits;
+  assert.ok(hits.length > 5 && hits.every((h) => h.doc.kind === "problem"));
+  assert.ok(search("problems about sylow subgroups").hits.slice(0, 3).every((h) => h.doc.kind === "problem"));
+});
+
+test("every other name, and every answer in the sets for measuring, belongs to something that exists", () => {
+  const { names } = JSON.parse(readFileSync(path.join(web, "data", "names.json"), "utf8")) as { names: Record<string, string[]> };
+  assert.deepEqual(Object.keys(names).filter((id) => !ids.has(id)), []);
+  const all = [...ids].map((id) => id.replace(/^inquiry:/, "inq:").replace(/^subject:/, "/library#"));
+  const known = new Set(all);
+  for (const set of ["queries", "asked"])
+    for (const line of readFileSync(path.join(web, "tests", "search", `${set}.tsv`), "utf8").trim().split("\n")) {
+      const [, q, want] = line.split("\t");
+      for (const id of want.split(" ")) assert.ok(id.endsWith("*") ? all.some((x) => x.startsWith(id.slice(0, -1))) : known.has(id), `${q}: ${id}`);
+    }
+});
+
+test("cuts a text as the model for meaning was taught", { skip: !existsSync(path.join(web, ".pack", "meaning-words.json")) && "no model: run npm run build" }, () => {
+  const { model } = JSON.parse(readFileSync(path.join(web, ".pack", "meaning-words.json"), "utf8")) as { model: { vocab: Record<string, number> } };
+  // What the tokenizers library of Hugging Face gives for the same text.
+  assert.deepEqual(cut("Why is a Möbius-map (cyclic)?", new Map(Object.entries(model.vocab))), [101, 2339, 2003, 1037, 11240, 4173, 1011, 4949, 1006, 23750, 1007, 1029, 102, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+});

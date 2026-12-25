@@ -1292,3 +1292,12 @@ if reading("dev.lin.spectral.orthogonal.two-turns"):
             f.line(*P(*(-s * c for c in v)), *P(*(s * c for c in v)), k)
         f.dot(*P(r, -r, r), r=3.2); f.dot(*P(-r, r, -r), r=3.2); f.dot(cx, cy, r=2.4)
         f.text(P(0, 0, 1.32)[0] + 12, P(0, 0, 1.32)[1] + 10, "_z_"); f.text(P(2.05, 0, 0)[0] - 10, P(2.05, 0, 0)[1] + 6, "_x_"); f.text(P(0, 1.32, 0)[0] + 10, cy + 4, "_y_")
+
+if reading("dev.lin.spectral.root.the-preferred-root"):
+    # The unit circle and its images under R = ((2, 1), (1, 2)) and R^2 = ((5, 4), (4, 5)).
+    with Fig("ellipses", 200) as f:
+        O, u = (128, 100), 11.5; C = [(math.cos(k * math.pi / 60), math.sin(k * math.pi / 60)) for k in range(120)]
+        for (a, b), k in (((1, 0), "l"), ((2, 1), "h"), ((5, 4), "h")):
+            f.path("M" + "L".join("{:.1f} {:.1f}".format(O[0] + u * (a * x + b * y), O[1] - u * (b * x + a * y)) for x, y in C) + "Z", k)
+        f.dot(*O, r=1.6)
+        for d, t in ((3, "_R_"), (9, "_T_")): f.text(O[0] + u * d * 0.71 + 9, O[1] - u * d * 0.71 + 2, t, size=14)

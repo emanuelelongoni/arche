@@ -1,0 +1,274 @@
+owner: dev.geo.affine.lines.where-did-it-go
+piles:
+- name: fourth
+  title: Where is it now?
+  show: 2
+  place: after the construction of twice and half
+  note: '*Go along parallels.* Do not look for a formula first. Ask which lines the point lies on, and where these lines
+    are now. How many steps along the two sides lead to it?'
+  items:
+  - id: dev.geo.affine.lines.where-did-it-go/where-is-it
+    marks: {purpose: lines-carry-sums, capability: apply, about: [geo.affine.lines], needs: [], world: plane, load: 1, belief: The
+        image of a sum of steps cannot be known without a formula for the map.}
+    form: numbers
+    question: All points of the real plane were rearranged by a bijection $f$ that sends every line to a line. Suppose that
+      $f(0, 0) = (1, 1)$, $f(1, 0) = (3, 2)$ and $f(0, 1) = (0, 4)$.
+    rows:
+    - $f(1, 1)$, first coordinate
+    - $f(1, 1)$, second coordinate
+    - $f(2, -1)$, first coordinate
+    - $f(2, -1)$, second coordinate
+    answer:
+    - 2
+    - 5
+    - 6
+    - 0
+    explanation: A step $(1, 0)$ has become the step $(3, 2) - (1, 1) = (2, 1)$, and a step $(0, 1)$ has become $(0, 4)
+      - (1, 1) = (-1, 3)$. Parallels stay parallel, so this is true from every point. So $f(1, 1) = (1, 1) + (2, 1) + (-1,
+      3) = (2, 5)$ and $f(2, -1) = (1, 1) + 2\,(2, 1) - (-1, 3) = (6, 0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.where_is_it
+      scope: Every bijection of the real plane that sends lines to lines and has the three given values sends (1, 1) to
+        (2, 5) and (2, -1) to (6, 0), and there is exactly one such map. It sends parallel lines to parallel lines, and
+        from every point the steps (1, 0) and (0, 1) become (2, 1) and (-1, 3).
+  - id: dev.geo.affine.lines.where-did-it-go/which-keep-lines
+    marks: {purpose: lines-carry-sums, capability: recognise, about: [geo.affine.lines], needs: [], world: plane, load: 1,
+      belief: 'A map that keeps the lines through one point, or most lines, keeps all lines.'}
+    form: choice
+    many: true
+    question: These maps are bijections of the real plane. Which of them send every line to a line?
+    options:
+    - $(x, y) \mapsto (x + y,\ y - 1)$
+    - $(x, y) \mapsto (x^3,\ y)$
+    - $(x, y) \mapsto (x,\ y + x^2)$
+    - $(x, y) \mapsto (-y,\ x)$
+    - Exchange $(0, 0)$ and $(0, 1)$, and leave all other points where they are.
+    notes:
+    - ''
+    - Where does the line $y = x$ go?
+    - Where does the line $y = 0$ go?
+    - ''
+    - Look at a line through $(0, 0)$ that does not contain $(0, 1)$.
+    answer:
+    - 0
+    - 3
+    explanation: The first and the fourth are given by expressions of the first degree, and a bijection of this form sends
+      lines to lines. The second sends the line $y = x$ to the curve $x = y^3$, and the third sends the line $y = 0$ to
+      the parabola $y = x^2$. The last one leaves every point of the line $y = x$ with $x \neq 0$ where it is, but moves
+      $(0, 0)$. So the image of this line lacks a point.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.which_keep_lines
+      scope: All five maps are bijections of the real plane, and exactly the first and the fourth send every line to a line,
+        as does every bijection given by expressions of the first degree. The curves x = y^3 and y = x^2 are the images
+        named in the explanation, and they are not lines. The exchange sends no line through (0, 0) that does not contain
+        (0, 1) to a line.
+- name: moving
+  title: Numbers that move
+  show: 4
+  place: after the theorem on maps that keep lines
+  note: '*Test a sum and a product.* A new naming of the numbers must pass both tests. Then ask what is fixed because it
+    is made from $1$, and which equations the other numbers satisfy.'
+  items:
+  - id: dev.geo.affine.lines.where-did-it-go/move-a-quotient
+    marks: {purpose: automorphisms-of-numbers, capability: apply, about: [geo.affine.lines], needs: [], world: numbers,
+      load: 2, belief: 'One changes the sign in front of the root, also inside a quotient that has not been simplified,
+        in the result only.'}
+    form: numbers
+    question: Let $K$ be the field of all numbers $a + b\sqrt 2$ with rational $a$ and $b$. The map $\sigma(a + b\sqrt 2)
+      = a - b\sqrt 2$ respects sums and products. Write $\sigma\!\left(\dfrac{1}{1 + \sqrt 2}\right) = p + q\sqrt 2$ with
+      rational $p$ and $q$.
+    rows:
+    - $p$
+    - $q$
+    answer:
+    - -1
+    - -1
+    explanation: As $\sigma$ respects products and $\sigma(1) = 1$, it respects quotients. So we want $\frac{1}{1 - \sqrt
+      2}$. Since $(1 - \sqrt 2)(1 + \sqrt 2) = -1$, this is $-(1 + \sqrt 2) = -1 - \sqrt 2$. The number was about $0.41$,
+      and its image is about $-2.41$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.move_a_quotient
+      scope: The map that changes the sign of b exists, is unique, and respects sums, products and quotients. The image
+        of 1/(1 + √2) is a + b√2 with rational a, b exactly for a = -1 and b = -1. The two decimal values are correct to
+        0.005.
+  - id: dev.geo.affine.lines.where-did-it-go/which-are-automorphisms
+    marks: {purpose: automorphisms-of-numbers, capability: recognise, about: [geo.affine.lines], needs: [], world: numbers,
+      load: 1, belief: A bijection that respects sums respects products as well.}
+    form: choice
+    many: true
+    question: Which of these maps are bijections of the given field to itself that respect sums *and* products?
+    options:
+    - $z \mapsto \overline z$ on the complex numbers
+    - $x \mapsto -x$ on the real numbers
+    - $x \mapsto x^3$ on the real numbers
+    - $x \mapsto x$ on the rational numbers
+    - $x \mapsto 2x$ on the rational numbers
+    notes:
+    - ''
+    - What happens to $1 \cdot 1 = 1$?
+    - What happens to $1 + 1 = 2$?
+    - ''
+    - What happens to $1 \cdot 1 = 1$?
+    answer:
+    - 0
+    - 3
+    explanation: Conjugation of complex numbers respects both. The map $x \mapsto -x$ respects sums, but $(-1)(-1) \neq
+      -1$. The map $x \mapsto x^3$ respects products, but $(1 + 1)^3 = 8$ and $1^3 + 1^3 = 2$. The identity respects everything.
+      And $x \mapsto 2x$ respects sums, but it does not send $1$ to $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.which_are_automorphisms
+      scope: All five maps are bijections, and exactly the first and the fourth respect sums and products. For the other
+        three, the operation that they respect is proved, and the equation at the number 1 that they break.
+  - id: dev.geo.affine.lines.where-did-it-go/how-many-automorphisms
+    marks: {purpose: automorphisms-of-numbers, capability: apply, about: [geo.affine.lines], needs: [], world: numbers,
+      load: 2, belief: 'The more numbers a field has, the more automorphisms it has.'}
+    form: numbers
+    question: An *automorphism* of a field is a bijection of the field to itself that respects sums and products. How many
+      automorphisms does each of these fields have?
+    rows:
+    - The rational numbers
+    - The numbers $a + b\sqrt 3$ with rational $a, b$
+    - The real numbers
+    answer:
+    - 1
+    - 2
+    - 1
+    explanation: An automorphism fixes $1$, and so all rational numbers. In the second field, $\sigma(\sqrt 3)^2 = 3$, so
+      $\sigma(\sqrt 3) = \pm\sqrt 3$, and both signs give an automorphism. In the real numbers, positive numbers are squares
+      of numbers different from $0$. So an automorphism respects the order, and as it fixes the rational numbers, which
+      lie between any two real ones, it is the identity.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.how_many_automorphisms
+      scope: The three fields have exactly 1, 2 and 1 automorphisms. Every automorphism of a field that contains the rational
+        numbers fixes these, the two automorphisms of the second field are the identity and the change of the sign of b,
+        and an automorphism of the real numbers respects the order.
+  - id: dev.geo.affine.lines.where-did-it-go/what-survives
+    marks: {purpose: automorphisms-of-numbers, capability: apply, about: [geo.affine.lines], needs: [], world: plane, load: 2,
+      belief: 'What looks chaotic keeps nothing, or what keeps lines keeps everything.'}
+    form: choice
+    many: true
+    question: Take the plane of all points $(x, y)$ with coordinates of the form $a + b\sqrt 2$, where $a, b$ are rational.
+      The map $\sigma(a + b\sqrt 2) = a - b\sqrt 2$ respects sums and products. Let $f(x, y) = (\sigma(x), \sigma(y))$.
+      What is true for all points of this plane?
+    options:
+    - The midpoint of $P$ and $Q$ goes to the midpoint of $f(P)$ and $f(Q)$.
+    - Parallel lines go to parallel lines.
+    - If $R$ lies between $P$ and $Q$ on a line, then $f(R)$ lies between $f(P)$ and $f(Q)$.
+    - The points with $x^2 + y^2 = 1$ go to points with $x^2 + y^2 = 1$.
+    - The distance of $f(P)$ and $f(Q)$ is the distance of $P$ and $Q$.
+    notes:
+    - ''
+    - ''
+    - Try $(0, 0)$, $(\sqrt 2, 0)$ and $(2, 0)$.
+    - ''
+    - Try $(0, 0)$ and $(1 + \sqrt 2, 0)$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Midpoints, parallels and the equation $x^2 + y^2 = 1$ are made from sums and products of the coordinates
+      and from rational numbers, and $\sigma$ respects all this. In this field the order is not made in this way: $0 < \sqrt
+      2 < 2$, but $\sigma(\sqrt 2) = -\sqrt 2$ does not lie between $0$ and $2$. Distances change, too: the points $(0,
+      0)$ and $(1 + \sqrt 2, 0)$ have the distance $1 + \sqrt 2$, and their images only $\sqrt 2 - 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.what_survives
+      scope: For all points of this plane, midpoints go to midpoints, parallel lines to parallel lines, and the points with
+        x² + y² = 1 to such points. The two examples of the explanation refute the statements on the order and on distances,
+        also if a point counts as lying between itself and another.
+- name: third
+  title: With few numbers
+  show: 3
+  place: after the count of the maps of a plane with four points
+  note: '*Count.* With few numbers, lines have few points, and a condition on lines says little. Compare the number of all
+    bijections with the number of the affine ones.'
+  items:
+  - id: dev.geo.affine.lines.where-did-it-go/all-lines-of-a-plane
+    marks: {purpose: few-numbers, capability: apply, about: [geo.affine.lines], needs: [], world: plane, load: 1, belief: There
+        are as many lines as points.}
+    form: numbers
+    question: Let $K$ be a field with $q$ elements. How many lines does the plane of all pairs $(x, y)$ over $K$ have?
+    rows:
+    - $q = 3$
+    - $q = 5$
+    answer:
+    - 12
+    - 30
+    explanation: Through a point there are $q + 1$ lines, one for each slope and the vertical one. Each of them has $q$
+      parallels, itself included, for these share out the $q^2$ points, and each has $q$ points. So there are $q\,(q + 1)$
+      lines. One can also count the $\frac{q^2 (q^2 - 1)}{2}$ pairs of points, of which every line has $\frac{q (q - 1)}{2}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.all_lines_of_a_plane
+      scope: 'The plane over every field with q elements has q(q + 1) lines, so 12 for q = 3 and 30 for q = 5. Both counts
+        of the explanation are proved: q + 1 lines through each point, one for each slope and the vertical one, and q points
+        and q parallels for each line, which share out the q² points; and the q²(q² - 1)/2 pairs of points, each on exactly
+        one line, of which every line has q(q - 1)/2.'
+  - id: dev.geo.affine.lines.where-did-it-go/count-the-bijections
+    marks: {purpose: few-numbers, capability: apply, about: [geo.affine.lines], needs: [], world: space, load: 2, belief: A
+        bijection that sends lines to lines is always affine.}
+    form: numbers
+    question: Let $K$ be the field with the two elements $0$ and $1$, where $1 + 1 = 0$. The space $K^3$ has eight points.
+      An affine bijection is given by the images of $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. These may be any four
+      points that do not lie in one plane, and a plane has four points.
+    rows:
+    - Number of all bijections $K^3 \to K^3$ that send every line to a line
+    - Number of affine bijections $K^3 \to K^3$
+    answer:
+    - 40320
+    - 1344
+    explanation: A line has only two points, and any two different points form a line. So all $8! = 40320$ bijections send
+      lines to lines. For the affine ones there are $8$ choices for the first point, $7$ for the second, $6$ for the third,
+      because three different points are never on one line, and then $8 - 4 = 4$ for the last, outside the plane of the
+      first three. This gives $8 \cdot 7 \cdot 6 \cdot 4 = 1344$. So only one in thirty of them is affine.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.count_the_bijections
+      scope: In the space of the triples modulo 2, exactly 40320 bijections send every line to a line, which are all bijections,
+        and exactly 1344 of them are affine. The affine ones correspond one to one to the lists of four points that do not
+        lie in one plane, and the numbers of choices 8, 7, 6 and 4 are proved.
+  - id: dev.geo.affine.lines.where-did-it-go/which-fields
+    marks: {purpose: few-numbers, capability: recognise, about: [geo.affine.lines], needs: [], world: space, load: 2, belief: Only
+        the automorphisms of the field can spoil it.}
+    form: choice
+    many: true
+    question: For which fields $K$ is it true that *every* bijection of $K^3$ that sends lines to lines is affine?
+    options:
+    - the field with two elements
+    - the field with three elements
+    - the rational numbers
+    - the complex numbers
+    notes:
+    - How many points does a line have?
+    - ''
+    - ''
+    - Do you know a map of the complex numbers that respects sums and products?
+    answer:
+    - 1
+    - 2
+    explanation: 'If $K$ has more than two elements, such a map is affine up to an automorphism of the field. The rational
+      numbers and the field with three elements have only the identity: everything in them is made from $1$. The complex
+      numbers have the conjugation. Over the field with two elements every bijection of $K^3$ sends lines to lines, and
+      most of them are not affine.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhereDidItGo.lean
+      declaration: Arche.Drills.Items.WhereDidItGo.which_fields
+      scope: Every bijection of K³ that sends lines to lines is affine for the rational numbers and for every field with
+        three elements. This is false for the field with two elements, written as the numbers modulo 2, and for the complex
+        numbers. For more than two elements such a map is affine up to an automorphism, and all are affine exactly when
+        the identity is the only automorphism. Over the field with two elements every bijection of K³ sends lines to lines,
+        and more than half of them are not affine.

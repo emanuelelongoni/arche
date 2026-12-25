@@ -703,6 +703,15 @@ import Arche.Developments.EuclidWritesDown.Claim5
 import Arche.Developments.EuclidWritesDown.Claim6
 import Arche.Developments.EuclidWritesDown.Claim7
 import Arche.Developments.EuclidWritesDown.Claim8
+import Arche.Developments.WhereDidItGo.Claim1
+import Arche.Developments.WhereDidItGo.Claim2
+import Arche.Developments.WhereDidItGo.Claim3
+import Arche.Developments.WhereDidItGo.Claim4
+import Arche.Developments.WhereDidItGo.Claim5
+import Arche.Developments.WhereDidItGo.Claim6
+import Arche.Developments.WhereDidItGo.Claim7
+import Arche.Developments.WhereDidItGo.Claim8
+import Arche.Developments.WhereDidItGo.Claim9
 import Arche.Developments.NameForEveryNumber.Claim1
 import Arche.Developments.NameForEveryNumber.Claim2
 import Arche.Developments.NameForEveryNumber.Claim3

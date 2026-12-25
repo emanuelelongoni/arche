@@ -1,0 +1,116 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"One small accident", the attempt and its picture'
+  claim: In the ring of the pairs (k, r) with k an integer and r in Z/2, (0, 1)(k, 0) = 0 for all k. The zero divisors are exactly the (k, 0) with k not
+    0 and the pair (0, 1), and there are infinitely many.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim1.lean
+    declaration: Arche.Developments.NineAtMost.Claim1.certificate
+    scope: Proved as claimed, for left and for right zero divisors.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One small accident", the count'
+  claim: Let a be an element of a ring R, not necessarily commutative. If the set of all ya and the set K of all y with ya = 0 are finite, then R is finite
+    and its size is the product of their sizes. Each value ya is taken by exactly as many y as K has elements.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim2.lean
+    declaration: Arche.Developments.NineAtMost.Claim2.certificate
+    scope: Proved as claimed, for every ring and every a. That each value is taken equally often is proved also if K is infinite.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Few zero divisors, small ring"'
+  claim: A ring with exactly n >= 1 left zero divisors, or exactly n >= 1 right zero divisors, is finite with at most (n + 1)^2 elements. For every prime
+    p the ring Z/p^2 has p^2 elements and exactly p - 1 zero divisors, namely the kp with 0 < k < p. An infinite ring with a left zero divisor has infinitely
+    many.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim3.lean
+    declaration: Arche.Developments.NineAtMost.Claim3.certificate
+    scope: Proved as claimed. The ring is not assumed to be finite or commutative, and the last part is proved for left and for right zero divisors.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"In a finite ring there is no third kind" and "Finite domains"'
+  claim: Every element a, not 0, of a finite ring is a unit or both a left and a right zero divisor, and not a unit and a zero divisor. In a finite ring
+    ab = 1 implies ba = 1. A finite commutative ring with 1 not 0 and without zero divisors is a field. Among the integers 2 is neither a unit nor a zero
+    divisor.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim4.lean
+    declaration: Arche.Developments.NineAtMost.Claim4.certificate
+    scope: Proved as claimed, for every finite ring, commutative or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"The clocks"'
+  claim: For n >= 2 and 0 < a < n, a is a zero divisor of Z/n if and only if gcd(a, n) > 1, and otherwise it is a unit. For n >= 1 the ring Z/n is a field
+    if and only if n is a prime.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim5.lean
+    declaration: Arche.Developments.NineAtMost.Claim5.certificate
+    scope: Proved as claimed, for left and right zero divisors, together with the element n/d that a kills.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"What did finiteness do?"'
+  claim: Every real n by n matrix is 0, or a unit, or both a left and a right zero divisor. The same holds for every ring that is a finite-dimensional algebra
+    over a field.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim6.lean
+    declaration: Arche.Developments.NineAtMost.Claim6.certificate
+    scope: 'Proved as claimed, for real n by n matrices of every size n and for every finite-dimensional algebra over a field. Also proved there: a unit
+      is not a zero divisor, and ab = 1 implies ba = 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "The ring of the beginning"
+  claim: A ring with exactly two left zero divisors has four or nine elements. Z/9 has exactly the zero divisors 3 and 6, and Z/2 x Z/2 has four elements
+    and exactly two zero divisors.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim7.lean
+    declaration: Arche.Developments.NineAtMost.Claim7.certificate
+    scope: Proved as claimed. The ring with exactly two left zero divisors is not assumed to be finite or commutative.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "A field for nothing"
+  claim: The nine elements a + bi with a, b in Z/3 and i^2 = -1 form a field. The ring of the 25 elements a + bi with a, b in Z/5 and i^2 = -1 has exactly
+    eight zero divisors.
+  lean:
+    path: lean/Arche/Developments/NineAtMost/Claim8.lean
+    declaration: Arche.Developments.NineAtMost.Claim8.certificate
+    scope: 'Proved as claimed. Also proved: the eight zero divisors are the a + bi other than 0 with a^2 + b^2 = 0, that is, with a = 2b or a = -2b.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

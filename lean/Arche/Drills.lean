@@ -26,6 +26,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Claims.WhatTensorsMeasure
 import Arche.Drills.Count
+import Arche.Drills.Items.AHundredRows
 import Arche.Drills.Items.ASumThatStops
 import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AllSignsPlus
@@ -56,6 +57,7 @@ import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
+import Arche.Drills.Items.NineAtMost
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive
@@ -83,11 +85,14 @@ import Arche.Drills.Items.RowAndColumn
 import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
+import Arche.Drills.Items.SixIsOne
 import Arche.Drills.Items.SixteenMatrices
 import Arche.Drills.Items.StickAndTable
 import Arche.Drills.Items.TablesForAdding
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.TestsForAnEquation
+import Arche.Drills.Items.TheHalfTurn
+import Arche.Drills.Items.TheLostConstant
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.TiltedEllipse

@@ -1,0 +1,115 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "What is lost"
+  claim: On the real polynomials let D be the derivative and J the integral from 0. Then DJ = 1, JD is not 1, and (1 - JD)f is the constant f(0). D sends
+    x^(k+1)/(k+1)! to x^k/k! and 1 to 0, and J sends x^k/k! to x^(k+1)/(k+1)!.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim1.lean
+    declaration: Arche.Developments.TheLostConstant.Claim1.certificate
+    scope: 'Proved as claimed. D is proved to be the derivative and J the integral from 0. Also proved: 1 - JD keeps the polynomial 1 and sends every other
+      x^k/k! to 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What is lost", the three equations'
+  claim: If ab = 1 in a ring and e = 1 - ba, then (ba)(ba) = ba, ae = 0, eb = 0 and e^2 = e.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim2.lean
+    declaration: Arche.Developments.TheLostConstant.Claim2.certificate
+    scope: 'Proved as claimed, for every ring and without the assumption that ba is not 1. Also proved: e = 0 exactly if ba = 1.'
+    status: certified
+    axioms:
+    - propext
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"None, one, or infinitely many"'
+  claim: Let ab = 1 and ba not 1 in a ring, e = 1 - ba. The elements b and b + e a^n with n >= 0 are right inverses of a, pairwise different. c is a right
+    inverse of a if and only if c = b + ex for some x. If a has exactly one right inverse, it is a unit. If 1 + 1 = 0, then b + 2e = b.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim3.lean
+    declaration: Arche.Developments.TheLostConstant.Claim3.certificate
+    scope: Proved as claimed, for every ring.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One too many", the right inverses of the derivative'
+  claim: The linear maps E on the real polynomials with DE = 1 are exactly the maps that send f to J f + l(f) with l a linear map to the numbers. (J + (1
+    - JD)D^n) f = J f + f^(n)(0).
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim4.lean
+    declaration: Arche.Developments.TheLostConstant.Claim4.certificate
+    scope: 'Proved as claimed, for real polynomials, with D as the derivative and J as the integral from 0. Also proved: integrating from 1 is one of these
+      right inverses.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Is one side enough?"'
+  claim: Let ab = 1 and ba not 1 in an algebra over a field, e = 1 - ba. The elements e a^n with n >= 0 are linearly independent. So in a finite-dimensional
+    algebra, in particular for the n by n matrices over a field, ab = 1 implies ba = 1. If D_n has the entries 1 at (i, i+1) and J_n the entries 1 at (i+1,
+    i), and 0 elsewhere, then D_n J_n is the unit matrix with the last entry on the diagonal replaced by 0, and J_n D_n the one with the first replaced
+    by 0.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim5.lean
+    declaration: Arche.Developments.TheLostConstant.Claim5.certificate
+    scope: Proved as claimed, for every field and every n, with the places of a matrix numbered from 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Other pairs, other rules?", the rule and the coefficients'
+  claim: If ab = 1 in a ring, then b^i a^j b^k a^l is b^(i+k-j) a^l for k >= j and b^i a^(j-k+l) for k <= j. For x = 2 + 3ba + 7b^2 a and e = 1 - ba one
+    has e x e = 2e, e a^2 x b e = 7e and e a x b e = 5e.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim6.lean
+    declaration: Arche.Developments.TheLostConstant.Claim6.certificate
+    scope: Proved as claimed, for every ring and without the assumption that ba is not 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"One way to be invertible on one side"'
+  claim: Let K be a field and ab = 1, ba not 1 in a K-algebra. The b^i a^j are linearly independent, and their span T(a, b) is a subring. If a', b' is another
+    such pair in a K-algebra, there is exactly one K-linear ring homomorphism from T(a, b) to T(a', b') with a to a' and b to b', and it is bijective.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim7.lean
+    declaration: Arche.Developments.TheLostConstant.Claim7.certificate
+    scope: 'Proved as claimed, for every field and all algebras over it. Also proved: the homomorphism sends b^i a^j to b''^i a''^j.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "A rule for sequences"
+  claim: If ab = 1 in a ring, then a^2 - a - 1 = a^2 (1 - b - b^2). For every real sequence y there is a sequence x with x_(n+2) = x_(n+1) + x_n + y_n for
+    all n. If a drops the first term of a real sequence, then a^2 - a - 1 has a right inverse among the linear maps and no left inverse.
+  lean:
+    path: lean/Arche/Developments/TheLostConstant/Claim8.lean
+    declaration: Arche.Developments.TheLostConstant.Claim8.certificate
+    scope: 'Proved as claimed. The right inverse is the one of the solution, by the power series inverse to 1 - t - t^2. Also proved: the map kills 1, 1,
+      2, 3, 5, 8, ..., it kills exactly the sequences with x_(n+2) = x_(n+1) + x_n, and there is exactly one of these for each choice of x_0 and x_1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

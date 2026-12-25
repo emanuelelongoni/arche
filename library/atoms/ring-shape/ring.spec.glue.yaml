@@ -1,0 +1,31 @@
+id: ring.spec.glue
+kind: statement
+cluster: ring-shape
+status: draft
+title: Gluing an element from fractions
+gist: Fractions that live on parts of the space of primes and agree on the overlaps come from exactly one element
+  of the ring.
+body: |-
+  Let $R$ be a commutative ring with $1$ and let $f_1,\dots,f_m\in R$ be such that $D(f_1)\cup\dots\cup D(f_m)=\operatorname{Spec}R$. For $f\in R$ let $R_f$ be the ring of fractions with the powers of $f$ as denominators. Let $s_i\in R_{f_i}$ for $i=1,\dots,m$, and suppose that $s_i$ and $s_j$ have the same image in $R_{f_if_j}$ for all $i,j$.
+
+  Then there is exactly one $s\in R$ that has the image $s_i$ in $R_{f_i}$ for all $i$.
+
+  For example let $r$ be a rational number such that $36r$, $100r$ and $225r$ are integers. Then $r$ is an integer, since $1=225+100-9\cdot36$ gives $r=225r+100r-9\cdot36r$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: read
+  reason: Equality of fractions is tested with an extra factor.
+- atom: ring.spec.open
+  capability: read
+  reason: The set D(f) consists of the primes at which f is not zero.
+relations:
+- relation: specialises
+  target: top.sheaves.spec
+  reason: This is part (b) there for f = 1, so for the whole space, and the proof is the same.
+- relation: illuminates
+  target: grp.products.crt-congruences
+  reason: For the integers modulo 6 it is the theorem on two remainders.

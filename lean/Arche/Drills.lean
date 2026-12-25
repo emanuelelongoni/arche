@@ -147,6 +147,9 @@ import Arche.Drills.Items.UnitsCarried
 import Arche.Drills.Items.OnePrimeEach
 import Arche.Drills.Items.LeftAlone
 import Arche.Drills.Items.WhichRules
+import Arche.Drills.Items.IntoItself
+import Arche.Drills.Items.WayBack
+import Arche.Drills.Items.BestAnswer
 import Arche.Drills.Items.ModuloP
 import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself

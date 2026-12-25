@@ -36,9 +36,9 @@ We must allow a little more. A line that touches one of the sets, or both, may s
 
 We begin with something that needs less. Let us paint *every* point of the space red or blue. All points of $A$ shall be red and all points of $B$ blue, and both colours shall be convex. A wall gives such a painting, or almost: one still has to paint the wall itself.
 
-Such a painting always exists, in every dimension, and not only over the real numbers: it is enough that the numbers form [an ordered field][^ordered].
+Such a painting always exists, in every dimension, and not only over the real numbers: it is enough that the numbers form an [ordered field][^ordered], as the rational numbers do.
 
-[^ordered]: A field with an order such that sums and products of positive numbers are positive. The rational numbers are one, too. Without an order there is no "between".
+[^ordered]: A field with an order such that sums and products of positive numbers are positive. Without an order there is no "between".
 
 :::atom geo.between.partition | Two convex sets divide the whole space
 Let $A$ and $B$ be convex sets without a common point in an affine space $X$ over an ordered field. Then there is a convex set $C$ that contains $A$ and has no common point with $B$, such that the rest $X \setminus C$ is convex, too.

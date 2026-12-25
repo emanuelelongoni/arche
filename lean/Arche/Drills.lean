@@ -76,6 +76,7 @@ import Arche.Drills.Items.ProofsAsObjects
 import Arche.Drills.Claims.ProductDefinition
 import Arche.Drills.Claims.ProofsAsObjects
 import Arche.Drills.Claims.EverydayChoices
+import Arche.Drills.Claims.PositiveWeights
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems

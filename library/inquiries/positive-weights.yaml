@@ -1,4 +1,5 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions assert are in lean/Arche/Drills/Claims/PositiveWeights.lean.
 - id: sure-win
   title: Is there a sure win?
   question: |-
@@ -7,11 +8,11 @@
     1. Take two outcomes and two bets. Find a table with a sure win and a table without one, and draw both.
     2. Suppose that one can give each outcome a probability such that each bet wins nothing on average. Show that there is no sure win.
     3. Now show the converse: if there is no sure win, then there are such probabilities.
-    4. When are the probabilities determined by the table? What does it mean if there are several?
-    5. Say to somebody who has never heard of a convex set why a bookmaker who makes no mistake behaves as if they believed in probabilities.
+    4. Suppose that there is no sure win. When are the probabilities determined by the table? What does it mean if there are several?
+    5. Say to somebody who has never heard of a convex set why a bookmaker who lets you play both sides of each bet at the same odds, and who leaves you no sure win, behaves as if they believed in probabilities.
   good:
     - "The two sets that a wall is to divide are named, and it is shown that they are convex and have no common point."
-    - "It is shown that the numbers that come from the wall are not negative, and that not all are zero."
+    - "It is said what the wall gives, the amounts or the probabilities, and it is checked that these numbers do what they should."
     - "The strict inequality in the words 'whatever happens' is taken seriously."
     - "The last part uses no formula and is still true."
   note: |-
@@ -23,8 +24,8 @@
   question: |-
     In a finite graph in which one can walk from every point to every other, let us say that $R$ is *between* $P$ and $Q$ if it lies on a shortest way from $P$ to $Q$. Call a set of points *convex* if it contains everything that is between two of its points.
 
-    1. Find all convex sets of a path, of a square and of a circle with five points.
-    2. In a tree, can one always divide the whole tree into two convex parts so that two given convex sets without a common point lie in different parts?
+    1. Find all convex sets of a path, of a square and of a ring of five points, each joined to the next. The empty set and single points count as convex.
+    2. In a tree, can one always divide the whole tree into two convex parts so that two given convex sets, not empty and without a common point, lie in different parts?
     3. Find a graph in which this is not possible.
     4. Take the proof for affine spaces, in which a segment enters a triangle. Where exactly does it break for your graph? Write down the property of "between" that it used, without numbers.
     5. Find other graphs, or other worlds with a "between", that have this property.
@@ -49,10 +50,10 @@
     5. What happens if the promise was false? Could the machine find out?
   good:
     - "The step from coloured points to vectors is written out."
-    - "The proof says which quantity grows fast and which grows slowly."
+    - "The proof compares $u \\cdot w$ with $|u|$, and says how fast each of them can grow."
     - "The bound is compared with what the program does."
     - "The answer to the last part tells apart what is proved and what was only seen."
   note: |-
     Let $w$ have the length $1$, and look at $u \cdot w$ and at $|u|^2$ after each error. How fast does each of them grow?
   why: |-
-    *From "there is" to "here it is".* The proof by the nearest point says that a wall exists. This machine is one of the first that were called learning machines, and it finds one.
+    *From "there is" to "here it is".* The proof by the nearest point says that a wall exists. This machine makes errors, corrects itself, and finds one if there is one.

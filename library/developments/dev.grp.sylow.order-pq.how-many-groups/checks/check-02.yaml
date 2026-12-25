@@ -5,11 +5,11 @@ about:
 capability: apply
 form: number
 question: |-
-  The map $x \mapsto 4x + 3$ on $\mathbb{Z}/7$ lies in one of the seven subgroups of order $3$. To which of the points $0, 1, \dots, 6$ does that subgroup belong?
+  The maps $x \mapsto cx + d$ on $\mathbb{Z}/7$ with $c \in \lbrace 1, 2, 4 \rbrace$ form a group with $21$ elements. It has seven subgroups of order $3$, and each of them keeps exactly one of the points $0, 1, \dots, 6$ fixed. Which point is kept by the subgroup that contains $x \mapsto 4x + 3$?
 number:
   answer: 6
 explanation: |-
-  It belongs to the point that the map keeps. From $4x + 3 = x$ one gets $3x = -3$, and so $x = -1 = 6$. Indeed $4 \cdot 6 + 3 = 27$, which is $6$ modulo $7$.
+  It is the point that this map keeps. From $4x + 3 = x$ one gets $3x = -3$, and so $x = -1 = 6$. Indeed $4 \cdot 6 + 3 = 27$, which is $6$ modulo $7$.
 lean:
   path: lean/Arche/Developments/SylowOrderPqHowManyGroups/Check02.lean
   declaration: Arche.Developments.SylowOrderPqHowManyGroups.Check02.certificate

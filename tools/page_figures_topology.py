@@ -125,3 +125,34 @@ with Fig("town-map", 176) as f:
                 curve(f, [put(step(q, n)) for q in street], "h")
         f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in ring) + "Z", "l", ' fill="none"')
     f.dot(*put(p), "a", 3)
+
+# Vehicles lower than two metres, and the lowest ceiling that lets them all pass.
+with Fig("ceilings", 150) as f:
+    up = lambda m: 132 - 50 * m
+    f.line(14, up(0), 242, up(0), "h")
+    for i, m in enumerate((1, 1.4, 1.64, 1.784, 1.87, 1.922, 1.953, 1.972)):
+        f.box(18 + 21 * i, up(m), 15, 50 * m, r=2)
+    f.text(200, up(0) - 14, "…", size=18)
+    for m in (2.16, 2.3, 2.44):
+        f.line(14, up(m), 212, up(m), "h")
+    f.path(f"M14 {n1(up(2))}L212 {n1(up(2))}", "x")
+    f.text(231, up(2) + 5, "2 m", size=13)
+
+# Regular polygons with their corners on a circle.
+with Fig("polygons", 104) as f:
+    for cx, n in ((46, 3), (128, 6), (210, 12)):
+        ps = [(cx + 36 * math.sin(2 * math.pi * k / n), 52 - 36 * math.cos(2 * math.pi * k / n)) for k in range(n)]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in ps) + "Z", "wash")
+        curve(f, ps + ps[:1])
+        f.raw(f'<circle class="h" cx="{cx}" cy="52" r="36"/>')
+
+# A car of any allowed height with a box of any allowed height on its roof.
+with Fig("roof-boxes", 158) as f:
+    up = lambda m: 142 - 46 * m
+    f.line(14, up(0), 206, up(0), "h")
+    for i, (car, box) in enumerate(((1.4, .45), (1.95, .2), (1.7, .38), (1.96, .47))):
+        f.box(24 + 46 * i, up(car), 30, 46 * car, r=2)
+        f.path(f"M{28 + 46 * i} {n1(up(car))}h22v{n1(-46 * box)}h-22z", "c")
+    f.path(f"M14 {n1(up(2))}L206 {n1(up(2))}", "h", ' stroke-dasharray="3 4"')
+    f.path(f"M14 {n1(up(2.5))}L206 {n1(up(2.5))}", "x")
+    f.text(229, up(2) + 5, "2 m", size=13); f.text(229, up(2.5) + 5, "2.5 m", size=13)

@@ -121,7 +121,7 @@ The same idea works with a set that every group has: the group itself. Let $G$ h
 A group whose order is twice an odd number has a subgroup of index $2$, and it is normal. If the order is greater than $2$, the group is not simple.
 :::
 
-So $30$ falls once more, and with it $42$, $66$, $70$, $78$ and infinitely many others. The count of elements for $30$ told us more about the elements. This argument tells us nothing about them, but it works for all these numbers at once.
+So $30$ falls once more, and with it $42$, $66$, $70$, $78$ and infinitely many others. The count of elements for $30$ used the elements of order $3$ and $5$. This argument does not need them, and it works for all these numbers at once.
 
 ::drills sharper
 

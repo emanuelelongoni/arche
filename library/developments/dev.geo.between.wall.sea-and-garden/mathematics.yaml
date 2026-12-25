@@ -1,16 +1,16 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: '"There is no room"'
+  place: '"There is no room", and the lines that cross, before the table of "Take one thing away"'
   claim: >-
     In the real plane let A = {y <= 0} and B = {x > 0, y >= 1/x}. Both are closed and convex and have no common point. A line that is not horizontal meets A; a horizontal
     line y = c with c <= 0 lies in A; for c > 0 the point (2/c, c/2) of B is below the line y = c and the point (1/c, c) of B is on it. So no line touches neither
-    of the sets. The line y = 0 is a wall. A point and a circle around it (the border only) have no wall.
+    of the sets. The line y = 0 is a wall. A point and a circle around it (the border only) have no wall. Two different lines that cross in a point are convex and have no wall.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim1.lean
     declaration: Arche.Developments.SeaAndGarden.Claim1.certificate
     scope: All parts of the claim, in the real plane. It is shown that every line, given by a point and a direction, has a point in one of the two sets, and that
       the zeros of an affine function that is not constant are always such a line. For the circle the statement is proved for every centre and every positive radius,
-      with the point on either side of the wall.
+      with the point on either side of the wall. For the lines it is proved for every two different lines with a common point, with either line on either side of the wall.
     status: certified
     axioms:
     - propext

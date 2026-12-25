@@ -16,14 +16,14 @@
 - id: m2
   place: Exercise 'The derivative at the map that does nothing'
   claim: >
-    V a real vector space of finite dimension n >= 1 with a norm, b a basis, f the volume with f(b) = 1: det(1 + H) = 1
+    V a real or complex vector space of finite dimension n >= 1 with a norm, b a basis, f the volume with f(b) = 1: det(1 + H) = 1
     + tr H + r(H), where r(H) is the sum over all sets S of at least two places of the values of f with H b_i at the places
     of S and b_i elsewhere; |r(H)| <= C' |H|^2 for |H| <= 1 with C' independent of H; so det is differentiable at 1 with
     derivative tr.
   lean:
     path: lean/Arche/Developments/PercentsAdd/Claim2.lean
     declaration: Arche.Developments.PercentsAdd.Claim2.certificate
-    scope: All parts of the claim, by the expansion of the text, for every volume f with f(b) = 1 and every norm on V; the
+    scope: All parts of the claim, for real and for complex spaces, by the expansion of the text, for every volume f with f(b) = 1 and every norm on V; the
       case n = 0 is included. The number C' may depend on the basis and the norm, but not on H.
     status: certified
     axioms:

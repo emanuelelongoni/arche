@@ -1439,7 +1439,8 @@ with Fig("shadow", 118) as f:
         u = (math.cos(w), math.sin(w)); m = (-u[1], u[0])
         if m[1] > 0 or (m[1] == 0 and m[0] < 0): m = (-m[0], -m[1])
         if i == 0: m = (1, 0)
-        wall = (cx + 30 * m[0], cy - 38 * m[1])
+        k = (30, 38, 26)[i]  # one factor for both directions, so that the rays meet the rail at a right angle
+        wall = (cx + k * m[0], cy - k * m[1])
         P = lambda s: (cx + s * math.cos(a), cy - s * math.sin(a))
         Q = lambda s: (wall[0] + s * u[0], wall[1] - s * u[1])
         c = math.cos(w - a) * L / 2
@@ -1483,7 +1484,8 @@ with Fig("grid", 150) as f:
 with Fig("ridge", 150) as f:
     X, Y = (lambda x: 128 + 76 * x), (lambda y: 130 - 76 * y)
     f.line(X(-1.5), Y(0), X(1.5), Y(0), "h")
-    curve(f, lambda x: x * x, X, Y, -1.25, 1.25, "x")
+    curve(f, lambda x: x * x, X, Y, -1.25, -0.045, "x")  # the point 0 is left out: a gap as wide as the ring
+    curve(f, lambda x: x * x, X, Y, 0.045, 1.25, "x")
     for m in (1.0, 0.6, 0.3):
         f.line(X(-0.2 / max(m, .5)), Y(-0.2 * m / max(m, .5)), X(1.3), Y(1.3 * m), "l")
         f.dot(X(m), Y(m * m), "a", 3)

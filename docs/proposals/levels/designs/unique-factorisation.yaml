@@ -104,7 +104,7 @@ readings:
       unique-factorisation/how-division-with-remainder-make: How does one get a single generator, and is there more than one way?
       unique-factorisation/when-greatest-common-divisor-exist: Back to the real functions, where something is missing.
     note: >-
-      The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$. For the complex functions show in three lines that a polynomial of least degree generates an ideal of $\mathbb C[X]$. The general form comes two pages later. The page can prove uniqueness by ring.factors.matching, which is shorter than the last step of ring.factors.pid-unique.proof.
+      The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$. For the complex functions show in three lines that a polynomial of least degree generates an ideal of $\mathbb C[X]$. The general form comes on the page about division with remainder. The page can prove uniqueness by ring.factors.matching, which is shorter than the last step of ring.factors.pid-unique.proof.
 
   - id: when-greatest-common-divisor-exist
     question: When does a greatest common divisor exist?
@@ -180,7 +180,7 @@ readings:
     answer: >-
       No. With division a smallest nonzero element of an ideal generates it. But the proof needs less: if $a\ne0$ does not divide $b$, some $ax+by$ is not zero and smaller than $a$. An integral domain has this weaker property, for some notion of size with the values $0,1,2,\dots$, exactly if each ideal has one generator. The ring made of $1$ and $\theta=\frac12(1+\sqrt{-19})$ has it, although no size with such values makes division work there.
     opening: >-
-      Divide $\theta=\frac12(1+\sqrt{-19})$ by $2$, among the numbers $a+b\theta$ with whole $a$ and $b$. Every remainder has an absolute value greater than $2$, so there is no division. But if one may also multiply $\theta$, one gets down to $1$ at once: $(1-\theta)\theta-2\cdot2=1$.
+      Divide $\theta=\frac12(1+\sqrt{-19})$ by $2$, among the numbers $a+b\theta$ with whole $a$ and $b$. Every remainder has an absolute value greater than $2$, so with the absolute value as size there is no division. But if one may also multiply $\theta$, one gets down to $1$ at once: $(1-\theta)\theta-2\cdot2=1$.
     able:
       - turn a division with remainder into a generator for each ideal
       - show that one notion of size fails, and that all sizes with whole values fail
@@ -210,7 +210,7 @@ readings:
     question: Can unique factorisation be repaired by admitting denominators?
     role: spine
     answer: >-
-      In both rings of this inquiry in which it fails, yes, and one denominator is enough. For the functions on the circle it may be any function other than $0$ that vanishes somewhere on the circle. The point where it vanishes no longer counts, and so it can be added to any odd number of points to make the number even. Among the numbers $a+b\sqrt{-5}$ division by $2$ does the same.
+      In the two rings of this page, yes, and one denominator is enough. In other rings it need not be. For the functions on the circle it may be any function other than $0$ that vanishes somewhere on the circle. The point where it vanishes no longer counts, and so it can be added to any odd number of points to make the number even. Among the numbers $a+b\sqrt{-5}$ division by $2$ does the same.
     opening: >-
       Among the numbers $a+b\sqrt{-5}$ we have $21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5})$. Now allow division by $2$, and nothing else. Both sides fall apart into the same four primes, $1\pm\sqrt{-5}$ and $3\pm\sqrt{-5}$, up to units.
     able:
@@ -271,18 +271,18 @@ readings:
     opening: >-
       To see that every ideal of a domain has one generator, one would have to look at all ideals. But suppose that you have looked only at the prime ideals. Can there still be an exception somewhere?
     able:
-      - prove a statement on all ideals by looking at a largest counterexample
+      - prove a statement on all ideals by looking at a maximal counterexample
       - prove that factorisation is unique by finding prime elements in prime ideals
-      - say where a largest counterexample comes from, and that this uses the axiom of choice
+      - say where a maximal counterexample comes from, and that this uses the axiom of choice
     needs:
       unique-factorisation/why-principal-ideal-domains-factorial: Unique factorisation, and why prime factors can be matched.
       ideal-points/what-is-a-value: Prime ideals.
-      subgroups/maximal: Zorn's lemma, there for subgroups. Here it gives a largest counterexample.
+      subgroups/maximal: Zorn's lemma, there for subgroups. Here it gives a maximal counterexample.
     atoms: [ring.gcd.prime-criterion, ring.spec.separation, ring.factors.kaplansky]
     shows:
       proofs: [ring.gcd.prime-criterion.proof, ring.spec.separation.proof, ring.factors.kaplansky.proof]
     leaves:
-      ring.gcd.max-counterexample: That there is a largest ideal without a single generator. A step in the text.
+      ring.gcd.max-counterexample: If some ideal has no single generator, there is one such that every larger ideal has one. A step in the text.
     leads:
       spectrum/what-seen-at-prime: What else the prime ideals know about a ring.
       noetherian/what-finite-generation-give: For ideals with finitely many generators the same argument works.
@@ -301,7 +301,7 @@ readings:
       - explain why more numbers as coefficients can help or harm
     needs:
       unique-factorisation/what-denominators-repair: The projection from a point of the circle, and what a denominator can repair.
-      unique-factorisation/enough-to-look-at-prime-ideals: Unique factorisation is kept when one admits denominators.
+      unique-factorisation/enough-to-look-at-prime-ideals: Factorisation is unique exactly if every nonzero prime ideal contains a prime element. With this, unique factorisation is shown here to be kept when one admits denominators.
       polynomials/why-unique-factorisation-pass-polynomials: Polynomials in several letters factor uniquely.
     atoms: [ring.factors.nagata, ring.circle.sphere]
     shows:
@@ -309,7 +309,7 @@ readings:
     leads:
       bundles/how-twist-measured: On the circle there is the Möbius strip, and on the sphere every real line bundle is trivial, while there are complex ones that are not. This fits the table, but it is a likeness and not a proof.
     note: >-
-      The wrong turn is "more coefficients can only help", as they did for the circle. Say in one sentence that $x$ and $y$ on the circle are $\cos t$ and $\sin t$. The table with circle and sphere, real and complex, refutes it. Leave it empty at the beginning. The proof that teaches most is the one that brings divisibility back from the fractions. It also settles what the page on denominators left open. That splitting stops on the sphere needs a line on degrees.
+      The wrong turn is "more coefficients can only help", as they did for the circle. Say in one sentence that $x$ and $y$ on the circle are $\cos t$ and $\sin t$. The table with circle and sphere, real and complex, refutes it. Leave it empty at the beginning. The proof that teaches most is the one that brings divisibility back from the fractions. It also settles what the page on denominators left open. That splitting stops on the sphere needs a paragraph. Degrees add there because $x^2+y^2+z^2$ is prime among the polynomials.
 
   - id: which-domains-have-elements-never
     question: Which domains have elements that never finish factoring?

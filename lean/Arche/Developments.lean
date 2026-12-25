@@ -153,6 +153,13 @@ import Arche.Developments.DoubleCosetsCount.Check05
 import Arche.Developments.DoubleCosetsCount.Check06
 import Arche.Developments.DoubleCosetsCount.Check07
 import Arche.Developments.DoubleCosetsCount.Check08
+import Arche.Developments.QuarterTurn.Claim1
+import Arche.Developments.QuarterTurn.Claim2
+import Arche.Developments.QuarterTurn.Claim3
+import Arche.Developments.QuarterTurn.Claim4
+import Arche.Developments.QuarterTurn.Claim5
+import Arche.Developments.QuarterTurn.Claim6
+import Arche.Developments.QuarterTurn.Claim7
 import Arche.Developments.RootInTheAnswer.Claim1
 import Arche.Developments.RootInTheAnswer.Claim2
 import Arche.Developments.RootInTheAnswer.Claim3

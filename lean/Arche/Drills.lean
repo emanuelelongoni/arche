@@ -49,6 +49,7 @@ import Arche.Drills.Items.PlacementQuotients
 import Arche.Drills.Items.Practise
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
+import Arche.Drills.Items.QuarterTurn
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.RootInTheAnswer

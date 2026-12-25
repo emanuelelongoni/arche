@@ -1,0 +1,59 @@
+id: lin.numeric.dominant.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: The largest error shrinks
+gist: Each new error is an average of old errors with weights that add up to less than one.
+body: |-
+  *The idea*
+
+  If two starting points differ by at most $d$ in every place, then after one round they differ by at most $qd$ in every place.
+
+  *The argument*
+
+  Let $z=Gx$. This is one round for $b=0$ from the point $x$. Let $d=\|x\|_\infty$.
+
+  *Step 1.* For the method of Jacobi $\|z\|_\infty\le qd$. We have $z_i=-\frac1{a_{ii}}\sum_{j\ne i}a_{ij}x_j$, so $|z_i|\le\frac1{|a_{ii}|}\sum_{j\ne i}|a_{ij}|\,d\le qd$.
+
+  *Step 2.* For the method of Gauss and Seidel $\|z\|_\infty\le qd$ if $q<1$. Suppose that $|z_j|\le qd$ for all $j<i$. As $q<1$, these are at most $d$. In $z_i=-\frac1{a_{ii}}\bigl(\sum_{j<i}a_{ij}z_j+\sum_{j>i}a_{ij}x_j\bigr)$ all numbers $z_j$ and $x_j$ are therefore at most $d$ in absolute value, and so $|z_i|\le qd$. This goes through all $i$ from $1$ on.
+
+  *Step 3.* There is exactly one solution, and the bound holds. Two points $x$ and $y$ become $Gx+c$ and $Gy+c$, whose distance is $\|G(x-y)\|_\infty\le q\|x-y\|_\infty$. So the step is a contraction of $\mathbb C^n$, which is complete for this norm. By [[ana.contract.banach]] it has exactly one fixed point, and by [[lin.numeric.iteration]] the fixed points are the solutions of $Ax=b$. The bound follows by applying the inequality $k$ times to $x_0$ and the solution. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.dominant
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Both steps are contractions for the largest entry.
+- atom: lin.numeric.iteration
+  capability: apply
+  reason: The points that stay where they are are the solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For the method of Jacobi $\|z\|_\infty\le qd$.
+  title: The method of Jacobi
+- id: s2
+  output: For the method of Gauss and Seidel $\|z\|_\infty\le qd$ if $q<1$.
+  title: The method of Gauss and Seidel
+- id: s3
+  output: There is exactly one solution, and the bound holds.
+  title: The solution and the speed
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The diagonal entries are not 0
+  used_in:
+  - s1
+  - s2
+- hypothesis: q < 1
+  used_in:
+  - s2
+  - s3

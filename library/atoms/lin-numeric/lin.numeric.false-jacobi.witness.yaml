@@ -1,0 +1,26 @@
+id: lin.numeric.false-jacobi.witness
+kind: witness
+cluster: lin-numeric
+status: draft
+title: Three corrections that ignore one another
+gist: Each equation asks for a correction that would be right alone, and the three together go too far.
+body: |-
+  Let
+  $$A=\begin{pmatrix}1&\frac45&\frac45\\\frac45&1&\frac45\\\frac45&\frac45&1\end{pmatrix}.$$
+  We have $\langle x,Ax\rangle=\frac15(x_1^2+x_2^2+x_3^2)+\frac45(x_1+x_2+x_3)^2$, which is positive for $x\ne0$. Let $b=0$. Jacobi's method takes $(s,s,s)$ to $-\frac85(s,s,s)$. So from $(1,1,1)$ the sequence jumps from one side of the solution $0$ to the other, and its distance from $0$ grows by the factor $1.6$ in each round.
+
+  *What is true*
+
+  The method of Gauss and Seidel converges for this matrix. It uses each correction at once, so the next one takes it into account.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: lin.numeric.false-jacobi
+requires:
+- atom: lin.numeric.dominant
+  capability: read
+  reason: One round of Jacobi's method.
+parts:
+- id: what-is-true
+  title: What is true

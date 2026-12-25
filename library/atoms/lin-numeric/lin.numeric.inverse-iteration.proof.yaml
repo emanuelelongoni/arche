@@ -1,0 +1,57 @@
+id: lin.numeric.inverse-iteration.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: The nearest eigenvalue becomes the largest
+gist: Taking inverses turns a small distance into a large eigenvalue.
+body: |-
+  *The idea*
+
+  The matrix $B=(A-\mu I)^{-1}$ has the same eigenvectors as $A$, and a number near $\mu$ becomes a large one.
+
+  *The argument*
+
+  *Step 1.* The number $\nu=\frac1{\lambda-\mu}$ is a simple zero of the characteristic polynomial of $B$, larger in absolute value than all other eigenvalues of $B$, $Bv=\nu v$, and the images of $B-\nu I$ and $A-\lambda I$ are equal. In a basis in which $A$ is upper triangular with the diagonal entries $\lambda_i$, $B$ is upper triangular with the diagonal entries $\frac1{\lambda_i-\mu}$. The map $\lambda_i\mapsto\frac1{\lambda_i-\mu}$ is injective, so the multiplicities are the same. Further
+  $$B-\nu I=\nu B\bigl((\lambda-\mu)I-(A-\mu I)\bigr)=-\nu B(A-\lambda I)=-\nu(A-\lambda I)B,$$
+  and as $B$ is invertible, the image of $(A-\lambda I)B$ is that of $A-\lambda I$.
+
+  *Step 2.* The claims hold. We have $x_k=B^kx_0$. By the first step and [[ana.approx.power-iteration]], $\nu^{-k}B^kx_0\to cv$ with $c\ne0$. For $n=1$ that statement asks for $\nu\ne0$, which is true. For $Av'=\lambda'v'$ we have $Bv'=\frac1{\lambda'-\mu}v'$, and its quotient with $\nu$ is $\frac{\lambda-\mu}{\lambda'-\mu}$. $\blacksquare$
+
+  *Remarks*
+
+  If $\mu$ is very near to $\lambda$, the matrix $A-\mu I$ is nearly not invertible, and one must expect a large relative error when the system is solved. For a symmetric $A$ whose other eigenvalues are much farther from $\mu$ this does little harm. An error in the right side is then enlarged most in the direction of $v$, which is the direction one is looking for.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.inverse-iteration
+requires:
+- atom: ana.approx.power-iteration
+  capability: apply
+  reason: Repeat the inverse of the shifted matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $\nu=\frac1{\lambda-\mu}$ is a simple zero of the characteristic polynomial of $B$, larger
+    in absolute value than all other eigenvalues of $B$, $Bv=\nu v$, and the images of $B-\nu I$ and $A-\lambda
+    I$ are equal.
+  title: The eigenvalues of the inverse
+- id: s2
+  output: The claims hold.
+  title: The repetition
+  after:
+  - s1
+hypotheses:
+- hypothesis: The shift is not an eigenvalue
+  used_in:
+  - s1
+- hypothesis: The eigenvalue is simple and strictly nearest to the shift
+  used_in:
+  - s1
+  - s2

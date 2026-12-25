@@ -1,0 +1,46 @@
+id: x.lin.numeric.rank-one.solution
+kind: solution
+cluster: lin-numeric
+status: draft
+title: Two different eigenvalues, so two steps
+gist: The matrix acts as the identity on all directions perpendicular to one.
+body: |-
+  *The answer*
+
+  (a) $1+c|v|^2$ once and $1$ with the multiplicity $n-1$. (b) At most two. One step is enough exactly if $b$ is a multiple of $v$ or perpendicular to $v$. (c) $A^{-1}=I-\frac{c}{1+c|v|^2}\,vv^{\mathsf T}$.
+
+  *The argument*
+
+  *Step 1.* The eigenvalues are $1+c|v|^2$ on the line of $v$ and $1$ on the space perpendicular to $v$. For $Av=v+cv\,|v|^2$, and $Aw=w$ if $\langle v,w\rangle=0$.
+
+  *Step 2.* The method ends after at most two steps, and after at most one exactly if $b$ is an eigenvector or $0$. The bound is [[lin.numeric.few-eigenvalues]]. After one step $x_1=\alpha_0b$. This is the solution if and only if $\alpha_0Ab=b$. If $b\ne0$, this says that $b$ is an eigenvector. If $b=0$, the start is the solution. The eigenvectors are the nonzero multiples of $v$ and the nonzero vectors perpendicular to $v$.
+
+  *Step 3.* The formula for the inverse holds. The matrix $I-\frac c{1+c|v|^2}vv^{\mathsf T}$ multiplies $v$ by $1-\frac{c|v|^2}{1+c|v|^2}=\frac1{1+c|v|^2}$ and leaves every vector perpendicular to $v$ as it is. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.lin.numeric.rank-one
+requires:
+- atom: lin.numeric.few-eigenvalues
+  capability: apply
+  reason: Count the different eigenvalues.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The eigenvalues are $1+c|v|^2$ on the line of $v$ and $1$ on the space perpendicular to $v$.
+  title: The eigenvalues
+- id: s2
+  output: The method ends after at most two steps, and after at most one exactly if $b$ is an eigenvector or $0$.
+  title: The steps
+  after:
+  - s1
+- id: s3
+  output: The formula for the inverse holds.
+  title: The inverse
+  after:
+  - s1

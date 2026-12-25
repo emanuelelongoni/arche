@@ -1,0 +1,45 @@
+id: lin.numeric.many-roundings.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: The largest and the smallest product
+gist: Every factor lies between one minus u and its inverse, and Bernoulli's inequality bounds the powers of both.
+body: |-
+  *The idea*
+
+  All factors lie in one interval around $1$. So the product lies between the powers of its ends.
+
+  *The argument*
+
+  *Step 1.* The product lies between $(1-u)^k$ and $(1-u)^{-k}$. For $|\delta|\le u<1$ we have $1-u\le1+\delta\le1+u\le\frac1{1-u}$, since $(1+u)(1-u)\le1$. The inverse $\frac1{1+\delta}$ lies between the same numbers.
+
+  *Step 2.* We have $1-\gamma_k\le1-ku\le(1-u)^k$ and $(1-u)^{-k}\le\frac1{1-ku}=1+\gamma_k$, so $|\theta|\le\gamma_k$. The inequality $(1-u)^k\ge1-ku$ is Bernoulli's. It follows by induction, because $(1-ku)(1-u)\ge1-(k+1)u$. As $1-ku>0$, one may take inverses. Finally $\frac{ku}{1-ku}$ is at least $ku$, and it does not decrease if $k$ grows. $\blacksquare$
+
+  *Remarks*
+
+  If all $\delta_i$ had random signs, one would expect the product to be much nearer to $1$ than this bound says. The bound is a promise for the worst case.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.many-roundings
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The product lies between $(1-u)^k$ and $(1-u)^{-k}$.
+  title: Bounds for the product
+- id: s2
+  output: We have $1-\gamma_k\le1-ku\le(1-u)^k$ and $(1-u)^{-k}\le\frac1{1-ku}=1+\gamma_k$, so $|\theta|\le\gamma_k$.
+  title: The estimate
+  after:
+  - s1
+hypotheses:
+- hypothesis: ku < 1
+  used_in:
+  - s2

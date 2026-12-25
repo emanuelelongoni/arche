@@ -1,0 +1,55 @@
+id: lin.numeric.nearby.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Bring the changes to one side
+gist: The difference of the two answers solves the old system with a small right side.
+body: |-
+  *The idea*
+
+  Subtract $Ax=b$ from the equation for $y$. Then $y-x$ is what $A^{-1}$ makes of the changes.
+
+  *The argument*
+
+  *Step 1.* The matrix $A+E$ is invertible. If $(A+E)z=0$, then $z=-A^{-1}Ez$, so $\|z\|\le\|A^{-1}\|\,\varepsilon\|A\|\,\|z\|=\varepsilon\kappa\|z\|$. As $\varepsilon\kappa<1$, $z=0$.
+
+  *Step 2.* The bound holds. From $Ay+Ey=b+e$ and $Ax=b$ we get $y-x=A^{-1}(e-Ey)$. So
+  $$\|y-x\|\le\|A^{-1}\|\bigl(\varepsilon\|b\|+\varepsilon\|A\|\,\|y\|\bigr)\le\varepsilon\kappa\bigl(\|x\|+\|y\|\bigr),$$
+  because $\|b\|\le\|A\|\,\|x\|$. As $b\ne0$, $x\ne0$. Let $r=\frac{\|y-x\|}{\|x\|}$. Then $\|y\|\le(1+r)\|x\|$, so $r\le\varepsilon\kappa(2+r)$, and $r(1-\varepsilon\kappa)\le2\varepsilon\kappa$. $\blacksquare$
+
+  *Remarks*
+
+  The bound has two factors. The number $\varepsilon$ tells how good the method was, and $\kappa$ tells how difficult the problem is. If the data themselves are only known up to such changes, $y$ may be as good an answer as $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.nearby
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The matrix $A+E$ is invertible.
+  title: The changed matrix is invertible
+- id: s2
+  output: The bound holds.
+  title: The error
+  after:
+  - s1
+hypotheses:
+- hypothesis: A is invertible
+  used_in:
+  - s1
+  - s2
+- hypothesis: The changes are small enough, εκ < 1
+  used_in:
+  - s1
+  - s2
+- hypothesis: b is not 0
+  used_in:
+  - s2

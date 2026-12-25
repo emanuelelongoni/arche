@@ -1,0 +1,54 @@
+id: lin.numeric.elimination.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: The same calculation in every place of the matrix
+gist: Each entry of the factors is found by subtracting products, so all roundings can be moved to these products.
+body: |-
+  *The idea*
+
+  Read the formula for one entry backwards. It says that $a_{ij}$ is a sum of products $l_{ik}u_{kj}$, up to factors that come from the roundings.
+
+  *The argument*
+
+  *Step 1.* Let $p=\min(i,j)$. For all $i,j$ we have $a_{ij}=\sum_{k=1}^pl_{ik}u_{kj}(1+\theta_k)$, where each $1+\theta_k$ is a product of at most $n$ factors $(1+\delta)^{\pm1}$ with $|\delta|\le u$. Let $s_0=a_{ij},s_1,\ldots,s_{p-1}$ be the values of $s$. Then $s_k=(s_{k-1}-l_{ik}u_{kj}(1+\delta_k))(1+\varepsilon_k)$. With $\pi_k=(1+\varepsilon_1)\cdots(1+\varepsilon_k)$ we divide by $\pi_k$ and add up. This gives
+  $$a_{ij}=\sum_{k=1}^{p-1}l_{ik}u_{kj}\,\frac{1+\delta_k}{\pi_{k-1}}+\frac{s_{p-1}}{\pi_{p-1}}.$$
+  If $i\le j$, then $s_{p-1}=u_{ij}=l_{ii}u_{ij}$, which is the term for $k=p$ with $p-1$ factors. If $i>j$, then $l_{ij}=\frac{s_{p-1}}{u_{jj}}(1+\varepsilon)$, so $s_{p-1}=l_{ij}u_{jj}\frac1{1+\varepsilon}$, which is the term for $k=p$ with $p$ factors.
+
+  *Step 2.* The bound holds. As $l_{ik}=0$ for $k>i$ and $u_{kj}=0$ for $k>j$, the entry of $LU$ is $\sum_{k=1}^pl_{ik}u_{kj}$. So $e_{ij}=-\sum_{k=1}^pl_{ik}u_{kj}\theta_k$, and $|\theta_k|\le\gamma_n$ by [[lin.numeric.many-roundings]]. $\blacksquare$
+
+  *Remarks*
+
+  The change $E$ is small compared with $|L|\,|U|$, not compared with $A$. If the factors are much larger than the matrix, the digits of $A$ are lost in them. This is the reason for exchanging rows, which keeps all $|l_{ij}|\le1$ in an exact calculation.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.elimination
+requires:
+- atom: lin.numeric.many-roundings
+  capability: apply
+  reason: Gather the roundings that touch one product into one factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $p=\min(i,j)$.
+  title: One entry
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1
+hypotheses:
+- hypothesis: No pivot is 0
+  used_in:
+  - s1
+- hypothesis: nu < 1
+  used_in:
+  - s2

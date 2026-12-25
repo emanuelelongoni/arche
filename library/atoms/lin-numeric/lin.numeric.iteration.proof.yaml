@@ -1,0 +1,55 @@
+id: lin.numeric.iteration.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Two walks differ by a power of the matrix
+gist: The shift cancels when two sequences are compared, and only the powers of the matrix are left.
+body: |-
+  *The idea*
+
+  Let two sequences run with the same rule. Their difference is multiplied by $G$ in each step.
+
+  *The argument*
+
+  *Step 1.* If $|\lambda|<1$ for every eigenvalue of $G$, then $I-G$ is invertible and $x_k\to(I-G)^{-1}c$ for every start. As $1$ is not an eigenvalue, $I-G$ is invertible, and $x=(I-G)^{-1}c$ satisfies $x=Gx+c$. So $x_k-x=G(x_{k-1}-x)=\cdots=G^k(x_0-x)$, and $G^k\to0$ by [[lin.positive.powers-vanish]].
+
+  *Step 2.* If all real starts lead to the same limit, then $|\lambda|<1$ for every eigenvalue. For real $v$ let one sequence begin at $v$ and another at $0$. Their difference after $k$ steps is $G^kv$, so $G^kv\to0$. A complex vector is $v+iw$ with real $v$ and $w$, so $G^kz\to0$ for every complex $z$ too. If $Gz=\lambda z$ with $z\ne0$, then $\lambda^kz\to0$, so $|\lambda|<1$.
+
+  *Step 3.* Part (b) holds. Multiply $Mx_{k+1}=Hx_k+b$ by $M^{-1}$ to get the form in (a). We have $x=M^{-1}Hx+M^{-1}b$ if and only if $Mx-Hx=b$, that is, $Ax=b$. Further $A=M(I-G)$. So if all eigenvalues of $G$ have absolute values less than $1$, the first step says that $A$ is invertible, and that the limit is $(I-G)^{-1}M^{-1}b=A^{-1}b$. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough to ask that every sequence converges. For $G=I$ and $c=0$ each sequence stands still, and each has its own limit.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.iteration
+requires:
+- atom: lin.positive.powers-vanish
+  capability: apply
+  reason: The powers tend to zero if all eigenvalues are small.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $|\lambda|<1$ for every eigenvalue of $G$, then $I-G$ is invertible and $x_k\to(I-G)^{-1}c$ for every
+    start.
+  title: Small eigenvalues are enough
+- id: s2
+  output: If all real starts lead to the same limit, then $|\lambda|<1$ for every eigenvalue.
+  title: Small eigenvalues are necessary
+- id: s3
+  output: Part (b) holds.
+  title: Splitting a matrix
+  after:
+  - s1
+hypotheses:
+- hypothesis: M is invertible
+  used_in:
+  - s3

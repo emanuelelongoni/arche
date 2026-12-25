@@ -1,0 +1,34 @@
+id: lin.numeric.false-residual.witness
+kind: witness
+cluster: lin-numeric
+status: draft
+title: Kahan's two equations
+gist: The answer that fits a thousand times better is wrong in its first digit.
+body: |-
+  Let
+  $$A=\begin{pmatrix}0.780&0.563\\0.913&0.659\end{pmatrix},\qquad b=\begin{pmatrix}0.217\\0.254\end{pmatrix}.$$
+  The exact answer is $x=(1,-1)$. Compare $y=(0.341,-0.087)$ and $z=(0.999,-1.001)$. Then
+  $$b-Ay=(0.000001,\,0),\qquad b-Az=(0.001343,\,0.001572).$$
+  The residual of $y$ is more than a thousand times smaller. But the distance of $z$ from $x$ is less than $0.0015$, and that of $y$ is more than $1.1$.
+
+  *Why this is possible*
+
+  The determinant is $0.780\cdot0.659-0.563\cdot0.913=0.514020-0.514019=0.000001$. The two lines are so nearly parallel that a whole long piece of each lies almost on the other.
+
+  *What is true*
+
+  We have $\|y-x\|=\|A^{-1}(b-Ay)\|\le\|A^{-1}\|\,\|b-Ay\|$. So a small residual guarantees a small error if $\|A^{-1}\|$ is not large. A small residual always means that $y$ is the exact answer to a system that is hardly different.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: lin.numeric.false-residual
+requires:
+- atom: lin.numeric.nearby
+  capability: read
+  reason: What a small residual does give.
+parts:
+- id: why-this-is-possible
+  title: Why this is possible
+- id: what-is-true
+  title: What is true

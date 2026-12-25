@@ -1,0 +1,52 @@
+id: lin.numeric.bauer-fike.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Look at the change in the basis of eigenvectors
+gist: In this basis the matrix only stretches, and how little it can stretch is a distance between numbers.
+body: |-
+  *The idea*
+
+  In coordinates for the basis $X$ the matrix $A-\mu I$ is diagonal. If all its entries are large, no vector can become short.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. Let $\delta=\min_i|\lambda_i-\mu|$ and $z=X^{-1}y$, which is not $0$. We have $X^{-1}(Ay-\mu y)=(\Lambda-\mu I)z$, and each entry of $z$ is multiplied by a number of absolute value at least $\delta$. So
+  $$\delta\|z\|\le\|X^{-1}\|\,\varepsilon\|y\|\le\|X^{-1}\|\,\varepsilon\,\|X\|\,\|z\|.$$
+  Divide by $\|z\|$. The number $\lambda_i$ with the smallest distance will do.
+
+  *Step 2.* Part (a) holds. Let $(A+E)y=\mu y$ with $y\ne0$. Then $\|Ay-\mu y\|=\|Ey\|\le\|E\|\,\|y\|$. Apply (b) with $\varepsilon=\|E\|$.
+
+  *Step 3.* If the columns of $X$ are orthonormal, then $\kappa(X)=1$. In this case $\|Xz\|=\|z\|$ for all $z$, so both norms are $1$. $\blacksquare$
+
+  *Remarks*
+
+  For a symmetric matrix the eigenvalues are therefore never badly conditioned, even if the matrix as a system of equations is. Part (b) is a test for a calculated pair $(\mu,y)$, however it was found.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.bauer-fike
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Vectors that are nearly eigenvectors
+- id: s2
+  output: Part (a) holds.
+  title: A changed matrix
+  after:
+  - s1
+- id: s3
+  output: If the columns of $X$ are orthonormal, then $\kappa(X)=1$.
+  title: Orthonormal bases
+hypotheses:
+- hypothesis: A has a basis of eigenvectors
+  used_in:
+  - s1

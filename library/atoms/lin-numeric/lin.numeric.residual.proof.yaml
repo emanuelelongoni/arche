@@ -1,0 +1,48 @@
+id: lin.numeric.residual.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Share the residual between the two sides
+gist: A matrix of rank one carries its part of the residual without waste.
+body: |-
+  *The idea*
+
+  The changes must produce the residual, since $Ey-e=r$. It is cheapest to give each side a part of $r$ that is proportional to its size.
+
+  *The argument*
+
+  Let $N=\|A\|\,\|y\|+\|b\|$. This is positive because $b\ne0$.
+
+  *Step 1.* If $E$ and $e$ are as required for some $\varepsilon$, then $\varepsilon\ge\frac{\|r\|}N$. From $(A+E)y=b+e$ we get $r=b-Ay=Ey-e$. So $\|r\|\le\varepsilon\|A\|\,\|y\|+\varepsilon\|b\|=\varepsilon N$.
+
+  *Step 2.* For $\varepsilon=\frac{\|r\|}N$ there are such $E$ and $e$. Let $e=-\frac{\|b\|}N\,r$. If $y=0$, let $E=0$. Then $N=\|b\|$ and $r=b$, so $e=-b$ and $(A+E)y=0=b+e$. If $y\ne0$, let
+  $$E=\frac{\|A\|\,\|y\|}N\cdot\frac{r\,y^*}{\|y\|^2}.$$
+  As $y^*y=\|y\|^2$, $Ey-e=\frac{\|A\|\,\|y\|+\|b\|}N\,r=r$, so $(A+E)y=Ay+r+e=b+e$. We have $\|r\,y^*z\|\le\|r\|\,\|y\|\,\|z\|$ for each $z$ by the inequality of Cauchy and Schwarz, so $\|E\|\le\frac{\|A\|}N\|r\|=\varepsilon\|A\|$. And $\|e\|=\varepsilon\|b\|$. $\blacksquare$
+
+  *Remarks*
+
+  This number can be calculated from $A$, $b$ and $y$ alone, however $y$ was found. It says how good the answer is as an answer to a nearby question. It does not say how far $y$ is from the true answer. The formula is due to Rigal and Gaches.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.residual
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $E$ and $e$ are as required for some $\varepsilon$, then $\varepsilon\ge\frac{\|r\|}N$.
+  title: No smaller number will do
+- id: s2
+  output: For $\varepsilon=\frac{\|r\|}N$ there are such $E$ and $e$.
+  title: This number is reached
+hypotheses:
+- hypothesis: b is not 0
+  used_in:
+  - s1
+  - s2

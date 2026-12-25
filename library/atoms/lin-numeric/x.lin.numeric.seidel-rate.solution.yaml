@@ -1,0 +1,48 @@
+id: x.lin.numeric.seidel-rate.solution
+kind: solution
+cluster: lin-numeric
+status: draft
+title: One round of the second method is worth two of the first
+gist: The error in the second unknown is multiplied by the square of the entry beside the diagonal.
+body: |-
+  *The answer*
+
+  (a) $(-ae,-ad)$ for Jacobi's method and $(-ae,a^2e)$ for the other one. (b) Both converge from every start exactly if $|a|<1$. (c) $688$ rounds of Jacobi's method and $345$ of the other one.
+
+  *The argument*
+
+  *Step 1.* Jacobi's method takes the error $(d,e)$ to $(-ae,-ad)$, and the method of Gauss and Seidel takes it to $(-ae,a^2e)$. The first equation gives the new error $-ae$ in $x$. The second one multiplies the error in $x$ that it uses by $-a$. This is $d$ in the first method and $-ae$ in the second.
+
+  *Step 2.* Both methods converge from every start if and only if $|a|<1$. After two rounds of Jacobi's method the error is $a^2(d,e)$. After $k\ge1$ rounds of the other method it is $(-a^{2k-1}e,\,a^{2k}e)$. These tend to $0$ for all $d,e$ exactly if $|a|<1$.
+
+  *Step 3.* For $a=0.99$ it is enough to make $688$ rounds of the first method or $345$ of the second, and fewer rounds are not enough for every start. Let $m=\max(|d|,|e|)$. After $k$ rounds of the first method the largest entry is $0.99^km$, and $0.99^{688}<0.001<0.99^{687}$. For the second method it is $0.99^{2k-1}|e|\le0.99^{2k-1}m$, with equality for $|e|=m$. The smallest $k$ with $2k-1\ge688$ is $345$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.lin.numeric.seidel-rate
+requires:
+- atom: lin.numeric.iteration
+  capability: apply
+  reason: Convergence from every start is decided by the powers of the matrix.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Jacobi's method takes the error $(d,e)$ to $(-ae,-ad)$, and the method of Gauss and Seidel takes it to
+    $(-ae,a^2e)$.
+  title: One round
+- id: s2
+  output: Both methods converge from every start if and only if $|a|<1$.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: For $a=0.99$ it is enough to make $688$ rounds of the first method or $345$ of the second, and fewer rounds
+    are not enough for every start.
+  title: The number of rounds
+  after:
+  - s1

@@ -1,0 +1,70 @@
+id: lin.numeric.qr-solve.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Rotations carry an error back without enlarging it
+gist: Each error is turned back into the first matrix, and turning does not change its size.
+body: |-
+  *The idea*
+
+  Suppose that an error $F$ is made after the rotations $G_1,\ldots,G_k$. The same result would have come out of exact rotations if $G_1^{\mathsf T}\cdots G_k^{\mathsf T}F$ had been added to $A$ at the beginning. This matrix has the same size as $F$.
+
+  *The argument*
+
+  Let $A_0=A,A_1,\ldots,A_N=\hat R$ be the matrices and $b_0=b,\ldots,b_N=\hat b$ the right sides after each pair. Let $G_k$ be the $n$ by $n$ matrix of the exact rotation in the rows $p$ and $q$ for the $k$th pair, or $I$ if both entries are $0$.
+
+  *Step 1.* We have $A_k=G_kA_{k-1}+F_k$ and $b_k=G_kb_{k-1}+f_k$ with $\|F_k\|_F\le\eta\|A_{k-1}\|_F$ and $\|f_k\|\le\eta\|b_{k-1}\|$. Only the rows $p$ and $q$ change. For each column their two entries form a vector $v$, and by [[lin.numeric.rotation]] the error in this column is at most $\eta\|v\|$. This includes the column $p$, in which one entry is set to $0$. If both entries are $0$, nothing is changed. Square and add over all columns. In the columns before $p$ the two entries are $0$ already and stay $0$. So at the end $\hat R$ is upper triangular.
+
+  *Step 2.* With $Q=G_N\cdots G_1$, which is orthogonal, $\hat R=Q(A+E')$ and $\hat b=Q(b+e)$, where $\|E'\|_F\le((1+\eta)^N-1)\|A\|_F$ and $\|e\|\le((1+\eta)^N-1)\|b\|$. The multiplication by an orthogonal matrix from the left does not change $\|\cdot\|_F$. So $\|A_k\|_F\le(1+\eta)\|A_{k-1}\|_F\le(1+\eta)^k\|A\|_F$. Put $E'=\sum_kG_1^{\mathsf T}\cdots G_k^{\mathsf T}F_k$. Then $Q(A+E')=A_N$, as one sees by inserting the first step again and again, and
+  $$\|E'\|_F\le\sum_{k=1}^N\eta(1+\eta)^{k-1}\|A\|_F=\bigl((1+\eta)^N-1\bigr)\|A\|_F.$$
+  For the right side the same argument holds with one column.
+
+  *Step 3.* The claim holds. By [[lin.numeric.triangular]] $(\hat R+D)y=\hat b$ with $|d_{ij}|\le\gamma_n|\hat r_{ij}|$, so $\|D\|_F\le\gamma_n\|\hat R\|_F\le\gamma_n(1+\eta)^N\|A\|_F$. Multiply the equation by $Q^{\mathsf T}$. With $E=E'+Q^{\mathsf T}D$ this is $(A+E)y=b+e$. And $\|E\|_F\le\bigl((1+\eta)^N-1+\gamma_n(1+\eta)^N\bigr)\|A\|_F$, which is the bound. $\blacksquare$
+
+  *Remarks*
+
+  For double precision, $n=1000$ and the worst case at each step, the bound is about $4\cdot10^{-10}$. Real errors are usually much smaller, because roundings partly cancel. Nowhere does the condition number of $A$ occur. It enters only when one asks how far $y$ is from the exact answer to the first system, by [[lin.numeric.nearby]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.qr-solve
+requires:
+- atom: lin.numeric.rotation
+  capability: apply
+  reason: One step changes two rows by a rotation and a small error.
+- atom: lin.numeric.triangular
+  capability: apply
+  reason: The last part changes the triangular matrix by small relative errors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $A_k=G_kA_{k-1}+F_k$ and $b_k=G_kb_{k-1}+f_k$ with $\|F_k\|_F\le\eta\|A_{k-1}\|_F$ and $\|f_k\|\le\eta\|b_{k-1}\|$.
+  title: One step
+- id: s2
+  output: With $Q=G_N\cdots G_1$, which is orthogonal, $\hat R=Q(A+E')$ and $\hat b=Q(b+e)$, where $\|E'\|_F\le((1+\eta)^N-1)\|A\|_F$
+    and $\|e\|\le((1+\eta)^N-1)\|b\|$.
+  title: All steps
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: The triangular system
+  after:
+  - s2
+hypotheses:
+- hypothesis: No diagonal entry of the triangular matrix is 0
+  used_in:
+  - s3
+- hypothesis: 5u < 1
+  used_in:
+  - s1
+- hypothesis: nu < 1
+  used_in:
+  - s3

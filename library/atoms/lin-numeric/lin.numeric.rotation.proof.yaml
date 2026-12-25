@@ -1,0 +1,61 @@
+id: lin.numeric.rotation.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Five roundings for each product
+gist: The calculated sine and cosine have small relative errors, and an exact rotation enlarges no vector.
+body: |-
+  *The idea*
+
+  In the sum $a^2+b^2$ both terms are positive, so nothing cancels, and $\hat r$ has a small relative error.
+
+  *The argument*
+
+  *Step 1.* We have $\hat c=c(1+\theta)$ and $\hat s=s(1+\theta)$ with one number $\theta$ for each, where $\frac{1-u}{(1+u)^2}\le1+\theta\le\frac{1+u}{(1-u)^2}$. The two squares and their sum give a number between $r^2(1-u)^2$ and $r^2(1+u)^2$. Its square root lies between $r(1-u)$ and $r(1+u)$. This is rounded once more, so $r(1-u)^2\le\hat r\le r(1+u)^2$. In particular $\hat r>0$. The division gives one more factor between $1-u$ and $1+u$.
+
+  *Step 2.* The entries of $\hat w$ are $cx(1+\theta_1)+sy(1+\theta_2)$ and $cy(1+\theta_3)-sx(1+\theta_4)$ with $|\theta_i|\le\gamma_5$. Each product takes one more rounding, and so does the sum or difference. So each factor $1+\theta_i$ lies between $\frac{(1-u)^3}{(1+u)^2}$ and $\frac{(1+u)^3}{(1-u)^2}$, and hence between $(1-u)^5$ and $(1-u)^{-5}$. Now the bound follows from [[lin.numeric.many-roundings]].
+
+  *Step 3.* The bound holds. By the second step the entries of $\hat w-Gv$ are at most $\gamma_5(|c||x|+|s||y|)$ and $\gamma_5(|c||y|+|s||x|)$ in absolute value. The sum of the squares of the two brackets is
+  $$(c^2+s^2)(x^2+y^2)+4|cs||xy|\le2(x^2+y^2),$$
+  because $2|cs|\le c^2+s^2=1$ and $2|xy|\le x^2+y^2$. So $\|\hat w-Gv\|\le\sqrt2\,\gamma_5\|v\|$. For $v=(a,b)$ the second entry of $Gv$ is $0$. If the second entry of $\hat w$ is replaced by $0$, the error becomes no larger. $\blacksquare$
+
+  *Remarks*
+
+  An exact rotation keeps the length of every vector, so it hands on the errors that were made before without enlarging them. That is what elimination does not do.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: lin.numeric.rotation
+requires:
+- atom: lin.numeric.many-roundings
+  capability: apply
+  reason: Gather the roundings for one product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\hat c=c(1+\theta)$ and $\hat s=s(1+\theta)$ with one number $\theta$ for each, where $\frac{1-u}{(1+u)^2}\le1+\theta\le\frac{1+u}{(1-u)^2}$.
+  title: The sine and the cosine
+- id: s2
+  output: The entries of $\hat w$ are $cx(1+\theta_1)+sy(1+\theta_2)$ and $cy(1+\theta_3)-sx(1+\theta_4)$ with $|\theta_i|\le\gamma_5$.
+  title: The two entries
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The length of the error
+  after:
+  - s2
+hypotheses:
+- hypothesis: (a, b) is not 0
+  used_in:
+  - s1
+- hypothesis: 5u < 1
+  used_in:
+  - s2

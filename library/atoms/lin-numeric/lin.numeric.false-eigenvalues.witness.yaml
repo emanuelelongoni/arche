@@ -1,0 +1,28 @@
+id: lin.numeric.false-eigenvalues.witness
+kind: witness
+cluster: lin-numeric
+status: draft
+title: The sixteenth root of a tiny number
+gist: One entry of size 10 to the minus 16 moves all eigenvalues from zero to the circle with radius one tenth.
+body: |-
+  Let $A$ be the $16$ by $16$ matrix with $Ae_1=0$ and $Ae_i=e_{i-1}$ for $2\le i\le16$. Its only eigenvalue is $0$. Let $B$ differ from $A$ only in the entry in the lower left corner, which is $\varepsilon=10^{-16}$ instead of $0$. So $Be_1=\varepsilon e_{16}$, and $\|A-B\|=\varepsilon$.
+
+  If $Bx=\lambda x$ with $x\ne0$, then $x_{i+1}=\lambda x_i$ for $i<16$ and $\varepsilon x_1=\lambda x_{16}$. So $x_1\ne0$ and $\varepsilon=\lambda^{16}$. Conversely, each $\lambda$ with $\lambda^{16}=\varepsilon$ is an eigenvalue, with $x_i=\lambda^{i-1}$. All sixteen of them have the absolute value $10^{-1}$.
+
+  A change that is smaller than one rounding in double precision has moved every eigenvalue by $0.1$.
+
+  *What is true*
+
+  The eigenvalues do depend continuously on the matrix. But near a matrix without a basis of eigenvectors a change of size $\varepsilon$ can move them by a root of $\varepsilon$, which is much larger than $\varepsilon$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: lin.numeric.false-eigenvalues
+requires:
+- atom: lin.numeric.bauer-fike
+  capability: read
+  reason: The matrix has no basis of eigenvectors.
+parts:
+- id: what-is-true
+  title: What is true

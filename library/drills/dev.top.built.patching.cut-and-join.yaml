@@ -1,0 +1,169 @@
+owner: dev.top.built.patching.cut-and-join
+piles:
+- name: traces
+  title: Open in what?
+  show: 2
+  place: after the two cases where one need not ask
+  note: '*Become an inhabitant of the part.* Forget all points outside. Then ask at each point of the set whether you can
+    move a little in every direction that you know.'
+  items:
+  - id: dev.top.built.patching.cut-and-join/open-in-part
+    marks: {purpose: open-in-a-part, capability: recognise, about: [top.built.subspace], needs: [], world: real line, load: 3,
+      belief: A set that is open in a part is open in the whole.}
+    form: choice
+    many: true
+    question: Let $A = [0, 2]$ carry the topology that it has as a part of the real line. Which of these sets are open in
+      $A$?
+    options:
+    - $[0, 1)$
+    - $(1, 2]$
+    - $[0, 1]$
+    - $\lbrace 2 \rbrace$
+    - $[0, 2]$
+    - $[0, \tfrac12) \cup \lbrace 1 \rbrace$
+    notes:
+    - ''
+    - ''
+    - Look at the point $1$.
+    - Which numbers of $A$ are near $2$?
+    - ''
+    - Look at the point $1$.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The first is the trace of the open interval from $-1$ to $1$, and the second that of the open interval
+      from $1$ to $3$. The whole of $A$ is open in $A$. In the third every open interval around $1$ contains numbers of
+      $A$ that are greater than $1$. In the fourth every open interval around $2$ contains other numbers of $A$. In the
+      last $0$ is missing nothing, but around $1$ there are missing numbers on both sides.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CutAndJoin.lean
+      declaration: Arche.Drills.Items.CutAndJoin.open_in_part
+      scope: To be written.
+  - id: dev.top.built.patching.cut-and-join/points-open-by-themselves
+    marks: {purpose: isolated-points, capability: apply, about: [top.built.subspace], needs: [], world: real line, load: 2,
+      belief: Points of a countable set are open.}
+    form: choice
+    many: true
+    question: A part $A$ of the real line carries the topology of a part. For which $A$ is every set with one point open
+      in $A$?
+    options:
+    - the integers
+    - all numbers $\tfrac1n$ with $n = 1, 2, 3, \dots$
+    - all numbers $\tfrac1n$ with $n = 1, 2, 3, \dots$, and $0$
+    - a finite set of numbers
+    - the rational numbers
+    notes:
+    - ''
+    - ''
+    - Look at $0$.
+    - ''
+    - Is there a rational number nearest to $0$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For an integer $n$ the open interval from $n - 1$ to $n + 1$ contains no other integer. In the second set
+      each $\tfrac1n$ has a smallest distance to the others. In a finite set this is so too. If $0$ is added to the second
+      set, every open interval around $0$ contains some $\tfrac1n$. And every open interval around a rational number contains
+      other rational numbers.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CutAndJoin.lean
+      declaration: Arche.Drills.Items.CutAndJoin.points_open_by_themselves
+      scope: To be written.
+- name: patching
+  title: Good cuts and bad cuts
+  show: 2
+  place: after the pause on two parts that do not overlap
+  note: '*Try to hide a jump.* Take a function with one jump. Can you place the jump so that no single piece sees it?'
+  items:
+  - id: dev.top.built.patching.cut-and-join/good-cuts
+    marks: {purpose: which-cuts, capability: recognise, about: [top.built.patching], needs: [], world: real line, load: 3,
+      belief: Closed pieces are good as long as they overlap.}
+    form: choice
+    many: true
+    question: A *cut* of the real line is a family of parts whose union is the line. Call it *good* if every real function
+      on the line that is continuous on each part is continuous. Which of these cuts are good?
+    options:
+    - all $x \le 0$; all $x \ge 0$
+    - all $x < 0$; all $x \ge 0$
+    - all $x < 1$; all $x > 0$
+    - all intervals $[n, n + 1]$ with $n$ an integer
+    - all sets $\lbrace x \rbrace$ with $x$ a real number
+    notes:
+    - ''
+    - Give each part a value of its own.
+    - ''
+    - ''
+    - What can go wrong on a set with one point?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first consists of two closed parts, the third of two open parts. In the fourth each point has an open
+      interval around it that meets at most two of the parts, so no jump can hide. In the second the function that is $0$
+      on the first part and $1$ on the second is continuous on both. In the last every function is continuous on each part.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CutAndJoin.lean
+      declaration: Arche.Drills.Items.CutAndJoin.good_cuts
+      scope: To be written.
+  - id: dev.top.built.patching.cut-and-join/make-it-fit
+    marks: {purpose: match-the-formulas, capability: apply, about: [top.built.patching], needs: [], world: real line, load: 1,
+      belief: Formulas that are continuous give a continuous function in any case.}
+    form: numbers
+    question: 'Find the numbers $a$, $b$ and $c$ for which these formulas give a continuous function on the real line: $x
+      + a$ for $x \le 1$, then $x^2 + b$ for $1 \le x \le 2$, then $7 - x$ for $2 \le x \le 3$, then $cx$ for $x \ge 3$.'
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 1
+    - 1
+    - 4/3
+    explanation: At $x = 2$ we need $4 + b = 7 - 2$, so $b = 1$. At $x = 1$ we need $1 + a = 1 + b$, so $a = 1$. At $x =
+      3$ we need $4 = 3c$, so $c = \tfrac43$. Then the four formulas agree where the closed pieces overlap, so together
+      they are one continuous function.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CutAndJoin.lean
+      declaration: Arche.Drills.Items.CutAndJoin.make_it_fit
+      scope: To be written.
+- name: joining
+  title: The same with walks
+  show: 1
+  place: after the equivalence relation
+  note: '*Follow the clock.* Put a few times into each formula and see where one is. Then ask whether the two formulas agree
+    at the moment where one ends and the other begins.'
+  items:
+  - id: dev.top.built.patching.cut-and-join/joined-walk
+    marks: {purpose: join-two-walks, capability: apply, about: [top.built.patching], needs: [], world: any space, load: 2,
+      belief: It does not matter at which moment one goes over to the second walk.}
+    form: choice
+    many: true
+    question: Let $u$ and $v$ be continuous maps from $[0, 1]$ to a space, with $u(1) = v(0)$. Which formulas give a continuous
+      map $w$ from $[0, 1]$, for all such $u$ and $v$, that begins at $u(0)$ and ends at $v(1)$?
+    options:
+    - $u(2t)$ for $t \le \tfrac12$, and $v(2t - 1)$ for $t \ge \tfrac12$
+    - $u(t)$ for $t \le \tfrac12$, and $v(t)$ for $t > \tfrac12$
+    - $v(2t)$ for $t \le \tfrac12$, and $u(2t - 1)$ for $t > \tfrac12$
+    - $u(3t)$ for $t \le \tfrac13$, and $v\bigl(\tfrac{3t - 1}2\bigr)$ for $t \ge \tfrac13$
+    notes:
+    - ''
+    - Where is one at $t = \tfrac12$?
+    - Where does this walk begin?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'In the first and in the last formula both parts give $u(1) = v(0)$ at the time of the change. In the second,
+      at $t = \tfrac12$ the first part has only come to $u(\tfrac12)$. In the third, the walk begins with $v$ and goes on
+      with $u$: it begins at $v(0)$, and it need not end at $v(1)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/CutAndJoin.lean
+      declaration: Arche.Drills.Items.CutAndJoin.joined_walk
+      scope: To be written.

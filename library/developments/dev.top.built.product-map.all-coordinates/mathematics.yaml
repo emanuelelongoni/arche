@@ -1,0 +1,67 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Two coordinates"
+  claim: The set of all real t with |t| < 1/n for all n >= 1 is {0}, and it is not open. The sets U × V with U, V open in
+    the line are a base of the usual topology of the plane (the one given by discs). For f = (f1,f2) from a space W to the
+    plane the inverse image of U × V is the intersection of the inverse images of U under f1 and of V under f2, and f is
+    continuous if f1 and f2 are.
+  lean:
+    path: lean/Arche/Developments/AllCoordinates/Claim1.lean
+    declaration: Arche.Developments.AllCoordinates.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Infinitely many" and its pause'
+  claim: For a family of spaces X_i the sets prod U_i with U_i open and U_i = X_i for all but finitely many i are a base
+    of a topology on the product of the X_i. For it all projections are continuous, and every topology on this set for which
+    all projections are continuous contains it. For a map f with coordinates f_i the inverse image of prod U_i is the intersection
+    of the inverse images of the U_i under f_i. In the product of countably many lines the set of all lists with only positive
+    entries is not open, and the set of all lists with some positive entry is open.
+  lean:
+    path: lean/Arche/Developments/AllCoordinates/Claim2.lean
+    declaration: Arche.Developments.AllCoordinates.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Known by its coordinates"'
+  claim: A map f from a space W to a product with the product topology is continuous if and only if all p_i o f are continuous.
+    If a topology on the set prod X_i has this property for all spaces W and all maps f, it is the product topology.
+  lean:
+    path: lean/Arche/Developments/AllCoordinates/Claim3.lean
+    declaration: Arche.Developments.AllCoordinates.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Coming near, one entry at a time"'
+  claim: A sequence in a product converges to x if and only if for each i the i-th coordinates converge to x_i. In the product
+    of countably many lines the lists with a_n at place n and 0 elsewhere converge to the list of zeros, whatever the real
+    numbers a_n are; so with 1, with n, and with a million times n.
+  lean:
+    path: lean/Arche/Developments/AllCoordinates/Claim4.lean
+    declaration: Arche.Developments.AllCoordinates.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Maps out of a product" and "Shadows"'
+  claim: Let f(x,y) = xy/(x^2+y^2) and f(0,0) = 0. For each fixed y the function x -> f(x,y) is continuous, and for each
+    fixed x the function y -> f(x,y); f(t,t) = 1/2 for t != 0, on each line through the origin without the origin f is constant,
+    and f is not continuous. Each projection of any product carries open sets to open sets. The set of all (x,y) with xy
+    = 1 is closed, and its image under the first projection is the set of all x != 0, which is not closed. The points (1/n,n)
+    lie in it.
+  lean:
+    path: lean/Arche/Developments/AllCoordinates/Claim5.lean
+    declaration: Arche.Developments.AllCoordinates.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The three problems
+  claim: '(1) For f: X -> Y let G be the graph as a subspace of X × Y. f is continuous if and only if x -> (x,f(x)) is a
+    homeomorphism X -> G. If Y is a Hausdorff space and f is continuous, G is closed. The function 1/x with f(0) = 0 has
+    a closed graph and is not continuous. (2) The diagonal of X × X is closed if and only if X is a Hausdorff space, and
+    then for continuous f, g: W -> X the set where f = g is closed. (3) For lists x, y of real numbers the numbers min(|x_n
+    - y_n|, 1/n), n >= 1, have a largest one d(x,y), and d is a distance on the lists that gives the product topology.'
+  lean:
+    path: lean/Arche/Developments/AllCoordinates/Claim6.lean
+    declaration: Arche.Developments.AllCoordinates.Claim6.certificate
+    scope: To be written.
+    status: open

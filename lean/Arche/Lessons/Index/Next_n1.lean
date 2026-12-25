@@ -11,5 +11,25 @@ import Arche.Lessons.Next.N1Cancel.Rectangular
 import Arche.Lessons.Next.N1Cancel.SameKernels
 import Arche.Lessons.Next.N1Cancel.SquareRoots
 import Arche.Lessons.Next.N1Cancel.WrongFormula
+import Arche.Lessons.Next.N1Circle.Carlitz
+import Arche.Lessons.Next.N1Circle.Combination
+import Arche.Lessons.Next.N1Circle.Cut
+import Arche.Lessons.Next.N1Circle.Degree
+import Arche.Lessons.Next.N1Circle.Denominators
+import Arche.Lessons.Next.N1Circle.Entire
+import Arche.Lessons.Next.N1Circle.FiveHalf
+import Arche.Lessons.Next.N1Circle.Gcd
+import Arche.Lessons.Next.N1Circle.HalfAngles
+import Arche.Lessons.Next.N1Circle.Ideals
+import Arche.Lessons.Next.N1Circle.Kaplansky
+import Arche.Lessons.Next.N1Circle.Lengths
+import Arche.Lessons.Next.N1Circle.Localisation
+import Arche.Lessons.Next.N1Circle.Nagata
+import Arche.Lessons.Next.N1Circle.Numbers
+import Arche.Lessons.Next.N1Circle.Pairs
+import Arche.Lessons.Next.N1Circle.Primes
+import Arche.Lessons.Next.N1Circle.Quadratic
+import Arche.Lessons.Next.N1Circle.Sphere
+import Arche.Lessons.Next.N1Circle.Zeros
 
 -- Certificates of lane n1 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n1` writes the imports.

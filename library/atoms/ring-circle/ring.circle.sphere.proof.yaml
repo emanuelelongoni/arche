@@ -81,3 +81,14 @@ hypotheses:
   used_in:
   - s5
   note: Then $x^2+y^2$ does not split, and $1-z$ is prime.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Sphere.lean
+  declaration: Arche.Lessons.Next.N1Circle.Sphere.sphere
+  scope: The four claims, each together with the claim that the ring is an integral domain. The five steps are those
+    of the prose. Step 1 (the isomorphisms of C_ℂ with the Laurent polynomials and of C_ℝ with the real trigonometric
+    polynomials) is in CircleRings.lean; steps 2 and 3 (the additive degree, the units, the factorisations of x²+y²)
+    are in SphereDegree.lean, for every field of characteristic 0, with a square root of -1 in step 3. That x²+y²+z²
+    is irreducible is reduced to the equation l² = -(y²+z²) as in the prose; b and c are read off as the derivatives
+    of l at 0. The criteria of Kaplansky and Nagata are imported from their files; unique factorisation in polynomial
+    rings is taken from Mathlib, as the prose cites it. That the ring T has no unique factorisation is read off
+    from sin t dividing (cos t + sin t - 1)(cos t + sin t + 1) = sin 2t and neither factor.

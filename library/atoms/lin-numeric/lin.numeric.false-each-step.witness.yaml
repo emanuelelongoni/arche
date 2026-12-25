@@ -2,10 +2,10 @@ id: lin.numeric.false-each-step.witness
 kind: witness
 cluster: lin-numeric
 status: draft
-title: First two hundred times worse
+title: First a hundred times worse
 gist: A large entry beside the diagonal pushes a vector far away before the powers win.
 body: |-
-  Let $G=\begin{pmatrix}\frac12&100\\0&\frac12\end{pmatrix}$. Both eigenvalues are $\frac12$. But $G\binom01=\binom{100}{1/2}$, which is two hundred times as long as $\frac12\binom01$, and a hundred times as long as $\binom01$.
+  Let $G=\begin{pmatrix}\frac12&100\\0&\frac12\end{pmatrix}$. Both eigenvalues are $\frac12$. But $G\binom01=\binom{100}{1/2}$, which is a little more than a hundred times as long as $\binom01$.
 
   *The powers*
 
@@ -30,3 +30,12 @@ parts:
   title: The powers
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/EachStep.lean
+  declaration: Arche.Lessons.Next.C4Numeric.EachStep.falseEachStep
+  scope: 'The matrix, its only eigenvalue 1/2, the image of (0,1), the formula for all powers with the six corner
+    entries, and the negation of the claim. The length of the image is certified as the square root of 10000.25,
+    between 100 and 100.002, so "two hundred times" and "a hundred times" hold as rounded values. The paragraph
+    "What is true" is proved too: no vector becomes longer for a symmetric matrix or one with an orthonormal basis
+    of eigenvectors, and for every real or complex G with small eigenvalues there is a norm that each step makes
+    smaller; the norm is the sum of the lengths of G^i x over i < K, which the prose does not name.'

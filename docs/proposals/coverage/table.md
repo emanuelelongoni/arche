@@ -63,7 +63,7 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Rings, ideals, quotients, fields of fractions | BSc | C-IB Groups, Rings and Modules; O-A3 | 88 | ring-actions, ideal-points, kill, first-rings, split-ring | – | 26 of 26 | written |  |
-| Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 5 of 33 | in part |  |
+| Factorisation, polynomial rings, Gaussian integers | BSc | C-IB Groups, Rings and Modules; O-A3 | 120 | unique-factorisation, polynomials, gaussian, polynomial-choices | – | 8 of 33 | in part |  |
 | Modules over a principal ideal domain | BSc | C-IB Groups, Rings and Modules; O-A3 | 18 | – | modules-first, pid-modules | 0 of 5 | outline |  |
 | Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, spectrum | noetherian, integral, nullstellensatz | 0 of 24 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
@@ -148,9 +148,9 @@ How to read the columns is explained in [README.md](README.md).
 | Topic | Stage | Taught in | Atoms | Designed | Outline only | Readings written | State | Missing as mathematics |
 |---|---|---|---:|---|---|---:|---|---|
 | Interpolation, quadrature, orthogonal polynomials | BSc | C-IB Numerical Analysis; O-A7; M-18.330 | 17 | – | orthogonal-polys | 0 of 3 | outline | the error of quadrature rules (Peano's kernel) |
-| Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | – | numerics, large-systems | 0 of 6 | outline | backward stability, QR by reflections, pivoting |
-| Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | – | large-systems, optimise | 0 of 5 | outline | Jacobi and Gauss–Seidel, GMRES, preconditioning |
-| Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | – | large-systems | 0 of 3 | outline | the QR algorithm |
+| Solving linear systems by machine: LU, QR, rounding errors | BSc | C-IB Numerical Analysis; O-A7; M-18.335 | 1 | numerics | – | 0 of 6 | in part | backward stability, QR by reflections, pivoting |
+| Iterative methods, Krylov spaces | BSc | C-II Numerical Analysis; O-C6.1 | 1 | numerics | optimise | 0 of 8 | in part | Jacobi and Gauss–Seidel, GMRES, preconditioning |
+| Computing eigenvalues | BSc | O-A7; O-C6.1 | 1 | numerics | – | 0 of 6 | in part | the QR algorithm |
 | Numerical solution of ordinary differential equations | BSc | C-IB Numerical Analysis; O-A7 | 1 | – | small-steps | 0 of 3 | outline | Runge–Kutta and multistep methods, Dahlquist's theorem, stiff equations |
 | Finite differences and spectral methods | BSc | C-II Numerical Analysis; O-B6.1; M-18.303 | 1 | – | grid | 0 of 3 | outline | everything: consistency, stability and convergence, the condition of Courant, Friedrichs and Lewy |
 | Finite elements | MSc | O-C6.4 | 1 | – | finite-pieces | 0 of 2 | outline | everything built on Lax–Milgram: Céa's lemma, error estimates |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 16 | 14 | 62 | 3 | 1 | 1 |
+| BSc | 97 | 16 | 17 | 59 | 3 | 1 | 1 |
 | MSc | 79 | 0 | 5 | 62 | 8 | 0 | 4 |

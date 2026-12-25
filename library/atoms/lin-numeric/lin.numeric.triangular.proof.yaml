@@ -17,7 +17,7 @@ body: |-
   $$b_i=\frac{s_m}{\pi_m}+\sum_{k=1}^mt_{ij_k}\frac{1+\delta_k}{\pi_{k-1}}\,y_{j_k},\qquad\frac{s_m}{\pi_m}=t_{ii}\,\frac1{\pi_m(1+\varepsilon)}\,y_i.$$
   The factor at $y_i$ has $m+1$ factors, and the one at $y_{j_k}$ has $k\le m$.
 
-  *Step 2.* Let $e_{ij}=t_{ij}\theta_{ij}$ for $j\ge i$ and $e_{ij}=0$ for $j<i$. Then $(T+E)y=b$ and $|e_{ij}|\le\gamma_n|t_{ij}|$. The equation is the first step for all rows. As $m+1\le n$, the bound is [[lin.numeric.many-roundings]]. For a lower triangular matrix number the rows and the columns from the other end. $\blacksquare$
+  *Step 2.* Let $e_{ij}=t_{ij}\theta_{ij}$ for $j\ge i$ and $e_{ij}=0$ for $j<i$. Then $(T+E)y=b$ and $|e_{ij}|\le\gamma_n|t_{ij}|$. The equation is the first step for all rows. As $m+1\le n$, the bound is [[lin.numeric.many-roundings]]. For a lower triangular matrix the same argument works with $m=i-1$ and $j_k=k$, since the first step does not use the order of the columns. $\blacksquare$
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -48,3 +48,11 @@ hypotheses:
 - hypothesis: nu < 1
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Triangular.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Triangular.upper
+  scope: 'The upper triangular case; the lower one is the theorem `lower` in the same file. The calculation is modelled
+    by the values of s in each row, with every product, difference and quotient rounded, in the order of the statement.
+    Each row is read backwards by dividing by π_k and adding up, as in the prose. The lower case is not obtained
+    by numbering from the other end, which would reverse the order of the subtractions: the same lemma for one row,
+    which holds for any order of the columns, is applied again.'

@@ -26,3 +26,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/FalseEigenvalues.lean
+  declaration: Arche.Lessons.Next.C4Numeric.FalseEigenvalues.witness
+  scope: 'The 16 by 16 matrices A and B with ε = 10^(-16): 0 is the only eigenvalue of A, ‖A-B‖ = ε in the operator
+    norm, the eigenvalues of B are exactly the sixteen numbers with λ^16 = ε, all of absolute value 1/10, ε < 2^(-53),
+    and the claim is false. Same route, by x_(i+1) = λx_i. Not formalised: the general remarks under "What is true"
+    (eigenvalues depend continuously on the matrix; a change can move them by a root of ε).'

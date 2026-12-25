@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The solution $x_*$ lies in the span of $b,Ab,\ldots,A^{d-1}b$. Let $\lambda_1,\ldots,\lambda_d$ be the different eigenvalues, and $Q(t)=\prod_i\bigl(1-\frac t{\lambda_i}\bigr)$. As $Q(0)=1$, $Q(t)=1-t\,p(t)$ with a polynomial $p$ of degree less than $d$. There is a basis of eigenvectors of $A$, and $Q(A)$ is $0$ on each of them. So $0=Q(A)x_*=x_*-p(A)Ax_*=x_*-p(A)b$.
 
-  *Step 2.* The method reaches $x_*$ after at most $d$ steps. If it has not ended before, then by [[ana.optimisation.conjugate]] (a) $x_d$ is the point with the least value of $f$ in the span of $b,\ldots,A^{d-1}b$. By the first step this point is $x_*$. The case that all eigenvalues are equal is not in the statement cited. Then $A=\lambda I$, and the first step of the method goes from $0$ to $\alpha_0b$ with $\alpha_0=\frac1\lambda$, which is $x_*$. $\blacksquare$
+  *Step 2.* The method reaches $x_*$ after at most $d$ steps. If it has not ended before, then by [[ana.optimisation.conjugate]] (a) $x_d$ is the point with the least value of $f$ in the span of $b,\ldots,A^{d-1}b$. By the first step this point is $x_*$. If all eigenvalues are equal, one sees this directly. Then $A=\lambda I$, and for $b\ne0$ the first step of the method goes from $0$ to $\alpha_0b$ with $\alpha_0=\frac1\lambda$, which is $x_*$. $\blacksquare$
 
   *Remarks*
 
@@ -52,3 +52,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/FewEigenvalues.lean
+  declaration: Arche.Lessons.Next.C4Numeric.FewEigenvalues.fewEigenvalues_matrix
+  scope: 'For a real symmetric matrix with positive eigenvalues, d of them different, the solution lies in the span
+    of b, Ab, …, A^(d-1)b, and every run of conjugate gradients from 0 ends at the solution after some k ≤ d steps.
+    Same route: Q(t) = ∏(1 - t/λ) = 1 - t p(t) vanishes on a basis of eigenvectors; then the certified theorem on
+    conjugate gradients if d ≥ 2, and the first step computed directly if A = λI. The case n = 0 is included.'

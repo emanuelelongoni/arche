@@ -56,7 +56,7 @@ This comparison added 29 inquiries with 66 readings to the plan, as outlines: a 
 | Treatise | Inquiries |
 |---|---|
 | Analysis: *When no formula helps* | second-order, two-ends, to-algebra, large-parameter, thin-layers, cheapest-heap, solitons |
-| Computation: *Calculating with real numbers* | large-systems, small-steps, grid, finite-pieces |
+| Computation: *Calculating with real numbers* | numerics, small-steps, grid, finite-pieces |
 | Probability: *Models drawn from data* | straight-line, chance-as-answer, fair-price, driven-by-noise |
 | Groups: *Groups one can move in smoothly* | at-the-identity, compact-groups, maximal-tori, polynomial-groups |
 | Algebras: *Algebras that move* | deform-product, loops-of-symmetry |
@@ -91,7 +91,7 @@ Each lane designs its inquiries, writes the missing atoms with Lean certificates
 | c1 analysis, first | continuity, second-order, implicit, function-limits | 10-analysis (taken by the writer of this file) |
 | c2 measure | measure, limit-integral, averages | 10-analysis |
 | c3 statistics | statistics, straight-line, chance-as-answer | 13-probability, after the first inquiry of n12 |
-| c4 numerical mathematics | large-systems with `numerics`, small-steps, grid, finite-pieces | 15-computation, and `numerics` in 02-linear |
+| c4 numerical mathematics | numerics (it took in `large-systems`), small-steps, grid, finite-pieces | 15-computation |
 | c5 operators and equations | banach, compact-operators, two-ends, heat-wave, distributions | 10-analysis |
 | c6 homology and manifolds | homology, euler, surfaces, manifolds, cohomology | 08-topology |
 | c7 smooth groups | compact-groups, at-the-identity, maximal-tori | 01-groups |

@@ -7,7 +7,7 @@ gist: The roundings are moved into the numbers, and small numbers should come fi
 body: |-
   *The answer*
 
-  (a) The number $x_i$ is touched by $n-i+1$ roundings for $i\ge2$, and $x_1$ by $n-1$. (b) One adds the small numbers first. (c) One gets $1000$, and in the other order $1000$ too, since $4+1000=1004$ is rounded to $1000$. With forty numbers $0.4$ one gets $1000$ in the first order and $1020$ in the other. The exact sum is $1016$.
+  (a) The number $x_i$ is touched by $n-i+1$ roundings for $i\ge2$, and $x_1$ by $n-1$. (b) One adds the small numbers first. (c) One gets $1000$, and in the other order $1000$ too, since $4+1000=1004$ is rounded to $1000$. With forty numbers $0.4$ one gets $1000$ in the first order and $1020$ in the other. The exact sum is then $1016$.
 
   *The argument*
 
@@ -43,3 +43,10 @@ steps:
 - id: s3
   output: The results in part (c) are right.
   title: The example
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Summation.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Summation.summation
+  scope: Part (a) with the explicit set of roundings that touch each number and its size, by the induction of the
+    prose and lin.numeric.many-roundings; part (b) with the bound for the relative error, and the increasing order
+    as the one with the smallest bound among all permutations (by the rearrangement inequality); part (c) for ten
+    and for forty numbers 0.4 in both orders, for every rule that rounds to a nearest number.

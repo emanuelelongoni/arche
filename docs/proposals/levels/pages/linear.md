@@ -644,7 +644,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
    - *Needs* [How is the shadow of a vector computed?](#nearest): What is subtracted in each step.
    - *Needs* [Why are all volumes multiples of one?](#determinant): Adding a multiple of one column to another does not change a determinant.
    - *Leads to* [Which axes does a map prefer?](#svd): The best orthonormal bases for a given map.
-   - *Leads to* [How is a large system solved by walking downhill?](#numerics): The procedure written as a factorisation of matrices.
+   - *Leads to* [Which steps never enlarge an error?](computation.md#numerics): The procedure written as a factorisation of matrices, and a way to it by rotations that protects the digits.
    - *For the writer:* The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
 5. **Which solution is best when none exists?** **Exists:** `dev.lin.nearest.best.three-points`. 2 atoms.
    - *Answer:* The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
@@ -916,14 +916,3 @@ Linear algebra over an ordered field.
    - *Needs, traced:* [What prevents a matching?](combinatorics.md#matching-c)
 4. **What does a chain of chances know as a matrix?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to take the exponential of an operator?](#exponential) · [When does a random walk forget where it began?](probability.md#chains) · [What do the eigenvalues of a graph know?](combinatorics.md#spectra)
-
-<a id="numerics"></a>
-
-### What does rounding do to an answer?
-
-1. **How are errors enlarged?** 2 atoms.
-   - *Needs, traced:* [Which axes does a map prefer?](#svd)
-2. **How can eigenvalues be found at all?** 2 atoms.
-   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [What does the procedure of Gram and Schmidt give?](#nearest)
-3. **How is a large system solved by walking downhill?** 3 atoms.
-   - *Needs, traced:* [What does the slope promise?](analysis.md#optimise) · [Where should one sample a function?](analysis.md#orthogonal-polys)

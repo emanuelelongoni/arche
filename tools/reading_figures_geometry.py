@@ -153,3 +153,119 @@ with Fig("three", 116) as f:
             f.line(x + 12, y + 4, x + 62, y - 6)
         f.text(x + 36, 110, s, size=13)
     f.text(18, 20, "_F_"); f.text(10, 92, "_H_")
+
+
+# ---------------------------------------------------------------- how much of a map must one know?
+page("dev.geo.affine.determined.three-points")
+TAU = 2 * math.pi
+
+
+def turned(p, c, angle, r=1):
+    """p, turned about c on the page and moved to r times its distance."""
+    x, y = p[0] - c[0], p[1] - c[1]
+    return (c[0] + r * (x * math.cos(angle) - y * math.sin(angle)), c[1] + r * (x * math.sin(angle) + y * math.cos(angle)))
+
+
+# The photograph and the plan. The coin is missing in the plan: this is the question.
+photo = lambda x, y: (2 + x + y / 2, 1 + x / 2 + y)
+with Fig("photo", 132) as f:
+    left = lambda p: (2 + 11.5 * p[0], 116 - 11.5 * p[1])
+    right = lambda p: (158 + 14 * p[0], 98 - 14 * p[1])
+    corners = [(0, 0), (6, 0), (6, 4), (0, 4)]
+    poly(f, [left(photo(*p)) for p in corners], "wash"); poly(f, [left(photo(*p)) for p in corners], "h")
+    poly(f, [right(p) for p in corners], "wash"); poly(f, [right(p) for p in corners], "h")
+    for p, s, l, r in (((0, 0), "_A_", (-4, 17), (-6, 17)), ((6, 0), "_B_", (10, 14), (6, 17)), ((0, 4), "_C_", (-9, -6), (-4, -9))):
+        f.dot(*left(photo(*p))); label(f, left(photo(*p)), s + "′", *l)
+        f.dot(*right(p)); label(f, right(p), s, *r)
+    f.dot(*left(photo(2, 2)), "b"); label(f, right((3, 2)), "?", 0, 6, size=20)
+
+# Parallel rays keep a middle, rays from one point do not.
+with Fig("rays", 162) as f:
+    y = 136
+    for x0, near in ((0, False), (134, True)):
+        a, b = (x0 + 46, 42), (x0 + 88, 80)
+        m, eye = mix((.5, a), (.5, b)), (x0 + 60, 6)
+        down = (lambda p: (eye[0] + (p[0] - eye[0]) * (y - eye[1]) / (p[1] - eye[1]), y)) if near else (lambda p: (p[0] - .3 * (y - p[1]), y))
+        ims = [down(p) for p in (a, m, b)]
+        for p, q in zip((a, m, b), ims):
+            f.line(*(eye if near else mix((1.35, p), (-.35, q))), *q, "h")
+        f.line(*a, *b); f.line(ims[0][0], y, ims[2][0], y)
+        for q, k in zip((a, m, b, *ims), "acaaca"):
+            f.dot(*q, k, 4)
+        if near:
+            f.dot(*eye, "b", 3.6)
+        f.text(x0 + 54, 158, "from nearby" if near else "from far away", size=13)
+
+# The fourth corner of a rectangle from far away and from nearby.
+with Fig("fourth", 128) as f:
+    A, B, C = (22, 92), (84, 64), (44, 40)
+    D = mix((1, B), (1, C), (-1, A))
+    poly(f, (A, B, D, C), "wash"); poly(f, (A, B, D, C), "h")
+    for p, k in ((A, "a"), (B, "a"), (C, "a"), (D, "c")):
+        f.dot(*p, k)
+    A, B, C, E = (150, 92), (244, 92), (176, 40), (218, 40)
+    G = mix((1, B), (1, C), (-1, A))
+    poly(f, (A, B, E, C), "wash"); poly(f, (A, B, E, C), "h")
+    for p, k in ((A, "a"), (B, "a"), (C, "a"), (E, "c")):
+        f.dot(*p, k)
+    f.text(60, 120, "from far away", size=13); f.text(197, 120, "from nearby", size=13)
+
+# A triangle with equal sides, flipped about one of its lines, and another triangle.
+with Fig("nicest", 132) as f:
+    nice = [(66 + 58 * math.sin(TAU * i / 3), 70 - 58 * math.cos(TAU * i / 3)) for i in range(3)]
+    other = [(170, 22), (246, 84), (152, 100)]
+    for T in (nice, other):
+        poly(f, T, "wash"); poly(f, T, "h")
+        for i in range(3):
+            f.line(*T[i], *mix((.5, T[i - 1]), (.5, T[i - 2])), "l" if i else "h")
+        f.line(*T[0], *mix((.5, T[1]), (.5, T[2])))
+        f.dot(*mix(*((1 / 3, p) for p in T)), "c")
+    f.arrow(66 - 17, 118, 66 + 17, 118, 16, cut=(0, 0)); f.arrow(112, 48, 150, 48, -12, cut=(2, 2))
+
+# Two torsors: points under shifts, ordered triangles under affine maps.
+with Fig("torsor", 124) as f:
+    P, Q = (24, 86), (88, 42)
+    f.arrow(*P, *Q); f.dot(*P); f.dot(*Q)
+    S = [(138, 92), (172, 88), (148, 58)]; T = [(206, 30), (246, 52), (196, 66)]
+    for tri in (S, T):
+        poly(f, tri, "wash"); poly(f, tri, "h")
+        for p, k in zip(tri, "abc"):
+            f.dot(*p, k, 4)
+    f.arrow(162, 66, 200, 42, -8, cut=(4, 4))
+    f.text(56, 116, "one shift", size=13); f.text(192, 116, "one affine map", size=13)
+
+# A quarter turn of a small flag, about C; and the same turn about O followed by a shift.
+with Fig("quarter", 170) as f:
+    C, O = (74, 112), (150, 128)
+    flag = [(O[0], O[1]), (O[0], O[1] - 34), (O[0] + 20, O[1] - 26), (O[0], O[1] - 18)]
+    q = -TAU / 4
+    mid = [turned(p, O, q) for p in flag]; end = [turned(p, C, q) for p in flag]
+    shift = (end[0][0] - O[0], end[0][1] - O[1])
+    assert all(abs(m[0] + shift[0] - e[0]) + abs(m[1] + shift[1] - e[1]) < 1e-6 for m, e in zip(mid, end))
+    for fl, k in ((flag, "l"), (mid, "h"), (end, "l")):
+        f.line(*fl[0], *fl[1], k); f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in fl[1:]), "wash"); f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in fl[1:]), k, ' fill="none"')
+    R = math.hypot(O[0] - C[0], O[1] - C[1]); a0 = math.atan2(O[1] - C[1], O[0] - C[0])
+    f.path("M" + "L".join(f"{n1(C[0] + R * math.cos(a0 + q * i / 20))} {n1(C[1] + R * math.sin(a0 + q * i / 20))}" for i in range(21)), "h", ' stroke-dasharray="3 4" fill="none"')
+    f.arrow(*O, *end[0], 0)
+    f.dot(*C, "b"); f.dot(*O); f.dot(*end[0], "c")
+    label(f, C, "_C_", -10, 14); label(f, O, "_O_", 8, 17); label(f, end[0], "_f_(_O_)", 8, -8, "start")
+
+# The plan on the floor. The point that stays solves P = f(P).
+with Fig("plan", 172) as f:
+    w, h = 6, 4
+    hall = lambda p: (8 + 40 * p[0], 166 - 40 * p[1])
+    ang, r = math.radians(200), .36
+    lin = lambda v: (r * (v[0] * math.cos(ang) - v[1] * math.sin(ang)), r * (v[0] * math.sin(ang) + v[1] * math.cos(ang)))
+    o = (4.4, 2.7)
+    put = lambda p: tuple(o[i] + lin(p)[i] for i in (0, 1))
+    corners = [(0, 0), (w, 0), (w, h), (0, h)]
+    assert all(0 < put(p)[0] < w and 0 < put(p)[1] < h for p in corners)
+    P = (0, 0)
+    for _ in range(80):
+        P = put(P)
+    poly(f, [hall(p) for p in corners], "h"); poly(f, [hall(put(p)) for p in corners], "wash"); poly(f, [hall(put(p)) for p in corners], "l"); 
+    room = [(0, 2.6), (2, 2.6), (2, 4)]
+    for g in (lambda p: hall(p), lambda p: hall(put(p))):
+        f.path("M" + "L".join(f"{n1(g(p)[0])} {n1(g(p)[1])}" for p in room), "h", ' fill="none"')
+        f.dot(*g((0, 0)), "b", 3.6)
+    f.dot(*hall(P)); label(f, hall(P), "_P_", 9, 15)

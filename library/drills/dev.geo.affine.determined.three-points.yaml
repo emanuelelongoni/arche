@@ -1,0 +1,298 @@
+owner: dev.geo.affine.determined.three-points
+piles:
+- name: photograph
+  title: From the plan to the picture and back
+  show: 1
+  place: after the coin has been found
+  note: '*Read the weights where you can.* They are the same in both pictures. So first ask which of the two pictures shows
+    you the point, and find its three weights there.'
+  items:
+  - id: dev.geo.affine.determined.three-points/lamp-and-door
+    marks: {purpose: same-weights, capability: apply, about: [geo.affine.determined, geo.affine.coordinates], needs: [],
+      world: plane, load: 2, belief: One needs the angle and the distance of the camera.}
+    form: numbers
+    question: A photograph of a floor respects averages. The corners $(0, 0)$, $(8, 0)$, $(0, 4)$ of the plan appear in
+      the photograph at $(1, 2)$, $(5, 4)$, $(5, 10)$. A lamp stands in the photograph at $(4, 5)$. A door is on the plan
+      at $(0, 2)$.
+    rows:
+    - Lamp on the plan, first coordinate
+    - Lamp on the plan, second coordinate
+    - Door in the photograph, first coordinate
+    - Door in the photograph, second coordinate
+    answer:
+    - 4
+    - 1
+    - 3
+    - 6
+    explanation: From the first corner to the lamp the shift is $(3, 3) = \tfrac12(4, 2) + \tfrac14(4, 8)$. So the weights
+      are $\tfrac14, \tfrac12, \tfrac14$, and on the plan the lamp is at $\tfrac12(8, 0) + \tfrac14(0, 4) = (4, 1)$. The
+      door is the midpoint of the first and the third corner. So in the photograph it is at $(3, 6)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.lamp_and_door
+      scope: Every affine map of the real plane with the three given values sends exactly the point (4, 1) to the lamp and
+        sends the door to (3, 6), and there is such a map. The weights 1/4, 1/2, 1/4 of the lamp are the only ones with
+        the sum 1.
+- name: images
+  title: Which images are possible?
+  show: 3
+  place: after the fourth corner
+  note: '*Prescribe three, and look at the fourth.* First find out which of the given points are free, and which of them
+    is an average of others. A free point may go anywhere, an average may not.'
+  items:
+  - id: dev.geo.affine.determined.three-points/how-many-maps
+    marks: {purpose: how-many-images-decide, capability: apply, about: [geo.affine.determined], needs: [], world: plane,
+      load: 1, belief: 'An affine map is known from two values, as on a line.'}
+    form: choice
+    question: Let $A, B$ be two different points of the real plane, and let $A', B'$ be any two points of it. How many affine
+      maps $f$ of the plane to itself have $f(A) = A'$ and $f(B) = B'$?
+    options:
+    - none, if $A' = B'$, and one otherwise
+    - exactly one
+    - exactly two, which are mirror images of each other
+    - infinitely many
+    notes:
+    - A constant map is affine too.
+    - That is right on a line, where two points are enough.
+    - A third point may go to many places.
+    - ''
+    answer: 3
+    explanation: Choose a third point $C$ that is not on the line through $A$ and $B$. For each point $C'$ of the plane
+      there is exactly one affine map with $A \mapsto A'$, $B \mapsto B'$ and $C \mapsto C'$. So there are as many maps
+      as points. Even if $A' = B'$, there are infinitely many.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.how_many_maps
+      scope: For any two different points A, B of the real plane and any points A', B', equal or not, there are infinitely
+        many such maps. For each third point C that is not on the line through A and B, they correspond one to one to the
+        points of the plane by the image of C. Constant maps are affine, and on a line two points are enough.
+  - id: dev.geo.affine.determined.three-points/square-to
+    marks: {purpose: how-many-images-decide, capability: recognise, about: [geo.affine.determined], needs: [], world: plane,
+      load: 2, belief: Four corners of a square can go to any four points.}
+    form: choice
+    many: true
+    question: To which lists of four points can an affine map of the real plane send the points $(0, 0), (1, 0), (0, 1),
+      (1, 1)$, in this order?
+    options:
+    - $(0, 0), (2, 1), (1, 3), (3, 4)$
+    - $(0, 0), (2, 0), (0, 2), (3, 3)$
+    - $(5, 5), (5, 5), (5, 5), (5, 5)$
+    - $(0, 0), (1, 1), (2, 2), (3, 3)$
+    - $(0, 0), (1, 1), (1, 0), (0, 1)$
+    notes:
+    - ''
+    - Second plus third minus first?
+    - ''
+    - ''
+    - Mind the order.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The fourth point is $(1, 0) + (0, 1) - (0, 0)$. So the fourth image must be the second plus the third minus
+      the first, and this is enough. In the second list this would be $(2, 2)$, and in the last one $(2, 1)$. In the last
+      list the points are the corners of a square, but they are in another order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.square_to
+      scope: An affine map can send the four points to A, B, C, D in this order exactly when D = B + C - A. So the first,
+        the third and the fourth list are possible and the other two are not.
+  - id: dev.geo.affine.determined.three-points/write-it-down
+    marks: {purpose: write-an-affine-map, capability: apply, about: [geo.affine.map, geo.affine.determined], needs: [],
+      world: plane, load: 2, belief: 'The image of (0,1) is the third given point.'}
+    form: numbers
+    question: An affine map $f$ of the real plane has $f(0, 0) = (2, 1)$, $f(1, 0) = (3, 3)$ and $f(1, 1) = (5, 2)$.
+    rows:
+    - $f(0, 1)$, first coordinate
+    - $f(0, 1)$, second coordinate
+    - $f(2, 3)$, first coordinate
+    - $f(2, 3)$, second coordinate
+    answer:
+    - 4
+    - 0
+    - 10
+    - 2
+    explanation: Since $(0, 1) = (0, 0) + (1, 1) - (1, 0)$, its image is $(2, 1) + (5, 2) - (3, 3) = (4, 0)$. The linear
+      part sends $(1, 0)$ to $(1, 2)$ and $(0, 1)$ to $(2, -1)$. So $f(x, y) = (2 + x + 2y,\ 1 + 2x - y)$, and $f(2, 3)
+      = (10, 2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.write_it_down
+      scope: Every affine map of the real plane with the three given values has the four numbers of the key, the formula
+        of the explanation and the stated linear part, and there is such a map.
+- name: transport
+  title: From one triangle to all
+  show: 3
+  place: after "by counting triangles"
+  note: '*Does the map keep it?* Before you carry a statement from one triangle to another, look at each word in it. What
+    does an affine map do with the thing that this word means?'
+  items:
+  - id: dev.geo.affine.determined.three-points/which-carry-over
+    marks: {purpose: carry-by-a-map, capability: recognise, about: [geo.affine.group], needs: [], world: triangles, load: 2,
+      belief: What is true for every triangle can always be proved by carrying it over.}
+    form: choice
+    many: true
+    question: You have proved each of these statements for triangles with three equal sides only. For which of them does
+      it follow, by applying affine maps that have an inverse, that they hold for every triangle?
+    options:
+    - The three lines from the corners to the midpoints of the opposite sides have a common point.
+    - 'This point divides each of the three lines, between corner and midpoint, in the ratio $2 : 1$.'
+    - The three altitudes have a common point.
+    - The line through the midpoints of two sides is parallel to the third side.
+    - The three angles are equal.
+    notes:
+    - ''
+    - ''
+    - An altitude is defined by a right angle.
+    - ''
+    - Is it even true?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Affine maps with an inverse respect averages, and so midpoints, ratios on a line, lines and parallels.
+      They do not respect right angles, and they do not tell which of two sides in different directions is longer. The third
+      statement is true for every triangle, but this proof does not show it. The last one is false for most triangles.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.which_carry_over
+      scope: A statement that all affine maps with an inverse keep holds for every triangle if it holds for the triangles
+        with three equal sides, and statements 0, 1 and 3 are kept; they are also proved for every triangle. For some triangle
+        with equal sides, an affine map sends the common point of the altitudes to a point that is not on the altitudes
+        of the image, although the altitudes of every triangle meet. The angles are equal exactly when the sides are, so
+        the last statement fails for some triangles; that it fails for "most" is left to judgement.
+  - id: dev.geo.affine.determined.three-points/count-the-maps
+    marks: {purpose: count-with-a-torsor, capability: apply, about: [geo.affine.group], needs: [remainders], world: F5,
+      load: 2, belief: To count maps one has to write down matrices.}
+    form: numbers
+    question: Let the numbers be the remainders modulo $5$, and let the points be the $25$ pairs of numbers. An ordered
+      triangle is a list of three points that are not on one line. We count the affine maps of this plane to itself.
+    rows:
+    - Choices for the first corner of an ordered triangle
+    - Choices for the second corner, after the first
+    - Choices for the third corner, after the first two
+    - Number of affine maps that have an inverse
+    answer:
+    - 25
+    - 24
+    - 20
+    - 12000
+    explanation: 'After the first corner there are $24$ points for the second. The line through both has $5$ points, so
+      $20$ are left for the third. There is exactly one affine map with an inverse for each ordered triangle: $25 \cdot
+      24 \cdot 20 = 12000$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.count_the_maps
+      scope: In the plane of pairs modulo 5 there are 25, 24 and 20 choices for the corners of a triangle, a line has 5
+        points, and there are 12000 affine maps with an inverse. For a fixed ordered triangle, these maps correspond one
+        to one to the ordered triangles by its image.
+  - id: dev.geo.affine.determined.three-points/one-triangle-each
+    marks: {purpose: count-with-a-torsor, capability: apply, about: [geo.affine.group], needs: [], world: plane, load: 2,
+      belief: 'A triangle without equal sides has no symmetries, not even affine ones.'}
+    form: choice
+    question: The affine group of the real plane is the group of all affine maps of the plane to itself that have an inverse.
+      Let $T$ be an ordered triangle, that is, three points $A, B, C$ in this order that are not on one line. How many elements
+      of the affine group send each corner of $T$ to itself, and how many send the set $\lbrace A, B, C \rbrace$ to itself?
+    options:
+    - one and one
+    - one and three
+    - one and six
+    - infinitely many and infinitely many
+    notes:
+    - Corners may change places.
+    - What about two corners that change places while the third stays?
+    - ''
+    - Three images decide.
+    answer: 2
+    explanation: Only the identity sends $A, B, C$ to $A, B, C$. For each of the six orders of the three corners there is
+      exactly one affine map that puts them into this order. So six maps keep the set. For a triangle with three equal sides
+      these are three turns, by $0$, $120$ and $240$ degrees, and three flips.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.one_triangle_each
+      scope: In every real plane and for every ordered triangle, only the identity keeps each corner, exactly six elements
+        of the affine group keep the set of the corners, and there is exactly one for each order. For three equal sides,
+        all six keep distances; three have determinant 1 and give the identity after three times, and three have determinant
+        -1 and give the identity after two. That these are what one calls turns and flips is read off from this.
+- name: fixed
+  title: What stays?
+  show: 3
+  place: after the paragraph on repeating the step
+  note: '*Look at the linear part first.* Does it keep a shift other than zero? If it does not, the answer is known, in
+    finite dimension. If it does, there is still an equation to look at.'
+  items:
+  - id: dev.geo.affine.determined.three-points/which-stay
+    marks: {purpose: find-what-stays, capability: recognise, about: [geo.affine.fixed], needs: [], world: plane, load: 2,
+      belief: A map that has no fixed point is a shift.}
+    form: choice
+    many: true
+    question: Which of these maps of the real plane to itself have exactly one fixed point?
+    options:
+    - $(x, y) \mapsto (2x + 1,\ 3y - 4)$
+    - $(x, y) \mapsto (x + 1,\ 2y)$
+    - $(x, y) \mapsto (y, x)$
+    - $(x, y) \mapsto (4 - x,\ 2 - y)$
+    notes:
+    - ''
+    - What does $x = x + 1$ say?
+    - Try $(1, 1)$ and $(2, 2)$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: For the first map $x = 2x + 1$ and $y = 3y - 4$ give the point $(-1, 2)$. The fourth is a half-turn about
+      $(2, 1)$. For the second map $x = x + 1$ is impossible, although $y = 2y$ is not. The third keeps every point $(x,
+      x)$. The linear parts of the second and third keep the shifts $(1, 0)$ and $(1, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.which_stay
+      scope: The first and the fourth map have exactly one fixed point, (-1, 2) and (2, 1). The second has none, although
+        it is not a shift, and the third keeps exactly the points (x, x). The fourth is the half-turn about (2, 1), and
+        the linear parts of the second and third keep the stated shifts.
+  - id: dev.geo.affine.determined.three-points/plan-on-the-floor
+    marks: {purpose: find-what-stays, capability: apply, about: [geo.affine.fixed], needs: [], world: plane, load: 1, belief: 'If
+        the plan is turned, no point can lie on its own place.'}
+    form: numbers
+    question: The floor of a hall has coordinates in metres. A plan of the hall lies on the floor, turned by a quarter and
+      half as large as the hall. The point $(x, y)$ of the hall is shown on the plan at the place $\bigl(5 - \tfrac y2,\
+      \tfrac x2\bigr)$. Which point of the plan lies on its own place?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 4
+    - 2
+    explanation: 'We need $x = 5 - \tfrac y2$ and $y = \tfrac x2$. So $x = 5 - \tfrac x4$, which gives $x = 4$ and $y =
+      2$. There is only one solution, as there must be: the plan makes every shift half as long, so no shift except $0$
+      is kept.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.plan_on_the_floor
+      scope: The point (4, 2) is the only one that lies on its own place. The linear part turns every shift by a quarter
+        and halves its length, and keeps only the shift 0.
+  - id: dev.geo.affine.determined.three-points/a-one-in-front
+    marks: {purpose: find-what-stays, capability: apply, about: [geo.affine.fixed], needs: [], world: lists, load: 2, belief: 'If
+        the linear part keeps only 0, there is always exactly one fixed point.'}
+    form: yesno
+    question: 'Let the points be the lists $(a_1, a_2, a_3, \dots)$ of real numbers that have only finitely many entries
+      different from $0$. The map $f$ moves every entry one place on and puts a $1$ in front: $f(a_1, a_2, \dots) = (1,
+      a_1, a_2, \dots)$. Its linear part keeps no list except $(0, 0, 0, \dots)$. Does $f$ have a fixed point?'
+    answer: false
+    explanation: A fixed point would have $a_1 = 1$, then $a_2 = a_1 = 1$, then $a_3 = 1$ and so on. This list has infinitely
+      many entries different from $0$, so it is not one of the points. The space of these lists has infinite dimension.
+      There a linear map of the space to itself that sends only $0$ to $0$ need not take every value.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePoints.lean
+      declaration: Arche.Drills.Items.ThreePoints.a_one_in_front
+      scope: The map exists, is affine, and has no fixed point, and its linear part L keeps only the list 0. The space has
+        infinite dimension, and v - L(v) is a linear map that sends only 0 to 0 and does not take every value.

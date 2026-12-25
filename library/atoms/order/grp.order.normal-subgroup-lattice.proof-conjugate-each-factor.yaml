@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of the theorem on invariant subgroups: apply the endomorphism factor by factor.**
+  **Proof of the theorem on invariant subgroups: apply the endomorphism factor by factor.**
 
   *Idea.* An endomorphism sends an intersection into the intersection of the images, and sends a product of elements to the product of their images; so a family whose members are carried into themselves has its intersection and its join carried into themselves.
 
@@ -69,3 +69,12 @@ requires:
 - atom: grp.homs.characteristic-subgroup
   capability: apply
   reason: Invariance under every automorphism is equivalent to characteristicity by using inverse automorphisms.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/NormalSubgroupLattice.lean
+  declaration: Arche.Lessons.GroupProofs.Order.NormalSubgroupLattice.invariant_subgroups
+  scope: 'All four statements for an arbitrary group and an arbitrary set of endomorphisms, including the empty
+    family, the products of finitely many normal subgroups, the join of any family as finite products, the fully
+    invariant subgroups, and the equivalence of the two descriptions of characteristic subgroups. It is also shown
+    that a complete sublattice is a complete lattice with the same meets and joins. The Lean follows the prose:
+    elements for intersections, the preimage of the join under an endomorphism for joins, conjugation of each factor,
+    and induction on the number of subgroups.'

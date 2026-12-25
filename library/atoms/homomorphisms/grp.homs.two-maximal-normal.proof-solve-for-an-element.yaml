@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on two maximal normal subgroups: solve for one element.**
+  **Proof of the theorem on two maximal normal subgroups: solve for one element.**
 
   *Idea.* $MN$ is a normal subgroup above $M$ and not inside $M$, so it is $G$. Then the second isomorphism theorem gives part 2, and part 3 comes down to finding one element in a given coset of $M$ and a given coset of $N$, as in the Chinese remainder theorem.
 
@@ -42,19 +42,18 @@ references:
 - x.grp.homs.correspondence.14
 annotations:
   uses_note:
-  - '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
-    [[grp.homs.first-isomorphism]].'
+  - '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Part 1 by contradiction; parts 2 and 3 direct.
 requires:
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
-  reason: Use maximality to force the product of the two normal subgroups to be the whole group and translate
-    quotient simplicity back to maximal normality of the intersection.
+  reason: Use maximality to force the product of the two normal subgroups to be the whole group and translate quotient
+    simplicity back to maximal normality of the intersection.
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: Show the product is a subgroup and identify each quotient by one factor with the other factor modulo
-    the intersection.
+  reason: Show the product is a subgroup and identify each quotient by one factor with the other factor modulo the
+    intersection.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Verify the product and intersection are normal by conjugating each factor.
@@ -67,3 +66,11 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Obtain the product isomorphism from the surjection with kernel the intersection.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/MaximalNormalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.MaximalNormalSubgroups.two_maximal_normal
+  scope: All three parts for an arbitrary group, with M ∩ N shown to be maximal normal in N and in M. The isomorphisms,
+    given with their rules, are stated under the weaker hypothesis that M and N are normal with MN = G, as the theorem
+    remarks, and part 1 supplies that hypothesis. The theorem on simple quotients and the case of the second isomorphism
+    theorem that is needed are proved in the file. The C_4 × C_3 example and the pointers to other atoms after the
+    theorem are left out.

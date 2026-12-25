@@ -3,11 +3,11 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on the Sylow numbers: narrow the counts, then normalise an intersection.**
+  **Proof of the theorem on the Sylow numbers: narrow the counts, then normalise an intersection.**
 
   *Idea.* The arithmetic and the bound on the index leave only $n_2 \in \lbrace 5, 15 \rbrace$. If $n_2 = 15$, a subgroup of order $12$ appears that has two Sylow $2$-subgroups; the theorem on order $12$ then gives it a normal subgroup of order $3$, so it lies in a normaliser of order $6$.
 
-  Part 1 is Step 0 of Proof A of [[grp.sylow.simple-of-order-60]], and Step 1 of that proof gives $n_5 = 6$, $n_3 = 10$ and $n_2 \in \lbrace 5, 15 \rbrace$. Suppose $n_2 = 15$. Step 2 of the same proof gives two different Sylow $2$-subgroups $S, S'$ and a subgroup $M = N_G(S \cap S')$ of order $12$ containing both. They have order $4$, so they are Sylow $2$-subgroups of $M$, and $n_2(M) \ge 2$. By part 1 of [[grp.sylow.order-12]], $n_3(M) = 1$: $M$ has a normal subgroup $T$ of order $3$. So $M \le N_G(T)$. But $T$ is a Sylow $3$-subgroup of $G$ and $n_3 = 10$, so $|N_G(T)| = 60/10 = 6 < 12$. This contradiction shows $n_2 = 5$.
+  Part 1 is Step 0 of the index-5 proof of [[grp.sylow.simple-of-order-60]], and Step 1 of that proof gives $n_5 = 6$, $n_3 = 10$ and $n_2 \in \lbrace 5, 15 \rbrace$. Suppose $n_2 = 15$. Step 2 of the same proof gives two different Sylow $2$-subgroups $S, S'$ and a subgroup $M = N_G(S \cap S')$ of order $12$ containing both. They have order $4$, so they are Sylow $2$-subgroups of $M$, and $n_2(M) \ge 2$. By part 1 of [[grp.sylow.order-12]], $n_3(M) = 1$: $M$ has a normal subgroup $T$ of order $3$. So $M \le N_G(T)$. But $T$ is a Sylow $3$-subgroup of $G$ and $n_3 = 10$, so $|N_G(T)| = 60/10 = 6 < 12$. This contradiction shows $n_2 = 5$.
 
   Part 3 follows from $n_p = [G : N_G(S)]$: the normalisers have orders $60/6 = 10$, $60/10 = 6$ and $60/5 = 12$. $\blacksquare$
 source:
@@ -16,14 +16,14 @@ source:
   last: 291
 cited_uses:
 - atom: grp.sylow.counting
-  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
-    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
 - atom: grp.sylow.order-12
-  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
-    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
 - atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
-  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not
-    use the theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  citation: '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
+    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
 proves: grp.sylow.order-60-sylow-numbers
 scope_review: reconciled
 references:
@@ -33,19 +33,25 @@ references:
 - grp.sylow.simple-of-order-60.proof-index-five-subgroup
 annotations:
   uses_note:
-  - '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the
-    theorem it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
+  - '[[grp.sylow.simple-of-order-60.proof-index-five-subgroup]] (Steps 0 to 2 only, which do not use the theorem
+    it proves), [[grp.sylow.order-12]], [[grp.sylow.counting]].'
   packaging:
   - Contradiction for $n_2 = 15$; the rest direct.
 requires:
 - atom: grp.sylow.simple-of-order-60.proof-index-five-subgroup
   capability: apply
-  reason: Steps 0–2 give the small-index exclusion, the preliminary counts, and the order-twelve normaliser
-    in the remaining case.
+  reason: Steps 0–2 give the small-index exclusion, the preliminary counts, and the order-twelve normaliser in the
+    remaining case.
 - atom: grp.sylow.order-12
   capability: apply
   reason: Two Sylow 2-subgroups in that order-twelve normaliser force its Sylow 3-subgroup to be normal.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The order of each Sylow normaliser is the group order divided by the Sylow count, yielding the
-    contradiction and remaining sizes.
+  reason: The order of each Sylow normaliser is the group order divided by the Sylow count, yielding the contradiction
+    and remaining sizes.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderSixtySylowNumbers.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderSixtySylowNumbers.byNormalisingAnIntersection
+  scope: All three parts for every simple group of order 60, by the normaliser of order 12 of the intersection of
+    two Sylow 2-subgroups, as in the prose. The element count that makes two of them overlap also counts the elements
+    of order 3, which the cited proof does not need; the remark that simplicity is needed is not formalised.

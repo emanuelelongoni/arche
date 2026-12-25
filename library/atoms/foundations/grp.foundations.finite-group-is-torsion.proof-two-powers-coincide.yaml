@@ -22,8 +22,7 @@ references:
 - grp.foundations.distinct-powers
 annotations:
   uses_note:
-  - '`grp.foundations.laws-of-exponents`, `grp.foundations.cancellation` (in the form: multiply both sides
-    by $g^{-j}$).'
+  - '`grp.foundations.laws-of-exponents`, `grp.foundations.cancellation` (in the form: multiply both sides by $g^{-j}$).'
   packaging:
   - Direct; the pigeonhole principle.
 requires:
@@ -33,3 +32,9 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: The least positive exponent is bounded by the positive difference of the two indices.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteOrderTests.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteOrderTests.finite_group_two_powers_coincide
+  scope: In a finite group every element g has finite order, and its order is positive and at most the number of
+    elements of G. The proof is the pigeonhole principle on g^0, ..., g^N followed by multiplication by g^(-j),
+    as in the prose. The closing remark on a second derivation of the bound is not formalised.

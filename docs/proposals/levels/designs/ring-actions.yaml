@@ -35,7 +35,7 @@ readings:
       refutes: [mod.first.false-sides]
     leads:
       annihilate/when-one-vector-carry-whole: A vector space with one operator is a module over the polynomials. This is a theorem, [[mod.operator.structure]], and it is the action of a ring again.
-      coset-actions/translations: The two embeddings of Cayley are only alike. The proof is the same idea, look at the identity element, with more to check on this side.
+      coset-actions/translations: The permutations of a group that commute with all left translations are the right translations. The additive maps of a ring that commute with all multiplications from the left are the multiplications from the right. In both cases the image of the identity decides.
       ring-actions/what-ring-has-a-basis: What survives of linear algebra when the scalars are only a ring.
     note: >-
       Begin with the maps and let the laws of a ring be read off them, then give the definition. The two distributive laws are the point where a beginner must slow down. $f(g+h)=fg+fh$ needs that $f$ is
@@ -59,15 +59,15 @@ readings:
     needs:
       ring-actions/what-is-a-ring: The definitions of rings, modules, submodules and linear maps.
     helps:
-      homs/dividing-out-the-kernel: The same step for groups, with the kernel of a homomorphism.
-      coset-actions/every-transitive-action: A transitive set is a group modulo a stabiliser.
+      homs/dividing-out-the-kernel: The multiples $rx$ correspond to the cosets of the annihilator of $x$, because it is the kernel of the map $r \mapsto rx$. In the same way the values of a group homomorphism correspond to the cosets of its kernel.
+      coset-actions/every-transitive-action: If a group carries a point $x$ to every other point, the points correspond to the cosets of the stabiliser of $x$, the subgroup that leaves $x$ in place. So the multiples $rx$ correspond to the cosets of the annihilator of $x$.
     atoms: [mod.first.generated, mod.kernel.quotient, mod.kernel.image, mod.first.cyclic, ring.quotient.ring, mod.first.quotient-ring]
     shows:
       terms: [ring.split.ideals]
       proofs: [mod.first.generated.proof, mod.kernel.quotient.proof, mod.kernel.image.proof, mod.first.cyclic.proof, mod.first.quotient-ring.proof]
       refutes: [mod.first.false-cyclic]
     leads:
-      coset-actions/every-transitive-action: Orbits are to stabilisers what cyclic modules are to annihilators. The two are alike. For an abelian group as a module over $\mathbb Z$ both speak of the same cosets.
+      coset-actions/every-transitive-action: Let the integer $k$ move each element $a$ of an abelian group to $a + kx$. The orbit of $0$ consists of the multiples of $x$, and the stabiliser of $0$ is the annihilator of $x$. So here both theorems speak of the same cosets.
       kill/what-else-becomes-zero: The quotient of a ring by an ideal as a way to impose an equation.
       annihilate/when-one-vector-carry-whole: There one vector generates the whole space under an operator. By [[lin.cyclic.quotient]] the space is then a quotient of the polynomials.
     note: >-
@@ -92,7 +92,7 @@ readings:
     needs:
       ring-actions/what-one-element-generates: Generated submodules, quotients, and the way a linear map factors through its kernel.
     helps:
-      basis/when-family-give-every-vector: The same definitions with a field, where more is true.
+      basis/when-family-give-every-vector: 'Over a field one can divide a relation by a coefficient that is not $0$, so a dependent family has a member that can be spared. Over the integers this fails: $2$ and $3$ are dependent, but neither is a multiple of the other.'
       uniqueness/product-by-its-arrows: Products are made for maps into them, and direct sums for maps out of them.
     atoms: [mod.free.coordinates, mod.free.extension, mod.first.sum, mod.free.matrix, mod.first.presented, mod.first.all-free]
     shows:
@@ -101,7 +101,7 @@ readings:
       refutes: [mod.first.false-independent, mod.first.false-generating, mod.first.false-submodule]
     leads:
       pid-modules/which-matrices-equivalent-over-integers: Over the integers the relations of a finitely generated module form a matrix, and simplifying the matrix finds the module.
-      free/which-maps-free-group-allow: A free group has the same universal property among groups. The two are alike, and the free abelian group carries one to the other.
+      free/which-maps-free-group-allow: The letters of a free group can be sent to any elements of any group by exactly one homomorphism, as a basis can be sent anywhere by one linear map. If all products are made to commute, the letters become a basis over $\mathbb{Z}$.
       k0/which-projective-modules-not-free: Direct summands of free modules that have no basis.
     note: >-
       A free module has a universal property too, like the product and the direct sum. Say that a basis is a choice, and that a presentation is what remains when no choice is good enough. The problem x.mod.first.free-ideal closes the page.
@@ -125,7 +125,7 @@ readings:
     needs:
       ring-actions/what-ring-has-a-basis: Bases, and matrices as maps.
       ring-actions/what-one-element-generates: A module that an ideal kills is a module over the quotient.
-      dimension/how-one-basis-exchanged-for: The dimension of a vector space, and of a quotient of it.
+      dimension/how-one-basis-exchanged-for: In a vector space with a basis of $n$ elements, fewer than $n$ elements never generate everything, by exchanging one vector at a time. A homomorphism from a commutative ring to a field carries this over to modules with a basis.
     helps:
       spectrum/what-open-sets-mean: Prime and maximal ideals of a commutative ring.
     atoms: [mod.first.rank, lin.exterior.surjective-injective, ring.maximal.existence, ring.maximal.field]
@@ -136,8 +136,8 @@ readings:
       refutes: [lin.exterior.false-injective-surjective]
       compares: [mod.first.rank.comparison]
     leads:
-      operator-algebras/what-one-isometry-generate: The even and odd halves return as isometries of a Hilbert space. The relations are of the same kind, and no theorem is shared here.
-      morita/why-matrices-have-modules-their: What else a ring and its matrices share, and why the size of a basis is not among these things.
+      operator-algebras/what-one-isometry-generate: In the ring of the hotel $ps = 1$, but $sp \ne 1$. An isometry $S$ of a Hilbert space satisfies $S^*S = 1$, and if it does not reach everything, then $SS^* \ne 1$. An example moves every guest to the next room.
+      morita/why-matrices-have-modules-their: 'Modules over $R$ can be translated into modules over the $n \times n$ matrices with entries in $R$, and nothing is lost. But bases are not kept: $R^n$, with a basis of $n$ elements, becomes the matrix ring itself, with a basis of one element.'
       k0/what-measures-failure-to-be-free: Counting modules when there is no basis to count.
     note: >-
       The field $R/P$ shows one aspect of the ring at a time. Passing to such fields returns as the passage from local to global, and the page can say so. The two theorems on maximal ideals and the theorem on surjective maps are shown as statements, with links to their proofs. The first proof uses Zorn's

@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the classification: by presentations.**
+  **Proof of the classification: by presentations.**
 
   *Idea.* A classification is three claims: the groups on the list exist, every group is on the list, and the list has no repetitions ([[tech.separate-existence-completeness-distinctness]]). Each has been proved above; this proof assembles them.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Distinctness.* $C_{pq}$ is abelian and $G_t$ is not, and an isomorphism carries commuting elements to commuting elements. So the two are not isomorphic, and the list in statement 2 has exactly two members.
 
-  *The other descriptions.* $G_t \cong \mathrm{Aff}_p(q)$ by [[grp.sylow.nonabelian-order-pq-is-affine]] applied to $G = G_t$ (or by Proof B of the theorem on the presented groups). The subgroups $Q$ and $P$ of orders $q$ and $p$ in [[grp.sylow.order-pq-structure]] give the internal semidirect product $Q\rtimes P$ ([[grp.products.internal-semidirect-product]]). Its action is nontrivial because $G$ is nonabelian. The action comparison in [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]] identifies the products from any two nontrivial actions. The counts of subgroups and elements are parts 1 and 3 of [[grp.sylow.order-pq-structure]]: one subgroup of order $q$, holding the $q - 1$ elements of order $q$; $n_p = q$ because the group is not cyclic; and the $pq - q = q(p-1)$ elements outside $Q$ all of order $p$. $\blacksquare$
+  *The other descriptions.* $G_t \cong \mathrm{Aff}_p(q)$ by [[grp.sylow.nonabelian-order-pq-is-affine]] applied to $G = G_t$ (or by the affine-map proof of the theorem on the presented groups). The subgroups $Q$ and $P$ of orders $q$ and $p$ in [[grp.sylow.order-pq-structure]] give the internal semidirect product $Q\rtimes P$ ([[grp.products.internal-semidirect-product]]). Its action is nontrivial because $G$ is nonabelian. The action comparison in [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]] identifies the products from any two nontrivial actions. The counts of subgroups and elements are parts 1 and 3 of [[grp.sylow.order-pq-structure]]: one subgroup of order $q$, holding the $q - 1$ elements of order $q$; $n_p = q$ because the group is not cyclic; and the $pq - q = q(p-1)$ elements outside $Q$ all of order $p$. $\blacksquare$
 source:
   path: lessons/groups/sylow/06-order-pq.md
   first: 405
@@ -47,8 +47,8 @@ references:
 - tech.separate-existence-completeness-distinctness
 annotations:
   uses_note:
-  - '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]],
-    [[grp.sylow.order-pq-presentation]], [[grp.sylow.nonabelian-order-pq-is-affine]].'
+  - '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.roots-of-one-mod-q]], [[grp.sylow.order-pq-presentation]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]].'
   packaging:
   - Direct, as three separate claims.
 requires:
@@ -72,5 +72,15 @@ requires:
   reason: The complementary prime-order subgroups give the semidirect product description.
 - atom: grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic
   capability: apply
-  reason: The semidirect product uniqueness calculation shows that every nontrivial action gives the same
-    isomorphism class.
+  reason: The semidirect product uniqueness calculation shows that every nontrivial action gives the same isomorphism
+    class.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPQPresented.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPQPresented.classification
+  scope: 'The full classification for primes p < q: every group of order pq is cyclic if p does not divide q - 1,
+    and otherwise there is exactly one further group, isomorphic to every presented group G_t with t of order p
+    modulo q, to the group of maps x to cx + d with c^p = 1, and to every semidirect product of C_q by C_p for a
+    non-trivial action, with the counts of subgroups and elements. As in the prose, the relations bound the presented
+    group by pq, so it is isomorphic to any non-abelian group of order pq, and a power of b changes G_s into G_t.
+    The affine group and the semidirect products are identified by this completeness, as non-abelian groups of order
+    pq, and not by the action on cosets or by comparing two actions.'

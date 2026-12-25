@@ -32,5 +32,12 @@ annotations:
 requires:
 - atom: grp.homs.image-and-preimage
   capability: apply
-  reason: Unpack preimage membership into a condition on one value and image membership into the existence
-    of a preimage, and use fibre saturation to choose a common preimage for an intersection.
+  reason: Unpack preimage membership into a condition on one value and image membership into the existence of a
+    preimage, and use fibre saturation to choose a common preimage for an intersection.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/SetRulesAndSimpleSources.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.SetRulesAndSimpleSources.image_preimage_rules
+  scope: All four parts and the preservation of inclusion, for arbitrary maps and families; the index set may also
+    be empty, which the prose excludes. Each rule is proved by following one element, and a union of fibres is shown
+    to contain every point whose value lies in its image. A constant map on two points is added to show that images
+    need not preserve intersections.

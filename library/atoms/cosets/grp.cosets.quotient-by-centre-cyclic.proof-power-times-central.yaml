@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the main theorem: every element is a power of $g$ times a central element.**
+  **Proof of the main theorem: every element is a power of $g$ times a central element.**
 
   *Idea.* If the coset $gZ$ generates $G/Z$, then every element of $G$ is $g^i z$ with $z$ central, and two such products commute.
 
@@ -47,3 +47,9 @@ requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Combines the powers of g in the two products.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/QuotientsByCentreAndCyclic.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.QuotientsByCentreAndCyclic.cyclicCentreQuotient_by_powers
+  scope: The same full claim as for the other proof, proved by the other route. Every element is a power of g times
+    a central element, and both products of two such elements are brought to the same normal form by moving the
+    central factors.

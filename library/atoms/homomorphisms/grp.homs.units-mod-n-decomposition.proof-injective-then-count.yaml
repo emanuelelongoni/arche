@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the decomposition: injective, then count residues.**
+  **Proof of the decomposition: injective, then count residues.**
 
   *Idea.* Reduction modulo each $m_i$ respects multiplication, so $\rho$ is a homomorphism into the product. Pairwise coprimality makes it injective. For surjectivity, look at all $n$ residues, not only units: there the map is injective between sets of the same size.
 
@@ -51,3 +51,11 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Use the product divisibility condition to show that only the identity class lies in the kernel.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsModuloProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsModuloProducts.decomposition_by_counting
+  scope: For every finite list of pairwise coprime positive integers, the empty list included, reduction is an isomorphism
+    of unit groups given by the stated rule on classes of integers; the formula for Euler's function and the case
+    of powers of distinct primes are included. As in the prose, divisibility by the product is an induction, the
+    kernel is trivial, and surjectivity comes from an injective map between sets of residues of equal size. The
+    remark that the statement fails without coprimality is left out.

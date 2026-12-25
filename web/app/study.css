@@ -1987,6 +1987,149 @@ ul.finder {
   margin-top: 40px;
   font-size: 16px;
 }
+/* A path: stations on one line, from what lies behind to where one wants to be. */
+.page .path {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.path > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 26px 38px;
+}
+.path > li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  bottom: -10px;
+  border-left: 2px solid var(--rule-strong);
+}
+.path > li[data-state="behind"]::before {
+  border-color: var(--moss);
+}
+.path > li:last-child::before {
+  display: none;
+}
+.path > li::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  background: var(--air);
+  border: 1.5px solid var(--sage);
+  border-radius: 1px 50%;
+}
+.path > li[data-state="behind"]::after {
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.path > li[data-state="now"]::after {
+  left: 0;
+  top: 7px;
+  width: 15px;
+  height: 15px;
+  background: var(--mastery-learning);
+  border-color: var(--canopy);
+}
+.page .path h3 {
+  margin: 0;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.path > li[data-state="now"] h3 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.path > li[data-state="behind"] h3 {
+  color: var(--ink-3);
+}
+.page .path p {
+  max-width: var(--measure);
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+.path details {
+  margin-top: 6px;
+  font-size: 17px;
+}
+.path summary {
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.path[data-short] > li {
+  padding-bottom: 10px;
+}
+.page .path[data-short] h3 {
+  font-size: 19px;
+}
+.page .path[data-short] > li[data-state="now"] h3 {
+  font-size: 23px;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.ways button {
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16.5px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink-2);
+  background: none;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.ways button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--canopy);
+  box-shadow: inset 0 0 0 1px var(--canopy);
+}
+.ways b {
+  display: block;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+}
+.aims__words input {
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.aims .next__title {
+  padding: 0;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.aims .next__title:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .grown {
   margin: 0;
 }

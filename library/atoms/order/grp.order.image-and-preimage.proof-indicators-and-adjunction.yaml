@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B: preimage as composition, image as its partner.**
+  **Proof: preimage as composition, image as its partner.**
 
   *Idea.* A subset $B$ of $Y$ is the same thing as its indicator map $\chi_B \colon Y \to \lbrace 0, 1 \rbrace$, and the preimage is composition: $\chi_{f^{-1}(B)} = \chi_B \circ f$. Union, intersection and complement are computed one point at a time, and composing with $f$ only changes the point. For images use one equivalence, $f(A) \subseteq C \iff A \subseteq f^{-1}(C)$, and read the image laws off it.
 
@@ -17,7 +17,7 @@ body: |-
 
   Two subsets of $Y$ contained in exactly the same sets $C$ are equal (take $C$ to be each of them). For intersections, $\bigcap_k A_k \subseteq A_i$ gives $f(\bigcap_k A_k) \subseteq f(A_i)$ for each $i$.
 
-  *Statement 3.* Two facts first. If $f$ is injective then $f^{-1}(f(A)) = A$: if $f(x) = f(a)$ with $a \in A$ then $x = a$. And if $C \subseteq f(X)$ then $f(f^{-1}(C)) = C$: each $c \in C$ is $f(x)$ for some $x$, and that $x$ lies in $f^{-1}(C)$; the other inclusion is $f^{-1}(C) \subseteq f^{-1}(C)$ read through the equivalence. Now let $f$ be injective and put $C = f(A) \cap f(A')$, a subset of $f(X)$. By statement 1 and the first fact, $f^{-1}(C) = f^{-1}(f(A)) \cap f^{-1}(f(A')) = A \cap A'$, so by the second fact $C = f(f^{-1}(C)) = f(A \cap A')$. The converse uses the same witness as Proof A: two points with one image, as singletons. $\blacksquare$
+  *Statement 3.* Two facts first. If $f$ is injective then $f^{-1}(f(A)) = A$: if $f(x) = f(a)$ with $a \in A$ then $x = a$. And if $C \subseteq f(X)$ then $f(f^{-1}(C)) = C$: each $c \in C$ is $f(x)$ for some $x$, and that $x$ lies in $f^{-1}(C)$; the other inclusion is $f^{-1}(C) \subseteq f^{-1}(C)$ read through the equivalence. Now let $f$ be injective and put $C = f(A) \cap f(A')$, a subset of $f(X)$. By statement 1 and the first fact, $f^{-1}(C) = f^{-1}(f(A)) \cap f^{-1}(f(A')) = A \cap A'$, so by the second fact $C = f(f^{-1}(C)) = f(A \cap A')$. The converse uses the same witness as the element-chasing proof: two points with one image, as singletons. $\blacksquare$
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 273
@@ -38,3 +38,10 @@ requires:
 - atom: grp.order.binary-relation
   capability: apply
   reason: Preimages can be computed by composing each indicator with the map.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GaloisConnectionsAndImages.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GaloisConnectionsAndImages.image_and_preimage
+  scope: All three statements for any map and any non-empty index set, and the example showing that images do not
+    respect complements. As in the prose, preimages are computed by composing indicators with values in a two-element
+    lattice, and the laws for images are read off the equivalence between f(A) inside C and A inside the preimage
+    of C. The remark on why the index set is non-empty has no formal content.

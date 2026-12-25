@@ -20,7 +20,7 @@ body: |-
   So $b^{-1} a^{-1}$ is an inverse of $ab$, and by statement 1 it is the inverse. $\blacksquare$
 
 
-  No proof of statement 1 by a different idea is offered. Seen through left multiplications, as in Proof B of generalised associativity, it becomes the statement that a map with a left inverse and a right inverse has them equal, and the proof of that is the same computation with maps. Without the associative law statement 1 fails ([[grp.foundations.false-inverses-agree-without-associativity]]).
+  No proof of statement 1 by a different idea is offered. Seen through left multiplications, as in the acting proof of generalised associativity, it becomes the statement that a map with a left inverse and a right inverse has them equal, and the proof of that is the same computation with maps. Without the associative law statement 1 fails ([[grp.foundations.false-inverses-agree-without-associativity]]).
 source:
   path: lessons/groups/foundations/01-binary-operations.md
   first: 277
@@ -51,3 +51,10 @@ requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
   reason: Expose the inverse pair in each product of ab and its proposed inverse.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/InverseLaws.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.InverseLaws.monoid_inverses
+  scope: 'Both statements in any monoid, with being an inverse as a relation: an element is invertible with inverse
+    y when y is an inverse and every inverse equals y. The product bac is bracketed in two ways, and the candidates
+    e, a and the reversed product are then checked as in the prose. The closing remark, on left multiplications
+    and on the failure without associativity, is left out.'

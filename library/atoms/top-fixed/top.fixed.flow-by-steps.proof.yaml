@@ -1,0 +1,67 @@
+id: top.fixed.flow-by-steps.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Between two pictures little happens
+gist: Points near the resting point stay near it during one whole period of the film, by compactness of the interval
+  of times.
+body: |-
+  *The argument*
+
+  *Step 1.* For every $\varepsilon>0$ there is $\eta>0$ such that $d(y,p)<\eta$ implies $d(\varphi_s(y),p)<\varepsilon$ for all $s$ with $0\le s\le a$. Otherwise there are $y_k\to p$ and $s_k\in[0,a]$ with $d(\varphi_{s_k}(y_k),p)\ge\varepsilon$. After passing to a subsequence $s_k\to s$. By continuity $\varphi_{s_k}(y_k)\to\varphi_s(p)=p$, a contradiction.
+
+  *Step 2.* Part (a) holds. If $p$ is stable for the flow, it is so for the map, whose orbits are $\varphi_{ka}(x)$ with $k\ge0$. Conversely, let $\varepsilon>0$, take $\eta$ from Step 1, and let $\delta$ belong to $\eta$ for the map. Let $d(x,p)<\delta$ and $t\ge0$. Write $t=ka+s$ with an integer $k\ge0$ and $0\le s<a$. Then $\varphi_t(x)=\varphi_s(\varphi_{ka}(x))$ with $d(\varphi_{ka}(x),p)<\eta$, so $d(\varphi_t(x),p)<\varepsilon$.
+
+  *Step 3.* Part (b) holds. One direction is clear. If $\varphi_{ka}(x)\to p$ for $k\to\infty$, then for every $\varepsilon>0$ we have $d(\varphi_{ka}(x),p)<\eta$ for all large $k$, and as in Step 2 $d(\varphi_t(x),p)<\varepsilon$ for all large $t$.
+
+  *Step 4.* Part (c) holds. By [[lin.charpoly.triangular]] there is an invertible complex matrix $S$ such that $SAS^{-1}$ is upper triangular, with the eigenvalues $\mu_1,\ldots,\mu_n$ of $A$ on the diagonal. The powers of an upper triangular matrix are upper triangular, and their diagonals consist of the powers. So $S\exp(aA)S^{-1}=\exp(aSAS^{-1})$ is upper triangular with $e^{a\mu_1},\ldots,e^{a\mu_n}$ on the diagonal. Moreover $|e^{a\mu}|=e^{a\operatorname{Re}\mu}$, and $a>0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.flow-by-steps
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: A sequence of times in a closed interval has a convergent subsequence.
+- atom: top.orbits.flow
+  capability: apply
+  reason: Waiting twice is waiting once for the sum of the times.
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: Over the complex numbers a matrix is similar to a triangular one.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: The exponential of similar matrices.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is $\eta>0$ such that $d(y,p)<\eta$ implies $d(\varphi_s(y),p)<\varepsilon$
+    for all $s$ with $0\le s\le a$.
+  title: A whole interval of times
+- id: s2
+  output: Part (a) holds.
+  title: Stable
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Attracting
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Eigenvalues
+hypotheses:
+- hypothesis: $\varphi$ is continuous in time and place together
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/FlowBySteps.lean
+  declaration: Arche.Lessons.Next.N14Fixed.FlowBySteps.flow_by_steps
+  scope: 'Parts (a) and (b) for a flow on any metric space, with Step 1 by a convergent subsequence of times and
+    t=ka+s in Steps 2 and 3. Part (c) for a real matrix: exp(tA)x is a flow, the complex eigenvalues of exp(aA)
+    are the e^{aμ}, as a set and with multiplicities, by the triangular form of lin.charpoly.triangular, and |e^{aμ}|<1
+    exactly if Re μ<0.'

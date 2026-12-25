@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the theorem on order $p^2$: read it off the product theorem.**
+  **Proof of the theorem on order $p^2$: read it off the product theorem.**
 
   *Idea.* An abelian group of order $p^2$ is a product of cyclic groups whose orders are powers of $p$ multiplying to $p^2$, and there are only two ways to write $2$ as a sum of positive integers in decreasing order.
 
@@ -28,3 +28,11 @@ requires:
 - atom: grp.abelian.p-group-product-of-cyclics
   capability: apply
   reason: The factor orders are prime powers and their exponents must sum to two.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/OrderPSquared.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.OrderPSquared.from_decomposition
+  scope: 'For a prime p and a CommGroup A of order p^2: A is cyclic or isomorphic to C_p × C_p, with C_n = Multiplicative
+    (ZMod n), and not both. Route of the atom: the product theorem is taken from Mathlib (a finite abelian group
+    is a product of groups ZMod n_i with n_i > 1), the n_i are powers of p with positive exponents of sum 2, so
+    there are one or two factors, the lists (2) and (1, 1). Not both: an element of order p^2 against p-th powers
+    being trivial in C_p × C_p.'

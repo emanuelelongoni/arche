@@ -3,11 +3,11 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the containment theorem: enlarge $T$ to a Sylow subgroup and conjugate.**
+  **Proof of the containment theorem: enlarge $T$ to a Sylow subgroup and conjugate.**
 
   *Idea.* $T$ lies in some Sylow $p$-subgroup, and that one is a conjugate of $S$.
 
-  By (F1), $T \le R$ for some Sylow $p$-subgroup $R$ of $G$. By [[grp.sylow.conjugacy]], $R = gSg^{-1}$ for some $g \in G$. So $T \le gSg^{-1}$. $\blacksquare$
+  By part (a) of [[grp.sylow.first-facts]], $T \le R$ for some Sylow $p$-subgroup $R$ of $G$. By [[grp.sylow.conjugacy]], $R = gSg^{-1}$ for some $g \in G$. So $T \le gSg^{-1}$. $\blacksquare$
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 372
@@ -19,6 +19,7 @@ proves: grp.sylow.containment
 scope_review: reconciled
 references:
 - grp.sylow.conjugacy
+- grp.sylow.first-facts
 annotations:
   uses_note:
   - (F1), [[grp.sylow.conjugacy]].
@@ -31,3 +32,9 @@ requires:
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: That maximal p-subgroup is conjugate to the one specified in the theorem.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ContainmentAndOrbits.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ContainmentAndOrbits.containment
+  scope: In a finite group every p-subgroup lies in a conjugate of a given Sylow p-subgroup, where Sylow means maximal
+    among the p-subgroups. The two steps are those of the prose; that a p-subgroup lies in a Sylow subgroup and
+    that Sylow subgroups are conjugate are taken from Mathlib.

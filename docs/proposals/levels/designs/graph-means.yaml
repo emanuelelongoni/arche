@@ -178,8 +178,8 @@ readings:
       graph-means/what-holds-together: Spanning trees and the number of their edges.
     helps:
       graph-means/how-few-colours: The theorem on odd cycles is the case of a group with two elements.
-      elimination/no-solution: Heights are the solutions of a system of linear equations, and a bad round trip is a combination that contradicts itself.
-      affine/averages-need-no-origin: Heights are determined up to the choice of a zero.
+      elimination/no-solution: Each edge of a graph says how much higher its end is than its beginning. To find heights is to solve one linear equation for each edge. If the signs along a round trip add up to $s \ne 0$, these equations add up to $0 = s$.
+      affine/averages-need-no-origin: If the differences on a connected graph come from heights, one may choose the height of one vertex, and all others follow. Without this choice only differences have a meaning, as for points of a line on which no origin is marked.
     atoms: [comb.heights.loops, comb.heights.tree, comb.heights.paving]
     shows:
       terms: [comb.heights.differences]
@@ -187,9 +187,9 @@ readings:
       refutes: [comb.heights.false-near]
       examples: [comb.heights.false-near.witness, comb.heights.eg-misprint]
     leads:
-      cocycle/what-section-fail-by: There a value is given for every pair of elements of a group, and one asks whether it comes from a function of single elements. Again a choice can be improved, and what no choice removes is the answer.
+      cocycle/what-section-fail-by: Choose an element above each element of a quotient group. If the normal subgroup is abelian, the errors $f(x,y)$ of products may come from a function $c$ of single elements, as signs $d(x,y)$ come from heights. Then a better choice removes them.
       loops-first/how-one-measure-angle-along: The angle along a path is a sum of small differences, and around a hole it need not return to its beginning.
-      sheaves/where-surjectivity-lost: Heights exist near every place and are fixed up to a constant. What the constants do on the way around decides whether they fit together.
+      sheaves/where-surjectivity-lost: On a tower where all four signs say $4$ steps up, heights fit at every corner and not all around. In the same way a holomorphic function without zeros has a logarithm near each point, but perhaps none on the whole region.
     note: >-
       Asked for in issue 1582 as the first reading for the page of the day "right everywhere, wrong as a whole". The problem on mountain huts in the reading on trees proves the first theorem for closed walks and numbers. New here are cycles, any abelian group, the number of tests with its sharpness, and the hole.
       Values in a group that is not abelian are left to the assignment "Notes that must fit together". Problems: x.comb.heights.rates, x.comb.heights.camps, x.comb.heights.cube.

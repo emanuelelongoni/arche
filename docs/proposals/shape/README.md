@@ -23,7 +23,7 @@ A piece of mathematics is used here only if it passes three questions.
 | Functors | "The same idea as" between two subjects ought to carry along what each side needs | Of 66 needs that have a counterpart on the other side, 12 are needed there too. With the other side replaced by a random atom of the same subject it was 0 of 66, in one draw | A likeness becomes a small dictionary of pairs, and a gap in it is a question for an author |
 | Covers instead of partitions | A reading touches several trees, and its place in one is only a place | 722 of 2,686 links between readings join two trees. 30 readings have more than twice as many links to one other tree as to their own | The site shows the arrangements side by side and names none as home (R14) |
 
-For comparison, a study of Mathlib found that [50.9% of its dependencies cross the namespaces](https://arxiv.org/abs/2604.24797) that people gave it. Our 27% counts something else, links between readings, so the two numbers cannot be compared directly.
+For comparison, a study of Mathlib found that [50.9% of its dependencies cross the namespaces](https://arxiv.org/abs/2604.24797) that people gave it (read in a search summary, not in the paper itself). Our 27% counts something else, links between readings, so the two numbers cannot be compared directly.
 
 ## What did not hold up
 
@@ -53,7 +53,7 @@ No process runs all the time. A programme is a question, a queue in this reposit
 | Where results go | The record, `docs/proposals/<programme>/record.md`. A change to the site or the contract becomes a proposal, new mathematics becomes a ticket for atoms |
 | Who checks | Mathematics goes into Astra's Sunday batch. What concerns design or teaching is judged by the owner. The programme never accepts its own result |
 | What starts a run | The calendar, or the owner. Nothing else, so that a busy day in the library starts no work |
-| What stops it | The owner, in a word. Four runs, unless the owner renews. Two runs of one programme with nothing that anybody adopts. An empty queue |
+| What stops it | The owner, in a word. Four runs, unless the owner renews. Two runs in a row of one programme with nothing that anybody adopts. An empty queue |
 | What a run may not do | Start other agents, except one for a Lean certificate. Change atoms, readings or the site. Set up more scheduled work |
 
 A programme that has ended leaves its record, and that record says what was tried and did not work.

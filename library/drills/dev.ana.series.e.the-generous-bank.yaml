@@ -4,8 +4,8 @@ piles:
   title: Paid more often
   show: 2
   place: after "nobody becomes as rich"
-  note: '*Make the factors equal.* Keep the sum of the factors and look at their number. If a factor is missing, put a $1$
-    there: it changes the sum, but not the product.'
+  note: '*Make the factors equal.* Two products are easy to compare if they have the same number of factors and the same
+    sum. If one factor too few is there, put in a $1$. The product stays the same.'
   items:
   - id: dev.ana.series.e.the-generous-bank/largest-product
     marks: {purpose: equal-factors, capability: apply, about: [ana.ineq.amgm], needs: [], world: numbers, load: 2, belief: The
@@ -58,7 +58,7 @@ piles:
   show: 2
   place: after "inequality of Bernoulli"
   note: '*Is there one ceiling for all $n$?* Look for numbers that do not depend on $n$, that are at least as large as the
-    terms, and that have a finite sum. Then nothing can get lost far out.'
+    sizes of the terms, and that have a finite sum. Then nothing can get lost far out.'
   items:
   - id: dev.ana.series.e.the-generous-bank/limit-of-a-heap
     marks: {purpose: one-term-in-the-limit, capability: apply, about: [ana.series.e-limit], needs: [], world: numbers, load: 2,
@@ -120,7 +120,7 @@ piles:
       belief: For a hundred times the precision one needs a hundred times as many terms.}
     form: numbers
     question: In $1 + \frac1{1!} + \frac1{2!} + \frac1{3!} + \cdots$ less than $\frac1{m! \cdot m}$ is missing after the
-      term $\frac1{m!}$. What is the smallest $m$ for which this bound is at most the given number?
+      term $\frac1{m!}$, for every $m \ge 1$. What is the smallest $m$ for which this bound is at most the given number?
     rows:
     - $\frac1{1000}$
     - $\frac1{100\,000}$
@@ -128,8 +128,8 @@ piles:
     - 6
     - 8
     explanation: $5! \cdot 5 = 600$ and $6! \cdot 6 = 4320$, so for $\frac1{1000}$ one needs $m = 6$. $7! \cdot 7 = 35\,280$
-      and $8! \cdot 8 = 322\,560$, so for $\frac1{100\,000}$ one needs $m = 8$. Two more terms make the error more than
-      seventy times smaller.
+      and $8! \cdot 8 = 322\,560$, so for $\frac1{100\,000}$ one needs $m = 8$. From $m = 6$ to $m = 8$ there are only two
+      more terms, and the bound becomes more than seventy times smaller.
     lean:
       status: open
       path: lean/Arche/Drills/Items/TheGenerousBank.lean
@@ -208,8 +208,8 @@ piles:
     - 2
     - 3
     explanation: 'In $1 + t \le e^t$ put $t = -x$ for the first and $t = x^2$ for the last. The third holds because $x <
-      1 + x \le e^x$. The second fails for $x = -3$: on the left stands $4$, on the right $e^{-6}$. One may square an inequality
-      only if both sides are not negative.'
+      1 + x \le e^x$. The second fails for $x = -3$: on the left stands $4$, on the right $e^{-6}$. From $a \le b$ follows
+      $a^2 \le b^2$ if $a \ge 0$. If $a$ is negative, this can fail.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/TheGenerousBank.lean

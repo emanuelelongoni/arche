@@ -1,7 +1,9 @@
 # The queue of the programme on illuminating proofs. README.md says how an entry gets in.
 # The order is not written here: tools/proof_queue.py computes it.
 # theorem: a statement with a proof in the library. sign: which of the signs in the README it shows.
-# state: waiting, or done with the record that closed it.
+# state: waiting, or done with the record that closed it. A closed entry names the comparison whose last part says how
+# far the idea reaches; the theorem's page shows that part. It is none if the theorem was left alone or if the
+# proof stayed in the record.
 entries:
 - theorem: grp.foundations.laws-of-exponents
   sign: several-cases
@@ -23,14 +25,18 @@ entries:
     in every row?
 - theorem: grp.pgroups.order-16-without-element-of-order-8
   sign: several-cases
-  state: waiting
+  state: done
   question: The cases leave five groups. Is there a reason for the number five, or is there only the list?
+  record: records/2026-12-25-queue-one.md
+  reach: grp.pgroups.order-16-without-element-of-order-8.comparison
 - theorem: grp.permutations.aut-of-an
   sign: unexplained-exception
-  state: waiting
+  state: done
   question: >-
     3-cycles are recognised by the size of their class. Do the orders of products recognise them too,
     and is the exception in degree 6 then the same picture as for the symmetric groups?
+  record: records/2026-12-25-queue-one.md
+  reach: grp.permutations.aut-of-an.comparison
 - theorem: grp.permutations.outer-automorphism-of-s6
   sign: unexplained-exception
   state: waiting
@@ -57,10 +63,12 @@ entries:
   question: Six proofs are recorded. Which are the same count in different words, and which are different ideas?
 - theorem: lin.second.reflections
   sign: several-cases
-  state: waiting
+  state: done
   question: >-
     One kind of isometry needs an argument of its own. An isometry T determines a form on the image of T-1 (Wall).
     Do the reflections come from a basis of that space, in the ordinary and in the bad case at once?
+  record: records/2026-12-25-queue-one.md
+  reach: lin.second.reflections.comparison
 - theorem: nt.quadratic.formulas
   sign: several-cases
   state: waiting
@@ -69,16 +77,20 @@ entries:
     pairing, how few values would determine it, and what gives the pairing without the formula?
 - theorem: grp.permutations.transitive-group-generated-by-3-cycles
   sign: by-contradiction
-  state: waiting
+  state: done
   question: >-
     A largest set with a property is assumed not to be everything. Does the way the 3-cycles hang together show
     directly that the property spreads from one 3-cycle to all points?
+  record: records/2026-12-25-queue-one.md
+  reach: grp.permutations.transitive-group-generated-by-3-cycles.comparison
 - theorem: comb.matroids.bases
   sign: by-contradiction
-  state: waiting
+  state: done
   question: >-
     Two choices of a closest pair are refuted. Is there a direct walk from one basis to the other in which
     every step is an exchange, and does it give the independent sets as well?
+  record: records/2026-12-25-queue-one.md
+  reach: comb.matroids.bases.comparison
 - theorem: fld.liouville.poles
   sign: tailor-made
   state: waiting
@@ -87,39 +99,48 @@ entries:
     differential form, in the setting of a derivation?
 - theorem: comb.minors.hadwiger-four
   sign: towards-a-crown
-  state: waiting
+  state: done
   question: >-
     Three colours are enough without a contracted complete graph on four vertices, because some vertex has few
     neighbours. In a planar graph one can only promise a vertex with at most five. What exactly must replace the
     simple step, and which part of the proof survives?
+  record: records/2026-12-25-queue-one.md
+  reach: comb.minors.hadwiger-four.comparison
 - theorem: grp.small-simple.brauer-fowler
   sign: towards-a-crown
-  state: waiting
+  state: done
   question: >-
     A simple group is bounded by the centraliser of one involution. Which of the library's arguments about small
     simple groups, now made order by order, does this idea replace?
+  record: records/2026-12-25-queue-one.md
+  reach: grp.small-simple.brauer-fowler.comparison
 - theorem: grp.permutations.aut-of-sn
   sign: unexplained-exception
   state: done
   question: Why is 6 the exception?
   record: records/2026-12-25-first-trial.md
+  reach: grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products.comparison
 - theorem: grp.sylow.existence
   sign: technical-middle
   state: done
   question: What does the congruence for the binomial coefficient have to do with subgroups?
   record: records/2026-12-25-first-trial.md
+  reach: grp.sylow.existence.proof-embed-in-gl.comparison
 - theorem: geo.triangles.steiner-lehmus
   sign: technical-middle
   state: done
   question: Is there a short direct proof, and why do the known proofs all use an inequality?
   record: records/2026-12-25-first-trial.md
+  reach: geo.triangles.steiner-lehmus.comparison
 - theorem: geo.plane.pick
   sign: several-cases
   state: done
   question: Is there a proof for every lattice polygon that does not cut it into triangles?
   record: records/2026-12-25-first-trial.md
+  reach: none
 - theorem: ana.cont.injective-monotone
   sign: several-cases
   state: done
   question: Three points can lie in several orders. Is there one reason why all pairs go the same way?
   record: records/2026-12-25-injective-monotone.md
+  reach: ana.cont.injective-monotone.comparison

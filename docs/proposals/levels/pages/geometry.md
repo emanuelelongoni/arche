@@ -501,7 +501,7 @@ Shapes given by polynomials.
 ### What is gained by treating every ring as a space of functions?
 
 1. **What is an affine scheme?** 6 atoms.
-   - *Needs, traced:* [What is a sheaf?](topology.md#sheaves)
+   - *Needs, traced:* [Which properties can be checked near each point?](topology.md#sheaves)
 2. **What is a scheme known by?** 4 atoms.
    - *Needs, traced:* [What is an affine scheme?](#schemes)
 3. **What replaces Hausdorff and compact?** 2 atoms.

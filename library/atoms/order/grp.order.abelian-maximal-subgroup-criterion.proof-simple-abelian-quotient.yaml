@@ -59,8 +59,8 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
     [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
   packaging:
-  - 'Direct, in both directions. Techniques: [[tech.lift-from-a-quotient]] (from $G/M$, and from a subspace
-    of $G/pG$, back to $G$) and [[tech.do-linear-algebra-over-fp]].'
+  - 'Direct, in both directions. Techniques: [[tech.lift-from-a-quotient]] (from $G/M$, and from a subspace of $G/pG$,
+    back to $G$) and [[tech.do-linear-algebra-over-fp]].'
 requires:
 - atom: grp.foundations.order-of-power
   capability: apply
@@ -79,8 +79,15 @@ requires:
   reason: Prime index prevents strict containment on both sides of any intermediate subgroup.
 - atom: grp.order.basis-exists
   capability: apply
-  reason: Extending a nonzero vector to a basis of G/pG gives an additive coefficient map onto the prime
-    field.
+  reason: Extending a nonzero vector to a basis of G/pG gives an additive coefficient map onto the prime field.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The kernel of the resulting homomorphism has index p.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/BasesAndMaximalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.BasesAndMaximalSubgroups.maximal_subgroups
+  scope: 'All three statements for an arbitrary abelian group, with pG the set of the elements pg; an infinite index
+    is recorded as 0, which is not a prime. The route is that of the prose: the quotient by a maximal subgroup has
+    only two subgroups and so prime order, and the coordinate of a nonzero vector in a basis of G/pG gives a subgroup
+    of index p. The basis comes from the Zorn proof in the same file; that G/pG is a vector space over the field
+    with p elements is taken from Mathlib, and the remark on choice for finite G/pG is left out.'

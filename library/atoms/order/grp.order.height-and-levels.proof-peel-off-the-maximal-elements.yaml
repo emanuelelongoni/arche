@@ -38,3 +38,10 @@ requires:
 - atom: grp.order.finite-poset-has-maximal
   capability: apply
   reason: Any chain in the smaller poset extends by a maximal element in the original poset.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/LevelsOfFinitePosets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.LevelsOfFinitePosets.least_antichain_cover
+  scope: For a finite non-empty poset of height h, the least number of non-empty antichains whose union is the poset
+    is h + 1. The upper bound is the induction of the prose, removing the maximal elements; the lower bound is that
+    a chain meets an antichain at most once. That each element of a finite set lies below a maximal one comes from
+    Mathlib.

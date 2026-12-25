@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-125 atoms that the proposed readings need and the library does not hold: 108 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+122 atoms that the proposed readings need and the library does not hold: 105 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-117 atoms.
+114 atoms.
 
 ### Groups
 
@@ -198,9 +198,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | Let $N$ be a product of two different odd primes. A machine that gives a square root modulo $N$ for every unit that is a square finds the two primes with a probability of at least $\frac12$ in each trial (Rabin). | Which powers can be undone without any effort? | It would be the first example in the inquiry where breaking a method is proved to be as hard as factoring. The proof chooses a random unit $x$ and asks for a root $y$ of $x^2$. With probability $\frac12$ the root $y$ is neither $x$ nor $-x$, and then $\gcd(x-y,N)$ is one of the primes. |
 | statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
-| statement | Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of a nearby system | Where do the digits go? | Backward stability separates the fault of the method from the difficulty of the problem. |
-| statement | A splitting iteration converges from every start exactly if the spectral radius of its matrix is below one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices | Can one solve a system without changing the matrix? | The stationary methods, of which conjugate gradients are the improvement. |
-| statement | The unshifted QR algorithm converges to triangular form for an invertible matrix whose eigenvalues have different absolute values and whose inverse matrix of eigenvectors has nonzero leading minors | How does a machine find all eigenvalues at once? | The method that every program uses, explained as the power method on all subspaces at once. |
 | statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
 | statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |
 | statement | No explicit Runge–Kutta method is stable in the whole left half-plane | Why must some steps be tiny although nothing happens? | Stiff equations force implicit methods. |

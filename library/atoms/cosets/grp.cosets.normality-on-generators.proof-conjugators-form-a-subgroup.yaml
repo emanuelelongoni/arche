@@ -78,5 +78,13 @@ requires:
   reason: Conditions 1 and 2 are the form in which normality is tested and concluded.
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
-  reason: Part 7 composes conjugations to show the normalising elements are closed under products and
-    inverses.
+  reason: Part 7 composes conjugations to show the normalising elements are closed under products and inverses.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/NormalityTests.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.NormalityTests.normality_on_generators
+  scope: 'For arbitrary subsets S and T with T generating G, the two-sided test and the one-sided test in each listed
+    case: inverses of T as words in T, elements of T of finite order, G finite, T closed under inverses, N finite,
+    N of finite index. As in the prose, the normalising elements form a subgroup containing T, and part 2 uses products,
+    a count of elements, or the tower law. The closing remark is proved with an example in the maps x to 2^n x +
+    a of the rational line, which the prose only links; part 3 has no formal content beyond the fact that no condition
+    on inverses or orders of elements of S appears.'

@@ -22,14 +22,11 @@ source:
   last: 385
 cited_uses:
 - atom: grp.order.closure-operator
-  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
-    dual).'
+  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the dual).'
 - atom: grp.order.galois-connection
-  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
-    dual).'
+  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the dual).'
 - atom: grp.order.poset
-  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
-    dual).'
+  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the dual).'
 proves: grp.order.galois-closed-elements-correspond
 scope_review: reconciled
 references:
@@ -44,12 +41,18 @@ annotations:
 requires:
 - atom: grp.order.galois-connection
   capability: apply
-  reason: The defining comparison gives reversal and the two extensive composites, and dualising one poset
-    gives the order-preserving form.
+  reason: The defining comparison gives reversal and the two extensive composites, and dualising one poset gives
+    the order-preserving form.
 - atom: grp.order.closure-operator
   capability: apply
-  reason: The composites are idempotent and order-preserving, with extensivity on the given order and
-    on the dual.
+  reason: The composites are idempotent and order-preserving, with extensivity on the given order and on the dual.
 - atom: grp.order.poset
   capability: apply
   reason: Antisymmetry equates the triple composites with the original maps.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/GaloisConnectionsAndImages.lean
+  declaration: Arche.Lessons.GroupProofs.Order.GaloisConnectionsAndImages.closed_elements_correspond
+  scope: 'Everything in the statement, for the order-reversing connection and for the adjunction: extensivity, closure
+    and interior operators, the triple identities, the fixed sets as images, and the mutually inverse bijections
+    that reverse or preserve the order in both directions. The proof follows the prose, and the adjunction is treated
+    as a connection with the dual of Q.'

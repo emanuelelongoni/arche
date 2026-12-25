@@ -1,0 +1,56 @@
+id: top.choices.heights.proof
+kind: proof
+cluster: top-choices
+status: draft
+title: Two stars meet in one edge
+gist: The overlaps are single edges and no three stars meet, so the cocycle rule asks for nothing.
+body: |-
+  *The argument*
+
+  *Step 1.* The stars are open and connected and cover $|\Gamma|$. For $v\ne w$ the set $U_v\cap U_w$ is the edge between $v$ and $w$ without its ends, if they are neighbours, and it is empty otherwise. Three different stars have no common point. For a point inside an edge lies in the stars of the two ends of this edge only, and a vertex only in its own star.
+
+  *Step 2.* Cocycles are differences, and coboundaries are the differences of heights. A section of the constant sheaf over a nonempty connected set is a constant. So a cochain of degree $1$ assigns to each ordered pair of neighbours an element of $A$, with the opposite element for the opposite pair. The equation $f_{uv}+f_{vw}=f_{uw}$ is asked only where the three sets meet. For three different vertices they do not, and if two of the vertices are equal, the equation follows from $f_{vu}=-f_{uv}$ and $f_{vv}=0$. A cochain of degree $0$ is a family of constants $h(v)$ on the stars, and its coboundary is $h(w)-h(v)$. This is (a).
+
+  *Step 3.* The classes are the free choices on the edges outside a spanning tree. Let $S$ be a spanning tree. Each class contains exactly one $d$ that is $0$ on all edges of $S$. There is one: given any differences, their restriction to $S$ comes from heights by [[comb.heights.loops]], because $S$ has no cycles. Subtract the differences of these heights on $\Gamma$. There is only one: if $d$ and $d'$ are $0$ on $S$ and differ by the differences of heights $h$, then $h$ is constant along the edges of $S$, so it is constant, and $d=d'$. The differences that are $0$ on $S$ are given by one element of $A$ for each of the $e-(n-1)$ other edges. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+proves: top.choices.heights
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: Two families of heights with the same differences on a connected graph differ by a constant.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A connected graph has a spanning tree, and a tree with n vertices has n - 1 edges.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The stars are open and connected and cover $|\Gamma|$.
+  title: The overlaps
+- id: s2
+  output: Cocycles are differences, and coboundaries are the differences of heights.
+  title: Cocycles are differences
+  after:
+  - s1
+- id: s3
+  output: The classes are the free choices on the edges outside a spanning tree.
+  title: Counting with a tree
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LocalChoices/Heights.lean
+  declaration: Arche.Lessons.LocalChoices.Heights.heights
+  scope: 'Both parts, for a finite graph without loops and multiple edges and any abelian group A. The model of
+    |Γ| is the subspace of ℝ^V that consists of the vertices and the segments between neighbours; `glueMap_quotient`
+    and `glueMap_fibres` show that it has the quotient topology of the vertices and the copies of [0,1] (one for
+    each direction of an edge), with exactly the gluing of the text. (a) is an isomorphism from the differences,
+    extended by 0 to pairs that are not neighbours, onto the kernel of δ in C¹, with the stated values, that matches
+    the differences of heights with the coboundaries. (b) says that the group is A^r with r + n = e + 1 for a connected
+    graph. The three steps are those of the prose: `star_connected`, `star_inter`, `no_triple`; `all_cocycles`,
+    `cocycle_bijective`, `class_zero`; `representative`, `free_choices`. Heights on the spanning tree, the numbering
+    of the other edges and their number are taken from the certificate of comb.heights.tree, the existence of a
+    spanning tree from Mathlib.'

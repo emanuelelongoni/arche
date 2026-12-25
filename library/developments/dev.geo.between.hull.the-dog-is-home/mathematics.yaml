@@ -1,0 +1,88 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Between two points", prose after the box'
+  claim: >-
+    In an ordered field every square is at least 0, 1 > 0 and -1 < 0; the field of complex numbers has no order that makes it an ordered field. In an affine space
+    over an ordered field every flat (the empty one included) and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the real
+    plane is not convex.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim1.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"A river has two sides", the example'
+  claim: >-
+    For f(x,y) = x + 2y - 6, P = (0,1), Q = (6,6): f(P) = -4, f(Q) = 12, f((1-t)P + tQ) = -4 + 16t for all t, and the segment [P,Q] meets the line f = 0 exactly in
+    the point with t = 1/4, that is (3/2, 9/4).
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim2.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"The broken collar": the pause and the paragraph after it'
+  claim: >-
+    Let e_1, ..., e_n (n >= 1) be signs, read cyclically. The number of changes from + to - is equal to the number of changes from - to +, so the number of all changes
+    is even; and (-1)^m is the product of the e_i e_(i+1), which is 1. With the atom geo.between.polygon: a closed path with n >= 2 corners not on a hyperplane crosses
+    it as often in the one direction as in the other. In particular it does not cross 7 times. For every even number m with 0 <= m <= n there is such a path with
+    n corners and m crossings in the real plane.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim3.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Between many": the pause on the three trees'
+  claim: >-
+    Let A, B, C be points not on one line in an affine plane over an ordered field. Let R_0 = {A, B, C} and R_(k+1) the union of all segments between points of R_k.
+    Then R_1 is the union of the three sides, and R_2 is the hull of A, B, C, and R_k = R_2 for k >= 2.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim4.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"Between many": the table'
+  claim: >-
+    For a non-empty set S in an affine space over an ordered field: the intersection of all flats that contain S is the set of all averages of points of S (weights
+    with sum 1, any sign); the intersection of all convex sets that contain S is the set of averages with weights >= 0. For a subset S of a group, the intersection
+    of all subgroups that contain S is the set of finite products of elements of S and their inverses (the empty product is 1).
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim5.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The exercise "The hull from below and from above"
+  claim: >-
+    The statement of the exercise as solved on the page: over an ordered field the averages with weights >= 0 of points of S form a convex set that contains S and
+    lies in every convex set that contains S. (Reuse the certificate of geo.between.hull.)
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim6.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"Between many", last paragraph: photographs'
+  claim: >-
+    Let a projective map of a real affine space with its points at infinity be given by a linear bijection of R x V, height first, and let h' be the height of the
+    image of (1, P), an affine function of P. If h' has no zero on [P, Q], then the image of [P, Q] is the segment between the images of P and Q. Example that it
+    fails otherwise: x -> 1/x on the real line with infinity sends [-1, 1] to the set of all y with |y| >= 1 together with infinity.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim7.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem "How many lamps does a screen need?"
+  claim: >-
+    As in the solution. Part 2: if (1-s)D + sR = uG + vB with 0 < s < 1, u, v > 0, u + v = 1 and R, G, B affinely independent in a real plane, then the barycentric
+    coordinates of D are -s/(1-s), u/(1-s), v/(1-s), so D is on the other side of the line GB than R and not in the hull of R, G, B. Part 3: in a real inner product
+    space, a point of the unit sphere that is an average with positive weights of points of the closed unit ball is equal to each of them; so no finite set of points
+    of the closed unit disc in the plane has the disc as its hull.
+  lean:
+    path: lean/Arche/Developments/TheDogIsHome/Claim8.lean
+    declaration: Arche.Developments.TheDogIsHome.Claim8.certificate
+    scope: To be written.
+    status: open

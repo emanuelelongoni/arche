@@ -719,3 +719,50 @@ with Fig("lens", 170) as f:
     f.line(*O, *P, "h")
     f.dot(*O, "c"); f.dot(*P); f.dot(*Q, "b")
     label(f, O, "lens", 0, 20, size=13); label(f, at(128, q_p), "_E_", 14, 6); label(f, at(p, 178), "_E_′", 0, 20)
+
+
+# ---------------------------------------------------------------- what lies between two points, and between many?
+page("dev.geo.between.hull.the-dog-is-home")
+
+
+def river(f, a, b, w=3.2):
+    """A straight river: two thin parallel lines."""
+    d = math.dist(a, b); n = (-(b[1] - a[1]) / d * w, (b[0] - a[0]) / d * w)
+    for s in (1, -1):
+        f.line(a[0] + s * n[0], a[1] + s * n[1], b[0] + s * n[0], b[1] + s * n[1], "h")
+
+
+with Fig("night", 190) as f:
+    a, b = (4, 116), (246, 74)
+    side = lambda p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    walk = [(30, 158), (58, 60), (24, 44), (92, 24), (78, 140), (44, 128), (104, 166), (116, 64), (140, 30), (132, 132),
+            (168, 168), (178, 60), (156, 116), (204, 50), (228, 22), (176, 20), (210, 118), (232, 160), (190, 146), (70, 176)]
+    assert len(walk) == 20 and min(abs(side(p)) / math.dist(a, b) for p in walk) > 8
+    swims = sum(side(p) * side(q) < 0 for p, q in zip(walk, walk[1:] + walk[:1]))
+    assert swims == 8
+    river(f, a, b); poly(f, walk, "l")
+    for p in walk[1:]:
+        f.dot(*p, "a", 2.6)
+    f.dot(*walk[0], "b", 4.6); label(f, walk[0], "home", -6, 21, size=13)
+
+with Fig("run", 176) as f:
+    at = lambda x, y: (28 + 29 * x, 160 - 22 * y)
+    river(f, at(-.8, 3.4), at(7.4, -.7))
+    P, Q = at(0, 1), at(6, 6)
+    f.line(*P, *Q); f.dot(*P); f.dot(*Q); f.dot(*at(1.5, 2.25), "b")
+    label(f, P, "_P_", -12, 4); label(f, Q, "_Q_", 13, 2); label(f, P, "−4", 4, 20, size=13); label(f, Q, "12", 2, -10, size=13); label(f, at(1.5, 2.25), "0", -4, -10, size=13)
+
+with Fig("hull", 170) as f:
+    pts = [(34, 120), (70, 40), (150, 22), (222, 70), (206, 140), (110, 154), (100, 88), (140, 74), (160, 118), (82, 118), (184, 92)]
+    poly(f, pts[:6], "wash"); poly(f, pts[:6], "l")
+    for p in pts:
+        f.dot(*p)
+
+with Fig("seven", 206) as f:
+    A, B, C = (98, 66), (76, 146), (172, 138)
+    through(f, B, C, .95, .95); through(f, C, A, .8, 1.05); through(f, A, B, .85, .8)
+    for p, s, d in ((A, "_A_", (-13, 4)), (B, "_B_", (-10, -8)), (C, "_C_", (6, -11))):
+        f.dot(*p); label(f, p, s, *d)
+    for w, s in (((1 / 3, 1 / 3, 1 / 3), "+++"), ((-.75, .87, .88), "−++"), ((.75, -.6, .85), "+−+"), ((.85, .75, -.6), "++−"), ((1.62, -.3, -.32), "+−−"), ((-.3, 1.65, -.35), "−+−"), ((-.3, -.3, 1.6), "−−+")):
+        assert abs(sum(w) - 1) < 1e-9 and "".join("+" if x > 0 else "−" for x in w) == s
+        f.text(*mix(*zip(w, (A, B, C))), " ".join(s), size=19)

@@ -45,3 +45,19 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'What one orbit contributes: the weights'
+  claim: >-
+    Let a finite group G act on a finite set X with N orbits. Give each point x the weight 1/m, where m is the number
+    of points in its orbit. Then the weights in each orbit add up to 1, all weights together to N, and the weight of x
+    is |G_x| / |G|.
+  lean:
+    path: lean/Arche/Developments/BurnsideCountingOrbits/Claim4.lean
+    declaration: Arche.Developments.BurnsideCountingOrbits.Claim4.certificate
+    scope: >-
+      All three parts, for every finite group and every finite set, also the empty one, with the weights as rational
+      numbers: the weights 1/m in the orbit of any point add up to 1, all weights together to the number of orbits,
+      and the weight of x is |G_x| / |G|.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

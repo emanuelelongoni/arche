@@ -1,0 +1,36 @@
+id: cat.natural.equivalence-keeps
+kind: statement
+cluster: cat-natural
+status: draft
+title: What an equivalence keeps
+gist: Everything that is said with arrows and without equality of objects is the same on both sides of an equivalence.
+body: |-
+  Let $F:\mathcal C\to\mathcal D$ be an equivalence of categories, let $A$ and $B$ be objects of $\mathcal C$ and let $f:A\to B$ be an arrow.
+
+  (a) $f$ is an isomorphism if and only if $F(f)$ is one. Moreover $A\cong B$ if and only if $F(A)\cong F(B)$.
+
+  (b) $f$ is monic if and only if $F(f)$ is monic, and $f$ is epic if and only if $F(f)$ is epic.
+
+  (c) $A$ is initial if and only if $F(A)$ is initial, and $A$ is terminal if and only if $F(A)$ is terminal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.equivalence
+  capability: read
+  reason: Know that an equivalence is full, faithful and essentially surjective.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part (b) speaks of monic arrows.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Part (b) speaks of epic arrows.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Part (c) speaks of initial and terminal objects.
+relations:
+- relation: contrasts-with
+  target: cat.natural.preserves
+  reason: An arbitrary functor keeps isomorphisms, and need not keep monic arrows or tell apart objects that are
+    not isomorphic.

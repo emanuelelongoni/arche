@@ -1,0 +1,33 @@
+# What a functional without a factor does, and why. Every strut is a true dependence: what stands lower is used by what
+# stands higher.
+alt: >-
+  Two statements drawn as one body. Ground: the map respects sums and multiples. On it rests the middle part: if there is no factor, there are vectors as short as you like with the value 1. From this part rise the two statements: the map is
+  not continuous at 0, and the solutions come close to every point. The second also rests on the ground directly.
+caption: 'For a functional without a factor. Each part rests on those from which a neck leads up to it. Both statements use the same short vectors.'
+height: {wide: 480, narrow: 540}
+ground: {wide: 345, narrow: 390}
+rooms:
+  jump:
+    text: 'The map is not<br>continuous at $0$'
+    wide: [25, 60, 34, 104]
+    narrow: [25, 62, 46, 108]
+    tone: goal
+  dense:
+    text: 'The solutions come<br>close to every point'
+    wide: [75, 60, 36, 104]
+    narrow: [75, 62, 46, 108]
+    tone: goal
+  short:
+    text: 'No factor: vectors<br>as short as you like<br>with the value $1$'
+    wide: [28, 230, 38, 116]
+    narrow: [28, 256, 50, 120]
+  root:
+    text: 'Sums go to sums,<br>multiples to multiples'
+    wide: [50, 425, 38, 108]
+    narrow: [50, 480, 54, 110]
+    tone: ground
+struts:
+  - [short, jump, 14, 0]
+  - [short, dense, 14, 20]
+  - [root, short, 14, -20]
+  - [root, dense, 14, 20]

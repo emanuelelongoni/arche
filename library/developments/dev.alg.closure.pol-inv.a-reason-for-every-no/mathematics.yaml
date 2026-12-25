@@ -1,0 +1,68 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    On {0,1}: no operation composed from the projections, minimum and maximum equals 1 - x, for all of them preserve the relation <=. No operation composed from the
+    projections and x + y + z modulo 2 equals the minimum of two, for they preserve the set of the rows (a,b,c,d) with even sum, and the minimum does not.
+  lean:
+    path: lean/Arche/Developments/ReasonForEveryNo/Claim1.lean
+    declaration: Arche.Developments.ReasonForEveryNo.Claim1.certificate
+    scope: 'All parts of the claim, for compositions with any number of places; “not” of any variable and the minimum of any two different variables are covered.
+      Also proved: turning on a switch never turns off a lamp built from minimum and maximum, but can turn off the lamp of the second gate, and this gate gives 1
+      exactly if one or all three wires have 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A reason that is always there"'
+  claim: >-
+    Let A be a finite nonempty set, some operations on A given, and C the set of all operations that can be composed from them and the projections. If an operation
+    f with n >= 1 places is not in C, then there is a relation with |A|^n places that all given operations preserve and f does not. For A = {0,1} and minimum and
+    maximum the operations with two places in C are exactly x, y, min and max.
+  lean:
+    path: lean/Arche/Developments/ReasonForEveryNo/Claim2.lean
+    declaration: Arche.Developments.ReasonForEveryNo.Claim2.certificate
+    scope: 'The whole claim, by the argument of the page, for every finite nonempty set and any family of given operations, finite or infinite, constants without
+      places included. Also proved: an operation with n ≥ 1 places can be composed exactly if it preserves every relation that the given ones preserve, and the four
+      rows of the table for minimum and maximum.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"On an infinite set one can be deceived"'
+  claim: >-
+    On the natural numbers let G be the set of all maps g with one place that move only finitely many numbers. Compositions of maps in G lie in G, and a -> a+1 is
+    not in G. For each k, every relation with k places that all g in G preserve is preserved by a -> a+1.
+  lean:
+    path: lean/Arche/Developments/ReasonForEveryNo/Claim3.lean
+    declaration: Arche.Developments.ReasonForEveryNo.Claim3.certificate
+    scope: 'All parts of the claim, for relations with any number k of places, by the argument of the page. Also proved: a ↦ a + 1 is not composed from these maps
+      and the projections, whatever the composition is.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "Three colours"
+  claim: >-
+    The maps f from {0,1,2} x {0,1,2} to {0,1,2} such that a different from a' and b different from b' give f(a,b) different from f(a',b') are exactly the 12 maps
+    p(x) and p(y) with p a permutation of {0,1,2}.
+  lean:
+    path: lean/Arche/Developments/ReasonForEveryNo/Claim4.lean
+    declaration: Arche.Developments.ReasonForEveryNo.Claim4.certificate
+    scope: 'The whole claim, with the steps of the solution: cells with one colour lie in one line, there are exactly three of them, they fill a row or a column,
+      and the three lines are all rows or all columns. The remark on colouring maps with three colours is not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

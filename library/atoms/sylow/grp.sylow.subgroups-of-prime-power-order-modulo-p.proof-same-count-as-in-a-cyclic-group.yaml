@@ -1,0 +1,123 @@
+id: grp.sylow.subgroups-of-prime-power-order-modulo-p.proof-same-count-as-in-a-cyclic-group
+kind: proof
+cluster: sylow
+status: draft
+title: The same count as in a cyclic group
+gist: A count of subsets determines the number of subgroups modulo p from the order of the group alone, so the answer
+  can be read in a cyclic group.
+body: |-
+  *The idea*
+
+  Let $G$ translate its subsets with $p^k$ elements. How many such subsets there are depends only on the number of elements of $G$, and not on its multiplication. We shall see that this number determines $s_k(G)$ modulo $p$. So all groups with the same number of elements have the same $s_k$ modulo $p$. One of them is cyclic, and there $s_k = 1$.
+
+  *The argument*
+
+  Put $N = |G|$ and $q = p^k$. Let $\Omega$ be the set of subsets of $G$ with $q$ elements. $G$ acts on $\Omega$ by $g \cdot S = gS$.
+
+  *Step 1.* Let $S \in \Omega$ have the stabiliser $H$. Then $|H|$ divides $q$, and $|H| = q$ exactly if $S$ is a right coset of a subgroup of order $q$. In that case the subgroup is $H$. This is [[grp.sylow.stabiliser-of-a-subset]]: $S$ is a union of right cosets of $H$, and it is a single one if $|H| = |S|$.
+
+  *Step 2.* Exactly $\frac Nq\,s_k(G)$ members of $\Omega$ have a stabiliser of order $q$. By Step 1 they are the right cosets of the subgroups of order $q$. Each subgroup $H$ of order $q$ has $\frac Nq$ right cosets. Different subgroups have no right coset in common, because the subgroup is the stabiliser of its coset.
+
+  *Step 3.* The other members of $\Omega$ lie in orbits whose sizes are multiples of $p \cdot \frac Nq$. If the stabiliser of $S$ has order $p^j$ with $j < k$, then by [[grp.actions.orbit-stabiliser-finite-count]] the orbit has $\frac N{p^j} = p^{k-j} \cdot \frac Nq$ elements.
+
+  *Step 4.* For every group $G$ with $N$ elements,
+
+  $$\binom Nq \equiv \frac Nq\,s_k(G) \pmod{p \cdot \tfrac Nq} .$$
+
+  Count the members of $\Omega$: Step 2 counts those with a stabiliser of order $q$, and by Step 3 the others contribute a multiple of $p \cdot \frac Nq$.
+
+  *Step 5.* We have $s_k(G) \equiv 1 \pmod p$. Let $C$ be a cyclic group with $N$ elements. The congruence of Step 4 holds for $C$ too, with the same left side. So $\frac Nq\,s_k(G) \equiv \frac Nq\,s_k(C)$ modulo $p \cdot \frac Nq$, and division by $\frac Nq$ gives $s_k(G) \equiv s_k(C) \pmod p$. A cyclic group has exactly one subgroup of each order that divides $N$ ([[grp.foundations.subgroups-of-cyclic]]). So $s_k(C) = 1$. $\blacksquare$
+
+  *Remarks*
+
+  The number $\binom Nq$ is never computed. It is a messenger between two groups. In [[grp.sylow.existence.proof-wielandt-subsets]] the same action is used, but there the binomial coefficient is worked out first, in [[grp.sylow.binomial-congruence]]. One of the proofs of that lemma also counts in a cyclic group.
+
+  The proof by rotation of tuples ([[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]) has the same plan. The number of tuples $(x_1, \dots, x_p)$ with product $e$ is $N^{p-1}$ and so depends only on $N$, and modulo $p$ it is the number of solutions of $x^p = e$.
+
+  Modulo $p^2$ the number is not determined by $N$. For $p = 2$ the cyclic group with four elements has one subgroup of order $2$, and the other group with four elements has three.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.sylow.binomial-congruence
+proves: grp.sylow.subgroups-of-prime-power-order-modulo-p
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: What a stabiliser can be
+  output: $|H|$ divides $q$, and $|H| = q$ exactly if $S$ is a right coset of a subgroup of order $q$, which is
+    then $H$.
+- id: s2
+  title: Count the cosets of the wanted subgroups
+  output: Exactly $\frac Nq\,s_k(G)$ members of $\Omega$ have a stabiliser of order $q$.
+  after:
+  - s1
+- id: s3
+  title: The other orbits
+  output: The other members of $\Omega$ lie in orbits whose sizes are multiples of $p \cdot \frac Nq$.
+  after:
+  - s1
+- id: s4
+  title: One congruence for all groups of this size
+  output: $\binom Nq \equiv \frac Nq\,s_k(G)$ modulo $p \cdot \frac Nq$ for every group $G$ with $N$ elements.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Read the answer in a cyclic group
+  output: $s_k(G) \equiv 1 \pmod p$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: Subsets and orbits are counted.
+- hypothesis: p is a prime
+  used_in:
+  - s3
+  note: A proper divisor of p^k is p^j with j < k, so the other orbits carry one more factor p.
+- hypothesis: p^k divides |G|
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+  note: The number N/q is a whole number, and the cyclic group has a subgroup of order p^k.
+requires:
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: It bounds the stabiliser of a subset and says when the bound is reached.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives the sizes of the orbits.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has one subgroup of each order, which is the value that all groups share.
+relations:
+- relation: illuminates
+  target: grp.sylow.existence.proof-wielandt-subsets
+  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups and not
+    only that there is one.
+- relation: illuminates
+  target: x.grp.sylow.existence.19
+  reason: It is the theorem of that problem, whose solution already compares with a cyclic group; here the value
+    of the binomial coefficient is not needed.
+lean:
+  path: lean/Arche/Lessons/Sylow/SameCountAsCyclic.lean
+  declaration: Arche.Lessons.Sylow.SameCountAsCyclic.sameCountAsCyclic
+  scope: For every finite group G, prime p and k with p^k dividing |G|, the number of subgroups of order p^k is
+    1 modulo p, and there is such a subgroup. The five steps of the prose are followed, with the congruence of Step
+    4 proved for an arbitrary finite group (oneCongruence) and then applied to G and to Z/N; the value of the binomial
+    coefficient is not computed. The last remark, one subgroup of order 2 in the cyclic group of order 4 against
+    three in the other, is cyclicFour and fourGroup; the remark on tuples and the special cases listed in the statement
+    are not formalised.

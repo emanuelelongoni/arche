@@ -1,0 +1,24 @@
+id: alg.structures.homomorphisms
+kind: statement
+cluster: alg-structures
+status: draft
+title: What homomorphisms carry
+gist: Maps that respect all operations can be composed and inverted, and they carry subalgebras forwards and backwards.
+body: |-
+  Let $A$, $B$ and $C$ be algebras of one signature, and let $f,g:A\to B$ and $h:B\to C$ be homomorphisms.
+
+  (a) The identity map of $A$ and the composite $hf$ are homomorphisms. If $f$ is bijective, its inverse $B\to A$ is a homomorphism. Then $f$ is called an *isomorphism*, and $A$ and $B$ are *isomorphic*, $A\cong B$.
+
+  (b) If $U$ is a subalgebra of $A$, its image $f(U)$ is a subalgebra of $B$. If $V$ is a subalgebra of $B$, its inverse image $f^{-1}(V)$ is a subalgebra of $A$.
+
+  (c) The intersection of a family of subalgebras of $A$ is a subalgebra of $A$. For the empty family the intersection is $A$.
+
+  (d) The set $\{a\in A:f(a)=g(a)\}$ is a subalgebra of $A$. So if $f$ and $g$ agree on a subset $S$ and the only subalgebra that contains $S$ is $A$, then $f=g$. For instance, a homomorphism from the group $\mathbb Z$ is known as soon as its value at $1$ is known.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Use the definitions of an algebra, a homomorphism and a subalgebra; everything here is read off from them.

@@ -1,0 +1,188 @@
+owner: dev.alg.closure.models-laws.two-lists
+piles:
+- name: list
+  title: Does the law hold?
+  show: 2
+  place: after the comparison with the guess
+  note: '*Bring everything to one side.* In a commutative group every law can be written as $kx + my + \dots = 0$. Then
+    test each letter for itself, with $0$ for the others.'
+  items:
+  - id: dev.alg.closure.models-laws.two-lists/laws-of-four-rotations
+    marks: {purpose: laws-of-a-cyclic-group, capability: apply, about: [alg.closure.eg-order-four], needs: [], world: remainders,
+      load: 1, belief: A law with many letters is stronger.}
+    form: choice
+    many: true
+    question: Which of these laws hold in $\mathbb{Z}/4$, the remainders modulo $4$ with addition, for all values of $x$
+      and $y$?
+    options:
+    - $6x = 2x$
+    - $3x = -x$
+    - $2x = 0$
+    - $2x + 2y = 0$
+    - $5x + 2y = x - 2y$
+    notes:
+    - ''
+    - ''
+    - Put $x = 1$.
+    - Put $x = 1$ and $y = 0$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'On one side they read $4x = 0$, $4x = 0$, $2x = 0$, $2x + 2y = 0$ and $4x + 4y = 0$. In the third and
+      the fourth put $x = 1$ and $y = 0$: the value is $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoLists.lean
+      declaration: Arche.Drills.Items.TwoLists.laws_of_four_rotations
+      scope: The first, second and fifth laws hold in Z/4 and the other two do not. In every commutative group the three
+        are equivalent to 4x = 0, 4x = 0 and 4x + 4y = 0. With x = 1 and y = 0 the third and the fourth have the value 2,
+        which is not 0.
+  - id: dev.alg.closure.models-laws.two-lists/smallest-multiple
+    marks: {purpose: laws-of-a-cyclic-group, capability: apply, about: [alg.closure.eg-order-four], needs: [], world: remainders,
+      load: 1, belief: The number of elements is the smallest multiple.}
+    form: numbers
+    question: What is the smallest $k \ge 1$ for which the law $kx = 0$ holds in the group? In a product one adds in each
+      component.
+    rows:
+    - $\mathbb{Z}/4 \times \mathbb{Z}/6$
+    - $\mathbb{Z}/2 \times \mathbb{Z}/2$
+    - $\mathbb{Z}/3 \times \mathbb{Z}/9$
+    answer:
+    - 12
+    - 2
+    - 9
+    explanation: 'The law must hold in each component. In $\mathbb{Z}/n$ it holds exactly when $n$ divides $k$. So $k$ is
+      the least common multiple: of $4$ and $6$, of $2$ and $2$, of $3$ and $9$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoLists.lean
+      declaration: Arche.Drills.Items.TwoLists.smallest_multiple
+      scope: The numbers 12, 2 and 9 are the smallest. In general the law holds in a product of two groups Z/m and Z/n exactly
+        if it holds in both, it holds in Z/n exactly if n divides k, and the smallest k is the least common multiple.
+- name: sides
+  title: Two directions
+  show: 2
+  place: after the remark on classes described by laws
+  note: '*More on one side, less on the other.* To see whether an algebra satisfies the laws, look at the laws themselves,
+    or try to build it.'
+  items:
+  - id: dev.alg.closure.models-laws.two-lists/there-and-back-for-laws
+    marks: {purpose: laws-and-models, capability: recognise, about: [alg.closure.models-laws], needs: [], world: any, load: 2,
+      belief: A set of laws contains all that hold in its models.}
+    form: choice
+    many: true
+    question: Fix some operation symbols and infinitely many variables. For a class $\mathcal K$ of algebras let $\operatorname{Id}(\mathcal
+      K)$ be the set of all laws that hold in all members of $\mathcal K$. For a set $E$ of laws let $\operatorname{Mod}(E)$
+      be the class of all algebras in which all laws in $E$ hold. What is always true?
+    options:
+    - if $\mathcal K \subseteq \mathcal K'$, then $\operatorname{Id}(\mathcal K') \subseteq \operatorname{Id}(\mathcal K)$
+    - if $E \subseteq E'$, then $\operatorname{Mod}(E) \subseteq \operatorname{Mod}(E')$
+    - $\mathcal K \subseteq \operatorname{Mod}(\operatorname{Id}(\mathcal K))$
+    - $\operatorname{Id}(\operatorname{Mod}(\operatorname{Id}(\mathcal K))) = \operatorname{Id}(\mathcal K)$
+    - $\operatorname{Id}(\operatorname{Mod}(E)) = E$
+    notes:
+    - ''
+    - More laws are harder to satisfy.
+    - ''
+    - ''
+    - Take one law and look for something that follows.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'More algebras never have more laws in common, and more laws never have more models. Every algebra in $\mathcal
+      K$ satisfies the laws of $\mathcal K$. And asking a third time brings nothing new. But $\operatorname{Id}(\operatorname{Mod}(E))$
+      also contains what follows from $E$: if $E$ consists only of $xy \approx yx$, then $(xy)z \approx z(xy)$ belongs to
+      it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoLists.lean
+      declaration: Arche.Drills.Items.TwoLists.there_and_back_for_laws
+      scope: 'The first, third and fourth options are true for all operation symbols, every infinite set of variables and
+        every class of algebras, which may be empty. The second and the fifth fail for one operation with two places. Also
+        proved: more laws have fewer models, Id(Mod(E)) contains all that can be derived from E, and for E = {xy ≈ yx} it
+        contains (xy)z ≈ z(xy), which is not in E.'
+  - id: dev.alg.closure.models-laws.two-lists/built-from-six
+    marks: {purpose: laws-and-models, capability: apply, about: [alg.closure.models-laws], needs: [], world: groups, load: 2,
+      belief: Every group whose size is built from the primes 2 and 3 can be reached.}
+    form: choice
+    many: true
+    question: Which of these groups are isomorphic to an image of a subgroup of a product of copies of $\mathbb{Z}/6$?
+    options:
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z}/3 \times \mathbb{Z}/3$
+    - $\mathbb{Z}/4$
+    - $\mathbb{Z}/12$
+    - $\mathbb{Z}/6 \times \mathbb{Z}/2$
+    - the group of the permutations of three things
+    notes:
+    - ''
+    - ''
+    - Calculate $6 \cdot 1$.
+    - Calculate $6 \cdot 1$.
+    - ''
+    - Is it commutative?
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: These are exactly the groups that satisfy all laws of $\mathbb{Z}/6$, that is, the commutative groups with
+      $6x = 0$ for all $x$. In $\mathbb{Z}/4$ and $\mathbb{Z}/12$ the element $1$ violates this law. The permutations of
+      three things do not commute.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoLists.lean
+      declaration: Arche.Drills.Items.TwoLists.built_from_six
+      scope: Z/2, Z/3 × Z/3 and Z/6 × Z/2 are images of subgroups of products of copies of Z/6, with any number of factors,
+        and the other three groups are not. For every group, commutative or not, this is equivalent to satisfying all laws
+        of Z/6, and to being commutative with 6x = 0. The permutations of three things satisfy x⁶ = e, so only the missing
+        commutativity excludes them.
+- name: small
+  title: What a small group knows
+  show: 2
+  place: after the remark on the four rotations
+  note: '*Which groups satisfy all the laws?* Go both ways: look at the laws themselves, and try to build the group from
+    the given one by products, parts and images.'
+  items:
+  - id: dev.alg.closure.models-laws.two-lists/same-laws
+    marks: {purpose: generated-variety, capability: recognise, about: [alg.universal.variety], needs: [], world: groups,
+      load: 1, belief: The laws of a group determine the group.}
+    form: yesno
+    question: Two finite groups satisfy exactly the same laws. Must they be isomorphic?
+    answer: false
+    explanation: $\mathbb{Z}/2$ and $\mathbb{Z}/2 \times \mathbb{Z}/2$ satisfy the same laws. What holds in one component
+      holds in both, and the smaller group is a part of the larger one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoLists.lean
+      declaration: Arche.Drills.Items.TwoLists.same_laws
+      scope: 'The answer is no: Z/2 and Z/2 × Z/2 satisfy the same laws, in any variables, and are not isomorphic. Also
+        proved for all groups: a law that holds in two groups holds in their product, and a law that holds in a group holds
+        in its subgroups; and Z/2 is isomorphic to a subgroup of Z/2 × Z/2.'
+  - id: dev.alg.closure.models-laws.two-lists/eight-elements
+    marks: {purpose: generated-variety, capability: apply, about: [alg.universal.variety], needs: [], world: groups, load: 2,
+      belief: Only products of the given group satisfy its laws.}
+    form: numbers
+    question: How many groups with $8$ elements, up to isomorphism, satisfy all laws that hold in the given group?
+    rows:
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z}/4$
+    - $\mathbb{Z}/8$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: 'All three given groups are commutative, so only commutative groups come into question. With $8$ elements
+      there are three: $\mathbb{Z}/8$, $\mathbb{Z}/4 \times \mathbb{Z}/2$ and $\mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/2$.
+      All laws of $\mathbb{Z}/n$ hold in such a group exactly when $nx = 0$ for all $x$. For $n = 2$ this is true only for
+      the last one, for $n = 4$ for the last two, and for $n = 8$ for all.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoLists.lean
+      declaration: Arche.Drills.Items.TwoLists.eight_elements
+      scope: 'The numbers are 1, 2 and 3: in each case there is a list of that many groups with 8 elements that satisfy
+        all laws of Z/n, no two are isomorphic, and every such group is isomorphic to one of them. The three commutative
+        groups with 8 elements are proved to be all, and a group satisfies all laws of Z/n exactly if it is commutative
+        with nx = 0.'

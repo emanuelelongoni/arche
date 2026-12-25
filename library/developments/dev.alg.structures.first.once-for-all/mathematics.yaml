@@ -1,0 +1,146 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    On Z/12 the map x -> 3x has exactly the values 0, 3, 6, 9, each at three elements, and it respects addition. On the numbers 0,...,20 with "the smaller" and "the
+    larger" of two numbers let g(x) = 0 for x <= 9, 1 for 10 <= x <= 14, 2 for x >= 15. Then g is a homomorphism onto the chain 0 < 1 < 2, and its classes have 10,
+    5 and 6 elements.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim1.lean
+    declaration: Arche.Developments.OnceForAll.Claim1.certificate
+    scope: All parts of the claim. The two maps are stated as homomorphisms of algebras, the first for addition, change of sign and 0, the second for "the smaller"
+      and "the larger". The classes of the second are proved to be exactly 0 to 9, 10 to 14 and 15 to 20, with 10, 5 and 6 elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on the exam, "both have passed or both have failed"
+  claim: >-
+    On the numbers 0,...,20 with "the smaller" and "the larger" the map that sends x to 1 if x >= 10 and to 0 otherwise is a homomorphism onto the chain 0 < 1 and
+    its kernel has the classes 0,...,9 and 10,...,20. So the quotient is isomorphic to the chain with two elements.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim2.lean
+    declaration: Arche.Developments.OnceForAll.Claim2.certificate
+    scope: 'All parts of the claim. The isomorphism sends the class of x to the value at x, and it is obtained as the page says: from a homomorphism that reaches
+      everything and has the right kernel.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Where the theorem ends"'
+  claim: >-
+    The map t -> (cos 2 pi t, sin 2 pi t) from [0,1) to the unit circle is continuous and bijective, and its inverse is not continuous. So its kernel is equality,
+    and the induced map from the quotient, which is [0,1), to the image is not a homeomorphism.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim3.lean
+    declaration: Arche.Developments.OnceForAll.Claim3.certificate
+    scope: 'All parts of the claim, with the usual topologies of the line and the plane and the quotient topology. Also proved: there is no homeomorphism at all between
+      the interval and the circle, because the circle is compact and the interval is not.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A part, seen through the heaps", the clock'
+  claim: >-
+    On Z/12 with addition let alpha be "same modulo 3" and B the set of the even elements. Every class of alpha contains even elements; the classes of alpha inside
+    B are {0,6}, {4,10}, {2,8}; both quotients are isomorphic to Z/3.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim4.lean
+    declaration: Arche.Developments.OnceForAll.Claim4.certificate
+    scope: 'All parts of the claim. Both isomorphisms to Z/3 send the class of an hour to its remainder modulo 3. Also proved: the union of the touched classes is
+      the whole clock.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"A part, seen through the heaps", groups'
+  claim: >-
+    Let N be a normal subgroup of a group G, alpha the congruence "same coset of N", H a subgroup. The union of the classes of alpha that meet H is the set HN of
+    all products hn, and the class of e of the relation alpha inside H is H intersected with N. H/(H cap N) is isomorphic to HN/N.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim5.lean
+    declaration: Arche.Developments.OnceForAll.Claim5.certificate
+    scope: All parts of the claim, for every group, every normal subgroup N and every subgroup H. The isomorphism is stated twice, for the congruence as in the general
+      theorem of the page, and for quotient groups, where the class of h goes to the class of h.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Dividing twice", the clock'
+  claim: >-
+    The congruences of the group Z/12 that contain "same modulo 3" are exactly "same modulo 3" and "all related"; the group Z/3 has exactly two congruences.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim6.lean
+    declaration: Arche.Developments.OnceForAll.Claim6.certificate
+    scope: 'All parts of the claim. The congruences are listed as relations and counted, and the heap of 0 is {0, 3, 6, 9} or everything, as the page argues. Also
+      proved: the quotient of the clock by "same modulo 3" is isomorphic to Z/3 and has exactly two congruences, by the theorem on the congruences of a quotient.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem "No keys at all"
+  claim: >-
+    For a map f: X -> Y of sets the classes of f(x) = f(x') correspond one to one to the values of f. If an equivalence relation alpha on a set has exactly three
+    classes, there are exactly five equivalence relations that contain alpha.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim7.lean
+    declaration: Arche.Developments.OnceForAll.Claim7.certificate
+    scope: 'All parts of the claim, for sets of any size, the empty set included. The five equivalence relations are found through those on the three classes, which
+      are listed: all together, three ways to glue exactly two, and all apart. Also proved is the introduction of the problem on algebras without keys.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "Polynomials that vanish at two places"
+  claim: >-
+    Let V = R[x]. The linear map p -> (p(1), p(2)) from V to R^2 is onto, 2 - x goes to (1,0), x - 1 to (0,1), its kernel is U = {p : p(1) = p(2) = 0}; so V/U is
+    isomorphic to R^2 and the classes of 2 - x and x - 1 are a basis of V/U. The same for p -> (p(1), p'(1)), where 1 goes to (1,0) and x - 1 to (0,1).
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim8.lean
+    declaration: Arche.Developments.OnceForAll.Claim8.certificate
+    scope: All parts of the claim, for both maps. The isomorphism sends the class of a polynomial to its two values, and two polynomials have the same values exactly
+      when their difference lies in U.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "Find the quotient"
+  claim: >-
+    On the group of non-zero complex numbers: z -> |z| is a homomorphism onto the positive real numbers with kernel relation |z| = |w|; z -> z/|z| is a homomorphism
+    onto the circle |z| = 1, and z/|z| = w/|w| iff z = r w for a real r > 0; z -> z^2 is a homomorphism onto the whole group, and z^2 = w^2 iff z = w or z = -w. So
+    the three quotients are isomorphic to the positive reals, the circle, and the group itself.
+  lean:
+    path: lean/Arche/Developments/OnceForAll/Claim9.lean
+    declaration: Arche.Developments.OnceForAll.Claim9.certificate
+    scope: All parts of the claim. Each of the three relations is proved to be a congruence of the group with its product, inverse and 1, and each isomorphism sends
+      the class of z to the value of the map at z.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

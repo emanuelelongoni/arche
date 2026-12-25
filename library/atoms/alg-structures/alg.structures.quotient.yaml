@@ -1,0 +1,28 @@
+id: alg.structures.quotient
+kind: statement
+cluster: alg-structures
+status: draft
+title: When the classes form an algebra
+gist: An equivalence relation can be divided out exactly if related inputs give related outputs, and this may be
+  tested in one place at a time.
+body: |-
+  Let $A$ be an algebra, let $\alpha$ be an equivalence relation on the set $A$, and let $\pi:A\to A/\alpha$, $\pi(a)=[a]$, be the map to the set of classes.
+
+  (a) The set $A/\alpha$ can be made into an algebra such that $\pi$ is a homomorphism if and only if $\alpha$ is a congruence. The operations are then determined:
+  $$s([a_1],\ldots,[a_n])=[s(a_1,\ldots,a_n)].$$
+
+  (b) $\alpha$ is a congruence if and only if the following holds for each symbol $s$ with $n\ge1$ places and each place $i$: if $a\mathrel\alpha b$, then
+  $$s(c_1,\ldots,c_{i-1},a,c_{i+1},\ldots,c_n)\mathrel\alpha s(c_1,\ldots,c_{i-1},b,c_{i+1},\ldots,c_n)$$
+  for all elements $c_j$ of $A$ in the other places.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use the definition of a congruence and of the algebra of its classes.
+relations:
+- relation: generalises
+  target: grp.order.well-defined-operation
+  reason: There the algebra has a single operation with two places.

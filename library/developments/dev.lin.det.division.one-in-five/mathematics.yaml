@@ -1,0 +1,96 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Put the right side into a column"
+  claim: For integers b1, b2 there are integers x, y with 3x + y = b1 and x + 2y = b2 if and only if 5 divides 2 b1 - b2. If 5 divides 2 b1 - b2, it divides
+    3 b2 - b1. For every b1, exactly one of any five consecutive integers b2 passes the test. For (4,3) x = y = 1 is a solution, and for (1,0) the only
+    rational solution is x = 2/5, y = -1/5.
+  lean:
+    path: lean/Arche/Developments/OneInFive/Claim1.lean
+    declaration: Arche.Developments.OneInFive.Claim1.certificate
+    scope: The whole claim. The five consecutive integers are m, ..., m+4 for an arbitrary integer m. That the share of the right sides is one in five is
+      stated only in this form, not as a limit or a probability.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"All right sides at once"'
+  claim: The adjugate of (3 1; 1 2) is (2 -1; -1 3). Modulo 7 the matrix (3 1; 1 2) has the inverse (6 4; 4 2). For a square matrix A over a commutative
+    ring, the matrix C for which entry i of C b is the determinant of A with column i replaced by b, for all b, is the adjugate, and C A = A C = (det A)
+    1.
+  lean:
+    path: lean/Arche/Developments/OneInFive/Claim2.lean
+    declaration: Arche.Developments.OneInFive.Claim2.certificate
+    scope: The whole claim, for every commutative ring and matrices indexed by any finite set. The adjugate is Mathlib's; that its entries are signed smaller
+      determinants belongs to the atom lin.exterior.adjugate and is not repeated here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What is sent to zero?", examples and size two'
+  claim: Modulo 5 the matrix (3 1; 1 2) sends (1,2) to 0. Modulo 6 multiplication by 2 sends 3 to 0. If r is not 0 and r det A = 0 for A = (a b; c d) over
+    a commutative ring, and r a or r b is not 0, then x = r(-b, a) is not 0 and A x = 0.
+  lean:
+    path: lean/Arche/Developments/OneInFive/Claim3.lean
+    declaration: Arche.Developments.OneInFive.Claim3.certificate
+    scope: The whole claim, the last part for every commutative ring. It is also shown that (1,2) is not 0 modulo 5, and that 2 and 3 are not 0 modulo 6.
+      The case in which r times every entry is 0, and larger matrices, are not part of this claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What is sent to zero?", the table'
+  claim: 'Let A be an n by n matrix, n >= 1, over a commutative ring R with 1 not 0. Exactly one of three holds: det A is invertible, or r det A = 0 for
+    some r not 0, or neither. In the first case x -> Ax is bijective, in the second it is not injective, in the third it is injective and not surjective.
+    Over a field the third case does not occur. Over the integers the three cases are det A = 1 or -1, det A = 0, and all others.'
+  lean:
+    path: lean/Arche/Developments/OneInFive/Claim4.lean
+    declaration: Arche.Developments.OneInFive.Claim4.certificate
+    scope: The whole claim, for every commutative ring with 1 not 0 and every size n >= 1. The step from r det A = 0 to a nonzero column that is sent to
+      0 comes from the certificate of lin.volume.kernel.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"When vectors form a basis"'
+  claim: (3,1) and (1,2) are linearly independent over the integers and not a basis of Z^2. For a real vector space of dimension n >= 1, call two bases
+    equivalent if the determinant of one with respect to the other is positive. This is an equivalence relation with exactly two classes, and two bases
+    are equivalent if and only if some volume other than 0 has the same sign on both, and if and only if every volume other than 0 has.
+  lean:
+    path: lean/Arche/Developments/OneInFive/Claim5.lean
+    declaration: Arche.Developments.OneInFive.Claim5.certificate
+    scope: The whole claim, for ordered bases of n vectors in any real vector space of dimension n >= 1. Two bases are equivalent if Mathlib's determinant
+      of the second in the coordinates of the first is positive. Pictures of left and right turns are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "An empty parallelogram"
+  claim: Let v, w be integer vectors in the plane with D = det(v,w) not 0. The set of s v + t w with s, t in [0,1] contains no integer points except 0,
+    v, w, v+w if and only if D = 1 or D = -1. det((1000,1),(999,1)) = 1. For integers a, b there are integers c, d with ad - bc = 1 or -1 if and only if
+    a and b have no common divisor other than 1 and -1.
+  lean:
+    path: lean/Arche/Developments/OneInFive/Claim6.lean
+    declaration: Arche.Developments.OneInFive.Claim6.certificate
+    scope: The whole claim. The points s v + t w are taken with real s and t from 0 to 1. It is also shown that the vector (1000,1) has a length greater
+      than 1000.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

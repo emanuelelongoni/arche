@@ -1,0 +1,24 @@
+id: set.numbers.recursion
+kind: statement
+cluster: set-numbers
+status: draft
+title: Definition by recursion
+gist: A first value and a rule for passing to the next value fix a sequence completely.
+body: |-
+  Let $N$ be a set with an element $0$ and a map $s:N\to N$ that satisfy the Dedekind–Peano postulates. Let $Y$ be a set, $c\in Y$, and let $g:N\times Y\to Y$ be a map. Then there is exactly one map $r:N\to Y$ with
+  $$r(0)=c\qquad\text{and}\qquad r(s(n))=g(n,r(n))\quad\text{for all }n\in N.$$
+
+  *Example.* For $Y=N$, $c=1$ and $g(n,y)=(n+1)\cdot y$, where sum and product are the usual ones, the map $r$ sends $0$ to $1$ and every $n\ge1$ to the product $1\cdot2\cdots n$. The dots mean this theorem.
+
+  *What it is for.* The equations tell how to compute $r(n)$ one step after the other. The theorem says that this gives a map, defined at all numbers at once.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.numbers.postulates
+  capability: read
+  reason: The numbers are given by zero, the successor and the postulates.
+- atom: set.maps.pairs
+  capability: read
+  reason: The rule for the next value depends on a pair.

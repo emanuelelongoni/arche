@@ -2,9 +2,13 @@ id: cat.cancel.mono
 kind: definition
 cluster: cat-cancel
 status: draft
+title: Monomorphisms
+gist: An arrow is monic if it can be cancelled when it is applied last.
 body: |-
-  An arrow f : A → B is monic (a monomorphism) if, for every object X and g, h :
-  X → A, the equation f ∘ g = f ∘ h implies g = h.
+  An arrow $f:A\to B$ of a category is *monic*, or a *monomorphism*, if for every object $X$ and all arrows $g,h:X\to A$
+  $$f\circ g=f\circ h\quad\text{implies}\quad g=h.$$
+
+  So different arrows into $A$ remain different after $f$. The definition speaks of all objects $X$, and it does not speak of elements. That is why it makes sense in categories whose objects have no elements.
 source:
   path: library/sources/S.p084-087.cancel.json
   part: mono

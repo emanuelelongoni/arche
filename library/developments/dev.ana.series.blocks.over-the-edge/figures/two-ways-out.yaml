@@ -1,0 +1,43 @@
+# Two proofs that the sum of all 1/n passes every bound, and what else the longer one gives. Every strut is a true dependence.
+alt: >-
+  Two statements at the top: the sum of all 1/n passes every bound, and the sum of all 1/n^s has a value exactly for s > 1. The first rests on two parts, and each of them is enough: the sum would be larger than itself, and the test with doubled blocks. The second statement rests on the test with doubled blocks together with the fact that the powers of a positive number q have a sum with a value exactly for q < 1.
+  Below both parts lies one ground: a sum without negative terms has a value if it stays below a bound.
+caption: 'Two proofs for the statement on the left: either of the two necks below it is enough. The statement on the right needs both of its necks.'
+height: {wide: 520, narrow: 570}
+ground: {wide: 375, narrow: 410}
+rooms:
+  harmonic:
+    text: 'The sum of all $\frac1n$<br>passes every bound'
+    wide: [27, 80, 36, 104]
+    narrow: [26, 84, 44, 112]
+    tone: goal
+  powers:
+    text: 'The sum of all $\frac1{n^s}$ has<br>a value exactly for $s > 1$'
+    wide: [77, 80, 38, 104]
+    narrow: [76, 84, 45, 112]
+    tone: goal
+  larger:
+    text: 'Else it would be<br>larger than itself'
+    wide: [17, 265, 28, 100]
+    narrow: [18, 288, 33, 108]
+  blocks:
+    text: 'The terms number<br>1, 2, 4, 8, … decide'
+    wide: [52, 265, 30, 100]
+    narrow: [55, 288, 35, 108]
+  rising:
+    text: 'Below a bound<br>there is a value'
+    wide: [35, 460, 44, 104]
+    narrow: [35, 500, 50, 108]
+    tone: ground
+  geometric:
+    text: '$1 + q + q^2 + \cdots$ has a<br>value exactly for $q < 1$<br>*for positive $q$*'
+    wide: [83, 460, 32, 104]
+    narrow: [83, 500, 34, 112]
+    tone: ground
+struts:
+  - [larger, harmonic, 14, -10]
+  - [blocks, harmonic, 14, 0]
+  - [blocks, powers, 14, 0]
+  - [geometric, powers, 14, 10]
+  - [rising, larger, 14, 0]
+  - [rising, blocks, 14, 0]

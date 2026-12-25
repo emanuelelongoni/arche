@@ -1,0 +1,95 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "A sum without signs"
+  claim: For the table with the rows (1,1,0), (1,1,1), (0,1,1) exactly three permutations have the product 1, the permanent is 3 and the determinant is
+    -1.
+  lean:
+    path: lean/Arche/Developments/AllSignsPlus/Claim1.lean
+    declaration: Arche.Developments.AllSignsPlus.Claim1.certificate
+    scope: 'For the table with the rows (1,1,0), (1,1,1), (0,1,1): exactly three permutations have the product 1, namely the identity and the exchanges
+      of the first two and of the last two, and all others have the product 0. The permanent is 3 and the determinant is -1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What the signs were good for"'
+  claim: The permanent over a commutative ring is linear in each column and does not change when two columns are exchanged. For the matrix with four entries
+    1 it is 2. Adding the first column of (1 0; 0 1) to the second leaves the permanent 1, and adding the first column of (1 0; 1 1) to the second changes
+    the permanent from 1 to 3. For a square matrix of integers the permanent and the determinant are both even or both odd.
+  lean:
+    path: lean/Arche/Developments/AllSignsPlus/Claim2.lean
+    declaration: Arche.Developments.AllSignsPlus.Claim2.certificate
+    scope: Over every commutative ring and for every size, the permanent is linear in each column and does not change when two columns are exchanged. The
+      five values in the claim for matrices of size 2 are calculated. For every square matrix of integers the permanent and the determinant are both even
+      or both odd.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Signs put in by hand", the example'
+  claim: The matrix K = (1, i, 0; 1, 0, i; i, 1, 1) has the determinant -3i, and the board with two rows and three columns has exactly three tilings by
+    dominoes. 32! has 36 digits.
+  lean:
+    path: lean/Arche/Developments/AllSignsPlus/Claim3.lean
+    declaration: Arche.Developments.AllSignsPlus.Claim3.certificate
+    scope: The matrix K of the text has the entries that the rule prescribes for the squares in the order of the text, and its determinant is -3i. The set
+      of all tilings of the board with two rows and three columns has exactly three elements, and 32! has 36 digits.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The proof from memory
+  claim: If an n by n table of zeros and ones has two equal columns, then the number of permutations sigma with a_(sigma(j) j) = 1 for all j is even.
+  lean:
+    path: lean/Arche/Developments/AllSignsPlus/Claim4.lean
+    declaration: Arche.Developments.AllSignsPlus.Claim4.certificate
+    scope: 'For every n and every n by n table of zeros and ones with two equal columns in different places, the number of permutations sigma with a_(sigma(j)
+      j) = 1 for all j is even. The proof is the one without a determinant: the two persons exchange their tasks.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Two rows of any length"
+  claim: The numbers T_n of tilings of the board with two rows and n columns satisfy T_1 = 1, T_2 = 2 and T_n = T_(n-1) + T_(n-2) for n >= 3, and T_8 =
+    34. The determinant D_n of the n by n matrix with 1 on the diagonal, i directly beside it and 0 elsewhere satisfies the same rule with the same first
+    values. The determinant of the n by n matrix with i on the diagonal, 1 directly beside it and 0 elsewhere is i^n D_n.
+  lean:
+    path: lean/Arche/Developments/AllSignsPlus/Claim5.lean
+    declaration: Arche.Developments.AllSignsPlus.Claim5.certificate
+    scope: The numbers T_n count the tilings of the board with two rows and n columns as sets of dominoes. The rule and the values T_1, T_2 and T_8 are
+      proved, and the same rule with the same first values for the determinants D_n. For every n the determinant with i on the diagonal and 1 beside it
+      is i^n D_n, and D_n = T_n is its absolute value.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Signs drawn by lot"
+  claim: For an n by n table A of zeros and ones, the average of det(B)^2 over all matrices B that come from A by choosing a sign for each entry 1 is per
+    A. For A made of m blocks with four entries 1 along the diagonal, per A = 2^m, and det(B)^2 is 4^m for a share of 1/2^m of the choices and 0 for the
+    others.
+  lean:
+    path: lean/Arche/Developments/AllSignsPlus/Claim6.lean
+    declaration: Arche.Developments.AllSignsPlus.Claim6.certificate
+    scope: For every n by n table A of zeros and ones, the average of det(B)^2 over all choices of the signs is per A. For m blocks with four entries 1
+      along the diagonal, for every m, the permanent is 2^m, each det(B)^2 is 4^m or 0, and the value 4^m has the share 1/2^m of all choices.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

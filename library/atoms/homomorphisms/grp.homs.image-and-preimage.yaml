@@ -2,20 +2,26 @@ id: grp.homs.image-and-preimage
 kind: definition
 cluster: homomorphisms
 status: draft
+title: Image and preimage of a subset
+gist: Every map carries subsets forwards and backwards, and the backward direction needs no inverse; fibres and
+  unions of fibres are named from it.
 body: |-
-  Let $f : S \to T$ be any map of sets. For a subset $X \subseteq S$, the *image* of $X$ is
+  Let $f:S\to T$ be a map of sets. For a subset $A\subseteq S$ the *image* of $A$ is
+  $$f(A)=\{f(x):x\in A\}\subseteq T,$$
+  and for a subset $B\subseteq T$ the *preimage* of $B$ is
+  $$f^{-1}(B)=\{x\in S:f(x)\in B\}\subseteq S.$$
 
-  $$f(X) = \lbrace f(x) : x \in X \rbrace \subseteq T ,$$
+  The notation $f^{-1}(B)$ does not ask $f$ to be invertible. It names a subset of $S$ for every map $f$. So $f$ gives two maps between the sets of subsets: $A\mapsto f(A)$ from the subsets of $S$ to those of $T$, and $B\mapsto f^{-1}(B)$ from the subsets of $T$ to those of $S$.
 
-  and for a subset $Y \subseteq T$, the *preimage* of $Y$ is
+  *Fibres*
 
-  $$f^{-1}(Y) = \lbrace x \in S : f(x) \in Y \rbrace \subseteq S .$$
+  The *fibre* of $f$ over $t\in T$ is $f^{-1}(\{t\})$, the set of all elements with the value $t$. One often writes $f^{-1}(t)$ for it. A subset $A\subseteq S$ is a *union of fibres* if $A=f^{-1}(f(A))$. This means that an element of $S$ lies in $A$ as soon as it has the same value as some element of $A$.
 
-  The notation $f^{-1}(Y)$ does not ask $f$ to be invertible; it names a subset of $S$ for every map $f$. So $f$ gives two maps between families of subsets: $X \mapsto f(X)$ from subsets of $S$ to subsets of $T$, and $Y \mapsto f^{-1}(Y)$ from subsets of $T$ to subsets of $S$. The *fibre* of $f$ over $t \in T$ is $f^{-1}(\lbrace t \rbrace)$. For a homomorphism $f$ from a group $G$, $\operatorname{im} f = f(G)$ and $\ker f = f^{-1}(\lbrace e \rbrace)$. A subset $X \subseteq S$ is a *union of fibres* when $X = f^{-1}(f(X))$, that is, when any element of $S$ with the same value as an element of $X$ lies in $X$.
+  *For groups*
+
+  If $f$ is a homomorphism from a group $G$, then $f(G)$ is called the image of $f$ and written $\operatorname{im}f$. The fibre over the identity element is called the kernel of $f$ and written $\ker f$.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 118
   last: 128
 references: []
-title: Image and preimage of a subset
-gist: Every map carries subsets forwards and backwards, and the backward direction needs no inverse; fibres and unions of fibres are named from it.

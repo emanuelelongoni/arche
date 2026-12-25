@@ -2,8 +2,10 @@ id: cat.examples.opposite-of-sets
 kind: statement
 cluster: cat-examples
 status: draft
+title: The opposite of the category of sets
+gist: Sets with all arrows turned round are, up to equivalence, certain Boolean algebras.
 body: |-
-  **Theorem (the opposite of the category of sets).** Let $\mathsf{Set}$ be the category of the sets in a fixed universe, and $\mathsf{CABool}$ the category of the complete atomic Boolean algebras in the same universe ([[cat.examples.rings-and-boolean-algebras]], part 3). An arrow $u^\star \colon Y \to X$ of $\mathsf{Set}^{op}$ is a function $u \colon X \to Y$ ([[cat.square.opposite]]).
+  Let $\mathsf{Set}$ be the category of the sets in a fixed universe, and $\mathsf{CABool}$ the category of the complete atomic Boolean algebras in the same universe ([[cat.examples.rings-and-boolean-algebras]], part 3). An arrow $u^\star \colon Y \to X$ of $\mathsf{Set}^{op}$ is a function $u \colon X \to Y$ ([[cat.square.opposite]]).
 
   1. *Arrows.* Send a set $X$ to $\mathcal{P}(X)$ and $u^\star \colon Y \to X$ to $u^{-1} \colon \mathcal{P}(Y) \to \mathcal{P}(X)$. This keeps the direction of arrows, and it preserves identities and composites. For all sets $X$ and $Y$ it matches the arrows $Y \to X$ of $\mathsf{Set}^{op}$ one to one with all the arrows $\mathcal{P}(Y) \to \mathcal{P}(X)$ of $\mathsf{CABool}$.
   2. *Objects.* Every object of $\mathsf{CABool}$ is isomorphic in $\mathsf{CABool}$ to $\mathcal{P}(X)$ for some set $X$, namely the set of its atoms.

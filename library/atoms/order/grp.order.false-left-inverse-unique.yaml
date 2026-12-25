@@ -2,10 +2,14 @@ id: grp.order.false-left-inverse-unique
 kind: refuted-claim
 cluster: order
 status: draft
+title: There is only one way to undo an injective map
+gist: Uniqueness of the inverse needs both sides, and a left inverse is free outside the image.
 body: |-
-  **False: "a left inverse of an injective map is unique."**
+  Let $f:X\to Y$ be an injective map. If $g\circ f=\mathrm{id}_X$ and $g'\circ f=\mathrm{id}_X$ for maps $g,g':Y\to X$, then $g=g'$.
 
-  *Why it is tempting.* A two-sided inverse is unique, and the proof of that ([[grp.order.one-sided-inverses]], statement 3) looks as if it used only one side.
+  *Why it is tempting*
+
+  A two-sided inverse is unique, and the proof of this in [[grp.order.one-sided-inverses]] looks as if it used only one side.
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 416

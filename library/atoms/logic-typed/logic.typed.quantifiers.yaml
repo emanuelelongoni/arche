@@ -1,0 +1,30 @@
+id: logic.typed.quantifiers
+kind: statement
+cluster: logic-typed
+status: draft
+title: For every is a function and there is is a pair
+gist: Four laws about every and some are functions that take pairs apart and put them together.
+body: |-
+  Let $A$ be a type, and let $B(x)$ be a type for $x:A$. By the rules for dependent types there are functions in both directions between the following types.
+
+  (a) $\displaystyle\prod_{p:\sum_{x:A}B(x)}C(\pi_1p,\pi_2p)$ and $\displaystyle\prod_{x:A}\ \prod_{y:B(x)}C(x,y)$, if $C(x,y)$ is a type for $x:A$ and $y:B(x)$.
+
+  (b) $\displaystyle\prod_{x:A}\ \sum_{y:D}R(x,y)$ and $\displaystyle\sum_{f:A\to D}\ \prod_{x:A}R(x,f\,x)$, if $D$ is a type and $R(x,y)$ a type for $x:A$ and $y:D$.
+
+  (c) $\Bigl(\displaystyle\sum_{x:A}B(x)\Bigr)\to\bot$ and $\displaystyle\prod_{x:A}(B(x)\to\bot)$.
+
+  There is also a function
+
+  (d) from $\displaystyle\sum_{x:A}(B(x)\to\bot)$ to $\Bigl(\displaystyle\prod_{x:A}B(x)\Bigr)\to\bot$.
+
+  *In words.* (a) To prove something about all pairs is to prove it for all first and all second members. (b) If for every $x$ there is a $y$, then there is a function that gives it. (c) There is no example if and only if every candidate is refuted. (d) An example against $B$ shows that $B$ does not hold for all $x$.
+
+  *What is missing in (d).* The other direction would have to produce an element $x$ from the mere information that not all $B(x)$ have a proof. This information contains no element of $A$. In classical logic this step is allowed, by a proof by contradiction.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.families
+  capability: read
+  reason: The rules for the types of functions and pairs are given there.

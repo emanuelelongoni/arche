@@ -1,0 +1,49 @@
+id: set.numbers.exists.proof
+kind: proof
+cluster: set-numbers
+status: draft
+title: The smallest part that contains the start and is closed
+gist: The first four postulates are inherited, and the fifth says that no smaller part would do.
+body: |-
+  *Step 1.* The set $N$ contains $e$, and $t(x)\in N$ for every $x\in N$. Call a subset of $X$ closed if it contains $e$ and with each $x$ also $t(x)$. The set $X$ itself is closed. The element $e$ lies in all closed subsets. If $x$ lies in all of them, so does $t(x)$.
+
+  *Step 2.* Zero is not a successor, and elements with the same successor are equal. The first holds because $e$ is not a value of $t$, and the second because $t$ is injective.
+
+  *Step 3.* Induction holds in $N$. Let $A\subseteq N$ contain $e$ and with each $x$ also $t(x)$. Then $A$ is a closed subset of $X$. So $N\subseteq A$, because $N$ is the intersection of all closed subsets. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.numbers.exists
+requires:
+- atom: cat.numbers.postulates
+  capability: apply
+  reason: Each postulate is checked.
+steps:
+- id: s1
+  output: The set $N$ contains $e$, and $t(x)\in N$ for every $x\in N$.
+  title: The part is closed
+- id: s2
+  output: Zero is not a successor, and elements with the same successor are equal.
+  title: Three and four
+  after:
+  - s1
+- id: s3
+  output: Induction holds in $N$.
+  title: Induction
+  after:
+  - s1
+hypotheses:
+- hypothesis: $t$ is injective
+  used_in:
+  - s2
+- hypothesis: $e$ is not a value of $t$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Recursion.lean
+  declaration: Arche.Lessons.First.W1Numbers.Recursion.exists_numbers
+  scope: 'The whole statement: the intersection N of all closed subsets contains e, t maps N to itself, and N with
+    e and the restricted map satisfies the postulates, with the three steps of the prose. The companion numbers_of_infinite
+    draws the conclusion for a set with an injective map to itself that is not surjective. The remark that the axiom
+    of infinity cannot be proved from finite sets is not formalised.'

@@ -1,0 +1,42 @@
+# Two halves: calculating at a point, and finding a point. Every strut is a true dependence.
+alt: >-
+  At the top the mean value theorem. It rests on Rolle's theorem and on the rules for slopes, because one subtracts a line. Rolle's theorem rests on the room that says that the slope at a highest point is 0, and on the room at the bottom that says that there is a highest point. The rules, and the statement about the slope at a highest point, both rest on the other room at the bottom, a line with a small error.
+caption: 'On the left one calculates at a point that is given. On the right one finds a point. The highest point needs a line without gaps, and so does everything that stands on it. The rules do not. The two halves meet in the last step, when the car with the constant speed is subtracted.'
+height: {wide: 560, narrow: 610}
+ground: {wide: 420, narrow: 455}
+rooms:
+  mean:
+    text: 'An average slope is<br>a slope somewhere'
+    wide: [48, 80, 34, 100]
+    narrow: [48, 84, 44, 112]
+    tone: goal
+  rolle:
+    text: 'Who comes back<br>was level'
+    wide: [70, 210, 30, 96]
+    narrow: [70, 226, 40, 108]
+  rules:
+    text: 'Sum, product<br>and chain'
+    wide: [20, 340, 26, 96]
+    narrow: [20, 366, 33, 108]
+    tone: goal
+  level:
+    text: 'At the top the<br>slope is $0$'
+    wide: [54, 340, 26, 96]
+    narrow: [56, 366, 33, 108]
+  best:
+    text: 'A line and an error<br>small compared with $h$'
+    wide: [32, 500, 38, 106]
+    narrow: [29, 545, 50, 124]
+    tone: ground
+  top:
+    text: 'There is a<br>highest point'
+    wide: [84, 500, 26, 106]
+    narrow: [83, 545, 32, 124]
+    tone: ground
+struts:
+  - [best, rules, 14, 0]
+  - [best, level, 14, 0]
+  - [level, rolle, 14, 0]
+  - [top, rolle, 14, 0]
+  - [rolle, mean, 14, 0]
+  - [rules, mean, 14, 0]

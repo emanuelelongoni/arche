@@ -1,0 +1,56 @@
+id: cat.universal.eg-questions
+kind: example
+cluster: cat-universal
+status: draft
+title: Questions that one object answers
+gist: Elements, solutions of an equation, commuting pairs and subsets are all arrows from or to one object.
+body: |-
+  *Elements of a group*
+
+  The functor that sends a group $B$ to its set of elements has the universal element $(\mathbb Z,1)$. For every $b\in B$ the only homomorphism $h$ with $h(1)=b$ is $n\mapsto b^n$.
+
+  *Solutions of an equation*
+
+  Let $n\ge1$. The functor that sends a group $B$ to the set of all $b\in B$ with $b^n=e$ has the universal element $(\mathbb Z/n,\,1+n\mathbb Z)$.
+
+  *Commuting pairs*
+
+  The functor that sends a group $B$ to the set of all pairs $(b,c)$ in $B\times B$ with $bc=cb$ has the universal element $\mathbb Z\times\mathbb Z$ with the pair $((1,0),(0,1))$. The homomorphism that belongs to $(b,c)$ is $(m,n)\mapsto b^mc^n$.
+
+  *Elements of a commutative ring*
+
+  The functor that sends a commutative ring $B$ to its set of elements has the universal element $(\mathbb Z[T],T)$, where $\mathbb Z[T]$ is the ring of polynomials with integer coefficients. Homomorphisms of rings send $1$ to $1$ here. The one that belongs to $b$ replaces $T$ by $b$.
+
+  *Subsets*
+
+  The functor $\mathbf{Set}^{\mathrm{op}}\to\mathbf{Set}$ that sends a set $B$ to the set of its subsets, and a map to the forming of inverse images, has the universal element $(\{0,1\},\{1\})$. For a subset $M$ of $B$ the only map $h:B\to\{0,1\}$ with $h^{-1}(\{1\})=M$ has the value $1$ on $M$ and $0$ elsewhere.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.universal.element
+  capability: apply
+  reason: Name the universal element in each case.
+- atom: grp.free.pair-maps-out-of-z-and-z-squared
+  capability: apply
+  reason: Homomorphisms from the integers and from pairs of integers.
+parts:
+- id: elements-of-a-group
+  title: Elements of a group
+- id: solutions-of-an-equation
+  title: Solutions of an equation
+- id: commuting-pairs
+  title: Commuting pairs
+- id: elements-of-a-commutative-ring
+  title: Elements of a commutative ring
+- id: subsets
+  title: Subsets
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Questions.lean
+  declaration: Arche.Lessons.First.W3Universal.Questions.questions
+  scope: All five cases, each with a functor given on objects and arrows, existence and uniqueness of the arrow,
+    and the form of the arrow that the prose names. Groups, rings and sets lie in any one universe, so ℤ, ℤ/n, ℤ[T]
+    and {0,1} are copies in that universe, and groups are written multiplicatively. The universal property is proved
+    from the elements, not taken from Mathlib's free objects; that polynomials are determined by the coefficients
+    and T is Mathlib's.

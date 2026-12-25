@@ -1,0 +1,190 @@
+owner: dev.alg.laws.free-unique.nothing-equal-without-reason
+piles:
+- name: free
+  title: Can they be sent anywhere?
+  show: 2
+  place: after the pause on $\mathbb{Z}/2$
+  note: '*Two questions.* Can the chosen elements be sent to any elements of any algebra of the class? And does this leave
+    only one homomorphism?'
+  items:
+  - id: dev.alg.laws.free-unique.nothing-equal-without-reason/which-are-free
+    marks: {purpose: test-freeness, capability: apply, about: [alg.laws.free-algebra], needs: [], world: whole numbers,
+      load: 2, belief: An algebra is free on every set of elements that generates it.}
+    form: choice
+    many: true
+    question: An abelian group with some chosen elements is called *free* on them if for each choice of values for them,
+      in any abelian group, there is exactly one homomorphism with these values. Which of these groups with addition are
+      free on the chosen elements?
+    options:
+    - $\mathbb{Z}$ with $1$
+    - $\mathbb{Z}$ with $2$
+    - $\mathbb{Z}$ with $-1$
+    - the pairs of whole numbers with $(1, 0)$ and $(1, 1)$
+    - $\mathbb{Z}$ with $1$ and $2$
+    - the rational numbers with $1$
+    notes:
+    - ''
+    - Send $2$ to $1$ in $\mathbb{Z}$.
+    - ''
+    - ''
+    - Can the two values be chosen independently?
+    - Send $1$ to $1$ in $\mathbb{Z}$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: From $\mathbb{Z}$ the element $1$, and also $-1$, can go anywhere, and the rest follows. If $2$ in $\mathbb{Z}$
+      goes to $1$ in $\mathbb{Z}$, then $1$ would have to go to a half. For $(1, 0) \mapsto g$ and $(1, 1) \mapsto h$ take
+      $(x, y) \mapsto (x - y) g + y h$, and there is no other choice. The elements $1$ and $2$ of $\mathbb{Z}$ are not free
+      together, since the value of $2$ must be twice the value of $1$. And in $\mathbb{Q}$ the number $1$ cannot go to $1$
+      in $\mathbb{Z}$, for a half would have no value.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NothingEqual.lean
+      declaration: Arche.Drills.Items.NothingEqual.which_are_free
+      scope: 'The first, third and fourth groups are free on the chosen elements, for values in every abelian group, and
+        the other three are not, already for values in the whole numbers. Also proved are the reasons of the explanation:
+        the map (x, y) ↦ (x - y)g + yh and that it is the only one, the value of 2 as twice the value of 1, and that neither
+        2 in Z nor 1 in Q can go to 1 in Z.'
+  - id: dev.alg.laws.free-unique.nothing-equal-without-reason/what-has-been-promised
+    marks: {purpose: test-freeness, capability: apply, about: [alg.laws.free-algebra], needs: [], world: permutations, load: 2,
+      belief: A generator can always be sent anywhere.}
+    form: numbers
+    question: Let $S$ be the group of the six permutations of three things. For each of these groups with addition, to how
+      many elements of $S$ can the element $1$ be sent by a homomorphism to $S$?
+    rows:
+    - remainders modulo $2$
+    - remainders modulo $3$
+    - remainders modulo $6$
+    - the whole numbers
+    answer:
+    - 4
+    - 3
+    - 6
+    - 6
+    explanation: If $n \cdot 1 = 0$, then the value $g$ must satisfy $g^n = e$, and each such $g$ will do. In $S$ there
+      are the identity, three permutations that exchange two things, and two that move all three round. So $g^2 = e$ holds
+      for $1 + 3$ elements, $g^3 = e$ for $1 + 2$, and $g^6 = e$ for all six. In $\mathbb{Z}$ the element $1$ has promised
+      nothing. In the remainders modulo $6$ it has promised something, but $S$ cannot tell.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NothingEqual.lean
+      declaration: Arche.Drills.Items.NothingEqual.what_has_been_promised
+      scope: The four numbers. For every group, 1 in the remainders modulo n can be sent to g exactly if gⁿ = e, and 1 in
+        Z can be sent to every element. In S the three kinds of permutations are counted, with the powers that give the
+        identity. That 1 in the remainders modulo 6 has promised something is proved by a group, Z, in which it cannot go
+        to every element.
+- name: normal
+  title: What is left?
+  show: 2
+  place: after the remark on polynomials
+  note: '*Ask what an expression still remembers.* A further law may let it forget more. What it remembers in the end is
+    the normal form.'
+  items:
+  - id: dev.alg.laws.free-unique.nothing-equal-without-reason/words-with-four-letters
+    marks: {purpose: normal-form, capability: apply, about: [alg.laws.normal-forms], needs: [], world: words, load: 1, belief: Each
+        law halves the number of words.}
+    form: numbers
+    question: Take all words with exactly four letters, each of them $a$ or $b$. How many different things are left in each
+      case?
+    rows:
+    - no two different words are made equal
+    - the order of the letters does not matter
+    - neither the order nor repetitions matter
+    answer:
+    - 16
+    - 5
+    - 3
+    explanation: 'Without a law each of the $2 \cdot 2 \cdot 2 \cdot 2$ words is different. If the order does not matter,
+      a word is given by the number of times that $a$ occurs, and this is $0, 1, 2, 3$ or $4$. If repetitions do not matter
+      either, one only sees which letters occur: only $a$, only $b$, or both.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NothingEqual.lean
+      declaration: Arche.Drills.Items.NothingEqual.words_with_four_letters
+      scope: The three numbers, and what is left in each case. "The order does not matter" is proved to mean equal in all
+        commutative monoids, and "neither the order nor repetitions matter" equal in all semilattices.
+  - id: dev.alg.laws.free-unique.nothing-equal-without-reason/three-letters-and-a-law
+    marks: {purpose: normal-form, capability: apply, about: [alg.laws.normal-forms], needs: [], world: words, load: 2, belief: A
+        free algebra is always infinite.}
+    form: numbers
+    question: An operation is associative and commutative, and $1$ is a neutral element. The algebra is free on three letters
+      among all algebras with these laws and one law more. How many elements does it have, if the last law is the one given?
+    rows:
+    - $xx = x$
+    - $xx = 1$
+    - $xxx = 1$
+    answer:
+    - 8
+    - 8
+    - 27
+    explanation: An expression is given by the numbers of times $i, j, k$ that the three letters occur. With $xx = x$ one
+      only sees whether a letter occurs or not, so there are $2 \cdot 2 \cdot 2$ elements, with $1$ for "no letter". With
+      $xx = 1$ one sees whether a letter occurs an even or an odd number of times, and these are again $8$. With $xxx =
+      1$ one sees $i, j, k$ modulo $3$, so $27$. That no more becomes equal is seen from the subsets with the union and
+      from the triples of remainders modulo $2$ and modulo $3$, for these satisfy the laws.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NothingEqual.lean
+      declaration: Arche.Drills.Items.NothingEqual.three_letters_and_a_law
+      scope: For each of the three laws a free algebra on three letters exists, and every one has 8, 8 or 27 elements. In
+        each, every element is given by the numbers of times that the letters occur, and two such expressions are equal
+        exactly as the explanation says. The subsets with the union and the triples of remainders are proved to be free.
+- name: test
+  title: Put in the generators
+  show: 2
+  place: after the example with $\{x\}$, $\{y\}$, $\{z\}$
+  note: '*One test is enough.* It has to be made in the free algebra, with a different generator for each letter. Anywhere
+    else, a success may be an accident.'
+  items:
+  - id: dev.alg.laws.free-unique.nothing-equal-without-reason/true-in-all-commutative-monoids
+    marks: {purpose: test-in-free, capability: apply, about: [alg.laws.free-unique], needs: [], world: letters, load: 1,
+      belief: 'If the same letters occur on both sides, the equation holds.'}
+    form: choice
+    many: true
+    question: An operation on a set is associative and commutative and has a neutral element. Which of these equations then
+      hold for all elements $x, y, z$, whatever the set and the operation?
+    options:
+    - $(xy)(zx) = x(y(xz))$
+    - $(xy)y = x(xy)$
+    - $(xy)(xy) = (xx)(yy)$
+    - $(xy)(yz) = x(yz)$
+    - $x(yz) = z(xy)$
+    notes:
+    - ''
+    - How often does $y$ occur?
+    - ''
+    - How often does $y$ occur?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Count how often each letter occurs on both sides. In the first, third and fifth the numbers agree, and
+      then the order and the brackets do not matter. In the second there is $x y^2$ and $x^2 y$, in the fourth $x y^2 z$
+      and $x y z$. The addition of whole numbers, with $x = 1$ and $y = 2$, and $z = 0$, makes the sides different.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NothingEqual.lean
+      declaration: Arche.Drills.Items.NothingEqual.true_in_all_commutative_monoids
+      scope: 'The first, third and fifth equations hold in every commutative monoid, and the second and fourth fail for
+        the addition of whole numbers with x = 1, y = 2, z = 0. Also proved: an equation between products of three letters
+        holds in all commutative monoids exactly if each letter occurs equally often on both sides.'
+  - id: dev.alg.laws.free-unique.nothing-equal-without-reason/the-same-generator-twice
+    marks: {purpose: test-in-free, capability: recognise, about: [alg.laws.free-unique], needs: [], world: numbers, load: 2,
+      belief: One test with generators is always enough.}
+    form: yesno
+    question: The numbers $0, 1, 2, \dots$ with addition are generated by $1$, and they are the free commutative monoid
+      on this one element. You put $x = 1$ and $y = 1$ into an equation with two letters, and both sides are equal. Does
+      it follow that the equation holds for all elements $x$ and $y$ of all commutative monoids?
+    answer: false
+    explanation: It does not follow. Take $x + x + y = x + y + y$. With $x = y = 1$ both sides are $3$. With $x = 1$ and
+      $y = 0$ one gets $2$ and $1$. For an equation with two letters one needs the free algebra on *two* generators, and
+      a different one for each letter. Here these are the pairs of numbers with $(1, 0)$ and $(0, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NothingEqual.lean
+      declaration: Arche.Drills.Items.NothingEqual.the_same_generator_twice
+      scope: 'The answer is no: equality for x = y = 1 does not imply the equation in all commutative monoids, by the example
+        x + x + y = x + y + y. Also proved: the numbers 0, 1, 2, … are generated by 1 and free on it, the pairs are free
+        on (1, 0) and (0, 1), and there one test with different generators is enough for every equation with two letters.'

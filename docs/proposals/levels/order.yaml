@@ -18,7 +18,6 @@ aut/what-automorphism-without-fixed-points:
 wreath/what-symmetries-set-blocks:
   complements/twist: grp.products.hyperoctahedral uses grp.products.semidirect-product-is-a-group
   coset-actions/conjugate-subgroups: grp.products.iterated-wreath-of-cp uses grp.cosets.conjugate-subgroup
-  counting-means/when-same-number: grp.products.hyperoctahedral uses grp.order.finite-injective-iff-surjective
   cycles/how-permutation-cut-into-cycles: grp.products.centraliser-as-wreath uses grp.permutations.cycle-decomposition
   cycles/when-two-permutations-conjugate: grp.products.centraliser-as-wreath uses grp.permutations.centraliser-of-permutation
   dimension/what-equal-dimension-buy: grp.products.hyperoctahedral uses grp.linear.rank-nullity
@@ -29,6 +28,7 @@ wreath/what-symmetries-set-blocks:
   homs/isomorphism: grp.products.hyperoctahedral-centre-and-rotations uses grp.homs.isomorphism-invariants
   homs/kernels: grp.products.centraliser-as-wreath uses grp.homs.injective-iff-trivial-kernel, and 1 more
   larger-specimens/what-cube-show: grp.products.hyperoctahedral-centre-and-rotations uses grp.zoo.s4-cube
+  maps/undo: grp.products.hyperoctahedral uses grp.order.finite-injective-iff-surjective
   small-specimens/what-square-show: grp.products.hyperoctahedral-centre-and-rotations uses grp.zoo.d4-realisations
   sylow/conjugacy: grp.products.iterated-wreath-of-cp uses grp.sylow.conjugacy
   sylow/existence: grp.products.iterated-wreath-of-cp uses grp.sylow.first-facts
@@ -999,6 +999,7 @@ valuations/how-values-polynomial-bounded:
 k0/which-projective-modules-not-free:
   dedekind/which-rings-have-this-property: ring.valuations.steinitz uses ring.valuations.dedekind, and 1 more
   exact/what-exact-sequence-say: mod.exact.projective uses mod.exact.hom
+  sequences/a-way-back: mod.exact.projective uses mod.exact.split
 k0/when-vector-bundle-module:
   bundles/what-clutching-map-glue: top.bundles.projections uses top.bundles.cocycles
   bundles/where-all-bundles-come-from: top.bundles.swan uses top.bundles.complement
@@ -1031,6 +1032,7 @@ modules-first/what-modules-know-of-ring:
   exact/what-chasing-diagram-really-prove: ring.morita.theorem uses mod.exact.five
   k0/which-projective-modules-not-free: ring.morita.theorem uses mod.exact.projective
   modules-first/what-tensor-product-keep-what: ring.morita.theorem uses mod.tensor.curry
+  morita/why-matrices-have-modules-their: ring.morita.theorem uses ring.morita.progenerator
   ring-actions/what-one-element-generates: mod.first.natural uses mod.first.cyclic
 pid-modules/which-matrices-equivalent-over-integers:
   infinite-abelian/which-abelian-groups-can-always: mod.pid.solve-integers uses grp.abelian.homomorphisms-into-divisible-extend
@@ -1090,7 +1092,7 @@ galois/why-nothing-lost-either-direction:
   galois/what-all-eighth-roots-unity: fld.fixing.bounds uses fld.fixing.rows, and 1 more
 galois/what-common-all-such-reversals:
   adjoint-order/what-any-relation-between-two: cat.polarity.adjunction uses cat.polarity.dual, and 3 more
-  order-laws/what-every-closed-family-sets: cat.adjunction.posets uses grp.order.galois-adjoints-preserve-bounds, and 3 more
+  two-orders/smallest-closed-set: cat.polarity.closures uses grp.order.closure-operator, and 2 more
 group-of-equation/how-can-group-found-without:
   cycles/what-generates-symmetric-group: fld.inverse-galois.resolvent uses grp.permutations.an-generated-by-3-cycles
   fibres/equal-cosets: fld.inverse-galois.resolvent uses grp.permutations.a4-no-subgroup-of-order-6
@@ -1198,7 +1200,7 @@ ordered/what-special-about-real-numbers:
   adjoin/there-field-where-nothing-missing: logic.real.adjoin-i uses fld.galois.closure
   choice/how-many-forms-choice-appear: logic.real.closure uses grp.order.zorn
   invariants/which-polynomials-survive-every-permutation: logic.real.adjoin-i uses fld.symm.cancel-one-term
-  line-gaps/how-many-ways-can-one: ana.line.unique uses ana.line.equivalent-forms
+  numbers/filling-the-gaps: ana.line.unique uses ana.line.equivalent-forms
   ordered/what-prevents-order: logic.real.closure uses logic.real.closed
   real-algebra/which-statements-about-real-numbers: logic.real.closure uses logic.real.sturm
   separable/when-one-element-enough-generate: logic.real.closure uses fld.galois.primitive
@@ -1229,16 +1231,9 @@ extensions-modules/what-pair-extensions-add-up:
   factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.elements
   k0/which-projective-modules-not-free: mod.exact.extensions uses mod.exact.projective
 extensions-modules/what-tor-ext-continue:
-  exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 1 more
+  exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
 extensions-modules/what-common-extensions-modules-groups:
-  cocycle/what-section-fail-by: grp.extensions.split-iff-class-zero uses grp.extensions.factor-set
-  cocycle/why-coprime-orders-always-split: grp.extensions.split-iff-class-zero uses grp.extensions.normalised-cochains-compute-second-cohomology
-  extensions-modules/what-pair-extensions-add-up: mod.homological.baer-sum uses mod.exact.extensions
-  fixed-points/congruence: grp.extensions.finite-derived-finitely-generated uses grp.actions.orbit-stabiliser-index
-  homs/isomorphism: grp.extensions.equivalence-is-isomorphism uses grp.homs.inverse-of-isomorphism
-  homs/kernels: grp.extensions.equivalence-is-isomorphism uses grp.homs.injective-iff-trivial-kernel
-  index/multiply-and-meet: grp.extensions.finite-derived-finitely-generated uses grp.cosets.poincare
-  quotient-group/centralisers-and-normalisers: grp.extensions.finite-derived-finitely-generated uses grp.cosets.centraliser-is-subgroup
+  cocycle/what-section-fail-by: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
 resolutions/why-may-one-choose-any:
   k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
   ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient
@@ -1251,6 +1246,11 @@ complexes/how-total-complex-read-by:
   homs/dividing-out-the-kernel: mod.columns.match uses grp.homs.first-isomorphism, and 2 more
   homs/kernels: mod.columns.match uses grp.homs.kernel-image-subgroups, and 2 more
   quotient-group/cosets-form-a-group: mod.columns.match uses grp.cosets.quotient-group, and 3 more
+complexes/what-remains-when-only-homology-counts:
+  extensions-modules/what-tor-ext-continue: mod.homological.acyclic uses mod.exact.long
+  factorise/there-enough-objects-catch-every: mod.homological.acyclic uses cat.abelian.injectives
+  factorise/what-needed-linear-algebra-without: cat.derived.triangles uses cat.abelian.elements, and 1 more
+  local/which-properties-can-checked-at: mod.homological.acyclic uses mod.exact.flat
 spectral-sequences/what-filtered-complex-converge:
   homs/dividing-out-the-kernel: mod.columns.pages uses grp.homs.first-isomorphism, and 1 more
   homs/kernels: mod.columns.pages uses grp.homs.kernel-image-subgroups, and 1 more
@@ -1262,9 +1262,6 @@ gabriel/what-cloud-points-look-like:
   homology/why-has-boundary-no-boundary: ring.quivers.barcode uses top.simplicial.boundary
 krull-schmidt/why-local-endomorphism-rings-enough:
   factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
-morita/why-matrices-have-modules-their:
-  kill/units: ring.ideals.simple-matrices uses ring.ideals.unit
-  ring-actions/what-one-element-generates: ring.ideals.matrix-quotient uses ring.quotient.ring
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
   several/what-commuting-operators-share: grp.lie.polar uses lin.spectral.normal-commuting, and 1 more
@@ -1272,20 +1269,33 @@ lie-solvable/how-semisimplicity-tested:
   canonical/how-factors-polynomial-split-space: ring.lie.cartan uses lin.operator.jordan-chevalley
   lie-solvable/what-nilpotent-operators-share: ring.lie.cartan uses ring.lie.engel
 sl2/where-appear-without-being-invited:
+  annihilate/what-powers-nilpotent-matrix-show: ring.lie-structure.jacobson-morozov uses lin.charpoly.nilpotent-traces
   complete-reducibility/what-averaging-prove-over-what: top.haar.su-two uses top.haar.mean
   fourier-series/why-coefficients-determine-function: top.haar.su-two uses ana.fourier.unique
-  lie-solvable/how-semisimplicity-tested: ring.lie-representations.casimir uses ring.lie.cartan
+  lie-solvable/how-semisimplicity-tested: ring.lie-representations.casimir uses ring.lie.cartan, and 1 more
   measure/what-determinant-volume: top.haar.su-two uses ana.lebesgue.linear
+  sl2/what-representations: comb.order.lefschetz uses ring.lie.sl2
   spectral/which-complex-operators-have-orthonormal: top.haar.su-two uses lin.channels.spectral
 lie-classification/which-diagrams-possible:
   lie-classification/what-root-system-record: grp.root-systems.classification uses grp.root-systems.simple, and 1 more
 lie-classification/what-solids-have-with:
   characters/which-numbers-can-degrees: grp.root-systems.mckay uses grp.chars.degree-divides
   lie-classification/which-diagrams-possible: grp.root-systems.mckay uses grp.root-systems.extended
+lie-classification/how-algebra-becomes-roots:
+  canonical/how-factors-polynomial-split-space: ring.lie-structure.jordan uses lin.operator.jordan-chevalley
+  lie-classification/what-root-system-record: ring.lie-structure.serre uses grp.root-systems.cartan-matrix
+  lie-solvable/how-semisimplicity-tested: ring.lie-structure.jordan uses ring.lie.semisimple, and 1 more
+  lie-solvable/what-nilpotent-operators-share: ring.lie-structure.roots uses ring.lie.engel
+  sl2/what-representations: ring.lie-structure.roots uses ring.lie.sl2-reducible, and 1 more
 weights/what-happens-for-three-by:
+  bracket/bracket-determine-product: ring.lie-structure.highest-weight uses ring.lie-representations.enveloping, and 1 more
+  lie-classification/how-algebra-becomes-roots: ring.lie-structure.highest-weight uses ring.lie-structure.serre
   lie-solvable/how-semisimplicity-tested: ring.lie-representations.highest uses ring.lie-representations.weyl
   lie-solvable/what-nilpotent-operators-share: ring.lie-representations.highest uses ring.lie.engel
-  sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2, and 1 more
+  reflections/which-mirrors-can-meet: ring.lie-structure.highest-weight uses grp.root-systems.weyl-group, and 1 more
+  sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2, and 2 more
+  sl2/where-appear-without-being-invited: ring.lie-structure.weyl-character uses ring.lie-representations.casimir
+  tableaux/how-many-tableaux-there: ring.lie-structure.weyl-character uses comb.tableaux.jacobi-trudi
 clifford/how-sign-rule-make-rotations:
   coverings/where-coverings-come-from: ring.clifford.spin uses top.coverings.free-quotient
   form-symmetries/how-many-mirrors-symmetry-need: ring.clifford.spin uses lin.second.reflections
@@ -1309,8 +1319,7 @@ yang-baxter/how-knot-get-polynomial:
   monoidal/what-mean-for-object-have: cat.monoidal.traces uses cat.monoidal.duals
   yang-baxter/what-braiding: cat.monoidal.traces uses cat.monoidal.braided, and 1 more
 varieties/why-isomorphism-theorems-hold-everywhere:
-  homs/kernels: cat.forks.image-scheme uses grp.homs.kernel-image-subgroups, and 1 more
-  quotient-group/cosets-form-a-group: grp.order.congruence-on-group uses grp.cosets.quotient-group, and 1 more
+  maps/forget: grp.order.map-between-quotients uses grp.order.classes-equal-or-disjoint, and 2 more
 lattices/which-pictures-forbidden:
   order-laws/what-parts-quotients-order: grp.order.m3-n5-criterion uses grp.order.sublattice-and-homomorphism, and 2 more
   subgroups/generate: grp.order.modular-lattice uses grp.order.join-of-subgroups, and 1 more
@@ -1321,21 +1330,19 @@ lattices/which-lattices-have-dimension:
   order-laws/what-parts-quotients-order: grp.order.diamond-isomorphism uses grp.order.order-isomorphism, and 2 more
 arrows-first/points-see-everything:
   homs/kernels: cat.cancel.monic-groups uses grp.homs.injective-iff-trivial-kernel, and 1 more
-  uniqueness/what-end-category: cat.points.compare uses cat.quotients.initial-iso, and 1 more
 matching/how-all-limits-built-from:
   matching/what-pullback: cat.complete.finite-limits uses cat.pullback-laws.over-terminal, and 1 more
 gluing-cats/what-cost-force-agreement:
-  forgetting/when-two-objects-same: cat.coequalisers.groups uses cat.iso.concrete, and 1 more
   homs/kernels: cat.coequalisers.groups uses grp.homs.kernel-normal, and 1 more
-  varieties/why-isomorphism-theorems-hold-everywhere: cat.coequalisers.groups uses grp.order.congruence-on-group, and 1 more
+  through-maps/when-same: cat.coequalisers.groups uses cat.iso.concrete, and 1 more
 gluing-cats/what-glued-along-what:
   gluing-cats/how-all-colimits-built: cat.pushouts.corner-colimit uses cat.limits.dual, and 1 more
   gluing-cats/what-cost-force-agreement: cat.pushouts.groups uses cat.coequalisers.groups, and 1 more
 gluing-cats/how-all-colimits-built:
-  forgetting/what-turning-all-arrows-round: cat.cocomplete.few-colimits uses cat.duality.notions, and 2 more
   matching/how-all-limits-built-from: cat.cocomplete.few-colimits uses cat.complete.equaliser-of-products, and 2 more
+  through-maps/what-can-cancelled: cat.cocomplete.few-colimits uses cat.duality.notions, and 2 more
 factorise/what-image-without-elements:
-  arrows-first/what-can-cancelled: cat.factor.sets-unique uses cat.cancel.injective, and 3 more
+  through-maps/what-can-cancelled: cat.factor.sets-unique uses cat.cancel.injective, and 3 more
 factorise/what-can-ignored:
   factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
 factorise/there-enough-objects-catch-every:
@@ -1343,9 +1350,9 @@ factorise/there-enough-objects-catch-every:
   factorise/what-needed-linear-algebra-without: cat.abelian.injective-hull uses cat.abelian.elements, and 1 more
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 adjoint-order/what-any-relation-between-two:
-  order-laws/what-every-closed-family-sets: cat.adjunction.posets uses grp.order.galois-adjoints-preserve-bounds, and 4 more
+  two-orders/smallest-closed-set: cat.polarity.closures uses grp.order.closure-operator, and 3 more
 adjoint-order/where-has-this-been-met:
-  order-laws/what-every-closed-family-sets: fld.return.triple uses grp.order.closure-operator, and 1 more
+  two-orders/smallest-closed-set: fld.return.triple uses grp.order.closure-operator, and 1 more
 free-forget/what-mean-free-on-something:
   arrows-first/why-knowing-all-maps-out: cat.adjunction.four-forms uses cat.yoneda.core, and 1 more
   subgroups/generate: grp.free.free-group-needs-rank-generators uses grp.foundations.generated-by-commuting, and 1 more
@@ -1363,9 +1370,12 @@ monads/what-algebra-monad-have-with:
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck, and 1 more
 yoneda-density/what-presheaves-for:
   arrows-first/why-knowing-all-maps-out: cat.adjunction.density uses cat.yoneda.core, and 1 more
+  best-solution/one-object-answers: cat.yoneda.restricted uses cat.yoneda.hom
   free-forget/what-mean-free-on-something: cat.adjunction.cocompletion uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.cocompletion uses cat.adjunction.limits
 yoneda-density/what-best-way-extend-functor:
+  free-forget/what-mean-free-on-something: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
+  free-forget/what-right-adjoint-preserve: cat.adjunction.kan-adjoint uses cat.adjunction.limits
   induction/what-adjoint-restriction: grp.chars.frobenius uses grp.chars.induced-formula
 functions-objects/what-take-name-function:
   uniqueness/what-product-look-like-twelve: cat.exponentials.entailment uses cat.product-examples.entailment, and 2 more
@@ -1378,31 +1388,35 @@ functions-objects/which-laws-exponents-survive:
 functions-objects/why-one-diagonal-argument-prove:
   functions-objects/what-take-name-function: cat.transpose.cantor uses cat.exponentials.set, and 1 more
 toposes/what-part-object:
-  arrows-first/what-can-cancelled: cat.receipts.image uses cat.cancel.injective, and 2 more
+  through-maps/what-can-cancelled: cat.receipts.image uses cat.cancel.injective, and 3 more
 toposes/what-classifies-parts:
   matching/what-pullback: cat.classifiers.graphs uses cat.pullback.book, and 3 more
+  through-maps/what-can-cancelled: cat.classifiers.groups uses cat.cancel.monic-groups, and 1 more
   uniqueness/what-end-category: cat.classifiers.graphs uses cat.ends-examples.graph, and 3 more
 toposes/what-power-object:
   matching/what-pullback: cat.power-objects.from-classifier uses cat.pullback-laws.monic, and 2 more
   uniqueness/why-products-unique-what-sense: cat.power-objects.give-exponentials uses cat.families.regroup, and 3 more
 numbers-cat/what-natural-numbers-object:
-  arrows-first/what-can-cancelled: cat.numbers.induction uses cat.cancel.iso-criteria, and 1 more
+  through-maps/what-can-cancelled: cat.numbers.induction uses cat.cancel.iso-criteria, and 1 more
 internal/what-groups-inside-groups-turn:
   direct/in-and-out: cat.internal.groups-in-groups uses grp.products.product-universal-property
   interchange/what-happens-when-two-compositions: top.interchange.double uses top.interchange.cuts
   internal/what-group-inside-category: cat.internal.groups-in-groups uses cat.internal.set
 monoidal/what-coherence-say:
-  forgetting/when-two-categories-same: cat.monoidal.coherence uses cat.adjunction.equivalence
   internal/what-groups-inside-groups-turn: cat.monoidal.unit-endomorphisms uses top.interchange.laws
+  same-everywhere/when-categories-same: cat.monoidal.coherence uses cat.adjunction.equivalence
 monoidal/what-mean-for-object-have:
   yang-baxter/what-braiding: cat.monoidal.traces uses cat.monoidal.braided
+simplicial-cats/when-two-worlds-same-homotopy:
+  fibrations/what-homotopy-groups-know: cat.model.quillen-equivalence uses top.cells.whitehead
+  same-everywhere/when-categories-same: cat.model.homotopy-category uses cat.adjunction.equivalence
+  simplicial-cats/what-simplicial-set: cat.model.quillen-equivalence uses cat.simplicial.realisation
 truth/why-consistent-theory-have-model:
   categorical/how-one-go-back-forth: logic.models.vaught uses logic.models.dense-orders
   choice/how-many-forms-choice-appear: logic.models.boolean-ultrafilter uses grp.order.zorn
   compactness/how-large-can-models: logic.models.vaught uses logic.models.lowenheim-skolem
   truth/what-rules-proof: logic.models.completeness uses logic.models.deduction
 compactness/what-compactness-what-build:
-  canonical/there-normal-form-over-every: logic.models.ordered-groups uses mod.pid.structure
   compactness/compactness-logic-compactness-spaces: logic.models.compactness uses top.compact.ultrafilter
   compactness/how-ultraproduct-prove-again: logic.models.compactness uses logic.models.los
 compactness/how-ultraproduct-prove-again:
@@ -1417,6 +1431,9 @@ compactness/why-injective-polynomial-maps-hit:
   compactness/what-compactness-what-build: logic.models.closed-fields uses logic.models.compactness
   sizes/how-two-injections-turned-into: logic.models.closed-fields uses set.size.square
   truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
+compactness/what-finite-pieces-tell-group:
+  canonical/there-normal-form-over-every: logic.models.ordered-groups uses mod.pid.structure
+  compactness/what-compactness-what-build: logic.models.ordered-groups uses logic.models.compactness
 categorical/what-type:
   compactness/how-large-can-models: logic.types.counting uses logic.models.lowenheim-skolem, and 1 more
   compactness/what-compactness-what-build: logic.types.omitting uses logic.models.compactness, and 1 more
@@ -1427,6 +1444,9 @@ categorical/which-theories-have-one-countable:
 categorical/what-cannot-told-apart:
   compactness/what-compactness-what-build: logic.types.indiscernibles uses logic.models.compactness
   ramsey/what-happens-infinite-sets: logic.types.indiscernibles uses comb.ramsey.hypergraph
+categorical/when-one-large-size-decides:
+  compactness/how-large-can-models: logic.types.strongly-minimal uses logic.models.lowenheim-skolem
+  sizes/what-fits-into-list: logic.types.strongly-minimal uses set.size.countable-union
 definable/which-properties-finite-graphs-have:
   categorical/how-one-go-back-forth: logic.models.random-graph uses logic.models.dense-orders
   compactness/what-compactness-what-build: logic.models.zero-one uses logic.models.compactness
@@ -1446,6 +1466,9 @@ real-algebra/what-certifies-inequalities-have-no:
   ordered/what-prevents-order: logic.real.seventeen uses logic.real.orders
   ordered/what-special-about-real-numbers: logic.real.positivstellensatz uses logic.real.closure, and 1 more
   real-algebra/which-statements-about-real-numbers: logic.real.positivstellensatz uses logic.real.transfer, and 1 more
+real-algebra/what-inequalities-draw:
+  ordered/what-prevents-order: logic.real.cells uses logic.real.closed
+  real-algebra/which-statements-about-real-numbers: logic.real.cells uses logic.real.elimination
 modal/what-box-say-provability:
   modal/what-true-all-frames: logic.modal.provability uses logic.modal.bisimulation
 modal/what-box-say-space:
@@ -1472,20 +1495,29 @@ degrees/there-problems-not-help-each:
 degrees/what-makes-single-sequence-random:
   degrees/there-problems-not-help-each: logic.degrees.randomness uses logic.degrees.trees
   one-argument/what-program-not-know-about: logic.diagonal.complexity-facts uses logic.diagonal.universal
+undecidable-math/which-sets-equations-describe:
+  continued/when-repeat: logic.diagonal.exponential-diophantine uses nt.approx.pell-all
+  fixed-points/beads: logic.diagonal.mrdp uses nt.modular.lucas
+  one-argument/what-can-theory-arithmetic-not: logic.diagonal.mrdp uses logic.diagonal.halting-listable
+  one-argument/what-program-not-know-about: logic.diagonal.mrdp uses logic.diagonal.halting, and 1 more
+undecidable-math/what-words-hide:
+  one-argument/what-can-theory-arithmetic-not: logic.diagonal.rewriting uses logic.diagonal.halting-listable
+  undecidable-math/which-sets-equations-describe: logic.diagonal.rewriting uses logic.diagonal.register-machine
 sizes/how-two-injections-turned-into:
   choice/how-many-forms-choice-appear: set.size.square uses grp.order.zorn
   line-gaps/what-missing-between-fractions: set.size.continuum uses ana.line.dense
   sizes/what-fits-into-list: set.size.square uses set.size.countable-subset
 sizes/what-always-larger:
-  arrows-first/points-see-everything: cat.transpose.cantor uses cat.points.sets
   functions-objects/what-take-name-function: cat.transpose.cantor uses cat.exponentials.set
   sizes/how-two-injections-turned-into: set.size.konig-sum uses set.size.continuum
+  through-maps/known-by-maps: cat.transpose.cantor uses cat.points.sets
 choice/what-choice-make-nobody-can:
   choice/how-many-forms-choice-appear: set.size.delta-system uses grp.order.zorn, and 1 more
 choice/which-theorems-other-fields-choice:
   basis/why-there-always-basis: lin.coords.maximal uses lin.coords.adjoin
   compact/how-local-facts-become-finite: top.compact.tychonoff-choice uses top.tube.fip
   ideal-points/when-are-ideals-points: ring.maximal.existence uses ring.maximal.above
+  maps/choose: grp.order.finite-choice uses grp.order.product-empty-cases
 ordinals/what-uncountable-order-allow:
   ordinals/what-ordinal: logic.sets.erdos-rado uses logic.sets.omega-one, and 2 more
 ordinals/what-axioms-make-continuum-plane:
@@ -1504,7 +1536,10 @@ forcing/what-martin-s-axiom-decide:
   forcing/what-dense-sets-ask-filter: logic.forcing.continuum uses logic.forcing.ccc, and 1 more
   measure/what-length-for-complicated-set: logic.forcing.null uses ana.lebesgue.existence
 forcing/how-condition-decide-formula:
-  forcing/what-dense-sets-ask-filter: logic.forcing.cohen uses logic.forcing.dense, and 1 more
+  forcing/what-dense-sets-ask-filter: logic.forcing.cohen uses logic.forcing.dense, and 2 more
+forcing/which-universe-is-smallest:
+  compactness/how-large-can-models: logic.sets.constructible-gch uses logic.models.lowenheim-skolem
+  sizes/how-two-injections-turned-into: logic.sets.constructible-gch uses set.size.square
 compact/why-products-compact-spaces-compact:
   choice/how-many-forms-choice-appear: top.compact.subbase uses grp.order.zorn, and 1 more
 compact/what-compactness-mean-for-distance:
@@ -1912,7 +1947,7 @@ series/may-terms-moved:
   helly/when-can-wall-put-between: ana.second-proofs.levy-steinitz uses geo.convex.separation
   series/which-tests-decide: ana.series.rearrangement uses ana.series.comparison-test
 series/what-e:
-  line-gaps/what-missing-between-fractions: ana.series.compound-interest uses ana.line.monotone
+  numbers/filling-the-gaps: ana.series.compound-interest uses ana.line.monotone
 series/how-far-can-divergent-series:
   function-limits/can-polynomials-imitate-every-function: ana.tauberian.karamata uses ana.integral.weierstrass, and 1 more
 continuity/what-closed-interval-give:
@@ -1949,7 +1984,7 @@ riemann-integral/why-area-slope-inverse-each:
 riemann-integral/what-can-calculated:
   derivative-first/what-rules: ana.integral.parts uses ana.deriv.chain
   line-gaps/how-many-ways-can-one: ana.integral.fubini uses ana.line.bolzano-weierstrass
-  line-gaps/what-missing-between-fractions: ana.integral.integral-test uses ana.line.monotone
+  numbers/filling-the-gaps: ana.integral.integral-test uses ana.line.monotone
   riemann-integral/why-area-slope-inverse-each: ana.integral.fubini uses ana.integral.rules, and 2 more
 riemann-integral/how-sum-compared-with-integral:
   riemann-integral/what-can-calculated: ana.gamma.euler-maclaurin uses ana.integral.parts, and 1 more

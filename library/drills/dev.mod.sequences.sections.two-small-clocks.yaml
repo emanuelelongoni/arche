@@ -1,0 +1,195 @@
+owner: dev.mod.sequences.sections.two-small-clocks
+piles:
+- name: section
+  title: Find the way back
+  show: 2
+  place: after the remark on pairs
+  note: '*One element for each class.* It must lie in the right class, and sums must go to sums. On a clock it is enough
+    to say what happens to $1$.'
+  items:
+  - id: dev.mod.sequences.sections.two-small-clocks/the-hour-over-one
+    marks: {purpose: find-a-section, capability: apply, about: [mod.sequences.coprime], needs: [], world: remainders, load: 1,
+      belief: The hour over $1$ is always $1$.}
+    form: numbers
+    question: Find the hour $b$ in $\mathbb{Z}/N$ with $n b = 0$ in $\mathbb{Z}/N$ that leaves the remainder $1$ when divided
+      by $n$.
+    rows:
+    - $N = 15$, $n = 3$
+    - $N = 15$, $n = 5$
+    - $N = 20$, $n = 4$
+    answer:
+    - 10
+    - 6
+    - 5
+    explanation: 'For $N = 15$ and $n = 3$ the hour must be a multiple of $5$: of $0, 5, 10$ only $10$ has the remainder
+      $1$. For $n = 5$ it must be a multiple of $3$, and $6$ has the remainder $1$ modulo $5$. For $N = 20$ and $n = 4$
+      it must be a multiple of $5$, and $5$ has the remainder $1$ modulo $4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSmallClocks.lean
+      declaration: Arche.Drills.Items.TwoSmallClocks.the_hour_over_one
+      scope: In each row exactly one hour satisfies both conditions, and it is 10, 6 and 5. The hours with nb = 0 are the
+        multiples of 5, of 3 and of 5.
+  - id: dev.mod.sequences.sections.two-small-clocks/sections-of-the-sum
+    marks: {purpose: find-a-section, capability: apply, about: [mod.exact.split], needs: [], world: pairs of integers, load: 1,
+      belief: It is enough to pick one element from each class.}
+    form: choice
+    many: true
+    question: Let $g(x, y) = x + y$, a map from the pairs of integers to the integers. Which of these maps $s$ respect addition
+      and satisfy $g(s(c)) = c$ for all integers $c$?
+    options:
+    - $s(c) = (c, 0)$
+    - $s(c) = (0, c)$
+    - $s(c) = (c, c)$
+    - $s(c) = (3c, -2c)$
+    - $s(c) = (c - 1, 1)$
+    notes:
+    - ''
+    - ''
+    - Calculate $g(s(c))$.
+    - ''
+    - Where does $0$ go?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the first, second and fourth the two entries add up to $c$, and sums go to sums. For $(c, c)$ the sum
+      is $2c$. For $(c - 1, 1)$ the sum is $c$, but $0$ goes to $(-1, 1)$, so it does not respect addition.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSmallClocks.lean
+      declaration: Arche.Drills.Items.TwoSmallClocks.sections_of_the_sum
+      scope: Options 0, 1 and 3 respect addition and satisfy g(s(c)) = c for all integers c. Option 2 gives 2c, and option
+        4 sends 0 to (-1, 1) and does not respect addition.
+- name: clocks
+  title: Does it come apart?
+  show: 2
+  place: after the remark on other names of the question
+  note: '*Look for one that is back early enough.* An element over $1$ must become zero after as many steps as the right
+    end has elements.'
+  items:
+  - id: dev.mod.sequences.sections.two-small-clocks/which-clocks-split
+    marks: {purpose: split-a-clock, capability: apply, about: [mod.sequences.coprime], needs: [], world: remainders, load: 1,
+      belief: Every clock comes apart into smaller ones.}
+    form: choice
+    many: true
+    question: The clock $\mathbb{Z}/mn$ is divided by the multiples of $n$. The classes are the remainders modulo $n$. In
+      which cases can one choose one hour from each class so that the sum of two chosen hours, which may be the same hour
+      twice, is always a chosen hour?
+    options:
+    - $m = 3$, $n = 5$
+    - $m = 4$, $n = 6$
+    - $m = 8$, $n = 9$
+    - $m = 2$, $n = 2$
+    - $m = 1$, $n = 7$
+    notes:
+    - ''
+    - Both are even.
+    - ''
+    - Both are even.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'It is possible exactly when $m$ and $n$ have no common factor except $1$. For $m = 3$, $n = 5$ one can
+      take the multiples of $6$: $0, 6, 12, 3, 9$. For $m = 1$ each class has only one hour. For $m = 4$, $n = 6$ and for
+      $m = n = 2$ no hour $b$ over $1$ satisfies $nb = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSmallClocks.lean
+      declaration: Arche.Drills.Items.TwoSmallClocks.which_clocks_split
+      scope: 'The choice is possible for options 0, 2 and 4 and impossible for 1 and 3, where the two chosen hours may be
+        the same hour. For all positive m and n it is possible exactly if they have no common factor except 1. Also proved:
+        the choice 0, 6, 12, 3, 9, that each class has one hour if m = 1, and that in options 1 and 3 no hour over 1 satisfies
+        nb = 0.'
+  - id: dev.mod.sequences.sections.two-small-clocks/isomorphic-and-yet
+    marks: {purpose: split-a-clock, capability: recognise, about: [mod.exact.split], needs: [], world: any, load: 3, belief: It
+        is enough that the middle looks like the pairs.}
+    form: yesno
+    question: 'A short exact sequence $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ of modules *splits* if there is
+      a linear map $s : C \to B$ with $g(s(c)) = c$ for all $c$. Suppose that $B$ is isomorphic to the module $A \oplus
+      C$ of all pairs. Must the sequence split?'
+    answer: false
+    explanation: Let $D$ be the group of all sequences of zeros and ones with only finitely many ones, added modulo $2$
+      in each place. Let $A = \mathbb{Z}$, $B = \mathbb{Z} \oplus D$ and $f(a) = (2a, 0)$. The quotient $C = \mathbb{Z}/2
+      \oplus D$ is isomorphic to $D$, for one can move every sequence by one place. So $B$ is isomorphic to $A \oplus C$.
+      But the class of $(1, 0)$ contains only the elements $(k, 0)$ with $k$ odd, and none of them gives $0$ when doubled.
+      But $(1, 0)$ doubled is $0$ in $C$, so its value under $s$ would give $0$ when doubled. So there is no way back. The
+      isomorphism must fit $f$ and $g$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSmallClocks.lean
+      declaration: Arche.Drills.Items.TwoSmallClocks.isomorphic_and_yet
+      scope: 'No: the sequence of the explanation, over the integers, is short exact, its middle is isomorphic to the pairs,
+        and it does not split. Moving the sequences by one place is proved to be an isomorphism from C to D, and the class
+        of (1, 0) is exactly the (k, 0) with k odd, none of which gives 0 when doubled.'
+- name: many
+  title: How many ways?
+  show: 2
+  place: after the remark on linear algebra
+  note: '*From one get all.* If there is one way back, count the linear maps from the right end to the left end. If there
+    is none, there is nothing to count.'
+  items:
+  - id: dev.mod.sequences.sections.two-small-clocks/count-the-sections
+    marks: {purpose: count-sections, capability: apply, about: [mod.sequences.sections], needs: [], world: small groups,
+      load: 2, belief: There is always exactly one way back.}
+    form: numbers
+    question: For the map $g$ count the maps $s$ that respect addition and satisfy $g(s(c)) = c$ for all $c$.
+    rows:
+    - '$g : \mathbb{Z}/2 \oplus \mathbb{Z}/2 \to \mathbb{Z}/2$, $g(x, y) = y$'
+    - '$g : \mathbb{Z}/3 \oplus \mathbb{Z}/3 \to \mathbb{Z}/3$, $g(x, y) = y$'
+    - '$g : \mathbb{Z}/12 \to \mathbb{Z}/3$, the remainder modulo $3$'
+    - '$g : \mathbb{Z}/4 \oplus \mathbb{Z}/2 \to \mathbb{Z}/2$, $g(x, y) = y$'
+    answer:
+    - 2
+    - 3
+    - 1
+    - 2
+    explanation: The number is the number of additive maps from the target of $g$ to the kernel of $g$, since there is at
+      least one $s$. From $\mathbb{Z}/2$ to $\mathbb{Z}/2$ there are $2$, from $\mathbb{Z}/3$ to $\mathbb{Z}/3$ there are
+      $3$. In the third case the kernel is $\{0, 3, 6, 9\}$, and from $\mathbb{Z}/3$ to it only $0$ is possible. In the
+      last case $1$ may go to $(0, 1)$ or to $(2, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSmallClocks.lean
+      declaration: Arche.Drills.Items.TwoSmallClocks.count_the_sections
+      scope: The four numbers. For all commutative groups, if there is one such s, there are as many as additive maps from
+        the target of g to its kernel. The counts 2 and 3, the kernel {0, 3, 6, 9}, that only 0 maps Z/3 to it, and the
+        two values (0, 1) and (2, 1) in the last row are proved too.
+  - id: dev.mod.sequences.sections.two-small-clocks/which-ends-always-split
+    marks: {purpose: count-sections, capability: recognise, about: [mod.sequences.sections], needs: [], world: commutative
+        groups, load: 2, belief: 'Every sequence splits, as for vector spaces.'}
+    form: choice
+    many: true
+    question: 'A short exact sequence $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ of modules *splits* if there is
+      a linear map $s : C \to B$ with $g(s(c)) = c$ for all $c$. For which commutative groups $C$ does *every* such sequence
+      of commutative groups with $C$ at the right end split?'
+    options:
+    - $\mathbb{Z}$
+    - $\mathbb{Z} \oplus \mathbb{Z}$
+    - $\mathbb{Z}/2$
+    - $\mathbb{Z} \oplus \mathbb{Z}/5$
+    - $0$
+    notes:
+    - ''
+    - ''
+    - Take the integers and the even ones.
+    - Take $\mathbb{Z} \oplus \mathbb{Z}$ in the middle.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'If $C$ has a basis, one can choose any elements over the basis. $\mathbb{Z}$ has the basis $1$, the pairs
+      have the basis $(1, 0)$, $(0, 1)$, and $0$ has the empty basis. For $\mathbb{Z}/2$ take $0 \to \mathbb{Z} \xrightarrow{2}
+      \mathbb{Z} \to \mathbb{Z}/2 \to 0$: no integer $b \neq 0$ satisfies $2b = 0$. For $\mathbb{Z} \oplus \mathbb{Z}/5$
+      take $\mathbb{Z} \to \mathbb{Z} \oplus \mathbb{Z}$, $a \mapsto (0, 5a)$, with this quotient. In $\mathbb{Z} \oplus
+      \mathbb{Z}$ only $(0, 0)$ gives $0$ when multiplied by $5$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoSmallClocks.lean
+      declaration: Arche.Drills.Items.TwoSmallClocks.which_ends_always_split
+      scope: Every short exact sequence of commutative groups with Z, Z + Z or 0 at the right end splits, and in general
+        every one whose right end has a basis. For Z/2 the sequence with multiplication by 2, and for Z + Z/5 the sequence
+        with a -> (0, 5a), is proved to be exact and not to split.

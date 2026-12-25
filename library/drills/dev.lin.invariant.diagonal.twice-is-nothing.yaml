@@ -1,0 +1,215 @@
+owner: dev.lin.invariant.diagonal.twice-is-nothing
+piles:
+- name: twice
+  title: Two parts
+  show: 2
+  place: before "Is there room enough?"
+  note: '*Use both, the object and its mirror image.* In general neither of them alone is one of the two parts. Write down
+    what the operator does with each part, and compare.'
+  items:
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/split-a-table
+    marks: {purpose: splitting-with-a-mirror, capability: apply, about: [lin.operator.diagonalisable], needs: [], world: real
+        matrices, load: 1}
+    form: numbers
+    question: The real matrix $\begin{pmatrix} 1 & 8 \\ 2 & 5 \end{pmatrix}$ is a sum $X + Y$, where $X$ does not change
+      if it is mirrored on its diagonal, and $Y$ changes its sign. Find the upper right entries.
+    rows:
+    - of $X$
+    - of $Y$
+    answer:
+    - 5
+    - 3
+    explanation: $X = \begin{pmatrix} 1 & 5 \\ 5 & 5 \end{pmatrix}$ and $Y = \begin{pmatrix} 0 & 3 \\ -3 & 0 \end{pmatrix}$.
+      The entry of $X$ is the mean $\frac12(8 + 2)$, and the entry of $Y$ is half the difference $\frac12(8 - 2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.split_a_table
+      scope: There is exactly one such pair X, Y of real matrices, the one of the explanation. So the upper right entries
+        are 5 and 3.
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/even-and-odd
+    marks: {purpose: splitting-with-a-mirror, capability: apply, about: [lin.operator.diagonalisable], needs: [], world: real
+        functions, load: 1}
+    form: numbers
+    question: 'The function $f(x) = x^3 + 2x^2 - x + 4$ is a sum $g + h$ of real functions with $g(-x) = g(x)$ and $h(-x)
+      = -h(x)$ for all $x$. Find:'
+    rows:
+    - $g(2)$
+    - $h(2)$
+    answer:
+    - 12
+    - 6
+    explanation: $g(x) = \frac12(f(x) + f(-x)) = 2x^2 + 4$ and $h(x) = \frac12(f(x) - f(-x)) = x^3 - x$. So $g(2) = 12$
+      and $h(2) = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.even_and_odd
+      scope: There is exactly one such pair g, h of real functions, 2x^2 + 4 and x^3 - x, given by the two formulas of the
+        explanation. So g(2) = 12 and h(2) = 6.
+- name: counting
+  title: Enough eigenvectors?
+  show: 2
+  place: before "An equation is enough"
+  note: '*First the roots, then the spaces.* Write down the characteristic polynomial. Are all its roots in the field? If
+    so, only a root that occurs more than once needs a closer look: there calculate the dimension of the eigenspace.'
+  items:
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/which-have-a-basis
+    marks: {purpose: deciding, capability: apply, about: [lin.invariant.multiplicity], needs: [], world: real matrices,
+      load: 1, belief: A basis of eigenvectors needs different eigenvalues.}
+    form: choice
+    many: true
+    question: An eigenvector of a square matrix $A$ is a column $v \ne 0$ with $Av = \lambda v$ for some number $\lambda$,
+      its eigenvalue. Here all numbers are real. For which of these matrices has $\mathbb{R}^2$ a basis of eigenvectors?
+    options:
+    - $\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first has the two eigenvalues $2$ and $3$, and eigenvectors for different eigenvalues are independent.
+      The second has only $2$, and all its eigenvectors lie on one line. The third has the polynomial $t^2 + 1$, without
+      real roots. The fourth has the eigenvalues $1$ and $-1$. For the last every nonzero column is an eigenvector.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.which_have_a_basis
+      scope: 'All five options are decided. Also proved: the sets of eigenvalues {2,3}, {2} and {1,-1}, that the eigenvectors
+        of the second matrix are multiples of (1,0), that the third has the polynomial t^2 + 1 and no eigenvector, and that
+        every nonzero column is an eigenvector of the last.'
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/two-multiplicities
+    marks: {purpose: two-multiplicities, capability: apply, about: [lin.invariant.multiplicity], needs: [], world: real
+        matrices, load: 1, belief: The dimension of the eigenspace is the number of times that the root occurs.}
+    form: numbers
+    question: 'Let $A = \begin{pmatrix} 5 & 1 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 5 \end{pmatrix}$, with real entries. Find:'
+    rows:
+    - how many times $t - 5$ divides $\det(tI - A)$
+    - the dimension of the space of all $v$ with $Av = 5v$
+    answer:
+    - 3
+    - 2
+    explanation: $tI - A$ is triangular, so the characteristic polynomial is $(t - 5)^3$. And $Av = 5v$ says only that the
+      second entry of $v$ is $0$. So the solutions form a plane. As $2 < 3$, there is no basis of eigenvectors.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.two_multiplicities
+      scope: The characteristic polynomial is (t - 5)^3, and 5 is a root of it exactly three times. Av = 5v holds exactly
+        if the second entry of v is 0, this space has dimension 2, and there is no basis of eigenvectors.
+- name: equation
+  title: From an equation
+  show: 2
+  place: before "After m times nothing"
+  note: '*Take the polynomial apart.* Write the equation as $f(T) = 0$, and find the roots of $f$ in the field. Is $f$ a
+    product of different factors $t - \lambda$? If it is not, look for an example.'
+  items:
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/which-equations
+    marks: {purpose: reading-an-equation, capability: apply, about: [lin.operator.diagonalisable], needs: [], world: real
+        operators, load: 2, belief: 'If T satisfies a polynomial equation, there is a basis of eigenvectors.'}
+    form: choice
+    many: true
+    question: Let $T$ be a linear map from a vector space to itself. (A number $c$ also stands for the map $v \mapsto cv$.)
+      An eigenvector of $T$ is a vector $v \ne 0$ with $Tv = \lambda v$ for some number $\lambda$ of the field. Let the
+      space be real and of finite dimension. Which equations force it to have a basis of eigenvectors of $T$?
+    options:
+    - $T^2 = T$
+    - $T^2 = 0$
+    - $T^2 = 1$
+    - $T^2 = -1$
+    - $T^3 = 4T$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $t^2 - t = t(t - 1)$, $t^2 - 1 = (t - 1)(t + 1)$ and $t^3 - 4t = t(t - 2)(t + 2)$ are products of different
+      factors $t - \lambda$ with real $\lambda$. But $T(x, y) = (y, 0)$ satisfies $T^2 = 0$, and all its eigenvectors lie
+      on one line. And the turn by a right angle satisfies $T^2 = -1$ and has no real eigenvector.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.which_equations
+      scope: 'On every real space of finite dimension T^2 = T, T^2 = 1 and T^3 = 4T force a basis of eigenvectors. T^2 =
+        0 and T^2 = -1 do not: the two counterexamples of the explanation are checked on the real plane.'
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/find-the-part
+    marks: {purpose: finding-the-parts, capability: apply, about: [lin.operator.diagonalisable], needs: [], world: real
+        operators, load: 1}
+    form: numbers
+    question: Let $T$ be a linear map from a real vector space to itself with $(T - 2)(T - 3) = 0$, where a number stands
+      for that multiple of the identity. Then every $v$ is a sum $x + y$ with $Tx = 2x$ and $Ty = 3y$. Find $a$ and $b$
+      so that $x = a\,v + b\,Tv$ holds for every such $T$ and $v$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 3
+    - -1
+    explanation: $Tv = 2x + 3y$. So $3v - Tv = x$. Written with polynomials, $x = L(T)v$ with $L(t) = \frac{t - 3}{2 - 3}
+      = 3 - t$, which is $1$ at $2$ and $0$ at $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.find_the_part
+      scope: On every real space, of any dimension, the sum x + y exists and x = 3v - Tv in each such sum. The numbers 3
+        and -1 are the only ones that work for all such T and v.
+- name: finite
+  title: Finite order
+  show: 2
+  place: before the proof from memory
+  note: '*Count the roots in the field.* An operator with $T^m = 1$ satisfies the equation $t^m - 1 = 0$. How many different
+    roots does it have there, and which of them are eigenvalues?'
+  items:
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/four-in-a-circle
+    marks: {purpose: operators-of-finite-order, capability: apply, about: [lin.operator.finite-order], needs: [], world: four
+        coordinates, load: 1}
+    form: numbers
+    question: 'Let $P(x, y, z, w) = (w, x, y, z)$. Find:'
+    rows:
+    - the number of different eigenvalues of $P$ on $\mathbb{C}^4$
+    - the number of different eigenvalues of $P$ on $\mathbb{R}^4$
+    - the dimension of the space of all $v$ in $\mathbb{R}^4$ with $Pv = -v$
+    answer:
+    - 4
+    - 2
+    - 1
+    explanation: $P^4 = 1$, and the roots of $t^4 - 1$ in $\mathbb{C}$ are $1, -1, i, -i$. For each root $\lambda$ the column
+      $(1, \lambda^{-1}, \lambda^{-2}, \lambda^{-3})$ is an eigenvector. So all four are eigenvalues, two of them are real,
+      and in dimension $4$ there is only a line for each. For $-1$ it is spanned by $(1, -1, 1, -1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.four_in_a_circle
+      scope: The eigenvalues are exactly 1, -1, i, -i on C^4 and exactly 1, -1 on R^4. The space with Pv = -v in R^4 is
+        the line of (1,-1,1,-1), and every eigenspace, complex or real, is a line.
+  - id: dev.lin.invariant.diagonal.twice-is-nothing/which-fields-allow-it
+    marks: {purpose: operators-of-finite-order, capability: apply, about: [lin.operator.finite-order, lin.operator.diagonalisable],
+      needs: [], world: several fields, load: 2, belief: Finite order is enough over every field.}
+    form: choice
+    many: true
+    question: Let $T$ be a linear map from a vector space to itself. (A number $c$ also stands for the map $v \mapsto cv$.)
+      An eigenvector of $T$ is a vector $v \ne 0$ with $Tv = \lambda v$ for some number $\lambda$ of the field. Let the
+      space have finite dimension. In which cases must there be a basis of eigenvectors of $T$?
+    options:
+    - The field is $\mathbb{C}$, and $T^5 = 1$.
+    - The field is $\mathbb{R}$, and $T^2 = 1$.
+    - The field is $\mathbb{R}$, and $T^3 = 1$.
+    - The field consists of the numbers modulo $2$, and $T^2 = 1$.
+    - The field consists of the numbers modulo $7$, and $T^3 = 1$.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: $t^5 - 1$ has five different roots in $\mathbb{C}$, and $t^2 - 1$ has the roots $1$ and $-1$ in $\mathbb{R}$.
+      Modulo $7$ the polynomial $t^3 - 1$ has the three roots $1, 2, 4$. But a turn of the real plane by a third of a full
+      turn has no eigenvector. And modulo $2$ the map $(x + y, y)$ gives the identity if it is applied twice, and all its
+      eigenvectors lie on one line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwiceIsNothing.lean
+      declaration: Arche.Drills.Items.TwiceIsNothing.which_fields_allow_it
+      scope: All five options are decided. The three positive ones hold on every space of finite dimension over the field.
+        The turn of the real plane by a third of a full turn and the map (x + y, y) modulo 2 refute the other two. The roots
+        named in the explanation are counted.

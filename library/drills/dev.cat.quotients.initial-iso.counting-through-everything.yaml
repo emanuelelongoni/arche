@@ -1,0 +1,216 @@
+owner: dev.cat.quotients.initial-iso.counting-through-everything
+piles:
+- name: count
+  title: Where does the count lead?
+  show: 2
+  place: after "it has exactly one arrow to everything"
+  note: '*Do not look for a formula at first.* Let $0$ go to the start, and make as many steps as the number says. Then
+    ask whether some number of steps leads back to the start, and what this demands of the other side.'
+  items:
+  - id: dev.cat.quotients.initial-iso.counting-through-everything/follow-the-steps
+    marks: {purpose: recursion-is-one-arrow, capability: apply, about: [cat.cancel.initial], needs: [], world: sequences,
+      load: 2, belief: One has to know a formula before one can define a sequence.}
+    form: numbers
+    question: A start and a rule for the next step are given. The number $0$ goes to the start, and if $n$ goes to $z$,
+      then $n + 1$ goes to the next step after $z$. Where do the numbers go?
+    rows:
+    - 'Remainders modulo $7$, start $3$, next $z + 1$: where does $10$ go?'
+    - 'Start $1$, next $2z$: where does $5$ go?'
+    - 'Start $2$, next $z^2$: where does $3$ go?'
+    - 'Pairs, start $(0, 1)$, next $(b, a + b)$ after $(a, b)$: which first entry has the pair of $10$?'
+    answer:
+    - 6
+    - 32
+    - 256
+    - 55
+    explanation: After $3$ the steps lead through $4, 5, 6, 0, 1, \dots$, and ten steps end at the remainder of $13$, which
+      is $6$. Doubling $1$ five times gives $32$. Squaring gives $2, 4, 16, 256$. The first entries of the pairs are $0,
+      1, 1, 2, 3, 5, 8, 13, 21, 34, 55$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingThrough.lean
+      declaration: Arche.Drills.Items.CountingThrough.follow_the_steps
+      scope: For every set with a start and a rule there is exactly one way for the numbers to go. In the four rows it leads
+        to 6, 32, 256 and a pair with the first entry 55, and the eleven first entries of the pairs are as listed.
+  - id: dev.cat.quotients.initial-iso.counting-through-everything/clocks
+    marks: {purpose: recursion-is-one-arrow, capability: apply, about: [cat.cancel.initial], needs: [], world: clocks, load: 2,
+      belief: 'There is always one map, since each step is forced.'}
+    form: choice
+    many: true
+    question: A clock with $n$ hours has the hours $0, 1, \dots, n - 1$, starts at $0$, and goes from $n - 1$ to $0$. A
+      map from one clock to another must send the start to the start and the next hour to the next hour. To which of these
+      is there such a map from the clock with $12$ hours?
+    options:
+    - The clock with $1$ hour
+    - The clock with $4$ hours
+    - The clock with $5$ hours
+    - The clock with $24$ hours
+    - The clock with $12$ hours
+    - The numbers $0, 1, 2, \dots$ with start $0$ and next $z + 1$
+    notes:
+    - ''
+    - ''
+    - Where is this clock after $12$ steps?
+    - Where is this clock after $12$ steps?
+    - ''
+    - What comes after $11$?
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The hour $k$ has to go to the place that is reached after $k$ steps. After $12$ steps the first clock is
+      back at $0$. So the other one must be back at its start after $12$ steps too. This is so for $1$, $4$ and all other
+      divisors of $12$, and not for $5$ and $24$. The numbers $0, 1, 2, \dots$ never come back.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingThrough.lean
+      declaration: Arche.Drills.Items.CountingThrough.clocks
+      scope: There is a map from the clock with 12 hours to the clocks with 1, 4 and 12 hours, and none to those with 5
+        and 24 hours and to the numbers. For every n >= 1 there is one to the clock with n hours exactly if n divides 12,
+        and never more than one.
+- name: ends
+  title: How many beginnings?
+  show: 1
+  place: after "for different $a$ and $b$"
+  note: '*Below everything.* First guess a candidate, and then test it against every element. If it passes, ask whether
+    some other element passes as well.'
+  items:
+  - id: dev.cat.quotients.initial-iso.counting-through-everything/count-initial
+    marks: {purpose: ends-of-an-order, capability: apply, about: [cat.ends-examples.preorder], needs: [], world: orders,
+      load: 2, belief: An element with nothing below it is initial.}
+    form: numbers
+    question: In each line draw one arrow from $a$ to $b$ if the relation holds between them, and none otherwise. How many
+      initial objects are there?
+    rows:
+    - The positive integers, $a$ divides $b$
+    - All integers, $a$ divides $b$
+    - The real numbers, $a \le b$
+    - The non-empty subsets of $\{1, 2, 3\}$, $a \subseteq b$
+    answer:
+    - 1
+    - 2
+    - 0
+    - 0
+    explanation: An initial object stands in the relation to all others. $1$ divides every positive integer, and no other
+      number divides $1$. Among all integers $-1$ does it too. No real number is below all others. Among the non-empty subsets
+      of $\{1, 2, 3\}$ nothing lies below $\{1\}$ and $\{2\}$ at the same time.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingThrough.lean
+      declaration: Arche.Drills.Items.CountingThrough.count_initial
+      scope: 'The initial objects are named and counted in each line: 1; 1 and -1; none; none. In every such category an
+        object is initial exactly if it stands in the relation to all.'
+- name: rings
+  title: What is forced on a ring?
+  show: 1
+  place: after "no way back to the integers"
+  note: '*Follow the $1$.* It goes to $1$, and all sums of ones are carried along. Whatever is true of such a sum before
+    must be true of it afterwards.'
+  items:
+  - id: dev.cat.quotients.initial-iso.counting-through-everything/ring-maps
+    marks: {purpose: one-map-from-the-integers, capability: apply, about: [cat.ends-examples.algebras], needs: [], world: rings
+        of remainders, load: 2, belief: Sending everything to $0$ is always a homomorphism of rings.}
+    form: numbers
+    question: Homomorphisms of rings respect sums and products and send $1$ to $1$. Write $\mathbb{Z}/n$ for the ring of
+      the remainders modulo $n$, written $0, 1, \dots, n - 1$.
+    rows:
+    - Where does the homomorphism $\mathbb{Z} \to \mathbb{Z}/7$ send $100$?
+    - How many homomorphisms $\mathbb{Z}/12 \to \mathbb{Z}/4$ are there?
+    - How many homomorphisms $\mathbb{Z}/12 \to \mathbb{Z}/5$ are there?
+    - How many homomorphisms $\mathbb{Z}/12 \to \mathbb{Z}$ are there?
+    answer:
+    - 2
+    - 1
+    - 0
+    - 0
+    explanation: $100$ is a sum of $100$ ones and goes to the remainder of $100$, which is $2$. From $\mathbb{Z}/12$ the
+      element $k$ must go to $k$ ones. This makes sense exactly if twelve ones are $0$ in the other ring. In $\mathbb{Z}/4$
+      they are, in $\mathbb{Z}/5$ and in $\mathbb{Z}$ they are not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingThrough.lean
+      declaration: Arche.Drills.Items.CountingThrough.ring_maps
+      scope: The four numbers. For every ring R, commutative or not, there is a homomorphism from Z/12 to R exactly if twelve
+        ones are 0 in R, there is never a second, and it sends the remainder k to k ones.
+- name: meeting
+  title: Do both ends meet?
+  show: 1
+  place: after "the arrows that one admits"
+  note: '*Find both ends first.* Then compare them. If an initial object and a terminal object are not isomorphic, no object
+    is both.'
+  items:
+  - id: dev.cat.quotients.initial-iso.counting-through-everything/null-or-not
+    marks: {purpose: when-ends-meet, capability: apply, about: [cat.terminal.null], needs: [], world: many categories, load: 2,
+      belief: The object with a single element is both initial and terminal wherever it exists.}
+    form: choice
+    many: true
+    question: In which of these categories is some object both initial and terminal?
+    options:
+    - Sets with all maps
+    - Sets with a marked element, with the maps that send the mark to the mark
+    - Groups with homomorphisms
+    - Rings with the homomorphisms that send $1$ to $1$
+    - Vector spaces over the real numbers, with linear maps
+    - The numbers from $1$ to $10$, with one arrow $a \to b$ if $a \le b$
+    notes:
+    - Is there a map from a set with one element to the empty set?
+    - ''
+    - ''
+    - What does $1 = 0$ become under a homomorphism?
+    - ''
+    - Which number has an arrow to all, and which one from all?
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: For groups and for vector spaces it is the one with a single element, and for sets with a marked element
+      the set with nothing but the mark. Among all sets the empty one is initial and those with one element are terminal.
+      Among rings $\mathbb{Z}$ is initial, and a ring with one element is terminal. Among the numbers from $1$ to $10$ it
+      is $1$ on one side and $10$ on the other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingThrough.lean
+      declaration: Arche.Drills.Items.CountingThrough.null_or_not
+      scope: For each of the six categories whether some object is both initial and terminal, and all initial and terminal
+        objects as the explanation names them. For sets with a marked element, groups and vector spaces the objects that
+        are both are described.
+- name: change
+  title: In which category is it an end?
+  show: 1
+  place: after "is a sum of ones"
+  note: '*First ask whether it belongs.* Then ask whether it has an arrow to each of the others. That there is no second
+    one is often the easier part.'
+  items:
+  - id: dev.cat.quotients.initial-iso.counting-through-everything/remainders-as-an-end
+    marks: {purpose: describe-by-an-end, capability: apply, about: [cat.quotients.initial-iso], needs: [], world: rings,
+      load: 3, belief: 'A thing is an end of a category or not, whatever the category is.'}
+    form: choice
+    many: true
+    question: Homomorphisms of rings send $1$ to $1$. Among which of these rings, with all homomorphisms between them, is
+      the ring $\mathbb{Z}/6$ of remainders modulo $6$ initial?
+    options:
+    - All rings
+    - The rings in which $6 = 0$
+    - The rings with exactly six elements
+    - The rings in which $3 = 0$
+    - The rings in which $12 = 0$
+    notes:
+    - What about $\mathbb{Z}$?
+    - ''
+    - ''
+    - Does $\mathbb{Z}/6$ belong to these rings?
+    - What about $\mathbb{Z}/12$?
+    answer:
+    - 1
+    - 2
+    explanation: There is a homomorphism $\mathbb{Z}/6 \to R$ exactly if six ones give $0$ in $R$, and then there is only
+      one. This holds if $6 = 0$ in $R$. In a ring with six elements it holds as well, since six times any element is $0$
+      in a group with six elements. In $\mathbb{Z}/12$ and in $\mathbb{Z}$ it does not hold. And $\mathbb{Z}/6$ itself is
+      no ring in which $3 = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CountingThrough.lean
+      declaration: Arche.Drills.Items.CountingThrough.remainders_as_an_end
+      scope: For each of the five classes of rings, with all homomorphisms between them, whether Z/6 belongs to it and is
+        initial in it. For every ring R there is a homomorphism from Z/6 to R exactly if six ones give 0 in R, never more
+        than one, and six ones give 0 in every ring with six elements.

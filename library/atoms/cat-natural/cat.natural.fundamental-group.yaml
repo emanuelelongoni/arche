@@ -1,0 +1,25 @@
+id: cat.natural.fundamental-group
+kind: statement
+cluster: cat-natural
+status: draft
+title: The fundamental group is a functor
+gist: Continuous maps give homomorphisms, so a relation between spaces becomes a relation between groups.
+body: |-
+  A *pointed space* is a pair $(X,b)$ of a topological space and a point $b\in X$. An arrow $(X,b)\to(Y,c)$ is a continuous map $f:X\to Y$ with $f(b)=c$.
+
+  (a) The rule $(X,b)\mapsto\pi_1(X,b)$, $f\mapsto f_*$ is a functor from pointed spaces to groups.
+
+  (b) If $f:X\to Y$ is a homeomorphism, then $f_*:\pi_1(X,b)\to\pi_1(Y,f(b))$ is an isomorphism for every $b\in X$.
+
+  (c) Let $A$ be a subspace of $X$ with inclusion $i:A\to X$, and let $r:X\to A$ be continuous with $r(x)=x$ for all $x\in A$. Then for every $b\in A$ the homomorphism $i_*:\pi_1(A,b)\to\pi_1(X,b)$ is injective and $r_*:\pi_1(X,b)\to\pi_1(A,b)$ is surjective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Know the fundamental group and the homomorphism $f_*$ given by a continuous map.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part (a) says that a rule is a functor.

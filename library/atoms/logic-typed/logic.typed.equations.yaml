@@ -1,0 +1,31 @@
+id: logic.typed.equations
+kind: definition
+cluster: logic-typed
+status: draft
+title: The type of proofs that two elements are equal
+gist: An equation is a type, refl is a proof that something equals itself, and one rule says that it is enough to
+  look at refl.
+body: |-
+  Let $A$ be a type. For $a,a':A$ there is a type $a=_Aa'$, also written $a=a'$. Its elements are the *proofs* that $a$ and $a'$ are equal.
+
+  *Making an element.* For each $a:A$ there is $\operatorname{refl}_a:a=_Aa$. If $a$ and $a'$ are equal by computation, $a\equiv a'$, then $\operatorname{refl}_a$ is also an element of $a=_Aa'$.
+
+  *Using an element (the rule J).* Let $C(x,y,q)$ be a type for $x,y:A$ and $q:x=_Ay$. Suppose that $d(x):C(x,x,\operatorname{refl}_x)$ is given for every $x:A$. Then for all $a,a':A$ and $q:a=_Aa'$ there is an element
+  $$J(d,q):C(a,a',q),\qquad\text{with }J(d,\operatorname{refl}_a)\equiv d(a).$$
+
+  *In words.* To prove something about all $x$, $y$ and all proofs $q$ that they are equal, it is enough to prove it for $x$, $x$ and $\operatorname{refl}_x$.
+
+  *A first use.* From $q:a=_Aa'$ we make an element of $a'=_Aa$. Which type should $C(x,y,q)$ be? What we want for $a$, $a'$ and $q$ is $a'=_Aa$. So let $C(x,y,q)$ be $y=_Ax$. For $y=x$ and $q=\operatorname{refl}_x$ this is $x=_Ax$, and there we have $d(x)=\operatorname{refl}_x$. So $J(d,q):a'=_Aa$.
+
+  *Two kinds of equality.* The sign $\equiv$ belongs to the rules: it says that both sides can be computed to be the same, and there are no elements that prove it. The sign $=$ is a type, and an element of it can be the result of a long argument.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.families
+  capability: read
+  reason: The type of an equation depends on the two elements.
+- atom: logic.lambda.dependent-types
+  capability: recognise
+  reason: The complete list of rules is given there.

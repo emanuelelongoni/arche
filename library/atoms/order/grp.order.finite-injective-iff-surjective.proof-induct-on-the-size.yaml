@@ -30,3 +30,9 @@ requires:
 - atom: grp.order.one-sided-inverses
   capability: apply
   reason: A finite surjection has a right inverse and that inverse is injective.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedInverses.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedInverses.finite_by_induction
+  scope: The whole statement. The induction on the size removes x₀ and f(x₀) (lemma surjective_by_induction); the
+    converse takes a right inverse h by finitely many choices and computes f = h⁻¹. The fibre count of the first
+    proof is not used.

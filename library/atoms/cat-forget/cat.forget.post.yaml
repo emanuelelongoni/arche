@@ -2,8 +2,12 @@ id: cat.forget.post
 kind: statement
 cluster: cat-forget
 status: draft
-body: Fix any set X. The assignment Y ↦ Set(X, Y), k ↦ (m ↦ k ∘ m) defines a covariant functor
-  on Set.
+title: All maps out of a fixed set
+gist: Composing with a map from the left turns the maps from X into a functor.
+body: |-
+  Let $X$ be a set. For a set $Y$ let $\mathbf{Set}(X,Y)$ be the set of all functions $X\to Y$. For a function $k:Y\to Z$ let
+  $$\mathbf{Set}(X,k):\mathbf{Set}(X,Y)\to\mathbf{Set}(X,Z),\qquad m\mapsto k\circ m.$$
+  This is a functor from the category of sets to itself.
 source:
   path: library/sources/S.p294-297.post.json
   part: post

@@ -1,0 +1,192 @@
+owner: dev.set.numbers.reals.three-dots
+piles:
+- name: lists
+  title: Lists that settle
+  show: 3
+  place: after "when we have the means"
+  note: '*Look at late members only.* The first hundred members of a list decide nothing. To see whether it settles, compare
+    any two late members, not only neighbours. To see whether two lists are one number, look at their differences.'
+  items:
+  - id: dev.set.numbers.reals.three-dots/which-settle
+    marks: {purpose: settles, capability: recognise, about: [set.numbers.reals], needs: [], world: sequences of fractions,
+      load: 2, belief: 'If neighbours come closer and closer, the sequence settles.'}
+    form: choice
+    many: true
+    question: A sequence of fractions *settles* if for every $\varepsilon > 0$ any two members differ by less than $\varepsilon$
+      from some place on. Which of these sequences settle? The $n$th member is given, for $n = 1, 2, 3, \dots$
+    options:
+    - $\frac{(-1)^n}{n}$
+    - $(-1)^n$
+    - $1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}$
+    - $\frac{n}{2n + 1}$
+    notes:
+    - ''
+    - How far are neighbours apart?
+    - How far is it from the $n$th member to the $2n$th?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The numbers $\frac{(-1)^n}{n}$ are all close to $0$ from some place on, and $\frac{n}{2n + 1}$ all close
+      to $\frac{1}{2}$. Neighbours in $(-1)^n$ always differ by $2$. The sums $1 + \frac{1}{2} + \dots + \frac{1}{n}$ take
+      smaller and smaller steps, but from the $n$th to the $2n$th they grow by at least $\frac{1}{2}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeDots.lean
+      declaration: Arche.Drills.Items.ThreeDots.which_settle
+      scope: 'For all four sequences: the first and the last settle, the other two do not. Also proved: the first comes
+        close to 0 and the last close to 1/2, neighbours in the second always differ by 2, and the steps of the third shrink
+        to 0 while from the nth to the 2nth member the sums grow by at least 1/2.'
+  - id: dev.set.numbers.reals.three-dots/same-number
+    marks: {purpose: same-class, capability: recognise, about: [set.numbers.reals], needs: [], world: sequences of fractions,
+      load: 1, belief: 'A sequence must come from below, or reach its number.'}
+    form: choice
+    many: true
+    question: A sequence of fractions *settles* if for every $\varepsilon > 0$ any two members differ by less than $\varepsilon$
+      from some place on. Two sequences that settle define the same real number exactly if for every $\varepsilon > 0$ their
+      differences $x_n - y_n$ lie closer than $\varepsilon$ to $0$ from some place on. Which of these sequences settle and
+      define the number $1$? The $n$th member is given, for $n = 1, 2, 3, \dots$
+    options:
+    - $1 + \frac{1}{n}$
+    - $1$ for $n \le 3$, and $\frac{9}{10}$ for $n \ge 4$
+    - $\frac{n}{n + 1}$
+    - $1$ for odd $n$, and $0$ for even $n$
+    - $1 + \frac{(-1)^n}{n}$
+    notes:
+    - ''
+    - What do the late members say?
+    - ''
+    - Do two late members always lie close together?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The differences from $1$ are $\frac{1}{n}$, $\frac{1}{n + 1}$ and $\frac{1}{n}$ in absolute value. It does
+      not matter whether the members are above $1$, below $1$ or on both sides in turn. The second sequence is $\frac{9}{10}$
+      from the fourth place on, and this is the number it defines. The fourth does not settle.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeDots.lean
+      declaration: Arche.Drills.Items.ThreeDots.same_number
+      scope: 'For all five sequences, with Lean''s real numbers as classes of Cauchy sequences: the first, third and fifth
+        settle and define 1, the other two do not. Also proved: two sequences that settle define the same number exactly
+        if their differences form a null sequence, the differences from 1 and on which side the members lie, that the second
+        sequence defines 9/10, and that the fourth does not settle.'
+  - id: dev.set.numbers.reals.three-dots/from-which-place
+    marks: {purpose: find-the-place, capability: apply, about: [set.numbers.reals, set.numbers.false-nines], needs: [],
+      world: 'the list 0.9, 0.99, ...', load: 1, belief: Less than and at most are the same here.}
+    form: numbers
+    question: The $n$th member of $0.9, \; 0.99, \; 0.999, \dots$ is $1 - \frac{1}{10^n}$. What is the first place from
+      which on all members differ from $1$ by less than $\varepsilon$?
+    rows:
+    - $\varepsilon = \frac{1}{7}$
+    - $\varepsilon = \frac{1}{50}$
+    - $\varepsilon = \frac{1}{1000}$
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: One needs $\frac{1}{10^n} < \varepsilon$. We have $\frac{1}{10} < \frac{1}{7}$. Next, $\frac{1}{10} \ge
+      \frac{1}{50}$ but $\frac{1}{100} < \frac{1}{50}$. And the third member differs from $1$ by exactly $\frac{1}{1000}$,
+      which is not less, so one has to wait for the fourth.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeDots.lean
+      declaration: Arche.Drills.Items.ThreeDots.from_which_place
+      scope: The first place from which on all members differ from 1 by less than 1/7, 1/50 and 1/1000 is 1, 2 and 4. The
+        comparisons of the explanation are proved too.
+- name: gaps
+  title: What survives in the class
+  show: 3
+  place: after "never above 1"
+  note: '*From the members to the number.* A real number does not see finitely many members of its list, and it does not
+    see differences that die away. So ask what remains true if one changes the list in these two ways.'
+  items:
+  - id: dev.set.numbers.reals.three-dots/away-from-zero
+    marks: {purpose: stay-away, capability: explain, about: [set.numbers.reals-work, set.numbers.reals], needs: [], world: sequences
+        of fractions, load: 2, belief: A sequence that is not null has no zeros.}
+    form: choice
+    many: true
+    question: A sequence of fractions *settles* if for every $\varepsilon > 0$ any two members differ by less than $\varepsilon$
+      from some place on. It is a *null sequence* if for every $\varepsilon > 0$ all members lie closer than $\varepsilon$
+      to $0$ from some place on. Let $x_1, x_2, \dots$ settle and not be a null sequence. What is certain?
+    options:
+    - No member is $0$.
+    - At most finitely many members are $0$.
+    - From some place on $|x_n| \ge \frac{1}{1000}$.
+    - From some place on all members have the same sign.
+    notes:
+    - Try $0, 1, 1, 1, \dots$
+    - ''
+    - Try a constant sequence.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'From some place on all members lie on one side of $0$, farther from it than some fixed $\delta > 0$. So
+      only finitely many are $0$, and the late ones have the same sign. Earlier there may be zeros, as in $0, 1, 1, 1, \dots$
+      And $\delta$ depends on the sequence: the constant sequence $\frac{1}{2000}$ never reaches $\frac{1}{1000}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeDots.lean
+      declaration: Arche.Drills.Items.ThreeDots.away_from_zero
+      scope: 'For every sequence of fractions that settles and is no null sequence: at most finitely many members are 0,
+        and from some place on all have the same sign. The sequence 0, 1, 1, 1, ... refutes the first statement and the
+        constant sequence 1/2000 the third. Also proved: from some place on all members lie on one side of 0, farther from
+        it than a fixed δ > 0.'
+  - id: dev.set.numbers.reals.three-dots/member-by-member
+    marks: {purpose: limits-and-order, capability: explain, about: [set.numbers.false-nines, set.numbers.reals], needs: [],
+      world: sequences of fractions, load: 2, belief: What holds for every member holds for the number.}
+    form: choice
+    question: A sequence of fractions *settles* if for every $\varepsilon > 0$ any two members differ by less than $\varepsilon$
+      from some place on. Two sequences that settle define the same real number exactly if for every $\varepsilon > 0$ their
+      differences $x_n - y_n$ lie closer than $\varepsilon$ to $0$ from some place on. Let $x$ and $y$ be two such sequences
+      with $x_n < y_n$ for every $n$. What follows for the real numbers $[x]$ and $[y]$ that they define?
+    options:
+    - $[x] < [y]$
+    - $[x] \le [y]$, and both $<$ and $=$ can happen.
+    - $[x] = [y]$
+    - 'Nothing: even $[y] < [x]$ can happen.'
+    notes:
+    - Let $y$ be $1, 1, 1, \dots$, and let $x_n$ rise towards $1$, as close as one likes.
+    - ''
+    - Take $x_n = 0$ and $y_n = 1$.
+    - What would $[y] < [x]$ say about late members?
+    answer: 1
+    explanation: If $[y] < [x]$, then from some place on the members of $y$ would be smaller than those of $x$. So $[x]
+      \le [y]$. But $x_n = 1 - \frac{1}{n}$ and $y_n = 1$ define the same number. In a limit the sign $<$ can become $=$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeDots.lean
+      declaration: Arche.Drills.Items.ThreeDots.member_by_member
+      scope: 'For all sequences x and y of fractions that settle with x_n < y_n for every n: [x] ≤ [y] as real numbers,
+        and examples show that both < and = happen, so the other three options are wrong. Also proved: if [y] < [x], then
+        y_n < x_n from some place on, and the examples 1 - 1/n and 1, 0 and 1.'
+  - id: dev.set.numbers.reals.three-dots/doubling-for-ever
+    marks: {purpose: existence-first, capability: explain, about: [ana.line.equivalent-forms, ana.line.monotone], needs: [],
+      world: infinite sums, load: 1, belief: 'If a calculation is correct, the number exists.'}
+    form: choice
+    question: Let $s = 1 + 2 + 4 + 8 + \dots$ Then $2 s + 1 = s$, so $s = -1$. But all the numbers added are positive. Where
+      is the mistake, if one speaks of real numbers?
+    options:
+    - 'In the equation: $2 s + 1$ is not $s$ but larger.'
+    - 'In the solution: $2 s + 1 = s$ does not give $s = -1$.'
+    - 'Before the first line: there is no real number $s$ of this kind.'
+    - 'Nowhere: the sum is $-1$.'
+    notes:
+    - Write $2 s = 2 + 4 + 8 + \dots$
+    - Subtract $s$ and then $1$.
+    - ''
+    - Can the partial sums $1, 3, 7, \dots$ approach $-1$?
+    answer: 2
+    explanation: The equation $2 s + 1 = s$ has the only solution $-1$, and it is right for every number $s$ that is meant
+      by the dots, if there is one. But the sums $1, 3, 7, 15, \dots$ grow above every bound, so they have no limit. The
+      calculation shows what the number would have to be. That there is one has to be proved first.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeDots.lean
+      declaration: Arche.Drills.Items.ThreeDots.doubling_for_ever
+      scope: No real number is the limit of the sums 1, 3, 7, 15, ..., which grow above every bound. Wherever the sums have
+        a limit s, 2s + 1 = s holds (for every ring with a topology that fits its operations and in which limits are unique),
+        and this gives s = -1. That the missing existence is what one should call the mistake is left to judgement.

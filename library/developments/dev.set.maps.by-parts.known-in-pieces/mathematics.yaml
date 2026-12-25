@@ -1,0 +1,102 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The pause in "Pieces that overlap", the paragraph after it
+  claim: >-
+    Let a family of subsets cover X (any index set, also infinite). A condition on single points (a predicate P on X x Y with "P(x, f(x)) for all x") holds for f
+    on X iff it holds for the restriction of f to every piece; in particular f = g iff the restrictions agree on every piece. Injectivity does not pass from the pieces
+    to the whole: a map on {1,2} with equal values is injective on the pieces {1} and {2}.
+  lean:
+    path: lean/Arche/Developments/KnownInPieces/Claim1.lean
+    declaration: Arche.Developments.KnownInPieces.Claim1.certificate
+    scope: All parts of the claim, for every covering family with any index set, every condition on pairs (x, f(x)) and all maps f and g. The example is proved for
+      every map on {1,2} with equal values, to any target, and such a map is shown to exist.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Pieces that know nothing of each other", gluing in two steps'
+  claim: >-
+    Let subsets X_i cover X. The map (i,x) -> x from the disjoint union to X is surjective. For maps b_i : X_i -> Y let b be the map on the disjoint union with b(i,x)
+    = b_i(x). Then b has equal values on any two elements with the same image in X iff the b_i agree on all overlaps, and in that case there is exactly one f : X
+    -> Y with f(x) = b(i,x) for all (i,x). If no two pieces have a common element, any family of maps b_i comes from exactly one f.
+  lean:
+    path: lean/Arche/Developments/KnownInPieces/Claim2.lean
+    declaration: Arche.Developments.KnownInPieces.Claim2.certificate
+    scope: 'All parts of the claim, for every covering family of subsets with any index set, also with infinitely many or no pieces. Also proved: the maps on the
+      pieces come from exactly one map b on the disjoint union. Pieces without a common element are pieces with A_i and A_j disjoint for any two different indices
+      i and j.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"You have known this for a long time", the table'
+  claim: >-
+    For all sets A, B, C, D (any size) there are bijections: maps from the disjoint union of A and B to C with pairs of a map A -> C and a map B -> C (restrict);
+    maps A -> C x D with pairs of maps A -> C and A -> D (compose with the projections); maps A x B -> C with maps A -> (maps B -> C). For finite sets with a, b,
+    c, d elements the set of maps B -> C has c^b elements and the bijections give c^(a+b) = c^a c^b, (cd)^a = c^a d^a, c^(ab) = (c^b)^a.
+  lean:
+    path: lean/Arche/Developments/KnownInPieces/Claim3.lean
+    declaration: Arche.Developments.KnownInPieces.Claim3.certificate
+    scope: All parts of the claim, with the three bijections given by their formulas for sets of any size. For finite sets both sides of each bijection are counted,
+      and the three laws are derived from the bijections for all natural numbers a, b, c, d, 0 included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on c^0 and 0^0, and the pause on the empty family
+  claim: >-
+    For every set C there is exactly one map from the empty set to C, also if C is empty; there is no map from a non-empty set to the empty set. In numbers c^0 =
+    1 for all natural c, 0^0 = 1, and 0^b = 0 for b >= 1. For the empty index set the disjoint union is empty and the product has exactly one element; for every set
+    S there is exactly one map from S to the product and one from the disjoint union to S.
+  lean:
+    path: lean/Arche/Developments/KnownInPieces/Claim4.lean
+    declaration: Arche.Developments.KnownInPieces.Claim4.certificate
+    scope: 'All parts of the claim, for all sets C and S and every family with an empty index set. Also proved: the number of maps from the empty set to any set is
+      1, and the number of maps from a non-empty set to the empty set is 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The pause on two endless sequences
+  claim: >-
+    The map that sends a pair (u,v) of sequences N -> {0,1} to the sequence w with w(2n) = u(n) and w(2n+1) = v(n) is a bijection from pairs of sequences to sequences.
+  lean:
+    path: lean/Arche/Developments/KnownInPieces/Claim5.lean
+    declaration: Arche.Developments.KnownInPieces.Claim5.certificate
+    scope: 'All parts of the claim, with {0,1} as a type with the two elements 0 and 1. Also proved: for each pair (u,v) the two conditions determine exactly one
+      sequence w.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "From near to everywhere"
+  claim: >-
+    Let f : R -> R. If f is strictly increasing on every interval (n-1, n+1), n an integer, then f is strictly increasing on R. The function f(x) = x - 4 floor(x/4)
+    is injective on every such interval, has f(x) = f(y) iff x - y is a multiple of 4, and f(0) = f(4). The function f(x) = x satisfies |f(x)| <= |n| + 1 on (n-1,
+    n+1) and is not bounded on R.
+  lean:
+    path: lean/Arche/Developments/KnownInPieces/Claim6.lean
+    declaration: Arche.Developments.KnownInPieces.Claim6.certificate
+    scope: 'All parts of the claim, for every function f from R to R. Also proved: f(x) = x - 4 floor(x/4) equals x - 4k for the integer k with 4k <= x < 4k + 4,
+      as the page defines it, and this function is not injective on R.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

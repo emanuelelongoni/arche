@@ -1,0 +1,24 @@
+id: x.cat.natural.orders
+kind: problem
+cluster: cat-natural
+status: draft
+title: Orders, lists and rearrangements
+gist: Two of three constructions on finite sets are the same.
+body: |-
+  Let $\mathcal C$ be the category of finite sets with the bijections as arrows. For a set $X$ with $n$ elements let $L(X)$ be the set of its linear orders, $N(X)$ the set of the bijections $\{1,\dots,n\}\to X$, and $S(X)$ the set of the bijections $X\to X$. A bijection $f:X\to Y$ acts by $q\mapsto f\circ q$ on $N$, by $\sigma\mapsto f\circ\sigma\circ f^{-1}$ on $S$, and carries each order along on $L$.
+
+  (a) Show that $L$ and $N$ are naturally isomorphic.
+
+  (b) Fix $n$ and consider only the sets with exactly $n$ elements. For which $n$ are $L$ and $S$ naturally isomorphic?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: cat.natural.false-pointwise
+  capability: apply
+- atom: cat.bidual.iso
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

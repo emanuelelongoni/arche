@@ -1,0 +1,66 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: start-and-rule
+  title: Arithmetic from a start and a rule
+  question: |-
+    Take as given only this: there is a set $N$ with an element $0$ and a map $s : N \to N$, and for every set $X$ with an element $x$ and a map $t : X \to X$ there is exactly one map $f : N \to X$ with $f(0) = x$ and $f \circ s = t \circ f$. Forget everything else that you know about numbers. Calculate with them again.
+
+    1. Define addition. Which set, which element and which map do you choose, so that $f(n)$ is $m + n$?
+    2. Prove that $(k + m) + n = k + (m + n)$ and that $m + n = n + m$. Do not use induction. Show each time that two maps come from the same start and the same rule.
+    3. Define multiplication, and prove the laws that you want to have. Then define $n!$. Its rule needs to know how far one has counted. How do you tell it?
+    4. Now give a set a start and *two* maps to itself, $s$ and $t$. Arrows are the maps that respect the start and both maps, and an object is initial if exactly one arrow leads from it to each object. So $N$ is initial for a start and one map. What does the initial object look like for two? What do you get if you ask in addition that $s \circ t = t \circ s$?
+    5. Choose another kind of data: another number of starts, or a rule that makes one thing out of two. Describe the initial object and say what one can define with it.
+  good:
+    - "Every definition names the set, the start and the rule, and nothing else is used."
+    - "In the proofs it is checked that both maps respect the start and the rule."
+    - "The initial objects in the last two parts come with a proof that they are initial."
+    - "It says what one gains over a proof by induction, and what one loses."
+  note: |-
+    For commutativity prove first what $0 + n$ and $s(m) + n$ are. For $n!$ take pairs.
+
+    For a rule that makes one thing out of two, think of brackets, or of finite trees in which each branching has a left and a right branch.
+  why: |-
+    *The property says only which arrows go out of the numbers.* Addition, multiplication and their laws can be drawn from it, and the same method then works for words and trees, for which school has no arithmetic.
+- id: a-place-of-your-own
+  title: Products in a place of your own
+  question: |-
+    You know what a product looks like in twelve places. Look for more of them.
+
+    1. Take the metric spaces, and as arrows the maps $f$ that make no distance larger: $d(f(x), f(y)) \le d(x, y)$. Which distance do the pairs need, so that they are a product? Test $\sqrt{a^2 + b^2}$, $a + b$ and $\max(a, b)$, where $a$ and $b$ are the distances of the entries.
+    2. Now allow all continuous maps as arrows. Which of the three distances give a product now? How does this fit with the sentence that two products are isomorphic?
+    3. Do any two spaces have a sum, in the first case and in the second? If not, change the notion of a distance a little, so that they have one.
+    4. Take sets, and as arrows from $X$ to $Y$ all relations, that is, all subsets of $X \times Y$. In the composite $x$ is related to $z$ if some $y$ has $x$ related to $y$ and $y$ related to $z$. Find the product and the sum of two sets.
+    5. Find a place of your own, and find out whether any two objects have a product and a sum there. If something is missing, prove that it is missing.
+  good:
+    - "It says first which maps are the arrows, and that composites of arrows are arrows."
+    - "For each candidate both demands are tested: the projections, and the pairs of arrows."
+    - "It explains how the same pairs can be a product for one kind of arrows and not for another."
+    - "Where something is missing, every object is excluded, and not only the usual candidate."
+  note: |-
+    To test a distance take a small space $S$, for instance one with two points, and look at which distances an arrow into the pairs allows.
+
+    For the sum in the first case take two spaces that are not empty, and ask how far a point of the one space should be from a point of the other. Any number is too small.
+
+    For relations count first: how many relations lead from a set with one element to $X$?
+  why: |-
+    *Distances, relations and one definition.* Nothing in the definition changes from place to place, and still the answer can change with the arrows. For the relations look at product and sum together.
+- id: listing-pairs
+  title: Formulas that list all pairs
+  question: |-
+    The formula $\frac{(m + n)^2 + 3m + n}{2}$ takes every value $0, 1, 2, \dots$ exactly once, if $m$ and $n$ run through $0, 1, 2, \dots$
+
+    1. Find a second polynomial in $m$ and $n$ that does the same.
+    2. Show that no polynomial of the form $am + bn + e$ does it.
+    3. Go along squares instead of diagonals: first $(0, 0)$, then the pairs whose larger entry is $1$, then those whose larger entry is $2$, and so on. Choose an order within each group, and count from $0$. Find a formula for the number of a pair and one for the way back. Is the first formula a polynomial?
+    4. Suppose that a polynomial of degree $2$ lists all pairs. Then exactly $N + 1$ pairs have a number of at most $N$. Compare this with an area. What does this say about its coefficients?
+    5. Look for further polynomials that list all pairs, or for reasons why there are none. Say clearly which of your sentences are proved and which are guesses.
+  good:
+    - "For each formula it is proved that no number is left out and none is used twice."
+    - "The formula for the way back is tested on examples and then proved."
+    - "The comparison with an area says what is neglected, and why this does no harm."
+    - "Proofs and guesses are kept apart."
+  note: |-
+    For the second part look at which pairs get the smallest numbers, and compare the number of pairs with $am + bn + e \le N$ with $N$. In the fourth part ask also what happens if the part of degree $2$ is $0$ in some direction, as for $mn$ or $(m - n)^2$.
+
+    Rudolf Fueter and George Pólya proved in 1923 that among the polynomials of degree $2$ there are only two. John Lew and Arnold Rosenberg excluded some higher degrees in 1978. That no polynomial of any higher degree does it is stated as a conjecture, and we know of no accepted proof. We quote this and do not prove it. Read about it after your own attempt.
+  why: |-
+    *A question about pairs leads to areas under curves, and from there to a question that is still open.* A small thing that one has understood completely can have such a neighbour.

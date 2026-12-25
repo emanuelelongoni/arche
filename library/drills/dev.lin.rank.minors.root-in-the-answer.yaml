@@ -1,0 +1,185 @@
+owner: dev.lin.rank.minors.root-in-the-answer
+piles:
+- name: field
+  title: A larger field
+  show: 2
+  place: before "Marks in the matrix"
+  note: '*Which numbers does elimination meet?* If the question can be answered by a rank, only the entries of the matrix
+    matter. And ask each time in which numbers one calculates.'
+  items:
+  - id: dev.lin.rank.minors.root-in-the-answer/which-carry-over
+    marks: {purpose: smaller-field, capability: apply, about: [lin.rank.extension-field], needs: [], world: rational systems,
+      load: 1, belief: 'If the coefficients are rational, all solutions are rational.'}
+    form: choice
+    many: true
+    question: Let $A$ be a matrix with rational entries and $b$ a column with rational entries. Which conclusions are correct
+      for all such $A$ and $b$?
+    options:
+    - If $Av = 0$ has a nonzero complex solution, it has a nonzero rational one.
+    - If $Av = b$ has a real solution, it has a rational one.
+    - Every real solution of $Av = 0$ is rational.
+    - If the columns of $A$ are independent over the rational numbers, they are independent over the real numbers.
+    - Every equation with rational coefficients that has a real solution has a rational one.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The first, the second and the fourth conclusion are about ranks, and the rank of a rational matrix is
+      the same over the rational, the real and the complex numbers. $Av = 0$ has a nonzero solution exactly if the rank
+      is smaller than the number of columns. $Av = b$ can be solved exactly if the matrix with the additional column $b$
+      has the same rank as $A$. The third conclusion fails: the equation $x - y = 0$ has the real solution $(\pi, \pi)$.
+      The last one fails for $x^2 = 2$, which is not linear.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootInTheAnswer.lean
+      declaration: Arche.Drills.Items.RootInTheAnswer.which_carry_over
+      scope: For all rational matrices A and columns b of every size the first, the second and the fourth conclusion are
+        proved, and the third and the fifth are refuted, the fifth by the polynomial equation x^2 = 2. It is proved too
+        that the rank of a rational matrix is the same over the rational, the real and the complex numbers, and that over
+        every field the rank decides whether Av = 0 has a nonzero solution, whether Av = b can be solved (the additional
+        column b does not change the rank) and whether the columns are independent. The solution (pi, pi) of x - y = 0 is
+        checked, with the irrationality of pi.
+  - id: dev.lin.rank.minors.root-in-the-answer/another-arithmetic
+    marks: {purpose: which-field, capability: apply, about: [lin.rank.extension-field, lin.rank.minors], needs: [], world: matrices
+        of 0 and 1, load: 1}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$. Its entries $0$ and $1$ can be
+      read as numbers in several fields.
+    rows:
+    - the rank over the rational numbers
+    - the rank over the real numbers
+    - the rank over the field with two elements
+    answer:
+    - 3
+    - 3
+    - 2
+    explanation: 'The determinant is $2$. Over the rational and the real numbers this is not $0$, so the rank is $3$. The
+      two agree, because the rational numbers are a subfield of the real ones. In the field with two elements $2 = 0$. There
+      the sum of all rows is $0$, and the first two are independent, so the rank is $2$. This field is not a subfield of
+      the real numbers: in it $1 + 1 = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootInTheAnswer.lean
+      declaration: Arche.Drills.Items.RootInTheAnswer.another_arithmetic
+      scope: The rank of the matrix is 3 over the rational and over the real numbers and 2 over the field with two elements.
+        It is proved too that the determinant is 2 in every commutative ring, that over the field with two elements the
+        sum of the rows is 0 and the first two rows are independent, and that this field has 1 + 1 = 0 and no ring homomorphism
+        to the real numbers, so it is not a subfield of them.
+- name: parts
+  title: Square parts
+  show: 2
+  place: before "Rank as equations"
+  note: '*What does one part tell?* One can look at one part or at all parts of a size. Ask each time what follows about
+    the rank, and try a small matrix before you decide.'
+  items:
+  - id: dev.lin.rank.minors.root-in-the-answer/rank-from-parts
+    marks: {purpose: rank-from-determinants, capability: apply, about: [lin.rank.minors], needs: [], world: real matrices,
+      load: 1}
+    form: numbers
+    question: Find the ranks of these real matrices.
+    rows:
+    - $\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 5 & 7 & 9 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 5 & 10 & 15 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 2 & 4 \\ 2 & 4 & 3 \end{pmatrix}$
+    answer:
+    - 2
+    - 1
+    - 2
+    explanation: In the first, the last row is the sum of the other two, so the rank is at most $2$. The part from the first
+      two rows and columns has the determinant $-3$. In the second, all rows are multiples of $(1, 2, 3)$, so every part
+      of size $2$ has the determinant $0$, and the matrix is not $0$. In the third, the first two columns are proportional,
+      but the columns $1$ and $3$ give the determinant $3 - 8 = -5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootInTheAnswer.lean
+      declaration: Arche.Drills.Items.RootInTheAnswer.rank_from_parts
+      scope: The three real matrices have the ranks 2, 1 and 2. The relations between rows and columns and the determinants
+        -3 and -5 of the explanation are proved, and that every part of size 2 of the second matrix has the determinant
+        0.
+  - id: dev.lin.rank.minors.root-in-the-answer/what-parts-tell
+    marks: {purpose: what-one-part-shows, capability: apply, about: [lin.rank.minors], needs: [], world: real matrices,
+      load: 1, belief: 'If some square part of size 3 has determinant 0, the rank is less than 3.'}
+    form: choice
+    many: true
+    question: $A$ is a real matrix with $4$ rows and $5$ columns. A square part of size $k$ consists of the entries where
+      $k$ chosen rows and $k$ chosen columns cross. Which conclusions are correct for every such $A$?
+    options:
+    - If one part of size $3$ has a determinant other than $0$, the rank is at least $3$.
+    - If one part of size $3$ has the determinant $0$, the rank is less than $3$.
+    - If all parts of size $3$ have the determinant $0$, so have all parts of size $4$.
+    - If the rank is $3$, no part of size $3$ has the determinant $0$.
+    - If all parts of size $3$ have the determinant $0$, the rank is at most $2$.
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The rank is the size of the largest square part with a determinant other than $0$. So one such part of
+      size $3$ gives rank $\ge 3$, and if all parts of size $3$ have the determinant $0$, the rank is at most $2$, and all
+      larger parts have the determinant $0$ too. One part of size $3$ with determinant $0$ says nothing about the rank.
+      And a matrix of rank $3$ can have some parts of size $3$ with determinant $0$, for example if it has a column of zeros.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootInTheAnswer.lean
+      declaration: Arche.Drills.Items.RootInTheAnswer.what_parts_tell
+      scope: For real matrices with 4 rows and 5 columns the first, the third and the fifth conclusion are proved for every
+        matrix, and the second and the fourth are refuted. It is proved too that for every k the rank is at least k exactly
+        if some part of size k has a determinant other than 0, that each rank from 0 to 4 occurs together with a part of
+        size 3 of determinant 0, that a column of zeros always gives such a part, and that a matrix of rank 3 with a column
+        of zeros exists.
+- name: shape
+  title: When the rank changes
+  show: 2
+  place: before the proof from memory
+  note: '*Find the values where a determinant is $0$.* Only there can the rank be smaller than usual. Then look at each
+    of these values by itself.'
+  items:
+  - id: dev.lin.rank.minors.root-in-the-answer/ranks-of-a-family
+    marks: {purpose: rank-in-a-family, capability: apply, about: [lin.rank.minors], needs: [], world: a family of matrices,
+      load: 1}
+    form: numbers
+    question: For a real number $t$ let $A_t = \begin{pmatrix} 1 & t & t \\ t & 1 & t \\ t & t & 1 \end{pmatrix}$. Its determinant
+      is $(1 - t)^2(1 + 2t)$.
+    rows:
+    - the rank of $A_2$
+    - the rank of $A_1$
+    - the rank of $A_{-1/2}$
+    answer:
+    - 3
+    - 1
+    - 2
+    explanation: For $t = 2$ the determinant is $5$, so the rank is $3$. For $t = 1$ all rows are equal, so the rank is
+      $1$. For $t = -\frac12$ the determinant is $0$, but the part from the first two rows and columns has the determinant
+      $1 - \frac14 = \frac34$. So the rank is $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootInTheAnswer.lean
+      declaration: Arche.Drills.Items.RootInTheAnswer.ranks_of_a_family
+      scope: The ranks of A_2, A_1 and A_{-1/2} are 3, 1 and 2, and the determinant of A_t is (1 - t)^2 (1 + 2t) for every
+        real t. The values 5, 0 and 3/4 and the equal rows of A_1 in the explanation are proved, and that the rank is smaller
+        than 3 exactly for t = 1 and t = -1/2.
+  - id: dev.lin.rank.minors.root-in-the-answer/measured-matrix
+    marks: {purpose: small-changes, capability: apply, about: [lin.rank.minors], needs: [], world: measured entries, load: 1,
+      belief: 'However small the changes of a given matrix are, they can make its rank smaller.'}
+    form: numbers
+    question: The entries of a real matrix were measured. Each measured entry differs from the true one by at most $0.01$.
+      Which ranks can the true matrix have?
+    rows:
+    - 'measured $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$: the smallest possible rank'
+    - 'measured $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$: the largest possible rank'
+    - 'measured $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$: the smallest possible rank'
+    answer:
+    - 1
+    - 2
+    - 2
+    explanation: The measured matrix $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ has rank $1$ and may be the true one.
+      But if the entry $4$ is really $4.01$, the determinant is $0.01$ and the rank is $2$. Rank $0$ is impossible, since
+      the true entries are not $0$. In the second case the measured determinant is $-2$. Errors of at most $0.01$ change
+      it by at most $0.01 \cdot (1 + 2 + 3 + 4) + 2 \cdot 0.0001$, so it is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RootInTheAnswer.lean
+      declaration: Arche.Drills.Items.RootInTheAnswer.measured_matrix
+      scope: 'Among all real matrices whose entries differ from the measured ones by at most 0.01, the smallest rank is
+        1 and the largest is 2 for the first matrix, and the only rank is 2 for the second. The steps of the explanation
+        are proved: the change of 4 to 4.01 gives the determinant 0.01, the true entries of the first matrix are not 0,
+        and the determinant of the second changes by at most 0.01 (1 + 2 + 3 + 4) + 2 * 0.0001.'

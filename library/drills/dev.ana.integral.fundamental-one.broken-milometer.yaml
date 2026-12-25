@@ -1,0 +1,216 @@
+owner: dev.ana.integral.fundamental-one.broken-milometer
+piles:
+- name: sums
+  title: Lower and upper sums
+  show: 3
+  place: after "the two parts add up"
+  note: '*Draw the boxes.* On each piece ask how low and how high the function gets, and do not forget the width. Whether
+    there is an integral depends on one thing only: how close can the two sums come?'
+  items:
+  - id: dev.ana.integral.fundamental-one.broken-milometer/two-sums
+    marks: {purpose: calculate-lower-and-upper-sum, capability: apply, about: [ana.integral.riemann], needs: [], world: numbers,
+      load: 2, belief: All pieces must have the same width.}
+    form: numbers
+    question: Let $f(x) = x^2$ on the numbers from $0$ to $4$. Cut this interval into the two pieces from $0$ to $1$ and
+      from $1$ to $4$. What are the lower and the upper sum?
+    rows:
+    - lower sum
+    - upper sum
+    answer:
+    - 3
+    - 49
+    explanation: On the first piece the lowest value is $0$ and the highest $1$, on the second they are $1$ and $16$. The
+      widths are $1$ and $3$. So the lower sum is $0 \cdot 1 + 1 \cdot 3 = 3$ and the upper sum is $1 \cdot 1 + 16 \cdot
+      3 = 49$. The integral, $\frac{64}3$, lies between them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.two_sums
+      scope: For f(x) = x² and the two pieces from 0 to 1 and from 1 to 4 the lower sum is 3 and the upper sum is 49, with
+        the lowest and highest values 0, 1 and 1, 16. The function is integrable from 0 to 4, and its integral 64/3 lies
+        between the two sums.
+  - id: dev.ana.integral.fundamental-one.broken-milometer/how-many-pieces
+    marks: {purpose: use-the-column-of-boxes, capability: apply, about: [ana.integral.continuous], needs: [], world: numbers,
+      load: 2, belief: One must know the function to know the error.}
+    form: numbers
+    question: A function on the numbers from $0$ to $3$ never falls. It has the value $2$ at $0$ and the value $12$ at $3$.
+      One cuts into $n$ pieces of equal width. By how much do the upper and the lower sum differ for $n = 10$? And which
+      is the smallest $n$ for which they differ by at most $\frac1{10}$?
+    rows:
+    - the difference for $n = 10$
+    - the smallest $n$
+    answer:
+    - 3
+    - 300
+    explanation: The differences of the boxes fit into one column. Its height is the whole rise $10$, and its width is $\frac3n$.
+      So the sums differ by $\frac{30}n$. For $n = 10$ this is $3$, and it is at most $\frac1{10}$ exactly if $n \ge 300$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.how_many_pieces
+      scope: For every function that never falls from 0 to 3, with the values 2 at 0 and 12 at 3, and every cutting into
+        n pieces of equal width, the width is 3/n and the sums differ by the rise 10 times 3/n, that is by 30/n. So they
+        differ by 3 for n = 10, and by at most 1/10 exactly if n ≥ 300. On each piece the lowest value is at the left end
+        and the highest at the right end; such cuttings exist for every n ≥ 1, and such functions exist.
+  - id: dev.ana.integral.fundamental-one.broken-milometer/which-are-integrable
+    marks: {purpose: recognise-integrable, capability: recognise, about: [ana.integral.riemann, ana.integral.continuous],
+      needs: [], world: numbers, load: 3, belief: Only continuous functions have an integral.}
+    form: choice
+    many: true
+    question: Which of these functions on the numbers from $0$ to $1$ are integrable, that is, their lower and upper sums
+      can be brought as close together as one likes?
+    options:
+    - $0$ for $x < \frac13$, and $1$ for $x \ge \frac13$
+    - $1000$ at $x = \frac12$, and $0$ elsewhere
+    - $x$ if $x$ is a fraction of whole numbers, and $0$ if not
+    - $\frac1n$ for $\frac1{n + 1} < x \le \frac1n$, $n = 1, 2, 3, \dots$, and $0$ at $0$
+    notes:
+    - ''
+    - How wide must the piece around $\frac12$ be?
+    - What are the lower sums?
+    - Does it ever fall?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first never falls. For the second one puts the point $\frac12$ into a very short piece. In the fourth
+      all jumps except the first few lie close to $0$, and the few others get very short pieces; besides, the function never
+      falls. In the third the lower sums are all $0$. But on each piece the least upper bound is the right end, so the upper
+      sums are at least as large as the area under $x$, which is $\frac12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.which_are_integrable
+      scope: From 0 to 1 the first, second and fourth function are integrable and the third is not. The first and the fourth
+        never fall, a piece from l to r around ½ gives the second the sums 0 and 1000(r - l), and the fourth can jump only
+        at points 1/n, of which only finitely many have at least a given distance from 0. For the third every lower sum
+        is 0, on each piece the least upper bound is the right end, and every upper sum is at least the area ½ under x.
+- name: runs
+  title: The end moves
+  show: 2
+  place: after "but none of them is the first"
+  note: '*Which end moves, and how fast?* Make a small step, and look at how the area changes. If the end is itself a function
+    of $x$, remember [how one calculates with slopes](/read/dev.ana.deriv.mean-value.two-cameras).'
+  items:
+  - id: dev.ana.integral.fundamental-one.broken-milometer/slopes-of-areas
+    marks: {purpose: slope-of-an-area, capability: apply, about: [ana.integral.fundamental-one], needs: [], world: numbers,
+      load: 3, belief: The slope of the area is always the function itself.}
+    form: numbers
+    question: Let $f$ be continuous on the whole line with $f(2) = 5$ and $f(4) = 3$. Give the slopes at $x = 2$.
+    rows:
+    - $\int_0^x f(t)\,dt$
+    - $\int_x^7 f(t)\,dt$
+    - $\int_0^{x^2} f(t)\,dt$
+    answer:
+    - 5
+    - -5
+    - 12
+    explanation: 'If the right end moves, the slope is the height there: $f(2) = 5$. If the left end moves to the right,
+      area is lost, so the slope is $-5$. In the third the end is at $x^2 = 4$ and moves with the slope $2x = 4$, so the
+      slope is $f(4) \cdot 4 = 12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.slopes_of_areas
+      scope: For every function f that is continuous on the whole line with f(2) = 5 and f(4) = 3 the slopes at 2 are 5,
+        -5 and 12, and such functions exist. At every x the three slopes are f(x), -f(x) and f(x²)·2x.
+  - id: dev.ana.integral.fundamental-one.broken-milometer/area-of-a-jump
+    marks: {purpose: what-a-jump-does-to-the-area, capability: recognise, about: [ana.integral.fundamental-one], needs: [],
+      world: numbers, load: 2, belief: 'If the function jumps, its area jumps too.'}
+    form: choice
+    many: true
+    question: Let $f(t) = 0$ for $t < 1$ and $f(t) = 1$ for $t \ge 1$, and let $F(x) = \int_0^x f(t)\,dt$ for $x \ge 0$.
+      What is true?
+    options:
+    - $F$ is continuous at $1$.
+    - $F$ jumps from $0$ to $1$ at $1$.
+    - $F$ has a slope at $1$.
+    - $F(3) = 2$
+    notes:
+    - ''
+    - How much area can a very short strip have?
+    - Look at $F$ on both sides of $1$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Up to $1$ the area is $0$, and from there it is $x - 1$. So $F$ is continuous, has the slope $0$ before
+      $1$ and the slope $1$ after it. At $1$ it has a kink and no slope.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.area_of_a_jump
+      scope: The area F(x) is 0 for x from 0 to 1 and x - 1 from there on. F is continuous at every x ≥ 0, does not jump
+        at 1, and F(3) = 2. It has the slope 0 between 0 and 1 and the slope 1 after 1; at 1 these are the slopes from the
+        left and from the right, so F has no slope there. A strip of the width h has at most the area h.
+- name: back
+  title: From slope to change
+  show: 3
+  place: 'after "Two kilometres: the whole rise"'
+  note: '*Guess, and then test the guess by its slope.* For the integral only the values of the guessed function at the
+    two ends count. But is the integral what the question asks for?'
+  items:
+  - id: dev.ana.integral.fundamental-one.broken-milometer/three-areas
+    marks: {purpose: integrate-by-guessing, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: numbers,
+      load: 2, belief: An integral can only be found with sums.}
+    form: numbers
+    question: Find the integrals.
+    rows:
+    - $\int_0^2 3x^2\,dx$
+    - $\int_{-1}^1 x^3\,dx$
+    - $\int_1^2 \frac{12}{x^2}\,dx$
+    answer:
+    - 8
+    - 0
+    - 6
+    explanation: $x^3$ has the slope $3x^2$, so the first is $2^3 - 0 = 8$. $\frac{x^4}4$ has the slope $x^3$ and the same
+      value at $-1$ and at $1$, so the second is $0$. $-\frac{12}x$ has the slope $\frac{12}{x^2}$, so the third is $-6
+      + 12 = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.three_areas
+      scope: The three functions are integrable, and their integrals are 8, 0 and 6. The functions x³, x⁴/4 and, for x ≠
+        0, -12/x have the slopes 3x², x³ and 12/x².
+  - id: dev.ana.integral.fundamental-one.broken-milometer/only-the-slope
+    marks: {purpose: what-the-slope-determines, capability: explain, about: [ana.integral.antiderivative], needs: [], world: numbers,
+      load: 2, belief: 'From the slope one learns nothing about the values, because of the constant.'}
+    form: yesno
+    question: A function $F$ on the whole line has a slope at every point, and this slope is given at every point. Is the
+      number $F(10) - F(3)$ determined by this?
+    answer: true
+    explanation: Two functions on the whole line with the same slope at every point differ by a constant, and in the difference
+      $F(10) - F(3)$ this constant drops out. But $F(10)$ itself is not determined. If the slope is integrable, the difference
+      is the area under it from $3$ to $10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.only_the_slope
+      scope: Two functions on the whole line with the same slope at every point differ by a constant and have the same difference
+        F(10) - F(3); for this difference it is enough that the slopes agree from 3 to 10. The value F(10) can be any number
+        with the same slopes. If the slope is integrable from 3 to 10, the difference is its integral. That the slopes fix
+        the difference is what is taken as knowing it.
+  - id: dev.ana.integral.fundamental-one.broken-milometer/speed-below-zero
+    marks: {purpose: change-and-way, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: motions,
+      load: 2, belief: The integral of the speed is the length of the way.}
+    form: numbers
+    question: A lift moves up and down. Its speed after $t$ seconds is $6 - 2t$ metres a second, upwards if this is positive.
+      How many metres higher than at the start is it after $6$ seconds? And how many metres has it travelled altogether
+      by then?
+    rows:
+    - metres higher
+    - metres travelled
+    answer:
+    - 0
+    - 18
+    explanation: The height above the start is $6t - t^2$. After $6$ seconds it is $0$. The speed is positive for the first
+      $3$ seconds, in which the lift rises to $18 - 9 = 9$ metres, and negative for the next $3$, in which it comes down
+      again. So it has travelled $18$ metres.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BrokenMilometer.lean
+      declaration: Arche.Drills.Items.BrokenMilometer.speed_below_zero
+      scope: 'For every motion with the speed 6 - 2t from 0 to 6 seconds the height above the start is 6t - t², which is
+        0 after 6 seconds. The lift rises for the first 3 seconds, to 9 metres, and comes down for the next 3. It has travelled
+        18 metres: this is both the total variation of the height and the integral of the absolute value of the speed. The
+        integral of the speed is 0.'

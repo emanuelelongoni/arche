@@ -1,0 +1,52 @@
+id: logic.sentences.eg-symmetries
+kind: example
+cluster: logic-sentences
+status: draft
+title: What can be said about one element
+gist: In the ordered integers no number can be told from another, and in the ordered natural numbers every number
+  can.
+body: |-
+  *The integers with their order*
+
+  For every $n$ the shift $x\mapsto x+n$ is an automorphism of $\mathbb Z$ with the relation $<$. Let $D\subseteq\mathbb Z$ be definable without parameters, and let $m\in D$. Then all shifts of $m$ lie in $D$, so $D=\mathbb Z$. The only definable sets of integers are $\varnothing$ and $\mathbb Z$. In particular $0$ is not definable.
+
+  *The natural numbers with their order*
+
+  Here $0$ is defined by $\neg\exists y\;y<x$. If $n$ is defined by a formula, so is $n+1$, as the element next after $n$. So every number is definable, and therefore every finite set of numbers.
+
+  *The integers with their addition*
+
+  The map $x\mapsto-x$ is an automorphism of $\mathbb Z$ with $+$. So the set $\{x:x>0\}$ is not definable there. With $+$ and $\cdot$ together it is definable. The numbers $\ge0$ are exactly the sums of four squares ([[nt.squares.four-squares]]), and $0$ is the only $x$ with $x+x=x$. So $x>0$ holds exactly if $x$ is a sum of four squares and $\neg\,x+x=x$.
+
+  *The complex numbers*
+
+  Take the language with the constants $0$ and $1$, with $+$ and with $\cdot$. The set $\{i,-i\}$ is defined by $x\cdot x+1=0$. But $i$ alone is not definable, since complex conjugation $a+bi\mapsto a-bi$ is an automorphism that exchanges $i$ and $-i$. Nobody can say in this language which of the two is meant.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.invariant
+  capability: apply
+  reason: Shifts and reflections show that sets are not definable.
+- atom: nt.squares.four-squares
+  capability: recognise
+  reason: It makes the order of the integers definable by sums and products.
+parts:
+- id: the-integers-with-their-order
+  title: The integers with their order
+- id: the-natural-numbers-with-their-order
+  title: The natural numbers with their order
+- id: the-integers-with-their-addition
+  title: The integers with their addition
+- id: the-complex-numbers
+  title: The complex numbers
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Symmetry.lean
+  declaration: Arche.Lessons.First.W1Sentences.Symmetry.symmetries
+  scope: 'All four paragraphs. The shifts are automorphisms of ℤ with <, and exactly ∅ and ℤ are definable; in ℕ
+    with < the formula of the text defines 0, and every number and every finite set is definable; {x : x > 0} is
+    not definable in ℤ with + and is defined with + and · by the formula of the text, a sum of four squares with
+    ¬ x+x=x, using Mathlib''s theorem on four squares; in ℂ with 0, 1, + and · the set {i, −i} is defined by x·x+1=0,
+    and i is not definable. Beyond the text, both facts about ℂ are also proved without the constants, with an equivalent
+    formula. "Nobody can say which of the two is meant" is not formalised beyond the non-definability of i.'

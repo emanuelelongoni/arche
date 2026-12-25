@@ -2,8 +2,12 @@ id: cat.quotients.class-law
 kind: statement
 cluster: cat-quotients
 status: draft
-body: For any equivalence relation on A the pair (π, Q) is initial. For every eligible φ from A to Z
-  there is exactly one h from Q to Z with h ∘ π = φ.
+title: Maps out of the set of classes
+gist: A map that agrees on related elements is a map on the classes, in exactly one way.
+body: |-
+  Let $\sim$ be an equivalence relation on a set $A$, let $Q$ be the set of its classes and $\pi:A\to Q$ the map $a\mapsto[a]$. Let $\varphi:A\to Z$ be a map with $\varphi(a)=\varphi(b)$ whenever $a\sim b$. Then there is exactly one map $h:Q\to Z$ with $h\circ\pi=\varphi$.
+
+  In other words, the pair $(\pi,Q)$ is initial in the category of the maps from $A$ that agree on related elements.
 source:
   path: library/sources/A.p057-060.claim.json
   part: class-law

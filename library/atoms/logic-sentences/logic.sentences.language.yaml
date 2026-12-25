@@ -1,0 +1,37 @@
+id: logic.sentences.language
+kind: definition
+cluster: logic-sentences
+status: draft
+title: Languages, terms and formulas
+gist: First the symbols are fixed, then the names that can be formed from them, then the statements about what is
+  named.
+body: |-
+  A *language* consists of *function symbols* and *relation symbols*, each with a number of places. A function symbol without places is a *constant*. There are also *variables* $x,y,z,x_1,x_2,\ldots$, as many as one needs.
+
+  *Terms* are names for elements. Every variable and every constant is a term, and if $f$ is a function symbol with $k\ge1$ places and $t_1,\ldots,t_k$ are terms, then $f(t_1,\ldots,t_k)$ is a term.
+
+  *Formulas* are statements. The *atomic* formulas are $\bot$, the equations $s=t$ between terms, and $R(t_1,\ldots,t_k)$ for a relation symbol $R$ with $k$ places. If $\varphi$ and $\psi$ are formulas and $x$ is a variable, then
+  $$(\varphi\land\psi),\quad(\varphi\lor\psi),\quad(\varphi\to\psi),\quad\forall x\,\varphi,\quad\exists x\,\varphi$$
+  are formulas. As before $\neg\varphi$ stands for $\varphi\to\bot$.
+
+  *Example.* The language of ordered rings has the constants $0$ and $1$, the function symbols $+$ and $\cdot$ with two places, and the relation symbol $<$ with two places. One writes $x+1$ for $+(x,1)$. Then $x\cdot x$ and $(1+1)\cdot y$ are terms, and $\exists y\;y\cdot y=x$ is a formula.
+
+  *Free and bound*
+
+  In $\exists y\;y\cdot y=x$ the variable $y$ only marks a place. The formula says something about $x$ and nothing about $y$, and $\exists z\;z\cdot z=x$ says the same. An occurrence of a variable $x$ in a formula is *bound* if it lies in a part of the form $\forall x\,\varphi$ or $\exists x\,\varphi$, and *free* otherwise. A formula without free occurrences of variables is a *sentence*.
+
+  *A formula is a sign and not yet a truth.* Whether $\exists y\;y\cdot y=1+1$ is true depends on what the symbols mean and on where $y$ is to be found.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.values
+  capability: read
+  reason: Formulas are combined with the same signs.
+- atom: set.numbers.recursion
+  capability: recognise
+  reason: Terms and formulas are built in finitely many steps, and definitions follow the steps.
+parts:
+- id: free-and-bound
+  title: Free and bound

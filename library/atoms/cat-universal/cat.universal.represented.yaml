@@ -1,0 +1,34 @@
+id: cat.universal.represented
+kind: statement
+cluster: cat-universal
+status: draft
+title: One element represents a functor
+gist: A functor is given by the arrows out of an object exactly when it has a universal element.
+body: |-
+  Let $\mathcal D$ be a category in which the arrows between any two objects form a set, let $F:\mathcal D\to\mathbf{Set}$ be a functor and $X$ an object of $\mathcal D$. Write $\mathcal D(X,-)$ for the functor that sends $B$ to the set of arrows $X\to B$, and $k:B\to B'$ to the map $h\mapsto k\circ h$.
+
+  (a) For every $x\in F(X)$ the maps
+  $$\theta^x_B:\mathcal D(X,B)\to F(B),\qquad h\mapsto F(h)(x)$$
+  form a natural transformation. It is a natural isomorphism if and only if $(X,x)$ is a universal element of $F$.
+
+  (b) Every natural transformation $\theta:\mathcal D(X,-)\Rightarrow F$ is $\theta^x$ for exactly one $x\in F(X)$, namely $x=\theta_X(1_X)$.
+
+  So $F$ is represented by $X$ if and only if $F$ has a universal element with the object $X$, and each representation comes from exactly one such element.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.universal.element
+  capability: read
+  reason: Know universal elements.
+- atom: cat.yoneda.representation
+  capability: read
+  reason: Know what it means that a functor is represented by an object.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Know natural isomorphisms.
+relations:
+- relation: same-idea-as
+  target: cat.yoneda.core
+  reason: Part (b) is the lemma of Yoneda. Here it is used to recognise represented functors.

@@ -1,0 +1,52 @@
+id: x.logic.typed.pairs.solution
+kind: solution
+cluster: logic-typed
+status: draft
+title: First move, then compare
+gist: Both functions come from the rule J, once for a proof between pairs and once for a proof between the first
+  members.
+body: |-
+  *The answer*
+
+  (a) $b$ and $b'$ are elements of the types $B(a)$ and $B(a')$. An equation is a type only for two elements of one type. The element $p_*b$ has the type $B(a')$, and it can be compared with $b'$.
+
+  (b) Both functions are given by the rule J.
+
+  *The argument*
+
+  *Step 1.* There is a function from the left to the right. For $z,w:\sum_{x:A}B(x)$ and $r:z=w$ let
+  $$C(z,w,r)=\sum_{p:\pi_1z=\pi_1w}p_*(\pi_2z)=\pi_2w.$$
+  For $w=z$ and $r=\operatorname{refl}_z$ this type has the element $(\operatorname{refl}_{\pi_1z},\operatorname{refl}_{\pi_2z})$, because the transport along $\operatorname{refl}$ computes to the identity. So the rule J gives an element of $C(z,w,r)$ for every $r$. For $z=(a,b)$ and $w=(a',b')$ this is the type on the right.
+
+  *Step 2.* There is a function from the right to the left. For $x,y:A$ and $p:x=_Ay$ let
+  $$C(x,y,p)=\prod_{u:B(x)}\ \prod_{v:B(y)}\bigl(p_*u=v\ \to\ (x,u)=(y,v)\bigr).$$
+  For $y=x$ and $p=\operatorname{refl}_x$ we need for each $s:u=v$ in $B(x)$ an element of $(x,u)=(x,v)$. By the rule J for $s$ it is enough to give it for $v=u$ and $s=\operatorname{refl}_u$, and there $\operatorname{refl}_{(x,u)}$ will do. So $C(a,a',p)$ has an element for every $p$. Applied to $b$, $b'$ and the second member of the given pair it gives an element of $(a,b)=(a',b')$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.logic.typed.pairs
+requires:
+- atom: logic.typed.paths
+  capability: apply
+  reason: Transport along refl changes nothing.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a function from the left to the right.
+  title: From left to right
+- id: s2
+  output: There is a function from the right to the left.
+  title: From right to left
+lean:
+  path: lean/Arche/Lessons/First/W1Types/Pairs.lean
+  declaration: Arche.Lessons.First.W1Types.Pairs.pairs
+  scope: 'Part (a) in the formal system of logic.lambda.dependent-types: if b = b'' is a type, both sides are elements
+    of one type, and for a family B with 0 : B(0) and refl_0 : B(1) it is proved that 0 = refl_0 is not a type;
+    this example is not in the prose, and its proof uses the model in sets. Part (b) is written in Lean''s type
+    theory, using only the rules of the text: own types of equations and of pairs, and the two functions by the
+    rule J with the types C of the prose, without axioms.'

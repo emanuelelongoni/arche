@@ -1,0 +1,35 @@
+# Two proofs that every table has a formula. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: every table is the table of a formula. The ground: "and" is true only if both parts are, "or" if at least one is. Left stem,
+  line by line: for each line there is a formula that is true in this line only; join those of the lines with the value 1. Right stem, by halves: if the value of
+  one variable is known, a smaller table is left; join the formulas of the two smaller tables. Unfolded completely, multiplied out and freed from contradictions, the right formula becomes the left one.
+caption: 'On the left all questions are asked at once, and on the right one after the other. Unfold the right proof to the end, multiply out the brackets, and strike out whatever contains a variable together with its negation. The lines of the left proof remain.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'Every table is<br>the table of a formula'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  line:
+    text: 'For each line there is<br>a formula that is true<br>in this line only'
+    wide: [24, 240, 40, 112]
+    narrow: [25, 250, 48, 134]
+  half:
+    text: 'If one variable is known,<br>a smaller table is left,<br>and it has a formula'
+    wide: [76, 240, 40, 112]
+    narrow: [75, 250, 48, 134]
+  signs:
+    text: '"And": true if both parts are.<br>"Or": true if at least one is.<br>"Not": the other value.'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 542, 84, 112]
+    tone: ground
+struts:
+  - [line, goal, 14, -20]
+  - [half, goal, 14, 20]
+  - [signs, line, 14, -20]
+  - [signs, half, 14, 20]
+routes:
+  - {text: line by line, wide: [18, 136], narrow: [14, 142]}
+  - {text: by halves, wide: [82, 136], narrow: [86, 142]}

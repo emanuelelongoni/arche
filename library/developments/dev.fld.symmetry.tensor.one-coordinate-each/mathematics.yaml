@@ -1,0 +1,113 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and "Numbers that have not met"
+  claim: Let R = ℚ(√2) ⊗ ℚ(√2) over ℚ, s = √2⊗1, t = 1⊗√2 and e = 1/2 + st/4. Then s² = t² = 2, the elements 1, s, t, st are a basis of R over ℚ, s-t and
+    s+t are not 0, (s-t)(s+t) = 0, and e² = e. In any field of characteristic 0 with s² = t² = 2, e is 1 if t = s and 0 if t = -s.
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim1.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim1.certificate
+    scope: All parts of the claim, with Q(√2) as a field of real numbers. In the field of characteristic 0 it is also shown that t = s or t = -s. That nobody
+      can say which factor is 0 is not a formal statement here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Numbers that have not met", decisions as pairs'
+  claim: 'Let E and L be extensions of a field K, and Ω a field that contains K. The homomorphisms of rings from E ⊗_K L to Ω that fix K correspond to the
+    pairs of an embedding of E and an embedding of L into Ω over K: φ gives x ↦ φ(x⊗1) and y ↦ φ(1⊗y), and the pair (α, β) comes from exactly one φ, with
+    φ(x⊗y) = α(x)β(y).'
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim2.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim2.certificate
+    scope: All parts of the claim, for any two extensions E and L of any field K and any field Ω that contains K; no degree has to be finite. It is also
+      shown that the homomorphisms from E and from L are injective. If there is no embedding of E or of L into Ω, both sides are empty.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The same equation, with more coefficients", the cases'
+  claim: 'Let s be any complex cube root of 2. Over ℚ(s), X³-2 = (X-s)(X²+sX+s²), and the second factor is irreducible. Let s be a root of X³-3X+1; then
+    s²-2 and -s-(s²-2) are the other two roots and the three are different. Let the automorphisms of the splitting field of X³-2 over ℚ act on the nine
+    pairs of roots: there are exactly two orbits, the pairs of equal roots and the pairs of different roots. For X³-3X+1 there are exactly three orbits,
+    each with three pairs.'
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim3.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim3.certificate
+    scope: All parts of the claim. The factorisation is for every complex cube root s of 2, and the statement on the other roots of X³-3X+1 for a root s
+      in any field that contains Q. The orbits are for every splitting field of each polynomial; it is also shown that there are nine pairs.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The same equation, with more coefficients", roots that coincide'
+  claim: Let K be a field of characteristic 2, L an extension and b in L with b² in K, where b² has no square root in K. In K(b) ⊗_K K(b) the element z
+    = b⊗1 - 1⊗b is not 0, and z² = 0.
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim4.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim4.certificate
+    scope: All parts of the claim, for every field K of characteristic 2 and every such b. It is also shown that X²-b² = (X-b)² and that z² = b²⊗1 - 1⊗b².
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Pairs of points"'
+  claim: Let L/K be a finite Galois extension, Ω a field that contains K, and S the set of embeddings of L into Ω over K. The map (x, g) ↦ (x, x∘g) from
+    S × Aut(L/K) to S × S is a bijection. For x in S and g in Aut(L/K), the homomorphism L ⊗_K L → Ω with a⊗b ↦ x(a)·(x∘g)(b) sends each z to x of the coordinate
+    at g of Φ(z), where Φ(a⊗b) = (a·g(b))_g.
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim5.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim5.certificate
+    scope: All parts of the claim, for every finite Galois extension L/K and every field Ω that contains K; S may be empty. It is also shown that Φ and
+      the homomorphism for (x, x∘g) exist and are determined by their values on the a⊗b. That Φ is an isomorphism is the atom fld.symmetry.tensor and is
+      not repeated here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Did we choose the same root?"
+  claim: Let L = ℚ(2cos 40°), s = 2cos 40° ⊗ 1 and t = 1 ⊗ 2cos 40° in L ⊗ L over ℚ. The element e = (2s²+s-4)(t²+st+s²-3)/9 has the coordinate 1 at the
+    identity and 0 at the two other automorphisms, where a⊗b has the coordinate a·g(b) at g. For a polynomial q in two variables over ℚ, a complex cube
+    root s of 2 and ω = exp(2πi/3), q(s, ωs) = 1 implies q(s, ω²s) = 1.
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim6.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim6.certificate
+    scope: All parts of the claim. It is also shown that Q(2cos 40°) has exactly three automorphisms, so that there are two others, and that no q has q(s,ωs)
+      = 1 and q(s,ω²s) = 0. How the formula for e is found is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "A matrix that gets its eigenvectors later"
+  claim: 'Let c = ∛2 and A the matrix of the multiplication by c on ℚ(c) in the basis 1, c, c²: its columns are (0,1,0), (0,0,1), (2,0,0). Over a field
+    F that contains ℚ, a vector v ≠ 0 satisfies Av = rv if and only if r³ = 2 and v is a multiple of (r²,r,1). So there is no eigenvector over ℚ, exactly
+    one line of eigenvectors over ℝ, and exactly three over ℂ. For every field E that contains ℚ, A read in E is the matrix of the multiplication by 1⊗c
+    on E ⊗ ℚ(c) in the basis 1⊗1, 1⊗c, 1⊗c² over E.'
+  lean:
+    path: lean/Arche/Developments/OneCoordinateEach/Claim7.lean
+    declaration: Arche.Developments.OneCoordinateEach.Claim7.certificate
+    scope: All parts of the claim. A line of eigenvectors is the subspace spanned by one eigenvector; over R it is the span of (c²,c,1), and over C there
+      is one for each of the three cube roots of 2. How the ring E ⊗ Q(c) falls apart over R and C, which the solution uses to explain this, is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

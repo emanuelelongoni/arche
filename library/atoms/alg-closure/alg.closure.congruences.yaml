@@ -1,0 +1,26 @@
+id: alg.closure.congruences
+kind: statement
+cluster: alg-closure
+status: draft
+title: Congruences form a complete lattice
+gist: Identifications of an algebra can be intersected and joined, and the join is reached by finite chains of single
+  steps.
+body: |-
+  Let $A$ be an algebra and $\operatorname{Con}(A)$ the set of its congruences, each regarded as a set of pairs and ordered by inclusion.
+
+  (a) $\operatorname{Con}(A)$ is a complete lattice. The infimum of a family is its intersection, and the intersection of the empty family is $A\times A$.
+
+  (b) The supremum of a family $(\alpha_i)_{i\in I}$ consists of all pairs $(a,b)$ for which there is a chain $a=c_0,c_1,\ldots,c_k=b$ with $k\ge0$ such that for each $j<k$ the elements $c_j$ and $c_{j+1}$ are related by one of the $\alpha_i$.
+
+  (c) There is an algebra with the set $A\times A$ whose subalgebras are exactly the congruences on $A$. So the congruence that a set of pairs generates comes about by an algebraic closure operator on $A\times A$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use the definition of a congruence.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: Know what suprema and infima of arbitrary families are.

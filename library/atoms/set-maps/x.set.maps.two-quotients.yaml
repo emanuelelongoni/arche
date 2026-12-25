@@ -1,0 +1,30 @@
+id: x.set.maps.two-quotients
+kind: problem
+cluster: set-maps
+status: draft
+title: Sorting by two properties at once
+gist: When does a pair of classes always have a common element?
+body: |-
+  Let $\sim$ and $\approx$ be equivalence relations on a set $X$. Write $[x]$ for the class of $x$ under $\sim$ and $\langle x\rangle$ for its class under $\approx$. Let
+  $$f:X\to X/{\sim}\,\times\,X/{\approx},\qquad f(x)=([x],\langle x\rangle).$$
+
+  (a) Find the equivalence relation on $X$ that relates $x$ and $y$ when $f(x)=f(y)$.
+
+  (b) Show that $f$ is surjective if and only if every class of $\sim$ has an element in common with every class of $\approx$.
+
+  (c) Let $X=\mathbb Z$, let $m,n\ge1$, and let $\sim$ and $\approx$ be congruence modulo $m$ and modulo $n$. Show that $f$ is surjective if and only if $m$ and $n$ have no common divisor greater than $1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+- atom: grp.order.well-defined-map
+  capability: apply
+- atom: set.maps.by-parts
+  capability: recognise
+cue: hinted
+difficulty:
+- notation
+- coordination

@@ -1,0 +1,25 @@
+id: cat.natural.connected-groupoid
+kind: statement
+cluster: cat-natural
+status: draft
+title: A connected groupoid is a group with many names
+gist: Up to equivalence a connected groupoid is the automorphism group of any one of its objects.
+body: |-
+  Let $\mathcal G$ be a connected groupoid in which the arrows between any two objects form a set, and let $a$ be one of its objects. Let $\mathcal A$ be the category with the only object $a$ and the arrows $\operatorname{Aut}(a)$, and let $I:\mathcal A\to\mathcal G$ be the inclusion.
+
+  (a) Choose for each object $x$ an arrow $\gamma_x:a\to x$, with $\gamma_a=1_a$. Then
+  $$R(x)=a,\qquad R(f)=\gamma_y^{-1}\circ f\circ\gamma_x\quad\text{for }f:x\to y$$
+  defines a functor $R:\mathcal G\to\mathcal A$. We have $R\circ I=1_{\mathcal A}$, and the arrows $\gamma_x$ are the components of a natural isomorphism $I\circ R\Rightarrow1_{\mathcal G}$.
+
+  (b) So $I$ is an equivalence of categories.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: Know connected groupoids and automorphism groups.
+- atom: cat.bidual.equivalence
+  capability: read
+  reason: Know equivalences of categories.

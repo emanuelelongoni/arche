@@ -2,8 +2,10 @@ id: cat.examples.partial-functions
 kind: statement
 cluster: cat-examples
 status: draft
+title: Partial functions
+gist: Functions that need not be defined everywhere are the arrows of a category.
 body: |-
-  **Theorem (the category of partial functions).** Let $A$ and $B$ be sets. A *partial function* $f \colon A \rightharpoonup B$ is a function $\operatorname{dom} f \to B$ defined on some subset $\operatorname{dom} f$ of $A$. This subset may be empty, and it may be all of $A$. Two partial functions from $A$ to $B$ are equal when they have the same domain and the same value at each element of it.
+  Let $A$ and $B$ be sets. A *partial function* $f \colon A \rightharpoonup B$ is a function $\operatorname{dom} f \to B$ defined on some subset $\operatorname{dom} f$ of $A$. This subset may be empty, and it may be all of $A$. Two partial functions from $A$ to $B$ are equal when they have the same domain and the same value at each element of it.
 
   For $f \colon A \rightharpoonup B$ and $g \colon B \rightharpoonup C$ define the *composite* $g \circ f \colon A \rightharpoonup C$ by
   $$\operatorname{dom}(g \circ f) = \lbrace x \in \operatorname{dom} f : f(x) \in \operatorname{dom} g \rbrace, \qquad (g \circ f)(x) = g(f(x)) .$$

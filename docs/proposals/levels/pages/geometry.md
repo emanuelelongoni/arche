@@ -107,7 +107,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
 
 *What belongs here.* A reading belongs if its statements use lengths and right angles, and follow from the inner product.
 
-1. **Which maps keep distances?** 5 atoms.
+1. **Which maps keep distances?** **Exists:** `dev.geo.motions.isometry.seven-trees`. 5 atoms.
    - *Answer:* Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two lists of finitely many points with the same distances can be laid on each other, with at most one mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
    - *Opening:* Two friends have the same list of all distances between seven trees, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
    - *Afterwards the reader can* prove that a map that keeps distances is affine, in two ways
@@ -121,7 +121,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [How many mirrors does a symmetry need?](linear.md#form-symmetries): The least number of mirrors for a given map.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Maps that make all distances smaller by a factor.
    - *For the writer:* Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it adds to an affine space: lengths in different directions can be compared. The older atoms geo.plane.isometry and grp.linear.isometry-determined-by-three-points are the cases of coordinates and of the plane; say so. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
-2. **Which groups can a figure in the plane have?** 5 atoms.
+2. **Which groups can a figure in the plane have?** **Exists:** `dev.geo.motions.centre.impossible-brooch`. 5 atoms.
    - *Answer:* Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup, and what is left after they are forgotten is the part that fixes a point. If a figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
    - *Opening:* A figure in the plane can be turned into itself by a third of a full turn around one point and by a half turn around another point. Then it is not bounded. Why?
    - *Afterwards the reader can* find the kind of a map from its fixed points and from whether it turns the plane over
@@ -132,7 +132,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [Which regular solids are there, and why no others?](#plane-motions): The same question in space.
    - *Leads to* [How many patterns can fill the plane?](groups.md#rotations): Groups with shifts in two directions, as on a wallpaper.
    - *For the writer:* Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a point of the figure as far as one likes. Do this computation in the text. That a finite group has a common fixed point shows only that this group is infinite. The words cyclic, dihedral and orbit come from the first readings on groups; recall them.
-3. **What does the right angle prove?** 4 atoms.
+3. **What does the right angle prove?** **Exists:** `dev.geo.motions.right-angle.squared-paper`. 4 atoms.
    - *Answer:* That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has its corners on squared paper.
    - *Opening:* Try to draw a triangle with three equal sides on squared paper with all corners at crossings of the lines. With larger and larger triangles one comes as close as one likes, and one never succeeds.
    - *Afterwards the reader can* prove the theorem of Pythagoras by moving four triangles and by similar triangles, and say what each proof assumes
@@ -142,7 +142,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): The foot of a perpendicular in any space with an inner product.
    - *Leads to* [When is a prime a sum of two squares?](numbers.md#sums-squares): Which lengths occur on squared paper.
    - *For the writer:* With an inner product the theorem of Pythagoras is one line. The proofs by triangles start from areas, congruence and similarity instead; say what each of them takes for granted. The area of a triangle with corners on squared paper needs a line of its own. The inequality of Ptolemy and the theorem of Varignon stand beside this as facts on four points; the second uses no length at all. Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
-4. **Which regular solids are there, and why no others?** *(bridge)* 4 atoms.
+4. **Which regular solids are there, and why no others?** *(bridge)* **Exists:** `dev.geo.motions.solids.three-pentagons`. 4 atoms.
    - *Answer:* Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces leaves the same five without angles. The five solids exist, and their rotations form only three groups, which appear again in the list of all finite groups of rotations.
    - *Opening:* Six equal triangles around a point lie flat, and so do four squares and three hexagons. Three regular pentagons leave a gap. What can be folded up from such corners?
    - *Afterwards the reader can* find the five cases by a count of corners, edges and faces
@@ -233,7 +233,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): If a plane is given by its lines alone, the numbers must be found first.
    - *Leads to* [Which groups are sharply transitive on triples?](groups.md#multiply): A group that moves as many points as possible to as many places as possible, in one way only.
    - *For the writer:* Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The atom on frames writes n for the dimension of the vector space, one more than that of our projective space, and its frames have n+1 points where we count one more than the dimension plus 1, and PGL is the group of projective maps; translate it. The computation for the kite in geo.infinity.false-four-points.witness is the example. The step from "every three span" to "one common factor" is the whole proof for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
-4. **What if points and equations change places?** *(bridge)* 4 atoms.
+4. **What if points and equations change places?** *(bridge)* **Exists:** `dev.geo.infinity.duality.off-the-paper`. 4 atoms.
    - *Answer:* A hyperplane is a linear equation up to a factor, and so it is a point of another projective space. Every relation between flats is turned round: contained becomes contains, and the join becomes the intersection. So each theorem on points and lines of the plane gives a second one. The theorem of Desargues gives its own converse. In linear algebra this is the passage from a space to its dual.
    - *Opening:* Two points determine a line, and two lines determine a point. The sentences differ only by an exchange of two words. Can one always do this?
    - *Afterwards the reader can* find the dual of a statement and of a figure
@@ -246,14 +246,14 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): The theorem of Desargues as a law of calculation.
    - Joins: [What do the linear measurements of a space know about it?](linear.md#dual)
    - *For the writer:* This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators. Recall from lin.further.annihilators what is used, and translate the matrix language of grp.linear.points-and-hyperplanes. Picture: the figure of Desargues, ten points and ten lines, drawn twice, the second time with every point replaced by a line. Name duality. Say that the space and its dual are not the same: a choice is needed to compare them, and the group acts differently on both. Problem: x.geo.infinity.dual-desargues.
-5. **What do Pappus and Desargues know about numbers?** 4 atoms.
+5. **What do Pappus and Desargues know about numbers?** **Exists:** `dev.geo.projective.moulton.half-of-glass`. 4 atoms.
    - *Answer:* The theorem of Pappus says that the multiplication of the numbers is commutative. The theorem of Desargues says that there are numbers at all, as the next reading shows: there are planes made only of points and lines in which it is false. That three diagonal points lie on one line says that 1 + 1 = 0.
    - *Opening:* Bend some of the lines of the plane at the vertical axis, all by the same rule. Two points still determine one line. Which theorem of geometry is now false?
    - *Afterwards the reader can* translate a figure into a law of calculation
    - *Afterwards the reader can* find in the plane of Moulton a figure of Desargues that does not close
    - *Needs* [What if points and equations change places?](#projective): The theorem of Desargues over a field.
    - *Helped by* [Where do the numbers of a plane come from?](#affine): The same in the affine plane, with the construction of the numbers.
-6. **When does a plane made only of points and lines have coordinates?** 4 atoms.
+6. **When does a plane made only of points and lines have coordinates?** **Exists:** `dev.geo.projective.order.one-picture-in-common`. 4 atoms.
    - *Answer:* If the theorem of Desargues holds in it. A finite plane has n squared plus n plus 1 points for some number n. If n is a power of a prime, there is one. For other n none is known, and for some, such as 6, there is a proof that there is none.
    - *Opening:* There is a plane with 7 points and 7 lines, one with 13, one with 21 and one with 31, and in each of them any two lines meet and any two points are joined. The next number would be 43. Is there one?
    - *Afterwards the reader can* translate between finite planes and families of Latin squares
@@ -286,7 +286,7 @@ Curvature, seen from outside and from inside.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [How does one measure the angle along a path?](topology.md#loops-first)
 2. **What must every closed curve do?** 6 atoms.
 3. **Which curves roll, swing and keep their width?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [How is a linear law of change solved?](linear.md#exponential) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What can be calculated?](analysis.md#riemann-integral)
+   - *Needs, traced:* [Is there a best one at all?](analysis.md#best-function) · [How is a linear law of change solved?](linear.md#exponential) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Which areas can be calculated?](analysis.md#riemann-integral)
 
 <a id="inside-surface"></a>
 
@@ -355,7 +355,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
    - *Leads to* [What do few points decide?](#helly): How many points does one need for an average?
    - *Leads to* [What does a photograph of a plane keep?](#projective): Betweenness is also kept by a photograph, as long as nothing disappears at infinity.
    - *For the writer:* Picture: a triangle with its three lines, each of the seven parts marked with its three signs. Give one hull with numbers, one set that is not convex with a segment that leaves it, and one crossing computed from two values. The hull is a closure: the smallest set of a kind around a given one, as for subgroups and flats. Name it so, and compare the two descriptions, from above by an intersection and from below by averages. Say what an ordered field is by the rational and the real numbers, and that the complex numbers cannot be ordered, so that "between" has no meaning there. Tools from elsewhere: induction. The proof for the closed path is a product of signs in which every sign occurs twice. Let the reader find it before it is told. For triangles the statement was found missing in Euclid by Pasch. Problems: x.geo.between.four-points, and for readers who know closed sets x.geo.between.midpoints. x.geo.between.keep-segments needs the theorem of affine/maps-that-keep-lines; offer it only to those who have read it.
-2. **When does a wall fit between two sets?** 3 atoms.
+2. **When does a wall fit between two sets?** **Exists:** `dev.geo.between.wall.sea-and-garden`. 3 atoms.
    - *Answer:* For two convex sets that are not empty and have no common point, in a real space of finite dimension, always, if they may touch the wall. Over any ordered field and in any dimension the space can at least be divided into two convex parts, one around each set. But the border of these parts may be missing. It is missing at the square root of 2 on the line of rational numbers, and in a space of polynomials there is no hyperplane between zero and the polynomials with a positive leading coefficient. Between two closed sets there need not be any room.
    - *Opening:* Take the half of the plane below the horizontal axis, with the axis, and the region above the curve y = 1/x for positive x. They never meet. Draw a straight line between them that touches neither.
    - *Afterwards the reader can* find the hull of two convex sets by drawing segments

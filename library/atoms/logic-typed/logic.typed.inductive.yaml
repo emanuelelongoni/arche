@@ -1,0 +1,37 @@
+id: logic.typed.inductive
+kind: definition
+cluster: logic-typed
+status: draft
+title: Types given by their constructors
+gist: Say how the elements are made, and the rule for using them follows, which is recursion and induction in one.
+body: |-
+  An *inductive type* $T$ is given by a list of *constructors*. A constructor is a function with values in $T$. Each of its arguments has a type that is known already, or the type $T$, or the type $K\to T$ for a known type $K$, which may depend on the arguments before it. The arguments of the last two kinds are called *recursive*.
+
+  *The rule for using an element.* Let $C(t)$ be a type for $t:T$. To give an element of $C(t)$ for every $t:T$, it is enough to do the following for each constructor: give an element of $C(t)$ for the $t$ that it makes, where one may use the arguments and, for each recursive argument, the elements already found for it. The function obtained in this way computes on each constructor as it was given.
+
+  | Type | Constructors |
+  |---|---|
+  | $\bot$ | none |
+  | $\mathbf 1$ | $\star$ |
+  | $\mathbf 2$ | $\mathsf{tt}$, $\mathsf{ff}$ |
+  | $A+B$ | $\operatorname{inl}a$ for $a:A$, $\operatorname{inr}b$ for $b:B$ |
+  | $\mathsf N$ | $0$, $s\,n$ for $n:\mathsf N$ |
+  | lists over $A$ | $\operatorname{nil}$, $\operatorname{cons}(a,l)$ for $a:A$ and a list $l$ |
+  | trees | $\operatorname{node}(a,f)$ for $a:A$ and $f:K(a)\to T$ |
+
+  In the last line $K(a)$ is a type for $a:A$. A tree has a root with the label $a$ and one branch $f(k)$ for each $k:K(a)$.
+
+  *One rule, two uses.* If $C(t)$ is a type of data, the rule defines a function by recursion. The length of a list is given by $\operatorname{length}(\operatorname{nil})\equiv0$ and $\operatorname{length}(\operatorname{cons}(a,l))\equiv s(\operatorname{length}(l))$. If $C(t)$ is a statement, the rule is a proof by induction. For $\bot$ it says that everything follows from an element of $\bot$, and for $\mathbf 2$ and $A+B$ it is a proof by cases.
+
+  *In sets* such a type is the set of all things that can be built with the constructors, each in finitely many steps as long as all $K(a)$ are finite. Things that are built differently are different.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: read
+  reason: The type of natural numbers and its rule are the model.
+- atom: set.numbers.recursion
+  capability: recognise
+  reason: Recursion for natural numbers is the first case.

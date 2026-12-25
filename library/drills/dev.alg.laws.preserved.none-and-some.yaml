@@ -1,0 +1,232 @@
+owner: dev.alg.laws.preserved.none-and-some
+piles:
+- name: holds
+  title: Always the same value?
+  show: 2
+  place: after "It says always the same"
+  note: '*For every choice of values.* One choice with different results is enough to refute a law. To prove it, calculate
+    with letters.'
+  items:
+  - id: dev.alg.laws.preserved.none-and-some/laws-of-subtraction
+    marks: {purpose: holds-for-all-values, capability: apply, about: [alg.universal.variety], needs: [], world: whole numbers,
+      load: 1, belief: What holds for sums holds for differences.}
+    form: choice
+    many: true
+    question: Which equations hold for all whole numbers $x, y, z$, positive or not?
+    options:
+    - $x - x = y - y$
+    - $(x - y) - z = (x - z) - y$
+    - $x - y = y - x$
+    - $x - (y - z) = (x - y) - z$
+    - $x - (x - y) = y$
+    notes:
+    - ''
+    - ''
+    - Take $x = 1$, $y = 0$.
+    - Take $x = y = 0$, $z = 1$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'The first two sides are both $0$. In the second both sides are $x - y - z$. In the last, $x - x + y =
+      y$. For the third take $x = 1$, $y = 0$. For the fourth take $x = y = 0$, $z = 1$: the left side is $1$, the right
+      side is $-1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.laws_of_subtraction
+      scope: All five options, for all integers. The two that fail are refuted by the numbers in the notes, and the common
+        values of the two sides named in the explanation are proved.
+  - id: dev.alg.laws.preserved.none-and-some/true-for-generators
+    marks: {purpose: holds-for-all-values, capability: recognise, about: [alg.universal.variety], needs: [], world: permutations,
+      load: 2, belief: A law that holds for the generators holds for all elements.}
+    form: yesno
+    question: Every element of a group $G$ is a product of factors $a$ and $b$, in some order and number. We know that $aa
+      = e$ and $bb = e$. Must $xx = e$ then hold for all $x$ in $G$?
+    answer: false
+    explanation: Not always. Take the permutations of three things, and let $a$ and $b$ exchange the first two and the last
+      two. All six permutations are products of these. But $ab$ moves all three things round, and $(ab)(ab) \neq e$. A law
+      must be tested for all elements, not only for those from which the others are made.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.true_for_generators
+      scope: The answer is no. In the group of the permutations of three things, with the two exchanges of the explanation,
+        all six permutations are products of a and b, aa = bb = e, ab moves all three things round, and (ab)(ab) is not
+        e. The advice to test a law for all elements is not a mathematical statement and is not certified.
+- name: pass
+  title: Does it come along?
+  show: 2
+  place: after "the remainders modulo $n$ are an image of $\mathbb{Z}$"
+  note: '*From where are the elements?* A law of $A$ knows about elements of $A$, about lists of them, and about their values
+    under homomorphisms. About other elements it knows nothing.'
+  items:
+  - id: dev.alg.laws.preserved.none-and-some/where-is-it-sure
+    marks: {purpose: laws-survive, capability: recognise, about: [alg.laws.preserved], needs: [], world: any, load: 1, belief: A
+        homomorphism carries every law to its target.}
+    form: choice
+    many: true
+    question: In an algebra $A$ with one operation $xy = yx$ holds for all $x$ and $y$. Where else is it sure to hold?
+    options:
+    - in each subset of $A$ that is closed under the operation
+    - in the algebra of the pairs $(x, y)$ of elements of $A$, with the operation entry by entry
+    - in $B$, if a homomorphism leads from $A$ onto all of $B$
+    - in $B$, if some homomorphism leads from $A$ to $B$
+    - in $B$, if $A$ is a closed subset of $B$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Must every element of $B$ be a value?
+    - What about the elements outside $A$?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: In a part one has fewer elements. In the pairs one calculates entry by entry. If the homomorphism reaches
+      all of $B$, lift two elements to $A$, exchange them there, and come back. If it does not, or if $A$ is only a part
+      of $B$, nothing is known about the other elements of $B$. For example, the group with one element is a part of every
+      group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.where_is_it_sure
+      scope: 'The first three options hold for every algebra with one operation. The last two fail, both by the group with
+        one element inside the permutations of three things. Also proved: the values of any homomorphism commute with each
+        other, and in every group e alone is a subgroup in which the law holds.'
+  - id: dev.alg.laws.preserved.none-and-some/smallest-multiple
+    marks: {purpose: laws-survive, capability: apply, about: [alg.laws.preserved], needs: [], world: remainders, load: 2,
+      belief: In a product the numbers are multiplied.}
+    form: numbers
+    question: For each of these groups with addition find the smallest $n \ge 1$ such that $x + x + \dots + x = 0$, with
+      $n$ summands, for all $x$ in the group.
+    rows:
+    - remainders modulo $4$
+    - pairs of remainders modulo $2$
+    - pairs of a remainder modulo $4$ and one modulo $6$
+    - the multiples of $3$ among the remainders modulo $12$
+    answer:
+    - 4
+    - 2
+    - 12
+    - 4
+    explanation: In the remainders modulo $4$ the element $1$ needs four summands, and four are enough for all. In the pairs
+      modulo $2$ two are enough. For pairs $(x, y)$ with $x$ modulo $4$ and $y$ modulo $6$ both entries must become $0$,
+      so $n$ must be a multiple of $4$ and of $6$. The multiples of $3$ modulo $12$ are $0, 3, 6, 9$, and $3$ needs four
+      summands.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.smallest_multiple
+      scope: The four numbers, each as the least n that works for all elements. In the pairs modulo 4 and 6 exactly the
+        common multiples of 4 and 6 work, the multiples of 3 modulo 12 are 0, 3, 6, 9, and 3 becomes 0 exactly for the multiples
+        of four summands.
+- name: lost
+  title: What gets lost?
+  show: 2
+  place: after the table and its examples
+  note: '*Try to repeat the proof for laws.* Lift the elements, or go to the entries. At which word do you get stuck: "if",
+    "or", "there is"? Then look for an example there, for being stuck proves nothing.'
+  items:
+  - id: dev.alg.laws.preserved.none-and-some/what-the-shepherd-knows
+    marks: {purpose: rules-can-be-lost, capability: apply, about: [alg.laws.false-implications], needs: [], world: none
+        and some, load: 1, belief: An image has the same rules as the original.}
+    form: choice
+    many: true
+    question: The set $\{0, 1\}$ has the addition $0 + 0 = 0$ and $0 + 1 = 1 + 0 = 1 + 1 = 1$. So $1$ means "some". Which
+      statements hold in it for all $x, y, z$?
+    options:
+    - If $x + y = 0$, then $x = 0$.
+    - If $x + x = y + y$, then $x = y$.
+    - If $x + z = y + z$, then $x = y$.
+    - If $x + y = y$, then $x = 0$.
+    - $x + x = x$
+    notes:
+    - ''
+    - ''
+    - Try $z = 1$.
+    - Try $y = 1$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: A sum is $0$ only if both parts are $0$. And $x + x = x$ for both elements, which gives the second and
+      the last. The third fails for $x = 0$ and $y = z = 1$. The fourth fails for $x = y = 1$. Both hold for the numbers
+      $0, 1, 2, \dots$, and the last statement does not hold for them. The map that sends $0$ to $0$ and all other numbers
+      to $1$ respects $+$. So an image can lose rules, and it can gain laws.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.what_the_shepherd_knows
+      scope: All five options, with the examples of the explanation for the two that fail. Those two hold for the numbers
+        0, 1, 2, ..., where x + x = x fails, and the set {0, 1} is an image of these numbers.
+  - id: dev.alg.laws.preserved.none-and-some/every-element-a-square
+    marks: {purpose: rules-can-be-lost, capability: recognise, about: [alg.laws.false-implications], needs: [], world: any,
+      load: 2, belief: What exists in the whole exists in the part.}
+    form: choice
+    many: true
+    question: In an algebra with one operation there is to each $x$ a $y$ with $yy = x$. Where is this sure to hold as well?
+    options:
+    - in each subset that is closed under the operation
+    - in each algebra onto which a homomorphism leads from it
+    - in the algebra of the pairs of its elements, with the operation entry by entry
+    notes:
+    - Look at $2$ among the positive rational numbers.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    explanation: 'If $x$ is the value of $a$, and $bb = a$, then $x$ is the square of the value of $b$. For a pair one takes
+      a pair of roots. But a part can lose them: each positive real number is the square of one. The positive rational numbers
+      are closed under multiplication, and $2$ is not the square of a rational number.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.every_element_a_square
+      scope: 'The property passes to every image and to the pairs, for every algebra with one operation. It can be lost
+        in a closed subset, by the example of the explanation: the positive rational numbers inside the positive real numbers,
+        and the number 2.'
+- name: describe
+  title: Can laws describe it?
+  show: 1
+  place: after the pause on fields and Birkhoff
+  note: '*Look for one way out.* Take a part, an image, a product, also one of infinitely many. If you find none, try to
+    write down the laws.'
+  items:
+  - id: dev.alg.laws.preserved.none-and-some/which-classes-of-groups
+    marks: {purpose: way-out, capability: recognise, about: [alg.laws.preserved], needs: [], world: groups, load: 2, belief: Every
+        reasonable class can be described by laws.}
+    form: choice
+    many: true
+    question: A *law* says that two expressions in the product, the inverse and $e$ have the same value for all elements
+      that one puts in. Which of these classes of groups consist exactly of the groups that satisfy certain laws?
+    options:
+    - the abelian groups
+    - the groups in which each element is its own inverse
+    - the finite groups
+    - the cyclic groups
+    - the groups with $(xy)(xy) = (xx)(yy)$ for all $x$ and $y$
+    notes:
+    - ''
+    - ''
+    - Take a product of infinitely many.
+    - Take pairs of remainders modulo $2$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'The laws are $xy = yx$, then $xx = e$, and the last class is described by its own equation. The finite
+      groups are not described by laws: laws pass to products, and the product of infinitely many groups with two elements
+      is infinite. The cyclic groups are not either: the pairs of remainders modulo $2$ are a product of two cyclic groups,
+      and no single element generates them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoneAndSome.lean
+      declaration: Arche.Drills.Items.NoneAndSome.which_classes_of_groups
+      scope: The first, second and last class are each described by one law. For the finite and the cyclic groups no set
+        of laws does it, finite or infinite, over any set of variables, by the two products of the explanation. Laws are
+        pairs of terms in the product, the inverse and e.

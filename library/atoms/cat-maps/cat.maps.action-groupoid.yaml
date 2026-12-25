@@ -1,0 +1,34 @@
+id: cat.maps.action-groupoid
+kind: statement
+cluster: cat-maps
+status: draft
+title: A group action as a groupoid
+gist: The orbits of an action are classes of isomorphic objects, and its stabilisers are automorphism groups.
+body: |-
+  Let a group $G$ act on a set $X$ from the left. Take the elements of $X$ as objects. For $x,y\in X$ take as arrows $x\to y$ the triples $(y,g,x)$ with $g\in G$ and $g\cdot x=y$. Put
+  $$1_x=(x,e,x),\qquad (z,h,y)\circ(y,g,x)=(z,hg,x).$$
+
+  (a) This is a groupoid. It is called the *action groupoid*.
+
+  (b) Two points are isomorphic in it if and only if they lie in the same orbit.
+
+  (c) The map $(x,g,x)\mapsto g$ is an isomorphism from $\operatorname{Aut}(x)$ to the stabiliser $G_x$.
+
+  (d) Let $y=k\cdot x$ with $k\in G$. There is an arrow $(y,g,x)$ exactly for the elements $g$ of the coset $kG_x$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: Know groupoids and automorphism groups.
+- atom: grp.actions.action
+  capability: read
+  reason: The arrows are made from an action of a group.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Orbits appear as the classes of isomorphic objects.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Stabilisers appear as automorphism groups.

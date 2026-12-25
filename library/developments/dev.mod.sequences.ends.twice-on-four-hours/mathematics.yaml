@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the guess
+  claim: >-
+    On Z/4 the image and the kernel of multiplication by 2 are both {0,2}. On Z/8 the image of multiplication by 2 is {0,2,4,6} and its kernel is {0,4}; the image
+    of multiplication by 4 is {0,4} and its kernel is {0,2,4,6}. On Z/12 the image of multiplication by 3 is {0,3,6,9}, and this is the kernel of multiplication by
+    4 and of multiplication by 8.
+  lean:
+    path: lean/Arche/Developments/TwiceOnFourHours/Claim1.lean
+    declaration: Arche.Developments.TwiceOnFourHours.Claim1.certificate
+    scope: All parts of the claim, by going through the hours.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What a zero says" and "Every map has two shadows"'
+  claim: >-
+    For linear maps of modules: 0 -> A -> B is exact iff f is injective; A -> B -> 0 is exact iff f is surjective; 0 -> A -> B -> 0 is exact iff f is bijective; 0
+    -> A -> 0 is exact iff A = 0. For each linear f: A -> B the sequence 0 -> ker f -> A -> B -> B/f(A) -> 0 is exact at all four places. A linear map from a finite
+    module to itself has a kernel and a cokernel with equally many elements.
+  lean:
+    path: lean/Arche/Developments/TwiceOnFourHours/Claim2.lean
+    declaration: Arche.Developments.TwiceOnFourHours.Claim2.certificate
+    scope: 'All parts of the claim, for left modules over any ring. Also proved: the cokernel has only one element exactly when f is surjective, and a finite module
+      has as many elements as image and kernel multiplied. The other examples of the section, with 8 on twelve hours and with linear equations, are not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Or let S consist of all functions"'
+  claim: >-
+    The derivative from the smooth functions R -> R to themselves is surjective, and its kernel consists of the constant functions.
+  lean:
+    path: lean/Arche/Developments/TwiceOnFourHours/Claim3.lean
+    declaration: Arche.Developments.TwiceOnFourHours.Claim3.certificate
+    scope: All parts of the claim, for the space of all functions from R to R that can be differentiated as often as one likes. The antiderivative is the integral
+      from 0 to x. The sequence 0 → R → S → S → 0 is proved to be exact.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What exactness is good for"'
+  claim: >-
+    Let 0 -> A -f-> B -g-> C be exact and h: M -> B linear with g h = 0; then there is exactly one linear k: M -> A with f k = h. Let A -f-> B -g-> C -> 0 be exact
+    and h: B -> M linear with h f = 0; then there is exactly one linear k: C -> M with k g = h. The additive maps from Z/4 to a commutative group M correspond to
+    the elements m of M with 4m = 0, by m = image of 1.
+  lean:
+    path: lean/Arche/Developments/TwiceOnFourHours/Claim4.lean
+    declaration: Arche.Developments.TwiceOnFourHours.Claim4.certificate
+    scope: 'All parts of the claim, the two statements about maps for left modules over any ring. Also proved: the sequence Z → Z → Z/4 → 0 of the example is exact.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Which two numbers fit?"
+  claim: >-
+    Let n >= 1 and a, b be positive integers. The image of multiplication by a on Z/n has n/gcd(a,n) elements and the kernel of multiplication by b has gcd(b,n).
+    The image of the first is the kernel of the second if and only if gcd(a,n) gcd(b,n) = n. If n = ab it is so. There is an a with this property for b = a if and
+    only if n is a square.
+  lean:
+    path: lean/Arche/Developments/TwiceOnFourHours/Claim5.lean
+    declaration: Arche.Developments.TwiceOnFourHours.Claim5.certificate
+    scope: 'All parts of the claim. The equivalence is proved as on the page: if gcd(a,n) gcd(b,n) = n, then everything that arrives dies, and as many hours arrive
+      as die.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "Derivatives with few numbers"
+  claim: >-
+    Let D be the derivative on F[x]. For F = R the kernel consists of the constants and D is surjective. For F with two elements the kernel and the image of D both
+    consist of the polynomials with only even powers. For F with three elements the kernel of D and the image of D^2 both consist of the polynomials in which only
+    powers x^n with n divisible by 3 occur.
+  lean:
+    path: lean/Arche/Developments/TwiceOnFourHours/Claim6.lean
+    declaration: Arche.Developments.TwiceOnFourHours.Claim6.certificate
+    scope: 'All parts of the claim, for every field with two and every field with three elements. Also proved: with two elements x² dies without being constant and
+      x does not arrive; with three elements no power of D other than D² has the image that D kills.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

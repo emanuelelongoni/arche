@@ -1,0 +1,29 @@
+id: alg.structures.third
+kind: statement
+cluster: alg-structures
+status: draft
+title: The congruences of a quotient
+gist: What can still be identified in a quotient corresponds to what could have been identified at once, and doing
+  it in two steps gives the same algebra.
+body: |-
+  Let $\alpha$ be a congruence on the algebra $A$. For a congruence $\beta$ on $A$ with $\alpha\subseteq\beta$ let $\beta/\alpha$ be the relation on $A/\alpha$ with
+  $$[a]\mathrel{(\beta/\alpha)}[b]\iff a\mathrel\beta b.$$
+
+  (a) $\beta/\alpha$ is well defined and is a congruence on $A/\alpha$. The map $\beta\mapsto\beta/\alpha$ is a bijection from the congruences on $A$ that contain $\alpha$ to the congruences on $A/\alpha$, and $\beta\subseteq\beta'$ holds if and only if $\beta/\alpha\subseteq\beta'/\alpha$.
+
+  (b) $(A/\alpha)/(\beta/\alpha)\cong A/\beta$, by the map that sends the class of $[a]$ to the class of $a$.
+
+  *For groups* let $\alpha$ belong to the normal subgroup $N$ of $G$. The congruences that contain $\alpha$ belong to the normal subgroups $M\supseteq N$, and (b) reads $(G/N)/(M/N)\cong G/M$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use congruences and quotients.
+relations:
+- relation: generalises
+  target: grp.order.correspondence-lattice-isomorphism
+  reason: There the congruences are normal subgroups, and all subgroups above the normal subgroup are matched as
+    well.

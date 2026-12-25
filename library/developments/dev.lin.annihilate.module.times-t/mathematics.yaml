@@ -1,0 +1,62 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: In a finite abelian group each element x has a smallest n at least 1 with nx = 0, and mx = 0 for a whole number m if and only if n divides m. There
+    is an element x such that every m with mx = 0 satisfies my = 0 for all y.
+  lean:
+    path: lean/Arche/Developments/TimesT/Claim1.lean
+    declaration: Arche.Developments.TimesT.Claim1.certificate
+    scope: The whole claim, for every finite abelian group. The number m runs through all integers, the negative ones included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The dictionary"'
+  claim: If x is an element of order n at least 1 of an abelian group, its multiples form a group isomorphic to Z/n. In a finite abelian group the smallest
+    n at least 1 with nx = 0 for all x divides the number of elements. An abelian group is finite if and only if it is finitely generated and some n at
+    least 1 sends all elements to 0.
+  lean:
+    path: lean/Arche/Developments/TimesT/Claim2.lean
+    declaration: Arche.Developments.TimesT.Claim2.certificate
+    scope: The whole claim, for every abelian group. The isomorphism from the multiples of x to the remainders modulo n sends mx to the class of m. That
+      the smallest n with nx = 0 for all x exists in a finite abelian group is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "One proof, read twice"
+  claim: Let R be the integers or the polynomials over a field, M an R-module, and a, b not 0 and coprime such that rx = 0 exactly if a divides r, and ry
+    = 0 exactly if b divides r. Then r(x+y) = 0 exactly if ab divides r.
+  lean:
+    path: lean/Arche/Developments/TimesT/Claim3.lean
+    declaration: Arche.Developments.TimesT.Claim3.certificate
+    scope: The whole claim, over the integers and over the polynomials with coefficients in any field. Coprime means that only units divide both a and b.
+      That a and b are not 0 is not assumed, because the proof does not need it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Counting the invariant subspaces"
+  claim: Let T be an operator on a space of finite dimension with a cyclic vector v and f = mu_v. The invariant subspaces are exactly the sets U_g of all
+    multiples of g(T)v for the monic divisors g of f, and different g give different subspaces. The derivative on the real polynomials of degree at most
+    3 has exactly 5 invariant subspaces, the diagonal matrix with 1, 2, 3 has exactly 8, and the identity on the real plane has infinitely many.
+  lean:
+    path: lean/Arche/Developments/TimesT/Claim4.lean
+    declaration: Arche.Developments.TimesT.Claim4.certificate
+    scope: The whole claim; the general part holds over every field. It is also shown that the smallest equation of v exists and is unique. Which five and
+      which eight subspaces occur in the examples is not stated, only their number, and that the identity has no cyclic vector is not part of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

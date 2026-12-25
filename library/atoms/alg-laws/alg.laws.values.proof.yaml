@@ -1,0 +1,73 @@
+id: alg.laws.values.proof
+kind: proof
+cluster: alg-laws
+status: draft
+title: From outside and from inside
+gist: The intersection contains all values of terms, and the values already form a subalgebra.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $\langle S\rangle$ is the least subalgebra that contains $S$. An intersection of subalgebras is a subalgebra. There is at least one that contains $S$, namely $A$.
+
+  *Step 2.* The set $V$ of the values $t(x_1,\ldots,x_m)$ of terms at elements of $S$ is $\langle S\rangle$. It is the image of a homomorphism $T(S)\to A$, so it is a subalgebra, and it contains $S$, because variables are terms. So $\langle S\rangle\subseteq V$. Conversely, a subalgebra $U$ that contains $S$ contains the value of each term at elements of $S$. This follows by induction on the term: it holds for variables, and if the values of $t_1,\ldots,t_n$ lie in $U$, so does the value of $s(t_1,\ldots,t_n)$, since $U$ is closed under $s$.
+
+  *Step 3.* Each element of $\langle S\rangle$ lies in $\langle F\rangle$ for a finite $F\subseteq S$. By Step 2 it is the value of a term. Let $F$ be the set of the variables that occur in this term.
+
+  *Step 4.* For a homomorphism $f$ we have $f(\langle S\rangle)=\langle f(S)\rangle$. The image $f(\langle S\rangle)$ is a subalgebra that contains $f(S)$, so it contains $\langle f(S)\rangle$. The inverse image of $\langle f(S)\rangle$ is a subalgebra that contains $S$, so it contains $\langle S\rangle$, and $f(\langle S\rangle)\subseteq\langle f(S)\rangle$.
+
+  *Step 5.* If $S$ and the set of symbols are countable, $\langle S\rangle$ is countable. Terms are finite words over the countable alphabet of the elements of $S$ and the symbols. For each length there are countably many such words, so there are countably many terms, and by Step 2 at most as many values. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.laws.values
+requires:
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: Intersections, images and inverse images of subalgebras are subalgebras.
+- atom: alg.laws.unique-reading
+  capability: apply
+  reason: Terms are certain finite words in the variables and symbols, and only finitely many variables occur in
+    each.
+- atom: set.size.countable-union
+  capability: apply
+  reason: A countable union of countable sets is countable, so there are countably many finite words over a countable
+    alphabet.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $\langle S\rangle$ is the least subalgebra that contains $S$.
+  title: The intersection
+- id: s2
+  output: The set $V$ of the values $t(x_1,\ldots,x_m)$ of terms at elements of $S$ is $\langle S\rangle$.
+  title: The values
+  after:
+  - s1
+- id: s3
+  output: Each element of $\langle S\rangle$ lies in $\langle F\rangle$ for a finite $F\subseteq S$.
+  title: Finitely many elements
+  after:
+  - s2
+- id: s4
+  output: For a homomorphism $f$ we have $f(\langle S\rangle)=\langle f(S)\rangle$.
+  title: Homomorphisms
+  after:
+  - s1
+- id: s5
+  output: If $S$ and the set of symbols are countable, $\langle S\rangle$ is countable.
+  title: Counting
+  after:
+  - s2
+hypotheses:
+- hypothesis: S and the set of symbols are countable, in (e)
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Values.lean
+  declaration: Arche.Lessons.First.W2Laws.Values.generated
+  scope: All parts (a) to (e), for an algebra of an arbitrary signature, step by step as in the prose. Part (b)
+    is given in both forms, as values t(x_1,...,x_m) at elements of S and as the image of the only homomorphism
+    from T(S) that sends each variable to itself; part (e) counts terms as finite words, length by length, through
+    the words of the file Reading.lean.

@@ -1,0 +1,225 @@
+owner: dev.lin.det.clever.seventy-seven-years
+piles:
+- name: zeros
+  title: Make zeros
+  show: 2
+  place: before "A matrix of powers"
+  note: '*Look before you calculate.* Is there already a row or a column with many zeros, or an entry $1$ to begin with?
+    Keep a list of the exchanges. You will need it at the end.'
+  items:
+  - id: dev.lin.det.clever.seventy-seven-years/three-by-three
+    marks: {purpose: eliminating, capability: apply, about: [lin.exterior.block-triangular], needs: [], world: integer matrices,
+      load: 1}
+    form: numbers
+    question: Compute two determinants.
+    rows:
+    - $\begin{pmatrix} 1 & 3 & 2 \\ 2 & 7 & 5 \\ 1 & 4 & 8 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 2 & 7 \\ 1 & 5 & 4 \\ 0 & 0 & 3 \end{pmatrix}$
+    answer:
+    - 5
+    - -6
+    explanation: 'In the first, subtract the first row twice from the second and once from the third. This leaves the rows
+      $(1, 3, 2)$, $(0, 1, 1)$, $(0, 1, 6)$. Subtract the second row from the third: $(0, 0, 5)$. The product of the diagonal
+      is $5$. In the second, exchange the first two rows. The matrix is then triangular with the diagonal $1, 2, 3$. One
+      exchange gives the sign $-1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.three_by_three
+      scope: The two determinants are 5 and -6. It is proved too that the steps of the explanation give the matrices named
+        there, that the triangular matrices have the determinants 5 and 6, and, for integer matrices of every size, that
+        adding a multiple of one row to another leaves the determinant as it is and that an exchange of two rows changes
+        its sign.
+  - id: dev.lin.det.clever.seventy-seven-years/steps-and-determinant
+    marks: {purpose: steps-and-sign, capability: apply, about: [lin.exterior.block-triangular], needs: [], world: real matrices,
+      load: 1, belief: Every step of elimination leaves the determinant as it is.}
+    form: choice
+    many: true
+    question: A square matrix with real entries has at least two rows, and its determinant is $6$. Which of these steps
+      give a matrix that has the determinant $6$ again, whatever the matrix was?
+    options:
+    - add three times the first row to the second
+    - exchange the first two rows
+    - exchange two rows, and then exchange two rows again
+    - exchange rows and columns (the transposed matrix)
+    - replace the second row by twice the second row plus the first
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Adding a multiple of one row to another changes nothing. An exchange gives $-6$. Two exchanges give $6$
+      again, and so does the transposed matrix. If a row is replaced by its double plus another row, the determinant is
+      doubled.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.steps_and_determinant
+      scope: For real matrices of every size from 2 on, the first, the third and the fourth step turn every matrix of determinant
+        6 into a matrix of determinant 6 again, and the second and the fifth do not. It is proved too that one exchange
+        always gives -6, that the last step always doubles the determinant, and that matrices of determinant 6 exist in
+        each of these sizes. In the third step each exchange may be of any two different rows.
+- name: powers
+  title: Powers and values
+  show: 2
+  place: before "A way through a larger space"
+  note: '*Differences, not powers.* For the determinant only the differences between the points count. And a polynomial
+    of small degree has no freedom left once enough of its values are fixed.'
+  items:
+  - id: dev.lin.det.clever.seventy-seven-years/product-of-differences
+    marks: {purpose: matrix-of-powers, capability: apply, about: [lin.exterior.vandermonde], needs: [], world: integer matrices,
+      load: 1}
+    form: numbers
+    question: In each matrix, every row consists of the powers $1, x, x^2, \dots$ of one number $x$. The numbers $x$ are
+      given, from the first row to the last. Find the determinant.
+    rows:
+    - 'three rows: $1, 2, 3$'
+    - 'three rows: $2, 1, 3$'
+    - 'four rows: $2, 3, 5, 7$'
+    answer:
+    - 2
+    - -2
+    - 240
+    explanation: The determinant is the product of all differences, each time a later number minus an earlier one. For $1,
+      2, 3$ this is $1 \cdot 2 \cdot 1 = 2$. For $2, 1, 3$ two rows were exchanged, so it is $-2$. For $2, 3, 5, 7$ it is
+      $1 \cdot 3 \cdot 5 \cdot 2 \cdot 4 \cdot 2 = 240$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.product_of_differences
+      scope: The three determinants are 2, -2 and 240. It is proved too, over every commutative ring and for every size,
+        that the determinant is the product of all differences, a later number minus an earlier one, that an exchange of
+        two of the numbers changes its sign, and that it stays the same if one number is added to all of them.
+  - id: dev.lin.det.clever.seventy-seven-years/next-value
+    marks: {purpose: values-determine, capability: apply, about: [lin.exterior.vandermonde], needs: [], world: real polynomials,
+      load: 1}
+    form: numbers
+    question: Let $p$ be a polynomial with real coefficients.
+    rows:
+    - The degree is at most $2$, and $p(0) = 1$, $p(1) = 3$, $p(2) = 7$. What is $p(3)$?
+    - The degree is at most $3$, and $p$ has the value $-5$ at $1$, $2$, $3$ and $4$. What is $p(100)$?
+    answer:
+    - 13
+    - -5
+    explanation: In the first case $X^2 + X + 1$ has the three values, and there is only one polynomial of degree at most
+      $2$ with them. So $p(3) = 13$. In the second case the polynomial $-5$ has the four values, and it has a degree less
+      than $4$. So $p$ is constant, and $p(100) = -5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.next_value
+      scope: Every real polynomial with the properties of the first row has p(3) = 13, and every one with those of the second
+        has p(100) = -5. It is proved too that the only polynomials with these properties are X^2 + X + 1 and the constant
+        -5, and that over every field two polynomials of degree less than n with the same values at n different points are
+        equal.
+- name: larger
+  title: Through a larger space, or a smaller one
+  show: 2
+  place: before "In the other order"
+  note: '*Choose the same numbers twice.* Take some columns of the first matrix, and the rows of the second with the same
+    numbers. Then add over all choices, and ask first how many choices there are.'
+  items:
+  - id: dev.lin.det.clever.seventy-seven-years/sum-over-choices
+    marks: {purpose: choices-of-columns, capability: apply, about: [lin.exterior.cauchy-binet], needs: [], world: integer
+        matrices, load: 1}
+    form: numbers
+    question: Let $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & 3 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 1 \\ 0 & 2 \\
+      1 & 0 \end{pmatrix}$. For each choice of two columns of $A$, take their determinant times the determinant of the rows
+      of $B$ with the same numbers. In the last row, find $\det(AB)$ itself.
+    rows:
+    - the numbers $1, 2$
+    - the numbers $1, 3$
+    - the numbers $2, 3$
+    - $\det(AB)$
+    answer:
+    - 2
+    - -3
+    - 4
+    - 3
+    explanation: 'For the numbers $1, 2$ the determinants are $1$ and $2$. For $1, 3$ they are $3$ and $-1$. For $2, 3$
+      they are $-2$ and $-2$. The sum is $2 - 3 + 4 = 3$. Directly: $AB = \begin{pmatrix} 3 & 1 \\ 3 & 2 \end{pmatrix}$,
+      with the determinant $6 - 3 = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.sum_over_choices
+      scope: The three products are 2, -3 and 4, and det(AB) is 3. It is proved too that the single determinants and the
+        matrix AB are those of the explanation, and that for all matrices of these sizes over a commutative ring det(AB)
+        is the sum of the three products. The formula for other sizes is not part of this certificate.
+  - id: dev.lin.det.clever.seventy-seven-years/too-small
+    marks: {purpose: through-a-smaller-space, capability: explain, about: [lin.exterior.cauchy-binet], needs: [], world: real
+        matrices, load: 1, belief: A product of two matrices can have a determinant other than 0 whatever their sizes are.}
+    form: yesno
+    question: Let $A$ be a real matrix with $3$ rows and $2$ columns, and $B$ a real matrix with $2$ rows and $3$ columns.
+      Can $\det(AB)$ be different from $0$?
+    answer: false
+    explanation: '$AB$ has size $3$, and by the formula of Cauchy and Binet its determinant is a sum over all choices of
+      three columns of $A$. But $A$ has only two columns, so there is no term, and the determinant is $0$. One can also
+      see it without the formula: $B$ goes from a space of dimension $3$ to one of dimension $2$, so it sends some vector
+      other than $0$ to $0$, and $AB$ does so too.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.too_small
+      scope: For all real matrices A with 3 rows and 2 columns and B with 2 rows and 3 columns, det(AB) is 0. It is proved
+        too that there is no choice of three from two columns, and that B, and so AB, sends some vector other than 0 to
+        0.
+- name: order
+  title: In the other order
+  show: 2
+  place: before the proof from memory
+  note: '*Which order is small?* Find a matrix whose determinant you know, and see what was added to it. If it is a column
+    times a row, the other order gives one single number.'
+  items:
+  - id: dev.lin.det.clever.seventy-seven-years/constant-matrices
+    marks: {purpose: column-times-row, capability: apply, about: [lin.exterior.weinstein, lin.exterior.rank-one-change],
+      needs: [], world: integer matrices, load: 1}
+    form: numbers
+    question: All matrices here are square and have one number on the diagonal and $1$ in all other places. Find the determinant.
+    rows:
+    - size $5$, with $2$ on the diagonal
+    - size $4$, with $3$ on the diagonal
+    - size $5$, with $0$ on the diagonal
+    answer:
+    - 6
+    - 48
+    - 4
+    explanation: Each matrix is $cI + uu^{\mathsf T}$, where $I$ is the identity matrix of size $n$ and $u$ is the column
+      with $n$ entries $1$. A column times a row changes the determinant $c^n$ of $cI$ by $c^{n-1}u^{\mathsf T}u = c^{n-1}n$.
+      With $c = 1$ and $n = 5$ this gives $1 + 5 = 6$, with $c = 2$ and $n = 4$ it gives $16 + 8 \cdot 4 = 48$, and with
+      $c = -1$ and $n = 5$ it gives $-1 + 5 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.constant_matrices
+      scope: The three determinants are 6, 48 and 4. It is proved too that such a matrix of any size n with c + 1 on the
+        diagonal is c times the identity matrix plus a column of ones times a row of ones, and that its determinant is c^n
+        + c^(n-1) n. The rule behind this is proved for every column and every row over every commutative ring.
+  - id: dev.lin.det.clever.seventy-seven-years/true-for-all-shapes
+    marks: {purpose: which-order-laws, capability: explain, about: [lin.exterior.weinstein, lin.exterior.cauchy-binet],
+      needs: [], world: real matrices, load: 2, belief: Whatever holds for AB holds for BA.}
+    form: choice
+    many: true
+    question: Let $A$ be a real matrix with $2$ rows and $3$ columns, and $B$ a real matrix with $3$ rows and $2$ columns.
+      We write $I$ for the identity matrix of the size that fits. Which equations hold for all such $A$ and $B$?
+    options:
+    - $\det(AB) = \det(BA)$
+    - $\det(I + AB) = \det(I + BA)$
+    - $\det(I - AB) = \det(I - BA)$
+    - $\det(2I + AB) = \det(2I + BA)$
+    answer:
+    - 1
+    - 2
+    explanation: 'The second holds for matrices of all such shapes: put $AB$ and $BA$ into one matrix with four blocks,
+      and compute its determinant in two ways. The third is the second for $-A$ and $B$. The first fails, since $BA$ has
+      size $3$ and leads through a space of dimension $2$: its determinant is always $0$, but that of $AB$ need not be.
+      The last fails for the matrices with $AB = I$ of size $2$: on the left one gets $\det(2I + I) = 9$. On the right the
+      size is $3$, and there is one more factor $2$: $\det(2I + BA) = 8\det(I + \frac12BA) = 8\det(I + \frac12AB) = 8 \cdot
+      \frac94 = 18$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SeventySevenYears.lean
+      declaration: Arche.Drills.Items.SeventySevenYears.true_for_all_shapes
+      scope: The second and the third equation hold for all real matrices A and B of these shapes, the first and the fourth
+        do not. It is proved too that the second holds for all sizes and that the third is the second for -A and B, that
+        det(BA) is always 0, and that there are A and B with AB = I, for all of which det(AB) = 1, det(2I + AB) = 9 and
+        det(2I + BA) = 18.

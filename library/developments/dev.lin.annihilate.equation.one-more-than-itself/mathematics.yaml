@@ -1,0 +1,78 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Only the equation"
+  claim: Let T be an operator on a vector space of any dimension over a field with T^2 = T + 1. Then T(T-1) = (T-1)T = 1, and T^n = F_n T + F_(n-1) for
+    n at least 1, with the Fibonacci numbers F_0 = 0, F_1 = 1. If T v = c v with v not 0, then c^2 = c + 1; over the real numbers c is (1+sqrt 5)/2 or (1-sqrt
+    5)/2. On the real plane there is such an operator, and both numbers are eigenvalues of it.
+  lean:
+    path: lean/Arche/Developments/OneMoreThanItself/Claim1.lean
+    declaration: Arche.Developments.OneMoreThanItself.Claim1.certificate
+    scope: The whole claim. The inverse, the Fibonacci formula and c^2 = c + 1 are proved over every field and in every dimension. The two values of c are
+      proved on every real vector space. The example on the real plane is (x, y) -> (y, x + y).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The shortest equation", the remark on (a)'
+  claim: On a real vector space other than 0 the identity satisfies (T-1)(T-2) = 0, and 2 is not an eigenvalue of it. If g is an element of a group with
+    g^12 = 1 and g^18 = 1, then g^6 = 1.
+  lean:
+    path: lean/Arche/Developments/OneMoreThanItself/Claim2.lean
+    declaration: Arche.Developments.OneMoreThanItself.Claim2.certificate
+    scope: The whole claim, for real vector spaces of any dimension other than 0 and for every group, infinite ones included. It is not said that 6 is the
+      smallest exponent of g, which need not be so.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"No equation at all"'
+  claim: On the polynomials K[t] over a field with T(g) = tg, f(T) = 0 only for f = 0. For the derivative D on the rational polynomials each polynomial
+    of degree at most d satisfies D^(d+1) v = 0, and f(D) = 0 only for f = 0.
+  lean:
+    path: lean/Arche/Developments/OneMoreThanItself/Claim3.lean
+    declaration: Arche.Developments.OneMoreThanItself.Claim3.certificate
+    scope: The whole claim. The first part holds for every field, the parts on the derivative are for the rational polynomials, as claimed. The zero polynomial
+      counts as having degree at most d for every d.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "Adding two projections"
+  claim: Let P^2 = P and Q^2 = Q for operators on a vector space over a field with 2 not 0. Then P+Q is a projection if and only if PQ = QP = 0. Over the
+    field with two elements P = Q = 1 on a line has P+Q a projection and PQ not 0.
+  lean:
+    path: lean/Arche/Developments/OneMoreThanItself/Claim4.lean
+    declaration: Arche.Developments.OneMoreThanItself.Claim4.certificate
+    scope: The whole claim. The equivalence holds for every field with 2 not 0 and in every dimension. The example is proved on every space of dimension
+      1 over the field with two elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Counting with a projection"
+  claim: Let a finite group G act on a finite set X, and on the real functions on X by (gf)(x) = f(g^(-1)x). Then P = (1/|G|) sum of all g satisfies P^2
+    = P and gP = P, its image consists of the functions that all g fix, and this space has as dimension the number of orbits. The trace of g is the number
+    of points fixed by g. So the number of orbits is the mean of the numbers of fixed points.
+  lean:
+    path: lean/Arche/Developments/OneMoreThanItself/Claim5.lean
+    declaration: Arche.Developments.OneMoreThanItself.Claim5.certificate
+    scope: The whole claim, for every finite group and every finite set, the empty set included. It is also shown that the operators of the group elements
+      multiply as the elements do. The last formula is obtained, as on the page, by reading the trace of P in two ways.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

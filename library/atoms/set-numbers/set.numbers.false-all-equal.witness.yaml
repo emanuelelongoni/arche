@@ -1,0 +1,30 @@
+id: set.numbers.false-all-equal.witness
+kind: witness
+cluster: set-numbers
+status: draft
+title: Two numbers have nobody in the middle
+gist: The step from one number to two is the only one that fails, and every later case rests on it.
+body: |-
+  *The example*
+
+  For $n=2$ take $a_1=0$ and $a_2=1$.
+
+  *Where the argument breaks*
+
+  The step from $n$ to $n+1$ uses a number that belongs to both groups. For $n\ge2$ there is one, for instance $a_2$, and the step is right. For $n=1$ the two groups are $a_1$ alone and $a_2$ alone, and they have nothing in common. So the step from $1$ to $2$ fails. Indeed, if any two numbers were equal, then any $n$ numbers would be.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.numbers.false-all-equal
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Least.lean
+  declaration: Arche.Lessons.First.W1Numbers.Least.false_all_equal
+  scope: The claim fails for the numbers 0 and 1. The two groups of n places among n+1 have a common place exactly
+    for n ≥ 2, and then the step is right; the step from 1 to 2 fails; if any two numbers were equal, any n numbers
+    would be. Nothing is left out.

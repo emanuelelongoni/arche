@@ -1,0 +1,160 @@
+owner: dev.lin.rank.normal.sixteen-matrices
+piles:
+- name: bases
+  title: Choose good bases
+  show: 2
+  place: before "The same with a table of numbers"
+  note: '*Sort by what is forgotten.* First find out which vectors go to zero. Then look at the places in the list: which
+    places must hold such vectors, and what must the others satisfy together with them?'
+  items:
+  - id: dev.lin.rank.normal.sixteen-matrices/which-basis-of-the-source
+    marks: {purpose: adapted-bases, capability: apply, about: [lin.factor.normal-form], needs: [], world: three dimensions,
+      load: 1}
+    form: choice
+    many: true
+    question: 'Let $T : \mathbb{Q}^3 \to \mathbb{Q}^2$ be the map $T(x, y, z) = (x + y,\ 2x + 2y)$. We look for a basis
+      $b_1, b_2, b_3$ of $\mathbb{Q}^3$ and a basis $c_1, c_2$ of $\mathbb{Q}^2$ with $T(b_1) = c_1$ and $T(b_2) = T(b_3)
+      = 0$. Which lists can be used as $b_1, b_2, b_3$?'
+    options:
+    - $(1,0,0),\ (1,-1,0),\ (0,0,1)$
+    - $(1,0,0),\ (0,1,0),\ (0,0,1)$
+    - $(1,-1,0),\ (1,0,0),\ (0,0,1)$
+    - $(0,1,0),\ (0,0,1),\ (1,-1,0)$
+    - $(1,1,0),\ (1,-1,0),\ (2,-2,0)$
+    answer:
+    - 0
+    - 3
+    explanation: The kernel consists of all $(x, y, z)$ with $x + y = 0$. So $b_2, b_3$ must be a basis of it, and $b_1$
+      must lie outside. In the second list $b_2 = (0, 1, 0)$ is not sent to $0$. In the third $b_1$ is in the kernel. In
+      the last the three vectors are dependent.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixteenMatrices.lean
+      declaration: Arche.Drills.Items.SixteenMatrices.which_basis_of_the_source
+      scope: The first and the fourth list can be used, and the second, the third and the last cannot. It is proved for
+        every list that it can be used exactly if the last two vectors are a basis of the kernel and the first lies outside,
+        and that the kernel consists of all (x, y, z) with x + y = 0. The reasons given for the three wrong lists are proved
+        too.
+  - id: dev.lin.rank.normal.sixteen-matrices/ones-and-zeros
+    marks: {purpose: adapted-bases, capability: apply, about: [lin.factor.normal-form], needs: [], world: any vector space,
+      load: 2, belief: The number of ones depends on which such bases one takes.}
+    form: numbers
+    question: 'Let $T : V \to Y$ be a linear map with $\dim V = 7$, $\dim Y = 5$ and $\dim \ker T = 4$. The bases of $V$
+      and $Y$ are chosen so that the matrix of $T$ has only the entries $0$ and $1$, with at most one $1$ in each row and
+      each column.'
+    rows:
+    - How many entries are $1$?
+    - How many entries are $0$?
+    answer:
+    - 3
+    - 32
+    explanation: A column with a $1$ says that its basis vector goes to a basis vector of $Y$, and different columns give
+      different ones. The other columns are $0$. So the number of ones is the rank, $7 - 4 = 3$. The matrix has $5 \cdot
+      7 = 35$ entries, and $35 - 3 = 32$ of them are $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixteenMatrices.lean
+      declaration: Arche.Drills.Items.SixteenMatrices.ones_and_zeros
+      scope: Over every field, for every linear map with these dimensions and all bases for which the matrix has the form
+        described, 3 entries are 1 and 32 are 0. The rank is 3, there are 35 entries, and different columns with a 1 belong
+        to different basis vectors of Y. It is proved too that every such map has bases of this kind.
+- name: list
+  title: Classes of matrices
+  show: 2
+  place: before "When source and target are the same"
+  note: '*Two different counts.* How many classes there are is one question, and how many matrices lie in a class is another.
+    For the second it helps to choose the columns one after the other.'
+  items:
+  - id: dev.lin.rank.normal.sixteen-matrices/same-class
+    marks: {purpose: classification, capability: apply, about: [lin.rank.equivalence], needs: [], world: two by two matrices,
+      load: 1}
+    form: choice
+    many: true
+    question: Over the rational numbers one may exchange two rows, multiply a row by a number other than $0$, and add a
+      multiple of one row to another, and the same with columns. From which of these matrices can one reach $\begin{pmatrix}
+      1 & 2 \\ 3 & 6 \end{pmatrix}$?
+    options:
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 5 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$
+    answer:
+    - 1
+    - 3
+    explanation: These operations do not change the rank, and matrices of the same size and rank can be turned into each
+      other. Here the second row is three times the first, and the first is not $0$, so the rank is $1$. The matrices of
+      rank $1$ in the list are the second and the fourth. The first and the last have rank $2$, and the third has rank $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixteenMatrices.lean
+      declaration: Arche.Drills.Items.SixteenMatrices.same_class
+      scope: By exchanging two rows, multiplying a row by a number other than 0 and adding a multiple of one row to another,
+        and the same with columns, one reaches the matrix from the second and the fourth, and not from the first, the third
+        and the last. In general one reaches it exactly from the matrices of rank 1. The ranks in the explanation are proved.
+  - id: dev.lin.rank.normal.sixteen-matrices/three-elements
+    marks: {purpose: counting-by-rank, capability: apply, about: [lin.rank.equivalence], needs: [], world: a finite field,
+      load: 2, belief: 'A matrix of rank 1 is a column times a row, so there are $8 \cdot 8 = 64$ of them.'}
+    form: numbers
+    question: The field with three elements has $81$ matrices with two rows and two columns.
+    rows:
+    - How many of them have rank $2$?
+    - How many of them have rank $1$?
+    answer:
+    - 48
+    - 32
+    explanation: For rank $2$ the first column is one of $9 - 1 = 8$, and the second avoids the $3$ multiples of the first.
+      This gives $8 \cdot 6 = 48$. One matrix has rank $0$, and $81 - 1 - 48 = 32$ remain.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixteenMatrices.lean
+      declaration: Arche.Drills.Items.SixteenMatrices.three_elements
+      scope: 'Over every field with three elements, 48 of the 81 matrices have rank 2, 32 have rank 1 and one has rank 0.
+        The count in the explanation is proved: 8 first columns that are not 0, each with 3 multiples, and 6 second columns
+        that are not among them.'
+- name: same
+  title: One space, one basis
+  show: 2
+  place: before the proof from memory
+  note: '*What happens the second time?* A map from a space to itself can be applied again. Where does the image lie, compared
+    with the kernel? Try it with maps that send basis vectors to basis vectors or to zero.'
+  items:
+  - id: dev.lin.rank.normal.sixteen-matrices/rank-of-the-square
+    marks: {purpose: one-basis, capability: apply, about: [lin.factor.normal-form], needs: [], world: four dimensions, load: 2,
+      belief: Two maps of the same rank have squares of the same rank.}
+    form: numbers
+    question: 'Let $V$ be a real vector space of dimension $4$. We look at all linear maps $T : V \to V$ of rank $2$, and
+      at the rank of $T \circ T$.'
+    rows:
+    - What is the smallest rank that $T \circ T$ can have?
+    - What is the greatest?
+    answer:
+    - 0
+    - 2
+    explanation: The image of $T \circ T$ lies in the image of $T$, so the rank is at most $2$. If $T$ keeps $b_1$ and $b_2$
+      and sends $b_3$ and $b_4$ to $0$, it is $2$. If $T$ sends $b_3$ to $b_1$, $b_4$ to $b_2$, and $b_1$ and $b_2$ to $0$,
+      it is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixteenMatrices.lean
+      declaration: Arche.Drills.Items.SixteenMatrices.rank_of_the_square
+      scope: In every real vector space of dimension 4, the smallest rank of T ∘ T for a map T of rank 2 is 0 and the greatest
+        is 2. The image of T ∘ T lies in the image of T, and for every basis the two maps of the explanation have rank 2
+        and squares of rank 2 and 0.
+  - id: dev.lin.rank.normal.sixteen-matrices/one-isomorphism
+    marks: {purpose: one-basis, capability: explain, about: [lin.factor.normal-form], needs: [], world: any vector space,
+      load: 1, belief: Maps of the same rank are the same up to a choice of one basis.}
+    form: yesno
+    question: 'Let $S$ and $T$ be linear maps from a finite-dimensional vector space $V$ to itself, with the same rank.
+      Must there be one isomorphism $P : V \to V$ with $S = P^{-1} \circ T \circ P$?'
+    answer: false
+    explanation: If $S = P^{-1} \circ T \circ P$, then $S \circ S = P^{-1} \circ T \circ T \circ P$. So the squares have
+      the same rank too. On $K^2$ the maps $(x, y) \mapsto (x, 0)$ and $(x, y) \mapsto (y, 0)$ both have rank $1$, and their
+      squares have the ranks $1$ and $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixteenMatrices.lean
+      declaration: Arche.Drills.Items.SixteenMatrices.one_isomorphism
+      scope: Over every field the two maps of the explanation both have rank 1, their squares have the ranks 1 and 0, and
+        no isomorphism P gives one from the other. For every vector space it is proved that S = P⁻¹ ∘ T ∘ P gives the formula
+        for S ∘ S, and that the two squares then have the same rank.

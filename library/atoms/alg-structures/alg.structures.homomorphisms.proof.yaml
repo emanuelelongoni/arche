@@ -1,0 +1,81 @@
+id: alg.structures.homomorphisms.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Apply one operation and compare
+gist: In each part one takes an operation symbol and elements of the set in question, and moves the map past the
+  operation.
+body: |-
+  *The argument*
+
+  Let $s$ be a symbol of the signature with $n\ge0$ places. For $n=0$ the lists $a_1,\ldots,a_n$ are empty, and all that follows is still correct.
+
+  *Step 1.* The identity map of $A$ and the composite $hf$ are homomorphisms. For the identity there is nothing to show. For the composite, $h(f(s_A(a_1,\ldots,a_n)))=h(s_B(f(a_1),\ldots,f(a_n)))=s_C(hf(a_1),\ldots,hf(a_n))$.
+
+  *Step 2.* If $f$ is bijective, the inverse map $f^{-1}$ is a homomorphism. Let $b_1,\ldots,b_n\in B$ and $a_i=f^{-1}(b_i)$. Then $f(s_A(a_1,\ldots,a_n))=s_B(b_1,\ldots,b_n)$. Apply $f^{-1}$ to both sides. This gives $s_A(f^{-1}(b_1),\ldots,f^{-1}(b_n))=f^{-1}(s_B(b_1,\ldots,b_n))$.
+
+  *Step 3.* The sets $f(U)$ and $f^{-1}(V)$ are subalgebras. Elements of $f(U)$ have the form $f(u_1),\ldots,f(u_n)$ with $u_i\in U$, and $s_B(f(u_1),\ldots,f(u_n))=f(s_A(u_1,\ldots,u_n))$ lies in $f(U)$, because $U$ is closed under $s_A$. If $f(a_1),\ldots,f(a_n)$ lie in $V$, then so does $s_B(f(a_1),\ldots,f(a_n))=f(s_A(a_1,\ldots,a_n))$, and so $s_A(a_1,\ldots,a_n)\in f^{-1}(V)$.
+
+  *Step 4.* The intersection of a family of subalgebras is a subalgebra. If $a_1,\ldots,a_n$ lie in every member, then $s_A(a_1,\ldots,a_n)$ lies in every member.
+
+  *Step 5.* The set $E=\{a\in A:f(a)=g(a)\}$ is a subalgebra, and $f=g$ if $E$ contains a set $S$ that lies in no subalgebra except $A$. Let $a_1,\ldots,a_n\in E$. Then $f(s_A(a_1,\ldots,a_n))=s_B(f(a_1),\ldots,f(a_n))=s_B(g(a_1),\ldots,g(a_n))=g(s_A(a_1,\ldots,a_n))$. So $E$ is closed under $s_A$. If $S\subseteq E$, then $E$ is a subalgebra that contains $S$, so $E=A$. $\blacksquare$
+
+  *Remarks*
+
+  For ordered sets the second claim of (a) is false: a bijective map that preserves the order can have an inverse that does not ([[grp.order.false-monotone-bijection-is-isomorphism]]). Step 2 uses that an operation gives an *element*, to which $f^{-1}$ can be applied. A comparison $a\le a'$ does not give one.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.homomorphisms
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Write out what it means that a map respects an operation and that a set is closed under it.
+relations:
+- relation: contrasts-with
+  target: grp.order.false-monotone-bijection-is-isomorphism
+  reason: A comparison has no output, so the argument for the inverse map does not carry over to orders.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The identity map of $A$ and the composite $hf$ are homomorphisms.
+  title: Composites
+- id: s2
+  output: If $f$ is bijective, the inverse map $f^{-1}$ is a homomorphism.
+  title: Inverses
+- id: s3
+  output: The sets $f(U)$ and $f^{-1}(V)$ are subalgebras.
+  title: Images and inverse images
+- id: s4
+  output: The intersection of a family of subalgebras is a subalgebra.
+  title: Intersections
+- id: s5
+  output: The set $E=\{a\in A:f(a)=g(a)\}$ is a subalgebra, and $f=g$ if $E$ contains a set $S$ that lies in no
+    subalgebra except $A$.
+  title: Where two homomorphisms agree
+hypotheses:
+- hypothesis: f, g and h are homomorphisms
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: f is bijective in the second claim of (a)
+  used_in:
+  - s2
+- hypothesis: U and V are subalgebras
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Basic.lean
+  declaration: Arche.Lessons.First.W2Structures.Basic.homomorphisms
+  scope: 'All parts (a) to (d), for algebras of an arbitrary signature, step by step as in the prose: identity,
+    composite and inverse of a bijective homomorphism, images and inverse images, intersections of families (the
+    empty family gives A), and the subalgebra on which two homomorphisms agree. The remark on ordered sets is not
+    formalised.'

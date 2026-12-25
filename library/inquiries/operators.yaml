@@ -1,0 +1,61 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: ball-of-measurements
+  title: The ball and the ball of its measurements
+  question: |-
+    A length on the plane is known by its ball, the set of all vectors of length at most $1$. The measurements $f(x, y) = ax + by$ form a plane, too, with the points $(a, b)$, and they have a length of their own. So to each ball belongs a second ball, the ball of the honest measurements.
+
+    1. Draw both balls for the largest size of an entry, and for the sum of the sizes. Draw them for a ball that is a regular hexagon, and for one that is a long narrow parallelogram.
+    2. What becomes of a corner of the first ball in the second one? What becomes of a side? Why?
+    3. Do it twice. What is the ball of the measurements of the measurements? Which theorem of this inquiry helps for every length on the plane, and what else do you need?
+    4. If the first ball grows, what does the second one do? If the first ball is moved by a linear map that can be undone, how does the second one move?
+    5. Do the same in space for a cube. Which solid comes out? Try other solids without dents that look the same from opposite sides, and collect pairs.
+  good:
+    - "The second balls are calculated from the definition, and not only guessed from the picture."
+    - "The rule for corners and sides has a reason that uses the line on which a measurement shows $1$."
+    - "In the third part it is said which measurement of measurements belongs to a vector."
+    - "In the fifth part corners, edges and faces are counted on both sides."
+  note: |-
+    If the ball is a polygon, a measurement is honest if it shows at most $1$ at every corner. So each pair of opposite corners gives one condition for $(a, b)$.
+
+    You may look up the *polar* of a convex set afterwards.
+  why: |-
+    *One figure hides in another.* Whoever knows one of the two balls knows both. Often the question is easy for one of them.
+- id: parking
+  title: How does a car move sideways?
+  question: |-
+    A car cannot drive sideways. And yet one can park it. It can do two things: drive straight, and drive with the wheels turned, each forwards or backwards. Something new comes from doing them in turn.
+
+    1. Take two square matrices $A$ and $B$, and do for a short time $t$ first $A$, then $B$, then undo $A$, then undo $B$: $e^{-tB}e^{-tA}e^{tB}e^{tA}$. Expand this in powers of $t$ up to $t^2$. What stands at $t$, and what at $t^2$?
+    2. When is the result exactly $1$ for all small $t$? When is the term with $t^2$ zero?
+    3. Take for $A$ and $B$ the laws of two steady turns of space about two different axes through $0$. (The velocity at a place $x$ is at a right angle to the axis and to the arrow from the axis to $x$, and its size is the distance from the axis.) Which motion comes out for small $t$? Check your answer with a book in your hands, and with small turns.
+    4. How can one use many small rounds to come far in the new direction? How much time does it take, compared with the way?
+    5. Now the car. Its state is a place and a direction, so a point of a space with three coordinates. The laws are not linear any more. Write down the two motions, and try to find the third one by the same trick.
+  good:
+    - "The expansion in the first part keeps the order of the factors."
+    - "The error that is left out in the first part has a bound, or it is said clearly compared with what it is small."
+    - "The third part names an axis and a sense of turning, and it agrees with the experiment."
+    - "The fourth part compares the time with the way by a formula."
+  note: |-
+    For groups the product $b^{-1}a^{-1}ba$ measures how far $a$ and $b$ are from commuting. What should measure this for matrices that one can also add?
+
+    In the fourth part one round takes the time $4t$. How far does it lead?
+  why: |-
+    *Not commuting is useful.* What spoils the rule for the exponential of a sum moves the car to the side of the road.
+- id: who-measures-whom
+  title: Which measurements are there?
+  question: |-
+    For the sequences that go to $0$, with the largest size of an entry as length, we have met some measurements. Are there others? And what does the space of all of them look like?
+
+    1. Let $f$ be a bounded linear map from this space to the numbers. Which numbers know everything about $f$? Which condition do they satisfy? Is every list with this condition possible?
+    2. So you can say which space $V^*$ is. Do the same once more for the new space. Which lists do you get now?
+    3. Compare the first space with the last one. Which vectors has the last one that the first one lacks? What have they to do with the functional that did not reach its norm?
+    4. Try to do it a third time. What works, and what does not? Look at the measurement "limit" on the sequences that have one. Can it be extended? Can it be described by a list?
+  good:
+    - "In the first two parts it is proved that every bounded linear map comes from a list, and that its norm is what is claimed."
+    - "The proof says where it is used that finitely many entries nearly make up a vector."
+    - "The third part explains the missing best vector."
+    - "The fourth part says clearly which step fails, and what one must take over without a proof."
+  note: |-
+    How far can a vector be from the vector that has the same first $N$ entries and then zeros? Answer this for each of the three spaces that you meet.
+  why: |-
+    *A space, its measurements, and theirs.* Sometimes one comes back to the beginning, and sometimes one lands in a larger place.

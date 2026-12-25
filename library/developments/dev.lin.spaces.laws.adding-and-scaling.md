@@ -190,7 +190,7 @@ Let us calculate with remainders on division by $11$. They form a field, so all 
 
 So look at the vector space of all good lists with entries in this field. Is there one whose terms are easy to add? Try the list $1, \lambda, \lambda^2, \lambda^3, \dots$, in which each term is $\lambda$ times the one before. It is good exactly when $\lambda^2 = \lambda + 1$. Among the rational numbers there is no such $\lambda$. But here
 
-$$4^2 = 16 = 5 = 4 + 1 , \qquad 8^2 = 64 = 9 = 8 + 1 .$$
+$$\begin{aligned} 4^2 &= 16 = 5 = 4 + 1 , \\ 8^2 &= 64 = 9 = 8 + 1 . \end{aligned}$$
 
 So the powers of $4$ and the powers of $8$ are good lists. And every good list here is $p$ times the first plus $q$ times the second. For this we need only the first two terms right, $p + q = x$ and $4p + 8q = y$. So $4q = y - 4x$, and one can divide by $4$.
 

@@ -24,6 +24,9 @@ source:
 references: []
 refutes: top.connected.false-sum
 requires:
+- atom: top.connected.components
+  capability: read
+  reason: The space does not satisfy the assumption of part (c).
 - atom: top.connected.intervals
   capability: apply
   reason: It shows that the components are single points.

@@ -102,3 +102,8 @@ import Arche.Drills.Items.OneChoice
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.WhatElseIsZero
+import Arche.Drills.Items.MapsOut
+import Arche.Drills.Items.PolynomialRing
+import Arche.Drills.Items.AdjoinRoot
+import Arche.Drills.Items.UnitsCarried

@@ -1,9 +1,9 @@
 title: One permutation makes all the others
 question: Why is the alternating group simple?
 answer: >-
-  Because one even permutation, used again under other names, gives all of them. From five points on, a permutation and its renamed inverse cancel almost everywhere, and what is left becomes a cycle of three points after a second step of the same kind. So a normal subgroup of $A_n$ is trivial or everything. The rest follows from this. Only the sign can be read off a permutation in a way that respects products, a symmetric group cannot act on fewer points except on two, and with infinitely many points the sign itself is lost.
+  Because one even permutation, used again under other names, gives all of them. If the renaming moves only three points, a permutation and its renamed inverse cancel almost everywhere, and with at least five points a second step of the same kind leaves a cycle of three points. So for $n\ge5$ a normal subgroup of $A_n$ is trivial or everything. The other pages are consequences and limits of this. For $n\ge5$ a homomorphism from $S_n$ that is neither injective nor trivial sees only the sign, and $S_n$ has no transitive action on fewer than $n$ points, except on one or two. With infinitely many points the sign itself is lost.
 belongs: >-
-  A reading belongs if it asks what a permutation becomes when it is multiplied by renamed copies of itself, or what follows from this for the subgroups and the images of the symmetric and the alternating groups. The cycles, the sign and the generators belong to the inquiry before. The additional symmetry of the group on six points and the actions without blocks have inquiries of their own.
+  A reading belongs if it asks what a permutation becomes when it is multiplied by renamed copies of itself, which renamings are even, or what follows from this for the subgroups and the images of the symmetric and the alternating groups. The cycles, the sign and the generators belong to the inquiry before. The additional symmetry of the group on six points and the actions without blocks have inquiries of their own.
 readings:
   - id: how-one-three-cycle-bring
     question: What can be made of a single permutation if one may rename the points?
@@ -11,33 +11,68 @@ readings:
     answer: >-
       Everything even, if there are at least five points and the permutation is even and not the identity. Four uses under well-chosen names, two of them backwards, give a cycle of three points, and these cycles give the rest. So a normal subgroup of $A_n$ is $\{e\}$ or $A_n$.
     opening: >-
-      A hundred cards lie in a row. One move is allowed, the exchange of the first card with the second, the third with the fourth, and so on, all fifty pairs at once. You may also use the move after the places have been given other numbers, by an even renaming. Can you make three cards change places in a circle and leave the other $97$ where they are? Every use moves all hundred cards.
+      A hundred cards lie in a row. One move is allowed, the exchange of the first card with the second, the third with the fourth, and so on, all fifty pairs at once. You may also use the move after the places have been given other numbers, by an even renaming. Even is asked because we want to stay among the even permutations, and the move is one of them, with its fifty exchanges. Can you make three cards change places in a circle and leave the other $97$ where they are? Every use moves all hundred cards.
     able:
       - make a cycle of three points from a given even permutation
-      - say for each step how many points it needs
-      - prove that $A_n$ is simple for $n\ge5$, and find the false step in the same proof for $n=4$
+      - say for each step how many points it needs, and which step fails for four points
+      - prove that $A_n$ is simple for $n\ge5$
     needs:
       cycles/what-generates-symmetric-group: The cycles of length three generate the even permutations.
       cycles/when-two-permutations-conjugate: A conjugate is the same permutation with renamed points.
-      fixed-points/conjugating-itself: A normal subgroup is a union of classes, and what a simple group is.
-    helps:
-      fixed-points/congruence: The number of fixed points is small for the move of the opening and large for what comes out.
+      fixed-points/conjugating-itself: A normal subgroup is a union of classes, and $A_5$ as an example.
+      index/small-index: What a simple group is.
     atoms: [grp.permutations.commutator-shrinks-support, grp.renaming.three-cycle, grp.permutations.three-cycles-conjugate-in-an, grp.permutations.normal-subgroup-containing-a-3-cycle, grp.permutations.an-simple]
     shows:
       proofs: [grp.permutations.commutator-shrinks-support.proof-regroup-the-commutator, grp.renaming.three-cycle.proof, grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition, grp.renaming.simple-by-two-commutators]
-      refutes: [grp.renaming.false-class-sums, grp.permutations.false-a4-is-simple]
+      refutes: [grp.permutations.false-a4-is-simple]
     leaves:
       grp.permutations.three-cycles-generate-an: Known from the page on what generates the symmetric group.
       grp.permutations.a5-simple: The case of five points. An earlier page proves it by adding up the sizes of classes.
       grp.permutations.a4-not-simple: The other half of what the refuted claim says for four points. A line.
-      grp.permutations.orders-in-a-quotient: A normal subgroup contains the elements whose order has no common divisor with its index. A problem for $A_5$.
+      grp.permutations.orders-in-a-quotient: A normal subgroup contains the elements whose order has no common divisor with its index except $1$. A problem for $A_5$.
       grp.solvable.an-perfect: With five points each cycle of three points is a commutator of two such cycles. A line in the text, used where equations of degree five are treated.
     leads:
+      alternating/which-classes-split-alternating-group: Here all renamings had to be even, and two spare points made this possible. What happens without spare points?
       alternating/which-normal-subgroups-has-symmetric: A normal subgroup is what one forgets of a group. Now one knows how little there is to choose.
       radicals/what-roots-do-round-loop: With five points one can write each cycle of three points as a commutator of two others, and so on without end. No formula with roots can follow this.
-      simplicity/which-matrix-groups-simple: The same plan with matrices that move only one direction in place of the cycles of three points.
+      simplicity/which-matrix-groups-simple: Matrices that fix every vector of a hyperplane take the place of the cycles of three points as generators. The proof is another one, by an action without blocks.
     note: >-
-      Two wrong turns. First, every use moves each card, and renaming does not change the shape, so nothing small can come out. It breaks when one undoes the move under slightly different names, since then only the difference remains. With $g=(1\,2\,3)$ and $h=(1\,3\,5)$ and the move $x$ one gets $w=gxg^{-1}x^{-1}=(1\,3)(2\,4)$ and $hwh^{-1}w^{-1}=(1\,5\,3)$. Do this with cards on a table before anything is named. The second wrong turn is to add up the sizes of the classes, as for $A_5$. This also works for six, seven and eight points and stops at nine, where eight classes have together exactly one third of all elements. Then the theorem. The proof to teach is that of grp.renaming.three-cycle, where the reader watches how many points are still moved. The commutator is read in two ways, once as a product of two uses and once as something that moves few points. The theorem on simple groups follows in three lines. Put the other two proofs of grp.permutations.an-simple into a map of proofs, the one that goes down to the group that keeps a point, with the same first step, and the one with four cases by shape. For four points let the reader find the false step in x.grp.permutations.a5-simple.06. The picture has two rows of a hundred places with the arcs of the move above and those of the renamed move below. All arcs cancel except at four places. Close with x.grp.renaming.three-uses, which shows that four uses are the least for the move of the opening.
+      Two wrong turns. First, every use moves each card, and renaming does not change the shape, so nothing small can come out. It breaks when one undoes the move under slightly different names, since then only the difference remains. With $g=(1\,2\,3)$ and $h=(1\,3\,5)$ and the move $x$ one gets $w=gxg^{-1}x^{-1}=(1\,3)(2\,4)$ and $hwh^{-1}w^{-1}=(1\,5\,3)$. Do this with cards on a table before anything is named. The second wrong turn is to add up the sizes of the classes, as for $A_5$. This also works for six, seven and eight points and stops at nine, as the next page shows. Here one sentence with a link is enough. Then the theorem. The proof to teach is that of grp.renaming.three-cycle, where the reader watches how many points are still moved. The commutator is read in two ways, once as a product of two uses and once as something that moves few points. That the uses give all even permutations is shown here without the bound $4(n-2)$, which is a link, since the page on generators does not prove its bound. The theorem on simple groups follows in three lines. Put the other two proofs of grp.permutations.an-simple into a map of proofs, the one that goes down to the group that keeps a point, with the same first step, and the one with four cases by shape. For four points let the reader find the place where the proof asks for a fifth point. The problem x.grp.permutations.a5-simple.06 has another false proof for four points, with a product calculated wrongly, and comes as a drill. The picture has two rows of a hundred places with the arcs of the move above and those of the renamed move below. All arcs cancel except at four places. Close with x.grp.renaming.three-uses, which shows that four uses are the least for the move of the opening.
+
+  - id: which-classes-split-alternating-group
+    question: When can a cycle be turned round by an even renaming?
+    role: spine
+    answer: >-
+      A cycle through all $k$ points, $k$ odd, can be turned round evenly exactly if $k$ leaves the remainder $1$ when it is divided by $4$. If at least two points look on, it always can. Behind this stands a more general fact. Two even permutations of the same shape may be renamed into each other by odd renamings only. For $n\ge2$ this happens exactly for the shapes whose cycle lengths, fixed points counted, are odd and all different. The permutations of such a shape form two classes of the same size in $A_n$.
+    opening: >-
+      Seven people sit in a circle and pass a parcel to the left. By changing seats they want it to go through the same people the other way round. Can this be done with an even number of exchanges of any two people? Try it with five people first and then with seven. And does it help if others sit beside the circle and only look on?
+    able:
+      - decide from the shape whether a class falls into two, and how large the halves are
+      - find an even renaming between two even permutations of the same shape, or show that there is none
+      - decide when a permutation and its inverse are conjugate in $A_n$
+    needs:
+      alternating/how-one-three-cycle-bring: With two points to spare a renaming can be made even.
+      cycles/when-two-permutations-conjugate: The renamings that leave a permutation as it is, counted by its cycles.
+      cycles/what-sign: The sign of a cycle.
+    helps:
+      orbit-counting/conjugates: The number of conjugates is the index of the group of commuting elements.
+      orbit-counting/classes-in-a-normal-subgroup: There a class falls into parts of equal size in a normal subgroup, and an odd permutation that commutes with $x$ keeps the class of $x$ in one piece.
+    atoms: [grp.permutations.splitting-by-centraliser, grp.permutations.class-splitting-in-an, grp.permutations.conjugate-to-inverse-in-an, grp.permutations.classes-of-a5]
+    shows:
+      proofs: [grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element, grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count, grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation, grp.permutations.classes-of-a5.proof-apply-the-criterion-type-by-type]
+      examples: [grp.permutations.pair-splitting-3-cycles-in-a4-and-a5]
+      refutes: [grp.permutations.false-splits-iff-all-cycles-odd, grp.permutations.false-split-means-not-conjugate-to-inverse, grp.renaming.false-class-sums]
+    leaves:
+      grp.permutations.classes-of-small-an: Tables for three, four, six and seven points. A drill.
+      grp.permutations.conjugators-of-one-parity: The renamings between two given permutations are all of one sign, or half of them are even. Contained in the proof.
+      grp.permutations.number-of-classes-of-an: A count of partitions. A problem.
+      grp.permutations.at-most-two-classes: Two odd renamings make an even one, so there are at most two halves. A line.
+      grp.permutations.a5-census: The elements of $A_5$ by their orders, and its subgroups of order $3$, $4$ and $5$. It belongs with the group of order sixty.
+    leads:
+      larger-specimens/what-tetrahedron-show: The turns of a tetrahedron are $A_4$. No turn carries a third of a turn to the left about a corner to one to the right. A mirror does.
+      alternating/which-normal-subgroups-has-symmetric: Back to the main line. The first page has the normal subgroups of $A_n$. What are those of $S_n$?
+    note: >-
+      The page is here because the first page always renamed evenly, and this one asks when that is possible. The answers are $5$ yes, $7$ no, $9$ yes, and $7$ with one onlooker no, with two onlookers yes. The reason to be found is short. Fix one person and exchange the others in pairs. These are $\frac{k-1}2$ exchanges for $k$ people. All other ways differ from this one by moving everybody on in the circle, and this is even for an odd $k$. So the sign is the same for all ways, and for seven it is odd. Two people who look on exchange their places, and this changes nothing in the circle. The two wrong turns are refuted claims. The first is that a class falls into two if all cycles have odd length. It breaks at a cycle of three among five points, by $(4\,5)$. The second is that then a permutation and its inverse lie in different halves. It breaks at the cycle $x=(1\,2\,3\,4\,5)$, which goes to $x^{-1}$ by $(2\,5)(3\,4)$. To $x^2$ it goes only by odd renamings, such as $(2\,3\,5\,4)$. The proof that teaches most is the repair. If an odd $c$ commutes with $x$, then $\sigma$ and $\sigma c$ do the same to $x$, and one of them is even. The first page used the exchange of two spare points in this way, and here is the converse. The numbers $1+15+20+12+12=60$ get their reasons here, after an earlier page has used them. The picture has seven points on a circle with a mirror line and three pairs, and beside it two points joined by one more exchange. The shapes that fall into two are, for $n\ge2$, as many as the partitions whose diagram is its own mirror image, by comb.partitions.diagrams, which is worth a margin note. An earlier page has the general theorem on classes in a normal subgroup of prime index and some of the cases. New here are the exact list of shapes and the question of the inverse. With the list the reader can also add up the sizes of the classes for nine points, where eight of them have together exactly one third of all elements, so the counting proof of the first page's theorem stops there. Close with the shape of lengths $7$ and $3$ among ten points, a class that falls into two and still contains all inverses, since two lengths leave the remainder $3$. The problem x.grp.permutations.class-splitting.08 can be given before the opening is resolved, and .09 is a drill.
 
   - id: which-normal-subgroups-has-symmetric
     question: What can one note about a permutation if the notes are to be multiplied?
@@ -45,7 +80,7 @@ readings:
     answer: >-
       If the note of a product follows from the notes of its factors, then for $n\ge5$ there are only three kinds. One notes nothing, or the sign, or everything. For four points there is one more, how the three divisions into two pairs change places.
     opening: >-
-      Two people each see one shuffle of the same cards and write a short note about it. From the two notes alone a third person has to find the note for both shuffles, one after the other. The words even and odd would do. The number of cards that stay would not, since $(1\,2)$ twice leaves four of four cards in place, and $(1\,2)$ followed by $(3\,4)$ leaves none, although each of these shuffles alone leaves two. Which other notes are possible?
+      Two people each see one shuffle of the same cards and write a short note about it. From the two notes alone a third person has to find the note for both shuffles, one after the other. The words even and odd would do. The whole shuffle, written down, would do as well, but it is not short. The number of cards that stay would not do. With five cards, $(1\,2)$ twice leaves all five in place, and $(1\,2)$ followed by $(3\,4)$ leaves one, although each of these shuffles alone leaves three. Is there anything between the sign and the whole shuffle?
     able:
       - test whether a quantity of permutations respects products
       - turn such a quantity into a normal subgroup and back
@@ -53,7 +88,7 @@ readings:
       - calculate the image of a permutation of four points among the permutations of the three pairings
     needs:
       alternating/how-one-three-cycle-bring: A normal subgroup of $A_n$ is trivial or everything for $n\ge5$.
-      homs/dividing-out-the-kernel: A homomorphism is known up to names once its kernel is known.
+      homs/dividing-out-the-kernel: The image of a homomorphism is known up to isomorphism once its kernel is known.
       coset-actions/kernel: The kernel of an action, and the group of the three pairings of four points as an example.
     atoms: [grp.permutations.normal-subgroups-of-sn, grp.permutations.homomorphic-images-of-sn, grp.permutations.s4-modulo-v4, grp.permutations.normal-subgroups-of-s4]
     shows:
@@ -70,15 +105,15 @@ readings:
       alternating/how-small-can-index-subgroup: If a group acts on few things, the action is such a note. So few things are hard to find.
       outer-six/when-automorphism-conjugation-by-permutation: Notes that forget nothing are automorphisms, if they are again permutations of the same points. Are they all renamings?
     note: >-
-      The surprise is the note for four points. Four teams play each other on three days, with the matches $12|34$, $13|24$ and $14|23$. Write down only what a shuffle of the teams does to the days. There are $24$ shuffles and six notes, and the notes can be multiplied. The wrong turn is that four things give three, three give two by the sign, and so five will give four. First the count does not fit, since five teams have fifteen pairs of disjoint matches. Then the first page forbids it for good. A note that takes two different shuffles for the same takes some $x\ne e$ for $e$. If it does so for an even $x\ne e$, then it does so for every even one. The proof that teaches most meets a normal subgroup with $A_n$. If they have only $e$ in common, the sign is injective on the subgroup. So it has at most two elements, and a permutation that no renaming changes would be needed for the second. Translate notes, homomorphisms and kernels into each other explicitly, once with a table. The list for $S_4$ is proved by what a single element forces, since the sizes of its classes were added up on an earlier page. The picture has the three days as three pairs of parallel lines on four points, and beside it the two towers $S_4>A_4>V>\{e\}$ and $S_n>A_n>\{e\}$. For four roots of an equation the three sums $\alpha_1\alpha_2+\alpha_3\alpha_4$ and so on are permuted as the days are, and they are the roots of a cubic equation, by fld.inverse-galois.resolvent. Close with one of the existing problems x.grp.permutations.s4-and-a4.*, chosen by the writer, and with the question which homomorphisms lead from $S_5$ to $S_4$.
+      Begin with five cards, so that nobody meets the exception too early. Then comes the note for four points, which the reader has seen as an action on an earlier page and now sees as a note. Four teams play each other on three days, with the matches $12|34$, $13|24$ and $14|23$. Write down only what a shuffle of the teams does to the days. There are $24$ shuffles and six notes, and the notes can be multiplied. The wrong turn is that four things give three, three give two by the sign, and so five will give four. First the count does not fit, since five teams have fifteen pairs of disjoint matches. Then the first page forbids it for good. A note that takes two different shuffles for the same takes some $x\ne e$ for $e$. If it does so for an even $x\ne e$, then it does so for every even one. The proof that teaches most meets a normal subgroup with $A_n$. If they have only $e$ in common, the sign is injective on the subgroup. So it has at most two elements, and a permutation that no renaming changes would be needed for the second. Translate notes, homomorphisms and kernels into each other explicitly, once with a table. The list for $S_4$ is proved by what a single element forces, since the sizes of its classes were added up on an earlier page. Of this proof the page gives the half on $S_4$. The picture has the three days as three pairs of parallel lines on four points, and beside it the two towers $S_4>A_4>V>\{e\}$ and $S_n>A_n>\{e\}$. For four roots of an equation the three sums $\alpha_1\alpha_2+\alpha_3\alpha_4$ and so on are permuted as the days are, and they are the roots of a cubic equation whose coefficients are calculated from those of the quartic. The atom fld.inverse-galois.resolvent does this calculation, for a quartic that is irreducible and separable. Close with one of the existing problems x.grp.permutations.s4-and-a4.*, chosen by the writer, and with the question which homomorphisms lead from $S_5$ to $S_4$.
 
   - id: how-small-can-index-subgroup
     question: How many values can a formula take when its unknowns change places?
     role: spine
     answer: >-
-      As many as the index of the group that leaves the formula alone, and every subgroup of $S_n$ is such a group. For $n\ge5$ unknowns the number is $1$, $2$ or at least $n$. For four unknowns $3$ occurs as well, and this is why an equation of degree four can be reduced to one of degree three.
+      As many as the index of the group that leaves the formula alone, and every subgroup of $S_n$ is such a group. For $n\ge5$ unknowns the number is $1$, $2$ or at least $n$. For four unknowns $3$ occurs as well, and from there comes the helping equation of degree three for an equation of degree four.
     opening: >-
-      Write the four unknowns of $x_1x_2+x_3x_4$ in all $24$ orders. Only three different formulas appear. Now find a formula in five unknowns with exactly three or exactly four values. The number of values has to divide $120$, and both numbers do.
+      Write the four unknowns of $x_1x_2+x_3x_4$ in all $24$ orders. Only three different formulas appear. So the formula has three values, where a value is a formula that one gets by changing the places of the unknowns, and no number is put in. Can you find a formula in five unknowns with exactly three or exactly four values? The number of values always divides $120$, the number of orders, and $3$ and $4$ do.
     able:
       - count the values of a formula with a group that leaves it alone
       - write down a formula for a given group of permutations
@@ -86,12 +121,12 @@ readings:
     needs:
       alternating/which-normal-subgroups-has-symmetric: The kernel of a homomorphism from $S_n$ is one of three subgroups for $n\ge5$.
       coset-actions/every-transitive-action: A subgroup of index $m$ gives an action on $m$ things.
-      index/small-index: A subgroup of small index contains a normal subgroup that is not small.
+      index/small-index: A subgroup of small index contains a normal subgroup that is not small. The page also shows that $S_5$ has no subgroup of index three.
     atoms: [grp.renaming.values, grp.permutations.small-index-in-sn, grp.permutations.small-index-in-an]
     shows:
       proofs: [grp.renaming.values.proof, grp.permutations.small-index-in-sn.proof-kernel-of-the-coset-action, grp.permutations.small-index-in-an.proof-act-on-the-cosets-and-use-simplicity]
       examples: [grp.permutations.eg-subgroup-orders-of-s5]
-      refutes: [grp.permutations.false-small-index-in-s4]
+      refutes: [grp.permutations.false-small-index-in-s4, grp.permutations.false-sn-has-subgroups-of-every-order]
     leaves:
       grp.permutations.index-n-subgroups: Subgroups of index $n$ that keep no point occur only for six points. They belong to the inquiry on six points.
       grp.permutations.index-n-subgroup-is-s-n-minus-1: Every subgroup of index $n$ is a copy of $S_{n-1}$. The same inquiry.
@@ -100,53 +135,19 @@ readings:
       grp.permutations.subgroups-of-a5: A list, for the page on the icosahedron.
       grp.permutations.sn-nonabelian: For $n\ge3$. A drill of an earlier page.
     leads:
-      alternating/which-classes-split-alternating-group: The first page needed two points to spare in order to rename evenly. What happens without them?
-      radicals/why-fifth-degree-fail: A helping equation whose roots are the values of a formula in the five roots has degree $1$, $2$ or at least $5$. So the way that works for degree four stops here.
+      alternating/what-happens-when-there-infinitely: With more unknowns the sign stays the only short note. Does it stay when their number has no end?
+      radicals/why-fifth-degree-fail: A helping equation whose roots are the values of a formula in the five roots has degree $1$, $2$ or at least $5$. If one first solves the equation of degree two, only even permutations are left, and among them the number of values is $1$ or at least $5$. So the way that works for degree four stops here.
       outer-six/when-automorphism-conjugation-by-permutation: Six pentagons with their pentagrams are permuted by the permutations of five points. How do five points give six things?
     note: >-
-      The wrong turn is to look for the formula. Taking $x_1x_2+x_3x_4$ and ignoring $x_5$ gives $15$ values. The sum over the sides of a pentagon has $12$. Its product with the sum over the sides of the pentagram has $6$. One gets $5$, $2$ and $1$, and never anything between two and five. The reason stands on the page before. The three or four values would be permuted, and this action would forget something, since $120$ permutations do not fit into the $24$ of four things. So it would forget all even permutations, and at most two values would remain. This is the proof to teach. The theorem on formulas has a converse that surprises, since every group of permutations is the group of some formula. One adds the images of $x_1x_2^2\cdots x_n^n$. The table of the orders of subgroups of $S_5$ shows that of the sixteen divisors only $3$, $4$ and $8$ never occur as an index. The page may say that Lagrange found in the three values the reason for the solution of the quartic, and the writer checks date and source before a year is printed. The picture has the twelve pentagons on five points in six pairs. That the way stops does not prove that no other way exists, and the page says so. Close with x.grp.renaming.five-unknowns.
-
-  - id: which-classes-split-alternating-group
-    question: When can a cycle be turned round by an even renaming?
-    role: spine
-    answer: >-
-      Two even permutations of the same shape may be renamed into each other by odd renamings only. For $n\ge2$ this happens exactly for the shapes whose cycle lengths, fixed points counted, are odd and all different. The permutations of such a shape form two classes of the same size in $A_n$.
-    opening: >-
-      Seven people sit in a circle and pass a parcel to the left. By changing seats they want it to go through the same people the other way round. Can this be done with an even number of exchanges? With seven people it never can. With five or with nine it can. And with seven it can again as soon as two others sit beside the circle and only look on.
-    able:
-      - decide from the shape whether a class falls into two, and how large the halves are
-      - find an even renaming between two even permutations of the same shape, or show that there is none
-      - decide when a permutation and its inverse are conjugate in $A_n$
-    needs:
-      alternating/how-one-three-cycle-bring: With two points to spare a renaming can be made even.
-      cycles/when-two-permutations-conjugate: The renamings that leave a permutation as it is, counted by its cycles.
-      cycles/what-sign: The sign of a cycle.
-    helps:
-      orbit-counting/conjugates: The number of conjugates is the index of the group of commuting elements.
-    atoms: [grp.permutations.splitting-by-centraliser, grp.permutations.class-splitting-in-an, grp.permutations.conjugate-to-inverse-in-an, grp.permutations.classes-of-a5]
-    shows:
-      proofs: [grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element, grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count, grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation, grp.permutations.classes-of-a5.proof-apply-the-criterion-type-by-type]
-      examples: [grp.permutations.pair-splitting-3-cycles-in-a4-and-a5]
-      refutes: [grp.permutations.false-splits-iff-all-cycles-odd, grp.permutations.false-split-means-not-conjugate-to-inverse]
-    leaves:
-      grp.permutations.classes-of-small-an: Tables for three, four, six and seven points. A drill.
-      grp.permutations.conjugators-of-one-parity: The renamings between two given permutations are all of one sign, or half of them are even. Contained in the proof.
-      grp.permutations.number-of-classes-of-an: A count of partitions. A problem.
-      grp.permutations.at-most-two-classes: Two odd renamings make an even one, so there are at most two halves. A line.
-      grp.permutations.a5-census: The subgroups of prime order of $A_5$. It belongs with the group of order sixty.
-    leads:
-      larger-specimens/what-tetrahedron-show: The turns of a tetrahedron are $A_4$. No turn carries a third of a turn to the left about a corner to one to the right. A mirror does.
-      alternating/what-happens-when-there-infinitely: The question of even and odd returns with infinitely many points.
-    note: >-
-      The reason to be found is short. Fix one person and exchange the others in pairs. These are $\frac{k-1}2$ exchanges for $k$ people. All other ways differ from this one by moving everybody on in the circle, and this is even for an odd $k$. So the sign is the same for all ways, and for seven it is odd. Two people who look on exchange their places, and this changes nothing in the circle. The two wrong turns are refuted claims. The first is that a class falls into two if all cycles have odd length. It breaks at a cycle of three among five points, by $(4\,5)$. The second is that then a permutation and its inverse lie in different halves. It breaks at the cycle $x=(1\,2\,3\,4\,5)$, which goes to $x^{-1}$ by $(2\,5)(3\,4)$. To $x^2$ it goes only by odd renamings, such as $(2\,3\,5\,4)$. The proof that teaches most is the repair. If an odd $c$ commutes with $x$, then $\sigma$ and $\sigma c$ do the same to $x$, and one of them is even. The first page used the exchange of two spare points in this way, and here is the converse. The numbers $1+15+20+12+12=60$ get their reasons here, after an earlier page has used them. The picture has seven points on a circle with a mirror line and three pairs, and beside it two points joined by one more exchange. The shapes that fall into two are as many as the partitions whose diagram is its own mirror image, by comb.partitions.diagrams, which is worth a margin note. Close with x.grp.permutations.class-splitting.08 and .09.
+      The wrong turn is to look for the formula. Taking $x_1x_2+x_3x_4$ and ignoring $x_5$ gives $15$ values, $x_1$ gives $5$, the product of all differences gives $2$ and the sum gives $1$. Nothing lies between two and five. The reason stands on an earlier page. The three or four values would be permuted, and this action would forget something, since $120$ permutations do not fit into the $24$ of four things. So it would forget all even permutations, and at most two values would remain. This is the proof to teach, for the values themselves, with the atom on subgroups as its translation. That $S_5$ has no subgroup of index three is known, so the page recalls it in a line. New are the formulas, the index four, all $n\ge5$ and the converse. The converse surprises, since every group of permutations is the group of some formula. One adds the images of $x_1x_2^2\cdots x_n^n$, first for the three turns of three unknowns. The page says once that $\sigma$ writes $x_{\sigma(i)}$ in place of $x_i$, and that this makes $(\sigma\tau)f=\sigma(\tau f)$. The table of the orders of subgroups of $S_5$ shows that of the sixteen divisors only $3$, $4$ and $8$ never occur as an index. For $8$ the subgroup would have $15$ elements, so it would lie in $A_5$ with index four, which the theorem on $A_n$ forbids. The page may say that Lagrange found in the three values the reason for the solution of the quartic, and the writer checks date and source before a year is printed. The picture is a row of the divisors of $120$ with a formula at each one that occurs. For four unknowns the page shows the equation $y^3-by^2+(ac-4d)y-(a^2d-4bd+c^2)$ for the roots of $x^4+ax^3+bx^2+cx+d$, with a link, and tests it with the roots $1,2,3,4$, where the values are $10,11,14$. That the way stops does not prove that no other way exists, and the page says so. Close with x.grp.renaming.five-unknowns, where the pentagon and its star give the numbers $12$ and $6$. Its part (d) uses that a polynomial in five unknowns has only one factorisation. The reader who does not know this leaves (d) out.
 
   - id: what-happens-when-there-infinitely
     question: What becomes of even and odd when there are infinitely many points?
     role: spine
     answer: >-
-      The permutations that move only finitely many points keep their sign, and the even ones among them form an infinite simple group. But the sign cannot be extended to all permutations, because an exchange of two points becomes a commutator. For a countable set the group of all permutations has exactly four normal subgroups.
+      The permutations that move only finitely many points keep their sign, and the even ones among them form an infinite simple group. But the sign cannot be extended to all permutations, because an exchange of two points becomes a commutator. For a countably infinite set the group of all permutations has exactly four normal subgroups.
     opening: >-
-      A hotel has a room for every whole number, also for the negative ones. All guests in the rooms $2k$ and $2k+1$ with $k\ge0$ change places. Then all with $k\ge1$ do the same. Now only the guests of the rooms $0$ and $1$ have changed places. But the second action is the first one, moved on by two rooms. So if there were a rule for even and odd, both actions would have to be of the same kind, and a single exchange would be even.
+      A hotel has a room for every whole number, also for the negative ones. All guests in the rooms $2k$ and $2k+1$ with $k\ge0$ change places. Then all with $k\ge1$ do the same. Now only the guests of the rooms $0$ and $1$ have changed places. But the second action is the first one, moved on by two rooms. Suppose there were a rule for even and odd that respects products. Of what kind is each of the two actions, and of what kind is a single exchange?
     able:
       - say what remains of the sign for infinitely many points, and why not more
       - write an exchange of two points as a commutator
@@ -162,9 +163,8 @@ readings:
     leaves:
       grp.permutations.finitary-alternating-group-infinite: Part of the theorem that this group is simple.
       grp.permutations.finitary-alternating-group-simple-from-five: The same proof for every set with at least five points. A line.
-      grp.permutations.finitary-groups-in-the-symmetric-group: The two finitary groups are normal and have infinite index. Said in the text, and used in the last problem.
+      grp.permutations.finitary-groups-in-the-symmetric-group: The two finitary groups are normal and have infinite index. Stated in a box, since the theorem on the four normal subgroups and the closing problem use it.
     leads:
-      k0/what-measures-failure-to-be-free: The same shift makes sizes of modules useless as soon as infinite sums are allowed. This is a likeness, and no theorem leads from one to the other.
       jordan-holder/what-can-stop-dismantling-from: The group of all permutations of the natural numbers has a simple piece at the bottom, then one with two elements. What is on top is simple too, since there is no normal subgroup between.
     note: >-
-      Let the reader try to save the sign, as a product of infinitely many signs or with another rule. The hotel breaks every such rule at once, because it uses only that the sign respects products and that the numbers $1$ and $-1$ commute. In letters $(0\,1)=a\,s\,a^{-1}s^{-1}$, where $a$ is the first action and $s$ is the step by two rooms. For finitely many points nothing like this can happen, since the shift needs room without end. Then what remains, the finitary permutations. Two of them always live on finitely many points together, and this is the whole proof that the even ones form a simple group. Last the theorem of Schreier and Ulam on the four normal subgroups. Its first step is the commutator of the first page again. There $g$ was small, so that little was left. Here $g$ is large, so that much is left, an exchange of infinitely many pairs with infinitely many numbers at rest. The rest is a game with pairs, and the reader can play it. The end is the argument of the second page once more. For larger sets there are further normal subgroups, one for every bound on the number of moved points, and the page states this without proof. If the page becomes too long, the steps from exchanges with room to all permutations go into a fold. The picture is the hotel with two rows of arcs that cancel except for one arc. Close with x.grp.renaming.place.
+      Let the reader try to save the sign, as a product of infinitely many signs or with another rule. The hotel breaks every such rule at once, because it uses only that the sign respects products and that the numbers $1$ and $-1$ commute. In letters $(0\,1)=a\,s\,a^{-1}s^{-1}$, where $a$ is the first action and $s$ is the step by two rooms. For finitely many points this cannot happen, since every commutator is even. The hotel escapes because its shift has no end. Then what remains, the finitary permutations. Two of them always live on finitely many points together. One enlarges this set to at least five points, uses the first page, and has the proof that the even ones form a simple group. Last the theorem on the four normal subgroups, which is called after Schreier and Ulam. The writer checks the older source by Onofri before a name is printed. Its first step is the commutator of the first page again. There $g$ was small, so that little was left. Here $g$ is large, so that much is left, an exchange of infinitely many pairs with infinitely many numbers at rest. The rest is a game with pairs, and the reader can play it. The end is the argument of the second page once more. For larger sets there are further normal subgroups. For every infinite cardinal number that is not larger than the set, the permutations that move fewer points than this form one. The page states this without proof. If the page becomes too long, the steps from exchanges with room to all permutations go into a fold. The picture is the hotel with two rows of arcs that cancel except for one arc. Close with x.grp.renaming.place. Its part (c) uses that the set of real numbers is not countable, which the page says with a link.

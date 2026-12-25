@@ -1,0 +1,149 @@
+owner: dev.top.filters.nets-suffice.many-early-stages
+piles:
+- name: survive
+  title: Which facts survive?
+  show: 1
+  place: after the three uses of the numbers
+  note: '*Look at the proof, then at an example.* Does the proof only take a common later stage? Then it goes through. If
+    you suspect that a statement fails, let the stages be all integers and put what you like at the negative ones.'
+  items:
+  - id: dev.top.filters.nets-suffice.many-early-stages/which-facts-survive
+    marks: {purpose: proofs-for-nets, capability: recognise, about: [top.filters.nets-suffice], needs: [], world: directed
+        set, load: 2, belief: 'A convergent family is bounded, as a convergent sequence is.'}
+    form: choice
+    many: true
+    question: 'Let the *stages* be a non-empty set with a relation "later than": each stage is later than itself, what is
+      later than a later one is later, and any two stages have a common later one. Give a real number $x_i$ to each stage
+      $i$, and let $x$ be a real number such that for every $\varepsilon > 0$ there is a stage from which on $\lvert x_i
+      - x \rvert < \varepsilon$. Which statements then always hold?'
+    options:
+    - If all $x_i \ge 0$, then $x \ge 0$.
+    - There is a number $M$ with $\lvert x_i \rvert \le M$ for all stages $i$.
+    - There are a number $M$ and a stage from which on $\lvert x_i \rvert \le M$.
+    - The numbers $x_i^2$ converge to $x^2$ in the same sense.
+    - Only finitely many stages $i$ have $\lvert x_i - x \rvert \ge 1$.
+    notes:
+    - ''
+    - Let the stages be all integers.
+    - ''
+    - ''
+    - Let the stages be all integers.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If $x$ were negative, then from some stage on all $x_i$ would be negative too. From some stage on $x_i$
+      is within $1$ of $x$, and the values $x_i^2$ converge to $x^2$, since only finitely many conditions have to be met
+      from one stage on. But if the stages are all integers and $x_i = 2^{-i}$, the values are not bounded, and infinitely
+      many of them, $1, 2, 4, \dots$, are at least $1$ away from the limit $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyEarlyStages.lean
+      declaration: Arche.Drills.Items.ManyEarlyStages.which_facts_survive
+      scope: The first, the third and the fourth statement are proved for every set of stages as in the question. The second
+        and the fifth are refuted by the numbers 2^(-i) at all integers i, which converge to 0; at the places 0, -1, -2,
+        ... stand 1, 2, 4, ...
+- name: along
+  title: Later means multiple
+  show: 1
+  place: after the theorem on nets
+  note: '*Which stages come after $k$?* Its multiples, and nothing else. Look for a stage such that all its multiples have
+    the same value, or values that are nearly the same.'
+  items:
+  - id: dev.top.filters.nets-suffice.many-early-stages/along-divisibility
+    marks: {purpose: limit-of-a-net, capability: apply, about: [top.net.limits], needs: [], world: divisibility, load: 2,
+      belief: 'If the values do not converge as a sequence, there is no limit.'}
+    form: numbers
+    question: Let the stages be the numbers $n = 1, 2, 3, \dots$, and call $n$ later than $k$ if $n$ is a multiple of $k$.
+      A number $x$ is the limit of the values $x_n$ if for every $\varepsilon > 0$ there is a stage $k$ with $\lvert x_n
+      - x \rvert < \varepsilon$ for all multiples $n$ of $k$. Find the limit of the values named.
+    rows:
+    - $x_n = \tfrac1n$
+    - the remainder of $100$ on division by $n$
+    - the greatest common divisor of $n$ and $12$
+    - the remainder of $n$ on division by $7$
+    answer:
+    - 0
+    - 100
+    - 12
+    - 0
+    explanation: The multiples of $k$ are at least $k$, so $\tfrac1n$ becomes as small as one likes. For $n > 100$ the remainder
+      of $100$ is $100$ itself, and all multiples of $101$ are greater than $100$. From the stage $12$ on, the greatest
+      common divisor is $12$. From the stage $7$ on, the remainder on division by $7$ is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyEarlyStages.lean
+      declaration: Arche.Drills.Items.ManyEarlyStages.along_divisibility
+      scope: For each of the four families it is proved that the number in the key is a limit and that no other number is
+        one. The reasons given in the explanation are proved too.
+- name: back
+  title: Coming back
+  show: 2
+  place: after the pause on bounded subnets
+  note: '*After each stage, once more.* For a cluster point it is not enough that the values come near once. And in a subnet
+    the stages must become as late as one likes, and never go back.'
+  items:
+  - id: dev.top.filters.nets-suffice.many-early-stages/how-many-cluster-points
+    marks: {purpose: cluster-points, capability: apply, about: [top.filters.cluster], needs: [], world: real line, load: 2,
+      belief: A sequence with exactly one cluster point converges.}
+    form: numbers
+    question: A real number $x$ is a *cluster point* of the sequence $x_1, x_2, x_3, \dots$ if for every $\varepsilon >
+      0$ and every $N$ there is some $n \ge N$ with $\lvert x_n - x \rvert < \varepsilon$. How many real numbers are cluster
+      points of the sequence named?
+    rows:
+    - $1, 0, -1, 0, 1, 0, -1, 0, \dots$, repeated for ever
+    - $x_n = n + (-1)^n n$
+    - $x_n = n$
+    - $x_n = \tfrac1n$
+    answer:
+    - 3
+    - 1
+    - 0
+    - 1
+    explanation: The values $1, 0, -1, 0$ return for ever, and near no other number is there any value. The second sequence
+      is $0, 4, 0, 8, 0, 12, \dots$ It comes back to $0$ and to no other number, and still it does not converge. The numbers
+      $n$ go away from every number. In the last sequence the values finally stay near $0$, so they come back to no other
+      number.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyEarlyStages.lean
+      declaration: Arche.Drills.Items.ManyEarlyStages.how_many_cluster_points
+      scope: 'The sets of the cluster points are determined: 1, 0 and -1 for the first sequence, 0 alone for the second
+        and the fourth, none for the third, and they are counted. It is also proved that the second sequence does not converge
+        and that the fourth converges to 0.'
+  - id: dev.top.filters.nets-suffice.many-early-stages/which-are-subnets
+    marks: {purpose: subnets, capability: recognise, about: [top.net.subnet], needs: [], world: directed set, load: 3, belief: A
+        subnet arises by leaving out terms.}
+    form: choice
+    many: true
+    question: Let $x_1, x_2, x_3, \dots$ be a sequence. A *subnet* of it is given by stages $J$, of which any two have a
+      common later one, and a function $\varphi$ from $J$ to $\lbrace 1, 2, 3, \dots \rbrace$ such that $\varphi(j) \le
+      \varphi(k)$ whenever $k$ is later than $j$, and such that for each $n$ some $\varphi(j) \ge n$. For which $J$ and
+      $\varphi$ do we get a subnet? In the first four, $J$ is $1, 2, 3, \dots$ in the usual order.
+    options:
+    - $\varphi$ has the values $1, 1, 2, 2, 3, 3, \dots$
+    - $\varphi(j) = 2j$
+    - $\varphi$ has the values $2, 1, 4, 3, 6, 5, \dots$
+    - $\varphi(j) = 5$
+    - $J$ consists of the pairs $(m, n)$ of positive whole numbers, a pair is later if neither entry is smaller, and $\varphi(m,
+      n) = m$
+    notes:
+    - ''
+    - ''
+    - Compare the first two values.
+    - Is there some $\varphi(j) \ge 6$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: In the first case each number occurs twice, and that is allowed. The third function goes back from $2$
+      to $1$. The fourth one never gets later than $5$. In the last one a later pair has a first entry that is at least
+      as large, and first entries become as large as one likes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ManyEarlyStages.lean
+      declaration: Arche.Drills.Items.ManyEarlyStages.which_are_subnets
+      scope: The first, the second and the fifth function satisfy the conditions of the question, the third and the fourth
+        do not. The first and the third are given by formulas, and their values are proved to be the listed ones. For every
+        sequence in any set the conditions give a subnet in the usual sense.

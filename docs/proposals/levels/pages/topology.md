@@ -274,7 +274,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The smaller a set, the larger the filter of all sets that contain it.
    - *Leads to* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): A filter behaves like an ideal turned upside down. The complements of the sets of a filter are closed under finite unions and under smaller sets. In general this is only a likeness. In the Boolean ring of all subsets of a set it is a theorem that the complements of the sets of a filter form an ideal.
    - *For the writer:* The page begins with the four phrases of the definition of a filter base as a table, and asks the reader for a fifth. In parts (a) and (b) of [[top.filters.filters-suffice]] the filter of neighbourhoods is the key, since no point has to be chosen. Compare the proof with the one on sequences side by side. Of [[top.net.limits]] show only the first paragraph here, on filters. The second, on nets, belongs to the next reading. The problem x.top.filters.two-topologies closes the page.
-3. **How does one converge without counting?** 2 atoms.
+3. **How does one converge without counting?** **Exists:** `dev.top.filters.nets-suffice.many-early-stages`. 2 atoms.
    - *Answer:* By stages of which any two have a common later one. The open sets around a point are such stages, and with them the proofs on closure, continuity and unique limits become proofs with nets. A net comes back near a point again and again exactly if a subnet converges to it. But a net can have infinitely many early stages, so a convergent net of numbers need not be bounded.
    - *Opening:* Let the numbers $2^{-n}$ be given for all integers $n$, the negative ones included. If $n$ grows, they converge to $0$. But among them are $2,4,8,16,\dots$ So a convergent family of numbers need not be bounded. Which step of the usual proof fails?
    - *Afterwards the reader can* check that a set of stages is directed
@@ -286,14 +286,14 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Leads to* [How are all limits built from two?](categories.md#matching): A directed set is an order in which finite families have upper bounds. Along such an order a colimit of sets is easy to describe, since any two elements meet at a common later stage. A limit of a net and a limit in a category are different notions with the same name.
    - *Leads to* [Why is a topology needed?](fields.md#infinite-galois): The finite extensions inside an infinite one are the stages of a directed set.
    - *For the writer:* Show the proof of the first theorem next to the one for sequences, with the same step names, so that the reader sees that only the stages have changed. The problem x.top.filters.countable-stages closes the page. Its second part shows a directed set on which a net of real numbers converges only if it finally has the value of its limit. Recall how a filter gives a net, [[top.net.recover]], in one sentence.
-4. **What is a sum without an order?** *(tangent)* 2 atoms.
+4. **What is a sum without an order?** *(tangent)* **Exists:** `dev.top.filters.unordered-sums.no-first-term`. 2 atoms.
    - *Answer:* The limit of the net of all finite sums. It exists for real numbers exactly if the absolute values have bounded finite sums, and then at most countably many terms are different from zero. The integral is a limit of the same kind, with tagged partitions as stages.
    - *Opening:* Can uncountably many positive numbers have a finite sum? Never. If numbers that are not negative have a finite sum, all but countably many of them are zero.
    - *Afterwards the reader can* decide whether a family of real numbers has an unordered sum, and find it
    - *Afterwards the reader can* compare the unordered sum with the sum of a series
    - *Afterwards the reader can* describe the integral as a limit, with its set of stages
    - *Needs* [How does one converge without counting?](#convergence): Nets.
-   - *Needs* [What can be calculated?](analysis.md#riemann-integral): Lower and upper sums and the integral.
+   - *Helped by* [What can be calculated?](analysis.md#riemann-integral): Lower and upper sums and the integral. The page recalls them in the margin and shows what it uses.
    - *Leads to* [What are the three theorems?](analysis.md#limit-integral): An unordered sum of nonnegative numbers is an integral for the measure that counts points.
    - *Leads to* [Why does the average of coins converge?](probability.md#averages-settle): The probabilities of the single values of a random number have an unordered sum, so at most countably many of them are positive.
    - *For the writer:* The words series, absolutely convergent and rearrangement come from analysis and are recalled in the margin, with the facts that the harmonic series diverges and the alternating one converges. The picture shows the finite sets of indices as a branching order, with the path $\{1\},\{1,2\},\{1,2,3\},\dots$ that a series takes through it. For the integral the tags play no part in the order, so two different tagged partitions can each be later than the other. This is why antisymmetry is not demanded of stages.
@@ -351,7 +351,7 @@ A net, which is a family of points whose stages are compared and not counted, or
    - *Needs, traced:* [What are the images of an interval?](#connected) · [When are there enough opens to tell points apart?](#opens)
 3. **What are the pieces of a space?** 8 atoms.
 4. **What are the images of an interval?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What does a map to two colours detect?](#connected) · [In how many ways can one say it?](analysis.md#line-gaps)
+   - *Needs, traced:* [What does a map to two colours detect?](#connected) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps)
 
 <a id="functions-enough"></a>
 
@@ -371,7 +371,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 1. **What does it mean for a family of maps to vary continuously?** 8 atoms.
    - *Needs, traced:* [Which spaces have function spaces?](categories.md#functions-objects)
 2. **When must a sequence of functions have a convergent subsequence?** 4 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [In how many ways can one say it?](analysis.md#line-gaps)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps)
 
 <a id="baire"></a>
 
@@ -379,7 +379,7 @@ A net, which is a family of points whose stages are compared and not counted, or
 
 1. **Why can small sets not fill a complete space?** 8 atoms.
 2. **What exists because most things are like it?** 3 atoms.
-   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say it?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
+   - *Needs, traced:* [Can polynomials imitate every function?](analysis.md#function-limits) · [When must a sequence of functions have a convergent subsequence?](#function-spaces) · [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps) · [Which tests decide?](analysis.md#series)
 
 <a id="recognise"></a>
 

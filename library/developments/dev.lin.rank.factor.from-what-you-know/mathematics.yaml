@@ -1,0 +1,106 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For real x, y, z the difference x - z is (x + y) - (y + z). No function of the pair (x + y, y + z) gives x + y + z for all x, y, z. The kernel
+    of (x, y, z) -> (x + y, y + z) consists of the multiples of (1, -1, 1).
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim1.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim1.certificate
+    scope: All parts of the claim, for real numbers. The function that is excluded may be any function of the two sums, not only a linear one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on cleverer functions
+  claim: 'Let T : V -> Y and S : V -> Z be linear maps between vector spaces over a field. If there is any function phi : Y -> Z with S(v) = phi(T(v)) for
+    all v, then there is a linear one.'
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim2.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim2.certificate
+    scope: The whole claim, for vector spaces of any dimension over any field and for any function φ.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What can be reached"'
+  claim: 'Let T : V -> Y, S : Z -> Y and R : Z -> V be linear with S = T o R. The linear maps R'' with S = T o R'' are exactly R + N with N : Z -> V linear
+    and all values of N in ker T.'
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim3.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim3.certificate
+    scope: The whole claim, for vector spaces of any dimension over any field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Undoing"'
+  claim: For T(x) = (x, 2x) from R to R^2 the linear maps R(a, b) = alpha a + beta b with R(T(x)) = x for all x are exactly those with alpha + 2 beta =
+    1. On the finitely supported real sequences let T move all entries one place to the right with 0 in front, and L move them to the left, dropping the
+    first. Then L o T is the identity and T o L is not.
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim4.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim4.certificate
+    scope: All parts of the claim. It is also proved that each pair with α + 2β = 1 does give a linear map that undoes T. The finitely supported sequences
+      are the functions on 0, 1, 2, ... with finitely many values other than 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Where the field was needed"'
+  claim: There is no additive map R from the integers to the integers with R(2x) = x for all x. The subgroup of the even numbers has no complement in the
+    integers.
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim5.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim5.certificate
+    scope: Both parts of the claim. A complement is a subgroup that has only 0 in common with the even numbers and generates the integers together with
+      them.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A secret in several hands"
+  claim: Let K be a field and (a_i, b_i) vectors in K^2, one for each person i. Persons i and j together can compute (x, y) from the numbers a_i x + b_i
+    y and a_j x + b_j y if and only if their vectors are independent. For (1,0), (0,1), (1,1), (1,2) over the rational numbers any two are independent.
+    If b is not 0, then for every t and every x there is exactly one y with a x + b y = t. If K has q elements, then there are q + 1 vectors in K^2 of which
+    any two are independent, and no more than q + 1; with all b_i not 0 the greatest number is q.
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim6.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim6.certificate
+    scope: 'All parts of the claim, for every field K, and for every finite field where q is counted. "Can compute" means that some function, linear or
+      not, gives (x, y) from the two numbers. The greatest numbers are proved for finite families of vectors: one of that size exists and none is larger.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Slopes and differences"
+  claim: 'On the space P of the real polynomials let D be the derivative and (E p)(x) = p(x + 1) - p(x). Both have the constants as kernel and all of P
+    as image. A linear functional f on P is g o D for a linear functional g if and only if f(1) = 0. There is exactly one linear R with E = R o D and exactly
+    one linear R with D = R o E. For all p of degree at most 3: p''(0) = (E p)(0) - (E^2 p)(0)/2 + (E^3 p)(0)/3.'
+  lean:
+    path: lean/Arche/Developments/FromWhatYouKnow/Claim7.lean
+    declaration: Arche.Developments.FromWhatYouKnow.Claim7.certificate
+    scope: All parts of the claim, for polynomials with real coefficients. The polynomial 0 counts among those of degree at most 3.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

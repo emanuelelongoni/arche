@@ -1,0 +1,158 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Is this still a plane?"
+  claim: >-
+    Lines of the glass plane = lines of geo.projective.moulton. The line through (-1,2) and (1,-1) is the one with m = -1, b = 1 and contains (0,1). For x1 < x2 the
+    change of height g_m(x2)-g_m(x1) is a strictly increasing function of m that takes every real value; it is m(w+w') for m >= 0 and m(w+2w') for m < 0, with w,
+    w' the widths outside and inside the glass. Two lines with the same m are equal or disjoint, two with different m (or one of them vertical) meet in exactly one
+    point; the glass plane is an affine plane. (Reuse the certificate of geo.projective.moulton.)
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim1.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim1.certificate
+    scope: All parts of the claim, for the lines of the certificate of geo.projective.moulton. The width outside the glass is min(x2, 0) - min(x1, 0), the width inside
+      is max(x2, 0) - max(x1, 0). The certificate also proves that the difference in height of two lines with different slopes changes by a steady rate with the same
+      sign on each side of the axis, and that one point at infinity for each class of parallel lines gives a plane in which two points have one line and two lines
+      have one point.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The exercise "Ten points, and one of them in the glass"
+  claim: >-
+    In the glass plane, with O = (-9,0), A = (-1,0), A' = (-5,0), B = (-3,3), B' = (-5,2), C = (-3,-3), C' = (-7,-1): O,A,A' lie on a line, O,B,B' and O,C,C' too,
+    three different lines; ABC and A'B'C' are triangles; corresponding sides are different lines whose only common points are P = (-5,6), Q = (-3,5), R = (1,3); no
+    line contains P, Q, R; the line PQ contains (0,7/2) and (1,5/2). In the usual plane P, Q, R lie on y = 7/2 - x/2. So there is no bijection from the points of
+    the projective plane belonging to the glass plane (affine points, parallel classes) to the points of P^2(K), K any field or division ring, that sends lines to
+    lines.
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim2.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim2.certificate
+    scope: 'All parts of the claim, over every division ring K, so also over every field. The certificate also proves more: even the points of the glass plane alone
+      cannot be given different names in the projective plane over K so that each line consists of the points whose names lie on a line of that plane.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What the proof has used"'
+  claim: >-
+    Over a division ring K and for any left vector space W: the theorem of Desargues in P(W), by the three sums o = a+a' = b+b' = c+c'. In the quaternions with real
+    coefficients i^2=j^2=k^2=-1, ij=k, ji=-k, ki=j, jk=i, (a+bi+cj+dk)(a-bi-cj-dk) = a^2+b^2+c^2+d^2, and every element not 0 has an inverse; they are a division
+    ring that is not commutative.
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim3.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim3.certificate
+    scope: All parts of the claim, for a left vector space W of any dimension, also infinite, over every division ring. The conditions of the theorem of Desargues
+      are that O, A, A' are different, so are O, B, B' and O, C, C', and that the lines OA, OB, OC are different; it follows that corresponding sides are different
+      lines with one common point. The rules ki = j and jk = i are derived from the others in every ring, and the inverse of a quaternion is given by the formula
+      of the note.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The exercise "A product, read in two orders" and the pause with quaternions
+  claim: >-
+    Over a division ring K, with A,B,C on the first axis and A',B',C' on the second, all coordinates not 0, vectors multiplied from the left: AB' is parallel to BA'
+    iff b = la a and a' = la b' for some la; BC' parallel to CB' iff c = mu b, b' = mu c' for some mu; given both, AC' is parallel to CA' iff mu la = la mu. The figure
+    closes for all such points iff K is commutative; also for any two different lines through 0. Over the quaternions with la = i, mu = j: A=(1,0), C'=(0,1), C=(-k,0),
+    A'=(0,k), AC' has the direction (1,-1) and CA' that of (1,1), and they are not parallel.
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim4.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim4.certificate
+    scope: All parts of the claim, over every division ring K. Two lines are called parallel if they have the same direction, the set of all left multiples of the
+      difference of two of their points, so a line is parallel to itself. For each single pair of different lines through 0 in the plane over K, the figure closes
+      for all points different from 0 exactly if K is commutative; the points on one line need not be different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"A figure that knows one sum"'
+  claim: >-
+    Over a division ring K: for four points of P^2(K), no three on a line, the three diagonal points lie on a line iff 1+1 = 0 in K. The diagonal points of [1:0:0],[0:1:0],[0:0:1],[1:1:1]
+    are [1:1:0],[1:0:1],[0:1:1]; the determinant is -2 over a field. Over the field with two elements the plane has seven points and seven lines, each line three
+    points; for any four points, no three on a line, the diagonal points are exactly the other three points and form a line. In an affine plane over K the two diagonals
+    of a parallelogram are parallel and different if 1+1 = 0 and meet in the midpoint otherwise.
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim5.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim5.certificate
+    scope: All parts of the claim. Over every division ring, four points with no three on a line have exactly one diagonal point for each pairing, and these lie on
+      a line iff 1+1 = 0; the diagonal points of the four standard points and the determinant -2 over a field are computed; over the field with two elements the counts,
+      and that the diagonal points are three different points, exactly the other three, and all the points of a line. The parallelogram is treated in every vector
+      space over K, not only in a plane; the midpoint is given as the point m with (1+1)m = a+d = b+c.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The table in "A dictionary"
+  claim: >-
+    The entries of the table: real plane: Desargues and Pappus always close, diagonal points never on a line; quaternions: Desargues always, Pappus not always, diagonal
+    points never; the plane over the field with two elements: all three always; glass plane (its projective completion): Desargues, Pappus and "diagonal points on
+    a line" each fail for some figure. For the last take a parallelogram to the left of the axis with sides parallel to the axes, whose diagonal points are two points
+    at infinity and an affine point.
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim6.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim6.certificate
+    scope: Every entry of the four rows for the planes. The three figures are defined for any relation between points and lines; over every division ring Desargues
+      is proved, Pappus is proved equivalent to commutativity, and the diagonal points are always on a line if 1+1 = 0 and never otherwise. In the projective completion
+      of the glass plane each of the three fails for an explicit figure, for the diagonal points the parallelogram (-2,0), (-1,0), (-1,1), (-2,1). It is not decided
+      whether the diagonal points lie on a line for some other figure of the glass plane, and the first row of the table (that Desargues gives numbers) is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: Problem "Pappus in the glass"
+  claim: >-
+    Over a field the theorem of Pappus in the projective form (affine wording: whenever the three intersection points exist), three different points on each line,
+    none on both lines. In the glass plane with A=(-5,0), B=(-1,-4), C=(-3,-2), A'=(-1,1), B'=(-3,3), C'=(-2,2): ABC and A'B'C' lie on two different lines, the common
+    points of AB', A'B, of BC', B'C and of CA', C'A are exactly P=(-1,6), Q=(-3,8), R=(1,4); they lie on x+y=5 in the usual plane and on no line of the glass plane;
+    the line PQ has the height 5 at x=0 and 3 at x=1. Moved to the left by 2 all nine points have x < 0 and the three points lie on a line of the glass plane.
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim7.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim7.certificate
+    scope: All parts of the claim. The theorem of Pappus is proved over every field, in the projective plane and in the usual plane whenever the three points exist.
+      For the six points of the problem the hypotheses, the three common points, their usual line x+y = 5, the heights 5 and 3 of the glass line PQ and the failure
+      are proved, and for the figure moved by 2 the same hypotheses, the common points, x < 0 for all nine points and that the figure closes. Also that points with
+      x <= 0 lie on a glass line iff they lie on a usual line.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "A game without a draw"
+  claim: >-
+    In the plane over the field with two elements: if four different points contain no line, the other three form a line; so for every partition of the seven points
+    into two sets one of the sets contains a line. The first player has a winning strategy in the game of the problem (players take free points in turn, the first
+    with a whole line wins). In the plane over the field with three elements (13 points, 13 lines of 4 points) the six points [1:0:0],[0:1:0],[0:0:1],[1:2:0],[0:1:2],[1:0:2]
+    contain no line and meet every line, so neither they nor the other seven contain a line. x=0 contains three of them and [0:1:1], x+y+z=0 three of them and [1:1:1].
+  lean:
+    path: lean/Arche/Developments/HalfOfGlass/Claim8.lean
+    declaration: Arche.Developments.HalfOfGlass.Claim8.certificate
+    scope: All parts of the claim. In the plane over the field with two elements the statement on four points, that one of two complementary sets contains a line,
+      and that the first player can force to be the first with a line in finitely many moves; the win is found by a finite search checked by the kernel, not by the
+      page's argument of the borrowed strategy. In the plane over the field with three elements the counts, that the six points contain no line and meet every line,
+      that the other seven contain no line, and all four points of x = 0 and of x+y+z = 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

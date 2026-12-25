@@ -824,14 +824,16 @@ with Fig("round", 178) as f:
         f.dot(*p, k, 4)
     f.text(A[0], 20, "_f_(_x_)"); f.text(B[0], 20, "_L_"); f.text(C[0], 156, "_f_ₙ(_x_)"); f.text(D_[0], 156, "_L_ₙ"); f.text(128, 28, "?")
 
-with Fig("strip", 218) as f:
+with Fig("strip", 112) as f:
     X, Y = lambda x: 14 + 228 * x, lambda y: 62 - 34 * y
     g = lambda x: math.sin(4.6 * x + .3)
     P = [i / 60 for i in range(61)]
     f.path("M" + "L".join(f"{n1(X(x))} {n1(Y(g(x) + .42))}" for x in P) + "L" + "L".join(f"{n1(X(x))} {n1(Y(g(x) - .42))}" for x in reversed(P)) + "Z", "wash")
     curve(f, g, X, Y, 0, 1, "h", 60)
     curve(f, lambda x: g(x) + .3 * math.sin(19 * x + 1), X, Y, 0, 1, "l", 120)
-    Y2 = lambda y: 206 - 62 * y
+
+with Fig("tents-pass", 92) as f:
+    X, Y2 = lambda x: 14 + 228 * x, lambda y: 82 - 70 * y
     f.box(X(0), Y2(.42), 228, Y2(-.0) - Y2(.42), "wash", r=0)
     f.line(X(0), Y2(0), X(1), Y2(0), "h")
     for n in (2, 4, 8, 16):

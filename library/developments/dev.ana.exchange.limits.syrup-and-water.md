@@ -103,7 +103,10 @@ We met such a promise before. [A uniformly continuous map][^before] has one $\de
 For functions with real values one can see it. Draw [a strip][^strip] of the width $\varepsilon$ on both sides of the graph of $f$. Uniform convergence means that all late graphs lie in the strip, from one end to the other. In other words, the *largest gap* between $f_n$ and $f$ goes to $0$. (There need not be a largest one. We mean the least upper bound of the gaps.)
 
 [^strip]: ![strip]
-  Above, a late graph in the strip around the limit. Below, a tent that becomes narrower and never lower. The limit is $0$ at every point, but no tent fits into a strip that is lower than the tent.
+  A late graph in the strip around the limit.
+
+[^tents]: ![tents-pass]
+  The tents for $n = 2, 4, 8, 16$ become narrower and never lower. None fits into the low strip around $0$.
 
 :::atom ana.exchange.false-continuous-limit | And if there is no jump?
 Let $f_1, f_2, \dots$ and $f$ be continuous functions on $0 \le x \le 1$, and let $f_n$ converge pointwise to $f$. Then the convergence is uniform.
@@ -112,7 +115,7 @@ Let $f_1, f_2, \dots$ and $f$ be continuous functions on $0 \le x \le 1$, and le
 :::pause
 Refute it. You need continuous functions with the limit $0$ at each point which never fit into a low strip.
 +++
-[Tents.][^strip] Let $f_n$ rise from $0$ at $x = 0$ to $1$ at $x = \tfrac1n$, fall to $0$ at $x = \tfrac2n$, and stay there. At $x = 0$ all values are $0$. And if $x > 0$, the tent has passed by as soon as $\tfrac2n \le x$. So the limit is $0$ everywhere. But every $f_n$ has the value $1$ somewhere.
+[Tents.][^tents] Let $f_n$ rise from $0$ at $x = 0$ to $1$ at $x = \tfrac1n$, fall to $0$ at $x = \tfrac2n$, and stay there. At $x = 0$ all values are $0$. And if $x > 0$, the tent has passed by as soon as $\tfrac2n \le x$. So the limit is $0$ everywhere. But every $f_n$ has the value $1$ somewhere.
 
 Whoever stands at a point sees the tent pass by, and then nothing more. But whoever runs along with the top never sees it become smaller.
 :::

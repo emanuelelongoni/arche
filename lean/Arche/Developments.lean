@@ -155,6 +155,12 @@ import Arche.Developments.SameFactor.Claim5
 import Arche.Developments.SameFactor.Claim6
 import Arche.Developments.SameFactor.Claim7
 import Arche.Developments.SameFactor.Claim8
+import Arche.Developments.SeventySevenYears.Claim1
+import Arche.Developments.SeventySevenYears.Claim2
+import Arche.Developments.SeventySevenYears.Claim3
+import Arche.Developments.SeventySevenYears.Claim4
+import Arche.Developments.SeventySevenYears.Claim5
+import Arche.Developments.SeventySevenYears.Claim6
 import Arche.Developments.SixteenMatrices.Claim1
 import Arche.Developments.SixteenMatrices.Claim2
 import Arche.Developments.SixteenMatrices.Claim3

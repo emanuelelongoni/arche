@@ -1,0 +1,47 @@
+id: top.fixed.words
+kind: definition
+cluster: top-fixed
+status: draft
+title: To attract, to hold, to repel
+gist: Three promises that a fixed point can make to the points near it, and that have to be kept apart.
+body: |-
+  Let $X$ be a metric space with the distance $d$, let $T:X\to X$ be a map and $p$ a fixed point of $T$.
+
+  - $p$ is *stable* if for every $\varepsilon>0$ there is $\delta>0$ such that $d(x,p)<\delta$ implies $d(T^n(x),p)<\varepsilon$ for all $n\ge0$. What starts near stays near.
+  - $p$ is *attracting* if there is $\delta>0$ such that $d(x,p)<\delta$ implies $T^n(x)\to p$ for $n\to\infty$. What starts near arrives in the end.
+  - $p$ is *asymptotically stable* if it is stable and attracting.
+  - $p$ is *repelling* if there is $r>0$ such that for every $x\ne p$ with $d(x,p)<r$ there is $n\ge1$ with $d(T^n(x),p)\ge r$. What starts near, and not at $p$ itself, has to go away at least once.
+
+  *Cycles*
+
+  Let $p$ be a periodic point with the least period $m$. Then $p$ is a fixed point of $T^m$. The words are used for $p$ if they hold for $T^m$.
+
+  *What is not said*
+
+  The definition of "attracting" does not say what happens on the way, and an orbit may first go far away. Many books ask of an attracting point that it is stable as well. A repelling point may be met again later, since an orbit that has gone away may come back. If $p$ is an isolated point of $X$, it has all four properties, since no other point is near.
+
+  *Examples*
+
+  On $\mathbb R$ the point $0$ is asymptotically stable for $x\mapsto\frac x2$, stable and not attracting for $x\mapsto-x$, and repelling for $x\mapsto2x$. For the map $(x,y)\mapsto(\frac x2,2y)$ of the plane it has none of the four properties.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: Know orbits, fixed points and cycles.
+- atom: ana.near.maps
+  capability: read
+  reason: Know continuous maps between metric spaces.
+relations:
+- relation: same-idea-as
+  target: ana.plane-flows.lyapunov
+  reason: There the same words are used for flows.
+parts:
+- id: cycles
+  title: Cycles
+- id: what-is-not-said
+  title: What is not said
+- id: examples
+  title: Examples

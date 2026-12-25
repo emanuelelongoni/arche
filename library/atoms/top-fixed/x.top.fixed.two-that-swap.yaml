@@ -1,0 +1,32 @@
+id: x.top.fixed.two-that-swap
+kind: problem
+cluster: top-fixed
+status: draft
+title: Two quantities that take each other's place
+gist: A height that sometimes stands still does not give attraction, but it still tells where every orbit ends.
+body: |-
+  Let
+  $$F(x,y)=\Bigl(\frac y{1+x^2},\ \frac x{1+y^2}\Bigr).$$
+
+  (a) Show that $(0,0)$ is a stable fixed point of $F$.
+
+  (b) Show that it is not attracting.
+
+  (c) Show that every orbit approaches the origin or a cycle with two points, that is, for every point $z$ of the plane there is a point $q$ with $F^2(q)=q$ and $|F^n(z)-F^n(q)|\to0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.watching
+  capability: apply
+  reason: Watch the sum of the squares.
+- atom: top.orbits.finite-limit-set
+  capability: apply
+  reason: A finite limit set is one cycle.
+exercises:
+- atom: top.fixed.watching
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,39 @@
+id: x.top.fixed.every-second-step.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: One step cannot spoil what is near
+gist: Continuity at the fixed point carries nearness over the one step that was not seen.
+body: |-
+  *Answer*
+
+  (c) For example $T(x)=x+2$ for $0<|x|<1$, $T(x+2)=\frac x2$ for $0<|x|<1$, and $T(y)=0$ for all other $y$.
+
+  *The argument*
+
+  *Step 1.* If $T$ is continuous at $p$, then $p$ is attracting for $T$ exactly if it is for $T^2$. If $T^n(x)\to p$, then $T^{2n}(x)\to p$. Conversely let $T^{2n}(x)\to p$. By continuity at $p$ also $T^{2n+1}(x)=T(T^{2n}(x))\to T(p)=p$. So the whole orbit tends to $p$. In both directions the same $\delta$ serves.
+
+  *Step 2.* If $T$ is continuous at $p$, then $p$ is stable for $T$ exactly if it is for $T^2$. If all points of the orbit are near, those at the even times are. Conversely let $p$ be stable for $T^2$ and $\varepsilon>0$. There is $\varepsilon'$ with $0<\varepsilon'\le\varepsilon$ such that $d(y,p)<\varepsilon'$ implies $d(T(y),p)<\varepsilon$. Let $\delta$ belong to $\varepsilon'$ for $T^2$. If $d(x,p)<\delta$, the points at the even times are closer than $\varepsilon'$ to $p$, and those at the odd times are closer than $\varepsilon$.
+
+  *Step 3.* The map of the answer has the properties in (c). It is well defined, because $0<|x|<1$ means that $x+2$ lies in $(1,3)$, and this interval does not meet $(-1,1)$. We have $T(0)=0$, and $T^2(x)=\frac x2$ for $|x|<1$. So $0$ is stable and attracting for $T^2$. But for $0<|x|<1$ the points at the odd times are $\frac x{2^n}+2$. They do not tend to $0$, and they are farther than $1$ from $0$ for every $x$, however small. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.every-second-step
+requires:
+- atom: top.fixed.words
+  capability: unfold
+  reason: The definitions of stable and attracting.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T$ is continuous at $p$, then $p$ is attracting for $T$ exactly if it is for $T^2$.
+- id: s2
+  output: If $T$ is continuous at $p$, then $p$ is stable for $T$ exactly if it is for $T^2$.
+- id: s3
+  output: The map of the answer has the properties in (c).

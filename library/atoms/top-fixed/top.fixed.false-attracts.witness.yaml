@@ -1,0 +1,48 @@
+id: top.fixed.false-attracts.witness
+kind: witness
+cluster: top-fixed
+status: draft
+title: Once around the circle
+gist: On a circle with a single resting point all others move forward, and what starts just behind the point has
+  to go round to reach it.
+body: |-
+  *The example*
+
+  Let $X=\mathbb R/\mathbb Z$ and
+  $$T(x)=x+\frac{1-\cos2\pi x}{10}.$$
+  The function $F(x)=x+\frac1{10}(1-\cos2\pi x)$ on the line satisfies $F(x+1)=F(x)+1$, so $T$ is well defined and continuous. We have $F'(x)=1+\frac{\pi}5\sin2\pi x>0$, so $F$ is increasing, and $T$ is even a homeomorphism. The fixed points of $F$ are the integers, so $T$ has the only fixed point $p=0$.
+
+  *Why it refutes the claim*
+
+  *Every orbit tends to $p$.* Let $0<x<1$. Then $x<F(x)<F(1)=1$. So $F^n(x)$ increases and stays below $1$. The limit is a fixed point of $F$ in $(0,1]$, so it is $1$, and this is the point $p$ of the circle.
+
+  *The point $p$ is not stable.* Let $x>0$ be as small as you like. The numbers $F^n(x)$ increase from $x$ to $1$ in steps of at most $\frac15$. So they cannot jump over the interval $[\frac14,\frac34]$, which has the length $\frac12$. At some time the distance from $p$ on the circle is at least $\frac14$.
+
+  *Where the argument breaks*
+
+  On the line the way back to $p$ would lead past another fixed point, and some orbit would be caught there [[top.fixed.line-attracts]]. On the circle there is a second way to $p$.
+
+  *What is true*
+
+  In a compact space $p$ is stable if the orbits near $p$ arrive in a common time [[top.fixed.common-time]]. Here the time to arrive grows beyond every bound as the start approaches $p$ from the wrong side.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.fixed.false-attracts
+requires:
+- atom: top.orbits.limit-set-basics
+  capability: apply
+  reason: If an orbit of a continuous map converges, its limit is a fixed point.
+- atom: ana.line.monotone
+  capability: apply
+  reason: A decreasing sequence of positive numbers has a limit.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,46 @@
+id: top.fixed.watching.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: A rim that is too high to cross
+gist: An orbit that starts low stays below the rim of a small bowl, and at the end it can only rest where the height
+  no longer falls.
+body: |-
+  *The argument*
+
+  Let $R>0$ be such that all $x$ with $d(x,p)<R$ lie in $K$.
+
+  *Step 1.* Under the assumption of (a) $p$ is stable. Let $0<\varepsilon\le R$. By continuity there is $\varepsilon'$ with $0<\varepsilon'\le\varepsilon$ such that $d(x,p)<\varepsilon'$ implies $d(T(x),p)<\varepsilon$. The set $S$ of all $x\in K$ with $d(x,p)\ge\varepsilon'$ is compact and does not contain $p$. Let $m>0$ be the least value of $V$ on $S$, or $m=1$ if $S$ is empty. There is $\delta$ with $0<\delta\le\varepsilon'$ and $V(x)<m$ for $d(x,p)<\delta$. Now let $x$ be a point with $d(x,p)<\varepsilon'$ and $V(x)<m$. Then $T(x)\in K$ and $V(T(x))\le V(x)<m$. So $T(x)\notin S$, and $d(T(x),p)<\varepsilon'$. Both properties are passed on, so for $d(x,p)<\delta$ the whole orbit stays closer than $\varepsilon'\le\varepsilon$ to $p$.
+
+  *Step 2.* Under the assumption of (b) $p$ is attracting. The assumption of (a) holds too, because $V(T(p))=V(p)$. So by Step 1 there is $\delta>0$ such that the orbit of each $x$ with $d(x,p)<\delta$ stays in $K$. The numbers $V(T^n(x))$ do not increase, and they are not negative. Let $c$ be their limit. Suppose that $T^n(x)$ does not tend to $p$. Then infinitely many points of the orbit have at least some distance $\eta>0$ from $p$, and a subsequence $T^{n_k}(x)$ of these converges to a point $y\in K$ with $y\ne p$. By continuity $V(y)=c$. The points $T^{n_k+1}(x)$ lie in $K$ and converge to $T(y)$, so $T(y)\in K$ and $V(T(y))=c$. This contradicts $V(T(y))<V(y)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.watching
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: A sequence in a compact set has a convergent subsequence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Under the assumption of (a) $p$ is stable.
+  title: The bowl
+- id: s2
+  output: Under the assumption of (b) $p$ is attracting.
+  title: The height stops falling only at p
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is compact
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T$ is continuous
+  used_in:
+  - s1
+  - s2
+  note: In one step the orbit must not jump over the rim.

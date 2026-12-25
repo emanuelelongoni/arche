@@ -1,0 +1,25 @@
+id: top.fixed.line-attracts
+kind: statement
+cluster: top-fixed
+status: draft
+title: On a line, to attract is to hold
+gist: For a continuous map of the real line every attracting fixed point is stable.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be continuous, and let $p$ be an attracting fixed point of $f$. Then $p$ is stable.
+
+  More precisely, let $\delta>0$ be such that $f^n(x)\to p$ for all $x$ with $|x-p|<\delta$. Then $f(x)<x$ for $p<x<p+\delta$, and $f(x)>x$ for $p-\delta<x<p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.words
+  capability: read
+  reason: Know stable and attracting fixed points.
+- atom: ana.cont.intermediate
+  capability: read
+  reason: Know the intermediate value theorem.
+relations:
+- relation: contrasts-with
+  target: top.fixed.false-attracts
+  reason: On a circle this is false.

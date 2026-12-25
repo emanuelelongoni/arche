@@ -1,0 +1,54 @@
+id: x.top.fixed.last-years-food.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: The product of the eigenvalues is a minus one
+gist: The eigenvalues at the positive resting state leave the unit circle when the constant passes two, and they
+  do it as a pair that is not real.
+body: |-
+  *Answer*
+
+  (a) $(0,0)$ and $(p,p)$ with $p=1-\frac1a$. (c) It is asymptotically stable for $1<a<2$ and not stable for $a>2$. For $a=2$ both eigenvalues have the absolute value $1$, and they decide nothing.
+
+  *The argument*
+
+  *Step 1.* The fixed points are $(0,0)$ and $(p,p)$. A fixed point satisfies $x=y$ and $y=ay(1-y)$, so $y=0$ or $1-y=\frac1a$.
+
+  *Step 2.* $(0,0)$ is not stable. The derivative of $F$ at $(x,y)$ is $\begin{pmatrix}0&1\\-ay&a(1-x)\end{pmatrix}$. At $(0,0)$ it is $\begin{pmatrix}0&1\\0&a\end{pmatrix}$, with the eigenvalues $0$ and $a>1$. Now use [[top.fixed.eigenvalues]] (b).
+
+  *Step 3.* The eigenvalues at $(p,p)$ are the zeros of $t^2-t+(a-1)$. There $ap=a-1$ and $a(1-p)=1$, so the derivative is $\begin{pmatrix}0&1\\-(a-1)&1\end{pmatrix}$, with the trace $1$ and the determinant $a-1$.
+
+  *Step 4.* For $1<a\le\frac54$ both zeros are real and lie strictly between $0$ and $1$. They are $\frac12(1\pm\sqrt{5-4a})$, and $0\le5-4a<1$.
+
+  *Step 5.* For $a>\frac54$ the zeros are conjugate complex numbers with the absolute value $\sqrt{a-1}$. Their product is $a-1$, and it is the square of this absolute value. It is less than $1$ for $a<2$, equal to $1$ for $a=2$ and greater than $1$ for $a>2$. With [[top.fixed.eigenvalues]] (a) and (b) this gives the answer. $\blacksquare$
+
+  *Remarks*
+
+  For $a=2$ the eigenvalues are $\frac12(1\pm i\sqrt3)$, so the linear part is of order six. The linear approximation repeats itself every six years.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.last-years-food
+requires:
+- atom: top.fixed.eigenvalues
+  capability: apply
+  reason: Compare the absolute values of the eigenvalues with one.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The fixed points are $(0,0)$ and $(p,p)$.
+- id: s2
+  output: $(0,0)$ is not stable.
+- id: s3
+  output: The eigenvalues at $(p,p)$ are the zeros of $t^2-t+(a-1)$.
+- id: s4
+  output: For $1<a\le\frac54$ both zeros are real and lie strictly between $0$ and $1$.
+- id: s5
+  output: For $a>\frac54$ the zeros are conjugate complex numbers with the absolute value $\sqrt{a-1}$.

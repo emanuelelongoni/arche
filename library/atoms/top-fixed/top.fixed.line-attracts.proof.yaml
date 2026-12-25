@@ -1,0 +1,69 @@
+id: top.fixed.line-attracts.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: To come back from outside one would have to pass a wall
+gist: An orbit that first moved away could return only over another fixed point, and by the intermediate value theorem
+  some near point would be caught there.
+body: |-
+  *The argument*
+
+  We may assume $p=0$. Let $\delta$ be as in the statement.
+
+  *Step 1.* Let $g:\mathbb R\to\mathbb R$ be continuous with $g(0)=0$ and $g^n(x)\to0$ for all $|x|<\delta$. Then $g(x)<x$ for $0<x<\delta$, and $g(x)>x$ for $-\delta<x<0$. A point $x\neq0$ with $|x|<\delta$ is not fixed, since its orbit tends to $0$. So on the interval $(0,\delta)$ the continuous function $g(x)-x$ has no zero and only one sign. Suppose that it is positive. Take $a$ with $0<a<\delta$. Let $q$ be the least fixed point of $g$ that is greater than $0$, if there is one. If there is none, or as long as the orbit of $a$ is below $q$, each step is an increase, and the orbit stays above $a$. As it tends to $0$, there must be a $q$ and a first $n\ge1$ with $g^n(a)\ge q$. The function $g^n$ is continuous, with $g^n(0)=0<q\le g^n(a)$. So there is $y$ with $0<y\le a$ and $g^n(y)=q$. The orbit of $y$ stays at $q$ for ever. But $|y|<\delta$, so it tends to $0$. This is a contradiction. The claim for $x<0$ follows in the same way, or with the function $-g(-x)$.
+
+  *Step 2.* For $0<x<\delta$ we have $f(x)<x$ and $f(f(x))<x$, and for $-\delta<x<0$ we have $f(x)>x$ and $f(f(x))>x$. Both $f$ and $f\circ f$ satisfy the assumptions of Step 1.
+
+  *Step 3.* For $0<\varepsilon\le\delta$ there is an interval $[-a,b]$ with $0<a,b<\varepsilon$ that $f$ maps into itself. By continuity there is $e$ with $0<e<\varepsilon$ such that $|f(x)|<\varepsilon$ for $|x|\le e$. Let $-u$ be the least value of $f$ on $[0,e]$. As $f(0)=0$, we have $0\le u<\varepsilon$. The interval $I=[-u,e]$ is mapped into itself:
+
+  - For $0\le x\le e$ we have $-u\le f(x)\le x\le e$ by Step 2.
+  - For $-u\le y\le0$ we have $f(y)\ge y\ge-u$ by Step 2. By the intermediate value theorem $y=f(x)$ for some $x\in[0,e]$. So $f(y)=f(f(x))\le x\le e$ by Step 2.
+
+  In the same way there is $v$ with $0\le v<\varepsilon$ such that $f$ maps $I'=[-e,v]$ into itself. The union of $I$ and $I'$ is an interval $[-a,b]$ with $a,b\ge e>0$, and it is mapped into itself.
+
+  *Step 4.* $0$ is stable. For $\varepsilon\le\delta$ take the interval of Step 3. A start with $|x|<e$ lies in it, and the orbit never leaves it. So all $|f^n(x)|<\varepsilon$. For larger $\varepsilon$ use the number for $\varepsilon=\delta$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.line-attracts
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function takes all values between two of its values.
+- atom: ana.cont.extreme
+  capability: apply
+  reason: A continuous function has a least value on a closed interval.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g:\mathbb R\to\mathbb R$ be continuous with $g(0)=0$ and $g^n(x)\to0$ for all $|x|<\delta$.
+  title: No point near p moves away
+- id: s2
+  output: For $0<x<\delta$ we have $f(x)<x$ and $f(f(x))<x$, and for $-\delta<x<0$ we have $f(x)>x$ and $f(f(x))>x$.
+  title: Two steps at once
+  after:
+  - s1
+- id: s3
+  output: For $0<\varepsilon\le\delta$ there is an interval $[-a,b]$ with $0<a,b<\varepsilon$ that $f$ maps into
+    itself.
+  title: An interval that is not left
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $0$ is stable.
+  title: Stability
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ is continuous on the whole line
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p$ is attracting
+  used_in:
+  - s1
+  - s2

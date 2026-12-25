@@ -1,0 +1,39 @@
+id: top.fixed.eg-turning
+kind: example
+cluster: top-fixed
+status: draft
+title: Quarter turns that spiral in, stay, or spiral out
+gist: Three maps with the same derivative, a quarter turn, have a point that attracts, one that only holds, and
+  one that repels.
+body: |-
+  Let $c$ be a real number and
+  $$F(x,y)=(1-cr^2)\,(-y,x)\qquad\text{with }r^2=x^2+y^2.$$
+  The step turns by a quarter and changes the distance $r$ from the origin into $|1-cr^2|\,r$. The derivative at $(0,0)$ is the quarter turn, with the eigenvalues $i$ and $-i$, for every $c$.
+
+  *Watching the distance*
+
+  Let $V(x,y)=r^2$.
+
+  - For $c>0$ and $0<cr^2<2$ we have $|1-cr^2|<1$, so $V$ decreases strictly. By [[top.fixed.watching]] (b) the origin is asymptotically stable.
+  - For $c=0$ the distance is kept. By part (a) the origin is stable, and it is not attracting.
+  - For $c<0$ the distance grows in each step by the factor $1+|c|r^2$, and this factor is at least the one at the beginning. So every orbit except that of the origin leaves every bounded set, and the origin is repelling.
+
+  *What one learns*
+
+  If eigenvalues lie on the unit circle, the terms of higher order decide, and no calculation with the derivative can replace them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.watching
+  capability: apply
+  reason: Use the square of the distance as the height.
+- atom: top.fixed.eigenvalues
+  capability: read
+  reason: Here both eigenvalues have the absolute value one.
+parts:
+- id: watching-the-distance
+  title: Watching the distance
+- id: what-one-learns
+  title: What one learns

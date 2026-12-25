@@ -249,4 +249,6 @@ import Arche.Drills.Items.NoDents
 import Arche.Drills.Items.WhichNumbersAreWhole
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers
+import Arche.Drills.Items.SequencesSee
+import Arche.Drills.Items.CloseEnough
 import Arche.Drills.Items.TheCar

@@ -18,6 +18,7 @@ import Arche.Drills.Claims.ProductFormula
 import Arche.Drills.Claims.ProductSubgroup
 import Arche.Drills.Claims.Ranks
 import Arche.Drills.Claims.Remarks
+import Arche.Drills.Claims.RightAngles
 import Arche.Drills.Claims.Tiles
 import Arche.Drills.Claims.Torsor
 import Arche.Drills.Claims.Tower
@@ -44,6 +45,7 @@ import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
+import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneInFive

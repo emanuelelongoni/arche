@@ -239,6 +239,10 @@ import Arche.Developments.ThreeHeights.Claim4
 import Arche.Developments.ThreeHeights.Claim5
 import Arche.Developments.ThreeHeights.Claim6
 import Arche.Developments.ThreeHeights.Claim7
+import Arche.Developments.TimesT.Claim1
+import Arche.Developments.TimesT.Claim2
+import Arche.Developments.TimesT.Claim3
+import Arche.Developments.TimesT.Claim4
 import Arche.Developments.TorsorFibreOfMultiplication.Check01
 import Arche.Developments.TorsorFibreOfMultiplication.Check02
 import Arche.Developments.TorsorFibreOfMultiplication.Check03

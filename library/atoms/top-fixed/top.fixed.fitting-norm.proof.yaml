@@ -15,9 +15,9 @@ body: |-
   $$|Dx|'=\sum_{k\ge1}|D^kx|=|x|'-|x|\le|x|'.$$
   So $|Bx|'=s|Dx|'\le s|x|'$. By induction $|B^kx|\le|B^kx|'\le s^k|x|'\le Cs^k|x|$. $\blacksquare$
 
-  *An example*
+  *Remarks*
 
-  Let $B(x,y)=(\frac x2+100y,\frac y2)$. The only eigenvalue is $\frac12$, and $B$ sends $(0,1)$ to $(100,\frac12)$. With the norm $|(x,y)|'=\max(|x|,1000|y|)$ we have $|\frac x2+100y|\le0.6\,|(x,y)|'$, so each step shrinks all vectors at least by the factor $0.6$.
+  For example, let $B(x,y)=(\frac x2+100y,\frac y2)$. The only eigenvalue is $\frac12$, and $B$ sends $(0,1)$ to $(100,\frac12)$. With the norm $|(x,y)|'=\max(|x|,1000|y|)$ we have $|\frac x2+100y|\le0.6\,|(x,y)|'$, so each step shrinks all vectors at least by the factor $0.6$.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -33,8 +33,8 @@ requires:
 parts:
 - id: argument
   title: The argument
-- id: an-example
-  title: An example
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: There is $C\ge1$ with $\sum_{k\ge0}|D^kx|\le C|x|$ for all $x$.

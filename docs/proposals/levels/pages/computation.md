@@ -238,7 +238,7 @@ Read a word letter by letter and ask after each letter which continuations would
    - *Afterwards the reader can* say what it means and what it does not mean if all long words can be pumped
    - *Needs* [When does an automaton remember too much?](#finite-memory): The number of futures is the number of states that are needed.
    - *Needs* [When does a power return to 1?](numbers.md#division): Fermat's theorem gives the remainder of a repeated word.
-   - *Needs* [Why do they never end?](numbers.md#primes-first): There is a prime number larger than $2^n$.
+   - *Needs* [Why do they never end, and does one find them all?](numbers.md#primes-first): There is a prime number larger than $2^n$.
    - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): Groups and inverses, for the last theorem.
    - *Helped by* [When have two collections the same number of elements?](combinatorics.md#counting-means): A long word visits some state twice.
    - *Leads to* [What do rules add that call themselves?](#finite-memory): The words $a^nb^n$ are out of reach here, but two simple rules produce them.

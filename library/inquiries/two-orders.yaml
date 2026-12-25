@@ -13,7 +13,7 @@
     - "The rule in the second part is proved, or it is said what is only observed."
     - "In the last part the closed sets are described without going back to the table, for example as all subgroups or all lines."
   note: |-
-    For the third part one may take all elements of the lattice as rows and as columns, and let $x$ fit $y$ if $x \le y$. A row can be left out if its element is the supremum of the elements strictly below it, and a column if its element is the infimum of those strictly above it. The table that is left is the smallest one. This is a theorem of Wille.
+    For the second part: a row can be left out if its set of columns is the intersection of the sets of some other rows. (The intersection of no sets is the set of all columns.) If rows are equal, keep first only one of them. Then all such rows can be left out together, and the same holds for columns. For the third part one may take all elements of the lattice as rows and as columns, and let $x$ fit $y$ if $x \le y$. A row can be left out if its element is the supremum of the elements strictly below it, and a column if its element is the infimum of those strictly above it. The table that is left is the smallest one. This is a theorem of Wille.
   why: |-
     *Which sets are closed?* The theorem on tables is the same for all of them. This question is new each time.
 - id: how-many-ways-to-close
@@ -23,14 +23,14 @@
 
     1. Find all closure operators on a set with one element and on a set with two elements.
     2. How many are there on a set with three elements? Find a way of counting that you can trust, and count in a second way as a test.
-    3. Some of them satisfy $c(\varnothing) = \varnothing$ and $c(A \cup B) = c(A) \cup c(B)$ for all $A$ and $B$. How many are these on two and on three elements? Show that they correspond to the relations on $X$ that are reflexive and transitive.
+    3. Some of them satisfy $c(\varnothing) = \varnothing$ and $c(A \cup B) = c(A) \cup c(B)$ for all $A$ and $B$. How many are these on two and on three elements? Show that for a finite set $X$ they correspond to the relations on $X$ that are reflexive and transitive. Where is it used that $X$ is finite?
     4. Two closure operators are of the same kind if one becomes the other when the elements of $X$ are renamed. How many kinds are there on three elements? What do you find interesting in the list?
   good:
     - "The counting is done in families of closed sets or in some other form that is easier than the maps themselves, and it is said why this counts the same."
     - "Two ways of counting agree, or the difference is explained."
     - "It is shown how the relation is found from the closure, and the closure from the relation."
   note: |-
-    With one, two and three elements there are $2$, $7$ and $61$. Of these $1$, $4$ and $29$ have the property of the third part. For four elements the numbers are $2480$ and $355$.
+    With one, two and three elements there are $2$, $7$ and $61$. Of these $1$, $4$ and $29$ have the property of the third part. For four elements the numbers are $2480$ and $355$. On three elements there are $19$ kinds, and $9$ of them have the property.
   why: |-
     *Count what is easier.* A closure operator on three elements is a map between sets with eight elements. Its closed sets are only a family.
 - id: from-below-and-from-above
@@ -44,9 +44,9 @@
     4. Choose a subject and describe something in it by rules, for example the words that a grammar allows, what can be proved from some assumptions, or the positions of a game from which one player can win. What does "in $A_n$ but not in $A_{n-1}$" mean there? What can you prove by going through the steps?
   good:
     - "It is said where the finite number of premises is used."
-    - "The example in the third part is as small as possible, and it is shown which element is missing."
+    - "The example in the third part has no rule that could be spared, and it is shown which element is missing."
     - "In the last part something is proved that one does not see at once from the description from above."
   note: |-
-    For the third part one rule with infinitely many premises is enough. Take the numbers $0, 1, 2, \dots$ and one more element $\infty$, with the rules "from $n$ make $n + 1$" and "from all numbers make $\infty$". From $0$ one gets all numbers in the steps $1, 2, 3, \dots$, and $\infty$ needs one step after all of these. Whoever counts on in this way has begun to count with ordinal numbers.
+    For the third part it is enough that one of the rules has infinitely many premises. Take the numbers $0, 1, 2, \dots$ and one more element $\infty$, with the rules "from $n$ make $n + 1$" and "from all numbers make $\infty$". From $0$ one gets all numbers in the steps $1, 2, 3, \dots$, and $\infty$ needs one step after all of these. Whoever counts on in this way has begun to count with ordinal numbers.
   why: |-
     *Two descriptions of one set.* From above one sees at once that it is there. From below one sees what is in it.

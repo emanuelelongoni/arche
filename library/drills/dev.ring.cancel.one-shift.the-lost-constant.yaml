@@ -1,0 +1,282 @@
+owner: dev.ring.cancel.one-shift.the-lost-constant
+piles:
+- name: words
+  title: Calculate with one rule
+  show: 4
+  place: before "One too many"
+  note: '*If $ab = 1$, then wherever an $a$ stands directly before a $b$, the two disappear.* But a $b$ directly before
+    an $a$ stays. For the difference $e = 1 - ba$ there are rules too.'
+  items:
+  - id: dev.ring.cancel.one-shift.the-lost-constant/which-are-one
+    marks: {purpose: cancel-only-ab, capability: recognise, about: [ring.cancel.many-inverses], needs: [], world: any, load: 1,
+      belief: 'If $ab = 1$, then $a$ and $b$ may be moved past each other.'}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a ring with $ab = 1$ and $ba \ne 1$. Which of these products are equal to $1$?
+    options:
+    - $a^2b^2$
+    - $ab^2a$
+    - $abab$
+    - $a(ba)b$
+    - $(ba)^2$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In $a^2b^2 = a(ab)b$ the middle disappears, and then the rest. In the same way $abab = 1$, and $a(ba)b
+      = (ab)(ab) = 1$. But $ab^2a = (ab)ba = ba$ and $(ba)^2 = b(ab)a = ba$, and this is not $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.which_are_one
+      scope: 'For every ring and all a, b with ab = 1 and ba not 1: the products a^2b^2, abab and a(ba)b are 1; ab^2a and
+        (ba)^2 are both ba and so not 1. Differentiation and integration of polynomials show that such a pair exists.'
+  - id: dev.ring.cancel.one-shift.the-lost-constant/killed-by-e
+    marks: {purpose: killed-by-the-difference, capability: explain, about: [ring.cancel.many-inverses], needs: [], world: any,
+      load: 2, belief: $e$ is killed by $a$ and by $b$ from both sides.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a ring with $ab = 1$ and $ba \ne 1$, and let $e = 1 - ba$. Which of these products
+      are always $0$?
+    options:
+    - $a^2e$
+    - $eb^2$
+    - $ea$
+    - $be$
+    - $eba$
+    - $bea$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: We have $ae = a - aba = 0$ and $eb = b - bab = 0$. So $a^2e = 0$, $eb^2 = 0$ and $eba = 0$. If $ea$ were
+      $0$, then $e = (ea)b = 0$, and if $be$ were $0$, then $e = a(be) = 0$. If $bea$ were $0$, then $e = a(bea)b = 0$.
+      But $e \ne 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.killed_by_e
+      scope: 'For every ring and all a, b with ab = 1 and ba not 1, with e = 1 - ba: a^2e, eb^2 and eba are 0, and ea, be
+        and bea are never 0. The equations in the explanation are proved too.'
+  - id: dev.ring.cancel.one-shift.the-lost-constant/three-orders
+    marks: {purpose: both-orders, capability: apply, about: [ring.cancel.eg-calculus], needs: [derivatives], world: polynomials,
+      load: 2}
+    form: numbers
+    question: Let $D$ differentiate real polynomials, and let $J$ integrate them from $0$ to $x$. In a product the map on
+      the right acts first. Let $f = 4x^3 + 2x^2 + 7x + 5$. Find the values at $x = 1$ of these polynomials.
+    rows:
+    - $JDf$
+    - $f - J^2D^2f$
+    - $D^2Jf$
+    answer:
+    - 13
+    - 12
+    - 23
+    explanation: $JD$ takes away the constant, so $JDf = f - 5$, with the value $18 - 5 = 13$. $J^2D^2$ takes away the constant
+      and the linear term, so $f - J^2D^2f = 7x + 5$, with the value $12$. As $DJ = 1$, we have $D^2Jf = Df = 12x^2 + 4x
+      + 7$, with the value $23$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.three_orders
+      scope: For f = 4x^3 + 2x^2 + 7x + 5 the values at 1 are 13, 12 and 23, and the three polynomials are f - 5, 7x + 5
+        and 12x^2 + 4x + 7. D is proved to be the derivative and J the integral from 0. For every real polynomial JD takes
+        away the constant and J^2D^2 the constant and the linear term.
+  - id: dev.ring.cancel.one-shift.the-lost-constant/drop-and-prepend
+    marks: {purpose: both-orders, capability: apply, about: [ring.cancel.eg-calculus], needs: [], world: sequences, load: 1,
+      belief: What is dropped comes back.}
+    form: choice
+    question: On sequences, let $a$ drop the first term, and let $b$ write a $0$ in front. In a product the map on the right
+      acts first. What becomes of the sequence $1, 2, 3, 4, 5, \dots$ under $b^2a^2$?
+    options:
+    - $1, 2, 3, 4, 5, \dots$
+    - $0, 0, 3, 4, 5, \dots$
+    - $0, 0, 1, 2, 3, \dots$
+    - $3, 4, 5, 6, 7, \dots$
+    notes:
+    - This would be $a^2b^2$.
+    - ''
+    - This is $b^2$ alone. What does $a^2$ do first?
+    - The zeros are missing.
+    answer: 1
+    explanation: 'First $a^2$ drops two terms and leaves $3, 4, 5, \dots$ Then $b^2$ writes two zeros in front: $0, 0, 3,
+      4, 5, \dots$ The first two terms are lost.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.drop_and_prepend
+      scope: With a and b as linear maps on the real sequences, b^2a^2 sends 1, 2, 3, ... to 0, 0, 3, 4, 5, ..., and the
+        other three sequences are different; they are the values of a^2b^2, b^2 and a^2. For every sequence b^2a^2 replaces
+        the first two terms by 0.
+- name: inverses
+  title: Which are inverses?
+  show: 3
+  place: before "Is one side enough?"
+  note: '*Write the product and check.* From one right inverse you get all the others by adding something that $a$ sends
+    to zero.'
+  items:
+  - id: dev.ring.cancel.one-shift.the-lost-constant/sequence-inverses
+    marks: {purpose: recognise-right-inverses, capability: recognise, about: [ring.cancel.many-inverses], needs: [], world: sequences,
+      load: 2, belief: Whatever undoes a map on one side belongs to the ring.}
+    form: choice
+    many: true
+    question: Let $a$ take a real sequence $x_0, x_1, x_2, \dots$ to $x_1, x_2, x_3, \dots$ We work in the ring of all linear
+      maps from the real sequences to themselves. Which of these rules are right inverses of $a$ in this ring, that is,
+      elements $c$ with $a(c(x)) = x$ for all $x$?
+    options:
+    - $0, x_0, x_1, x_2, \dots$
+    - $x_0, x_0, x_1, x_2, \dots$
+    - $5, x_0, x_1, x_2, \dots$
+    - $x_0 + x_1, x_0, x_1, x_2, \dots$
+    - $0, x_1, x_2, x_3, \dots$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: After dropping the first term, $x_0, x_1, x_2, \dots$ must be left. So the rule has to write one term in
+      front, and this term has to depend linearly on the sequence. The numbers $0$, $x_0$ and $x_0 + x_1$ do. The constant
+      $5$ does not, since the sequence of zeros would not go to the sequence of zeros. The last rule changes the terms.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.sequence_inverses
+      scope: In the ring of the linear maps on the real sequences the rules with 0, x_0 and x_0 + x_1 in front are right
+        inverses of a. The rule with 5 in front is not a linear map, and the rule 0, x_1, x_2, ... is linear but no right
+        inverse. The right inverses are proved to be exactly the rules that write in front a number that depends linearly
+        on the sequence.
+  - id: dev.ring.cancel.one-shift.the-lost-constant/infinitely-many
+    marks: {purpose: how-many-inverses, capability: explain, about: [ring.cancel.many-inverses, ring.units.left-divisor],
+      needs: [], world: any, load: 3, belief: 'If $a$ has many right inverses, then $b$ has many too.'}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a ring with $ab = 1$ and $ba \ne 1$, and let $u$ be a unit, that is, an element
+      with an inverse on both sides. Which elements have infinitely many right inverses?
+    options:
+    - $a^2$
+    - $ua$
+    - $au$
+    - $b$
+    - $ab$
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'An element that has a right inverse and is not a unit has infinitely many. Now $a^2b^2 = 1$, $(ua)(bu^{-1})
+      = 1$ and $(au)(u^{-1}b) = 1$. None of the three is a unit, for each of them kills something other than $0$: with $e
+      = 1 - ba$ we have $a^2e = 0$, $uae = 0$ and $au(u^{-1}e) = 0$. But $b$ has the left inverse $a$. If it had a right
+      inverse too, it would be a unit, and $ba = 1$. So it has none. And $ab = 1$ has exactly one.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.infinitely_many
+      scope: 'For every ring, all a, b with ab = 1 and ba not 1, and every unit u: a^2, ua and au have infinitely many right
+        inverses, b has none and ab has exactly one. Every reason in the explanation is proved, also that an element that
+        has a right inverse and is not a unit has infinitely many.'
+  - id: dev.ring.cancel.one-shift.the-lost-constant/choose-the-constant
+    marks: {purpose: recognise-right-inverses, capability: apply, about: [ring.cancel.eg-calculus], needs: [derivatives],
+      world: polynomials, load: 2}
+    form: numbers
+    question: Three rules find for each real polynomial $f$ a polynomial $F$ with $F^\prime = f$. They differ in the constant
+      term of $F$. Let $f = 12x^2 + 6x + 2$. Which constant term does $F$ get?
+    rows:
+    - if the rule makes $F(1) = 0$
+    - if the rule makes the integral of $F$ from $0$ to $1$ equal to $0$
+    - if the rule takes $f^{\prime\prime}(0)$ for the constant
+    answer:
+    - -9
+    - -3
+    - 24
+    explanation: $F = 4x^3 + 3x^2 + 2x + c$. Then $F(1) = 9 + c$, so $c = -9$. The integral of $F$ from $0$ to $1$ is $1
+      + 1 + 1 + c$, so $c = -3$. And the second derivative of $f$ is $24$. Each rule is linear, so each is a right inverse
+      of the derivative.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.choose_the_constant
+      scope: For every F with derivative 12x^2 + 6x + 2 the three conditions give the constant terms -9, -3 and 24. For
+        each of the three rules it is proved that it gives exactly one F for each real polynomial f, that it is linear,
+        and that it is a right inverse of the derivative.
+- name: coefficients
+  title: Read it off
+  show: 3
+  place: before "Whole proof"
+  note: '*Cancel every $ab$.* In the end all $b$''s stand on the left and all $a$''s on the right. Then every calculation
+    is one with exponents, and the element $e = 1 - ba$ reads off the coefficients.'
+  items:
+  - id: dev.ring.cancel.one-shift.the-lost-constant/normal-form
+    marks: {purpose: normal-form, capability: apply, about: [ring.cancel.one-shift], needs: [], world: any, load: 1}
+    form: numbers
+    question: Let $a$ and $b$ be elements of a ring with $ab = 1$ and $ba \ne 1$. Write the two products as $b^ia^j$. (Wherever
+      $a$ stands directly before $b$, the two disappear.)
+    rows:
+    - $i$ for $b^2a^3 \cdot b^5a$
+    - $j$ for $b^2a^3 \cdot b^5a$
+    - $i$ for $ba^4 \cdot ba^2$
+    - $j$ for $ba^4 \cdot ba^2$
+    answer:
+    - 4
+    - 1
+    - 1
+    - 5
+    explanation: In $b^2a^3b^5a$ three pairs $ab$ disappear, one after the other, and $b^2b^2a = b^4a$ is left. In $ba^4ba^2$
+      one pair disappears, and $ba^3a^2 = ba^5$ is left.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.normal_form
+      scope: 'For every ring and all a, b with ab = 1 and ba not 1: the first product is b^i a^j exactly for i = 4, j =
+        1, and the second exactly for i = 1, j = 5. So the exponents are unique, in every ring and not only over a field.'
+  - id: dev.ring.cancel.one-shift.the-lost-constant/read-coefficients
+    marks: {purpose: read-off-coefficients, capability: apply, about: [ring.cancel.one-shift], needs: [], world: any, load: 2}
+    form: numbers
+    question: Let $a$ and $b$ be elements of an algebra over the real numbers with $ab = 1$ and $ba \ne 1$, and let $e =
+      1 - ba$. Then $ae = 0$, $eb = 0$ and $e^2 = e$. Let $x = 4 + 5a + 6b + 9ba$. Each of the following products is a number
+      times $e$. Which number?
+    rows:
+    - $exe$
+    - $exbe$
+    - $eaxe$
+    - $eaxbe$
+    answer:
+    - 4
+    - 5
+    - 6
+    - 13
+    explanation: 'In $exe$ every term that ends with $a$ or begins with $b$ is killed. In $exbe$ only $5e(ab)e = 5e$ is
+      left, and in $eaxe$ only $6e(ab)e = 6e$. In $eaxbe$ two terms are left: $4e(ab)e = 4e$ and $9e(ab)(ab)e = 9e$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.read_coefficients
+      scope: 'For every algebra over the real numbers and all a, b in it with ab = 1 and ba not 1: the four products are
+        c times e exactly for c = 4, 5, 6 and 13. The rules ae = 0, eb = 0 and e^2 = e are proved too.'
+  - id: dev.ring.cancel.one-shift.the-lost-constant/one-side-enough
+    marks: {purpose: when-one-side-is-enough, capability: explain, about: [ring.cancel.one-shift, ring.cancel.many-inverses],
+      needs: [], world: several rings, load: 2, belief: One side is never enough.}
+    form: choice
+    many: true
+    question: In which of these rings does $ab = 1$ always imply $ba = 1$?
+    options:
+    - the real $3 \times 3$ matrices
+    - the linear maps from the real polynomials to themselves
+    - the linear maps from the real polynomials of degree at most $5$ to themselves
+    - the $2 \times 2$ matrices with entries $0$ and $1$, where $1 + 1 = 0$
+    - the power series with integer coefficients
+    answer:
+    - 0
+    - 2
+    - 3
+    - 4
+    explanation: If $ab = 1$ and $ba \ne 1$, then $a$ has infinitely many right inverses, and in an algebra over a field
+      the elements $(1 - ba)a^n$ are linearly independent. The first cannot happen in a finite ring, such as that of the
+      matrices of bits. The second cannot happen in finite dimension. The real $3 \times 3$ matrices have dimension $9$,
+      and the linear maps from a space of dimension $6$ to itself have dimension $36$. In a commutative ring $ab = ba$ always.
+      But among the linear maps on all polynomials, integrating and then differentiating is $1$, and in the other order
+      it is not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheLostConstant.lean
+      declaration: Arche.Drills.Items.TheLostConstant.one_side_enough
+      scope: In four of the five rings ab = 1 implies ba = 1, and among the linear maps on all real polynomials it does
+        not, by differentiation and integration. The dimensions 9 and 36 are proved, and that one side is enough in every
+        finite-dimensional algebra over a field, in every finite ring and in every commutative ring.

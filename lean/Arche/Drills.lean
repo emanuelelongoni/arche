@@ -190,3 +190,8 @@ import Arche.Drills.Items.DistancesAlone
 import Arche.Drills.Items.WithoutARuler
 import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
+import Arche.Drills.Items.NoPreferredRoot
+import Arche.Drills.Items.AllOrNone
+import Arche.Drills.Items.ConsistentChoices
+import Arche.Drills.Items.RootsCoincide
+import Arche.Drills.Items.WhichPermutations

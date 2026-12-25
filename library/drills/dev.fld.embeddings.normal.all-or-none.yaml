@@ -1,0 +1,297 @@
+owner: dev.fld.embeddings.normal.all-or-none
+piles:
+- name: places
+  title: How many places?
+  show: 2
+  place: after the difference between a map and its image
+  note: '*First the maps, then the images.* List where the generators can go. Then ask of each two choices whether they
+    generate the same field.'
+  items:
+  - id: dev.fld.embeddings.normal.all-or-none/places-in-the-complex-numbers
+    marks: {purpose: count-images, capability: apply, about: [fld.embeddings.normal], needs: [], world: complex numbers,
+      load: 2, belief: Different embeddings have different images.}
+    form: numbers
+    question: How many different subfields of $\mathbb{C}$ are images of an embedding of this field? Here $\omega=e^{2\pi
+      i/3}$, so $\omega^3=1$.
+    rows:
+    - $\mathbb{Q}(i)$
+    - $\mathbb{Q}(\sqrt[3]5)$
+    - $\mathbb{Q}(\sqrt2,\sqrt3)$
+    - $\mathbb{Q}(\omega)$
+    answer:
+    - 1
+    - 3
+    - 1
+    - 1
+    explanation: 'The generator $i$ may go to $\pm i$, and both generate the same field. The real number $\sqrt[3]5$ may
+      go to three numbers. One of the three fields is real. The two others are not real, and they are different: a field
+      that contains two cube roots of $5$ contains $\omega$, whose degree $2$ does not divide $3$. The signs of $\sqrt2$
+      and $\sqrt3$ do not change the field. And $\omega$ may go to $\omega$ or $\omega^2$, which lie in the same field.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.places_in_the_complex_numbers
+      scope: 'The numbers of images are 1, 3, 1 and 1, with ∛5 as the real number c with c³ = 5. The explanation is proved
+        too: where i, ∛5 and ω can go, that only one of the three fields of the cube roots of 5 is real, that they are different,
+        because a field with two cube roots of 5 contains ω, of degree 2, and that all square roots of 2 and 3 generate
+        the same field.'
+  - id: dev.fld.embeddings.normal.all-or-none/two-places-that-meet
+    marks: {purpose: compare-images, capability: apply, about: [fld.extensions.product-basis], needs: [], world: complex
+        numbers, load: 2, belief: Two different images share only the small field.}
+    form: yesno
+    question: Let $c=\sqrt[4]2$ be the positive real root. The fields $\mathbb{Q}(c)$ and $\mathbb{Q}(ic)$ are different,
+      because only the first consists of real numbers. Is there a number in both of them that is not rational?
+    answer: true
+    explanation: $c^2=\sqrt2$ and $(ic)^2=-\sqrt2$. So $\sqrt2$ lies in both. The numbers in both form a field whose degree
+      over $\mathbb{Q}$ divides $4$. It is not $4$, for the two fields are different. So it is $2$, and this field is $\mathbb{Q}(\sqrt2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.two_places_that_meet
+      scope: 'For the positive real c with c⁴ = 2, the irrational number √2 lies in both ℚ(c) and ℚ(ic). The question and
+        the explanation are proved too: only the first field consists of real numbers, c² = √2 and (ic)² = −√2, both fields
+        have the degree 4, and the numbers in both form a field whose degree divides 4, is not 4 and is 2, and which is
+        ℚ(√2).'
+- name: decide
+  title: Is it normal?
+  show: 4
+  place: after the finite fields
+  note: '*Look for one polynomial.* To show that an extension is normal, find a polynomial whose roots generate it and all
+    lie in it. To show that it is not, find one irreducible polynomial with a root inside and a root outside.'
+  items:
+  - id: dev.fld.embeddings.normal.all-or-none/which-are-normal
+    marks: {purpose: decide-normal, capability: recognise, about: [fld.embeddings.normal], needs: [], world: complex numbers,
+      load: 2, belief: An extension by a root is normal if the root is complicated enough.}
+    form: choice
+    many: true
+    question: Which of these fields are normal over $\mathbb{Q}$? The roots are the positive real ones, and $\omega=e^{2\pi
+      i/3}$.
+    options:
+    - $\mathbb{Q}(\sqrt7)$
+    - $\mathbb{Q}(\sqrt[3]7)$
+    - $\mathbb{Q}(\sqrt2,\sqrt5)$
+    - $\mathbb{Q}(\sqrt[5]2)$
+    - $\mathbb{Q}(\omega\sqrt[3]7)$
+    notes:
+    - ''
+    - Are all roots of $X^3-7$ real?
+    - ''
+    - Are all roots of $X^5-2$ real?
+    - What is the quotient of two different roots of $X^3-7$?
+    answer:
+    - 0
+    - 2
+    explanation: The first has degree $2$. The third is a splitting field of $(X^2-2)(X^2-5)$. The second and the fourth
+      are real, but $X^3-7$ and $X^5-2$ are irreducible and have roots that are not real. The last contains one root of
+      $X^3-7$. If it contained a second one, it would contain $\omega$ or $\omega^2$, of degree $2$, but its own degree
+      is $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.which_are_normal
+      scope: 'The first and the third field are normal over ℚ and the three others are not, by the definition with irreducible
+        polynomials. The explanation is proved too: the degree 2, the splitting field of (X² − 2)(X² − 5), the irreducible
+        polynomials X³ − 7 and X⁵ − 2 with their roots that are not real, and for the last field the degree 3 and the quotient
+        ω or ω² of two roots.'
+  - id: dev.fld.embeddings.normal.all-or-none/all-roots-without-a-polynomial
+    marks: {purpose: one-polynomial-decides, capability: apply, about: [fld.embeddings.normal], needs: [], world: complex
+        numbers, load: 1, belief: One must check each element separately.}
+    form: yesno
+    question: Let $L$ be the subfield of $\mathbb{C}$ generated by all complex roots of $X^5-X-1$, and let $a$ be any element
+      of $L$. Do all complex roots of the minimal polynomial of $a$ over $\mathbb{Q}$ lie in $L$?
+    answer: true
+    explanation: $L$ is a splitting field of one polynomial over $\mathbb{Q}$, so it is normal. Hence every irreducible
+      polynomial over $\mathbb{Q}$ with one root in $L$ splits over $L$. One need not know the minimal polynomial of $a$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.all_roots_without_a_polynomial
+      scope: 'For the field L generated by all complex roots of X⁵ − X − 1 and every a in L, all complex roots of the minimal
+        polynomial of a lie in L. The explanation is proved too: L is a splitting field of X⁵ − X − 1, it is normal over
+        ℚ, and every irreducible polynomial over ℚ with one root in L splits over L.'
+  - id: dev.fld.embeddings.normal.all-or-none/degree-three-fault
+    marks: {purpose: normal-over-which-field, capability: explain, about: [fld.embeddings.normal], needs: [], world: any
+        fields, load: 2, belief: Degree two always splits.}
+    form: fault
+    question: Here is a proof that every extension $L/K$ of degree $3$ is normal. Which is the first line that does not
+      follow?
+    lines:
+    - Take $a$ in $L$ that is not in $K$. Its minimal polynomial $m$ over $K$ has degree $3$, and $L=K(a)$.
+    - Over $L$ we have $m=(X-a)\,h$, where $h$ has degree $2$.
+    - Extensions of degree $2$ are normal, so $h$ splits over $L$.
+    - So $L$ is a splitting field of $m$ over $K$, and $L/K$ is normal.
+    answer: 2
+    explanation: 'The first two lines are correct. The roots of $h$ lie in an extension of $L$ of degree at most $2$. The
+      statement on degree $2$ is about this extension: if it contains one root of $h$, it contains both. It does not say
+      that $L$ contains them. For $K=\mathbb{Q}$ and $L=\mathbb{Q}(\sqrt[3]2)$ they are not real, whichever $a$ one takes,
+      but all numbers in $L$ are.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.degree_three_fault
+      scope: 'For every extension of degree 3 of any field the lines 1 and 2 are true, and line 4 follows if h splits over
+        L. Line 3 does not follow: extensions of degree 2 are normal, but for L = ℚ(∛2) and every a in L that is not rational
+        no root of h is real, and L is a field of real numbers. Also proved: h splits in an extension of L of degree at
+        most 2, and an extension of L with one root of h contains both.'
+  - id: dev.fld.embeddings.normal.all-or-none/finite-fields-once
+    marks: {purpose: finite-fields-have-one-place, capability: apply, about: [fld.embeddings.normal], needs: [], world: any
+        field, load: 3, belief: A large field contains many copies of a small one.}
+    form: choice
+    many: true
+    question: Let $\Omega$ be a field. What can be the number of subfields of $\Omega$ with exactly $9$ elements?
+    options:
+    - $0$
+    - $1$
+    - $2$
+    - $9$
+    notes:
+    - ''
+    - ''
+    - Of which polynomial are all elements roots?
+    - Of which polynomial are all elements roots?
+    answer:
+    - 0
+    - 1
+    explanation: 'Each element of such a field is a root of $X^9-X$: for $a\ne0$ one has $a^8=1$, because the nonzero elements
+      form a group with $8$ elements. A polynomial of degree $9$ has at most nine roots in $\Omega$. So a subfield with
+      nine elements is the set of all these roots, and there cannot be a second one. The rational numbers have no finite
+      subfield, and a field with nine elements has one with nine elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.finite_fields_once
+      scope: 'For every field Ω the number of subfields with exactly 9 elements is 0 or 1, and both occur. The explanation
+        is proved too: a⁸ = 1 for a ≠ 0, such a subfield is the set of all roots of X⁹ − X in Ω, there are at most nine,
+        ℚ has no finite subfield, and a field with nine elements has exactly one subfield with nine elements.'
+- name: closure
+  title: The smallest normal field
+  show: 2
+  place: after the normal closure
+  note: '*Adjoin all roots of the minimal polynomials of the generators.* Nothing more is needed, and nothing less is enough.
+    Then find the degree step by step, and see which roots come for free.'
+  items:
+  - id: dev.fld.embeddings.normal.all-or-none/degrees-of-closures
+    marks: {purpose: find-the-normal-closure, capability: apply, about: [fld.embeddings.normal-closure], needs: [], world: complex
+        numbers, load: 2, belief: The normal closure has the factorial of the degree as its degree.}
+    form: numbers
+    question: What is the degree over $\mathbb{Q}$ of the normal closure over $\mathbb{Q}$ of each field?
+    rows:
+    - $\mathbb{Q}(\sqrt2)$
+    - $\mathbb{Q}(\sqrt[3]5)$
+    - $\mathbb{Q}(\sqrt2,\sqrt[3]5)$
+    answer:
+    - 2
+    - 6
+    - 12
+    explanation: $\mathbb{Q}(\sqrt2)$ is normal already. For $\sqrt[3]5$ one adjoins the two other cube roots of $5$, which
+      are not real, and this is one more step of degree $2$. In the last case one gets $\mathbb{Q}(\sqrt2,\sqrt[3]5,\omega)$
+      with $\omega=e^{2\pi i/3}$. The first two generate a real field of degree $6$, and $\omega$ is not real.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.degrees_of_closures
+      scope: 'Every normal closure over ℚ of the three fields has the degree 2, 6 and 12 over ℚ, with ∛5 as the real number
+        c with c³ = 5; normal closures exist. The explanation is proved too: ℚ(√2) is normal, the other cube roots of 5
+        are not real and give one more step of degree 2, and √2 and ∛5 generate a real field of degree 6, to which ω adds
+        a step of degree 2.'
+  - id: dev.fld.embeddings.normal.all-or-none/what-lies-in-the-closure
+    marks: {purpose: find-the-normal-closure, capability: apply, about: [fld.embeddings.normal-closure], needs: [], world: complex
+        numbers, load: 3, belief: A field with some non-real numbers contains i.}
+    form: choice
+    many: true
+    question: Let $N$ be the subfield of $\mathbb{C}$ generated by all cube roots of $2$. Which of these numbers lie in
+      $N$?
+    options:
+    - $e^{2\pi i/3}$
+    - $i\sqrt3$
+    - $i$
+    - $(1+i\sqrt3)\sqrt[3]2$
+    notes:
+    - ''
+    - ''
+    - Then $\sqrt3$ would lie in $N$ too. What would be the degree?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $N$ contains $\omega=\frac{-1+i\sqrt3}2$, the quotient of two cube roots of $2$. So it contains $i\sqrt3$,
+      and also $(1+i\sqrt3)\sqrt[3]2=-2\omega^2\sqrt[3]2$. If $i$ were in $N$, so would be $\sqrt3$, and $N$ would contain
+      $\mathbb{Q}(\sqrt[3]2,\sqrt3,i)$. This has degree $12$, but $N$ has degree $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.what_lies_in_the_closure
+      scope: 'The first, the second and the fourth number lie in N, and i does not, with ∛2 as the real number c with c³
+        = 2. The explanation is proved too: ω = (−1 + i√3)/2 is a quotient of two cube roots of 2, (1 + i√3)∛2 = −2ω²∛2,
+        with i also √3 would lie in N, and the degrees 12 and 6.'
+- name: between
+  title: Fields on the way
+  show: 2
+  place: after the statement on fields in between
+  note: '*Which step is it?* Say for each extension which field is at the bottom and which at the top. An extension is normal
+    if the top contains all roots of the polynomials concerned, not only one, and the polynomials have coefficients in the
+    bottom.'
+  items:
+  - id: dev.fld.embeddings.normal.all-or-none/chain-of-two
+    marks: {purpose: normal-steps, capability: apply, about: [fld.embeddings.normal-between], needs: [], world: any fields,
+      load: 2, belief: Every step of a normal extension is normal.}
+    form: choice
+    many: true
+    question: Let $L/K$ be finite and normal, and let $K\subseteq M\subseteq M'\subseteq L$ be fields. Which extensions
+      are certainly normal?
+    options:
+    - $M'/M$
+    - $L/M$
+    - $M'/K$
+    - $L/M'$
+    notes:
+    - Try $M=K$.
+    - ''
+    - Which roots must $M'$ contain?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: $L$ is a splitting field over $K$ of some polynomial, and so also over $M$ and over $M'$. Nothing is said
+      about extensions with $M'$ at the top. For $K=M=\mathbb{Q}$ and $M'=\mathbb{Q}(\sqrt[3]2)$, inside the field $L$ generated
+      by all cube roots of $2$, neither $M'/M$ nor $M'/K$ is normal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.chain_of_two
+      scope: 'For every finite normal extension L/K, over any field, and all fields M ⊆ M'' in between, L/M and L/M'' are
+        normal. For K = M = ℚ, M'' = ℚ(∛2) and L generated by all cube roots of 2 neither M''/M nor M''/K is normal. Also
+        proved: L is a splitting field of a polynomial over K, and of the same polynomial over M and over M''.'
+  - id: dev.fld.embeddings.normal.all-or-none/which-fields-stay
+    marks: {purpose: fields-preserved-by-all, capability: apply, about: [fld.embeddings.normal-between], needs: [], world: complex
+        numbers, load: 2, belief: Automorphisms of the whole preserve each subfield.}
+    form: choice
+    many: true
+    question: Let $c=\sqrt[4]3$ be the positive real root and $L=\mathbb{Q}(c,i)$, the field generated by all complex roots
+      of $X^4-3$. Which of these fields are mapped onto themselves by *every* automorphism of $L$?
+    options:
+    - $\mathbb{Q}(i)$
+    - $\mathbb{Q}(\sqrt3)$
+    - $\mathbb{Q}(\sqrt[4]3)$
+    - $\mathbb{Q}(i\sqrt3)$
+    notes:
+    - ''
+    - ''
+    - Where can $\sqrt[4]3$ go?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The fields $\mathbb{Q}(i)$, $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(i\sqrt3)$ have degree $2$ over $\mathbb{Q}$,
+      so they are normal over $\mathbb{Q}$, and they stay. The field $\mathbb{Q}(c)$ contains the root $c$ of the irreducible
+      polynomial $X^4-3$, but it is real and does not contain the root $ic$. Some automorphism of $L$ sends $c$ to $ic$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AllOrNone.lean
+      declaration: Arche.Drills.Items.AllOrNone.which_fields_stay
+      scope: 'For the positive real c with c⁴ = 3, every automorphism of L maps ℚ(i), ℚ(√3) and ℚ(i√3) onto themselves,
+        and this fails for ℚ(c). The question and the explanation are proved too: L is generated by all complex roots of
+        X⁴ − 3, the three fields have the degree 2 and are normal over ℚ, X⁴ − 3 is irreducible, ℚ(c) is real and does not
+        contain ic, and some automorphism of L sends c to ic.'

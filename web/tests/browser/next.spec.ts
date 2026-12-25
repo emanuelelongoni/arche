@@ -156,3 +156,73 @@ for (const width of [1280, 390])
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     expect(await page.locator(".katex-error").count()).toBe(0);
   });
+
+const fixedCoset = "grp.sylow.containment.proof-fixed-coset";
+const enlarge = "grp.sylow.containment.proof-enlarge-then-conjugate";
+const proofs = (page: Page) => page.locator(".route").evaluateAll((all) => all.map((x) => x.id));
+/** What `/next` was told by somebody who has what the second proof needs, with everything below it, and not what the first one needs. */
+async function told(page: Page, most = Infinity) {
+  const { readings } = (await (await page.request.get("/next/known")).json()) as { readings: { id: string; needs: number[] }[] };
+  const has = new Set<string>();
+  const add = (r: { id: string; needs: number[] }) => {
+    has.add(r.id);
+    r.needs.forEach((i) => add(readings[i]));
+  };
+  for (const id of ["fibres/equal-cosets", "coset-actions/every-transitive-action", "fixed-points/congruence", "sylow/existence"]) add(readings.find((r) => r.id === id)!);
+  const says = Object.fromEntries([["sylow/conjugacy", { has: false, at: 1 }], ...[...has].map((r) => [r, { has: true, at: 1 }])].slice(0, most));
+  return JSON.stringify({ v: 1, from: 0.7, lacks: [], began: null, ended: null, says, later: {}, goal: null, set: {} });
+}
+async function signIn(page: Page, who: string) {
+  await page.goto("/account");
+  await page.getByLabel("Your email address").fill(`${who}@example.org`);
+  await page.getByRole("button", { name: "Send me a code" }).click();
+  await page.getByLabel(/The code we sent/).fill("123456");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText(`You are signed in as ${who}@example.org`)).toBeVisible();
+}
+/** Keeps it where the page of somebody signed in looks for it. */
+const keepFor = (page: Page, text: string) => page.evaluate((t) => localStorage.setItem(`arche-next.${JSON.parse(localStorage.getItem("arche-reader")!).id}`, t), text);
+
+for (const width of [1280, 390])
+  test(`somebody signed in, of whom enough is known, begins with the proof they can follow (${width})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await signIn(page, `ready${width}`);
+    await keepFor(page, await told(page));
+    await page.goto("/atom/grp.sylow.containment");
+    await expect(page.locator(".route__ready")).toHaveCount(1);
+    expect(await proofs(page)).toEqual([fixedCoset, enlarge]);
+    await expect(page.locator(".route").first().locator("> summary")).toContainText("You seem to have what it needs");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await page.locator(".route > summary b").last().click();
+    await expect(page.locator(".route").last()).toHaveAttribute("open", "");
+    // Sent to one proof, they find the list as it is.
+    await page.goto("/desk");
+    await page.goto(`/atom/grp.sylow.containment#${enlarge}`, { waitUntil: "networkidle" });
+    expect(await proofs(page)).toEqual([enlarge, fixedCoset]);
+  });
+
+test("a visitor sees the proofs as they are listed, each with what one needs to follow it", async ({ page }) => {
+  let asked = 0;
+  page.on("request", (r) => void (r.url().endsWith("/next/known") && asked++));
+  const text = await told(page);
+  await page.addInitScript((t) => localStorage.setItem("arche-next", t), text);
+  await page.goto("/atom/grp.sylow.containment", { waitUntil: "networkidle" });
+  expect(await proofs(page)).toEqual([enlarge, fixedCoset]);
+  await expect(page.locator(".route__ready")).toHaveCount(0);
+  expect(asked).toBe(0);
+  const needs = page.locator(".route__needs");
+  await expect(needs).toHaveCount(2);
+  await expect(needs.first()).toContainText("To follow it you need");
+  // A tool opens beside the page, and the proof stays as it is.
+  await needs.first().getByRole("link").first().click();
+  await expect(page.locator("dialog.sheet .sheet__body")).not.toBeEmpty();
+  await expect(page.locator(".route").first()).not.toHaveAttribute("open", "");
+});
+
+test("somebody signed in of whom little is known sees what a visitor sees", async ({ page }) => {
+  await signIn(page, "little");
+  await keepFor(page, await told(page, 4));
+  await page.goto("/atom/grp.sylow.containment", { waitUntil: "networkidle" });
+  expect(await proofs(page)).toEqual([enlarge, fixedCoset]);
+  await expect(page.locator(".route__ready")).toHaveCount(0);
+});

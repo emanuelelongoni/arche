@@ -1,0 +1,34 @@
+alt: >-
+  Two proofs that a finite Galois extension L, tensored with itself over K, is a product of copies of L, one for each automorphism. On one ground: L has as many automorphisms over K as its degree.
+  On the left, with a generator a: its minimal polynomial is the product of the factors X - g(a), and the theorem on remainders splits the ring. On the right, without a generator: different automorphisms
+  are independent, so the map is surjective, and the count says that the dimensions are equal.
+caption: 'Two proofs for a finite Galois extension, from the assumption at the bottom to the theorem at the top. The one on the left shows the coordinates as roots of an equation. The one on the right needs no generator, and its first half shows that the map is surjective for every finite extension.'
+height: {wide: 540, narrow: 580}
+ground: {wide: 404, narrow: 444}
+rooms:
+  goal:
+    text: '$L\otimes_KL\cong\prod_{g\in G}L$'
+    wide: [50, 54, 50, 72]
+    narrow: [50, 50, 84, 72]
+    tone: goal
+  equation:
+    text: '$m=\prod_g(X-g(a))$,<br>and remainders<br>are independent'
+    wide: [24, 240, 36, 112]
+    narrow: [25, 246, 47, 112]
+  independence:
+    text: '$\Phi$ is surjective,<br>and the dimensions<br>are equal'
+    wide: [76, 240, 36, 112]
+    narrow: [75, 246, 47, 112]
+  count:
+    text: '$|G|=[L:K]$'
+    wide: [50, 460, 40, 72]
+    narrow: [50, 504, 70, 72]
+    tone: ground
+struts:
+  - [equation, goal, 14, -20]
+  - [independence, goal, 14, 20]
+  - [count, equation, 14, -20]
+  - [count, independence, 14, 20]
+routes:
+  - {text: with a generator, wide: [16, 136], narrow: [4, 140]}
+  - {text: without one, wide: [80, 136], narrow: [80, 140]}

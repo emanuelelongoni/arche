@@ -405,7 +405,29 @@ def what_is_left():
     save(me, "diamond", 210, parts)
 
 
-FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none, "consistent-choices": consistent_choices, "roots-coincide": roots_coincide, "which-permutations": which_permutations, "as-many-as-the-degree": as_many_as_the_degree, "what-is-left": what_is_left}
+def one_coordinate_each():
+    me = "dev.fld.symmetry.tensor.one-coordinate-each"
+    # Pairs of roots as arrays. Two pairs have the same dot if an automorphism of the splitting field carries one to the other.
+    parts = []
+    for x0, n, kind, name in ((14, 2, lambda i, j: (j - i) % 2, "X² − 2"), (80, 3, lambda i, j: int(i != j), "X³ − 2"), (176, 3, lambda i, j: (j - i) % 3, "X³ − 3X + 1")):
+        d = 26
+        parts += [box(x0 - 11, 100 - (n - 1) * d - 11, (n - 1) * d + 22, (n - 1) * d + 22)]
+        parts += [dot("abc"[kind(i, j)], x0 + i * d, 100 - j * d) for i in range(n) for j in range(n)]
+        parts += [text(x0 + (n - 1) * d / 2, 134, name, size=13)]
+    save(me, "arrays", 144, parts)
+    # The square of all pairs of points for a cyclic group with three elements: one broken diagonal for each element.
+    ox, oy, d = 76, 158, 52
+    P = lambda i, j: (ox + i * d, oy - j * d)
+    parts = []
+    for g, cls in ((0, "a"), (1, "b"), (2, "c")):
+        pts = [(i, (i + g) % 3) for i in range(3)]
+        parts += [path("l", P(*p), P(*q), dashed=g > 0) for p, q in zip(pts, pts[1:]) if q[1] == p[1] + 1]
+        parts += [dot(cls, *P(*p)) for p in pts]
+    parts += [text(ox + d, oy + 32, "your point", size=13), text(16, oy - 2 * d - 20, "my point", anchor="start", size=13)]
+    save(me, "diagonals", 200, parts)
+
+
+FIGURES = {"room-to-divide": room_to_divide, "one-equation-or-none": one_equation_or_none, "sum-of-two-roots": sum_of_two_roots, "no-preferred-root": no_preferred_root, "all-or-none": all_or_none, "consistent-choices": consistent_choices, "roots-coincide": roots_coincide, "which-permutations": which_permutations, "as-many-as-the-degree": as_many_as_the_degree, "what-is-left": what_is_left, "one-coordinate-each": one_coordinate_each}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or FIGURES:

@@ -763,6 +763,13 @@ import Arche.Developments.WhatIsLeft.Claim2
 import Arche.Developments.WhatIsLeft.Claim3
 import Arche.Developments.WhatIsLeft.Claim4
 import Arche.Developments.WhatIsLeft.Claim5
+import Arche.Developments.OneCoordinateEach.Claim1
+import Arche.Developments.OneCoordinateEach.Claim2
+import Arche.Developments.OneCoordinateEach.Claim3
+import Arche.Developments.OneCoordinateEach.Claim4
+import Arche.Developments.OneCoordinateEach.Claim5
+import Arche.Developments.OneCoordinateEach.Claim6
+import Arche.Developments.OneCoordinateEach.Claim7
 import Arche.Developments.FewSets.Claim1
 import Arche.Developments.FewSets.Claim2
 import Arche.Developments.FewSets.Claim3

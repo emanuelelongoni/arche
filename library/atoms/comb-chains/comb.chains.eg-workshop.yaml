@@ -1,0 +1,49 @@
+id: comb.chains.eg-workshop
+kind: example
+cluster: comb-chains
+status: draft
+title: Three departments and one workshop
+gist: If three departments share one workshop, the total of the workshop enters with the weight two when the hours
+  of the head office are found from the totals.
+body: |-
+  *Totals*
+
+  Three departments use one workshop, and a head office stands above the departments. Each unit reports the hours of itself and of all units below it. The reports are $20$ for the workshop, $40$, $50$ and $60$ for the departments and $140$ for the head office. How many hours did the head office work itself?
+
+  From $140$ one takes the three totals of the departments away. In each of them the $20$ hours of the workshop are contained. So the workshop is taken away three times, although it was contained in $140$ only once. It has to be added twice:
+  $$140-40-50-60+2\cdot20=30 .$$
+  The departments worked $20$, $30$ and $40$ hours themselves. Indeed $20+20+30+40+30=140$.
+
+  *The weight*
+
+  Let the order consist of a least element $w$, a greatest element $o$, and $k\ge0$ elements between them that are pairwise not comparable. From $w$ to $o$ there is one chain with one step, and there are $k$ chains with two steps. By part (b) of [[comb.order.mobius]] $\mu(w,o)=-1+k$. For $k=3$ this is $2$.
+
+  *Ways up of different length*
+
+  Now let $x<a<b<y$ and $x<c<y$, where $c$ is not comparable with $a$ and $b$. From $x$ to $y$ there is one chain with one step, there are three with two steps, over $a$, $b$ and $c$, and one with three steps. So $\mu(x,y)=-1+3-1=1$. In this order one cannot say how many levels $y$ lies above $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.mobius
+  capability: apply
+  reason: The weights are found by counting chains.
+relations:
+- relation: illuminates
+  target: comb.order.mobius
+  reason: A case in which a weight is not 1, 0 or -1.
+parts:
+- id: totals
+  title: Totals
+- id: the-weight
+  title: The weight
+- id: ways-up-of-different-length
+  title: Ways up of different length
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Weights.lean
+  declaration: Arche.Lessons.Next.N7Chains.Weights.workshop
+  scope: The hours are recovered from the five totals, for rational hours. For every k >= 0 the chains from the
+    least to the greatest element are counted by their number of steps, and the weight -1+k follows from part (b)
+    of the certified Möbius theorem. The order x<a<b<y, x<c<y is treated in the same way by a finite count, and
+    its two ways up of different length that cannot be refined are given.

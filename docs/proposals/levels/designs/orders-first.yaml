@@ -1,0 +1,145 @@
+title: What chains know
+question: What do the chains of an order know?
+answer: >-
+  A chain is a way up, a list in which each element is larger than the one before. Three counts of chains answer three questions. Count all chains between two elements, those with an even number of steps against those with an odd number, and you can undo every sum over the order. Count the fewest chains that cover the order, and you know how many elements can stand side by side with none above another. Count the full chains through one element, and you know how much room it takes from the others.
+belongs: >-
+  A reading belongs if its subject is an order and the answer comes from its chains. Suprema and closures belong to the inquiry on two orders at once, and the pictures that are forbidden in a lattice to the one on lattices. Matchings, which prove one of the theorems a second time, have the next inquiry.
+readings:
+  - id: what-mobius-function-order
+    question: Everybody reports a total. How does one get the single numbers back?
+    role: spine
+    answer: >-
+      If each total is the sum over an element and everything below it, the single numbers are found by adding the totals with certain whole numbers as weights. The weights depend on the order alone. The weight of $y$ for $x$ is the number of chains from $y$ up to $x$ with an even number of steps minus the number of those with an odd number. For adding up is $1+N$, where $N$ goes one step up, and it is undone by $1-N+N^2-\cdots$.
+    opening: >-
+      Three departments use one workshop. Each unit reports the hours of itself and of all units below it. The reports are $20$ for the workshop, $40$, $50$ and $60$ for the departments and $140$ for the head office. How many hours did the head office work itself?
+    able:
+      - find the single numbers from the totals in a small order
+      - calculate a weight in two ways, from an equation and from chains
+      - say why inclusion and exclusion has only the weights $1$ and $-1$, and why other orders have other weights
+      - find an order with a given weight
+    needs:
+      counting-means/how-count-overlaps: Inclusion and exclusion, and that a set with elements has as many even subsets as odd ones.
+      series-memory/when-series-multiply: The power series $1+X+X^2+\cdots$ and $1-X$ have the product $1$.
+    helps:
+      count-first/what-comes-next: A sum over subsets, undone there with differences.
+    atoms: [comb.order.mobius, comb.moves.subsets, comb.chains.numbers]
+    shows:
+      proofs: [comb.order.mobius.proof, comb.moves.subsets.proof, comb.chains.numbers.proof]
+      examples: [comb.chains.eg-workshop, comb.order.eg-mobius]
+      refutes: [comb.chains.false-level-signs]
+    leads:
+      orders-first/which-elements-carry-weight: Most weights in a large order are $0$. Can one see which, without counting chains?
+      euler/why-count-not-depend-on: The chains strictly between $y$ and $x$ can be drawn as points, edges, triangles and so on. Points minus edges plus triangles and so on is an Euler characteristic, and the weight is this number minus $1$.
+      riemann-integral/why-area-slope-inverse-each: On the numbers $0,1,2,\dots$ the sum of all earlier values is undone by the difference of two neighbours. For functions of a real number integral and derivative play these parts.
+    note: >-
+      The first try is $140-40-50-60=-10$. The workshop was taken away three times and has to come back twice, so the answer is $30$. Now the wrong turn. The reader knows inclusion and exclusion and expects the signs to alternate from level to level, with the weight $1$ for the workshop. That gives $10$. Let them find that $k$ departments give the weight $k-1$, and that $1$ for $k=2$ is the case that they know from sets. The heart is the inverse of $1+N$. Write the sum as a table with rows and columns for the five units and do it once with numbers before it is done for every order. $N^k$ counts the chains with $k$ steps, and it vanishes between two given elements as soon as $k$ is large. Then the three cases, subsets, divisors and the numbers $0,1,2,\dots$, where the same calculation is the product of $1-X$ and $1+X+X^2+\cdots$. The proof for subsets with the switch may be left to the reader. The picture is the order of the five units, once with the totals and once with the weights $1,-1,-1,-1,2$, and beside it the one chain with one step and the three with two. Close with x.comb.chains.every-number.
+
+  - id: which-elements-carry-weight
+    question: Which totals does one really need?
+    role: spine
+    answer: >-
+      In a finite lattice, only those of $x$ itself and of the elements that are meets of elements directly below $x$. All others have the weight $0$. The weight of such a meet is the number of even sets of elements directly below $x$ that have this meet, minus the number of odd ones. So the weights are what is left of inclusion and exclusion after equal terms are collected.
+    opening: >-
+      For each divisor $n$ of $1\,000\,000$ somebody has added up a function $f$ over all divisors of $n$ and tells only the sum $F(n)$. There are $49$ such sums. To find $f(1\,000\,000)$ four are enough, and it is $F(1\,000\,000)-F(500\,000)-F(200\,000)+F(100\,000)$. Why are the other $45$ not needed?
+    able:
+      - see which totals have the weight $0$ without calculating
+      - find the weights for the divisors of a number
+      - collect the equal terms of inclusion and exclusion for sets with a common core
+    needs:
+      orders-first/what-mobius-function-order: The weights are determined by equations, and they can be read from below or from above.
+      two-orders/best-bounds: Meet and join of elements, as best bounds.
+    atoms: [comb.chains.joins, nt.functions.divisor-lattice]
+    shows:
+      proofs: [comb.chains.joins.proof, nt.functions.divisor-lattice.proof]
+      refutes: [comb.chains.false-join-of-atoms]
+    leads:
+      arithmetic-functions/what-mobius-undo: For divisors the weight of $d$ for $n$ depends only on $\frac nd$. This function of one number is the classical function of Möbius.
+      orders-first/how-many-pairs-generate: The subgroups of a group form a lattice. What does a sum over subgroups count?
+    note: >-
+      A first guess is that near elements count and far ones do not. But $250\,000$ and $100\,000$ are both two steps below $1\,000\,000$, and the weights are $0$ and $1$. The difference is that $100\,000$ is the meet of the two elements directly below the top, and $250\,000$ is no such meet. The heart is the proof of the theorem. It does not calculate a weight. It adds the claimed values up over everything below $x$, and one atom below $x$ is a switch that cancels all sets of atoms. Prove part (a), from the bottom, and turn the order over for part (b), which is the one that the opening needs. A chain turned over is a chain with as many steps. For divisors the theorem and the product rule give the same table. Show the product rule for the two exponents, and leave the general proof folded. The refuted claim warns that a weight can be $0$ although the element is a join of atoms, because two sets of atoms may cancel. The picture is the square of $7\times7$ divisors, grey except for four in one corner with $1,-1,-1,1$. Close with x.comb.chains.common-core, where $2^n-n-1$ terms become one.
+
+  - id: how-many-pairs-generate
+    question: How likely is it that two elements generate the whole group?
+    role: bridge
+    answer: >-
+      Each pair of elements generates exactly one subgroup. So the number $|H|^2$ of all pairs in $H$ is a sum over the subgroups of $H$, and this sum can be undone. For $A_5$ the chance is $\frac{19}{30}$. The same count says how many copies of $A_5$ two elements can generate together. It is $19$, because there are $19$ kinds of generating pairs that no symmetry of $A_5$ carries into each other.
+    opening: >-
+      Take two of the six permutations of three things at random, the same one twice being allowed. In half of all cases they generate all six. Now take two of the $60$ even permutations of five things. With which chance do they generate all $60$? And can two elements generate the group of all pairs of such permutations, with $3600$ elements, or the group of all lists of length $19$?
+    able:
+      - find the chance that $k$ elements generate a small group from the list of its subgroups
+      - say which subgroups have the weight $0$
+      - explain why a generating pair, copied into two factors, does not generate the product
+      - decide how many copies of a simple group two elements can generate
+    needs:
+      orders-first/which-elements-carry-weight: A subgroup that is no intersection of maximal ones has the weight $0$.
+      subgroups/generate: The subgroup generated by a set.
+      alternating/how-one-three-cycle-bring: $A_5$ is simple.
+      fibres/orbit-map: If only the identity leaves a pair alone, its orbit is as large as the group.
+    helps:
+      larger-specimens/what-icosahedron-show: The $120$ symmetries of the group $A_5$.
+    atoms: [comb.chains.generating-tuples, comb.chains.generate-powers]
+    shows:
+      proofs: [comb.chains.generating-tuples.proof, comb.chains.generate-powers.proof]
+      examples: [comb.chains.eg-a5]
+    leaves:
+      grp.zoo.a5-subgroups: The list of the $59$ subgroups. The page takes it as given and shows it as a table.
+    leads:
+      direct/subgroups: If two columns are carried into each other by an automorphism, the two elements generate only its graph in these two factors. That page finds all subgroups of a product of two groups.
+      arithmetic-functions/what-mobius-undo: For a cyclic group and one element the count gives Euler's function as a sum over divisors.
+    note: >-
+      Begin with $S_3$ and count the pairs by the subgroup that they generate. There are $36$ pairs, and $1$, $3\cdot3$ and $8$ of them stay in smaller subgroups, so $18$ are left. Undoing the sum is the same count from above. For $A_5$ show the nine kinds of subgroups with their orders, numbers and weights in a table, and let the reader find the weight of a subgroup of order $3$. Then the products. The wrong turn is to take a generating pair in each factor. The pairs $(x,x)$ and $(y,y)$ generate only the diagonal. Write the two generators as a table with two rows and read it by columns. Each column has to generate $A_5$, and no symmetry may carry one column into another. The heart is that this is enough. If a factor depended on the others, commutators would make it trivial, and a simple group that is not abelian is generated by its commutators. Tell this first for two and three factors. The general step may be folded. The reward is one number in two places, $\frac{2280}{3600}=\frac{19}{30}$ and $\frac{2280}{120}=19$. The denominators have nothing to do with each other. The picture is the table with nineteen columns and two rows. Close with x.comb.chains.dials.
+
+  - id: how-wide-order
+    question: How few chains cover an order?
+    role: spine
+    answer: >-
+      As few as the largest number of elements of which none lies above another. That one needs so many chains is clear, since each chain takes at most one of these elements. That so many are enough is the theorem of Dilworth. So a covering by chains and a set of incomparable elements of the same size prove for each other that nothing better exists.
+    opening: >-
+      Choose some of the numbers from $1$ to $100$ so that none of them divides another. The numbers from $51$ to $100$ show that $50$ are possible. Are $51$ possible? No, and the reason fits in one line. Which one?
+    able:
+      - prove that a covering by chains is best possible by showing incomparable elements
+      - cover an order with few levels, and say why levels are easier to find than chains
+      - find in a long list of numbers a long rising or falling part
+      - decide whether a small graph can be the graph of incomparable elements of an order
+    needs:
+      orders-first/what-mobius-function-order: Orders in which some elements are not comparable, and their chains.
+      counting-means/what-counting-twice-gives: If there are more objects than boxes, two are in one box.
+      graph-means/how-few-colours: Colours for the points of a graph, for the last part.
+    atoms: [comb.order.dilworth, grp.order.height-and-levels, comb.chains.incomparable]
+    shows:
+      proofs: [grp.order.height-and-levels.proof-heights-rise-along-the-order, comb.order.dilworth.proof-by-induction, comb.chains.incomparable.proof]
+      refutes: [comb.chains.false-longest-first]
+      compares: [comb.order.dilworth.comparison]
+    leaves:
+      comb.ramsey.monotone: The theorem on rising and falling parts has its page among the unavoidable patterns. Here it is the last problem.
+    leads:
+      matching-c/what-prevents-matching: How does one find the chains? Write every element twice, on the left and on the right, and join $x$ on the left with $y$ on the right if $x<y$. Matchings are then coverings by chains, and there is a fast way to find a largest one.
+      ramsey/how-many-points-force-convex: An order with more than $rs$ elements has a chain with more than $r$ elements or more than $s$ incomparable ones. The theorem there on points in the plane is of the same kind.
+    note: >-
+      For the opening take the chains $m,2m,4m,\dots$ for the fifty odd numbers $m$. They cover all numbers up to $100$. Then first the easy half, levels. The elements with nothing below them form a level, and one takes levels away until nothing is left. As many levels are needed as a longest chain has elements. The wrong turn is to do the same with chains, always taking a longest one. For $2,3,4,8,12,36$ and divisibility this takes $2,4,12,36$ and leaves $3$ and $8$ alone, three chains in all, while $2,4,8$ and $3,12,36$ are enough. The heart is the second step of the proof. In each chain mark the highest element that lies in some largest set of incomparable elements. The marked elements are incomparable themselves. Draw this for the six numbers. The last part reads the theorem as one on colours. Colours are chains, so the graph of incomparable elements needs no more colours than it has mutual neighbours, and a ring of five points can never be such a graph. The picture shows the six numbers twice, with the greedy chain and with the two good ones, and with $8$ and $12$ marked. Close with x.comb.order.monotone.
+
+  - id: none-inside-another
+    question: How many sets are possible if none contains another?
+    role: spine
+    answer: >-
+      As many as there are sets of middle size, and no more. Build the whole set up from nothing, one element after another. A set with $k$ of the $n$ elements lies on the fraction $1:\binom nk$ of all these ways up, and no way meets two of the sets. So the fractions add up to at most $1$, and the middle sizes have the smallest ones.
+    opening: >-
+      Write ten numbers, each at least $1$, and put a plus or a minus in front of each. There are $1024$ choices of signs. If all ten numbers are $1$, the sum is $0$ in $252$ cases. Can you choose the ten numbers so that more than $252$ of the sums are $0$? Or so that more than $252$ of them lie anywhere closer together than $2$?
+    able:
+      - bound a family of sets by the share that each takes of the ways up
+      - say which families reach the largest number
+      - find in a question on sums or divisors the sets of which none contains another
+    needs:
+      counting-means/how-many-choices: Binomial coefficients and orders of a list.
+      counting-means/what-counting-twice-gives: Pairs of a way up and a set on it are counted in two ways.
+    helps:
+      orders-first/how-wide-order: The number of incomparable elements is bounded by chains there too, by few that cover and not by all.
+    atoms: [comb.order.sperner, comb.order.littlewood-offord, comb.chains.sperner-equality]
+    shows:
+      proofs: [comb.order.sperner.proof-by-random-chains, comb.order.littlewood-offord.proof, comb.chains.sperner-equality.proof]
+      refutes: [comb.chains.false-cannot-add]
+    leads:
+      algebra-counts/which-families-sets-avoid-pattern: What if every two of the sets must share an element? One can count there with the seats of a round table in place of the ways up.
+      walks/depend-on-dimension: The number $252$ of $1024$ is also the chance that a walk with ten steps on a line ends where it began. For $n$ steps it falls like $1:\sqrt n$.
+    note: >-
+      Let the reader try the opening with other numbers first, and then turn to the sets. A choice of signs is the set of the plus signs. If all numbers are positive, a larger set gives a sum that is larger by at least $2$, so sets with nearly equal sums do not contain each other. A negative number only exchanges the two signs. The question on sums has become one on sets. The wrong turn is to look for a family to which nothing can be added. The two sets $\{1\}$ and $\{2,3,4\}$ are such a family, and six sets are possible. The count of ways up shows the price, since $\{1\}$ alone takes a quarter of all ways and a set with two elements only a sixth. State the inequality with the fractions as the real result, because it is stronger than the bound. Then ask who reaches it. If the fractions add up to $1$, no way up avoids the family, and for an odd number of elements one exchanges elements one at a time. The proof of this may be folded. The picture shows the sixteen subsets of four elements in rows of $1,4,6,4,1$ with one way up in red, and beside each row its fraction $1,\frac14,\frac16,\frac14,1$. The second proof in the library covers all subsets with as many chains as there are sets of middle size. It fits in the margin, as the theorem of Dilworth made visible. Close with x.comb.chains.divisors.

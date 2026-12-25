@@ -1,0 +1,34 @@
+id: comb.chains.false-level-signs.witness
+kind: witness
+cluster: comb-chains
+status: draft
+title: Weight two
+gist: With three elements between the least and the greatest one there are two levels, and the weight is two.
+body: |-
+  *The example*
+
+  Let $P$ have a least element $w$, a greatest element $o$ and three elements between them that are pairwise not comparable. Each chain from $w$ to $o$ that cannot be refined has two steps. By [[comb.chains.eg-workshop]] $\mu(w,o)=2$, and $(-1)^2=1$.
+
+  *Where the argument breaks*
+
+  For subsets $A\subseteq B$ the weight is $(-1)^{|B|-|A|}$. The reason is not the number of levels alone. A set with two elements more than $A$ has exactly two sets between itself and $A$. With $k$ elements between, the condition $\mu(w,w)+k\cdot(-1)+\mu(w,o)=0$ gives $\mu(w,o)=k-1$, which is $1$ only for $k=2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.chains.false-level-signs
+requires:
+- atom: comb.chains.eg-workshop
+  capability: apply
+  reason: The weight is calculated there.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Weights.lean
+  declaration: Arche.Lessons.Next.N7Chains.Weights.levelSigns
+  scope: 'The claim is refuted by the layer of three elements: every chain from bottom to top that cannot be refined
+    has exactly two steps and the weight is 2. The remarks are included: the weight of subsets, the two sets between
+    A and a set with two elements more, and the weight k-1 from the defining equation, equal to 1 only for k=2.'

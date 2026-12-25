@@ -1,3 +1,10 @@
+import Arche.Lessons.Next.N7Chains.A5
+import Arche.Lessons.Next.N7Chains.Dilworth
+import Arche.Lessons.Next.N7Chains.Generate
+import Arche.Lessons.Next.N7Chains.Joins
+import Arche.Lessons.Next.N7Chains.Powers
+import Arche.Lessons.Next.N7Chains.Sperner
+import Arche.Lessons.Next.N7Chains.Weights
 import Arche.Lessons.Next.N7Moves.Differences
 import Arche.Lessons.Next.N7Moves.MinusOne
 import Arche.Lessons.Next.N7Moves.Mirror

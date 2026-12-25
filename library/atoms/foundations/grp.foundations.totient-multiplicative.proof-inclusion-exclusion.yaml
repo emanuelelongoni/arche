@@ -26,19 +26,38 @@ source:
   last: 332
 cited_uses:
 - atom: grp.foundations.totient
-  citation: '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the
-    totient identity.'
+  citation: '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the totient
+    identity.'
 proves: grp.foundations.totient-multiplicative
 scope_review: reconciled
 references:
 - grp.foundations.totient
 annotations:
   uses_note:
-  - '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the totient
-    identity.'
+  - '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the totient identity.'
   packaging:
   - Direct; inclusion and exclusion, then two corollaries.
+techniques:
+- atom: tech.count-with-zero-and-one
+  citation: For a number a with t of the primes of n as divisors, the signed sum over sets of these primes is $(1-1)^t$.
+    It is 1 if a is coprime to n and 0 if not, so adding over a counts $\varphi(n)$.
+  distance: 1
+  span: whole
+- atom: tech.exchange-the-order
+  citation: The signed sum over sets S of primes counts the multiples of $e_S$ up to n. Summing first over S for
+    each fixed number a makes the inner sum 1 or 0.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.totient
   capability: apply
   reason: Recognise that the alternating sum counts exactly the integers coprime to n.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TotientRules.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TotientRules.rules_by_inclusion_exclusion
+  scope: All three parts for the count of integers in 1 to n prime to n, with both product forms for every factorisation,
+    that the value at 1 and parts 1 and 2 determine the function (values in any commutative ring), the example 2250,
+    the count of units, and one counterexample for each dropped hypothesis. As in the prose, the alternating sum
+    over sets of primes of n counts the integers divisible by none of them, and parts 1 and 2 are read off from
+    the product formula. Mathlib supplies the vanishing of the alternating sum over the subsets of a nonempty set;
+    the lemma that the rules determine the function is shared with the other proof.

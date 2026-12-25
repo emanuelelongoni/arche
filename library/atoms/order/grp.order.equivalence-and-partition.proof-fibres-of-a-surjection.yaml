@@ -37,11 +37,18 @@ annotations:
 requires:
 - atom: grp.order.kernel-of-a-map
   capability: apply
-  reason: The kernel of a surjection has its nonempty fibres as classes, and a quotient projection recovers
-    its defining relation.
+  reason: The kernel of a surjection has its nonempty fibres as classes, and a quotient projection recovers its
+    defining relation.
 - atom: grp.order.classes-equal-or-disjoint
   capability: apply
   reason: The fibre of the quotient projection over a class is that class itself.
 - atom: grp.order.partition
   capability: apply
   reason: Every point maps to its unique block and every nonempty block is in the image.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/PartitionsAndCounting.lean
+  declaration: Arche.Lessons.GroupProofs.Order.PartitionsAndCounting.equivalence_partition_correspondence
+  scope: 'The whole claim for any set, empty or not, with the two constructions given as mutually inverse bijections.
+    It follows the three steps: the fibres of a surjection are a partition and are the classes of its kernel; this
+    is applied to the map sending a point to its block and to the projection onto the classes; the two maps agree
+    for the partition into classes.'

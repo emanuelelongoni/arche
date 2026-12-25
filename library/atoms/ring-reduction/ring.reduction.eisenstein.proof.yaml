@@ -38,6 +38,18 @@ references:
 - A.p310-313.eisenstein.proof
 - arche.reduction.eisenstein-degrees
 - ring.reduction.false-eisenstein-full-degree
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: All coefficients are reduced modulo the prime ideal P. Of f only the top term is left, so both factors
+    become single terms with a positive power of x, and both constant terms lie in P.
+  distance: 1
+  span: whole
+- atom: tech.choose-an-extremal-object
+  citation: The lowest and the highest exponents that occur in the two reduced factors are taken. Their products
+    cannot cancel, and since only xⁿ is left, lowest and highest must agree in each factor.
+  distance: 2
+  span:
+  - terms
 requires:
 - atom: ring.spec.prime
   capability: apply

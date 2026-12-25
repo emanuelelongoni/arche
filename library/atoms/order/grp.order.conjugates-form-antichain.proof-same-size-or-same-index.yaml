@@ -30,8 +30,8 @@ annotations:
   uses_note:
   - '[[grp.cosets.index-multiplicative]].'
   packaging:
-  - 'Direct, in two cases. The move is [[tech.compare-sizes-to-force-equality]]: prove only an inclusion,
-    and let a count give the rest.'
+  - 'Direct, in two cases. The move is [[tech.compare-sizes-to-force-equality]]: prove only an inclusion, and let
+    a count give the rest.'
 requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
@@ -39,3 +39,10 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: A contained conjugate of the same finite ambient index has index one in H.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ConjugatesAndSubsetRelations.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ConjugatesAndSubsetRelations.conjugates_same_size_or_index
+  scope: The whole claim for a subgroup H that is finite or of finite index in any group, with the incomparability
+    of distinct conjugates. As in the prose, conjugation maps H onto the conjugate K and the left cosets of H bijectively
+    onto those of K, so the sizes and the indices agree; the finite count, or the multiplicativity of the index,
+    which is cited and comes from Mathlib, forces K = H.

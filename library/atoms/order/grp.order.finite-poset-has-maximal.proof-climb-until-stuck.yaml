@@ -34,8 +34,8 @@ annotations:
   uses_note:
   - '[[grp.order.poset]], [[grp.order.extremal-elements]].'
   packaging:
-  - 'Direct: a construction that is shown to terminate. It makes at most $n - 1$ choices, so no choice
-    principle is needed.'
+  - 'Direct: a construction that is shown to terminate. It makes at most $n - 1$ choices, so no choice principle
+    is needed.'
 requires:
 - atom: grp.order.extremal-elements
   capability: apply
@@ -43,3 +43,9 @@ requires:
 - atom: grp.order.poset
   capability: apply
   reason: Transitivity and antisymmetry force the strict chain to use distinct elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/FinitePosets.lean
+  declaration: Arche.Lessons.GroupProofs.Order.FinitePosets.maximal_by_climbing
+  scope: A maximal element above each x in a finite poset, and both consequences, on minimal elements and on a unique
+    maximal element. The climb of the prose is an explicit iteration, shown to stop at a maximal element after fewer
+    than n steps because its elements are distinct. The remark that finiteness is needed is left out.

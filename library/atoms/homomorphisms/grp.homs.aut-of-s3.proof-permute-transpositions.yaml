@@ -34,11 +34,22 @@ annotations:
   - '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
   packaging:
   - 'Direct: an upper bound by a faithful action, a lower bound by inner automorphisms.'
+techniques:
+- atom: tech.let-the-group-act
+  citation: The automorphisms of $S_3$ act on its three transpositions. Only the identity fixes all three, because
+    they generate $S_3$, so there are at most 3! = 6 automorphisms.
+  distance: 1
+  span: whole
+- atom: tech.compare-sizes-to-force-equality
+  citation: The 6 conjugations lie inside the group of automorphisms of $S_3$, which has at most 6 elements. So
+    the conjugations are all of it.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.zoo.s3
   capability: apply
-  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action
-    of conjugation on their labels.
+  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action of conjugation
+    on their labels.
 - atom: grp.homs.automorphisms-permute-classes
   capability: apply
   reason: Use preservation of element orders to get a permutation of the three transpositions.
@@ -48,3 +59,10 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Use the trivial centre to obtain six distinct conjugations and identify S3 with them.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsAndClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsAndClasses.aut_S₃_by_transpositions
+  scope: The same statement as for the other proof. An automorphism permutes the three transpositions, this gives
+    an injective homomorphism into a symmetric group of order 6, and the six conjugations are different because
+    each non-identity permutation moves some transposition by the relabelling rule. The finite facts about S₃ are
+    checked by computation.

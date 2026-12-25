@@ -52,8 +52,8 @@ references:
 - grp.foundations.order-of-element
 annotations:
   uses_note:
-  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
-    [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
+  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]],
+    [[grp.cosets.set-product]].'
   packaging:
   - Direct; induction on $k \ge 0$ in part 3.
 requires:
@@ -66,3 +66,10 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Recovers order from the exponents giving the identity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugationOfElements.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugationOfElements.conjugation_preserves_structure
+  scope: 'All seven parts for an arbitrary group, and that conjugation is an automorphism. Part 4 says that one
+    element has finite order exactly when the other has, and that the orders are equal. The proof follows the order
+    of the prose: part 6 before part 1, cancellation of the inner factors, induction for powers with nonnegative
+    exponent and inverses for negative ones, comparison of the exponents that give the identity, then subsets.'

@@ -86,6 +86,14 @@ annotations:
   - '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
   packaging:
   - 'Direct: a partition into equal pieces.'
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: With each element $s$ the set $S$ contains the whole right coset $Ks$ of its stabiliser $K$. These cosets
+    are disjoint and all have $|K|$ elements, so $|K|$ divides $|S|$.
+  distance: 1
+  span:
+  - s2
+  - s4
 requires:
 - atom: grp.actions.stabiliser-of-subset-under-translation
   capability: read

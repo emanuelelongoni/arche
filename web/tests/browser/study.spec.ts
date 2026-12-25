@@ -295,10 +295,12 @@ test("a file that is not a copy changes nothing and says so", async ({ page }) =
 test("the front page is light, and the map with its list is complete", async ({ page }) => {
   expect((await (await page.goto("/"))!.body()).length).toBeLessThan(60_000);
   const home = await page.goto("/map");
-  // It once carried every statement of every reading, in a list that nobody saw: 4 MB.
-  expect((await home!.body()).length).toBeLessThan(600_000);
   await expect(page.locator("canvas").first()).toBeVisible();
-  expect(await page.locator('.listing a[href^="/read/"]').count()).toBeGreaterThan(100);
+  const readings = await page.locator('.listing a[href^="/read/"]').count();
+  expect(readings).toBeGreaterThan(100);
+  // It once carried every statement of every reading, in a list that nobody saw: 4 MB. It grows with the library,
+  // so the limit is for each reading: 1.5 KB in December 2026.
+  expect((await home!.body()).length / readings).toBeLessThan(2_000);
 });
 
 test("what is written just before the page is loaded again is kept, also if the database never got it", async ({ page }) => {

@@ -50,8 +50,9 @@ references:
 - grp.products.crt
 annotations:
   uses_note:
-  - Step 1 of the commuting-first proof, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]], [[grp.cosets.product-formula]],
-    [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]], [[grp.products.crt]].
+  - Step 1 of the commuting-first proof, [[grp.abelian.primary-decomposition]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.cosets.product-formula]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.finite-poset-has-maximal]],
+    [[grp.products.crt]].
   packaging:
   - Contradiction inside, then induction on the number of primes.
 proves: grp.order.ore-locally-cyclic-finite-only-if
@@ -71,12 +72,19 @@ requires:
   reason: Their intersection has index p squared, producing a quotient with three order-p subgroups.
 - atom: grp.order.correspondence-lattice-isomorphism
   capability: apply
-  reason: The quotient subgroup lattice is an interval of the original subgroup lattice and must remain
-    distributive.
+  reason: The quotient subgroup lattice is an interval of the original subgroup lattice and must remain distributive.
 - atom: grp.order.finite-poset-has-maximal
   capability: apply
-  reason: Any proper cyclic subgroup lies in a maximal subgroup, so outside the unique maximal subgroup
-    an element generates the group.
+  reason: Any proper cyclic subgroup lies in a maximal subgroup, so outside the unique maximal subgroup an element
+    generates the group.
 - atom: grp.products.crt
   capability: apply
   reason: A finite product of cyclic groups of pairwise coprime orders is cyclic.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/OreDistributive.lean
+  declaration: Arche.Lessons.GroupProofs.Order.OreDistributive.finite_case_through_the_primary_parts
+  scope: A finite group with a distributive subgroup lattice is cyclic. As in the prose, commutativity comes from
+    Step 1 of the second proof, two maximal subgroups of a primary part would give a quotient of order p squared
+    with three subgroups of order p, and an element outside the only maximal subgroup generates the part. The primary
+    parts are the Sylow subgroups, and instead of the direct product decomposition the generators are multiplied
+    one prime at a time and the order of the product is compared with the order of the group.

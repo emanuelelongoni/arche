@@ -1,0 +1,32 @@
+id: nt.places.symbol-extension
+kind: statement
+cluster: nt-places
+status: draft
+title: A conic is a question about an extension of groups
+gist: The equation z² = ax² + by² has a solution other than zero exactly if a certain group over the group with
+  two elements splits.
+body: |-
+  Let $k$ be a field with $1+1\ne0$, and let $a,b\in k$ be different from $0$. Let $L=k[X]/(X^2-a)$, let $\alpha$ be the class of $X$, and let $\overline{z+x\alpha}=z-x\alpha$. Then $N(c)=c\bar c\in k$, and $N(z+x\alpha)=z^2-ax^2$. Let $L^\times$ be the group of units of $L$.
+
+  (a) On the set $E_b=L^\times\times\{0,1\}$ the rule
+  $$(c,i)(d,j)=\begin{cases}(cd,\,j)&\text{for }i=0,\\(c\bar d,\,1)&\text{for }i=1,\ j=0,\\(c\bar d\,b,\,0)&\text{for }i=j=1\end{cases}$$
+  defines a group. It contains $L^\times$, as the set of all $(c,0)$, as a normal subgroup of index $2$.
+
+  (b) There is a homomorphism $\sigma$ from the group $\{0,1\}$ with two elements to $E_b$ such that $\sigma(1)=(c,1)$ for some $c$, if and only if $z^2=ax^2+by^2$ has a solution $(x,y,z)\ne(0,0,0)$ in $k$.
+
+  (c) Let $k=\mathbb Q$. The extension $E_b$ splits in the sense of (b) if and only if the extension formed with the same $a,b$ over $\mathbb Q_v$ splits for every place $v$.
+source:
+  path: docs/proposals/levels/designs/hasse.yaml
+  original: true
+references: []
+requires:
+- atom: grp.extensions.section
+  capability: read
+  reason: It says what a section is and when an extension splits.
+- atom: nt.places.everywhere
+  capability: read
+  reason: Part (c) speaks of all places.
+relations:
+- relation: specialises
+  target: grp.extensions.h2-of-cyclic
+  reason: The class of the extension is that of b modulo the norms.

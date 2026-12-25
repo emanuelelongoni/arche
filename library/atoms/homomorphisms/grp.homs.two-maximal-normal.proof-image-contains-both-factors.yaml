@@ -14,11 +14,11 @@ source:
   last: 344
 cited_uses:
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
-    homomorphism $\varphi$ from the element-solving proof.'
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
+    $\varphi$ from the element-solving proof.'
 - atom: grp.homs.restriction-of-projection
-  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
-    homomorphism $\varphi$ from the element-solving proof.'
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
+    $\varphi$ from the element-solving proof.'
 proves: grp.homs.quotient-by-intersection-of-normal-factors
 scope_review: reconciled
 references:
@@ -26,18 +26,24 @@ references:
 - grp.homs.restriction-of-projection
 annotations:
   uses_note:
-  - '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism
-    $\varphi$ from the element-solving proof.'
+  - '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the homomorphism $\varphi$
+    from the element-solving proof.'
   packaging:
   - Direct.
 requires:
 - atom: grp.homs.restriction-of-projection
   capability: apply
-  reason: Use every quotient coset's representative in the other factor to place each coordinate factor inside
-    the image.
+  reason: Use every quotient coset's representative in the other factor to place each coordinate factor inside the
+    image.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: Use closure of the image under multiplication to reach all pairs from the two coordinate factors.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Deduce the product isomorphism from surjectivity and the kernel computed in the common argument.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/MaximalNormalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.MaximalNormalSubgroups.quotient_by_intersection
+  scope: 'For normal subgroups M and N whose set product is G, there is an isomorphism from G/(M ∩ N) to G/M × G/N
+    that sends the coset of g to the pair of its cosets. Surjectivity is proved as in the prose: the image contains
+    both factors and is closed under products. The first isomorphism theorem is Mathlib''s.'

@@ -42,6 +42,12 @@ annotations:
     It is the case of the family of subgroups in [[grp.order.intersection-structure]].'
   packaging:
   - Direct; the supremum is defined from above, as an intersection.
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: 'An intersection of subgroups is a subgroup. So the smallest subgroup containing all $H_i$ exists: it
+    is the intersection of all subgroups that contain them.'
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
@@ -52,3 +58,10 @@ requires:
 - atom: grp.order.complete-lattice
   capability: apply
   reason: Having arbitrary infima implies completeness and identifies the empty join with the least subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/SubgroupLatticeAndProducts.lean
+  declaration: Arche.Lessons.GroupProofs.Order.SubgroupLatticeAndProducts.subgroups_are_intersection_closed
+  scope: The same theorem as in the other proof, for every group and every family of subgroups. Infima are intersections,
+    the supremum is the intersection of all upper bounds, and this is shown to be the generated subgroup; the least
+    and greatest elements come from the empty family. The closing remark that suprema of subgroups are usually not
+    unions refers to another atom and is left out.

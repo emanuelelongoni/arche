@@ -1,0 +1,53 @@
+id: top.finite.eg-margins
+kind: example
+cluster: top-finite
+status: draft
+title: Margins that shrink, and one that serves everywhere
+gist: On the unit interval the margins of the single points have no positive lower bound, and still the ball of
+  radius one twentieth around every point fits into one of the given sets.
+body: |-
+  Let $X=[0,1]$ with the usual distance. In $X$ let $U_0=[0,\tfrac1{10})$, and for $0<x\le1$ let $U_x$ be the set of all $y\in X$ with $0<y<2x$. These sets are open in $X$, and $x\in U_x$ for each $x$. So they cover $X$.
+
+  *The own margins*
+
+  For $x>0$ the ball of radius $x$ around $x$ lies in $U_x$, and no larger ball does, since a larger one contains $0$. So the point $x$ has the margin $x$ in its own set. The margins of the points $\frac1{1000},\frac1{1000000},\dots$ in their own sets tend to $0$.
+
+  *One margin for all*
+
+  For every $x\in X$ the ball of radius $\frac1{20}$ around $x$ lies in one of the sets. If $x\ge\frac1{20}$, it lies in the ball of radius $x$ around $x$, hence in $U_x$. If $x<\frac1{20}$, all its points are smaller than $\frac1{20}+\frac1{20}=\frac1{10}$, so it lies in $U_0$. The small points do not use their own sets.
+
+  *No larger margin serves*
+
+  Let $\delta>\frac1{20}$. The ball of radius $\delta$ around $\frac1{20}$ contains $0$. So the only set of the family that could contain it is $U_0$. But it also contains points that are larger than $\frac1{10}$ or equal to it, and these do not lie in $U_0$.
+
+  *Why finitely many sets do not settle it at once*
+
+  The two sets $U_0$ and $U_1$ cover $X$. In $U_0$ the point $0$ has the margin $\frac1{10}$, and in $U_1$ the point $1$ has the margin $1$. The smaller of these two numbers is $\frac1{10}$, and this is too large. A point near the end of $U_0$ is covered by $U_0$ but has little room there.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.lebesgue-number
+  capability: recognise
+  reason: The example computes the largest number that the theorem promises.
+relations:
+- relation: illuminates
+  target: top.compact.lebesgue-number
+  reason: A covering of the unit interval for which the best number is one twentieth.
+parts:
+- id: the-own-margins
+  title: The own margins
+- id: one-margin-for-all
+  title: One margin for all
+- id: no-larger-margin-serves
+  title: No larger margin serves
+- id: why-finitely-many-sets-do-not-settle-it-at-once
+  title: Why finitely many sets do not settle it at once
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Induction.lean
+  declaration: Arche.Lessons.Next.N4Finite.Induction.margins
+  scope: 'All four sections, for the subspace [0,1] of the line: the sets are open and cover, the margin of x >
+    0 in its own set is exactly x and these margins tend to 0 along 1/1000, 1/1000000, ..., 1/20 is the largest
+    number that serves for all points, with the point 1/20 as the obstacle, and the two sets at 0 and 1 cover with
+    the margins 1/10 and 1, where 1/10 is too large.'

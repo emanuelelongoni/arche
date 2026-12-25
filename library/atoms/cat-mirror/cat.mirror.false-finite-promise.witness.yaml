@@ -1,0 +1,59 @@
+id: cat.mirror.false-finite-promise.witness
+kind: witness
+cluster: cat-mirror
+status: draft
+title: A number that is none of the numbers
+gist: An ultrafilter that contains all sets with finite complement answers every question about natural numbers
+  consistently and belongs to no number.
+body: |-
+  *The example*
+
+  *Step 1.* There is a family $F$ of subsets of $\mathbb N$ that contains every set with finite complement, does not contain $\varnothing$, contains with two sets their intersection and with a set every larger one, and contains for each $V\subseteq\mathbb N$ exactly one of $V$ and $\mathbb N\setminus V$. The sets with finite complement form a filter, and by [[logic.models.boolean-ultrafilter]] it is contained in an ultrafilter. Two sets that are complements of each other cannot both be in $F$, because their intersection is empty. Let $X=\{\ast\}$ and $Y=\mathbb N$, and put $h(V)=X$ if $V\in F$ and $h(V)=\varnothing$ otherwise.
+
+  *The argument*
+
+  *Step 2.* The map $h$ respects intersections, unions and complements. For complements this says that exactly one of $V$ and $\mathbb N\setminus V$ is in $F$. If $V\cap W\in F$, then the larger sets $V$ and $W$ are in $F$, and the converse is a property of $F$. So $h(V\cap W)=h(V)\cap h(W)$. The rule for unions follows, because $V\cup W$ is the complement of the intersection of the complements.
+
+  *Step 3.* There is no function $u:X\to\mathbb N$ with $h(V)=u^{-1}(V)$ for all $V$. Let $u(\ast)=n$. Then $u^{-1}(\mathbb N\setminus\{n\})=\varnothing$. But the complement of $\mathbb N\setminus\{n\}$ is finite, so this set is in $F$ and $h(\mathbb N\setminus\{n\})=X$. $\blacksquare$
+
+  *Remarks*
+
+  The union of the sets $\{n\}$ is $\mathbb N$, and $h(\{n\})=\varnothing$ for every $n$, although $h(\mathbb N)=X$. So $h$ does not respect this infinite union. That an ultrafilter of this kind exists depends on a form of the axiom of choice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.mirror.false-finite-promise
+requires:
+- atom: logic.models.boolean-ultrafilter
+  capability: apply
+  reason: A filter in an algebra of sets is contained in an ultrafilter.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a family $F$ of subsets of $\mathbb N$ that contains every set with finite complement, does not
+    contain $\varnothing$, contains with two sets their intersection and with a set every larger one, and contains
+    for each $V\subseteq\mathbb N$ exactly one of $V$ and $\mathbb N\setminus V$.
+  title: The map
+- id: s2
+  output: The map $h$ respects intersections, unions and complements.
+  title: It respects the three operations
+  after:
+  - s1
+- id: s3
+  output: There is no function $u:X\to\mathbb N$ with $h(V)=u^{-1}(V)$ for all $V$.
+  title: No function gives it
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/Promise.lean
+  declaration: Arche.Lessons.Next.N6Mirror.Promise.finitePromise
+  scope: The family F from the certified theorem logic.models.boolean-ultrafilter, the map h, the three rules, and
+    the proof that no function gives h, step by step as in the prose. The remark on the infinite union is included,
+    and also the sentence of the claim that it is true for finite Y. The remark on the axiom of choice is not formalised.

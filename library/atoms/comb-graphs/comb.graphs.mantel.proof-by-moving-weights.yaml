@@ -40,6 +40,12 @@ hypotheses:
 - hypothesis: There are no triangles.
   used_in:
   - s2
+techniques:
+- atom: tech.deform-and-watch
+  citation: Begin with equal weights and move weight between vertices that are not neighbours. The sum of the products
+    along edges never falls, and at the end, on one vertex or one edge, it is at most $\frac14$.
+  distance: 3
+  span: whole
 lean:
   path: lean/Arche/Lessons/Graphs/Mantel.lean
   declaration: Arche.Lessons.Graphs.Mantel.weightsSharp

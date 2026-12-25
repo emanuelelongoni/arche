@@ -7,6 +7,15 @@ import Arche.Lessons.Next.N2Letters.OrderMatters
 import Arche.Lessons.Next.N2Letters.Rings
 import Arche.Lessons.Next.N2Letters.RowOfPoints
 import Arche.Lessons.Next.N2Letters.ShorterCord
+import Arche.Lessons.Next.N2Obey.Exponents
+import Arche.Lessons.Next.N2Obey.Hamilton
+import Arche.Lessons.Next.N2Obey.Klein
+import Arche.Lessons.Next.N2Obey.Lamps
+import Arche.Lessons.Next.N2Obey.NoOrderGiven
+import Arche.Lessons.Next.N2Obey.OddPowers
+import Arche.Lessons.Next.N2Obey.Seven
+import Arche.Lessons.Next.N2Obey.Shadowless
+import Arche.Lessons.Next.N2Obey.TraceOfCommutator
 import Arche.Lessons.Next.N2Renaming.FiveUnknowns
 import Arche.Lessons.Next.N2Renaming.NinePoints
 import Arche.Lessons.Next.N2Renaming.NoSign

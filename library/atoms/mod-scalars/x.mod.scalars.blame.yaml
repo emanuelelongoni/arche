@@ -1,0 +1,29 @@
+id: x.mod.scalars.blame
+kind: problem
+cluster: mod-scalars
+status: draft
+title: Find who is to blame
+gist: Find out from the quotient and the group above it for which moduli a subgroup loses elements, and name the
+  lost elements.
+body: |-
+  (a) Let $A\subseteq\mathbb Z^2$ be the subgroup of all multiples of $(2,4)$. For which $n\ge1$ is $A/nA\to\mathbb Z^2/n\mathbb Z^2$ injective? Name the elements that are lost for the other $n$.
+
+  (b) The same for the subgroup of all multiples of $(2,3)$.
+
+  (c) Let $B=\mathbb Z/4$ and $A=\{0,2\}$, and let $n=2$. The element $1+A$ of $B/A$ is killed by $2$. Is something lost? Compute both sides of part (a) of [[mod.scalars.lost]].
+
+  (d) Let $A$ be a subgroup of an abelian group $B$ such that for every $n\ge1$ the map $A/nA\to B/nB$ is injective. Must $B/A$ have no element of finite order other than $0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.lost
+  capability: apply
+  reason: Losses are read off the quotient.
+exercises:
+- atom: mod.scalars.lost
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

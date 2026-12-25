@@ -46,6 +46,7 @@ import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
+import Arche.Drills.Items.HundredBoxes
 import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange

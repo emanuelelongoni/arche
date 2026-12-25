@@ -1,0 +1,101 @@
+id: grp.permutations.aut-of-sn.proof-transpositions-by-orders-of-products
+kind: proof
+cluster: permutations
+status: draft
+title: The transpositions are recognised by the products of two of them
+gist: Two transpositions never have a product of order above 3, and outside degree 6 every other class of involutions
+  gives itself away, by a longer drawing or because the order 3 is missing.
+body: |-
+  *The idea*
+
+  An automorphism carries the class of transpositions to some class of elements of order $2$. How do we know that it is the same class? Multiply two of its elements. Two transpositions have a product of order at most $3$, whatever $n$ is. In every other class two elements can be chosen whose product has order $4$ or $5$, provided there is room to draw them. There is no room for the products of two disjoint transpositions in $S_4$, but there the order $3$ is missing. And there is no room for the products of three disjoint transpositions in $S_6$, where nothing is missing.
+
+  *The argument*
+
+  For $\sigma \in S_n$, $c_\sigma$ is the automorphism $x \mapsto \sigma x \sigma^{-1}$, and $c$ is the map $\sigma \mapsto c_\sigma$. For $1 \le k \le n/2$, $T_k$ is the set of products of $k$ disjoint transpositions. Let $\varphi$ be an automorphism of $S_n$, with $n \ne 6$.
+
+  *Step 1.* For $n \le 2$ the only automorphism is the identity map $c_e$. The group has at most two elements, and $\varphi$ fixes $e$, so it fixes the other element too. Let $n \ge 3$ in Steps 2 and 3.
+
+  *Step 2.* We have $\varphi(T_1) = T_1$. An automorphism carries a conjugacy class onto a conjugacy class and keeps the orders of the elements ([[grp.homs.automorphisms-permute-classes]]). So $\varphi(T_1) = T_k$ for some $k$. If $x, y \in T_1$, then $\varphi(x)\varphi(y) = \varphi(xy)$ has the same order as $xy$. So the orders of the products of two elements are the same for $T_k$ as for $T_1$: none is larger than $3$, and since $n \ge 3$ the order $3$ occurs. By [[grp.permutations.products-of-two-conjugate-involutions]] the first excludes every $k \ge 2$ except $(n, k) = (4, 2)$ and $(6, 3)$. In $T_2 \subset S_4$ the order $3$ does not occur, and $n = 6$ is excluded by hypothesis. So $k = 1$.
+
+  *Step 3.* The automorphism $\varphi$ is inner. It carries transpositions to transpositions, and by [[grp.permutations.automorphisms-preserving-transpositions]] such an automorphism is $c_\sigma$ for some $\sigma \in S_n$. With Step 1 this is part 1.
+
+  *Step 4.* Parts 2 and 3 hold. The map $c$ is a homomorphism from $S_n$ to $\mathrm{Aut}(S_n)$ whose kernel is the centre ([[grp.homs.conjugation-automorphism]]), and by part 1 it is onto. For $n \ne 2$ the centre is trivial ([[grp.permutations.centre-of-sn]]; for $n = 1$ the group is trivial). So $c$ is an isomorphism, $\mathrm{Aut}(S_n)$ has $n!$ elements, and $S_n$ is complete. For $n = 2$ the group $\mathrm{Aut}(S_2)$ has one element and $S_2$ has two, so $c$ is onto and not injective. $\blacksquare$
+
+  *Remarks*
+
+  In $S_6$ the argument cannot be repaired. The products of two elements of $T_3$ have the orders $1$, $2$ and $3$, just as those of two transpositions, and there is an automorphism that exchanges the two classes ([[grp.permutations.outer-automorphism-of-s6]]).
+
+  The theorem on automorphisms that preserve the transpositions is proved with the same tool: two different transpositions share a point exactly when their product has order $3$. So the whole theorem is read from the orders of products, and no class has to be counted.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+proves: grp.permutations.aut-of-sn
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Degrees 1 and 2
+  output: For $n \le 2$ the only automorphism is the identity map $c_e$.
+- id: s2
+  title: Multiply two elements of the class
+  output: We have $\varphi(T_1) = T_1$.
+- id: s3
+  title: The automorphism is inner
+  output: The automorphism $\varphi$ is inner.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The map from permutations to automorphisms
+  output: Parts 2 and 3 hold.
+  after:
+  - s3
+hypotheses:
+- hypothesis: n is not 6
+  used_in:
+  - s2
+  note: In degree 6 the products of three disjoint transpositions have pairwise products of the same orders as the
+    transpositions.
+- hypothesis: n is not 2 in part 2
+  used_in:
+  - s4
+  note: The centre must be trivial.
+requires:
+- atom: grp.permutations.products-of-two-conjugate-involutions
+  capability: apply
+  reason: It tells the class of transpositions apart from the other classes of involutions.
+- atom: grp.permutations.involution-class-sizes
+  capability: read
+  reason: Its first part says that the sets T_k are the conjugacy classes of elements of order 2; the sizes are
+    not used.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The image of the class of transpositions is a class of elements of order 2.
+- atom: grp.permutations.automorphisms-preserving-transpositions
+  capability: apply
+  reason: An automorphism that carries transpositions to transpositions is a conjugation.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation is a homomorphism whose kernel is the centre.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The centre is trivial for n at least 3.
+- atom: grp.permutations.complete-group
+  capability: apply
+  reason: Part 2 checks the two conditions of the definition.
+lean:
+  path: lean/Arche/Lessons/Permutations/AutByOrdersOfProducts.lean
+  declaration: Arche.Lessons.Permutations.AutByOrdersOfProducts.byOrdersOfProducts
+  scope: 'Parts 1 to 3 for Perm (Fin n) and every n other than 6, n = 0 included. Step 2 is the theorem transpositionsKept:
+    the image of T_1 is some T_k, the orders of the products of two elements are the same, and parts (a) to (c)
+    of the theorem on products of two involutions leave k = 1; no class size is used. The small degrees, the theorem
+    on automorphisms that preserve the transpositions and the passage to parts 2 and 3 are taken from AutOfSn.lean.
+    In part 2 completeness is stated as trivial centre together with part 1. The remarks on degree 6 are not part
+    of the declaration.'

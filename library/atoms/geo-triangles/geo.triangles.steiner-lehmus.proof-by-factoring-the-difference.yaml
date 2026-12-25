@@ -1,0 +1,85 @@
+id: geo.triangles.steiner-lehmus.proof-by-factoring-the-difference
+kind: proof
+cluster: geo-triangles
+status: draft
+title: The difference of the squares contains the difference of the sides
+gist: The difference of the squared bisectors is the difference of the two sides times a factor that is positive,
+  so both have the same sign.
+body: |-
+  *The idea*
+
+  If $a = b$, the two bisectors are equal. So $w_A^2 - w_B^2$, as an expression in the sides, is zero for $a = b$ and must contain the factor $b - a$. The theorem says that nothing else in it can be zero. So let us look at what else there is.
+
+  *The argument*
+
+  *Step 1.* The formula (a) holds. The vectors $b(B-A)$ and $c(C-A)$ have the same length $bc$. So their sum has the direction of the bisector, which ends in the point $\frac{bB+cC}{b+c}$ of the side $BC$. With $2\langle B-A, C-A\rangle = b^2+c^2-a^2$ this gives
+
+  $$w_A^2=\frac{bc\,\bigl((b+c)^2-a^2\bigr)}{(b+c)^2} .$$
+
+  *Step 2.* We have
+
+  $$w_A^2-w_B^2=(b-a)\cdot\frac{c\,(a+b+c)\,Q}{(a+c)^2(b+c)^2},\qquad Q=ab(a+b)+3abc+(a+b)c^2+c^3 .$$
+
+  Since $(b+c)^2-a^2=(a+b+c)(b+c-a)$, and in the same way for the other bisector, $c\,(a+b+c)$ is a common factor. What remains is
+
+  $$\frac{b(b+c-a)}{(b+c)^2}-\frac{a(a+c-b)}{(a+c)^2}
+  =\frac{b(b+c-a)(a+c)^2-a(a+c-b)(b+c)^2}{(a+c)^2(b+c)^2} .$$
+
+  The numerator changes its sign if $a$ and $b$ are exchanged, so it is divisible by $b-a$. Multiplying out shows that it is $(b-a)\,Q$.
+
+  *Step 3.* The numbers $w_A-w_B$ and $b-a$ have the same sign, or both are $0$. The sides are positive, and $Q$ is a sum of products of them. So the fraction in Step 2 is positive. And $w_A^2-w_B^2$ has the sign of $w_A-w_B$, because $w_A+w_B>0$. This is (b), and it is the theorem of Steiner and Lehmus. $\blacksquare$
+
+  *Remarks*
+
+  *The one thing that is not algebra.* The formulas in Steps 1 and 2 are identities. They hold for all numbers for which the denominators are not zero. The signs of the numbers are used twice: in Step 1 to know that the formula belongs to the bisector inside the triangle, and in Step 3 to conclude. This cannot be avoided. Write $-c$ in the place of $c$. The formula in Step 1 becomes
+
+  $$\frac{bc\,\bigl(a^2-(b-c)^2\bigr)}{(b-c)^2} ,$$
+
+  the square of the length of the *exterior* bisector at $A$, and in the same way for $B$. So the identity in Step 2 is a statement about exterior bisectors as well. But $Q$ with $-c$ in the place of $c$ can be zero, and there are triangles with two equal exterior bisectors and three different sides ([[geo.triangles.false-exterior-bisectors.witness]]). An argument that used only identities would prove the theorem for exterior bisectors too, where it is false.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+proves: geo.triangles.steiner-lehmus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Compute the length of a bisector
+  output: The formula (a) holds.
+- id: s2
+  title: Factor the difference
+  output: $w_A^2-w_B^2=(b-a)\cdot\frac{c\,(a+b+c)\,Q}{(a+c)^2(b+c)^2}$ with $Q=ab(a+b)+3abc+(a+b)c^2+c^3$.
+  after:
+  - s1
+- id: s3
+  title: Read the sign
+  output: The numbers $w_A-w_B$ and $b-a$ have the same sign, or both are $0$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+  - s3
+  note: The sides and the bisectors have positive lengths.
+- hypothesis: $w_A=w_B$ in the last claim.
+  used_in:
+  - s3
+requires:
+- atom: geo.triangles.steiner-lehmus
+  capability: read
+  reason: Know which bisector ends on which side.
+lean:
+  path: lean/Arche/Lessons/Triangles/SteinerLehmusFactor.lean
+  declaration: Arche.Lessons.Triangles.SteinerLehmusFactor.steiner_lehmus
+  scope: (a), the identity of Step 2, the equality of the signs of w_A-w_B and b-a, (b) and the theorem of Steiner
+    and Lehmus, in every real inner product space, so in the plane. Step 1 is taken from the certificate of the
+    other proof; then, as in the prose, the common factor c(a+b+c) is taken out, the numerator is (b-a)Q, and the
+    sign is read off for all three cases at once. The identity is proved for all real numbers with a+c and b+c not
+    zero. The remark on exterior bisectors is certified in ExteriorBisectors.lean (exterior_identity).

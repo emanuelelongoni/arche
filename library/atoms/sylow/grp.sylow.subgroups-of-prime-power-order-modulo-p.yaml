@@ -1,0 +1,37 @@
+id: grp.sylow.subgroups-of-prime-power-order-modulo-p
+kind: statement
+cluster: sylow
+status: draft
+title: The number of subgroups of a given prime power order
+gist: In every finite group the subgroups of order a given power of p, if this power divides the order of the group,
+  are 1 modulo p in number.
+body: |-
+  Let $G$ be a finite group, $p$ a prime and $k \ge 0$ such that $p^k$ divides $|G|$. Let $s_k(G)$ be the number of subgroups of $G$ of order $p^k$. Then
+
+  $$s_k(G) \equiv 1 \pmod p .$$
+
+  In particular there is such a subgroup.
+
+  Several theorems are cases of this one. If $p^k$ is the full power of $p$ in $|G|$, it says that there are subgroups of this order and that their number is $1$ modulo $p$. By [[grp.sylow.maximal-has-full-order]] these are the Sylow $p$-subgroups. For $k = 1$ it gives Cauchy's theorem. If $|G|$ is itself a power of $p$, it is the count of [[grp.pgroups.counting-subgroups]].
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The order of a subgroup divides the order of the group, so the hypothesis on p^k is needed.
+relations:
+- relation: generalises
+  target: grp.sylow.number-is-one-modulo-p
+  reason: The full power of p gives the count of Sylow subgroups, since these are the subgroups of that order.
+- relation: generalises
+  target: grp.pgroups.counting-subgroups
+  reason: That theorem is the case of a group whose order is a power of p.
+- relation: generalises
+  target: grp.sylow.prime-power-subgroups
+  reason: A number that is 1 modulo p is not 0, so a subgroup of each such order exists; applied to a subgroup of order
+    p^n it also gives one inside that subgroup.
+- relation: generalises
+  target: grp.actions.cauchy
+  reason: The case k = 1 gives a subgroup of order p, and so an element of order p.

@@ -1,0 +1,40 @@
+id: grp.permutations.products-of-two-conjugate-involutions
+kind: statement
+cluster: permutations
+status: draft
+title: Products of two involutions of the same type
+gist: Among the classes of elements of order 2, the products of two members have orders at most 3 only for the transpositions
+  and for one class each in degrees 4 and 6.
+body: |-
+  Let $n \ge 2$. For $1 \le k \le n/2$ let $T_k$ be the set of products of $k$ disjoint transpositions in $S_n$. So $T_1$ is the set of transpositions.
+
+  (a) If $x, y \in T_1$, then $xy$ has order $1$, $2$ or $3$. Order $3$ occurs exactly when $n \ge 3$.
+
+  (b) If $k \ge 2$ and $(n, k)$ is neither $(4, 2)$ nor $(6, 3)$, then there are $x, y \in T_k$ such that $xy$ has order $4$ or $5$.
+
+  (c) For $n = 4$ the products of two elements of $T_2$ have the orders $1$ and $2$ and no others. For $n = 6$ the products of two elements of $T_3$ have the orders $1$, $2$ and $3$ and no others.
+
+  So the orders of such products tell the transpositions apart from every other class of elements of order $2$, except from the class $T_3$ in $S_6$.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.involution-class-sizes
+  capability: read
+  reason: Its first part says that the sets T_k are the conjugacy classes of elements of order 2.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a product is read from the lengths of its cycles.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.involution-class-sizes
+  reason: Both tell the transpositions apart from the other classes of involutions and both fail for the same class
+    in degree 6; one compares sizes, the other orders of products.
+lean:
+  path: lean/Arche/Lessons/Permutations/ProductsOfInvolutions.lean
+  declaration: Arche.Lessons.Permutations.ProductsOfInvolutions.productsOfTwoConjugateInvolutions
+  scope: 'Parts (a), (b) and (c) for all n ≥ 2 and all k, with T_k the set of permutations of Fin n whose cycle
+    type is k copies of 2. In (a) order 3 occurs exactly when n ≥ 3; in (c) the sets of orders are equal to {1,
+    2} and {1, 2, 3}. The closing sentence is included in this form: for k ≥ 2 the set of orders for T_k equals
+    that for the transpositions only if n = 6 and k = 3.'

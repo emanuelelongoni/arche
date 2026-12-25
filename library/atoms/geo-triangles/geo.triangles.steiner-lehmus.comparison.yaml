@@ -1,0 +1,45 @@
+id: geo.triangles.steiner-lehmus.comparison
+kind: comparison
+cluster: geo-triangles
+status: draft
+title: Two inequalities or one identity
+gist: One proof compares two terms at a time, and the other puts everything into one factor, which also shows why some
+  inequality is needed.
+body: |-
+  *What each proof does*
+
+  Both proofs start from the same formula for the length of a bisector. [[geo.triangles.steiner-lehmus.proof]] assumes $a<b$ and compares the squares of the bisectors: one has the larger first term, and less is subtracted from it. The case of equal bisectors then follows because neither $a<b$ nor $b<a$ is possible. This can be done without paper.
+
+  [[geo.triangles.steiner-lehmus.proof-by-factoring-the-difference]] makes no assumption about $a$ and $b$. It writes $w_A^2-w_B^2$ as $b-a$ times a positive number. The price is a multiplication that one would rather leave to a machine. The gain is that the three cases become one, and that one can see how much the bisectors differ.
+
+  *How they are related*
+
+  The two inequalities of the first proof are $bc>ac$ and $\frac b{(a+c)^2}>\frac a{(b+c)^2}$. Each of them is an identity with the factor $b-a$: the first difference is $(b-a)c$, and the second is $(b-a)$ times a positive fraction. Multiply the second by $abc$ and add the first: this is the second proof. So the first proof is the second one with the two summands kept apart, and it does not say what the sum is.
+
+  *Is there a proof without inequalities?*
+
+  People have long asked for a "direct" proof, one that starts from equal bisectors and arrives at equal sides. The second proof gives one answer. If the signs of the numbers are never used, the same argument applies to the exterior bisectors, and for them the claim is false ([[geo.triangles.false-exterior-bisectors]]). So every proof must at some place use something that is true for the angles of the triangle and false for the exterior angles.
+source:
+  path: docs/proposals/illuminating-proofs/README.md
+  original: true
+references: []
+compares:
+- geo.triangles.steiner-lehmus.proof
+- geo.triangles.steiner-lehmus.proof-by-factoring-the-difference
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: is-there-a-proof-without-inequalities
+  title: Is there a proof without inequalities?
+requires:
+- atom: geo.triangles.steiner-lehmus.proof
+  capability: read
+  reason: One of the two proofs compared.
+- atom: geo.triangles.steiner-lehmus.proof-by-factoring-the-difference
+  capability: read
+  reason: The other proof compared.
+- atom: geo.triangles.false-exterior-bisectors.witness
+  capability: read
+  reason: It shows that the claim fails for exterior bisectors.

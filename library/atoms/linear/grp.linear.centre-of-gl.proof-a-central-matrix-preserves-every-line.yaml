@@ -16,9 +16,9 @@ source:
   last: 213
 cited_uses:
 - atom: grp.linear.kernel-on-lines
-  citation: '[[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar,
-    whose proof does not use this theorem; the determinant of a triangular matrix; for statement 3, the
-    count in the transvection proof.'
+  citation: '[[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar, whose
+    proof does not use this theorem; the determinant of a triangular matrix; for statement 3, the count in the transvection
+    proof.'
 proves: grp.linear.centre-of-gl
 scope_review: reconciled
 references:
@@ -26,9 +26,9 @@ references:
 - grp.linear.line-fixing-matrices-are-scalars
 annotations:
   uses_note:
-  - '[[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar, whose
-    proof does not use this theorem; the determinant of a triangular matrix; for statement 3, the count
-    in the transvection proof.'
+  - '[[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar, whose proof
+    does not use this theorem; the determinant of a triangular matrix; for statement 3, the count in the transvection
+    proof.'
   packaging:
   - Direct.
 requires:
@@ -44,3 +44,11 @@ requires:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   capability: apply
   reason: Count the roots of unity in the finite-field special linear centre using a cyclic generator.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/Centre.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.Centre.byLines
+  scope: 'The same statement Centres for n >= 1. As in the atom: a non-zero v is extended to a basis, the map v_1
+    -> v_1, v_k -> v_k + v_{k-1} has determinant 1 and its fixed vectors are exactly the line of v, so a matrix
+    z commuting with SL_n(F) sends v into its own line, and by the certificate of line-fixing-matrices-are-scalars
+    z is scalar. What follows, which scalars lie in each group and the count over a finite field, is shared with
+    the proof by elementary matrices, as the atom refers to it.'

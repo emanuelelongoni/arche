@@ -24,33 +24,26 @@ source:
   last: 214
 cited_uses:
 - atom: grp.cosets.coset
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.index
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.foundations.subgroup
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.permutations.cycle
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.permutations.symmetric-group
-  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
-    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 references:
 - grp.cosets.coset
 - grp.cosets.index
@@ -61,14 +54,20 @@ references:
 - grp.permutations.symmetric-group
 annotations:
   uses_note:
-  - '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
-    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$), [[grp.foundations.subgroup]],
+    [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
   packaging:
   - Induction on $n$.
 proves: grp.permutations.order-of-sn
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Multiply the stabiliser order by the number of its cosets to obtain the
-    recursion.
+  reason: Multiply the stabiliser order by the number of its cosets to obtain the recursion.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/OrderOfSn.lean
+  declaration: Arche.Lessons.CertFour.PermSign.OrderOfSn.byCosets
+  scope: 'Statement: for n >= 1, Nat.card (Perm (Fin n)) = n!. Proof by induction from n = 1: H, the stabiliser
+    of the last point, is a subgroup; restriction with inverse the extension by a fixed point is an isomorphism
+    from H to the permutations of the other points, numbered by Fin n; the left cosets of H correspond to the images
+    of the last point, with the transposition (i n) for each i, so the index is n+1; Lagrange (Mathlib''s index
+    times order). Mathlib''s count of permutations is not used.'

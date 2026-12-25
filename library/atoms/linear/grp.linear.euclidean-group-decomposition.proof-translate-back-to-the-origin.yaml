@@ -58,8 +58,8 @@ annotations:
 requires:
 - atom: grp.linear.plane-isometry
   capability: apply
-  reason: Use the fact that translations and composites preserve distance to translate the image of the origin
-    back to zero.
+  reason: Use the fact that translations and composites preserve distance to translate the image of the origin back
+    to zero.
 - atom: grp.linear.o2-rotations-and-reflections
   capability: apply
   reason: Identify the remaining map and its inverse as linear isometries fixing the origin.
@@ -69,3 +69,13 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Check that the set of all isometries is a group by composing the inverses of the two parts.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/Decomposition.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.Decomposition.decomposition
+  scope: 'The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. States existence and uniqueness of the pair (a, s) with a = f(0) and s = t_{-a} f; part
+    1 (f is bijective and s⁻¹ t_{-a} is an isometry inverting it); part 2 as: E₂ is exactly the set of maps underlying
+    a subgroup of the permutations of the plane; part 3 likewise for Trans₂ and O₂, with trivial intersection and
+    E₂ = Trans₂ O₂; part 4 with the matrix of some Rot(θ) or Ref(φ). The proof translates f(0) back to 0, compares
+    values at 0 for uniqueness and inverts the two factors. It imports our certificate of the theorem on O₂ for
+    the inverse of s and its matrix. Nothing is left out.'

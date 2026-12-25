@@ -19,14 +19,14 @@ source:
   last: 293
 cited_uses:
 - atom: grp.permutations.cycle
-  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
-    lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the lemma that
+    a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
 - atom: grp.permutations.disjoint-permutations-commute.proof-check-pointwise
-  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
-    lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the lemma that
+    a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
 - atom: grp.permutations.sym-depends-only-on-cardinality
-  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
-    lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+  citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the lemma that
+    a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
 proves: grp.permutations.disjoint-permutations-commutation
 scope_review: reconciled
 references:
@@ -35,8 +35,8 @@ references:
 - grp.permutations.sym-depends-only-on-cardinality
 annotations:
   uses_note:
-  - '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the lemma that
-    a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
+  - '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the lemma that a permutation
+    maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
   packaging:
   - Direct; a case split on the point.
 requires:
@@ -46,3 +46,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: apply
   reason: Use the fixed points of the second permutation on the support of the first.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Disjoint.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Disjoint.conjugationFixesTheLabels
+  scope: 'For any type X and permutations σ, τ with disjoint supports: στ = τσ. The proof shows τστ⁻¹ = σ by evaluating
+    at τ(x), in the two cases x moved or fixed by σ, and then multiplies by τ.'

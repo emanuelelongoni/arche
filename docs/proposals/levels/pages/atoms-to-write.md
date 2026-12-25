@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-129 atoms that the proposed readings need and the library does not hold: 111 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+125 atoms that the proposed readings need and the library does not hold: 107 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-121 atoms.
+117 atoms.
 
 ### Groups
 
@@ -69,9 +69,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | The Schreier–Sims run for the group of the $2\times2\times2$ cube | What does a base with stabilisers say about the order? | One worked case the reader can follow by hand. |
 | definition | A building as a set of chambers with a distance in a Coxeter group | Which axioms does this pattern satisfy? | The question of the atlas "of which geometry is it the shadow" cannot be stated without it. |
 | statement | A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on a thick building gives a BN-pair | Which axioms does this pattern satisfy? | The answer. |
-| statement | The seventeen plane crystallographic groups up to isomorphism (with the point groups and the lattice types; classification proved for one point group in full) | How many patterns can fill the plane? | The library stops at the possible rotations. |
-| statement | Bieberbach's first theorem: a crystallographic group contains a lattice of translations of finite index | How many patterns can fill the plane? | Turns a pattern into an extension; joins this inquiry to cocycles. |
-| statement | A Coxeter group acts faithfully on its Tits cone, so every Coxeter group is linear | What does the element that turns everything over do? | The library proves the relations for finite groups; the infinite ones need this. |
 | statement | Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$ is onto | Does some congruence see every subgroup of finite index? | Needed for every statement about finite quotients of integer matrices. |
 | statement | The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite index that is not a congruence subgroup) | Does some congruence see every subgroup of finite index? | The surprise on which the inquiry turns; holds from free quotients already in the library. |
 | proof | $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$ | When are two simple groups the same? | `grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved. |
@@ -217,6 +214,5 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | The Legendre transform carries the Lagrangian equations to Hamilton's | What is phase space? | Both sides are held and the passage is not. |
-| statement | The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | Forms, spinors and Möbius maps are held; the example that joins them is absent. |
-| statement | Addition of velocities, time dilation and the reversed triangle inequality | What follows if light has the same speed for everyone? | The physical content. |
+| statement | The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent. |
 | definition | A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F = J$ | What does parallel transport measure? | The question of the inquiry. |

@@ -38,17 +38,13 @@ source:
   last: 214
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
-    not [[grp.free.reduced-words]].'
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not [[grp.free.reduced-words]].'
 - atom: grp.free.elementary-reduction
-  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
-    not [[grp.free.reduced-words]].'
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not [[grp.free.reduced-words]].'
 - atom: grp.free.reduced-words
-  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
-    not [[grp.free.reduced-words]].'
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not [[grp.free.reduced-words]].'
 - atom: grp.free.word
-  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
-    not [[grp.free.reduced-words]].'
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not [[grp.free.reduced-words]].'
 proves: grp.free.reduced-words-form-a-group
 scope_review: reconciled
 references:
@@ -58,26 +54,23 @@ references:
 - grp.free.word
 annotations:
   uses_note:
-  - '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not
-    [[grp.free.reduced-words]].'
+  - '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not [[grp.free.reduced-words]].'
   packaging:
   - 'Direct: transport of structure along an injective map into a group of permutations.'
 relations:
 - relation: same-idea-as
   target: grp.permutations.cayley
-  reason: Both realise a group as permutations of a set, each element acting by multiplication on the
-    left, and recover an element from the permutation; here the permutations of the set of reduced words
-    are defined before the group is known to exist, and an element is recovered as the image of the empty
-    word.
+  reason: Both realise a group as permutations of a set, each element acting by multiplication on the left, and
+    recover an element from the permutation; here the permutations of the set of reduced words are defined before
+    the group is known to exist, and an element is recovered as the image of the empty word.
 - relation: same-idea-as
   target: grp.free.reduced-words.proof-van-der-waerden-action
-  reason: Both let each letter permute the set of reduced words; that proof reads off the uniqueness of
-    the reduced form, this one also carries the group axioms across from the group of permutations.
+  reason: Both let each letter permute the set of reduced words; that proof reads off the uniqueness of the reduced
+    form, this one also carries the group axioms across from the group of permutations.
 requires:
 - atom: grp.free.elementary-reduction
   capability: apply
-  reason: Use the absence of inverse pairs to construct the prepending maps and check their cancellation
-    properties.
+  reason: Use the absence of inverse pairs to construct the prepending maps and check their cancellation properties.
 - atom: grp.free.reduction-order
   capability: apply
   reason: Use existence of a reduced word reached by deletion before proving its uniqueness.
@@ -90,3 +83,12 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Infer generation once every reduced word is a product of its letters.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/PermutationTransport.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.PermutationTransport.reduced_words_form_a_group
+  scope: 'All three statements for words over any set: the product of u and v is the only reduced word below the
+    concatenation uv, the axioms hold with the formal inverse as inverse, the product is the concatenation when
+    no inverse pair stands at the junction, and the letters of X generate the group. The proof follows the text:
+    the permutations of the letters, their invariance under deletion, the value u at the empty word, and the axioms
+    carried across by the injective map into the permutations, without the theorem on the uniqueness of the reduced
+    form. The closing remark appears as an injective homomorphism into the permutations of the set of reduced words.'

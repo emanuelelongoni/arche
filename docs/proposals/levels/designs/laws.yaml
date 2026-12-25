@@ -23,7 +23,7 @@ readings:
     needs:
       structures/named-operations: Signatures, algebras, homomorphisms and subalgebras.
     helps:
-      subgroups/generate: The powers of one element, as the values of the terms in one variable.
+      subgroups/generate: The elements that a set generates are the values of all terms at elements of the set. In a group these are the products of its elements and their inverses.
     atoms: [alg.laws.unique-reading, alg.laws.values]
     shows:
       terms: [alg.universal.variety]
@@ -58,7 +58,7 @@ readings:
       refutes: [alg.laws.false-implications]
     leads:
       varieties/why-isomorphism-theorems-hold-everywhere: Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
-      truth/why-consistent-theory-have-model: Sentences with "there is" and "not" survive less. There other constructions take the place of images.
+      truth/why-consistent-theory-have-model: 'Laws always have a model, for in the algebra with one element every law holds. With "not" one can write sentences that contradict each other. Then one must ask when there is a model, and the answer is: whenever no contradiction can be derived.'
     note: >-
       Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid.
       Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
@@ -85,7 +85,7 @@ readings:
       proofs: [alg.universal.free.proof, alg.laws.free-unique.proof, alg.laws.normal-forms.proof]
       examples: [alg.laws.eg-free]
     leads:
-      uniqueness/why-products-unique-what-sense: The same argument, there and back, for things described by maps into them.
+      uniqueness/why-products-unique-what-sense: A product is described by the maps into it, as a free algebra is by the maps out of it. So any two products of the same factors agree by exactly one isomorphism that respects the projections, and brackets do not matter.
     note: >-
       Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points
       $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.

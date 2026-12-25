@@ -23,8 +23,8 @@ Far more than one expects of it. Repeated division finds the greatest common div
    - *Afterwards the reader can* decide whether $ax + by = c$ has integer solutions, and list all of them from one
    - *Afterwards the reader can* explain why one solution can serve as origin and none is preferred
    - *Afterwards the reader can* find the largest amount that two kinds of coins cannot pay
-   - *Leads to* [What are the subgroups of the integers?](groups.md#cyclic): The numbers reached form a subgroup, and the same division shows that there are no other subgroups of the integers.
-   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): Solutions form a torsor there too. In both places a group of shifts carries any solution to any other, and the same theorem on torsors applies.
+   - *Leads to* [What are the subgroups of the integers?](groups.md#cyclic): The numbers $ax+by$ with integers $x$ and $y$ are the multiples of one number, the greatest common divisor of $a$ and $b$. Division with remainder shows the same for every subgroup of the integers: it consists of the multiples of one number.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): From any integer solution of $ax+by=c$ to any other there is exactly one shift by a solution of $ax+by=0$, as there is one vector between two points of a plane. But the midpoint of two integer solutions need not be an integer solution.
    - *Leads to* [What do the quotients in Euclid's algorithm know?](#approximations): The quotients, which are thrown away here, are the subject there.
    - *For the writer:* The torsor is met here for the first time by a reader who begins with numbers. Do not send the reader to the general definition, which speaks of actions. Say in one paragraph what the group is (the solutions with right side 0), what it does (it shifts solutions) and what "exactly one" means. The picture is the grid of integer points with the parallel lines $3x + 5y = c$: each line meets the grid in equally spaced points, and the coins are the part in the first quadrant. A second picture is the rectangle of 1071 by 462 cut into squares. Problem: x.nt.division.hundred. The proof on coins is the hardest of the page and may stand behind the picture, in which the symmetry is a half turn.
 2. **Why can a number not be factored in two ways?** **Exists:** `dev.nt.division.exponents.one-factorisation`. 4 atoms.
@@ -47,10 +47,10 @@ Far more than one expects of it. Repeated division finds the greatest common div
    - *Afterwards the reader can* put remainders for coprime moduli together
    - *Afterwards the reader can* show that $x^2 = 4y + 3$ and similar equations have no integer solution, by trying the few classes of a modulus that one can read off
    - *Needs* [Which numbers can be reached from two?](#division): Linear equations in integers, and Euclid's lemma.
-   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Multiplication by $c$ sends equally many classes to every class that it reaches. That is the reason for the number of solutions.
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The classes $x$ modulo $m$ with $cx=0$ form a subgroup. The solutions of $cx=b$, if there are any, form a coset of it. All cosets have the same size, so every $b$ that is reached has equally many solutions.
    - *Leads to* [When does a power return to 1?](#division): The right modulus for exponents.
-   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The same theorem for ideals of any ring, which contains this one.
-   - *Leads to* [When do blocks multiply?](groups.md#quotient-group): Classes can be multiplied here because of one line of algebra. For groups one asks which classes allow it.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): Two remainders modulo coprime numbers always belong to a common integer. In any ring, with ideals $I$ and $J$ in place of the moduli, remainders $r$ and $s$ belong to a common element exactly if $r-s$ lies in $I+J$.
+   - *Leads to* [When do blocks multiply?](groups.md#quotient-group): The remainder of a sum depends only on the remainders of the terms. If a group is cut into blocks, one can ask the same of products. It holds exactly if the blocks are the cosets of a subgroup whose left and right cosets agree.
    - *Leads to* [What do powers do modulo $n$?](#remainders): Equations of higher degree, looked at modulo $n$.
    - *For the writer:* The quotient is met here for a beginner in numbers: say that a class is a new object, and that a rule given by representatives must be checked once. The picture is the clock with $m$ points and the map $x \mapsto cx$ drawn as arrows: for $m = 15$ and $c = 6$ three arrows end at each point that is reached. The chosen proof of the Chinese remainder theorem calls the case of two moduli Theorem 1 and a fact on coprime numbers (E1): replace them by this: $x = x' + M't$ solves the last congruence exactly if $M't \equiv a_r - x'$ modulo $m_r$, and since $M'$ and $m_r$ are coprime, $t$ exists and is unique modulo $m_r$. Do the opening with numbers at once: the alternating sums give $3 \cdot 1$ on one side and 2 on the other, modulo 11. Problem: x.nt.division.endings, which prepares the ten-adic numbers.
 4. **When does a power return to 1?** **Exists:** `dev.grp.cosets.fermat-euler.what-powers-do`. 4 atoms.
@@ -89,7 +89,7 @@ Those that satisfy an equation with integer coefficients and leading coefficient
    - *Helped by* [Why does the sum of two roots satisfy an equation too?](fields.md#seen-from-below): The same matrices show that sums of algebraic numbers are algebraic and that sums of whole numbers are whole.
    - *Leads to* [What do ordinary integers know about a larger number?](#whole-numbers): The coefficients of the equation are ordinary integers that know a good deal about the number.
    - *Leads to* [How does one know that no whole number is missing?](#whole-numbers): A generator can miss whole numbers. How many?
-   - *Leads to* [What is an integral element?](rings.md#integral): The same condition for any commutative ring in place of the integers. Finitely generated modules replace the common denominator.
+   - *Leads to* [What is an integral element?](rings.md#integral): An element $x$ of a commutative ring is integral over a subring $A$ if a polynomial over $A$ with leading coefficient $1$ vanishes at it. The test is again a finite list containing $1$ that $x$ sends into its own combinations over $A$.
    - *Leads to* [Why is a root an integer or irrational?](#irrational): A whole number that is rational is an integer. For the root of an integer this is a proof of irrationality, and there it stands beside others.
    - *For the writer:* The page begins with the powers in nt.whole.eg-halves and gives the definition afterwards; the part of that example that rests on the two theorems comes after them. Whole number, algebraic integer and integral element are one notion, and the page says so once. An eigenvalue is recalled as a root of the characteristic polynomial. What the witness says about the index is a look ahead. The picture has two rows of points: in the plane with coordinates $x,y$ for $x+y\alpha$ the powers of $\varphi$ lie on the grid of integer points, and those of $\frac{1+\sqrt3}2$ leave every refinement of it. The quadratic fields are the first complete list, but the statement nt.ideals.integers names a number $\omega$ with the discriminant in it. On this page give the simple basis: $1,\sqrt d$ or, for $d\equiv1$ modulo 4, $1,\frac{1+\sqrt d}2$. Do not use the letters $N$ and $D$ yet. The proof of the powers uses that a subgroup of a grid $\mathbb Z^n$ has finitely many generators; state this as a fact with its link. That in some fields no generator reaches all whole numbers (nt.frobenius.false-monogenic) is worth a sentence with its link. Problem: x.nt.whole.angles.
 2. **What do ordinary integers know about a larger number?** **Exists:** `dev.nt.whole.norm.what-ordinary-integers-know`. 4 atoms.
@@ -102,10 +102,10 @@ Those that satisfy an equation with integer coefficients and leading coefficient
    - *Afterwards the reader can* say why the norm alone does not decide whether a number is whole, and what does
    - *Needs* [Which numbers deserve to be called whole?](#whole-numbers): The definition, and that the minimal polynomial of a whole number has integer coefficients.
    - *Needs* [What does a small field see in a larger one?](fields.md#seen-from-below): Multiplication by an element is a linear map, and degrees multiply.
-   - *Helped by* [Why are all volumes multiples of one?](linear.md#determinant): The determinant and why it turns products into products.
+   - *Helped by* [Why are all volumes multiples of one?](linear.md#determinant): The norm is a determinant. There every alternating multilinear function of $n$ columns is shown to be a multiple of the determinant. Applied to $\det(Ma_1,\dots,Ma_n)$ this gives $\det(MA)=\det M\cdot\det A$, and so norms multiply.
    - *Leads to* [How does one know that no whole number is missing?](#whole-numbers): The traces of all products form a matrix, and its determinant measures a basis.
    - *Leads to* [How many units?](#ideals): Which whole numbers have the norm 1 or $-1$? For real quadratic fields this leads to Pell's equation, or to the same equation with 4 in place of 1.
-   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): The images of a number are the eigenvalues of its matrix. There trace and determinant are read from eigenvalues for any operator.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): Multiplication by $\sqrt2$ on $\mathbb Q(\sqrt2)$ keeps no line over $\mathbb Q$, because the images $\sqrt2$ and $-\sqrt2$ are not rational. Over $\mathbb C$ its matrix has both as eigenvalues. There a quarter turn behaves in this way, over $\mathbb R$ and $\mathbb C$.
    - *Leads to* [Which triples are Pythagorean?](#diophantine): The numbers of norm 1 in the field of $i$ are the points with rational coordinates on the circle.
    - *For the writer:* The picture is the multiplication by $1+\sqrt2$ on the grid of the points $x+y\sqrt2$: the unit square becomes a parallelogram of the same area, turned over. For $2+\sqrt2$ the area is 2. The opening is $\mathbb Q(\sqrt[3]2)$; write the matrix out once. Put the matrix of nt.whole.eg-cubic-norm directly after the definition, the three images of $\sqrt[3]2$ before the theorem on homomorphisms, and the units last. The words determinant and trace are recalled in the margin: the determinant of a product is the product, a change of basis changes neither, and the characteristic polynomial is $\det(X-M)$. The statement on images speaks of homomorphisms of rings from a field to $\mathbb C$. Say that these are the ways to see the field inside the complex numbers, and show the three for $\sqrt[3]2$ first.
 3. **How does one know that no whole number is missing?** **Exists:** `dev.nt.whole.discriminant.have-we-found-all`. 4 atoms.
@@ -116,11 +116,11 @@ Those that satisfy an equation with integer coefficients and leading coefficient
    - *Afterwards the reader can* prove that a given list is an integral basis, or list the primes that can stand in a missing denominator
    - *Afterwards the reader can* carry out the search for missing numbers when only a few denominators are possible
    - *Needs* [What do ordinary integers know about a larger number?](#whole-numbers): The trace, the images in the complex numbers, and that the trace and the norm of a whole number are integers.
-   - *Helped by* [Which matrices are equivalent over the integers?](rings.md#pid-modules): The index of a subgroup of a grid is the absolute value of a determinant.
+   - *Helped by* [Which matrices are equivalent over the integers?](rings.md#pid-modules): A square integer matrix becomes diagonal if one changes the bases on both sides. If its determinant is not $0$, the columns generate a group of finite index in $\mathbb Z^n$, and this index is the product of the diagonal entries, up to the sign.
    - *Leads to* [What becomes of a prime number when i is admitted?](#whole-numbers): The primes that divide the discriminant are the exceptional ones.
    - *Leads to* [What are the integers of a field?](#ideals): The whole numbers as a lattice in a real space, whose volume is given by the discriminant.
    - *Leads to* [What is the Frobenius element of a prime?](#frobenius): One must know that a prime does not divide the index before one may read its splitting off a polynomial.
-   - *Leads to* [How is a form made diagonal?](linear.md#quadratic): The trace of a product is a symmetric bilinear form, and the discriminant is its determinant. There such forms are studied over a field, where only its class modulo squares matters.
+   - *Leads to* [How is a form made diagonal?](linear.md#quadratic): The trace of a product is a symmetric bilinear form, and the discriminant is its determinant. There each such form, over a field with $1+1\ne0$, gets a basis with $\operatorname{Tr}(b_ib_j)=0$ for $i\ne j$, as $1,\sqrt5$ is one for $\mathbb Q(\sqrt5)$.
    - *For the writer:* Order: the discriminant with the two bases for $\sqrt5$, parts (a) to (c) of nt.whole.trace-form, the integral basis, the index, and only then the discriminant of a polynomial with part (d). For the formula it is enough to say that $\prod f'(\alpha_i)$ can be calculated from the coefficients, and to do this for $X^3+pX+q$. The picture is the field of $\sqrt5$ drawn in the plane by its two images: the points $a+b\sqrt5$ form a grid, and the points $a+b\frac{1+\sqrt5}2$ a grid with half the area. The discriminants 20 and 5 are the squares of the two areas. For the proof of the basis draw how one coordinate with the fractional part $r$ makes a cell smaller by the factor $r$. Recall in the margin: the determinant of the powers of $n$ numbers (Vandermonde), the quotient of a group by a subgroup, and the theorems of Lagrange and Cauchy for finite abelian groups. Problems: x.nt.whole.cube-root-two, and x.nt.whole.cube-root-ten, which finishes the second example.
 4. **What becomes of a prime number when i is admitted?** **Exists:** `dev.nt.whole.gaussian-table.when-i-is-admitted`. 5 atoms.
    - *Answer:* It stays prime, or it splits into two different factors, or it is a unit times a square. The remainder modulo 4 decides, and 2 is the only prime of the third kind. A prime does not stay prime exactly if it is a sum of two squares. The Gaussian integers still factor in one way only, up to units, and so a question on sums of two squares becomes a question of choosing factors.
@@ -133,7 +133,7 @@ Those that satisfy an equation with integer coefficients and leading coefficient
    - *Needs* [Why can a number not be factored in two ways?](#division): Unique factorisation, and why it does not hold in every system of numbers.
    - *Needs* [When does a power return to 1?](#division): Wilson's theorem, which gives a square root of $-1$ modulo $p$.
    - *Leads to* [What does a prime split into if there is no number to divide it?](#whole-numbers): In other fields a prime can split although no number is a factor.
-   - *Leads to* [Which primes stay prime?](rings.md#gaussian): The proof with residue rings, and the other quadratic rings that allow division.
+   - *Leads to* [Which primes stay prime?](rings.md#gaussian): There the same primes are found by calculating with $a+bi$ modulo $p$. If $-1$ is not a square modulo $p$, one can divide by everything except $0$, and $p$ stays prime. For $\sqrt{-5}$ in place of $i$ one half of the argument fails.
    - *Leads to* [In how many ways?](#sums-squares): The count that is made here for 1105, for every number.
    - *Leads to* [When is a prime a sum of two squares?](#sums-squares): Six proofs that a prime of the form $4k+1$ is a sum of two squares.
    - *For the writer:* Unique factorisation comes from division with remainder, as for the integers: the nearest Gaussian integer to a quotient is at a distance less than 1. Say this in a paragraph, and draw it. As in the integers, the equation $\alpha x+\pi y=1$ shows that an element which cannot be split divides one factor of a product as soon as it divides the product. So the page uses only the word prime, and says that two numbers are associated if they differ by a factor $1,-1,i,-i$. The definition of Gaussian primes comes directly after the norm. The proof that a prime $4k+1$ is a sum of two squares rests on a small theorem (nt.squares.thue): for every $a$ there are $x,y$, not both 0, with $x\equiv ay$ and $x^2,y^2\le p$. Prove it on the page: there are more than $p$ pairs $(x,y)$ with $0\le x,y\le\sqrt p$, so two of them give the same class $x-ay$, and one subtracts. A square root of $-1$ modulo $p$ for $p=4k+1$ is $\left(\frac{p-1}2\right)!$, by Wilson's theorem. The proof of the table cites small theorems on Gaussian primes. On the page tell their reasons: a number whose norm is a prime number is a prime; a Gaussian prime divides the product of the prime factors of its norm, and so one of them; and $x+yi$ times a unit is $x-yi$ only if $x=0$, $y=0$ or $x=\pm y$, which a norm $p=4k+1$ excludes. The picture is the plane with the Gaussian primes, those over 5, 13 and 17 on circles. Problem: x.nt.whole.two-squares.
@@ -147,8 +147,8 @@ Those that satisfy an equation with integer coefficients and leading coefficient
    - *Afterwards the reader can* say why the polynomial $X^2-5$ gives a wrong answer for the prime 2
    - *Needs* [What becomes of a prime number when i is admitted?](#whole-numbers): The three things that can happen, for numbers.
    - *Needs* [How does one know that no whole number is missing?](#whole-numbers): Integral bases, and the primes that can divide the index.
-   - *Needs* [How does one adjoin a root?](rings.md#kill): The residue ring of the whole numbers modulo $p$ is a quotient of a ring of polynomials.
-   - *Helped by* [Which pairs of remainders occur?](rings.md#split-ring): Different factors modulo $p$ give a product of rings.
+   - *Needs* [How does one adjoin a root?](rings.md#kill): To calculate with the numbers $a+b\sqrt{-5}$ modulo $p$ is to calculate with polynomials over $\mathbb Z/p$ in which $X^2+5$ is put equal to zero. There one learns that this gives a field if the polynomial is irreducible.
+   - *Helped by* [Which pairs of remainders occur?](rings.md#split-ring): If $(p)=P\bar P$ with two different prime ideals, a number modulo $p$ is known by its remainders modulo $P$ and modulo $\bar P$, and every pair of remainders occurs. There this is proved for any two ideals whose sums give the whole ring.
    - *Leads to* [What becomes of a prime number?](#ideals): The ideals over a prime for all quadratic fields, and why ideals factor in one way only.
    - *Leads to* [How many classes of ideals are there?](#ideals): How far are the ideals from being generated by one number?
    - *Leads to* [Which numbers are squares?](#reciprocity): For a quadratic field the question is whether a given number is a square modulo $p$. Must one ask for each $p$ again?
@@ -171,7 +171,7 @@ A number can be given by a list of whole numbers that describe it better and bet
    - *Afterwards the reader can* say why there are exactly two expansions
    - *Afterwards the reader can* explain by transposed matrices what happens when the digits are read backwards
    - *Needs* [Which numbers can be reached from two?](#division): Euclid's algorithm, and that it finds the greatest common divisor as a combination.
-   - *Helped by* [Why are all volumes multiples of one?](linear.md#determinant): The determinant of a product of matrices, for matrices with two rows.
+   - *Helped by* [Why are all volumes multiples of one?](linear.md#determinant): The number $p_nq_{n-1}-p_{n-1}q_n$ is a determinant with two columns. Each new digit adds a multiple of one column to the other and exchanges the two. The first changes nothing and the second only the sign, so the value is always $1$ or $-1$.
    - *Leads to* [How can every number be given a name in whole numbers?](#approximations): What if the list of digits does not end?
    - *For the writer:* The picture is the rectangle cut into squares, with the digits written in the squares. For the backwards question draw the rectangle of 51 by 7. A matrix with two rows is used only as a rule to calculate with; recall the product and that the determinant of a product is the product of the determinants. The digits are called $c_1,c_2,\ldots$ in the first theorem, after the divisions, and $a_0,a_1,\ldots$ in the second; say so where one passes from one to the other. The use of the second expansion: $[2;3,7]$ gives $462\cdot7-1071\cdot3=21$, and $[2;3,6,1]$ has the last fraction but one $\frac{44}{19}$ and gives $1071\cdot19-462\cdot44=21$.
 2. **How can every number be given a name in whole numbers?** **Exists:** `dev.nt.approx.convergents.name-for-every-number`. 5 atoms.
@@ -201,9 +201,9 @@ A number can be given by a list of whole numbers that describe it better and bet
    - *Helped by* [How can every number be given a name in whole numbers?](#approximations): The same question for real numbers, which digits determine a number.
    - *Leads to* [What is a $p$-adic number?](#hasse): The field of $p$-adic numbers, and all ways to measure the size of a fraction.
    - *Leads to* [When does an approximate root become a root?](#hasse): The digit by digit solution, as a theorem on every polynomial.
-   - *Leads to* [What is a completion?](rings.md#completion): The same construction for a ring and an ideal in place of the integers and $p$. Power series are the case of a variable.
+   - *Leads to* [What is a completion?](rings.md#completion): A $p$-adic integer is a sequence of remainders modulo $p, p^2, p^3, \dots$ that fit together. With a commutative ring and the powers of an ideal in their place one gets a completion. For polynomials and the ideal of $x$ these are the power series.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two $p$-adic integers are close if many of their last digits agree. A set given by the last $n$ digits is open there, and so is its complement.
-   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): A number equal to its square takes a ring apart into two factors. In base ten the factors are the 2-adic and the 5-adic integers.
+   - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): In a commutative ring an element other than $0$ and $1$ that equals its square takes the ring apart into two factors. For digits in base ten $\ldots90625$ is such a number, and the factors are the 2-adic and the 5-adic integers.
    - *For the writer:* Calculate first, in base ten, as in school. The definition by remainders comes after the reader has seen why a rule for the last $n$ digits is enough: the last $n$ digits of a sum and of a product depend only on the last $n$ digits. The picture is the tree with $p$ branches at each point, whose endless paths are the $p$-adic integers; two numbers are close if their paths part late. For $x=p^vu$ with a unit $u$ the size $p^{-v}$ measures this, and it is defined in this way before any field is mentioned. Of the example on one third show the search for the digits, and check it by $3x=1$; the series is a look back once convergence is explained. The square root of 2 is found by hand, and the theorem on simple roots is named at the end, without its proof, as the general rule. The field $\mathbb Q_p$ comes last. Its definition by Cauchy sequences is told as a second way to the same numbers: the reader first sees that the last digits of $3,10,108,\ldots$ settle down, which is what a Cauchy sequence is for this size. The theorem on remainders then shows that the elements of size at most 1 are the systems of this page. Its part on compactness is not needed. The older definition ring.residues.tower gives the same systems for a prime base, with classes in place of remainders. Of nt.padic.ultrametric the page needs parts (a) and (b), for the tree, and of nt.padic.absolute-value only the second paragraph. Problems: x.nt.division.endings, x.nt.digits.left-and-right.
 
 ## Remainders
@@ -275,11 +275,11 @@ Equations of degree two and what follows.
 
 1. **When is a prime a sum of two squares?** 6 atoms.
 2. **Why do four squares suffice?** 4 atoms.
-   - *Needs, traced:* [Which are there over the real numbers?](fields.md#brauer) · [What does a determinant say where one cannot divide?](linear.md#determinant)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 3. **What about three?** 3 atoms.
    - *Needs, traced:* [Do local solutions fit together?](#hasse) · [What do all places together know?](#hasse) · [When does an approximate root become a root?](#hasse)
 4. **In how many ways?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [Which identities follow from a small space?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
+   - *Needs, traced:* [Why has the zeta function a symmetry?](analysis.md#continuation) · [Where can such a function be largest?](analysis.md#holomorphic) · [Which identities follow from a small space?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 
 <a id="binary-forms"></a>
 
@@ -332,7 +332,7 @@ How well can a fraction imitate an irrational number?
 
 1. **Do they come near every place?** 5 atoms.
 2. **How is evenness tested?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Can a function hide from all waves?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
 3. **How even can points be?** *(tangent)* 3 atoms.
 
 ## The primes
@@ -371,14 +371,14 @@ How many, how far apart, and in which classes.
 3. **Can it be done without complex numbers?** *(tangent)* 3 atoms.
    - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does Möbius undo?](#arithmetic-functions) · [How many are there up to $x$?](#primes-first)
 4. **What does the best known remainder say?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does complex differentiability say about directions?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
+   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [When does a round trip cost nothing?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
 
 <a id="progressions"></a>
 
 ### How are the primes shared among the classes?
 
 1. **What is a character for?** 3 atoms.
-   - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
+   - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
 2. **Why is there no zero at one?** 3 atoms.
    - *Needs, traced:* [How does one measure the angle along a path?](topology.md#loops-first) · [How many are there up to $x$?](#primes-first) · [What is a character for?](#progressions)
 
@@ -391,7 +391,7 @@ How many, how far apart, and in which classes.
 2. **How is a better sieve chosen?** 3 atoms.
    - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What do many moduli say at once?](#sieves)
 3. **What do many moduli say at once?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why is there no zero at one?](#progressions)
+   - *Needs, traced:* [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why is there no zero at one?](#progressions)
 
 <a id="additive"></a>
 
@@ -482,7 +482,7 @@ Ideals, units and the way primes behave.
 ### Can the abelian extensions of a local field be listed from within?
 
 1. **What are all local fields?** 7 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
 2. **Which extensions are tame?** 8 atoms.
    - *Needs, traced:* [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
 3. **What does a formal group generate?** 6 atoms.
@@ -510,11 +510,11 @@ Cubic curves and functions with many symmetries.
 ### What do the coefficients of a modular form count?
 
 1. **What are all modular forms?** 5 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation)
 2. **Which identities follow from a small space?** 4 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [Where can such a function be largest?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 3. **What do lattices have to do with it?** 3 atoms.
-   - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
+   - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
 4. **Which forms have multiplicative coefficients?** 3 atoms.
    - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic) · [What are all modular forms?](#modular-forms) · [Which identities follow from a small space?](#modular-forms) · [What does the zeta function know?](#pnt) · [What do commuting operators share?](linear.md#several)
 

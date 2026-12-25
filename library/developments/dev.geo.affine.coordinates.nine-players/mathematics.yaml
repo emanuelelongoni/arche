@@ -1,0 +1,194 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Points and lines, and nothing else"
+  claim: >-
+    The timetable of the page (9 players, 12 tables as listed): any two different players share exactly one table; through every point outside a table there is exactly
+    one table disjoint from it; two different tables are disjoint iff they belong to the same evening; three players are not at one table. So it is an affine plane.
+    For a second timetable with four players and all six pairs as tables the same holds, and its three evenings are the parallel classes.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim1.lean
+    declaration: Arche.Developments.NinePlayers.Claim1.certificate
+    scope: 'All parts of the claim, for the two timetables as listed. In addition: the tables are different and of the stated sizes, every player has one table each
+      evening, and tables of different evenings share exactly one player. The tables of each timetable are shown to be the lines of an affine plane in the sense of
+      the lessons, in which two tables are parallel exactly if they belong to the same evening.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A shift without vectors": the shift from A to B'
+  claim: >-
+    In the timetable plane the map A->B->C->A, D->E->F->D, G->H->I->G is a bijection that sends every table to a table of the same evening, has no fixed point, and
+    its third power is the identity. It is the only map without fixed points (or identity) with this property that takes A to B. The plane has exactly nine shifts,
+    and each one, done three times, is the identity.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim2.lean
+    declaration: Arche.Developments.NinePlayers.Claim2.certificate
+    scope: All parts of the claim. That no other map with the property takes A to B is proved for all maps of the players into themselves, without assuming that they
+      are bijections. In addition, from every player to every player there is exactly one shift.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"A shift without vectors": rigidity, and exchanging shifts'
+  claim: >-
+    In every affine plane (the structure AffinePlane of the lessons): a dilatation is determined by its images of two different points; a shift by the image of one
+    point; two shifts in different directions commute; the composite of two shifts is a shift; if there are nontrivial shifts in at least two directions, any two
+    shifts commute.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim3.lean
+    declaration: Arche.Developments.NinePlayers.Claim3.certificate
+    scope: All parts of the claim, for every affine plane, finite or not. Two shifts different from the identity have different directions if the lines that join
+      a point to its two images are not parallel. The certificate also proves that the definition of a dilatation on the page agrees with the one of the lessons,
+      and that a shift moves all points along parallel lines.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What is a number?": a number is known from one value, and the whole proof'
+  claim: >-
+    Let P be an affine plane in which from every point to every other there is a shift, T its (commutative) group of shifts. If alpha, beta: T -> T respect sums and
+    send every shift to one in the same direction or to 0, and alpha(tau) = beta(tau) for one tau different from 0, then alpha = beta. (This is about abstract planes,
+    not only K x K.)
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim4.lean
+    declaration: Arche.Developments.NinePlayers.Claim4.certificate
+    scope: The whole claim, for every affine plane in which from every point to every other there is a shift. That the group of shifts is commutative is proved, not
+      assumed, and no theorem of Desargues is used. Sums of shifts are written as products of bijections, and 0 as 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"What is a number?": the numbers of the timetable'
+  claim: >-
+    For the timetable plane there are exactly three maps of the group of shifts that respect sums and send every shift to one with the same direction or to 0; they
+    are 0, 1 and 1 + 1, they add and multiply like the remainders modulo 3, and 1 + 1 + 1 = 0. In the real plane R^2: a quarter turn and (x, y) -> (2x, y) respect
+    sums and do not keep all directions.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim5.lean
+    declaration: Arche.Developments.NinePlayers.Claim5.certificate
+    scope: All parts of the claim, for the plane of the timetable as defined in Claim1. That a map sends every shift to one with the same direction or to 0 is written
+      out with the lines that join a point to its images. In the real plane the two maps act on the group of shifts by sending the shift by v to the shift by the
+      image of v; for each it is shown that some shift changes its direction, not how many do.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Names for the players", with the figure'
+  claim: >-
+    With A=(0,0), B=(1,0), C=(2,0), D=(0,1), E=(1,1), F=(2,1), G=(0,2), H=(1,2), I=(2,2) over the remainders modulo 3: Monday's tables are y = b, Tuesday's x = c,
+    Wednesday's y = x + b, Thursday's y = 2x + b.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim6.lean
+    declaration: Arche.Developments.NinePlayers.Claim6.certificate
+    scope: 'All parts of the claim: for every evening the set of its three tables is the set of all lines with the stated equation. It is also shown that the names
+      are a bijection and that the tables are exactly the lines of the plane over the remainders modulo 3.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"What a picture says about calculation"'
+  claim: >-
+    In any affine plane: let l, m be different lines through O, A, B, C on l, A', B', C' on m, none equal to O, AB' parallel to BA', BC' parallel to CB'. Let h, k
+    be dilatations fixing O with h(A) = B, k(B) = C. Then h(B') = A', k(C') = B', and AC' is parallel to CA' iff kh(C') = hk(C') iff kh = hk. Moreover, for a division
+    ring K, the figure of Pappus closes for all choices in K x K iff K is commutative.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim7.lean
+    declaration: Arche.Developments.NinePlayers.Claim7.certificate
+    scope: All parts of the claim, the first in every affine plane and the second over every division ring. The dilatations h and k are assumed to be given, as in
+      the claim; that they exist is not proved here. It is also shown that it is enough to ask for the figure of Pappus with three different points on each line.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"What a picture says about calculation": the sizes of planes'
+  claim: >-
+    A finite division ring is commutative and its number of elements is a prime power, so K x K has q^2 points with q a prime power; 6 and 10 are not prime powers.
+    There is no affine plane with 36 points if Mathlib or our files make the proof (Bruck-Ryser or Tarry) reasonable; if not, leave this one part out and say so in
+    the scope.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim8.lean
+    declaration: Arche.Developments.NinePlayers.Claim8.certificate
+    scope: All parts of the claim, including that there is no affine plane with 36 points. For this it is shown that a finite affine plane has as many points as the
+      square of the number of points on a line, and then the lesson on Steiner systems is used, which excludes blocks of six on 36 points by the argument of Bruck
+      and Ryser. Nothing is proved about planes with 100 points that are not of the form K x K.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Problem "A timetable for sixteen"
+  claim: >-
+    For a finite field K with q elements the lines y = mx + b (m in K) and x = c give q + 1 evenings of q tables of q players each; each player has exactly one table
+    each evening, and any two different players share exactly one table over all evenings. For the remainders modulo 5 this is the case q = 5. For the remainders
+    modulo 4 the players (0,0) and (2,0) share the tables y = 0 and y = 2x. The four elements 0, 1, w, w + 1 with 1 + 1 = 0 and w w = w + 1 form a field.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim9.lean
+    declaration: Arche.Developments.NinePlayers.Claim9.certificate
+    scope: All parts of the claim. It is also shown that the tables are exactly the lines of the plane K x K, and that the field with the four elements 0, 1, w, w
+      + 1 gives a timetable for 16 players with five evenings.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: '"Were we lucky?", margin note'
+  claim: >-
+    In the Moulton plane of geo.projective.moulton (lines y = b + mx, twice as steep to the right of the vertical axis when m is negative, and the vertical lines)
+    take A = (-4,0), B = (-2,1), C = (-3,2), A' = (1,0), B' = (3,1), C' = (2,2). Then AA', BB', CC' are three different parallel lines, AB is parallel to A'B' and
+    AC to A'C', but BC is not parallel to B'C'; to the left of the axis the lines BC and B'C' have the slopes -1 and -1/2. So the figure of Desargues with three parallel
+    lines does not close.
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim10.lean
+    declaration: Arche.Developments.NinePlayers.Claim10.certificate
+    scope: All parts of the claim, with the three rules taken from the lesson on the Moulton plane. The slopes -1 and -1/2 are shown as equations of the lines BC
+      and B'C' at all points with x at most 0. It follows that the condition on three different parallel lines in the theorem of Desargues fails in this plane; nothing
+      is said here about the figure with three lines through a point.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m11
+  place: '"What a picture says about calculation": timetables without numbers'
+  claim: >-
+    There is an affine plane with 81 points, nine on each line, in which the theorem of Desargues as stated on the page does not hold (for example the plane over
+    a near-field with nine elements that is not a field).
+  lean:
+    path: lean/Arche/Developments/NinePlayers/Claim11.lean
+    declaration: Arche.Developments.NinePlayers.Claim11.certificate
+    scope: 'All parts of the claim, for the plane over the near-field with nine elements: the pairs, with the lines x = c and y = x∘m + b, where x∘m is xm if m is
+      a square in the field with nine elements and x³m if not. The laws of the near-field are proved, and also that it is not a field. The figure that fails is the
+      second one, with three different lines through a point, and one such figure is given; whether the figure with three parallel lines always closes in this plane
+      is not examined.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

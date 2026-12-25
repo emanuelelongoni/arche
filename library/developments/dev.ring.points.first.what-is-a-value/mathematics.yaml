@@ -1,0 +1,78 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening'
+  claim: >-
+    The remainders of 60 on division by 2, 3, 5, 7, 11, 13, 17 are 0, 0, 0, 4, 5, 8, 9. The primes that divide 60 are exactly 2, 3 and 5, and 30, 60 and -60 are divisible by the same primes. If two integers are congruent modulo infinitely many primes, they are equal.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim1.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim1.certificate
+    scope: "The seven remainders of 60 are 0, 0, 0, 4, 5, 8, 9. A prime number divides 60 exactly if it is 2, 3 or 5, and every prime number divides 30, 60 and -60 or none of them. Two integers that are congruent modulo infinitely many primes are equal."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Places where one reads off values", the table and the picture'
+  claim: >-
+    X^2 + 1 has the value 5 at 2 in R and the value 0 at i in C. In Z/p, x^2 + 1 = 0 holds exactly for x = 1 if p = 2, for x = 2, 3 if p = 5, for x = 5, 8 if p = 13, and for no x if p = 3, 7, 11.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim2.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim2.certificate
+    scope: "The real polynomial X² + 1 has the value 5 at 2 and the value 0 at i. In ℤ/p the solutions of x² + 1 = 0 are exactly 1 for p = 2, exactly 2 and 3 for p = 5, exactly 5 and 8 for p = 13, and there are none for p = 3, 7 and 11."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Places where one reads off values", the prime ideals of Z'
+  claim: >-
+    For a natural number n the ideal (n) of Z is prime if and only if n is 0 or a prime number, and every prime ideal of Z is one of these.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim3.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim3.certificate
+    scope: "For every natural number n the ideal of the multiples of n in ℤ is prime exactly if n is 0 or a prime number. Every prime ideal of ℤ is of this form."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The field that belongs to a point" and the margin note of "The largest ideals"'
+  claim: >-
+    In Z a prime ideal is maximal if and only if it is not {0}. For a prime ideal P of a commutative ring R, the kernel of the map from R to the field of fractions of R/P is P.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim4.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim4.certificate
+    scope: "A prime ideal of ℤ is maximal exactly if it is not {0}. For every prime ideal P of a commutative ring R, the map from R through R/P to the field of fractions of R/P has the kernel P, and this field of fractions is a field."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Different maps, the same point"'
+  claim: >-
+    For a polynomial f with real coefficients and a complex number z, f(conj z) = conj f(z). For f = X^3 + X + 1 the values at i and at -i are both 1, and for X + 2 they are 2 + i and 2 - i. Evaluation at i and at -i are different ring homomorphisms from R[X] to C with the same kernel. The ring homomorphisms from Z to Q, to R and to C have the kernel {0}.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim5.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim5.certificate
+    scope: "For every real polynomial f and every complex z the value at the conjugate of z is the conjugate of the value at z. The values of X³ + X + 1 at i and -i are both 1, those of X + 2 are 2 + i and 2 - i. Evaluation at i and at -i are different ring homomorphisms from ℝ[X] to ℂ with the same kernel. Every ring homomorphism from ℤ to ℚ, ℝ or ℂ has the kernel {0}."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Why not only the maximal ideals?"'
+  claim: >-
+    If h from R to S is a homomorphism of commutative rings and Q is a prime ideal of S, the inverse image of Q is a prime ideal of R. If a^n = 0 with n >= 1 in a commutative ring, then a goes to 0 under every ring homomorphism to a field, and an element of a commutative ring that lies in every prime ideal is nilpotent. In Z/4, 2 is not 0 and 2 * 2 = 0. In Z/12 the elements 0 and 6 are different and lie in every prime ideal.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim6.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim6.certificate
+    scope: "For homomorphisms of commutative rings the inverse image of a prime ideal is prime. If aⁿ = 0 with n ≥ 1 in a commutative ring, every ring homomorphism to a field sends a to 0, and an element that lies in every prime ideal has a power aⁿ = 0 with n ≥ 1. In ℤ/4, 2 is not 0 and 2 · 2 = 0. In ℤ/12, 0 and 6 are different and lie in every prime ideal."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'Problem "An equation, read at one place"'
+  claim: >-
+    There are no integers x, y with 15x^2 - 7y^2 = 9. If x, y, z are rational numbers with x^2 + y^2 = 3z^2, then x = y = z = 0. There are real numbers x, y, z, not all 0, with x^2 + y^2 = 3z^2.
+  lean:
+    path: lean/Arche/Developments/WhatIsAValue/Claim7.lean
+    declaration: Arche.Developments.WhatIsAValue.Claim7.certificate
+    scope: "There are no integers x and y with 15x² - 7y² = 9. Rational numbers with x² + y² = 3z² are all 0. In the real numbers √3, 0, 1 is a solution that is not 0."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

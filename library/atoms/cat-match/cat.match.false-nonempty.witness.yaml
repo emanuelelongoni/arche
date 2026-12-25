@@ -1,0 +1,52 @@
+id: cat.match.false-nonempty.witness
+kind: witness
+cluster: cat-match
+status: draft
+title: A staircase that returns to its beginning
+gist: A loop can make a system impossible, and so can endless length, even if all its finite parts have solutions.
+body: |-
+  *The argument*
+
+  *Step 1.* Four copies of $\mathbb Z$ in a circle, $\mathbb Z\to\mathbb Z\to\mathbb Z\to\mathbb Z\to\mathbb Z$ with the last equal to the first, and with $h\mapsto h+1$ as each of the four arrows, have an empty limit. A matching family $(h_1,h_2,h_3,h_4)$ would satisfy $h_2=h_1+1$, $h_3=h_2+1$, $h_4=h_3+1$ and $h_1=h_4+1$, so $h_1=h_1+4$. If any one of the four conditions is left out, there are solutions.
+
+  *Step 2.* The sets $X_n=\{n,n+1,n+2,\dots\}$ of natural numbers with the inclusions $X_{n+1}\to X_n$ for $n\ge0$ have an empty limit. In a matching family all entries are the same number $x$, and $x\ge n$ for every $n$. There is no such number. But for the first $n$ sets alone $x=n$ is a solution.
+
+  *Step 3.* One set with two elements and one arrow from it to itself, which exchanges the two, has an empty limit. A matching family would be an element that is sent to itself. $\blacksquare$
+
+  *Remarks*
+
+  In a circle of arrows that all point the same way the matching families are the elements that return to themselves after one round. For finite sets without loops, one behind the other, see [[cat.match.chain]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.match.false-nonempty
+requires:
+- atom: cat.complete.standard
+  capability: apply
+  reason: The limit is the set of matching families.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Four copies of $\mathbb Z$ in a circle, $\mathbb Z\to\mathbb Z\to\mathbb Z\to\mathbb Z\to\mathbb Z$ with
+    the last equal to the first, and with $h\mapsto h+1$ as each of the four arrows, have an empty limit.
+  title: A circle of four floors
+- id: s2
+  output: The sets $X_n=\{n,n+1,n+2,\dots\}$ of natural numbers with the inclusions $X_{n+1}\to X_n$ for $n\ge0$
+    have an empty limit.
+  title: An endless chain
+- id: s3
+  output: One set with two elements and one arrow from it to itself, which exchanges the two, has an empty limit.
+  title: Finite sets do not help against a loop
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Circle.lean
+  declaration: Arche.Lessons.Next.N6Match.Circle.no_solution
+  scope: The three diagrams, each with nonempty sets, no matching family and an empty limit in the category of sets,
+    and the negation of the claim for all small categories. Also that the circle has solutions if any one of the
+    four conditions is left out, and that x = n solves the first n sets of the chain. A diagram is given by places
+    and arrows, and its limit is taken over the category of their paths. The remarks (matching families of a circle
+    as elements that return after one round, and the reference to finite chains) are not formalised.

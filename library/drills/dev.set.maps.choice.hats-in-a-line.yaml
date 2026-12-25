@@ -1,0 +1,192 @@
+owner: dev.set.maps.choice.hats-in-a-line
+piles:
+- name: rules
+  title: Rule or no rule?
+  show: 2
+  place: after "That is all that follows"
+  note: '*Look for a word like "left".* A rule has to name one element in every set of the family, by the same words, and
+    the element has to exist. Try the rule on the strangest set of the family.'
+  items:
+  - id: dev.set.maps.choice.hats-in-a-line/find-a-rule
+    marks: {purpose: rule-or-axiom, capability: recognise, about: [grp.order.axiom-of-choice], needs: [], world: sets of
+        numbers, load: 2, belief: For infinitely many sets there is never a rule.}
+    form: choice
+    many: true
+    question: For which of these families of non-empty sets can one write down a rule that names an element of every set?
+    options:
+    - All non-empty sets of natural numbers
+    - All non-empty finite sets of real numbers
+    - All sets of the form "all real $x$ with $u < x < v$", for real numbers $u < v$
+    - All non-empty sets of real numbers
+    notes:
+    - ''
+    - ''
+    - ''
+    - What would the rule say for the set of all $x > 0$?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'In the first two families take the smallest number: every non-empty set of natural numbers has one, and
+      so has every non-empty finite set of real numbers. In the third take the middle $\frac{u+v}{2}$. For all non-empty
+      sets of real numbers together these rules fail: the set of all $x > 0$ has no smallest number, and not every set has
+      a middle that belongs to it. No rule is known that can be proved to work for all of them, and it is known that without
+      the axiom of choice one cannot prove that a choice function exists.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HatsInALine.lean
+      declaration: Arche.Drills.Items.HatsInALine.find_a_rule
+      scope: '"The smallest" names an element of every non-empty set of natural numbers and of every non-empty finite set
+        of real numbers, and "the middle" one of every set of all x with u < x < v; both rules fail for all non-empty sets
+        of real numbers together, already for the set of all x > 0, and 1/2 does not lie in {0, 1}. That no other rule is
+        known for the last family, and that a choice function cannot be proved to exist there without the axiom of choice,
+        is quoted and not proved. Lean has an axiom of choice of its own, so in Lean such a function does exist.'
+  - id: dev.set.maps.choice.hats-in-a-line/for-ever
+    marks: {purpose: rule-or-axiom, capability: explain, about: [grp.order.finite-choice, grp.order.axiom-of-choice], needs: [],
+      world: any sets, load: 1, belief: What holds for every finite length holds for the infinite.}
+    form: fault
+    question: 'Someone wants to prove without the axiom of choice: *if $X_1, X_2, X_3, \dots$ are non-empty sets, there
+      is a sequence $x_1, x_2, x_3, \dots$ with $x_n \in X_n$ for all $n$.* Which is the first line that does not follow
+      from the lines before?'
+    lines:
+    - There is an $x_1 \in X_1$, because $X_1$ is not empty.
+    - If a list $x_1, \dots, x_n$ with $x_i \in X_i$ is given, there is an $x_{n+1} \in X_{n+1}$, and the list can be made
+      longer.
+    - So for every $n$ there is a list $x_1, \dots, x_n$ with $x_i \in X_i$ for all $i \le n$.
+    - So there is a sequence $x_1, x_2, x_3, \dots$ with $x_n \in X_n$ for all $n$.
+    answer: 3
+    explanation: The first three lines are an induction, and they are right. They show that for every number $n$ there is
+      a list of length $n$. The last line speaks of one endless sequence, and this is not a list of length $n$ for any $n$.
+      If the axiom of choice is assumed, the last line is true, but it does not follow from the others.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HatsInALine.lean
+      declaration: Arche.Drills.Items.HatsInALine.for_ever
+      scope: 'Lines 1 to 3 are proved for every sequence of non-empty subsets of any set, without Lean''s axiom of choice,
+        and the statement of line 4 is derived from the axiom of choice taken as a hypothesis. A list of every length does
+        not in general give an endless sequence: there are falling lists of natural numbers of every length and no endless
+        one. That line 4 cannot be proved from the other lines without some form of choice is quoted and not proved, and
+        to call it the first faulty line is left to judgement.'
+- name: forms
+  title: Where is the choice?
+  show: 2
+  place: after "The index keeps them apart"
+  note: '*Two signs.* The axiom is needed only if infinitely many elements are taken at once, and if no rule names them.
+    So count the choices first, and then look for a rule.'
+  items:
+  - id: dev.set.maps.choice.hats-in-a-line/count-transversals
+    marks: {purpose: transversal, capability: apply, about: [grp.order.transversal], needs: [], world: finite sets, load: 1,
+      belief: There are as many transversals as classes.}
+    form: numbers
+    question: An equivalence relation on a set with $9$ elements has three classes, with $2$, $3$ and $4$ elements. A transversal
+      is a subset that contains exactly one element of each class.
+    rows:
+    - How many elements has each transversal?
+    - How many transversals are there?
+    - How many maps from this set to a set with $8$ elements have equal values on related elements?
+    answer:
+    - 3
+    - 24
+    - 512
+    explanation: One element from each of three classes makes $3$ elements. They can be chosen in $2 \cdot 3 \cdot 4 = 24$
+      ways. A map that is constant on every class is given by three values, one for each class, so there are $8^3 = 512$
+      maps to a set with $8$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HatsInALine.lean
+      declaration: Arche.Drills.Items.HatsInALine.count_transversals
+      scope: All three numbers, for every equivalence relation whose classes are three sets with 2, 3 and 4 elements, and
+        every set with 8 elements; a transversal is a subset of the set. Also that the set then has 9 elements, that a transversal
+        is given by one element of each class and such a map by three values, and that there is such a relation.
+  - id: dev.set.maps.choice.hats-in-a-line/where-is-the-choice
+    marks: {purpose: spot-the-axiom, capability: recognise, about: [grp.order.choice-formulations, grp.order.axiom-of-choice],
+      needs: [], world: any sets, load: 2, belief: Whoever says "let x be an element" uses the axiom.}
+    form: choice
+    many: true
+    question: Let $X$ and $Y$ be any sets, of which nothing is known but what is said. Which of these sentences, as they
+      stand, make use of the axiom of choice?
+    options:
+    - '"$X$ is not empty. Let $x$ be an element of $X$."'
+    - '"$f : X \to Y$ is surjective. For each $y \in Y$ choose an $x$ with $f(x) = y$, and call it $h(y)$."'
+    - '"$f : \mathbb{N} \to Y$ is surjective. For each $y \in Y$ let $h(y)$ be the smallest $n$ with $f(n) = y$."'
+    - '"$\sim$ is an equivalence relation on $X$. Take one element from each class."'
+    notes:
+    - How many elements are taken?
+    - ''
+    - Is there a rule?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: In the second and in the fourth sentence there may be infinitely many $y$, or infinitely many classes,
+      and nothing says which element to take. In the first sentence one element is taken from one set, and this is always
+      allowed. In the third the rule "the smallest" names the element.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HatsInALine.lean
+      declaration: Arche.Drills.Items.HatsInALine.where_is_the_choice
+      scope: The second and the fourth sentence, said of all sets, are each equivalent to the axiom of choice. For the third,
+        the smallest n with f(n) = y exists, is unique and gives a right inverse; the first takes one element of one non-empty
+        set. All this is proved without Lean's axiom of choice, with excluded middle as a hypothesis; that the axiom does
+        not follow from the other axioms is quoted, and which sentence "makes use" of it as it stands is left to judgement.
+- name: hats
+  title: All but finitely many
+  show: 2
+  place: after "exists and that nobody can write down"
+  note: '*Look far ahead.* Ask whether the two sequences agree from some place on. Whether that place comes early or late
+    does not matter.'
+  items:
+  - id: dev.set.maps.choice.hats-in-a-line/same-tail
+    marks: {purpose: tail-relation, capability: apply, about: [grp.order.equivalence-relation], needs: [], world: sequences,
+      load: 1, belief: A sequence with fewer and fewer ones is almost zero.}
+    form: choice
+    many: true
+    question: 'Two sequences $u, v : \mathbb{N} \to \lbrace 0, 1 \rbrace$ are related if $u(n) \ne v(n)$ for only finitely
+      many $n$. Which sequences are related to the sequence $0, 0, 0, \dots$?'
+    options:
+    - $1$ at the first thousand places, and then only $0$
+    - '$0$ and $1$ in turn: $0, 1, 0, 1, \dots$'
+    - $1$ at the places $1, 2, 4, 8, 16, \dots$, and $0$ elsewhere
+    - $0$ everywhere except at one place
+    notes:
+    - ''
+    - How many ones are there?
+    - Do the powers of $2$ end?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: A sequence is related to $0, 0, 0, \dots$ exactly if it has only finitely many ones. The first has a thousand
+      and the last has one. The second and the third have infinitely many, although they become rarer and rarer in the third.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HatsInALine.lean
+      declaration: Arche.Drills.Items.HatsInALine.same_tail
+      scope: 'All four options, for the relation "different at only finitely many places" on sequences of 0 and 1: the first
+        and the last are related to 0, 0, 0, ..., the second and the third are not. Also that a sequence is related to 0,
+        0, 0, ... exactly if it has finitely many ones, the numbers of ones (a thousand, infinitely many, infinitely many,
+        one), that the gaps between the powers of 2 grow without limit, and that the relation is an equivalence relation.'
+  - id: dev.set.maps.choice.hats-in-a-line/who-is-wrong
+    marks: {purpose: tail-relation, capability: apply, about: [grp.order.transversal], needs: [], world: sequences, load: 1,
+      belief: Whoever uses the common plan is right.}
+    form: numbers
+    question: People with the numbers $0, 1, 2, \dots$ wear hats, $0$ for white and $1$ for black. The hats are $1, 0, 1,
+      1, 0, 0, 1$, and from number $7$ on all are $0$. For the class of all sequences that differ from $0, 0, 0, \dots$
+      at only finitely many places, the people have agreed on the sequence $t$ with $t(3) = 1$ and $t(n) = 0$ for all other
+      $n$. Person $n$ says $t(n)$.
+    rows:
+    - What does person $3$ say?
+    - What does person $6$ say?
+    - How many people are wrong?
+    answer:
+    - 1
+    - 0
+    - 3
+    explanation: The hats are $1$ at the places $0, 2, 3, 6$, and $t$ is $1$ at the place $3$ only. So they differ at $0$,
+      $2$ and $6$, and these three people are wrong.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/HatsInALine.lean
+      declaration: Arche.Drills.Items.HatsInALine.who_is_wrong
+      scope: All three numbers, for the hats u and the sequence t of the question. Also that the hats are 1 exactly at 0,
+        2, 3 and 6, that exactly the people 0, 2 and 6 are wrong, and that u and t both lie in the class of 0, 0, 0, ...

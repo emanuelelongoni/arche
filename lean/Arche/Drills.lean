@@ -323,3 +323,5 @@ import Arche.Drills.Claims.OnlyARuler
 import Arche.Drills.Claims.WholeDistances
 import Arche.Drills.Claims.MirrorsAndStrips
 import Arche.Drills.Items.TheHeadStart
+import Arche.Drills.Items.HatsInALine
+import Arche.Drills.Claims.Maps

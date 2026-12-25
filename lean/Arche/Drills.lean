@@ -40,6 +40,7 @@ import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
 import Arche.Drills.Members

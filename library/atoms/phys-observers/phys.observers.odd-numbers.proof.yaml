@@ -1,0 +1,48 @@
+id: phys.observers.odd-numbers.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Join the intervals in pairs
+gist: Twice two intervals already exclude all other progressions of these two kinds.
+body: |-
+  *The argument*
+
+  *Step 1.* For $n=k=2$ the condition says $S(4)\,S(1)=S(2)^2$.
+
+  *Step 2.* For $d_n=a+(n-1)x$ this is $(4a+6x)\,a=(2a+x)^2$, so $2ax=x^2$, and $x=0$ or $x=2a$. This is (a).
+
+  *Step 3.* For $d_n=aq^{n-1}$ we have $q>0$, because $d_1$ and $d_2$ are positive, and the condition is $1+q+q^2+q^3=(1+q)^2$. The left side is $(1+q)(1+q^2)$, so $1+q^2=1+q$, and $q=1$. This is (b).
+
+  *Step 4.* For $d_n=n^p-(n-1)^p$ the sum is $S(n)=n^p$, because the terms cancel in pairs. Hence $\frac{S(nk)}{S(k)}=n^p=\frac{S(n)}{S(1)}$, and all $d_n$ are positive for $p>0$. For $p=1$ the distances are $1,1,1,\dots$, and for $p=2$ they are $n^2-(n-1)^2=2n-1$. This is (c). $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.odd-numbers
+requires: []
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $S(4)\,S(1)=S(2)^2$.
+  title: Twice two
+- id: s2
+  output: $x=0$ or $x=2a$.
+  title: Arithmetic progressions
+  after:
+  - s1
+- id: s3
+  output: $q=1$.
+  title: Geometric progressions
+  after:
+  - s1
+- id: s4
+  output: For $d_n=n^p-(n-1)^p$ we have $S(n)=n^p$, and the condition holds.
+  title: Powers
+lean:
+  path: lean/Arche/Lessons/Physics/Scaling.lean
+  declaration: Arche.Lessons.Physics.Scaling.odd_numbers
+  scope: All three parts, from S(4)S(1) = S(2)² as in the prose, with the two shapes a, a, a, … and a, 3a, 5a, …
+    in (a). In (c) the sums of n^p − (n−1)^p are found by induction, for every real p > 0, and the cases 1 and 2
+    give the two named progressions.

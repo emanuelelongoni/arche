@@ -1,0 +1,52 @@
+id: phys.observers.galilei.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Calculate with events
+gist: Each part is one line of calculation with the formula for the change of observer.
+body: |-
+  *The argument*
+
+  Write $g=[a,w,b]$ for the map $g(t,x)=(t+a,x+tw+b)$.
+
+  *Step 1.* First $g=[a,w,b]$ and then $g'=[a',w',b']$ gives
+  $$(t+a+a',\;x+tw+b+(t+a)w'+b')=[a+a',\,w+w',\,b+b'+aw'](t,x).$$
+  This is again a steady change of observer. The identity is $[0,0,0]$, and by this formula $[-a,-w,-b+aw]$ undoes $[a,w,b]$. This is (a).
+
+  *Step 2.* For two events the difference after the change is $(t'-t,\;x'-x+(t'-t)w)$. The first entry has not changed. If $t'=t$, the second has not changed either. If $t'\ne t$, choose $w=\frac{y-(x'-x)}{t'-t}$, and the shift becomes $y$. This is (b).
+
+  *Step 3.* The event $(t,x(t))$ becomes $(t+a,x(t)+tw+b)$. So the new path is $\tilde x(\tau)=x(\tau-a)+(\tau-a)w+b$. For $x(t)=x_0+tv$ this is $\tilde x(\tau)=(x_0+b-a(v+w))+\tau(v+w)$. With $w=-v$ the body rests. For two uniform motions with the velocities $v$ and $v'$ the difference of the new velocities is $(v'+w)-(v+w)=v'-v$. This is (c).
+
+  *Step 4.* If $x$ is twice differentiable, then $\tilde x''(\tau)=x''(\tau-a)$, because $(\tau-a)w+b$ has the second derivative $0$. The event at the time $\tau$ corresponds to the one at the time $\tau-a$. This is (d). $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.galilei
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: The added part is linear in the time, so its second derivative is 0.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Steady changes of observer can be composed and undone.
+  title: A group
+- id: s2
+  output: The difference of two events becomes $(t^{\prime}-t,\;x^{\prime}-x+(t^{\prime}-t)w)$.
+  title: Two events
+- id: s3
+  output: The velocity $v$ becomes $v+w$.
+  title: Uniform motions
+- id: s4
+  output: $\tilde x^{\prime\prime}(\tau)=x^{\prime\prime}(\tau-a)$.
+  title: Accelerations
+lean:
+  path: lean/Arche/Lessons/Physics/Frames.lean
+  declaration: Arche.Lessons.Physics.Frames.galilei
+  scope: 'All four parts, for maps (t, x) ↦ (t + a, x + t w + b) of ℝ × V, by the formulas for composition, inverse,
+    difference of two events and new path of the text; the steady changes of observer are a subgroup of the permutations
+    of ℝ × V, and a path is identified with its set of events. V is any real normed space: finite dimension and
+    V ≠ 0 are not used.'

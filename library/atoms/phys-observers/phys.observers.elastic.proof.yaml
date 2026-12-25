@@ -1,0 +1,49 @@
+id: phys.observers.elastic.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Measure from the common velocity
+gist: Seen from the common velocity the two momenta are opposite, and only their sign can change.
+body: |-
+  *The argument*
+
+  *Step 1.* Put $w_i=v_i-c$ and $w'_i=v'_i-c$. Then $m_1w_1+m_2w_2=0$, and the first equation says $m_1w'_1+m_2w'_2=0$. Given this, the second equation says $m_1w_1'^2+m_2w_2'^2=m_1w_1^2+m_2w_2^2$, because $m_1v_1^2+m_2v_2^2=m_1w_1^2+m_2w_2^2+(m_1+m_2)c^2$, and the same holds with $v'_i$ and $w'_i$.
+
+  *Step 2.* We have $w_2=-\frac{m_1}{m_2}w_1$ and $w'_2=-\frac{m_1}{m_2}w'_1$. So the second equation says $K\,w_1'^2=K\,w_1^2$ with $K=m_1+\frac{m_1^2}{m_2}>0$. Hence $w'_1=w_1$ or $w'_1=-w_1$, and $w'_2$ has the same sign in front of $w_2$. These are the two cases of (a), and both satisfy the equations.
+
+  *Step 3.* In the second case $v'_2-v'_1=(2c-v_2)-(2c-v_1)=-(v_2-v_1)$. The velocities $-v'_1,-v'_2$ have the common velocity $-c$, since the momentum has changed its sign. The collision takes them to $-2c+v'_i=-v_i$. This is (b).
+
+  *Step 4.* If $m_1=m_2$, then $2c=v_1+v_2$, so $v'_1=v_2$ and $v'_2=v_1$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.elastic
+requires: []
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $m_1w^{\prime}_1+m_2w^{\prime}_2=0$ and $m_1w_1^{\prime2}+m_2w_2^{\prime2}=m_1w_1^2+m_2w_2^2$.
+  title: From the common velocity
+- id: s2
+  output: $w^{\prime}_i=w_i$ for both, or $w^{\prime}_i=-w_i$ for both.
+  title: Only the sign is free
+  after:
+  - s1
+- id: s3
+  output: The relative velocity is reversed, and the return collision undoes the first.
+  title: There and back
+  after:
+  - s2
+- id: s4
+  output: The velocities are exchanged.
+  title: Equal masses
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Physics/Collisions.lean
+  declaration: Arche.Lessons.Physics.Collisions.elastic
+  scope: All three parts, measured from the common velocity as in the text; in (b) "collide in the same way" means
+    that the velocities are again reflected in their common velocity.

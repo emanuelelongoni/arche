@@ -1,0 +1,73 @@
+id: phys.observers.pi.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Take logarithms
+gist: After taking logarithms a change of units is a shift by a subspace, and the pure numbers are the equations
+  of that subspace.
+body: |-
+  *The idea*
+
+  Powers become multiples when one takes logarithms. The lists that differ only by units form a shifted copy of a subspace, and the pure numbers are the equations that describe it.
+
+  *The argument*
+
+  Let $A:\mathbb R^b\to\mathbb R^n$ be the linear map $\mu\mapsto(a_1\cdot\mu,\dots,a_n\cdot\mu)$, and let $W$ be its image. Its matrix has the rows $a_i$, so $\dim W=r$.
+
+  *Step 1.* Write $x_i=e^{u_i}$ and $\lambda_j=e^{\mu_j}$. The change of units $\lambda$ takes $u$ to $u+A\mu$. So $x$ and $y=e^v$ become each other by a change of units exactly if $v-u\in W$.
+
+  *Step 2.* A vector $c\in\mathbb R^n$ lies in $K$ exactly if $c\cdot w=0$ for all $w\in W$, because $c\cdot A\mu=(c_1a_1+\cdots+c_na_n)\cdot\mu$, and this is $0$ for all $\mu$ exactly if $c_1a_1+\cdots+c_na_n=0$. So $K=W^\perp$ has the dimension $n-r$, and $W=K^\perp$.
+
+  *Step 3.* Since $\log\Pi_k(x)=c^k\cdot u$, the equations $\Pi_k(x)=\Pi_k(y)$ for all $k$ say that $v-u$ is perpendicular to a basis of $K$. By Step 2 this means $v-u\in W$, and Step 1 gives (a). For $y$ obtained from $x$ by a change of units it says that $\Pi_k$ is a pure number.
+
+  *Step 4.* The linear map $u\mapsto(c^1\cdot u,\dots,c^{n-r}\cdot u)$ has a matrix with independent rows. So it is onto $\mathbb R^{n-r}$, and there is a $u$ with $c^k\cdot u=\log p_k$. This is (b).
+
+  *Step 5.* If $R$ is described by a set $S$, it is independent of units, since the $\Pi_k$ are. Conversely let $R$ be independent of units and let $S$ be the set of all $\Pi(x)=(\Pi_1(x),\dots,\Pi_{n-r}(x))$ with $x\in R$. If $\Pi(y)\in S$, then $\Pi(y)=\Pi(x)$ for some $x\in R$. By (a) $y$ is $x$ in other units, so $y\in R$. By (b) every list is some $\Pi(x)$, so $S$ is determined by $R$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.pi
+requires:
+- atom: phys.observers.units
+  capability: apply
+  reason: A change of units multiplies each number by a known power.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The map from changes of units to shifts has the rank r.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The change of units $\lambda$ takes $u$ to $u+A\mu$.
+  title: A shift
+- id: s2
+  output: $K=W^\perp$ has the dimension $n-r$, and $W=K^\perp$.
+  title: The equations of the subspace
+- id: s3
+  output: Two lists have the same pure numbers exactly if they differ by a change of units.
+  title: The same pure numbers, the same thing
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The pure numbers can take any positive values, independently of each other.
+  title: All values occur
+  after:
+  - s2
+- id: s5
+  output: A relation independent of units is one relation between the pure numbers.
+  title: Relations
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Physics/Units.lean
+  declaration: Arche.Lessons.Physics.Units.buckingham
+  scope: 'Buckingham''s theorem with all parts, for every basis of K: the dimension n − r of K, the equivalence
+    in (a), all values in (b), and in (c) the equivalence and the uniqueness of S, a set of lists of positive numbers.
+    The five steps are those of the prose, with logarithms, the image W, and K and W as orthogonal complements by
+    a count of dimensions.'

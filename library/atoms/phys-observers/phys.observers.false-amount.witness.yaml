@@ -1,0 +1,23 @@
+id: phys.observers.false-amount.witness
+kind: witness
+cluster: phys-observers
+status: draft
+title: Three against one
+gist: A heavy body stops, and the amount of motion is halved.
+body: Let $m_1=3$, $m_2=1$, $v_1=1$ and $v_2=-1$. Then $c=\frac{3-1}4=\frac12$, so $v'_1=0$ and $v'_2=2$. The kinetic
+  energy is $\frac12(3+1)=2$ before and $\frac12\cdot4=2$ afterwards, and the momentum is $2$ both times. But $m_1|v_1|+m_2|v_2|=4$
+  before, and $m_1|v'_1|+m_2|v'_2|=2$ afterwards.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+refutes: phys.observers.false-amount
+requires:
+- atom: phys.observers.elastic
+  capability: apply
+  reason: Calculate the velocities after the collision.
+lean:
+  path: lean/Arche/Lessons/Physics/Collisions.lean
+  declaration: Arche.Lessons.Physics.Collisions.false_amount
+  scope: The claim for all positive masses and all velocities is refuted by the masses 3 and 1 with the velocities
+    1 and -1. The lemma three_against_one computes every number in the text.

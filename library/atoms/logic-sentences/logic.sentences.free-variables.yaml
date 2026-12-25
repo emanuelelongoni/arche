@@ -1,0 +1,19 @@
+id: logic.sentences.free-variables
+kind: statement
+cluster: logic-sentences
+status: draft
+title: Only the free variables matter
+gist: The truth of a formula does not depend on what is assigned to variables that do not occur free in it.
+body: |-
+  Let $\varphi$ be a formula, $M$ a structure for its language, and let $a$ and $b$ be assignments with $a(x)=b(x)$ for every variable $x$ that occurs free in $\varphi$. Then
+  $$M\models\varphi[a]\quad\text{if and only if}\quad M\models\varphi[b].$$
+
+  So a sentence is true or false in $M$, without any assignment, and one writes $M\models\varphi$. If the free variables of $\varphi$ are among $x_1,\ldots,x_k$, one writes $\varphi(x_1,\ldots,x_k)$ for $\varphi$, and $M\models\varphi(m_1,\ldots,m_k)$ if $\varphi$ is true for the assignments that give $x_i$ the element $m_i$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: The truth of a formula for an assignment is defined there.

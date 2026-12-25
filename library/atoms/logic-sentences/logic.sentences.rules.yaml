@@ -1,0 +1,40 @@
+id: logic.sentences.rules
+kind: definition
+cluster: logic-sentences
+status: draft
+title: Rules of proof
+gist: For each of and, or, if, every, some and equal there are rules to prove a statement with it and rules to use
+  one.
+body: |-
+  Let $\Gamma$ be a finite set of formulas, the *assumptions*, and $\varphi$ a formula. We write $\Gamma\vdash\varphi$, "$\varphi$ is *derivable* from $\Gamma$", if this can be obtained in finitely many steps by the following rules. $\Gamma,\varphi$ stands for $\Gamma\cup\{\varphi\}$.
+
+  *Assumption.* $\Gamma\vdash\varphi$ if $\varphi\in\Gamma$.
+
+  *And.* From $\Gamma\vdash\varphi$ and $\Gamma\vdash\psi$ follows $\Gamma\vdash\varphi\land\psi$. From $\Gamma\vdash\varphi\land\psi$ follow $\Gamma\vdash\varphi$ and $\Gamma\vdash\psi$.
+
+  *Or.* From $\Gamma\vdash\varphi$ follow $\Gamma\vdash\varphi\lor\psi$ and $\Gamma\vdash\psi\lor\varphi$. From $\Gamma\vdash\varphi\lor\psi$ and $\Gamma,\varphi\vdash\chi$ and $\Gamma,\psi\vdash\chi$ follows $\Gamma\vdash\chi$. This is a proof by cases.
+
+  *If.* From $\Gamma,\varphi\vdash\psi$ follows $\Gamma\vdash\varphi\to\psi$. From $\Gamma\vdash\varphi\to\psi$ and $\Gamma\vdash\varphi$ follows $\Gamma\vdash\psi$.
+
+  *Contradiction.* From $\Gamma,\neg\varphi\vdash\bot$ follows $\Gamma\vdash\varphi$.
+
+  *Every.* From $\Gamma\vdash\varphi$ follows $\Gamma\vdash\forall x\,\varphi$, if $x$ does not occur free in any formula of $\Gamma$. From $\Gamma\vdash\forall x\,\varphi$ follows $\Gamma\vdash\varphi[t/x]$, if $t$ is free for $x$ in $\varphi$.
+
+  *Some.* From $\Gamma\vdash\varphi[t/x]$ follows $\Gamma\vdash\exists x\,\varphi$, if $t$ is free for $x$ in $\varphi$. From $\Gamma\vdash\exists x\,\varphi$ and $\Gamma,\varphi\vdash\chi$ follows $\Gamma\vdash\chi$, if $x$ occurs free neither in $\chi$ nor in any formula of $\Gamma$.
+
+  *Equal.* $\Gamma\vdash t=t$. From $\Gamma\vdash s=t$ and $\Gamma\vdash\varphi[s/x]$ follows $\Gamma\vdash\varphi[t/x]$, if $s$ and $t$ are free for $x$ in $\varphi$.
+
+  *These are the usual steps.* To prove "if $\varphi$ then $\psi$" one assumes $\varphi$ and proves $\psi$. To prove something for every $x$ one takes an $x$ about which nothing is assumed. To use the existence of an $x$ one gives it a name that has not been used.
+
+  *A short derivation.* From $\neg\neg\varphi$ one derives $\varphi$. The assumptions $\neg\neg\varphi$ and $\neg\varphi$ give $\bot$, by the second rule for *if*, since $\neg\neg\varphi$ is $\neg\varphi\to\bot$. So the rule of contradiction gives $\neg\neg\varphi\vdash\varphi$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.language
+  capability: read
+  reason: Proofs are made of formulas, and free occurrences matter.
+- atom: logic.sentences.substitution
+  capability: read
+  reason: The rules for quantifiers insert terms that must be free for the variable.

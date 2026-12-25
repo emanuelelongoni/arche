@@ -1,0 +1,97 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For x = 2cos φ one has x²-2 = 2cos 2φ. The map x ↦ x²-2 sends 2cos 40° to 2cos 80°, this to 2cos 160°, and this to 2cos 40°. These three numbers
+    are different and are the roots of X³-3X+1, which is irreducible over ℚ. For a = 2cos 40° the field ℚ(a) has degree 3 and exactly three automorphisms,
+    one of them sends a to a²-2, and its third power is the identity. The field ℚ(∛2) has degree 3 and only the identity.
+  lean:
+    path: lean/Arche/Developments/AsManyAsDegree/Claim1.lean
+    declaration: Arche.Developments.AsManyAsDegree.Claim1.certificate
+    scope: All parts of the claim, with angles of d degrees written as d·π/180 and the fields inside the real numbers. The three numbers are shown to be
+      all complex roots, and the automorphism with a ↦ a²-2 not to be the identity. The decimals of the calculator are not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Embeddings, symmetries, places"'
+  claim: Let L/K be a finite extension and Ω any field that contains K. For embeddings x, y of L into Ω over K there is an automorphism g of L over K with
+    y = x∘g⁻¹ if and only if x and y have the same image, and then exactly one. So the number of embeddings is the number of automorphisms times the number
+    of different images. Into ℂ these numbers are 4 = 4·1 for ℚ(√2,√3), 4 = 2·2 for ℚ(∜2) and 3 = 1·3 for ℚ(∛2).
+  lean:
+    path: lean/Arche/Developments/AsManyAsDegree/Claim2.lean
+    declaration: Arche.Developments.AsManyAsDegree.Claim2.certificate
+    scope: The whole claim, for every finite extension and every field Ω that contains K, also when there is no embedding. The three fields are taken inside
+      the real numbers, with the positive fourth root and the real cube root of 2, and their embeddings into ℂ are taken over ℚ.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Three numbers in a row", the finite field'
+  claim: Let L be a finite field with p^n elements, p prime. Then φ(x) = x^p is an automorphism of L, the maps 1, φ, ..., φ^(n-1) are different, and they
+    are all automorphisms of L. The degree of L over the field with p elements in it is n.
+  lean:
+    path: lean/Arche/Developments/AsManyAsDegree/Claim3.lean
+    declaration: Arche.Developments.AsManyAsDegree.Claim3.certificate
+    scope: The whole claim. It is also proved that the powers of φ are x ↦ x^(p^k), that L has exactly one subfield with p elements, that it consists of
+      0, 1, ..., p-1, and that all automorphisms of L fix its elements.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Seen from the other side", from (c) to (a)'
+  claim: Let L/K be a finite extension such that only the elements of K are fixed by all automorphisms of L over K. Let a be in L and b_1, ..., b_s the
+    different images of a. Then the minimal polynomial of a over K is (X-b_1)···(X-b_s).
+  lean:
+    path: lean/Arche/Developments/AsManyAsDegree/Claim4.lean
+    declaration: Arche.Developments.AsManyAsDegree.Claim4.certificate
+    scope: The whole claim, for every finite extension with this property and every list of the different images. That there are only finitely many images
+      is proved too. The equation is one of polynomials over L.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Seven corners and seventeen"
+  claim: b = 2cos(2π/7) is a root of X³+X²-2X-1, which is irreducible over ℚ. ℚ(b)/ℚ has degree 3 and exactly three automorphisms, and the one with b ↦
+    b²-2 generates the group. Let c = 2cos(2π/17). Its minimal polynomial over ℚ has degree 8 and exactly the roots 2cos(2πk/17), k = 1, ..., 8. ℚ(c) has
+    exactly eight automorphisms over ℚ, there is one with c ↦ c²-2 and its powers are exactly four automorphisms, and there is one with c ↦ c³-3c and its
+    powers are all eight.
+  lean:
+    path: lean/Arche/Developments/AsManyAsDegree/Claim5.lean
+    declaration: Arche.Developments.AsManyAsDegree.Claim5.certificate
+    scope: All parts of the claim. What the claim supposes about the minimal polynomial of c, the degree 8 and exactly the eight roots, is proved and not
+      assumed; the roots are the real ones, and as there are eight of them there are no others.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Square roots of different primes"
+  claim: Let p₁, ..., p_r be different primes, L = ℚ(√p₁, ..., √p_r) and G = Aut(L/ℚ). L/ℚ is Galois. For every non-empty set I of indices the product d_I
+    of the p_i with i in I is not the square of a rational number, and some g in G sends √d_I to -√d_I. The homomorphisms χ_I from G to {1,-1} with g(√d_I)
+    = χ_I(g)√d_I are different for different sets I. G has 2^r elements, [L:ℚ] = 2^r, and L is generated by √p₁ + ... + √p_r.
+  lean:
+    path: lean/Arche/Developments/AsManyAsDegree/Claim6.lean
+    declaration: Arche.Developments.AsManyAsDegree.Claim6.certificate
+    scope: The whole claim, for every r, also r = 0, with the positive square roots inside the real numbers. It is also proved that each χ_I exists, is
+      the only homomorphism with this property and is the product of the χ_{i} with i in I, and that every choice of signs at the √p_i belongs to exactly
+      one g in G. That a product of different primes is not a rational square is proved and not assumed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,229 @@
+owner: dev.geo.infinity.cross-ratio.the-car
+piles:
+- name: formula
+  title: One road, one formula
+  show: 3
+  place: after the central projection
+  note: '*Three points settle the formula.* Write the place in the picture as a fraction in the number of the post, with
+    unknown numbers. Then use what you see. The rest is an equation of the first degree.'
+  items:
+  - id: dev.geo.infinity.cross-ratio.the-car/next-post
+    marks: {purpose: formula-of-a-picture, capability: apply, about: [geo.infinity.map], needs: [], world: photograph, load: 2,
+      belief: 'In the picture the distances between the posts shrink by the same amount, or by the same factor.'}
+    form: numbers
+    question: Along a straight road there are posts at equal distances. On a photograph of the road the first three are
+      seen at $0$, $12$ and $16$ millimetres, measured along the road in the picture. A photograph shows the post number
+      $s$ at $x = \dfrac{\delta s}{\alpha + \gamma s}$, with numbers $\alpha, \gamma, \delta$ that are the same for the
+      whole road. The first post has the number $s = 0$.
+    rows:
+    - At how many millimetres is the fourth post?
+    - At how many millimetres does the picture of the road end, if the road goes on for ever?
+    - A dog sits beside a post, and is seen at $21$ millimetres. Which number $s$ has this post?
+    answer:
+    - 18
+    - 24
+    - 7
+    explanation: From $12(\alpha + \gamma) = \delta$ and $16(\alpha + 2\gamma) = 2\delta$ we get $16\alpha + 32\gamma =
+      24\alpha + 24\gamma$, so $\alpha = \gamma$ and $\delta = 24\gamma$. The formula is $x = \frac{24s}{1 + s}$. For $s
+      = 3$ it gives $18$. For large $s$ it comes near to $24$. And $21(1 + s) = 24s$ gives $s = 7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.next_post
+      scope: 'For all numbers α, γ, δ of the formula with the posts 1 and 2 at 12 and 16: the formula is 24s/(1 + s), the
+        fourth post is at 18, and only s = 7 is seen at 21. For growing s the places grow and come as near to 24 as one
+        likes, without reaching it. That a photograph follows the formula is given in the question.'
+  - id: dev.geo.infinity.cross-ratio.the-car/which-are-projective
+    marks: {purpose: formula-of-a-picture, capability: recognise, about: [geo.infinity.map], needs: [], world: numbers,
+      load: 1, belief: Every fraction of two expressions of the first degree gives a projective map.}
+    form: choice
+    many: true
+    question: Which of these formulas give a bijection of the projective line over $\mathbb R$, that is, of the real numbers
+      together with one point $\infty$, that comes from an invertible matrix?
+    options:
+    - $\dfrac{2x + 1}{x + 3}$
+    - $\dfrac{2x + 4}{x + 2}$
+    - $\dfrac1x$
+    - $x^2$
+    - $3x - 5$
+    notes:
+    - ''
+    - What is the value for $x = 0$ and for $x = 1$?
+    - ''
+    - Try $1$ and $-1$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The formula $x \mapsto \frac{ax + b}{cx + d}$ comes from a matrix with the entries $a, b, c, d$, and it
+      is invertible exactly when $ad - bc \neq 0$. For the first this number is $6 - 1 = 5$, for $\frac1x$ it is $-1$, and
+      for $3x - 5$ it is $3$. For the second it is $4 - 4 = 0$, and the formula gives $2$ for every $x \neq -2$. And $x^2$
+      sends $1$ and $-1$ to the same point.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.which_are_projective
+      scope: The first, third and fifth formula come from invertible matrices, and such a map is a bijection of the completed
+        line. The second and the fourth do not belong to any injective map, whatever value is chosen where the formula is
+        not defined. For any a, b, c, d with c, d not both 0, the formula comes from an invertible matrix exactly if ad
+        - bc is not 0.
+  - id: dev.geo.infinity.cross-ratio.the-car/a-forged-photograph
+    marks: {purpose: formula-of-a-picture, capability: apply, about: [geo.infinity.map], needs: [], world: photograph, load: 2,
+      belief: With a suitable place of the camera any four places are possible.}
+    form: yesno
+    question: Somebody shows you a photograph of a long straight railway line and says that the sleepers lie at equal distances.
+      On the photograph the first four are at exactly $0$, $10$, $15$ and $19$ millimetres, measured along the line in the
+      picture. A photograph shows the sleeper number $s$ at $\dfrac{\delta s}{\alpha + \gamma s}$, with fixed numbers $\alpha,
+      \gamma, \delta$. The first sleeper has the number $0$. Is this possible?
+    answer: false
+    explanation: The first three sleepers decide the formula. From $10(\alpha + \gamma) = \delta$ and $15(\alpha + 2\gamma)
+      = 2\delta$ we get $\alpha = 2\gamma$ and $\delta = 30\gamma$. So the sleeper $3$ must be at $\frac{90}{5} = 18$ millimetres,
+      and not at $19$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.a_forged_photograph
+      scope: No numbers α, γ, δ give the places 0, 10, 15 and 19 to the sleepers 0, 1, 2, 3. The second and the third sleeper
+        force the fourth to be at 18, and with 18 such numbers exist. Another number for the first sleeper does not help,
+        because a sleeper seen at 0 has the number 0. That a photograph follows the formula is given in the question.
+- name: ratios
+  title: What happens to infinity?
+  show: 3
+  place: after the rule on infinity
+  note: '*Ask where infinity goes.* If it stays at infinity, all ratios on a line stay. If the point at infinity of a line
+    comes into the picture, the ratios on this line do not stay. You can often see this without a formula, from the position
+    of two planes.'
+  items:
+  - id: dev.geo.infinity.cross-ratio.the-car/which-keep-midpoints
+    marks: {purpose: infinity-stays-or-not, capability: recognise, about: [geo.infinity.affine-maps], needs: [], world: photograph,
+      load: 1, belief: 'Straight lines stay straight, so midpoints stay midpoints.'}
+    form: choice
+    many: true
+    question: In which of these cases is the image of the midpoint of a segment always the midpoint of the image?
+    options:
+    - A flat wall, photographed with a camera whose film is parallel to the wall
+    - An upright fence and its shadow on flat ground, in the light of a small street lamp
+    - An upright fence and its shadow on flat ground, in the light of the sun, with the rays taken as parallel
+    - A flat slide and its image from a projector, on a flat screen that is not parallel to the slide
+    notes:
+    - ''
+    - Are the fence and the ground parallel, or the rays?
+    - ''
+    - Which part of the screen is farther from the projector?
+    answer:
+    - 0
+    - 2
+    explanation: If the wall is parallel to the film, the picture is a copy on another scale. The rays of the sun are parallel,
+      so the shadow is an affine image. The rays of a lamp come from one point, and the fence and the ground are not parallel.
+      So far away parts of the shadow are stretched. On the slanted screen the part that is farther from the projector becomes
+      larger.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.which_keep_midpoints
+      scope: The linear algebra behind the four cases. With a centre and parallel planes the image is a homothety, and with
+        parallel rays that are not parallel to the ground it is given by an affine map, so midpoints are kept. With a centre
+        and two planes that are not parallel, the midpoint is kept exactly for the segments parallel to the second plane,
+        and there are always others. That the wall, the lamp, the sun and the slide are described by these planes and rays
+        is left to judgement.
+  - id: dev.geo.infinity.cross-ratio.the-car/one-midpoint
+    marks: {purpose: infinity-stays-or-not, capability: apply, about: [geo.infinity.affine-maps, geo.infinity.cross-ratio-kept],
+      needs: [], world: photograph, load: 2, belief: One midpoint that is kept can be an accident.}
+    form: yesno
+    question: A projective map sends a line with its point at infinity to another such line. Three different points $A$,
+      $M$, $B$ of the first line, none at infinity, go to points $A'$, $M'$, $B'$, none at infinity. $M$ is the midpoint
+      of $A$ and $B$, and $M'$ is the midpoint of $A'$ and $B'$. The numbers are the real numbers. Does the map then keep
+      *all* ratios of distances on this line?
+    answer: true
+    explanation: A projective map keeps the cross ratio, which gives the place of a fourth point with respect to three others.
+      The point at infinity has the same cross ratio with $A, M, B$ as the other point at infinity with $A', M', B'$, because
+      in both cases $M$ is the midpoint. So infinity goes to infinity. Then the map is affine on the line, and keeps all
+      ratios.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.one_midpoint
+      scope: 'For any two real affine lines with their points at infinity and any projective map between them that sends
+        a segment and its midpoint to a segment and its midpoint: infinity goes to infinity, because both have the same
+        cross ratio with the three points. The map is then affine on the line and keeps all ratios of differences, with
+        their signs.'
+  - id: dev.geo.infinity.cross-ratio.the-car/which-line-vanishes
+    marks: {purpose: infinity-stays-or-not, capability: apply, about: [geo.infinity.map, geo.infinity.affine-maps], needs: [],
+      world: coordinates, load: 1, belief: The points at infinity always go to infinity.}
+    form: choice
+    question: A map of the real plane is given by $(x, y) \mapsto \left( \dfrac{x}{x + 2y - 4},\ \dfrac{y}{x + 2y - 4} \right)$,
+      and by the same matrix on the points at infinity. Which points go to infinity?
+    options:
+    - the point $(0, 0)$
+    - the points $(x, y)$ with $x + 2y = 0$
+    - the points of the line $x + 2y = 4$, together with its point at infinity
+    - all points at infinity, and no others
+    notes:
+    - What is the denominator there?
+    - What is the denominator there?
+    - ''
+    - Take the direction $(1, 0)$, and multiply $x$ by a larger and larger number.
+    answer: 2
+    explanation: A point $(x, y)$ goes to infinity when the common denominator is $0$ and the numerators are not both $0$.
+      These are the points of the line $x + 2y = 4$, and $(0, 0)$ does not lie on it. The point $(0, 0)$ itself stays where
+      it is. A point at infinity with the direction $(u, v)$ goes to $\left(\frac{u}{u + 2v}, \frac{v}{u + 2v}\right)$ if
+      $u + 2v \neq 0$, and one can see this place. Only the direction $(2, -1)$, that of the line itself, stays at infinity.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.which_line_vanishes
+      scope: In the plane with its points at infinity, the points that go to infinity are exactly those of the line x +
+        2y = 4 with its point at infinity. The point (0, 0) stays where it is, no point (x, y) with x + 2y = 0 goes to infinity,
+        and the point at infinity with the direction (1, 0) goes to the point (1, 0). A point at infinity with the direction
+        (u, v) goes to infinity exactly if u + 2v = 0.
+- name: cross
+  title: Four points
+  show: 2
+  place: after the cross ratio of the car
+  note: '*First three points for the scale, then the fourth.* The first point of the cross ratio plays infinity, the second
+    zero, the third one. Keep this order. Only the place of the fourth is asked for.'
+  items:
+  - id: dev.geo.infinity.cross-ratio.the-car/two-cross-ratios
+    marks: {purpose: four-points-on-a-line, capability: apply, about: [geo.infinity.cross-ratio-kept], needs: [], world: numbers,
+      load: 1, belief: The cross ratio is the first of the two factors.}
+    form: numbers
+    question: Calculate two cross ratios of points on the real line. (For different points $A, B, C$ of a line and a point
+      $D \neq A$, let $\operatorname{cr}(A, B, C, D) = \frac{D - B}{C - B} \cdot \frac{C - A}{D - A}$. If $A$ is the point
+      at infinity of the line, only the first factor stays.)
+    rows:
+    - $\operatorname{cr}(\infty, 0, 2, 4)$
+    - $\operatorname{cr}(6, 0, 2, 4)$
+    answer:
+    - 2
+    - 4
+    explanation: For $A = \infty$ the cross ratio is $\frac{4 - 0}{2 - 0} = 2$. For $A = 6$ it is $\frac{4 - 0}{2 - 0} \cdot
+      \frac{2 - 6}{4 - 6} = 2 \cdot 2 = 4$. The cross ratio is the ordinary ratio of $4$ to $2$ only if the first point
+      is at infinity.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.two_cross_ratios
+      scope: The two cross ratios are 2 and 4, for the cross ratio defined by vectors on the completed line. The two formulas
+        of the question are proved for all real numbers, and the factors of the explanation are checked.
+  - id: dev.geo.infinity.cross-ratio.the-car/where-is-the-fourth
+    marks: {purpose: four-points-on-a-line, capability: apply, about: [geo.infinity.cross-ratio-kept, geo.infinity.harmonic],
+      needs: [], world: numbers, load: 2, belief: The cross ratio -1 always means a midpoint.}
+    form: numbers
+    question: Find the point $D$ of the real line for which the cross ratio is $-1$. (For different points $A, B, C$ of
+      a line and a point $D \neq A$, let $\operatorname{cr}(A, B, C, D) = \frac{D - B}{C - B} \cdot \frac{C - A}{D - A}$.
+      If $A$ is the point at infinity of the line, only the first factor stays.)
+    rows:
+    - $\operatorname{cr}(\infty, 3, 2, D) = -1$
+    - $\operatorname{cr}(0, 3, 2, D) = -1$
+    answer:
+    - 4
+    - 6
+    explanation: With $A = \infty$ we need $\frac{D - 3}{2 - 3} = -1$, so $D = 4$, and $3$ is the midpoint of $2$ and $4$.
+      With $A = 0$ we need $\frac{D - 3}{2 - 3} \cdot \frac{2 - 0}{D - 0} = -1$, so $2(D - 3) = D$ and $D = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheCar.lean
+      declaration: Arche.Drills.Items.TheCar.where_is_the_fourth
+      scope: On the completed real line, 4 is the only point with the first cross ratio -1, and 6 is the only point with
+        the second. In the first case 3 is the midpoint of 2 and 4, and in the second it is not the midpoint of 2 and 6.

@@ -1,0 +1,125 @@
+owner: dev.ring.circle.sphere.one-minus-height
+piles:
+- name: prime
+  title: Put it equal to zero
+  show: 3
+  place: before "The sphere without its highest point"
+  note: '*Which ring is left?* Put the element equal to zero in the equation of the ring. If a product of two elements other
+    than zero becomes zero, the element is not prime.'
+  items:
+  - id: dev.ring.circle.sphere.one-minus-height/prime-by-quotient
+    marks: {purpose: test-prime, capability: recognise, about: [ring.circle.sphere], needs: [], world: the sphere, load: 2}
+    form: choice
+    many: true
+    question: Take the real polynomials in $x$, $y$ and $z$, where $x^2 + y^2 + z^2 = 1$. Which of these elements are prime?
+      A real polynomial in two letters is prime among the polynomials in these letters if it is irreducible.
+    options:
+    - $1 - z$
+    - $1 + z$
+    - $x^2$
+    - $1 - z^2$
+    - $x$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: For $1 - z = 0$ and for $1 + z = 0$ there remains $x^2 + y^2 = 0$, and $x^2 + y^2$ is irreducible over
+      the real numbers. For $x = 0$ there remains $y^2 + z^2 = 1$, and $y^2 + z^2 - 1$ is irreducible. $x^2$ is a product.
+      And $1 - z^2 = (1 - z)(1 + z)$ is one, too.
+    lean:
+      status: open
+  - id: dev.ring.circle.sphere.one-minus-height/which-ring-remains
+    marks: {purpose: test-prime, capability: apply, about: [ring.circle.sphere], needs: [], world: the circle, load: 1}
+    form: choice
+    question: Take polynomials in $x$ and $y$ with complex coefficients, where $x^2 + y^2 = 1$. What remains if one puts
+      $x = 0$, and is $x$ prime?
+    options:
+    - The polynomials in $y$ remain, and $x$ is prime.
+    - Only the constants remain, and $x$ is prime.
+    - The polynomials in $y$ with $y^2 = 1$ remain, and $x$ is not prime.
+    - The polynomials in $y$ with $y^2 = 0$ remain, and $x$ is not prime.
+    answer: 2
+    explanation: 'There remains $y^2 = 1$, so $(y - 1)(y + 1) = 0$, and neither factor is $0$. So $x$ is not prime. It is
+      a product of two nonunits, up to a unit: they belong to the points $(0, 1)$ and $(0, -1)$.'
+    lean:
+      status: open
+  - id: dev.ring.circle.sphere.one-minus-height/use-the-theorem
+    marks: {purpose: use-a-denominator, capability: explain, about: [ring.factors.nagata], needs: [], world: integral domains,
+      load: 2, belief: It is enough that f is irreducible.}
+    form: choice
+    many: true
+    question: Let $R$ be an integral domain in which every element, other than $0$ and the units, is a product of irreducible
+      elements. Let $f \ne 0$, and let factorisation in $R[\tfrac1f]$ be unique. Which conclusions are right?
+    options:
+    - If $f$ is a prime element, factorisation in $R$ is unique.
+    - If $f$ is irreducible, factorisation in $R$ is unique.
+    - If factorisation in $R$ is not unique, $f$ is not a product of prime elements.
+    - Factorisation in $R$ is always unique.
+    answer:
+    - 0
+    - 2
+    explanation: 'If $f$ is prime, the theorem applies. If $f$ is a product of primes, one admits them one after another,
+      or applies the theorem to each. So if $R$ is not such a ring, $f$ is no product of primes. An irreducible $f$ is not
+      enough: on the real circle $1 - \sin t$ is irreducible and repairs the ring.'
+    lean:
+      status: open
+- name: table
+  title: Four rings
+  show: 3
+  place: before "Back from the fractions, from memory"
+  note: '*Real or complex, circle or sphere?* Over the complex numbers a sum of two squares is a product. Ask whether this
+    splits factors further or makes a second factorisation.'
+  items:
+  - id: dev.ring.circle.sphere.one-minus-height/project-the-sphere
+    marks: {purpose: project, capability: apply, about: [ring.circle.sphere], needs: [], world: the sphere, load: 1}
+    form: choice
+    question: Project a point $(x, y, z)$ of the unit sphere from $(0, 0, 1)$ to the plane $z = 0$. It goes to $\bigl(\tfrac
+      x{1 - z}, \tfrac y{1 - z}\bigr)$. Which point goes to $(1, 1)$?
+    options:
+    - $\bigl(\tfrac13, \tfrac13, \tfrac13\bigr)$
+    - $\bigl(\tfrac23, \tfrac23, \tfrac13\bigr)$
+    - $\bigl(\tfrac23, \tfrac13, \tfrac23\bigr)$
+    - $(1, 1, 0)$
+    answer: 1
+    explanation: With $u = v = 1$ we have $1 - z = \tfrac2{1 + u^2 + v^2} = \tfrac23$. So $z = \tfrac13$ and $x = y = \tfrac23$.
+      Indeed $\tfrac49 + \tfrac49 + \tfrac19 = 1$.
+    lean:
+      status: open
+  - id: dev.ring.circle.sphere.one-minus-height/units-of-four-rings
+    marks: {purpose: compare-the-rings, capability: recognise, about: [ring.circle.sphere], needs: [], world: circle and
+        sphere, load: 2}
+    form: choice
+    many: true
+    question: Put $x^2 + y^2 = 1$ for the circle and $x^2 + y^2 + z^2 = 1$ for the sphere. In which rings is $x + iy$ or
+      $x + y$ a unit, as described?
+    options:
+    - $x + y$ among the real polynomials on the circle
+    - $x + iy$ among the complex polynomials on the circle
+    - $x + iy$ among the complex polynomials on the sphere
+    - $x + y$ among the real polynomials on the sphere
+    answer:
+    - 1
+    explanation: On the complex circle $(x + iy)(x - iy) = 1$. On the complex sphere $(x + iy)(x - iy) = 1 - z^2$, and there
+      the units are only the constants. A unit has no zero, but $x + y$ is $0$ at a point of the circle, and at points of
+      the sphere.
+    lean:
+      status: open
+  - id: dev.ring.circle.sphere.one-minus-height/more-coefficients
+    marks: {purpose: compare-the-rings, capability: explain, about: [ring.circle.sphere], needs: [], world: circle and sphere,
+      load: 1, belief: More coefficients can only help.}
+    form: choice
+    many: true
+    question: Which statements about unique factorisation are true?
+    options:
+    - On the circle it is gained if one passes from real to complex coefficients.
+    - On the sphere it is gained if one passes from real to complex coefficients.
+    - If it holds with real coefficients, it holds with complex ones.
+    - Polynomials in $x$, $y$ and $z$ without an equation factor in only one way over both fields.
+    answer:
+    - 0
+    - 3
+    explanation: With complex coefficients the circle gains unique factorisation and the sphere loses it. So a larger field
+      of coefficients can help and can do harm. Polynomials in letters without an equation have unique factorisation over
+      every field.
+    lean:
+      status: open

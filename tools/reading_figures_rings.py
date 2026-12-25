@@ -1254,3 +1254,73 @@ with Fig("proj", 138) as f:
     f.dot(cx, cy - r, "c", 5)
     f.text(cx - 14, cy - r - 2, "_q_", size=14)
     f.text(cx + 2 * r, cy + 20, "_s_", size=14)
+
+
+# ---------------------------------------------------------------- Is at least the number of factors the same?
+folder("dev.ring.factors.carlitz.black-beads")
+
+with Fig("strings", 128) as f:
+    for k in range(4):
+        x = 20 + 66 * k
+        f.path(f"M{x - 12} 34a12 12 0 0 1 12 -12H{x + 18}a12 12 0 0 1 0 24H{x}a12 12 0 0 1 -12 -12Z", "l")
+        f.dot(x, 34, "a", 6)
+        f.dot(x + 18, 34, "c", 6)
+    for k in range(2):
+        x = 26 + 132 * k
+        f.path(f"M{x - 14} 96a14 14 0 0 1 14 -14H{x + 72}a14 14 0 0 1 0 28H{x}a14 14 0 0 1 -14 -14Z", "l")
+        for i in range(4):
+            f.dot(x + 24 * i, 96, "a" if k == 0 else "c", 6)
+
+
+# ---------------------------------------------------------------- Why is factorisation unique on the sphere and not on the circle?
+folder("dev.ring.circle.sphere.one-minus-height")
+
+with Fig("table", 124) as f:
+    f.text(134, 18, "circle", size=13)
+    f.text(208, 18, "sphere", size=13)
+    for k, name in enumerate(("real", "complex")):
+        f.text(84, 55 + 48 * k, name, "end", 13)
+        for j in range(2):
+            x, y = 97 + 74 * j, 28 + 48 * k
+            f.path(f"M{x} {y}h74v48h-74Z", "h")
+            f.text(x + 37, y + 29, "no" if (k, j) == (0, 0) else "?", size=15)
+
+
+# ---------------------------------------------------------------- When does a power minus a number factor?
+folder("dev.ring.factoring.capelli.minus-four")
+
+with Fig("tower", 160) as f:
+    for y, basis in ((144, "1"), (84, "1, _β_, _β_²"), (24, "1, _α_, …, _α_⁸")):
+        f.dot(70, y, "a", 4)
+        f.text(88, y + 5, basis, "start", 14)
+    f.line(70, 138, 70, 90, "l")
+    f.line(70, 78, 70, 30, "l")
+    f.text(58, 119, "_β_³ = 2", "end", 12)
+    f.text(58, 59, "_α_³ = _β_", "end", 12)
+
+
+# ---------------------------------------------------------------- Can one count the factors modulo a prime before finding any?
+folder("dev.ring.factoring.count.five-equations")
+
+with Fig("boxes", 96) as f:
+    x = 18
+    for cols, rows in ((2, 1), (2, 2), (4, 2)):
+        w, h = 14 + 20 * cols, 14 + 20 * rows
+        f.path(f"M{x} {90 - h}h{w}v{h}h-{w}Z", "l")
+        for i in range(cols):
+            for j in range(rows):
+                f.dot(x + 17 + 20 * i, 73 - 20 * j, "a" if j == 0 and i < 2 else "h", 5 if j == 0 and i < 2 else 3.5)
+        x += w + 9
+
+with Fig("cycles", 116) as f:
+    f.text(36, 64, "0", size=16)
+    f.path("M44 52a13 13 0 1 0 -16 0", "l")
+    for cx, names in ((104, "124"), (200, "365")):
+        P = [(cx + 34 * math.sin(2 * math.pi * k / 3), 62 - 34 * math.cos(2 * math.pi * k / 3)) for k in range(3)]
+        for k in range(3):
+            (x0, y0), (x1, y1) = P[k], P[(k + 1) % 3]
+            f.text(x0, y0 + 5, names[k], size=16)
+            dx, dy = (x1 - x0) / math.hypot(x1 - x0, y1 - y0), (y1 - y0) / math.hypot(x1 - x0, y1 - y0)
+            ax, ay, bx, by = x0 + 13 * dx, y0 + 13 * dy, x1 - 13 * dx, y1 - 13 * dy
+            f.line(ax, ay, bx, by, "l")
+            f.path(f"M{bx - 7 * dx - 3.5 * dy:.1f} {by - 7 * dy + 3.5 * dx:.1f}L{bx:.1f} {by:.1f}L{bx - 7 * dx + 3.5 * dy:.1f} {by - 7 * dy - 3.5 * dx:.1f}", "l")

@@ -145,7 +145,7 @@ Let $f' = 0$. Then $ia_i = 0$ for every coefficient $a_i$ of $f$. So $a_i = 0$ u
 The map $a \mapsto a^p$ respects sums, and only $0$ is sent to $0$. So different elements have different $p$-th powers. As $K$ is finite, every element is a $p$-th power. Let $a_{pj} = c_j^p$. Then $f$ is the sum of all $(c_jX^j)^p$, and this is the $p$-th power of the sum of all $c_jX^j$.
 :::
 
-[^sum]: [When is a wrong formula right?](/read/dev.ring.cancel.power-additive.a-lost-mark)
+[^sum]: [When is the power of a sum the sum of the powers?](/read/dev.ring.cancel.power-additive.a-lost-mark)
 
 This also tells how to repair the method over a finite field. Take $f = X^5 + X^3$ over $\mathbb{F}_2$. Here $f' = X^4 + X^2$, which divides $f$, and $f/D = X$. One factor is found. Divide $D = X^4 + X^2$ by $X$ as often as possible. What remains is $X^2 + 1$. It contains only factors that were missed, so it is a $p$-th power, $(X + 1)^2$. Take the root $X + 1$ and go on with it in the same way. If $f' = 0$ at the beginning, one takes the root at once. So the irreducible factors of $f$ are $X$ and $X + 1$, and $f = X^3(X + 1)^2$.
 

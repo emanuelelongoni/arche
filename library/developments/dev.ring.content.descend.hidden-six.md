@@ -71,7 +71,7 @@ The same works for every prime $p$, and one can say it without a sum. Replace al
 
 In particular, if a whole number other than $\pm1$ divides all coefficients of a product, so does one of its prime factors $p$, and then $p$ divides all coefficients of one factor.
 
-[^mod]: The numbers $0, 1, \dots, p - 1$ are added and multiplied like hours on a clock with $p$ hours. [Which maps start at a quotient?](/read/dev.ring.quotient.kill.maps-out)
+[^mod]: The numbers $0, 1, \dots, p - 1$ are added and multiplied like hours on a clock with $p$ hours. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 :::atom ring.content.gauss | Gauss's lemma
 The product of two primitive polynomials with whole coefficients is primitive.

@@ -188,7 +188,7 @@ For $p = 5$ the line goes from $(0, 1)$ to $(4, 0)$, and the other points have t
 
 This works for every prime number $p$, because [$p$ divides all the numbers $\tbinom pk$ with $0 < k < p$][^binom].
 
-[^binom]: [When is a wrong formula right?](/read/dev.ring.cancel.power-additive.a-lost-mark) The constant term of $f(X + 1)$ is $\tbinom p1 = p$, with the height $1$.
+[^binom]: [When is the power of a sum the sum of the powers?](/read/dev.ring.cancel.power-additive.a-lost-mark) The constant term of $f(X + 1)$ is $\tbinom p1 = p$, with the height $1$.
 
 :::atom ring.reduction.prime-sum | A sum of powers
 If $p$ is a prime number, $1 + X + \cdots + X^{p - 1}$ is irreducible in $\mathbb{Z}[X]$, the ring of polynomials with integer coefficients.

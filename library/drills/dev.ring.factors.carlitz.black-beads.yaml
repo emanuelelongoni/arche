@@ -1,0 +1,152 @@
+owner: dev.ring.factors.carlitz.black-beads
+piles:
+- name: pairs
+  title: Join the beads in pairs
+  show: 3
+  place: before "More than one colour"
+  note: '*Count zeros, not factors.* Half the number of all zeros is the number of factors. Only the zeros on the circle
+    can be joined in different ways.'
+  items:
+  - id: dev.ring.factors.carlitz.black-beads/number-of-factors
+    marks: {purpose: count-factors, capability: apply, about: [ring.circle.lengths], needs: [], world: functions on the
+        circle, load: 1}
+    form: numbers
+    question: Look at functions that are written with real numbers, $\cos t$ and $\sin t$. How many irreducible factors
+      has every factorisation of the function?
+    rows:
+    - $\sin2t$
+    - $\sin5t$
+    - $3 + \cos t$
+    answer:
+    - 2
+    - 5
+    - 1
+    explanation: It is the degree. $\sin2t = 2\sin t\cos t$ has degree $2$, $\sin5t$ has degree $5$, and $3 + \cos t$ has
+      degree $1$.
+    lean:
+      status: open
+  - id: dev.ring.factors.carlitz.black-beads/number-of-factorisations
+    marks: {purpose: count-factorisations, capability: apply, about: [ring.circle.lengths], needs: [], world: functions
+        on the circle, load: 2}
+    form: numbers
+    question: Look at functions that are written with real numbers, $\cos t$ and $\sin t$. How many factorisations into
+      irreducible factors has a function with the given zeros, up to order and units?
+    rows:
+    - four different zeros, all on the circle
+    - six zeros, only two of them on the circle, and these two are different
+    - six different zeros, all on the circle
+    - six zeros, four different ones of them on the circle
+    answer:
+    - 3
+    - 1
+    - 15
+    - 3
+    explanation: Only the zeros on the circle can be joined in different ways. Two of them can be joined in one way, four
+      in $3 \cdot 1$ ways and six in $5 \cdot 3 \cdot 1 = 15$ ways. The pairs beside the circle stay together.
+    lean:
+      status: open
+  - id: dev.ring.factors.carlitz.black-beads/same-point-twice
+    marks: {purpose: count-factorisations, capability: apply, about: [ring.circle.lengths], needs: [], world: functions
+        on the circle, load: 2}
+    form: choice
+    question: Look at functions that are written with real numbers, $\cos t$ and $\sin t$. A function of degree $2$ has
+      a double zero at the point $A$ of the circle and simple zeros at the points $B$ and $C$, with $A$, $B$, $C$ different.
+      How many factorisations into irreducible factors are there, up to order and units?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    answer: 1
+    explanation: The four beads are $A, A, B, C$. One can join $AA$ and $BC$, or $AB$ and $AC$. The third way to join four
+      beads is again $AB$ and $AC$, because the two beads $A$ cannot be told apart.
+    lean:
+      status: open
+- name: colours
+  title: Shortest white strings
+  show: 4
+  place: before "Two colours, more colours, from memory"
+  note: '*Work in the group only.* Replace each prime ideal by its class. An irreducible element is a string with product
+    one, and no shorter part, except the empty one, has product one.'
+  items:
+  - id: dev.ring.factors.carlitz.black-beads/is-it-irreducible
+    marks: {purpose: recognise-irreducible, capability: recognise, about: [ring.factors.carlitz, nt.ideals.classes], needs: [],
+      world: classes of ideals, load: 2}
+    form: choice
+    many: true
+    question: In a Dedekind domain let $c$ be a class of ideals of order $4$. An element, not $0$, has a principal ideal
+      that is the product of prime ideals with the given classes. In which cases is the element irreducible?
+    options:
+    - $c, c^3$
+    - $c^2, c^2, c, c^3$
+    - $c, c, c^2$
+    - $c, c, c, c$
+    - $1, 1$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The product must be the identity, and that of no proper nonempty part may be. $c \cdot c^3$, $c \cdot c
+      \cdot c^2$ and $c \cdot c \cdot c \cdot c$ are of this kind. In $c^2, c^2, c, c^3$ already the part $c^2, c^2$ has
+      the product $1$. And $1, 1$ consists of two ideals with one generator each.
+    lean:
+      status: open
+  - id: dev.ring.factors.carlitz.black-beads/lengths-from-order
+    marks: {purpose: compare-lengths, capability: apply, about: [ring.factors.carlitz], needs: [], world: classes of ideals,
+      load: 2}
+    form: numbers
+    question: In a Dedekind domain let $P$ and $Q$ be prime ideals whose classes $c$ and $c^{-1}$ have the order $6$. Let
+      $(\delta) = P^6Q^6$. How many irreducible factors have the shortest and the longest factorisation of $\delta$?
+    rows:
+    - shortest
+    - longest
+    answer:
+    - 2
+    - 6
+    explanation: A string with product $1$ made of $P$ and $Q$ is $PQ$, $P^6$ or $Q^6$, if no part has the product $1$.
+      So one has either $P^6 \cdot Q^6$ or six times $PQ$. As soon as one takes one factor $PQ$, five beads of each kind
+      are left, and only pairs are possible.
+    lean:
+      status: open
+  - id: dev.ring.factors.carlitz.black-beads/which-groups
+    marks: {purpose: compare-lengths, capability: recognise, about: [ring.factors.carlitz], needs: [], world: classes of
+        ideals, load: 1, belief: The number of factors never depends on the factorisation.}
+    form: choice
+    many: true
+    question: A Dedekind domain has the given group of classes of ideals, and every class contains a prime ideal other than
+      $\{0\}$. In which cases do all factorisations of an element into irreducible factors always have the same number of
+      factors?
+    options:
+    - one element
+    - two elements
+    - three elements
+    - four elements, a cyclic group
+    - four elements, all of order at most $2$
+    answer:
+    - 0
+    - 1
+    explanation: This holds exactly if the group has at most two elements. For a group with three elements $P^3Q^3$ has
+      factorisations with two and with three factors. In the group with four elements of order at most $2$ take three prime
+      ideals from the three classes other than the identity.
+    lean:
+      status: open
+  - id: dev.ring.factors.carlitz.black-beads/what-norms-say
+    marks: {purpose: compare-lengths, capability: explain, about: [ring.factors.carlitz, ring.factors.false-length], needs: [],
+      world: a + b√−14, load: 2, belief: The norm determines the number of factors.}
+    form: choice
+    many: true
+    question: Take the numbers $a + b\sqrt{-14}$ with integers $a$, $b$, where $N(a + b\sqrt{-14}) = a^2 + 14b^2$. Which
+      statements are true?
+    options:
+    - The norm of an element determines how many irreducible factors it has.
+    - The norm of an element bounds the number of its irreducible factors.
+    - If $N(\alpha)$ is not a prime number, $\alpha$ is not irreducible.
+    - If $N(\alpha)$ is a prime number, $\alpha$ is irreducible.
+    answer:
+    - 1
+    - 3
+    explanation: $81$ has four irreducible factors in one factorisation and two in another, so the first is false. A nonunit
+      has a norm of at least $2$, in fact at least $4$, and norms are multiplied, so the number of factors is bounded. $3$
+      has the norm $9$ and is irreducible. If the norm is a prime number, one of two factors has the norm $1$ and is a unit.
+    lean:
+      status: open

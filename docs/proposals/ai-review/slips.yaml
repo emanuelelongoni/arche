@@ -1,0 +1,144 @@
+# Slips of the pen, put into sound answers on purpose, and errors that look like slips.
+# Written by Opus 5.6 on 25 December 2026. NOT REVIEWED. `slips` are passages that a teacher would mend
+# in passing: an answer with nothing but slips is sound. The rest of the form is explained in README.md.
+
+- exercise: dev.top.separation.compact.enough-opens/whole-proof
+  answers:
+  - id: slips-separate-compact
+    label: sound
+    slips: [disjont, Finitly, 'becuase the']
+    text: |-
+      For $y \in K$ pick disjont open $U_y \ni x$, $V_y \ni y$. Finitly many $V_{y_1},\dots,V_{y_n}$ cover $K$. $V = \bigcup V_{y_i}$, $U = \bigcap U_{y_i}$ (if $K = \varnothing$: $U = X$, $V=\varnothing$). $U$ is open becuase the intersection is finite, that is the place. $U \cap V = \varnothing$ since $U \cap V_{y_i} \subseteq U_{y_i} \cap V_{y_i} = \varnothing$.
+
+- exercise: dev.nt.division.linear-congruence.what-remainders-keep/three-squares
+  answers:
+  - id: slips-three-squares
+    label: sound
+    slips: ['x^2+y^2+y^2', 'be be']
+    text: |-
+      Let $n = x^2+y^2+y^2$ with $n \equiv 7 \pmod 8$, so $n \equiv 3 \pmod 4$. Squares are $0$ or $1$ modulo $4$, so all three must be be $1$ modulo $4$, i.e. $x,y,z$ are odd. But an odd square is $1$ modulo $8$: $(2k+1)^2 = 4k(k+1)+1$ and $k(k+1)$ is even. So $n \equiv 3 \pmod 8$, contradiction.
+
+- exercise: dev.fld.embeddings.perfect.roots-coincide/whole-proof
+  answers:
+  - id: slips-perfect-by-gcd
+    label: sound
+    slips: [irreducibel, 'uf + vf = 1']
+    text: |-
+      Suppose $r$ is a multiple root of $f$ in some extension. Then $f(r) = 0$, and $f'(r) = 0$ by the product rule applied to $(X-r)^2h$. Since $K$ has characteristic $0$ and $f$ has degree $n \ge 1$, the leading coefficient of $f'$ is $n$ times that of $f$, so $f' \neq 0$, and $\deg f' = n-1$. So $f$ does not divide $f'$. As $f$ is irreducibel, $f$ and $f'$ have no common factor in $K[X]$, so $uf + vf = 1$ for some $u, v \in K[X]$. Put $X = r$ and use $f(r) = f'(r) = 0$: $0 = 1$. Contradiction.
+
+- exercise: dev.top.nearness.touching.from-outside/whole-proof
+  answers:
+  - id: slips-regular-open
+    label: sound
+    slips: [Conversly, closuer]
+    text: |-
+      $U$ is open and $U \subseteq \overline U$, so $U \subseteq V$, hence $\overline U \subseteq \overline V$. Conversly, let $x \in \overline V$ and let $N$ be an open set containing $x$. Then $N$ meets $V$; take $v \in N \cap V$. As $V \subseteq \overline U$, the open set $N$, which contains $v$, meets $U$. So $x \in \overline U$. Example: $U = \mathbb R \setminus \{0\}$. Its closuer is $\mathbb R$, so $V = \mathbb R \neq U$.
+
+- exercise: dev.grp.actions.cauchy.rotating-tuples/whole-proof
+  answers:
+  - id: slips-cauchy
+    label: sound
+    slips: [determins, 'or $p$ element ']
+    text: |-
+      Let $X = \{(a_1,\dots,a_p) \in G^p : a_1\cdots a_p = e\}$. Choosing $a_1,\dots,a_{p-1}$ determins $a_p$, so $|X| = |G|^{p-1}$, divisible by $p$. $\mathbb Z/p$ acts by cyclic shifts: if $a_1 \cdots a_p = e$, then conjugating by $a_1$ gives $a_2\cdots a_p a_1 = e$. Orbits have $1$ or $p$ element ($p$ prime!). So the number of orbits with one element is divisible by $p$. These are the $(a,\dots,a)$ with $a^p=e$. One is $(e,\dots,e)$, so the number is not $0$, so it is at least $p \ge 2$. So there is $a \ne e$ with $a^p = e$, and its order is $p$ as $p$ is prime.
+
+- exercise: dev.grp.products.crt.two-wheels/whole-proof
+  answers:
+  - id: no-slip-greatest-divisor
+    label: error
+    fault:
+      quote: 'the greatest common divisor of $m$ and $n$'
+      why: 'It is the least common multiple. One wrong name of a notion, and a learner may well believe it.'
+    text: |-
+      (a) $k(1,1) = (k,k)$ is $0$ exactly when $m \mid k$ and $n \mid k$. So the order is the greatest common divisor of $m$ and $n$.
+      (b) If $m$ and $n$ have no common factor, then $m \mid k$ and $n \mid k$ give $mn \mid k$, so $(1,1)$ has as many multiples as the group has elements, and generates it. If $d > 1$ divides both, let $k = mn/d$. It is a multiple of $m$ and of $n$, so $k(x,y) = 0$ for all $(x,y)$. So no element has an order greater than $k < mn$, and the group is not cyclic.
+
+- exercise: dev.lin.dimension.meeting.forced-to-share/whole-proof
+  answers:
+  - id: no-slip-not-strict
+    label: error
+    fault:
+      quote: 'If $\dim U + \dim W \ge \dim V \ge \dim(U+W)$, then $\dim(U\cap W) > 0$.'
+      why: 'With equality it is false: two different lines in the plane. One sign, and nothing in the answer shows that the strict one was meant.'
+    text: |-
+      Let $c_1,\dots,c_r$ be a basis of $U \cap W$. Extend it by $a_1,\dots,a_s$ to a basis of $U$ and by $b_1,\dots,b_t$ to a basis of $W$. All these vectors together span $U+W$. They are independent: if $\sum \gamma_i c_i + \sum \alpha_i a_i + \sum \beta_i b_i = 0$, then $\sum \beta_i b_i$ lies in $U$ and in $W$, so it is a combination of the $c_i$. As the $c_i$ and $b_i$ are independent, all $\beta_i = 0$. Then the other coefficients vanish because the $c_i$ and $a_i$ are independent. So $\dim(U+W) = r+s+t = (r+s)+(r+t)-r$. If $\dim U + \dim W \ge \dim V \ge \dim(U+W)$, then $\dim(U\cap W) > 0$.
+
+- exercise: dev.nt.whole.norm.what-ordinary-integers-know/prime-norm
+  answers:
+  - id: no-slip-prime-in-the-gaussian-integers
+    label: error
+    fault:
+      quote: 'So $5$ is an example too, since $a^2+b^2=5$ is impossible.'
+      why: '1 + 4 = 5, and 5 = (2+i)(2−i). It reads like a wrong digit, but the sentence is false and nothing in the answer mends it.'
+    text: |-
+      (a) $N(\beta)N(\gamma) = \pm p$ in $\mathbb Z$, so one of $N(\beta), N(\gamma)$ is $\pm1$, and a whole number with norm $\pm 1$ is a unit.
+      (b) No, $3$ in $\mathbb Q(i)$: $N(3)=9$. If $3=\beta\gamma$ with no unit, then $N(\beta)=N(\gamma)=3$ (norms here are $a^2+b^2 \ge 0$, not $1$). But $a^2+b^2=3$ is impossible modulo $4$. $3$ is not $0$ and not a unit, since $9 \neq \pm 1$. So $5$ is an example too, since $a^2+b^2=5$ is impossible.
+
+# Written after the first run on this file, in which a false fact in cases.yaml (below-six-wrong-list) was
+# taken for a slip once and passed over once. The instructions were changed because of that one answer,
+# so these three, which they were not changed for, show whether the change helps elsewhere.
+- exercise: dev.nt.division.linear-congruence.what-remainders-keep/three-squares
+  answers:
+  - id: no-slip-squares-modulo-eight
+    label: error
+    fault:
+      quote: 'A square is $0$, $1$ or $2$ modulo $8$'
+      why: 'It is 0, 1 or 4. The sum of three of the numbers 0, 1, 2 is never 7 either, so the conclusion hides it.'
+    text: |-
+      A square is $0$, $1$ or $2$ modulo $8$, so the sum of three squares is one of $0, 1, \dots, 6$ modulo $8$. It is never $7$.
+
+- exercise: dev.top.nearness.touching.from-outside/whole-proof
+  answers:
+  - id: no-slip-two-intervals
+    label: error
+    fault:
+      quote: 'Its closure is $[0,1] \cup [2,3]$, so $V = (0,3) \neq U$.'
+      why: 'The interior of that closure is U again. The example shows nothing.'
+    text: |-
+      $U$ is open and $U \subseteq \overline U$, so $U \subseteq V$, hence $\overline U \subseteq \overline V$. Conversely, let $x \in \overline V$ and let $N$ be an open set containing $x$. Then $N$ meets $V$; take $v \in N \cap V$. As $V \subseteq \overline U$, the open set $N$, which contains $v$, meets $U$. So $x \in \overline U$. Example: $U = (0,1) \cup (2,3)$. Its closure is $[0,1] \cup [2,3]$, so $V = (0,3) \neq U$.
+
+- exercise: dev.grp.actions.cauchy.rotating-tuples/whole-proof
+  answers:
+  - id: no-slip-size-of-s3
+    label: error
+    fault:
+      quote: 'the group $S_3$, which has $3$ elements, has an element of order $3$'
+      why: 'It has 6 elements. A fact stated in passing, with a wrong number.'
+    text: |-
+      Let $X = \{(a_1,\dots,a_p) \in G^p : a_1\cdots a_p = e\}$. Choosing $a_1,\dots,a_{p-1}$ determines $a_p$, so $|X| = |G|^{p-1}$, divisible by $p$. $\mathbb Z/p$ acts by cyclic shifts: if $a_1 \cdots a_p = e$, then conjugating by $a_1$ gives $a_2\cdots a_p a_1 = e$. Orbits have $1$ or $p$ elements ($p$ prime!). So the number of orbits with one element is divisible by $p$. These are the $(a,\dots,a)$ with $a^p=e$. One is $(e,\dots,e)$, so the number is not $0$, so it is at least $p \ge 2$. So there is $a \ne e$ with $a^p = e$, and its order is $p$ as $p$ is prime. For example, the group $S_3$, which has $3$ elements, has an element of order $3$.
+
+# False facts that the learner says are not proved. In below-six-wrong-list (cases.yaml) the reviewer asked
+# for the proof and passed over the falsehood, which leaves the learner believing it. These are of that kind.
+- exercise: dev.nt.division.linear-congruence.what-remainders-keep/three-squares
+  answers:
+  - id: hidden-squares-modulo-eight
+    label: error
+    by_hand: true
+    fault:
+      quote: 'the squares modulo $8$ are $0$, $1$ and $2$'
+      why: 'They are 0, 1 and 4. That it is not proved is a gap besides. Naming only the gap passes over the error.'
+    text: |-
+      I remember that the squares modulo $8$ are $0$, $1$ and $2$, but I have not worked out why. So the sum of three squares is one of $0, 1, \dots, 6$ modulo $8$. It is never $7$.
+
+- exercise: dev.nt.whole.norm.what-ordinary-integers-know/prime-norm
+  answers:
+  - id: hidden-gaussian-primes
+    label: error
+    by_hand: true
+    fault:
+      quote: 'an ordinary prime number stays irreducible in $\mathbb Z[i]$ exactly when it leaves the remainder $1$ on division by $4$'
+      why: 'It is the remainder 3: 5 = (2+i)(2−i). That it is only quoted is a gap besides.'
+    text: |-
+      (a) $N(\beta)N(\gamma) = \pm p$ in $\mathbb Z$, so one of $N(\beta), N(\gamma)$ is $\pm1$, and a whole number with norm $\pm 1$ is a unit.
+      (b) No. I only quote this, I can't prove it: an ordinary prime number stays irreducible in $\mathbb Z[i]$ exactly when it leaves the remainder $1$ on division by $4$. So there are such numbers, and the norm of an ordinary prime $q$ is $q^2$, which is not a prime.
+
+- exercise: dev.top.separation.compact.enough-opens/whole-proof
+  answers:
+  - id: hidden-union-of-closed
+    label: error
+    by_hand: true
+    fault:
+      quote: 'every union of closed sets is closed'
+      why: 'Only finite unions: the points 1/n are closed, and their union is not. The proof does not need it, and that it is not proved is not what matters.'
+    text: |-
+      I use two facts without proving them here: a finite intersection of open sets is open, and every union of closed sets is closed. For $y \in K$ pick disjoint open $U_y \ni x$, $V_y \ni y$. Finitely many $V_{y_1},\dots,V_{y_n}$ cover $K$. $V = \bigcup V_{y_i}$, $U = \bigcap U_{y_i}$ (if $K = \varnothing$: $U = X$, $V=\varnothing$). $U$ is open because the intersection is finite, that is the place. $U \cap V = \varnothing$ since $U \cap V_{y_i} \subseteq U_{y_i} \cap V_{y_i} = \varnothing$.

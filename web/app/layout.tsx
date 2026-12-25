@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Newsreader } from "next/font/google";
+import { Caveat, JetBrains_Mono, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import "../../design/tokens.css";
@@ -14,6 +14,8 @@ import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 // Only the files of `subsets` are fetched ahead; the browser gets those of other alphabets when a page needs them.
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--loaded-mono" });
+// The red pen of a review. Fetched only where there is one.
+const hand = Caveat({ subsets: ["latin", "latin-ext"], variable: "--loaded-hand", preload: false });
 // Every page says Archē, and Newsreader keeps its ē in two files of 90 KB. These hold that one letter of it.
 const macron = localFont({
   src: [
@@ -34,7 +36,7 @@ export const viewport: Viewport = { themeColor: "#FAFCF7" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`${macron.variable} ${newsreader.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${macron.variable} ${newsreader.variable} ${mono.variable} ${hand.variable}`}>
       <body>
         {children}
         <Study />

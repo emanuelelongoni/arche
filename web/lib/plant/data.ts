@@ -11,8 +11,9 @@ const BELONGS = ["example-of", "non-example-of", "contrasts-with", "illuminates"
 const noLinks = (html: string) => html.replace(/<\/?a\b[^>]*>/g, "");
 const light = (html: string) => html.replace(/<span class="katex-mathml">.*?<\/math><\/span>/g, "");
 
-function atomsOf(ids: string[]): AtomIn[] | string[] {
-  if (!INTO_READINGS) return ids;
+/** From afar a reading is only as large as the number of its atoms, so nothing else is sent to the browser. */
+function atomsOf(ids: string[]): AtomIn[] | number {
+  if (!INTO_READINGS) return ids.length;
   const at = new Map(ids.map((id, i) => [id, i]));
   return ids.map((id) => {
     const a = loadAtom(id);

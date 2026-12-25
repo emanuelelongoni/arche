@@ -75,26 +75,52 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
-        with:
-          path: lean/.lake
-          key: lake-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}
+      # What is built is kept between runs in two caches: our own files, and the parts of TauCeti,
+      # Hex and Foundation that they import. Mathlib is fetched from its own cache instead. GitHub
+      # keeps 10 GB for the whole repository and drops the oldest, so only main saves. With one cache
+      # of 7 GB from each pull request, main's was always gone and every run built everything again.
       - name: List the TauCeti and Hex modules that the certificates import
         run: grep -rhoE '^(public )?import (TauCeti|Hex|Foundation)[^ ]*' Arche | sort -u > library-imports.txt || true
-      - uses: actions/cache@v4
+      - name: Resolve dependencies (writes lake-manifest.json if missing; commit it after the first run)
+        run: test -f lake-manifest.json || lake update
+      # Before the caches are unpacked: Lake can only clone a package into a folder that is not there.
+      - name: Fetch Mathlib build cache
+        run: lake exe cache get
+      - uses: actions/cache/restore@v4
+        id: libraries
         with:
           path: |
             lean/.lake/packages/TauCeti/.lake/build
             lean/.lake/packages/Hex*/.lake/build
             lean/.lake/packages/Foundation/.lake/build
-          key: libraries-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-${{ hashFiles('lean/library-imports.txt') }}
-          restore-keys: libraries-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-
-      - name: Resolve dependencies (writes lake-manifest.json if missing; commit it after the first run)
-        run: test -f lake-manifest.json || lake update
-      - name: Fetch Mathlib build cache
-        run: lake exe cache get
+          key: libraries2-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-${{ hashFiles('lean/library-imports.txt') }}
+          restore-keys: libraries2-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-
+      # A cache is never overwritten, so each run of main saves one under its commit, and a run
+      # starts from the newest. Lake compares contents and builds again only what has changed.
+      - uses: actions/cache/restore@v4
+        id: arche
+        with:
+          path: lean/.lake/build
+          key: arche-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-${{ github.sha }}
+          restore-keys: arche-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-
       - name: Every anchor exists in pinned Mathlib
         run: lake build
+      # Also after a failed build: what did build need not be built again.
+      - name: Save the libraries
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.libraries.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/TauCeti/.lake/build
+            lean/.lake/packages/Hex*/.lake/build
+            lean/.lake/packages/Foundation/.lake/build
+          key: ${{ steps.libraries.outputs.cache-primary-key }}
+      - name: Save our own files
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.arche.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: lean/.lake/build
+          key: ${{ steps.arche.outputs.cache-primary-key }}
       - name: Check curated atom declarations by qualified name
         run: lake env lean --stdin < "$RUNNER_TEMP/atom-declarations.lean"
       - name: Check action translation, composition order and Yoneda through Arche

@@ -1,0 +1,125 @@
+# The queue of the programme on illuminating proofs. README.md says how an entry gets in.
+# The order is not written here: tools/proof_queue.py computes it.
+# theorem: a statement with a proof in the library. sign: which of the signs in the README it shows.
+# state: waiting, or done with the record that closed it.
+entries:
+- theorem: grp.foundations.laws-of-exponents
+  sign: several-cases
+  state: waiting
+  question: >-
+    Four laws are proved by separate inductions. Are they one statement, that the integers are the free group
+    on one generator, and can that be proved without using the laws?
+- theorem: grp.zoo.a5-icosahedron
+  sign: several-cases
+  state: waiting
+  question: >-
+    The proof finds the five cubes in coordinates. Can one see without coordinates why there are five,
+    and why the rotations permute them evenly?
+- theorem: grp.linear.finite-subgroups-of-so3
+  sign: several-cases
+  state: waiting
+  question: >-
+    The solid is built separately in each row of the table. Does one argument build it from an orbit of poles
+    in every row?
+- theorem: grp.pgroups.order-16-without-element-of-order-8
+  sign: several-cases
+  state: waiting
+  question: The cases leave five groups. Is there a reason for the number five, or is there only the list?
+- theorem: grp.permutations.aut-of-an
+  sign: unexplained-exception
+  state: waiting
+  question: >-
+    3-cycles are recognised by the size of their class. Do the orders of products recognise them too,
+    and is the exception in degree 6 then the same picture as for the symmetric groups?
+- theorem: grp.permutations.outer-automorphism-of-s6
+  sign: unexplained-exception
+  state: waiting
+  question: >-
+    The classes are matched by comparing sizes. Can the matching be read off the fifteen duads
+    and the fifteen synthemes?
+- theorem: geo.cauchy.arm
+  sign: technical-middle
+  state: waiting
+  question: >-
+    Most of the proof watches over convexity while one joint opens. Is there an argument in which convexity
+    is used once?
+- theorem: grp.solvable.hall-existence
+  sign: unrelated-proofs
+  state: waiting
+  question: One proof quotes the theorem of Schur and Zassenhaus and the other avoids it. Is the second a proof of the first's lemma in disguise?
+- theorem: grp.series.jordan-holder
+  sign: unrelated-proofs
+  state: waiting
+  question: Three proofs need very different amounts of theory. Which of them share a step, and what does the extra theory buy?
+- theorem: nt.reciprocity.reciprocity
+  sign: unrelated-proofs
+  state: waiting
+  question: Six proofs are recorded. Which are the same count in different words, and which are different ideas?
+- theorem: lin.second.reflections
+  sign: several-cases
+  state: waiting
+  question: >-
+    One kind of isometry needs an argument of its own. An isometry T determines a form on the image of T-1 (Wall).
+    Do the reflections come from a basis of that space, in the ordinary and in the bad case at once?
+- theorem: nt.quadratic.formulas
+  sign: several-cases
+  state: waiting
+  question: >-
+    The formula at the prime two is checked class by class modulo 8. If one knew first that the symbol is a
+    pairing, how few values would determine it, and what gives the pairing without the formula?
+- theorem: grp.permutations.transitive-group-generated-by-3-cycles
+  sign: by-contradiction
+  state: waiting
+  question: >-
+    A largest set with a property is assumed not to be everything. Does the way the 3-cycles hang together show
+    directly that the property spreads from one 3-cycle to all points?
+- theorem: comb.matroids.bases
+  sign: by-contradiction
+  state: waiting
+  question: >-
+    Two choices of a closest pair are refuted. Is there a direct walk from one basis to the other in which
+    every step is an exchange, and does it give the independent sets as well?
+- theorem: fld.liouville.poles
+  sign: tailor-made
+  state: waiting
+  question: >-
+    Orders of poles are compared by a calculation made for this theorem. Is it the statement about residues of a
+    differential form, in the setting of a derivation?
+- theorem: comb.minors.hadwiger-four
+  sign: towards-a-crown
+  state: waiting
+  question: >-
+    Three colours are enough without a contracted complete graph on four vertices, because some vertex has few
+    neighbours. In a planar graph one can only promise a vertex with at most five. What exactly must replace the
+    simple step, and which part of the proof survives?
+- theorem: grp.small-simple.brauer-fowler
+  sign: towards-a-crown
+  state: waiting
+  question: >-
+    A simple group is bounded by the centraliser of one involution. Which of the library's arguments about small
+    simple groups, now made order by order, does this idea replace?
+- theorem: grp.permutations.aut-of-sn
+  sign: unexplained-exception
+  state: done
+  question: Why is 6 the exception?
+  record: records/2026-12-25-first-trial.md
+- theorem: grp.sylow.existence
+  sign: technical-middle
+  state: done
+  question: What does the congruence for the binomial coefficient have to do with subgroups?
+  record: records/2026-12-25-first-trial.md
+- theorem: geo.triangles.steiner-lehmus
+  sign: technical-middle
+  state: done
+  question: Is there a short direct proof, and why do the known proofs all use an inequality?
+  record: records/2026-12-25-first-trial.md
+- theorem: geo.plane.pick
+  sign: several-cases
+  state: done
+  question: Is there a proof for every lattice polygon that does not cut it into triangles?
+  record: records/2026-12-25-first-trial.md
+- theorem: ana.cont.injective-monotone
+  sign: several-cases
+  state: done
+  question: Three points can lie in several orders. Is there one reason why all pairs go the same way?
+  record: records/2026-12-25-injective-monotone.md

@@ -1,0 +1,89 @@
+id: ana.cont.changing-places.proof
+kind: proof
+cluster: ana-continuity
+status: draft
+title: The difference changes its sign
+gist: When the two points have changed places, the difference of their values has become its negative.
+body: |-
+  *The idea*
+
+  Watch the difference of the two values. At the end the points have changed places, so the difference has the opposite sign. In between it was $0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h(t)=f(q(t))-f(p(t))$. This is a continuous function on $[0,1]$, and
+  $$h(1)=f(q(1))-f(p(1))=f(p(0))-f(q(0))=-h(0).$$
+  So $0$ lies between $h(0)$ and $h(1)$. By [[ana.cont.intermediate]] there is $t$ with $h(t)=0$.
+
+  *Step 2.* Part (b) holds. For the $t$ of the first step $p(t)\ne q(t)$ and $f(p(t))=f(q(t))$.
+
+  *Step 3.* Two points can change places in the circle and in $\mathbb R^n$ for $n\ge2$. In the circle let both run through half a turn, at opposite points: $p(t)=(\cos\pi t,\sin\pi t)$ and $q(t)=-p(t)$. For $n\ge2$ the space $\mathbb R^n$ contains a circle.
+
+  *Step 4.* Two points can change places in the tripod, and part (c) holds. Let $A$, $B$, $C$ be the ends of the three segments and $O$ the common end. Let the first point be at $A$ and the second at $B$. They move one after the other, and the arm that is free serves as a siding. The first goes from $A$ through $O$ to $C$ while the second waits at $B$. The second goes from $B$ through $O$ to $A$ while the first waits at $C$. The first goes from $C$ through $O$ to $B$ while the second waits at $A$. The moving point never visits the end at which the other one waits. Now (c) follows from the second and the third step.
+
+  *Step 5.* Part (d) holds. The map $x\mapsto x$ from an interval to $\mathbb R$ is continuous and injective. By Step 2 no two points of the interval can change places without meeting. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references: []
+proves: ana.cont.changing-places
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The difference vanishes
+  output: Part (a) holds.
+- id: s2
+  title: A value is taken twice
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: Circle and plane
+  output: Two points can change places in the circle and in $\mathbb R^n$ for $n\ge2$.
+- id: s4
+  title: Tripod
+  output: Two points can change places in the tripod, and part (c) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Interval
+  output: Part (d) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p$ and $q$ exchange two points.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p(t)\ne q(t)$ for all $t$ in (b).
+  used_in:
+  - s2
+techniques:
+- atom: tech.move-a-pair-that-never-meets
+  citation: Steps 1 and 2
+  span:
+  - s1
+  - s2
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that changes its sign has a zero.
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/ChangingPlaces.lean
+  declaration: Arche.Lessons.ContinuousFunctions.ChangingPlaces.changingPlaces
+  scope: 'Parts (a) to (d), with motions given as continuous maps on [0, 1]. The route of the prose: the difference
+    of the values becomes its negative; half a turn at opposite points of the unit circle; an injective continuous
+    image of this circle in ℝⁿ for n ≥ 2; and in the tripod the three moves with the free arm as a siding, written
+    as explicit paths. The tripod is any union of three straight segments in a real topological vector space, with
+    a common end, the other ends different from it, and no other common points; the letter T in the plane is given
+    as an example. Tripods with curved arms are not treated separately. In (d) an interval is an order-connected
+    set of real numbers, which may be empty or a single point.'

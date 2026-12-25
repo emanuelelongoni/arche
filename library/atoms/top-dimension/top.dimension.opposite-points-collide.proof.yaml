@@ -1,0 +1,65 @@
+id: top.dimension.opposite-points-collide.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Put a sphere into the open set
+gist: Opposite points of a sphere are pairs that never meet and can change places, and the theorem of Borsuk and
+  Ulam finds a pair with equal values.
+body: |-
+  *The idea*
+
+  For one coordinate a single pair of points that change places is enough. For more coordinates one needs a larger family of pairs that never meet. The opposite points of a sphere are such a family.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $d=n-1$, so $m\le d$ and $d\ge1$. For $u$ in the unit sphere $S^d$ of $\mathbb R^n$ let $g(u)\in\mathbb R^d$ consist of the $m$ coordinates of $f(c+ru)$, followed by $d-m$ zeros. The map $g$ is continuous. By [[geo.discrete.borsuk-ulam]] there is $u$ with $g(u)=g(-u)$. Let $v=ru$.
+
+  *Step 2.* Part (b) holds. An open set that is not empty contains a point $c$ and a small sphere around it. Use the first step. Since $r>0$, the points $c+v$ and $c-v$ are different. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-injective-monotone.md
+  original: true
+references: []
+proves: top.dimension.opposite-points-collide
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use the sphere
+  output: Part (a) holds.
+- id: s2
+  title: Two different points
+  output: Part (b) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $1\le m$
+  used_in:
+  - s1
+  - s2
+  note: It gives $d\ge1$, as the theorem of Borsuk and Ulam assumes.
+- hypothesis: $m<n$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $U$ is open.
+  used_in:
+  - s2
+  note: For (a) it is enough that the sphere lies in $U$.
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Find two opposite points at which all coordinates agree.
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/OppositePoints.lean
+  declaration: Arche.Lessons.CoveringDimension.OppositePoints.oppositePointsCollide
+  scope: 'Parts (a) and (b) for all 1 ≤ m < n, every open U and every map that is continuous on U, with Euclidean
+    norms. The route of the prose: the coordinates of f(c + ru) are filled up with zeros to n - 1 coordinates, and
+    the certified theorem of Borsuk and Ulam (BorsukUlam.lean) gives the opposite points; for (b) a small sphere
+    is put into U. The lemma onSphere shows that (a) does not need U to be open.'

@@ -12,6 +12,12 @@ on:
 permissions:
   contents: read
 
+# At most one run waits: the newest, whose site holds every merge before it. While GitHub's
+# queue is long, a run for each merge would only make it longer.
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   site:
     runs-on: ubuntu-latest

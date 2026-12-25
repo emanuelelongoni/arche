@@ -1,0 +1,136 @@
+// The treatises that have a text of their own: library/treatises. README.md there gives the form of the files.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { Marked } from "marked";
+import { parse } from "yaml";
+import { plan } from "./inquiries";
+import { ROOT } from "./repo";
+import { escapeHtml, inline, tex } from "./render";
+
+interface Certificate {
+  mark: string;
+  theorems: string[];
+  says: string;
+}
+export interface Section {
+  title: string;
+  question: string;
+  html: string;
+}
+export interface Treatise {
+  name: string;
+  title: string;
+  question: string;
+  subject: string;
+  /** The treatise of the plan, and its tree. */
+  plan: string;
+  tree: string;
+  opening: string;
+  sections: Section[];
+  /** What a reader must know, how many places are taken on trust, and how many theorems stand behind the page. */
+  needs: string;
+  trust: number;
+  theorems: number;
+}
+
+const DIR = path.join(ROOT, "library/treatises");
+const NAMESPACE = "Arche.Developments.Treatises.";
+const marked = new Marked({ gfm: true });
+export const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
+
+/** Quotation marks and apostrophes, outside the mathematics. */
+const quote = (s: string) =>
+  s
+    .split(/(\$\$[^]+?\$\$|\$[^$]+?\$)/)
+    .map((x, i) => (i % 2 ? x : x.replace(/(^|[\s(\[*])"/gm, "$1“").replace(/"/g, "”").replace(/'/g, "’")))
+    .join("");
+
+/** The names of the treatises that are written. */
+export const treatiseNames = (): string[] => (existsSync(DIR) ? readdirSync(DIR).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => f.slice(0, -3)) : []);
+
+const g = globalThis as typeof globalThis & { __archeTreatises?: Map<string, Treatise> };
+export function treatises(): Map<string, Treatise> {
+  return (g.__archeTreatises ??= new Map(treatiseNames().map((n) => [n, read(n)])));
+}
+/** The written treatise of a treatise of the plan. */
+export const written = (planned: string): Treatise | undefined => [...treatises().values()].find((t) => t.plan === planned);
+
+function read(name: string): Treatise {
+  const [, head, text] = /^---\n([^]*?)\n---\n([^]*)$/.exec(readFileSync(path.join(DIR, `${name}.md`), "utf8"))!;
+  const meta = parse(head) as { title: string; question: string; subject: string; treatise: string; needs: string };
+  const certificates = JSON.parse(readFileSync(path.join(DIR, "certificates", `${name}.json`), "utf8")) as Certificate[];
+  const tree = plan().trees.find((t) => t.treatises.some((s) => s.id === meta.treatise));
+  if (!tree) throw new Error(`${name}: the plan has no treatise ${meta.treatise}`);
+  const inquiries = tree.treatises.find((s) => s.id === meta.treatise)!.inquiries;
+  let notes = 0;
+  let trust = 0;
+  let signs = 0;
+  const boxes: string[] = [];
+
+  /** The sign after a claim, with its note. The note is put after the paragraph. */
+  const sign = (mark: string): string => {
+    const c = certificates.find((x) => x.mark === mark);
+    if (!c) throw new Error(`${name}: no certificate for ${mark}`);
+    if (!c.theorems.length) return "";
+    const id = `lean-${++signs}`;
+    const says = c.says.replace(/^(Status: proved[^.]*\.|Certified( in part)?[.:,]?( for psi:)?) */, "");
+    const tell = signs === 1 ? '<small class="tell">checked by Lean</small>' : "";
+    return (
+      `<button type="button" class="cert" aria-expanded="false" aria-controls="${id}" aria-label="What Lean has checked here">${SIGN}</button>${tell}` +
+      `<!--note ${boxes.push(`<div class="lean" id="${id}" hidden><p>Checked by Lean: ${escapeHtml(says)}</p><p><code>${c.theorems.map((t) => t.replace(NAMESPACE, "")).join(", ")}</code></p></div>`) - 1}-->`
+    );
+  };
+  const md = (source: string): string => {
+    const stock: string[] = [];
+    const keep = (s: string) => `@@${stock.push(s) - 1}@@`;
+    const s = quote(source)
+      .replace(/\$\$([^]+?)\$\$|\$([^$]+?)\$/g, (_, d?: string, i?: string) => keep(tex(d ?? i!, d !== undefined)))
+      .replace(/\]\(R:([^)]+)\)/g, (_, id: string) => {
+        if (!existsSync(path.join(ROOT, "library/developments", `${id}.md`))) throw new Error(`${name}: no reading ${id}`);
+        return `](/read/${id})`;
+      })
+      .replace(/\{T(0?):([^}]*)\}/g, (_, none: string, t: string) => {
+        trust++;
+        if (none) return `<span class="trust"><b>On trust.</b> ${t}</span>`;
+        const mark = `T${++notes}`;
+        const s = sign(mark);
+        const part = /part/.test(certificates.find((c) => c.mark === mark)!.says.slice(0, 20));
+        return `<span class="trust"><b>On trust.</b> ${t}${s && (part ? " Lean has checked a part of it." : " Lean has checked it.")}${s && keep(s)}</span>`;
+      })
+      .replace(/ ?\{([a-z]+)\}/g, (_, mark: string) => keep(sign(mark)));
+    let html = (marked.parse(s) as string).replace(/\[\[#(\w+)\]\]/g, '<i class="at" data-at="$1"></i>');
+    // A formula keeps the stop after it, and a sign the word before it.
+    html = html.replace(/@@(\d+)@@([.,;:?!)]*)/g, (_, n: string, stop: string) => (stop && !stock[+n].startsWith("<button") ? `<span class="nb">${stock[+n]}${stop}</span>` : stock[+n] + stop));
+    html = html.replace(/([^\s<>]+)(<button type="button" class="cert"[^]*?<\/button>)/g, '<span class="nb">$1&#8288;$2</span>');
+    html = html.replace(/<p>((?:\s*\[\[\w+\|[^\]]+\]\])+)\s*<\/p>/g, (_, b: string) => `<div class="do">${b.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, '<button type="button" data-do="$1">$2</button>')}</div>`);
+    // The notes of the signs stand after the paragraph or the list in which the signs are.
+    return html.replace(/<(p|ul|ol)>[^]*?<\/\1>/g, (block) => {
+      const found: string[] = [];
+      const rest = block.replace(/<!--note (\d+)-->/g, (_, n: string) => (found.push(boxes[+n]), ""));
+      return rest + found.join("");
+    });
+  };
+
+  const [opening, ...parts] = text.split(/^## /m);
+  const list = () => `<ul>${inquiries.map((q) => `<li><a href="/inquiry/${q.id}">${inline(q.question)}</a></li>`).join("")}</ul>`;
+  const first = md(opening);
+  const sections = parts.map((part): Section => {
+    const [title, ...lines] = part.split("\n");
+    let question = "";
+    const body = lines.join("\n").replace(/^@ (.*)\n/m, (_, q: string) => ((question = quote(q)), ""));
+    return { title: quote(title), question, html: md(body.replace(/^::inquiries$/m, "")) + (/^::inquiries$/m.test(body) ? list() : "") };
+  });
+  return {
+    name,
+    title: meta.title,
+    question: meta.question,
+    subject: meta.subject,
+    plan: meta.treatise,
+    tree: tree.id,
+    opening: first,
+    sections,
+    needs: md(meta.needs.trim()),
+    trust,
+    theorems: new Set(certificates.flatMap((c) => c.theorems)).size,
+  };
+}

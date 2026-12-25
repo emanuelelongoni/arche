@@ -1,0 +1,500 @@
+/* The treatises. Each has its own paper, ink and type; the frame is the same: a scene that stands, and a text that moves. */
+@font-face {
+  font-family: Bodoni;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/bodoni-moda-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Bodoni;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/bodoni-moda-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: OldStd;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/old-standard-tt-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: OldStd;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/old-standard-tt-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Ysabeau;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/ysabeau-office-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Ysabeau;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/ysabeau-office-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Ysabeau;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/ysabeau-office-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Alegreya;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/alegreya-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Alegreya;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/alegreya-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Alegreya;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/treatise/alegreya-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Hanken;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/hanken-grotesk-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Hanken;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/hanken-grotesk-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Hanken;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/treatise/hanken-grotesk-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Hanken;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/hanken-grotesk-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Jost;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/jost-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Jost;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/treatise/jost-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Jost;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/treatise/jost-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Jost;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/jost-latin-600-normal.woff2) format("woff2");
+}
+.treatise[data-style=waves] {
+  --b: #31100F;
+  --c: #F3E3C3;
+  --k: #D9A441;
+  --ff: Bodoni,serif;
+}
+.treatise[data-style=primes] {
+  --b: #12395C;
+  --c: #EAF1F4;
+  --k: #F2C879;
+  --ff: OldStd,serif;
+}
+.treatise[data-style=loops] {
+  --b: #F6F4F0;
+  --c: #1F1D1A;
+  --k: #C42A1A;
+  --ff: Ysabeau,sans-serif;
+}
+.treatise[data-style=film] {
+  --b: #E9E5DC;
+  --c: #1b1917;
+  --k: #B5402A;
+  --ff: Alegreya,serif;
+}
+.treatise[data-style=table] {
+  --b: #FBFBF9;
+  --c: #111;
+  --k: #E4002B;
+  --ff: Hanken,sans-serif;
+}
+.treatise[data-style=planes] {
+  --b: #F5F1E6;
+  --c: #1a1a1a;
+  --k: #C2185B;
+  --ff: Jost,sans-serif;
+}
+.treatise {
+  position: relative;
+  color: var(--c);
+  background: var(--b);
+  font-family: var(--ff);
+}
+/* The line at the top lies on the paper of the treatise and goes away with it. */
+.treatise .top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  font-family: var(--font-body);
+}
+.treatise .top :is(.crumbs a, .goto, .goto kbd, .top__map, .own a, .own button) {
+  color: color-mix(in srgb, var(--c) 82%, transparent);
+}
+.treatise .top .goto {
+  background: none;
+  border-color: color-mix(in srgb, var(--c) 28%, transparent);
+}
+.treatise .top :is(.crumbs a, .goto, .top__map, .own a, .own button):hover {
+  color: var(--c);
+  background: none;
+}
+.treatise:is([data-style="waves"], [data-style="primes"]) .top {
+  --sign: var(--c);
+}
+.treatise .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.treatise .pin canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: default;
+}
+.treatise[data-style=waves] .pin canvas,
+.treatise[data-style=loops] .pin canvas {
+  cursor: crosshair;
+}
+.treatise .flow {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.treatise .at {
+  font-size: 0;
+}
+.treatise .tell {
+  font-size: .74em;
+  opacity: .75;
+  margin-left: 5px;
+  white-space: nowrap;
+}
+.treatise[data-style=film] .words strong {
+  font-weight: 500;
+}
+.treatise .part {
+  display: block;
+  margin: 0;
+  padding: 0 max(20px,4vw) 48vh;
+}
+.treatise .part:first-child {
+  padding-top: 19vh;
+  min-height: 100vh;
+}
+.treatise .part:last-child {
+  padding-bottom: 20vh;
+  min-height: 80vh;
+}
+.treatise .words {
+  pointer-events: auto;
+  width: min(35rem,38vw);
+  font-size: 19.5px;
+  line-height: 1.56;
+}
+.treatise .words p {
+  margin: 0 0 .95em;
+}
+.treatise .words h1 {
+  font-size: clamp(46px,5.2vw,84px);
+  line-height: 1;
+  letter-spacing: -.018em;
+  font-style: normal;
+  margin: 0 0 .32em;
+  max-width: none;
+}
+.treatise .words h2 {
+  font-style: normal;
+  font-size: clamp(31px,3vw,44px);
+  line-height: 1.08;
+  margin: 0 0 .5em;
+  letter-spacing: -.01em;
+}
+.treatise .words .sub,
+.treatise .words .inq {
+  margin: 0 0 .55em;
+  color: var(--k);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.treatise .words .ask {
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.3;
+  margin-bottom: 1.1em;
+}
+.treatise .words strong {
+  font-weight: 600;
+}
+.treatise .words .katex {
+  font-size: 1.02em;
+}
+.treatise .words .katex-display {
+  margin: 1.05em 0;
+  padding: 3px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.treatise .nb {
+  white-space: nowrap;
+}
+.treatise .words ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.treatise .words li {
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb,var(--c) 22%,transparent);
+}
+.treatise .words a {
+  color: inherit;
+  text-decoration-color: var(--k);
+}
+.treatise .cert {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin: -6px -2px -6px 2px;
+  vertical-align: baseline;
+  position: relative;
+  top: 3px;
+  color: var(--k);
+}
+.treatise .words .cert,
+.treatise .words .cert:hover {
+  min-height: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--k);
+}
+.treatise .words .cert:hover,
+.treatise .words .cert[aria-expanded=true] {
+  background: color-mix(in srgb,var(--k) 18%,transparent);
+}
+.treatise .katex-display+.cert {
+  float: right;
+  margin-top: -2.75em;
+}
+.treatise .cert:focus-visible {
+  outline: 2px solid var(--k);
+}
+.treatise .cert svg,
+.treatise .in svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.treatise .in svg {
+  display: inline;
+  vertical-align: -2px;
+  color: var(--k);
+}
+.treatise .lean {
+  margin: -.2em 0 1.1em;
+  padding: 11px 14px 12px;
+  font-size: .86em;
+  line-height: 1.45;
+  border-left: 2px solid var(--k);
+  background: color-mix(in srgb,var(--k) 8%,transparent);
+}
+.treatise .lean p {
+  margin: 0 0 .4em;
+}
+.treatise .lean p:last-child {
+  margin: 0;
+}
+.treatise .lean code {
+  font-size: .82em;
+  overflow-wrap: anywhere;
+  opacity: .8;
+}
+.treatise .trust {
+  display: inline;
+  font-size: .92em;
+  padding: .08em .3em;
+  background: color-mix(in srgb,var(--c) 9%,transparent);
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.treatise .trust b {
+  font-weight: inherit;
+  font-style: italic;
+  color: var(--k);
+}
+.treatise .words h3 {
+  font-weight: inherit;
+  font-size: 1.25em;
+  margin: 2.2em 0 .5em;
+}
+.treatise .do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 4px 0 1.2em;
+}
+.treatise .words button {
+  font: inherit;
+  font-size: 17.5px;
+  line-height: 1.25;
+  min-height: 46px;
+  padding: 8px 17px;
+  border-radius: 3px;
+  border: 1px solid var(--k);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.treatise .words button:hover {
+  background: var(--k);
+  color: var(--b);
+}
+.treatise[data-style=film] .words button {
+  border-radius: 0;
+}
+.treatise[data-style=waves] .words button {
+  border-radius: 99px;
+}
+.treatise[data-style=waves] .words strong,
+.treatise[data-style=primes] .words strong {
+  font-weight: 400;
+  color: var(--k);
+}
+.treatise[data-style=loops] .words {
+  font-size: 21px;
+  line-height: 1.46;
+}
+.treatise[data-style=loops] .words button {
+  border-radius: 99px;
+}
+.treatise[data-style=loops] .words h1 {
+  letter-spacing: -.025em;
+}
+.treatise[data-style=film] .words {
+  font-size: 21px;
+  line-height: 1.48;
+}
+.treatise[data-style=table] .words {
+  font-size: 18px;
+  line-height: 1.58;
+}
+.treatise[data-style=table] .words h1,
+.treatise[data-style=table] .words h2 {
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.treatise[data-style=table] .words h1 {
+  font-size: clamp(42px,4.9vw,78px);
+}
+.treatise[data-style=table] .words .ask {
+  font-style: normal;
+  letter-spacing: -.01em;
+}
+@media (max-width: 860px) {
+  .treatise .pin {
+    height: 46svh;
+    z-index: 3;
+    background: var(--b);
+    border-bottom: 1px solid color-mix(in srgb,var(--c) 18%,transparent);
+  }
+  .treatise .flow {
+    margin-top: 0;
+  }
+  .treatise .part {
+    padding: 0 22px 30svh;
+  }
+  .treatise .part:first-child {
+    padding-top: 22px;
+    min-height: 0;
+  }
+  .treatise .words,
+  .treatise[data-style=loops] .words,
+  .treatise[data-style=film] .words,
+  .treatise[data-style=table] .words {
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .treatise .words h1,
+  .treatise[data-style=table] .words h1 {
+    font-size: 40px;
+  }
+  .treatise .words h2 {
+    font-size: 29px;
+  }
+  .treatise .words .ask {
+    font-size: 21px;
+  }
+  .treatise .words .katex-display .katex {
+    font-size: .96em;
+  }
+  .treatise .top {
+    position: relative;
+  }
+}

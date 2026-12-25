@@ -42,6 +42,7 @@ import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
+import Arche.Drills.Items.EverySecondNumber
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
@@ -105,7 +106,9 @@ import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.TwoTurns
 import Arche.Drills.Items.Uniform
+import Arche.Drills.Items.WhatWillLast
 import Arche.Drills.Items.WhichSignIsWrong
+import Arche.Drills.Items.WhoPays
 import Arche.Drills.Json
 import Arche.Drills.Members
 import Arche.Drills.Missed

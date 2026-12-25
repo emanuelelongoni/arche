@@ -1,0 +1,81 @@
+title: The line without gaps
+question: What does it mean that the line has no gaps?
+answer: >-
+  Sort the positive fractions into those whose square is less than 2 and the others. There is no last one on one side and no first one on the other, and nothing in between. The real numbers are what one gets if every such border is a number. This one demand gives roots, limits of rising sequences
+  and points in nested intervals, and it can be said in several ways that amount to the same. Two ordered fields that meet it can be matched in exactly one way.
+belongs: >-
+  A reading belongs if it speaks about the order and the numbers themselves and uses neither series, except for the total length of a list of intervals, nor continuous functions, nor distances between points of other spaces in its theorems. What survives of the demand when only a distance is left is asked in *Near and complete*, and what
+  continuous functions make of it in *What must a continuous function on an interval do?*
+readings:
+  - id: what-missing-between-fractions
+    question: What is missing between the fractions?
+    role: spine
+    exists: dev.ana.line.supremum.the-missing-border
+    answer: >-
+      Borders. The fractions with a square less than 2 have upper bounds among the fractions, but no least one. The gap has no width, and still something is missing. In the real numbers every set that is not empty and has an upper bound has a least one. From this alone it follows that there are square roots, that no number is infinitely large, that
+      the fractions lie everywhere, that a rising sequence under a ceiling settles, and that closed intervals inside each other have a common point.
+    opening: >-
+      Halve a sheet of A4 paper, and you get a sheet of the same shape. So one is told. But 297 by 210 has the ratio $\frac{99}{70}$, and the half has $\frac{140}{99}$. The first is a little too long, and the second a little too short. Take any sheet with sides in whole millimetres that is less than twice as long as it is wide. Of the sheet and its half
+      one is too long and the other too short. Halving throws it over a border at which no sheet stands.
+    able:
+      - find a better fraction on the same side of the border, for the number 2 and for others
+      - find the least upper bound of a set, or show that there is none in a given system of numbers
+      - use a least upper bound in a proof, by showing that otherwise one could move it
+      - prove that a sequence has a limit before calculating it, and say why the calculation alone is not enough
+      - tell which nests of intervals must have a common point
+    helps:
+      nearness/what-distances-say: Limits. The page recalls what it needs.
+      approximations/what-euclid-writes-down: The same sheet of paper, cut into squares.
+    atoms: [nt.approx.root-two, ana.line.square-root, ana.line.archimedean, ana.line.dense, ana.line.monotone, ana.line.nested]
+    shows:
+      terms: [ana.line.supremum]
+      proofs: [ana.line.square-root.proof, ana.line.archimedean.proof, ana.line.dense.proof, ana.line.monotone.proof, ana.line.nested.proof]
+      examples: [ana.line.eg-nested-root]
+      refutes: [ana.line.false-rational-supremum, ana.line.false-nested-open]
+    leads:
+      line-gaps/how-many-ways-can-one: Least upper bounds, rising sequences, nested intervals. Do they all say the same?
+      nearness/how-gaps-are-filled: If only a distance is left, missing points can still be added, in essentially one way.
+      contraction/what-do-fixed-points-know: A problem finds a fixed point for a map that need not be continuous, with a least upper bound in the place of a contraction.
+      approximations/name-for-every-number: The fractions on both sides of the border, found by cutting squares.
+    note: >-
+      One movement carries the page. Let $r=\frac pq>0$. Halving gives $\frac2r$, which is long side over short side only for $1\le r\le2$. *Growing* gives $\frac{p+2q}{p+q}=\frac{r+2}{r+1}$, and in whole numbers $(p+2q)^2-2(p+q)^2=-(p^2-2q^2)$. Both change the side. Growing and then halving gives $r'=\frac{2r+2}{r+2}$, which is the formula of
+      [[ana.line.false-rational-supremum]]: it stays on its side and comes closer to the border, and since $r'^2-2=\frac{2(r^2-2)}{(r+2)^2}$ is less than half of $r^2-2$ in size, repeating it comes as close as one likes. From 1 by 1, growing gives 3/2, 7/5, 17/12, 41/29, 99/70, so A4 is the fifth. Backwards, growing means to cut off two squares, one of each size, and if a sheet had exactly the ratio $\sqrt2$, this would give smaller and smaller sheets
+      in whole millimetres without end. So one movement shows, backwards, that the border is empty, and forwards, that nobody stands next to it. This proof is not among those of [[nt.approx.root-two]], and the page gives it in full. In the real numbers the same $r'$ shows that the least upper bound has the square 2. For $a>1$ take $r'=\frac{a(r+1)}{r+a}$; then $r'-r=\frac{a-r^2}{r+a}$ and $r'^2-a=\frac{a(a-1)(r^2-a)}{(r+a)^2}$. For $0<a<1$ take the root of $\frac1a$, and $0$ and $1$ are their own roots. The existence of the real numbers is assumed and the page says so. Define an ordered field in words:
+      one can calculate and compare as usual. Say what convergence means in a margin note. The square of a fraction below 2 is meant for positive fractions. Problem: x.ana.line.monotone-map. Pictures: the sheet and its half laid over each other; the two heaps on the line, with the sheets jumping; a nest of intervals between a sheet and its half.
+
+  - id: how-many-ways-can-one
+    question: In how many ways can one say it?
+    role: spine
+    answer: >-
+      In at least six, and for ordered fields they amount to the same: least upper bounds, limits of rising sequences, common points of nested intervals, limits of Cauchy sequences, convergent subsequences of bounded sequences, and finitely many out of any covering of a closed interval by open sets. Two of them need the addition that no number is
+      infinitely large. Each uses only a part of the structure: an order, a distance, or only open sets. So they can be carried to other spaces, and there not all of them agree. There is at most one ordered field that has these properties. That there is one is assumed here.
+    opening: >-
+      Take the sheets that begin with a square and come closer and closer to the right shape, and their halves on the other side. Among the fractions this one family breaks six promises at once. The ratios have no least upper bound. They rise under a ceiling and do not settle, although they settle among
+      themselves. No selection of them settles. The intervals between a sheet and its half have no common point. And the rays that end at the sheets and at the halves cover everything from 1 to 2, but no finite number of them does. Is that six faults, or one?
+    able:
+      - go from any one of the six forms to any other along a map of proofs
+      - prove a statement about an interval by halving, and by creeping from the left
+      - say which form still makes sense in a space with a distance only, or with open sets only
+      - show that intervals of small total length cannot cover a longer interval, and that the fractions can be covered so
+      - explain why it does not matter how the real numbers were made
+    needs:
+      line-gaps/what-missing-between-fractions: Least upper bounds, and what follows from them.
+    helps:
+      nearness/what-distances-say: Cauchy sequences, for any distance.
+      uniqueness/product-by-its-arrows: Another thing that is known up to exactly one matching.
+    atoms: [ana.line.equivalent-forms, ana.line.bolzano-weierstrass, ana.line.cauchy, ana.line.heine-borel, ana.line.length-cover, top.trace.interval-uncountable, ana.line.unique]
+    shows:
+      proofs: [ana.line.equivalent-forms.proof, ana.line.bolzano-weierstrass.proof-by-bisection, ana.line.bolzano-weierstrass.proof-by-peaks, ana.line.cauchy.proof, ana.line.heine-borel.proof-by-a-supremum, ana.line.heine-borel.proof-by-bisection, ana.line.length-cover.proof,
+        top.trace.interval-uncountable.proof-total-length, ana.line.unique.proof]
+      compares: [ana.line.bolzano-weierstrass.comparison, ana.line.heine-borel.comparison]
+    leads:
+      nearness/what-is-complete: Cauchy sequences need a distance only. What does the property say in a space without an order?
+      opens/when-there-enough-opens-tell: Finitely many out of every covering. This form needs open sets only.
+      sizes/what-always-larger: No list contains all real numbers. The umbrellas give one proof, and the diagonal gives another that knows nothing about the line.
+      order-laws/what-every-closed-family-sets: Least upper bounds need an order only. There they give fixed points of maps that keep the order.
+    note: >-
+      The sheets of the page before are the thread: $r_n=1,\frac43,\frac75,\frac{24}{17},\ldots$ with the halves $\frac2{r_n}$. The length of coverings is a second scene. Open an umbrella over every fraction between 0 and 1 metre, the first 1 millimetre wide and each next one half as wide. No fraction gets wet, but every stretch longer than 2 millimetres contains a point that does.
+      Do not call [[ana.line.length-cover]] a seventh form. It follows from the property, and the fractions violate it, but there are fields with gaps in which it holds. The atom [[ana.line.equivalent-forms]] has four forms. That the two others are equivalent to them in every ordered field is argued on the page and needs its own certificates:
+      from nested intervals to subsequences by halving; from subsequences to rising sequences, since a rising sequence with a convergent subsequence converges; from least upper bounds to coverings by creeping; and from coverings to least upper bounds: if a set $S$ with $a\in S$ and an upper bound $b$ has no least one, the rays below the elements of $S$
+      and the rays above the upper bounds of $S$ cover $[a,b]$. Of finitely many of them take the ends that lie in $S$, and $a$; the largest of these lies in none of them. Neither of the two needs the addition about infinitely large numbers. The proof map has one room for each form and one strut for each step. Say that in other spaces the forms part, and only name the place where it is shown. The remark that nested intervals alone do not suffice is quoted from the atom.
+      Uniqueness: a number is known by the fractions below it. That there is a complete ordered field is assumed; no atom makes one. Pictures: the sheets and halves with their rays; umbrellas; the map of the six forms.

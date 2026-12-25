@@ -498,3 +498,91 @@ with Fig("missed", 210) as f:
     f.text(X + s / 2 + 9, Y - s / 2 - 4, "_φ_", "start")
     f.text(X + s + 2, Y + 19, "1", size=13)
     f.text(X + 9, Y - s - 5, "√5", "start", 13)
+
+
+# ------------------------------------------------- what do ordinary integers know about a larger number?
+into("dev.nt.whole.norm.what-ordinary-integers-know")
+
+with Fig("area", 168) as f:
+    s = 23
+    for left, (a, b), size in ((10, (1, 1), 1), (152, (2, 1), 2)):  # multiplication by a + b√2
+        P = lambda x, y: (left + s * x, 126 - s * y)
+        one, root = (a, b), (2 * b, a)  # the images of 1 and of √2
+        assert abs(one[0] * root[1] - one[1] * root[0]) == size
+        both = (one[0] + root[0], one[1] + root[1])
+        f.raw('<path class="wash" d="M' + "L".join(f"{n1(u)} {n1(v)}" for u, v in (P(0, 0), P(*one), P(*both), P(*root))) + 'Z"/>')
+        for u, v in (((0, 0), one), (one, both), (both, root), (root, (0, 0))):
+            f.line(*P(*u), *P(*v), "l")
+        for u, v in (((0, 0), (1, 0)), ((1, 0), (1, 1)), ((1, 1), (0, 1)), ((0, 1), (0, 0))):
+            f.line(*P(*u), *P(*v), "h")
+        for x in range(5):
+            for y in range(5):
+                hit = (a * x - 2 * b * y) % size == 0 and (a * y - b * x) % size == 0
+                f.dot(*P(x, y), "a" if hit else "c", 4 if hit else 3)
+        f.text(left + 2 * s, 156, f"times {a} + √2", size=13)
+
+with Fig("three", 190) as f:
+    r, X, Y = 72, 118, 96
+    f.line(10, Y, 246, Y, "h")
+    f.raw(f'<circle class="h" fill="none" cx="{X}" cy="{Y}" r="{r}"/>')
+    for k, name in enumerate(("_θ_", "_ωθ_", "_ω_²_θ_")):
+        x, y = X + r * math.cos(2 * math.pi * k / 3), Y - r * math.sin(2 * math.pi * k / 3)
+        f.line(X, Y, x, y, "l")
+        f.dot(x, y, "a", 5.4)
+        f.text(x + (10 if k == 0 else -8), y + (-8 if k < 2 else 18), name, "start" if k == 0 else "end")
+    f.dot(X, Y, "c", 3)
+    f.text(X + 8, Y + 17, "0", "start", 13)
+
+
+# ------------------------------------------------- how does one know that no whole number is missing?
+into("dev.nt.whole.discriminant.have-we-found-all")
+
+with Fig("cells", 236) as f:
+    s, X, Y, r = 24, 128, 118, math.sqrt(5)
+    P = lambda x, y: (X + s * (x + y * r), Y - s * (x - y * r))  # the number x + y√5 and its other image
+    f.line(8, Y, 248, Y, "h")
+    f.line(X, 4, X, 232, "h")
+    def cell(u, v, wash):
+        pts = (P(0, 0), P(*u), P(u[0] + v[0], u[1] + v[1]), P(*v))
+        area = abs((pts[1][0] - pts[0][0]) * (pts[3][1] - pts[0][1]) - (pts[1][1] - pts[0][1]) * (pts[3][0] - pts[0][0])) / s**2
+        if wash:
+            f.raw('<path class="wash" d="M' + "L".join(f"{n1(a)} {n1(b)}" for a, b in pts) + 'Z"/>')
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            f.line(*a, *b, "l")
+        return area
+    small, large = cell((1, 0), (0.5, 0.5), True), cell((1, 0), (0, 1), False)
+    assert abs(large**2 - 20) < 1e-9 and abs(small**2 - 5) < 1e-9
+    for u in range(-12, 13):
+        for v in range(-6, 7):
+            if (u - v) % 2 == 0:
+                x, y = P(u / 2, v / 2)
+                if 8 < x < 248 and 6 < y < 230:
+                    f.dot(x, y, "a" if u % 2 == 0 else "b", 4.6 if u % 2 == 0 else 4)
+    x, y = P(1, 0)
+    f.text(x + 2, y - 10, "1", size=13)
+    x, y = P(0, 1)
+    f.text(x + 9, y + 15, "√5", "start", 13)
+    x, y = P(0.5, 0.5)
+    f.text(x + 8, y + 17, "_φ_", "start", 13)
+
+with Fig("smaller", 170) as f:
+    q, part, x2 = 2, 0.4, 0.7  # the coordinates of α are 2.4 and 0.7
+    one, two, O = (74, -8), (24, -62), (30, 136)
+    P = lambda a, b: (O[0] + a * one[0] + b * two[0], O[1] + a * one[1] + b * two[1])
+    path = lambda pts: "M" + "L".join(f"{n1(a)} {n1(b)}" for a, b in pts) + "Z"
+    f.raw(f'<path class="wash" d="{path((P(0, 0), P(part, x2), P(part, x2 + 1), P(0, 1)))}"/>')
+    f.raw(f'<path class="l" fill="none" d="{path((P(0, 0), P(1, 0), P(1, 1), P(0, 1)))}"/>')
+    for a, b in (((0, 0), (part, x2)), ((part, x2), (part, x2 + 1)), ((part, x2 + 1), (0, 1))):
+        f.line(*P(*a), *P(*b), "l")
+    f.path(f"M{n1(P(part, x2)[0])} {n1(P(part, x2)[1])}L{n1(P(q + part, x2)[0])} {n1(P(q + part, x2)[1])}", "l", ' stroke-dasharray="4 4"')
+    for a in range(3):
+        for b in range(2):
+            x, y = P(a, b)
+            if y > 8:
+                f.dot(x, y, "a", 4.6)
+    f.dot(*P(q + part, x2), "b", 5)
+    f.dot(*P(part, x2), "b", 5)
+    f.text(P(1, 0)[0] + 4, P(1, 0)[1] + 20, "_ω_₁", size=13)
+    f.text(P(0, 1)[0] - 8, P(0, 1)[1] - 6, "_ω_₂", "end", 13)
+    f.text(P(q + part, x2)[0] + 8, P(q + part, x2)[1] + 5, "_α_", "start", 13)
+    f.text(P(part, x2)[0] + 9, P(part, x2)[1] + 17, "_ω_₁'", "start", 13)

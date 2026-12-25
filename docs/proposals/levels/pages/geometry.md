@@ -327,7 +327,7 @@ Curvature, seen from outside and from inside.
 3. **What are its motions?** 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](#circles) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
 4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
+   - *Needs, traced:* [Which few permutations give all of them?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
 
 ## Convexity
 

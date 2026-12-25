@@ -1,0 +1,50 @@
+# What the trace rests on, and what grows from the universal property. Every strut is a true dependence.
+alt: >-
+  The ground has two rooms: bilinear maps become linear on the tensor product, and in finite dimension every linear map is a sum of products of a functional and a vector. From the first room rises the rule of two arguments, one after the other. From both rises the trace, the linear map with the value f(w) on the product of f and w. From the trace rises: it is the sum of the diagonal in every basis. And from this, with a good basis: if P squared is P, it is the dimension of the image, as a multiple of 1 in the field. From the trace and from the second room rises: the traces of ST and TS are equal.
+caption: 'Read from the bottom upwards. The trace is defined by one rule on products. For $ST$ and $TS$ one writes both maps as sums of products. If $P^2 = P$, one looks at the diagonal in a basis made for $P$. The rule on the left grows from the same ground. It comes in the next section.'
+height: {wide: 640, narrow: 760}
+ground: {wide: 500, narrow: 596}
+rooms:
+  counts:
+    text: '$P^2 = P$: trace<br>$\dim(\operatorname{im} P) \cdot 1$'
+    wide: [32, 50, 34, 84]
+    narrow: [32, 56, 46, 104]
+    tone: goal
+  diagonal:
+    text: 'sum of the<br>diagonal'
+    wide: [32, 208, 28, 84]
+    narrow: [30, 238, 34, 104]
+    tone: goal
+  cycle:
+    text: '$\operatorname{tr}(ST) =$<br>$\operatorname{tr}(TS)$'
+    wide: [78, 208, 30, 84]
+    narrow: [79, 238, 36, 104]
+    tone: goal
+  curry:
+    text: 'one argument<br>after the other'
+    wide: [14, 376, 27, 88]
+    narrow: [17, 432, 33, 112]
+    tone: goal
+  trace:
+    text: '$\operatorname{tr}(f \otimes w)$<br>$= f(w)$'
+    wide: [51, 376, 32, 88]
+    narrow: [53, 432, 34, 112]
+  universal:
+    text: 'bilinear maps<br>become linear'
+    wide: [28, 572, 36, 80]
+    narrow: [27, 676, 44, 96]
+    tone: ground
+  sums:
+    text: 'maps are sums<br>of products'
+    wide: [74, 572, 36, 80]
+    narrow: [75, 676, 44, 96]
+    tone: ground
+struts:
+  - [universal, curry, 14, 0]
+  - [universal, trace, 14, -10]
+  - [sums, trace, 14, 10]
+  - [trace, diagonal, 14, 0]
+  - [diagonal, counts, 14, 0]
+  - [trace, cycle, 12, -14]
+  - [sums, cycle, 14, 14]
+routes: []

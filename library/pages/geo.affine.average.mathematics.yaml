@@ -10,7 +10,17 @@
     scope: The whole claim, both directions, for any number of real weights.
 - id: ages
   place: the opening
-  claim: Let age(y) = 2030 − y for a year y. Then age(1990) = 40, age(2000) = 30, and 40 + 30 = 70 = age(1960), while 1990 + 2000 = 3990 is not 1960. The average of 1990 and 2000 is 1995, and that of 40 and 30 is 35 = age(1995). 2·2000 − 1990 = 2010 and 2·30 − 40 = 20 = age(2010). If every x_i grows by 1, then Σ λᵢxᵢ grows by Σ λᵢ, for all real λᵢ; so the sum of two ages grows by 2 and the average by 1.
+  claim: Let age(y) = 2030 − y for a year y. Then age(1990) = 40, age(2000) = 30, and 40 + 30 = 70 = age(1960), while
+    1990 + 2000 = 3990 is not 1960. The average of 1990 and 2000 is 1995, and that of 40 and 30 is 35 = age(1995). 2·2000
+    − 1990 = 2010 and 2·30 − 40 = 20 = age(2010). If every x_i grows by 1, then Σ λᵢxᵢ grows by Σ λᵢ, for all real λᵢ;
+    so the sum of two ages grows by 2 and the average by 1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/AveragePageA.lean
+    declaration: Arche.Drills.Claims.AveragePageA.ages
+    scope: All the numbers of the claim, with age(y) = 2030 − y on the real numbers; and the growth of Σ λᵢxᵢ by Σ λᵢ
+      for every finite family of real numbers and all real weights, with the sum and the average of two numbers stated
+      separately.
 - id: table
   place: the first table
   claim: In an affine space over the reals the point ⅓A + ⅓B + ⅓C lies on each of the three lines that join a corner to

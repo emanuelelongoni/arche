@@ -709,8 +709,8 @@ with Fig("stepwise", 172) as f:
     f.text(M[0], M[1] + 20, "_M_"); f.text(S[0] + 12, S[1] - 6, "_S_", "start")
 
 # The signs of the three weights. The lines through the sides cut the plane into seven parts.
-with Fig("weightsigns", 190) as f:
-    A, B, C = (128, 58), (84, 132), (172, 132)
+with Fig("weightsigns", 216) as f:
+    A, B, C = (128, 84), (84, 158), (172, 158)
     at = lambda a, b, c: tuple(a * p + b * q + c * r for p, q, r in zip(A, B, C))
     f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (A, B, C)) + "Z", "wash")
     for P, Q in ((A, B), (B, C), (C, A)):

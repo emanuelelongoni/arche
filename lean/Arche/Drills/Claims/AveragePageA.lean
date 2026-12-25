@@ -27,17 +27,26 @@ theorem every_scale {n : ℕ} (l : Fin n → ℝ) :
   rw [key] at this
   linarith
 
-/-- The temperature in Fahrenheit that belongs to `c` degrees Celsius. -/
-noncomputable def fahrenheit (c : ℝ) : ℝ := 9 * c / 5 + 32
+/-- The age, in the year 2030, of a person born in the year `y`. -/
+def age (y : ℝ) : ℝ := 2030 - y
 
-/-- `geo.affine.average#degrees`: the temperatures in the opening of the page. -/
-theorem degrees :
-    (fahrenheit 10 = 50 ∧ fahrenheit 20 = 68 ∧ fahrenheit 30 = 86 ∧ fahrenheit 15 = 59) ∧
-    ((10 : ℝ) + 20 = 30 ∧ (50 : ℝ) + 68 = 118 ∧ fahrenheit 30 ≠ 50 + 68) ∧
-    fahrenheit 20 ≠ 2 * fahrenheit 10 ∧
-    (((10 : ℝ) + 20) / 2 = 15 ∧ ((50 : ℝ) + 68) / 2 = fahrenheit 15) ∧
-    ((2 : ℝ) * 68 - 50 = fahrenheit 30 ∧ (2 : ℝ) * 20 - 10 = 30) := by
-  norm_num [fahrenheit]
+/-- `geo.affine.average#ages`: the years and ages in the opening of the page; and if every number
+grows by `1`, a weighted sum grows by the sum of the weights, so a sum of two by `2` and an average
+of two by `1`. -/
+theorem ages :
+    (age 1990 = 40 ∧ age 2000 = 30 ∧ age 1990 + age 2000 = 70 ∧ age 1960 = 70 ∧
+      (1990 : ℝ) + 2000 = 3990 ∧ (1990 : ℝ) + 2000 ≠ 1960) ∧
+    (((1990 : ℝ) + 2000) / 2 = 1995 ∧ (age 1990 + age 2000) / 2 = 35 ∧ age 1995 = 35) ∧
+    ((2 : ℝ) * 2000 - 1990 = 2010 ∧ 2 * age 2000 - age 1990 = 20 ∧ age 2010 = 20) ∧
+    (∀ {ι : Type*} [Fintype ι] (l x : ι → ℝ),
+      ∑ i, l i * (x i + 1) = ∑ i, l i * x i + ∑ i, l i) ∧
+    (∀ x y : ℝ, (x + 1) + (y + 1) = (x + y) + 2 ∧
+      ((x + 1) + (y + 1)) / 2 = (x + y) / 2 + 1) := by
+  refine ⟨by norm_num [age], by norm_num [age], by norm_num [age], ?_, ?_⟩
+  · intro ι _ l x
+    simp only [mul_add, mul_one, Finset.sum_add_distrib]
+  · intro x y
+    constructor <;> ring
 
 /-- The point `aA + bB + cC`, calculated with the origin `O`. -/
 def comb {V X : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V X] (O : X) (a b c : ℝ)

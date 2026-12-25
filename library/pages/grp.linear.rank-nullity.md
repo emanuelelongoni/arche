@@ -5,22 +5,21 @@ reading: dev.lin.dimension.equal.two-for-one
 says: |-
   Let $T : V \to Y$ be a linear map between vector spaces over the same field, and let $V$ have finite dimension. Then the image of $T$ has finite dimension, and
   $$\dim V = \dim \ker T + \dim \operatorname{im} T .$$
-  Nothing is asked of $Y$. The dimension of the image is called the *rank* of $T$.
+  Nothing is asked of $Y$. The dimension of the image is called the *rank* of $T$. The rank of a matrix $A$ is the rank of $v \mapsto Av$.
 needs: 'What a *linear map* and a *basis* are, and that the *dimension* is the number of vectors in a basis. The *kernel* $\ker T$ is the set of the vectors that $T$ sends to $0$, the *image* $\operatorname{im} T$ the set
-  of all values $T(v)$. Every independent family can be completed to a basis.'
+  of all values $T(v)$. Every independent family can be completed to a basis, and in a space of finite dimension it has at most as many members as a basis. Every finite family that spans a space contains a basis of it. One of the three proofs also uses matrices and row operations.'
 techniques:
-  - atom: tech.extend-to-a-basis
-    name: Begin with a basis of the subspace that matters
+  - name: Begin with a basis of the subspace that matters
     says: 'Here it is the kernel. Whatever is said about it is then said about the first vectors of the basis, and one only has to look at the others.'
   - name: Count the kernel to find the image
-    says: 'To show that every equation $T(v) = y$ can be solved, show that $T$ loses little. No solution has to be found.'
+    says: 'Let $V$ and $Y$ have finite dimension. To show that every equation $T(v) = y$ can be solved, show that $T$ loses little. No solution has to be found.'
   - name: Invent a linear map
     says: 'To compare the dimensions of two or three spaces, look for a linear map that has them as its kernel, its image and its source.'
 neighbours:
   same:
     items:
       - atom: lin.dimension.quotient
-        name: $\dim V/W = \dim V - \dim W$ for a subspace $W$ of $V$
+        name: $\dim V/W = \dim V - \dim W$ for a subspace $W$ of $V$, if $V$ has finite dimension
         says: 'It is the theorem for the map $V \to V/W$. Back again: $V/\ker T$ is a copy of the image. So whoever uses it to prove the theorem has to ask how it was proved itself.'
   stronger:
     items:
@@ -50,25 +49,25 @@ neighbours:
       - name: '$V = \ker T \oplus \operatorname{im} T$ for a map from $V$ to itself'
         says: 'False in general, although the dimensions fit. For $T(x, y) = (y, 0)$ the kernel and the image are the same line.'
       - name: The dimension of the target
-        says: 'It does not occur. $\dim Y - \dim \operatorname{im} T$ counts what is *not reached*. That is a third number, and the theorem says nothing about it.'
+        says: 'It does not occur. If $Y$ has finite dimension, $\dim Y - \dim \operatorname{im} T$ counts what is *not reached*. To find it one must also know $\dim Y$.'
   next:
     items:
       - atom: lin.factor.normal-form
         name: Only the rank remains
-        says: 'In suitable bases every linear map keeps some basis vectors and sends the others to $0$.'
-      - atom: lin.systems.rank-criterion
+        says: 'If $V$ and $Y$ have finite dimension, one can choose a basis of each so that $T$ sends the first $r$ basis vectors of $V$ to the first $r$ of $Y$, and the others to $0$.'
+      - atom: lin.systems.pivots-count-rank
         name: Systems of linear equations
-        says: 'With $n$ unknowns, a system that has a solution and whose matrix has the rank $r$ leaves $n - r$ numbers free.'
+        says: 'With $n$ unknowns, a system that has a solution and whose matrix has the rank $r$ leaves $n - r$ numbers free. For its solutions are one of them plus all solutions with the right sides $0$.'
 ---
 
 ## What it does
 
 :::note
 ![kernellines]
-*What arrives, and what is lost.* Each slanting line goes to one point. Along the line one moves without being noticed. $C$ meets each of these lines once.
+*What arrives, and what is lost.* Each slanting line goes to one point. Along the line one moves without being noticed. The line $C$ meets each of these lines once.
 :::
 
-A photograph is flat. Space has three dimensions, and the picture has two. The third is not hidden somewhere. It is the direction in which one looks: points that lie behind each other become one point. If the rays are parallel, and one point is taken as zero in space and in the picture, this is a linear map. What it loses and what arrives add up to $3$.
+A photograph is flat. Space has three dimensions, and the picture has two. The third is not hidden somewhere. It is the direction in which one looks: points that lie behind each other become one point. If the rays are parallel, and a point is taken as zero in space and its image as zero in the picture, this is a linear map. What it loses and what arrives add up to $3$.
 
 It is like this for every linear map from a space of finite dimension. Each dimension either arrives or is lost.
 
@@ -88,7 +87,7 @@ One mostly knows two of the three numbers and wants the third. Often the kernel 
 
 ### Begin with the kernel
 
-Take a basis $k_1, \dots, k_s$ of the kernel, and complete it with vectors $a_1, \dots, a_m$ to a basis of $V$. So $\dim V = s + m$. The images $T(a_1), \dots, T(a_m)$ are a basis of the image.
+Take a basis $k_1, \dots, k_s$ of the kernel. It is finite, because $V$ has finite dimension. Complete it with vectors $a_1, \dots, a_m$ to a basis of $V$. So $\dim V = s + m$. The images $T(a_1), \dots, T(a_m)$ are a basis of the image.
 
 *They span it.* Apply $T$ to $\sum r_i k_i + \sum c_j a_j$. The first part becomes $0$, and $\sum c_j T(a_j)$ is left.
 
@@ -96,7 +95,7 @@ Take a basis $k_1, \dots, k_s$ of the kernel, and complete it with vectors $a_1,
 
 ### Begin with the image
 
-The image is spanned by finitely many vectors, the images of a basis of $V$. So it has a finite basis $y_1, \dots, y_m$. For each $y_j$ choose a vector $a_j$ in $V$ with $T(a_j) = y_j$. Take a basis $k_1, \dots, k_s$ of the kernel. Together these are a basis of $V$.
+The image is spanned by finitely many vectors, the images of a basis of $V$. So it has a finite basis $y_1, \dots, y_m$. For each $y_j$ choose a vector $a_j$ in $V$ with $T(a_j) = y_j$. Take also a finite basis $k_1, \dots, k_s$ of the kernel. Together these are a basis of $V$.
 
 *They span it.* Let $v \in V$, and $T(v) = \sum c_j y_j$. Then $v - \sum c_j a_j$ is sent to $0$, so it is a combination of the $k_i$.
 
@@ -110,23 +109,23 @@ $$\begin{pmatrix} 1 & 2 & 0 & 3 \\ 0 & 0 & 1 & 4 \end{pmatrix}$$
 the first and the third column have a leading $1$. The unknowns $x_2$ and $x_4$ are free. $2 + 2 = 4$.
 :::
 
-Write $T$ as an $m$ by $n$ matrix $A$, and [bring it to reduced form](/atom/lin.pivot.reduced) by row operations. They do not change the solutions of $Av = 0$. In the reduced form some columns have a leading $1$, say $r$ of them. The other $n - r$ unknowns can be chosen freely, and then the first $r$ are determined. So the solutions have the dimension $n - r$. And the $r$ columns *of $A$* that stand at the places of the leading ones [are a basis of the image](/atom/lin.systems.pivots-count-rank). So $n = (n - r) + r$. Each column is counted once, either here or there.
+The image is spanned by finitely many vectors, so we may put it in the place of $Y$. Now write $T$ as a matrix $A$ with $n = \dim V$ columns, and [bring it](/atom/ring.sets.elimination) to [reduced form](/atom/lin.pivot.reduced) by row operations. They do not change the solutions of $Av = 0$. In the reduced form some columns have a leading $1$, say $r$ of them. The other $n - r$ unknowns [can be chosen freely](/atom/lin.systems.read-off), and then the $r$ unknowns at the leading ones are determined. Set one free unknown to $1$ and the other free ones to $0$. The $n - r$ solutions found in this way are a basis of all solutions. So the solutions have the dimension $n - r$.
+
+Now look at the $r$ columns *of $A$* at the places of the leading ones. They are a basis of the image. For a solution of $Av = 0$ is the same as a relation between the columns, so the columns of $A$ satisfy the same relations as those of the reduced form. There the $r$ columns with a leading $1$ are different unit vectors, and every other column is a combination of them. So $n = (n - r) + r$. Each column is counted once, either here or there.
 
 |  | Begin with the kernel | Begin with the image | Look at the columns |
 | --- | --- | --- | --- |
-| What one chooses | a completion of the basis | an $a_j$ for each $y_j$ | bases of $V$ and $Y$; then nothing more |
-| What one must know | every independent family can be completed | the image has a finite basis | row operations |
-| When $V$ has infinite dimension | the images of the added vectors are still a basis of the image | the family is still a basis of $V$, from any basis of the image | there is no finite matrix |
+| What one chooses | a completion of the basis | an $a_j$ for each $y_j$ | bases of $V$ and of the image; then nothing more |
+| What one must know | every independent family can be completed | the image and the kernel have finite bases | row operations |
+| When $V$ has infinite dimension | the images of the added vectors are still a basis of the image | the family is still a basis of $V$, from any bases of the image and of the kernel | there is no finite matrix |
 | What it is good for | finding a basis of the image | finding a basis of $V$ | calculating |
 
 ::drills proofs
 
 ## How the three are related
 
-::proofs partner
-
 :::write guess-shared line
-All three proofs produce some vectors $a_1, a_2, \dots$ outside the kernel. What do these vectors have in common in the three proofs? Guess in one line.
+The first two proofs produce vectors $a_1, a_2, \dots$ outside the kernel. In the third, take the basis vectors of $V$ that belong to the columns with a leading $1$. What do these vectors have in common in the three proofs? Guess in one line.
 :::
 
 In each proof there are vectors that do not go to $0$, and whose images are a basis of the image. In the first they come from completing a basis. In the second one goes back from the image. In the third they are the vectors $e_j$ of the chosen basis of $V$ that belong to the columns with a leading $1$. Let $C$ be their span. It is always the same kind of subspace: a *partner* of the kernel. We say that $C$ is a partner of a subspace $N$ if every vector of $V$ is $n + c$ with $n \in N$ and $c \in C$ in exactly one way. Then one writes $V = N \oplus C$.
@@ -139,9 +138,11 @@ Let $C$ be a partner. If $T(c) = T(c')$ for $c, c' \in C$, then $c = 0 + c$ and 
 Conversely let $T$ carry $C$ to the image one to one and onto. For $v \in V$ there is exactly one $c \in C$ with $T(c) = T(v)$. So there is exactly one $c \in C$ for which $v - c$ lies in the kernel. This says that $C$ is a partner.
 :::
 
-So the three proofs are three ways to find a partner of the kernel. The theorem then says two things: the dimensions of partners add up to that of $V$, and $T$ makes a copy of $C$.
+::proofs partner
 
-Is there a best partner? In the drawing $C$ may be any line through $0$ that is not one of the slanting ones. Nothing singles one out. Whoever does not want to choose can [make the kernel zero](/read/dev.lin.spaces.quotient.make-it-zero): the space $V/\ker T$ is a copy of the image, and of every partner.
+So the three proofs are three ways to find a partner of the kernel. The theorem then follows from two things: the dimensions of partners add up to that of $V$, and $T$ makes a copy of $C$.
+
+Is there a best partner? In the drawing $C$ may be any line through $0$ that is not one of the slanting ones. Nothing singles one out. Only when the kernel is $\lbrace 0 \rbrace$ or all of $V$ is there just one partner. Whoever does not want to choose can [make the kernel zero](/read/dev.lin.spaces.quotient.make-it-zero): the space $V/\ker T$, in which vectors that $T$ does not tell apart are counted as one, is a copy of the image, and of every partner.
 
 :::pause
 Over the field with two elements, let $T(x, y, z) = x + y + z$. How many partners has the kernel?
@@ -172,7 +173,7 @@ Let $P_n$ be the space of the polynomials of degree at most $n$, with $0$ among 
 
 What does it lose? If $p(x + 1) = p(x)$, then $p(0) = p(1) = p(2) = \dots$, so $p - p(0)$ has infinitely many roots and is $0$. So the kernel consists of the constants, and has dimension $1$. By the theorem the image has the dimension $(n + 2) - 1 = n + 1$, and this is the dimension of $P_n$. So every $q \in P_n$ is a value.
 
-Two solutions differ by a polynomial with $p(x + 1) = p(x)$, a constant. So there are infinitely many, one for each constant.
+Two solutions differ by a polynomial with $p(x + 1) = p(x)$, a constant. Conversely, if $p$ is a solution, so is $p + c$ for every rational $c$. So there are infinitely many.
 :::
 
 :::write two-steps proof | Two maps, one after the other

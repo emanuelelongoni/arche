@@ -5,7 +5,7 @@ reading:
   - id: dev.grp.actions.torsor.points-without-origin
     says: What one can do with points when none of them is zero, and which sums of points make sense.
   - id: dev.geo.affine.determined.three-points
-    says: How the maps that respect averages are built, and why three points are enough to know one of the plane.
+    says: How the maps that respect averages are built, and why three points that are not on one line are enough to know one of the plane.
   - id: dev.geo.affine.ceva.masses-and-water
     says: Weights in the corners of a triangle, and when three lines meet.
   - id: dev.geo.between.hull.the-dog-is-home
@@ -18,7 +18,8 @@ says: |-
 
   Weights may be $0$ or negative. They may come from any field $K$, if the points form an affine space over $K$.
 needs: 'Points, as in the plane, and the *shifts* between them: $Q - P$ is the shift that carries $P$ to $Q$, and $P + v$ is the point to which $v$ carries $P$. Shifts are vectors. They can be added and multiplied by numbers.
-  With coordinates one calculates with each coordinate separately. A set of points with such shifts is called an *affine space*.'
+  With coordinates one calculates with each coordinate separately. A set of points with such shifts is called an *affine space*. An *affine map* carries points to points and respects all averages. In coordinates it is $x \mapsto Ax + b$.
+  A *field* is a set of numbers in which one can add, subtract, multiply and divide, except by $0$. One proof also uses independent vectors and the dimension.'
 techniques:
   - name: Put the origin where it helps
     says: 'An average does not depend on $O$. So take for $O$ one of the points, and its term disappears.'
@@ -28,7 +29,7 @@ techniques:
       same points in different ways.'
   - atom: tech.average-over-the-group
     name: Average over all changes
-    says: 'If finitely many affine maps form a group, the average of all images of a point is a point that none of them moves. One needs to be able to divide by their number.'
+    says: 'If finitely many affine maps form a group, the average of all images of a point is a point that none of them moves: each map only changes the order of the images, and it respects averages. One needs to be able to divide by their number.'
 neighbours:
   same:
     items:
@@ -50,15 +51,15 @@ neighbours:
         how: carried over by choosing an origin
         says: 'With an origin, points are vectors, and an average is a combination. If the numbers add up to $0$, the combination is a shift, and again no origin is needed. All others need it.'
       - atom: geo.affine.ratio
-        name: The ratio in which a point divides a segment
+        name: The ratio on a line
         how: this for two points, written with one number
-        says: '$(1 - t) A + t B$ is the point at the ratio $t$ between $A$ and $B$. Beyond the two ends one weight is negative.'
+        says: 'Let $A \ne B$. For $C = (1 - t) A + t B$ the shift from $A$ to $C$ is $t$ times the shift from $A$ to $B$. With real numbers, one weight is negative as soon as $C$ lies beyond one of the two ends.'
   confused:
     items:
       - name: The middle one of three numbers, the median
         says: 'Of $1, 2, 9$ the median is $2$ and the average with equal weights is $4$. The median is also the same on every scale, but no fixed weights give it for all triples of numbers.'
       - name: The average of averages
-        says: 'To get the average of all, let each group enter with its whole weight. Ten people with the average $4$ and thirty with $8$ have together the average $7$, not $6$.'
+        says: 'To get the average of all, let each group enter with its whole weight. Two people with the average $3$ and eight with $8$ have together the average $7$, not $5\tfrac12$.'
       - name: The average speed
         says: 'Half the *way* at $60$ and half the way at $120$ kilometres per hour is an average of $80$, not $90$. The weights are the shares of the time.'
   next:
@@ -131,7 +132,7 @@ $$\begin{aligned} & \tfrac13 A + \tfrac13 B + \tfrac13 C \\ &\quad = \tfrac13 A 
 
 The right side is a point of the line from $A$ to the midpoint of $BC$. The left side does not know which corner was treated differently. So the point lies on all three medians, and divides each of them in the same way. That the medians of a triangle meet in one point is proved, with no calculation.
 
-*Do not calculate at all.* To check that $S$ is the average, check that $\sum \lambda_i (P_i - S) = 0$.
+*Do not calculate at all.* Think of $\lambda_i (P_i - S)$ as the pull of $P_i$ on $S$. The point $S$ is the average exactly when the pulls cancel, that is, when $\sum \lambda_i (P_i - S) = 0$. To see it, take $O = S$ in the definition.
 
 :::pause
 May one also put $B$ and $C$ together in $A + B - C$, where they have the weights $1$ and $-1$?
@@ -156,7 +157,7 @@ Choose $n$ points $E_1, \dots, E_n$ for which the shifts $E_2 - E_1, \dots, E_n 
 
 *$Q$ is an average of the $E_i$.* Otherwise the shift $Q - E_1$ is independent of the shifts $E_i - E_1$. So there is an affine map that leaves all $E_i$ where they are and carries $Q$ to $E_1$. But it must carry $Q = F(E_1, \dots, E_n)$ to $F(E_1, \dots, E_n) = Q$, and $Q \ne E_1$.
 
-So $Q = \lambda_1 E_1 + \dots + \lambda_n E_n$ with the sum $1$. Now let $P_1, \dots, P_n$ be any points. There is an affine map $f$ with $f(E_i) = P_i$ for all $i$, because the images of independent points may be chosen freely. So $F(P_1, \dots, P_n) = f(Q) = \lambda_1 P_1 + \dots + \lambda_n P_n$.
+So $Q = \lambda_1 E_1 + \dots + \lambda_n E_n$ with the sum $1$. Now let $P_1, \dots, P_n$ be any points. There is an affine map $f$ with $f(E_i) = P_i$ for all $i$, because a linear map may be chosen freely on independent shifts: let it carry $E_i - E_1$ to $P_i - P_1$, and let $f$ carry $E_1$ to $P_1$. So $F(P_1, \dots, P_n) = f(Q) = \lambda_1 P_1 + \dots + \lambda_n P_n$.
 :::
 
 The room is needed. On a line the middle one of three numbers is found without any origin, and it stays the middle one on every scale. But it is no average with fixed weights. In a plane this rule has no meaning.
@@ -165,7 +166,7 @@ There is a second reason, and it uses lengths.
 
 :::claim least-squares | The best single point
 Let $S$ be the average of points $P_1, \dots, P_n$ of the plane or of $\mathbb{R}^d$, with the weights $\lambda_i$. Then for every point $Q$
-$$\sum \lambda_i\, |P_i - Q|^2 = \sum \lambda_i\, |P_i - S|^2 + |Q - S|^2 .$$
+$$\begin{aligned} & \sum \lambda_i\, |P_i - Q|^2 \\ &\quad = \sum \lambda_i\, |P_i - S|^2 + |Q - S|^2 . \end{aligned}$$
 So the sum on the left is smallest for $Q = S$, and for no other point.
 +++
 $P_i - Q = (P_i - S) + (S - Q)$. Square, multiply by $\lambda_i$ and add. The mixed terms give $2\,(S - Q) \cdot \sum \lambda_i (P_i - S)$, and this is $0$, because the pulls cancel in $S$. The last terms give $|S - Q|^2$, because the weights add up to $1$.
@@ -176,7 +177,7 @@ This holds with negative weights as well. Now change the words of the definition
 | If the weights … | one gets |
 | --- | --- |
 | add up to $0$ | a shift: “how much later was she born?”, $y - x$ |
-| add up to something else | a point that depends on the origin, as with $x + y$ |
+| add up to something else | a point that depends on the origin, as with $x + y$, if there is more than one point |
 | are real and must not be negative | the mixtures: a segment in place of a line, a full triangle in place of the plane |
 | are all equal | the usual mean. In the field with two elements it exists only for an odd number of points |
 

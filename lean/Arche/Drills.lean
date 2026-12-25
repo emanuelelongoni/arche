@@ -439,3 +439,6 @@ import Arche.Drills.Claims.BasisPageB
 import Arche.Drills.Items.AveragePage
 import Arche.Drills.Claims.AveragePageA
 import Arche.Drills.Claims.AveragePageB
+import Arche.Drills.Items.RankNullityPage
+import Arche.Drills.Claims.RankNullityPageA
+import Arche.Drills.Claims.RankNullityPageB

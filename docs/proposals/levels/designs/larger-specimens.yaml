@@ -1,0 +1,203 @@
+title: What sits inside a solid
+question: What do the groups of the solids show?
+answer: >-
+  Inside each solid sit a few things that its turns carry to one another. These are the four corners of the tetrahedron, the four diagonals of the cube and five triples of axes in the icosahedron. What the turns do to these few things is a complete description of the group.
+  With it one can see what no formula promises. The twelve turns of the tetrahedron contain no group of six. The cube forgets a part of each turn if one looks only at its three axes. The turns of the icosahedron cannot be described more coarsely at all.
+  Two groups of matrices go on from there. One covers the group of the cube twice and is no product. The other moves seven points and seven lines, each element fixes as many points as lines, and still the group can tell points from lines.
+belongs: >-
+  A reading belongs if it studies one group with twelve or more elements by a few things that the group moves. Groups with fewer elements belong to small specimens. Which finite groups of turns exist belongs to the inquiry on rotations, and mirrors have their own inquiry.
+  All alternating groups together belong to one permutation makes all the others, and what the order $168$ alone proves belongs to orders of simple groups.
+readings:
+  - id: what-tetrahedron-show
+    question: Can one halve the group of the tetrahedron?
+    role: spine
+    answer: >-
+      No. A half of a group contains the square of every element. Each of the eight turns by a third is a square, and eight is more than six. So the twelve turns have no subgroup of six elements, although $6$ divides $12$. There is a part of four elements that all turns keep, the three half turns with the identity, and it divides the group into three.
+    opening: >-
+      A regular tetrahedron has twelve turns. Choose six of them, such that one after another they always give one of the six again. For the twelve symmetries of a hexagon this is easy, since six of them are turns. Try it here, first with a half turn and a turn by a third.
+    able:
+      - describe each turn of the tetrahedron by what it does to the corners
+      - show that a group has no subgroup of index two by looking at squares
+      - tell the two kinds of turns by a third apart, and say which motion exchanges them
+    needs:
+      cycles/how-permutation-cut-into-cycles: Permutations of four things and their cycles.
+      index/index-two: A subgroup of index two is normal and contains all squares.
+      fixed-points/conjugating-itself: Conjugacy classes, and that a normal subgroup is a union of classes.
+      quotient-group/cosets-form-a-group: The cosets of a normal subgroup form a group.
+    atoms: [grp.zoo.a4-tetrahedron, grp.zoo.a4-has-no-subgroup-of-order-six, grp.zoo.a4-elements-and-classes, grp.zoo.a4-subgroup-lattice, grp.zoo.a4-derived-subgroup-and-quotient, grp.zoo.a4-automorphisms]
+    shows:
+      proofs: [grp.zoo.a4-tetrahedron.proof-act-on-the-four-vertices, grp.zoo.a4-subgroup-lattice.proof-index-two-contains-all-squares, grp.zoo.a4-derived-subgroup-and-quotient.proof-quotient-of-order-three]
+      refutes: [grp.zoo.false-a4-normality-is-transitive]
+    leaves:
+      grp.zoo.a4-normal-subgroups: Read off from the list of subgroups.
+      grp.zoo.a4-generators-and-presentation: A turn by a third and a half turn whose product is a turn by a third. It belongs to presentations.
+      grp.zoo.a4-unique-subgroup-of-order-12-in-s4: The same argument with squares, for the cube. A line on the next page.
+    leads:
+      larger-specimens/what-cube-show: The corners of a cube are those of two tetrahedra. Each turn of the cube keeps both or exchanges them, so here a half exists.
+      solvable/for-which-sets-primes-group: A subgroup of order $4$ and subgroups of order $3$ exist here, but none of order $6$. For $4$ and $3$ the order and the index have no common divisor, and for $6$ and $2$ they do. In every soluble group subgroups of the first kind exist.
+      small-specimens/which-automorphisms-are-relabellings: Every symmetry of the table of this group is a new naming of the four corners. A mirror gives the namings that no turn gives.
+    note: >-
+      Let the reader fail first. With one half turn and one turn by a third one gets all twelve. Then ask what a half of a group must contain. If $H$ is a half and $g$ is not in $H$, then the coset $gH$ is everything outside $H$, and $g^2$ is in $H$. A turn $r$ by a third is the square of $r^2$. This takes three lines and is the centre of the page.
+      Give the list of subgroups as a picture, with the four axes through corners and the three through middles of edges. The three half turns with the identity form a group that every turn keeps, because a turn carries an axis through two middles to another such axis. The quotient has three elements, and one sees it as the way the three axes move round.
+      Then the two kinds of turns by a third. Look at a corner from outside and turn anticlockwise. The four turns that one gets form one class, and their inverses the other. No turn of the solid carries one kind to the other, because the other end of the axis is no corner. A mirror does. For the cube the other end is a corner, and there all turns by a third are of one kind.
+      The wrong turn is that a normal subgroup of a normal subgroup is normal. One half turn generates a normal subgroup of the group of four, and the turns by a third move its axis. Picture: the solid with its seven axes. Close with x.grp.zoo.alternating-group-a4.14, on what else the group can move.
+
+  - id: what-cube-show
+    question: What does one lose by watching only the axes of a cube?
+    role: spine
+    answer: >-
+      A factor of four. The $24$ turns of the cube are exactly the $24$ permutations of its four long diagonals. On the three axes through the middles of the faces they give all six permutations, each from four turns. The three half turns about these axes and the identity move no axis, and they form a normal subgroup. The six turns that keep one diagonal lose nothing.
+    opening: >-
+      Someone turns a cube while you look away. Before, you painted opposite faces alike, one pair red, one green and one blue. Now you look at the colours again. Do you know the turn? And if you had marked the four long diagonals in four colours?
+    able:
+      - find the permutation of the diagonals and of the axes for each kind of turn
+      - see a subgroup as the turns that keep some part of the cube
+      - split the group into what the axes show and what they hide
+    needs:
+      larger-specimens/what-tetrahedron-show: The even permutations of four things, and the group of four elements in it.
+      homs/dividing-out-the-kernel: What a homomorphism forgets is its kernel.
+      fibres/orbit-map: The number of places of a thing is the index of its stabiliser.
+      fibres/product-size: Two subgroups that meet only in the identity have as many products as pairs.
+    helps:
+      orbit-counting/colourings: The kinds of turns of the cube and their numbers.
+    atoms: [grp.zoo.s4-cube, grp.zoo.s4-quotient-by-v4, grp.permutations.klein-four-in-s4, grp.zoo.s4-subgroups, grp.zoo.s4-normal-series]
+    shows:
+      proofs: [grp.zoo.s4-cube.proof-act-on-the-four-diagonals, grp.zoo.s4-quotient-by-v4.proof-act-on-the-three-pairings, grp.zoo.s4-quotient-by-v4.proof-point-stabiliser-is-a-complement]
+      examples: [grp.actions.eg-cube-and-its-coset-spaces]
+      compares: [grp.zoo.pair-diagonals-and-pairings]
+      refutes: [grp.linear.false-cube-rotations-faithful-on-face-pairs]
+    leaves:
+      grp.zoo.s4-action-on-pairings: The same action on three pairings, in one sentence.
+      grp.zoo.s4-point-stabiliser-complement: The second part of the theorem on the quotient.
+      grp.zoo.s4-cycle-types: The five kinds of turns, as permutations. The table in the comparison of diagonals and pairings shows them.
+      grp.zoo.s4-cycle-type-class-sizes: The numbers $1,6,3,8,6$ alone.
+      grp.zoo.s4-subgroups-of-order-6: The turns that keep one diagonal. A row in the list of subgroups.
+      grp.zoo.s4-sylow-subgroups: The turns that keep one axis, and those of order three. Two rows of the list.
+    leads:
+      radicals/what-radical-step-look-like: Four roots of an equation can be paired in three ways, just as four diagonals. The three numbers $x_1x_2+x_3x_4$ and so on are the roots of a cubic equation. So an equation of degree four can be solved after one of degree three.
+      larger-specimens/what-icosahedron-show: The cube lets one forget something and keep a smaller group. Does every solid?
+      reflections/one-room: With mirrors the cube has $48$ symmetries. The map $x\mapsto-x$ keeps every diagonal, so with mirrors the four diagonals no longer tell everything.
+    note: >-
+      Start with the painted faces. The reader finds that after a half turn about the middle of a face all colours are as before. So the axes do not tell the turn. The four turns that hide are the kernel, and for each of the six arrangements of the colours there are four turns.
+      Then prove that the diagonals tell everything. A turn that keeps all four diagonals sends each corner to itself or to the opposite one. Follow the proof in the atom, which shows that only the identity remains. Since $24=4!$, every permutation of the diagonals occurs.
+      The link between the two is a small discovery. Four diagonals can be split into two pairs in three ways, and each way belongs to one axis. So the map from the permutations of four things to those of three things is seen on a solid.
+      Show the list of the thirty subgroups with a picture beside each row. A quarter turn is a cycle of four diagonals. A half turn about the middle of an edge exchanges two diagonals, and a half turn about the middle of a face exchanges two pairs. So there are two kinds of half turns, six and three.
+      The wrong turn is that all groups of four half turns are alike. The half turns about two edge axes at right angles and one face axis also form such a group with the identity, and it is not normal. Picture: the cube with painted faces, and with coloured diagonals. Close with x.grp.permutations.s4-and-a4.06.
+
+  - id: what-icosahedron-show
+    question: Can one watch less of an icosahedron and still see a group?
+    role: spine
+    answer: >-
+      Only everything or nothing. Its sixty turns are the even permutations of five things, the triples of axes at right angles that are hidden in it. If a homomorphism sends one turn other than the identity to the identity, it sends all of them there. So whatever the turns move, they move faithfully or not at all. It also follows that no thirty turns form a group.
+    opening: >-
+      The icosahedron has thirty edges, and so fifteen axes through the middles of opposite edges. They can be sorted into five triples of axes at right angles, in exactly one way. Colour the triples with five colours. How many of the $120$ arrangements of the colours can be reached by turning, and does the arrangement tell the turn?
+    able:
+      - describe each kind of turn as a permutation of five triples
+      - show by adding sizes of classes that a group has no normal subgroup
+      - say which orders of subgroups are missing and why
+    needs:
+      larger-specimens/what-cube-show: A solid is known by a few things inside it.
+      fixed-points/conjugating-itself: A normal subgroup is a union of conjugacy classes.
+      cycles/what-sign: Even permutations.
+      coset-actions/every-transitive-action: A subgroup of small index gives an action on few things.
+    helps:
+      no-simple-order/order-sixty: There one proves that every simple group with sixty elements is this one.
+    atoms: [grp.zoo.a5-icosahedron, grp.zoo.a5-classes, grp.zoo.a5-normal-subgroups, grp.zoo.a5-missing-subgroup-orders, grp.zoo.a5-automorphisms, grp.actions.dodecahedron-is-a5]
+    shows:
+      proofs: [grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes, grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange, grp.zoo.a5-missing-subgroup-orders.proof-act-on-the-cosets]
+      examples: [grp.zoo.eg-icosahedron-classes-by-angle]
+      compares: [grp.zoo.pair-class-sums-in-a4-and-a5]
+      refutes: [grp.zoo.false-five-cycles-form-one-class-in-a5]
+    leaves:
+      grp.zoo.a5-class-sizes-by-splitting: The sizes of the classes, contained in the theorem on classes.
+      grp.zoo.a5-subgroups: All $59$ subgroups. The page shows the three kinds of maximal ones as the turns that keep a triple, an axis through two corners, or an axis through the middles of two faces.
+      grp.permutations.a5-census: The same counts for permutations. It is used for the alternating groups.
+      grp.actions.rotation-group-orders: The orders of all five solids. They are on the page about finite groups of turns.
+    leads:
+      radicals/why-fifth-degree-fail: An equation is solved step by step by forgetting parts of the group of its roots. Here nothing can be forgotten a part at a time, and this is why there is no formula with roots for the fifth degree.
+      outer-six/how-six-points-give-six: The icosahedron also has six axes through its corners. So the even permutations of five things also move six things, and any one of these can be carried to any other.
+      alternating/how-one-three-cycle-bring: The sum of the sizes works for five things. For six and more one needs an argument that does not depend on the numbers.
+    note: >-
+      Give the reader the coordinates $(0,\pm1,\pm\varphi)$ and so on. The edge between $(0,1,\varphi)$ and $(0,-1,\varphi)$ has its middle on a coordinate axis, so the three coordinate axes are one triple. The turns carry it to four others. The page shows this and quotes from the atom that the arrangement tells the turn.
+      Then count. The classes have $1,15,20,12,12$ elements. A normal subgroup is a union of classes with the identity, and its order divides $60$. Let the reader try all sums. Put the same test for the tetrahedron beside it, where $1+3=4$ passes.
+      The wrong turn is that all turns of order five are alike. A turn by a fifth and one by two fifths are not conjugate, since conjugate turns have the same angle. But an odd permutation of the five triples exchanges the two kinds. So the table of the group has a symmetry that no motion of space shows, not even a mirror. For the tetrahedron the additional symmetry was a mirror. Pause on this difference.
+      For the missing orders use a group that has few places to go. If there were a subgroup of order $15$, $20$ or $30$, the group would move $4$, $3$ or $2$ things, and it would have to do so faithfully or not at all. Both are impossible.
+      Mention at the end that with mirrors there are $120$ symmetries, but they are not the permutations of five things, because $x\mapsto-x$ commutes with all of them. Picture: the solid with one triple of axes and the cube that belongs to it. Close with x.grp.zoo.a5-and-s5.15.
+
+  - id: which-groups-hide-between-s
+    question: Can one choose one of two matrices for each turn of the cube?
+    role: spine
+    answer: >-
+      Not so that products fit. The $48$ invertible $2\times2$ matrices over the field with three elements permute the four lines through zero in all $24$ ways, and $A$ and $-A$ give the same permutation. A cycle of the four lines comes only from matrices of order eight. So no choice from the pairs is a group, and the group of $48$ matrices is not the product of the group of the cube with a group of two elements.
+    opening: >-
+      In the plane over the field with three elements there are four lines through zero. The invertible matrices permute them, and each of the $24$ permutations comes from exactly two matrices, which differ by the sign. It looks as if there were the group of the cube and beside it a sign. Try to choose one matrix from each pair such that the chosen ones form a group.
+    able:
+      - find the permutation of the four lines for a matrix, and the two matrices for a permutation
+      - show that a double covering is not a product by comparing orders of elements
+      - tell apart three groups with $24$ elements that all have to do with the tetrahedron or the cube
+    needs:
+      larger-specimens/what-cube-show: All permutations of four things, and the normal subgroup with four elements.
+      gl/how-group-act-on-lines: A matrix that keeps every line is a multiple of the identity.
+      gl/how-many-invertible-matrices-there: There are $48$ invertible matrices.
+      small-specimens/what-quaternion-group-show: The quaternion group and its only element of order two.
+    helps:
+      rotations/why-must-full-turn-sometimes: The same question for all turns of space, with two quaternions for each turn.
+    atoms: [grp.zoo.gl2-f3-acts-on-four-lines, grp.zoo.gl2-f3-not-a-direct-product, grp.zoo.sl2-f3-quaternion-subgroup, grp.linear.sl2-f3-structure, grp.linear.binary-tetrahedral-group-is-sl2-f3]
+    shows:
+      terms: [grp.zoo.sl2-f3, grp.zoo.gl2-f3]
+      proofs: [grp.zoo.gl2-f3-acts-on-four-lines.proof-kernel-is-the-scalars, grp.zoo.gl2-f3-not-a-direct-product.proof-centre-and-elements-of-order-eight, grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up]
+      refutes: [grp.linear.false-gl2-f3-is-s4-times-c2, grp.zoo.false-order-24-with-four-subgroups-of-order-three-is-s4]
+    leaves:
+      grp.zoo.gl2-f3-data-sheet: The full table of classes. The page needs only the rows for the four kinds of permutations.
+      grp.zoo.sl2-f3-data-sheet: The same for determinant one.
+      grp.zoo.sl2-f3-no-subgroup-of-order-12: It follows from the tetrahedron, whose group cannot be halved. A line in the text.
+      grp.zoo.sl2-f3-not-s4: One element of order two against nine. Part of the theorem on both groups.
+      grp.zoo.sl2-f3-unique-quaternion-sylow: Contained in the theorem on the quaternion subgroup.
+      grp.zoo.sl2-trace-count: How many matrices have a given trace. It is used for the group with $168$ elements.
+    leads:
+      rotations/why-must-full-turn-sometimes: The $24$ quaternions over the turns of the tetrahedron form the same group as the $24$ matrices of determinant one. For the cube this fails. In its $48$ quaternions $-1$ is the only element of order two, while $13$ of our $48$ matrices have order two.
+      multiply/which-groups-sharply-transitive-on: Matrices up to multiples move the lines of a plane. Any three lines can be carried to any three others in exactly one way, and with four lines this gives $4\cdot3\cdot2=24$.
+      simplicity/what-action-with-good-stabiliser: Over the field with three elements the matrices of determinant one, up to sign, are the group of the tetrahedron, and it has a normal subgroup. Over all larger fields nothing like this remains.
+    note: >-
+      Let the reader choose. It goes well for a cycle of three lines, where one of $A$, $-A$ has order three and the other order six. For an exchange of two lines both matrices have order two. The trouble starts with two pairs of lines. There $A^2=-I$, whichever of the two is taken. So the square of a chosen matrix would be the one that is not chosen for the identity. For a cycle of four lines $A^4=-I$.
+      So one kind of permutation is enough to refute the product, and the page names the exact place. Then turn it into a positive statement. The six matrices with $A^2=-I$ and $\pm I$ form the quaternion group. It lies over the normal subgroup with four elements that the page on the cube found.
+      The wrong turn in the opening is an old one. A group with a central subgroup $Z$ and the quotient $G/Z$ is not known from these two. Another wrong turn is that $24$ elements and four subgroups of order three give the group of the cube. The matrices of determinant one have both, but the map to permutations of the four subgroups has a kernel.
+      Say without proof that the quaternions over the tetrahedron, taken modulo three, are our matrices, and show the one step that makes it plausible, namely that $\frac12$ becomes $-1$. Picture: the four lines in a square of nine points, and beside it the cube with its four diagonals. Close with x.grp.zoo.matrix-groups-over-small-fields.06.
+
+  - id: what-plane-with-seven-points
+    question: Can a group tell points from lines?
+    role: spine
+    answer: >-
+      In the plane with seven points it can, but not by counting what its elements fix. Each of the $168$ symmetries keeps as many lines as points. Still the symmetries that keep one point keep no line. So the points and the lines are two different sets of seven things on which the same group acts. The map that sends a matrix to the transpose of its inverse exchanges the two.
+    opening: >-
+      Seven people form seven committees of three. Any two people sit together in exactly one committee, and any two committees share exactly one person. If the words person and committee are exchanged, the description stays true. Rename the people so that committees stay committees. Can you tell from the renamings alone which seven things are the people?
+    able:
+      - find the $168$ symmetries of the plane with seven points
+      - show that each symmetry keeps as many lines as points
+      - decide whether two actions are the same by comparing stabilisers, and not only by counting fixed things
+    needs:
+      gl/how-many-invertible-matrices-there: The $168$ invertible $3\times3$ matrices over the field with two elements.
+      coset-actions/conjugate-subgroups: Two transitive actions are the same exactly if their stabilisers are conjugate.
+      orbit-counting/average: The number of orbits is the average number of fixed things.
+      projective/what-if-points-and-equations: Points and lines of a plane may be exchanged.
+    helps:
+      no-simple-order/two-models: Another way to see this group, by $2\times2$ matrices over seven elements.
+    atoms: [grp.linear.fano-plane, grp.linear.points-and-hyperplanes]
+    shows:
+      proofs: [grp.linear.fano-plane.proof-a-collineation-is-additive]
+      examples: [grp.linear.eg-two-classes-of-s4-in-gl3-f2]
+    leaves:
+      grp.zoo.psl2-f7-classes-and-simplicity: The classes of the group with $168$ elements. They are found on the page about its two models.
+      grp.zoo.psl2-f7-fano-model: The same page compares the two models.
+      grp.zoo.psl2-f7-presentation: It is used there for the comparison.
+      grp.linear.psl2-f7-is-gl3-f2: Two more proofs that the models agree.
+    leads:
+      no-simple-order/two-models: The same $168$ symmetries also move eight things, the points of a line over the field with seven elements.
+      outer-six/how-six-points-give-six: For the permutations of six things something similar happens. The group also moves six other things, and an automorphism exchanges the two sets. But there the numbers of fixed things differ.
+      characters/what-characters-count: The number of fixed things of each element is a character. Here two different actions have the same one, so the character of a permutation action does not determine the action.
+    note: >-
+      Let the reader write down the seven committees, and then find the hidden addition. The third member of a committee is the sum of the other two, if the people are the seven triples of zeros and ones that are not all zero. A renaming that keeps committees keeps this addition, so it is a matrix. This is the first theorem, and it turns a puzzle into $168$ matrices.
+      The second half is the question. Count first. The points that $g$ keeps are the vectors with $gx=x$, and the lines that it keeps are those with the same property for the transpose. The two matrices $g-1$ and its transpose have the same rank, so there are equally many. By the average, the number of orbits of any subgroup on points equals that on lines.
+      Now the wrong turn. Equal numbers for each element suggest that the two actions are the same up to a new naming. But take the $24$ symmetries that keep one point. On lines they have two orbits, the three lines through the point and the four others, so they keep no line. If the actions were the same, they would have to keep one.
+      So the group has two families of seven subgroups with $24$ elements each, and each of these is the group of the cube. No element of the group carries one family to the other, and the transposed inverse does. Then answer the opening. From the renamings alone one sees two sets of seven, and nothing says which one is the people.
+      Picture: the plane with seven points, and beside it the table of points against lines. Close with x.grp.zoo.matrix-groups-over-small-fields.13.

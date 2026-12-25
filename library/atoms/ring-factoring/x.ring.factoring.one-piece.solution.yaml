@@ -1,0 +1,49 @@
+id: x.ring.factoring.one-piece.solution
+kind: solution
+cluster: ring-factoring
+status: draft
+title: One orbit beside zero
+gist: The remainder zero is an orbit of its own and belongs to the factor X−1.
+body: |-
+  *Answer*
+
+  (b) For $l=3,5,11,13,19$, and not for $7$ and $17$. (c) Into two factors of degree $11$.
+
+  *The argument*
+
+  *Step 1.* We have $X^l-1=(X-1)S_l$. By [[ring.factoring.roots-of-unity]] the irreducible factors of $X^l-1$ correspond in number and degree to the orbits of $i\mapsto pi$ on $\mathbb Z/l$. One orbit is $\{0\}$, and it belongs to the factor $X-1$ of degree $1$. The others all have $o$ elements, where $o\ge1$ is the least number with $p^o=1$ modulo $l$. So $S_l$ has $\frac{l-1}o$ irreducible factors, all of degree $o$. It is irreducible exactly if $o=l-1$, that is, if the powers of $p$ give all $l-1$ remainders other than $0$.
+
+  *Step 2.* For $p=2$ and $l=3,5,7,11,13,17,19$ the number $o$ is $2,4,3,10,12,8,18$. So it is $l-1$ exactly for $3,5,11,13,19$. For $l=23$ we have $2^{11}=2048=89\cdot23+1$. So $o$ divides $11$, and it is not $1$. Hence $o=11$, and $S_{23}$ has two irreducible factors of degree $11$. $\blacksquare$
+
+  *Remark.* Whether $S_l$ is irreducible modulo $2$ for infinitely many primes $l$ is not known. This is a case of Artin's conjecture on primitive roots.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.factoring.one-piece
+requires:
+- atom: ring.factoring.roots-of-unity
+  capability: apply
+  reason: Factors are counted by orbits, and their degrees are the sizes of the orbits.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $X^l-1=(X-1)S_l$.
+  title: Count the orbits
+- id: s2
+  output: For $p=2$ and $l=3,5,7,11,13,17,19$ the number $o$ is $2,4,3,10,12,8,18$.
+  title: Powers of two
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/OnePiece.lean
+  declaration: Arche.Lessons.Next.N1Factoring.OnePiece.onePiece
+  scope: All of (a), (b) and (c), by the two steps of the prose. The number (l-1)/o and the degree o of the irreducible
+    factors of S_l are read off from part (b) of ring.factoring.roots-of-unity for the divisor d = l, after it is
+    shown that these factors are the ones that divide no X^e - 1 with 0 < e < l; the orders of 2 modulo the primes
+    in question are computed. In (b) the prime l = 2 is excluded by hypothesis; in (c) it is included that S_23
+    has no repeated factor. The remark on Artin's conjecture is not formalised.

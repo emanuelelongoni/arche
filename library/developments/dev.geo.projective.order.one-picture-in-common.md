@@ -94,7 +94,7 @@ Try the same recipe with remainders modulo $6$. Where does it go wrong first?
 Already the second table is not a Latin square. For $m = 2$ the column $y = 0$ has the entries $0, 2, 4, 0, 2, 4$. The reason is $2 \cdot 3 = 6$.
 :::
 
-But perhaps there are five other squares of order $6$, which come from no calculation? In a paper printed in 1782 Leonhard Euler asked for just two. Each of six regiments sends six officers, one of each of six ranks. The thirty-six officers are to stand in a square so that each rank and each regiment occurs once in every row and in every column. He believed that it cannot be done. Gaston Tarry confirmed this in 1900 by going through all cases. Without two such squares there are no five, and so there is no deck with $43$ cards. But a list of cases does not say why. There is a proof that needs no list.
+But perhaps there are five other squares of order $6$, which come from no calculation? In [a paper printed in 1782](https://scholarlycommons.pacific.edu/euler-works/530/) Leonhard Euler asked for just two. Each of six regiments sends six officers, one of each of six ranks. The thirty-six officers are to stand in a square so that each rank and each regiment occurs once in every row and in every column. He believed that it cannot be done. Gaston Tarry confirmed this in 1900 by going through all cases. Without two such squares there are no five, and so there is no deck with $43$ cards. But a list of cases does not say why. There is a proof that needs no list.
 
 ::drills tables
 
@@ -155,7 +155,7 @@ Let there be a projective plane of order $n$, where $n$ leaves the remainder $1$
 
 The same way leads from the plane to $nr^2 = s^2 + t^2$ with $t \ne 0$. That $n$ itself is then a sum of two squares follows from [the theorem that says which numbers are sums of two squares](/atom/nt.squares.which).
 
-So there is no plane of the order $22$ either. The first number that is no power of a prime and passes the test is $10 = 3^2 + 1^2$. Here one had to go through cases again. In 1989 a computer finished a search that had taken years: there is no deck with $111$ cards. For $12$ nobody knows.
+So there is no plane of the order $22$ either. The first number that is no power of a prime and passes the test is $10 = 3^2 + 1^2$. Here one had to go through cases again. A computer search that had taken years [came to its end in January 1989](https://doi.org/10.4153/CJM-1989-049-4): there is no deck with $111$ cards. For $12$ nobody knows.
 
 ::drills exclude
 

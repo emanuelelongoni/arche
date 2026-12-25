@@ -1,0 +1,68 @@
+id: x.prob.independence.shared-birthdays.solution
+kind: solution
+cluster: prob-independence
+status: draft
+title: Two coincidences do not know of each other, and three do
+gist: If A shares a birthday with B and with C, then B and C share it too.
+body: |-
+  *The answer*
+
+  (c) $E(Z)=\frac{k(k-1)}{2n}$ and $\operatorname{Var}(Z)=\frac{k(k-1)}{2n}\bigl(1-\frac1n\bigr)$. (d) No. The mean alone gives only that the chance is at most $\frac{253}{365}$.
+
+  *The argument*
+
+  *Step 1.* Each $C_{ij}$ has the probability $\frac1n$, and any two of them are independent. For each of the $n$ days both persons have it with the probability $\frac1{n^2}$. If two pairs have no common person, the events are independent by [[prob.independence.blocks]]. If they have one person in common, both events happen exactly if three persons have the same birthday. This has the probability $n\cdot\frac1{n^3}=\frac1{n^2}$, which is the product.
+
+  *Step 2.* The events $C_{12},C_{13},C_{23}$ are not independent. All three happen exactly if the first three persons have the same birthday, with the probability $\frac1{n^2}$. The product of the three probabilities is $\frac1{n^3}$.
+
+  *Step 3.* The mean and the variance are as stated. The number $Z$ is the sum of $\frac{k(k-1)}2$ variables that are $1$ with the probability $\frac1n$ and $0$ otherwise. Each has the mean $\frac1n$ and the variance $\frac1n-\frac1{n^2}$. By [[prob.finite.expectation]] the means can be added, and the variances too, because any two of the variables are independent.
+
+  *Step 4.* The mean alone does not show that a pair is likely. By [[prob.finite.markov-chebyshev]] we have $P(Z\ge1)\le E(Z)$, and this is a bound from above. A count can have the mean $0.69$ and still be $0$ nearly always, if it is very large in the few other cases. Here the chance is in fact slightly more than $\frac12$, but this needs another calculation. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.independence.shared-birthdays
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The variance of the number of pairs is the sum of the variances.
+- atom: prob.independence.blocks
+  capability: apply
+  reason: Pairs without a common person belong to separate groups of variables.
+- atom: prob.finite.markov-chebyshev
+  capability: recognise
+  reason: The mean bounds the chance of at least one pair from above.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $C_{ij}$ has the probability $\frac1n$, and any two of them are independent.
+  title: Two coincidences
+- id: s2
+  output: The events $C_{12},C_{13},C_{23}$ are not independent.
+  title: Three coincidences
+- id: s3
+  output: The mean and the variance are as stated.
+  title: Mean and variance
+  after:
+  - s1
+- id: s4
+  output: The mean alone does not show that a pair is likely.
+  title: What the mean says
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/SharedBirthdays.lean
+  declaration: Arche.Lessons.Next.N12Independence.SharedBirthdays.shared_birthdays
+  scope: 'All four parts, for independent uniform birthdays on any finite probability space: the chance 1/n, independence
+    of any two coincidences (as indicator variables), dependence of the three among the first three persons, the
+    mean and the variance; for 23 persons and 365 days the mean 253/365 as an upper bound for the chance of a pair,
+    and for each ε > 0 a count with this mean that is positive with a chance below ε. The cases of step 1 are those
+    of the prose, but for pairs without a common person the equations are added directly over the two days in place
+    of a citation of prob.independence.blocks. The numbers 1/n^2 and 1/n^3 of step 2 are in the lemma part_b. The
+    remark that the chance is more than 1/2 is included, from the bound for different birthdays certified in FiniteChance.Birthday;
+    that it is only slightly more is not formalised.'

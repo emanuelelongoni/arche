@@ -6,32 +6,8 @@ treatises:
     title: Machines
     about: From finite memory to all programs.
     inquiries:
+      - id: little-machine
       - id: finite-memory
-        question: What can be recognised with a finite memory?
-        readings:
-          - id: why-guessing-not-necessary
-            question: Why is guessing not necessary?
-            role: spine
-            atoms:
-              - logic.automata.determinise
-              - logic.automata.kleene
-              - logic.automata.closure
-              - logic.automata.two-way
-          - id: when-automaton-smallest
-            question: When is an automaton the smallest?
-            role: spine
-            atoms:
-              - logic.automata.myhill-nerode
-              - logic.automata.double-reversal
-              - logic.automata.monoid
-          - id: what-out-reach
-            question: What is out of reach?
-            role: spine
-            atoms:
-              - logic.automata.pumping
-              - logic.automata.context-free-pumping
-              - logic.automata.counting
-              - logic.automata.subwords
       - id: no-procedure
         question: Is there a question that no procedure can answer?
         readings:
@@ -269,3 +245,122 @@ treatises:
                 what: 'Shor''s algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from
                   factoring'
                 why: The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent.
+  - id: real-numbers-by-machine
+    title: Calculating with real numbers
+    about: A machine keeps finitely many digits and takes finitely many steps. What can still be promised?
+    inquiries:
+      - id: large-systems
+        question: How does a machine solve a large linear system?
+        readings:
+          - id: where-digits-go
+            question: Where do the digits go?
+            role: spine
+            atoms:
+              - ana.approx.condition
+            missing:
+              - kind: statement
+                what: Solving a linear system by orthogonal triangularisation in floating point gives the exact solution of
+                  a nearby system
+                why: Backward stability separates the fault of the method from the difficulty of the problem.
+          - id: without-touching-matrix
+            question: Can one solve a system without changing the matrix?
+            role: spine
+            atoms:
+              - ana.optimisation.conjugate
+            missing:
+              - kind: statement
+                what: A splitting iteration converges from every start exactly if the spectral radius of its matrix is below
+                  one; the methods of Jacobi and of Gauss and Seidel converge for strictly diagonally dominant matrices
+                why: The stationary methods, of which conjugate gradients are the improvement.
+          - id: all-eigenvalues
+            question: How does a machine find all eigenvalues at once?
+            role: spine
+            atoms:
+              - ana.approx.power-iteration
+            missing:
+              - kind: statement
+                what: The unshifted QR algorithm converges to triangular form for an invertible matrix whose eigenvalues have
+                  different absolute values and whose inverse matrix of eigenvectors has nonzero leading minors
+                why: The method that every program uses, explained as the power method on all subspaces at once.
+      - id: small-steps
+        question: How can a motion be calculated in steps?
+        readings:
+          - id: do-small-errors-stay-small
+            question: Do many small errors stay small?
+            role: spine
+            atoms:
+              - ana.approx.euler-method
+            missing:
+              - kind: statement
+                what: A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges
+                  with order p on a bounded time interval
+                why: Euler, Runge and Kutta in one theorem.
+          - id: why-more-memory-can-hurt
+            question: Why can a more exact rule give nonsense?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'Dahlquist''s equivalence: a linear multistep method converges for all Lipschitz equations and all starting
+                  values that converge exactly if it is consistent and satisfies the root condition'
+                why: The first place where accuracy and stability part.
+          - id: when-steps-must-be-tiny
+            question: Why must some steps be tiny although nothing happens?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: No explicit Runge–Kutta method is stable in the whole left half-plane
+                why: Stiff equations force implicit methods.
+      - id: grid
+        question: When may a grid replace the space?
+        readings:
+          - id: stability-is-all
+            question: What must be proved besides exactness?
+            role: spine
+            atoms:
+              - ana.fourier.uniform-boundedness
+            missing:
+              - kind: statement
+                what: 'Lax''s equivalence theorem: for a well-posed linear initial value problem and a consistent scheme,
+                  stability is the same as convergence'
+                why: The principle of uniform boundedness at work.
+          - id: how-fast-may-grid-hear
+            question: How fast must a grid pass on the news?
+            role: spine
+            atoms:
+              - ana.pde.wave
+            missing:
+              - kind: statement
+                what: An explicit scheme for the transport equation can converge for all smooth initial values only if its
+                  domain of dependence contains that of the equation in the limit
+                why: The condition of Courant, Friedrichs and Lewy.
+          - id: waves-instead-of-points
+            question: What if one calculates with waves instead of points?
+            role: spine
+            atoms:
+              - ana.finfourier.fast
+              - ana.finfourier.convolution
+      - id: finite-pieces
+        question: How good is the best answer made of simple pieces?
+        readings:
+          - id: best-up-to-factor
+            question: Why is the calculated answer nearly the best one?
+            role: spine
+            atoms:
+              - ana.hilbert.lax-milgram
+            missing:
+              - kind: statement
+                what: 'Céa''s lemma: the Galerkin solution is, up to the quotient of the two constants of the form, as near
+                  to the solution as anything in the chosen subspace'
+                why: It turns an equation into a question of approximation.
+          - id: how-error-falls-with-mesh
+            question: How does the error fall when the pieces shrink?
+            role: spine
+            atoms:
+              - ana.sobolev.interior-regularity
+            missing:
+              - kind: statement
+                what: For piecewise linear functions on triangulations of a convex polygon without thin angles, the energy
+                  error for Poisson's equation is at most a constant times the mesh width
+                why: The first error estimate of the finite element method.

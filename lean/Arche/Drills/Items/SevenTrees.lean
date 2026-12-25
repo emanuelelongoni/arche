@@ -718,8 +718,84 @@ def Enough (E : List (Fin 4 × Fin 4)) : Prop :=
   ∀ P Q : Fin 4 → Plane, (∀ e ∈ E, dist (P e.1) (P e.2) = dist (Q e.1) (Q e.2)) →
     ∃ f : Plane → Plane, Isometry f ∧ ∀ i, f (P i) = Q i
 
+/-- If the distance of one pair `i, j` is missing in the list, the list is not enough. The other two
+points are at `(0, 0)` and `(1, 0)`, the point `i` is at `(0, 1)`, and `j` jumps from `(1, 1)` to
+`(1, -1)`. -/
+theorem not_enough_without {E : List (Fin 4 × Fin 4)} {i j : Fin 4} (hij : i ≠ j)
+    (h1 : (i, j) ∉ E) (h2 : (j, i) ∉ E) : ¬ Enough E := by
+  -- number the points so that the missing pair has the numbers 2 and 3
+  obtain ⟨σ, hi, hj⟩ : ∃ σ : Equiv.Perm (Fin 4), σ i = 2 ∧ σ j = 3 := by
+    clear h1 h2; revert i j; decide
+  have dd : ∀ {x y x' y' z w z' w' : ℝ},
+      dist (pt x y) (pt x' y') = dist (pt z w) (pt z' w') ↔
+        (x - x') ^ 2 + (y - y') ^ 2 = (z - z') ^ 2 + (w - w') ^ 2 := by
+    intro x y x' y' z w z' w'
+    rw [← dist_sq, ← dist_sq, sq_eq_sq₀ dist_nonneg dist_nonneg]
+  have keep : ∀ a b : Fin 4, ¬ (a = 2 ∧ b = 3) → ¬ (a = 3 ∧ b = 2) →
+      dist ((![pt 0 0, pt 1 0, pt 0 1, pt 1 1] : Fin 4 → Plane) a)
+        ((![pt 0 0, pt 1 0, pt 0 1, pt 1 1] : Fin 4 → Plane) b) =
+      dist ((![pt 0 0, pt 1 0, pt 0 1, pt 1 (-1)] : Fin 4 → Plane) a)
+        ((![pt 0 0, pt 1 0, pt 0 1, pt 1 (-1)] : Fin 4 → Plane) b) := by
+    intro a b hab hba
+    fin_cases a <;> fin_cases b <;> first
+      | exact absurd ⟨rfl, rfl⟩ hab
+      | exact absurd ⟨rfl, rfl⟩ hba
+      | rfl
+      | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, dd]; norm_num)
+  intro h
+  obtain ⟨f, hf, hfP⟩ := h (fun a => ![pt 0 0, pt 1 0, pt 0 1, pt 1 1] (σ a))
+    (fun a => ![pt 0 0, pt 1 0, pt 0 1, pt 1 (-1)] (σ a)) (by
+      rintro ⟨a, b⟩ he
+      refine keep _ _ (fun ⟨ha, hb⟩ => h1 ?_) (fun ⟨ha, hb⟩ => h2 ?_)
+      · rwa [σ.injective (hi.trans ha.symm), σ.injective (hj.trans hb.symm)]
+      · rwa [σ.injective (hj.trans ha.symm), σ.injective (hi.trans hb.symm)])
+  have a := hfP i
+  have b := hfP j
+  simp only [hi, hj, Matrix.cons_val] at a b
+  have := hf.dist_eq (pt 0 1) (pt 1 1)
+  rw [a, b, dd] at this
+  norm_num at this
+
+/-- All six distances are enough. -/
+theorem six_enough : Enough [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] := by
+  intro P Q h
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at h
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
+  obtain ⟨f, hf, hfP, -⟩ := (congruence.1 4 P Q (by norm_num) (by
+    simp [Fin.forall_fin_succ, h1, h2, h3, h4, h5, h6, dist_comm (P 1) (P 0),
+      dist_comm (P 2) (P 0), dist_comm (P 3) (P 0), dist_comm (P 2) (P 1), dist_comm (P 3) (P 1),
+      dist_comm (P 3) (P 2), dist_comm (Q 1) (Q 0), dist_comm (Q 2) (Q 0), dist_comm (Q 3) (Q 0),
+      dist_comm (Q 2) (Q 1), dist_comm (Q 3) (Q 1), dist_comm (Q 3) (Q 2)])).1
+  exact ⟨f, hf, hfP⟩
+
+/-- A list of pairs is enough exactly if it contains all six pairs, each in one of the two orders. -/
+theorem enough_iff (E : List (Fin 4 × Fin 4)) :
+    Enough E ↔ ∀ i j : Fin 4, i ≠ j → (i, j) ∈ E ∨ (j, i) ∈ E := by
+  refine ⟨fun h i j hij => ?_, fun h P Q hPQ => six_enough P Q ?_⟩
+  · by_contra hc
+    rw [not_or] at hc
+    exact not_enough_without hij hc.1 hc.2 h
+  · have ne : ∀ e : Fin 4 × Fin 4, e ∈ [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] →
+        e.1 ≠ e.2 := by decide
+    rintro ⟨a, b⟩ he
+    rcases h a b (ne _ he) with h | h
+    · exact hPQ _ h
+    · have k : dist (P b) (P a) = dist (Q b) (Q a) := hPQ (b, a) h
+      rwa [dist_comm (P b), dist_comm (Q b)] at k
+
+/-- Whichever of the six distances is left out, the other five are not enough. -/
+theorem five_not_enough : ∀ e ∈ [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)],
+    ¬ Enough ([(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)].erase e) := by
+  have missing : ∀ e : Fin 4 × Fin 4, e ∈ [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] →
+      e.1 ≠ e.2 ∧ e ∉ [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)].erase e ∧
+        (e.2, e.1) ∉ [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)].erase e := by decide
+  intro e he
+  exact not_enough_without (missing e he).1 (missing e he).2.1 (missing e he).2.2
+
 /-- Drill `dev.geo.motions.isometry.seven-trees/which-suffice`. All six distances are always enough, and
-each of the three shorter lists is not.
+each of the three shorter lists is not. No other choice is enough either: a list of pairs is enough
+exactly if it contains all six pairs, in any order; so whichever single distance is left out, the other
+five are not enough.
 Then the explanation: a square can be pushed over, so that the four sides agree and the diagonals `AC`
 do not. With the four sides and `AC`, and also in the third case, there are figures in which `A, B, C`
 have not moved, `D` and `D'` are mirror images in the line `AC`, or in the line `AB`, and no isometry
@@ -728,6 +804,9 @@ theorem which_suffice :
     (¬ Enough [(0, 1), (1, 2), (2, 3), (3, 0)] ∧ ¬ Enough [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)] ∧
       ¬ Enough [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3)] ∧
       Enough [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]) ∧
+    ((∀ E : List (Fin 4 × Fin 4), Enough E ↔ ∀ i j : Fin 4, i ≠ j → (i, j) ∈ E ∨ (j, i) ∈ E) ∧
+      ∀ e ∈ [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)],
+        ¬ Enough ([(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)].erase e)) ∧
     (∃ A B C D C' D' : Plane, IsSquare A B C D ∧ dist B C = dist B C' ∧ dist C D = dist C' D' ∧
       dist D A = dist D' A ∧ dist A C ≠ dist A C') ∧
     (∃ A B C D D' : Plane, dist C D = dist C D' ∧ dist D A = dist D' A ∧
@@ -769,8 +848,8 @@ theorem which_suffice :
         Matrix.cons_val, dd]
       norm_num)
     exact kite ⟨f, hf, hfP 0, hfP 1, hfP 2, hfP 3⟩
-  refine ⟨⟨fun h => n1 fun P Q hPQ => h P Q fun e he => hPQ e ?_, n1, fun h => ?_,
-    fun P Q h => ?_⟩, ⟨pt 0 0, pt 5 0, pt 5 5, pt 0 5, pt 8 4, pt 3 4, ?_, ?_, ?_, ?_, ?_⟩,
+  refine ⟨⟨fun h => n1 fun P Q hPQ => h P Q fun e he => hPQ e ?_, n1, fun h => ?_, six_enough⟩,
+    ⟨enough_iff, five_not_enough⟩, ⟨pt 0 0, pt 5 0, pt 5 5, pt 0 5, pt 8 4, pt 3 4, ?_, ?_, ?_, ?_, ?_⟩,
     ⟨pt 0 0, pt 1 1, pt 2 0, pt 1 (-2), pt 1 2, ?_, ?_, flip ?_ ?_ ?_ ?_, kite⟩,
     ⟨pt 0 0, pt 1 0, pt 0 1, pt 1 1, pt 1 (-1), ?_, ?_, ?_, flip ?_ ?_ ?_ ?_, jump⟩⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at he ⊢; tauto
@@ -780,14 +859,6 @@ theorem which_suffice :
         Matrix.cons_val, dd]
       norm_num)
     exact jump ⟨f, hf, hfP 0, hfP 1, hfP 2, hfP 3⟩
-  · simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at h
-    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
-    obtain ⟨f, hf, hfP, -⟩ := (congruence.1 4 P Q (by norm_num) (by
-      simp [Fin.forall_fin_succ, h1, h2, h3, h4, h5, h6, dist_comm (P 1) (P 0),
-        dist_comm (P 2) (P 0), dist_comm (P 3) (P 0), dist_comm (P 2) (P 1), dist_comm (P 3) (P 1),
-        dist_comm (P 3) (P 2), dist_comm (Q 1) (Q 0), dist_comm (Q 2) (Q 0), dist_comm (Q 3) (Q 0),
-        dist_comm (Q 2) (Q 1), dist_comm (Q 3) (Q 1), dist_comm (Q 3) (Q 2)])).1
-    exact ⟨f, hf, hfP⟩
   · refine ⟨?_, ?_, ?_, ?_⟩
     · rw [pt_sub, pt_sub]; norm_num
     · rw [pt_sub, pt_sub, inner_pt]; norm_num

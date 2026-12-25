@@ -9,10 +9,10 @@ expand:
   without-distance/how-few-sets-suffice:
     - to: nt.primes.one-mod-n
       in: Numbers
-      ask: 'How many primes leave the remainder $1$ on division by $n$?'
-      why: 'The integers that leave the remainder $1$ on division by $n$ form a progression, and it is open in the topology of the progressions. That topology gives a proof that there are infinitely many primes. It does not say in which progressions they lie.'
+      ask: 'Let $n \ge 2$. How many primes leave the remainder $1$ on division by $n$?'
+      why: 'For $n \ge 2$ the integers that leave the remainder $1$ on division by $n$ form a progression, and it is open in the topology of the progressions. That topology gives a proof that there are infinitely many primes. It does not say in which progressions they lie.'
   convergence/what-if-a-filter-decides-everything:
     - to: logic.models.boolean-ultrafilter
       in: Logic
-      ask: 'In a Boolean algebra there are "and", "or" and "not", but its elements need not be sets of points. Does every filter in it still lie in one that decides about every element?'
-      why: 'Every proper filter of subsets lies in an ultrafilter. The proof adds one set after the other and uses Zorn''s lemma. It speaks of intersections and complements, and hardly of points.'
+      ask: 'In a Boolean algebra there are "and", "or" and "not", but its elements need not be sets of points. Does every proper filter in it still lie in a proper filter that contains, for each element, the element or its complement?'
+      why: 'Every proper filter of subsets lies in an ultrafilter. The proof takes a proper filter that contains the given one and lies in no larger proper filter. It exists by Zorn''s lemma. The proof shows that it decides about every set. It speaks of intersections and complements, and hardly of points.'

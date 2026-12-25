@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the theorem on classes, centralisers and abelian subgroups.**
+  **Proof of the theorem on classes, centralisers and abelian subgroups.**
 
   *Idea.* For fixed $x$, the map $g \mapsto [x, g]$ is a homomorphism into $Z$; if $x$ is not central it is onto, so its kernel $C_G(x)$ has index $p$ and the conjugates $[g, x]\,x$ of $x$ fill the coset $Zx$. For subgroups, commuting is the vanishing of $f$, and the dimension of $W^\perp$ is found from non-degeneracy.
 
@@ -15,7 +15,7 @@ body: |-
 
   It is linear, and its kernel is $W^\perp$. It is onto: the map $V \to V^\ast$, $v \mapsto f(v, \,\cdot\,)$, is linear and injective by non-degeneracy, and $\dim V^\ast = \dim V$, so it is bijective; and every linear map $W \to \mathbb{F}_p$ extends to $V$ (extend a basis of $W$ to a basis of $V$ and send the new basis vectors to $0$). So a given $\lambda \in W^\ast$ extends to some $f(v, \,\cdot\,)$, and $\rho(v) = \lambda$. Hence $\dim W^\perp = \dim V - \dim W^\ast = 2n - \dim W$, and $|C_G(A)| = p \cdot p^{2n - \dim W} = p^{2n+2}/|A|$.
 
-  *Part 3.* Let $B$ be any abelian subgroup. Then $A = BZ$ is an abelian subgroup containing $Z$ and $B$. By part 2, $W = A/Z$ is isotropic, so $W \subseteq W^\perp$ and $\dim W \le 2n - \dim W$; so $\dim W \le n$ and $|B| \le |A| \le p^{n+1}$. Now let $A$ be abelian and maximal among abelian subgroups. Then $A = AZ$, so $Z \le A$; and as in Step 1 of Proof B of [[grp.pgroups.extraspecial-symplectic-form]], $C_G(A) = A$: an element $g$ centralising $A$ generates with $A$ an abelian subgroup, so $g \in A$. By part 2, $W^\perp = C_G(A)/Z = A/Z = W$, so $\dim W = 2n - \dim W$, $\dim W = n$ and $|A| = p^{n+1}$. $\blacksquare$
+  *Part 3.* Let $B$ be any abelian subgroup. Then $A = BZ$ is an abelian subgroup containing $Z$ and $B$. By part 2, $W = A/Z$ is isotropic, so $W \subseteq W^\perp$ and $\dim W \le 2n - \dim W$; so $\dim W \le n$ and $|B| \le |A| \le p^{n+1}$. Now let $A$ be abelian and maximal among abelian subgroups. Then $A = AZ$, so $Z \le A$; and as in Step 1 of the maximal-subgroup proof of [[grp.pgroups.extraspecial-symplectic-form]], $C_G(A) = A$: an element $g$ centralising $A$ generates with $A$ an abelian subgroup, so $g \in A$. By part 2, $W^\perp = C_G(A)/Z = A/Z = W$, so $\dim W = 2n - \dim W$, $\dim W = n$ and $|A| = p^{n+1}$. $\blacksquare$
 source:
   path: lessons/groups/pgroups/13-extraspecial.md
   first: 515

@@ -1,0 +1,22 @@
+id: x.logic.machines.repair
+kind: problem
+cluster: logic-machines
+status: draft
+title: Can the missing function be added?
+gist: What happens if one repairs a list of total functions again and again.
+body: |-
+  Let $F:\mathbb N^2\to\mathbb N$ be total and computable, and $d(n)=F(n,n)+1$. By [[logic.machines.total-language]] the function $d$ is none of the functions $F_e$.
+
+  (a) Show that there is a total computable $F'$ whose functions $F'_e$ are $d$ and all the $F_e$. Is every total computable function in the new list?
+
+  (b) Repeat this: let $F^{(0)}=F$ and $F^{(i+1)}=(F^{(i)})'$. Show that there is a total computable $G$ whose functions $G_e$ are all the functions in all the lists $F^{(i)}$. Is every total computable function in this list?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.machines.total-language
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -14,7 +14,7 @@ body: |-
   because the lengths add up to $n$. The product $\prod_r (-1)^{\ell_r - 1}$ is $-1$ exactly when an odd number of its factors are $-1$, that is, when an odd number of the $\ell_r$ are even. By [[grp.permutations.adjacent-length-is-inversions]], $\sigma$ has a factorisation into $\mathrm{inv}(\sigma)$ adjacent transpositions. Applying the sign homomorphism to this word gives $\operatorname{sgn}(\sigma)=(-1)^{\mathrm{inv}(\sigma)}$. $\blacksquare$
 
 
-  The formula $(-1)^{n - c(\sigma)}$ also comes straight out of Proof B, without the cycles being taken one at a time.
+  The formula $(-1)^{n - c(\sigma)}$ also comes straight out of the cycle-counting proof, without the cycles being taken one at a time.
 source:
   path: lessons/groups/permutations/05-sign.md
   first: 354
@@ -41,8 +41,8 @@ references:
 - grp.permutations.adjacent-length-is-inversions
 annotations:
   uses_note:
-  - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
-    (either proof), [[grp.permutations.sign.proof-count-inversions]].'
+  - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]] (either
+    proof), [[grp.permutations.sign.proof-count-inversions]].'
   packaging:
   - 'Direct: split into cycles and multiply.'
 requires:
@@ -58,3 +58,12 @@ requires:
 - atom: grp.permutations.adjacent-length-is-inversions
   capability: apply
   reason: Choose a word of adjacent transpositions whose length is the number of inversions.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignFormulas.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignFormulas.threeFormulas
+  scope: 'Statement for s in Perm (Fin n), with the cycles (fixed points included) as the classes of SameCycle and
+    len their numbers of points: the lengths add up to n; sgn(s), defined by factorisations, is the product of (-1)^(len-1),
+    is (-1)^(n-c) and is (-1)^inv(s); s is odd if and only if the number of cycles of even length is odd, if and
+    only if n-c is odd, if and only if inv(s) is odd. Proof as in the atom: s is the product of its cycles (Mathlib''s
+    cycleFactorsFinset), the sign is a homomorphism, the sign of a cycle from the certificate SignOfCycle, cycles
+    of length 1 contribute 1; the word of inv(s) adjacent transpositions from the certificate AdjacentLength.'

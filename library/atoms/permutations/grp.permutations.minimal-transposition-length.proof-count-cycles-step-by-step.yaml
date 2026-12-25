@@ -41,3 +41,11 @@ requires:
 - atom: grp.permutations.cycle-decomposition
   capability: apply
   reason: Recognise equality in the largest value exactly when there is one cycle.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Minimal.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Minimal.countCyclesStepByStep
+  scope: 'For n ≥ 1 and σ in S_n, with c(σ) the number of orbits: c(σ) ≤ n and n - c(σ) is the least m such that
+    σ is a product of m transpositions; the identity is a product of 0; the least number is never above n - 1, and
+    it equals n - 1 exactly when σ is a cycle through all n points. The upper bound is the factorisation of the
+    certificate Transpositions; the lower bound multiplies the transpositions one at a time from the identity and
+    uses the merge or split theorem of the certificate MergeSplit.'

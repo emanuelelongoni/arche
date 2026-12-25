@@ -164,19 +164,20 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'How often do they meet?'
-  claim: >
-    If a differentiable function on the line has m + 1 different zeros, its derivative has at least m. For a real polynomial
-    p of degree at most n, e^x = p(x) has at most n + 1 real solutions. e^x = 1 has exactly 1 solution and e^x = 1 + 2x
-    exactly 2.
+  claim: >-
+    If a differentiable function on the line has m + 1 different zeros, its derivative has at least m. For a real polynomial p of degree at most n, e^x
+    = p(x) has at most n + 1 real solutions. e^x = 1 has exactly 1 solution and e^x = 1 + 2x exactly 2. For every n there is a real polynomial of degree
+    at most n that equals e^x at n + 1 different places, so the bound n + 1 is reached for every n.
   lean:
     path: lean/Arche/Developments/TwoCameras/Claim10.lean
     declaration: Arche.Developments.TwoCameras.Claim10.certificate
-    scope: All parts of the claim. The zeros of the slope are found one between each two neighbouring zeros of the function.
-      The bound n + 1 is taken from the certificate of x.ana.deriv.exponential-and-polynomial.solution, and it is included
-      that the set of solutions is finite.
+    scope: All parts of the claim. The zeros of the slope are found one between each two neighbouring zeros of the function. The bound n + 1 is taken from
+      the certificate of x.ana.deriv.exponential-and-polynomial.solution, and it is included that the set of solutions is finite. The polynomial that reaches
+      the bound is the interpolation polynomial for the places 0, 1, ..., n; the certificate states that there are n + 1 different places, not which ones,
+      and that the set of all solutions then has exactly n + 1 elements.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

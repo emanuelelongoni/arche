@@ -1,0 +1,30 @@
+id: logic.machines.eg-collatz
+kind: example
+cluster: logic-machines
+status: draft
+title: Every rule is known, and the end is not
+gist: A system with two simple rules, about which nobody knows whether all its runs stop.
+body: |-
+  Let the configurations be the positive integers. The step sends an even number $n$ to $n/2$ and an odd number $n>1$ to $3n+1$. It is not defined at $1$.
+
+  The run from $6$ is $6,3,10,5,16,8,4,2,1$ and stops after $8$ steps. The run from $27$ stops after $111$ steps, and on the way it reaches $9232$.
+
+  Whether the run from every positive integer stops is not known. This is the question of Collatz. Each single step is easy, and a run that has stopped can be checked. But as long as a run goes on, watching it need not tell whether it will stop. The numbers in a run have no bound that is known in advance, so [[logic.machines.bounded-run]] does not help.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.system
+  capability: recognise
+  reason: The positive integers are the configurations, and halving or tripling is the step.
+relations:
+- relation: contrasts-with
+  target: logic.machines.bounded-run
+  reason: There a bound for the memory is known, and here none is.
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Runs.lean
+  declaration: Arche.Lessons.Next.N13Machines.Runs.collatzRuns
+  scope: The step on the positive integers, the whole run from 6 with its 8 steps, the end of the run from 27 in
+    1 after 111 steps, and that 9232 is reached and is the greatest number of this run, by computation in the kernel.
+    That the question for all positive integers is open is not a formal statement and is not covered.

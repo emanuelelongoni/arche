@@ -1,0 +1,132 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: chairs
+  place: the opening
+  claim: Let x be the exchange of left and right among the eight symmetries of a square and g a quarter turn. Then gxg⁻¹
+    is the exchange of near and far, which is not x. The half turn and the set of the four turns are carried to themselves
+    by conjugation with each of the eight, and a flip carries a quarter turn to its inverse.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.chairs
+    scope: The whole claim, with g either quarter turn and with every flip. That `DihedralGroup 4` is the group of the square
+      is proved beside it (`square`), as the permutations of the four corners that keep opposite corners opposite.
+- id: table-normal
+  place: first table, normal
+  claim: 'Normal are: the rotations in the group of the square; the translations among the isometries of the Euclidean plane;
+    the matrices with determinant 1 among the invertible real n × n matrices; the even permutations of n things; and every
+    subgroup of an abelian group.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.table_normal
+    scope: 'Each of the sets is shown to be a subgroup and normal: the turns of the square, the translations among all isometries
+      of the Euclidean plane, the real n × n matrices with determinant 1 and the even permutations of n things for every
+      n, and every subgroup of every abelian group.'
+- id: table-not-normal
+  place: first table, not normal
+  claim: 'Not normal are: e with the exchange of left and right in the group of the square; the rotations about a given
+    point among the isometries of the plane; the diagonal matrices among the invertible real n × n matrices for n ≥ 2; the
+    permutations of n ≥ 3 things that leave one given thing alone.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.table_not_normal
+    scope: 'Each of the sets is shown to be a subgroup and not normal: e with the exchange of left and right, the turns
+      about any given point of the plane (written with cosine and sine), the diagonal matrices for every n ≥ 2, and the
+      permutations that fix any given one of n ≥ 3 things.'
+- id: collect
+  place: the claim
+  claim: Let N be normal in G, a_1, …, a_k in G and n_1, …, n_k in N. Then a_1n_1a_2n_2⋯a_kn_k = a_1a_2⋯a_k n for some n
+    in N.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.collect
+    scope: The whole claim for every group, every normal subgroup and every k, k = 0 included.
+- id: parity-of-flips
+  place: after the claim
+  claim: In the group of the square with rotations N and a flip s, every flip is s times a rotation, and a product of moves
+    of which k are flips is s^k times a rotation. If k is even it is a rotation.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.parity_of_flips
+    scope: The whole claim for each of the four flips s and for every finite list of moves. The group of the square is `DihedralGroup
+      4`, identified with the moves of the corners in the theorem `square` of the same file.
+- id: how-to-see
+  place: second table
+  claim: A subgroup is normal if it is the kernel of a homomorphism, or the only subgroup of its order, or the only one
+    of its index, or has index 2, or if t s t⁻¹ and t⁻¹ s t lie in it for all s in a generating set of it and all t in a
+    generating set of G; and exactly when it contains each conjugacy class of G whole or not at all.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.how_to_see
+    scope: 'The whole claim for every group, finite or not. “The only one of its order” and “of its index” are read as:
+      no other subgroup has a bijection with H, or as many left cosets in the sense of a bijection.'
+- id: forgotten-together
+  place: why it is right
+  claim: If f is a homomorphism and f(h) = e then f(ghg⁻¹) = e for every g. A subgroup is the kernel of some homomorphism
+    from G exactly when it is normal.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.forgotten_together
+    scope: The whole claim for every group and every homomorphism from it. For a normal subgroup the homomorphism is the
+      map to the quotient group.
+- id: words
+  place: third table
+  claim: 'For every subgroup H, ghg⁻¹ lies in H for g and h in H. Among the maps q ↦ αq + β of ℚ with α ≠ 0, let H be the
+    translations by integers and g the doubling: then gHg⁻¹ is the set of translations by even integers, it lies properly
+    in H, and g⁻¹Hg does not lie in H. The rotations of the square do not all commute with every symmetry. In S₃ the set
+    of e and the three transpositions is closed under conjugation, and the product of two different transpositions is not
+    in it.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.words
+    scope: The whole claim. The first sentence is for every group; the maps of ℚ, the turns of the square and S₃ are treated
+      as they stand, and the set in S₃ is shown to consist of e and all transpositions.
+- id: relative
+  place: after the third table
+  claim: In the group of the square let s exchange left and right and t near and far. Then st is the half turn, V = {e,
+    s, t, st} is an abelian subgroup and normal in the whole group, K = {e, s} is normal in V and not normal in the whole
+    group.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.relative
+    scope: The whole claim, with s, t and the half turn as the named elements of the group of the square; what they do to
+      the corners is proved in the theorem `square` of the same file.
+- id: tile
+  place: first problem
+  claim: 'The group of the square has exactly six normal subgroups: {e}, {e, r²}, the rotations, {e, r²} with the two flips
+    about lines through midpoints of sides, {e, r²} with the two flips about diagonals, and the whole group. It has exactly
+    four other subgroups, {e, x} for the four flips x.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.tile
+    scope: 'The whole claim: a subgroup is normal exactly when it is one of the six listed sets, and not normal exactly
+      when it is one of the four others; all ten are subgroups, and the lists have six and four different members. Found
+      by going through all subsets, not by the argument on the page.'
+- id: strangers
+  place: second problem
+  claim: If M and N are normal in G and meet only in e, then mn = nm for all m in M and n in N. In S₃ the subgroup of order
+    3 is normal and meets {e, (1 2)} only in e, but (1 2) and (1 2 3) do not commute.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.strangers
+    scope: The first sentence for every group. In S₃ also that there is only one subgroup of order 3.
+- id: neighbours
+  place: the neighbours
+  claim: A subgroup is normal exactly when its normaliser is the whole group, and it is always normal in its normaliser.
+    Conjugation in S₃ by (1 2) exchanges (1 2 3) and (1 3 2). The image of a normal subgroup is normal in the image, but
+    need not be normal in the group where the map ends.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NormalSubgroup.lean
+    declaration: Arche.Drills.Claims.NormalSubgroup.neighbours
+    scope: The normaliser and the image for every group and every homomorphism. That an image need not be normal is shown
+      by the inclusion of {e, (1 2)} in S₃.

@@ -97,7 +97,7 @@ and
 
 $$\varphi(g, h)\,\varphi(g', h') = \alpha(g)\beta(h)\,\alpha(g')\beta(h') .$$
 
-The two agree because $\alpha(g')$ and $\beta(h)$ commute.
+The two agree because $\alpha(g')$ and $\beta(h)$ commute. Also $\varphi(g, e) = \alpha(g)\beta(e) = \alpha(g)$, and in the same way $\varphi(e, h) = \beta(h)$.
 :::
 
 :::recall guess

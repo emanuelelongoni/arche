@@ -119,7 +119,9 @@ In 1969 Volker Strassen did the same with the product of two matrices of size tw
 
 [^strassen]: They are $(a_{11} + a_{22})(b_{11} + b_{22})$, $(a_{21} + a_{22})b_{11}$, $a_{11}(b_{12} - b_{22})$, $a_{22}(b_{21} - b_{11})$, $(a_{11} + a_{12})b_{22}$, $(a_{21} - a_{11})(b_{11} + b_{12})$ and $(a_{12} - a_{22})(b_{21} + b_{22})$. For example the entry $a_{11}b_{12} + a_{12}b_{22}$ is the third plus the fifth.
 
-Six are not enough, but this is already hard to show. For real matrices of size three nobody knows the least number. No method is known that quickly finds the rank of every tensor with three factors.
+[^three]: The usual rule needs $27$ products. Laderman found $23$ in 1976, and Bläser proved in 2003 that fewer than $19$ are never enough. If the entries lie in the field with two elements, the least number is $23$. So says [a preprint of 2026](https://arxiv.org/abs/2610.11823), whose proof was checked by a computer.
+
+Six are not enough, but this is already hard to show. For real matrices of size three [nobody knows the least number][^three]. No method is known that quickly finds the rank of every tensor with three factors.
 
 :::write whole-proof proof | The shortest sum
 Let $U$ and $V$ have the bases $u_1, \dots, u_m$ and $v_1, \dots, v_n$ over a field, and let $t = a_1 \otimes b_1 + \dots + a_r \otimes b_r$ in $U \otimes V$. Prove without looking back:

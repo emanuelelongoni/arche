@@ -240,6 +240,10 @@ import Arche.Developments.RootInTheAnswer.Claim3
 import Arche.Developments.RootInTheAnswer.Claim4
 import Arche.Developments.RootInTheAnswer.Claim5
 import Arche.Developments.RootInTheAnswer.Claim6
+import Arche.Developments.RootsThatAdd.Claim1
+import Arche.Developments.RootsThatAdd.Claim2
+import Arche.Developments.RootsThatAdd.Claim3
+import Arche.Developments.RootsThatAdd.Claim4
 import Arche.Developments.RowAndColumn.Claim1
 import Arche.Developments.RowAndColumn.Claim2
 import Arche.Developments.RowAndColumn.Claim3

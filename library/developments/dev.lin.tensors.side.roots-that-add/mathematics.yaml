@@ -1,0 +1,72 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "Side by side", and what is said after the guess is recalled
+  claim: With A = (0 2; 1 0) and B = (0 3; 1 0) (rows separated by semicolons) sqrt 2 is an eigenvalue of A and sqrt 3 of B. The real eigenvalues of A +
+    B are sqrt 10 and -sqrt 10. The matrix M = A (x) 1 + 1 (x) B is the four by four matrix on the page, it has the eigenvalue sqrt 2 + sqrt 3, and M^4
+    - 10 M^2 + 1 = 0. The polynomial t^6 - 6t^4 - 6t^3 + 12t^2 - 36t + 1 has the root sqrt 2 + cube root of 3 and is the characteristic polynomial of A
+    (x) 1 + 1 (x) C with the matrix C = (0 0 3; 1 0 0; 0 1 0) of the note.
+  lean:
+    path: lean/Arche/Developments/RootsThatAdd/Claim1.lean
+    declaration: Arche.Developments.RootsThatAdd.Claim1.certificate
+    scope: 'All parts of the claim, over the real numbers: the eigenvalues of A and B with the vectors of the page; the real eigenvalues of A + B are exactly
+      sqrt 10 and -sqrt 10, and sqrt 2 + sqrt 3 is neither; M is the matrix of the operator A (x) 1 + 1 (x) B on Mathlib''s tensor product in the basis
+      of the page, has the eigenvalue sqrt 2 + sqrt 3, and satisfies M^4 - 10M^2 + 1 = 0 (over the integers too). The polynomial of degree six has the root
+      sqrt 2 + c for every real c with c^3 = 3, and 3^(1/3) is such a c; it is the characteristic polynomial of A (x) 1 + 1 (x) C, taken as a Kronecker
+      product over the integers.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Numbers that satisfy an equation" and "Sums and products of algebraic numbers"'
+  claim: If the complex numbers a and b are roots of monic rational polynomials of degrees m, n >= 1, then a + b and ab are roots of monic rational polynomials
+    of degree mn. The matrix in the note multiplies (1, a, ..., a^(n-1)) by a.
+  lean:
+    path: lean/Arche/Developments/RootsThatAdd/Claim2.lean
+    declaration: Arche.Developments.RootsThatAdd.Claim2.certificate
+    scope: For complex a and b that are roots of monic rational polynomials of degrees m, n >= 1, there are monic rational polynomials of degree mn with
+      the roots a + b and ab. They are obtained as on the page, as characteristic polynomials of A (x) 1 + 1 (x) B and A (x) B, for all rational matrices
+      A and B with the eigenvalues a and b; the tensor product of matrices is Mathlib's Kronecker product. The matrix of the note is defined by its entries,
+      acts on lists as the note says, and multiplies the list (1, a, ..., a^(n-1)), which is not 0, by a.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "Walks on a cube"
+  claim: For d >= 1 let Q be the matrix on the lists of d zeros and ones with entry 1 where two lists differ in exactly one place, else 0. Its characteristic
+    polynomial is the product over k = 0..d of (t - (d-2k)) to the power (d choose k). The diagonal entries of Q^l are all equal to 2^(-d) times the sum
+    over k of (d choose k)(d-2k)^l, and for d = 3, l = 4 this is 21.
+  lean:
+    path: lean/Arche/Developments/RootsThatAdd/Claim3.lean
+    declaration: Arche.Developments.RootsThatAdd.Claim3.certificate
+    scope: 'For every d >= 1 the characteristic polynomial of the real matrix Q_d is the product of the (t - (d-2k)) to the power (d choose k), and every
+      diagonal entry of Q_d^l is 2^(-d) times the sum of (d choose k)(d-2k)^l, for all l >= 0; for d = 3 and l = 4 it is 21. Not stated: that Q_d is a sum
+      of tensor products of J with identity matrices, and that the entries of Q_d^l count walks of length l.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "The complex numbers, twice"
+  claim: There is an isomorphism of rings from the tensor product of C and C over R to C x C with x (x) y -> (xy, x conj(y)). The product of i(x)1 - 1(x)i
+    and i(x)1 + 1(x)i is 0, and neither is 0. The elements with square 1(x)1 are exactly plus or minus 1(x)1 and plus or minus i(x)i. In particular i(x)i
+    is not -(1(x)1).
+  lean:
+    path: lean/Arche/Developments/RootsThatAdd/Claim4.lean
+    declaration: Arche.Developments.RootsThatAdd.Claim4.certificate
+    scope: There is an isomorphism of real algebras, so also of rings, from the tensor product of C and C over R to C x C with x (x) y -> (xy, x conj(y)).
+      The two elements i(x)1 - 1(x)i and i(x)1 + 1(x)i are not 0 and have the product 0. The elements with the square 1(x)1 are exactly 1(x)1, i(x)i and
+      their negatives, and these four are different.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

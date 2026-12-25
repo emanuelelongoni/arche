@@ -91,7 +91,7 @@ A determinant of size $20$ needs [less than three thousand multiplications and d
 
 And nobody has found another one that is comparable. All known methods that give the exact permanent of every table of zeros and ones need a number of steps that [grows faster than every power of $n$][^valiant]. So we have two sums with the same products. One of them can be calculated in a moment even for size $1000$. For the other we do not know how to do it exactly, and many believe that it is impossible.
 
-[^valiant]: Valiant showed in 1979 that a fast method for these permanents would give a fast method for every problem in a large family of counting problems, and many of these are thought to be hard. That it is impossible has not been proved.
+[^valiant]: [Valiant showed in 1979](https://doi.org/10.1016/0304-3975%2879%2990044-6) that a fast method for these permanents would give a fast method for every problem in a large family of counting problems, and many of these are thought to be hard. That it is impossible has not been proved.
 
 But whether there is *any* perfect matching at all can be decided fast, by a method that we do not show here. Only for counting them no fast method is known.
 

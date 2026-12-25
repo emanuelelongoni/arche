@@ -151,7 +151,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If both bases are free, every linear map between spaces of finite dimension becomes: some basis vectors to basis vectors, the others to $0$.
 - The good basis of the source is built from the kernel, and the good basis of the target from the image.
-- Two maps between the same two spaces are the same up to isomorphisms of source and target exactly if their ranks agree.
+- Two maps between the same two spaces of finite dimension are the same up to isomorphisms of source and target exactly if their ranks agree.
 - If source and target are one space, described with one basis, the rank alone no longer decides in general.
 :::
 

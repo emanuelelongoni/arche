@@ -89,7 +89,7 @@ We have seen why, in characteristic $0$, an invertible matrix of size at least $
 
 ## An equation that has no solution
 
-In 1925 physicists needed two quantities $A$ and $B$, for the place and the momentum of a particle, for which the order of multiplication matters:
+In 1925 [physicists](https://doi.org/10.1007/BF01328531) needed two quantities $A$ and $B$, for the place and the momentum of a particle, for which the order of multiplication matters:
 
 $$AB - BA = I$$
 

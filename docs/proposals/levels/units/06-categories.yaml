@@ -146,13 +146,10 @@ treatises:
               - cat.size.russell
               - cat.size.sources
               - cat.families.size-limit
+              - cat.size.grothendieck-universe
             nearby:
               - cat.size.groups
               - cat.size.pool
-            missing:
-              - kind: definition
-                what: A Grothendieck universe, and what each convention on size allows
-                why: cat.size proves the obstructions; the choice of convention is explained nowhere.
       - id: build-cats
         question: How are new categories made from old ones?
         readings:
@@ -330,10 +327,8 @@ treatises:
               - cat.abelian.five
               - cat.abelian.snake
               - cat.biproduct.comparison
-            missing:
-              - kind: statement
-                what: The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what it allows)
-                why: The question "what does chasing a diagram really prove?" ends here.
+              - cat.abelian.chasing
+              - cat.abelian.freyd-mitchell
           - id: what-can-ignored
             question: What can be ignored?
             role: spine
@@ -456,10 +451,8 @@ treatises:
             atoms:
               - cat.adjunction.kan
               - grp.chars.frobenius
-            missing:
-              - kind: statement
-                what: Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples
-                why: The library has the pointwise formula only, and three trees need the examples.
+              - cat.adjunction.kan-adjoint
+              - cat.adjunction.eg-kan-three
           - id: which-limits-commute-with-which
             question: Which limits commute with which colimits?
             role: spine
@@ -605,17 +598,13 @@ treatises:
               - cat.classifiers.true-and-false
               - logic.lambda.curry-howard
               - logic.lambda.kripke
+              - cat.topos.topos
+              - cat.topos.examples
+              - cat.topos.slice
             nearby:
               - cat.receipts.order
               - cat.receipts.probes
               - cat.receipts.terminal
-            missing:
-              - kind: definition
-                what: An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples
-                why: cat.power-objects.give-exponentials names it in passing and no atom shows a second example.
-              - kind: statement
-                what: The slice of a topos is a topos; the fundamental theorem
-                why: First theorem about them.
       - id: numbers-cat
         question: Can the numbers be defined by what one can do with them?
         readings:
@@ -723,21 +712,13 @@ treatises:
           - id: when-two-worlds-same-homotopy
             question: When do two worlds have the same homotopy theory?
             role: spine
-            atoms: []
-            missing:
-              - kind: definition
-                what: A model category, and the homotopy category of simplicial sets
-                why: The atlas's "what survives when some arrows are declared invertible?".
-              - kind: statement
-                what: Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with
-                  their unit)
-                why: cat-simplicial/5 has the adjunction.
+            atoms:
+              - cat.model.category
+              - cat.model.homotopy-category
+              - cat.model.quillen-equivalence
           - id: what-lies-between-functors
             question: What lies between two functors?
             role: spine
-            atoms: []
-            missing:
-              - kind: definition
-                what: A two-category, with categories, functors and natural transformations as the example, and the interchange
-                  law
-                why: Several atoms use the law; none states the structure.
+            atoms:
+              - cat.two.category
+              - cat.two.interchange

@@ -31,8 +31,7 @@ Thinking with arrows only.
 
 ### How large may a category be?
 
-1. **Which collections are too large to be sets?** 5 atoms.
-   - *Missing, definition:* A Grothendieck universe, and what each convention on size allows. cat.size proves the obstructions; the choice of convention is explained nowhere.
+1. **Which collections are too large to be sets?** 6 atoms.
 
 <a id="build-cats"></a>
 
@@ -118,8 +117,7 @@ Because it says that every competitor has exactly one arrow to the object, or fr
 
 1. **What is an image without elements?** 8 atoms.
    - *Needs, traced:* [What can be cancelled?](#arrows-first)
-2. **What is needed to do linear algebra without vectors?** 5 atoms.
-   - *Missing, statement:* The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what it allows). The question "what does chasing a diagram really prove?" ends here.
+2. **What is needed to do linear algebra without vectors?** 7 atoms.
 3. **What can be ignored?** 2 atoms.
    - *Needs, traced:* [What is needed to do linear algebra without vectors?](#factorise)
 4. **Are there enough objects that catch every map?** 4 atoms.
@@ -166,9 +164,8 @@ The one pattern behind free groups, closures and function spaces.
 
 1. **What are presheaves for?** 4 atoms.
    - *Needs, traced:* [Why does knowing all maps out of an object mean knowing the object?](#arrows-first) · [What does it mean to be free on something?](#free-forget) · [What does a right adjoint preserve?](#free-forget)
-2. **What is the best way to extend a functor beyond where it was defined?** 2 atoms.
-   - *Needs, traced:* [What is adjoint to restriction?](groups.md#induction)
-   - *Missing, statement:* Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples. The library has the pointwise formula only, and three trees need the examples.
+2. **What is the best way to extend a functor beyond where it was defined?** 4 atoms.
+   - *Needs, traced:* [What does it mean to be free on something?](#free-forget) · [What does a right adjoint preserve?](#free-forget) · [What is adjoint to restriction?](groups.md#induction)
 3. **Which limits commute with which colimits?** 1 atoms.
 
 ## Categories as places to do mathematics
@@ -199,10 +196,8 @@ What sets supply, and which categories supply it.
    - *Needs, traced:* [What is a pullback?](#matching) · [What is an end of a category?](#uniqueness)
 3. **What is a power object?** 9 atoms.
    - *Needs, traced:* [What is a pullback?](#matching) · [How does one calculate with products that nobody has built?](#uniqueness)
-4. **What logic lives inside a category?** *(bridge)* 7 atoms.
+4. **What logic lives inside a category?** *(bridge)* 10 atoms.
    - Joins: [In what sense is a proof a program?](logic.md#proofs-programs) · [What does a proof contain besides its theorem?](logic.md#cut)
-   - *Missing, definition:* An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples. cat.power-objects.give-exponentials names it in passing and no atom shows a second example.
-   - *Missing, statement:* The slice of a topos is a topos; the fundamental theorem. First theorem about them.
 
 <a id="numbers-cat"></a>
 
@@ -240,8 +235,6 @@ Tensor products, weights and shapes.
 
 1. **What is a simplicial set?** 3 atoms.
 2. **What are groups and modules among simplicial sets?** 2 atoms.
-3. **When do two worlds have the same homotopy theory?** 0 atoms.
-   - *Missing, definition:* A model category, and the homotopy category of simplicial sets. The atlas's "what survives when some arrows are declared invertible?".
-   - *Missing, statement:* Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with their unit). cat-simplicial/5 has the adjunction.
-4. **What lies between two functors?** 0 atoms.
-   - *Missing, definition:* A two-category, with categories, functors and natural transformations as the example, and the interchange law. Several atoms use the law; none states the structure.
+3. **When do two worlds have the same homotopy theory?** 3 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](topology.md#fibrations) · [When are two categories the same?](#forgetting) · [What is a simplicial set?](#simplicial-cats)
+4. **What lies between two functors?** 2 atoms.

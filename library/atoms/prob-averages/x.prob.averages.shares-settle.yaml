@@ -1,0 +1,34 @@
+id: x.prob.averages.shares-settle
+kind: problem
+cluster: prob-averages
+status: draft
+title: All shares settle, the average does not
+gist: A waiting time without a finite mean is observed again and again.
+body: |-
+  Let $N_1,N_2,\ldots$ be independent random variables with $P(N_i=k)=\frac1{k(k+1)}$ for all integers $k\ge1$.
+
+  (a) For $k\ge1$ let $f_n(k)$ be the share of the numbers $i\le n$ with $N_i=k$. Show that almost surely $f_n(k)\to\frac1{k(k+1)}$ for all $k$ at once.
+
+  (b) Show that almost surely $\frac{N_1+\cdots+N_n}n\to\infty$.
+
+  (c) Now let $a_1,a_2,\ldots$ be any sequence of positive integers such that for each $k$ the share of the $i\le n$ with $a_i=k$ tends to a number $p_k$. Show that for each $m$ the averages of the sequence are finally larger than $\sum_{k\le m}kp_k-1$, and deduce (b) from (a) again. Find a sequence for which the averages do not tend to $\sum_kkp_k$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.averages.bounded
+  capability: apply
+  reason: Averages of bounded variables converge almost surely.
+- atom: x.prob.chance.bad-luck
+  capability: recognise
+  reason: This is the law of the number of friends one has to ask.
+exercises:
+- atom: prob.averages.bounded
+  capability: apply
+- atom: prob.averages.no-mean
+  capability: compare
+cue: hinted
+difficulty:
+- idea
+- coordination

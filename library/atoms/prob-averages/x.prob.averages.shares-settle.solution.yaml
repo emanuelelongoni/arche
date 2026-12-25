@@ -1,0 +1,50 @@
+id: x.prob.averages.shares-settle.solution
+kind: solution
+cluster: prob-averages
+status: draft
+title: Cut the large values off
+gist: Variables that are cut off at m have the average one plus a half and so on up to one divided by m, and m is
+  as large as one likes.
+body: |-
+  *The answer*
+
+  (c) Let $a_i=i$ if $i$ is a power of $4$, and $a_i=1$ otherwise. Then $\sum_kkp_k=1$, but the averages at the times $4^j$ tend to a number greater than $2$.
+
+  *The argument*
+
+  *Step 1.* Part (a). For fixed $k$ let $Y_i$ be $1$ if $N_i=k$ and $0$ otherwise. These variables are bounded, independent, and have the expectation $\frac1{k(k+1)}$. By [[prob.averages.bounded]] their averages $f_n(k)$ converge to it almost surely. There are countably many $k$, so this holds almost surely for all $k$ at once.
+
+  *Step 2.* Part (b). Let $m\ge1$. The variables $\min(N_i,m)$ are bounded and independent. For $1\le j\le m$ they are at least $j$ with the chance $P(N_i\ge j)=\sum_{k\ge j}\bigl(\frac1k-\frac1{k+1}\bigr)=\frac1j$. By [[prob.chance.tail-sum]] their mean is $h_m=1+\frac12+\cdots+\frac1m$. By [[prob.averages.bounded]] almost surely their averages converge to $h_m$. The averages of the $N_i$ are at least as large. So almost surely, for all $m$ at once, they are larger than $h_m-1$ from some $n$ on. As $h_m\to\infty$, the averages tend to $\infty$.
+
+  *Step 3.* Part (c). Let $f_n(k)$ be the shares. The average of $a_1,\ldots,a_n$ is $\sum_kk\,f_n(k)\ge\sum_{k\le m}k\,f_n(k)$, and this finite sum tends to $\sum_{k\le m}kp_k$. For the law of the problem $kp_k=\frac1{k+1}$, and these numbers have an infinite sum. So (b) follows from (a).
+
+  In the example at most $1+\log_4n$ of the first $n$ numbers are not $1$. So $p_1=1$ and all other $p_k$ are $0$. At the time $n=4^j$ the sum of the numbers is $n-(j+1)+(1+4+\cdots+4^j)=n-(j+1)+\frac{4n-1}3$. So the averages at these times tend to $1+\frac43$. The single limits say nothing about rare and large values.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.averages.shares-settle
+requires:
+- atom: prob.averages.bounded
+  capability: apply
+  reason: It is used for indicators and for the variables that are cut off.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: The mean is the sum of the chances of a value of at least j.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The shares
+- id: s2
+  output: Part (b).
+  title: The averages
+- id: s3
+  output: Part (c).
+  title: The limit under the sum
+  after:
+  - s1

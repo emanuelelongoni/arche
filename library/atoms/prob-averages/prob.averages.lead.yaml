@@ -1,0 +1,26 @@
+id: prob.averages.lead
+kind: statement
+cluster: prob-averages
+status: draft
+title: The lead is not paid back
+gist: After n fair tosses the numbers of heads and tails typically differ by about the square root of n, so the
+  difference grows although the share of heads settles.
+body: |-
+  A fair coin is tossed $n\ge1$ times, independently. Let $D_n$ be the number of heads minus the number of tails.
+
+  (a) $E(D_n)=0$ and $\operatorname{Var}(D_n)=n$. For every $C>0$ we have $P(|D_n|\ge C\sqrt n)\le\frac1{C^2}$.
+
+  (b) $P(D_n=k)\le\frac1{\sqrt{n+1}}$ for every integer $k$.
+
+  (c) For every real $\delta\ge0$ we have $P(|D_n|\le\delta\sqrt n)\le\delta+\frac1{\sqrt{n+1}}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: A small variance leaves little weight far from the mean.
+- atom: prob.independence.definition
+  capability: read
+  reason: The tosses are independent.

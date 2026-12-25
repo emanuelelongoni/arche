@@ -1,0 +1,49 @@
+id: prob.averages.false-weak-enough.witness
+kind: witness
+cluster: prob-averages
+status: draft
+title: Rare large jumps
+gist: Jumps of the size n that become rare, but not rare enough, disturb the average infinitely often.
+body: |-
+  Let $X_1=0$, and for $n\ge2$ let $X_n$ be $n$ and $-n$ with the chance $\frac1{2n\ln n}$ each, and $0$ otherwise. This is possible, as $n\ln n\ge2\ln2>1$. By [[prob.averages.many-from-one]] there are independent variables with these laws. They have the expectation $0$, and $\operatorname{Var}(X_n)=\frac n{\ln n}$ for $n\ge2$.
+
+  *Errors become unlikely*
+
+  For $2\le i\le\sqrt n$ we have $\frac i{\ln i}\le\frac{\sqrt n}{\ln2}$. For $\sqrt n<i\le n$ we have $\ln i>\frac12\ln n$, so $\frac i{\ln i}\le\frac{2n}{\ln n}$. There are at most $\sqrt n$ numbers of the first kind and at most $n$ of the second. So for $n\ge2$
+  $$\operatorname{Var}\Bigl(\frac{S_n}n\Bigr)=\frac1{n^2}\sum_{i=2}^n\frac i{\ln i}\le\frac1{n\ln2}+\frac2{\ln n}\to0.$$
+  For every $\varepsilon>0$ the chance of $\bigl|\frac{S_n}n\bigr|\ge\varepsilon$ is at most the variance divided by $\varepsilon^2$, so it tends to $0$.
+
+  *The averages do not converge*
+
+  The chance of $|X_n|=n$ is $\frac1{n\ln n}$, and the sum of these numbers is infinite, since $\ln\ln x$ grows without bound and has the derivative $\frac1{x\ln x}$. By [[ana.measure.borel-cantelli]](b) almost surely $|X_n|=n$ for infinitely many $n$. But for $n\ge2$
+  $$\frac{X_n}n=\frac{S_n}n-\frac{n-1}n\cdot\frac{S_{n-1}}{n-1}.$$
+  If the averages converged to a real number, the right side would tend to $0$. So almost surely they do not converge.
+
+  *What is true*
+
+  If the chances of an error of size $\varepsilon$ have a finite sum over all $n$, for every $\varepsilon>0$, then almost surely the averages converge to $0$, by [[ana.measure.borel-cantelli]](a). And if the variables all have the same law, with a finite expectation, no further hypothesis is needed, by [[prob.martingales.strong-law]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.averages.false-weak-enough
+requires:
+- atom: prob.averages.false-weak-enough
+  capability: read
+  reason: All hypotheses of this claim are checked for the example.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Independent events whose chances have an infinite sum happen infinitely often.
+- atom: prob.averages.many-from-one
+  capability: apply
+  reason: It gives independent variables with the laws of the example.
+- atom: prob.martingales.strong-law
+  capability: recognise
+  reason: For variables with the same law the claim holds.
+parts:
+- id: errors-become-unlikely
+  title: Errors become unlikely
+- id: the-averages-do-not-converge
+  title: The averages do not converge
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,65 @@
+id: prob.averages.lead.proof
+kind: proof
+cluster: prob-averages
+status: draft
+title: The middle binomial coefficient is small
+gist: No single value of the difference carries much weight, so a short interval cannot carry much either.
+body: |-
+  *The idea*
+
+  The value $D_n$ can take only every second integer, and each has at most the chance of the middle one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $D_n$ is a sum of $n$ independent variables that are $1$ or $-1$ with the chance $\frac12$ each. Each has the expectation $0$ and the variance $1$. By [[prob.finite.expectation]] $E(D_n)=0$ and $\operatorname{Var}(D_n)=n$. Then [[prob.finite.markov-chebyshev]] with $a=C\sqrt n$ gives the inequality.
+
+  *Step 2.* Let $b_n=2^{-n}\binom n{\lfloor n/2\rfloor}$. Then $b_n\le\frac1{\sqrt{n+1}}$. Let first $n=2m$ with $m\ge1$. Then $b_{2m}=\frac{1\cdot3\cdots(2m-1)}{2\cdot4\cdots(2m)}$. The product of the fractions $\frac{2i+1}{2i-1}$ for $i=1,\ldots,m$ is $2m+1$. Hence
+  $$(2m+1)\,b_{2m}^2=\prod_{i=1}^m\frac{(2i-1)(2i+1)}{(2i)^2}\le1,$$
+  because $(2i-1)(2i+1)=(2i)^2-1$. Now let $n=2m-1$ with $m\ge1$. Since $\binom{2m}m=2\binom{2m-1}{m-1}$, we have $b_{2m-1}=b_{2m}\le\frac1{\sqrt{2m+1}}<\frac1{\sqrt{2m}}$.
+
+  *Step 3.* Part (b) holds. If there are $h$ heads, then $D_n=h-(n-h)=2h-n$. So $D_n=k$ is possible for at most one $h$, and then it has the chance $2^{-n}\binom nh\le b_n$, since the middle binomial coefficient is the largest one.
+
+  *Step 4.* Part (c) holds. The values of $D_n$ differ from each other by even numbers. So at most $\delta\sqrt n+1$ of them lie between $-\delta\sqrt n$ and $\delta\sqrt n$. By (b) the chance is at most $\frac{\delta\sqrt n+1}{\sqrt{n+1}}\le\delta+\frac1{\sqrt{n+1}}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.averages.lead
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Chebyshev's inequality for the difference.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The variances of independent variables are added.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Part (a)
+- id: s2
+  output: Let $b_n=2^{-n}\binom n{\lfloor n/2\rfloor}$.
+  title: The largest chance
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Part (c)
+  after:
+  - s3
+hypotheses:
+- hypothesis: The coin is fair
+  used_in:
+  - s1
+  - s2
+- hypothesis: The tosses are independent
+  used_in:
+  - s1
+  - s2

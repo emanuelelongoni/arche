@@ -1,0 +1,53 @@
+id: x.prob.averages.few-coins.solution
+kind: solution
+cluster: prob-averages
+status: draft
+title: One bad outcome
+gist: Unless all tosses are tails, slightly more than half of the answers are one, so all the variance comes from
+  one outcome.
+body: |-
+  *The answer*
+
+  (a) $M=0$ with the chance $\frac1{n+1}$, and otherwise $M=\frac{n+1}{2n}$. (b) $E(M)=\frac12$ and $\operatorname{Var}(M)=\frac1{4n}$, the same as for $n$ independent tosses. (c) The bound is $\frac1n$, and the chance is $\frac1{n+1}$. For $n$ independent tosses it is $2^{1-n}$.
+
+  *The argument*
+
+  *Step 1.* If all tosses are tails, all $X_I$ are $0$. This has the chance $2^{-k}=\frac1{n+1}$. Otherwise let toss $h$ show heads. Put sets into pairs that differ only in the element $h$. In each pair exactly one set contains an odd number of heads. So among all $2^k$ sets there are $2^{k-1}$ such sets, and the empty set is not one of them. Hence $M=\frac{2^{k-1}}n=\frac{n+1}{2n}$.
+
+  *Step 2.* $E(M)=\frac n{n+1}\cdot\frac{n+1}{2n}=\frac12$. The distance from the mean is $\frac12$ in the first case and $\frac1{2n}$ in the second. So
+  $$\operatorname{Var}(M)=\frac1{n+1}\cdot\frac14+\frac n{n+1}\cdot\frac1{4n^2}=\frac1{4(n+1)}\Bigl(1+\frac1n\Bigr)=\frac1{4n}.$$
+  For $n$ independent tosses the variance of the average is also $\frac1{n^2}\cdot\frac n4=\frac1{4n}$. This had to be so, because the $X_I$ are independent in pairs and variances are then added, by [[prob.finite.expectation]].
+
+  *Step 3.* Chebyshev's inequality [[prob.finite.markov-chebyshev]] gives the bound $\frac{1}{4n}\cdot4=\frac1n$. As $n\ge3$, the second value of $M$ has the distance $\frac1{2n}<\frac12$ from $\frac12$. So the event is $M=0$, with the chance $\frac1{n+1}$. The bound is nearly exact here. For $n$ independent tosses the event says that all results are equal, which has the chance $2\cdot2^{-n}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.averages.few-coins
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: The bound is the variance divided by the square of the distance.
+- atom: prob.finite.expectation
+  capability: recognise
+  reason: For independence in pairs the variances are added.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all tosses are tails, all $X_I$ are $0$.
+  title: The values
+- id: s2
+  output: $E(M)=\frac n{n+1}\cdot\frac{n+1}{2n}=\frac12$.
+  title: Mean and variance
+  after:
+  - s1
+- id: s3
+  output: Chebyshev's inequality [[prob.finite.markov-chebyshev]] gives the bound $\frac{1}{4n}\cdot4=\frac1n$.
+  title: The comparison
+  after:
+  - s1
+  - s2

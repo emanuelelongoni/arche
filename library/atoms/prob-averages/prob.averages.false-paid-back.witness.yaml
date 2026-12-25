@@ -1,0 +1,29 @@
+id: prob.averages.false-paid-back.witness
+kind: witness
+cluster: prob-averages
+status: draft
+title: Dividing by the number of tosses hides the difference
+gist: For every bound the chance of staying below it tends to zero.
+body: |-
+  Let $K\ge0$, and let $n\ge4(K+1)^2$. The difference $D_n$ takes at most $K+1$ values between $-K$ and $K$, because its values differ by even numbers. By [[prob.averages.lead]] each has a chance of at most $\frac1{\sqrt{n+1}}$. So
+  $$P(|D_n|\le K)\le\frac{K+1}{\sqrt{n+1}}<\frac12.$$
+  Hence no $K$ has the property that is claimed.
+
+  *What is true*
+
+  The share of heads is $\frac12+\frac{D_n}{2n}$. It is close to $\frac12$ if $D_n$ is small compared with $n$, and not only if $D_n$ is small. A lead of heads is not paid back by the later tosses. It is divided by a larger and larger number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.averages.false-paid-back
+requires:
+- atom: prob.averages.false-paid-back
+  capability: read
+  reason: This claim is refuted, for every bound.
+- atom: prob.averages.lead
+  capability: apply
+  reason: Each single value of the difference has a small chance.
+parts:
+- id: what-is-true
+  title: What is true

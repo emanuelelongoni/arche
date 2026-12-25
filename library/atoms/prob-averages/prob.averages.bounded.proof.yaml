@@ -1,0 +1,65 @@
+id: prob.averages.bounded.proof
+kind: proof
+cluster: prob-averages
+status: draft
+title: Look at the squares, then fill the gaps
+gist: At the square numbers the chances of a large error have a finite sum, and between two squares an average of
+  bounded numbers can move only a little.
+body: |-
+  *The idea*
+
+  The bound for the chance of an error at the time $n$ is of the size $\frac1n$, and these numbers have an infinite sum. At the times $1,4,9,\ldots$ their sum is finite.
+
+  *The argument*
+
+  Let $Y_i=X_i-m$ and $S_n=Y_1+\cdots+Y_n$. As $|m|\le c$, we have $|Y_i|\le2c$.
+
+  *Step 1.* For $\varepsilon>0$ we have $P\bigl(\bigl|\frac{S_n}n\bigr|\ge\varepsilon\bigr)\le\frac{c^2}{n\varepsilon^2}$. For $i\ne j$ the variables $Y_i,Y_j$ are independent, so $E(Y_iY_j)=E(Y_i)E(Y_j)=0$. Hence $E(S_n^2)=\sum_{i\le n}E(Y_i^2)$. Here $E(Y_i^2)=E(X_i^2)-m^2\le c^2$. So $E(S_n^2)\le nc^2$. Let $A$ be the event $|S_n|\ge n\varepsilon$. Then $S_n^2\ge n^2\varepsilon^21_A$, and taking expectations gives $nc^2\ge n^2\varepsilon^2P(A)$.
+
+  *Step 2.* Almost surely $\frac{S_{k^2}}{k^2}\to0$ for $k\to\infty$. For a fixed $\varepsilon>0$ the chances of $\bigl|\frac{S_{k^2}}{k^2}\bigr|\ge\varepsilon$ are at most $\frac{c^2}{\varepsilon^2k^2}$, and their sum is finite. By [[ana.measure.borel-cantelli]](a) almost surely only finitely many of these events happen. Use this for $\varepsilon=1,\frac12,\frac13,\ldots$. The union of countably many sets of measure zero has the measure zero, so almost surely the statement holds for all these $\varepsilon$ at once.
+
+  *Step 3.* Almost surely $\frac{S_n}n\to0$. For $n\ge1$ let $k$ be the integer with $k^2\le n<(k+1)^2$. Then $S_n-S_{k^2}$ is a sum of at most $2k$ variables $Y_i$, so $|S_n-S_{k^2}|\le4ck$. Since $n\ge k^2$,
+  $$\Bigl|\frac{S_n}n\Bigr|\le\Bigl|\frac{S_{k^2}}{k^2}\Bigr|+\frac{4c}k.$$
+  For $n\to\infty$ also $k\to\infty$, and by the second step the right side tends to $0$ almost surely. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.averages.bounded
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: If the chances have a finite sum, almost surely only finitely many of the events happen.
+- atom: ana.measure.probability
+  capability: apply
+  reason: The expectation of a product of two independent variables is the product of the expectations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\varepsilon>0$ we have $P\bigl(\bigl|\frac{S_n}n\bigr|\ge\varepsilon\bigr)\le\frac{c^2}{n\varepsilon^2}$.
+  title: The error at one time
+- id: s2
+  output: Almost surely $\frac{S_{k^2}}{k^2}\to0$ for $k\to\infty$.
+  title: The square numbers
+  after:
+  - s1
+- id: s3
+  output: Almost surely $\frac{S_n}n\to0$.
+  title: The gaps
+  after:
+  - s2
+hypotheses:
+- hypothesis: Any two variables are independent
+  used_in:
+  - s1
+- hypothesis: The variables have a common bound
+  used_in:
+  - s1
+  - s3
+- hypothesis: They have the same expectation
+  used_in:
+  - s1

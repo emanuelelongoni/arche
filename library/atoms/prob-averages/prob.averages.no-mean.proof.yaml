@@ -1,0 +1,56 @@
+id: prob.averages.no-mean.proof
+kind: proof
+cluster: prob-averages
+status: draft
+title: One result is as large as the number of repetitions
+gist: Infinitely often a single result exceeds any given multiple of its number, and an average cannot absorb this.
+body: |-
+  *The idea*
+
+  If $\frac{S_n}n$ stayed bounded, then so would $\frac{X_n}n$, since $X_n=S_n-S_{n-1}$.
+
+  *The argument*
+
+  Let $K\ge1$ be an integer.
+
+  *Step 1.* Almost surely $|X_n|\ge Kn$ for infinitely many $n$. Let $Z=\frac{|X_1|}K$. The number of integers $n\ge1$ with $n\le Z$ is at least $Z-1$. Taking expectations, [[ana.measure.monotone]] gives
+  $$\sum_{n\ge1}P(|X_n|\ge Kn)=\sum_{n\ge1}P(Z\ge n)\ge E(Z)-1=\infty.$$
+  The events $|X_n|\ge Kn$ are independent. So [[ana.measure.borel-cantelli]](b) applies.
+
+  *Step 2.* The numbers $\frac{|S_n|}n$ are almost surely unbounded. Let $n\ge2$ and $|X_n|\ge Kn$. Since $X_n=S_n-S_{n-1}$, one of $|S_n|$ and $|S_{n-1}|$ is at least $\frac{Kn}2$. So $\frac{|S_n|}n\ge\frac K2$ or $\frac{|S_{n-1}|}{n-1}\ge\frac K2$. By the first step almost surely some average has an absolute value of at least $\frac K2$. This holds almost surely for all integers $K\ge1$ at once, since they are countably many. A sequence that converges to a real number is bounded. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.averages.no-mean
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: For independent events with an infinite sum of chances, infinitely many happen.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: The expectation of a sum of nonnegative variables is the sum of their expectations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Almost surely $|X_n|\ge Kn$ for infinitely many $n$.
+  title: Large results happen again and again
+- id: s2
+  output: The numbers $\frac{|S_n|}n$ are almost surely unbounded.
+  title: They show in the average
+  after:
+  - s1
+hypotheses:
+- hypothesis: The variables are independent
+  used_in:
+  - s1
+- hypothesis: The variables have the same law
+  used_in:
+  - s1
+- hypothesis: The absolute value has no finite expectation
+  used_in:
+  - s1

@@ -1232,3 +1232,15 @@ import Arche.Developments.ImpossibleBrooch.Claim3
 import Arche.Developments.ImpossibleBrooch.Claim4
 import Arche.Developments.ImpossibleBrooch.Claim5
 import Arche.Developments.ImpossibleBrooch.Claim6
+import Arche.Developments.WhatAMapForgets.Claim1
+import Arche.Developments.WhatAMapForgets.Claim2
+import Arche.Developments.WhatAMapForgets.Claim3
+import Arche.Developments.WhatAMapForgets.Claim4
+import Arche.Developments.WhatAMapForgets.Claim5
+import Arche.Developments.WhatAMapForgets.Claim6
+import Arche.Developments.KnownInPieces.Claim1
+import Arche.Developments.KnownInPieces.Claim2
+import Arche.Developments.KnownInPieces.Claim3
+import Arche.Developments.KnownInPieces.Claim4
+import Arche.Developments.KnownInPieces.Claim5
+import Arche.Developments.KnownInPieces.Claim6

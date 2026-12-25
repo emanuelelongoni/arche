@@ -299,3 +299,5 @@ import Arche.Drills.Items.QuestionsAtADistance
 import Arche.Drills.Items.WhichKeys
 import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
+import Arche.Drills.Items.WhatAMapForgets
+import Arche.Drills.Items.KnownInPieces

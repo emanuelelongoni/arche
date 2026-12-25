@@ -529,3 +529,52 @@ with Fig("fold", 150) as f:
         f.text(x + 10, y + 2, t, "start")
     f.text(80, 118, "−_i_", "start")
     f.text(180, 106, "_z̄_", "start")
+
+
+# ---------------------------------------------------------------- What may stand in a denominator?
+folder("dev.ring.points.fractions.in-a-denominator")
+
+with Fig("six", 150) as f:
+    for h in range(6):
+        x, y = 50 + 40 * (h % 2), 112 - 38 * (h % 3)
+        f.dot(x, y, "b", 4.6)
+        f.text(x + 9, y + 5, str(h), "start", 13)
+    f.text(50, 142, "0", size=12); f.text(90, 142, "1", size=12)
+    for v in range(3):
+        f.text(24, 116 - 38 * v, str(v), size=12)
+        f.dot(210, 112 - 38 * v, "a", 4.6)
+        f.text(219, 117 - 38 * v, str(v), "start", 13)
+    f.path("M130 74H176M170 69L176 74L170 79", "l")
+
+with Fig("half", 184) as f:
+    for i, p in enumerate(PRIMES):
+        x = 24 + 40 * i
+        for v in range(p):
+            here = 2 * v % p == 1
+            f.dot(x, 152 - 11 * v, "a" if here else "c", 4.6 if here else 2)
+            if here:
+                f.text(x + 9, 157 - 11 * v, str(v), "start", 12)
+        f.text(x, 174, str(p), size=13)
+
+
+# ---------------------------------------------------------------- What is left if one looks only near a prime ideal?
+folder("dev.ring.points.near.around-a-prime")
+
+with Fig("lens", 130) as f:
+    f.path("M14 60H250", "h")
+    for i, p in enumerate((2, 3, 5, 7, 11, 13)):
+        x = 28 + 40 * i
+        f.dot(x, 60, "a" if p == 5 else "c", 5 if p == 5 else 3)
+        f.text(x, 82 if p != 5 else 80, str(p), size=13)
+    f.path("M80 60H136", "l")
+    f.path("M80 60A28 28 0 1 0 136 60A28 28 0 1 0 80 60", "l")
+    f.path("M128 80L148 104", "l")
+    f.text(250, 50, "{0}", "end", 13)
+
+with Fig("plane", 150) as f:
+    f.path("M20 80H240", "l")
+    f.path("M176 14V140", "h")
+    f.dot(110, 80, "a", 5)
+    f.path("M82 80A28 28 0 1 0 138 80A28 28 0 1 0 82 80", "h")
+    f.text(30, 72, "_Y_ = 0", "start", 13)
+    f.text(184, 28, "_X_ = 1", "start", 13)

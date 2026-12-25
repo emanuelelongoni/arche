@@ -235,7 +235,7 @@ Reversal: small group, large field.
 
 1. **What does the cubic show?** 9 atoms.
 2. **How can the group be found without finding the roots?** 3 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow) · [When are there as many symmetries as the degree?](#symmetric-extension)
+   - *Needs, traced:* [Which few permutations give all of them?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow) · [When are there as many symmetries as the degree?](#symmetric-extension)
 3. **Which expressions survive when the roots are permuted?** 3 atoms.
    - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below) · [What remains of the symmetry when the base grows?](#symmetric-extension) · [What is algebraic independence?](#transcendence)
 

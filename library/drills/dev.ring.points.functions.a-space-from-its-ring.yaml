@@ -28,10 +28,13 @@ piles:
       the subset contains $1$, and there are $2^3 = 8$ of these. In the last line the subset contains $1$ and $2$, which
       leaves $2^2 = 4$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ASpaceFromItsRing.lean
       declaration: Arche.Drills.Items.ASpaceFromItsRing.count_the_ideals
-      scope: To be written.
+      scope: Over every field the ring of all functions on four points has 16 ideals, 4 maximal ideals, 8 ideals whose functions
+        are all 0 at the first point, and 4 whose functions are all 0 at the first and at the second. An ideal is determined
+        by the set of its common zeros, every subset occurs, and the maximal ideals are the ones with exactly one common
+        zero.
   - id: dev.ring.points.functions.a-space-from-its-ring/which-generate-the-ring
     marks: {purpose: ideals-by-zeros, capability: recognise, about: [ring.points.finite-functions], needs: [], world: functions
         on four points, load: 2, belief: One function without a zero is needed in the family.}
@@ -56,16 +59,19 @@ piles:
     explanation: The family generates the whole ring if and only if there is no place at which all its lists have a $0$.
       In the first family this is the fourth place, and in the third it is the first.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ASpaceFromItsRing.lean
       declaration: Arche.Drills.Items.ASpaceFromItsRing.which_generate_the_ring
-      scope: To be written.
+      scope: The second and the fourth family generate the whole ring, and the first and the third do not. A family generates
+        the whole ring exactly if there is no place at which all its lists have a 0; in the first family the fourth place
+        is one, and in the third the first place.
 - name: common-zeros
   title: Zeros in common
   show: 2
   place: after "To pass from the one to the other"
-  note: '*Local first.* To see whether some functions generate the whole ring, look at one point after another. Is there
-    a function that is not $0$ there? It may be a different one at each point.'
+  note: '*Local first.* Take continuous real functions on an interval with both its ends. To see whether some of them generate
+    the whole ring, look at one point after another. Is there a function among them that is not $0$ there? It may be a different
+    one at each point.'
   items:
   - id: dev.ring.points.functions.a-space-from-its-ring/is-one-a-combination
     marks: {purpose: no-common-zero, capability: apply, about: [ring.points.continuous], needs: [], world: an interval,
@@ -91,10 +97,12 @@ piles:
       second pair the zeros are $0$ and $1$ for one and $\tfrac12$ for the other. In the fourth, $f_1$ is zero only at $1$,
       where $f_2$ is $1$. The first pair is zero at $0$, and the third at $\tfrac12$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ASpaceFromItsRing.lean
       declaration: Arche.Drills.Items.ASpaceFromItsRing.is_one_a_combination
-      scope: To be written.
+      scope: For the second and the fourth pair there are such continuous functions g₁ and g₂, and for the first and the
+        third there are none. For any two continuous functions they exist exactly if the two have no common zero in the
+        interval. The zeros that the explanation names are proved.
   - id: dev.ring.points.functions.a-space-from-its-ring/which-sets-are-maximal
     marks: {purpose: no-common-zero, capability: recognise, about: [ring.points.continuous], needs: [], world: an interval,
       load: 3, belief: Every ideal given by zeros is maximal.}
@@ -119,10 +127,13 @@ piles:
       $f(1) = 0$ in other words. The second describes an ideal, but a larger one is given by $f(0) = 0$ alone. The third
       does not describe an ideal: $2t - 1$ satisfies it, and its square does not.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ASpaceFromItsRing.lean
       declaration: Arche.Drills.Items.ASpaceFromItsRing.which_sets_are_maximal
-      scope: To be written.
+      scope: The first and the last condition describe a maximal ideal of C, and the other two do not. The maximal ideals
+        are exactly the sets of all f with f(x) = 0 for a point x. The limit condition means f(1) = 0. The second condition
+        describes an ideal that lies strictly inside the one for the point 0. The third does not describe an ideal, since
+        2t - 1 has the integral 0 and its square has not.
 - name: no-compactness
   title: Without finiteness
   show: 2
@@ -157,10 +168,12 @@ piles:
       the common zeros $0, 2, 4, \dots$ The third does not describe an ideal: the sequence $\tfrac1{n + 1}$ satisfies it,
       and its product with $n + 1$ is $1$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ASpaceFromItsRing.lean
       declaration: Arche.Drills.Items.ASpaceFromItsRing.ideals_without_a_common_zero
-      scope: To be written.
+      scope: The first and the last condition describe an ideal of all real sequences that is not the whole ring and has
+        no common zero, and the other two do not. The common zeros of the second are exactly the even numbers. The sequences
+        that tend to 0 are not an ideal, since 1/(n + 1) times n + 1 is the constant sequence 1.
   - id: dev.ring.points.functions.a-space-from-its-ring/inverse-on-a-half-open-interval
     marks: {purpose: finiteness-missing, capability: apply, about: [ring.points.continuous], needs: [], world: an interval
         without its left end, load: 2, belief: '1/t is not continuous, so t has no inverse.'}
@@ -182,10 +195,12 @@ piles:
     - 0
     - 3
     explanation: A function has an inverse in $R$ if and only if it has no zero with $0 < t \le 1$. The function $t$ has
-      none, and its inverse $\tfrac1t$ is continuous there. It need not be bounded. The function $1 - t$ is $0$ at $1$,
-      and $\sin \tfrac1t$ is $0$ at $t = \tfrac1\pi$. The last function has only values between $1$ and $3$.
+      none, and its inverse $\tfrac1t$ is continuous there. That it is not bounded does no harm. The function $1 - t$ is
+      $0$ at $1$, and $\sin \tfrac1t$ is $0$ at $t = \tfrac1\pi$. The last function has only values between $1$ and $3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ASpaceFromItsRing.lean
       declaration: Arche.Drills.Items.ASpaceFromItsRing.inverse_on_a_half_open_interval
-      scope: To be written.
+      scope: In the ring of the continuous real functions on 0 < t ≤ 1 the functions t and 2 + sin(1/t) have an inverse,
+        and 1 - t and sin(1/t) have none. A function has an inverse exactly if it has no zero. The inverse 1/t of t is not
+        bounded, sin(1/t) is 0 at 1/π, and 2 + sin(1/t) lies between 1 and 3.

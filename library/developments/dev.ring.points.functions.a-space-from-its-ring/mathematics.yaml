@@ -3,25 +3,67 @@
   place: 'The opening, and "What a point leaves behind"'
   claim: >-
     A continuous real function on an interval with both its ends has an inverse in the ring of these functions if and only if it has no zero. For two different points x and y of the interval, t - x lies in the ideal of the functions that are 0 at x and not in the one for y.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim1.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim1.certificate
+    scope: "For all real a and b, a continuous real function on a ≤ t ≤ b has an inverse in the ring of these functions exactly if it has no zero. For two different points x and y of the interval the function t - x lies in the ideal of the functions that are 0 at x and not in the one for y."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"An interval"'
   claim: >-
     On 0 <= t <= 1 let f1 = 1 - 2t for t <= 1/2, f2 = 1 - |4t - 2| for 1/4 <= t <= 3/4, f3 = 2t - 1 for t >= 1/2, and 0 elsewhere. They are continuous, any two of them have a common zero (at 1, 0 and 1/2), all three have none, and the sum h of their squares is positive everywhere and satisfies (f1/h) f1 + (f2/h) f2 + (f3/h) f3 = 1.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim2.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim2.certificate
+    scope: "The three functions, defined by the formulas of the page, are continuous. f₁ and f₂ are 0 at 1, f₂ and f₃ at 0, f₁ and f₃ at 1/2, and all three have no common zero. The sum h of their squares is positive on the interval, the quotients fᵢ/h are continuous there, and the equation holds. An ideal that contains the three functions is the whole ring."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Where there are more ideals than points"'
   claim: >-
     For a field K, the sequences in K that are 0 from some place on form an ideal of the ring of all sequences. It is not the whole ring and has no common zero. A maximal ideal that contains it exists, and none such is the ideal of the sequences that are 0 at n, for any n.
     In the ring of continuous real functions on 0 < t <= 1, those that are 0 for all t below some positive number form an ideal that is not the whole ring and has no common zero.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim3.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim3.certificate
+    scope: "Over every field the sequences that are 0 from some place on form an ideal of the ring of all sequences. It is not the whole ring and has no common zero, a maximal ideal contains it, and no maximal ideal that contains it is the ideal of the sequences that are 0 at n, for any n. The continuous real functions on 0 < t ≤ 1 that are 0 for all t below some positive number form an ideal that is not the whole ring and has no common zero."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Not only the points", and the problem "Homomorphisms are maps"'
   claim: >-
     The only ring homomorphism from R to R is the identity. Let I and L be intervals with both their ends. For each ring homomorphism from C(L) to C(I) there is exactly one continuous map u from I to L such that it sends g to g(u(t)). If C(I) and C(L) are isomorphic as rings, there is a homeomorphism from I to L.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim4.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim4.certificate
+    scope: "Ring homomorphisms send 1 to 1. The only one from ℝ to ℝ is the identity. For all intervals I and L with both ends, each continuous map u from I to L gives a ring homomorphism g ↦ g(u(t)) from C(L) to C(I), and each ring homomorphism from C(L) to C(I) comes from exactly one such u. If C(I) and C(L) are isomorphic as rings, there is a homeomorphism from I to L."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: '"Not only the points", the margin'
   claim: >-
     A real number is not negative if and only if it is a square, and it is determined by the rational numbers r with r at most this number.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim5.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim5.certificate
+    scope: "A real number is not negative exactly if it is a square of a real number. If the same rational numbers r satisfy r ≤ x and r ≤ y, then x = y."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: 'Problem "Which points do the polynomials see?"'
   claim: >-
     X - 2 and X^2 + 1 have no zero with 0 <= t <= 1 and no inverse in R[X]. The polynomials that are 0 at 2, and those that are 0 at i, form maximal ideals of R[X], and neither is the ideal of the polynomials that are 0 at a point x of the interval.
     Let A be the localization of R[X] at the polynomials without a zero in the interval. Each maximal ideal of A consists of the fractions that are 0 at one point of the interval.
+  lean:
+    path: lean/Arche/Developments/ASpaceFromItsRing/Claim6.lean
+    declaration: Arche.Developments.ASpaceFromItsRing.Claim6.certificate
+    scope: "X - 2 and X² + 1 have no zero in the interval and no inverse in ℝ[X]. The polynomials that are 0 at 2, and those that are 0 at i, form maximal ideals, and neither is the ideal of a point of the interval. In the localization of ℝ[X] at the polynomials without a zero in the interval, for each maximal ideal there is exactly one point x of the interval such that it consists of the fractions that are 0 at x, and each point gives a maximal ideal."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -624,19 +624,30 @@ with Fig("cube", 176) as f:
     for s, (x, y) in at.items():
         f.text(x, y + 5, "∅" if not s else "{" + ", ".join(map(str, sorted(s))) + "}", size=13)
 
-with Fig("tents", 132) as f:
-    f1, f2, f3 = (lambda t: max(0, 1 - 2 * t)), (lambda t: max(0, 1 - abs(4 * t - 2))), (lambda t: max(0, 2 * t - 1))
-    px = lambda t: 18 + 220 * t
-    py = lambda v: 106 - 90 * v
-    ts = [i / 120 for i in range(121)]
-    for g in (f1, f2, f3):
-        f.path("M" + "L".join(f"{px(t):g} {py(g(t)):g}" for t in (0, .25, .5, .75, 1)), "h")
-    h = [f1(t) ** 2 + f2(t) ** 2 + f3(t) ** 2 for t in ts]
-    assert min(h) > .19
-    f.path("M" + "L".join(f"{df.n1(px(t))} {df.n1(py(v))}" for t, v in zip(ts, h)), "l")
+f1, f2, f3 = (lambda t: max(0, 1 - 2 * t)), (lambda t: max(0, 1 - abs(4 * t - 2))), (lambda t: max(0, 2 * t - 1))
+px = lambda t: 18 + 220 * t
+py = lambda v: 106 - 84 * v
+
+
+def unit(f):
     f.path(f"M{px(0)} {py(0)}H{px(1)}", "h")
     for t, s in ((0, "0"), (.5, "½"), (1, "1")):
         f.text(px(t), 124, s, size=12)
+
+
+with Fig("tents", 132) as f:
+    unit(f)
+    for g, t, n in ((f1, 0, 1), (f2, .5, 2), (f3, 1, 3)):
+        f.path("M" + "L".join(f"{px(u):g} {py(g(u)):g}" for u in (0, .25, .5, .75, 1) if g(u) or abs(u - t) <= .5), "l")
+        f.text(px(t), 14, f"_f_{'₁₂₃'[n - 1]}", size=13)
+
+with Fig("squares", 132) as f:
+    unit(f)
+    ts = [i / 120 for i in range(121)]
+    h = [f1(t) ** 2 + f2(t) ** 2 + f3(t) ** 2 for t in ts]
+    assert min(h) > .19
+    f.path("M" + "L".join(f"{df.n1(px(t))} {df.n1(py(v))}" for t, v in zip(ts, h)), "l")
+    f.text(px(.5), 14, "_h_", size=13)
 
 with Fig("end", 116) as f:
     for row, vals in enumerate(((1, 2, 0, 1), (0, 1, 1, 2, 0, 1), (2, 0, 1, 1, 2, 1, 0, 1))):

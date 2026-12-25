@@ -1,0 +1,85 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Two and a half kilometres, and the family in "Any race"
+  claim: Let L = k + r with a whole number k >= 1 and 0 < r < 1, let m > 0 and let d > 0 be so small that q = m - r d (1
+    + 1/k)/(1 - r) > 0. Run the first part, of length r, of each kilometre at the pace m + d and the rest at the pace q;
+    let T(x) be the time at the point x of [0, L]. Then T is continuous and strictly increasing, T(0) = 0, T(L) = m L, and
+    T(x+1) - T(x) = m - r d/k for every x in [0, L-1], which is less than m. For k = 2, r = 1/2, m = 300 and d = 48 the
+    two paces take 174 and 114 seconds for half a kilometre, the race takes 750 seconds, and every kilometre takes 288 seconds.
+  lean:
+    path: lean/Arche/Developments/KilometreNobodyRan/Claim1.lean
+    declaration: Arche.Developments.KilometreNobodyRan.Claim1.certificate
+    scope: The whole claim. A race is any time function on [0, L] that starts at 0 and grows at the pace m + d on the first
+      part, of length r, of each kilometre and at the pace q on the rest. Such a function exists, all d > 0 below some bound
+      make q positive, and every such function has the stated properties. The numbers of the race of two and a half kilometres
+      are proved for every such function.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: Three kilometres, and the statement under "Any race"
+  claim: Let n >= 1 be a whole number, m a real number, and T a continuous function on [0, n] with T(n) - T(0) = n m. Then
+    there is an x in [0, n-1] with T(x+1) - T(x) = m. More exactly, one of the numbers T(j+1) - T(j) with j = 0, ..., n-1
+    is m, or one of them is larger and one is smaller.
+  lean:
+    path: lean/Arche/Developments/KilometreNobodyRan/Claim2.lean
+    declaration: Arche.Developments.KilometreNobodyRan.Claim2.certificate
+    scope: The whole claim, for every whole n >= 1, every real m and every T that is continuous on [0, n]. The statement
+      about the numbers T(j+1) - T(j) is proved without using continuity.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: What does "no jump" mean?
+  claim: If |T(y) - T(x)| <= M |y - x| for all x, y in the domain, with M > 0, then T is continuous, and for every epsilon
+    > 0 the number delta = epsilon/M serves at every point. If f is continuous at a point x of its domain and f(x) > c,
+    then f(y) > c for all y of the domain that are close enough to x; the same holds with < in both places.
+  lean:
+    path: lean/Arche/Developments/KilometreNobodyRan/Claim3.lean
+    declaration: Arche.Developments.KilometreNobodyRan.Claim3.certificate
+    scope: The whole claim, for every set D of real numbers as the domain, with the definition of continuity by epsilon
+      and delta as in the text. This definition is also shown to agree with the one in Mathlib.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The last point that is not above, and the note on halving
+  claim: Let f be continuous on [a, b] with f(a) < c < f(b), and let s be the least upper bound of the set of all x in [a,
+    b] with f(x) <= c. Then f(s) = c, and s is the largest x in [a, b] with f(x) = c. Among the rational numbers the function
+    x^2 - 2 is continuous, is -1 at 1 and 2 at 2, and is nowhere 0.
+  lean:
+    path: lean/Arche/Developments/KilometreNobodyRan/Claim4.lean
+    declaration: Arche.Developments.KilometreNobodyRan.Claim4.certificate
+    scope: The whole claim, by the argument of the text. The least upper bound is shown to exist, the value there is c,
+      and it is the largest point of [a, b] with the value c. Among the rational numbers x^2 - 2 is continuous, -1 at 1,
+      2 at 2, and nowhere 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Look at the clock
+  claim: Let n >= 1 be a whole number and let s be a continuous function on [0, 5n] with s(0) = 0 and s(5n) = n. Then s(t+5)
+    - s(t) = 1 for some t in [0, 5(n-1)]. Nothing is assumed about s being monotone.
+  lean:
+    path: lean/Arche/Developments/KilometreNobodyRan/Claim5.lean
+    declaration: Arche.Developments.KilometreNobodyRan.Claim5.certificate
+    scope: The whole claim, for every whole n >= 1 and every s that is continuous on [0, 5n], with nothing assumed about
+      s being monotone. It follows from the claim m2.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

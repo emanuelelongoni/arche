@@ -71,3 +71,13 @@ requires:
 - atom: grp.permutations.classes-of-small-an
   capability: apply
   reason: Rule out a conjugacy class of size one for the resulting double transposition.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A4NoSix.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A4NoSix.byKleinFour
+  scope: 'All of the claim: |A4| = 12; no subgroup H of A4 has order 6; H has order 6 iff it has index 2, and no
+    H has index 2; and the converse of Lagrange''s theorem fails for finite groups. Points 1..4 are 0..3 of Fin
+    4. The Lean proof follows the atom: H and V are normal, HV is a subgroup of at most 12 elements, the product
+    formula (Arche''s productFormula) gives an intersection of at least 2 elements, whose order divides 6 and 4,
+    so it is {e, d}, normal, hence d is fixed by conjugation; but (1 2 3) moves every element of V other than e.
+    Normality of V in A4 and that last sentence are checked by finite computation (decide in the kernel) instead
+    of being quoted from the class atoms.'

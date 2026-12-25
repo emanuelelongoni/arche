@@ -60,3 +60,11 @@ requires:
 - atom: grp.zoo.roots-of-unity-cyclic
   capability: apply
   reason: The image of order m consists of all m-th roots of unity, whose values form a geometric series.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/OrthogonalityMatrix.lean
+  declaration: Arche.Lessons.CertFour.AbDual.OrthogonalityMatrix.orthogonality
+  scope: 'The same Shared.OrthogonalityStatement. As in the atom: relation 1 by summing over the image of χ, which
+    is the group of m-th roots of unity, each value taken card(ker χ) times, and the geometric series; then the
+    character table A satisfies A (A*/n) = 1, and since card(dual G) = card(G) Mathlib''s fact on one-sided inverses
+    of square matrices gives the column relations. The identity χ(g) conj ψ(g) = (χψ⁻¹)(g) is shared with the other
+    proof. The remark on S_3 is left out.'

@@ -28,5 +28,12 @@ proves: grp.permutations.order-of-sn
 requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
-  reason: Identify permutations with bijections, so successive images must be distinct
-    and any complete list works.
+  reason: Identify permutations with bijections, so successive images must be distinct and any complete list works.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/OrderOfSn.lean
+  declaration: Arche.Lessons.CertFour.PermSign.OrderOfSn.byChoosingImages
+  scope: 'Statement: for n >= 1, Nat.card (Perm (Fin n)) = n!. Proof: a permutation is an injective map of Fin n
+    to itself (injective implies onto for a finite set); a list of i+1 distinct points is a list of i distinct points
+    and one of the n-i points outside it, so the number of lists is n(n-1)...1. Mathlib''s count of permutations
+    or of embeddings is not used; its splitting of an embedding (embeddingFinSucc) adds the new entry at the front
+    of the list instead of at the end, which does not change the count.'

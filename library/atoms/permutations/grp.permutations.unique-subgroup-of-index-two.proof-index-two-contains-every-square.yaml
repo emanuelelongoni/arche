@@ -61,3 +61,11 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: Compare the common index two to turn containment into equality.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/IndexTwo.lean
+  declaration: Arche.Lessons.CertFour.PermSign.IndexTwo.bySquares
+  scope: 'Statement: for n >= 2 a subgroup of Perm (Fin n) has index 2 if and only if it is alternatingGroup (Fin
+    n), and no subgroup of Perm (Fin 1) has index 2. Proof as in the atom: a subgroup H of index 2 is normal (Mathlib''s
+    theorem for the cited atom), the quotient has order 2, so every square lies in H; a 3-cycle c is the square
+    of c^2, which is (a c b) for c = (a b c); the 3-cycles generate A_n (Mathlib''s theorem for the cited atom,
+    which covers n = 2 too, so that case is not separate); equal orders give equality.'

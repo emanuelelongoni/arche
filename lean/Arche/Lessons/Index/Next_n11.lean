@@ -1,3 +1,13 @@
+import Arche.Lessons.Next.N11Centres.Count
+import Arche.Lessons.Next.N11Centres.Footprints
+import Arche.Lessons.Next.N11Centres.FourteenPoles
+import Arche.Lessons.Next.N11Centres.HiddenGlides
+import Arche.Lessons.Next.N11Centres.OrderFive
+import Arche.Lessons.Next.N11Centres.TurningHalf
+import Arche.Lessons.Next.N11Centres.TwoCentres
+import Arche.Lessons.Next.N11Centres.TwoDiagonals
+import Arche.Lessons.Next.N11Centres.TwoQuarters
+import Arche.Lessons.Next.N11Centres.TwoThirds
 import Arche.Lessons.Next.N11Invertible.AbelianImage
 import Arche.Lessons.Next.N11Invertible.Commuting
 import Arche.Lessons.Next.N11Invertible.CountingHomomorphisms

@@ -540,7 +540,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
    - *Afterwards the reader can* describe everything that commutes with an operator that has such a vector
    - *Needs* [What does one equation tell about an operator?](#annihilate): The minimal polynomial.
    - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The minimal polynomial divides the characteristic polynomial.
-   - *Leads to* [Is there a normal form over every field?](#canonical): Every space of finite dimension with an operator is a direct sum of pieces that one vector carries.
+   - *Leads to* [Is there a normal form when the eigenvalues are missing?](#canonical): Every space of finite dimension with an operator is a direct sum of pieces that one vector carries.
    - *Leads to* [How is a linear law of change solved?](#exponential): A linear differential equation with constant coefficients is the same story, with differentiation in the place of the shift.
    - *Leads to* [How large can a commuting family be?](#several): How many operators can commute with each other.
    - *For the writer:* The page proves in a line that the matrix of $T$ in the basis $v,Tv,\ldots,T^{n-1}v$ is the companion matrix of $\mu_v$: the last image $T^nv$ is the combination that $\mu_v(T)v=0$ gives. The older entries write $x$ for the variable, and the page writes $t$ throughout. The picture shows a chain of arrows from $v$ to $Tv$ to $T^2v$, with a last arrow that returns to a combination. The proof that some vector has the whole minimal polynomial is the longest. Do it first for a polynomial with two different irreducible factors. The word cyclic is the one used for groups, and the next page says why.
@@ -560,13 +560,95 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
 
 ### When are two operators the same up to a change of basis?
 
+In finite dimension, exactly when every polynomial in the one has the same rank as this polynomial in the other. The powers of the irreducible factors of the characteristic polynomial are enough. If the eigenvalues lie in the field, the ranks count the Jordan blocks. If not, they still count the pieces of a normal form that exists over every field. So no larger field can make two matrices similar that were not similar before.
+
+*What belongs here.* A reading belongs if it cuts a space into pieces that one operator keeps, or compares two operators by such pieces. One equation of an operator belongs with annihilate. Several operators at once belong with several, and perpendicular pieces with spectral. The theorem on modules that covers operators and abelian groups together belongs with pid-modules.
+
 1. **How do the factors of a polynomial split a space?** 3 atoms.
-   - *Needs, traced:* [When is there a basis of eigenvectors?](#invariant) · [What do many coprime ideals give?](rings.md#split-ring)
-2. **What are the chains of a nilpotent operator?** 9 atoms.
-3. **Is there a normal form over every field?** 5 atoms.
-   - *Needs, traced:* [Which matrices are equivalent over the integers?](rings.md#pid-modules)
-4. **Which operators have square roots?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [Is there a normal form over every field?](#canonical)
+   - *Answer:* If the product of two polynomials without a common factor gives zero at an operator, the space is the direct sum of what the one factor kills and what the other one kills. The equation $af+bg=1$ is a recipe for the two parts of each vector. Going on in this way gives one piece for each irreducible factor of the minimal polynomial. If all these factors have degree one, the operator is a diagonalisable operator plus a nilpotent one, in exactly one way.
+   - *Opening:* A function returns after four derivatives: $y^{(4)}=y$. Nothing else is known about it. Put $p=\frac12(y+y'')$ and $q=\frac12(y-y'')$. Then $y=p+q$, and $p''=p$ and $q''=-q$. Where does this recipe come from, and why does it work without solving anything?
+   - *Afterwards the reader can* write a vector as a sum of parts that are killed by coprime polynomials
+   - *Afterwards the reader can* find the piece of each irreducible factor of the minimal polynomial
+   - *Afterwards the reader can* split an operator with all its eigenvalues in the field into a diagonalisable and a nilpotent part, and compute its powers from them
+   - *Afterwards the reader can* say why two equal factors do not split anything
+   - *Needs* [What does one equation tell about an operator?](#annihilate): Polynomials in an operator, and the minimal polynomial.
+   - *Needs* [When is there a basis of eigenvectors?](#invariant): The case of different factors of degree one.
+   - *Needs* [What do the powers of a nilpotent matrix show?](#annihilate): Nilpotent operators.
+   - *Helped by* [Which numbers can be reached from two?](numbers.md#division): The equation $ax+by=1$ for whole numbers.
+   - *Helped by* [Which pairs of remainders occur?](rings.md#split-ring): The same equation takes a number apart into its remainders.
+   - *Leads to* [What do many coprime ideals give?](rings.md#split-ring): The Chinese remainder theorem. The polynomials modulo the minimal polynomial are a ring that splits in this way, and the projections onto the pieces are its idempotents. It is one theorem, read once in the ring and once in the space on which the ring acts.
+   - *Leads to* [How is a linear law of change solved?](#exponential): A linear equation with constant coefficients asks for the kernel of a polynomial in the derivative, and here this kernel is cut into pieces.
+   - *Leads to* [What are the chains of a nilpotent operator?](#canonical): What is left inside one piece after the eigenvalue is subtracted.
+   - *For the writer:* The wrong turn is to cut $(t-1)^2$ as well. For $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ both factors $T-1$ kill the same line, and the plane is not the sum of the two kernels. The recipe fails because no combination of $t-1$ and $t-1$ is $1$. The picture shows a plane with two kept lines that are not perpendicular and one vector with its two parts, and beside it the shear, for which both lines have fallen together. The uniqueness in the last theorem uses that commuting diagonalisable operators share a basis, lin.operator.simultaneous. The page may avoid it: $D$ is a number on each $V_i$, and $D'$ maps $V_i$ into itself and is diagonalisable there, so $D-D'$ is diagonalisable on $V_i$. Fact from elsewhere: coprime polynomials over a field have a combination that is $1$. Problem x.lin.operator.cube belongs here.
+2. **What are the chains of a nilpotent operator?** 2 atoms.
+   - *Answer:* In finite dimension, lists in which the operator pushes each vector to the next one and the last one to zero. Together they form a basis. The basis can be chosen in many ways, but the lengths of the chains cannot: the fall from the rank of one power to the rank of the next is the number of chains that are long enough. So these falls never become larger.
+   - *Opening:* Somebody has a nilpotent matrix $N$ of size seven and reports that $N$ has rank $5$ and $N^2$ has rank $2$. Without seeing the matrix one can say that this is a mistake. Why?
+   - *Afterwards the reader can* find a basis of chains for a nilpotent matrix
+   - *Afterwards the reader can* read the lengths of the chains from the ranks of the powers, and the ranks from the lengths
+   - *Afterwards the reader can* decide whether a list of ranks can occur
+   - *Afterwards the reader can* explain why a long chain has a kept complement and a short one need not have one
+   - *Needs* [What do the powers of a nilpotent matrix show?](#annihilate): What nilpotent means, and that a power not later than the dimension is zero.
+   - *Needs* [What does equal dimension buy?](#dimension): The dimensions of kernel and image add up.
+   - *Helped by* [Which measurements read off the coordinates?](#dual): A linear function that is one at a given vector.
+   - *Leads to* [Why is every finite abelian group a sum of cyclic groups?](groups.md#fg-abelian): An abelian group whose order is a power of $p$ is a sum of cyclic groups. Multiplication by $p$ plays the part of the operator, and the proof by a longest chain carries over. The structure theorem over principal ideal domains contains both.
+   - *Leads to* [What does a diagram show?](combinatorics.md#partitions): The lengths of the chains form a partition of the dimension, and the falls of the ranks form the partition with rows and columns exchanged.
+   - *Leads to* [Which numbers decide whether two matrices are similar?](#canonical): The same count around each eigenvalue.
+   - *For the writer:* The picture shows the chains as rows of dots, pushed to the right, with the last dot of each row falling off. The columns are the falls of the ranks. The wrong turn is to choose any basis of the kernel and to look for vectors that are sent to it. For $a\to b\to c\to0$ and $d\to0$ the kernel has the basis $c+d,d$, and neither vector is in the image. One must first choose what lies in the image. The proof through the image is shown in full. The proof by duality is told as the answer to a question: which vectors form the complement? The page after the next one uses it again. Partial derivatives in two variables are the example, with the surprise that the derivatives $\partial_x$ and $\partial_x+\partial_y$ have chains of the same lengths. Problem x.lin.operator.ranks belongs here, and its second part is the opening, so the page uses the first part or other numbers.
+3. **Which numbers decide whether two matrices are similar?** 3 atoms.
+   - *Answer:* If all eigenvalues lie in the field, the ranks of the powers $(A-\lambda)^k$ for the eigenvalues $\lambda$. They count the Jordan blocks of each size, and two matrices with equal blocks are similar. The characteristic and the minimal polynomial are enough up to size three, and from size four on they are not.
+   - *Opening:* The matrices $\begin{pmatrix}1&\varepsilon\\0&1\end{pmatrix}$ with $\varepsilon\ne0$ are all similar to each other, for $\varepsilon=1$ and for $\varepsilon=10^{-100}$. Only for $\varepsilon=0$ something else happens. What does not change while $\varepsilon$ becomes smaller, and what jumps?
+   - *Afterwards the reader can* find the Jordan form of a matrix from ranks, without finding a basis
+   - *Afterwards the reader can* decide whether two matrices with known eigenvalues are similar
+   - *Afterwards the reader can* give two matrices with the same characteristic and the same minimal polynomial that are not similar
+   - *Afterwards the reader can* say why the Jordan form cannot be read from rounded numbers
+   - *Needs* [How do the factors of a polynomial split a space?](#canonical): One piece for each eigenvalue.
+   - *Needs* [What are the chains of a nilpotent operator?](#canonical): Chains and their count.
+   - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The characteristic polynomial gives zero at the operator.
+   - *Leads to* [When are two permutations conjugate?](groups.md#cycles): Two permutations are conjugate exactly if they have equally many cycles of each length. There too one asks which change of names leads from one to the other, and the answer is a list of lengths. The two theorems are only alike.
+   - *Leads to* [Where must the eigenvalues lie?](#perturb): The eigenvalues of a slightly changed matrix stay near the old ones, although the blocks can change at once.
+   - *Leads to* [What does the hyperbolic plane look like from inside?](geometry.md#hyperbolic): The real matrices of size two with trace $0$ and determinant $1$ form two sheets of a surface. If only matrices of determinant $1$ may change the basis, each sheet is one class. Such a matrix moves the upper half plane and fixes one point there, and this makes each sheet a copy of that plane.
+   - *For the writer:* The picture shows the real matrices $\begin{pmatrix}x&y\\z&-x\end{pmatrix}$ as points of space, with the surfaces on which $x^2+yz$ is constant. For every value that is not zero the surface is one class of similar matrices. For the value $0$ it is a cone, and it consists of two classes: the tip, and all the rest. So the class of the shear comes as near to the zero matrix as one likes. The wrong turn is that the two polynomials decide, tested on sizes one, two and three, where it is true, and broken at size four by the blocks $2,2$ and $2,1,1$. The proof of the theorem on sizes up to three is given here for eigenvalues in the field, by the sizes of the blocks. The general case follows from the next page, and the page says so.
+4. **Is there a normal form when the eigenvalues are missing?** 2 atoms.
+   - *Answer:* Yes. A vector that needs the whole minimal polynomial spans a piece, and a linear function that sees only the end of its chain gives a complement that the operator keeps. So the space is a sum of cyclic pieces whose polynomials divide each other. There is only one such list, and it decides whether two matrices are similar.
+   - *Opening:* There are $168$ invertible matrices of size three with entries $0$ and $1$, calculated modulo $2$. How many of them are really different, if a change of basis does not count? Six. One can name the six without looking at a single matrix.
+   - *Afterwards the reader can* split off a cyclic piece with a complement that the operator keeps
+   - *Afterwards the reader can* write down the list of polynomials and the block matrix of an operator
+   - *Afterwards the reader can* list all classes of similar matrices of a small size over a finite field, and their sizes
+   - *Afterwards the reader can* explain why the kernel of an irreducible factor may have no kept complement
+   - *Needs* [What are the chains of a nilpotent operator?](#canonical): The proof by duality for a longest chain.
+   - *Needs* [When does one vector carry the whole operator?](#annihilate): Cyclic vectors, companion matrices, and a vector that needs the whole minimal polynomial.
+   - *Needs* [Which measurements read off the coordinates?](#dual): A linear function with prescribed values on a basis.
+   - *Helped by* [What if polynomials are the scalars?](#annihilate): The space as a module over the polynomials.
+   - *Leads to* [One theorem, two uses: abelian groups and operators](rings.md#pid-modules): The same theorem for all principal ideal domains. With whole numbers in place of polynomials it lists the finite abelian groups.
+   - *Leads to* [How many invertible matrices are there?](groups.md#gl): The classes of similar matrices are the conjugacy classes of the group of invertible matrices, and $1+21+42+56+24+24=168$ is its class equation.
+   - *Leads to* [Can more numbers make two matrices similar?](#canonical): The ranks that make the list unique also compare two fields.
+   - *For the writer:* The picture shows a chain $v,Tv,\ldots,T^{d-1}v$ and a linear function $\varphi$ that is $0$ at all its members but the last. The wrong turn is to treat an irreducible polynomial $p$ like an eigenvalue and to split off the kernel of $p(T)$. For the companion matrix of $(t^2+1)^2$ over the real numbers this plane is the only kept subspace except $\{0\}$ and the whole space, so it has no kept complement. The page proves parts (a) and (b) of the theorem and leaves (c) and (d) to the next page. That the list is unique rests on the rank count lin.canonical.rank-count, whose proof stands on the next page. This page gives the idea in the case of one irreducible polynomial, or shows by a count of ranks that the six matrices of the opening are really different. The proof through modules, mod.pid.rational-form.proof, is named in the margin.
+5. **Can more numbers make two matrices similar?** 4 atoms.
+   - *Answer:* No. Two matrices are similar exactly if every polynomial has the same rank at both, and a rank does not change when the field becomes larger. For the same reason every matrix is similar to its transpose. If only whole numbers are allowed in the change of basis and in its inverse, the answer is different.
+   - *Opening:* Two real matrices are connected by a complex change of basis $P=X+iY$. Is there a real one? Try $X$: it may fail to be invertible, and so may $Y$. But $\det(X+zY)$ is a polynomial in $z$ that is not zero at $z=i$. So it has only finitely many roots, and some real number $r$ gives an invertible matrix $X+rY$.
+   - *Afterwards the reader can* test two matrices for similarity by finitely many ranks
+   - *Afterwards the reader can* pass from a complex change of basis to a real one
+   - *Afterwards the reader can* prove that a matrix is similar to its transpose
+   - *Afterwards the reader can* give two integer matrices that are similar over the rational numbers and not over the integers
+   - *Needs* [Is there a normal form when the eigenvalues are missing?](#canonical): Cyclic pieces whose polynomials divide each other.
+   - *Needs* [Which numbers decide whether two matrices are similar?](#canonical): The count of blocks by ranks.
+   - *Needs* [How does the rank show without any choice?](#rank): The rank is the same over a larger field.
+   - *Helped by* [What does a form say without lengths?](#nearest): Symmetric bilinear forms.
+   - *Leads to* [What becomes of a prime number?](numbers.md#ideals): The two integer matrices with square $-5$ belong to two classes of ideals in the numbers $a+b\sqrt{-5}$. A theorem of Latimer and MacDuffee, quoted, matches such classes of matrices with classes of ideals.
+   - *Leads to* [How is a form made diagonal?](#quadratic): The matrix $S$ with $SA=A^{\mathsf T}S$ can be chosen symmetric. So every operator is self-adjoint for some symmetric form.
+   - *For the writer:* The proof of the opening needs infinitely many numbers. The wrong turn is to use it over every field: with two elements in $K$ and four in $L$, the matrix $P$ with $1,\omega,\omega^2$ on the diagonal connects $I$ with $I$, and no member of its family over $K$ is invertible (problem x.lin.canonical.real-similar). The theorem stays true, and ranks prove it. The picture is a table of ranks of $p(A)^e$ that does not change when the field grows, and for the integers the two lattices of the points $v,Av$: one contains a pair with area $1$, the other does not. The integer example is computed with $x^2+5y^2$ and $2x^2+2xy+3y^2$. The page shows Frobenius's symmetric $S$ for one cyclic piece only.
+6. **Which operators have square roots?** *(tangent)* 2 atoms.
+   - *Answer:* Over the complex numbers in finite dimension, every invertible one, and of the others exactly those for which no odd number occurs twice in a row among the falls of the ranks of $1,T,T^2,\ldots$. Squaring cuts a chain into two halves that are equal or differ by one, and the condition says that the halves can be put together again.
+   - *Opening:* The matrix $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has no square root, not even with complex entries. Add a row and a column of zeros. The new matrix of size three has one. What did the zeros contribute?
+   - *Afterwards the reader can* decide from ranks whether a complex matrix is a square
+   - *Afterwards the reader can* find a square root of an invertible matrix with one Jordan block
+   - *Afterwards the reader can* explain why a nilpotent operator that is not zero has no roots of high order
+   - *Needs* [What are the chains of a nilpotent operator?](#canonical): Chains, and their count by ranks.
+   - *Needs* [How do the factors of a polynomial split a space?](#canonical): The nilpotent and the invertible part of an operator.
+   - *Needs* [Which numbers decide whether two matrices are similar?](#canonical): Jordan blocks.
+   - *Helped by* [What is the square root of a positive operator?](#spectral): A square root that can be chosen in one preferred way.
+   - *Leads to* [How is a linear law of change solved?](#exponential): An invertible complex matrix is even an exponential, and half of its logarithm gives a square root.
+   - *For the writer:* The picture shows a chain of five dots and the steps of length two, which make a chain of three and a chain of two. The wrong turn is to use the series for $\sqrt{1+t}$ at the eigenvalue $0$ as well, where one would have to divide by the eigenvalue. The reading begins from the falls of the ranks: if $T=S^2$, the powers of $T$ are every second power of $S$, so each fall of $T$ is the sum of two neighbouring falls of $S$. The falls of $S$ never grow, and the rest is arithmetic. The theorem is due to Cross and Lancaster (1974), and the page checks this at the source. Problem x.lin.canonical.late-roots belongs here.
 
 <a id="several"></a>
 
@@ -575,7 +657,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
 1. **What do commuting operators share?** 4 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What does a subspace become among the measurements?](#dual) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [What do commuting operators share?](#several)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [Can more numbers make two matrices similar?](#canonical) · [What does a subspace become among the measurements?](#dual) · [What do commuting operators share?](#several)
 
 <a id="exponential"></a>
 
@@ -715,9 +797,10 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): The operator plus its inverse is self-adjoint.
    - *Needs* [What does positivity add?](#nearest): The lengths determine the inner product.
    - *Needs* [What does a linear map do to every volume?](#determinant): The sign of the determinant.
-   - *Leads to* [What are the motions of a space?](groups.md#rotations): A map of $\mathbb R^n$ to itself that keeps all distances is an orthogonal map followed by a translation. So the turns in planes and the fixed and reversed lines of an orthogonal map describe every motion of space, up to a shift.
+   - *Leads to* [Which finite groups turn a sphere?](groups.md#rotations): Which finite groups can the rotations of space form?
+   - *Leads to* [Which maps keep distances?](geometry.md#plane-motions): A map of $\mathbb R^n$ to itself that keeps all distances is an orthogonal map followed by a translation. So the turns in planes and the fixed and reversed lines of an orthogonal map describe every motion of space, up to a shift.
    - *Leads to* [How many mirrors does a symmetry need?](#form-symmetries): Every orthogonal map is made of reflections, also for other forms.
-   - *Leads to* [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations): Each rotation of space comes from exactly two unitary $2\times2$ matrices with determinant $1$, namely $U$ and $-U$. If it turns by the angle $t$ about its axis, one of the two has the eigenvalues $e^{it/2}$ and $e^{-it/2}$.
+   - *Leads to* [Why does a rotation of space have two quaternions?](groups.md#rotations): Each rotation of space comes from exactly two unitary $2\times2$ matrices with determinant $1$, namely $U$ and $-U$. If it turns by the angle $t$ about its axis, one of the two has the eigenvalues $e^{it/2}$ and $e^{-it/2}$.
    - *For the writer:* The picture shows a ball with two axes and the axis of the composite. The page explains $O(n)$, $SO(n)$ and the trace. The proof shown for the theorem of Euler uses a determinant. The page adds that the normal form gives the axis as well: in dimension three with determinant $1$ there is a line on which the operator is $1$. The orthogonal operators form a group, and the page names it. Maps that keep distances and are not assumed to be linear are treated in geo.plane.isometry, which the page links. Problem x.lin.spectral.cayley belongs here. Its case of dimension two gives all rational points of a circle but one.
 5. **What is the square root of a positive operator?** **Exists:** `dev.lin.spectral.root.the-preferred-root`. 3 atoms.
    - *Answer:* The one positive operator whose square it is. Positive operators are those of the form $S^*S$. In a basis of eigenvectors they are lists of numbers that are at least zero, and one takes the root of each number. The root is a polynomial in the operator, and every positive root is equal to this polynomial. This is why there is only one.
@@ -791,7 +874,7 @@ Pairings without length: squares, signs and symplectic pairs.
 1. **Why are there only even dimensions?** 2 atoms.
    - *Needs, traced:* [How is a form made diagonal?](#quadratic)
 2. **What do symplectic matrices preserve?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [What are the chains of a nilpotent operator?](#canonical) · [Why are there only even dimensions?](#symplectic)
+   - *Needs, traced:* [Which numbers decide whether two matrices are similar?](#canonical) · [Why are there only even dimensions?](#symplectic)
 
 <a id="form-symmetries"></a>
 

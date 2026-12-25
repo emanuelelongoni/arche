@@ -34,5 +34,12 @@ requires:
   reason: Check the inverse formula respects the choice of each residue representative.
 - atom: tech.bezout-idempotents
   capability: apply
-  reason: Build coefficients that are one in their own modulus and zero in the other, then combine the
-    prescribed residues.
+  reason: Build coefficients that are one in their own modulus and zero in the other, then combine the prescribed
+    residues.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsCrt1/BezoutInverse.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsCrt1.BezoutInverse.inverse_from_bezout
+  scope: 'For coprime positive m and n there are integers u, v with um + vn = 1, and for every such pair the reduction
+    map is an isomorphism of additive groups whose inverse sends (a mod m, b mod n) to avn + bum modulo mn. The
+    proof is that of the text: the inverse is defined on representatives and shown well defined, and the two composites
+    are computed from the congruences for vn and um. The existence of u and v is Bezout''s identity from Mathlib.'

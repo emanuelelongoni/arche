@@ -1,0 +1,108 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What is written there" and "Take the list as the number"'
+  claim: >-
+    Any decimal cut-off sequences settle (two members from place n on differ by less than 10^-n); the harmonic sums do not settle: H(2n) - H(n) >= 1/2, although the
+    steps go to 0. No rational has square 2. The relation "differences form a null sequence" is an equivalence relation on Cauchy sequences of rationals, and the
+    class of 1 - 10^-n is the class of 1. Mathlib's real numbers are this construction (say how they are matched).
+  lean:
+    path: lean/Arche/Developments/ThreeDots/Claim1.lean
+    declaration: Arche.Developments.ThreeDots.Claim1.certificate
+    scope: All parts of the claim. The estimate is proved for every integer part and every sequence of digits, and for the list of the largest decimals whose square
+      is not above 2; there the member with index n has n places after the point. The steps of the harmonic sums are also shown to decrease. Mathlib's real numbers
+      are matched by a bijection that sends the class of a sequence to the class that Mathlib forms of the same sequence, and that respects sums, products and the
+      order.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Can one calculate with lists?"'
+  claim: >-
+    A Cauchy sequence of rationals is bounded; a null sequence times a bounded one is null; a Cauchy sequence that is not null has delta > 0 and N with x_n >= delta
+    for all n >= N or x_n <= -delta for all n >= N; then the sequence that is 1/x_n from N on and 0 before is a Cauchy sequence and the product is 1 from N on. For
+    two Cauchy sequences exactly one of the three cases of the comparison holds, and the relation < does not depend on the representatives.
+  lean:
+    path: lean/Arche/Developments/ThreeDots/Claim2.lean
+    declaration: Arche.Developments.ThreeDots.Claim2.certificate
+    scope: 'All parts of the claim, for all sequences of rational numbers. The inverse is the sequence of the page, for every choice of delta and N, and the product
+      of the two classes is 1. Also proved: products settle and do not depend on the representatives, the classes form a field, and products of positive numbers are
+      positive.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Are there new gaps?"'
+  claim: >-
+    If the members of a Cauchy sequence x of rationals differ by less than eps from N on, then |[x] - x_k| <= eps for k >= N. For every real xi and k >= 1 there is
+    an integer m with m/k <= xi < (m+1)/k; if xi_k is a Cauchy sequence of reals and q_k are such fractions, then q is Cauchy and xi_k converges to the real number
+    of q. In an ordered field that is Archimedean and in which Cauchy sequences converge, bisection gives least upper bounds (the four forms: reuse the certificate
+    of ana.line.equivalent-forms). A rising bounded real sequence converges to its supremum.
+  lean:
+    path: lean/Arche/Developments/ThreeDots/Claim3.lean
+    declaration: Arche.Developments.ThreeDots.Claim3.certificate
+    scope: All parts of the claim, where the real numbers are the classes of Cauchy sequences of rationals and not Mathlib's. The estimate for the fractions q_k and
+      q_l is the one of the page, and the limit of the sequence is the class of the fractions. The four forms are shown to be equivalent in every ordered field by
+      the certificate of ana.line.equivalent-forms, which goes from the fourth to the first by bisection. The last part is proved in every ordered field for every
+      least upper bound.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The little that is left over"'
+  claim: >-
+    In every ordered field, if the set of the elements 1 - 10^-n (n >= 1) has a least upper bound, then it is 1. There is an ordered field with a positive element
+    smaller than all 10^-n (Mathlib's hyperreals will do, or rational functions as in the margin note), and in any such field the set has no least upper bound. If
+    10 y + 9 = y in an ordered field, then y = -1.
+  lean:
+    path: lean/Arche/Developments/ThreeDots/Claim4.lean
+    declaration: Arche.Developments.ThreeDots.Claim4.certificate
+    scope: 'All parts of the claim, for every ordered field, by the argument of the page with 10 d. The example of a field with a positive element smaller than all
+      10^-n is Mathlib''s field of hyperreal numbers; the quotients of polynomials in the margin note are not treated. Also proved: 10 x = 9 + x implies x = 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Two lists, one number"
+  claim: >-
+    The three parts: for rationals x_n, y_n >= 1 with x_n^2 - 2 and y_n^2 - 2 null, x is Cauchy, x - y is null, and x_n^2 has the class 2. The sequence p/q -> (p+2q)/(p+q)
+    from 1/1 has p^2 - 2q^2 = +-1, members at least 1 and (p/q)^2 - 2 null. For a decimal x with x^2 <= 2 < (x + 10^-n)^2 and x >= 1: 0 <= 2 - x^2 < 5/10^n.
+  lean:
+    path: lean/Arche/Developments/ThreeDots/Claim5.lean
+    declaration: Arche.Developments.ThreeDots.Claim5.certificate
+    scope: 'All parts of the claim. Also proved: the denominators grow, and the list that begins with 1/1 and every list of decimals as in the last part, with n places
+      at the index n, are the same real number, whose square is 2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Whoever does not want to forget"
+  claim: >-
+    Cauchy sequences of rationals modulo equality from some place on: the class of 10^-k is not 0, and 0 < d < 1/n eventually for every n >= 1; the two given sequences
+    (1/n at odd places, 0 at even ones; and the other way round) are null, not eventually 0, with product 0; neither x < y nor y < x nor x = y from some place on;
+    x has no inverse.
+  lean:
+    path: lean/Arche/Developments/ThreeDots/Claim6.lean
+    declaration: Arche.Developments.ThreeDots.Claim6.certificate
+    scope: All parts of the claim, in the ring of the classes of Cauchy sequences of rationals that agree from some place on. The two sequences are indexed from 0
+      in Lean, so the odd places of the text have the even indices. The closing remark of the problem, on sequences that agree at most places, is not stated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

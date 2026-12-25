@@ -376,3 +376,7 @@ import Arche.Drills.Items.ComputerMisses
 import Arche.Drills.Items.WhichHand
 import Arche.Drills.Items.EveryNumberIsZero
 import Arche.Drills.Items.WholeEuros
+import Arche.Drills.Claims.Numbers
+import Arche.Drills.Items.MinusTimesMinus
+import Arche.Drills.Items.ThreeDots
+import Arche.Drills.Items.ThreeBooks

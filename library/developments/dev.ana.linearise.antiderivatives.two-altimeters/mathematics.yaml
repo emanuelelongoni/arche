@@ -129,22 +129,25 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'Two ways to compare powers'
-  claim: >
-    For square matrices with |A|, |B| <= r in a norm with |XY| <= |X||Y|, and m >= 1: |A^m - B^m| <= m r^(m-1) |A - B|,
-    with the identity A^m - B^m = sum over j < m of A^(m-1-j) (A - B) B^j. For r > 0, and for numbers or matrices in a norm
-    with |1| = 1, the factor cannot be made smaller for all such A and B: for numbers (r^m - (r - s)^m)/s -> m r^(m-1) as
-    s -> 0, s > 0.
+  claim: >-
+    For square matrices with |A|, |B| <= r in a norm with |XY| <= |X||Y|, and m >= 1: |A^m - B^m| <= m r^(m-1) |A - B|, with the identity A^m - B^m = sum
+    over j < m of A^(m-1-j) (A - B) B^j. For r > 0, and for numbers or matrices in a norm with |1| = 1, the factor cannot be made smaller for all such A
+    and B: for numbers (r^m - (r - s)^m)/s -> m r^(m-1) as s -> 0, s > 0. The way by the derivative, in the same norm: X^m has at X the derivative H ->
+    sum over j < m of X^j H X^(m-1-j). If |X| <= r, each of its terms is at most r^(m-1) |H| and the sum at most m r^(m-1) |H|. For 0 <= t <= 1 the norm
+    of A + t(B - A) is at most r. If the derivative takes every H to a length of at most M |H| at all points of this segment, then |A^m - B^m| <= M |A -
+    B|; with M = m r^(m-1) this gives the bound again.
   lean:
     path: lean/Arche/Developments/TwoAltimeters/Claim8.lean
     declaration: Arche.Developments.TwoAltimeters.Claim8.certificate
-    scope: The identity, the bound for each term and the bound with the factor m r^(m-1), for real or complex square matrices
-      of any size and any norm with |XY| <= |X||Y|; the limit for numbers. For r > 0 no smaller factor serves for all numbers,
-      nor for the matrices of a given size if the matrix 1 has the norm 1. Without this last condition a smaller factor
-      can serve, which is shown by an example. The proof by the derivative of X^m (part 1 of the problem) is not covered
-      here.
+    scope: 'Both ways to the bound with the factor m r^(m-1), for real or complex square matrices of any size and any norm with |XY| <= |X||Y|. By the derivative:
+      the derivative of X^m, the bounds for its terms and for the sum, the segment, and the step from a bound along the segment to the bound for the difference.
+      The formula for the derivative of a power is taken from Mathlib, and the last step from the certificate of the growth bound (ana.linearise.growth).
+      Without a derivative: the identity, the bound for each term and the bound. The limit for numbers. For r > 0 no smaller factor serves for all numbers,
+      nor for the matrices of a given size if the matrix 1 has the norm 1. Without this last condition a smaller factor can serve, which is shown by an
+      example.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

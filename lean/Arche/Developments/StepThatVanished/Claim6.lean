@@ -102,6 +102,22 @@ theorem matrices {𝕜 : Type*} [RCLike 𝕜] {n : ℕ} {N : Matrix (Fin n) (Fin
   · rw [e]
     exact StepThatVanished.Basic.deriv_any_norm hN h
 
+attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra in
+/-- The formula by the product rule for the square matrices, for any norm on them. -/
+theorem matrices_formula {𝕜 : Type*} [RCLike 𝕜] {n : ℕ} {N : Matrix (Fin n) (Fin n) 𝕜 → ℝ}
+    (hN : IsNorm 𝕜 N) {A : Matrix (Fin n) (Fin n) 𝕜} (hA : IsUnit A)
+    {L : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜}
+    (h : IsDerivFor N N {X | IsUnit X} (fun X => X⁻¹) A L) (H : Matrix (Fin n) (Fin n) 𝕜) :
+    H * A⁻¹ + A * L H = 0 ∧ L H = -(A⁻¹ * H * A⁻¹) := by
+  have : CompleteSpace (Matrix (Fin n) (Fin n) 𝕜) := FiniteDimensional.completeSpace 𝕜 _
+  have e := equivalent_of_finite (𝕜 := 𝕜) hN isNorm_norm
+  obtain ⟨B, rfl, hB⟩ := isDerivFor_norm.mp (isDerivFor_of_equivalent hN.nonneg e e h)
+  have inv : (fun X : Matrix (Fin n) (Fin n) 𝕜 => X⁻¹) = Ring.inverse :=
+    funext Matrix.nonsing_inv_eq_ringInverse
+  rw [inv] at hB
+  rw [Matrix.nonsing_inv_eq_ringInverse]
+  exact formula hA hB H
+
 /-- The claim `m6`. -/
 theorem certificate :
     -- the identity of the margin note
@@ -124,14 +140,19 @@ theorem certificate :
       ∀ A : Matrix (Fin n) (Fin n) 𝕜, IsUnit A →
         (A * A⁻¹ = 1 ∧ A⁻¹ * A = 1) ∧
         OpenFor N {X : Matrix (Fin n) (Fin n) 𝕜 | IsUnit X} ∧
-        ∃ L : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜,
+        (∃ L : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜,
           (∀ H, L H = -(A⁻¹ * H * A⁻¹)) ∧
-          IsDerivFor N N {X | IsUnit X} (fun X => X⁻¹) A L) :=
+          IsDerivFor N N {X | IsUnit X} (fun X => X⁻¹) A L) ∧
+        -- if only the differentiability is assumed, the product rule gives the same formula
+        ∀ L : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜,
+          IsDerivFor N N {X | IsUnit X} (fun X => X⁻¹) A L →
+            ∀ H, H * A⁻¹ + A * L H = 0 ∧ L H = -(A⁻¹ * H * A⁻¹)) :=
   ⟨fun _ _ _ _ _ _ hB hC => identity hB.1 hC.2,
     fun _ _ _ _ _ _ A hA => ⟨⟨Ring.mul_inverse_cancel A hA, Ring.inverse_mul_cancel A hA⟩,
       Units.isOpen, derivative hA, fun _ h => formula hA h⟩,
     fun _ _ _ _ hN A hA =>
       have hd := (Matrix.isUnit_iff_isUnit_det A).mp hA
-      ⟨⟨Matrix.mul_nonsing_inv A hd, Matrix.nonsing_inv_mul A hd⟩, matrices hN hA⟩⟩
+      ⟨⟨Matrix.mul_nonsing_inv A hd, Matrix.nonsing_inv_mul A hd⟩, (matrices hN hA).1,
+        (matrices hN hA).2, fun _ h => matrices_formula hN hA h⟩⟩
 
 end Arche.Developments.StepThatVanished.Claim6

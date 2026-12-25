@@ -64,14 +64,34 @@ lemma fading (w : ℕ → ℕ → ℝ) (nonneg : ∀ n k, 0 ≤ w n k) (one : �
   · rw [zero_add]
     exact mul_le_mul_of_nonneg_left (hK k (by simpa using hk)).le p
 
+/-- Bounded numbers, multiplied by `x^n`, have a sum that converges absolutely. -/
+lemma absolute_of_bounded {u : ℕ → ℂ} {C : ℝ} (hC : ∀ n, ‖u n‖ ≤ C) {x : ℝ} (h0 : 0 ≤ x)
+    (h1 : x < 1) : Summable (fun n => ‖u n * (x : ℂ) ^ n‖) := by
+  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => ?_)
+    ((summable_geometric_of_lt_one h0 h1).mul_left C)
+  rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg h0]
+  exact mul_le_mul_of_nonneg_right (hC n) (pow_nonneg h0 n)
+
 /-- Numbers with a limit, multiplied by `x^n`, have a sum that converges absolutely. -/
 lemma absolute {u : ℕ → ℂ} {l : ℂ} (h : Tendsto u atTop (𝓝 l)) {x : ℝ} (h0 : 0 ≤ x)
     (h1 : x < 1) : Summable (fun n => ‖u n * (x : ℂ) ^ n‖) := by
   obtain ⟨C, hC⟩ := h.norm.bddAbove_range
-  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => ?_)
-    ((summable_geometric_of_lt_one h0 h1).mul_left C)
-  rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg h0]
-  exact mul_le_mul_of_nonneg_right (hC ⟨n, rfl⟩) (pow_nonneg h0 n)
+  exact absolute_of_bounded (fun n => hC ⟨n, rfl⟩) h0 h1
+
+/-- If the partial sums are at most `C` in size, the terms are at most `2C`. -/
+lemma terms_bounded {a : ℕ → ℂ} {C : ℝ} (hC : ∀ n, ‖partialSum a n‖ ≤ C) (n : ℕ) :
+    ‖a n‖ ≤ 2 * C := by
+  have c0 : 0 ≤ C := (norm_nonneg _).trans (hC 0)
+  cases n with
+  | zero =>
+    have := hC 0
+    simp only [partialSum, zero_add, sum_range_one] at this
+    linarith
+  | succ n =>
+    have e : a (n + 1) = partialSum a (n + 1) - partialSum a n := by
+      rw [partialSum, partialSum, sum_range_succ _ (n + 1), add_sub_cancel_left]
+    rw [e]
+    exact (norm_sub_le _ _).trans (by linarith [hC (n + 1), hC n])
 
 /-- The terms of a sum with a value go to 0. -/
 lemma terms {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (𝓝 s)) :
@@ -82,12 +102,12 @@ lemma terms {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (𝓝 
   refine this.congr (fun n => ?_)
   rw [partialSum, partialSum, sum_range_succ _ (n + 1), add_sub_cancel_left]
 
-/-- `f(x) = (1 - x) (s_0 + s_1 x + s_2 x² + ...)`. -/
-lemma average {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (𝓝 s)) {x : ℝ}
+/-- `f(x) = (1 - x) (s_0 + s_1 x + s_2 x² + ...)`, if the partial sums are bounded. -/
+lemma average_of_bounded {a : ℕ → ℂ} {C : ℝ} (hC : ∀ n, ‖partialSum a n‖ ≤ C) {x : ℝ}
     (h0 : 0 ≤ x) (h1 : x < 1) :
     f a x = (1 - (x : ℂ)) * ∑' n, partialSum a n * (x : ℂ) ^ n := by
-  have A := (absolute (terms h) h0 h1).of_norm
-  have S := (absolute h h0 h1).of_norm
+  have A := (absolute_of_bounded (terms_bounded hC) h0 h1).of_norm
+  have S := (absolute_of_bounded hC h0 h1).of_norm
   have shift : f a x = a 0 + ∑' n, a (n + 1) * (x : ℂ) ^ (n + 1) := by
     rw [f, A.tsum_eq_zero_add, pow_zero, mul_one]
   have S' : ∑' n, partialSum a n * (x : ℂ) ^ n =
@@ -104,6 +124,63 @@ lemma average {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (�
   rw [shift, diff, sub_mul, one_mul]
   nth_rewrite 2 [S']
   ring
+
+/-- The same, if the sum has a value. -/
+lemma average {a : ℕ → ℂ} {s : ℂ} (h : Tendsto (partialSum a) atTop (𝓝 s)) {x : ℝ}
+    (h0 : 0 ≤ x) (h1 : x < 1) :
+    f a x = (1 - (x : ℂ)) * ∑' n, partialSum a n * (x : ℂ) ^ n := by
+  obtain ⟨C, hC⟩ := h.norm.bddAbove_range
+  exact average_of_bounded (fun n => hC ⟨n, rfl⟩) h0 h1
+
+/-- The partial sums of `1 - 1 + 1 - ⋯` are `1, 0, 1, 0, …`. -/
+lemma lamp (n : ℕ) : partialSum (fun k => (-1) ^ k) n = if Even n then 1 else 0 := by
+  induction n with
+  | zero => simp [partialSum]
+  | succ n ih =>
+    rw [partialSum, sum_range_succ, ← partialSum, ih, pow_succ]
+    rcases Nat.even_or_odd n with h | h
+    · rw [ite_eq_left h, h.neg_one_pow, ite_eq_right (by simpa [Nat.even_add_one] using h)]
+      norm_num
+    · rw [ite_eq_right (Nat.not_even_iff_odd.2 h), h.neg_one_pow,
+        ite_eq_left (by simpa [Nat.even_add_one] using h)]
+      norm_num
+
+lemma lamp_bounded (n : ℕ) : ‖partialSum (fun k => (-1) ^ k) n‖ ≤ 1 := by
+  rw [lamp]
+  split_ifs <;> simp
+
+/-- The average of the lamp with the weights `(1 - x) x^n` is `1/(1 + x)`. -/
+lemma lamp_average {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
+    HasSum (fun n => (((1 - x) * x ^ n : ℝ) : ℂ) * partialSum (fun k => (-1) ^ k) n)
+      (1 / (1 + (x : ℂ))) := by
+  have S := (absolute_of_bounded lamp_bounded h0 h1).of_norm.hasSum.mul_left (1 - (x : ℂ))
+  rw [← average_of_bounded lamp_bounded h0 h1] at S
+  have v : f (fun k => (-1) ^ k) x = 1 / (1 + (x : ℂ)) := by
+    have g := hasSum_geometric_of_norm_lt_one (ξ := -(x : ℂ))
+      (by rwa [norm_neg, Complex.norm_real, Real.norm_of_nonneg h0])
+    rw [sub_neg_eq_add, ← one_div] at g
+    rw [← g.tsum_eq, f]
+    exact tsum_congr fun n => (neg_pow (x : ℂ) n).symm
+  rw [v] at S
+  refine S.congr_fun fun n => ?_
+  push_cast
+  ring
+
+/-- These averages go to `1/2`. -/
+lemma lamp_half : Tendsto
+    (fun x : ℝ => ∑' n, (((1 - x) * x ^ n : ℝ) : ℂ) * partialSum (fun k => (-1) ^ k) n)
+    (𝓝[<] 1) (𝓝 (1 / 2)) := by
+  have c : Tendsto (fun x : ℝ => 1 / (1 + (x : ℂ))) (𝓝[<] 1) (𝓝 (1 / 2)) := by
+    have : ContinuousAt (fun x : ℝ => 1 / (1 + (x : ℂ))) 1 := by
+      refine continuousAt_const.div (by fun_prop) ?_
+      norm_num
+    have h := this.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Iio 1))
+    norm_num at h ⊢
+    exact h
+  refine c.congr' ?_
+  filter_upwards [self_mem_nhdsWithin,
+    mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (zero_lt_one' ℝ))] with x h1 h0
+  exact (lamp_average (le_of_lt h0) h1).tsum_eq.symm
 
 lemma nonneg {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) (n : ℕ) : 0 ≤ (1 - x) * x ^ n :=
   mul_nonneg (sub_nonneg.2 h1.le) (pow_nonneg h0 n)
@@ -153,11 +230,27 @@ theorem certificate :
     -- the same along the radius to a point `z`
     (∀ (c : ℕ → ℂ) (z s : ℂ), Tendsto (partialSum (fun n => c n * z ^ n)) atTop (𝓝 s) →
       (∀ x : ℝ, 0 ≤ x → x < 1 → Summable (fun n => ‖c n * ((x : ℂ) * z) ^ n‖)) ∧
-      Tendsto (fun x : ℝ => ∑' n, c n * ((x : ℂ) * z) ^ n) (𝓝[<] 1) (𝓝 s)) := by
+      Tendsto (fun x : ℝ => ∑' n, c n * ((x : ℂ) * z) ^ n) (𝓝[<] 1) (𝓝 s)) ∧
+    -- for the average it is enough that the partial sums are bounded
+    (∀ a : ℕ → ℂ, (∃ C : ℝ, ∀ n, ‖partialSum a n‖ ≤ C) → ∀ x : ℝ, 0 ≤ x → x < 1 →
+      Summable (fun n => ‖a n * (x : ℂ) ^ n‖) ∧
+      Summable (fun n => ‖partialSum a n * (x : ℂ) ^ n‖) ∧
+      f a x = (1 - (x : ℂ)) * ∑' n, partialSum a n * (x : ℂ) ^ n) ∧
+    -- so for the lamp: its partial sums are 1, 0, 1, 0, …, their averages are `1/(1 + x)`,
+    -- and these go to `1/2`
+    (∀ n, partialSum (fun k => (-1) ^ k) n = if Even n then 1 else 0) ∧
+    (∀ x : ℝ, 0 ≤ x → x < 1 →
+      HasSum (fun n => (((1 - x) * x ^ n : ℝ) : ℂ) * partialSum (fun k => (-1) ^ k) n)
+        (1 / (1 + (x : ℂ)))) ∧
+    Tendsto (fun x : ℝ => ∑' n, (((1 - x) * x ^ n : ℝ) : ℂ) * partialSum (fun k => (-1) ^ k) n)
+      (𝓝[<] 1) (𝓝 (1 / 2)) := by
   have e (c : ℕ → ℂ) (z : ℂ) (x : ℝ) (n : ℕ) :
       c n * z ^ n * (x : ℂ) ^ n = c n * ((x : ℂ) * z) ^ n := by rw [mul_pow]; ring
   refine ⟨fun x h0 h1 => ⟨nonneg h0 h1, one h0 h1⟩, fade, fun a s h => ⟨fun x h0 h1 =>
-    ⟨absolute (terms h) h0 h1, absolute h h0 h1, average h h0 h1⟩, abel h⟩, fun c z s h => ⟨?_, ?_⟩⟩
+    ⟨absolute (terms h) h0 h1, absolute h h0 h1, average h h0 h1⟩, abel h⟩, fun c z s h => ⟨?_, ?_⟩,
+    fun a ⟨C, hC⟩ x h0 h1 => ⟨absolute_of_bounded (terms_bounded hC) h0 h1,
+      absolute_of_bounded hC h0 h1, average_of_bounded hC h0 h1⟩,
+    lamp, fun x h0 h1 => lamp_average h0 h1, lamp_half⟩
   · intro x h0 h1
     simpa only [e] using absolute (terms h) h0 h1
   · refine (abel h).congr (fun x => ?_)

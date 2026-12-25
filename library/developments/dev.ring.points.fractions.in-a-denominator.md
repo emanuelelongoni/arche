@@ -136,7 +136,7 @@ that sends $\frac a1$ to the class of $a$ for every $a$ in $R$. It sends $\frac1
 :::pause
 How can one find maps in both directions, without calculating with multiples of $sX - 1$?
 +++
-In the quotient the class of $s$ has an inverse, the class of $X$, and so have its powers. So the last statement gives a map from the fractions to the quotient.
+In the quotient the class of $s$ has an inverse, the class of $X$, and so have its powers. So the statement about maps out of a ring of fractions gives a map from the fractions to the quotient.
 
 For the other direction, put $\frac1s$ in place of $X$. This sends $sX - 1$ to $\frac s1 \cdot \frac1s - 1 = 0$, and so it is a map from the quotient.
 

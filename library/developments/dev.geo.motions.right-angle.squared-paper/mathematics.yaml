@@ -76,22 +76,28 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: Problem "Why no crystal is a pentagon"
+  place: Problem "No pentagon in a crystal"; the paragraph on the tenfold symmetry at the end of the page; the sentence on patterns that repeat like a crystal
+    in dev.geo.motions.centre.impossible-brooch
   claim: >-
-    p, q linearly independent vectors of the plane, crystal = all kp+lq with k, l integers. A regular n-gon, n >= 3, has corners M + r e^{i(phi + 2 pi j/n)}, r >
-    0. (1) P_{j-1}+P_{j+1}-P_j - M = (2 cos(2 pi/n) - 1)(P_j - M). (2) For n = 5 and n >= 7: 0 < |2 cos(2 pi/n) - 1| < 1, so these points are again a regular n-gon
-    with a smaller radius, in the crystal if the P_j are. (3) No crystal contains the corners of a regular n-gon with n = 5 or n >= 7; with h the distance of p from
-    the line of q, a place other than 0 has at least the distance min(h,|q|) from 0. (4) The factor is -2, -1, 0 for n = 3, 4, 6; with |p| = |q| and an angle of 60
-    degrees p, q, q-p, -p, -q, p-q are the corners of a regular hexagon in this order. (5) A regular n-gon with all corners in Z^2 exists iff n = 4.
+    p, q linearly independent vectors of the plane, crystal = all kp+lq with k, l integers. A regular n-gon, n >= 3, has corners M + r e^{i(phi + 2 pi j/n)},
+    r > 0. (1) P_{j-1}+P_{j+1}-P_j - M = (2 cos(2 pi/n) - 1)(P_j - M). (2) For n = 5 and n >= 7: 0 < |2 cos(2 pi/n) - 1| < 1, so these points are again
+    a regular n-gon with a smaller radius, in the crystal if the P_j are. (3) No crystal contains the corners of a regular n-gon with n = 5 or n >= 7; with
+    h the distance of p from the line of q, a place other than 0 has at least the distance min(h,|q|) from 0. (4) The factor is -2, -1, 0 for n = 3, 4,
+    6; with |p| = |q| and an angle of 60 degrees p, q, q-p, -p, -q, p-q are the corners of a regular hexagon in this order. (5) A regular n-gon with all
+    corners in Z^2 exists iff n = 4. (6) Turns: for points P != M the images of P under the turn about M by 360/n degrees, done j times, are the corners
+    of a regular n-gon with the centre M. For linearly independent p, q, every point M0, every centre M (a place or not) and n = 5 or n >= 7, the turn about
+    M by 360/n degrees, in either direction, does not send the crystal of all M0 + kp + lq into itself.
   lean:
     path: lean/Arche/Developments/SquaredPaper/Claim5.lean
     declaration: Arche.Developments.SquaredPaper.Claim5.certificate
-    scope: 'All parts of the claim, with the plane taken as the complex numbers. The corners are numbered by all integers, and the number j + n gives the same corner
-      as j. In part 4 the hexagon may go round in either direction; that p and q are linearly independent is derived from the equal lengths and the angle of 60 degrees,
-      and such p and q are shown to exist. In addition: the bound min(h, |q|) is positive, and the difference of two places is a place.'
+    scope: 'All parts of the claim, with the plane taken as the complex numbers. The corners are numbered by all integers, and the number j + n gives the
+      same corner as j. In part 4 the hexagon may go round in either direction; that p and q are linearly independent is derived from the equal lengths
+      and the angle of 60 degrees, and such p and q are shown to exist. In addition: the bound min(h, |q|) is positive, and the difference of two places
+      is a place. In part 6 the crystal may lie anywhere in the plane, and it is proved that the turn does not even send it into itself, so in particular
+      not onto itself. That n = 2, 3, 4 and 6 do occur for turns of a crystal is not stated.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

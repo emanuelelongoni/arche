@@ -149,7 +149,7 @@ What comes up are the $r$ whose coset is $j + I$ for some $j$ in $J$. Then $r - 
 If you start with an ideal of $R/I$, take all elements of its cosets, and go down again, you get the same cosets. For each of these elements lies in one of them, and an element has only one coset.
 :::
 
-So the ideals of $R/I$ are the $J/I$, one for each ideal $J$ of $R$ that contains $I$. For the ideals of $\mathbb{Z}/12$ look at [the ideals of $\mathbb{Z}$ that contain $12$][^twelve]. An ideal of $\mathbb{Z}$ is a subgroup, so it is some $d\mathbb{Z}$ with $d \ge 0$. It contains $12$ if $d$ is a positive divisor of $12$, and there are six.
+So the ideals of $R/I$ are the $J/I$, one for each ideal $J$ of $R$ that contains $I$. For the ideals of $\mathbb{Z}/12$ look at [the ideals of $\mathbb{Z}$ that contain $12$][^twelve]. An ideal of $\mathbb{Z}$ is a subgroup, so it is some $d\mathbb{Z}$ with $d \ge 0$. It contains $12$ exactly when $d$ is a positive divisor of $12$, and there are six.
 
 [^twelve]: ![twelve]
   Some ideals of $\mathbb{Z}$. The dark ones contain $12$, and they give the ideals of $\mathbb{Z}/12$.

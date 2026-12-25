@@ -215,7 +215,7 @@ If $p$ divides $a$, then $a^{ed}$ and $a$ are both $0$ modulo $p$. If not, then 
 
 So the difference $a^{ed} - a$ is divisible by $p$ and by $q$. As these are different primes, it is divisible by $pq = n$.
 
-The numbers $n$ and $e$ may be known to everybody, so everybody can lock. Whoever knows $p$ and $q$ finds $d$ easily. If $p$ and $q$ are large and well chosen, nobody knows how to find $d$ from $n$ and $e$ in a reasonable time on the computers of today. That there is no way has not been proved.
+The numbers $n$ and $e$ may be known to everybody, so everybody can lock. Whoever knows $p$ and $q$ finds $d$ easily. If $p$ and $q$ are large, and the primes and the exponents are well chosen, nobody knows how to find $d$ from $n$ and $e$ in a reasonable time on the computers of today. That there is no way has not been proved.
 :::
 
 :::write shuffles proof | When all shuffles are needed

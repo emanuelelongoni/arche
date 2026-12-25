@@ -1,0 +1,23 @@
+id: x.ana.waves.hottest-point
+kind: problem
+cluster: ana-waves
+status: draft
+title: Where is the ring hottest in the end?
+gist: Follow the warmest place of a ring that is left alone.
+body: Let $f$ be real and continuous with period $1$ and $\hat f(1)\ne0$, and let $u$ be the solution of the heat
+  equation on the ring with $u(x,0)=f(x)$ in [[ana.fourier.heat]]. For each $t>0$ let $x_t$ be a point at which $u(\cdot,t)$
+  is largest. Show that for $t\to\infty$ the points $x_t$ approach one place of the ring, and find it from $\hat f(1)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.heat
+  capability: state
+  reason: The solution as a sum of waves that fade.
+exercises:
+- atom: ana.fourier.heat
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

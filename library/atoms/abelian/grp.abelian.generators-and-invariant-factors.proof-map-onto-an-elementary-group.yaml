@@ -48,3 +48,13 @@ requires:
 - atom: grp.abelian.size-of-killed-subgroup
   capability: apply
   reason: Each invariant factor divisible by p contributes exactly p to the p-torsion size.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/GeneratorsAndInvariantFactors.lean
+  declaration: Arche.Lessons.CertFour.AbDual.GeneratorsAndInvariantFactors.generatorsAndInvariantFactors
+  scope: 'G finite abelian with a given internal decomposition into cyclic subgroups of orders d_1 ∣ ⋯ ∣ d_r, all
+    > 1, and any given primary cyclic decomposition (their existence is the cited structure theorem). Conclusions:
+    r is the least number of generators; for every prime p, card(G[p]) = p^(c_p), c_p equals the number of elementary
+    divisors that are powers of p, c_p ≤ r, with equality iff p ∣ d_1 when r ≥ 1; for r = 0, G is trivial and all
+    c_p = 0; r is the greatest value of log_p card(G[p]) and of m_p; G is cyclic iff card(G[p]) ≤ p for all primes
+    p. As in the atom: map onto (ℤ/p)^r, which needs r generators. Difference: c_p = m_p is obtained by computing
+    card(G[p]) from both decompositions, not from the passage between the two lists.'

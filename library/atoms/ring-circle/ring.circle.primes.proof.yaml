@@ -1,0 +1,52 @@
+id: ring.circle.primes.proof
+kind: proof
+cluster: ring-circle
+status: draft
+title: Exchange the ends of two chords
+gist: A function that vanishes at two points of the circle divides a product of two others, each of which has only
+  one of the two zeros.
+body: |-
+  *The argument*
+
+  *Step 1.* The irreducible elements are those of degree $1$. By [[ring.circle.degree]] these are irreducible, and elements of degree $0$ are units. Let $f$ have a degree $n\ge2$. By [[ring.circle.zeros]] its zeros with $|a|\ne1$ form pairs $a,1/\bar a$, and the number of the others is even. So there are two zeros that are such a pair or both lie on the circle. By the same statement there is a $q\in T$ of degree $1$ with these two zeros, and $q$ divides $f$. The quotient has the degree $n-1\ge1$, so $f$ is not irreducible.
+
+  *Step 2.* If $q$ has degree $1$ and a zero on the circle, it is not prime. By [[ring.circle.zeros]] it then has two zeros $p_1,p_2$ on the circle, perhaps equal. Choose points $r_1$ and $r_2$ of the circle different from both, and elements $f_1,f_2\in T$ of degree $1$ such that $f_i$ has the zeros $p_i$ and $r_i$. Then $q$ divides $f_1f_2$. But $q$ does not divide $f_1$: the quotient would have degree $0$, so it would be a constant, and $f_1$ would have the zeros of $q$. In the same way $q$ does not divide $f_2$.
+
+  *Step 3.* If $q$ has degree $1$ and no zero on the circle, then $T/(q)\cong\mathbb C$, and $q$ is prime. Its zeros are $a$ and $1/\bar a$ with $|a|\ne1$. The map $f\mapsto f(a)$ is a ring homomorphism $T\to\mathbb C$ that keeps the real numbers fixed. Its image is a real subspace that contains $\mathbb R$. It is all of $\mathbb C$ unless the values $x=\frac12(a+a^{-1})$ of $\cos t$ and $y=\frac1{2i}(a-a^{-1})$ of $\sin t$ are both real. But then $a=x+iy$ and $x^2+y^2=1$ would give $|a|=1$. The kernel consists of $0$ and of the $f$ with the zero $a$. These also have the zero $1/\bar a$, so they are the multiples of $q$ by [[ring.circle.zeros]]. So $T/(q)\cong\mathbb C$ is a field, and $q$ is prime. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.circle.primes
+requires:
+- atom: ring.circle.zeros
+  capability: apply
+  reason: Functions with given zeros exist, and divisibility is a comparison of zeros.
+- atom: ring.circle.degree
+  capability: apply
+  reason: Degrees add.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The irreducible elements are those of degree $1$.
+  title: Irreducible elements
+- id: s2
+  output: If $q$ has degree $1$ and a zero on the circle, it is not prime.
+  title: Zeros on the circle
+- id: s3
+  output: If $q$ has degree $1$ and no zero on the circle, then $T/(q)\cong\mathbb C$, and $q$ is prime.
+  title: No zeros on the circle
+hypotheses:
+- hypothesis: The functions have real values on the circle.
+  used_in:
+  - s2
+  note: Among the complex ones $u-a$ is prime for every $a\ne0$.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Primes.lean
+  declaration: Arche.Lessons.Next.N1Circle.Primes.primes
+  scope: 'Both parts and the four examples, in the three steps of the prose: two zeros split off a factor of degree
+    1, the two chords with exchanged ends, and evaluation at a with kernel (q). T is the ring of Laurent polynomials
+    in u with c(-k) = conj c(k), no zero on the circle means no real t with q(t) = 0, and T/(q) is isomorphic to
+    the complex numbers as a real algebra by f -> f(a).'

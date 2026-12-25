@@ -1,0 +1,33 @@
+id: ring.cancel.one-shift
+kind: statement
+cluster: ring-cancel
+status: draft
+title: There is only one way to be invertible on one side
+gist: Over a field any two elements with $ab=1$ and $ba\ne1$ generate the same algebra as the two shifts of a sequence.
+body: |-
+  Let $K$ be a field and $A$ a *$K$-algebra*, that is, a ring with identity which is also a vector space over $K$ with the same addition, such that $c(xy)=(cx)y=x(cy)$ for $c\in K$ and $x,y\in A$. Let $a,b\in A$ with $ab=1$ and $ba\ne1$.
+
+  (a) The elements $b^ia^j$ with $i,j\ge0$ are linearly independent over $K$. In particular $A$ has infinite dimension.
+
+  (b) They multiply by the rule
+  $$b^ia^j\cdot b^ka^l=\begin{cases}b^{i+k-j}a^l&\text{if }k\ge j,\\b^ia^{j-k+l}&\text{if }k\le j.\end{cases}$$
+  So their linear combinations form a subring $T(a,b)$ of $A$.
+
+  (c) Let $a',b'$ be two elements of a $K$-algebra $A'$ with $a'b'=1$ and $b'a'\ne1$. Then there is exactly one $K$-linear ring homomorphism $T(a,b)\to T(a',b')$ that sends $a$ to $a'$ and $b$ to $b'$, and it is an isomorphism.
+
+  In particular, if $K$ is a field and $A$ has finite dimension over $K$, for example if $A$ is the ring of $n\times n$ matrices, then $ab=1$ implies $ba=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.cancel.many-inverses
+  capability: read
+  reason: The idempotent $1-ba$ is what tells the monomials apart.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: The monomials are linearly independent.
+relations:
+- relation: same-idea-as
+  target: ana.cstar.coburn
+  reason: There the same is said of one isometry, for algebras that are closed under limits.

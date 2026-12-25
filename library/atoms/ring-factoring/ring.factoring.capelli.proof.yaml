@@ -1,0 +1,105 @@
+id: ring.factoring.capelli.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: Take out one prime at a time
+gist: Adjoin a q-th root of a and ask whether it satisfies the two conditions in the larger field. A determinant
+  answers this for odd q, and comparing coefficients for q = 2.
+body: |-
+  *The idea*
+
+  A root $\alpha$ of $X^n-a$ can be taken in two steps, first a $q$th root $\beta$ of $a$ and then a root of $X^{n/q}-\beta$. So one has to know that $\beta$ satisfies the two conditions in the field $K(\beta)$. This is why the theorem must be proved for all fields at once.
+
+  *The argument*
+
+  *Step 1.* If (a) or (b) fails, $X^n-a$ factors. If $q$ divides $n$ and $a=b^q$, then $X^{n/q}-b$ divides $X^n-a$, and its degree is positive and less than $n$. If $n=4k$ and $a=-4b^4$, set $X^k$ for $X$ in $X^4+4b^4=(X^2-2bX+2b^2)(X^2+2bX+2b^2)$ [[ring.factoring.quartic]].
+
+  *Step 2.* Let $q$ be prime and $a$ not a $q$th power in $K$. Then $X^q-a$ is irreducible in $K[X]$. Suppose that it has a factor $g$ of degree $d$ with $0<d<q$ and leading coefficient $1$. In a larger field $X^q-a$ is a product of linear factors [[ring.splitting.one]], and every root $\alpha$ satisfies $\alpha^q=a$. So the product $c$ of the roots of $g$, each counted as often as it occurs in $g$, satisfies $c^q=a^d$, and $c\in K$, since it is the constant term up to the sign. We have $a\ne0$, as $0$ is a $q$th power. Choose whole numbers $x$ and $y$ with $xd+yq=1$. Then $a=(a^d)^x(a^q)^y=(c^xa^y)^q$ is a $q$th power, a contradiction.
+
+  So $L=K[X]/(X^q-a)$ is a field [[ring.splitting.quotient]]. Let $\beta$ be the class of $X$. Then $\beta^q=a$, and $1,\beta,\dots,\beta^{q-1}$ is a basis of $L$ over $K$ [[ring.poly.division]].
+
+  *Step 3.* Let $n=qn'$ with an odd prime $q$, and let $a$ satisfy (a) and (b) for $n$ over $K$. Then $\beta$ satisfies (a) and (b) for $n'$ over $L$. For $\gamma\in L$ let $N(\gamma)$ be the determinant of the $K$-linear map $z\mapsto\gamma z$ of $L$. It is multiplicative [[grp.linear.determinant-laws]], and $N(c)=c^q$ for $c\in K$. The multiplication by $\beta$ moves each basis vector to the next one and the last one to $a\cdot1$. So $N(\beta)=(-1)^{q-1}a=a$. If $\beta=\gamma^r$ for a prime $r$ that divides $n'$, then $a=N(\gamma)^r$, and $r$ divides $n$, which was excluded. If $4$ divides $n'$ and $\beta=-4\gamma^4$, then
+  $$a=(-4)^qN(\gamma)^4=-4\cdot4^{q-1}N(\gamma)^4=-4\bigl(2^{(q-1)/2}N(\gamma)\bigr)^4,$$
+  which was excluded, too.
+
+  *Step 4.* Let $n=2n'$ be a power of $2$ with $n'\ge2$, and let $a$ satisfy (a) and (b) for $n$ over $K$. Take $q=2$. Then $\beta$ satisfies (a) and (b) for $n'$ over $L$. Suppose $\beta$ or $-\beta$ is a square $(x+y\beta)^2$ with $x,y\in K$. Then $x^2+ay^2=0$ and $2xy=\pm1$. So $2\ne0$ in $K$, $x\ne0$ and $y=\pm\frac1{2x}$, and $a=-\frac{x^2}{y^2}=-4x^4$. This was excluded, since $4$ divides $n$. And $\beta=-4\gamma^4$ would make $-\beta=(2\gamma^2)^2$ a square.
+
+  *Step 5.* Let $n=qn'$, let $L$ and $\beta$ be as in the second step, and suppose that $X^{n'}-\beta$ is irreducible in $L[X]$. Then $X^n-a$ is irreducible in $K[X]$. Let $\alpha$ be a root of $X^{n'}-\beta$ in a larger field [[ring.splitting.root]]. Then $\alpha^n=\beta^q=a$. Suppose that $\sum_{i<n}c_i\alpha^i=0$ with $c_i\in K$. Write $i=jn'+r$ with $0\le j<q$ and $0\le r<n'$. As $\alpha^{n'}=\beta$, this says
+  $$\sum_{r<n'}\Bigl(\sum_{j<q}c_{jn'+r}\,\beta^j\Bigr)\alpha^r=0.$$
+  The number $\alpha$ is a root of the irreducible polynomial $X^{n'}-\beta$, so it is a root of no polynomial other than $0$ of smaller degree over $L$. So all brackets are $0$. As $1,\beta,\dots,\beta^{q-1}$ is a basis, all $c_i$ are $0$. Hence $\alpha$ is a root of no polynomial over $K$ of degree less than $n$, except $0$. If $X^n-a$ were a product of two polynomials of smaller degree, $\alpha$ would be a root of one of them.
+
+  *Step 6.* If (a) and (b) hold, $X^n-a$ is irreducible. We use induction on $n$, for all fields at once. For $n=1$ this is clear, and for a prime $n$ it is the second step. Otherwise let $q$ be an odd prime that divides $n$, or $q=2$ if $n$ is a power of $2$. By the third or the fourth step $\beta$ satisfies the conditions for $n'=\frac nq$ over $L$. By induction $X^{n'}-\beta$ is irreducible in $L[X]$, and the fifth step gives the claim.
+
+  *Step 7.* The number $-4$ is not a square in $\mathbb Q$. Nor is it a $q$th power for an odd prime $q$, since $4$ would be one, too, and $q$ would divide the exponent $2$ of the prime $2$ in it. And $-4=-4\cdot1^4$. So $X^n+4$ factors exactly if $4$ divides $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.capelli
+requires:
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Adjoining a root of an irreducible polynomial gives a field.
+- atom: ring.poly.division
+  capability: apply
+  reason: Remainders have a unique form, so the powers of the root are a basis.
+- atom: ring.splitting.root
+  capability: apply
+  reason: Every polynomial of positive degree has a root in some larger field.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Every polynomial splits into linear factors over some larger field.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of a product is the product of the determinants.
+- atom: ring.factoring.quartic
+  capability: apply
+  reason: The identity behind the second condition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) or (b) fails, $X^n-a$ factors.
+  title: The conditions are necessary
+- id: s2
+  output: Let $q$ be prime and $a$ not a $q$th power in $K$.
+  title: Prime exponents
+- id: s3
+  output: Let $n=qn'$ with an odd prime $q$, and let $a$ satisfy (a) and (b) for $n$ over $K$.
+  title: An odd prime
+  after:
+  - s2
+- id: s4
+  output: Let $n=2n'$ be a power of $2$ with $n'\ge2$, and let $a$ satisfy (a) and (b) for $n$ over $K$.
+  title: Square roots
+  after:
+  - s2
+- id: s5
+  output: Let $n=qn'$, let $L$ and $\beta$ be as in the second step, and suppose that $X^{n'}-\beta$ is irreducible
+    in $L[X]$.
+  title: One table of powers
+- id: s6
+  output: If (a) and (b) hold, $X^n-a$ is irreducible.
+  title: Induction
+  after:
+  - s2
+  - s3
+  - s4
+  - s5
+- id: s7
+  output: The number $-4$ is not a square in $\mathbb Q$.
+  title: The example
+  after:
+  - s6
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Capelli.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Capelli.capelli
+  scope: 'The criterion for every field, every a and every n >= 1, and the example X^n + 4 for n >= 1, by the seven
+    steps of the prose: the factorisations, the product of the roots of a factor for a prime exponent, the determinant
+    of the multiplication by beta for an odd prime q, the comparison of coefficients for q = 2, the powers beta^j
+    alpha^r for the passage from L to K, and one induction on n for all fields at once that takes out one prime
+    at a time, the odd primes first. The basis of L = K[X]/(X^q - a) and the splitting field in the second step
+    are cited from Mathlib, whose theorems on the irreducibility of X^n - a are not used.'

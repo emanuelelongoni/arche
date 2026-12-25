@@ -38,12 +38,15 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
+import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.FallingRanks
+import Arche.Drills.Items.FiveChairs
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
+import Arche.Drills.Items.HundredBoxes
 import Arche.Drills.Items.HundredthPower
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
@@ -57,6 +60,7 @@ import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
+import Arche.Drills.Items.OtherNames
 import Arche.Drills.Items.ParabolaAndLines
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PerpToItself
@@ -89,6 +93,7 @@ import Arche.Drills.Items.TimesT
 import Arche.Drills.Items.Torsor
 import Arche.Drills.Items.Tower
 import Arche.Drills.Items.Transversal
+import Arche.Drills.Items.TwentyFiveExchanges
 import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne

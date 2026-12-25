@@ -1,0 +1,60 @@
+id: ring.factoring.zero-derivative.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: The p-th power of a sum
+gist: If only the powers of X with exponents divisible by p occur, the p-th root can be taken term by term.
+body: |-
+  *The argument*
+
+  In a finite field every element is a $p$th power by [[ring.multiple.powers]].
+
+  *Step 1.* Part (a) holds. If $f=g^p$, then $f'=pg^{p-1}g'=0$. Conversely let $f=\sum a_iX^i$ and $f'=0$. Then $ia_i=0$ for all $i$, so $a_i=0$ if $p$ does not divide $i$. Write $a_{pj}=c_j^p$. By [[ring.characteristic.additive-power]] $f=\sum_jc_j^pX^{pj}=\bigl(\sum_jc_jX^j\bigr)^p$. In particular $g'\ne0$ for every irreducible $g$, since a $p$th power is not irreducible.
+
+  *Step 2.* Part (b) holds. If $f=g^2h$, then $f'=2gg'h+g^2h'$ is divisible by $g$. Conversely let the irreducible polynomial $g$ divide $f$ and $f'$, and let $f=gu$. Then $g$ divides $f'-gu'=g'u$. As $g'\ne0$ has a smaller degree than $g$, $g$ does not divide $g'$. So $g$ divides $u$, and $g^2$ divides $f$.
+
+  *Step 3.* Part (c) holds. Let $g=g_i$, $m=m_i$ and $f=g^mu$, where $g$ does not divide $u$. Then $f'=g^{m-1}(mg'u+gu')$. If $p$ does not divide $m$, then $g$ does not divide $mg'u$, so $f'$ is divisible by $g$ exactly $m-1$ times, and $\gcd(f,f')$ too. If $p$ divides $m$, then $f'=g^mu'$, so $g^m$ divides the common divisor. So $f/\gcd(f,f')$ contains the factor $g$ once in the first case and not at all in the second. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.zero-derivative
+requires:
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: In characteristic p the p-th power of a sum is the sum of the p-th powers.
+- atom: ring.multiple.product
+  capability: apply
+  reason: The product rule.
+- atom: ring.multiple.powers
+  capability: apply
+  reason: In a finite field every element is a p-th power.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Derivative zero
+- id: s2
+  output: Part (b) holds.
+  title: Repeated factors
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: How often a factor remains
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every element of $K$ is a $p$th power.
+  used_in:
+  - s1
+  note: Over $\mathbb F_2(t)$ the polynomial $X^2-t$ has the derivative $0$ and is irreducible.
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/ZeroDerivative.lean
+  declaration: Arche.Lessons.Next.N1Factoring.ZeroDerivative.zero_derivative
+  scope: All of (a), (b) and (c) for a field of characteristic p in which every element is a p-th power, and that
+    every finite field of characteristic p is one, by the steps of the prose. In (c) the greatest common divisor
+    d is any common divisor of f and f' that every other one divides, q is the quotient with f = dq, and "up to
+    a constant" is that q and the product are associated in K[X]. The exponents m_i may also be 0.

@@ -1,0 +1,27 @@
+id: x.ring.factoring.exponential
+kind: problem
+cluster: ring-factoring
+status: draft
+title: Pieces of the exponential series
+gist: The Taylor polynomials of the exponential function do not factor over the rational numbers when the degree
+  is a power of a prime.
+body: |-
+  For $n\ge1$ let $E_n=1+X+\frac{X^2}{2!}+\cdots+\frac{X^n}{n!}$.
+
+  (a) Show that $E_p$ is irreducible in $\mathbb Q[X]$ for every prime $p$.
+
+  (b) Show that $E_n$ is irreducible in $\mathbb Q[X]$ for every prime power $n=p^k$ with $k\ge1$. Use [[ring.factoring.one-edge]] with the exponent of $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factoring.one-edge
+  capability: read
+  reason: The criterion with the line is meant here.
+exercises:
+- atom: ring.factoring.one-edge
+  capability: apply
+cue: named
+difficulty:
+- idea

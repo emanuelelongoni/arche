@@ -1,0 +1,49 @@
+id: ring.cancel.eg-calculus
+kind: example
+cluster: ring-cancel
+status: draft
+title: The constant of integration
+gist: Differentiation undoes integration from one side only, and what is lost is an element of the ring of linear
+  maps.
+body: |-
+  Let $V$ be the real vector space of all polynomials in $x$ with real coefficients. In the ring of its linear maps to itself let $D$ be differentiation and $J$ integration from $0$, so that
+  $$(Jf)(x)=\int_0^xf(t)\,dt,\qquad D(x^k)=kx^{k-1},\quad J(x^k)=\frac{x^{k+1}}{k+1}.$$
+
+  *What is lost*
+
+  First integrating and then differentiating changes nothing, so $DJ=1$. In the other order $JDf=f-f(0)$. So $JD\ne1$, and $e=1-JD$ sends $f$ to the constant polynomial $f(0)$. For $f=3x^2+5$ we get $JDf=3x^2$ and $ef=5$.
+
+  *The other right inverses*
+
+  By [[ring.cancel.many-inverses]] the maps $J+eD^n$ for $n\ge0$ are different right inverses of $D$. They send $f$ to
+  $$\int_0^xf(t)\,dt+f^{(n)}(0).$$
+  Each is a rule that chooses an antiderivative of every polynomial, linearly, and they differ in the choice of the constant.
+
+  All right inverses are $J+eX$ with a linear map $X:V\to V$. As $eXf$ is the constant $(Xf)(0)$, they are the maps
+  $$f\longmapsto\int_0^xf(t)\,dt+\ell(f)$$
+  with any linear map $\ell:V\to\mathbb R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.cancel.many-inverses
+  capability: apply
+  reason: Take differentiation and integration for the two elements.
+- atom: ring.seq.endomorphisms.linear
+  capability: read
+  reason: The linear maps of a space to itself form a ring.
+parts:
+- id: what-is-lost
+  title: What is lost
+- id: the-other-right-inverses
+  title: The other right inverses
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/OneSided.lean
+  declaration: Arche.Lessons.Next.N1Cancel.OneSided.calculus
+  scope: 'For real polynomials: D is the derivative and J the integral from 0, with their values on x^k; DJ = 1,
+    JDf = f - f(0), JD is not 1, e = 1 - JD sends f to f(0), and the case 3x^2+5. The maps J + eD^n are different
+    right inverses of D, by the theorem on many inverses; they have the stated values and give antiderivatives.
+    All right inverses are the J + eX, eXf is the constant (Xf)(0), and so they are exactly the maps that send f
+    to its integral from 0 plus l(f) with a linear map l to the real numbers. J is defined by its values on powers
+    and then proved to be the integral. "First integrating and then differentiating" is proved on powers of x.'

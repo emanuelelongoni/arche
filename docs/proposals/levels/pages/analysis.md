@@ -802,7 +802,7 @@ Taking a function apart into frequencies.
 1. **What does it cost to be narrow?** 4 atoms.
    - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [Why do the coefficients determine the function?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [May one integrate in either order?](#limit-integral) · [Where does a scaling function come from?](#wavelets)
 2. **What happens on a finite group?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant)
+   - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [What if a prime divides almost all coefficients?](rings.md#polynomials)
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
 
 <a id="wavelets"></a>

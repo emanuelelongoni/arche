@@ -1,0 +1,42 @@
+id: ring.factors.false-length.witness
+kind: witness
+cluster: ring-circle
+status: draft
+title: Eighty-one has two factors or four
+gist: Among the numbers a+b√-14 the number 81 is a product of four irreducible factors and also a product of two.
+body: |-
+  Let $w=i\sqrt{14}$ and $R=\{a+bw:a,b\in\mathbb Z\}$, with the norm $N(a+bw)=a^2+14b^2$ of [[ring.quadratic.norm]]. Then
+  $$81=3\cdot3\cdot3\cdot3=(5+2w)(5-2w),$$
+  because $25+4\cdot14=81$. All these factors are irreducible.
+
+  The norm is multiplicative, and $N(z)=1$ only for the units $z=\pm1$. So if a nonzero nonunit splits into two nonunits, both have a smaller norm. By induction on the norm every nonzero nonunit of $R$ is a product of irreducible elements.
+
+  No element has the norm $3$ or $27$. For $b=0$ the norm is a square. For $b=\pm1$ it is $a^2+14$, and neither $3-14$ nor $27-14=13$ is a square. For $|b|\ge2$ it is at least $56$. The elements of norm $9$ are $\pm3$, since for $b\ne0$ the norm is at least $14$.
+
+  The norm of $3$ is $9$. A factorisation into two nonunits would have the norms $3$ and $3$, so $3$ is irreducible. The norm of $5\pm2w$ is $81$. A factorisation into two nonunits would have the norms $3$ and $27$, or $9$ and $9$. The first is impossible. In the second case one factor would be $\pm3$, but $3$ does not divide $5\pm2w$.
+
+  So $81$ has one factorisation with four factors and one with two.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ring.factors.false-length
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: The norm turns factorisations into factorisations of whole numbers.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Test irreducibility on a product.
+relations:
+- relation: illuminates
+  target: ring.factors.carlitz
+  reason: There the classes of ideals decide the question, for Dedekind domains in which each class contains a prime
+    ideal.
+lean:
+  path: lean/Arche/Lessons/Next/N1Circle/Numbers.lean
+  declaration: Arche.Lessons.Next.N1Circle.Numbers.eightyOne
+  scope: 'Everything in the witness: the norm, the units ±1, factorisations into irreducible elements by induction
+    on the norm, no norm 3 or 27, norm 9 only for ±3, both products for 81 with irreducible factors, and the negation
+    of the refuted claim. The ring is Mathlib''s ring of formal a + bw with w² = -14, not a subring of the complex
+    numbers.'

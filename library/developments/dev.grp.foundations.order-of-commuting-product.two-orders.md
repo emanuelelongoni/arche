@@ -247,7 +247,7 @@ Let $(ab)^k = e$ with $k \ge 1$. Raising this to the power $n$ gives $e = a^{kn}
 
 ## Problems
 
-In the first problem $(\mathbb{Z}/31)^\times$ is the group of the residues $1, \ldots, 30$ modulo $31$ under multiplication. In the second problem a cycle of length $k$ is a permutation that sends $i_1$ to $i_2$, $i_2$ to $i_3$, and so on, and $i_k$ to $i_1$, for $k$ different points, and leaves all other points where they are. In the third one, the exponent $\exp(G)$ is the least $n \ge 1$ with $x^n = e$ for all $x$ in $G$. Every finite group has one. If a group has one, it is the least common multiple of the orders of the elements. In the solutions $\langle x \rangle$ is the set of the powers of $x$, and $\mathbb{Z}/n$ is the group of the residues modulo $n$ under addition. In the last problem $v_p(k)$ is the exponent of the prime $p$ in the integer $k \ge 1$.
+In the first problem $(\mathbb{Z}/31)^\times$ is the group of the residues $1, \ldots, 30$ modulo $31$ under multiplication. In the second problem [a cycle of length $k$](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles) is a permutation that sends $i_1$ to $i_2$, $i_2$ to $i_3$, and so on, and $i_k$ to $i_1$, for $k$ different points, and leaves all other points where they are. In the third one, the exponent $\exp(G)$ is the least $n \ge 1$ with $x^n = e$ for all $x$ in $G$. Every finite group has one. If a group has one, it is the least common multiple of the orders of the elements. In the solutions $\langle x \rangle$ is the set of the powers of $x$, and $\mathbb{Z}/n$ is the group of the residues modulo $n$ under addition. In the last problem $v_p(k)$ is the exponent of the prime $p$ in the integer $k \ge 1$.
 
 ::problem x.grp.foundations.coprime-orders.08
 

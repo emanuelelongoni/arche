@@ -1,0 +1,58 @@
+id: ring.cancel.multiples.proof
+kind: proof
+cluster: ring-cancel
+status: draft
+title: Divide the congruence by $d$
+gist: Whether a multiple of $d$ is a one is a question modulo the cofactor.
+body: |-
+  *The argument*
+
+  Put $c=\frac nd$. For an integer $x$ we have $n\mid dx$ if and only if $c\mid x$.
+
+  *Step 1.* The class $[dk]$ satisfies $[dk]s=s$ for all $s\in S$ if and only if $dk\equiv1$ modulo $c$. For $s=[dl]$ the equation says that $n$ divides $dk\,dl-dl=d\,l(dk-1)$, that is, that $c$ divides $l(dk-1)$. For $l=1$ this is the condition $c\mid dk-1$, and if it holds for $l=1$, it holds for all $l$.
+
+  *Step 2.* There is a $k$ with $dk\equiv1$ modulo $c$ if and only if $\gcd(d,c)=1$. If $dk-1=cy$, every common divisor of $d$ and $c$ divides $1$. If $\gcd(d,c)=1$, there are integers $k$ and $y$ with $dk+cy=1$.
+
+  *Step 3.* If $e\in S$ is a one for $S$, then $e$ is the only class whose members are divisible by $d$ and congruent to $1$ modulo $c$. As $d$ and $c$ divide $n$, both conditions are the same for all members of a class. The class $e$ satisfies them by the first step. If $x$ and $y$ both satisfy them, then $x-y$ is divisible by $d$ and by $c$. As $\gcd(d,c)=1$ by the second step, it is divisible by $dc=n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.cancel.multiples
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Translate equations between classes into divisibility.
+- atom: ring.residues.annihilator
+  capability: read
+  reason: Classes that are coprime to the modulus have no zero divisor among them and are units.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class $[dk]$ satisfies $[dk]s=s$ for all $s\in S$ if and only if $dk\equiv1$ modulo $c$.
+  title: The condition on a candidate
+- id: s2
+  output: There is a $k$ with $dk\equiv1$ modulo $c$ if and only if $\gcd(d,c)=1$.
+  title: When it can be met
+  after:
+  - s1
+- id: s3
+  output: If $e\in S$ is a one for $S$, then $e$ is the only class whose members are divisible by $d$ and congruent
+    to $1$ modulo $c$.
+  title: The class is unique
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $d$ divides $n$.
+  used_in:
+  - s1
+  note: So that $n$ divides $dx$ exactly if $\frac nd$ divides $x$.
+lean:
+  path: lean/Arche/Lessons/Next/N1Cancel/Corner.lean
+  declaration: Arche.Lessons.Next.N1Cancel.Corner.multiplesOne
+  scope: The equivalence with gcd(d, n/d) = 1 and the description of the one as the only class all of whose members
+    are divisible by d and congruent to 1 modulo n/d, in the three steps of the prose. The two examples of the statement,
+    modulo 10 and modulo 8, are included.

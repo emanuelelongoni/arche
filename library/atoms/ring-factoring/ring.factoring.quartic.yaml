@@ -1,0 +1,30 @@
+id: ring.factoring.quartic
+kind: statement
+cluster: ring-factoring
+status: draft
+title: When does a fourth power plus a constant factor?
+gist: A polynomial X⁴+c factors exactly if −c is a square or c is four times a fourth power, and both cases can
+  be written down.
+body: |-
+  Let $K$ be a field and $c\in K$. The polynomial $X^4+c$ is a product of two polynomials of positive degree in $K[X]$ if and only if
+
+  (a) $c=-s^2$ for some $s\in K$, and then $X^4+c=(X^2-s)(X^2+s)$, or
+
+  (b) $c=4b^4$ for some $b\in K$, and then $X^4+c=(X^2-2bX+2b^2)(X^2+2bX+2b^2)$.
+
+  In particular $X^4+1$ factors in $K[X]$ if and only if one of the numbers $-1$, $2$, $-2$ is a square in $K$. So it does not factor over $\mathbb Q$, while $X^4+4=(X^2-2X+2)(X^2+2X+2)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Factoring means splitting into two nonunits.
+- atom: ring.content.units
+  capability: read
+  reason: Over a field the units are the constants other than zero.
+relations:
+- relation: illuminates
+  target: ring.reduction.everywhere-split
+  reason: The three chances modulo a prime come from the two cases here.

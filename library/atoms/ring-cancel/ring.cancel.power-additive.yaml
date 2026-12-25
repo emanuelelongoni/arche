@@ -1,0 +1,30 @@
+id: ring.cancel.power-additive
+kind: statement
+cluster: ring-cancel
+status: draft
+title: When is the wrong formula right?
+gist: The power of a sum is the sum of the powers, in all commutative rings of one characteristic, only if the characteristic
+  is a prime and the exponent a power of it.
+body: |-
+  Let $m,n\ge2$ be whole numbers. The following are equivalent.
+
+  (a) $(a+b)^n=a^n+b^n$ for every commutative ring $R$ of characteristic $m$ and all $a,b\in R$.
+
+  (b) $m$ is a prime, and $n$ is a power $m^k$ with $k\ge1$.
+
+  In characteristic $0$ the formula fails for every $n\ge2$, already for $a=b=1$, since $2^n\ne2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: The rings are sorted by their characteristic.
+- atom: ring.commutative
+  capability: read
+  reason: The formula is asked for in commutative rings.
+relations:
+- relation: generalises
+  target: ring.characteristic.prime-power
+  reason: That statement is one of the two directions.

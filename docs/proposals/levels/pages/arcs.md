@@ -45,6 +45,15 @@ Do what linear algebra does, over a ring where not every number has an inverse, 
 7. [When is every ideal a product of primes?](rings.md#dedekind) (Rings). That group is the class group when the ring is one of algebraic integers.
 8. [When must a convex body contain a lattice point?](geometry.md#lattice-points) (Geometry). The integers are placed inside the reals, where size can be used again.
 
+### When only a sign is left
+
+Almost everything about a thing is forgotten and a sign remains. It cannot say what will happen, but often what never can.
+
+1. [What does the index of a subgroup control?](groups.md#index) (Groups). A subgroup with exactly one other coset sorts the elements into even and odd ones, and it is the same as a map onto two signs.
+2. [What does the shape of a permutation decide?](groups.md#cycles) (Groups). A permutation is made of exchanges in many ways, and only whether their number is even or odd belongs to it.
+3. [What does a determinant measure?](linear.md#determinant) (Linear algebra). A volume changes its sign when two edges are exchanged, and this rule is free of contradiction because the sign of a permutation is.
+4. [What does the group of an equation do to its roots?](fields.md#group-of-equation) (Fields). Outside characteristic two, the discriminant of a separable equation is a square exactly when no symmetry of the roots is odd.
+
 ### Taking apart and putting back
 
 When can a thing be recovered from its pieces, and what is the obstruction made of when it cannot?

@@ -1,0 +1,35 @@
+# Five treatises that show themselves
+
+Written by Opus 5.6, 25 December 2026. The owner saw the second round of these pages and called it "world class", asked for Lean behind everything that is stated, and welcomed the variety. This folder is the third round. It is not on the site.
+
+| Text | Subject | The one scene | What the treatise says that no part says |
+|---|---|---|---|
+| [loops](texts/loops.md) | topology | a picture on two nails, and a cord one draws | A puzzle, a covering and a subgroup are one thing seen three times. |
+| [table](texts/table.md) | groups | Burnside's table of marks of the cube | Five subjects are one table, covered up more and more. |
+| [waves](texts/waves.md) | analysis | a string to pluck, a curve to draw | One question, "how much of this wave is in it?", answers four problems. |
+| [primes](texts/primes.md) | numbers | a flight from 30 to ten million, then the zeros | Order and disorder in the primes are two sides of one formula. |
+| [film](texts/film.md) | dynamics | a cat that is scrambled and comes back | A rule can forget everything and still return. |
+
+## What we propose as the rule for a treatise
+
+1. **One scene for the whole page.** The text runs beside it and moves it. The subject chooses the medium: a thing to hang, a table, a sound, a flight, a film.
+2. **One argument with its proofs.** To stand higher is to see farther, and not to say less.
+3. **Lean certifies that every statement is true.** It does not certify the reasons, so a short proof from Mathlib or TauCeti is enough. The sign after a sentence opens a note with what exactly was checked.
+4. **Only what the reader can have.** A step uses what the foot of the page names, what the page explains, or a reading it links to. Anything else stands in a note that begins "On trust".
+5. **The picture follows the sentence.** Where a sentence speaks of something, the scene shows it while the sentence is read, and says on the picture itself what one can do there.
+
+## The files
+
+- `texts/`: `## ` opens a section, `@ ` is its question, `{key}` a claim with a certificate, `{T:…}` a note on trust with an entry `T1`, `T2`, … in the certificates, `{T0:…}` one without, `[…](R:id)` a link to a reading, `[[#name]]` a place that the scene follows, `[[name|Label]]` a button.
+- `certificates/`: for each claim the theorems, and in words what they say and what they leave out. The proofs are in `lean/Arche/Developments/Treatises/`.
+- `needs.json`: what a reader must know.
+- `scenes/`: the drawings, plain JavaScript on a canvas, without libraries.
+
+## What was checked, and what was not
+
+- **Lean.** Every marked claim has a theorem, written by Opus 5.6 subagents and read against the text by the writer. The reasons added after the last reading are not certified.
+- **Not certified**, and marked as told: that a net round two points is known by two numbers, and so the last sentence on the puzzle with a square net; Littlewood's theorem that π(x) passes li(x); the product for L(χ) at 1; Gibbs' overshoot at a jump inside the string. Green's theorem, the exact law of the string and all history are not certified either. That π(x) stays below li(x) at each x up to ten million was computed, and Lean has it only at ten million.
+- **A critical reading** by a fresh Opus 5.6 agent found one false sentence, one invalid inference and 23 missing steps. All are mended, but nobody has read the mended sentences again.
+- **A simulated beginner** read the pages on a screen. The pictures now follow the sentences where it was lost.
+- **The scenes** were tried in Chromium at 1280 and 390 pixels. Nobody has heard the sound.
+- **No independent review** has taken place.

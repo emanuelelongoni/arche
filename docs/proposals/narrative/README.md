@@ -51,6 +51,10 @@ The test tried here: **a level earns a page when it has something to say that no
 - **Sources.** Lagrange, Galois, Cauchy, Cayley, Jordan and Burnside were read in the originals named. Abbati, Euler and Weber are taken from R. L. Roth, Frobenius (1887) from Burnside's footnote. The papers of Sylow, of Miller, of Lang and Tate, and Neumann's of 1979, were not opened.
 - **No independent review** has taken place.
 
+## Five more treatises, each one scene
+
+Later the same day the owner asked for illustration and motion above level 1, with a design of its own for each topic. [treatises/](treatises/) holds five treatises made so, with the rule that came out of them. Its form for a treatise replaces the one above: one scene for the whole page, and one argument with its proofs beside it.
+
 ## What comes next
 
 1. The pages go on the site, in the frame that the garden thread designs.

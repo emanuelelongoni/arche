@@ -1,0 +1,206 @@
+owner: dev.ana.linearise.derivative.step-that-vanished
+piles:
+- name: steps
+  title: What happens to a step?
+  show: 2
+  place: after "because the city is small in comparison with the earth"
+  note: '*Which terms contain the step once?* Expand the value after the step and sort. Terms without the step are the old
+    value. Terms with the step twice or more are tiny. What is left is the derivative.'
+  items:
+  - id: dev.ana.linearise.derivative.step-that-vanished/square-a-matrix
+    marks: {purpose: find-a-derivative-by-expanding, capability: apply, about: [ana.linearise.eg-square, ana.linearise.derivative],
+      needs: [], world: numbers, load: 2, belief: The derivative of the square of a matrix is two times the matrix.}
+    form: numbers
+    question: Let $f(A) = A^2$ for matrices with two rows and two columns. Find the derivative of $f$ at $A = \begin{pmatrix}1
+      & 2\\0 & 3\end{pmatrix}$, applied to the step $H = \begin{pmatrix}0 & 0\\1 & 0\end{pmatrix}$.
+    rows:
+    - first row, first entry
+    - first row, second entry
+    - second row, first entry
+    - second row, second entry
+    answer:
+    - 2
+    - 0
+    - 4
+    - 2
+    explanation: The part of $(A + H)^2$ that contains $H$ once is $AH + HA$. Here $AH = \begin{pmatrix}2 & 0\\3 & 0\end{pmatrix}$
+      and $HA = \begin{pmatrix}0 & 0\\1 & 2\end{pmatrix}$. The sum is $\begin{pmatrix}2 & 0\\4 & 2\end{pmatrix}$, and not
+      $2AH$ or $2HA$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.square_a_matrix
+      scope: To be written.
+  - id: dev.ana.linearise.derivative.step-that-vanished/an-area
+    marks: {purpose: say-what-kind-of-thing-a-derivative-is, capability: recognise, about: [ana.linearise.derivative], needs: [],
+      world: numbers, load: 2, belief: A derivative is always a number.}
+    form: choice
+    question: Let $f(x, y) = xy$ be the area of a rectangle with the sides $x$ and $y$. What is the derivative of $f$ at
+      the point $(2, 5)$?
+    options:
+    - The number $10$.
+    - The map that takes $(h, k)$ to $5h + 2k$.
+    - The map that takes $(h, k)$ to $2h + 5k$.
+    - The map that takes $(h, k)$ to $hk$.
+    notes:
+    - This is the value.
+    - ''
+    - Which side is made longer by $h$?
+    - Is it linear?
+    answer: 1
+    explanation: $(2 + h)(5 + k) = 10 + 5h + 2k + hk$. The last term is small in comparison with the step $(h, k)$. So the
+      derivative takes the step $(h, k)$ to $5h + 2k$. It is a linear map, and not one number.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.an_area
+      scope: To be written.
+- name: lines
+  title: Along lines
+  show: 2
+  place: after "It is [the promise that we know][^pace], again"
+  note: '*Do the slopes along the lines fit together?* If there is a derivative, the slope in the direction $v + w$ is the
+    sum of the slopes in the directions $v$ and $w$. This can be tested. That they fit is necessary, but it does not prove
+    anything yet.'
+  items:
+  - id: dev.ana.linearise.derivative.step-that-vanished/from-two-slopes
+    marks: {purpose: use-that-the-derivative-is-linear, capability: apply, about: [ana.linearise.first-properties], needs: [],
+      world: numbers, load: 2, belief: The slopes in different directions have nothing to do with each other.}
+    form: numbers
+    question: A function $f$ on the plane, with numbers as values, is differentiable at the point $a$. From $a$ its slope
+      along the direction $(1, 0)$ is $3$, and along $(0, 1)$ it is $-1$. How large is the slope along $(2, 5)$, that is
+      the limit of $\frac{f(a + t(2, 5)) - f(a)}t$? And along $(-1, 0)$?
+    rows:
+    - along $(2, 5)$
+    - along $(-1, 0)$
+    answer:
+    - 1
+    - -3
+    explanation: The derivative is linear. So it takes $(2, 5) = 2(1, 0) + 5(0, 1)$ to $2 \cdot 3 + 5 \cdot (-1) = 1$, and
+      $(-1, 0)$ to $-3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.from_two_slopes
+      scope: To be written.
+  - id: dev.ana.linearise.derivative.step-that-vanished/slopes-that-do-not-fit
+    marks: {purpose: test-whether-slopes-fit, capability: explain, about: [ana.linearise.first-properties, ana.linearise.derivative],
+      needs: [], world: numbers, load: 2, belief: A function with a slope in every direction is differentiable.}
+    form: yesno
+    question: A function $f$ on the plane, with numbers as values, has at $0$ the slope $0$ along $(1, 0)$, the slope $0$
+      along $(0, 1)$, and the slope $1$ along $(1, 1)$. Can $f$ be differentiable at $0$?
+    answer: false
+    explanation: If it were, the slope along $(1, 1)$ would be the sum of the other two, because the derivative is linear.
+      But $0 + 0 \ne 1$. Such functions exist, for example $\frac{2x^2y}{x^2 + y^2}$ with the value $0$ at $0$. It has a
+      slope in every direction.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.slopes_that_do_not_fit
+      scope: To be written.
+- name: rules
+  title: Chains and products
+  show: 4
+  place: after "[The inverse of a map](/atom/ana.linearise.eg-inverse)"
+  note: '*Who acts first?* For a chain follow the step through the machines, one after the other. In a product give each
+    factor its turn and leave the others where they stand. Exchange factors only if you know that they commute.'
+  items:
+  - id: dev.ana.linearise.derivative.step-that-vanished/through-two-machines
+    marks: {purpose: use-the-chain-rule, capability: apply, about: [ana.linearise.chain], needs: [], world: numbers, load: 2,
+      belief: In the chain rule one multiplies two numbers.}
+    form: numbers
+    question: A point moves in the plane and is at $(t^2, t^3)$ at the time $t$. The temperature at the point $(1, 1)$ has
+      the derivative that takes a step $(h, k)$ to $4h - k$. How large are the two entries of the velocity at the time $1$?
+      How fast does the temperature at the moving point change at this time?
+    rows:
+    - first entry
+    - second entry
+    - temperature
+    answer:
+    - 2
+    - 3
+    - 5
+    explanation: The velocity is $(2t, 3t^2)$, at the time $1$ it is $(2, 3)$. A short time $s$ becomes the step $s \cdot
+      (2, 3)$, up to a small error, and this becomes the change $s\,(4 \cdot 2 - 3) = 5s$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.through_two_machines
+      scope: To be written.
+  - id: dev.ana.linearise.derivative.step-that-vanished/the-cube
+    marks: {purpose: keep-the-order-in-a-product, capability: recognise, about: [ana.linearise.product, ana.linearise.eg-square],
+      needs: [], world: numbers, load: 2, belief: For matrices the rule for the slope of a cube is the same as for numbers.}
+    form: choice
+    question: Let $f(A) = A^3$ for square matrices with $n \ge 2$ rows. Which map is the derivative of $f$ at $A$, for *every*
+      such $A$?
+    options:
+    - $H \mapsto 3A^2H$
+    - $H \mapsto 3HA^2$
+    - $H \mapsto A^2H + AHA + HA^2$
+    - $H \mapsto A^2H + HA^2$
+    notes:
+    - Do $A$ and $H$ commute?
+    - Do $A$ and $H$ commute?
+    - ''
+    - How many factors can have their turn?
+    answer: 2
+    explanation: 'In $(A + H)^3$ exactly three terms contain $H$ once: $HAA$, $AHA$ and $AAH$. If $A$ and $H$ commute, their
+      sum is $3A^2H$. In general it is neither $3A^2H$ nor $3HA^2$, for example not for $A = \begin{pmatrix}1 & 0\\0 & 0\end{pmatrix}$
+      and $H = \begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$, where it is $H$, while $3A^2H = 3H$ and $3HA^2 = 0$. (For more
+      rows fill up with zeros.)'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.the_cube
+      scope: To be written.
+  - id: dev.ana.linearise.derivative.step-that-vanished/the-inverse
+    marks: {purpose: differentiate-an-inverse, capability: apply, about: [ana.linearise.eg-inverse], needs: [], world: numbers,
+      load: 3, belief: 'The derivative of the inverse is minus the step, divided by the square, and the sides do not matter.'}
+    form: numbers
+    question: Let $f(A) = A^{-1}$ for invertible matrices with two rows and two columns. Find the derivative of $f$ at $A
+      = \begin{pmatrix}2 & 0\\0 & 1\end{pmatrix}$, applied to the step $H = \begin{pmatrix}4 & 4\\0 & 3\end{pmatrix}$.
+    rows:
+    - first row, first entry
+    - first row, second entry
+    - second row, first entry
+    - second row, second entry
+    answer:
+    - -1
+    - -2
+    - 0
+    - -3
+    explanation: It is $-A^{-1}HA^{-1}$ with $A^{-1} = \begin{pmatrix}\frac12 & 0\\0 & 1\end{pmatrix}$. The factor on the
+      left halves the first row of $H$, the one on the right halves the first column. So the entries are $-\frac44$, $-\frac42$,
+      $0$ and $-3$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.the_inverse
+      scope: To be written.
+  - id: dev.ana.linearise.derivative.step-that-vanished/when-twice
+    marks: {purpose: when-the-old-rule-returns, capability: apply, about: [ana.linearise.eg-square], needs: [], world: numbers,
+      load: 2, belief: The rule 2AH holds for all diagonal matrices.}
+    form: choice
+    many: true
+    question: For which matrices $A$ with two rows and two columns is $AH + HA = 2AH$ for *every* $H$ of this size?
+    options:
+    - $\begin{pmatrix}1 & 0\\0 & 1\end{pmatrix}$
+    - $\begin{pmatrix}5 & 0\\0 & 5\end{pmatrix}$
+    - $\begin{pmatrix}1 & 0\\0 & 2\end{pmatrix}$
+    - $\begin{pmatrix}0 & 1\\1 & 0\end{pmatrix}$
+    notes:
+    - ''
+    - ''
+    - Try $H = \begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$.
+    - Try $H = \begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$.
+    answer:
+    - 0
+    - 1
+    explanation: It says that $HA = AH$ for every $H$. Multiples of $1$ commute with every $H$. The matrix $\begin{pmatrix}1
+      & 0\\0 & 2\end{pmatrix}$ does not commute with $\begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$, and neither does $\begin{pmatrix}0
+      & 1\\1 & 0\end{pmatrix}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StepThatVanished.lean
+      declaration: Arche.Drills.Items.StepThatVanished.when_twice
+      scope: To be written.

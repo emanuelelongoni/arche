@@ -1458,3 +1458,33 @@ with Fig("touch", 170) as f:
     f.arrow(cx, cy, cx + 0.45 * r * k, cy - r * k, cut=(0, 0))
     f.dot(cx + 0.45 * r, cy - r, "x", 3.2); f.dot(cx, cy, "a", 2.6)
     f.text(cx + 0.45 * r * k + 8, cy - r * k + 6, "_x_", "start"); f.text(cx + 118, cy - r + 16, "_f_ = 1", "end", 12)
+
+
+# ---------------------------------------------------------------- What takes the place of the slope?
+reading("dev.ana.linearise.derivative.step-that-vanished")
+
+# A net of squares, its image under the complex square, and in red the image under the linear approximation.
+with Fig("grid", 150) as f:
+    a, s, n = complex(1.0, 0.55), 0.11, 2
+    A = lambda z: (52 + 150 * (z - a).real, 82 - 150 * (z - a).imag)
+    B = lambda w: (182 + 88 * (w - a * a).real, 82 - 88 * (w - a * a).imag)
+    rng = range(-n, n + 1)
+    for i in rng:
+        f.line(*A(a + complex(i, -n) * s), *A(a + complex(i, n) * s)); f.line(*A(a + complex(-n, i) * s), *A(a + complex(n, i) * s))
+        for g in (lambda u: complex(i, u), lambda u: complex(u, i)):
+            pts = [B((a + g(-n + 2 * n * k / 24) * s) ** 2) for k in range(25)]
+            f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l")
+            L = lambda h: B(a * a + 2 * a * h)
+            f.line(*L(g(-n) * s), *L(g(n) * s), "x")
+    f.dot(*A(a), "a", 2.8); f.dot(*B(a * a), "a", 2.8)
+    f.arrow(88, 24, 134, 24, bend=-8, cut=(0, 0)); f.text(111, 14, "_f_", "middle", 12)
+
+# The wall over the parabola and lines through 0.
+with Fig("ridge", 150) as f:
+    X, Y = (lambda x: 128 + 76 * x), (lambda y: 130 - 76 * y)
+    f.line(X(-1.5), Y(0), X(1.5), Y(0), "h")
+    curve(f, lambda x: x * x, X, Y, -1.25, 1.25, "x")
+    for m in (1.0, 0.6, 0.3):
+        f.line(X(-0.2 / max(m, .5)), Y(-0.2 * m / max(m, .5)), X(1.3), Y(1.3 * m), "l")
+        f.dot(X(m), Y(m * m), "a", 3)
+    f.raw(f'<circle cx="{n1(X(0))}" cy="{n1(Y(0))}" r="3.4" class="x" fill="none"/>')

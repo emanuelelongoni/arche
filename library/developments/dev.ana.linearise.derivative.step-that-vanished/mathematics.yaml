@@ -1,0 +1,95 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening, the mirror S
+  claim: >
+    S = diag(1, -1): S^2 = 1; (S + H)^2 = 1.0001 times 1 for H with 0.01 off the diagonal; for H with only the entry 0.01
+    in the first row and first column (S + H)^2 = 1 + diag(0.0201, 0). SH + HS = diag(2p, -2s) for H = (p q; r s); it is
+    0 exactly for p = s = 0. No matrix M satisfies MH = SH + HS for all H.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim1.lean
+    declaration: Arche.Developments.StepThatVanished.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Sort by size'''
+  claim: >
+    Square matrices of size n >= 1 with any norm: f(A) = A^2 has at A the derivative H -> AH + HA in the sense of the block.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim2.lean
+    declaration: Arche.Developments.StepThatVanished.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Is it enough to look along lines?'''
+  claim: >
+    If f is differentiable at a with derivative A (open U, normed spaces), then (f(a + tv) - f(a))/t -> Av for every v;
+    so the derivative is unique. The function that is 1 on y = x^2 without the origin and 0 elsewhere: every line through
+    0 meets the wall in at most one point; all slopes along lines at 0 are 0; f is not continuous at 0; so the statement
+    of the block is false.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim3.lean
+    declaration: Arche.Developments.StepThatVanished.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Exercise 'The rule in one line, and its reason'
+  claim: >
+    The chain rule for maps between open sets of normed spaces, by the page's two errors Br(h) and s(k), with |k| <= (|A|
+    + 1)|h| for small h.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim4.lean
+    declaration: Arche.Developments.StepThatVanished.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Products keep their order'''
+  claim: >
+    A bilinear map with |b(x, y)| <= C|x||y| is differentiable at (x, y) with derivative (h, k) -> b(h, y) + b(x, k); with
+    the chain rule the product rule of the block. The derivative of A^3 is H -> HAA + AHA + AAH.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim5.lean
+    declaration: Arche.Developments.StepThatVanished.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Products keep their order'', the inverse'
+  claim: >
+    On a Banach algebra of bounded linear maps of a Banach space not {0} (in particular square matrices): (A + H)^-1 - A^-1
+    + A^-1 H A^-1 = (A^-1 - (A + H)^-1) H A^-1 if A and A + H are invertible; so the inverse has at each invertible A the
+    derivative H -> -A^-1 H A^-1. If only differentiability is assumed, the product rule gives the same formula.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim6.lean
+    declaration: Arche.Developments.StepThatVanished.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'The slope of a length', 1 and 2
+  claim: >
+    The norm of a real normed space not {0} is not differentiable at 0. In a real inner product space |x| has at a != 0
+    the derivative h -> <a, h>/|a|, which is 0 exactly for h at a right angle to a.
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim7.lean
+    declaration: Arche.Developments.StepThatVanished.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'The slope of a length', 3 and 4
+  claim: >
+    max(|x|, |y|) on the plane is differentiable exactly at the points with |x| != |y|. The points of length 1 without a
+    derivative are the four corners (1,1), (1,-1), (-1,1), (-1,-1).
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim8.lean
+    declaration: Arche.Developments.StepThatVanished.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'Chords in a table'
+  claim: >
+    X^m on square matrices, m >= 1: derivative H -> sum over j < m of A^j H A^(m-1-j). For A = diag(a_1, ..., a_n) the entry
+    (i, k) is h_ik times m a_i^(m-1) if a_i = a_k and (a_i^m - a_k^m)/(a_i - a_k) if not. For m = 2 some H != 0 goes to
+    0 exactly if a_i + a_k = 0 for some i, k (i = k allowed).
+  lean:
+    path: lean/Arche/Developments/StepThatVanished/Claim9.lean
+    declaration: Arche.Developments.StepThatVanished.Claim9.certificate
+    scope: To be written.
+    status: open

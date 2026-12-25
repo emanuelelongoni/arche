@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Calculate as in school"
+  claim: In the 10-adic integers the number with all digits 9 plus 1 is 0. The number whose last digit is 7 and whose other digits are all 6 satisfies 3x
+    = 1, and it is the only one. No 10-adic integer x satisfies 2x = 1. The remainders modulo g^n of a sum and of a product of integers depend only on the
+    remainders of the two integers modulo g^n.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim1.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Conversely" after the box on units, and the margin note on 1/3'
+  claim: Let p be a prime. For all integers a, b with b not divisible by p there is exactly one p-adic integer x with b x = a. For p = 5, b = 3, a = 1 the
+    digits are 2, then 3, 1, 3, 1, ... For every such x the digits repeat from some place on.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim2.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"A number that is its own square": pairs'
+  claim: The map that sends a 10-adic integer to the pair of its systems of remainders modulo the powers of 2 and modulo the powers of 5 is a bijection
+    from the 10-adic integers to the pairs of a 2-adic and a 5-adic integer, it respects sums and products, and e = ...90625 (e_n = 1 modulo 2^n and 0 modulo
+    5^n) goes to (1, 0) and 1 - e to (0, 1). The last five digits of e are 90625 and those of 1 - e are 09376. 5^2 = 25, 25^2 = 625, 625^2 = 390625, 90625^2
+    = 8212890625.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim3.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"What is small here?"'
+  claim: 'For p-adic integers x, y (p prime) with |x| = p^(-v), v the number of zeros at the right end, |0| = 0: |xy| = |x||y|, |x + y| <= max(|x|, |y|),
+    a finite sum of numbers of size at most eps has a size at most eps. |x - y| <= p^(-n) if and only if x and y have the same last n digits. The powers
+    p^n tend to 0. For p = 5 the sums 4 + 4*5 + ... + 4*5^(n-1) tend to -1.'
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim4.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"An equation that the fractions cannot solve"'
+  claim: If r is an integer, n >= 1 and r^2 = 2 modulo 7^n, there is exactly one t in 0, ..., 6 with (r + 7^n t)^2 = 2 modulo 7^(n+1). The 7-adic integers
+    with x^2 = 2 are exactly two, x and -x; x has the remainders 3, 10, 108, 2166, 4567 modulo 7, ..., 7^5 and the digits 3, 1, 2, 6, 1 (from the right),
+    and -x has the digits 4, 5, 4, 0, 5. No 7-adic integer has the square 3.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim5.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"Two ways to fill the holes"'
+  claim: No fraction x has x^2 = 2. For a sequence of integers c_0, c_1, ... with c_{n+1} = c_n modulo 7^{n+1} and c_n^2 = 2 modulo 7^{n+1} (such as 3,
+    10, 108, 2166, ...) there is no fraction q with |c_n - q|_7 tending to 0, but |c_n - c_m|_7 <= 7^(-min(n,m)-1). For every prime p and x in Q_p with
+    x not 0 there are an integer k >= 0 and a p-adic integer y with p^k x = y. A sequence of integers that is a Cauchy sequence for | |_p has, for each
+    n, remainders modulo p^n that are constant from some place on.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim6.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: The table, the margin note on order
+  claim: There is no linear order on the ring Z_7 for which sums and products of positive elements are positive (no ordered ring structure), and -6 is a
+    square in Z_7. Different sequences of digits give different g-adic integers.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim7.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: The problem "Which numbers are their own squares?"
+  claim: Exactly four 10-adic integers x satisfy x^2 = x, namely 0, 1, e and 1 - e, where e = 1 modulo 2^n and 0 modulo 5^n for all n. For a prime p exactly
+    two p-adic integers satisfy x^2 = x.
+  lean:
+    path: lean/Arche/Developments/DigitsToTheLeft/Claim8.lean
+    declaration: Arche.Developments.DigitsToTheLeft.Claim8.certificate
+    scope: To be written.
+    status: open

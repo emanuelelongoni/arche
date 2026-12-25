@@ -48,3 +48,11 @@ steps:
 - id: s2
   output: If (b) holds, then $K$ is compact.
   title: From ideals to compactness
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Induction.lean
+  declaration: Arche.Lessons.Next.N4Finite.Induction.compact_iff_induction
+  scope: 'For every subset K of a topological space: K is compact exactly if every ideal of subsets of X that contains
+    an open set around each point of K contains K. Step 1 takes finitely many of the chosen sets and unites them
+    one after another; Step 2 uses the ideal of the sets covered by finitely many members. Compactness is Mathlib''s
+    IsCompact, and compact_as_space proves that it is the covering property of K as a space of its own. The remark
+    that Step 1 needs no choice is not formalised.'

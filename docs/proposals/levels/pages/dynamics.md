@@ -57,7 +57,7 @@ In a finite set every point walks a tail once and then a cycle for ever. In a co
    - *Needs* [What can be said with distances alone?](analysis.md#nearness): Distance, convergence and continuous maps.
    - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness): Closed sets.
    - *Needs* [What is missing between the fractions?](analysis.md#line-gaps): A sequence of numbers that falls and stays above a bound has a limit.
-   - *Needs* [Which spaces are small, if one can measure?](topology.md#compact): In a compact metric space every sequence has a convergent subsequence.
+   - *Needs* [What does compactness mean for a distance?](topology.md#compact): In a compact metric space every sequence has a convergent subsequence.
    - *Helped by* [When does repeating a step lead to a solution?](analysis.md#contraction): There every orbit converges, because the steps shrink like a geometric series.
    - *Helped by* [How can one see whether an infinite sum has a value?](analysis.md#series): Why $1+\frac12+\frac13+\cdots$ grows beyond every bound.
    - *Leads to* [How can one know the end without following the way?](#first-orbits): The limit set exists, but how does one find it?
@@ -239,7 +239,7 @@ Symbols, entropy, stretching.
 
 1. **How are boxes counted?** 3 atoms.
 2. **What does self-similarity give?** 4 atoms.
-   - *Needs, traced:* [Which spaces are small, if one can measure?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
 
 <a id="lattices-flow"></a>
 

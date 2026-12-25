@@ -24,7 +24,7 @@ references: []
 requires:
 - atom: top.tube.projection
   capability: recognise
-  reason: With a bounded unknown the projection of a closed set is closed, and here one sees it.
+  reason: With an unknown from a compact interval the projection of a closed set is closed, and here one sees it.
 relations:
 - relation: illuminates
   target: top.tube.unrestricted
@@ -34,3 +34,10 @@ parts:
   title: A bounded unknown
 - id: an-unknown-between-open-ends
   title: An unknown between open ends
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Tube.lean
+  declaration: Arche.Lessons.Next.N4Finite.Tube.runaway
+  scope: 'All three sections: ax = 1 is closed in the plane and its projection is the set of a different from 0,
+    which is not closed; for a = 1/10, 1/100, ... the only solutions are 10, 100, ..., which are unbounded, and
+    a = 0 has none; for x in [-10,10] the parameters are |a| >= 1/10, a closed and strictly smaller set; for x in
+    (-10,10) they are |a| > 1/10, not closed, and the solutions tend to 10 as a tends to 1/10 from the right.'

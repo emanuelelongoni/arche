@@ -847,7 +847,7 @@ Linear algebra with limits.
 ### What goes wrong in infinitely many dimensions?
 
 1. **What is no longer compact?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which spaces are small, if one can measure?](topology.md#compact) · [Why is a product of compact spaces compact, and what does it cost?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does compactness mean for a distance?](topology.md#compact) · [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [In how many ways can one say that the line has no gaps?](#line-gaps)
 2. **What does completeness force on a family of operators?** 3 atoms.
    - *Needs, traced:* [What exists because most things are like it?](topology.md#baire)
 3. **Are there enough continuous linear measurements?** 8 atoms.
@@ -872,7 +872,7 @@ Linear algebra with limits.
 1. **Why is a spectrum never empty?** 4 atoms.
    - *Needs, traced:* [What can go wrong?](#fourier-converge) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
 2. **What is a function of an operator?** 3 atoms.
-   - *Needs, traced:* [Why is a product of compact spaces compact, and what does it cost?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)

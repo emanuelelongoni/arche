@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  In Step 1 two neighbourhoods of $z$ are intersected. For infinitely many this would fail, and here compactness is needed.
+  In Step 1 two neighbourhoods of $z$ are intersected. An intersection of infinitely many neighbourhoods need not be one, and here compactness is needed.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -55,3 +55,9 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Tube.lean
+  declaration: Arche.Lessons.Next.N4Finite.Tube.tube
+  scope: The full statement for arbitrary spaces X and Z, a compact subset K of X, the empty one included, and an
+    open set of the product. The proof shows that the good sets form an ideal, takes an open rectangle around each
+    point, and applies compact_iff_induction. The remark on infinitely many neighbourhoods is not formalised.

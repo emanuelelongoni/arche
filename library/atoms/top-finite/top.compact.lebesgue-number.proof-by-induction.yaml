@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The set $B(x,2r)$ itself need not be good, because a point near its rim has little room. This is why the ball is halved. The proof uses no sequences.
+  Step 2 does not show that $B(x,2r)$ is good, because a point near its rim may have little room in $U$. This is why the ball is halved. In a space that is not compact the larger ball need not be good. Cover $\mathbb R\setminus\{0\}$ by its two halves and take the ball of radius $1$ around $1$. The proof uses no sequences.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -55,3 +55,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/Induction.lean
+  declaration: Arche.Lessons.Next.N4Finite.Induction.lebesgue_number
+  scope: 'For every family of open sets that covers a compact metric space, the empty space included, one positive
+    radius serves for all points. The proof follows the three steps: the good sets form an ideal, half a ball is
+    good by the triangle inequality, and the induction principle of compact_iff_induction gives the whole space.
+    The example of the remarks, the line without 0 covered by its two halves, is whole_ball_not_good.'

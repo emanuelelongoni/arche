@@ -448,3 +448,6 @@ import Arche.Drills.Claims.RankNullityPageB
 import Arche.Drills.Items.QuotientPage
 import Arche.Drills.Claims.QuotientPageA
 import Arche.Drills.Claims.QuotientPageB
+import Arche.Drills.Items.EigenvaluePage
+import Arche.Drills.Claims.EigenvaluePageA
+import Arche.Drills.Claims.EigenvaluePageB

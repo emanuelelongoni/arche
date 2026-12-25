@@ -772,3 +772,27 @@ with Fig("twopairs", 190) as f:
         f.line(*at(0, 0), *p, "h"); f.line(*at(0, 0), *q, "h"); f.line(*p, *r, "h"); f.line(*q, *r, "h")
         for z in (p, q, r):
             f.dot(*z, c, 4.2)
+
+# x = (1 - k) / ((1 - k)^2 - 4), the first coordinate of the solution of (A - k)v = (1, 0) for A = (1 2; 2 1).
+with Fig("knob", 200) as f:
+    px, py = lambda k: 128 + 26 * (k - 1), lambda x: 96 - 30 * x
+    f.path(f"M8 {py(0)}H248", "l")
+    for k in (-1, 3):
+        f.path(f"M{px(k)} 10V182", "h"); f.text(px(k), 196, "−1" if k < 0 else "3", size=13)
+    val = lambda k: (1 - k) / ((1 - k) ** 2 - 4)
+    for a, b in ((-3.5, -1), (-1, 3), (3, 5.5)):
+        ks = [a + (b - a) * i / 400 for i in range(401)]
+        pts = [(px(k), py(val(k))) for k in ks if abs((1 - k) ** 2 - 4) > 1e-9 and abs(val(k)) < 2.8]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "x")
+    f.dot(px(0), py(val(0)), "a", 4); f.text(px(0) - 2, py(val(0)) + 18, "0", size=13)
+    f.text(244, 88, "_λ_", "end")
+
+# The five complex numbers with the fifth power 1.
+with Fig("fiveroots", 176) as f:
+    ox, oy, R = 128, 88, 62
+    f.path("M34 88H222", "h"); f.path("M128 6V170", "h")
+    f.raw(f'<circle class="l" cx="{ox}" cy="{oy}" r="{R}" fill="none"/>')
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        f.dot(ox + R * math.cos(a), oy - R * math.sin(a), "b" if i == 0 else "a")
+    f.text(ox + R + 10, oy - 8, "1", "start", 13)

@@ -286,3 +286,65 @@ with Fig("three", 256) as f:
         f.raw(f'<path class="wash" style="fill:currentColor;fill-opacity:{tone[r]};stroke:none" d="{d[r]}"/>')
     for z in roots:
         f.dot(128 + 80 * z.real, 128 - 80 * z.imag, "a", 4)
+
+
+# ---------------------------------------------------------------- When does a law of change fix the future?
+reading("dev.ana.contract.picard.one-future")
+
+# Solutions of x' = -x and of h' = -2 sqrt(h).
+with Fig("kitchen", 236) as f:
+    X = lambda t: 26 + 62 * t
+    for base, start, g in ((104, (.25, .5, .75, 1.0), lambda a, t: a * math.exp(-t)),
+                           (214, (.16, .36, .64, 1.0), lambda a, t: max(a ** .5 - t / 1.6, 0) ** 2)):
+        Y = lambda v, b=base: b - 84 * v
+        f.line(X(0), base, 244, base, "h"); f.line(X(0), base, X(0), base - 92, "h")
+        for a in start:
+            curve(f, lambda t, a=a: g(a, t), X, Y, 0, 3.4)
+            f.dot(X(0), Y(a), "a", 3.2)
+    f.text(238, 30, "tea", "end", 13); f.text(238, 142, "bucket", "end", 13)
+
+# h = 0 up to the time c, then (t - c)^2.
+with Fig("wait", 132) as f:
+    X, Y = (lambda t: 24 + 60 * t), (lambda v: 106 - 84 * v)
+    f.line(X(0), Y(0), 246, Y(0), "l")
+    for c in (0, .8, 1.6, 2.4):
+        curve(f, lambda t, c=c: (t - c) ** 2, X, Y, c, c + 1.08)
+        f.dot(X(c), Y(0), "a", 3.4)
+    f.text(X(1.6), 126, "_c_"); f.text(X(0), 126, "0")
+
+with Fig("hump", 128) as f:
+    v = [10.0 ** k / math.factorial(k) for k in range(31)]
+    assert max(v) < 2800 and v[24] > 1 > v[25]
+    for k, w in enumerate(v):
+        f.box(18 + 7.4 * k, 104 - 92 * w / max(v), 5, max(92 * w / max(v), .5), "wash", r=0)
+    f.line(14, 104, 250, 104, "h")
+    for k in (0, 10, 20, 30):
+        f.text(20.5 + 7.4 * k, 122, str(k), size=12)
+
+# A film with speed at most M in the box of radius r.
+with Fig("cone", 160) as f:
+    x0, y0, r, h = 34, 78, 58, 150
+    f.box(x0, y0 - r, h + 44, 2 * r, "h", r=0)
+    f.line(x0, y0, x0 + h, y0 - r); f.line(x0, y0, x0 + h, y0 + r); f.line(x0 + h, y0 - r, x0 + h, y0 + r, "h")
+    M = r / h
+    g = lambda t: 26 * math.sin(t / 42) * .55 + .04 * t
+    assert all(abs(g(t + 1) - g(t)) <= M for t in range(h))
+    curve(f, lambda t: g(t), lambda t: x0 + t, lambda v: y0 - v, 0, h)
+    f.dot(x0, y0, "a", 4); f.text(x0 - 14, y0 + 5, "_p_"); f.text(x0 + h, y0 + r + 19, "_r_/_M_")
+    f.line(x0 + h + 52, y0 - r, x0 + h + 52, y0, "h"); f.line(x0 + h + 48, y0, x0 + h + 56, y0, "h"); f.line(x0 + h + 48, y0 - r, x0 + h + 56, y0 - r, "h"); f.text(x0 + h + 64, y0 - r / 2 + 5, "_r_")
+
+with Fig("swing", 236) as f:
+    X, Y = (lambda t: 24 + 33 * t), (lambda v: 48 - 34 * v)
+    f.line(X(0), Y(0), 246, Y(0), "h")
+    curve(f, math.sin, X, Y, 0, 6.6); curve(f, lambda t: -math.sin(t), X, Y, 0, 6.6, "h"); f.dot(X(.6), Y(math.sin(.6)), "a", 4); f.dot(X(.6), Y(-math.sin(.6)), "b", 4)
+    for t in (0, math.pi, 2 * math.pi):
+        f.dot(X(t), Y(0), "c", 3.6)
+    cx, cy, R = 128, 164, 52
+    f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="{R}"/>')
+    f.line(cx - R - 22, cy, cx + R + 22, cy, "h"); f.line(cx, cy - R - 14, cx, cy + R + 14, "h")
+    for s, k in ((1, "a"), (-1, "b")):
+        P = lambda t: (cx + R * s * math.sin(t), cy - R * s * math.cos(t))
+        f.dot(*P(.6), k, 4.6)
+        a, b = P(.75), P(1.25)
+        f.arrow(*a, *b, bend=-7 , cut=(1, 1))
+    f.text(cx + R + 32, cy + 5, "_x_"); f.text(cx + 12, cy - R - 8, "_v_"); f.text(248, 62, "_t_", "end")

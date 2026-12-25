@@ -47,3 +47,10 @@ steps:
   title: No point below the line
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Exponential.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Exponential.exponential
+  scope: Both (a) and (b), with (a) as the case k = 1 of (b). As in the prose, Legendre's formula with the terms
+    j <= k gives m = v(n!) = p^(k-1) + ... + p + 1, which is prime to p, and v(i!) <= m i / n by leaving out the
+    rounding in each term (written after multiplication by n = p^k); then the certified criterion of ring.factoring.one-edge
+    is applied. Legendre's formula is cited from Mathlib. The remark on Schur's theorem for every n is not formalised.

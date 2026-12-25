@@ -45,3 +45,12 @@ steps:
 - id: s3
   output: The polynomial $f=2X^2+2X+3$ is irreducible in $D[X]$.
   title: The quadratic polynomial does not factor in the ring
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/GaussConverse.lean
+  declaration: Arche.Lessons.Next.N1Factoring.GaussConverse.gauss_converse
+  scope: 'The equivalence of (a) and (b) in every domain with factorisations, by the two lines qX + a and qX + b;
+    that (b) implies (a), and that factorisations into primes give unique factorisation, are cited from Mathlib
+    as the prose cites them. For the example D = Z[i sqrt 5], modelled as pairs a + bw with w^2 = -5: factorisations
+    exist by induction on the norm, (a) and (b) both fail, the two polynomials are primitive with the stated product,
+    2X^2 + 2X + 3 is irreducible in D[X], and over every field of fractions of D it is a product of two linear polynomials.
+    That it has no zero in D is shown from (2x + 1)^2 = w^2, not in the complex numbers.'

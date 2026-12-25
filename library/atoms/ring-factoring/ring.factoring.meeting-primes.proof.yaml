@@ -60,3 +60,12 @@ hypotheses:
   used_in:
   - s2
   note: Let $f=2X+1$ and $g=2X+3$. Then $\operatorname{Res}(f,g)=4$, but modulo $2$ both are the constant $1$.
+lean:
+  path: lean/Arche/Lessons/Next/N1Factoring/Meeting.lean
+  declaration: Arche.Lessons.Next.N1Factoring.Meeting.meetingPrimes
+  scope: 'All three parts and the example. The resultant is defined in the file as the determinant of the matrix
+    of (u,v) ↦ uf+vg in the bases of ring.roots.resultant, and is proved equal to Mathlib''s resultant, so that
+    the earlier certificates of ring.roots.resultant (parts (a) and (b)) and ring.splitting.common apply. The steps
+    are those of the prose: a column of the adjugate matrix, the matrix reduced modulo p, a complex root of a common
+    factor, and the 2×2 determinant 5 of the multiplication on the remainders, computed over the rational numbers.
+    In (b) the existing field is found in the lowest universe of Lean; (a) holds for fields in every universe.'

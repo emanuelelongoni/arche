@@ -31,5 +31,21 @@ import Arche.Lessons.Next.N1Circle.Primes
 import Arche.Lessons.Next.N1Circle.Quadratic
 import Arche.Lessons.Next.N1Circle.Sphere
 import Arche.Lessons.Next.N1Circle.Zeros
+import Arche.Lessons.Next.N1Factoring.Capelli
+import Arche.Lessons.Next.N1Factoring.Count
+import Arche.Lessons.Next.N1Factoring.Digits
+import Arche.Lessons.Next.N1Factoring.Exponential
+import Arche.Lessons.Next.N1Factoring.GaussConverse
+import Arche.Lessons.Next.N1Factoring.Meeting
+import Arche.Lessons.Next.N1Factoring.OddSquares
+import Arche.Lessons.Next.N1Factoring.OneEdge
+import Arche.Lessons.Next.N1Factoring.OnePiece
+import Arche.Lessons.Next.N1Factoring.Patterns
+import Arche.Lessons.Next.N1Factoring.Quartic
+import Arche.Lessons.Next.N1Factoring.Unity
+import Arche.Lessons.Next.N1Factoring.Values
+import Arche.Lessons.Next.N1Factoring.Weights
+import Arche.Lessons.Next.N1Factoring.XItself
+import Arche.Lessons.Next.N1Factoring.ZeroDerivative
 
 -- Certificates of lane n1 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n1` writes the imports.

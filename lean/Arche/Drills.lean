@@ -295,6 +295,8 @@ import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
+import Arche.Drills.Items.OneAfterAnother
+import Arche.Drills.Items.ThereAndBack
 import Arche.Drills.Items.TheWayBack
 import Arche.Drills.Items.QuestionsAtADistance
 import Arche.Drills.Items.WhichKeys

@@ -1,0 +1,66 @@
+id: cat.sides.both.proof
+kind: proof
+cluster: cat-sides
+status: draft
+title: The smallest member around one point gives the arrows
+gist: The arrows from a point lead to the elements that lie in every member around it.
+body: |-
+  *The argument*
+
+  *Step 1.* The first sentence of (a) holds. Let all infima of subsets of $S$ lie in $S$. For $x\in L$ let $c$ be the infimum of all $s\in S$ with $x\le s$. Then $c\in S$, and $x\le c$, since $x$ is a lower bound of these $s$. So $c$ is the least element of $S$ that is at least $x$. Conversely let $T\subseteq S$, let $m$ be its infimum in $L$, and let $c$ be the least element of $S$ with $m\le c$. Every $t\in T$ is in $S$ and at least $m$, so $c\le t$. Hence $c\le m$, and $m=c\in S$.
+
+  *Step 2.* The second sentence of (a) is the first for the lattice with the order turned round.
+
+  *Step 3.* For $x\in X$ let $N(x)$ be the smallest member of $S$ that contains $x$, and let $x\to y$ mean $y\in N(x)$. This relation is reflexive. It is transitive: if $y\in N(x)$, then $N(x)$ is a member that contains $y$, so $N(y)\subseteq N(x)$.
+
+  *Step 4.* The members of $S$ are exactly the sets that cannot be left along arrows. If $A\in S$ and $x\in A$, then $N(x)\subseteq A$, so all $y$ with $x\to y$ are in $A$. Conversely, let $A$ be a set that cannot be left. Then $N(x)\subseteq A$ for all $x\in A$, so $A$ is the union of these $N(x)$. By (a) for the second kind of approximation, $A\in S$.
+
+  *Step 5.* If a reflexive and transitive relation $\to$ is given, the family $S$ of the sets that cannot be left has both kinds of approximations. Intersections and unions of such sets are such sets, also of none, so (a) applies.
+
+  *Step 6.* The approximations are as described, and the relation is unique. The set of all $y$ with $a\to y$ for some $a\in A$ contains $A$, since the relation is reflexive, and it cannot be left, since the relation is transitive. Every member around $A$ contains it. For $A=\{x\}$ this shows that $x\to y$ holds exactly if $y$ lies in every member that contains $x$. So the relation is determined by $S$. The set $B$ of all $x$ such that $x\to y$ implies $y\in A$ lies in $A$, by reflexivity. It cannot be left: if $x\in B$, $x\to x'$ and $x'\to y$, then $x\to y$ and $y\in A$. And if a member $C$ lies in $A$, then every $x\in C$ is in $B$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.sides.both
+requires:
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Infima and suprema of all subsets exist.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first sentence of (a) holds.
+  title: Approximation from above
+- id: s2
+  output: The second sentence of (a) is the first for the lattice with the order turned round.
+  title: Approximation from below
+  after:
+  - s1
+- id: s3
+  output: For $x\in X$ let $N(x)$ be the smallest member of $S$ that contains $x$, and let $x\to y$ mean $y\in N(x)$.
+  title: The arrows
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The members of $S$ are exactly the sets that cannot be left along arrows.
+  title: The members
+  after:
+  - s3
+- id: s5
+  output: If a reflexive and transitive relation $\to$ is given, the family $S$ of the sets that cannot be left
+    has both kinds of approximations.
+  title: From arrows to a family
+- id: s6
+  output: The approximations are as described, and the relation is unique.
+  title: One relation, and the two approximations
+  after:
+  - s5
+hypotheses:
+- hypothesis: Both approximations exist.
+  used_in:
+  - s4
+  note: Intersections give the arrows, and unions show that there are no more members than these arrows allow.

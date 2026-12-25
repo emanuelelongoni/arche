@@ -1,0 +1,38 @@
+id: x.cat.sides.quantile.solution
+kind: solution
+cluster: cat-sides
+status: draft
+title: Two lines from the comparison
+gist: The set of all x that are large enough is closed from the left end because F is continuous from the right.
+body: |-
+  *The argument*
+
+  *Step 1.* For $0<u<1$ the set $S=\{x:u\le F(x)\}$ is the set of all $x\ge q$ for a real number $q$. It is not empty, because $F$ comes close to $1$, and it has a lower bound, because $F$ comes close to $0$ at $-\infty$. With $x$ it contains all larger numbers. Let $q$ be its infimum. All numbers $q+\frac1n$ lie in $S$, and $F(q)$ is the limit of the values $F(q+\frac1n)\ge u$. So $F(q)\ge u$ and $q\in S$. This proves (a) with $q(u)=q$.
+
+  *Step 2.* By (a) the event $q(U)\le x$ is the event $U\le F(x)$. Its probability is $F(x)$.
+
+  *Step 3.* For (c) let $F(x)=0$ for $x\le0$ and $F(x)=1$ for $x>0$. Then $\frac12\le F(x)$ means $x>0$, and there is no least such number. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.sides.quantile
+requires:
+- atom: cat.adjunction.posets
+  capability: compare
+  reason: The map q is the lower one of the two.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<u<1$ the set $S=\{x:u\le F(x)\}$ is the set of all $x\ge q$ for a real number $q$.
+  title: The least number
+- id: s2
+  output: By (a) the event $q(U)\le x$ is the event $U\le F(x)$.
+  title: The distribution
+  after:
+  - s1
+- id: s3
+  output: For (c) let $F(x)=0$ for $x\le0$ and $F(x)=1$ for $x>0$.
+  title: Without continuity

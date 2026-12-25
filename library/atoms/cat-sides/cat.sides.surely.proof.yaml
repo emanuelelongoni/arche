@@ -1,0 +1,50 @@
+id: cat.sides.surely.proof
+kind: proof
+cluster: cat-sides
+status: draft
+title: A law about sets counts the outcomes
+gist: If surely-one-or-the-other always means surely-one or surely-the-other, no state has two outcomes.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $R[A]\subseteq B\iff A\subseteq\Box B$. Both sides say that whenever $a\in A$ and $a\mathrel Ry$, then $y\in B$.
+
+  *Step 2.* For maps $F$ and $G$ as in (a) let $x\mathrel Ry$ mean $y\in F(\{x\})$. Then $F(A)\subseteq B$ if and only if $A\subseteq G(B)$, so if and only if $\{a\}\subseteq G(B)$ for all $a\in A$, so if and only if $F(\{a\})\subseteq B$ for all $a\in A$, so if and only if $R[A]\subseteq B$. This holds for all $B$, so $F(A)=R[A]$. By step 1 $A\subseteq G(B)\iff A\subseteq\Box B$ for all $A$, so $G(B)=\Box B$. The relation is unique, because $R[\{x\}]=F(\{x\})$ is the set of all $y$ with $x\mathrel Ry$.
+
+  *Step 3.* Condition 1 implies condition 2, and condition 2 implies condition 3. If each $x$ has exactly one outcome, then "all outcomes lie in $B$" and "some outcome lies in $B$" say the same. Now let $H(A)$ be the set of all $y$ such that every $x$ with $x\mathrel Ry$ lies in $A$. Then $\Diamond B\subseteq A\iff B\subseteq H(A)$, since both sides say that $x\mathrel Ry$ and $y\in B$ imply $x\in A$. If $\Box=\Diamond$, this is condition 3.
+
+  *Step 4.* Condition 3 implies condition 4. From $\varnothing\subseteq H(\varnothing)$ follows $\Box\varnothing\subseteq\varnothing$. For all $A$ we have $\Box(B\cup C)\subseteq A$ if and only if $B\subseteq H(A)$ and $C\subseteq H(A)$, so if and only if $\Box B\cup\Box C\subseteq A$. So the two sets are equal.
+
+  *Step 5.* Condition 4 implies condition 1. If $x$ had no outcome, then $x\in\Box\varnothing$, which is empty. If $x$ had two different outcomes $y$ and $y'$, then
+  $$x\in X=\Box Y=\Box\{y\}\cup\Box(Y\setminus\{y\}).$$
+  But $x\notin\Box\{y\}$ because of $y'$, and $x\notin\Box(Y\setminus\{y\})$ because of $y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.sides.surely
+requires:
+- atom: cat.adjunction.posets
+  capability: compare
+  reason: Lower adjoints keep unions, which is shown here by hand.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $R[A]\subseteq B\iff A\subseteq\Box B$.
+  title: The comparison
+- id: s2
+  output: For maps $F$ and $G$ as in (a) let $x\mathrel Ry$ mean $y\in F(\{x\})$.
+  title: Every pair comes from a relation
+  after:
+  - s1
+- id: s3
+  output: Condition 1 implies condition 2, and condition 2 implies condition 3.
+  title: Functions
+- id: s4
+  output: Condition 3 implies condition 4.
+  title: From the third condition to the fourth
+- id: s5
+  output: Condition 4 implies condition 1.
+  title: Exactly one outcome

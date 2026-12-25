@@ -1,0 +1,27 @@
+id: x.cat.partners.other-classes
+kind: problem
+cluster: cat-partners
+status: draft
+title: The freest group of a given kind
+gist: Repeat the construction for classes of groups that contain subgroups and products, and see it fail for finite
+  groups.
+body: |-
+  Let $\mathcal K$ be a class of groups that contains with a group all isomorphic groups and all subgroups, and that contains the product of each set of its members. A group $F$ in $\mathcal K$ with elements $x,y$ is called *free in $\mathcal K$ on two elements* if for every $H$ in $\mathcal K$ and all $g,h\in H$ there is exactly one homomorphism $F\to H$ with $x\mapsto g$ and $y\mapsto h$.
+
+  (a) Show that there is such a group.
+
+  (b) Find it for the class of all groups in which $z^2=e$ for all elements $z$. Do not use the product.
+
+  (c) Which condition fails for the class of finite groups? Show that in this class there is no such group.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.partners.free-without-words
+  capability: apply
+  reason: The construction and the proof are repeated.
+cue: named
+difficulty:
+- idea
+- coordination

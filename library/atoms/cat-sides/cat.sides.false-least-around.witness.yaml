@@ -1,0 +1,33 @@
+id: cat.sides.false-least-around.witness
+kind: witness
+cluster: cat-sides
+status: draft
+title: The open sets around a closed interval
+gist: From an open set around a closed interval one can always take away a point outside the interval.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $X$ be the real line and $S$ the family of the open sets. The union of all open sets inside a given set is open. So it is the greatest open set inside.
+
+  *Step 2.* There is no smallest open set around the interval $K$ of all $t$ with $0\le t\le1$. Let $U$ be open with $K\subseteq U$. Since $U$ contains an interval around $1$, it contains a point $t>1$. The set $U\setminus\{t\}$ is open, contains $K$ and is smaller than $U$.
+
+  *Step 3.* The infimum in the lattice of open sets of all open sets around $K$ is the greatest open set inside their intersection. The intersection is $K$, and the greatest open set inside is the set of all $t$ with $0<t<1$. It does not contain $K$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.sides.false-least-around
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X$ be the real line and $S$ the family of the open sets.
+  title: Greatest open sets inside
+- id: s2
+  output: There is no smallest open set around the interval $K$ of all $t$ with $0\le t\le1$.
+  title: No smallest open set around
+- id: s3
+  output: The infimum in the lattice of open sets of all open sets around $K$ is the greatest open set inside their
+    intersection.
+  title: Where the infimum is

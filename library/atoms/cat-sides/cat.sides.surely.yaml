@@ -1,0 +1,40 @@
+id: cat.sides.surely
+kind: statement
+cluster: cat-sides
+status: draft
+title: Surely and possibly
+gist: A relation lets one ask which states surely lead into a set and which possibly do, and the two questions agree
+  only for functions.
+body: |-
+  Let $R\subseteq X\times Y$ be a relation. Read $x\mathrel Ry$ as "$y$ can come out of $x$". For $A\subseteq X$ and $B\subseteq Y$ let
+
+  - $R[A]$ be the set of all $y$ with $a\mathrel Ry$ for some $a\in A$,
+  - $\Box B$ be the set of all $x$ such that every $y$ with $x\mathrel Ry$ lies in $B$,
+  - $\Diamond B$ be the set of all $x$ such that some $y$ with $x\mathrel Ry$ lies in $B$.
+
+  (a) We have $R[A]\subseteq B\iff A\subseteq\Box B$. If $F:\mathcal P(X)\to\mathcal P(Y)$ and $G:\mathcal P(Y)\to\mathcal P(X)$ are maps with $F(A)\subseteq B\iff A\subseteq G(B)$ for all $A$ and $B$, then there is exactly one relation $R$ with $F(A)=R[A]$ and $G(B)=\Box B$ for all $A$ and $B$.
+
+  (b) The following are equivalent.
+
+  1. $R$ is a function from $X$ to $Y$: for each $x$ there is exactly one $y$ with $x\mathrel Ry$.
+  2. $\Box B=\Diamond B$ for all $B\subseteq Y$.
+  3. There is a map $H:\mathcal P(X)\to\mathcal P(Y)$ with $\Box B\subseteq A\iff B\subseteq H(A)$ for all $A$ and $B$.
+  4. $\Box\varnothing=\varnothing$, and $\Box(B\cup C)=\Box B\cup\Box C$ for all $B,C\subseteq Y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.posets
+  capability: read
+  reason: The first question answers another map between sets of subsets.
+relations:
+- relation: illuminates
+  target: alg.closure.from-relation
+  reason: There the pairs of maps that reverse inclusions are found in tables.
+- relation: illuminates
+  target: logic.modal.frames
+  reason: There necessity is defined by the same formula, for a relation on one set.
+- relation: illuminates
+  target: cat.examples.preimages
+  reason: It describes the inverse images among all maps between sets of subsets.

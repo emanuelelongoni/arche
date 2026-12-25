@@ -1,0 +1,54 @@
+id: cat.sides.double-adjoint.proof
+kind: proof
+cluster: cat-sides
+status: draft
+title: Three equivalences and one negation
+gist: The comparison says when g is large, and its negation says when g is small.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $f$ has an upper adjoint if and only if for every integer $y$ the set $\{x:f(x)\le y\}$ has a greatest element. The set contains with $x$ all smaller integers, since $f$ is monotone. If it has the greatest element $g(y)$, then $f(x)\le y$ is equivalent to $x\le g(y)$, and $g$ is monotone. Such a set of integers has a greatest element if and only if it is neither empty nor everything. It is never empty if and only if $f$ takes arbitrarily small values, and never everything if and only if $f$ takes arbitrarily large ones. In this case $g(f(x))\ge x$, so $g$ takes arbitrarily large values. And $g(f(x)-1)<x$, since $f(x)\le f(x)-1$ is false, so $g$ takes arbitrarily small values. This proves (a).
+
+  *Step 2.* The upper adjoint of $g$ is $x\mapsto f(x+1)-1$. For integers $x,y$
+  $$g(y)\le x\iff\text{not }x+1\le g(y)\iff\text{not }f(x+1)\le y\iff y\le f(x+1)-1.$$
+  This proves (b).
+
+  *Step 3.* After $2k$ steps one has $x\mapsto f(x+k)-k$. For $k=1$ this is (b). If it is true for $k$, two more steps give $x\mapsto(f(x+1+k)-k)-1$. This map is $f$ if and only if $f(x+k)-k=f(x)$ for all $x$. $\blacksquare$
+
+  *Remarks*
+
+  For $f(x)=2x$ the steps give $\lfloor\frac y2\rfloor$, then $2x+1$, then $\lfloor\frac{y-1}2\rfloor$, then $2x+2$, and one never returns. For $f(x)=x+c$ one is back after two steps.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.sides.double-adjoint
+requires:
+- atom: cat.adjunction.posets
+  capability: compare
+  reason: The two sides of an adjunction are different.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $f$ has an upper adjoint if and only if for every integer $y$ the set $\{x:f(x)\le y\}$ has a
+    greatest element.
+  title: When an upper adjoint exists
+- id: s2
+  output: The upper adjoint of $g$ is $x\mapsto f(x+1)-1$.
+  title: The second step
+  after:
+  - s1
+- id: s3
+  output: After $2k$ steps one has $x\mapsto f(x+k)-k$.
+  title: Many steps
+  after:
+  - s2
+hypotheses:
+- hypothesis: After each integer $x$ there is a next one.
+  used_in:
+  - s2
+  note: For real numbers the negation of $x\ge a$ is no statement of the form $x\le b$.

@@ -1,0 +1,39 @@
+id: x.cat.partners.which.solution
+kind: solution
+cluster: cat-partners
+status: draft
+title: Test the empty set and one point
+gist: The smallest limits and colimits already decide all cases.
+body: |-
+  *The argument*
+
+  *Step 1.* The functor in (a) has a left adjoint only for $B=\varnothing$, and the same holds for a right adjoint. For $B=\varnothing$ it is the identity, up to isomorphism, and has both. A functor with a left adjoint keeps limits, so it sends a set with one point to a set with one point, since such a set is the product of no sets. So $1+B$ has one element, and $B=\varnothing$. A functor with a right adjoint keeps colimits, so it sends the empty set to itself. So $B=\varnothing$ again.
+
+  *Step 2.* The functor in (b) always has a right adjoint, namely $K\mapsto K^B$, by [[cat.exponentials.set]]. It has a left adjoint only if $B$ has exactly one element, since $1\times B$ must have one. In this case it is the identity up to isomorphism.
+
+  *Step 3.* The functor in (c) always has a left adjoint, namely $A\mapsto A\times B$, by the same theorem. It has a right adjoint only if $B$ has exactly one element. If $B=\varnothing$, then $\varnothing^B$ has one element and is not empty. If $B$ has at least two elements, let $S$ be the sum of two sets with one point. Then $S^B$ contains functions that are not constant. But the sum of $1^B$ and $1^B$ has only two elements, which go to the two constant functions. So the sum is not kept. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.partners.which
+requires:
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: Left adjoints keep the empty set and sums, right adjoints keep the set with one point.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: Functions of two variables are functions to a set of functions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor in (a) has a left adjoint only for $B=\varnothing$, and the same holds for a right adjoint.
+  title: Sums
+- id: s2
+  output: The functor in (b) always has a right adjoint, namely $K\mapsto K^B$, by [[cat.exponentials.set]].
+  title: Products
+- id: s3
+  output: The functor in (c) always has a left adjoint, namely $A\mapsto A\times B$, by the same theorem.
+  title: Powers

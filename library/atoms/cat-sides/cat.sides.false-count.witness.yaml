@@ -1,0 +1,27 @@
+id: cat.sides.false-count.witness
+kind: witness
+cluster: cat-sides
+status: draft
+title: Three gives four
+gist: One must count the squares below the answer and not below m.
+body: |-
+  *The argument*
+
+  *Step 1.* The numbers that are not squares begin $2,3,5$, so the third is $5$. The formula gives $3+\lfloor\sqrt3\rfloor=4$, which is a square.
+
+  *Step 2.* The $m$-th number $a$ that is no square is $m$ plus the number of squares below $a$. For $m=3$ two squares, $1$ and $4$, lie below $5$, and only one lies below $3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.sides.false-count
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers that are not squares begin $2,3,5$, so the third is $5$.
+  title: The third number
+- id: s2
+  output: The $m$-th number $a$ that is no square is $m$ plus the number of squares below $a$.
+  title: What was counted

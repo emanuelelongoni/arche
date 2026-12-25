@@ -1,0 +1,37 @@
+id: x.cat.sides.strings.solution
+kind: solution
+cluster: cat-sides
+status: draft
+title: Endless, three, and five
+gist: The string ends where a greatest or a least element is missing.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) one gets $\lceil\frac y2\rceil$, the least integer that is at least $\frac y2$, and then $x\mapsto2x-1$. The first holds since $y\le2x$ if and only if $\frac y2\le x$. For the second, $x\le\lceil\frac y2\rceil$ if and only if not $\lceil\frac y2\rceil\le x-1$, so if and only if not $y\le2x-2$, so if and only if $2x-1\le y$.
+
+  *Step 2.* In (b) the upper adjoint sends a real number $r$ to $\lfloor r\rfloor$, the greatest integer that is at most $r$, since $n\le r\iff n\le\lfloor r\rfloor$. The lower adjoint sends $r$ to $\lceil r\rceil$, the least integer that is at least $r$. An upper adjoint of $r\mapsto\lfloor r\rfloor$ would send $0$ to the greatest $r$ with $\lfloor r\rfloor\le0$. These are all $r<1$, and there is no greatest. A lower adjoint of $r\mapsto\lceil r\rceil$ would send $1$ to the least $r$ with $1\le\lceil r\rceil$. These are all $r>0$, and there is no least. So the string has three maps.
+
+  *Step 3.* In (c) there are four more maps and then none. Write a map as the list of its values. The upper adjoint of a map $h$ sends $y$ to the greatest $x$ with $h(x)\le y$. From $f=(0,1)$ one gets $(0,1,1)$, then $(0,2)$, then $(0,0,1)$, then $(1,2)$. For $(1,2)$ there is no $x$ whose value is at most $0$, so the string ends. In the other direction a lower adjoint of $f$ would send $2$ to the least $x$ with $2\le f(x)$, and there is none. So the whole string has five maps. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.sides.strings
+requires:
+- atom: cat.sides.double-adjoint
+  capability: compare
+  reason: It explains why the first string has no end.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) one gets $\lceil\frac y2\rceil$, the least integer that is at least $\frac y2$, and then $x\mapsto2x-1$.
+  title: Doubling, in the other direction
+- id: s2
+  output: In (b) the upper adjoint sends a real number $r$ to $\lfloor r\rfloor$, the greatest integer that is at
+    most $r$, since $n\le r\iff n\le\lfloor r\rfloor$.
+  title: Integers among real numbers
+- id: s3
+  output: In (c) there are four more maps and then none.
+  title: Two points and three

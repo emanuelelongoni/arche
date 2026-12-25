@@ -826,3 +826,10 @@ import Arche.Developments.TwoClimbers.Claim2
 import Arche.Developments.TwoClimbers.Claim3
 import Arche.Developments.TwoClimbers.Claim4
 import Arche.Developments.TwoClimbers.Claim5
+import Arche.Developments.TheCar.Claim1
+import Arche.Developments.TheCar.Claim2
+import Arche.Developments.TheCar.Claim3
+import Arche.Developments.TheCar.Claim4
+import Arche.Developments.TheCar.Claim5
+import Arche.Developments.TheCar.Claim6
+import Arche.Developments.TheCar.Claim7

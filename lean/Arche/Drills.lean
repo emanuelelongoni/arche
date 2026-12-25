@@ -238,3 +238,4 @@ import Arche.Drills.Items.EveryPoint
 import Arche.Drills.Items.DigitsToTheLeft
 import Arche.Drills.Items.DeservedTopology
 import Arche.Drills.Items.TwoClimbers
+import Arche.Drills.Items.TheCar

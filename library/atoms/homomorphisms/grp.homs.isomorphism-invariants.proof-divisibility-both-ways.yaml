@@ -35,11 +35,18 @@ annotations:
 requires:
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: Read the divisibility relation from a vanishing power and detect infinite order by the absence of
-    such a power.
+  reason: Read the divisibility relation from a vanishing power and detect infinite order by the absence of such
+    a power.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Push a vanishing power through the isomorphism and through its inverse.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: Use the inverse as a homomorphism to obtain divisibility in the reverse direction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/InvariantsOfIsomorphisms.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.InvariantsOfIsomorphisms.orders_by_divisibility
+  scope: For every isomorphism, an element and its image both have finite and equal orders or both have infinite
+    order, and for each positive n the map restricts to a bijection between the sets of elements of order n. As
+    in the prose, the order of an image divides the order, applied to the map and to its inverse, and an infinite
+    order cannot become finite.

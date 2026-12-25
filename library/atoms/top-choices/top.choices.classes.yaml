@@ -1,0 +1,36 @@
+id: top.choices.classes
+kind: statement
+cluster: top-choices
+status: draft
+title: What all local choices together leave behind
+gist: Compare local solutions on the overlaps. The class of the differences decides whether there is a global solution,
+  and every class comes from some problem.
+body: |-
+  Let $\mathcal U=(U_1,\ldots,U_m)$ be a finite open cover of $X$ and $F$ a sheaf of abelian groups on $X$. Let $T$ be an $F$-torsor with $T(U_i)\ne\emptyset$ for all $i$.
+
+  (a) Choose $t_i\in T(U_i)$. There is exactly one cocycle $f$ in $C^1(\mathcal U,F)$ with $t_j=t_i+f_{ij}$ on $U_i\cap U_j$ for all $i,j$. The cocycles that arise from the other choices are the $f+\delta b$ with $b\in C^0(\mathcal U,F)$. So the class $c(T)\in\check H^1(\mathcal U,F)$ of $f$ does not depend on the choice.
+
+  (b) $T(X)\ne\emptyset$ if and only if $c(T)=0$.
+
+  (c) $T\mapsto c(T)$ is a bijection from the isomorphism classes of $F$-torsors $T$ with $T(U_i)\ne\emptyset$ for all $i$ to $\check H^1(\mathcal U,F)$.
+
+  (d) Let $0\to F\xrightarrow{\iota}G\xrightarrow{\pi}H\to0$ be an exact sequence of sheaves of abelian groups and $h\in H(X)$. The sets $T_h(U)=\{g\in G(U):\pi(g)=h|_U\}$ with the action $g+a=g+\iota(a)$ form an $F$-torsor. If $T_h(U_i)\ne\emptyset$ for all $i$, then $c(T_h)=\partial h$.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.choices.torsor
+  capability: read
+  reason: The theorem classifies torsors under a sheaf.
+- atom: top.sheaves.cech
+  capability: read
+  reason: Cocycles, coboundaries and the first cohomology group of a cover are defined there.
+relations:
+- relation: generalises
+  target: top.sheaves.exact
+  reason: 'Part (d): the lifts of a section form a torsor, and its class is the obstruction.'
+- relation: same-idea-as
+  target: top.sheaves.line-bundles
+  reason: There the frames of a line bundle are the local choices, and a frame over the whole space is what one
+    looks for.

@@ -37,3 +37,11 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Take a preimage of the identity under a finite injective self-map.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FiniteCancellation.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FiniteCancellation.monoid_injective_translation_is_onto
+  scope: A finite monoid with both cancellation laws, with left cancellation alone, or with right cancellation alone
+    has a two-sided inverse for every element. As in the prose, left translation is injective, hence onto, so ab
+    = e, and cancelling a in a(ba) = ae gives ba = e; right cancellation is reduced to this in the opposite monoid.
+    The remarks of the statement on dropping finiteness or the identity, which belong to other atoms, and the historical
+    remark are left out.

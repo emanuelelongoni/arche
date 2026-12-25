@@ -63,9 +63,9 @@ annotations:
   uses_note:
   - '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
   packaging:
-  - 'Direct, built on two lemmas. Each lemma is an induction over the tower: a property that holds at
-    $a$ and passes to $f(x)$ and to suprema of chains holds on all of $M$. The step "$M_c \subseteq M$,
-    and $M \subseteq M_c$ by minimality" is a double inclusion.'
+  - 'Direct, built on two lemmas. Each lemma is an induction over the tower: a property that holds at $a$ and passes
+    to $f(x)$ and to suprema of chains holds on all of $M$. The step "$M_c \subseteq M$, and $M \subseteq M_c$ by
+    minimality" is a double inclusion.'
 requires:
 - atom: grp.order.chains-and-antichains
   capability: apply
@@ -76,3 +76,9 @@ requires:
 - atom: grp.order.supremum-unique
   capability: apply
   reason: The supremum of a chain is a unique element and requires no choice.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ChainsAndFixedPoints.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ChainsAndFixedPoints.fixed_point_by_least_tower
+  scope: 'The same statement as the proof through the ordinals, with the remark on the empty chain. The proof is
+    that of the prose step by step: the least tower, extreme elements, Lemmas 1 and 2, the least tower is a chain,
+    and its supremum is fixed. That no choice is needed, and that neither hypothesis can be dropped, are not formalised.'

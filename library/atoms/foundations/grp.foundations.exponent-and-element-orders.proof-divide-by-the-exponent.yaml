@@ -40,9 +40,9 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.foundations.finite-group-is-torsion]], [[grp.foundations.order-divides-group-order]];
     the fact that a common multiple is a multiple of the least common multiple.'
   packaging:
-  - 'Direct. Part 1 is [[tech.take-least-exponent-and-divide]], the same argument that proves the criterion
-    for the order of one element. Only one proof is given: proving part 2 first and reading part 1 off
-    the properties of the least common multiple would be the same idea in a different order.'
+  - 'Direct. Part 1 is [[tech.take-least-exponent-and-divide]], the same argument that proves the criterion for
+    the order of one element. Only one proof is given: proving part 2 first and reading part 1 off the properties
+    of the least common multiple would be the same idea in a different order.'
 requires:
 - atom: grp.foundations.exponent-of-group
   capability: recognise
@@ -56,3 +56,11 @@ requires:
 - atom: grp.foundations.order-divides-group-order
   capability: apply
   reason: Give the size of a finite group as a common multiple of its element orders.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/LcmOrderAndExponent.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.LcmOrderAndExponent.exponent_and_orders
+  scope: 'All four parts for an arbitrary group, with Mathlib''s exponent (the least positive exponent, when there
+    is one) and with integer k in part 1. The proof follows the prose: division with remainder by the exponent,
+    two numbers that divide each other for the least common multiple, the group order as a common multiple of the
+    orders, and part 1 applied to the subgroup. The closing remarks, that the exponent need not be the order of
+    an element and that it is one in an abelian group, are left out.'

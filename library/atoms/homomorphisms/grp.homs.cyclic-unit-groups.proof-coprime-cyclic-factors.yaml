@@ -44,8 +44,8 @@ references:
 - grp.products.crt
 annotations:
   uses_note:
-  - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
-    [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
+  - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]], [[grp.homs.hom-preserves-structure]],
+    [[grp.cosets.euler-phi]].'
   packaging:
   - Direct, through the decomposition.
 requires:
@@ -64,3 +64,11 @@ requires:
 - atom: grp.cosets.euler-phi
   capability: apply
   reason: Use the parity of the totient of each prime power to restrict the list of factors.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CyclicUnitGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CyclicUnitGroups.possible_moduli
+  scope: For every positive n with cyclic unit group, n is 1, 2, 4, pᵉ or 2pᵉ with p an odd prime and e ≥ 1, which
+    is the statement this proof is attached to. As in the prose, the units split over the prime powers exactly dividing
+    n, the projections onto one and onto two factors are cyclic, two factors have coprime orders, and the totients
+    of 4 and of odd prime powers are even. The decomposition, the powers of 2 and the coprimality of orders in a
+    cyclic product, which the prose cites, come from Mathlib.

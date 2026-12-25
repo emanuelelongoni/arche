@@ -54,8 +54,8 @@ references:
 - grp.homs.preimage-of-subgroup
 annotations:
   uses_note:
-  - '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
-    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+  - '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.preimage-of-subgroup]].'
   packaging:
   - Direct; part 4 by symmetry.
 requires:
@@ -70,11 +70,18 @@ requires:
   reason: Deduce normality of both intersections as kernels in C.
 - atom: grp.homs.image-of-normal-subgroup
   capability: apply
-  reason: Recognise subgroup images and show that the small intersection has normal image inside the image
-    of C.
+  reason: Recognise subgroup images and show that the small intersection has normal image inside the image of C.
 - atom: grp.homs.image-preimage-formulas
   capability: apply
   reason: Compute the preimages of the subgroup images as the body product and wing products.
 - atom: grp.homs.preimage-of-subgroup
   capability: apply
   reason: Infer subgroup and normal subgroup properties of the computed preimages under the appropriate restrictions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ButterflyConfiguration.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ButterflyConfiguration.normality_by_preimages
+  scope: 'The same statement as for the other proof, by projections: the two intersections are kernels of projections
+    restricted to C, K is the preimage of the normal image of the intersection of A and B₀, and L and L₀ are preimages
+    under the projection from A to A/A₀; the right wing is the same argument in B/B₀. The preimage formulas are
+    proved by elements. The closing remarks of the statement, on which hypotheses are used and on what can fail,
+    are left out.'

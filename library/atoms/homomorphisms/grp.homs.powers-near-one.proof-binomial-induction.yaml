@@ -34,5 +34,12 @@ annotations:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Rewrite the next power as the p-th power of the previous iterate to carry the exact prime exponent
-    through induction.
+  reason: Rewrite the next power as the p-th power of the previous iterate to carry the exact prime exponent through
+    induction.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsNearOne.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsNearOne.powers_near_one
+  scope: The whole lemma for all primes, exponents and integers in its range, and the example 3 squared = 9, which
+    shows that the hypothesis for p = 2 is needed. As in the prose, the binomial expansion is split into the first
+    two terms, the middle terms and the last term, and an induction on k carries the exact power of p. The binomial
+    theorem and the divisibility of the binomial coefficients by p are taken from Mathlib.

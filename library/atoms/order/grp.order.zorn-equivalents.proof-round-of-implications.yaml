@@ -31,29 +31,23 @@ source:
   last: 414
 cited_uses:
 - atom: grp.order.chain-conditions
-  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
-    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
-    [[grp.order.chain-conditions]].'
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
 - atom: grp.order.finite-character
-  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
-    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
-    [[grp.order.chain-conditions]].'
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
 - atom: grp.order.hausdorff-maximality
-  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
-    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
-    [[grp.order.chain-conditions]].'
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
 - atom: grp.order.tukey-finite-character
-  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
-    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
-    [[grp.order.chain-conditions]].'
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
 - atom: grp.order.well-ordering-theorem
-  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
-    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
-    [[grp.order.chain-conditions]].'
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
 - atom: grp.order.zorn
-  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
-    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
-    [[grp.order.chain-conditions]].'
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
 proves: grp.order.zorn-equivalents
 scope_review: reconciled
 references:
@@ -75,8 +69,7 @@ annotations:
 requires:
 - atom: grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
   capability: apply
-  reason: The fixed-point proof derives Hausdorff's principle from choice without a separate assumption
-    of Zorn.
+  reason: The fixed-point proof derives Hausdorff's principle from choice without a separate assumption of Zorn.
 - atom: grp.order.zorn.proof-bound-of-a-maximal-chain
   capability: apply
   reason: An upper bound of a maximal chain proves the implication from Hausdorff to Zorn.
@@ -88,8 +81,16 @@ requires:
   reason: End-extensions derive the well-ordering theorem from Zorn.
 - atom: grp.order.finite-character
   capability: apply
-  reason: Partial choice functions meet the finite-character criterion, so a maximal one supplied by Tukey
-    is total.
+  reason: Partial choice functions meet the finite-character criterion, so a maximal one supplied by Tukey is total.
 - atom: grp.order.chain-conditions
   capability: apply
   reason: Every nonempty member of a family has a unique least point in a well-order of the union.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ChoiceEquivalents.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ChoiceEquivalents.equivalents_of_choice
+  scope: 'The implications AC to H to Z to T to AC and Z to W to AC, and the equivalence of each principle with
+    AC, each principle being stated for all sets of one universe of Lean''s type theory instead of ZF. The proof
+    does not use Lean''s axiom of choice: it depends only on propositional and quotient extensionality, and the
+    excluded middle, part of the logic of ZF but derived from choice in Lean, is a visible premise. All steps are
+    written out as in the prose and in the proofs it cites, including the fixed-point theorem of Bourbaki and Witt;
+    choice functions are sets of pairs and finite subsets are given by lists.'

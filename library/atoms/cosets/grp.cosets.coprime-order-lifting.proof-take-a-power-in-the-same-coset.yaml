@@ -2,10 +2,10 @@ id: grp.cosets.coprime-order-lifting.proof-take-a-power-in-the-same-coset
 kind: proof
 cluster: cosets
 status: draft
-body: The power gᵏ lies in N, so has finite order d dividing |N|. Then gᵏᵈ=e and d is coprime to k. Choose
-  a positive s divisible by d with s ≡ 1 modulo k, possible by coprimality (for k=1 take s=d). The element
-  gˢ lies in gN and its kth power is one. Its image has order k, so its order is a multiple of k as well
-  as a divisor of k. Thus it has order k.
+body: The power gᵏ lies in N, so has finite order d dividing |N|. Then gᵏᵈ=e and d is coprime to k. Choose a positive
+  s divisible by d with s ≡ 1 modulo k, possible by coprimality (for k=1 take s=d). The element gˢ lies in gN and
+  its kth power is one. Its image has order k, so its order is a multiple of k as well as a divisor of k. Thus it
+  has order k.
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
@@ -21,3 +21,10 @@ requires:
   reason: The power g^k lies in N because gN has order k, and the order of a coset divides that of a representative.
 proves: grp.cosets.coprime-order-lifting
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/OrbitsAndCosetPartitions.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.OrbitsAndCosetPartitions.coprime_order_lifting
+  scope: 'For a finite normal subgroup N of an arbitrary group and g whose coset has finite order k coprime to the
+    order of N, there is an element of the set gN of order exactly k. The proof is that of the prose: the element
+    is a power of g with positive exponent divisible by the order of gᵏ and congruent to 1 modulo k. The exponent
+    comes from the Chinese remainder theorem in Mathlib, without a separate case k = 1.'

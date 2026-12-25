@@ -1,0 +1,30 @@
+id: mod.scalars.lost
+kind: statement
+cluster: mod-scalars
+status: draft
+title: What a submodule loses modulo r
+gist: A submodule may stop being one modulo r, and the elements that are lost correspond to elements of the quotient
+  that r kills and that are not explained by elements above them that r kills.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $r\in R$. For an $R$-module $X$ let $X[r]=\{x\in X:rx=0\}$. Let $A$ be a submodule of the $R$-module $B$, and $C=B/A$.
+
+  (a) The kernel of the map $A/rA\to B/rB$, $a+rA\mapsto a+rB$, is isomorphic to the quotient of $C[r]$ by the image of $B[r]$ in $C$.
+
+  (b) If $r$ kills only the element $0$ of $C$, then $A/rA\to B/rB$ is injective.
+
+  (c) Let $m,n\ge1$. Multiplication by $m$ on $\mathbb Z$, taken modulo $n$, is the multiplication by $m$ on $\mathbb Z/n$. Its kernel is isomorphic to $(\mathbb Z/m)[n]$ and has $\gcd(m,n)$ elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Injective maps and kernels are used.
+relations:
+- relation: illuminates
+  target: mod.exact.tensor
+  reason: Injectivity may be lost there, and for the factor R/rR this says how much.
+- relation: illuminates
+  target: mod.homological.long
+  reason: This is the beginning of the long sequence of Tor for the factor R/rR if r is not a zero divisor in R.

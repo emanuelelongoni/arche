@@ -31,6 +31,12 @@ annotations:
   - '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
   packaging:
   - Direct; a bijection followed by a count.
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: An invertible matrix is built column by column. The i-th column may be any vector outside the span of
+    the earlier ones, which leaves $q^n-q^{i-1}$ choices, and these are multiplied.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.regular-action-on-bases
   capability: apply

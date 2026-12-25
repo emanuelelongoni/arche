@@ -39,6 +39,12 @@ annotations:
   - '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
   packaging:
   - Direct, by cases on which prime is larger.
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: If there are $p^2$ Sylow $q$-subgroups, they hold $p^2(q-1)$ elements of order $q$. Only $p^2$ elements
+    are left, which is room for just one Sylow $p$-subgroup.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.order-p-times-q-power
   capability: apply

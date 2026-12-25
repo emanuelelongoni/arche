@@ -16,6 +16,13 @@ body: |-
     By [[ring.divisibility.positive-factors]], $p$ divides one norm. Exchange the factors if needed and write $N(a)=pk$. Cancelling $p$ leaves $p=kN(b)$. Since $N(b)>1$, the same positive factor test forces $k=1$. Thus $p=N(a)$, the sum of the squares of the two integer coordinates of $a$.
 
   *Step 2.* A representation gives a factorisation into nonunits. If $p=x^2+y^2$, put $a=x+yi$. Then $p=a\bar a$ by [[ring.gauss.language]], and each factor has norm $p>1$. Neither is a unit. A prime is irreducible by [[ring.factors.prime-is-irreducible]], so $p$ cannot be a Gaussian prime. $\blacksquare$
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The norm sends a factorisation p = ab in the Gaussian integers to p² = N(a)N(b) in whole numbers. Both
+    norms are greater than 1, so each is p, and N(a) is a sum of two squares.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ring.content.ufd
   capability: apply

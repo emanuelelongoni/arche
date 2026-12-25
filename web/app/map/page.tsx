@@ -62,6 +62,14 @@ export default function MapPage() {
           </h2>
           <p className="quiet">The whole library, with what stands in no reading yet.</p>
         </section>
+        <section className="listing__tree">
+          <h2 className="t-h1">
+            <Link href="/techniques" prefetch={false}>
+              Techniques
+            </Link>
+          </h2>
+          <p className="quiet">The arguments that come back in every subject, by what one sees before one knows the proof.</p>
+        </section>
       </Crown>
     </main>
   );

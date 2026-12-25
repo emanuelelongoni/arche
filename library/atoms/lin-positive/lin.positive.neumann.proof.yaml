@@ -19,6 +19,18 @@ source:
   original: true
 references: []
 proves: lin.positive.neumann
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The sums $S_k=I+A+\cdots+A^k$ miss being an inverse of $I-A$ only by $A^{k+1}$. This error tends to
+    $0$, so the limit of the $S_k$ is an inverse.
+  distance: 1
+  span: whole
+- atom: tech.telescope
+  citation: Multiplied by $I-A$, each power $A^i$ becomes the difference $A^i-A^{i+1}$. In the sum all the middle
+    terms cancel, and $I-A^{k+1}$ is left.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: lin.positive.neumann
   capability: read

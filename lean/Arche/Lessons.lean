@@ -2326,3 +2326,4 @@ import Arche.Lessons.Index.SecondLane
 import Arche.Lessons.Index.Physics
 import Arche.Lessons.Index.Cert2
 import Arche.Lessons.Index.Cert_four
+import Arche.Lessons.Index.Astra

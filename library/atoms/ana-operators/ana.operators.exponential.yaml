@@ -1,0 +1,28 @@
+id: ana.operators.exponential
+kind: statement
+cluster: ana-operators
+status: draft
+title: The exponential of a bounded linear map
+gist: The exponential series of a bounded linear map A converges and solves the equation of change in which the
+  velocity is A applied to the place.
+body: |-
+  Let $V$ be a Banach space over $\mathbb R$ or $\mathbb C$, and let $A\in L(V)$. Write $A^0$ for the identity.
+
+  (a) The series $\exp(A)=\sum_{k\ge0}\frac{A^k}{k!}$ converges absolutely in $L(V)$, and $\|\exp(A)\|\le e^{\|A\|}$.
+
+  (b) If $B\in L(V)$ and $AB=BA$, then $\exp(A+B)=\exp(A)\exp(B)$. In particular $\exp(A)$ is invertible with the inverse $\exp(-A)$.
+
+  (c) The function $t\mapsto\exp(tA)$ from $\mathbb R$ to $L(V)$ is differentiable, with the derivative $A\exp(tA)=\exp(tA)A$.
+
+  (d) For each $x_0\in V$ the function $x(t)=\exp(tA)x_0$ is the only differentiable function $x:\mathbb R\to V$ with $x'(t)=A(x(t))$ for all $t$ and $x(0)=x_0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.space
+  capability: read
+  reason: Bounded linear maps of a Banach space form a Banach space with a product.
+- atom: ana.near.absolute-series
+  capability: read
+  reason: Absolutely convergent series in a Banach space.

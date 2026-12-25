@@ -1,0 +1,26 @@
+id: ana.operators.space
+kind: statement
+cluster: ana-operators
+status: draft
+title: The space of bounded linear maps
+gist: Bounded linear maps can be added, scaled and composed, their norms behave like absolute values, and nothing
+  is missing if nothing is missing from the target.
+body: |-
+  Let $U,V,W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$.
+
+  (a) With $(S+T)x=Sx+Tx$ and $(tT)x=t(Tx)$ the set $L(V,W)$ is a vector space, and $\|T\|$ is a norm on it.
+
+  (b) If $T\in L(U,V)$ and $S\in L(V,W)$, then $S\circ T\in L(U,W)$ and $\|S\circ T\|\le\|S\|\,\|T\|$.
+
+  (c) If $W$ is a Banach space, then so is $L(V,W)$. In particular the dual space $V^*$ is always a Banach space.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The norm of a bounded linear map.
+- atom: ana.near.norm
+  capability: read
+  reason: Normed spaces and Banach spaces.

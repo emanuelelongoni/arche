@@ -1,0 +1,51 @@
+id: ana.operators.eg-null-sequences
+kind: example
+cluster: ana-operators
+status: draft
+title: Finite lists and sequences that tend to zero
+gist: Among the bounded sequences those with limit zero form a closed subspace, and the finite lists lie densely
+  in it.
+body: |-
+  Let $K=\mathbb R$ or $\mathbb C$. Let $\ell^\infty$ be the space of all bounded sequences $x=(x_1,x_2,\ldots)$ in $K$ with $\|x\|=\sup_n|x_n|$. These are the bounded functions on $\{1,2,3,\ldots\}$, so $\ell^\infty$ is a Banach space by [[ana.exchange.bounded-functions]].
+
+  *The null sequences*
+
+  Let $c_0$ be the subspace of all sequences with $x_n\to0$. It is closed. Let $y$ be a limit of sequences in $c_0$. For $\varepsilon>0$ there is $x\in c_0$ with $\|x-y\|<\varepsilon$, and for all large $n$ we have $|x_n|<\varepsilon$, so $|y_n|<2\varepsilon$. So $y\in c_0$. By [[ana.near.closed]] the space $c_0$ is a Banach space.
+
+  *The finite lists*
+
+  Let $c_{00}$ be the subspace of all sequences with $x_n=0$ for all large $n$. For $x\in c_0$ let $x^{(N)}$ agree with $x$ in the first $N$ places and be $0$ afterwards. Then $\|x-x^{(N)}\|=\sup_{n>N}|x_n|\to0$. So $c_{00}$ is dense in $c_0$. It is not closed, since $(1,\frac12,\frac13,\ldots)$ is in $c_0$ and not in $c_{00}$. So $c_{00}$ is not complete, and $c_0$ is a completion of it in the sense of [[top.compact.completion]].
+
+  *What one sees*
+
+  The completion of the finite lists for the largest entry as norm consists of the null sequences and not of all bounded sequences. The sequence $(1,1,1,\ldots)$ has the distance at least $1$ from every finite list.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of a complete space is complete.
+- atom: ana.exchange.bounded-functions
+  capability: apply
+  reason: The bounded sequences form a Banach space.
+relations:
+- relation: illuminates
+  target: top.compact.completion
+  reason: The null sequences are a completion of the finite lists.
+parts:
+- id: the-null-sequences
+  title: The null sequences
+- id: the-finite-lists
+  title: The finite lists
+- id: what-one-sees
+  title: What one sees
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/NullSequences.lean
+  declaration: Arche.Lessons.First.W5Operators.NullSequences.null_sequences
+  scope: 'All paragraphs, for real or complex sequences numbered from 0: the null sequences are closed and complete,
+    ‖x-x^(N)‖ is the supremum after the first N places and tends to 0, the finite lists are dense in the null sequences
+    but neither closed nor complete, and the null sequences are a completion of them. The sequence 1, 1, 1, … is
+    not a null sequence and has distance at least 1 from every finite list. That the bounded sequences form a Banach
+    space is taken from Mathlib.'

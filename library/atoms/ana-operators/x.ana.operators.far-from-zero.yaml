@@ -1,0 +1,31 @@
+id: x.ana.operators.far-from-zero
+kind: problem
+cluster: ana-operators
+status: draft
+title: What remains of a sequence modulo null sequences
+gist: Compute the length of a bounded sequence in the quotient by the sequences with limit zero.
+body: |-
+  Let $\ell^\infty$ be the space of the bounded real sequences with the supremum norm, and $c_0$ the closed subspace of the sequences with limit $0$. For $x\in\ell^\infty$ let $\limsup|x_n|=\lim_{N\to\infty}\sup_{n>N}|x_n|$.
+
+  (a) Show that the norm of $x+c_0$ in $\ell^\infty/c_0$ is $\limsup|x_n|$.
+
+  (b) Let $c\subseteq\ell^\infty$ be the subspace of the convergent sequences. Show that $x+c_0\mapsto\lim x_n$ is a linear bijection $c/c_0\to\mathbb R$ that preserves norms.
+
+  (c) Is there always a vector $u\in c_0$ with $\|x-u\|=\|x+c_0\|$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.quotient
+  capability: read
+  reason: The norm on a quotient by a closed subspace.
+- atom: ana.operators.eg-null-sequences
+  capability: read
+  reason: The null sequences are a closed subspace of the bounded ones.
+exercises:
+- atom: ana.operators.quotient
+  capability: apply
+cue: named
+difficulty:
+- idea

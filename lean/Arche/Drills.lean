@@ -292,3 +292,4 @@ import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
 import Arche.Drills.Items.ImpossibleBrooch
+import Arche.Drills.Items.ThreePentagons

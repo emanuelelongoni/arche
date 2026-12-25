@@ -38,3 +38,13 @@ parts:
   title: Why
 - id: what-one-learns
   title: What one learns
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/EgTenth.lean
+  declaration: Arche.Lessons.Next.N14Orbits.EgTenth.eg_tenth
+  scope: 'Doubling is the map t -> fractional part of 2t on [0,1), and a stored number is k*2^e with |k|<2^53 and
+    -1074<=e<=971. Formalised: the true orbit with tail 1 and cycle 4; y is stored, has an odd numerator and is
+    the only stored number nearest to 1/10; each step on a stored number of [0,1) is exact; the orbit of y has tail
+    55, is 0 from the time 55 on and not before; the error is less than 10^-17 and at each time n<=55 the distance
+    modulo 1 is 2^n times it; every stored number of [0,1) ends at 0. Tails and cycles are computed directly and
+    not taken from top.orbits.fractions. That a real computer rounds 1/10 to the nearest stored number is the model,
+    not a theorem, and the remark that hardly any true orbit ends at 0 is not formalised.'

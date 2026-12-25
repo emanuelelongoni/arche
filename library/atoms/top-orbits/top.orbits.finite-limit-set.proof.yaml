@@ -11,7 +11,7 @@ body: |-
 
   *Step 2.* There are $N$ and points $q_n\in\omega(x)$ for $n\ge N$ with $d(T^n(x),q_n)<\delta$ and $T(q_n)=q_{n+1}$. By [[top.orbits.limit-set-basics]] (c) there is $N$ such that for each $n\ge N$ a point $q_n\in\omega(x)$ has a distance less than $\delta$ from $T^n(x)$. Then $T^{n+1}(x)$ has a distance less than $r$ from $T(q_n)$, and a distance less than $\delta\le r$ from $q_{n+1}$. Both points lie in $\omega(x)$ and their distance is less than $2r$. So they are equal.
 
-  *Step 3.* $\omega(x)$ is the orbit of $q_N$, and it is a cycle. Let $q\in\omega(x)$. For infinitely many $n\ge N$ we have $d(T^n(x),q)<\delta$, and then $q_n=q$, since $d(q_n,q)<2r$. So every point of $\omega(x)$ occurs infinitely often among $q_N,q_{N+1},\ldots$, and this is the orbit of $q_N$ by Step 2. In particular $q_N$ itself occurs again, so $q_N$ is periodic, and its orbit is a cycle with $p$ points.
+  *Step 3.* $\omega(x)$ is the orbit of $q_N$, and it is a cycle. Let $q\in\omega(x)$. For infinitely many $n\ge N$ we have $d(T^n(x),q)<\delta$, and then $q_n=q$, since $d(q_n,q)<2r$. So every point of $\omega(x)$ occurs infinitely often among $q_N,q_{N+1},\ldots$, and this is the orbit of $q_N$ by Step 2. In particular $q_N$ itself occurs again, so $q_N$ is periodic, and its orbit is a cycle. By [[top.orbits.tail-and-cycle]] its length is the number $p$ of its points.
 
   *Step 4.* There is $q\in\omega(x)$ with $d(T^n(x),T^n(q))\to0$. By Step 3 the map $T$ permutes the points of $\omega(x)$, so there is $q\in\omega(x)$ with $T^N(q)=q_N$. Then $T^n(q)=q_n$ for all $n\ge N$. Let $0<\varepsilon\le r$. By [[top.orbits.limit-set-basics]] (c) for all large $n$ some $q'\in\omega(x)$ satisfies $d(T^n(x),q')<\varepsilon$. As $d(T^n(x),q_n)<r$, the points $q'$ and $q_n$ are equal. So $d(T^n(x),T^n(q))<\varepsilon$ for all large $n$. If $\omega(x)=\lbrace q\rbrace$, then $T^n(q)=q$ for all $n$, and the orbit converges to $q$. $\blacksquare$
 source:
@@ -63,3 +63,10 @@ hypotheses:
 - hypothesis: $T$ is continuous
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/FiniteLimitSet.lean
+  declaration: Arche.Lessons.Next.N14Orbits.FiniteLimitSet.finite_limit_set
+  scope: 'The whole statement, by the four steps of the prose with the same r, delta, N and points q_n. That the
+    limit set is a single cycle is stated as follows: it is the orbit of each of its points, and each of them has
+    a tail of length 0 and a cycle whose length is the number p of points. The starting point in Step 4 is found
+    by going back from a later return to q_N, which replaces the remark that T permutes the limit set.'

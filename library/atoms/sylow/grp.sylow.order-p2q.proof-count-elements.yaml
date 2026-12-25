@@ -20,17 +20,13 @@ source:
   last: 262
 cited_uses:
 - atom: grp.sylow.counting
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 - atom: grp.sylow.elements-of-order-p
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 - atom: grp.sylow.no-room-for-a-second-sylow
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 - atom: grp.sylow.order-p-times-q-power
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 proves: grp.sylow.order-p2q-normal-sylow
 scope_review: reconciled
 references:
@@ -59,3 +55,9 @@ requires:
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: The unique Sylow subgroup in each alternative is a nontrivial proper normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPSquaredQ.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPSquaredQ.by_counting_elements
+  scope: 'The full statement, by the route of the prose: both cases, a normal Sylow subgroup different from the
+    trivial group and from G, and that G is not simple. The count of the p^2 (q - 1) elements of order q and the
+    fact that only one Sylow p-subgroup fits into the remaining p^2 elements are proved in the file and in SharedS05.'

@@ -140,7 +140,7 @@ Statistics and fields.
 
 - *Missing, statement:* The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$. The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent.
 1. **Why do velocities not add?** 2 atoms.
-   - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [Which matrices turn a sphere, and why two for each turn?](groups.md#rotations)
+   - *Needs, traced:* [What can be done with slides alone?](groups.md#gl) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **What do four-vectors, circles and spinors share?** *(bridge)* 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
    - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)

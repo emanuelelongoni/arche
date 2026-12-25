@@ -59,7 +59,7 @@ A map between sets with elements can be undone afterwards if it never gives a va
    - *Needs* [What does a map do to the subsets of a set?](#maps): The members of the family are the preimages of single indices.
    - *Helped by* [What does a map forget?](#maps): Gluing can also be read as a map out of a set of classes.
    - *Leads to* [How does one calculate with products that nobody has built?](categories.md#uniqueness): The property that describes a product by the maps into it describes it completely. This is a theorem for every kind of object, not only for sets.
-   - *Leads to* [What is a sheaf?](topology.md#sheaves): On open pieces, continuous and differentiable functions can be glued like maps, and bounded functions cannot. The statement for sets is the model of the definition of a sheaf.
+   - *Leads to* [Which properties can be checked near each point?](topology.md#sheaves): On open pieces, continuous and differentiable functions can be glued like maps, and bounded functions cannot. The statement for sets is the model of the definition of a sheaf.
    - *Leads to* [What do maps to two points say?](topology.md#opens): A map of two variables is known if one variable at a time is held fixed. Openness is not known in this way. A set in the plane may meet every vertical and every horizontal line in an open set without being open.
    - *For the writer:* Three ideas should be named here. The universal property was met in the last reading and returns twice. Duality: turn every arrow round and a product becomes a disjoint union. From places to the whole: what is known on pieces and agrees on overlaps is known everywhere. The picture for families is a set $E$ drawn above a line $I$, with a column above each point. A section picks one point in each column. Do the empty family with care, because it is where the two statements look least alike: an empty product has one element, an empty disjoint union none. The argument that injectivity can be checked on pieces breaks for two points in different pieces, since no piece sees both. That a map of two variables is a map to a set of maps is best seen in a table: a table is a list of rows, and each row is a list. It is used whenever one variable is held fixed, first when a group acts on a set. Problem to use: `x.set.maps.constant-on-pieces`. Constancy too is checked on two points at once, and the problem shows what hangs together must mean for it to be checked on pieces.
 5. **What does a choice function give?** **Exists:** `dev.set.maps.choice.hats-in-a-line`. 2 atoms.
@@ -454,7 +454,7 @@ How large, in what order, and at what price.
 2. **What does choice make that nobody can show?** 6 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice)
 3. **Which theorems of other fields are choice in disguise?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [How do local facts become finite ones?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What does a choice function give?](#maps)
+   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [Is a limit of solvable problems solvable?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What does a choice function give?](#maps)
    - Joins: [What does compactness let one do?](topology.md#compact) · [What shape do the prime ideals of a ring make?](rings.md#spectrum) · [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
 
 <a id="order-laws"></a>
@@ -472,7 +472,7 @@ How large, in what order, and at what price.
 2. **What does an uncountable order allow?** 6 atoms.
    - *Needs, traced:* [What is an ordinal?](#ordinals)
 3. **What do the axioms make of the continuum in the plane?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What is an ordinal?](#ordinals)
+   - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What is an ordinal?](#ordinals)
 
 <a id="real-sets"></a>
 

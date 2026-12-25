@@ -10,15 +10,61 @@ readings:
   group-laws/brackets:
     - drill: placement/square-of-a-product
     - drill: placement/one-power
+  group-laws/less:
+    - drill: dev.grp.foundations.one-sided-axioms.how-little/enough-for-a-group
+    - drill: dev.grp.foundations.one-sided-axioms.how-little/cancel-and-conclude
   order-of-element/come-back:
     - drill: placement/orders-of-powers
     - drill: placement/which-orders-are-left
+  order-of-element/divides:
+    - drill: dev.grp.foundations.order-divides-group-order.circles/twelve-elements
+    - drill: dev.grp.foundations.order-divides-group-order.circles/orders-from-size-and-equation
+  order-of-element/commuting:
+    - drill: dev.grp.foundations.order-of-commuting-product.two-orders/orders-ten-and-fifteen
+    - drill: dev.grp.foundations.order-of-commuting-product.two-orders/an-element-of-order-sixty
+  order-of-element/pieces:
+    - drill: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/exponents-of-two-pieces
+    - drill: dev.grp.foundations.primary-factorisation-of-element.one-prime-each/product-of-smaller-orders
+  order-of-element/pairs:
+    - drill: dev.grp.foundations.even-order-has-involution.left-alone/possible-numbers-of-order-two
+    - drill: dev.grp.foundations.even-order-has-involution.left-alone/combine-all-elements
+      needs: [remainders]
+  order-of-element/small-exponents:
+    - drill: dev.grp.foundations.exponent-two-abelian.which-rules/all-orders-divide-four
+    - drill: dev.grp.foundations.exponent-two-abelian.which-rules/sizes-with-trivial-squares
   subgroups/test:
     - drill: placement/when-products-are-enough
     - drill: placement/subsets-of-the-rationals
   subgroups/generate:
     - drill: dev.grp.foundations.generated-subgroup.what-you-can-reach/which-properties
     - drill: dev.grp.foundations.generated-subgroup.what-you-can-reach/sets-that-generate-z
+  subgroups/lattice:
+    - drill: dev.grp.order.subgroup-lattice.hidden-names/what-can-be-read
+    - drill: dev.grp.order.subgroup-lattice.hidden-names/chains-of-subgroups
+      needs: [remainders]
+  subgroups/families:
+    - drill: dev.grp.order.normal-subgroup-lattice.which-survive/which-pass-to-the-join
+    - drill: dev.grp.order.normal-subgroup-lattice.which-survive/laws-for-images
+  cyclic/integers:
+    - drill: dev.grp.foundations.subgroups-of-z.least-element/number-of-a-subgroup
+    - drill: dev.grp.foundations.subgroups-of-z.least-element/infinite-but-no-infinite-order
+  cyclic/every-divisor:
+    - drill: dev.grp.foundations.subgroups-of-cyclic.every-divisor/contains-the-one-with-six
+    - drill: dev.grp.foundations.subgroups-of-cyclic.every-divisor/size-from-the-exponent
+  cyclic/counts:
+    - drill: dev.grp.foundations.cyclic-by-counting.counts/how-many-of-order-five
+    - drill: dev.grp.foundations.cyclic-by-counting.counts/which-counts-force-cyclic
+      say: 'Here $\varphi(d)$ is the number of the integers from $1$ to $d$ that have no common divisor with $d$ except $1$.'
+  cyclic/units-prime:
+    - drill: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/solve-in-the-exponents
+      needs: [remainders]
+    - drill: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime/which-groups-of-numbers
+      needs: [remainders]
+  cyclic/units-general:
+    - drill: dev.grp.homs.cyclic-unit-groups.which-moduli/moduli-with-a-primitive-root
+      needs: [remainders]
+    - drill: dev.grp.homs.cyclic-unit-groups.which-moduli/largest-order-of-a-unit
+      needs: [remainders]
   fibres/orbit-map:
     - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-06
     - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-03
@@ -53,6 +99,7 @@ readings:
     - check: dev.grp.actions.n-factorial.small-index.check-05
   index/smallest-prime:
     - drill: placement/every-subgroup-of-index-three
+    - drill: dev.grp.actions.smallest-prime-index.image-or-orbits/primes-below-the-index
   index/double-cosets:
     - check: dev.grp.cosets.double-cosets.count.check-08
     - check: dev.grp.cosets.double-cosets.count.check-07
@@ -60,6 +107,9 @@ readings:
   index/index-two:
     - drill: placement/two-cosets-only
     - drill: placement/half-or-all
+  index/multiply-and-meet:
+    - drill: dev.grp.cosets.index.multiply-and-meet/what-three-and-four-force
+    - drill: dev.grp.cosets.index.multiply-and-meet/intersection-from-indices
   quotient-group/blocks-that-multiply:
     - check: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-05
     - check: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-02
@@ -70,9 +120,17 @@ readings:
   quotient-group/lifting:
     - drill: placement/quotient-by-the-centre
     - drill: placement/what-passes-up
+  quotient-group/testing-normality:
+    - drill: dev.grp.cosets.normality-on-generators.few-checks/what-saves-the-chain
+    - drill: dev.grp.cosets.normality-on-generators.few-checks/only-subgroup-of-its-order
+  quotient-group/one-way:
+    - drill: dev.grp.cosets.one-way-monoid.into-itself/when-one-inclusion-is-enough
+    - drill: dev.grp.cosets.one-way-monoid.into-itself/which-products-pass
+  quotient-group/centralisers-and-normalisers:
+    - drill: dev.grp.cosets.normaliser-universal-property.best-answer/where-h-is-normal
+    - drill: dev.grp.cosets.normaliser-universal-property.best-answer/five-elements
   homs/kernels:
-    - check: dev.grp.homs.kernel.which-subgroups.check-02
-      needs: [permutations, remainders]
+    - drill: dev.grp.homs.kernel.which-subgroups/number-of-solutions
     - check: dev.grp.homs.kernel.which-subgroups.check-06
       needs: [permutations]
   homs/dividing-out-the-kernel:
@@ -86,8 +144,15 @@ readings:
   homs/diamond:
     - check: dev.grp.homs.isomorphism-theorems.second-and-third.check-07
       needs: [permutations]
-    - check: dev.grp.homs.isomorphism-theorems.second-and-third.check-05
-      needs: [permutations]
+    - drill: dev.grp.homs.isomorphism-theorems.second-and-third/go-round-the-diamond
+  homs/isomorphism:
+    - drill: dev.grp.homs.isomorphism.what-is-kept/same-or-not
+      needs: [remainders]
+    - drill: dev.grp.homs.isomorphism.what-is-kept/carried-addition
+  homs/out-of-cyclic:
+    - drill: dev.grp.homs.maps-from-cyclic.one-choice/orders-of-the-value
+    - drill: dev.grp.homs.maps-from-cyclic.one-choice/count-the-maps
+      needs: [remainders]
   coset-actions/every-transitive-action:
     - check: dev.grp.actions.coset-action.every-transitive-action.check-07
       needs: [permutations]
@@ -103,6 +168,16 @@ readings:
   coset-actions/maps:
     - drill: placement/maps-in-an-abelian-group
     - drill: placement/maps-in-s3
+  coset-actions/translations:
+    - drill: dev.grp.actions.regular.two-translations/which-are-regular
+      needs: [permutations]
+    - drill: dev.grp.actions.regular.two-translations/count-what-commutes
+      needs: [permutations]
+  coset-actions/pieces:
+    - drill: dev.grp.actions.decomposition-into-orbits.pieces/count-the-actions
+      needs: [permutations]
+    - drill: dev.grp.actions.decomposition-into-orbits.pieces/when-sizes-are-enough
+      needs: [permutations, remainders]
   fixed-points/congruence:
     - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-03
     - check: dev.grp.actions.fixed-point-congruence.modulo-p.check-06
@@ -114,16 +189,57 @@ readings:
     - check: dev.grp.actions.class-equation.conjugating-itself.check-04
   fixed-points/beads:
     - check: dev.grp.actions.lucas-congruence.rings-of-beads.check-02
+    - drill: dev.grp.actions.lucas-congruence.rings-of-beads/multiples-of-five
   orbit-counting/average:
     - check: dev.grp.actions.burnside.counting-orbits.check-04
     - check: dev.grp.actions.burnside.counting-orbits.check-09
       needs: [permutations]
+  orbit-counting/colourings:
+    - drill: dev.grp.actions.orbit-counting.colourings/count-necklaces
+    - drill: dev.grp.actions.orbit-counting.colourings/paint-a-tetrahedron
+  orbit-counting/conjugates:
+    - drill: dev.grp.actions.orbit-counting.conjugates/commute-with-a-permutation
+      needs: [permutations]
+    - drill: dev.grp.actions.orbit-counting.conjugates/sure-to-move-every-point
+  orbit-counting/commuting:
+    - drill: dev.grp.actions.orbit-counting.commuting/twenty-seven-elements
+    - drill: dev.grp.actions.orbit-counting.commuting/possible-chances
+  orbit-counting/classes-in-a-normal-subgroup:
+    - drill: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/must-be-central
+    - drill: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup/which-classes-split
+      needs: [permutations]
   direct/from-inside:
     - check: dev.grp.products.direct.normal-complement.check-08
       needs: [permutations]
-    - check: dev.grp.products.direct.normal-complement.check-07
+    - drill: dev.grp.products.direct.normal-complement/sure-to-commute
+  direct/in-and-out:
+    - drill: dev.grp.products.product-universal-property.in-and-out/when-two-maps-join
+    - drill: dev.grp.products.product-universal-property.in-and-out/which-pairs-of-maps
+  direct/infinitely-many:
+    - drill: dev.grp.products.homs-from-sum-commuting-images.switches/no-freedom-left
+    - drill: dev.grp.products.homs-from-sum-commuting-images.switches/families-that-join
       needs: [permutations]
-      say: 'A retraction of $G$ onto $N$ is a homomorphism $G \to N$ that sends each element of $N$ to itself.'
+  direct/cyclic:
+    - drill: dev.grp.products.crt.two-wheels/which-products-are-cyclic
+      needs: [remainders]
+    - drill: dev.grp.products.crt.two-wheels/remainders-that-fit
+  direct/subgroups:
+    - drill: dev.grp.products.goursat.matching-quotients/which-groups-can-be-glued
+      needs: [permutations, remainders]
+    - drill: dev.grp.products.goursat.matching-quotients/subgroups-over-the-diagonal
+      needs: [permutations, remainders]
+  direct/symmetries:
+    - drill: dev.grp.products.aut-of-product-factorwise.more-than-pairs/which-pushes-are-automorphisms
+      needs: [permutations, remainders]
+    - drill: dev.grp.products.aut-of-product-factorwise.more-than-pairs/count-automorphisms-by-parts
+      needs: [permutations, remainders]
+  direct/cancelling:
+    - drill: dev.grp.products.cancellation.count-the-maps/maps-in-both-directions
+    - drill: dev.grp.products.cancellation.count-the-maps/divide-the-counts
+      needs: [permutations]
+  direct/central-product:
+    - drill: dev.grp.products.d4-c4-is-q8-c4.a-shared-centre/find-the-quaternion-partners
+    - drill: dev.grp.products.d4-c4-is-q8-c4.a-shared-centre/size-of-a-central-product
   complements/complement:
     - check: dev.grp.products.complement.transversal-subgroup.check-08
       needs: [permutations]
@@ -136,17 +252,29 @@ readings:
   complements/twist:
     - check: dev.grp.products.semidirect.conjugation-twist.check-09
       needs: [permutations, remainders]
-    - check: dev.grp.products.semidirect.conjugation-twist.check-10
-      needs: [remainders]
+    - drill: dev.grp.products.semidirect.conjugation-twist/crooked-complement
   complements/how-many:
     - check: dev.grp.products.complements.count-and-conjugacy.check-07
       needs: [permutations]
-    - check: dev.grp.products.complements.count-and-conjugacy.check-05
-      needs: [permutations]
+    - drill: dev.grp.products.complements.count-and-conjugacy/odd-order
   complements/no-copy:
     - check: dev.grp.products.complements.no-copy-inside.check-02
       needs: [remainders]
     - check: dev.grp.products.complements.no-copy-inside.check-06
+      needs: [permutations]
+  complements/same-twist:
+    - drill: dev.grp.products.semidirect.same-twist/how-many-groups
+      needs: [remainders]
+    - drill: dev.grp.products.semidirect.same-twist/elements-of-order-two
+      needs: [remainders]
+  complements/centre-and-classes:
+    - drill: dev.grp.products.semidirect-centre.centre-and-classes/size-of-the-centre
+      needs: [remainders]
+    - drill: dev.grp.products.semidirect-centre.centre-and-classes/order-of-one-one
+      needs: [remainders]
+  complements/point-stabiliser:
+    - drill: dev.grp.products.point-stabiliser-normal-complement.which-n/in-a-smaller-group
+    - drill: dev.grp.products.point-stabiliser-normal-complement.which-n/one-for-each-place
       needs: [permutations]
   sylow/existence:
     - check: dev.grp.sylow.existence.full-power-subgroup.check-03
@@ -177,3 +305,24 @@ readings:
   small-groups/order-pq:
     - check: dev.grp.sylow.order-pq.how-many-groups.check-01
     - check: dev.grp.sylow.order-pq.how-many-groups.check-03
+  small-groups/p2q:
+    - drill: dev.grp.classification.order-p-squared-q.two-runs/orders-that-force-abelian
+    - drill: dev.grp.classification.order-p-squared-q.two-runs/sixty-three
+  small-groups/two-runs:
+    - drill: dev.grp.classification.order-4p.twenty-and-twenty-eight/one-involution
+    - drill: dev.grp.classification.order-4p.twenty-and-twenty-eight/the-same-group-again
+  small-groups/up-to-fifteen:
+    - drill: dev.grp.classification.up-to-fifteen.twenty-eight-groups/force-the-quaternions
+    - drill: dev.grp.classification.up-to-fifteen.twenty-eight-groups/product-with-twelve
+      needs: [permutations]
+  small-groups/only-one:
+    - drill: dev.grp.classification.cyclic-orders.only-one-group/three-prime-factors
+    - drill: dev.grp.classification.cyclic-orders.only-one-group/commutative-is-weaker
+  small-groups/telling-apart:
+    - drill: dev.grp.classification.order-statistics.counting-orders/only-the-involutions
+    - drill: dev.grp.classification.order-statistics.counting-orders/row-of-a-product
+      needs: [permutations]
+  small-groups/data-sheets:
+    - drill: dev.grp.zoo.data-sheets.few-points/possible-class-equations
+    - drill: dev.grp.zoo.data-sheets.few-points/how-many-commute
+      needs: [permutations]

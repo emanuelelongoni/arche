@@ -70,7 +70,7 @@ def check(root=ROOT):
                 seen[name] = r
                 if kind == ["drill"]:
                     c = known.get(name)
-                    needs = set(c["marks"]["needs"]) if c else set()
+                    needs = set(q.get("needs", [])) | (set(c["marks"]["needs"]) if c else set())
                     if c and c["form"] == "make":
                         errors.append(f"{r}: {name} has no single right answer to keep")
                 else:

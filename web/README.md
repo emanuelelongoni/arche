@@ -103,7 +103,7 @@ The strokes are what is kept. What a model reads in them is a proposal beside th
 - **Meaning** (`meaning.ts`): a small language model, all-MiniLM-L6-v2, runs in the server and compares the question with what each page says. The build fetches the model once from Hugging Face, checks it against a fixed sum, and keeps it and its results in `.next/cache`. If it cannot be had, the build says so in a warning and the search goes by words and formulas alone.
 - **How good it is**: `npm run eval:search`, after a build. It says for two sets of questions how often a right answer comes first, among the first three and among the first ten. Run it before and after a change to the order.
 
-A function on Vercel may weigh 250 MB. `/mcp`, the heaviest, had about 165 MB on 25 December 2026: 48 for the program that runs the model, 31 for the model and its results, 36 for the index, 29 for the atoms.
+A function on Vercel may weigh 250 MB. `/mcp`, the heaviest, had about 165 MB on 25 December 2026: 48 for the program that runs the model, 31 for the model and its results, 36 for the index, 29 for the atoms. `npm run build` ends with the weight of the heaviest function (`scripts/weigh.mjs`) and warns from 200 MB. Then make the files of the search smaller, or move them out of the function, before the library grows much more.
 
 ## The connector
 

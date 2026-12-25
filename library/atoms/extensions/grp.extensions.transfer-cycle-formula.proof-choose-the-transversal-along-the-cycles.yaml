@@ -38,3 +38,12 @@ requires:
 - atom: grp.extensions.transfer-homomorphism-and-transversal-independence
   capability: apply
   reason: Compute the value from the cycle-adapted transversal because any transversal gives the same transfer.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsTransfer2/CycleTransversal.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsTransfer2.CycleTransversal.cycle_formula_adapted
+  scope: 'For H of finite index in any group G, an element g and one element xⱼ for each cycle of g on the left
+    cosets: the cycle lengths add up to the index, xⱼ⁻¹ g^{nⱼ} xⱼ lies in H, and V(g), computed from any left transversal,
+    is the product of the classes of these elements in H/H''. A cycle is an orbit of the powers of g on G/H, its
+    length the number of its cosets. The proof follows the text: for the transversal of the elements gᵏ xⱼ each
+    factor is trivial except the last of each cycle, and independence of the transversal gives the rest. The closing
+    comparison of the two proofs is not part of this theorem.'

@@ -38,20 +38,20 @@ source:
   last: 452
 cited_uses:
 - atom: grp.free.basis-criterion
-  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
-    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2; [[grp.free.reduced-words]];
+    [[grp.free.basis-criterion]]; [[grp.free.rank]].'
 - atom: grp.free.rank
-  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
-    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2; [[grp.free.reduced-words]];
+    [[grp.free.basis-criterion]]; [[grp.free.rank]].'
 - atom: grp.free.reduced-words
-  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
-    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2; [[grp.free.reduced-words]];
+    [[grp.free.basis-criterion]]; [[grp.free.rank]].'
 - atom: grp.free.spanning-tree
-  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
-    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2; [[grp.free.reduced-words]];
+    [[grp.free.basis-criterion]]; [[grp.free.rank]].'
 - atom: grp.free.walks-in-folded-graphs
-  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
-    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2; [[grp.free.reduced-words]];
+    [[grp.free.basis-criterion]]; [[grp.free.rank]].'
 proves: grp.free.basis-from-spanning-tree
 scope_review: reconciled
 references:
@@ -63,16 +63,15 @@ references:
 - tech.walk-in-a-tree
 annotations:
   uses_note:
-  - '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2;
-    [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  - '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2; [[grp.free.reduced-words]];
+    [[grp.free.basis-criterion]]; [[grp.free.rank]].'
   packaging:
-  - 'Direct. The technique is [[tech.walk-in-a-tree]] in the form used throughout this lesson: a product
-    is shown not to be the identity by reading it along a walk that does not backtrack.'
+  - 'Direct. The technique is [[tech.walk-in-a-tree]] in the form used throughout this lesson: a product is shown
+    not to be the identity by reading it along a walk that does not backtrack.'
 requires:
 - atom: grp.free.spanning-tree
   capability: apply
-  reason: Use the tree walks to define the edge words, identify trivial words on tree edges and count
-    those edges.
+  reason: Use the tree walks to define the edge words, identify trivial words on tree edges and count those edges.
 - atom: grp.free.walks-in-folded-graphs
   capability: apply
   reason: Show that a closed walk glued through the indicated edges outside the tree reads a reduced word.
@@ -85,3 +84,14 @@ requires:
 - atom: grp.free.rank
   capability: apply
   reason: Interpret the size of the computed free basis as the rank.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeGraphs1/EdgesOutsideTheTree.lean
+  declaration: Arche.Lessons.GroupProofs.FreeGraphs1.EdgesOutsideTheTree.basis_from_spanning_tree
+  scope: 'All four statements for any folded based X-graph with a given spanning tree Y, finite or not: membership
+    and triviality on Y, the word reduced as written outside Y, distinctness and the free basis, and the count |E|
+    - |V| + 1 for a finite graph. Connectedness is not a separate hypothesis, because it follows from the definition
+    of a spanning tree. The proof follows the text: the telescoping product (1), generation, and the reduced closed
+    walk Z that crosses the given edges outside the tree and travels inside the tree in between; Z is built by recursion
+    on the reduced word. Statement 4 gives a free basis with |E| - |V| + 1 elements; that all bases have the same
+    size is not part of the certificate, nor is the remark that the g_e are the Schreier generators for a coset
+    graph.'

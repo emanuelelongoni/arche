@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on order twice an odd number: the parity of a translation.**
+  **Proof of the theorem on order twice an odd number: the parity of a translation.**
 
   *Idea.* Let $G$ permute its own elements by left multiplication. An element of order $2$ swaps the $2k$ elements in $k$ pairs, an odd number of transpositions; so the sign of the permutation is a homomorphism onto $\lbrace 1, -1 \rbrace$, and its kernel has index $2$.
 
@@ -70,3 +70,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The kernel and every subgroup of index two have odd order, bounding their element orders.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderTwiceOdd.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderTwiceOdd.by_parity
+  scope: A group of order 2k, k odd, has exactly one subgroup of index 2; it is normal, its elements are those of
+    odd order, and for k > 1 the group is not simple. It follows the prose with the sign of the left translations;
+    that a permutation of order two without fixed points on 2k points has sign (-1)^k is taken from Mathlib's formula
+    for the sign of an involution. The remark that k must be odd is not included.

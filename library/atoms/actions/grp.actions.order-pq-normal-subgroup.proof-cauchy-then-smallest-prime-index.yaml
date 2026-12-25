@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the theorem on groups of order $pq$: Cauchy, then the smallest prime index.**
+  **Proof of the theorem on groups of order $pq$: Cauchy, then the smallest prime index.**
 
   *Idea.* Cauchy's theorem gives a subgroup of order $q$. Its index is $p$, the smallest prime dividing $pq$, so it is normal. A second subgroup of order $q$ would make a product set of $q^2 > pq$ elements.
 
@@ -52,3 +52,10 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: If two order-q subgroups were distinct their product set would have q squared elements.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/OrderPQ.lean
+  declaration: Arche.Lessons.Catalogue.Actions.OrderPQ.bySmallestPrimeIndex
+  scope: For primes p < q, a group of order pq has exactly one subgroup of order q, and it is normal. As in the
+    prose, normality comes from the index p being the smallest prime dividing the order, and uniqueness from the
+    q^2 products of elements of two different subgroups. Cauchy's theorem and the theorem on subgroups of smallest
+    prime index are taken from Mathlib. The example of the symmetric group of degree 3 is not included.

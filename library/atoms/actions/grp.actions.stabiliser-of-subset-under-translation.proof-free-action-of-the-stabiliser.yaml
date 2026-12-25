@@ -14,8 +14,7 @@ source:
   last: 312
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
-  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part
-    2 of [[grp.actions.stabiliser-of-subset-under-translation]].'
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part 2 of [[grp.actions.stabiliser-of-subset-under-translation]].'
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part 2 of [[grp.actions.stabiliser-of-subset-under-translation]].'
 proves: grp.actions.translation-stabiliser-size-divides-subset-size
@@ -27,8 +26,7 @@ references:
 - grp.actions.translation-stabiliser-size-divides-subset-size
 annotations:
   uses_note:
-  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part 2 of
-    [[grp.actions.stabiliser-of-subset-under-translation]].'
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part 2 of [[grp.actions.stabiliser-of-subset-under-translation]].'
   packaging:
   - 'Direct: an action with trivial stabilisers.'
 requires:
@@ -47,3 +45,9 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: Sum those orbit sizes to obtain divisibility.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/PointStabilisers.lean
+  declaration: Arche.Lessons.Catalogue.Actions.PointStabilisers.translationStabiliser
+  scope: 'For a finite nonempty subset S of any group, the set of g with gS = S is a finite subgroup whose order
+    divides the size of S. The proof is that of the prose: the embedding in S, the free action on S by left multiplication,
+    and the partition of S into orbits of equal size.'

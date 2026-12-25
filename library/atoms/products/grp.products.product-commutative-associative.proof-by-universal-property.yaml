@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of parts 1 and 4: the universal property.**
+  **Proof of parts 1 and 4: the universal property.**
 
   *Idea.* $H \times G$ with its two projections taken in the other order has the universal property of a product of $G$ and $H$, so part (b) of the universal property gives the isomorphism with no computation.
 
@@ -33,3 +33,10 @@ requires:
 - atom: grp.products.product-unique-with-projections
   capability: apply
   reason: Obtain the isomorphism by showing the relabelled products satisfy the same universal property.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/SwapByUniversalProperty.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.SwapByUniversalProperty.swap_and_relabel
+  scope: For arbitrary groups, the swap from G x H to H x G and the map (g, h) to (lambda(g), mu(h)) for isomorphisms
+    lambda and mu are isomorphisms. As in the text, H x G with its projections exchanged, and G x H with lambda
+    and mu composed with the projections, are shown to have the property of a product, and part (b) of the universal
+    property gives the isomorphisms; the swap is the inverse of the one obtained.

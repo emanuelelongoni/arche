@@ -1023,3 +1023,85 @@ with Fig("square", 104) as f:
             f.line(cx + s * R[i].real, cy - s * R[i].imag, cx + s * R[j].real, cy - s * R[j].imag)
         for r in R:
             f.dot(cx + s * r.real, cy - s * r.imag, "a", 4)
+
+
+# ---------------------------------------------------------------- When does a greatest common divisor exist?
+folder("dev.ring.circle.gcd.odd-number")
+
+with Fig("beads", 112) as f:
+    P = {0: (1, 0), 1: (0, 1), 2: (-1, 0), 3: (0, -1)}  # quarter turns
+    zf, zg = [0, 1, 2, 3], [0, 0, 1, 2]
+    common = [k for k in P for _ in range(min(zf.count(k), zg.count(k)))]
+    assert common == [0, 1, 2]
+    for n, (name, z) in enumerate((("_f_", zf), ("_g_", zg), ("both", common))):
+        cx, cy, r = 43 + 85 * n, 44, 26
+        f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 72):.1f} {cy + r * math.sin(2 * math.pi * i / 72):.1f}" for i in range(72)) + "Z", "h")
+        for k, (x, y) in P.items():
+            for j in range(z.count(k)):
+                f.dot(cx + (r + 9 * j) * x, cy - (r + 9 * j) * y, "a", 4)
+        f.text(cx, 100, name)
+
+
+# ---------------------------------------------------------------- Why does unique factorisation survive one more variable?
+folder("dev.ring.content.inheritance.two-kinds")
+
+with Fig("lines", 206) as f:
+    primes = (2, 3, 5, 7)
+    X = lambda i: 62 + 48 * i
+    Y = lambda p, r: 160 - 130 * r / p
+    for i, p in enumerate(primes):
+        f.path(f"M{X(i)} 14V176", "l")
+        for r in range(p):
+            f.dot(X(i), Y(p, r), "h", 2.2)
+        f.text(X(i), 196, str(p), size=13)
+    for name, c in (("_X_", 0), ("_X_ + 2", 2), ("_X_ + 3", 3)):
+        pts = [(X(i), Y(p, -c % p)) for i, p in enumerate(primes)]
+        for (x, y), p in zip(pts, primes):
+            assert (round((160 - y) * p / 130) + c) % p == 0
+            f.dot(x, y, "a", 4)
+        d = f"M{pts[0][0]} {pts[0][1]:.1f}"
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            d += f"C{x0 + 20} {y0:.1f} {x1 - 20} {y1:.1f} {x1} {y1:.1f}"
+        f.path(d, "l")
+        f.text(X(3) + 8, pts[-1][1] + 5, name, "start", 12)
+
+
+# ---------------------------------------------------------------- Can the values at a few whole numbers decide?
+folder("dev.ring.factoring.prime-digits.read-the-digits")
+
+with Fig("plane", 176) as f:
+    s, ox, oy = 15, 74, 88
+    f.path(f"M4 {oy - 80}H{ox}V{oy - 4 * s}A{4 * s} {4 * s} 0 0 1 {ox} {oy + 4 * s}V{oy + 80}H4Z", "wash")
+    f.path(f"M4 {oy}H252M{ox} {oy - 80}V{oy + 80}", "h")
+    z = [complex(-1, .1), complex(1, 1.5), complex(1, -1.5)]
+    F = lambda x: 2 * x ** 3 + 2 * x + 7
+    for i in range(3):
+        for _ in range(60):
+            z[i] -= F(z[i]) / (6 * z[i] ** 2 + 2)
+        assert abs(F(z[i])) < 1e-9 and (z[i].real <= 0 or abs(z[i]) < 4)
+        f.dot(ox + s * z[i].real, oy - s * z[i].imag, "a", 4)
+    assert len({(round(w.real, 3), round(w.imag, 3)) for w in z}) == 3
+    c = ox + 10 * s
+    f.path("M" + "L".join(f"{c + s * math.cos(2 * math.pi * i / 48):.1f} {oy + s * math.sin(2 * math.pi * i / 48):.1f}" for i in range(48)) + "Z", "l")
+    f.dot(c, oy, "b", 3)
+    f.text(c, oy + 34, "10", size=13); f.text(ox + 4 * s + 6, oy + 17, "4", size=13)
+
+
+# ---------------------------------------------------------------- What do the remainders of a polynomial say about its factors?
+folder("dev.ring.factoring.degree-patterns.two-witnesses")
+
+with Fig("rows", 118) as f:
+    def sums(ds):
+        s = {0}
+        for d in ds:
+            s |= {a + d for a in s}
+        return s
+    X = lambda d: 92 + 34 * d
+    for d in range(5):
+        f.text(X(d), 20, str(d), size=13)
+    f.text(10, 20, "degree", "start", 12)
+    for k, (p, ds) in enumerate(((2, (1, 3)), (3, (2, 2)))):
+        y = 52 + 36 * k
+        f.text(10, y + 5, f"modulo {p}", "start", 12)
+        for d in range(5):
+            f.dot(X(d), y, "a" if d in sums(ds) else "c", 7)

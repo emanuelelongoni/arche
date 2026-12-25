@@ -1,0 +1,34 @@
+id: x.top.finite.best-answer
+kind: problem
+cluster: top-finite
+status: draft
+title: Does the best answer vary continuously?
+gist: For a continuous function of a parameter and an answer from a compact space the greatest value depends continuously
+  on the parameter, and the place where it is attained is a different matter.
+body: |-
+  Let $X$ be a topological space, $Y$ a nonempty compact space and $f:X\times Y\to\mathbb R$ continuous.
+
+  (a) Show that every continuous function $g:Y\to\mathbb R$ has a largest value. So $M(x)=\max_{y\in Y}f(x,y)$ is defined for all $x\in X$.
+
+  (b) Show that $M:X\to\mathbb R$ is continuous.
+
+  (c) Call $y$ a best answer to $x$ if $f(x,y)=M(x)$. Show that the pairs $(x,y)$ in which $y$ is a best answer to $x$ form a closed subset of $X\times Y$.
+
+  (d) Let $X=Y=[-1,1]$ and $f(x,y)=xy$. Is there a continuous function $b:X\to Y$ such that $b(x)$ is a best answer to $x$ for every $x$?
+
+  (e) Now suppose that every $x\in X$ has exactly one best answer $b(x)$. Show that $b:X\to Y$ is continuous.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: top.family.tube
+  capability: apply
+- atom: top.finite.induction
+  capability: apply
+- atom: top.tube.projection
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

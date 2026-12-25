@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the subgroups of prime power order: look inside a subgroup of order $p^n$.**
+  **Proof of the subgroups of prime power order: look inside a subgroup of order $p^n$.**
 
   *Idea.* A group of prime power order has subgroups of every order dividing its order.
 
@@ -34,3 +34,9 @@ requires:
 - atom: grp.pgroups.subgroups-of-every-order
   capability: apply
   reason: Each group of prime-power order has subgroups of all dividing prime-power orders.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/PrimePowerSubgroups.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.PrimePowerSubgroups.insideFullPower
+  scope: Both sentences of the theorem, by looking inside a subgroup of order p^n as in the prose. That a Sylow
+    subgroup has order p^n and that a group of prime power order has subgroups of every smaller power are taken
+    from Mathlib. The aside that the subgroup can be chosen normal in the group of order p^n is not formalised.

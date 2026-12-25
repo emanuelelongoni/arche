@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of parts 2 and 4, and then part 1: the translations are a kernel.**
+  **Proof of parts 2 and 4, and then part 1: the translations are a kernel.**
 
   *Idea.* Define the linear part of an isometry without writing down any conjugate, check that it is a homomorphism, and read off that the translations are its kernel.
 
@@ -22,25 +22,20 @@ source:
   last: 354
 cited_uses:
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
-    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
-    (for part 3).'
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
 - atom: grp.homs.kernel-normal
-  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
-    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
-    (for part 3).'
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
 - atom: grp.linear.euclidean-group-decomposition
-  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
-    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
-    (for part 3).'
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
 - atom: grp.linear.o2-rotations-and-reflections
-  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
-    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
-    (for part 3).'
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
 - atom: grp.products.internal-semidirect-product
-  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
-    [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
-    (for part 3).'
+  citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
 proves: grp.linear.translations-normal-in-euclidean-group
 scope_review: reconciled
 references:
@@ -58,8 +53,7 @@ annotations:
 requires:
 - atom: grp.linear.euclidean-group-decomposition
   capability: apply
-  reason: Identify subtraction of the image of zero with the linear factor and recognise the complementary
-    subgroup.
+  reason: Identify subtraction of the image of zero with the linear factor and recognise the complementary subgroup.
 - atom: grp.linear.o2-rotations-and-reflections
   capability: apply
   reason: Use linearity to compare differences of images and prove that taking the linear part respects composition.
@@ -72,3 +66,12 @@ requires:
 - atom: grp.products.internal-semidirect-product
   capability: apply
   reason: Use the normal translation subgroup and its complement to identify the internal product.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/LinearPart.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.LinearPart.kernelOfLinearPart
+  scope: The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. The same statement TranslationsNormal as for the proof by the conjugation formula, all parts. Here L(f) is the map
+    x ↦ f(x) - f(0), with no choice; it is multiplicative because f(y) - f(y') = L(f)(y - y'); its kernel is Trans₂,
+    so Trans₂ is normal; and part 1 is recovered at the end, since L of the conjugate is trivial and the conjugate
+    sends 0 to s(a). The conjugation formula is not used before that. It imports our certificates of the decomposition
+    and of the linearity of elements of O₂; Mathlib supplies that kernels are normal and the first isomorphism theorem.

@@ -41,3 +41,11 @@ requires:
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: apply
   reason: For abelian G, the n-th powers form the subgroup on which a character killed by n is trivial.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/CharacterBasics.lean
+  declaration: Arche.Lessons.CertFour.AbDual.CharacterBasics.characterGroup
+  scope: 'For every group G: the pointwise product, the trivial character and the pointwise inverse form a commutative
+    group on G →* ℂˣ (built axiom by axiom, and equal to Mathlib''s structure); if g has order n > 0 then χ(g)^n
+    = 1, abs χ(g) = 1 and conj χ(g) = χ(g)⁻¹ = χ(g⁻¹); for finite G all values satisfy z^card(G) = 1; for n > 0,
+    χ^n = 1 iff χ(g^n) = 1 for all g; for abelian G, iff χ is trivial on the subgroup G^n. The proof is the atom''s,
+    value by value; Mathlib supplies that the order of an element divides card(G).'

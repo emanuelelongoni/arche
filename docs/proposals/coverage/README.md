@@ -92,11 +92,11 @@ Each lane designs its inquiries, writes the missing atoms with Lean certificates
 | c2 measure | measure, limit-integral, averages | 10-analysis |
 | c3 statistics | statistics, straight-line, chance-as-answer | 13-probability, after the first inquiry of n12 |
 | c4 numerical mathematics | numerics (it took in `large-systems`), small-steps, grid, finite-pieces | 15-computation |
-| c5 operators and equations | banach, compact-operators, two-ends, heat-wave, distributions | 10-analysis |
+| c5 equations and operators | two-ends, heat-wave, to-algebra, large-parameter, thin-layers; then banach, compact-operators, distributions | 10-analysis |
 | c6 homology and manifolds | homology, euler, surfaces, manifolds, cohomology | 08-topology |
 | c7 smooth groups | compact-groups, at-the-identity, maximal-tori | 01-groups |
 | c8 varieties | integral, nullstellensatz, varieties-dict, bezout, dimension-ring | 03-rings, 09-geometry |
 | c9 number fields | ideals, cyclotomic, pnt, padic-analysis | 11-numbers |
-| c10 noise in time | fair-games, brownian, driven-by-noise, fair-price | 13-probability, after n12 and c2 |
+| c10 noise in time | brownian, driven-by-noise, fair-price | 13-probability, after n12 and c2 |
 
-Start c2, c3 and c4 first. c5 and c10 lean on c2; c6 and c7 can start at any time; c8 and c9 are better after n1, n3 and n5.
+Start c2, c3 and c4 first. c10 and the second half of c5 lean on c2; c6 and c7 can start at any time; c8 and c9 are better after n1, n3 and n5.

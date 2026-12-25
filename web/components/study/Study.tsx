@@ -16,9 +16,9 @@ export function Study() {
     if (path.startsWith("/board/") || path === "/desk" || path === "/account") return;
     // After the page has been put in place, and its title with it.
     const wait = setTimeout(() => {
-      const stage = document.querySelector<HTMLElement>(".plant__stage");
-      const title = path === "/" ? "The tree" : titleOf(document.querySelector("main h1")) || document.title;
-      if (stage) set({ path, title, host: stage, space: gardenSpace(stage, () => (window as unknown as { plant?: Garden }).plant) });
+      const stage = document.querySelector<HTMLElement>(".crown__stage");
+      const title = path === "/" ? "The crown" : titleOf(document.querySelector("main h1")) || document.title;
+      if (stage) set({ path, title, host: stage, space: gardenSpace(stage, () => (window as unknown as { crown?: Garden }).crown) });
       else set({ path, title, host: document.body, space: pageSpace(document.body) });
     }, 80);
     return () => clearTimeout(wait);

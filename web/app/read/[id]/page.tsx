@@ -48,7 +48,7 @@ export default async function Read({ params }: Props) {
     <>
       <Header home={back}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>Back to the tree</Link>
+          <Link href={back}>Back to the crown</Link>
           {place && (
             <>
               <i aria-hidden="true" className="crumbs__last" />

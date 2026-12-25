@@ -1,25 +1,25 @@
 import Link from "next/link";
+import { Crown } from "../components/Crown";
 import { MemberLink } from "../components/Members";
-import { Plant } from "../components/Plant";
 import { designed, inOrder, trees } from "../lib/inquiries";
-import { plantData } from "../lib/plant/data";
+import { crownData } from "../lib/crown/data";
 import { plainText } from "../lib/render";
 
 export default function Home() {
-  const data = plantData();
+  const data = crownData();
   return (
     <main>
       <h1 className="sr">Archē, an open mathematical library</h1>
-      <Plant data={data}>
-        {trees().map((t, i) => (
+      <Crown data={data}>
+        {trees().map((t) => (
           <section key={t.id} className="listing__tree">
             <h2 className="t-h1">{t.title}</h2>
             <p className="quiet">The texts are drafts.</p>
-            {data.trees[i].chapters && (
-              <p>
-                <Link href={data.trees[i].chapters.href}>{data.trees[i].chapters.label}</Link>
-              </p>
-            )}
+            <p>
+              <Link href={`/plan/${t.id}`} prefetch={false}>
+                All of {t.title.toLowerCase()}
+              </Link>
+            </p>
             {designed()
               .filter((q) => q.tree === t.id)
               .map((q) => (
@@ -56,9 +56,9 @@ export default function Home() {
               All subjects
             </Link>
           </h2>
-          <p className="quiet">The whole library, with what stands on no tree yet.</p>
+          <p className="quiet">The whole library, with what stands in no reading yet.</p>
         </section>
-      </Plant>
+      </Crown>
     </main>
   );
 }

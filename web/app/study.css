@@ -487,10 +487,10 @@ body {
 [data-writing] :is(a, summary, label, p, h1, h2, h3) {
   cursor: inherit;
 }
-[data-writing] .plant__stage canvas {
+[data-writing] .crown__stage canvas {
   cursor: crosshair !important;
 }
-[data-writing="hand"] .plant__stage canvas {
+[data-writing="hand"] .crown__stage canvas {
   cursor: grab !important;
 }
 
@@ -590,6 +590,19 @@ body {
     justify-content: center;
     width: 344px;
     row-gap: 0;
+  }
+}
+
+/* Over the crown they give way to the levels and to the panel. */
+body:has(.crown) .case:not(.case--shut) {
+  bottom: 74px;
+}
+@media (max-width: 720px) {
+  body:has(.crown) .case {
+    bottom: 68px;
+  }
+  body:has(.side) .case {
+    bottom: calc(46dvh + 12px);
   }
 }
 

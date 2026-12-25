@@ -11,7 +11,7 @@ export default function LibraryPage() {
     <>
       <Header>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href="/">Back to the tree</Link>
+          <Link href="/">Back to the crown</Link>
         </nav>
       </Header>
       <main className="page page--subjects">

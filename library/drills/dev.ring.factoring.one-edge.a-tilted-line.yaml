@@ -1,0 +1,167 @@
+owner: dev.ring.factoring.one-edge.a-tilted-line
+piles:
+- name: drawing
+  title: Heights and tilted lines
+  show: 3
+  place: before "One straight edge"
+  note: '*First the points, then the line.* Write down the height of every coefficient. A coefficient $0$ has no point.
+    Then ask how far a line of the given slope can be pushed up.'
+  items:
+  - id: dev.ring.factoring.one-edge.a-tilted-line/find-the-heights
+    marks: {purpose: read-heights, capability: apply, about: [ring.content.exponent], needs: [], world: rational numbers,
+      load: 1}
+    form: numbers
+    question: Find the height. The *height* of a rational number other than $0$ is the exponent of $2$ in it.
+    rows:
+    - $24$
+    - $\tfrac34$
+    - $\tfrac{15}7$
+    - $\tfrac{10}3$
+    answer:
+    - 3
+    - -2
+    - 0
+    - 1
+    explanation: $24 = 2^3 \cdot 3$, and $\tfrac34 = 2^{-2} \cdot 3$. The numbers $15$ and $7$ are odd, so $\tfrac{15}7$
+      has the height $0$. And $\tfrac{10}3 = 2 \cdot \tfrac53$.
+    lean:
+      status: open
+  - id: dev.ring.factoring.one-edge.a-tilted-line/push-the-line
+    marks: {purpose: read-heights, capability: apply, about: [ring.factoring.weights], needs: [], world: integer polynomials,
+      load: 2}
+    form: numbers
+    question: Let $w(f)$ be the smallest of the numbers "height of $a_i$ plus $i$", over all coefficients $a_i \ne 0$ of
+      $f$. The *height* of a rational number other than $0$ is the exponent of $2$ in it. Let $f = X^2 + 2X + 8$ and $g
+      = X + 6$. Find the values.
+    rows:
+    - $w(f)$
+    - $w(g)$
+    - $w(fg)$
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: For $f$ the numbers are $3 + 0$, $1 + 1$ and $0 + 2$, so $w(f) = 2$. For $g$ they are $1 + 0$ and $0 +
+      1$. The product is $X^3 + 8X^2 + 20X + 48$ with the numbers $4$, $2 + 1$, $3 + 2$ and $0 + 3$. The smallest is $3
+      = 2 + 1$.
+    lean:
+      status: open
+  - id: dev.ring.factoring.one-edge.a-tilted-line/height-of-a-sum
+    marks: {purpose: add-heights, capability: recognise, about: [ring.content.exponent], needs: [], world: rational numbers,
+      load: 1, belief: The height of a sum is the smallest height.}
+    form: choice
+    many: true
+    question: The numbers $a$, $b$ and $c$ have the heights $1$, $2$ and $2$. The *height* of a rational number other than
+      $0$ is the exponent of $3$ in it. Which statements are certain?
+    options:
+    - $abc$ has the height $5$.
+    - $b + c$ has the height $2$.
+    - $a + b$ has the height $1$.
+    - $a + b + c$ has the height $1$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The height of a product is the sum of the heights. In $a + b$ the smallest height $1$ occurs only once,
+      so the sum has the height $1$. The same holds for $a + b + c$. But $b + c$ may have a greater height than $2$, as
+      $9 + 18 = 27$, or it may be $0$, as $9 - 9$.
+    lean:
+      status: open
+- name: edge
+  title: Is there a whole point?
+  show: 4
+  place: before "When the picture says nothing"
+  note: '*Two questions for each picture.* Does a point lie below the line from the first point to the last? Does the line
+    meet a point with two whole coordinates between its ends? You may choose the prime number.'
+  items:
+  - id: dev.ring.factoring.one-edge.a-tilted-line/proved-by-two
+    marks: {purpose: read-the-line, capability: apply, about: [ring.factoring.one-edge], needs: [], world: integer polynomials,
+      load: 2, belief: 'If two divides all coefficients except the first, the polynomial is irreducible.'}
+    form: choice
+    many: true
+    question: For which of these polynomials does the picture for $p = 2$ prove that they are irreducible over the rational
+      numbers? For a polynomial $a_nX^n + \cdots + a_0$ and a prime number $p$ draw over each $i$ with $a_i \ne 0$ a point
+      at the height of $a_i$, that is, at the exponent of $p$ in $a_i$.
+    options:
+    - $X^3 + 4$
+    - $X^6 + 8$
+    - $X^5 + 8$
+    - $X^3 + 2X + 4$
+    - $X^3 + 4X + 4$
+    - $X^4 + 6X^2 + 4$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $X^3 + 4$ and $X^5 + 8$ have lines that fall by $2$ over $3$ places and by $3$ over $5$ places, without
+      a whole point in between. For $X^6 + 8$ the line passes through $(2, 2)$ and $(4, 1)$. For $X^3 + 2X + 4$ the point
+      $(1, 1)$ lies below the line, which has the height $\tfrac43$ there. For $X^3 + 4X + 4$ the point $(1, 2)$ lies above
+      it. For $X^4 + 6X^2 + 4$ the line passes through $(2, 1)$.
+    lean:
+      status: open
+  - id: dev.ring.factoring.one-edge.a-tilted-line/find-a-prime
+    marks: {purpose: read-the-line, capability: recognise, about: [ring.factoring.one-edge], needs: [], world: integer polynomials,
+      load: 2, belief: Some prime always proves it.}
+    form: choice
+    many: true
+    question: For which of these polynomials is there a prime number whose picture proves that they are irreducible over
+      the rational numbers? For a polynomial $a_nX^n + \cdots + a_0$ and a prime number $p$ draw over each $i$ with $a_i
+      \ne 0$ a point at the height of $a_i$, that is, at the exponent of $p$ in $a_i$.
+    options:
+    - $X^4 - 12$
+    - $X^4 + 36$
+    - $X^5 + 72$
+    - $X^6 + 72$
+    - $X^3 + X + 1$
+    answer:
+    - 0
+    - 2
+    explanation: 'For $X^4 - 12$ take $p = 3$: the line falls by $1$. For $X^5 + 72$ take $p = 2$ or $p = 3$: it falls by
+      $3$ or by $2$ over $5$ places. For $X^4 + 36$ it falls by $2$ over $4$ places for both primes. For $X^6 + 72$ it falls
+      by $3$ or by $2$ over $6$ places, and both have a common divisor with $6$. For $X^3 + X + 1$ all lines are flat.'
+    lean:
+      status: open
+  - id: dev.ring.factoring.one-edge.a-tilted-line/degrees-left
+    marks: {purpose: find-allowed-degrees, capability: apply, about: [ring.factoring.one-edge], needs: [], world: integer
+        polynomials, load: 1}
+    form: choice
+    many: true
+    question: The picture of $X^6 + 16$ for $p = 2$ has the points $(0, 4)$ and $(6, 0)$. A factor of degree $k$ with rational
+      coefficients uses up a part of the line that ends at a whole height. Which $k$ does this allow? Constants and the
+      polynomial itself count as factors.
+    options:
+    - $0$
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    answer:
+    - 0
+    - 3
+    - 6
+    explanation: The line falls by $\tfrac46 = \tfrac23$ at each step. So $\tfrac{2k}3$ must be a whole number, and $3$
+      divides $k$.
+    lean:
+      status: open
+  - id: dev.ring.factoring.one-edge.a-tilted-line/true-about-pictures
+    marks: {purpose: know-the-direction, capability: explain, about: [ring.factoring.one-edge, ring.reduction.prime-sum],
+      needs: [], world: polynomials, load: 2, belief: The picture decides whether there is a factor.}
+    form: choice
+    many: true
+    question: Which statements are true for polynomials with rational coefficients and constant term other than $0$?
+    options:
+    - If the line for a prime number meets a whole point between its ends, the polynomial has a factor of smaller positive
+      degree.
+    - If $f(X + 1)$ is irreducible, then $f(X)$ is irreducible.
+    - For every $n \ge 1$ there is an irreducible polynomial of degree $n$.
+    - If a polynomial is irreducible, the picture for some prime number proves it.
+    answer:
+    - 1
+    - 2
+    explanation: '$X^6 + 4$ has for $p = 2$ a whole point on its line and is irreducible. For $X^3 + X + 1$ all pictures
+      are flat with length $3$, so they meet whole points, but it is irreducible: a rational zero would be $1$ or $-1$.
+      If $f(X)$ is a product, so is $f(X + 1)$, and conversely. And $X^n - 2$ is irreducible for every $n \ge 1$.'
+    lean:
+      status: open

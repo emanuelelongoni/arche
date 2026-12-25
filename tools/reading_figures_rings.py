@@ -1105,3 +1105,74 @@ with Fig("rows", 118) as f:
         f.text(10, y + 5, f"modulo {p}", "start", 12)
         for d in range(5):
             f.dot(X(d), y, "a" if d in sums(ds) else "c", 7)
+
+
+# ---------------------------------------------------------------- What if a prime divides almost all coefficients?
+folder("dev.ring.factoring.one-edge.a-tilted-line")
+
+with Fig("heights", 104) as f:
+    height = lambda a: next(k for k in range(20) if a % 2 ** (k + 1))
+    s = 18
+    for x0, name, cs in ((14, "_X_³ + 4", (4, 0, 0, 1)), (92, "_X_⁴ + 4", (4, 0, 0, 0, 1)), (194, "_X_² − 2_X_ + 2", (2, -2, 1))):
+        n, y0 = len(cs) - 1, 66
+        for i in range(n + 1):
+            for h in range(3):
+                f.dot(x0 + s * i, y0 - s * h, "h", 1.6)
+        a, b = height(cs[0]), height(cs[-1])
+        f.line(x0, y0 - s * a, x0 + s * n, y0 - s * b, "l")
+        for i, c in enumerate(cs):
+            if c:
+                f.dot(x0 + s * i, y0 - s * height(c), "a", 4)
+        for i in range(1, n):
+            if (a * (n - i) + b * i) % n == 0:
+                f.dot(x0 + s * i, y0 - s * (a * (n - i) + b * i) // n, "c", 4.5)
+        f.text(x0 + s * n / 2, 96, name, size=12)
+
+with Fig("table", 150) as f:
+    s, x0, y0, i0, j0 = 22, 70, 20, 2, 1
+    for i in range(5):
+        for j in range(4):
+            if i < i0 or j < j0:
+                f.path(f"M{x0 + s * i} {y0 + s * j}h{s}v{s}h{-s}Z", "wash")
+    for i in range(5):
+        for j in range(4):
+            f.path(f"M{x0 + s * i} {y0 + s * j}h{s}v{s}h{-s}Z", "h")
+            if i + j == i0 + j0:
+                f.dot(x0 + s * i + s / 2, y0 + s * j + s / 2, "a" if (i, j) == (i0, j0) else "c", 5)
+    f.text(x0 + s * i0 + s / 2, 13, "_i_₀", size=13)
+    f.text(x0 - 14, y0 + s * j0 + 16, "_j_₀", size=13)
+    f.text(x0 + s * 2.5, 134, "_i_", size=13)
+    f.text(x0 + s * 5 + 14, y0 + s * 2 + 4, "_j_", size=13)
+
+
+# ---------------------------------------------------------------- What stands in the place of a missing divisor?
+folder("dev.ring.circle.ideals.three-points")
+
+with Fig("pairs", 72) as f:
+    P = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    for n, pairs in enumerate((((0, 2), (1, 3)), ((0, 1), (2, 3)), ((0, 3), (1, 2)))):
+        cx, cy, r = 43 + 85 * n, 36, 27
+        f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 72):.1f} {cy + r * math.sin(2 * math.pi * i / 72):.1f}" for i in range(72)) + "Z", "h")
+        for a, b in pairs:
+            f.line(cx + r * P[a][0], cy - r * P[a][1], cx + r * P[b][0], cy - r * P[b][1], "l")
+        for x, y in P:
+            f.dot(cx + r * x, cy - r * y, "a", 4)
+
+
+# ---------------------------------------------------------------- Must one be able to divide in order to have one generator?
+folder("dev.ring.euclid.nineteen-principal.double-the-quotient")
+
+with Fig("discs", 214) as f:
+    s, ox, oy, h = 40, 108, 150, math.sqrt(19) / 2
+    grid = [(a + b / 2, b * h) for b in (0, 1) for a in range(-3, 4)]
+    grid = [(x, y) for x, y in grid if -1.7 <= x <= 2.7]
+    for x, y in grid:
+        f.path("M" + "L".join(f"{ox + s * (x + math.cos(2 * math.pi * i / 72)):.1f} {oy - s * (y + math.sin(2 * math.pi * i / 72)):.1f}" for i in range(72)) + "Z", "h")
+    for x, y in grid:
+        f.dot(ox + s * x, oy - s * y, "b", 3)
+    assert min(math.hypot(x - .25, y - h / 2) for x, y in grid) > 1
+    f.line(ox, oy, ox + s / 2, oy - s * h, "l")
+    f.dot(ox + s / 4, oy - s * h / 2, "a", 4.5)
+    f.text(ox - 4, oy + 18, "0", size=13)
+    f.text(ox + s + 2, oy + 18, "1", size=13)
+    f.text(ox + s / 2 + 8, oy - s * h - 6, "_θ_", "start", 14)

@@ -1,0 +1,145 @@
+owner: dev.ring.circle.ideals.three-points
+piles:
+- name: lists
+  title: From ideals to lists
+  show: 3
+  place: before "Factors again"
+  note: '*Which zeros are common?* For the ideal of two functions take each zero as often as it occurs in both. For a product
+    of ideals put the lists together. Do not forget the zeros outside the circle.'
+  items:
+  - id: dev.ring.circle.ideals.three-points/ideal-of-two
+    marks: {purpose: read-the-list, capability: apply, about: [ring.circle.ideals], needs: [], world: functions on the circle,
+      load: 2, belief: One takes the greater of the two multiplicities.}
+    form: choice
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. For a list $D$ of angles let $I_D$ be the set of all functions in $T$ that are $0$,
+      or have at least the zeros in $D$, each at least as often as it is written. The ideal of all $xf + yg$ with $x, y$
+      in $T$ is some $I_D$. Which list $D$ belongs to $f = \sin 2t$ and $g = 1 - \cos t$?
+    options:
+    - $0$
+    - $0, 0$
+    - $0, \tfrac\pi2, \pi, \tfrac{3\pi}2$
+    - $0, 0, \tfrac\pi2, \pi, \tfrac{3\pi}2$
+    answer: 0
+    explanation: $\sin 2t$ has the zeros $0, \tfrac\pi2, \pi, \tfrac{3\pi}2$, each once. $1 - \cos t$ has the zero $0$ twice,
+      and no other in the whole complex plane. In both lists $0$ occurs at least once, and nothing else.
+    lean:
+      status: open
+  - id: dev.ring.circle.ideals.three-points/in-the-ideal
+    marks: {purpose: read-the-list, capability: recognise, about: [ring.circle.ideals], needs: [], world: functions on the
+        circle, load: 1}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Which functions lie in the ideal of all combinations $x\sin t + y\,(1 - \cos t)$ with
+      $x, y$ in $T$?
+    options:
+    - $\cos t - \sin t - 1$
+    - $\cos t$
+    - $\sin 2t$
+    - $\cos t - \cos 2t$
+    - $1 + \cos t$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The common zeros of $\sin t$ and $1 - \cos t$ are $0$, once. So the ideal consists of all functions in
+      $T$ that are $0$ at $t = 0$. $\cos t - \sin t - 1$, $\sin 2t$ and $\cos t - \cos 2t$ are. $\cos t$ and $1 + \cos t$
+      are not.
+    lean:
+      status: open
+  - id: dev.ring.circle.ideals.three-points/whole-ring
+    marks: {purpose: read-the-list, capability: recognise, about: [ring.circle.ideals], needs: [], world: functions on the
+        circle, load: 2, belief: Without a common zero on the circle one gets the whole ring.}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. For which pairs is every function in $T$ a combination $xf + yg$ with $x, y$ in $T$?
+    options:
+    - $\cos t$ and $1 - \sin t$
+    - $\cos t$ and $\sin t$
+    - $2 - \cos t$ and $(2 - \cos t)\sin t$
+    - $2 - \cos t$ and $3 - \cos t$
+    answer:
+    - 1
+    - 3
+    explanation: This holds exactly if there is no common zero in the whole complex plane. $\cos t$ and $\sin t$ have none,
+      and indeed $\cos^2t + \sin^2t = 1$. $2 - \cos t$ and $3 - \cos t$ have none, since their difference is $1$. $\cos
+      t$ and $1 - \sin t$ are both $0$ at $\tfrac\pi2$. $2 - \cos t$ and $(2 - \cos t)\sin t$ have the two zeros of $2 -
+      \cos t$ in common, which lie outside the circle.
+    lean:
+      status: open
+- name: factors
+  title: Pieces and generators
+  show: 3
+  place: before "Every ideal is a list, from memory"
+  note: '*Count the points on the circle.* A single function takes an even number of them. Ideals can take any number. When
+    you multiply ideals, add the numbers.'
+  items:
+  - id: dev.ring.circle.ideals.three-points/single-generator
+    marks: {purpose: find-a-generator, capability: recognise, about: [ring.circle.ideals], needs: [], world: functions on
+        the circle, load: 1, belief: An ideal of functions with prescribed zeros always has one generator.}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. For a list $D$ of angles let $I_D$ be the set of all functions in $T$ that are $0$,
+      or have at least the zeros in $D$, each at least as often as it is written. Which of these ideals consist of the multiples
+      of a single function in $T$?
+    options:
+    - $I_D$ with $D = 0, 0$
+    - $I_D$ with $D = 0, \tfrac\pi2, \pi$
+    - $I_D$ with $D = 0, \tfrac\pi2, \pi, \tfrac{3\pi}2$
+    - $I_D$ with the empty list $D$
+    - $I_D$ with $D = \pi, \pi, \pi$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: This is so exactly if the number of points on the circle is even. The functions are, up to constants, $1
+      - \cos t$ for $0, 0$, then $\sin 2t$, and $1$ for the empty list.
+    lean:
+      status: open
+  - id: dev.ring.circle.ideals.three-points/how-many-pairings
+    marks: {purpose: pair-the-zeros, capability: apply, about: [ring.circle.ideals, ring.circle.primes], needs: [], world: functions
+        on the circle, load: 2}
+    form: numbers
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. A function in $T$ has only zeros on the circle, and all of them are simple. Up to
+      order and constant factors, in how many ways is it a product of functions of degree $1$, if it has the following number
+      of zeros?
+    rows:
+    - $2$ zeros
+    - $4$ zeros
+    - $6$ zeros
+    answer:
+    - 1
+    - 3
+    - 15
+    explanation: 'Each function of degree $1$ has two of the zeros, and each pair of points belongs to one function up to
+      a constant. So one counts the ways to put the points into pairs. For $6$ points the first point has $5$ partners,
+      and then $4$ points are left: $5 \cdot 3 = 15$.'
+    lean:
+      status: open
+  - id: dev.ring.circle.ideals.three-points/product-of-ideals
+    marks: {purpose: find-a-generator, capability: explain, about: [ring.circle.ideals], needs: [], world: functions on
+        the circle, load: 2, belief: 'If two ideals have no single generator, neither has their product.'}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Let $I$ and $J$ be ideals of $T$, not $\{0\}$, that do not consist of the multiples
+      of a single function. Which statements are true?
+    options:
+    - $IJ$ has a single generator.
+    - $I^3$ has a single generator.
+    - $I + J$ never has a single generator.
+    - $I^2$ has a single generator.
+    - One of $I$ and $J$ is contained in the other.
+    answer:
+    - 0
+    - 3
+    explanation: 'Both lists have an odd number of points on the circle. For $IJ$ the lists are put together, and the number
+      is even. For $I^3$ it is odd. The list of $I + J$ takes each point as often as it occurs in both, and the number can
+      be even or odd: for $I = J$ it is odd. If $I$ belongs to $0$ and $J$ to $\pi$, then $I + J = T$ is generated by $1$,
+      but $I$ is not contained in $J$.'
+    lean:
+      status: open

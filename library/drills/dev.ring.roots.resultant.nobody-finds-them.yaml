@@ -1,0 +1,151 @@
+owner: dev.ring.roots.resultant.nobody-finds-them
+piles:
+- name: divide
+  title: Common roots without roots
+  show: 4
+  place: before "All primes at once"
+  note: '*Divide, and look at the last remainder.* The common roots of two polynomials are the roots of their greatest common
+    divisor. It can be found with the given coefficients, whatever the field of the roots is.'
+  items:
+  - id: dev.ring.roots.resultant.nobody-finds-them/common-divisor
+    marks: {purpose: divide-repeatedly, capability: apply, about: [ring.poly.monic-gcd], needs: [], world: rational polynomials,
+      load: 2}
+    form: choice
+    question: What is the greatest common divisor of $X^3 - 1$ and $X^4 + X^2 + 1$ over the rational numbers, with leading
+      coefficient $1$?
+    options:
+    - $1$
+    - $X^2 + X + 1$
+    - $X - 1$
+    - $X^2 - X + 1$
+    answer: 1
+    explanation: $X^4 + X^2 + 1 = X(X^3 - 1) + (X^2 + X + 1)$, and $X^3 - 1 = (X - 1)(X^2 + X + 1)$. So the last remainder
+      that is not $0$ is $X^2 + X + 1$. The number $1$ is a root of the first polynomial only.
+    lean:
+      status: open
+  - id: dev.ring.roots.resultant.nobody-finds-them/how-many-common-roots
+    marks: {purpose: divide-repeatedly, capability: apply, about: [ring.poly.monic-gcd], needs: [], world: rational polynomials,
+      load: 2}
+    form: numbers
+    question: How many common complex roots do the two polynomials have?
+    rows:
+    - $X^4 - 1$ and $X^6 - 1$
+    - $X^2 + 1$ and $X^3 + 1$
+    - $X^3 - 1$ and $X^9 - 1$
+    answer:
+    - 2
+    - 0
+    - 3
+    explanation: $X^6 - 1 = X^2(X^4 - 1) + X^2 - 1$, and $X^2 - 1$ divides $X^4 - 1$. So the common roots are $1$ and $-1$.
+      A common root of $X^2 + 1$ and $X^3 + 1$ would satisfy $x^3 = -x$, so $-x + 1 = 0$, but $1$ is no root. And $X^9 -
+      1$ is a multiple of $X^3 - 1$, which has three complex roots.
+    lean:
+      status: open
+  - id: dev.ring.roots.resultant.nobody-finds-them/one-root-in-common
+    marks: {purpose: use-irreducibility, capability: recognise, about: [ring.splitting.irreducible], needs: [], world: rational
+        polynomials, load: 2, belief: With a root its negative is a root.}
+    form: choice
+    many: true
+    question: A polynomial $g$ with rational coefficients has the root $\sqrt[3]2$. The polynomial $X^3 - 2$ is irreducible
+      over the rational numbers. Which statements are certain?
+    options:
+    - $X^3 - 2$ divides $g$.
+    - $g$ is $0$ or has degree at least $3$.
+    - $-\sqrt[3]2$ is a root of $g$.
+    - The two complex roots of $X^3 - 2$ that are not real are roots of $g$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $X^3 - 2$ is irreducible and has a root in common with $g$, so it divides $g$. Hence all three complex
+      roots of $X^3 - 2$ are roots of $g$, and $g$ is $0$ or has degree at least $3$. For $g = X^3 - 2$ the number $-\sqrt[3]2$
+      is not a root. It is a root of $X^3 + 2$.
+    lean:
+      status: open
+  - id: dev.ring.roots.resultant.nobody-finds-them/in-a-larger-field
+    marks: {purpose: use-irreducibility, capability: explain, about: [ring.poly.field-independent], needs: [], world: any
+        field, load: 2, belief: In a larger field two polynomials may get a new common factor.}
+    form: choice
+    many: true
+    question: Let $K$ be a field that is contained in a larger field $L$, and let $f$ and $g$ be polynomials with coefficients
+      in $K$, not both $0$. Which statements are always true?
+    options:
+    - If $f$ is irreducible over $K$, it is irreducible over $L$.
+    - If $f$ and $g$ have only constants as common divisors over $K$, the same holds over $L$.
+    - The greatest common divisor over $L$, with leading coefficient $1$, has coefficients in $K$.
+    - If $f$ and $g$ have no common root in $K$, they have none in $L$.
+    answer:
+    - 1
+    - 2
+    explanation: If $uf + vg = 1$ over $K$, this remains true over $L$. So the greatest common divisor does not change.
+      But $X^2 + 1$ is irreducible over the rational numbers and not over the complex numbers. And $X^2 + 1$ and $(X^2 +
+      1)X$ have no common root in the rational numbers, but they have one in the complex numbers.
+    lean:
+      status: open
+- name: primes
+  title: Where do they meet?
+  show: 3
+  place: before "All roots or none, from memory"
+  note: '*Find an integer that is a combination.* If two polynomials with integer coefficients have a common root over $\mathbb{F}_p$,
+    then $p$ divides every integer that is a combination of them with integer coefficients.'
+  items:
+  - id: dev.ring.roots.resultant.nobody-finds-them/meet-modulo
+    marks: {purpose: find-the-prime, capability: apply, about: [ring.factoring.meeting-primes], needs: [], world: finite
+        fields, load: 1}
+    form: numbers
+    question: The two polynomials have a common root in some field that contains $\mathbb{F}_p$, the field of the remainders
+      modulo the prime number $p$, for exactly one $p$. Find $p$.
+    rows:
+    - $X - 1$ and $X - 4$
+    - $X - 2$ and $X^2 + 1$
+    - $X - 2$ and $X^3 - 1$
+    answer:
+    - 3
+    - 5
+    - 7
+    explanation: $X - 1$ and $X - 4$ have the roots $1$ and $4$, which are equal modulo $3$. $X^2 + 1$ has the value $5$
+      at $2$, and $X^3 - 1$ has the value $7$ at $2$. A common root with $X - 2$ must be $2$.
+    lean:
+      status: open
+  - id: dev.ring.roots.resultant.nobody-finds-them/size-of-the-matrix
+    marks: {purpose: set-up-the-matrix, capability: apply, about: [ring.roots.resultant], needs: [], world: polynomials,
+      load: 1}
+    form: numbers
+    question: Let $f$ and $g$ be polynomials over a field, of the degrees $m$ and $n$. The resultant is the determinant
+      of the map $(u, v) \mapsto uf + vg$, where $u$ has degree less than $n$ and $v$ has degree less than $m$. How many
+      rows has the matrix?
+    rows:
+    - $m = 2$, $n = 3$
+    - $m = n = 1$
+    - $m = 3$, $n = 4$
+    answer:
+    - 5
+    - 2
+    - 7
+    explanation: There are $n$ coefficients of $u$ and $m$ coefficients of $v$, so $m + n$ columns. The combination has
+      degree less than $m + n$, so there are $m + n$ rows, too.
+    lean:
+      status: open
+  - id: dev.ring.roots.resultant.nobody-finds-them/what-the-resultant-says
+    marks: {purpose: find-the-prime, capability: recognise, about: [ring.factoring.meeting-primes], needs: [], world: integer
+        polynomials, load: 2, belief: 'If a prime divides the resultant, there is a common root among the remainders modulo
+        this prime.'}
+    form: choice
+    many: true
+    question: Two polynomials with integer coefficients and leading coefficient $1$, both of positive degree, have the resultant
+      $12$. Which statements are certain?
+    options:
+    - They have no common complex root.
+    - They have a common root in $\mathbb{F}_2$ itself.
+    - They have a common root in some field that contains $\mathbb{F}_3$.
+    - They have no common root in any field that contains $\mathbb{F}_5$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The resultant is not $0$, so there is no common complex root. The leading coefficients are $1$. So there
+      is a common root in some field that contains $\mathbb{F}_p$ exactly if $p$ divides $12$, that is, for $p = 2$ and
+      $p = 3$. A root in such a field need not lie in $\mathbb{F}_2$: over a larger field with $4$ elements $X^2 + X + 1$
+      has roots, and over $\mathbb{F}_2$ it has none. The resultant is a combination, so $uf + vg = 12$ with integer coefficients.'
+    lean:
+      status: open

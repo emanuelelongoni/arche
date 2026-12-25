@@ -911,3 +911,16 @@ import Arche.Developments.TheCar.Claim4
 import Arche.Developments.TheCar.Claim5
 import Arche.Developments.TheCar.Claim6
 import Arche.Developments.TheCar.Claim7
+import Arche.Developments.ManyEarlyStages.Claim1
+import Arche.Developments.ManyEarlyStages.Claim2
+import Arche.Developments.ManyEarlyStages.Claim3
+import Arche.Developments.ManyEarlyStages.Claim4
+import Arche.Developments.ManyEarlyStages.Claim5
+import Arche.Developments.ManyEarlyStages.Claim6
+import Arche.Developments.ManyEarlyStages.Claim7
+import Arche.Developments.NoFirstTerm.Claim1
+import Arche.Developments.NoFirstTerm.Claim2
+import Arche.Developments.NoFirstTerm.Claim3
+import Arche.Developments.NoFirstTerm.Claim4
+import Arche.Developments.NoFirstTerm.Claim5
+import Arche.Developments.NoFirstTerm.Claim6

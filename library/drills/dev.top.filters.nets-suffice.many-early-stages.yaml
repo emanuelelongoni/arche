@@ -37,10 +37,12 @@ piles:
       from one stage on. But if the stages are all integers and $x_i = 2^{-i}$, the values are not bounded, and infinitely
       many of them, $1, 2, 4, \dots$, are at least $1$ away from the limit $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ManyEarlyStages.lean
       declaration: Arche.Drills.Items.ManyEarlyStages.which_facts_survive
-      scope: To be written.
+      scope: The first, the third and the fourth statement are proved for every set of stages as in the question. The second
+        and the fifth are refuted by the numbers 2^(-i) at all integers i, which converge to 0; at the places 0, -1, -2,
+        ... stand 1, 2, 4, ...
 - name: along
   title: Later means multiple
   show: 1
@@ -69,10 +71,11 @@ piles:
       of $100$ is $100$ itself, and all multiples of $101$ are greater than $100$. From the stage $12$ on, the greatest
       common divisor is $12$. From the stage $7$ on, the remainder on division by $7$ is $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ManyEarlyStages.lean
       declaration: Arche.Drills.Items.ManyEarlyStages.along_divisibility
-      scope: To be written.
+      scope: For each of the four families it is proved that the number in the key is a limit and that no other number is
+        one. The reasons given in the explanation are proved too.
 - name: back
   title: Coming back
   show: 2
@@ -99,12 +102,15 @@ piles:
     - 1
     explanation: The values $1, 0, -1, 0$ return for ever, and near no other number is there any value. The second sequence
       is $0, 4, 0, 8, 0, 12, \dots$ It comes back to $0$ and to no other number, and still it does not converge. The numbers
-      $n$ go away from every number. In the last sequence the values come near $0$ only, and from some place on.
+      $n$ go away from every number. In the last sequence the values finally stay near $0$, so they come back to no other
+      number.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ManyEarlyStages.lean
       declaration: Arche.Drills.Items.ManyEarlyStages.how_many_cluster_points
-      scope: To be written.
+      scope: 'The sets of the cluster points are determined: 1, 0 and -1 for the first sequence, 0 alone for the second
+        and the fourth, none for the third, and they are counted. It is also proved that the second sequence does not converge
+        and that the fourth converges to 0.'
   - id: dev.top.filters.nets-suffice.many-early-stages/which-are-subnets
     marks: {purpose: subnets, capability: recognise, about: [top.net.subnet], needs: [], world: directed set, load: 3, belief: A
         subnet arises by leaving out terms.}
@@ -135,7 +141,9 @@ piles:
       to $1$. The fourth one never gets later than $5$. In the last one a later pair has a first entry that is at least
       as large, and first entries become as large as one likes.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/ManyEarlyStages.lean
       declaration: Arche.Drills.Items.ManyEarlyStages.which_are_subnets
-      scope: To be written.
+      scope: The first, the second and the fifth function satisfy the conditions of the question, the third and the fourth
+        do not. The first and the third are given by formulas, and their values are proved to be the listed ones. For every
+        sequence in any set the conditions give a subnet in the usual sense.

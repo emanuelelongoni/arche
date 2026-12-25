@@ -8,8 +8,15 @@
   lean:
     path: lean/Arche/Developments/NoFirstTerm/Claim1.lean
     declaration: Arche.Developments.NoFirstTerm.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for a positive number for each element of any uncountable set, and so for each real number.
+      It is also proved that at most nM of the numbers are at least 1/n if no finite sum exceeds M, and that after every
+      finite set of terms of the alternating series one can add positive terms so that the sum exceeds any given number.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Which families have a sum?" with the pause on rearranging, and the proof "No help without an order"'
   claim: 'For a family of reals on any set I: if all terms are >= 0, there is an unordered sum iff the finite sums are bounded,
@@ -19,8 +26,14 @@
   lean:
     path: lean/Arche/Developments/NoFirstTerm/Claim2.lean
     declaration: Arche.Developments.NoFirstTerm.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for families of real numbers on any set. That every order of an absolutely convergent series
+      has the same sum is proved for all bijections of the positive integers.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"The integral is a limit of the same kind" with its pause'
   claim: For a < b and bounded f on [a,b], the tagged partitions with "later" = contains all cutting points form a directed
@@ -31,19 +44,33 @@
   lean:
     path: lean/Arche/Developments/NoFirstTerm/Claim3.lean
     declaration: Arche.Developments.NoFirstTerm.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for every a < b and every bounded f. The integral is defined as in the margin note, as the only
+      number between all lower and all upper sums. It is also proved that after each stage there are stages with the sum
+      1 and stages with the sum 0 for the function that is 1 at the rational points, and that this function is not integrable.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: The problem "Adding by columns"
   claim: 'If a_ik >= 0, each column k has the unordered sum c_k and (c_k) has the unordered sum s, then the family of all
-    a_ik has the unordered sum s. The numbers 1/n^k for n, k >= 2 have the unordered sum 1. For a_ik = 1 if k = i, -1 if
+    a_ik has the unordered sum s. The numbers 1/k^i for i, k >= 2 have the unordered sum 1. For a_ik = 1 if k = i, -1 if
     k = i+1, 0 otherwise (i, k >= 1): the column sums are 1, 0, 0, ... with the sum 1, the row sums are all 0, and the family
     has no unordered sum.'
   lean:
     path: lean/Arche/Developments/NoFirstTerm/Claim4.lean
     declaration: Arche.Developments.NoFirstTerm.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for any two sets of indices. The sum 1/(n(n-1)) of each column in the second part is also proved,
+      and that the absolute values in the third part have no bounded sums. The first part is proved with a theorem of Mathlib
+      on sums over pairs, not by the argument of the text.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The problem "How often can a rising function jump?"
   claim: 'For f : R -> R with f(s) <= f(t) for s <= t, let j(t) = inf over v > t of f(v) minus sup over u < t of f(u). Then
@@ -52,8 +79,14 @@
   lean:
     path: lean/Arche/Developments/NoFirstTerm/Claim5.lean
     declaration: Arche.Developments.NoFirstTerm.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, by the argument of the text. It is also proved that the greatest lower bound and the least upper
+      bound in the definition of the jump exist.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The problem "If every order works"
   claim: If a_1, a_2, ... are reals without an unordered sum, there is a bijection of the positive integers for which the
@@ -62,5 +95,12 @@
   lean:
     path: lean/Arche/Developments/NoFirstTerm/Claim6.lean
     declaration: Arche.Developments.NoFirstTerm.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. The order is built in finite blocks: the block number n contains the first n indices and has
+      a sum greater than n, or less than -n. The text takes positive terms and single other terms in turn; that particular
+      order is not written out. The common sum is also shown to be the unordered sum.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

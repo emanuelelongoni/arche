@@ -994,8 +994,8 @@ reading("dev.top.filters.nets-suffice.many-early-stages")
 
 # The numbers 2^(-n) at all integers n: heights are 2^(-n) times 16.
 with Fig("early", 176) as f:
-    X, Y = lambda n: 118 + 19 * n, lambda v: 140 - 16 * v
-    f.raw(f'<rect class="wash" x="{n1(X(0) + 9.5)}" y="{n1(Y(1))}" width="{n1(246 - X(0) - 9.5)}" height="{n1(Y(-1) - Y(1))}"/>')
+    X, Y = lambda n: 104 + 22 * n, lambda v: 140 - 16 * v
+    f.raw(f'<rect class="wash" x="{n1(X(0) + 11)}" y="{n1(Y(1))}" width="{n1(246 - X(0) - 11)}" height="{n1(Y(-1) - Y(1))}"/>')
     f.line(10, Y(0), 246, Y(0), "h")
     for n in range(-3, 7):
         f.dot(X(n), Y(2.0 ** -n), "a", 3.4)
@@ -1013,7 +1013,7 @@ with Fig("returns", 156) as f:
         for i, v in enumerate(level):
             f.dot(42 + 18 * i, y, "a" if r < v else "c", 4.4 if r < v else 3)
     for i in range(len(level)):
-        f.text(42 + 18 * i, 146, f"{i + 1}", size=11)
+        f.text(42 + 18 * i, 146, f"{i + 1}", size=10)
 
 # ---------------------------------------------------------------- What is a sum without an order?
 reading("dev.top.filters.unordered-sums.no-first-term")
@@ -1031,13 +1031,13 @@ with Fig("paths", 214) as f:
             if len(F) == len(E) + 1 and set(E) < set(F):
                 on = F == tuple(range(1, len(F) + 1)) and E == tuple(range(1, len(E) + 1))
                 f.raw(f'<line class="{"l" if on else "h"}" x1="{n1(x)}" y1="{n1(y - 11)}" x2="{n1(u)}" y2="{n1(v + 7)}"'
-                      + (' stroke-width="3"' if on else '') + '/>')
+                      + (' style="stroke-width:3.4"' if on else '') + '/>')
     for E, (x, y) in at.items():
         f.text(x, y + 3, "".join(map(str, E)) or "∅", size=13)
 
 # Two stages with the same cutting points and different tags.
 with Fig("tags", 116) as f:
-    cuts, one, two = (0, .22, .5, .68, 1), (.05, .4, .62, .7), (.2, .27, .55, .95)
+    cuts, one, two = (0, .22, .5, .68, 1), (.05, .4, .62, .7), (.16, .3, .56, .92)
     X = lambda t: 20 + 216 * t
     for y, tags in ((28, one), (88, two)):
         f.line(X(0), y, X(1), y, "l")

@@ -10,8 +10,14 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim1.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The bounded subnet of a convergent net is the net on the stages later than a given one, and
+      it is shown to converge to the same limit. The sequence has the places 1, 2, 3, ...
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"The demands are the stages" with its pause'
   claim: 'For every space X, point x and set A: x lies in the closure of A iff some net of points of A converges to x. f
@@ -23,8 +29,15 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim2.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. A net that is to be found has its stages in the universe of the space; for a net that is given
+      they may lie in any universe. The points are chosen with the axiom of choice, as in the text. The list V_1, V_2, ...
+      is decreasing, and every open set around x contains one of its members.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: '"Coming back" and the proof "Cluster points and subnets"'
   claim: A net that converges to x has the cluster point x. For a net (x_i) in X, the point x is a cluster point iff some
@@ -34,8 +47,16 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim3.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'The whole claim. The subnet that is found has the stages (i, U); a subnet that is given may have its stages
+      in any universe. It is also proved that the convergence of the new net needs once more that x is a cluster point:
+      for the constant sequence 0 in the discrete space {0, 1} and x = 1 the pairs (i, U) are a directed set, and the net
+      on them does not converge to 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: The margin note on spaces where every sequence has a cluster point
   claim: There is a space (a product of copies of {0,1}, one for each real number) in which every sequence has a cluster
@@ -43,8 +64,15 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim4.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim, for the product of copies of {0, 1}, one for each real number, with the product topology. The
+      sequence is found by naming the sequences of zeros and ones by the real numbers, one name for each, and is not given
+      by a formula.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The problem "A net that has to arrive"
   claim: The countable subsets of R, ordered by inclusion, are a directed set. If a net of reals with these stages converges
@@ -52,8 +80,14 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim5.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. It is also proved that any list of these stages has a common later stage, and that the list
+      of all numbers 1, 2, 3, ... has no common later number.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The problem "Two limits at once"
   claim: 'Stages: pairs of positive integers, later if both entries are at least as large. If the net a_mn converges to
@@ -64,8 +98,14 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim6.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The limits of the rows and of the columns are both treated. For any finite set of rows a convergent
+      net is given in which exactly these rows are unbounded; the first k rows are a case of this.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: The problem "A number, seen by its remainders"
   claim: 'Stages 1, 2, 3, ... with n later than m if m divides n: a directed set; 12 is a later stage of exactly 1,2,3,4,6,12.
@@ -75,5 +115,11 @@
   lean:
     path: lean/Arche/Developments/ManyEarlyStages/Claim7.lean
     declaration: Arche.Developments.ManyEarlyStages.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: The whole claim. The remainder is characterised by 0 <= r < n and n | a - r, and its value n + a for negative
+      a and n >= -a is proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

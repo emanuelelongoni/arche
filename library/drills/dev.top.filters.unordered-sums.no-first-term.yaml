@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the pause on rearranging
   note: '*Make all terms positive.* If the finite sums of the absolute values stay below some bound, there is a sum. Then
-    you may add in whatever order is the most convenient.'
+    add in the order that is the most convenient. For terms that are not negative you may also add in groups.'
   items:
   - id: dev.top.filters.unordered-sums.no-first-term/find-the-sum
     marks: {purpose: unordered-sum, capability: apply, about: [top.filters.unordered-sums], needs: [], world: real numbers,
@@ -29,10 +29,13 @@ piles:
       3^{-b}$, and together this is $2 \cdot \tfrac32$. In the last family, every finite part that contains the terms for
       $t = 0$, $1$ and $2$ has the sum $2 - 2 + 1$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoFirstTerm.lean
       declaration: Arche.Drills.Items.NoFirstTerm.find_the_sum
-      scope: To be written.
+      scope: 'The unordered sums are 3, 4, 3 and 1, and no other number is an unordered sum of these families. The partial
+        results of the explanation are also proved: 1, 1 and 1 for the three parts of the first family, the sum for each
+        fixed n in the second and for each fixed b in the third, and the sum 1 of every finite set that contains 0, 1 and
+        2 in the last.'
   - id: dev.top.filters.unordered-sums.no-first-term/which-have-a-sum
     marks: {purpose: which-families-have-a-sum, capability: recognise, about: [top.filters.unordered-sums], needs: [], world: real
         numbers, load: 3, belief: 'If a series converges, its terms have an unordered sum.'}
@@ -45,7 +48,7 @@ piles:
     - $\dfrac{(-1)^n}n$ for $n = 1, 2, 3, \dots$
     - $\dfrac{(-1)^n}{n^2}$ for $n = 1, 2, 3, \dots$
     - $2^{-t}$ for all real numbers $t \ge 0$
-    - $(-1)^{a + b}\, 2^{-a - b}$ for all pairs of whole numbers $a, b \ge 0$
+    - $(-1)^{a + b} 2^{-a - b}$ for all pairs of whole numbers $a, b \ge 0$
     - $\dfrac1{(m + k)^2}$ for all pairs of positive whole numbers $m, k$
     notes:
     - Take only the terms with even $n$.
@@ -62,16 +65,20 @@ piles:
       values have the sum $4$. In the last one there are $n - 1$ pairs with $m + k = n$, and they give $\tfrac{n - 1}{n^2}$,
       which is at least $\tfrac1{2n}$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoFirstTerm.lean
       declaration: Arche.Drills.Items.NoFirstTerm.which_have_a_sum
-      scope: To be written.
+      scope: 'The second and the fourth family have an unordered sum, and the first, the third and the fifth have none.
+        The test with the absolute values is proved for every family of real numbers. Also proved: the first series converges
+        in its usual order, its terms with even n alone have unbounded sums, infinitely many numbers of the third family
+        are at least 1/2, the absolute values of the fourth have the sum 4, and there are n - 1 pairs with m + k = n, where
+        (n - 1)/n^2 is at least 1/(2n), for n at least 2.'
 - name: cuts
   title: What comes later?
   show: 1
   place: after the pause on rational tags
-  note: '*Look at the cutting points only.* The tags serve to find the values of the function. They have no say in which
-    of two stages is the later one.'
+  note: '*Go back to the definition.* It says what one stage must have of the other, so that it is the later one. Do not
+    ask for more.'
   items:
   - id: dev.top.filters.unordered-sums.no-first-term/which-cuts-are-later
     marks: {purpose: later-partitions, capability: recognise, about: [top.filters.riemann-sums], needs: [], world: interval,
@@ -102,7 +109,9 @@ piles:
       the fourth case, and the tags are of no importance. In the second case $\tfrac12$ is a tag and not a cutting point.
       In the last case it is neither.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/NoFirstTerm.lean
       declaration: Arche.Drills.Items.NoFirstTerm.which_cuts_are_later
-      scope: To be written.
+      scope: The first, the third and the fourth tagged partition are later than the given one, and the second and the last
+        are not. All six are written out with their cutting points and tags, and each tag is shown to lie in its piece.
+        That 1/2 is a tag and not a cutting point in the second case, and neither in the last, is also proved.

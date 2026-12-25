@@ -92,7 +92,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Needs* [When do the powers of an element come back?](#order-of-element): The powers of $g$ and when they agree.
    - *Needs* [Why does each element stand once in every row of a group table?](#group-laws): Multiplying by $g$ is a bijection, and one may cancel.
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](#fibres): The circles are the cosets of the powers of $g$. Any subgroup cuts the group in this way.
-   - *Leads to* [What do powers do modulo $n$?](numbers.md#remainders): For the units modulo $n$ this is the theorem of Fermat and Euler.
+   - *Leads to* [For which moduli does the $n$-th power give every number back?](numbers.md#remainders): For the units modulo $n$ this is the theorem of Fermat and Euler.
 3. **What is the order of a product of commuting elements?** **Exists:** `dev.grp.foundations.order-of-commuting-product.two-orders`. 7 atoms.
    - *Answer:* If the orders are finite, $m$ and $n$, it divides $\operatorname{lcm}(m,n)$ and is a multiple of $\operatorname{lcm}(m,n)/\gcd(m,n)$. If $m$ and $n$ have no common factor, it is $mn$. In general it can be smaller than the least common multiple, but some product of a power of one and a power of the other has exactly that order.
    - *Opening:* Among the residues modulo twelve under addition, $4$ has order three and $6$ has order two. What order has their sum? Now take $3$ and $9$, both of order four.
@@ -580,7 +580,7 @@ When a remainder separates none from some. A finite set on which a group acts is
    - *Afterwards the reader can* recognise a congruence modulo $p$ as a count of what does not move
    - *Needs* [What does a prime see of a group action?](#fixed-points): Each congruence is this one, with a set chosen.
    - *Helped by* [How does turning a word round prove Cauchy's theorem?](#fixed-points): Rings are turned there for the first time.
-   - *Leads to* [Which congruences hold better than they should?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
+   - *Leads to* [Why does $p^2$ divide the numerator of $1+\frac12+\cdots+\frac1{p-1}$ for a prime $p\ge5$?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
 
 ## What may be set equal to one
 

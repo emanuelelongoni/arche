@@ -321,7 +321,7 @@ A finite set with a relation that is symmetric and never holds between a point a
 
 1. **What do greedy colours cost?** 6 atoms.
 2. **Can a graph need many colours without a reason one can see?** 4 atoms.
-   - *Needs, traced:* [What do greedy colours cost?](#colouring) · [What do combinatorial coverings of a sphere prove?](topology.md#degree) · [Why may expectations always be added?](probability.md#independence)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [What do greedy colours cost?](#colouring) · [What do combinatorial coverings of a sphere prove?](topology.md#degree)
 3. **What does the chromatic polynomial count?** 4 atoms.
    - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 
@@ -384,7 +384,7 @@ Large structures contain small orderly ones.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence)
 2. **What if bad events hardly depend on each other?** 3 atoms.
 3. **What else can chance be made to do?** 4 atoms.
-   - *Needs, traced:* [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
 
 <a id="algebra-counts"></a>
 
@@ -426,4 +426,4 @@ Designs, codes, squares.
 1. **Can votes be added up fairly?** 4 atoms.
 2. **What is a stable bargain?** 6 atoms.
 3. **What makes honesty pay?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [Why may expectations always be added?](probability.md#independence) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [May one integrate in either order?](analysis.md#limit-integral)

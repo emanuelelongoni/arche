@@ -1,0 +1,165 @@
+owner: dev.prob.evidence.p-value.seven-in-a-thousand
+piles:
+- name: best
+  title: Spend the purse well
+  show: 2
+  place: before "With only one law"
+  note: '*Worth for its price.* Write the quotient $\frac{p_1}{p_0}$ under each result, and then take the results in the
+    order of these quotients. The largest chance under the rival is not the measure.'
+  items:
+  - id: dev.prob.evidence.p-value.seven-in-a-thousand/best-region
+    marks: {purpose: find-the-best-test, capability: apply, about: [prob.statistics.neyman-pearson], needs: [], world: five
+        results, load: 2, belief: One rejects for the results that are most likely under the rival.}
+    form: choice
+    question: The results $1, 2, 3, 4, 5$ have the chances $2, 3, 5, 40, 50$ per cent under $p_0$ and $12, 3, 25, 50, 10$
+      per cent under $p_1$. A test rejects $p_0$ for a set of results, and its size may be at most $7$ per cent. Which set
+      has the most power?
+    options:
+    - the results $1$ and $2$
+    - the result $3$
+    - the results $1$ and $3$
+    - the result $4$
+    notes:
+    - Which quotient has the result $2$?
+    - Is there something left in the purse?
+    - ''
+    - What does this result cost?
+    answer: 2
+    explanation: The quotients are $6$, $1$, $5$, $\frac54$ and $\frac15$. The results $1$ and $3$ come first, and together
+      they have the size $7$ and the power $37$ per cent. The set of $1$ and $2$ has the power $15$, and $3$ alone has $25$.
+      The result $4$ costs $40$, which is too much.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenInAThousand.lean
+      declaration: Arche.Drills.Items.SevenInAThousand.best_region
+      scope: To be written.
+  - id: dev.prob.evidence.p-value.seven-in-a-thousand/size-and-power
+    marks: {purpose: size-and-power, capability: apply, about: [prob.statistics.neyman-pearson], needs: [], world: three
+        tosses, load: 2, belief: A test with a small size has a small power as well.}
+    form: numbers
+    question: A coin shows heads with the chance $\frac12$ by the hypothesis and with the chance $\frac45$ by the rival.
+      It is tossed three times, independently. The test rejects the hypothesis if all three tosses show heads.
+    rows:
+    - the size of this test
+    - the power of this test
+    - the largest power of a test with a size of at most $\frac18$
+    answer:
+    - 1/8
+    - 64/125
+    - 64/125
+    explanation: Three heads have the chance $\frac18$ by the hypothesis and $\left(\frac45\right)^3 = \frac{64}{125}$ by
+      the rival. The quotient of the two is $\frac{512}{125}$. This is $\left(\frac85\right)^3$, the largest quotient of
+      all results. So by the theorem no other test with a size of at most $\frac18$ has more power, and the last answer
+      is the same as the second.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenInAThousand.lean
+      declaration: Arche.Drills.Items.SevenInAThousand.size_and_power
+      scope: To be written.
+- name: promises
+  title: What was promised?
+  show: 4
+  place: before the write "A test against two rivals"
+  note: '*Whose chance is it?* Say for each chance what is fixed and what is random. A p-value is calculated with the hypothesis
+    fixed, so it cannot be a chance of the hypothesis.'
+  items:
+  - id: dev.prob.evidence.p-value.seven-in-a-thousand/sentences-about-a-p-value
+    marks: {purpose: read-a-p-value, capability: explain, about: [prob.evidence.p-value, prob.evidence.false-p-value], needs: [],
+      world: one p-value, load: 2, belief: The p-value is the chance that the hypothesis is true.}
+    form: choice
+    many: true
+    question: A test was planned in advance, and it has the p-value $0.03$. Which sentences follow?
+    options:
+    - The hypothesis is true with the chance $0.03$.
+    - If the hypothesis is true, a result at least as extreme as this one has the chance $0.03$.
+    - If the test is repeated with new data, the p-value will again be at most $0.05$ with the chance $0.97$.
+    - The effect is large enough to be important.
+    - If one rejects the hypothesis now, this is a mistake with the chance $0.03$.
+    notes:
+    - What is assumed when a p-value is calculated?
+    - ''
+    - Does the p-value know how strong the true effect is?
+    - How does the p-value change if one takes a hundred times as many data?
+    - What is fixed in this sentence, and what is random?
+    answer:
+    - 1
+    explanation: 'The p-value is a chance under the hypothesis: a result at least as extreme has the chance $0.03$ if the
+      hypothesis is true. The first and the last sentence speak of the chance of the hypothesis, and for this one would
+      need the share of the true hypotheses and the power. A repetition gives a new random result, and nothing here says
+      how likely it is to be similar. With many data a very small effect can have the p-value $0.03$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenInAThousand.lean
+      declaration: Arche.Drills.Items.SevenInAThousand.sentences_about_a_p_value
+      scope: To be written.
+  - id: dev.prob.evidence.p-value.seven-in-a-thousand/same-tosses-two-plans
+    marks: {purpose: p-value-depends-on-plan, capability: apply, about: [prob.evidence.p-value, x.prob.evidence.two-plans],
+      needs: [], world: 'nine heads, three tails', load: 3, belief: The p-value depends only on the data.}
+    form: numbers
+    question: Somebody reports nine heads and three tails, and the last toss was tails. The hypothesis is that the coin
+      is fair, and many heads count against it. Calculate the p-value for each plan.
+    rows:
+    - The plan was to toss twelve times.
+    - The plan was to toss until the third tail.
+    answer:
+    - 299/4096
+    - 67/2048
+    explanation: 'For twelve tosses add the chances of $9, 10, 11, 12$ heads: $\frac{220 + 66 + 12 + 1}{4096}$. For the
+      second plan, at least nine heads come before the third tail exactly if the first eleven tosses contain at most two
+      tails: $\frac{1 + 11 + 55}{2048}$. The first number is about $0.073$ and the second about $0.033$. The tosses were
+      the same. What might have happened was different.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenInAThousand.lean
+      declaration: Arche.Drills.Items.SevenInAThousand.same_tosses_two_plans
+      scope: To be written.
+  - id: dev.prob.evidence.p-value.seven-in-a-thousand/share-of-true-ones
+    marks: {purpose: false-alarms, capability: apply, about: [prob.evidence.false-p-value], needs: [], world: a thousand
+        questions, load: 2, belief: Of the rejected hypotheses only the share given by the size is true.}
+    form: numbers
+    question: Of $1000$ hypotheses $900$ are true. A true one is rejected with the chance $\frac{1}{10}$, and a false one
+      with the chance $\frac{9}{10}$.
+    rows:
+    - How many hypotheses are rejected on average?
+    - One of the thousand is chosen at random, and it is rejected. How likely is it that it is true?
+    answer:
+    - '180'
+    - 1/2
+    explanation: On average $90$ true and $90$ false hypotheses are rejected, together $180$. If one of the thousand is
+      chosen at random and rejected, it is true with the chance $\frac{900 \cdot \frac{1}{10}}{900 \cdot \frac{1}{10} +
+      100 \cdot \frac{9}{10}} = \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenInAThousand.lean
+      declaration: Arche.Drills.Items.SevenInAThousand.share_of_true_ones
+      scope: To be written.
+  - id: dev.prob.evidence.p-value.seven-in-a-thousand/watch-the-fortune
+    marks: {purpose: use-a-fair-bet, capability: apply, about: [prob.evidence.looking], needs: [], world: a bet on a coin,
+      load: 3, belief: Looking after every observation always spoils the evidence.}
+    form: choice
+    many: true
+    question: 'By the hypothesis $p_0$ a coin is fair. You bet with the rival $p_1$, for which heads has the chance $\frac34$:
+      the fortune $R_n$ starts with $1$ and is multiplied by $\frac{p_1}{p_0}$ after each toss. You may stop when you like.
+      Which statements are true?'
+    options:
+    - For a fair coin the chance that $R_n$ ever reaches $10$ is at most $\frac{1}{10}$.
+    - This is true only if $\frac34$ is the true chance for the coin that you doubt.
+    - Six heads at the beginning bring the fortune above $10$.
+    - If $R_n$ stays below $1$ for a long time, the coin must be fair.
+    notes:
+    - ''
+    - Where does the proof use that the rival is true?
+    - ''
+    - What happens if heads has the chance $\frac14$?
+    answer:
+    - 0
+    - 2
+    explanation: After heads the factor is $\frac{3/4}{1/2} = \frac32$, after tails $\frac{1/4}{1/2} = \frac12$. Five heads
+      give $\frac{243}{32} < 10$, and six give $\frac{729}{64} > 10$. The chance to reach $10$ at any time is at most $\frac{1}{10}$
+      for a fair coin, and this bound does not ask when one looks. It holds for every rival, also for a wrong one. And a
+      small fortune can mean that the rival was badly chosen.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SevenInAThousand.lean
+      declaration: Arche.Drills.Items.SevenInAThousand.watch_the_fortune
+      scope: To be written.

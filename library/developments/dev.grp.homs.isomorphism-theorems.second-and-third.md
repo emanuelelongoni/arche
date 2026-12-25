@@ -24,6 +24,10 @@ From $2\mathbb{Z}$ down to $6\mathbb{Z}$ is a step of three, since $6\mathbb{Z}$
 
 Is there a reason, and does it only concern numbers? On each side we have not only an index but a quotient group.
 
+:::write guess short | A guess
+Take any group in place of $\mathbb{Z}$, and any two subgroups. What do you think is left of these equal sides? Which of the subgroups should be normal, and what for?
+:::
+
 ## The projection, used on a subgroup
 
 Let $N$ be a normal subgroup of any group $G$, and let $H$ be any subgroup. In the example, $N$ is $6\mathbb{Z}$ and $H$ is $4\mathbb{Z}$.
@@ -33,9 +37,9 @@ What does $H$ look like in $G/N$? Send each $h$ in $H$ to its coset $hN$. This i
 :::pause
 This is a homomorphism from $H$ to $G/N$. What is its kernel, and what is its image?
 +++
-The coset $hN$ is the identity when $h$ lies in $N$. So the kernel is $H \cap N$.
+The coset $hN$ is the identity exactly when $h$ lies in $N$. So the kernel is $H \cap N$.
 
-The image consists of the cosets $hN$ with $h$ in $H$. Together they fill the set $HN$. This is a subgroup, since it consists of all elements that the projection sends into the image, and the image is a subgroup of $G/N$. So the image is $HN/N$.
+The image consists of the cosets $hN$ with $h$ in $H$. Together they fill the set $HN$ of all products $hn$ with $h$ in $H$ and $n$ in $N$. This is a subgroup, since it consists of all elements that the projection sends into the image, and the image is a subgroup of $G/N$. So the image is $HN/N$.
 :::
 
 By the first isomorphism theorem, dividing out the kernel leaves the image.
@@ -49,13 +53,11 @@ $$H/(H \cap N) \;\cong\; HN/N, \qquad h(H \cap N) \mapsto hN .$$
 In the [diamond of $H$ and $N$][^general] these are two opposite sides.
 
 [^general]: ![general]
-  The two strong sides are isomorphic.
+  The two strong sides stand for isomorphic quotients.
 
-::check check-02
+::drills sides
 
-::check check-01
-
-In the integers we can get something from the theorem that does not mention groups at all.
+In the integers the theorem gives us a fact about numbers alone. There $HN$ is written $H + N$.
 
 :::atom grp.homs.eg-gcd-and-lcm | The greatest common divisor and the least common multiple
 Let $a$ and $b$ be positive integers, with greatest common divisor $d$ and least common multiple $m$. Then $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = m\mathbb{Z}$. With $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$ the theorem says that $a\mathbb{Z}/m\mathbb{Z}$ and $d\mathbb{Z}/b\mathbb{Z}$ are isomorphic. The first has $m/a$ elements and the second has $b/d$. So
@@ -64,6 +66,12 @@ $$d \cdot m = a \cdot b .$$
 :::
 
 The notation $HN/N$ looks like a fraction, and one would like to cancel $N$.
+
+:::pause no
+Is $HN/N$ always isomorphic to $H$?
++++
+No. Take $H = N$. Then $HN = N$, and $HN/N$ has one element, however large $N$ is.
+:::
 
 :::atom grp.homs.false-hn-over-n-is-h | Do not cancel
 *"$HN/N \cong H$."*
@@ -77,7 +85,7 @@ What $H$ shares with $N$ is lost. If they share nothing but $e$, nothing is lost
 Let $N$ be normal in $G$ and let $H$ be a subgroup with $H \cap N = \lbrace e \rbrace$. Then $HN/N \cong H$. If moreover $HN = G$, then $H$ is a copy of $G/N$ inside $G$.
 :::
 
-::check check-03
+::drills cancel
 
 :::atom grp.homs.eg-s4-modulo-v4 | Three subgroups, seen modulo $V$
 In $S_4$ the four permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ form a normal subgroup $V$.
@@ -97,9 +105,7 @@ The diamond has four sides, and we have compared two of them. In the example the
 In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and let $N$ be the subgroup of order three. Then $HN = S_3$ and $H \cap N = \lbrace e \rbrace$. The group $N/(H \cap N)$ has three elements, and $H$ has three cosets in $S_3$. But these cosets do not form a group, because $H$ is not normal.
 :::
 
-::check check-05
-
-So the numbers still agree, even where there is no group on one of the sides. In fact, to match cosets one needs no normal subgroup at all. Two elements $h$ and $h'$ of $H$ give the same coset of $K$ exactly when $h^{-1}h'$ lies in $K$, and so in $H \cap K$.
+So the numbers still agree, even where there is no group on one of the sides. In fact, to match cosets one needs no normal subgroup at all. Let $K$ be any second subgroup. Two elements $h$ and $h'$ of $H$ give the same left coset of $K$ exactly when $h^{-1}h'$ lies in $K$, and so in $H \cap K$.
 
 :::atom grp.homs.diamond-indices | What holds for any two subgroups
 Let $H$ and $K$ be any subgroups of a group. The rule
@@ -109,20 +115,30 @@ $$h(H \cap K) \mapsto hK$$
 is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ that meet $H$, and these fill the set $HK$. If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$.
 :::
 
-::check check-04
+[^matching]: ![matching]
+  The group $S_3$, with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. The columns are the left cosets of $K$, with products read from right to left. The dark elements form $H$, and the shaded columns form $HK$, with four elements.
 
-So the equal numbers in the diamond come from this matching, and they need no normal subgroup. If $K$ is normal, both sides are groups, and the matching respects their multiplication. That is what the theorem adds.
+::drills any-two
+
+So the equal numbers in the diamond come from this matching, and they need no normal subgroup, only that $HK$ is a subgroup. If it is not, one still counts [the left cosets of $K$ in the set $HK$][^matching]. If $K$ is normal, both sides are groups, and the matching respects their multiplication. That is what the theorem adds.
+
+:::recall guess
+Two things were mixed in the opening example, a matching of cosets and an isomorphism of groups. Did you keep them apart?
+:::
 
 ## Dividing twice
 
-In a quotient one can form a quotient again. The group $\mathbb{Z}/12\mathbb{Z}$ has the subgroup $4\mathbb{Z}/12\mathbb{Z}$, which consists of the cosets of $0$, $4$ and $8$. Divide by it. First all multiples of $12$ have become zero, and now all multiples of $4$. One could have done it at once.
+In a quotient one can form a quotient again. The group $\mathbb{Z}/12\mathbb{Z}$ has the subgroup $4\mathbb{Z}/12\mathbb{Z}$, which consists of the cosets of $0$, $4$ and $8$. Divide by it. First all multiples of $12$ have become zero, and now all multiples of $4$. [One could have done it at once][^rings].
+
+[^rings]: ![rings]
+  On the outer circle the twelve elements of $\mathbb{Z}/12\mathbb{Z}$, on the inner one the four of $\mathbb{Z}/4\mathbb{Z}$. Each outer element goes to the inner one with the same mark. The three dark ones on the outer circle are the cosets of $0$, $4$ and $8$.
 
 :::pause
 Let $N \le M$ be two normal subgroups of $G$. Find a homomorphism from $G/N$ onto $G/M$. What is its kernel?
 +++
 Send $aN$ to $aM$. This makes sense, because $N$ lies in $M$: if $n$ is in $N$, then $anM = aM$. It is a homomorphism, and it reaches every coset of $M$.
 
-The coset $aN$ goes to the identity when $a$ lies in $M$. So the kernel is $M/N$.
+The coset $aN$ goes to the identity exactly when $a$ lies in $M$. So the kernel is $M/N$.
 :::
 
 Again the first isomorphism theorem does the rest.
@@ -133,7 +149,7 @@ Let $N \le M$ be normal subgroups of $G$. Then $M/N$ is normal in $G/N$, and
 $$(G/N)\big/(M/N) \;\cong\; G/M, \qquad (aN)(M/N) \mapsto aM .$$
 :::
 
-::check check-07
+::drills twice
 
 Here one may cancel, as with fractions. But only because $N$ is contained in $M$.
 
@@ -151,11 +167,11 @@ The subgroup $MN$ contains $N$. It is normal, since $g\,MN\,g^{-1} = (gMg^{-1})(
 In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z}$.
 :::
 
-::check check-08
-
 ## One theorem
 
 We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both maps can be made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
+
+::drills one-map
 
 :::atom grp.homs.second-and-third-theorems-as-one-map-each | Two maps from one projection
 Let $\pi \colon G \to G/N$ be the projection.
@@ -164,16 +180,28 @@ Let $\pi \colon G \to G/N$ be the projection.
 - Follow $\pi$ by the projection of $G/N$ onto $(G/N)/(M/N)$. The kernel is $M$, and the image is everything. This gives the third theorem.
 :::
 
-The second map is not the one that we used before. That one went from $G/N$ to $G/M$ and had the kernel $M/N$. This one starts from $G$ itself. An element $a$ goes to the identity exactly when $aN$ lies in $M/N$, that is, when $a$ lies in $M$. So one needs no new rule on cosets that would have to be tested on their members.
-
-::check check-09
+The second map is not the one that we used before. That one went from $G/N$ to $G/M$ and had the kernel $M/N$. This one starts from $G$ itself. An element $a$ goes to the identity exactly when $aN$ lies in $M/N$, that is, when $a$ lies in $M$. So here no rule on cosets has to be tested on their members.
 
 ## What to take with you
 
-- If $N$ is normal, the sides $H/(H \cap N)$ and $HN/N$ of the diamond are the same group, because both are what remains of $H$ in $G/N$.
+- If $N$ is normal, the groups $H/(H \cap N)$ and $HN/N$, on opposite sides of the diamond, are isomorphic. The second is the image of $H$ in $G/N$, and the first is $H$ divided by what goes to the identity there.
 - Do not learn such theorems as formulas. Learn the map, and ask for its kernel and its image.
-- Before you cancel in a quotient, ask what the two groups share, or whether one contains the other.
-- When a theorem about groups has a part that only counts, see whether that part holds without the groups.
+- Before you cancel in a quotient, look at what you want to cancel. From $HN/N$ to $H$ it is safe if $H \cap N = \lbrace e \rbrace$. In $(G/N)/(M/N)$ the subgroup $N$ must lie in $M$.
+- When a theorem about groups has a part that only counts, see whether that part holds where there is no quotient group.
+
+:::write whole-proof proof | The second theorem from memory
+Let $N$ be a normal subgroup of $G$ and $H$ a subgroup. Prove that $HN$ is a subgroup of $G$, that $H \cap N$ is normal in $H$, and that $H/(H \cap N) \cong HN/N$.
++++ hint
+Use the projection from $G$ to $G/N$ on $H$ only. What are its kernel and its image?
++++
+Let $\pi(a) = aN$, and let $\rho \colon H \to G/N$ be the same rule on $H$ only. It is a homomorphism.
+
+Its kernel consists of the $h$ in $H$ with $hN = N$, that is, with $h$ in $N$. So it is $H \cap N$, and as a kernel it is normal in $H$.
+
+Its image is a subgroup $S$ of $G/N$, the set of the cosets $hN$. The elements that lie in one of these cosets are the products $hn$. So $HN$ is the preimage of $S$ under $\pi$, and hence a subgroup of $G$. It contains $N$, and $S = HN/N$.
+
+By the first isomorphism theorem $H/(H \cap N) \cong HN/N$.
+:::
 
 ## Problems
 

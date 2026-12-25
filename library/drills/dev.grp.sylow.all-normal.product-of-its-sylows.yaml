@@ -1,0 +1,176 @@
+owner: dev.grp.sylow.all-normal.product-of-its-sylows
+piles:
+- name: the-parts
+  title: The product of the parts
+  show: 3
+  place: after the theorem on the product
+  note: '*Look for one bad pair.* In a product of its Sylow subgroups, elements whose orders have no common factor commute.
+    In each group look for a rotation and a reflection, or two permutations, whose orders have no common factor and that
+    do not commute.'
+  items:
+  - check: dev.grp.sylow.all-normal.product-of-its-sylows.check-01
+    marks: {purpose: product-of-the-parts, needs: [permutations], world: several, load: 2}
+  - id: dev.grp.sylow.all-normal.product-of-its-sylows/order-thirty-six
+    marks: {purpose: product-of-the-parts, capability: apply, about: [grp.sylow.all-sylow-normal], needs: [], world: any,
+      load: 2, belief: Normal subgroups say nothing about whether elements commute.}
+    form: yesno
+    question: In a group $G$ of order $36$ the subgroup of order $4$ and the subgroup of order $9$ are both normal. Must
+      $G$ be abelian?
+    answer: true
+    explanation: $G$ is the direct product of the two. A group whose order is the square of a prime is abelian, and so both
+      factors are. Then the product is abelian too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductOfSylows.lean
+      declaration: Arche.Drills.Items.ProductOfSylows.order_thirty_six
+      scope: 'Proved for every group of order 36 with normal subgroups of orders 4 and 9: any two elements commute, and
+        (a, b) ↦ ab is an isomorphism from the direct product of the two subgroups to the group. Every group whose order
+        is the square of a prime is abelian. A group with such subgroups exists.'
+  - id: dev.grp.sylow.all-normal.product-of-its-sylows/orders-in-the-product
+    marks: {purpose: orders-in-the-product, capability: apply, about: [grp.sylow.all-sylow-normal], needs: [], world: any,
+      load: 1, belief: In a product of two groups the orders are those of the factors.}
+    form: numbers
+    question: Let $D$ be the group of the eight symmetries of a square. It has five elements of order $2$ and two of order
+      $4$. How many elements of the given order has the direct product of $D$ and a group of order $3$?
+    rows:
+    - order $2$
+    - order $3$
+    - order $6$
+    - order $12$
+    answer:
+    - 5
+    - 2
+    - 10
+    - 4
+    explanation: Every element is a pair, and its order is the product of the orders of the two parts, because these have
+      no common factor. A group of order $3$ has $e$ and two elements of order $3$. So there are $5 \cdot 1$ of order $2$,
+      $1 \cdot 2$ of order $3$, $5 \cdot 2$ of order $6$ and $2 \cdot 2$ of order $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductOfSylows.lean
+      declaration: Arche.Drills.Items.ProductOfSylows.orders_in_the_product
+      scope: 'Proved for the group of the eight symmetries of a square and every group of order 3: the direct product has
+        5, 2, 10 and 4 elements of orders 2, 3, 6 and 12. The numbers for the two factors are proved too, and that the order
+        of a pair is the product of the two orders.'
+- name: nothing-above
+  title: Above the normaliser
+  show: 2
+  place: after the theorem on the normaliser
+  note: '*Out and back.* If a subgroup contains the normaliser of a Sylow subgroup, an element that keeps it can be corrected
+    from inside. For other subgroups look for something outside that keeps them.'
+  items:
+  - check: dev.grp.sylow.all-normal.product-of-its-sylows.check-02
+    marks: {purpose: own-normaliser, needs: [permutations], world: permutations, load: 2}
+  - id: dev.grp.sylow.all-normal.product-of-its-sylows/contains-and-normal
+    marks: {purpose: own-normaliser, capability: apply, about: [grp.sylow.normaliser-self-normalising], needs: [], world: any,
+      load: 2, belief: A normal subgroup that contains a normaliser may still be proper.}
+    form: yesno
+    question: Let $S$ be a Sylow subgroup of a finite group $G$. Let $H$ be a normal subgroup of $G$ that contains every
+      $g$ with $gSg^{-1} = S$. Must $H = G$?
+    answer: true
+    explanation: Take any $g$ in $G$. The elements of $S$ carry $S$ to itself, so $S$ lies in $H$, and $gSg^{-1}$ does too,
+      because $H$ is normal. Both are Sylow subgroups of $H$. So some $h$ in $H$ brings $gSg^{-1}$ back to $S$. Then $hg$
+      carries $S$ to itself, and it lies in $H$. So $g$ lies in $H$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductOfSylows.lean
+      declaration: Arche.Drills.Items.ProductOfSylows.contains_and_normal
+      scope: 'Proved for every finite group G, every prime p, every Sylow p-subgroup S and every normal subgroup H that
+        contains each g with gSg⁻¹ = S: H = G. The steps are proved too: S and gSg⁻¹ are Sylow subgroups of H, some h in
+        H carries gSg⁻¹ to S, and then hg carries S to itself and lies in H.'
+- name: five-tests
+  title: Five ways to say it
+  show: 1
+  place: after the five descriptions
+  note: '*Compare with the five.* A property that follows from being a product of Sylow subgroups need not imply it. Try
+    small groups that have the property, and look at their Sylow subgroups.'
+  items:
+  - id: dev.grp.sylow.all-normal.product-of-its-sylows/tests-for-order-twelve
+    marks: {purpose: recognise-a-nilpotent-group, capability: apply, about: [grp.nilpotent.finite-characterisation], needs: [],
+      world: any, load: 3, belief: One normal subgroup for a prime is enough.}
+    form: choice
+    many: true
+    question: A group $G$ of order $12$ has the property given. In which cases must $G$ be the direct product of its Sylow
+      subgroups?
+    options:
+    - Every maximal subgroup is normal.
+    - There is an element of order $6$.
+    - There is an element of order $12$.
+    - Every subgroup is normal.
+    - Every subgroup of order $2$ is normal.
+    notes:
+    - ''
+    - Think of the symmetries of a hexagon.
+    - ''
+    - ''
+    - Can there be only one element of order $2$, and yet several subgroups of order $4$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If all maximal subgroups are normal, so are all Sylow subgroups. An element of order $12$ generates $G$,
+      and $G$ is abelian. If every subgroup is normal, so are the Sylow subgroups. The twelve symmetries of a regular hexagon
+      contain a turn of order $6$, but they have three subgroups of order $4$. There is also a group of order $12$ with
+      only one element $z$ of order $2$ that is not such a product: it is generated by $a$ of order $6$ and $b$ with $b^2
+      = a^3$ and $bab^{-1} = a^{-1}$. Here $b$ has order $4$ and $a^2$ has order $3$, and they do not commute.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductOfSylows.lean
+      declaration: Arche.Drills.Items.ProductOfSylows.tests_for_order_twelve
+      scope: 'Proved for every group of order 12: it is the direct product of its Sylow subgroups if all maximal subgroups
+        are normal, if it has an element of order 12, or if all subgroups are normal. The symmetries of a regular hexagon
+        refute the option on an element of order 6, and the group generated by a and b in the explanation refutes the option
+        on subgroups of order 2. Each of these two groups has exactly three subgroups of order 4.'
+- name: frattini
+  title: Come back inside N
+  show: 2
+  place: after the Frattini argument
+  note: '*Use the smaller group.* The whole group moves the Sylow subgroups of the normal subgroup, and already the normal
+    subgroup alone carries any one to any other. So their number is an index in either group.'
+  items:
+  - check: dev.grp.sylow.all-normal.product-of-its-sylows.check-03
+    marks: {purpose: order-of-a-normaliser, needs: [permutations], world: permutations, load: 2}
+  - id: dev.grp.sylow.all-normal.product-of-its-sylows/only-one-inside
+    marks: {purpose: come-back-inside, capability: apply, about: [grp.sylow.frattini-argument], needs: [], world: any, load: 2,
+      belief: 'A normal subgroup of a normal subgroup need not be normal, so one cannot tell.'}
+    form: yesno
+    question: Let $N$ be a normal subgroup of a finite group $G$, and suppose that $N$ has only one Sylow $p$-subgroup $P$.
+      Must $P$ be normal in $G$?
+    answer: true
+    explanation: For $g$ in $G$ the subgroup $gPg^{-1}$ lies in $gNg^{-1} = N$, and it has the same order as $P$. So it
+      is a Sylow $p$-subgroup of $N$, and it is $P$. In general a normal subgroup of a normal subgroup need not be normal
+      in the whole group. Here it is, because $P$ is the only one of its kind.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductOfSylows.lean
+      declaration: Arche.Drills.Items.ProductOfSylows.only_one_inside
+      scope: 'Proved for every normal subgroup N of a finite group G and every prime p: if N has only one Sylow p-subgroup
+        P, then P is normal in G, with the steps of the explanation. In the group of the symmetries of a square, a normal
+        subgroup of a normal subgroup is shown that is not normal in the whole group.'
+- name: what-is-left-out
+  title: What the parts leave out
+  show: 2
+  place: after the three actions
+  note: '*Two questions.* First ask what each part is. Then ask how the parts act on each other. The answer to the first
+    alone fixes the group only if nothing acts.'
+  items:
+  - check: dev.grp.sylow.all-normal.product-of-its-sylows.check-04
+    marks: {purpose: parts-and-the-whole, needs: [], world: any, load: 2}
+  - id: dev.grp.sylow.all-normal.product-of-its-sylows/same-parts
+    marks: {purpose: parts-and-the-whole, capability: apply, about: [grp.sylow.all-sylow-normal], needs: [], world: any,
+      load: 1, belief: The Sylow subgroups never determine the group.}
+    form: yesno
+    question: Two finite groups have the same order, and each of them is the direct product of its Sylow subgroups. For
+      each prime their Sylow subgroups are isomorphic. Must the two groups be isomorphic?
+    answer: true
+    explanation: 'Take an isomorphism between the Sylow subgroups for each prime. Together they give an isomorphism between
+      the products. Without the condition on products this fails: the cyclic group of order $6$ and the group of permutations
+      of $1, 2, 3$ have the same parts.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductOfSylows.lean
+      declaration: Arche.Drills.Items.ProductOfSylows.same_parts
+      scope: 'Proved for any two finite groups of the same order that are the direct products of their Sylow subgroups:
+        if for each prime the Sylow subgroups are isomorphic, so are the groups, and chosen isomorphisms between the Sylow
+        subgroups together give one between the groups. The cyclic group of order 6 and the group of permutations of 1,
+        2, 3 have isomorphic Sylow subgroups for each prime and are not isomorphic.'

@@ -1,0 +1,147 @@
+owner: dev.grp.products.complement.transversal-subgroup
+piles:
+- name: one-from-each
+  title: One from each coset
+  show: 1
+  place: after the subgroup in the wrong place
+  note: '*First the cosets, then the subgroup.* Write down the cosets of $N$. Then test two things for each candidate: whether
+    it is a subgroup, and how many elements it has in each coset. A set may pass one test and fail the other.'
+  items:
+  - id: dev.grp.products.complement.transversal-subgroup/lines-modulo-three
+    marks: {purpose: which-subgroup-represents, capability: recognise, about: [grp.products.complement-is-transversal-subgroup],
+      needs: [], world: Z/n, load: 2, belief: A quotient comes back in at most one way.}
+    form: choice
+    many: true
+    question: Let $G$ consist of the pairs $(x, y)$ of residues modulo $3$, under addition, and let $N$ be the subgroup
+      of the pairs $(0, y)$. Which of these sets are subgroups of $G$ that contain exactly one element of each coset of
+      $N$?
+    options:
+    - all pairs $(x, 0)$
+    - all pairs $(x, x)$
+    - $\lbrace (0, 0),\ (1, 0),\ (2, 1) \rbrace$
+    - all pairs $(x, 2x)$
+    - all pairs $(0, y)$
+    notes:
+    - ''
+    - ''
+    - Add $(1, 0)$ to itself.
+    - ''
+    - How many of its elements lie in the coset $N$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A coset of $N$ consists of the three pairs with the same first entry. The first, second and fourth set
+      are subgroups, and each has one element for each $x$. So the quotient can come back in several ways. The third set
+      also has one element in each coset, but $(1, 0) + (1, 0) = (2, 0)$ is not in it. The last set is $N$ itself, with
+      three elements in one coset and none in the others.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComplementTransversal.lean
+      declaration: Arche.Drills.Items.ComplementTransversal.lines_modulo_three
+      scope: Of the five sets of pairs modulo 3, exactly the first, second and fourth are subgroups with one element in
+        each coset of N, where the cosets are those of the quotient group. Also that a coset is the three pairs with a common
+        first entry, that the third set has one element in each coset but lacks (1,0) + (1,0) = (2,0), and that the last
+        is N, with three elements in one coset and none in the others.
+- name: two-conditions
+  title: How a subgroup meets the cosets
+  show: 1
+  place: after what the two conditions say
+  note: '*At least one, at most one.* These are two questions, and a subgroup can fail either of them. For the second it
+    is enough to look at the coset $N$. Do you still see why?'
+  items:
+  - check: dev.grp.products.complement.transversal-subgroup.check-04
+    marks: {purpose: which-condition-holds, needs: [], world: Z/n, load: 2}
+- name: index-two
+  title: Complements with two elements
+  show: 2
+  place: after the complements of a subgroup of index two
+  note: '*Look outside $N$.* If the index is two, a complement consists of $e$ and one element outside $N$. The only question
+    is what the square of that element is. Sometimes it is enough to count.'
+  items:
+  - check: dev.grp.products.complement.transversal-subgroup.check-06
+    marks: {purpose: complement-of-index-two, needs: [], world: several, load: 2}
+  - id: dev.grp.products.complement.transversal-subgroup/odd-half
+    marks: {purpose: complement-of-index-two, capability: apply, about: [grp.products.eg-which-transversals-are-subgroups],
+      needs: [], world: any, load: 3, belief: Whether there is a complement never follows from the orders alone.}
+    form: yesno
+    question: A finite group $G$ has a subgroup $N$ of index $2$, and the number of elements of $N$ is odd. Must $N$ have
+      a complement in $G$?
+    answer: true
+    explanation: Collect each $x$ in $G$ with its inverse. This gives pairs and single elements, the latter being those
+      with $x^2 = e$. The order of $G$ is even, so the number of single elements is even. One of them is $e$, so there is
+      another, $t$. It has order $2$, and the order of $N$ is odd, so by Lagrange's theorem $t$ does not lie in $N$. The
+      two cosets of $N$ are $N$ and $Nt$, and the subgroup $\lbrace e, t \rbrace$ has one element in each.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComplementTransversal.lean
+      declaration: Arche.Drills.Items.ComplementTransversal.odd_half
+      scope: 'For every finite group G and every subgroup N of index 2 and odd order: N is normal and has a complement.
+        Also the steps of the explanation: the number of x with x² = e is even, there is t ≠ e with t² = e, and for every
+        such t, t is outside N and {e, t} is a complement of N.'
+- name: two-of-three
+  title: Count the products
+  show: 2
+  place: after the integers with two subgroups
+  note: '*Two counts.* The product set $NH$ is a union of cosets of $N$. So one can count it by elements, with the product
+    formula, or by cosets, asking how many of them $H$ reaches.'
+  items:
+  - id: dev.grp.products.complement.transversal-subgroup/meet-in-two
+    marks: {purpose: count-the-cosets-reached, capability: apply, about: [grp.products.finite-product-set-two-of-three],
+      needs: [], world: any, load: 2, belief: 'If the orders have the right product, the subgroup is a complement.'}
+    form: numbers
+    question: A group $G$ has $24$ elements. A normal subgroup $N$ has $4$ elements, a subgroup $H$ has $6$, and $N \cap
+      H$ has $2$. Find these numbers.
+    rows:
+    - elements of $NH$
+    - cosets of $N$ that contain an element of $H$
+    - elements of $H$ in each of these cosets
+    answer:
+    - 12
+    - 3
+    - 2
+    explanation: $NH$ has $4 \cdot 6 / 2 = 12$ elements, so it consists of $3$ of the $6$ cosets of $N$. These are the cosets
+      that contain an element of $H$, and $H$ has $6 / 3 = 2$ elements in each. The orders $4$ and $6$ have the right product,
+      but the elements of $H$ stand two by two in the same coset, and so three cosets are left without any.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComplementTransversal.lean
+      declaration: Arche.Drills.Items.ComplementTransversal.meet_in_two
+      scope: 'In every group with the given orders and N normal: NH has 12 elements, 3 cosets of N contain an element of
+        H, and H has 2 elements in each of them. Also that N has 6 cosets, that NH is the union of the three, that three
+        contain no element of H, and that H is not a complement. Such N and H exist in the cyclic group with 24 elements.'
+  - check: dev.grp.products.complement.transversal-subgroup.check-08
+    marks: {purpose: count-the-cosets-reached, needs: [permutations], world: S4, load: 2}
+- name: coordinates
+  title: Two coordinates
+  show: 1
+  place: after the two coordinates
+  note: '*Read a permutation as a pair.* Every element of $S_3$ is a power of $c$ times a power of $t$, in one way. Find
+    the exponents, and then look at what happens to them in a product.'
+  items:
+  - check: dev.grp.products.complement.transversal-subgroup.check-07
+    marks: {purpose: coordinates-from-a-complement, needs: [permutations], world: S3, load: 2}
+- name: another-complement
+  title: With another complement
+  show: 1
+  place: after the complement is a copy of the quotient
+  note: '*Change the complement.* A complement gives each element two coordinates. If $N$ has several complements, ask what
+    the two ways of writing the same element have in common, and what they do not.'
+  items:
+  - id: dev.grp.products.complement.transversal-subgroup/coordinate-depends
+    marks: {purpose: coordinates-from-a-complement, capability: explain, about: [grp.products.semidirect-unique-factorisation],
+      needs: [], world: any, load: 2, belief: The part of an element in $N$ depends only on $N$.}
+    form: yesno
+    question: Let $H$ and $K$ be two complements of the same normal subgroup $N$ of a group $G$. An element $g$ of $G$ can
+      be written as $g = nh$ and as $g = n'k$, with $n, n' \in N$, $h \in H$ and $k \in K$. Must $n = n'$?
+    answer: false
+    explanation: 'Only the coset is the same: $Nh = Ng = Nk$. Take the pairs of residues modulo $2$ under addition, with
+      $N$ the pairs $(0, y)$. Let $H$ consist of the pairs $(x, 0)$ and $K$ of the pairs $(x, x)$. Then $(1, 1) = (0, 1)
+      + (1, 0)$ with the second summand in $H$, and $(1, 1) = (0, 0) + (1, 1)$ with the second summand in $K$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ComplementTransversal.lean
+      declaration: Arche.Drills.Items.ComplementTransversal.coordinate_depends
+      scope: 'The parts in N need not be equal: refuted by the example of the explanation, pairs modulo 2 with the two complements
+        (x,0) and (x,x), both proved to be complements. In every group Nh = Ng = Nk, and for two complements H and K the
+        parts in N agree for all g exactly when H = K.'

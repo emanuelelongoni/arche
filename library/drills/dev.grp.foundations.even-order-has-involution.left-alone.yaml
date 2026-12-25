@@ -1,0 +1,191 @@
+owner: dev.grp.foundations.even-order-has-involution.left-alone
+piles:
+- name: count-the-pairs
+  title: How many pairs?
+  show: 1
+  place: after the elements that stay alone
+  note: '*First those that stay alone.* They are the solutions of $x^2 = e$, or of $2x = 0$ if one adds. The others stand
+    two by two, so their number is easy to divide.'
+  items:
+  - id: dev.grp.foundations.even-order-has-involution.left-alone/pairs-with-the-inverse
+    marks: {purpose: count-the-pairs, capability: apply, about: [grp.foundations.even-order-has-involution], needs: [],
+      world: Z/n, load: 1, belief: Half of the elements are the inverses of the other half.}
+    form: numbers
+    question: In each group put every element together with its inverse. How many pairs of two different elements are there?
+    rows:
+    - the residues modulo $9$ under addition
+    - the residues modulo $12$ under addition
+    - the residues $1, 3, 5, 7$ modulo $8$ under multiplication
+    - the residues $1, \dots, 10$ modulo $11$ under multiplication
+    answer:
+    - 4
+    - 5
+    - 0
+    - 4
+    explanation: Modulo $9$ only $0$ is its own inverse, so $8$ elements stand in $4$ pairs. Modulo $12$ also $6$ is its
+      own inverse, and $10$ elements are left. Modulo $8$ the squares $1, 9, 25, 49$ are all $1$, so there is no pair. Modulo
+      $11$ the residues $1$ and $10$ are their own inverses. The pairs are $2$ and $6$, $3$ and $4$, $5$ and $9$, $7$ and
+      $8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeftAlone.lean
+      declaration: Arche.Drills.Items.LeftAlone.pairs_with_the_inverse
+      scope: The number of pairs in each of the four rows, and which elements are their own inverses. The four pairs modulo
+        11 are those of the explanation.
+- name: even-or-odd
+  title: Even or odd?
+  show: 2
+  place: after the proof with pairs
+  note: '*Count what is left over.* Pairs take away an even number of elements. The identity always stays alone. What does
+    this leave for the others that stay alone?'
+  items:
+  - id: dev.grp.foundations.even-order-has-involution.left-alone/possible-numbers-of-order-two
+    marks: {purpose: numbers-of-order-two, capability: apply, about: [grp.foundations.even-order-has-involution], needs: [],
+      world: any, load: 2, belief: Any number of elements can have order 2.}
+    form: choice
+    many: true
+    question: Which of these numbers can be the number of elements of order $2$ in a finite group?
+    options:
+    - $0$
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    notes:
+    - ''
+    - ''
+    - Then the number of elements would be even. What do the pairs $g$, $g^{-1}$ say?
+    - ''
+    - Then the number of elements would be even. What do the pairs $g$, $g^{-1}$ say?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The number of elements with $gg = e$ is one more than the number of elements of order $2$. If the group
+      has an odd number of elements, there are none of order $2$. If it has an even number of elements, the number of elements
+      of order $2$ is odd. So $2$ and $4$ are impossible. The other numbers occur: $0$ in the residues modulo $3$ under
+      addition, $1$ in the residues modulo $2$, and $3$ in the pairs of residues modulo $2$, with addition in each place.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeftAlone.lean
+      declaration: Arche.Drills.Items.LeftAlone.possible_numbers_of_order_two
+      scope: The numbers 0, 1 and 3 occur in the three groups of the explanation. In no finite group is the number 2 or
+        4. For every finite group, the elements with gg = e are one more than those of order 2, and the number of elements
+        of order 2 is 0 if the group has an odd number of elements and odd if it has an even number.
+  - id: dev.grp.foundations.even-order-has-involution.left-alone/all-of-order-three
+    marks: {purpose: odd-without-order-two, capability: apply, about: [grp.foundations.even-order-has-involution], needs: [],
+      world: any, load: 2, belief: The number of elements can be told only from a list.}
+    form: yesno
+    question: Every element $g$ of a finite group satisfies $ggg = e$. Must the number of elements be odd?
+    answer: true
+    explanation: If the number were even, there would be an element $t$ of order $2$. Then $ttt = t$ is not $e$, against
+      the assumption. In fact, for $g \neq e$ the element and its inverse $gg$ are different, so all elements except $e$
+      stand in pairs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeftAlone.lean
+      declaration: Arche.Drills.Items.LeftAlone.all_of_order_three
+      scope: 'In every finite group with ggg = e for all g the number of elements is odd. Both arguments of the explanation
+        are proved: the one with an element of order 2, and the one with the pairs of g and gg.'
+- name: only-one
+  title: The only one
+  show: 1
+  place: after the case of several involutions
+  note: '*Nowhere else to go.* If an element is the only one of its kind, everything that respects the kind leaves it where
+    it is. Test each claim on a small group before you believe it.'
+  items:
+  - id: dev.grp.foundations.even-order-has-involution.left-alone/single-element-of-order-two
+    marks: {purpose: only-one-of-its-kind, capability: apply, about: [grp.foundations.unique-involution-central], needs: [],
+      world: any, load: 2, belief: 'If one element commutes with everything, the group is abelian.'}
+    form: choice
+    many: true
+    question: A group has exactly one element $t$ of order $2$. What follows, whatever the group is?
+    options:
+    - $t$ commutes with every element.
+    - If $x$ has order $3$, then $tx$ has order $6$.
+    - The group is abelian.
+    - $t = xx$ for some element $x$.
+    notes:
+    - ''
+    - ''
+    - Try the group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ of the quaternions.
+    - Take the smallest group that has such an element.
+    answer:
+    - 0
+    - 1
+    explanation: For every $x$ the element $xtx^{-1}$ has order $2$, so it is $t$, and $xt = tx$. If $x$ has order $3$,
+      then $t$ and $x$ commute and their orders are coprime, so $tx$ has order $6$. But the group of the quaternions $\pm
+      1, \pm i, \pm j, \pm k$ has $-1$ as its only element of order $2$, since the squares of $\pm i, \pm j, \pm k$ are
+      all $-1$. And $ij = k$, $ji = -k$. And in a group with two elements the only squares are $ee = e$ and $tt = e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeftAlone.lean
+      declaration: Arche.Drills.Items.LeftAlone.single_element_of_order_two
+      scope: In every group, finite or not, with exactly one element t of order 2, t commutes with every element, and tx
+        has order 6 if x has order 3. The group of the quaternions has exactly one element of order 2 and is not abelian.
+        In the group with two elements t is not a square.
+- name: all-together
+  title: All elements together
+  show: 1
+  place: after the product of all elements
+  note: '*Do not multiply everything.* Find the elements of order $2$ first. Is there exactly one, or are there none or
+    several? In a finite abelian group this already tells the result.'
+  items:
+  - id: dev.grp.foundations.even-order-has-involution.left-alone/combine-all-elements
+    marks: {purpose: combine-everything, capability: apply, about: [grp.foundations.product-of-all-elements], needs: [],
+      world: Z/n, load: 2, belief: All elements together always give the identity.}
+    form: numbers
+    question: Combine all elements of the group with its operation. Which residue is the result? Give the number from $0$
+      to $n - 1$, if one calculates modulo $n$.
+    rows:
+    - the residues modulo $10$ under addition
+    - the residues modulo $15$ under addition
+    - the residues $1, 5, 7, 11$ modulo $12$ under multiplication
+    - the residues $1, 3, 7, 9$ modulo $10$ under multiplication
+    answer:
+    - 5
+    - 0
+    - 1
+    - 9
+    explanation: In a finite abelian group the elements that are not their own inverses cancel in pairs. If exactly one
+      element has order $2$, it is the result, and otherwise the result is the identity. Modulo $10$ under addition $5$
+      is the only element of order $2$, and so it is the sum. Modulo $15$ there is no element of order $2$, and the sum
+      is $0$. Modulo $12$ the residues $5$, $7$ and $11$ all have order $2$, and the product is $1$. Modulo $10$ under multiplication
+      $9$ is the only one, since $3 \cdot 3 = 7 \cdot 7 = 9$. Indeed $3 \cdot 7 = 21 = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeftAlone.lean
+      declaration: Arche.Drills.Items.LeftAlone.combine_all_elements
+      scope: The result in each of the four rows, and the elements of order 2 in each group. For every finite abelian group,
+        the product of all elements is the element of order 2 if there is exactly one, and e otherwise.
+- name: large-factorials
+  title: Large factorials
+  show: 1
+  place: after the test for primes
+  note: '*Go one or two factors back.* The theorem of Wilson gives the product of all numbers from $1$ to $p - 1$ modulo
+    a prime $p$. If the last factors are missing, multiply by their inverses.'
+  items:
+  - id: dev.grp.foundations.even-order-has-involution.left-alone/remainders-of-factorials
+    marks: {purpose: use-the-theorem-of-wilson, capability: apply, about: [grp.foundations.wilson-theorem, grp.foundations.wilson-primality-criterion],
+      needs: [], world: Z/n, load: 2, belief: A factorial is divisible by every number near it.}
+    form: numbers
+    question: What is the remainder?
+    rows:
+    - $22!$ divided by $23$
+    - $11!$ divided by $13$
+    - $10!$ divided by $13$
+    - $9!$ divided by $10$
+    answer:
+    - 22
+    - 1
+    - 6
+    - 0
+    explanation: By the theorem of Wilson $(p - 1)! = -1$ modulo $p$ for each prime $p$. So modulo $23$ we have $22! = -1
+      = 22$. Modulo $13$ we have $-1 = 12! = 12 \cdot 11! = -11!$, so $11! = 1$. Then $1 = 11 \cdot 10! = -2 \cdot 10!$.
+      As $-2 \cdot 6 = -12 = 1$, this gives $10! = 6$. And $10$ is not a prime. Both $2$ and $5$ are factors of $9!$, so
+      $10$ divides $9!$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeftAlone.lean
+      declaration: Arche.Drills.Items.LeftAlone.remainders_of_factorials
+      scope: The four remainders, with each step of the explanation. Wilson's theorem is proved for every prime.

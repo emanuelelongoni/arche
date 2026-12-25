@@ -1,0 +1,209 @@
+owner: dev.ring.quotient.kill.polynomial-ring
+piles:
+- name: formula
+  title: Zero, or only zero everywhere?
+  show: 1
+  place: after putting in a value
+  note: '*There are only three elements.* Put in each of them. Then look at the coefficients as well. A polynomial is zero
+    if all its coefficients are, and this is another question.'
+  items:
+  - id: dev.ring.quotient.kill.polynomial-ring/zero-at-three-elements
+    marks: {purpose: formula-or-function, capability: apply, about: [ring.poly.evaluation, ring.seq.variables], needs: [],
+      world: Z/p, load: 2, belief: A polynomial with only the value zero is zero.}
+    form: choice
+    many: true
+    question: The coefficients lie in $\mathbb{Z}/3$. Which of these polynomials have the value $0$ at all three elements
+      of $\mathbb{Z}/3$, without being the polynomial $0$?
+    options:
+    - $X^3 - X$
+    - $X^2 - 1$
+    - $2X^3 + X$
+    - $3X^2 + 6X$
+    - $X^4 - X^2$
+    notes:
+    - ''
+    - Put in $0$.
+    - ''
+    - What are its coefficients in $\mathbb{Z}/3$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: For $x = 0, 1, 2$ we have $x^3 = 0, 1, 2$, so $x^3 = x$. So $X^3 - X$ has only the value $0$, and so has
+      $X$ times it, $X^4 - X^2$. Also $2X^3 + X$ has the values $2x + x = 3x = 0$. But $X^2 - 1$ is $-1$ at $0$. And $3X^2
+      + 6X$ is the polynomial $0$, because $3 = 6 = 0$ in $\mathbb{Z}/3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PolynomialRing.lean
+      declaration: Arche.Drills.Items.PolynomialRing.zero_at_three_elements
+      scope: 'Decides all five polynomials over ℤ/3: the first, third and fifth have only the value 0 and are not the polynomial
+        0, the second has the value -1 at 0, and the fourth is the polynomial 0. Also the reasons of the explanation: x³
+        = x for all three elements, 3x = 0, the fifth is X times the first, and 3 = 6 = 0.'
+- name: modulo
+  title: A test for integer roots
+  show: 1
+  place: after no integer root
+  note: '*What does the test prove?* If there is no root modulo $2$, there is no integer root. If there is one modulo $2$,
+    we still do not know whether there is an integer root. Then another number may help, or another argument.'
+  items:
+  - id: dev.ring.quotient.kill.polynomial-ring/no-root-modulo-two
+    marks: {purpose: root-modulo-a-number, capability: apply, about: [ring.poly.induced], needs: [], world: Z/n, load: 1,
+      belief: A root modulo $2$ is a sign that there is an integer root.}
+    form: choice
+    many: true
+    question: For which of these polynomials with integer coefficients does computing modulo $2$ already show that there
+      is no integer root?
+    options:
+    - $X^2 + X + 3$
+    - $X^2 + 1$
+    - $X^3 + X + 5$
+    - $X^2 - 6$
+    - $3X^2 + X + 7$
+    notes:
+    - ''
+    - Put in $1$ and compute modulo $2$.
+    - ''
+    - Put in $0$ and compute modulo $2$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Modulo $2$ there are only two values to compute. The first polynomial has the values $3 = 1$ and $5 = 1$,
+      the third $5 = 1$ and $7 = 1$, the fifth $7 = 1$ and $11 = 1$. But $X^2 + 1$ is $0$ modulo $2$ at $1$, and $X^2 -
+      6$ is $0$ at $0$. These two have no integer root either, but modulo $2$ one does not see it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PolynomialRing.lean
+      declaration: Arche.Drills.Items.PolynomialRing.no_root_modulo_two
+      scope: Decides for all five polynomials whether there is a root modulo 2, with the values of the explanation. For
+        every polynomial with integer coefficients and every m, no root modulo m means no integer root. Also that the second
+        and the fourth polynomial have a root modulo 2 and yet no integer root.
+- name: free
+  title: Choose freely
+  show: 2
+  place: after the noncommutative case
+  note: '*Two questions, one after the other.* First: which ring maps are there on the coefficients? Then: where can the
+    variables go? Do not begin with the variables. And if the target is not commutative, ask what the variables do among
+    themselves.'
+  items:
+  - id: dev.ring.quotient.kill.polynomial-ring/count-choices
+    marks: {purpose: where-can-variables-go, capability: apply, about: [ring.poly.evaluation, ring.poly.induced], needs: [],
+      world: Z/n, load: 2, belief: There is always a ring map for each element of the target.}
+    form: numbers
+    question: How many ring maps are there? Every ring map sends $1$ to $1$. In $\mathbb{Z}/2 \times \mathbb{Z}/2$ pairs
+      are added and multiplied entry by entry.
+    rows:
+    - from $\mathbb{Z}[X]$ to $\mathbb{Z}/6$
+    - from $\mathbb{Z}[X, Y]$ to $\mathbb{Z}/3$
+    - from $\mathbb{Z}[X]$ to $\mathbb{Z}/2 \times \mathbb{Z}/2$
+    - from $(\mathbb{Z}/4)[X]$ to $\mathbb{Z}/6$
+    answer:
+    - 6
+    - 9
+    - 4
+    - 0
+    explanation: 'From $\mathbb{Z}$ there is exactly one ring map to every ring. After that each variable can go to every
+      element, since these rings are commutative: $6$ choices, then $3 \cdot 3$, then $4$. In the last line the coefficients
+      make difficulties. In $\mathbb{Z}/4$ the sum of four ones is $0$, but in $\mathbb{Z}/6$ it is $4$. So there is no
+      ring map from $\mathbb{Z}/4$ to $\mathbb{Z}/6$, and none from $(\mathbb{Z}/4)[X]$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PolynomialRing.lean
+      declaration: Arche.Drills.Items.PolynomialRing.count_choices
+      scope: The four numbers. Also that there is exactly one ring map from ℤ to every ring, that for every commutative
+        ring and every choice of values for the variables there is exactly one ring map from ℤ[X] and from ℤ[X, Y], and
+        that there is none from ℤ/4 to ℤ/6 and so none from (ℤ/4)[X], with the sum of four ones as the reason.
+  - id: dev.ring.quotient.kill.polynomial-ring/two-matrices
+    marks: {purpose: where-can-variables-go, capability: apply, about: [ring.poly.evaluation], needs: [determinants], world: matrices,
+      load: 2, belief: 'Variables can go anywhere, in every ring.'}
+    form: yesno
+    question: Let $A$ and $B$ be any two $2 \times 2$ matrices with integer entries. Is there always a ring map from $\mathbb{Z}[X,
+      Y]$ to the ring of these matrices that sends $X$ to $A$ and $Y$ to $B$?
+    answer: false
+    explanation: In $\mathbb{Z}[X, Y]$ we have $XY = YX$, and so we need $AB = BA$. Let $A$ have a single $1$ in the upper
+      right corner, and $B$ a single $1$ in the lower left corner, and zeros elsewhere. Then $AB$ has its $1$ in the upper
+      left corner and $BA$ in the lower right one. If $A$ and $B$ commute, there is such a ring map. With one variable there
+      is always one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PolynomialRing.lean
+      declaration: Arche.Drills.Items.PolynomialRing.two_matrices
+      scope: For any two integer 2 × 2 matrices the ring map exists exactly when AB = BA. For the two matrices of the explanation
+        the products are computed and differ, so the answer is no. With one variable there is always such a ring map.
+- name: generated
+  title: Is it reached?
+  show: 2
+  place: after two rings generated by one element
+  note: '*Describe all elements first.* Which form do the sums and differences of products of the generators have? Then
+    test each candidate against this form. To exclude one, name a property that all elements have and the candidate lacks.'
+  items:
+  - id: dev.ring.quotient.kill.polynomial-ring/one-sixth
+    marks: {purpose: in-the-generated-subring, capability: apply, about: [ring.maps.generated-values], needs: [], world: Q,
+      load: 2, belief: Only fractions whose reduced denominator is a power of six belong.}
+    form: choice
+    many: true
+    question: Which of these numbers lie in $\mathbb{Z}[\frac16]$, the subring of $\mathbb{Q}$ generated by $\frac16$?
+    options:
+    - $\frac12$
+    - $\frac59$
+    - $\frac15$
+    - $\frac{7}{12}$
+    - $\frac{3}{10}$
+    - $\frac18$
+    notes:
+    - ''
+    - ''
+    - Which primes divide a power of $6$?
+    - ''
+    - Which primes divide a power of $6$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    - 5
+    explanation: The elements are the fractions that can be written with a power of $6$ as denominator. We have $\frac12
+      = \frac36$, $\frac59 = \frac{20}{36}$, $\frac{7}{12} = \frac{21}{36}$ and $\frac18 = \frac{27}{216}$. If $\frac15$
+      were $\frac{m}{6^n}$, then $6^n = 5m$, and $5$ would divide a power of $6$. In the same way $\frac{3}{10} = \frac{m}{6^n}$
+      gives $3 \cdot 6^n = 10m$, and $5$ would divide $3 \cdot 6^n$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PolynomialRing.lean
+      declaration: Arche.Drills.Items.PolynomialRing.one_sixth
+      scope: Decides all six numbers. Also that the generated subring consists of exactly the fractions m/6ⁿ, the four ways
+        of writing in the explanation, and the equations that would make 5 divide 6ⁿ or 3 · 6ⁿ, which it does not.
+  - id: dev.ring.quotient.kill.polynomial-ring/one-and-three
+    marks: {purpose: in-the-generated-subring, capability: apply, about: [ring.maps.generated-subring-least], needs: [],
+      world: two, load: 2, belief: The subring consists of the multiples of the generator.}
+    form: choice
+    many: true
+    question: In $\mathbb{Z} \times \mathbb{Z}$ pairs are added and multiplied entry by entry. Which of these pairs lie
+      in the subring generated by $(1, 3)$? A subring contains the identity $(1, 1)$.
+    options:
+    - $(1, 0)$
+    - $(0, 2)$
+    - $(5, 1)$
+    - $(2, 3)$
+    - $(0, -4)$
+    notes:
+    - Compare the parities of the two entries.
+    - ''
+    - ''
+    - Compare the parities of the two entries.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: 'The subring contains $(1, 3) - (1, 1) = (0, 2)$. So it contains all $a(1, 1) + b(0, 2) = (a, a + 2b)$,
+      that is, all pairs whose entries differ by an even number. These pairs already form a subring that contains $(1, 3)$:
+      if two pairs have entries of equal parity, then so have their sum, their difference and their product. So there are
+      no others, and $(1, 0)$ and $(2, 3)$ do not belong.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PolynomialRing.lean
+      declaration: Arche.Drills.Items.PolynomialRing.one_and_three
+      scope: Decides all five pairs. Also that the generated subring consists of exactly the pairs (a, a + 2b), that is,
+        of the pairs whose entries differ by an even number, and the calculations and the step on products in the explanation.

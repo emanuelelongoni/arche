@@ -1,0 +1,229 @@
+owner: dev.nt.whole.splitting.no-number-to-divide
+piles:
+- name: multiples
+  title: Sets of multiples
+  show: 2
+  place: before the recall of the guess
+  note: '*Multiply by the new number.* Each of the sets in question is closed under sums. What decides is whether the condition
+    survives multiplication by $\sqrt{-5}$.'
+  items:
+  - id: dev.nt.whole.splitting.no-number-to-divide/closed-sets
+    marks: {purpose: closed-under-multiples, capability: apply, about: [nt.ideals.eg-twenty-one], needs: [], world: complex
+        numbers, load: 3, belief: Every condition of divisibility describes an ideal.}
+    form: choice
+    many: true
+    question: Look at the numbers $a + b\sqrt{-5}$ with integers $a$ and $b$. Each condition describes a set of them. Which
+      sets contain with every number also its product with $\sqrt{-5}$?
+    options:
+    - $3$ divides $a + b$
+    - $3$ divides $b$
+    - $7$ divides $a + b$
+    - $7$ divides $a + 3b$
+    - $2$ divides $a + b$
+    notes:
+    - ''
+    - It contains $1$, but not $\sqrt{-5}$.
+    - It contains $1 - \sqrt{-5}$, but not $5 + \sqrt{-5}$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: We have $(a + b\sqrt{-5})\sqrt{-5} = -5b + a\sqrt{-5}$. For the condition that $m$ divides $a + rb$ one
+      needs that $m$ divides $-5b + ra$. As $a \equiv -rb$, this is $-(r^2 + 5)b$. So the condition survives exactly if
+      $m$ divides $r^2 + 5$. For $m = 3$, $r = 1$ and for $m = 2$, $r = 1$ this is $6$, for $m = 7$, $r = 3$ it is $14$,
+      but for $m = 7$, $r = 1$ it is $6$. The second set contains $1$ but not $\sqrt{-5}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.closed_sets
+      scope: The first, fourth and fifth set contain with every number its product with sqrt(-5), and the second and third
+        do not, with the counterexamples of the notes. For all integers m and r the condition that m divides a + rb survives
+        the multiplication exactly if m divides r^2 + 5, and all these sets are closed under sums. Nothing is left out.
+  - id: dev.nt.whole.splitting.no-number-to-divide/count-cosets
+    marks: {purpose: norm-as-count, capability: apply, about: [nt.ideals.norm], needs: [], world: complex numbers, load: 2,
+      belief: The number of cosets is the smallest positive integer in the ideal.}
+    form: numbers
+    question: Let $R$ be the ring of all $a + b\sqrt{-5}$ with integers $a$ and $b$. How many cosets do these two ideals
+      have in $R$?
+    rows:
+    - All $a + b\sqrt{-5}$ with $a + b$ divisible by $3$
+    - All multiples of $4 + \sqrt{-5}$
+    answer:
+    - 3
+    - 21
+    explanation: 'For the first ideal two numbers lie in the same coset exactly if their $a + b$ have the same remainder
+      modulo $3$. For the multiples of $\alpha = 4 + \sqrt{-5}$ the number of cosets is the norm of $\alpha$: $4^2 + 5 \cdot
+      1^2 = 21$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.count_cosets
+      scope: The first set is an ideal with 3 cosets, and two numbers lie in the same coset exactly if their a + b have
+        the same remainder modulo 3. The multiples of 4 + sqrt(-5) have 21 cosets, and for every a + b sqrt(-5) other than
+        0 the number of cosets of its multiples is a^2 + 5b^2. Nothing is left out.
+- name: sorts
+  title: Three kinds in a quadratic field
+  show: 2
+  place: after the pause on 3, 7 and 29
+  note: '*Look for a value of $\sqrt{-5}$ modulo $p$.* Among the numbers $a + b\sqrt{-5}$ two values mean two prime ideals,
+    one value means a square, and no value means that $p$ is inert. Whether there is a number with the norm $p$ is not answered
+    by this.'
+  items:
+  - id: dev.nt.whole.splitting.no-number-to-divide/which-inert
+    marks: {purpose: values-modulo-p, capability: apply, about: [nt.ideals.split], needs: [], world: integers, load: 2,
+      belief: A prime number that cannot be split into numbers stays a prime ideal.}
+    form: choice
+    many: true
+    question: For which of these prime numbers $p$ is there no integer $r$ with $r^2 \equiv -5 \pmod p$? (These are the
+      primes $p$ whose multiples among the numbers $a + b\sqrt{-5}$ form a prime ideal.)
+    options:
+    - $p = 13$
+    - $p = 17$
+    - $p = 23$
+    - $p = 19$
+    - $p = 29$
+    notes:
+    - ''
+    - ''
+    - Take $r = 8$.
+    - ''
+    - Take $r = 13$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Modulo $23$ we have $8^2 = 64 = 3 \cdot 23 - 5$, and modulo $29$ we have $13^2 = 169 = 6 \cdot 29 - 5$.
+      The squares modulo $13$ are $0, 1, 3, 4, 9, 10, 12$, and $-5 \equiv 8$ is not among them. Modulo $17$ they are $0,
+      1, 2, 4, 8, 9, 13, 15, 16$, and $-5 \equiv 12$ is missing. Modulo $19$ they are $0, 1, 4, 5, 6, 7, 9, 11, 16, 17$,
+      and $-5 \equiv 14$ is missing.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.which_inert
+      scope: An integer r with r^2 congruent to -5 exists modulo 23 and 29, with the values 8 and 13 of the notes, and does
+        not exist modulo 13, 17 and 19, with the lists of squares of the explanation. For every prime number p, (p) is a
+        prime ideal among the a + b sqrt(-5) exactly if there is no such r; with two values modulo p it is a product of
+        two different prime ideals, and with one value it is the square of a prime ideal. Nothing is left out.
+  - id: dev.nt.whole.splitting.no-number-to-divide/split-but-no-norm
+    marks: {purpose: split-is-not-norm, capability: recognise, about: [nt.whole.false-norm-of-prime], needs: [], world: integers,
+      load: 2, belief: A prime that splits is the norm of a number.}
+    form: choice
+    many: true
+    question: For each of the primes $3, 7, 29, 41, 43$ the number $-5$ is a square modulo $p$. So $p$ becomes a product
+      of two prime ideals among the numbers $a + b\sqrt{-5}$. Which of these primes are the norm $a^2 + 5b^2$ of such a
+      number?
+    options:
+    - $3$
+    - $7$
+    - $29$
+    - $41$
+    - $43$
+    notes:
+    - With $b \ne 0$ the norm is at least $5$, and with $b = 0$ it is a square.
+    - Neither $7$ nor $2$ is a square.
+    - ''
+    - ''
+    - None of $43$, $38$, $23$ is a square.
+    answer:
+    - 2
+    - 3
+    explanation: We have $29 = 3^2 + 5 \cdot 2^2$ and $41 = 6^2 + 5 \cdot 1^2$. For $43$ one would need that $43$, $38$
+      or $23$ is a square, since $5 \cdot 3^2$ is already $45$. None of them is. For $3$ one would need $b = 0$ and that
+      $3$ is a square. For $7$ one would need that $7$ or $7 - 5 = 2$ is a square.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.split_but_no_norm
+      scope: For each of the five primes, -5 is a square modulo p and (p) is a product of two different prime ideals. Exactly
+        29 and 41 are of the form a^2 + 5b^2, which is proved to be the norm of a + b sqrt(-5). The numbers of the notes
+        and of the explanation are proved. Nothing is left out.
+- name: cubic
+  title: From a polynomial to prime ideals
+  show: 3
+  place: after the table for the four primes
+  note: '*First the index, then the factors.* Each irreducible factor modulo $p$ is one prime ideal, its degree gives the
+    size of the field, and its exponent is the exponent of the ideal. Exponent times degree adds up to the degree of the
+    field.'
+  items:
+  - id: dev.nt.whole.splitting.no-number-to-divide/seven
+    marks: {purpose: factors-to-ideals, capability: apply, about: [nt.frobenius.factorisation], needs: [], world: finite
+        fields, load: 2, belief: Every factor gives a residue field with p elements.}
+    form: choice
+    question: Let $\theta^3 = \theta + 1$. All whole numbers of $\mathbb Q(\theta)$ are $a + b\theta + c\theta^2$ with integers
+      $a, b, c$. Modulo $7$ we have $X^3 - X - 1 \equiv (X - 5)(X^2 + 5X + 3)$, and the second factor has no root modulo
+      $7$. What becomes of $7$ in the ring $\mathcal O$ of these whole numbers?
+    options:
+    - It generates a prime ideal.
+    - It is a product of two different prime ideals, with $7$ and $49$ cosets.
+    - It is a product of two different prime ideals, each with $7$ cosets.
+    - It is a product of three prime ideals.
+    notes:
+    - Then the polynomial would be irreducible modulo $7$.
+    - ''
+    - The factor of degree $2$ gives $7^2$ cosets.
+    - There are only two irreducible factors, and none occurs twice.
+    answer: 1
+    explanation: The two factors are irreducible and different, with the degrees $1$ and $2$. So $7\mathcal O = Q_1Q_2$,
+      and $\mathcal O/Q_1$ has $7$ elements, $\mathcal O/Q_2$ has $7^2 = 49$. This fits, since $1 + 2 = 3$ is the degree
+      of the field.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.seven
+      scope: In every number field Q(theta) with theta^3 = theta + 1 the whole numbers are the a + b theta + c theta^2,
+        and the ideal of 7 is a product of two different prime ideals with 7 and 49 cosets. It is a product of prime ideals
+        in no other way, so the other three options are wrong. The factorisation modulo 7, the irreducibility of both factors,
+        the degree 3 and the existence of such a field are proved. That each ideal belongs to the factor of its degree is
+        used in the proof but is not part of the statement.
+  - id: dev.nt.whole.splitting.no-number-to-divide/degree-equation
+    marks: {purpose: degree-adds-up, capability: apply, about: [nt.whole.splitting], needs: [], world: finite fields, load: 2,
+      belief: The exponents alone add up to the degree.}
+    form: numbers
+    question: In a number field with the ring $\mathcal O$ of whole numbers let $p\mathcal O = Q_1^{e_1} \cdots Q_g^{e_g}$
+      with different prime ideals, where $\mathcal O/Q_i$ has $p^{f_i}$ elements. Then $e_1f_1 + \dots + e_gf_g$ is the
+      degree of the field. How many elements has $\mathcal O/Q_2$ in these two cases?
+    rows:
+    - Degree $4$, $3\mathcal O = Q_1^2Q_2$, $\mathcal O/Q_1$ has $3$ elements
+    - Degree $5$, $2\mathcal O = Q_1Q_2Q_3$, $\mathcal O/Q_1$ has $2$ and $\mathcal O/Q_3$ has $4$ elements
+    answer:
+    - 9
+    - 4
+    explanation: In the first case $2 \cdot 1 + f_2 = 4$, so $f_2 = 2$, and there are $3^2 = 9$ elements. In the second
+      case $1 + f_2 + 2 = 5$, so $f_2 = 2$, and there are $2^2 = 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.degree_equation
+      scope: For every number field of degree 4, respectively 5, with the given product of prime ideals and the given numbers
+        of elements, O/Q_2 has 9, respectively 4, elements, and f_2 = 2 in both cases. The equation e_1 f_1 + ... + e_g
+        f_g = degree is proved for every number field and every prime number. It is not shown that fields with these two
+        factorisations exist.
+  - id: dev.nt.whole.splitting.no-number-to-divide/index-first
+    marks: {purpose: index-condition, capability: apply, about: [nt.frobenius.factorisation, nt.ideals.split], needs: [],
+      world: finite fields, load: 3, belief: Any polynomial of a generator shows what becomes of every prime.}
+    form: choice
+    question: The whole numbers of $\mathbb Q(\sqrt{13})$ are the $a + b\,\frac{1 + \sqrt{13}}2$ with integers $a$ and $b$.
+      What becomes of the prime $2$ in this ring?
+    options:
+    - It generates a prime ideal.
+    - Its ideal is the square of a prime ideal.
+    - Its ideal is a product of two different prime ideals.
+    notes:
+    - ''
+    - This is what $X^2 - 13$ suggests, but its root does not give all whole numbers.
+    - Then $X^2 - X - 3$ would have two roots modulo $2$.
+    answer: 0
+    explanation: The number $\frac{1 + \sqrt{13}}2$ is a root of $X^2 - X - 3$, and its powers give all whole numbers. Modulo
+      $2$ this polynomial has the value $-3 \equiv 1$ at $0$ and at $1$, so it is irreducible, and $2$ generates a prime
+      ideal. The polynomial $X^2 - 13 \equiv (X + 1)^2$ may not be used, because the $a + b\sqrt{13}$ have the index $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NoNumberToDivide.lean
+      declaration: Arche.Drills.Items.NoNumberToDivide.index_first
+      scope: In Q(sqrt 13) the whole numbers are the a + b(1 + sqrt 13)/2, and 2 generates a prime ideal, which is neither
+        the square of a prime ideal nor a product of two prime ideals. The number (1 + sqrt 13)/2 is a root of X^2 - X -
+        3, its powers give all whole numbers, and this polynomial has the value 1 at 0 and at 1 modulo 2 and is irreducible.
+        Modulo 2 we have X^2 - 13 = (X + 1)^2, and the a + b sqrt 13 have the index 2. The sentence of the third note, a
+        statement about a case that does not occur, is left to judgement.

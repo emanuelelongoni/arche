@@ -7,6 +7,7 @@ import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
 import Arche.Drills.Claims.Dedekind
 import Arche.Drills.Claims.Dimensions
+import Arche.Drills.Claims.Duals
 import Arche.Drills.Claims.IndexOfIntersection
 import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
@@ -18,9 +19,11 @@ import Arche.Drills.Claims.Torsor
 import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
+import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
+import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
@@ -76,6 +79,7 @@ import Arche.Drills.Items.ProofsAsObjects
 import Arche.Drills.Claims.ProductDefinition
 import Arche.Drills.Claims.ProofsAsObjects
 import Arche.Drills.Claims.EverydayChoices
+import Arche.Drills.Claims.PositiveWeights
 import Arche.Drills.Items.ManyIdeals
 import Arche.Drills.Items.LocalPieces
 import Arche.Drills.Items.ThreeTheorems
@@ -264,5 +268,10 @@ import Arche.Drills.Items.ManyEarlyStages
 import Arche.Drills.Items.NoFirstTerm
 import Arche.Drills.Items.BoatInThePainting
 import Arche.Drills.Items.HaveWeFoundAll
+import Arche.Drills.Items.EverySetDecided
+import Arche.Drills.Items.SettlingDown
+import Arche.Drills.Items.TheDogIsHome
 import Arche.Drills.Items.WhenIIsAdmitted
 import Arche.Drills.Items.NowhereToMeet
+import Arche.Drills.Items.SeaAndGarden
+import Arche.Drills.Items.NoNumberToDivide

@@ -634,3 +634,65 @@ if reading("dev.lin.dual.annihilator.equations-of-a-subspace"):
                 f.line(*p, *q)
         for p in pos.values():
             f.dot(*p, "a", 5)
+
+if reading("dev.lin.dual.transpose.all-lamps-on"):
+    cells = [(i, j) for i in range(3) for j in range(3)]
+
+    def switched(p):
+        return {q for q in cells if abs(p[0] - q[0]) + abs(p[1] - q[1]) <= 1}
+
+    def lamps(f, lit, plan, u=58):
+        P = lambda i, j: (128 + u * (j - 1), 88 + u * (i - 1))
+        for p in cells:
+            for q in switched(p):
+                if p < q:
+                    f.line(*P(*p), *P(*q), "h")
+        for p in cells:
+            f.dot(*P(*p), "b" if p in lit else "c", 11)
+            if p in plan:
+                x, y = P(*p); f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="17"/>')
+
+    with Fig("square", 176) as f:
+        assert len(switched((1, 1))) == 5
+        lamps(f, switched((1, 1)), [(1, 1)])
+
+    with Fig("five", 176) as f:
+        plan = [(0, 0), (0, 2), (2, 0), (2, 2), (1, 1)]
+        count = {q: sum(q in switched(p) for p in plan) for q in cells}
+        assert set(count.values()) == {1, 3}
+        lamps(f, {q for q in cells if count[q] % 2}, plan)
+
+    # V and Y as bars; what T loses and reaches, and the same for the dual map.
+    with Fig("arrows", 214) as f:
+        def bar(x, y, h, cut, part):
+            """A bar for a space; the part from the bottom to the cut, or above it, is shaded."""
+            a, b = (y + h - cut, cut) if part == "low" else (y, h - cut)
+            f.box(x, a, 46, b, "wash", r=0); f.box(x, y, 46, h, "l", r=0); f.line(x, y + h - cut, x + 46, y + h - cut)
+        h = 78
+        bar(42, 16, h, 30, "low"); bar(168, 16, h, 48, "low")
+        f.arrow(88, 40, 168, 74, cut=(5, 5)); f.text(128, 44, "_T_", size=14)
+        f.text(26, 60, "_V_"); f.text(230, 60, "_Y_")
+        f.text(65, 84, "ker _T_", size=13); f.text(191, 75, "im _T_", size=13)
+        bar(42, 122, h, 30, "up"); bar(168, 122, h, 48, "up")
+        f.arrow(168, 188, 88, 148, cut=(5, 5)); f.text(128, 156, "_T_*", size=14)
+        f.text(24, 166, "_V_*"); f.text(232, 166, "_Y_*")
+        f.text(65, 151, "im _T_*", size=13); f.text(191, 141, "ker _T_*", size=13)
+
+if reading("dev.lin.dual.second.baskets-and-prices"):
+    def corners(f, names):
+        for (x, y), n in zip(((56, 26), (200, 26), (56, 128), (200, 128)), names):
+            f.text(x, y + 5, n)
+
+    with Fig("square", 158) as f:
+        corners(f, ("_V_", "_W_", "_V_**", "_W_**"))
+        f.arrow(56, 26, 200, 26, cut=(18, 18)); f.arrow(56, 128, 200, 128, cut=(22, 22))
+        f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
+        f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_**", size=14)
+        f.text(34, 81, '_E_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_E_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)
+
+    with Fig("round", 158) as f:
+        corners(f, ("_V_", "_W_", "_V_*", "_W_*"))
+        f.arrow(56, 26, 200, 26, cut=(18, 18)); f.arrow(200, 128, 56, 128, cut=(20, 20))
+        f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
+        f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_*", size=14)
+        f.text(34, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)

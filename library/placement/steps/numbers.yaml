@@ -1,0 +1,47 @@
+# Steps that go deeper into a reading the reader has, or from it into another subject. The form is in ../README.md.
+# `ask` never gives away the answer, and `why` says what the reader has already that leads there.
+deepen:
+  division/what-powers-do:
+    - to: grp.foundations.units-mod-prime-cyclic
+      ask: 'Is there for every prime number $p$ a class modulo $p$ whose powers are all classes except $0$?'
+      why: 'Modulo $7$ the powers of $3$ are $3, 2, 6, 4, 5, 1$, all classes except $0$. The powers of $2$ are only $2, 4, 1$.'
+      needs: [groups]
+  approximations/name-for-every-number:
+    - to: nt.units.periodic
+      ask: 'For which irrational numbers do the quotients repeat from some place on?'
+      why: 'For $\sqrt2$ they are $1, 2, 2, 2, \dots$ The decimal digits repeat from some place on exactly for the rational numbers. For continued fractions this cannot be the answer, because the list of a rational number ends.'
+  whole-numbers/have-we-found-all:
+    - to: nt.units.integers
+      ask: 'If one draws the whole numbers of a field as points of a space, how much room is there for each of them?'
+      why: 'You know that the whole numbers of a field have a basis, and that the discriminant does not depend on which basis one takes.'
+  whole-numbers/what-becomes-of-a-prime:
+    - to: nt.squares.form-two
+      ask: 'Which odd prime numbers are a square plus twice a square?'
+      why: 'The remainder modulo $4$ decides whether an odd prime is a sum of two squares. Now $3 = 1 + 2 \cdot 1$, $11 = 9 + 2 \cdot 1$ and $17 = 9 + 2 \cdot 4$ are of the new form, and $5$, $7$ and $13$ are not.'
+expand:
+  division/what-powers-do:
+    - to: grp.foundations.product-of-all-elements
+      in: Groups
+      ask: 'What is the product of all elements of a finite commutative group?'
+      why: 'For the classes modulo a prime number, without the class $0$, Wilson''s theorem gives the answer: it is $-1$.'
+      needs: [groups]
+  approximations/what-euclid-writes-down:
+    - to: elimination/factorisation
+      why: 'You have written the steps of Euclid''s algorithm as a product of simple matrices. The steps of elimination are matrices too.'
+  approximations/name-for-every-number:
+    - to: line-gaps/what-missing-between-fractions
+      why: 'Every infinite list of quotients gives intervals that close in on one number. That there is a number in all of them is a property of the line.'
+  approximations/digits-to-the-left:
+    - to: ring.completion.hensel
+      in: Rings
+      ask: 'Modulo a prime number a polynomial falls into two factors. When does it do so with $p$-adic coefficients too?'
+      why: 'A simple root modulo $p$ can be improved digit by digit to a $p$-adic root. A root is a factor of degree $1$.'
+  whole-numbers/have-we-found-all:
+    - to: fld.galois.cubic
+      in: Fields
+      ask: 'Which symmetries has a cubic equation, and how can one see it without knowing the roots?'
+      why: 'The discriminant is calculated from the coefficients, and it is the square of a product of differences of the roots.'
+      after: [symmetric-extension/what-may-roots-do]
+  whole-numbers/when-factors-are-ideals:
+    - to: ideal-points/what-is-a-value
+      why: 'You have found prime ideals by giving $\sqrt{-5}$ a value modulo a prime number. In every commutative ring the prime ideals can be read as points at which its elements have values.'

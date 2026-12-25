@@ -719,3 +719,90 @@ with Fig("lens", 170) as f:
     f.line(*O, *P, "h")
     f.dot(*O, "c"); f.dot(*P); f.dot(*Q, "b")
     label(f, O, "lens", 0, 20, size=13); label(f, at(128, q_p), "_E_", 14, 6); label(f, at(p, 178), "_E_′", 0, 20)
+
+
+# ---------------------------------------------------------------- what lies between two points, and between many?
+page("dev.geo.between.hull.the-dog-is-home")
+
+
+def river(f, a, b, w=3.2):
+    """A straight river: two thin parallel lines."""
+    d = math.dist(a, b); n = (-(b[1] - a[1]) / d * w, (b[0] - a[0]) / d * w)
+    for s in (1, -1):
+        f.line(a[0] + s * n[0], a[1] + s * n[1], b[0] + s * n[0], b[1] + s * n[1], "h")
+
+
+with Fig("night", 190) as f:
+    a, b = (4, 116), (246, 74)
+    side = lambda p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    walk = [(30, 158), (58, 60), (24, 44), (92, 24), (78, 140), (44, 128), (104, 182), (116, 64), (140, 30), (132, 132),
+            (168, 168), (178, 60), (156, 116), (204, 50), (228, 22), (176, 20), (210, 118), (232, 160), (190, 146), (70, 176)]
+    assert len(walk) == 20 and min(abs(side(p)) / math.dist(a, b) for p in walk) > 8
+    swims = sum(side(p) * side(q) < 0 for p, q in zip(walk, walk[1:] + walk[:1]))
+    assert swims == 8
+    river(f, a, b); poly(f, walk, "l")
+    for p in walk[1:]:
+        f.dot(*p, "a", 2.6)
+    f.dot(*walk[0], "b", 4.6); label(f, walk[0], "home", -6, 21, size=13)
+
+with Fig("run", 176) as f:
+    at = lambda x, y: (28 + 29 * x, 160 - 22 * y)
+    river(f, at(-.8, 3.4), at(7.4, -.7))
+    P, Q = at(0, 1), at(6, 6)
+    f.line(*P, *Q); f.dot(*P); f.dot(*Q); f.dot(*at(1.5, 2.25), "b")
+    label(f, P, "_P_", -12, 4); label(f, Q, "_Q_", 13, 2); label(f, P, "−4", 4, 20, size=13); label(f, Q, "12", 2, -10, size=13); label(f, at(1.5, 2.25), "0", -4, -10, size=13)
+
+with Fig("hull", 170) as f:
+    pts = [(34, 120), (70, 40), (150, 22), (222, 70), (206, 140), (110, 154), (100, 88), (140, 74), (160, 118), (82, 118), (184, 92)]
+    poly(f, pts[:6], "wash"); poly(f, pts[:6], "l")
+    for p in pts:
+        f.dot(*p)
+
+with Fig("seven", 206) as f:
+    A, B, C = (98, 66), (76, 146), (172, 138)
+    through(f, B, C, .95, .95); through(f, C, A, .8, 1.05); through(f, A, B, .85, .8)
+    for p, s, d in ((A, "_A_", (-13, 4)), (B, "_B_", (-10, -8)), (C, "_C_", (6, -11))):
+        f.dot(*p); label(f, p, s, *d)
+    for w, s in (((1 / 3, 1 / 3, 1 / 3), "+++"), ((-.75, .87, .88), "−++"), ((.75, -.6, .85), "+−+"), ((.85, .75, -.6), "++−"), ((1.62, -.3, -.32), "+−−"), ((-.3, 1.65, -.35), "−+−"), ((-.3, -.3, 1.6), "−−+")):
+        assert abs(sum(w) - 1) < 1e-9 and "".join("+" if x > 0 else "−" for x in w) == s
+        f.text(*mix(*zip(w, (A, B, C))), " ".join(s), size=19)
+
+
+# ---------------------------------------------------------------- when does a wall fit between two sets?
+page("dev.geo.between.wall.sea-and-garden")
+def coast(f, c=None):
+    O, k = (20, 126), 26
+    at = lambda x, y: (O[0] + k * x, O[1] - k * y)
+    X = [.24 + i * .05 for i in range(200) if .24 + i * .05 < 8.7]
+    curve = [at(x, 1 / x) for x in X]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in curve + [at(X[-1], 4.2), at(X[0], 4.2)]) + "Z", "wash")
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in curve), "l")
+    f.raw(f'<path class="wash" d="M4 {O[1]}H246V162H4Z"/>'); f.line(4, O[1], 246, O[1])
+    if c:
+        f.line(4, O[1] - k * c, 246, O[1] - k * c, "h"); f.dot(*at(1 / c, c), "b", 3.6)
+    f.text(160, 60, "garden", size=13); f.text(110, 148, "sea", size=13)
+
+
+with Fig("coast", 168) as f:
+    coast(f)
+with Fig("east", 168) as f:
+    coast(f, .32)
+
+with Fig("triangle", 176) as f:
+    P, Q, D, E, r, s, t = (22, 146), (228, 132), (170, 24), (84, 30), .47, .5, .46
+    R, F, G = mix((1 - r, P), (r, Q)), mix((1 - s, P), (s, D)), mix((1 - t, Q), (t, E))
+    a, b = (1 - r) * (1 - t), r * (1 - s); N = a + b
+    Z = mix((a / N, F), (b / N, G))
+    assert math.dist(Z, mix(((1 - s) * (1 - t) / N, R), (a * s / N, D), (b * t / N, E))) < 1e-9
+    poly(f, (R, D, E), "wash"); f.line(*P, *Q); f.line(*P, *D, "h"); f.line(*Q, *E, "h"); f.line(*F, *G)
+    for p, n, d, k in ((P, "_P_", (-4, 20), "a"), (Q, "_Q_", (4, 20), "a"), (R, "_R_", (0, 21), "c"), (D, "_D_", (13, 0), "c"), (E, "_E_", (-13, 0), "c"), (F, "_F_", (-10, -8), "b"), (G, "_G_", (11, -7), "b"), (Z, "_Z_", (0, 19), "b")):
+        f.dot(*p, k); label(f, p, n, *d)
+
+with Fig("nearest", 170) as f:
+    O, K = (34, 142), [(118, 126), (92, 66), (128, 22), (204, 30), (222, 84), (188, 132)]
+    u, v = K[0], K[1]; d = (v[0] - u[0], v[1] - u[1]); w = ((O[0] - u[0]) * d[0] + (O[1] - u[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)
+    p = mix((1 - w, u), (w, v)); assert 0 < w < 1
+    poly(f, K, "wash"); poly(f, K, "l"); through(f, u, v, .5, 1.05); f.line(*O, *p)
+    e = ((O[0] - p[0]) / math.dist(O, p) * 8, (O[1] - p[1]) / math.dist(O, p) * 8); g = (d[0] / math.hypot(*d) * 8, d[1] / math.hypot(*d) * 8)
+    f.path(f"M{n1(p[0] + e[0])} {n1(p[1] + e[1])}L{n1(p[0] + e[0] + g[0])} {n1(p[1] + e[1] + g[1])}L{n1(p[0] + g[0])} {n1(p[1] + g[1])}", "l")
+    f.dot(*O, "c"); f.dot(*p, "b"); label(f, O, "0", -10, 8); label(f, p, "_p_", 13, 4); f.text(162, 84, "_M_")

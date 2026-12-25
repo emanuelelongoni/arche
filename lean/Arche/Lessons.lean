@@ -2310,6 +2310,7 @@ import Arche.Lessons.Index.Next_n5
 import Arche.Lessons.Index.Next_n6
 import Arche.Lessons.Index.Next_n7
 import Arche.Lessons.Index.Next_n8
+import Arche.Lessons.Index.Next_linear
 import Arche.Lessons.Index.Next_n9
 import Arche.Lessons.Index.Next_n10
 import Arche.Lessons.Index.Next_n11
@@ -2318,3 +2319,4 @@ import Arche.Lessons.Index.Next_n13
 import Arche.Lessons.Index.Next_n14
 import Arche.Lessons.Index.Illuminating
 import Arche.Lessons.Index.Physics
+import Arche.Lessons.Index.Cert_four

@@ -49,3 +49,13 @@ requires:
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: Use the factorial order of the ambient symmetric group.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/AlternatingGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.AlternatingGroup.byKernel
+  scope: 'Statement, for Mathlib''s alternatingGroup (Fin n): membership is EvenPerm (a product of an even number
+    of transpositions) and is sgn = 1, for all n; for n >= 2 it is normal of index 2, twice its order is n! and
+    its order is n!/2, and the odd permutations are the left and the right coset of (1 2); for n = 1 no permutation
+    is odd and A_1 = S_1 = {e}. Proof: the sign homomorphism (Mathlib''s, identified with sgn), its kernel is normal
+    (Mathlib), it is onto by its value at (1 2), the first isomorphism theorem from the Archē certificate by_checking
+    gives index 2, index times order (Mathlib''s Lagrange) and the order n! from OrderOfSn give the order, and normality
+    gives the agreement of left and right cosets.'

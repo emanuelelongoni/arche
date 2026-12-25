@@ -1,0 +1,32 @@
+id: x.top.fixed.last-years-food
+kind: problem
+cluster: top-fixed
+status: draft
+title: A population that eats last year's food
+gist: The growth of a population depends on its size one step earlier, and for faster growth its resting state loses
+  its hold.
+body: |-
+  A population has the size $u_k$ in the year $k$, measured in suitable units. The food of a year depends on how much was eaten the year before, and
+  $$u_{k+1}=a\,u_k(1-u_{k-1})$$
+  with a constant $a>1$. The state in the year $k$ is the pair $(x,y)=(u_{k-1},u_k)$, and one step is
+  $$F(x,y)=\bigl(y,\ a\,y(1-x)\bigr).$$
+
+  (a) Find all fixed points of $F$ in the plane.
+
+  (b) Show that $(0,0)$ is not stable.
+
+  (c) For which $a>1$ do the eigenvalues promise that the other fixed point is asymptotically stable? For which $a>1$ do they show that it is not stable? What do they say for the value in between?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.eigenvalues
+  capability: apply
+  reason: Find the eigenvalues at the resting states.
+exercises:
+- atom: top.fixed.eigenvalues
+  capability: apply
+cue: named
+difficulty:
+- length

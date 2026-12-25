@@ -1,0 +1,227 @@
+owner: dev.logic.sentences.values.four-cards
+piles:
+- name: values
+  title: Follow the tables
+  show: 2
+  place: after "because nothing was promised"
+  note: '*From the inside to the outside.* Compute the brackets first, and use nothing but the four tables. Forget for a
+    moment what the words mean to you.'
+  items:
+  - id: dev.logic.sentences.values.four-cards/three-letters
+    marks: {purpose: compute-value, capability: apply, about: [logic.sentences.values], needs: [], world: truth values,
+      load: 2, belief: An implication with false parts is false.}
+    form: numbers
+    question: Let $1$ stand for true and $0$ for false. Let $p$ have the value $1$, and let $q$ and $r$ have the value $0$.
+      What are the values of these formulas?
+    rows:
+    - $p \to (q \to r)$
+    - $(p \lor q) \to r$
+    - $(p \to q) \to r$
+    answer:
+    - 1
+    - 0
+    - 1
+    explanation: First, $q \to r$ has the value $1$, since $q$ is false, and so $p \to (q \to r)$ has the value $1$. Next,
+      $p \lor q$ has the value $1$ and $r$ the value $0$, so $(p \lor q) \to r$ has the value $0$. Last, $p \to q$ has the
+      value $0$, and an implication with a false first part is true.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.three_letters
+      scope: To be written.
+  - id: dev.logic.sentences.values.four-cards/strange-but-true
+    marks: {purpose: compute-value, capability: apply, about: [logic.sentences.values], needs: [], world: truth values,
+      load: 1, belief: An implication needs a connection between its parts.}
+    form: choice
+    many: true
+    question: Which of these sentences are true, if "or" and "if … then" are read as in mathematics?
+    options:
+    - If $3$ is even, then $5$ is even.
+    - If $3$ is odd, then $5$ is even.
+    - $3$ is even or $5$ is odd.
+    - If $5$ is even, then $3$ is odd.
+    notes:
+    - ''
+    - What is promised here, and is it kept?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In the first and in the last sentence the first part is false, so nothing was promised, and they are true.
+      The second has a true first part and a false second one. In the third one part is true, and this is enough for "or".
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.strange_but_true
+      scope: To be written.
+- name: cards
+  title: Other claims, other cards
+  show: 2
+  place: after "the cards on which it can be broken"
+  note: '*What is left?* Fix what you see on a card and look at the claim again. If it can still turn out either way, the
+    card has to be turned, unless another card has already refuted the claim.'
+  items:
+  - id: dev.logic.sentences.values.four-cards/how-many-cards
+    marks: {purpose: what-is-left, capability: apply, about: [logic.sentences.values], needs: [], world: truth values, load: 2,
+      belief: One turns the cards that the sentence mentions.}
+    form: numbers
+    question: Four cards show E, K, 4 and 7. Each has a letter on one side and a number on the other. You choose the cards
+      to turn before you turn the first. How many must you choose to be sure to find out whether the given sentence is true
+      of all four?
+    rows:
+    - Each card has a vowel or an even number, or both.
+    - If a card has an even number, it has a vowel.
+    - Each card has a vowel or an even number, but not both.
+    answer:
+    - 2
+    - 2
+    - 4
+    explanation: The first sentence can be broken only by a card with no vowel and an odd number, so one turns K and 7.
+      The second can be broken only by an even number without a vowel, so one turns 4 and K. In the third, whatever one
+      sees, the other side decides, so all four must be turned.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.how_many_cards
+      scope: To be written.
+  - id: dev.logic.sentences.values.four-cards/deny-the-promise
+    marks: {purpose: deny, capability: apply, about: [logic.sentences.values], needs: [], world: everyday sentences, load: 1,
+      belief: The denial of "if A then B" is "if A then not B".}
+    form: choice
+    question: Speak of one match, and read "if … then" as in mathematics. Which sentence is true exactly if the sentence
+      "if it rains, the match is cancelled" is false?
+    options:
+    - It rains, and the match is not cancelled.
+    - If it rains, the match is not cancelled.
+    - If it does not rain, the match is cancelled.
+    - It does not rain, and the match is cancelled.
+    notes:
+    - ''
+    - On a dry day both this and the given sentence are true.
+    - On a dry day with a cancelled match both this and the given sentence are true.
+    - In this case the given sentence is true.
+    answer: 0
+    explanation: 'An "if … then" is false in one case only: the first part is true and the second is false. The second and
+      the third sentence are true in this case, but in other cases too. The last is true only in another case.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.deny_the_promise
+      scope: To be written.
+- name: turned
+  title: The same, or another sentence?
+  show: 2
+  place: after "and and or change places"
+  note: '*One case decides.* Find the only case in which the given sentence is false. A sentence that says the same must
+    be false there, and nowhere else.'
+  items:
+  - id: dev.logic.sentences.values.four-cards/same-as-if
+    marks: {purpose: converse, capability: recognise, about: [logic.sentences.values, logic.sentences.false-converse], needs: [],
+      world: truth values, load: 2, belief: An implication may be turned round.}
+    form: choice
+    many: true
+    question: Which of these formulas are equivalent to $\neg p \to q$?
+    options:
+    - $p \lor q$
+    - $\neg q \to p$
+    - $p \to \neg q$
+    - $q \to \neg p$
+    - $\neg (\neg p \land \neg q)$
+    notes:
+    - ''
+    - ''
+    - Try $p$ and $q$ both true.
+    - Try $p$ and $q$ both true.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The formula $\neg p \to q$ is false only if $p$ and $q$ are both false. The first, the second and the last
+      formula are false in exactly this case. The third and the fourth are false only if $p$ and $q$ are both true. They
+      are equivalent to each other, but not to $\neg p \to q$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.same_as_if
+      scope: To be written.
+  - id: dev.logic.sentences.values.four-cards/wrong-way
+    marks: {purpose: converse, capability: explain, about: [logic.sentences.false-converse], needs: [], world: whole numbers,
+      load: 2, belief: Whoever has shown one direction has shown the other.}
+    form: fault
+    question: 'Someone wants to prove for whole numbers $n$: *if $5n + 1$ is even, then $n$ is odd.* Which is the first
+      line that does not follow from the lines before?'
+    lines:
+    - Let $n$ be odd, so $n = 2k + 1$ with a whole number $k$.
+    - Then $5n + 1 = 10k + 6$.
+    - This is $2(5k + 3)$, an even number.
+    - 'So for every whole number $n$: if $5n + 1$ is even, then $n$ is odd.'
+    answer: 3
+    explanation: 'The first three lines prove "if $n$ is odd, then $5n + 1$ is even". This is the converse. The sentence
+      in the last line is true, but it does not follow. One could prove the contrapositive: if $n = 2k$, then $5n + 1 =
+      10k + 1$ is odd.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.wrong_way
+      scope: To be written.
+- name: tables
+  title: From the table to the formula
+  show: 2
+  place: after "nobody had to turn the K"
+  note: '*Lines with a one, or lines with a zero.* One can say where a formula is true, or forbid the lines in which it
+    is false. Both ways lead to a formula.'
+  items:
+  - id: dev.logic.sentences.values.four-cards/both-or-neither
+    marks: {purpose: formula-from-table, capability: apply, about: [logic.sentences.normal-form], needs: [], world: truth
+        values, load: 2, belief: A table has only one formula.}
+    form: choice
+    many: true
+    question: A formula in $p$ and $q$ is to be true exactly if $p$ and $q$ have the same value. Which of these are right?
+    options:
+    - $(p \land q) \lor (\neg p \land \neg q)$
+    - $(p \lor q) \land (\neg p \lor \neg q)$
+    - $(\neg p \lor q) \land (p \lor \neg q)$
+    - $(p \land \neg q) \lor (\neg p \land q)$
+    notes:
+    - ''
+    - Try $p$ and $q$ both true.
+    - ''
+    - Try $p$ and $q$ both true.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first lists the two lines in which the values are equal. The third forbids the two lines in which
+      they are different: $\neg p \lor q$ is false only for $p$ true and $q$ false, and $p \lor \neg q$ only for $p$ false
+      and $q$ true. The other two are true exactly if the values are different.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.both_or_neither
+      scope: To be written.
+  - id: dev.logic.sentences.values.four-cards/count-tables
+    marks: {purpose: count-tables, capability: apply, about: [logic.sentences.normal-form], needs: [], world: truth values,
+      load: 2, belief: There are as many tables as lines.}
+    form: numbers
+    question: Consider the tables that give a value $0$ or $1$ to each choice of values for three variables $p$, $q$ and
+      $r$.
+    rows:
+    - How many lines has each table?
+    - How many tables are there?
+    - How many of them have the value $1$ in exactly two lines?
+    - In how many of them does the value never change if only the value of $r$ is changed?
+    answer:
+    - 8
+    - 256
+    - 28
+    - 16
+    explanation: There are $2^3 = 8$ lines, and each gets one of two values, so there are $2^8 = 256$ tables. Two of eight
+      lines can be chosen in $\frac{8 \cdot 7}{2} = 28$ ways. If the value of $r$ does not matter, the table is given by
+      a table for $p$ and $q$ with $4$ lines, and there are $2^4 = 16$ of these.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourCards.lean
+      declaration: Arche.Drills.Items.FourCards.count_tables
+      scope: To be written.

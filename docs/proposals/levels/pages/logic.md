@@ -156,7 +156,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
 
 *What belongs here.* A reading belongs if it says what formulas, truth or proofs are, or what follows directly from these definitions. That every sentence without a counterexample has a proof belongs to the inquiry on truth and provability, and what can be built from the finiteness of proofs to the one on compactness.
 
-1. **What do "and", "or", "if" and "not" mean?** 1 atoms.
+1. **What do "and", "or", "if" and "not" mean?** **Exists:** `dev.logic.sentences.values.four-cards`. 1 atoms.
    - *Answer:* Each is a table. The value of a combined statement depends only on the values of its parts. An implication is false only if its first part is true and its second false, and so it is not the same as its converse. Whatever table one writes down, "and", "or" and "not" are enough to express it, and even a single sign is.
    - *Opening:* Four cards lie on the table: E, K, 4, 7. Each has a letter on one side and a number on the other. Someone says "if there is a vowel on one side, there is an even number on the other". Which cards must be turned to check this?
    - *Afterwards the reader can* compute the value of a formula, and show by a table that two formulas are equivalent

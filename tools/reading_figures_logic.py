@@ -304,3 +304,52 @@ with Fig("plan", 104) as f:
     for n in range(8):
         hat(f, X(n), 40, u[n]); f.text(X(n), 82, str(t[n]))
     f.text(8, 38, "_u_"); f.text(8, 82, "_t_"); f.text(248, 38, "…"); f.text(248, 82, "…")
+
+
+# ------------------------------------------------- what do "and", "or", "if" and "not" mean?
+into("dev.logic.sentences.values.four-cards")
+
+with Fig("cards", 92) as f:
+    for i, s in enumerate("EK47"):
+        f.box(14 + 60 * i, 10, 46, 66, r=8); f.box(14 + 60 * i, 10, 46, 66, "l", 8)
+        f.text(37 + 60 * i, 49, s, size=19)
+
+with Fig("square", 186) as f:
+    allowed = {(p, q): not p or bool(q) for p in (1, 0) for q in (1, 0)}
+    assert [k for k, v in allowed.items() if not v] == [(1, 0)]
+    X, Y = lambda q: 92 + 66 * (1 - q), lambda p: 40 + 66 * (1 - p)
+    for (p, q), ok in allowed.items():
+        if ok:
+            f.box(X(q), Y(p), 60, 60, r=8)
+        f.box(X(q), Y(p), 60, 60, "l", 8)
+    f.text(X(1) + 30, 14, "even", size=13); f.text(X(0) + 30, 14, "odd", size=13)
+    f.text(X(1) + 30, 32, "4"); f.text(X(0) + 30, 32, "7")
+    f.text(40, Y(1) + 35, "vowel", size=13); f.text(40, Y(0) + 35, "no vowel", size=13)
+    f.text(78, Y(1) + 35, "E"); f.text(78, Y(0) + 35, "K")
+    f.text(X(0) + 30, Y(1) + 35, "no", size=13)
+
+with Fig("inside", 170) as f:
+    f.box(14, 10, 228, 104, "h", 40); f.box(26, 22, 128, 80, "wash", 34)
+    f.text(38, 88, "_P_", size=13); f.text(226, 100, "_Q_", size=13)
+    inner, middle = [4, 8, 12], [2, 6, 10]
+    assert inner == [n for n in range(1, 13) if n % 4 == 0] and middle == [n for n in range(1, 13) if n % 2 == 0 and n % 4]
+    for n, (x, y) in zip(inner, [(58, 58), (92, 82), (124, 54)]):
+        f.text(x, y, str(n))
+    for n, (x, y) in zip(middle, [(180, 44), (214, 66), (180, 92)]):
+        f.text(x, y, str(n))
+    for i, n in enumerate(n for n in range(1, 13) if n % 2):
+        f.text(30 + 39 * i, 150, str(n))
+
+with Fig("sixteen", 236) as f:
+    tables = sorted(range(16), key=lambda t: (bin(t).count("1"), -t))
+    assert len(tables) == 16
+    rows = [[t for t in tables if bin(t).count("1") == k] for k in range(5)]
+    assert [len(r) for r in rows] == [1, 4, 6, 4, 1]
+    for k, row in enumerate(rows):
+        for i, t in enumerate(row):
+            x0, y0 = 128 + 40 * (i - (len(row) - 1) / 2) - 13, 8 + 46 * k
+            for j, (p, q) in enumerate(((1, 1), (1, 0), (0, 1), (0, 0))):
+                x, y = x0 + 13 * (1 - q), y0 + 13 * (1 - p)
+                if t >> (3 - j) & 1:
+                    f.raw(f'<rect class="a" x="{n1(x)}" y="{n1(y)}" width="13" height="13"/>')
+                f.raw(f'<rect class="l" x="{n1(x)}" y="{n1(y)}" width="13" height="13"/>')

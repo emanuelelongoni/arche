@@ -1,0 +1,108 @@
+owner: dev.top.filters.unordered-sums.no-first-term
+piles:
+- name: sums
+  title: With no order at all
+  show: 2
+  place: after the pause on rearranging
+  note: '*Make all terms positive.* If the finite sums of the absolute values stay below some bound, there is a sum. Then
+    you may add in whatever order is the most convenient.'
+  items:
+  - id: dev.top.filters.unordered-sums.no-first-term/find-the-sum
+    marks: {purpose: unordered-sum, capability: apply, about: [top.filters.unordered-sums], needs: [], world: real numbers,
+      load: 2, belief: Without a first term there is nothing to add.}
+    form: numbers
+    question: A real number $s$ is the *unordered sum* of a family of real numbers if for every $\varepsilon > 0$ there
+      is a finite part $E$ of the family such that every finite part that contains $E$ has a sum nearer than $\varepsilon$
+      to $s$. Find the unordered sum of the family named.
+    rows:
+    - $2^{-\lvert n \rvert}$ for all integers $n$
+    - $2^{-m - n}$ for all pairs of whole numbers $m, n \ge 0$
+    - $\dfrac1{2^a 3^b}$ for all pairs of whole numbers $a, b \ge 0$
+    - for each real $t$ the number $x_t$, where $x_0 = 2$, $x_1 = -2$, $x_2 = 1$ and all others are $0$
+    answer:
+    - 3
+    - 4
+    - 3
+    - 1
+    explanation: With $n = 0$ the first family has the term $1$, and the positive and the negative $n$ give $1$ each. In
+      the second, each $n$ gives $2 \cdot 2^{-n}$, and together this is $2 \cdot 2$. In the third, each $b$ gives $2 \cdot
+      3^{-b}$, and together this is $2 \cdot \tfrac32$. In the last family, every finite part that contains the terms for
+      $t = 0$, $1$ and $2$ has the sum $2 - 2 + 1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoFirstTerm.lean
+      declaration: Arche.Drills.Items.NoFirstTerm.find_the_sum
+      scope: To be written.
+  - id: dev.top.filters.unordered-sums.no-first-term/which-have-a-sum
+    marks: {purpose: which-families-have-a-sum, capability: recognise, about: [top.filters.unordered-sums], needs: [], world: real
+        numbers, load: 3, belief: 'If a series converges, its terms have an unordered sum.'}
+    form: choice
+    many: true
+    question: A real number $s$ is the *unordered sum* of a family of real numbers if for every $\varepsilon > 0$ there
+      is a finite part $E$ of the family such that every finite part that contains $E$ has a sum nearer than $\varepsilon$
+      to $s$. Which of these families have an unordered sum?
+    options:
+    - $\dfrac{(-1)^n}n$ for $n = 1, 2, 3, \dots$
+    - $\dfrac{(-1)^n}{n^2}$ for $n = 1, 2, 3, \dots$
+    - $2^{-t}$ for all real numbers $t \ge 0$
+    - $(-1)^{a + b}\, 2^{-a - b}$ for all pairs of whole numbers $a, b \ge 0$
+    - $\dfrac1{(m + k)^2}$ for all pairs of positive whole numbers $m, k$
+    notes:
+    - Take only the terms with even $n$.
+    - ''
+    - How many of these numbers are at least $\tfrac12$?
+    - ''
+    - For how many pairs is $m + k = n$?
+    answer:
+    - 1
+    - 3
+    explanation: The test is whether the finite sums of the absolute values are bounded. For $\tfrac1{n^2}$ they are. For
+      $\tfrac1n$ they are not, although the first series converges in its usual order. In the third family uncountably many
+      numbers are positive, so for some $k$ infinitely many of them are at least $\tfrac1k$. In the fourth the absolute
+      values have the sum $4$. In the last one there are $n - 1$ pairs with $m + k = n$, and they give $\tfrac{n - 1}{n^2}$,
+      which is at least $\tfrac1{2n}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoFirstTerm.lean
+      declaration: Arche.Drills.Items.NoFirstTerm.which_have_a_sum
+      scope: To be written.
+- name: cuts
+  title: What comes later?
+  show: 1
+  place: after the pause on rational tags
+  note: '*Look at the cutting points only.* The tags serve to find the values of the function. They have no say in which
+    of two stages is the later one.'
+  items:
+  - id: dev.top.filters.unordered-sums.no-first-term/which-cuts-are-later
+    marks: {purpose: later-partitions, capability: recognise, about: [top.filters.riemann-sums], needs: [], world: interval,
+      load: 1, belief: A later tagged partition must keep the old tags.}
+    form: choice
+    many: true
+    question: A *tagged partition* of the interval from $0$ to $1$ consists of cutting points $0 = x_0 < \dots < x_n = 1$
+      and one tag in each closed piece. It is *later* than another one if every cutting point of the other is a cutting
+      point of it. Take the cutting points $0, \tfrac12, 1$ with the tags $\tfrac14$ and $\tfrac34$. Which of these are
+      later?
+    options:
+    - cutting points $0, \tfrac12, 1$, tags $\tfrac12, \tfrac12$
+    - cutting points $0, 1$, tag $\tfrac12$
+    - cutting points $0, \tfrac14, \tfrac12, 1$, tags $0, \tfrac12, \tfrac34$
+    - cutting points $0, \tfrac12, \tfrac34, 1$, tags $\tfrac14, \tfrac34, \tfrac34$
+    - cutting points $0, \tfrac13, \tfrac23, 1$, tags $\tfrac14, \tfrac13, \tfrac34$
+    notes:
+    - ''
+    - Is $\tfrac12$ a cutting point here?
+    - ''
+    - ''
+    - Is $\tfrac12$ a cutting point here?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The cutting points $0, \tfrac12, 1$ must be among the new ones. That is so in the first, the third and
+      the fourth case, and the tags are of no importance. In the second case $\tfrac12$ is a tag and not a cutting point.
+      In the last case it is neither.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NoFirstTerm.lean
+      declaration: Arche.Drills.Items.NoFirstTerm.which_cuts_are_later
+      scope: To be written.

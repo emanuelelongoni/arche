@@ -1,0 +1,79 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, "What a proof takes from the numbers" and the pause on bounded subnets
+  claim: Nets on a directed set I (non-empty, reflexive, transitive, any two stages have a common later one). The net 2^(-n),
+    n in Z with the usual order, converges to 0 and is not bounded. Every convergent net of real numbers is bounded from
+    some stage on, the stages later than a given one form a directed set and give a subnet, so every convergent net of reals
+    has a bounded subnet; for 2^(-n) the stages 0,1,2,... give one. If two nets of reals with the same stages converge to
+    a and b, their sum converges to a+b. In a Hausdorff space a net has at most one limit. A convergent sequence of reals
+    is bounded.
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim1.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"The demands are the stages" with its pause'
+  claim: 'For every space X, point x and set A: x lies in the closure of A iff some net of points of A converges to x. f
+    : X -> Y is continuous at x iff for every net x_i -> x the net f(x_i) converges to f(x). X is a Hausdorff space iff
+    no net converges to two different points. The open sets around x with smaller sets later are a directed set, and any
+    net x_U with x_U in U converges to x; if every open set around x meets every open set around y, the pairs (U,V) are
+    a directed set and any choice of points in U n V converges to x and to y. If f is not continuous at x and V_1, V_2,
+    ... is a decreasing countable local base at x, there are x_n in V_n with x_n -> x and f(x_n) not converging to f(x).'
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim2.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Coming back" and the proof "Cluster points and subnets"'
+  claim: A net that converges to x has the cluster point x. For a net (x_i) in X, the point x is a cluster point iff some
+    subnet converges to x. If x is a cluster point, the pairs (i,U) with x_i in U, ordered by later stage and smaller set,
+    are a directed set, phi(i,U) = i gives a subnet, and it converges to x. If the net is a sequence and x has a countable
+    local base, x is a cluster point iff some subsequence converges to x.
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim3.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The margin note on spaces where every sequence has a cluster point
+  claim: There is a space (a product of copies of {0,1}, one for each real number) in which every sequence has a cluster
+    point and some sequence has no convergent subsequence.
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim4.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: The problem "A net that has to arrive"
+  claim: The countable subsets of R, ordered by inclusion, are a directed set. If a net of reals with these stages converges
+    to x, then x_C = x from some stage on. The net x_C = 0 if 5 is in C and 1 otherwise converges to 0 and takes both values.
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim5.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The problem "Two limits at once"
+  claim: 'Stages: pairs of positive integers, later if both entries are at least as large. If the net a_mn converges to
+    L and for each m the sequence a_m1, a_m2, ... converges to r_m, then r_m -> L (and the same with the roles exchanged).
+    The net m/(m+n) does not converge; its rows converge to 0 and its columns to 1. The net a_1n = n, a_mn = 0 for m >=
+    2 converges to 0 and is not bounded. If a net a_mn converges, only finitely many of the sequences a_m1, a_m2, ... are
+    unbounded; for each k there is a convergent net for which exactly the first k are unbounded.'
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim6.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: The problem "A number, seen by its remainders"
+  claim: 'Stages 1, 2, 3, ... with n later than m if m divides n: a directed set; 12 is a later stage of exactly 1,2,3,4,6,12.
+    For an integer a let r_n be the remainder with 0 <= r_n < n. The net r_n converges in R iff a >= 0, and then to a. If
+    a sequence y_n converges to y, the net with the divisibility order converges to y. The net y_n = 0 for n even, 1 for
+    n odd converges to 0, and the sequence does not converge.'
+  lean:
+    path: lean/Arche/Developments/ManyEarlyStages/Claim7.lean
+    declaration: Arche.Developments.ManyEarlyStages.Claim7.certificate
+    scope: To be written.
+    status: open

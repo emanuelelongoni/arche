@@ -73,6 +73,9 @@ function names(x: Index, term: string): boolean {
 /** Roughly how a word sounds: "sillow" and "sylow" are alike. */
 const sound = (w: string) => w.replace(/ph/g, "f").replace(/y/g, "i").replace(/ck|q/g, "k").replace(/(.)\1+/g, "$1");
 
+let docsById: { of: Index; docs: Map<string, Doc> } | undefined;
+const byId = (x: Index) => (docsById?.of === x ? docsById : (docsById = { of: x, docs: new Map(x.docs.map((d) => [d.id, d])) })).docs;
+
 /** Words of the library that are as good as spelled like it. */
 function near(x: Index, typed: string): [string, number][] {
   const most = typed.length < 4 ? 0 : typed.length < 8 ? 1 : 2;
@@ -268,7 +271,7 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     for (const f of wantedFormulas) gather(x, [...f.parts].map(([p, rare]) => ({ as: new Map([[p, 1]]), rare })), score, share / f.all / wantedFormulas.length);
   }
 
-  const worth = (d: Doc) => (WORTH[d.kind] ?? 0.8) * (wanted.has(d.kind) ? (["definition", "object"].includes(d.kind) ? 1.12 : 2.2) : 1) * (1 + 0.045 * Math.log2(1 + d.used));
+  const worth = (d: Doc) => (WORTH[d.kind] ?? 0.8) * (wanted.has(d.kind) ? (["definition", "object"].includes(d.kind) ? 1.12 : d.kind === "problem" ? 3 : 2.2) : 1) * (1 + 0.045 * Math.log2(1 + d.used));
   const first: number[] = [];
   score.forEach((s, i) => s > 0.02 && (!kinds || kinds.has(x.docs[i].kind)) && first.push(i));
   const rough = new Float32Array(score.length);
@@ -282,7 +285,9 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
   const hits = best.map((i, n): Hit & { at: number } => {
     const doc = x.docs[i];
     const name = Math.max(...ways.map((w) => named(x, doc.called, w, whole, typing)));
-    let s = score[i] + 0.9 * name;
+    // A proof of what was named is meant before a proof that only uses it.
+    const of = wanted.has("proof") && doc.kind === "proof" ? byId(x).get(doc.id.replace(/\.proof.*$/, "")) : undefined;
+    let s = score[i] + 0.9 * (of ? Math.max(name, ...ways.map((w) => named(x, of.called, w, whole, false))) : name);
     if (share && n < 120) s += 1.2 * written(x.rows()[i], wantedFormulas);
     return { doc, score: s * worth(doc), at: i };
   });

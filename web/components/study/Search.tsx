@@ -48,7 +48,8 @@ export function Search() {
 
   useEffect(() => {
     const at = location.pathname === "/find" ? new URLSearchParams(location.search) : null;
-    setQ(at?.get("q") ?? "");
+    // Somebody may have typed before the page was ready to listen.
+    setQ(box.current?.value || at?.get("q") || "");
     setKind(KINDS.find((k) => k.key === at?.get("kind"))?.key ?? "");
     box.current?.focus({ preventScroll: true });
   }, []);
@@ -59,7 +60,7 @@ export function Search() {
   }, [q, asked, kind]);
   const links = () => [...(list.current?.querySelectorAll<HTMLAnchorElement>("li > a") ?? [])];
   useEffect(() => {
-    mark(list.current, answer?.q ?? "");
+    mark(list.current, answer ? [answer.q, ...answer.instead.map((x) => x.taken)].join(" ") : "");
     if (!hurry.current || !current) return;
     hurry.current = false;
     links()[0]?.click();

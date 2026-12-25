@@ -91,9 +91,22 @@ The strokes are what is kept. What a model reads in them is a proposal beside th
 - `components/study/InkRead.tsx` shows each line under its ink. Only confirmed words go to a review (`inWords`), and `Review.tsx` marks the lines of ink that a remark is about.
 - `node scripts/measure-reading.mjs <copy>` counts what a reader had to put right, from a copy downloaded from the desk.
 
+## The search
+
+`/find`, the finder for links and the connector's `find` ask one search, in `lib/search`. It uses no service, and no search costs anything.
+
+- **What it reads** (`index.ts`): every atom except solutions, titled or not, every reading, inquiry, family and subject, and a few pages. `npm run build` puts the index into the pack. Where the library has changed since, the index is made again at the first search, which takes about 15 seconds.
+- **Words** (`words.ts`): endings, British and American spelling, typing errors, unfinished words.
+- **Formulas** (`formula.ts`): `x^2+y^2=z^2`, `x²+y²=z²` and `$x^{2}+y^{2}=z^{2}$` are one formula, and one with other letters is found too.
+- **Other names** (`data/names.json`): "null space" for the kernel, "Burnside's lemma" for the counting of orbits. Add a name there when somebody looks for something that the library calls otherwise. A test fails if the atom does not exist.
+- **Meaning** (`meaning.ts`): a small language model, all-MiniLM-L6-v2, runs in the server and compares the question with what each page says. The build fetches the model once from Hugging Face, checks it against a fixed sum, and keeps it and its results in `.next/cache`. If it cannot be had, the build says so in a warning and the search goes by words and formulas alone.
+- **How good it is**: `npm run eval:search`, after a build. It says for two sets of questions how often a right answer comes first, among the first three and among the first ten. Run it before and after a change to the order.
+
+A function on Vercel may weigh 250 MB. `/mcp`, the heaviest, had about 165 MB on 25 December 2026: 48 for the program that runs the model, 31 for the model and its results, 36 for the index, 29 for the atoms.
+
 ## The connector
 
-`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`. `npm run build` puts the index they search into the pack. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`, and `find` is the search described below. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
 
 ## Accounts
 

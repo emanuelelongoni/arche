@@ -83,5 +83,5 @@ test("every other name, and every answer in the sets for measuring, belongs to s
 test("cuts a text as the model for meaning was taught", { skip: !existsSync(path.join(web, ".pack", "meaning-words.json")) && "no model: run npm run build" }, () => {
   const { model } = JSON.parse(readFileSync(path.join(web, ".pack", "meaning-words.json"), "utf8")) as { model: { vocab: Record<string, number> } };
   // What the tokenizers library of Hugging Face gives for the same text.
-  assert.deepEqual(cut("Why is a Möbius-map (cyclic)?", new Map(Object.entries(model.vocab))), [101, 2339, 2003, 1037, 11240, 4173, 1011, 4949, 1006, 23750, 1007, 1029, 102, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(cut("Why is a Möbius-map (cyclic)?", new Map(Object.entries(model.vocab))), [101, 2339, 2003, 1037, 11240, 4173, 1011, 4949, 1006, 23750, 1007, 1029, 102]);
 });

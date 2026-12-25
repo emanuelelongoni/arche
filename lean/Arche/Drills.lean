@@ -1,5 +1,6 @@
 import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
+import Arche.Drills.Claims.AddingAndScaling
 import Arche.Drills.Claims.AlternatingFour
 import Arche.Drills.Claims.Cosets
 import Arche.Drills.Claims.Counting
@@ -16,6 +17,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
+import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
@@ -23,6 +25,7 @@ import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
+import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PlacementLaws
@@ -178,6 +181,8 @@ import Arche.Drills.Items.RingsOfBeads
 import Arche.Drills.Items.WhatARingDoes
 import Arche.Drills.Items.OneGenerator
 import Arche.Drills.Items.ExactlyOneWay
+import Arche.Drills.Items.WhatGoesForX
+import Arche.Drills.Items.DoValuesDecide
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -187,10 +192,18 @@ import Arche.Drills.Items.OneFactorisation
 import Arche.Drills.Items.ThreePoints
 import Arche.Drills.Items.WhatIsReached
 import Arche.Drills.Items.DistancesAlone
+import Arche.Drills.Items.TwoWays
+import Arche.Drills.Items.WhatOverlaps
 import Arche.Drills.Items.AllAround
 import Arche.Drills.Items.FromOutside
 import Arche.Drills.Items.WithoutARuler
 import Arche.Drills.Items.RemaindersKeep
 import Arche.Drills.Items.WhatFixedPointsKnow
+import Arche.Drills.Items.FewSets
+import Arche.Drills.Items.SameSpace
+import Arche.Drills.Items.ArrowsBetween
+import Arche.Drills.Items.PowersReturn
+import Arche.Drills.Items.MassesAndWater
 import Arche.Drills.Items.WhatWasDropped
 import Arche.Drills.Items.OneFuture
+import Arche.Drills.Items.EuclidWritesDown

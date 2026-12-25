@@ -53,7 +53,7 @@ Far more than one expects of it. Repeated division finds the greatest common div
    - *Leads to* [When do blocks multiply?](groups.md#quotient-group): Classes can be multiplied here because of one line of algebra. For groups one asks which classes allow it.
    - *Leads to* [What do powers do modulo $n$?](#remainders): Equations of higher degree, looked at modulo $n$.
    - *For the writer:* The quotient is met here for a beginner in numbers: say that a class is a new object, and that a rule given by representatives must be checked once. The picture is the clock with $m$ points and the map $x \mapsto cx$ drawn as arrows: for $m = 15$ and $c = 6$ three arrows end at each point that is reached. The chosen proof of the Chinese remainder theorem calls the case of two moduli Theorem 1 and a fact on coprime numbers (E1): replace them by this: $x = x' + M't$ solves the last congruence exactly if $M't \equiv a_r - x'$ modulo $m_r$, and since $M'$ and $m_r$ are coprime, $t$ exists and is unique modulo $m_r$. Do the opening with numbers at once: the alternating sums give $3 \cdot 1$ on one side and 2 on the other, modulo 11. Problem: x.nt.division.endings, which prepares the ten-adic numbers.
-4. **When does a power return to 1?** 4 atoms.
+4. **When does a power return to 1?** **Exists:** `dev.grp.cosets.fermat-euler.what-powers-do`. 4 atoms.
    - *Answer:* If the base is coprime to the modulus $m$, at the latest after $\varphi(m)$ steps, where $\varphi(m)$ is the number of classes that have an inverse. For a prime modulus this number is $p - 1$, and the product of all those classes is $-1$. The number $\varphi(m)$ follows from the prime factors of $m$. If the base shares a prime with the modulus, no power with a positive exponent is 1.
    - *Opening:* What are the last two digits of $7^{2027}$? The number has 1714 digits, and two small divisions are enough to find them.
    - *Afterwards the reader can* calculate $\varphi(m)$ and explain why it is multiplicative for coprime factors
@@ -63,9 +63,9 @@ Far more than one expects of it. Repeated division finds the greatest common div
    - *Afterwards the reader can* explain why the converse of Fermat's theorem fails, and why a failed test still proves that a number is composite
    - *Needs* [What can one still do when only remainders are kept?](#division): Which classes have an inverse, and how remainders for coprime moduli are put together.
    - *Needs* [Why can a number not be factored in two ways?](#division): The value of $\varphi$ is calculated from the prime factors.
-   - *Leads to* [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element): The least exponent that works divides every other one. For groups this is the theorem of Lagrange, and it contains Euler's theorem.
-   - *Leads to* [Why are the units modulo a prime cyclic?](groups.md#cyclic): For a prime modulus one class has all others as its powers.
-   - *Leads to* [Which numbers are squares?](#reciprocity): Halfway to $p - 1$ the power is 1 or $-1$, and this tells squares from nonsquares.
+   - *Leads to* [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element): The least exponent that works divides every other one. In a finite group it also divides the number of elements, and this contains Euler's theorem.
+   - *Leads to* [Why are the units modulo a prime cyclic?](groups.md#cyclic): For a prime modulus there is a class that has all classes except 0 as its powers.
+   - *Leads to* [Which numbers are squares?](#reciprocity): For an odd prime $p$ the power halfway to $p - 1$ is 1 or $-1$, if $p$ does not divide the base. This tells squares from nonsquares.
    - *For the writer:* The ideas need no groups, but the older atoms are written in that language, so the page tells them again. Products of invertible classes are invertible, with the product of the inverses. If $a^k \equiv 1$ with $k \ge 1$, then $a^{k-1}$ is an inverse of $a$, so $a$ is coprime to the modulus. For Fermat's theorem multiply by $a$ to include the multiples of $p$. For Wilson's theorem every class except 1 and $-1$ differs from its inverse, the pairs multiply to 1, and $1 \cdot (-1)$ remains. The method for a base that shares a prime with the modulus: split the modulus, and note that one part gives 0 for large exponents. The picture is the clock modulo 7 with the arrows $x \mapsto 3x$: one cycle through all six classes, and three cycles of length two for $x \mapsto 6x$.
 
 <a id="whole-numbers"></a>
@@ -163,7 +163,7 @@ A number can be given by a list of whole numbers that describe it better and bet
 
 *What belongs here.* A reading belongs if it says what a list of digits determines, for one of the two kinds of approximation. How small the error can be made in general, which numbers resist, periods, and equations over the $p$-adic numbers have inquiries of their own.
 
-1. **What do the quotients in Euclid's algorithm know?** 2 atoms.
+1. **What do the quotients in Euclid's algorithm know?** **Exists:** `dev.nt.digits.euclid.what-euclid-writes-down`. 2 atoms.
    - *Answer:* Everything about the fraction except a common factor of its two terms. They are the digits of a finite continued fraction. Every fraction has exactly two such expansions, and they differ only at the end. Each digit is a small matrix, and the product of the matrices holds the fraction in lowest terms and, beside it, the solution of a linear equation. If the first digit is positive too, the digits can be read backwards, and this gives a fraction with the same numerator.
    - *Opening:* Cut squares from a rectangle of 1071 by 462, always the largest possible: 2, then 3, then 7. A rectangle of 51 by 22 gives the same three numbers. Do the numbers 2, 3, 7 determine the shape? And what is the shape for 7, 3, 2?
    - *Afterwards the reader can* write a fraction as a continued fraction, and calculate its value from either end

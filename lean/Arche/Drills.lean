@@ -13,6 +13,7 @@ import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.OrbitStabiliser
 import Arche.Drills.Claims.ProductFormula
 import Arche.Drills.Claims.ProductSubgroup
+import Arche.Drills.Claims.Ranks
 import Arche.Drills.Claims.Remarks
 import Arche.Drills.Claims.Tiles
 import Arche.Drills.Claims.Torsor
@@ -29,6 +30,7 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
+import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.ForcedToShare
 import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.IndexOfIntersection

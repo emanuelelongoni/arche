@@ -9,6 +9,12 @@ body: The power gᵏ lies in N, so has finite order d dividing |N|. Then gᵏᵈ
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: The element $g^k$ has order $d$, coprime to $k$. An exponent $s$ that is $1$ modulo $k$ and $0$ modulo
+    $d$ keeps $g^s$ in the coset $gN$ and gives it order exactly $k$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   reason: The order of gᵏ in the finite subgroup divides |N|.

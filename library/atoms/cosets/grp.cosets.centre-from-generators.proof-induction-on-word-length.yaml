@@ -30,6 +30,22 @@ annotations:
   - '[[grp.foundations.generated-subgroup]].'
   packaging:
   - Induction on the length $m$ of a word in $S$.
+techniques:
+- atom: tech.check-on-generators
+  citation: To see that $z$ is central, it is enough that $z$ commutes with each generator. It then commutes with
+    their inverses and passes through every product of them, one factor at a time.
+  distance: 1
+  span: whole
+- atom: tech.induct-on-word-length
+  citation: Every $g$ is a word $t_1\cdots t_m$ in the generators and their inverses. If $z$ commutes with the first
+    $m-1$ letters together and with $t_m$, it commutes with $g$.
+  distance: 1
+  span: whole
+- atom: tech.follow-the-way-it-is-built
+  citation: Each element is built from $e$ by multiplying with generators and their inverses. The element $e$ commutes
+    with $z$, and each multiplication hands this on to the longer product.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply

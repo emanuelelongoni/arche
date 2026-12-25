@@ -43,6 +43,17 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: If $p$ does not divide the order of $a$, the subgroup $\langle a\rangle$ is divided out. The smaller
+    quotient has an element of order $p$, and a power of any element above it has order $p$ in $G$.
+  distance: 1
+  span: whole
+- atom: tech.induct-on-the-order
+  citation: The statement is assumed for all smaller abelian groups. It is applied to $G/\langle a\rangle$, whose
+    order is still divisible by $p$, and the element found there is carried back to $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.order-of-power
   capability: apply

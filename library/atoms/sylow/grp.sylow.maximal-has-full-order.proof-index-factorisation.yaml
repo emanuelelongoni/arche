@@ -72,6 +72,17 @@ annotations:
     only the conjugates of the one subgroup $S$ appear.'
   packaging:
   - Direct.
+techniques:
+- atom: tech.factor-an-index-through-a-subgroup
+  citation: The index $[G:S]$ is split as $[G:N_G(S)]\,[N_G(S):S]$. The prime $p$ divides neither factor, so it
+    does not divide $[G:S]$, and $S$ has the full order $p^n$.
+  distance: 1
+  span: whole
+- atom: tech.count-fixed-points-mod-p
+  citation: The $p$-group $S$ acts by conjugation on the set of its own conjugates and fixes only itself. So the
+    number of conjugates is 1 modulo $p$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply

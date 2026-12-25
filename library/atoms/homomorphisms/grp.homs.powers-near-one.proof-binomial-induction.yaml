@@ -31,6 +31,17 @@ annotations:
   - The binomial theorem; that $p$ divides $\binom{p}{i}$ for $0 < i < p$.
   packaging:
   - Induction on $k$, with the strengthened statement "exactly $p^{j+k}$" as the induction hypothesis.
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: $(1+p^ju)^p$ is expanded by the binomial theorem. The linear term is $p^{j+1}u$, and all later terms
+    are divisible by $p^{j+2}$.
+  distance: 1
+  span: whole
+- atom: tech.strengthen-the-statement-to-induct
+  citation: The induction carries the exact form $1+p^{j+k}u_k$ with p not dividing $u_k$, not only that the power
+    is 1 modulo $p^{j+k}$. The next step needs this exact form.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

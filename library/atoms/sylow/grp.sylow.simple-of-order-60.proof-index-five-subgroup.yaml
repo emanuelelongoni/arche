@@ -63,6 +63,17 @@ annotations:
   - Direct, with a case split on $n_2$ in Step 2.
 proves: grp.sylow.simple-of-order-60
 scope_review: reconciled
+techniques:
+- atom: tech.act-on-cosets
+  citation: A subgroup of index 5 is found, and the simple group acts on its five cosets. The action is faithful
+    and even, so $G$ sits inside $A_5$, which also has 60 elements.
+  distance: 1
+  span: whole
+- atom: tech.normalise-a-sylow-intersection
+  citation: If there are 15 Sylow 2-subgroups, two of them share a subgroup $D$ of order 2. Its normaliser contains
+    both, and the possible orders leave only 12, which gives index 5.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.coset-action
   capability: apply

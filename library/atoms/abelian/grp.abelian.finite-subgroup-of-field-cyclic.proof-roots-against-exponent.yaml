@@ -30,6 +30,12 @@ annotations:
     of roots of a polynomial over a field.'
   packaging:
   - 'Direct: a squeeze $E \le |G| \le E$.'
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: All elements of $G$ are roots of $X^E-1$, where $E$ is the exponent, so $|G|\le E$. Some element has
+    order $E$, and its powers already fill $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.abelian.maximal-order-and-exponent
   capability: apply

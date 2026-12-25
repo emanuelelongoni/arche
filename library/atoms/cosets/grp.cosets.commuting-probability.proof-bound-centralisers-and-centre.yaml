@@ -57,6 +57,17 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - 'Direct: a count of one set in two ways, then two estimates.'
+techniques:
+- atom: tech.count-by-fibres
+  citation: The commuting pairs $(x,y)$ of a non-abelian group are counted by their first entry $x$. Over a central
+    $x$ lie $|G|$ pairs, over any other at most $|G|/2$, and at most a quarter of the elements are central.
+  distance: 2
+  span: whole
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The number of commuting pairs is the sum of the centraliser orders. Grouped by conjugacy class, each
+    of the $k$ classes gives $|G|$, so the same number is $k|G|$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.class-size-finite-order
   capability: apply

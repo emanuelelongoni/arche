@@ -32,6 +32,17 @@ annotations:
   - '[[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: successive choices, then a division.'
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: 'The cycles are chosen one after another: first the points of the cycle, then their cyclic order. The
+    numbers of choices at each step are multiplied.'
+  distance: 1
+  span: whole
+- atom: tech.count-by-fibres
+  citation: Ordered lists of cycles are counted first. Each permutation comes from equally many lists, since only
+    cycles of equal length can change places, so one divides by $\prod_i m_i!$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle
   capability: apply

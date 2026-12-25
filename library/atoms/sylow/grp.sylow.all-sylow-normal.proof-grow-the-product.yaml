@@ -58,6 +58,17 @@ annotations:
     [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
   packaging:
   - Induction on the number of primes taken so far; the commuting is direct.
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: For $x \in P_i$ and $y \in P_j$ the commutator $xyx^{-1}y^{-1}$ lies in both normal subgroups. Their
+    orders are powers of different primes, so they meet only in $e$ and $xy = yx$.
+  distance: 1
+  span: whole
+- atom: tech.compare-sizes-to-force-equality
+  citation: Multiplying the Sylow subgroups together gives a map from $P_1 \times \dots \times P_k$ onto $G$. Both
+    groups have $|G|$ elements, so the map is one-to-one as well.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.normal-trivial-intersection-commute
   capability: apply

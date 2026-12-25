@@ -50,6 +50,12 @@ annotations:
     [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct for (i) and (ii); induction on $k$ for (iii). Each part reaches the set before it.
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: 'All transpositions together generate $S_n$. From a smaller set, such as the $(1\,j)$, every transposition
+    is built by conjugation: $(1\,a)(1\,b)(1\,a) = (a\,b)$.'
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle-as-transpositions
   capability: apply

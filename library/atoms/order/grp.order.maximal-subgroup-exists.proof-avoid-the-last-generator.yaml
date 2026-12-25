@@ -36,6 +36,12 @@ annotations:
   packaging:
   - Direct. The least index $k$ is an extremal choice among finitely many; Zorn's lemma is applied to
     the subgroups avoiding one element ([[tech.take-a-maximal-object-by-zorn]]).
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: The candidates are the subgroups that contain $H'$ and not the element $x$. The union of a chain of
+    them still avoids $x$, so a maximal one exists, and any larger subgroup is all of $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply

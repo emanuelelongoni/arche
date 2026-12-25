@@ -92,6 +92,17 @@ annotations:
   packaging:
   - Contradiction, with a case split on whether $5$ divides $|N|$; Steps 2 and 3 reduce the second case
     to the first, Step 2 by passing to a smaller normal subgroup and Step 3 by lifting from a quotient.
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: If $N$ is normal of order 2, 3, 4 or 6, the group $G/N$ has a normal subgroup of order 5. Its preimage
+    is a proper normal subgroup of $G$ of order divisible by 5, which was already excluded.
+  distance: 2
+  span: whole
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: A normal subgroup $N$ of order 12 has a normal Sylow subgroup, the only subgroup of its order in $N$.
+    So it is characteristic in $N$ and normal in $G$, with order 3 or 4.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.counting
   capability: apply

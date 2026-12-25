@@ -44,6 +44,12 @@ annotations:
   - '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
   packaging:
   - Direct; the least positive exponent, with division with remainder.
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: Let $m$ be the least positive number with $\sigma^m(x) = x$. Any exponent $k$ is divided by $m$, and
+    only the remainder matters, so the orbit is $x, \sigma(x), \dots, \sigma^{m-1}(x)$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

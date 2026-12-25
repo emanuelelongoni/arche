@@ -14,6 +14,17 @@ source:
   last: 133
 references: []
 proves: grp.cosets.normal-closure
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: Wanted is the smallest normal subgroup that contains $S$. The conjugates of elements of $S$ must all
+    lie in it, and the subgroup they generate is already normal.
+  distance: 1
+  span: whole
+- atom: tech.combine-all-conjugates
+  citation: All conjugates $gsg^{-1}$ of elements of $S$ are taken together. Conjugation by $x$ only permutes them,
+    so the subgroup they generate is normal.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   capability: apply

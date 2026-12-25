@@ -1,0 +1,114 @@
+id: tech.write-down-the-way-back
+kind: technique
+cluster: techniques
+status: draft
+title: Write down the way back
+gist: Name a map in the other direction and check that each of the two undoes the other. Then things match one to one.
+body: |-
+  *What one sees*
+
+  Two collections should match one to one: subsets and lists of zeros and ones, points of a line and points of an interval, two kinds of partitions of a number. One has a rule that leads from the first to the second. To see that nothing is repeated and nothing is missed, one could treat both questions separately. But often one can say how the first thing is recovered from the second.
+
+  *The move*
+
+  (a) Write down the rule there, $f:X\to Y$, and check that it really gives elements of $Y$.
+
+  (b) Ask what of $x$ can still be seen in $f(x)$. This suggests a rule back, $g:Y\to X$. Check that it gives elements of $X$.
+
+  (c) Go there and back: $g(f(x))=x$ for every $x$.
+
+  (d) Go back and there: $f(g(y))=y$ for every $y$.
+
+  From (c) it follows that $f$ repeats nothing, and from (d) that it misses nothing. That is all, by [[grp.order.one-sided-inverses]]. The step that needs an idea is (b). Do not begin by proving anything. Take one $y$ and try to undo what was done to it, the last thing first.
+
+  *The same move in different places*
+
+  | | There | Back | What needs a reason |
+  |---|---|---|---|
+  | [[set.maps.subsets-as-maps.proof|Subsets of $X$ and maps $X\to\{0,1\}$]] | write $1$ on the subset, $0$ outside | take all points with the value $1$ | a value that is not $1$ is $0$ |
+  | [[top.nearness.squeeze.proof|The line and the interval $(-1,1)$]] | $x\mapsto\frac{x}{1+\lvert x\rvert}$ | $y\mapsto\frac{y}{1-\lvert y\rvert}$ | both are continuous, no denominator is $0$ |
+  | [[ring.crt.as-one-equation.proof|Solutions of $mu-nv=s-r$, and numbers with remainders $r$ and $s$]] | $x=r+mu$ | $u=\frac{x-r}m$, $v=\frac{x-s}n$ | these are whole numbers |
+  | [[comb.partitions.odd-distinct.proof-by-doubling|Partitions into odd parts, and into different parts]] | merge $j$ equal parts along the binary digits of $j$ | split each part into halves until all are odd | $j$ has only one binary expansion |
+  | [[mod.operator.structure.proof|Operators $T$, and ways to multiply vectors by polynomials]] | let $t$ act as $T$ | read off $v\mapsto tv$ | how $t$ acts decides how every polynomial acts |
+  | [[fld.galois.correspondence.proof|Subgroups, and fields between $K$ and $L$]] | all elements that $H$ fixes | all symmetries that fix $M$ | $H$ and $M$ do not grow on the round trip |
+
+  In the third row the numbers $x$ with $x\equiv r$ modulo $m$ and $x\equiv s$ modulo $n$ are meant. In the last row $L$ is a finite Galois extension of $K$.
+
+  The first two columns are often easy to fill. The theorem sits in the last one. In the last row both rules take one line, and the proof that they undo each other rests on [[fld.galois.artin]].
+
+  *Where it fails*
+
+  *One order is not enough.* Send $1$ into the set $\{1,2\}$, and send both $1$ and $2$ back to $1$. There and back is the identity on $\{1\}$. But the first map misses $2$, and the second one repeats the value $1$. Step (d) was left out. See [[grp.order.false-composite-bijective.witness]].
+
+  *The way back may leave the place where one works.* The map $n\mapsto2n$ on the integers is undone by $m\mapsto\frac m2$. But $\frac12$ is not an integer, so this is not a rule from the integers to the integers. The check in (b) fails, and indeed $1$ is not of the form $2n$.
+
+  *The way back may lose what the way there kept.* If the two collections carry more than their elements, this must be checked in both directions. Take two points without a line, and two points with a line between them. The map from the first graph to the second sends neighbours to neighbours, because there are none. It matches the points one to one. The way back sends neighbours to points that are not neighbours. So the graphs are not the same. See [[comb.walks.false-bijective.witness]], and for continuous maps [[cat.arrows.continuous.witness]].
+
+  *Not the same*
+
+  If you cannot say how to return, but both sides are finite and equally large, it is enough that nothing is repeated: see [[tech.compare-sizes-to-force-equality]]. If the map leads from a collection to itself and is its own way back, one uses it to form pairs: see [[tech.pair-off-with-an-involution]].
+
+  *Try it*
+
+  - [[grp.products.diagonal-subgroup]]: the subgroups of $G\times G$ that contain the diagonal match the normal subgroups of $G$. Given such a subgroup of pairs, where in it do you see a subgroup of $G$?
+  - [[lin.systems.same-solutions]]: multiplying a system of equations by an invertible matrix does not change the solutions. Where is it used that the matrix is invertible?
+  - [[comb.graphs.cayley]]: one proof matches the trees on $n$ points that have a marked head and a marked tail with the maps of $n$ points to themselves. Given such a tree, what can the path from head to tail tell about the map?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- cat.arrows.continuous.witness
+- comb.graphs.cayley
+- comb.partitions.odd-distinct.proof-by-doubling
+- comb.walks.false-bijective.witness
+- fld.galois.artin
+- fld.galois.correspondence.proof
+- grp.order.false-composite-bijective.witness
+- grp.order.one-sided-inverses
+- grp.products.diagonal-subgroup
+- lin.systems.same-solutions
+- mod.operator.structure.proof
+- ring.crt.as-one-equation.proof
+- set.maps.subsets-as-maps.proof
+- tech.compare-sizes-to-force-equality
+- tech.pair-off-with-an-involution
+- top.nearness.squeeze.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.write-down-the-way-back
+  name: Write down the way back
+  cue: A map is to be one-to-one and onto, or two collections are to be equally large, and one can say how to come back.
+  move: Name a map in the other direction and check that each of the two undoes the other. Then things match one to one.
+  near:
+  - tech.compare-sizes-to-force-equality
+  - tech.pair-off-with-an-involution
+  - tech.universal-property-uniqueness
+  - tech.mutually-inverse-homs
+relations:
+- relation: confusable-with
+  target: tech.compare-sizes-to-force-equality
+  reason: There one shows only that nothing is repeated, and equal finite sizes do the rest. One does not learn how to
+    return.
+- relation: confusable-with
+  target: tech.pair-off-with-an-involution
+  reason: There the way back is the same map again, and it pairs things inside one collection.
+- relation: confusable-with
+  target: tech.universal-property-uniqueness
+  reason: There both directions, and the fact that they undo each other, come from a description by maps. Here one writes
+    both down.
+- relation: confusable-with
+  target: tech.mutually-inverse-homs
+  reason: The same move for two groups that are given by generators. There it is enough to check the generators.

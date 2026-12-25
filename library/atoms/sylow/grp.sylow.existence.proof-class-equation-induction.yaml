@@ -73,6 +73,17 @@ annotations:
     not [[grp.actions.cauchy]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+techniques:
+- atom: tech.induct-on-the-order
+  citation: Either some proper centraliser still has order divisible by $p^n$, or there is a central subgroup $Z$
+    of order $p$. The claim is known for the centraliser and for $G/Z$, which are smaller.
+  distance: 1
+  span: whole
+- atom: tech.lift-from-a-quotient
+  citation: When the centre holds a subgroup $Z$ of order $p$, the smaller group $G/Z$ has a subgroup of order $p^{n-1}$.
+    The elements of $G$ lying over it form a subgroup of order $p^n$.
+  distance: 1
+  span: whole
 relations:
 - relation: same-idea-as
   target: grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element

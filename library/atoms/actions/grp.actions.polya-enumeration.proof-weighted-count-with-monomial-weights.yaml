@@ -43,6 +43,17 @@ annotations:
   - '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.keep-a-sequence-in-one-function
+  citation: Each colouring has a monomial that records how often each colour is used. The orbit counts for all colour
+    distributions are then the coefficients of one polynomial, which is computed at once.
+  distance: 2
+  span: whole
+- atom: tech.count-orbits-by-averaging
+  citation: Orbits are counted by averaging fixed colourings, each with its monomial as weight. For one $g$ the
+    sum of the weights is a product with one factor for each cycle of $g$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.colouring-action
   capability: apply

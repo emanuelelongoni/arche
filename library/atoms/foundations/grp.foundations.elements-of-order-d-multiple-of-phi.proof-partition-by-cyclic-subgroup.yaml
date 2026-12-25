@@ -36,6 +36,12 @@ annotations:
   - '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.generators-of-cyclic]].'
   packaging:
   - 'Direct: a finite set split into fibres of equal size ([[tech.partition-and-compare-sizes]], [[tech.count-elements-by-order]]).'
+techniques:
+- atom: tech.count-by-fibres
+  citation: Each element $x$ of order $d$ is sent to the cyclic subgroup $\langle x\rangle$. Over each such subgroup
+    lie its $\varphi(d)$ generators, so the count is $\varphi(d)$ times the number of subgroups.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply

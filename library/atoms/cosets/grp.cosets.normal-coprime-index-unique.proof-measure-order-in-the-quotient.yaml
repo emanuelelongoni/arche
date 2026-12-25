@@ -8,6 +8,17 @@ body: Lagrange gives xᵐ=e for x in N. Conversely if xᵐ=e then the order of x
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: To see that $x$ with $x^m=e$ lies in $N$, one looks at the coset $xN$ in $G/N$. It has order $1$ there,
+    and this says that $x$ is in $N$.
+  distance: 1
+  span: whole
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: The order of the coset $xN$ divides $m$, because $x^m=e$, and it divides $[G:N]$. These two numbers
+    are coprime, so the order is $1$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   reason: Apply the order divisibility theorem in N, in the quotient and in a competing subgroup.

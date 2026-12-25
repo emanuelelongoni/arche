@@ -11,6 +11,12 @@ body: Let σ be a p-cycle. Its cyclic group acts by conjugation on the set of al
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: A p-cycle σ acts by conjugation on all (p − 1)! p-cycles. The fixed ones are the p − 1 powers of σ other
+    than e, so (p − 1)! is congruent to p − 1 modulo p.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.fixed-point-congruence
   reason: The nonfixed orbits of conjugation by a group of order p have p elements.

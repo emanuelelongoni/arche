@@ -38,6 +38,12 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.prime-order-cyclic]], and for Part 3 [[grp.sylow.sylow-theorems]].'
   packaging:
   - 'Direct: a finite set partitioned into blocks of equal size.'
+techniques:
+- atom: tech.count-by-fibres
+  citation: Each element of order $p$ is sent to the subgroup it generates. Over each subgroup of order $p$ lie
+    exactly $p-1$ elements, so the count is $p-1$ times the number of subgroups.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply

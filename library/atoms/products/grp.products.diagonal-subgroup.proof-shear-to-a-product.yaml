@@ -41,6 +41,17 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: Let $(g,h)$ lie in a subgroup $L$ that contains the diagonal. Multiplying by the diagonal element $(g,g)^{-1}$
+    gives $(e,g^{-1}h)$, still in $L$. So $L$ is known from its elements $(e,x)$.
+  distance: 1
+  span: whole
+- atom: tech.write-down-the-way-back
+  citation: A normal subgroup $N$ gives the set $L_N$ of pairs with $g^{-1}h\in N$. Back from $L$ one takes all
+    $h$ with $(e,h)\in L$. The two rules undo each other.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.direct-product
   capability: apply

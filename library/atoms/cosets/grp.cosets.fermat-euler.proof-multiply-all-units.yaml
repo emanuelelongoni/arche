@@ -29,6 +29,17 @@ annotations:
     and no subgroups.
   packaging:
   - 'Direct: one product evaluated in two ways.'
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The product of all $au_i$, with $u_i$ the units modulo $n$, is $a^{\varphi(n)}P$ when the factors $a$
+    are collected. It is also $P$, since multiplying by $a$ only reorders the units.
+  distance: 1
+  span: whole
+- atom: tech.evaluate-a-product-two-ways
+  citation: The product $(au_1)\cdots(au_k)$ over all units modulo $n$ equals $a^kP$ after regrouping, and it equals
+    $P$ because its factors are the units in another order. Cancelling $P$ gives $a^k\equiv1$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.units-mod-n-form-a-group
   capability: apply

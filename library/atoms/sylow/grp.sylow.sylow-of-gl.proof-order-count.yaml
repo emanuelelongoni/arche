@@ -83,6 +83,17 @@ annotations:
     [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - 'Direct: a count, then two inclusions, then an index.'
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: An invertible matrix is built column by column. Column $i+1$ may be any vector outside the span of the
+    first $i$, so there are $q^n - q^i$ choices, and the numbers are multiplied.
+  distance: 1
+  span: whole
+- atom: tech.stabilise-a-flag
+  citation: Products of $j$ matrices $u - I$ with $u \in U$ reach exactly the vectors of $V_{n-j}$. So a matrix
+    that normalises $U$ keeps every space of the standard flag and is upper triangular.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.linear.order-of-gl
   capability: apply

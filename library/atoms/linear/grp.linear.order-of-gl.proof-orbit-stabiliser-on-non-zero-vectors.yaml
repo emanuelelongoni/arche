@@ -44,6 +44,17 @@ annotations:
     2, for $k = 1$ only), and the expansion of a determinant along a column.'
   packaging:
   - Induction on $n$.
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: $GL_n(\mathbb F_q)$ moves $e_1$ to each of the $q^n-1$ non-zero vectors. The matrices that fix $e_1$
+    are counted, and the order of the group is the product of the two numbers.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: A matrix that fixes $e_1$ consists of a free row of length n − 1 and an invertible matrix of size n
+    − 1. So the count for n comes back to the count for n − 1.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.regular-action-on-bases
   capability: apply

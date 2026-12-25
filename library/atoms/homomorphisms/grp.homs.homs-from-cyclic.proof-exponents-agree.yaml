@@ -64,6 +64,17 @@ annotations:
     [[grp.order.well-defined-map]].'
   packaging:
   - Direct; existence by checking that a rule on representatives is consistent.
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: If the generator a goes to h, then $a^k$ must go to $h^k$. So there is only one candidate, and it remains
+    to see when it is a map.
+  distance: 1
+  span: whole
+- atom: tech.check-well-definedness
+  citation: One element of the cyclic group has many names $a^k$. If $a^k=a^l$, then n divides k − l, and $h^n=e$
+    gives $h^k=h^l$. So the value does not depend on the name.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply

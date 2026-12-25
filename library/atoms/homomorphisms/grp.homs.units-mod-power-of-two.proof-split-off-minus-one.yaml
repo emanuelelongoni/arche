@@ -50,6 +50,17 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
   packaging:
   - Direct; the count of part 2 compares sizes.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: The elements $\pm5^i$ with $0\le i<2^{e-2}$ are shown to be different. There are $2^{e-1}$ of them,
+    as many as there are units modulo $2^e$, so they are all the units.
+  distance: 1
+  span: whole
+- atom: tech.send-it-through-a-map
+  citation: The units are reduced modulo 4. There every power of 5 becomes 1 and −1 becomes 3, so −1 is not a power
+    of 5 and the sign in $\pm5^i$ can be read off.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.order-of-one-plus-p
   capability: apply

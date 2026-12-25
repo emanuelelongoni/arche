@@ -32,6 +32,17 @@ annotations:
   - '[[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with one step by contradiction (a prime factor of $|I|$ cannot exist).
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: $G$ acts on $N$ by conjugation, which gives a homomorphism into $\mathrm{Aut}(N)$, a group of order
+    $p-1$. Its image is trivial, so every element of $G$ commutes with $N$.
+  distance: 2
+  span: whole
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: The order of the image of $G$ in $\mathrm{Aut}(N)$ divides both $|G|$ and $p-1$. No prime below $p$
+    divides $|G|$, so these two numbers are coprime and the image is trivial.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply

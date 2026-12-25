@@ -49,6 +49,17 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct; the final sentence is the contrapositive of "$K$ trivial implies $|G|$ divides $k!$".
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: $G$ permutes its $k$ Sylow $p$-subgroups by conjugation. The elements that move none of them form the
+    kernel, which is the intersection of all their normalisers.
+  distance: 1
+  span: whole
+- atom: tech.compare-the-order-with-n-factorial
+  citation: Conjugating the $k$ Sylow $p$-subgroups gives a homomorphism $G \to S_k$. If $|G|$ does not divide $k!$,
+    it cannot be injective, so its kernel is a non-trivial normal subgroup.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.first-facts
   capability: apply

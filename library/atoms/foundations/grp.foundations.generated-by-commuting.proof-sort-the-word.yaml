@@ -45,6 +45,12 @@ annotations:
   packaging:
   - Direct; the claim that adjacent swaps reach every rearrangement is an induction on the length of the
     sequence.
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: As the letters commute, every word can be sorted without changing its value. Equal letters come together,
+    and the word becomes $s_1^{k_1}\cdots s_r^{k_r}$ with distinct $s_i$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.commuting-powers
   capability: apply

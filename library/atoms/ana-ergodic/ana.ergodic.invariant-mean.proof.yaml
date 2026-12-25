@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: ana.ergodic.invariant-mean
+techniques:
+- atom: tech.average-over-the-group
+  citation: The value of $f$ at a point is replaced by its mean over $n$ steps of the motion. One more step changes
+    this mean by at most $\frac2n\|f\|$, so a limit for $n\to\infty$ does not change at all.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: top.compact.stone-weierstrass
   capability: apply

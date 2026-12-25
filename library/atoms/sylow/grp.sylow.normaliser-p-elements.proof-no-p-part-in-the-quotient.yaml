@@ -46,6 +46,17 @@ annotations:
     [[grp.cosets.quotient-group]].'
   packaging:
   - Part 3 by contradiction; part 1 direct, by two divisibilities.
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: The image of a $p$-subgroup $T$ in $N/S$ has an order that is a power of $p$ and also divides $[N:S]$,
+    which is prime to $p$. So the image is trivial.
+  distance: 1
+  span: whole
+- atom: tech.send-it-through-a-map
+  citation: The $p$-subgroup $T$ is sent through the quotient map $N \to N/S$. The order of $N/S$ is prime to $p$,
+    so nothing of $T$ remains there, and $T$ lies in the kernel $S$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply

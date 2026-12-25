@@ -87,6 +87,17 @@ annotations:
     [[grp.foundations.commuting-coprime-orders]], [[grp.sylow.order-pq]], [[grp.cosets.product-formula]].'
   packaging:
   - Direct for parts 1, 2 and 4; contradiction for part 3.
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: A subgroup of index $k$ with $1<k<7$ would embed the simple group in $S_k$. Then 168 would divide $k!$,
+    but 7 does not divide $k!$.
+  distance: 1
+  span: whole
+- atom: tech.send-it-through-a-map
+  citation: The action on its eight Sylow 7-subgroups embeds $G$ in $S_8$. An element of order 21 would need at
+    least 10 points there, so $G$ has none, and the normaliser of order 21 is not abelian.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.coset-action
   capability: apply

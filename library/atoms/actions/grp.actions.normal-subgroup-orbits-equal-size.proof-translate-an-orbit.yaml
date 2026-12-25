@@ -40,6 +40,12 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
+  citation: Because $N$ is normal, $g$ carries the $N$-orbit of $x$ onto the $N$-orbit of $g\cdot x$. So a transitive
+    $G$ permutes the $N$-orbits transitively, and all of them have one size.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.action
   capability: apply

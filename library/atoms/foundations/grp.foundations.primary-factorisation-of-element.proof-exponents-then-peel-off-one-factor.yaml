@@ -56,6 +56,17 @@ annotations:
   - Existence direct; uniqueness by induction on the number $r$ of factors. Splitting an element into
     its parts of prime power order is the move of [[tech.argue-one-prime-at-a-time]], made on one element
     instead of on a whole abelian group.
+techniques:
+- atom: tech.split-the-one
+  citation: Each $e_i$ is 1 modulo $q_i$ and 0 modulo the other factors of N, so $e_1+\cdots+e_r$ is 1 modulo N.
+    Hence g is the product of the powers $g^{e_i}$, and $g^{e_i}$ has order $q_i$.
+  distance: 1
+  span: whole
+- atom: tech.split-off-one-piece
+  citation: For uniqueness, g is written as $x_1$ times the product of the other factors. Both parts are fixed by
+    g, and the second is an element with one factor fewer.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply

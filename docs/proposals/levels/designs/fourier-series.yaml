@@ -1,0 +1,168 @@
+title: Pure waves
+question: Of which pure waves is a function made?
+answer: >-
+  Think of a function that repeats after every full round of a circle. Among such functions the waves $e^{2\pi inx}$ are singled out, because a shift changes each of them only by a factor. They are perpendicular to each other, so the share of each wave in a function is found by a shadow, and it does not depend on which other waves one allows. No continuous function hides from all of them: averages of the partial sums give it back. The smoother the function, the smaller are the shares of
+  the fast waves. And whatever commutes with all shifts acts on each wave by itself, so some hard questions about functions become questions about whole numbers.
+belongs: >-
+  A reading belongs if its theorems hold for continuous periodic functions and can be proved with the integral of continuous functions. When the partial sums themselves come back to the function at a point is asked in *When does a Fourier series give the function back?* The whole line, where the frequencies are no longer whole numbers, belongs to *What becomes of the waves on the whole line?*
+readings:
+  - id: how-much-of-each-wave
+    question: How much of each wave is in a function?
+    role: spine
+    answer: >-
+      As much as its shadow in the direction of the wave. The waves $e_n(x)=e^{2\pi inx}$ are perpendicular to each other and have length $1$, if one measures with the integral over a round. So the best approximation by the waves with frequencies up to $N$ takes from each wave the share $\hat f(n)$, the average of $f(x)e^{-2\pi inx}$. If one allows more waves later, the shares found before stay as they are. The squares of all shares together have a sum of at most the mean square of $f$. And
+      why these waves? They are the only continuous functions, up to factors, that every shift merely multiplies by a number.
+    opening: >-
+      Which constant is closest to $x^2$ between $-1$ and $1$, in the mean square? It is $\frac13$. Now allow $a+bx+cx^2$. The best one is $x^2$ itself, and the constant part has dropped to $0$. Who allows more must begin again. With waves this never happens.
+    able:
+      - compute the shares of simple functions, and see from a symmetry which are $0$
+      - find the best approximation by given waves and its error
+      - explain why later waves do not change the earlier shares, and what is special about the waves here
+      - say what the sum of squares shows and what it does not show
+      - find all functions that a given shift, or every shift, multiplies by a number
+    needs:
+      nearest/how-shadow-vector-computed: The nearest point of a subspace, and an orthonormal basis.
+      nearest/what-does-positivity-add: The length that belongs to a positive form, and the inequality of Cauchy and Schwarz.
+      riemann-integral/what-can-calculated: Integrals of continuous functions, and integration by parts.
+      operators/maps-as-points: $e^{it}$ is a turn by $t$.
+    helps:
+      invariant/which-lines-map-keep: A wave is an eigenvector of every shift.
+      plane-motions/which-maps-keep-distances: Shifts of the circle.
+    atoms: [ana.waves.shift, ana.fourier.bessel]
+    shows:
+      terms: [ana.fourier.coefficients]
+      proofs: [ana.waves.shift.proof, ana.fourier.bessel.proof]
+      refutes: [ana.waves.false-enough]
+    leads:
+      fourier-series/why-coefficients-determine-function: The squares of the shares may add up to less than the mean square. Is something missing?
+      fourier-transform/what-same-every-fourier-transform: On each commutative group the waves are its homomorphisms to the circle.
+      duality-ab/how-many-characters-has-finite: The same waves for finitely many points on a circle.
+      spectral/which-complex-operators-have-orthonormal: Shifts keep lengths and commute, and they have common eigenvectors.
+    note: >-
+      The period is $1$, so that a round is $x$ from $0$ to $1$, and the integral over a round is an average. Say once that $f$ has complex values, and that real functions have $\hat f(-n)=\overline{\hat f(n)}$, so that the waves $n$ and $-n$ together are a cosine with a shift. The parabola with Legendre's coefficients is known from the page on Gram and Schmidt; here it is the contrast. The wrong turn is at the end: infinitely many perpendicular directions are surely enough. Leave out $e_1$: all proofs go through
+      word for word, and $e_1$ itself has distance $1$ from every sum of the others. So nothing on this page shows that the waves suffice. Problem: a sum of waves with whole coefficients that is nowhere larger than $1$ in absolute value is $0$ or $\pm e_n$. Pictures: a function and its shadows for growing $N$; the shares as bars.
+
+  - id: why-coefficients-determine-function
+    question: Can a function hide from all waves?
+    role: spine
+    answer: >-
+      Not if it is continuous. If all its shares are $0$, it is $0$. The reason is a rule that gives the function back: take the average of the first $N$ partial sums. This is at each point a mean of the values of $f$, with positive weights that crowd at the point as $N$ grows. So the averages come uniformly close to $f$. It follows that two continuous functions with the same shares are equal, that the squares of the shares add up to the whole mean square, and that the partial sums come close to $f$ in the
+      mean.
+    opening: >-
+      The function $e^{-s}\sin s$ with $s=x^{1/4}$, for $x\ge0$, is not zero. Multiply it by $x^n$ and integrate from $0$ to infinity. The result is $0$, for $n=0,1,2$ and every other whole number $n\ge0$. So infinitely many measurements can all miss a function. Can that happen with waves?
+    able:
+      - write partial sums and their averages as means with a weight, and compare the two weights
+      - prove uniqueness from the averages, and also with a detector that is large near one point
+      - use the identity of Parseval to compute sums
+      - explain which step from "all shares are $0$" to "the function is $0$" needs a proof
+      - bound from below how often a function without slow waves changes its sign
+    needs:
+      fourier-series/how-much-of-each-wave: The shares, the best approximation, and the bound for the squares.
+      line-gaps/how-many-ways-can-one: A continuous function on a circle varies little on all short pieces at once.
+      exchange/which-limit-first: Uniform convergence.
+    helps:
+      series/how-far-can-divergent-series: Averages of partial sums can converge when the sums do not.
+      operators/what-measurements-see: Which measurements see all of a vector?
+    atoms: [ana.fourier.fejer, ana.fourier.unique, ana.fourier.parseval, ana.waves.sign-changes]
+    shows:
+      proofs: [ana.fourier.fejer.proof, ana.fourier.unique.proof-by-averages, ana.fourier.unique.proof-by-peaks, ana.fourier.parseval.proof-by-best-approximation, ana.waves.sign-changes.proof]
+      refutes: [ana.waves.false-moments]
+      compares: [ana.fourier.unique.comparison]
+    leads:
+      fourier-series/what-smoothness-coefficients: The shares hold everything about the function. Where in them is its smoothness?
+      fourier-converge/what-partial-sum-see: The averages always come back. And the partial sums themselves?
+      spread/how-evenness-tested: To test whether points are spread evenly over a circle it is enough to test the waves.
+      dual/which-basis-measures-basis: In finite dimension as many independent measurements as coordinates are enough. Here one must ask.
+    note: >-
+      The integral in the opening: put $x=u^4$. The result is the imaginary part of $4\int_0^\infty u^{4n+3}e^{-(1-i)u}du=\frac{4(4n+3)!}{(1-i)^{4n+4}}$, and $(1-i)^4=-4$ is real. The reader may take the integral from the atom. The wrong turn: all shares are $0$, so the series is $0$, so $f=0$. This assumes that $f$ is the sum of its series, and so far there is only an inequality. The weight of the averages is a square, $F_N(t)=\frac1N\bigl|\sum_{k<N}e_k(t)\bigr|^2$; the weight of the partial sums has negative parts. Do not claim more than that here.
+      The proof by peaks is the second route and gives the sign changes. Pictures: the weights $F_N$ for a few $N$, beside $D_N$; the detector.
+
+  - id: what-smoothness-coefficients
+    question: What do the shares know about smoothness?
+    role: spine
+    answer: >-
+      Almost everything. A derivative multiplies the share of the wave $n$ by $2\pi in$. So if $f$ has $k$ continuous derivatives, $n^k\hat f(n)$ tends to $0$, and if the sum of all $|n|^k|\hat f(n)|$ is finite, $f$ has $k$ continuous derivatives. Between the two there is a gap of a little more than one half in the exponent, and a function that lives in it. A function is smooth of all orders exactly if its shares fall faster than every power.
+    opening: >-
+      Add up $\sin(2\pi kx)$ and add up $\cos(2\pi kx)$, each time with the weights $1,\frac12,\frac13,\frac14,\dots$ The same waves in the same amounts, only shifted. The first sum stays below $1.86$ however far one goes, at every $x$. The second grows beyond all bounds at $x=0$. So the amounts alone do not say how large a sum is. What do they say?
+    able:
+      - compute the shares of a derivative
+      - tell from the rate of the shares how often a function can be differentiated, with the loss that this costs
+      - recognise a jump and a corner by the shares they leave
+      - find sums like $1+\frac14+\frac19+\cdots$ from one function
+      - give a function whose shares fall faster than $\frac1n$ and that has no continuous derivative
+    needs:
+      fourier-series/why-coefficients-determine-function: The shares determine the function, and the squares add up.
+      exchange/limit-and-slope: When a series may be differentiated term by term.
+      riemann-integral/what-can-calculated: Integration by parts.
+    helps:
+      series/which-tests-decide: The sums of $\frac1n$ and of $\frac1{n^2}$, and blocks of doubling length.
+    atoms: [ana.fourier.smooth, ana.waves.smooth-converse, ana.fourier-pointwise.absolutely]
+    shows:
+      proofs: [ana.fourier.smooth.proof, ana.waves.smooth-converse.proof, ana.fourier-pointwise.absolutely.proof]
+      refutes: [ana.waves.false-smooth]
+    leads:
+      fourier-series/why-is-the-circle-best: The derivative has become a factor, and inequalities between a function and its slope become inequalities between whole numbers.
+      fourier-converge/what-happens-at-a-jump: A function with a jump, whose shares fall only like $\frac1n$.
+      continuation/why-has-zeta-function-symmetry: The sums of $\frac1{n^2}$ and $\frac1{n^4}$ are values of one function, and waves show its symmetry.
+    note: >-
+      The bound $1.86$ is that of the first arch; it belongs to the next inquiry and is only quoted here. The parabola $x(1-x)$ gives $\frac{\pi^2}6$ and $\frac{\pi^4}{90}$ ([[x.ana.fourier.zeta]]). The wrong turn: $n\hat f(n)\to0$, so $f$ has a continuous derivative. The witness has waves only at the frequencies $2^j$ with the weight $\frac{2^{-j}}{\sqrt j}$; if it had a continuous derivative, the squares $\frac1j$ would have a finite sum. The proof of Bernstein's condition compares $f$ with its own shift, block by block. State it as the sharpening, and
+      say that the exponent one half itself is not enough, without proof. Pictures: the shares of a saw, of a parabola and of a smooth bump, on a double logarithmic scale.
+
+  - id: why-is-the-circle-best
+    question: Why does a circle enclose the largest area?
+    role: spine
+    answer: >-
+      Because $n^2\ge n$ for every whole number. A closed curve is a periodic function with values in the plane, so it is a sum of circular motions, one for each frequency $n$, with radius $|c_n|$. The square of its length is $4\pi^2\sum n^2|c_n|^2$ if it is run through with constant speed, and the area is $\pi\sum n|c_n|^2$. So $L^2-4\pi A$ is a sum of terms that are not negative. It is $0$ only if the frequencies $0$ and $1$ are alone, and that is a circle.
+    opening: >-
+      Here is a proof that the circle encloses more than any other curve of the same length. Every closed curve that is not a circle can be improved. So the circle is best. In the same way, $1$ is the largest whole number, because every other whole number $n>1$ can be improved, to $n^2$. What is missing?
+    able:
+      - find the mistake in a proof that only shows how to improve
+      - read a closed curve as a sum of circular motions
+      - derive an inequality between integrals from one between whole numbers, and say when equality holds
+      - transfer the argument to polygons
+    needs:
+      fourier-series/what-smoothness-coefficients: The shares of a derivative.
+      fourier-series/why-coefficients-determine-function: Parseval's identity, and equality from equal shares.
+    helps:
+      line-gaps/how-many-ways-can-one: When there is a best among infinitely many.
+    atoms: [ana.fourier.wirtinger, ana.fourier.isoperimetric]
+    shows:
+      proofs: [ana.fourier.wirtinger.proof, ana.fourier.isoperimetric.proof]
+    leads:
+      isoperimetric/why-circle: Other proofs of the same inequality.
+      heat-wave/how-string-sound: The slowest wave that fits into a string is the one we hear.
+      duality-ab/how-many-characters-has-finite: A polygon is a function on finitely many points, and its waves are the finite ones.
+    note: >-
+      The area is $\frac12\int\operatorname{Im}(\bar zz')$, and for a curve without crossings that runs counterclockwise it is the area enclosed: a case of Green's theorem, quoted. With crossings it counts with signs. The reader must see that no best curve is assumed to exist. Constant speed is no loss for curves with a continuous derivative that is never $0$; say so. Wirtinger's inequality comes first, since it is the same thought with $n^2\ge1$ and needs mean $0$. Problem: [[x.ana.waves.polygon]], the inequality for polygons with
+      $\sin\frac{\pi j}n\sin\frac{\pi(j-1)}n\ge0$. Pictures: a curve as a sum of turning arrows, with the excess $(n^2-n)|c_n|^2$ of each; a dented curve and its improvement.
+
+  - id: what-can-built-from-waves
+    question: What happens if each wave fades at its own rate?
+    role: spine
+    answer: >-
+      Warm a ring here and there and leave it alone. Then the wave of frequency $n$ fades like $e^{-4\pi^2n^2t}$. So each wave can be followed by itself, and the temperature at a later time is the sum. Because fast waves fade so quickly, the ring is smooth at once, however rough it was. That the sum comes back to the beginning for $t\to0$ cannot be read off from the waves; it follows because the highest temperature never rises. In the same way the values on the edge of a disc spread inwards, with the
+      factor $r^{|n|}$ for each wave.
+    opening: >-
+      A ring is warmed in the pattern of a wave with one crest, and on top of it lies a fine pattern with ten crests. While the large wave sinks to one half, the fine one sinks to $\frac1{2^{100}}$ of its height. Nothing of it is left that any thermometer could show.
+    able:
+      - solve the heat equation on a ring for given waves, and predict which wave is seen last
+      - explain why the solution is smooth for $t>0$ and why its continuity at $t=0$ needs another argument
+      - use the maximum principle to show that there is only one solution
+      - write the harmonic function with given values on a circle as an average with positive weights
+    needs:
+      fourier-series/what-smoothness-coefficients: Shares that fall fast allow every derivative.
+      fourier-series/why-coefficients-determine-function: Sums of waves come uniformly close to each continuous function.
+      exchange/limit-and-slope: When a series may be differentiated term by term.
+    helps:
+      operators/maps-as-points: An equation $x'=Ax$ is solved by $e^{tA}$. Here $A$ is the second derivative, and it is not bounded.
+      holomorphic/what-circle-know-about-inside: The values on a circle determine those inside.
+    atoms: [ana.fourier.heat, ana.fourier.disc]
+    shows:
+      proofs: [ana.fourier.heat.proof, ana.fourier.disc.proof]
+    leads:
+      heat-wave/how-heat-spread: Heat on a line, and why it is felt everywhere at once.
+      heat-wave/what-boundary-know-about-inside: Functions whose value is the average of the values around, in other regions than the disc.
+      chains/how-long-take: A walk on a ring of finitely many places forgets its start, wave by wave, each at its own rate.
+    note: >-
+      Derive the factors before the theorem: put a single wave with a changing height into the equation. The wrong turn: let $t\to0$ in each term. The bound that allowed it is lost at $t=0$, and the series of $f$ itself need not converge. The repair is a general one: show a bound that holds for all $f$ (here from the maximum principle), and approximate $f$ by sums of finitely many waves. Problem: [[x.ana.waves.hottest-point]]. The disc is the second half and shorter; its weight is positive, like that of the averages. Pictures: the bars
+      of the shares beside the profile at three times; the weight of Poisson for three radii.

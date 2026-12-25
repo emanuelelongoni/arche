@@ -1,0 +1,30 @@
+id: x.ana.waves.hottest-point.solution
+kind: solution
+cluster: ana-waves
+status: draft
+title: The slowest wave is seen last
+gist: Magnify the picture so that the slowest wave keeps its height.
+body: |-
+  *The answer*
+
+  Let $\hat f(1)=\rho e^{i\varphi}$ with $\rho>0$. The place is $-\frac\varphi{2\pi}$ modulo $1$: the distance of $x_t$ from the nearest number $m-\frac\varphi{2\pi}$ with an integer $m$ tends to $0$.
+
+  *The argument*
+
+  *Step 1.* The function $v(x,t)=e^{4\pi^2t}\bigl(u(x,t)-\hat f(0)\bigr)$ tends to $2\rho\cos(2\pi x+\varphi)$ for $t\to\infty$, uniformly in $x$. As $f$ is real, $\hat f(-1)=\rho e^{-i\varphi}$, and the terms of $u$ with $n=\pm1$ give this function. The others contribute to $v$ at most $2\max|f|\sum_{n\ge2}e^{-4\pi^2(n^2-1)t}$. For $t\ge1$ this is at most $2\max|f|\,e^{-4\pi^2t}\sum_{n\ge2}e^{-4\pi^2(n^2-2)}$, which tends to $0$.
+
+  *Step 2.* The claim holds. The point $x_t$ is also a largest value of $v(\cdot,t)$. If $v(\cdot,t)$ differs from $2\rho\cos(2\pi x+\varphi)$ by at most $\varepsilon$, then $2\rho\cos(2\pi x_t+\varphi)\ge2\rho-2\varepsilon$. So $\cos(2\pi x_t+\varphi)\to1$, and $2\pi x_t+\varphi$ comes close to the multiples of $2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.waves.hottest-point
+requires:
+- atom: ana.fourier.heat
+  capability: apply
+  reason: The formula for the solution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

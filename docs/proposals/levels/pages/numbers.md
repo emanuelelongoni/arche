@@ -279,7 +279,7 @@ Equations of degree two and what follows.
 3. **What about three?** 3 atoms.
    - *Needs, traced:* [Do local solutions fit together?](#hasse) · [What do all places together know?](#hasse) · [When does an approximate root become a root?](#hasse)
 4. **In how many ways?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [Which identities follow from a small space?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
+   - *Needs, traced:* [Why has the zeta function a symmetry?](analysis.md#continuation) · [Where can such a function be largest?](analysis.md#holomorphic) · [Which identities follow from a small space?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 
 <a id="binary-forms"></a>
 
@@ -332,7 +332,7 @@ How well can a fraction imitate an irrational number?
 
 1. **Do they come near every place?** 5 atoms.
 2. **How is evenness tested?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Can a function hide from all waves?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
 3. **How even can points be?** *(tangent)* 3 atoms.
 
 ## The primes
@@ -371,14 +371,14 @@ How many, how far apart, and in which classes.
 3. **Can it be done without complex numbers?** *(tangent)* 3 atoms.
    - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does Möbius undo?](#arithmetic-functions) · [How many are there up to $x$?](#primes-first)
 4. **What does the best known remainder say?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does complex differentiability say about directions?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
+   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [When does a round trip cost nothing?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
 
 <a id="progressions"></a>
 
 ### How are the primes shared among the classes?
 
 1. **What is a character for?** 3 atoms.
-   - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
+   - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
 2. **Why is there no zero at one?** 3 atoms.
    - *Needs, traced:* [How does one measure the angle along a path?](topology.md#loops-first) · [How many are there up to $x$?](#primes-first) · [What is a character for?](#progressions)
 
@@ -391,7 +391,7 @@ How many, how far apart, and in which classes.
 2. **How is a better sieve chosen?** 3 atoms.
    - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What do many moduli say at once?](#sieves)
 3. **What do many moduli say at once?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why is there no zero at one?](#progressions)
+   - *Needs, traced:* [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why is there no zero at one?](#progressions)
 
 <a id="additive"></a>
 
@@ -510,11 +510,11 @@ Cubic curves and functions with many symmetries.
 ### What do the coefficients of a modular form count?
 
 1. **What are all modular forms?** 5 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation)
 2. **Which identities follow from a small space?** 4 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [Where can such a function be largest?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 3. **What do lattices have to do with it?** 3 atoms.
-   - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
+   - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
 4. **Which forms have multiplicative coefficients?** 3 atoms.
    - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic) · [What are all modular forms?](#modular-forms) · [Which identities follow from a small space?](#modular-forms) · [What does the zeta function know?](#pnt) · [What do commuting operators share?](linear.md#several)
 

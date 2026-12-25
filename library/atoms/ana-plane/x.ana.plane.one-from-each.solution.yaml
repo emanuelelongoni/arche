@@ -1,0 +1,28 @@
+id: x.ana.plane.one-from-each.solution
+kind: solution
+cluster: ana-plane
+status: draft
+title: Both slopes are one number
+gist: A function of one coordinate that equals a function of the other does not change.
+body: |-
+  *The answer*
+
+  Exactly the functions $f(z)=az+b$ with real $a$ and complex $b$.
+
+  *The argument*
+
+  These functions have the form: $f(x+iy)=(ax+\operatorname{Re}b)+i(ay+\operatorname{Im}b)$. Conversely let $f$ have the form. By [[ana.complex.cauchy-riemann]] $u'(x)=v'(y)$ for all $x+iy\in D$. Let $x_0+iy_0$ be the centre of $D$. For $x+iy\in D$ also $x+iy_0$ and $x_0+iy_0$ lie in $D$. So $u'(x)=v'(y_0)=u'(x_0)$. So $u'$ has one value $a$ on the interval of all first coordinates, and $v'$ has the same value $a$. Hence $u(x)=ax+c$ and $v(y)=ay+d$, and $f(z)=az+c+id$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.plane.one-from-each
+requires:
+- atom: ana.complex.cauchy-riemann
+  capability: apply
+  reason: The slope of the one part equals that of the other.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

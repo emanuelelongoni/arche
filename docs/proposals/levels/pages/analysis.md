@@ -656,7 +656,7 @@ Values, each counted as long as it lasts. If a quantity changes all the time, on
 2. **How close is almost everywhere to everywhere?** 4 atoms.
    - *Needs, traced:* [How bad can a function be?](#continuity) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What is length for a complicated set?](#measure)
 3. **May one integrate in either order?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [What does convexity give for nothing?](#inequalities-ana) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
+   - *Needs, traced:* [Can a function hide from all waves?](#fourier-series) · [What does convexity give for nothing?](#inequalities-ana) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
 
 <a id="averages"></a>
 
@@ -675,25 +675,107 @@ The third channel.
 
 ### Why does one complex derivative on an open set give all the others?
 
-1. **What does complex differentiability say about directions?** 4 atoms.
-   - *Needs, traced:* [What does a power series do at its border?](#series) · [How can one see whether an infinite sum has a value?](#series)
-2. **What does a circle know about its inside?** 5 atoms.
-   - *Needs, traced:* [Why is uniform convergence the right notion?](#function-limits) · [What does complex differentiability say about directions?](#holomorphic)
-3. **How rigid is such a function?** 5 atoms.
-   - *Needs, traced:* [What does a circle know about its inside?](#holomorphic)
+Because a complex derivative forbids every distortion, and this makes walks round a loop cost nothing. A map of the plane that is differentiable for complex steps follows, near each point, a turn with a stretch and never a squeeze. So its integral round a small triangle is far smaller than the triangle, and adding up triangles one finds $0$. Then the value at the centre of a circle is the average of the values on the circle, every other value inside is a weighted average, and the weights depend on the point through $\frac1{w-z}$ only. This can be differentiated as often as one likes, so the function can be, too. Such functions are rigid. Little of one of them decides the whole, and its absolute value has no peaks.
+
+*What belongs here.* A reading belongs if its theorems hold for every function with a complex derivative at each point of an open set of the plane and need nothing but discs and triangles. What a loop round a hole picks up is asked in *What does an integral round a loop pick up?* Continuation along paths, functions with given zeros, and maps of whole regions have inquiries of their own.
+
+1. **What does complex differentiability say about directions?** 3 atoms.
+   - *Answer:* That they are all treated alike. Near a point a map of the plane with a derivative follows $h\mapsto ah+b\bar h$ with two complex numbers $a$ and $b$. The first part turns and stretches, the second reflects as well. Together they press a circle into an ellipse. A complex derivative exists when there is no second part, and then small circles stay nearly round and angles are kept wherever the derivative is not $0$. Sums of powers have it.
+   - *Opening:* Square every point of the plane. The line of all $1+iy$ becomes a parabola, and so does the line of all $x+i$. The two lines cross at a right angle in $1+i$. So do the two parabolas in $2i$. But they cross a second time, in $-2i$, again at a right angle, and there the two lines were far apart. Is this luck?
+   - *Afterwards the reader can* write any real linear map of the plane as $ah+b\bar h$ and read off whether it is complex linear
+   - *Afterwards the reader can* decide where a formula in $x$ and $y$, or in $z$ and $\bar z$, has a complex derivative
+   - *Afterwards the reader can* explain why the two equations between partial derivatives are not enough at a single point
+   - *Afterwards the reader can* say which angles a holomorphic function keeps, and what happens where its derivative is $0$
+   - *Afterwards the reader can* differentiate a power series inside its disc
+   - *Needs* [What takes the place of the slope?](#best-linear): A derivative is the linear map that a map follows near a point.
+   - *Needs* [Is it enough to know how a map changes along the axes?](#best-linear): Partial derivatives, and why they may exist without a derivative.
+   - *Needs* [What does a power series do at its border?](#series): A power series converges inside a disc.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): Multiplication by $i$ is a quarter turn, and $e^{it}$ is a turn by $t$.
+   - *Helped by* [What does an eigenvalue depend on?](linear.md#invariant): The quarter turn and the number $i$.
+   - *Leads to* [When does a round trip cost nothing?](#holomorphic): The part with $\bar h$ comes back as the area that a loop encloses.
+   - *Leads to* [Why can every simply connected region become a disc?](#conformal): Which regions can be carried onto each other without squeezing small circles?
+   - *Leads to* [What does an orthogonal map look like?](linear.md#spectral): A real matrix that commutes with the quarter turn is a turn with a stretch, or $0$.
+   - *Leads to* [Why are holes filled automatically?](#several-complex): The same condition in two complex variables.
+   - *For the writer:* The opening is explained by $(-z)^2=z^2$: the point $-1+i$ on the second line and the point $1-i$ on the first have the same square, and the image of the second line near $-1+i$ is that of the line of all $x-i$ near $1-i$, which does cross the first. Give both, the calculation and the reason. The number $a$ is $\frac12(A(1)-iA(i))$ and $b=\frac12(A(1)+iA(i))$. Half axes of the ellipse are $|a|+|b|$ and $\bigl||a|-|b|\bigr|$. The wrong turn is to check the two axes only: [[ana.plane.false-axes]]. Say that a complex derivative at one point is worth little ($|z|^2$ has one at $0$ only), so the condition is asked on an open set. The estimate for power series is that of the atom; the reader has differentiated real series term by term, but there the proof went through real intervals, so say why it must be done again. Problem: which holomorphic functions have the form $u(x)+iv(y)$? Pictures: the two families of parabolas; a small circle and its ellipse as the sum of two arrows that turn against each other.
+2. **When does a round trip cost nothing?** 3 atoms.
+   - *Answer:* Along a path one can add up the values of a function, each multiplied by the step. If the function is the derivative of another one, only the two ends count, and a round trip gives $0$. Conversely, if every triangle gives $0$, the function is a derivative on the disc. A complex derivative on an open set is enough for the triangles: cut one into four again and again and follow the worst part. It shrinks to a point, and near a point the function is almost $c+az$, which costs nothing.
+   - *Opening:* Walk round the triangle with the corners $0$, $4$ and $3i$. At each step multiply the step by the place where you are, and add everything up. The result is $0$. Now multiply each step by the mirror image $\bar z$ of the place instead. The result is $12i$. The triangle has the area $6$. With another triangle, somewhere else, one again finds $2i$ times the area.
+   - *Afterwards the reader can* compute an integral along a path from the definition or from an antiderivative
+   - *Afterwards the reader can* bound such an integral by the length of the path
+   - *Afterwards the reader can* explain what the integral of $\bar z$ measures, and why its value does not depend on where the triangle lies
+   - *Afterwards the reader can* prove that a holomorphic function has the integral $0$ round each triangle, without assuming that the derivative is continuous
+   - *Afterwards the reader can* say why $\frac1z$ has antiderivatives on small discs and none on the plane without $0$
+   - *Needs* [What does complex differentiability say about directions?](#holomorphic): Near a point such a function is $c+ah$ up to a small error.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral, and how it is found from an antiderivative.
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): Closed sets that shrink to nothing have a common point.
+   - *Helped by* [How far apart can two maps with the same derivative be?](#best-linear): Two antiderivatives on a disc differ by a constant.
+   - *Leads to* [What does a circle know about its inside?](#holomorphic): On a circle round a point one can now compute what $\frac{f(w)}{w-z}$ gives.
+   - *Leads to* [How can an integral take only whole numbers as values?](#residues): Round trips past a hole cost whole multiples of one number.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): Whether every loop costs nothing depends on the holes of the region.
+   - *For the writer:* The wrong turn: cut the triangle into very many small ones and say that each has a very small error. How small the parts must be depends on the point, and no reason is given that one size serves for all. Following one worst part needs the derivative at one point only. The idea returns: a quantity that is additive for triangles and at every point small compared with the area is $0$. Show the theorem without the exceptional point $p$ first; the next page needs the exceptional point and may take it from the atom, so end this page with it as a drill or a pause: a triangle with $p$ in it is cut into many, and only the few at $p$ can have a value. Problem: all continuous functions on a disc whose integral round every triangle, run through counterclockwise, is its area. Pictures: four triangles with arrows that cancel; the nest of triangles.
+3. **What does a circle know about its inside?** 4 atoms.
+   - *Answer:* Everything. The value at the centre is the average of the values on the circle. For another point inside, the values are weighted by $\frac{w}{w-z}$, and this is Cauchy's formula. The point $z$ stands only in the weight, and the weight is a geometric series in $z$. So the function is the sum of a power series in every disc that fits into its open set. It has derivatives of all orders, although only one was asked for. And a uniform limit of such functions is one again.
+   - *Opening:* Take $z^3-2z+5$ at the four points $1,i,-1,-i$. The values are $4$, $5-3i$, $6$, $5+3i$. Their average is $5$, and $5$ is the value at the centre. Try it with other polynomials of degree at most $3$, or for degree $10$ with eleven points that divide the circle evenly. It never fails. So a few points on a circle know what happens in the middle.
+   - *Afterwards the reader can* compute the value at a point inside from the values on the circle
+   - *Afterwards the reader can* derive the power series and bound its coefficients
+   - *Afterwards the reader can* say in which disc a series must converge without looking at its coefficients
+   - *Afterwards the reader can* tell which functions on a circle are not the border of a holomorphic function
+   - *Afterwards the reader can* show that a uniform limit of holomorphic functions is holomorphic, and explain why this fails on the line
+   - *Needs* [When does a round trip cost nothing?](#holomorphic): Triangles and closed paths in a disc cost nothing.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): Integrals pass to a uniform limit.
+   - *Helped by* [How well does a polynomial follow a function?](#derivative-first): On the line a function can have all derivatives and still not be the sum of its series.
+   - *Helped by* [Why has a cyclic group one subgroup for each divisor?](groups.md#cyclic): The points that divide the circle evenly are a cyclic group.
+   - *Leads to* [How much of such a function decides all of it?](#holomorphic): A function that is a power series near each point cannot be changed in one place only.
+   - *Leads to* [How much of each wave is in a function?](#fourier-series): On a circle the terms $z^n$ are the pure waves, and the coefficients of the power series are their shares.
+   - *Leads to* [What happens near a hole?](#residues): What if the function is not defined at one point inside?
+   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): How fast a counting sequence grows can often be read off from the nearest point at which its function breaks down.
+   - *For the writer:* Begin with polynomials: for degree less than $n$ the values at the $n$-th roots of unity give all values, with the weight $\frac{1-z^n}{1-z/\omega}$. As $n$ grows the weight tends to $\frac{w}{w-z}$ and the average to an integral. This finds the formula. The proof for all holomorphic functions is that of the atom. The wrong turn: so any values on the circle give a function inside. The formula always gives a holomorphic function, but its values near the border need not be the given ones: for $\bar w$ it gives $0$. The proof of the formula uses the triangle theorem with one exceptional point. Say that the radius of convergence is now visible: $\frac1{1+x^2}$ has a series only up to $1$, and the line does not show why. Pictures: the weights on the circle for the centre and for a point near the border.
+4. **How much of such a function decides all of it?** 3 atoms.
+   - *Answer:* Very little. If a holomorphic function on a connected open set is known at infinitely many points that crowd at a point of the set, it is known everywhere. For near each point it is either $0$ or $(z-a)^m$ times something that is not $0$ there, so its zeros stand apart. And a holomorphic function on the whole plane that stays bounded is constant. On the line none of this is true.
+   - *Opening:* Is there a function near $0$ that takes the value $2^{-n}$ at $\frac1n$ for every $n$? On the line it is easy to give a very smooth one: $2^{-1/x}$ for $x>0$, and $0$ for the other $x$. It has derivatives of all orders. Among the functions with a complex derivative near $0$ there is none.
+   - *Afterwards the reader can* find the order of a zero and take out the factor
+   - *Afterwards the reader can* use the identity theorem to carry a formula from the line to the plane
+   - *Afterwards the reader can* check whether points crowd inside the set or only at its edge
+   - *Afterwards the reader can* prove that bounded functions on the whole plane are constant, in two ways
+   - *Afterwards the reader can* show that a condition on a function leaves only a short list
+   - *Needs* [What does a circle know about its inside?](#holomorphic): Near each point the function is a power series, and circles bound its coefficients.
+   - *Needs* [Which sets lie all around a point?](topology.md#without-distance): Open sets.
+   - *Helped by* [What is the length of a vector if a subspace counts as zero?](#operators): A statement that holds up to a subspace.
+   - *Helped by* [How far apart can two maps with the same derivative be?](#best-linear): What a connected open set is, and how agreement spreads in it.
+   - *Leads to* [Where can such a function be largest?](#holomorphic): The zeros are where the landscape of $|f|$ touches the ground.
+   - *Leads to* [When do two paths continue a function to the same value?](#continuation): If one disc decides everything, how far can one go from it?
+   - *Leads to* [What does double periodicity force?](#elliptic-functions): A function that repeats in two directions and is holomorphic everywhere is constant.
+   - *Leads to* [What is a prime, and what is only irreducible?](rings.md#unique-factorisation): The holomorphic functions that vanish at $a$ are the multiples of $z-a$, as with polynomials.
+   - *For the writer:* The function $2^{-1/x}$: all derivatives at $0$ are $0$, which the reader knows for $e^{-1/x}$ or $e^{-1/x^2}$. If $f(\frac1n)=2^{-n}$ near $0$, then $f(0)=0$, the order $m$ is finite, and $|f(\frac1n)|\ge cn^{-m}$ for large $n$. The wrong turn: infinitely many zeros are enough. $\sin\frac\pi z$ vanishes at all $\frac1n$, and they crowd at $0$, where the function is not defined. In Liouville's theorem the proof with two large discs is the one to draw; with circles instead of discs it fails, because two different circles have at most two points in common. Problem: for which $\alpha,\beta$ is there a holomorphic function on the plane with $f(z+1)=f(z)+\alpha$ and $f(z+i)=f(z)+\beta$?
+5. **Where can such a function be largest?** 4 atoms.
+   - *Answer:* Nowhere inside, unless it is constant. Think of $|f|$ as the height of a landscape. The value at a point is the average over each small circle, so no point is a peak. More is true: near each of its values the function takes all others. And the same thought for $\frac1f$ says that the only hollows are zeros. For a polynomial this gives a root, since far away the landscape rises on all sides. For a function from the disc to itself that keeps the centre it says that no point moves outwards, and so the symmetries of the disc are known.
+   - *Opening:* Put any number of pins on the edge of a round table of radius $1$, as you like, several in one hole if you wish. For a point of the table multiply its distances to all pins. In the centre the product is $1$. Can you place the pins so that the product is at most $1$ on the whole edge? You cannot. For every arrangement there is a point on the edge where it is at least $2$.
+   - *Afterwards the reader can* use the average over a circle to exclude a largest value
+   - *Afterwards the reader can* prove that every polynomial that is not constant has a root, and say what the landscape has to do with it
+   - *Afterwards the reader can* explain why $|f|$ can have a least value and where it must be
+   - *Afterwards the reader can* apply Schwarz's lemma, after moving points to the centre
+   - *Afterwards the reader can* describe all symmetries of the disc
+   - *Needs* [What does a circle know about its inside?](#holomorphic): The value in the centre is the average over the circle.
+   - *Needs* [How much of such a function decides all of it?](#holomorphic): Zeros stand apart, and one can divide by $z$ at a zero in $0$.
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): On a closed disc a continuous function has a largest value.
+   - *Leads to* [Why can every simply connected region become a disc?](#conformal): The disc is the shape onto which other regions are carried, and its symmetries say in how many ways.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): Over the complex numbers every operator on a space of finite dimension that is not $0$ has an eigenvalue, because its characteristic polynomial has a root.
+   - *Leads to* [Is every transitive action an action on cosets?](groups.md#coset-actions): The symmetries of the disc carry every point to every other, and those that keep the centre are the rotations. So the points of the disc are the cosets of the rotations.
+   - *Leads to* [How many zeros can a bounded function have?](#zeros): How many zeros may a function on the disc have if it stays below $1$?
+   - *For the writer:* The pins: [[x.ana.plane.far-value]], by averaging over the solutions of $z^n=p(0)$. Give it at the end; the maximum principle first gives a value above $1$, unless the polynomial is constant. The wrong turn: the average excludes a hollow as well. It excludes a least value of $|f|$ only where $f\ne0$, because one must divide; and this turns into the proof of the fundamental theorem. Show the way down as a picture. That the page needs a least value on a large disc is compactness. Keep the other proofs of the theorem to one margin note with a link to the comparison. Problem: a holomorphic map of the disc into itself with two fixed points is the identity. Pictures: the landscape of a polynomial of degree $3$ by contour lines, pits at the roots and passes at the zeros of the derivative; a point and where Schwarz's lemma lets it go.
 
 <a id="residues"></a>
 
 ### What does an integral round a loop pick up?
 
 1. **What happens near a hole?** 2 atoms.
-   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
+   - *Needs, traced:* [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
 2. **How does an integral count zeros?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [What happens near a hole?](#residues)
+   - *Needs, traced:* [Why is no value skipped?](#continuity) · [How much of such a function decides all of it?](#holomorphic) · [What happens near a hole?](#residues)
 3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
 4. **How can an integral take only whole numbers as values?** *(bridge)* 6 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How much of such a function decides all of it?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
    - Joins: [What does a loop remember after it is deformed?](topology.md#loops-first) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [Which operators on a Hilbert space have enough eigenvectors?](#compact-operators)
 
 <a id="continuation"></a>
@@ -704,37 +786,37 @@ The third channel.
    - *Needs, traced:* [What does a circle know about its inside?](#holomorphic)
 2. **What is the Gamma function?** 5 atoms.
 3. **Why has the zeta function a symmetry?** 3 atoms.
-   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [What do the shares know about smoothness?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [Which areas can be calculated?](#riemann-integral)
 4. **Can a holomorphic function be imitated by polynomials?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What happens near a hole?](#residues)
+   - *Needs, traced:* [When does a round trip cost nothing?](#holomorphic) · [What happens near a hole?](#residues)
 5. **When do two paths continue a function to the same value?** 1 atoms.
-   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [Why do loops form a group?](topology.md#loops-first)
+   - *Needs, traced:* [How much of such a function decides all of it?](#holomorphic) · [Why do loops form a group?](topology.md#loops-first)
 
 <a id="conformal"></a>
 
 ### When can one region be carried onto another without changing angles?
 
 1. **When do families of functions have limits?** 3 atoms.
-   - *Needs, traced:* [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [How does an integral count zeros?](#residues)
+   - *Needs, traced:* [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [Where can such a function be largest?](#holomorphic) · [How does an integral count zeros?](#residues)
 2. **Why can every simply connected region become a disc?** 2 atoms.
-   - *Needs, traced:* [When do families of functions have limits?](#conformal) · [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic)
+   - *Needs, traced:* [When do families of functions have limits?](#conformal) · [What do functions with given zeros and poles look like?](#continuation) · [Where can such a function be largest?](#holomorphic)
 3. **What can a function omit?** 3 atoms.
    - *Needs, traced:* [When do families of functions have limits?](#conformal) · [What do functions with given zeros and poles look like?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [How does an integral count zeros?](#residues)
 4. **How distorted can the image of a disc be?** 7 atoms.
-   - *Needs, traced:* [When do families of functions have limits?](#conformal) · [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
+   - *Needs, traced:* [When do families of functions have limits?](#conformal) · [What does a circle know about its inside?](#holomorphic) · [Where can such a function be largest?](#holomorphic)
 5. **How are all injective functions grown?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [How distorted can the image of a disc be?](#conformal) · [When do families of functions have limits?](#conformal) · [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
+   - *Needs, traced:* [How distorted can the image of a disc be?](#conformal) · [When do families of functions have limits?](#conformal) · [What does a circle know about its inside?](#holomorphic) · [Where can such a function be largest?](#holomorphic)
 
 <a id="zeros"></a>
 
 ### What do the zeros of a function say about it as a whole?
 
 1. **How many zeros can a bounded function have?** 4 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What are the three theorems?](#limit-integral)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [Where can such a function be largest?](#holomorphic) · [What are the three theorems?](#limit-integral)
 2. **How does a function in the disc factor?** 4 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [Are there enough continuous linear measurements?](#banach) · [What does convergence of laws mean?](probability.md#bell) · [What do functions with given zeros and poles look like?](#continuation) · [What can be built from waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How many zeros can a bounded function have?](#zeros)
+   - *Needs, traced:* [What do small averages say?](#averages) · [Are there enough continuous linear measurements?](#banach) · [What does convergence of laws mean?](probability.md#bell) · [What do functions with given zeros and poles look like?](#continuation) · [What happens if each wave fades at its own rate?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How many zeros can a bounded function have?](#zeros)
 3. **What do boundary values allow?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic) · [How does a function in the disc factor?](#zeros) · [How many zeros can a bounded function have?](#zeros)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What do functions with given zeros and poles look like?](#continuation) · [Where can such a function be largest?](#holomorphic) · [How does a function in the disc factor?](#zeros) · [How many zeros can a bounded function have?](#zeros)
 4. **How much of an entire function do its zeros and its growth decide?** 1 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [How many zeros can a bounded function have?](#zeros)
 
@@ -745,14 +827,14 @@ The third channel.
 1. **Why are holes filled automatically?** 3 atoms.
    - *Needs, traced:* [What does a circle know about its inside?](#holomorphic) · [What does complex differentiability say about directions?](#holomorphic)
 2. **What is known from the linear part?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [How does an integral count zeros?](#residues) · [What happens near a hole?](#residues) · [Why are holes filled automatically?](#several-complex)
+   - *Needs, traced:* [What does a circle know about its inside?](#holomorphic) · [Where can such a function be largest?](#holomorphic) · [How does an integral count zeros?](#residues) · [What happens near a hole?](#residues) · [Why are holes filled automatically?](#several-complex)
 
 <a id="elliptic-functions"></a>
 
 ### Which functions repeat in two directions?
 
 1. **What does double periodicity force?** 5 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What does a circle know about its inside?](#holomorphic)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation)
 2. **How did Gauss compute a length with two means?** *(bridge)* 1 atoms.
    - *Needs, traced:* [What does convexity give for nothing?](#inequalities-ana)
 
@@ -764,24 +846,107 @@ Taking a function apart into frequencies.
 
 ### Of which pure waves is a function made?
 
-1. **Why do the coefficients determine the function?** 5 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity)
-2. **What does smoothness do to coefficients?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [Which areas can be calculated?](#riemann-integral)
-3. **What can be built from waves?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity) · [What does smoothness do to coefficients?](#fourier-series) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits)
+Think of a function that repeats after every full round of a circle. Among such functions the waves $e^{2\pi inx}$ are singled out, because a shift changes each of them only by a factor. They are perpendicular to each other, so the share of each wave in a function is found by a shadow, and it does not depend on which other waves one allows. No continuous function hides from all of them: averages of the partial sums give it back. The smoother the function, the smaller are the shares of the fast waves. And whatever commutes with all shifts acts on each wave by itself, so some hard questions about functions become questions about whole numbers.
+
+*What belongs here.* A reading belongs if its theorems hold for continuous periodic functions and can be proved with the integral of continuous functions. When the partial sums themselves come back to the function at a point is asked in *When does a Fourier series give the function back?* The whole line, where the frequencies are no longer whole numbers, belongs to *What becomes of the waves on the whole line?*
+
+1. **How much of each wave is in a function?** 2 atoms.
+   - *Answer:* As much as its shadow in the direction of the wave. The waves $e_n(x)=e^{2\pi inx}$ are perpendicular to each other and have length $1$, if one measures with the integral over a round. So the best approximation by the waves with frequencies up to $N$ takes from each wave the share $\hat f(n)$, the average of $f(x)e^{-2\pi inx}$. If one allows more waves later, the shares found before stay as they are. The squares of all shares together have a sum of at most the mean square of $f$. And why these waves? They are the only continuous functions, up to factors, that every shift merely multiplies by a number.
+   - *Opening:* Which constant is closest to $x^2$ between $-1$ and $1$, in the mean square? It is $\frac13$. Now allow $a+bx+cx^2$. The best one is $x^2$ itself, and the constant part has dropped to $0$. Who allows more must begin again. With waves this never happens.
+   - *Afterwards the reader can* compute the shares of simple functions, and see from a symmetry which are $0$
+   - *Afterwards the reader can* find the best approximation by given waves and its error
+   - *Afterwards the reader can* explain why later waves do not change the earlier shares, and what is special about the waves here
+   - *Afterwards the reader can* say what the sum of squares shows and what it does not show
+   - *Afterwards the reader can* find all functions that a given shift, or every shift, multiplies by a number
+   - *Needs* [How is the shadow of a vector computed?](linear.md#nearest): The nearest point of a subspace, and an orthonormal basis.
+   - *Needs* [What does positivity add?](linear.md#nearest): The length that belongs to a positive form, and the inequality of Cauchy and Schwarz.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integrals of continuous functions, and integration by parts.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): $e^{it}$ is a turn by $t$.
+   - *Helped by* [Which lines does a map keep?](linear.md#invariant): A wave is an eigenvector of every shift.
+   - *Helped by* [Which maps keep distances?](geometry.md#plane-motions): Shifts of the circle.
+   - *Leads to* [Can a function hide from all waves?](#fourier-series): The squares of the shares may add up to less than the mean square. Is something missing?
+   - *Leads to* [What is the same in every Fourier transform?](#fourier-transform): On each commutative group the waves are its homomorphisms to the circle.
+   - *Leads to* [How many characters has a finite abelian group?](groups.md#duality-ab): The same waves for finitely many points on a circle.
+   - *Leads to* [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral): Shifts keep lengths and commute, and they have common eigenvectors.
+   - *For the writer:* The period is $1$, so that a round is $x$ from $0$ to $1$, and the integral over a round is an average. Say once that $f$ has complex values, and that real functions have $\hat f(-n)=\overline{\hat f(n)}$, so that the waves $n$ and $-n$ together are a cosine with a shift. The parabola with Legendre's coefficients is known from the page on Gram and Schmidt; here it is the contrast. The wrong turn is at the end: infinitely many perpendicular directions are surely enough. Leave out $e_1$: all proofs go through word for word, and $e_1$ itself has distance $1$ from every sum of the others. So nothing on this page shows that the waves suffice. Problem: a sum of waves with whole coefficients that is nowhere larger than $1$ in absolute value is $0$ or $\pm e_n$. Pictures: a function and its shadows for growing $N$; the shares as bars.
+2. **Can a function hide from all waves?** 4 atoms.
+   - *Answer:* Not if it is continuous. If all its shares are $0$, it is $0$. The reason is a rule that gives the function back: take the average of the first $N$ partial sums. This is at each point a mean of the values of $f$, with positive weights that crowd at the point as $N$ grows. So the averages come uniformly close to $f$. It follows that two continuous functions with the same shares are equal, that the squares of the shares add up to the whole mean square, and that the partial sums come close to $f$ in the mean.
+   - *Opening:* The function $e^{-s}\sin s$ with $s=x^{1/4}$, for $x\ge0$, is not zero. Multiply it by $x^n$ and integrate from $0$ to infinity. The result is $0$, for $n=0,1,2$ and every other whole number $n\ge0$. So infinitely many measurements can all miss a function. Can that happen with waves?
+   - *Afterwards the reader can* write partial sums and their averages as means with a weight, and compare the two weights
+   - *Afterwards the reader can* prove uniqueness from the averages, and also with a detector that is large near one point
+   - *Afterwards the reader can* use the identity of Parseval to compute sums
+   - *Afterwards the reader can* explain which step from "all shares are $0$" to "the function is $0$" needs a proof
+   - *Afterwards the reader can* bound from below how often a function without slow waves changes its sign
+   - *Needs* [How much of each wave is in a function?](#fourier-series): The shares, the best approximation, and the bound for the squares.
+   - *Needs* [In how many ways can one say that the line has no gaps?](#line-gaps): A continuous function on a circle varies little on all short pieces at once.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): Uniform convergence.
+   - *Helped by* [How far can a divergent series be summed?](#series): Averages of partial sums can converge when the sums do not.
+   - *Helped by* [Do measurements see all of a vector?](#operators): Which measurements see all of a vector?
+   - *Leads to* [What do the shares know about smoothness?](#fourier-series): The shares hold everything about the function. Where in them is its smoothness?
+   - *Leads to* [What does the partial sum see?](#fourier-converge): The averages always come back. And the partial sums themselves?
+   - *Leads to* [How is evenness tested?](numbers.md#spread): To test whether points are spread evenly over a circle it is enough to test the waves.
+   - *Leads to* [Which measurements read off the coordinates?](linear.md#dual): In finite dimension as many independent measurements as coordinates are enough. Here one must ask.
+   - *For the writer:* The integral in the opening: put $x=u^4$. The result is the imaginary part of $4\int_0^\infty u^{4n+3}e^{-(1-i)u}du=\frac{4(4n+3)!}{(1-i)^{4n+4}}$, and $(1-i)^4=-4$ is real. The reader may take the integral from the atom. The wrong turn: all shares are $0$, so the series is $0$, so $f=0$. This assumes that $f$ is the sum of its series, and so far there is only an inequality. The weight of the averages is a square, $F_N(t)=\frac1N\bigl|\sum_{k<N}e_k(t)\bigr|^2$; the weight of the partial sums has negative parts. Do not claim more than that here. The proof by peaks is the second route and gives the sign changes. Pictures: the weights $F_N$ for a few $N$, beside $D_N$; the detector.
+3. **What do the shares know about smoothness?** 3 atoms.
+   - *Answer:* Almost everything. A derivative multiplies the share of the wave $n$ by $2\pi in$. So if $f$ has $k$ continuous derivatives, $n^k\hat f(n)$ tends to $0$, and if the sum of all $|n|^k|\hat f(n)|$ is finite, $f$ has $k$ continuous derivatives. Between the two there is a gap of a little more than one half in the exponent, and a function that lives in it. A function is smooth of all orders exactly if its shares fall faster than every power.
+   - *Opening:* Add up $\sin(2\pi kx)$ and add up $\cos(2\pi kx)$, each time with the weights $1,\frac12,\frac13,\frac14,\dots$ The same waves in the same amounts, only shifted. The first sum stays below $1.86$ however far one goes, at every $x$. The second grows beyond all bounds at $x=0$. So the amounts alone do not say how large a sum is. What do they say?
+   - *Afterwards the reader can* compute the shares of a derivative
+   - *Afterwards the reader can* tell from the rate of the shares how often a function can be differentiated, with the loss that this costs
+   - *Afterwards the reader can* recognise a jump and a corner by the shares they leave
+   - *Afterwards the reader can* find sums like $1+\frac14+\frac19+\cdots$ from one function
+   - *Afterwards the reader can* give a function whose shares fall faster than $\frac1n$ and that has no continuous derivative
+   - *Needs* [Can a function hide from all waves?](#fourier-series): The shares determine the function, and the squares add up.
+   - *Needs* [May one differentiate a limit?](#exchange): When a series may be differentiated term by term.
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integration by parts.
+   - *Helped by* [How can one see whether an infinite sum has a value?](#series): The sums of $\frac1n$ and of $\frac1{n^2}$, and blocks of doubling length.
+   - *Leads to* [Why does a circle enclose the largest area?](#fourier-series): The derivative has become a factor, and inequalities between a function and its slope become inequalities between whole numbers.
+   - *Leads to* [What happens at a jump?](#fourier-converge): A function with a jump, whose shares fall only like $\frac1n$.
+   - *Leads to* [Why has the zeta function a symmetry?](#continuation): The sums of $\frac1{n^2}$ and $\frac1{n^4}$ are values of one function, and waves show its symmetry.
+   - *For the writer:* The bound $1.86$ is that of the first arch; it belongs to the next inquiry and is only quoted here. The parabola $x(1-x)$ gives $\frac{\pi^2}6$ and $\frac{\pi^4}{90}$ ([[x.ana.fourier.zeta]]). The wrong turn: $n\hat f(n)\to0$, so $f$ has a continuous derivative. The witness has waves only at the frequencies $2^j$ with the weight $\frac{2^{-j}}{\sqrt j}$; if it had a continuous derivative, the squares $\frac1j$ would have a finite sum. The proof of Bernstein's condition compares $f$ with its own shift, block by block. State it as the sharpening, and say that the exponent one half itself is not enough, without proof. Pictures: the shares of a saw, of a parabola and of a smooth bump, on a double logarithmic scale.
+4. **Why does a circle enclose the largest area?** 2 atoms.
+   - *Answer:* Because $n^2\ge n$ for every whole number. A closed curve is a periodic function with values in the plane, so it is a sum of circular motions, one for each frequency $n$, with radius $|c_n|$. The square of its length is $4\pi^2\sum n^2|c_n|^2$ if it is run through with constant speed, and the area is $\pi\sum n|c_n|^2$. So $L^2-4\pi A$ is a sum of terms that are not negative. It is $0$ only if the frequencies $0$ and $1$ are alone, and that is a circle.
+   - *Opening:* Here is a proof that the circle encloses more than any other curve of the same length. Every closed curve that is not a circle can be improved. So the circle is best. In the same way, $1$ is the largest whole number, because every other whole number $n>1$ can be improved, to $n^2$. What is missing?
+   - *Afterwards the reader can* find the mistake in a proof that only shows how to improve
+   - *Afterwards the reader can* read a closed curve as a sum of circular motions
+   - *Afterwards the reader can* derive an inequality between integrals from one between whole numbers, and say when equality holds
+   - *Afterwards the reader can* transfer the argument to polygons
+   - *Needs* [What do the shares know about smoothness?](#fourier-series): The shares of a derivative.
+   - *Needs* [Can a function hide from all waves?](#fourier-series): Parseval's identity, and equality from equal shares.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](#line-gaps): When there is a best among infinitely many.
+   - *Leads to* [Why the circle?](geometry.md#isoperimetric): Other proofs of the same inequality.
+   - *Leads to* [How does a string sound?](#heat-wave): The slowest wave that fits into a string is the one we hear.
+   - *Leads to* [How many characters has a finite abelian group?](groups.md#duality-ab): A polygon is a function on finitely many points, and its waves are the finite ones.
+   - *For the writer:* The area is $\frac12\int\operatorname{Im}(\bar zz')$, and for a curve without crossings that runs counterclockwise it is the area enclosed: a case of Green's theorem, quoted. With crossings it counts with signs. The reader must see that no best curve is assumed to exist. Constant speed is no loss for curves with a continuous derivative that is never $0$; say so. Wirtinger's inequality comes first, since it is the same thought with $n^2\ge1$ and needs mean $0$. Problem: [[x.ana.waves.polygon]], the inequality for polygons with $\sin\frac{\pi j}n\sin\frac{\pi(j-1)}n\ge0$. Pictures: a curve as a sum of turning arrows, with the excess $(n^2-n)|c_n|^2$ of each; a dented curve and its improvement.
+5. **What happens if each wave fades at its own rate?** 2 atoms.
+   - *Answer:* Warm a ring here and there and leave it alone. Then the wave of frequency $n$ fades like $e^{-4\pi^2n^2t}$. So each wave can be followed by itself, and the temperature at a later time is the sum. Because fast waves fade so quickly, the ring is smooth at once, however rough it was. That the sum comes back to the beginning for $t\to0$ cannot be read off from the waves; it follows because the highest temperature never rises. In the same way the values on the edge of a disc spread inwards, with the factor $r^{|n|}$ for each wave.
+   - *Opening:* A ring is warmed in the pattern of a wave with one crest, and on top of it lies a fine pattern with ten crests. While the large wave sinks to one half, the fine one sinks to $\frac1{2^{100}}$ of its height. Nothing of it is left that any thermometer could show.
+   - *Afterwards the reader can* solve the heat equation on a ring for given waves, and predict which wave is seen last
+   - *Afterwards the reader can* explain why the solution is smooth for $t>0$ and why its continuity at $t=0$ needs another argument
+   - *Afterwards the reader can* use the maximum principle to show that there is only one solution
+   - *Afterwards the reader can* write the harmonic function with given values on a circle as an average with positive weights
+   - *Needs* [What do the shares know about smoothness?](#fourier-series): Shares that fall fast allow every derivative.
+   - *Needs* [Can a function hide from all waves?](#fourier-series): Sums of waves come uniformly close to each continuous function.
+   - *Needs* [May one differentiate a limit?](#exchange): When a series may be differentiated term by term.
+   - *Helped by* [What can one do in a space whose points are maps?](#operators): An equation $x'=Ax$ is solved by $e^{tA}$. Here $A$ is the second derivative, and it is not bounded.
+   - *Helped by* [What does a circle know about its inside?](#holomorphic): The values on a circle determine those inside.
+   - *Leads to* [How does heat spread?](#heat-wave): Heat on a line, and why it is felt everywhere at once.
+   - *Leads to* [What does the boundary know about the inside?](#heat-wave): Functions whose value is the average of the values around, in other regions than the disc.
+   - *Leads to* [How long does it take?](probability.md#chains): A walk on a ring of finitely many places forgets its start, wave by wave, each at its own rate.
+   - *For the writer:* Derive the factors before the theorem: put a single wave with a changing height into the equation. The wrong turn: let $t\to0$ in each term. The bound that allowed it is lost at $t=0$, and the series of $f$ itself need not converge. The repair is a general one: show a bound that holds for all $f$ (here from the maximum principle), and approximate $f$ by sums of finitely many waves. Problem: [[x.ana.waves.hottest-point]]. The disc is the second half and shorter; its weight is positive, like that of the averages. Pictures: the bars of the shares beside the profile at three times; the weight of Poisson for three radii.
 
 <a id="fourier-converge"></a>
 
 ### When does a Fourier series give the function back?
 
 1. **What does the partial sum see?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral)
-2. **What can go wrong?** 4 atoms.
+   - *Needs, traced:* [What does a closed interval give?](#continuity) · [How much of each wave is in a function?](#fourier-series) · [May one integrate in either order?](#limit-integral)
+2. **What happens at a jump?** 2 atoms.
+   - *Needs, traced:* [What does the partial sum see?](#fourier-converge) · [May one integrate in either order?](#limit-integral)
+3. **What can go wrong?** 4 atoms.
    - *Needs, traced:* [What do small averages say?](#averages) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What are the three theorems?](#limit-integral)
-3. **What if most frequencies are missing?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series)
-4. **Does the series converge at almost every point?** 4 atoms.
+4. **What if most frequencies are missing?** *(tangent)* 3 atoms.
+   - *Needs, traced:* [What do the shares know about smoothness?](#fourier-series)
+5. **Does the series converge at almost every point?** 4 atoms.
    - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 
 <a id="fourier-transform"></a>
@@ -791,7 +956,7 @@ Taking a function apart into frequencies.
 1. **How is a function recovered from its transform?** 5 atoms.
    - *Needs, traced:* [May one integrate in either order?](#limit-integral)
 2. **What does summing over the integers connect?** 5 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform)
+   - *Needs, traced:* [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform)
 3. **What is the same in every Fourier transform?** *(bridge)* 9 atoms.
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab) · [Of which pure waves is a function made?](#fourier-series) · [What is gained by looking at all places at once?](numbers.md#adeles)
 
@@ -800,7 +965,7 @@ Taking a function apart into frequencies.
 ### Why can a function and its frequencies not both be concentrated?
 
 1. **What does it cost to be narrow?** 4 atoms.
-   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [Why do the coefficients determine the function?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [May one integrate in either order?](#limit-integral) · [Where does a scaling function come from?](#wavelets)
+   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [May one integrate in either order?](#limit-integral) · [Where does a scaling function come from?](#wavelets)
 2. **What happens on a finite group?** *(bridge)* 4 atoms.
    - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [What if a prime divides almost all coefficients?](rings.md#polynomials)
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
@@ -870,12 +1035,12 @@ Linear algebra with limits.
 ### What replaces eigenvectors when there are none?
 
 1. **Why is a spectrum never empty?** 4 atoms.
-   - *Needs, traced:* [What can go wrong?](#fourier-converge) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
+   - *Needs, traced:* [What can go wrong?](#fourier-converge) · [How much of such a function decides all of it?](#holomorphic) · [What does a circle know about its inside?](#holomorphic) · [What does an invertible derivative give?](#implicit)
 2. **What is a function of an operator?** 3 atoms.
    - *Needs, traced:* [Why are products of compact spaces compact?](topology.md#compact) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why is a spectrum never empty?](#spectral-ana)
 3. **What is a self-adjoint operator when it is not bounded?** 6 atoms.
 4. **What does the spectral theorem say for all of them?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Why do the coefficients determine the function?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do unitary motions come from self-adjoint operators?](#evolution) · [Can a function hide from all waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What is a self-adjoint operator when it is not bounded?](#spectral-ana)
 5. **In which fields can one measure size, take limits and solve all equations?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to be near?](#nearness) · [When does an equation of degree two have a rational solution?](numbers.md#hasse) · [What does it cost to give a polynomial a root?](fields.md#adjoin)
 
@@ -888,7 +1053,7 @@ Linear algebra with limits.
 2. **What does positivity do?** 5 atoms.
    - *Needs, traced:* [When does an algebra come from functions?](#operator-algebras) · [What is a function of an operator?](#spectral-ana)
 3. **What does one isometry generate?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why do the coefficients determine the function?](#fourier-series) · [When does an algebra come from functions?](#operator-algebras) · [What is a function of an operator?](#spectral-ana)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Can a function hide from all waves?](#fourier-series) · [When does an algebra come from functions?](#operator-algebras) · [What is a function of an operator?](#spectral-ana)
 4. **What do commutants see?** *(tangent)* 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What does positivity do?](#operator-algebras) · [When does an algebra come from functions?](#operator-algebras)
 
@@ -902,9 +1067,9 @@ The delta: differential equations and best functions.
 
 1. **What does the boundary know about the inside?** 6 atoms.
 2. **How does heat spread?** 3 atoms.
-   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Can a function hide from all waves?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **How does a string sound?** 3 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why are area and slope inverse to each other?](#riemann-integral)
+   - *Needs, traced:* [Can a function hide from all waves?](#fourier-series) · [Why are area and slope inverse to each other?](#riemann-integral)
 4. **When does a smooth solution stop being smooth?** 6 atoms.
    - *Needs, traced:* [May one integrate in either order?](#limit-integral)
 5. **What does a charge want?** *(tangent)* 7 atoms.

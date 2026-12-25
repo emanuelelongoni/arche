@@ -1,0 +1,50 @@
+id: ana.plane.loop-area.proof
+kind: proof
+cluster: ana-plane
+status: draft
+title: Sum over the three sides
+gist: On a segment the conjugate is a linear function of time, so its integral is the step times the value in the
+  middle.
+body: |-
+  *The idea*
+
+  The part $c+az$ has an antiderivative. For $\bar z$ the integral over a side is the step times the mean of the values at the two ends, and the sum of the three products is the formula for the area by corners.
+
+  *The argument*
+
+  *Step 1.* The part $c+az$ contributes $0$. It is the derivative of $cz+\frac a2z^2$, and the path is closed.
+
+  *Step 2.* For the segment from $u$ to $v$ we have $\int\bar z\,dz=\frac12(v-u)(\bar u+\bar v)$. With $z=u+t(v-u)$ the integral is $(v-u)\int_0^1\bigl(\bar u+t(\bar v-\bar u)\bigr)dt$.
+
+  *Step 3.* The three sides together give $2iS$. We have $(v-u)(\bar u+\bar v)=|v|^2-|u|^2+2i\operatorname{Im}(\bar uv)$. In the sum over the sides the squares cancel, and what remains is $i\operatorname{Im}(\bar pq+\bar qr+\bar rp)$. On the other hand
+  $$2S=\operatorname{Im}\bigl(\bar qr-\bar qp-\bar pr+|p|^2\bigr)=\operatorname{Im}(\bar qr+\bar pq+\bar rp),$$
+  because $\operatorname{Im}(-\bar uv)=\operatorname{Im}(\bar vu)$. Multiply by $b$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.plane.loop-area
+requires:
+- atom: ana.plane.loop-area
+  capability: read
+  reason: Compute the integral round a triangle.
+- atom: ana.complex.holomorphic
+  capability: apply
+  reason: A function with an antiderivative has the integral $0$ over a closed path.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The part with an antiderivative
+  output: The part $c+az$ contributes $0$.
+- id: s2
+  title: One side
+  output: For the segment from $u$ to $v$ the integral of $\bar z$ is $\frac12(v-u)(\bar u+\bar v)$.
+- id: s3
+  title: Three sides
+  output: The three sides together give $2iS$.
+  after:
+  - s2

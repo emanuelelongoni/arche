@@ -408,7 +408,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 
 1. **What are its representations?** 5 atoms.
 2. **Where does it appear without being invited?** 4 atoms.
-   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [What does averaging prove, and over what may one average?](groups.md#complete-reducibility) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="lie-classification"></a>
 

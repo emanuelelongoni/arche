@@ -1,0 +1,86 @@
+id: ana.waves.sign-changes.proof
+kind: proof
+cluster: ana-waves
+status: draft
+title: A detector with the same signs
+gist: Build a sum of slow waves that changes its sign exactly where the function does.
+body: |-
+  *The idea*
+
+  A function without slow waves is perpendicular to every sum of slow waves. If it changed its sign rarely, there would be such a sum with the same sign everywhere, and the integral of the product could not be $0$.
+
+  *The argument*
+
+  *Step 1.* The function $f$ takes positive and negative values. As $\hat f(0)=0$, its integral over a period is $0$, and $f$ is continuous and not $0$.
+
+  *Step 2.* Suppose that the claim is false. Then there is a largest even number $2k$ for which there are points $x_1<\cdots<x_{2k}<x_1+1$ with alternating signs of $f$, and $1\le k\le N$. By the first step there are two such points in a period. If there were $2m$ such points with $m>N$, the first $2N+2$ of them would show the claim.
+
+  *Step 3.* Let $x_{2k+1}=x_1+1$. For each $j$ there is $a_j$ with $x_j<a_j<x_{j+1}$ such that $f$ does not have the sign of $f(x_{j+1})$ on $[x_j,a_j]$ and does not have the sign of $f(x_j)$ on $[a_j,x_{j+1}]$. Let $a_j$ be the greatest lower bound of the points of $[x_j,x_{j+1}]$ where $f$ has the sign of $f(x_{j+1})$. The first property and $x_j<a_j<x_{j+1}$ hold by continuity. If there were $z\in(a_j,x_{j+1})$ at which $f$ has the sign of $f(x_j)$, there would be $y$ with $a_j\le y<z$ at which it has the other sign. With $y$ and $z$ there would be $2k+2$ points with alternating signs.
+
+  *Step 4.* The function $q(x)=\prod_{j=1}^{2k}\sin\pi(x-a_j)$ is a sum of waves $e_n$ with $|n|\le k$. We have $\sin\pi(x-a)\sin\pi(x-b)=\frac12\bigl(\cos\pi(a-b)-\cos(2\pi x-\pi(a+b))\bigr)$, which contains only frequencies $-1$, $0$, $1$. Multiply $k$ such products.
+
+  *Step 5.* This is a contradiction. The function $q$ changes its sign exactly at the points $a_j$ and their translates by integers. So $fq$ has nowhere two different signs. By the fourth step and $k\le N$ we have $\int_0^1fq=0$. So the continuous function $fq$ is $0$, and $f$ is $0$ except possibly at the zeros of $q$. As $f$ is continuous, $f=0$. $\blacksquare$
+
+  *Remarks*
+
+  For $N=0$ the statement says that a function with mean $0$ takes both signs. For the last sentence of the statement: $\cos(2\pi(N+1)x)$ has one sign on each of $2N+2$ arcs between neighbouring zeros in a period, so there are no $2N+3$ points with alternating signs in it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.waves.sign-changes
+requires:
+- atom: ana.waves.sign-changes
+  capability: read
+  reason: Prove the statement.
+- atom: ana.cont.intermediate
+  capability: read
+  reason: A continuous function that changes its sign has a zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Both signs occur
+  output: $f$ takes positive and negative values.
+- id: s2
+  title: A largest number
+  output: If the claim is false, there is a largest even number $2k$ of points with alternating signs in a period,
+    and $1\le k\le N$.
+  after:
+  - s1
+- id: s3
+  title: Where the sign changes
+  output: There are $a_1,\ldots,a_{2k}$, one between any two neighbouring points, such that $f$ keeps one sign or
+    is $0$ between neighbouring ones.
+  after:
+  - s2
+- id: s4
+  title: A sum of slow waves
+  output: $q$ is a sum of waves $e_n$ with $|n|\le k$.
+  after:
+  - s3
+- id: s5
+  title: The product has one sign
+  output: This is a contradiction.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $f$ is continuous
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: $f$ is not the zero function
+  used_in:
+  - s1
+  - s5
+- hypothesis: $\hat f(n)=0$ for $|n|\le N$
+  used_in:
+  - s1
+  - s5

@@ -1,0 +1,28 @@
+id: x.ana.waves.whole-coefficients.solution
+kind: solution
+cluster: ana-waves
+status: draft
+title: The mean square is a sum of squares
+gist: A sum of squares of whole numbers that is at most one has at most one term.
+body: |-
+  *The answer*
+
+  Exactly $0$ and the functions $e_n$ and $-e_n$ with $|n|\le N$.
+
+  *The argument*
+
+  By [[ana.fourier.bessel]] the coefficients of $p$ are the $c_n$, and part (b) there with these coefficients gives $\sum|c_n|^2=\int_0^1|p(x)|^2dx\le1$. So at most one $c_n$ is not $0$, and it is $1$ or $-1$. These functions satisfy the condition. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.waves.whole-coefficients
+requires:
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: The mean square of a sum of waves.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

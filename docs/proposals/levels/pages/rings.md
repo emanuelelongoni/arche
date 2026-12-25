@@ -564,7 +564,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
    - *Afterwards the reader can* decide by its zeros whether a function on the plane is a finite product
    - *Afterwards the reader can* give an ideal that needs infinitely many generators
    - *Needs* [What stands in the place of a missing divisor?](#unique-factorisation): An ideal has one generator if it has an even number of points on the circle.
-   - *Needs* [How rigid is such a function?](analysis.md#holomorphic): A function on the plane can be divided by $z-a$ if it vanishes at $a$. This is used for the ring of holomorphic functions.
+   - *Needs* [How much of such a function decides all of it?](analysis.md#holomorphic): A function on the plane can be divided by $z-a$ if it vanishes at $a$. This is used for the ring of holomorphic functions.
    - *Leads to* [How do coverings match subgroups?](topology.md#coverings): Passing to the half angle winds the circle twice around itself. Each point then has two points above it, and this is why every number of zeros becomes even.
    - *For the writer:* Say which functions are allowed now, and that the first ring did not contain $\sin\frac t2$. The wrong turn is "then this ring is worse than the first one". Count zeros: three common zeros become six when the angle is halved, so a greatest common divisor that was missing appears. The picture is the circle wound twice over itself.
 

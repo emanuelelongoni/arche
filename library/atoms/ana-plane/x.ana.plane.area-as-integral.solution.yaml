@@ -1,0 +1,34 @@
+id: x.ana.plane.area-as-integral.solution
+kind: solution
+cluster: ana-plane
+status: draft
+title: One solution, and all functions that cost nothing
+gist: Two solutions differ by a function whose integral round every triangle is zero.
+body: |-
+  *The answer*
+
+  Exactly the functions $f(z)=\dfrac{\bar z}{2i}+g(z)$ with $g$ holomorphic on $D$.
+
+  *The argument*
+
+  By [[ana.plane.loop-area]] with $b=\frac1{2i}$ the function $\frac{\bar z}{2i}$ gives the area. So $f$ has the property if and only if $g(z)=f(z)-\frac{\bar z}{2i}$ is continuous and has the integral $0$ round every triangle in $D$. If $g$ is holomorphic, this holds by [[ana.complex.goursat]]. Conversely, if it holds, $g$ is holomorphic by [[ana.complex.morera]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.plane.area-as-integral
+requires:
+- atom: ana.plane.loop-area
+  capability: apply
+  reason: One function with the property.
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Holomorphic functions give $0$.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Continuous functions that give $0$ are holomorphic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

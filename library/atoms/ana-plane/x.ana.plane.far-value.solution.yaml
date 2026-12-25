@@ -1,0 +1,30 @@
+id: x.ana.plane.far-value.solution
+kind: solution
+cluster: ana-plane
+status: draft
+title: Average where the first and the last term agree
+gist: Choose the points at which the highest power has the same value as the constant term.
+body: |-
+  *The answer*
+
+  In (a) one of the $n$ points with $z^n=c_0$ will do. In (b) the largest product is exactly $2$ if the pins are the corners of a regular polygon.
+
+  *The argument*
+
+  (a) Let $\eta$ be a number with $\eta^n=c_0$. Then $|\eta|=1$, and the $n$ solutions of $z^n=c_0$ are the numbers $\eta\omega$ with $\omega^n=1$. The average of $z^k$ over them is $\eta^k$ times the average of $\omega^k$. So for $0<k<n$ it is $0$ by the first step of [[ana.plane.roots-of-unity.proof]]. The average of $z^n$ is $c_0$, and that of the constant term is $c_0$. So the average of $p$ is $2c_0$. An average of absolute value $2$ needs a member of absolute value at least $2$.
+
+  (b) If the pins are $\zeta_1,\ldots,\zeta_n$, the product of the distances is $|p(z)|$ with $p(z)=(z-\zeta_1)\cdots(z-\zeta_n)$, and $|p(0)|=1$. Use (a). If the pins are the solutions of $z^n=1$, then $p(z)=z^n-1$, and $|p(z)|\le2$ for $|z|=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.plane.far-value
+requires:
+- atom: ana.plane.roots-of-unity.proof
+  capability: apply
+  reason: The average of a power over the corners of a regular polygon.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

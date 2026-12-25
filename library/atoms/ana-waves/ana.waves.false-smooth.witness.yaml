@@ -1,0 +1,44 @@
+id: ana.waves.false-smooth.witness
+kind: witness
+cluster: ana-waves
+status: draft
+title: Waves at the powers of two
+gist: Few waves are used, so each may be fairly large, and then the squares of the slopes do not have a finite sum.
+body: |-
+  Let
+  $$f(x)=\sum_{j=1}^\infty\frac{2^{-j}}{\sqrt j}\cos(2\pi\,2^jx).$$
+  The series converges uniformly, because $\sum2^{-j}$ is finite. So $f$ is continuous and has the period $1$.
+
+  *The coefficients*
+
+  Computing them term by term one finds $\hat f(n)=\frac{2^{-j}}{2\sqrt j}$ for $n=\pm2^j$ with $j\ge1$, and $\hat f(n)=0$ for all other $n$. So $|n\hat f(n)|=\frac1{2\sqrt j}$ for $n=\pm2^j$, and $n\hat f(n)\to0$.
+
+  *No continuous derivative*
+
+  If $f$ had a continuous derivative, then $\hat{f'}(n)=2\pi in\hat f(n)$ by [[ana.fourier.smooth]] (b). By [[ana.fourier.bessel]] the sum of all $|\hat{f'}(n)|^2$ would be finite. But for $n=\pm2^j$ this number is $\frac{\pi^2}j$, and $\sum\frac1j$ is infinite.
+
+  *What is true*
+
+  If $\sum|n||\hat f(n)|$ is finite, $f$ has a continuous derivative [[ana.waves.smooth-converse]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.waves.false-smooth
+requires:
+- atom: ana.waves.false-smooth
+  capability: read
+  reason: Find a function whose coefficients fall fast enough and that has no continuous derivative.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: The coefficients of a derivative.
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: The squares of the coefficients have a finite sum.
+parts:
+- id: the-coefficients
+  title: The coefficients
+- id: no-continuous-derivative
+  title: No continuous derivative
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,41 @@
+id: ana.plane.false-boundary.witness
+kind: witness
+cluster: ana-plane
+status: draft
+title: The mirror image on the circle
+gist: A holomorphic function has the integral zero over every circle, and the conjugate has not.
+body: |-
+  Let $g(w)=\bar w$. Suppose that $F$ is as claimed.
+
+  *The contradiction*
+
+  For $0<r<1$ the integral of $F$ over the circle $|w|=r$ is $0$ by [[ana.complex.cauchy-formula]]. It is $\int_0^{2\pi}F(re^{it})\,ire^{it}\,dt$. As $F$ is continuous on the closed disc, it is uniformly continuous there, so for $r\to1$ this tends to $\int_0^{2\pi}F(e^{it})\,ie^{it}\,dt=\int_0^{2\pi}e^{-it}ie^{it}\,dt=2\pi i$. But a limit of zeros is $0$.
+
+  *What the formula gives*
+
+  One can still put $\bar w=\frac1w$ into Cauchy's formula. For $|z|<1$ the result is
+  $$\frac1{2\pi i}\int_{|w|=1}\frac{dw}{w(w-z)}=0.$$
+  For $z=0$ this is the integral of $w^{-2}$, which has an antiderivative. For $z\ne0$ we have $\frac1{w(w-z)}=\frac1z\bigl(\frac1{w-z}-\frac1w\bigr)$, and both parts have the integral $2\pi i$. So the formula gives a holomorphic function, but this function does not have the values $\bar w$ on the circle.
+
+  *What is true*
+
+  If the values $g(w)$ belong to such an $F$, then $\int_{|w|=1}g(w)w^k\,dw=0$ for all $k\ge0$, by the same argument for $F(z)z^k$. So most functions on the circle are excluded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.plane.false-boundary
+requires:
+- atom: ana.plane.false-boundary
+  capability: read
+  reason: Find values on the circle that do not extend.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: The integral over a circle inside is $0$.
+parts:
+- id: the-contradiction
+  title: The contradiction
+- id: what-the-formula-gives
+  title: What the formula gives
+- id: what-is-true
+  title: What is true

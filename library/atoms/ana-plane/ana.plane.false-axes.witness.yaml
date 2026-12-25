@@ -1,0 +1,39 @@
+id: ana.plane.false-axes.witness
+kind: witness
+cluster: ana-plane
+status: draft
+title: Four times the angle
+gist: Along both axes the function is the identity, and on the diagonals it is the opposite.
+body: |-
+  Let $f(0)=0$ and $f(z)=\dfrac{z^5}{|z|^4}$ for $z\ne0$. As $|f(z)|=|z|$, this function is continuous at $0$, and it is continuous everywhere else.
+
+  *On the axes*
+
+  For real $x\ne0$ we have $f(x)=x$, and for real $y\ne0$ we have $f(iy)=\frac{i^5y^5}{y^4}=iy$. So at $0$ the partial derivatives are $\frac{\partial u}{\partial x}=1$, $\frac{\partial v}{\partial x}=0$, $\frac{\partial u}{\partial y}=0$, $\frac{\partial v}{\partial y}=1$. Both equations hold.
+
+  *In between*
+
+  For $h=re^{i\theta}$ with $r>0$ we have $\frac{f(h)-f(0)}h=e^{4i\theta}$. On the axes this is $1$, and for $\theta=\frac\pi4$ it is $-1$, however small $r$ is. So there is no limit.
+
+  *What is true*
+
+  If $f$ is differentiable at the point as a map of the real plane, the two equations are enough [[ana.complex.cauchy-riemann]]. Here this assumption fails.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.plane.false-axes
+requires:
+- atom: ana.plane.false-axes
+  capability: read
+  reason: Find a function that satisfies the equations at a point and has no complex derivative there.
+- atom: ana.complex.cauchy-riemann
+  capability: state
+  reason: Differentiability as a map of the plane is assumed there.
+parts:
+- id: on-the-axes
+  title: On the axes
+- id: in-between
+  title: In between
+- id: what-is-true
+  title: What is true

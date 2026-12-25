@@ -1,0 +1,55 @@
+id: ana.plane.two-parts.proof
+kind: proof
+cluster: ana-plane
+status: draft
+title: Two arrows that turn against each other
+gist: Express the coordinates of a complex number by the number and its mirror image, and watch what happens to a
+  point that runs round the circle.
+body: |-
+  *The idea*
+
+  The two coordinates of $h$ can be computed from $h$ and $\bar h$. If $h$ runs round the circle, $ah$ turns with it and $b\bar h$ turns against it. At some moment the two arrows point in the same direction, and a quarter turn later in opposite ones.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h=p+iq$ with real $p$ and $q$. Then $p=\frac{h+\bar h}2$ and $q=\frac{h-\bar h}{2i}$. So
+  $$A(h)=pA(1)+qA(i)=\frac{A(1)-iA(i)}2\,h+\frac{A(1)+iA(i)}2\,\bar h.$$
+  Conversely, if $A(h)=ah+b\bar h$ for all $h$, then $A(1)=a+b$ and $A(i)=i(a-b)$, and these two equations determine $a$ and $b$.
+
+  *Step 2.* Part (b) holds. If $A$ is complex linear, then $A(ih)=iA(h)$. If $A(ih)=iA(h)$ for all $h$, then for $h=1$ we get $A(1)+iA(i)=A(1)-A(1)=0$, so $b=0$. And $h\mapsto ah$ is complex linear.
+
+  *Step 3.* Part (c) holds. Let $a=|a|e^{i\alpha}$, $b=|b|e^{i\beta}$ and $h=e^{it}$. With $c=e^{i(\alpha+\beta)/2}$ and $s=t+\frac{\alpha-\beta}2$ we have
+  $$ah+b\bar h=c\bigl(|a|e^{is}+|b|e^{-is}\bigr)=c\bigl((|a|+|b|)\cos s+i\,(|a|-|b|)\sin s\bigr).$$
+  If $t$ runs through all real numbers, so does $s$. The square of the absolute value is $(|a|+|b|)^2\cos^2s+(|a|-|b|)^2\sin^2s$. It lies between $(|a|-|b|)^2$ and $(|a|+|b|)^2$, and it takes these values for $s=\frac\pi2$ and $s=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.plane.two-parts
+requires:
+- atom: ana.plane.two-parts
+  capability: read
+  reason: Prove the three parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two equations for two numbers
+  output: Part (a) holds.
+- id: s2
+  title: Test with the quarter turn
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: Turn against each other
+  output: Part (c) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is linear over the real numbers
+  used_in:
+  - s1

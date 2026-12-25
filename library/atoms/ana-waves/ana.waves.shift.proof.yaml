@@ -1,0 +1,67 @@
+id: ana.waves.shift.proof
+kind: proof
+cluster: ana-waves
+status: draft
+title: An average over a short piece makes it smooth
+gist: A continuous function that turns sums into products has a slope, because averaging it only multiplies it.
+body: |-
+  *The idea*
+
+  The factor $c(a)$ turns sums into products. Such a function has a slope if it is continuous, and its slope is a multiple of the function itself. So it is an exponential function.
+
+  *The argument*
+
+  *Step 1.* Statement (b) implies (a). We have $e_n(x+a)=e_n(a)e_n(x)$.
+
+  *Step 2.* Let (a) hold. Then $f(0)\ne0$, and $c$ is continuous with $c(0)=c(1)=1$ and $c(a+b)=c(a)c(b)$. For $x=0$ we get $f(a)=c(a)f(0)$. If $f(0)$ were $0$, then $f$ would be $0$. So $c=\frac f{f(0)}$ is continuous, and $c(0)=c(1)=1$. Finally $c(a+b)f(0)=f(a+b)=c(b)f(a)=c(b)c(a)f(0)$.
+
+  *Step 3.* There is a number $\lambda$ with $c'(x)=\lambda c(x)$ for all $x$. Since $c$ is continuous and $c(0)=1$, there is $\delta>0$ with $A=\int_0^\delta c(s)\,ds\ne0$. We have $c(x)A=\int_0^\delta c(x+s)\,ds=\int_x^{x+\delta}c(s)\,ds$. By the fundamental theorem of calculus the right side has the slope $c(x+\delta)-c(x)=c(x)(c(\delta)-1)$. So $\lambda=\frac{c(\delta)-1}A$ has the property.
+
+  *Step 4.* Statement (b) holds. The function $c(x)e^{-\lambda x}$ has the slope $0$, so $c(x)=e^{\lambda x}$. From $e^\lambda=c(1)=1$ we get $\lambda=2\pi in$ with an integer $n$. So $f=f(0)c=f(0)e_n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.waves.shift
+requires:
+- atom: ana.waves.shift
+  capability: read
+  reason: Prove the equivalence.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: The integral over a moving piece has a slope.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Waves have the property
+  output: Statement (b) implies (a).
+- id: s2
+  title: Sums become products
+  output: $f(0)\ne0$, and $c$ is continuous with $c(0)=c(1)=1$ and $c(a+b)=c(a)c(b)$.
+- id: s3
+  title: A slope
+  output: There is a number $\lambda$ with $c'=\lambda c$.
+  after:
+  - s2
+- id: s4
+  title: One full round
+  output: Statement (b) holds.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $f$ is continuous
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f(x+1)=f(x)$ for all $x$
+  used_in:
+  - s2
+  - s4
+- hypothesis: $f$ is not the zero function
+  used_in:
+  - s2

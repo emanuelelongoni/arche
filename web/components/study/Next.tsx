@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DrillView } from "../../lib/drill";
 import { keep, onDone, type Logged } from "../../lib/study/drilled";
 import { ask, DAY, MOST, type Belief } from "../../lib/study/known";
-import { answers, beliefOf, choose, due, questionFor, said, say, wayTo, type NextData, type NextReading, type Said } from "../../lib/study/next";
+import { answers, beliefOf, choose, due, further, questionFor, said, say, wayTo, type Further, type NextData, type NextReading, type Said } from "../../lib/study/next";
 import { Drill } from "../Drill";
 import { Grown } from "./Grown";
 
@@ -228,7 +228,19 @@ export function Next({ data: d }: { data: NextData }) {
 
   const chosen = choose(d, belief, log, s, now);
   const back = due(d, belief, log, now).slice(0, 5);
-  const known = (r: NextReading, has: boolean) => change((x) => void (x.says[r.id] = { has, at: Date.now() }));
+  const deeper = further(d, belief, log, s, now, "deepen");
+  const elsewhere = further(d, belief, log, s, now, "expand");
+  const known = (r: { id: string }, has: boolean) => change((x) => void (x.says[r.id] = { has, at: Date.now() }));
+  const Acts = ({ of }: { of: { id: string } }) => (
+    <p className="next__acts">
+      <button type="button" className="rows__let" onClick={() => known(of, true)}>
+        I know this
+      </button>
+      <button type="button" className="rows__let" onClick={() => change((x) => void (x.later[of.id] = Date.now() + 7 * DAY))}>
+        Not this week
+      </button>
+    </p>
+  );
   const Offer = ({ of, first }: { of: number; first?: boolean }) => {
     const r = d.readings[of];
     return (
@@ -237,34 +249,53 @@ export function Next({ data: d }: { data: NextData }) {
           <span dangerouslySetInnerHTML={{ __html: r.title }} />
         </Link>
         <Why data={d} belief={belief} of={of} goal={s.goal} />
-        <p className="next__acts">
-          <button type="button" className="rows__let" onClick={() => known(r, true)}>
-            I know this
-          </button>
-          <button type="button" className="rows__let" onClick={() => change((x) => void (x.later[r.id] = Date.now() + 7 * DAY))}>
-            Not this week
-          </button>
-        </p>
+        <Acts of={r} />
       </li>
     );
   };
+  const Step = ({ of: f }: { of: Further }) => (
+    <section className="next__step" data-kind={f.kind}>
+      <h2 className="t-h2">{f.kind === "deepen" ? "Go deeper" : `Look across, to ${f.in!.toLowerCase()}`}</h2>
+      <ul className="rows next__offers">
+        <li>
+          <Link href={f.href} className="next__title">
+            <span dangerouslySetInnerHTML={{ __html: f.title }} />
+          </Link>
+          <p className="why">
+            {f.idea && `The idea is “${f.idea}”. `}
+            <span dangerouslySetInnerHTML={{ __html: f.why }} /> It starts from{" "}
+            {f.from.map((i, k) => (
+              <Fragment key={i}>
+                {k > 0 && " and "}
+                <Link href={d.readings[i].href}>
+                  <span dangerouslySetInnerHTML={{ __html: d.readings[i].title }} />
+                </Link>
+              </Fragment>
+            ))}
+          </p>
+          <Acts of={f} />
+        </li>
+      </ul>
+    </section>
+  );
   return (
     <div className="desk next">
       <section ref={box} tabIndex={-1} aria-label="What to read next">
         {chosen.length ? (
           <>
+            <h2 className="t-h2">Go on</h2>
             <ul className="rows next__offers">
               <Offer key={d.readings[chosen[0]].id} of={chosen[0]} first />
             </ul>
             {chosen.length > 1 && (
-              <>
-                <h2 className="t-h2">Or</h2>
+              <details className="next__all">
+                <summary>Or go on with {chosen.length === 2 ? "another reading" : `one of ${chosen.length - 1} others`}</summary>
                 <ul className="rows next__offers">
                   {chosen.slice(1).map((of) => (
                     <Offer key={d.readings[of].id} of={of} />
                   ))}
                 </ul>
-              </>
+              </details>
             )}
           </>
         ) : (
@@ -287,9 +318,12 @@ export function Next({ data: d }: { data: NextData }) {
         </p>
       </section>
 
+      {deeper && <Step of={deeper} />}
+      {elsewhere && <Step of={elsewhere} />}
+
       {(back.length > 0 || again) && (
         <section>
-          <h2 className="t-h2">Come back to</h2>
+          <h2 className="t-h2">Keep</h2>
           <p className="quiet">You had these some time ago. One question each shows whether they are still there.</p>
           <ul className="rows">
             {[...new Set([...(again ? [again.of] : []), ...back])].map((of) => (

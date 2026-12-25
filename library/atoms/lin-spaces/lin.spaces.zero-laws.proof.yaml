@@ -1,0 +1,79 @@
+id: lin.spaces.zero-laws.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Subtract, and divide only once
+gist: The first two rules need only the distributive laws and the law for the scalar one, and the other two need
+  the inverse of a scalar.
+body: |-
+  *The idea*
+
+  A vector $x$ with $x+x=x$ is zero, because one $x$ can be subtracted. The distributive laws produce such vectors.
+
+  *The argument*
+
+  *Step 1.* We have $0v=0$ and $r0=0$. From $0+0=0$ in $K$ we get $0v+0v=(0+0)v=0v$. Subtracting $0v$ gives $0v=0$. In the same way $r0+r0=r(0+0)=r0$, so $r0=0$.
+
+  *Step 2.* We have $(-r)v=-(rv)=r(-v)$. By the first step $rv+(-r)v=(r+(-r))v=0v=0$, so $(-r)v$ is the negative of $rv$. Also $rv+r(-v)=r(v+(-v))=r0=0$, so $r(-v)$ is the negative of $rv$ too. For $r=1$ this and $1v=v$ give $(-1)v=-v$.
+
+  *Step 3.* If $rv=0$ and $r\ne0$, then $v=0$. The scalar $r$ has an inverse, and $v=1v=(r^{-1}r)v=r^{-1}(rv)=r^{-1}0=0$ by the first step.
+
+  *Step 4.* If $rv=rw$ and $r\ne0$, then $v=w$, and if $rv=sv$ and $v\ne0$, then $r=s$. By the second step $rv=rw$ gives $r(v-w)=0$, and the third step gives $v-w=0$. Likewise $rv=sv$ gives $(r-s)v=0$. Since $v\ne0$, the third step gives $r-s=0$. $\blacksquare$
+
+  *Remarks*
+
+  Only the third step divides by a scalar. The first two steps work for scalars that can be added, subtracted and multiplied, such as the integers. The third does not. If the integers multiply the classes modulo $6$, then $2$ times the class of $3$ is the class of $0$, though neither the number $2$ nor the class of $3$ is zero.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.zero-laws
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use both distributive laws, the law $(rs)v=r(sv)$ and the law $1v=v$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $0v=0$ and $r0=0$.
+  title: Zero
+- id: s2
+  output: We have $(-r)v=-(rv)=r(-v)$.
+  title: Signs
+  after:
+  - s1
+- id: s3
+  output: If $rv=0$ and $r\ne0$, then $v=0$.
+  title: No other way to zero
+  after:
+  - s1
+- id: s4
+  output: If $rv=rw$ and $r\ne0$, then $v=w$, and if $rv=sv$ and $v\ne0$, then $r=s$.
+  title: Cancelling
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $V$ is a vector space over $K$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: Every nonzero scalar has an inverse.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Laws.lean
+  declaration: Arche.Lessons.First.L1Spaces.Laws.zero_laws
+  scope: 'All rules (a) to (d) for a vector space over any field, by the four steps of the prose: a vector with
+    x + x = x is zero, then signs, then the inverse of the scalar, then cancelling. The counterexample with integers
+    and classes modulo 6 in the remark is the separate theorem no_step_three_over_int; the remark that Steps 1 and
+    2 hold for scalars without inverses is not formalised.'

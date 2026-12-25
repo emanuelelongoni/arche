@@ -1,0 +1,21 @@
+id: lin.annihilate.false-vector-by-vector
+kind: refuted-claim
+cluster: lin-annihilate
+status: draft
+title: If every vector satisfies an equation, does the operator?
+gist: The equations for the single vectors may have no common multiple except zero.
+body: Let $T$ be an operator on a vector space $V$ over a field $K$. Suppose that for every $v\in V$ there is a
+  polynomial $f\ne0$ in $K[t]$ with $f(T)v=0$. Then there is one polynomial $f\ne0$ with $f(T)v=0$ for all $v\in
+  V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.cyclic.annihilator
+  capability: read
+  reason: Know when a polynomial annihilates a vector.
+relations:
+- relation: contrasts-with
+  target: lin.annihilate.false-always
+  reason: There one vector has no equation at all, and here each vector has one.

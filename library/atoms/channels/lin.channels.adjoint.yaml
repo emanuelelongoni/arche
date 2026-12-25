@@ -2,8 +2,10 @@ id: lin.channels.adjoint
 kind: statement
 cluster: channels
 status: draft
-body: Let T be normal on a finite-dimensional complex inner product space. If Tv = zv, then T*v
-  = z̄v, including v = 0.
+title: A normal operator and its adjoint have the same eigenvectors
+gist: The eigenvalues are conjugated.
+body: Let $T$ be a normal operator on a complex inner product space of finite dimension, let $z\in\mathbb C$, and
+  let $v$ be a vector with $Tv=zv$. Then $T^*v=\overline z\,v$. This is also true for $v=0$.
 source:
   path: library/sources/L.p322-325.orthogonal.json
   part: adjoint
@@ -12,8 +14,7 @@ references:
 requires:
 - atom: lin.channels.normal
   capability: read
-  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner
-    product space.
+  reason: Read normality as commutation with the adjoint on the finite-dimensional complex inner product space.
 - atom: lin.rail.adjoint
   capability: read
   reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.

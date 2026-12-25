@@ -1,0 +1,30 @@
+id: mod.first.presented
+kind: statement
+cluster: mod-first
+status: draft
+title: Generators and relations for modules
+gist: Every module is a free module modulo its relations, and a linear map may be prescribed on generators as long
+  as it respects them.
+body: |-
+  Let $R$ be a ring with $1$, $M$ a left $R$-module and $(x_i)_{i\in I}$ a family that generates $M$. A *relation* between the $x_i$ is a family $(c_i)_{i\in I}$ in $R$ with only finitely many entries different from $0$ and with $\sum_ic_ix_i=0$. The relations form a submodule $K$ of $R^{(I)}$.
+
+  (a) The map $R^{(I)}/K\to M$ that sends the class of $(c_i)$ to $\sum_ic_ix_i$ is an isomorphism. So every module is isomorphic to a quotient of a free module, and a module is finitely generated if and only if it is isomorphic to a quotient of $R^n$ for some $n\ge0$.
+
+  (b) Let $N$ be a module and $(y_i)_{i\in I}$ a family in $N$. There is a linear map $f:M\to N$ with $f(x_i)=y_i$ for all $i$ if and only if $\sum_ic_iy_i=0$ for every relation $(c_i)\in K$. Then there is only one.
+
+  (c) In (b) it suffices to test a set of relations that generates $K$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.basis
+  capability: read
+  reason: Know bases and families of coefficients.
+- atom: mod.free.extension
+  capability: read
+  reason: A linear map out of a free module is given by the images of a basis.
+relations:
+- relation: same-idea-as
+  target: mod.pid.structure
+  reason: Over a principal ideal domain the relations can be simplified until the structure is visible.

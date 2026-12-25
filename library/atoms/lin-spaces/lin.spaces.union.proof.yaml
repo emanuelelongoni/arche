@@ -1,0 +1,53 @@
+id: lin.spaces.union.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Add two vectors that each lie in only one of the subspaces
+gist: The sum of such vectors lies in neither subspace.
+body: |-
+  *The idea*
+
+  If neither subspace contains the other, each has a vector of its own. Their sum belongs to neither.
+
+  *The argument*
+
+  *Step 1.* If $U\subseteq W$ or $W\subseteq U$, then $U\cup W$ is a subspace. The union is the larger of the two.
+
+  *Step 2.* If $u\in U$ with $u\notin W$, and $w\in W$ with $w\notin U$, then $u+w\notin U\cup W$. If $u+w$ were in $U$, then $w=(u+w)-u$ would be in $U$. If $u+w$ were in $W$, then $u=(u+w)-w$ would be in $W$. Both are excluded. So if neither subspace contains the other, the union is not closed under addition. $\blacksquare$
+
+  *Remarks*
+
+  For three subspaces the statement fails. If $K$ has two elements, then $K^2$ has three nonzero vectors, and it is the union of the three subspaces that these span.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.union
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Subtract inside a subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $U\subseteq W$ or $W\subseteq U$, then $U\cup W$ is a subspace.
+  title: Nested subspaces
+- id: s2
+  output: If $u\in U$ with $u\notin W$, and $w\in W$ with $w\notin U$, then $u+w\notin U\cup W$.
+  title: A sum outside both
+hypotheses:
+- hypothesis: $U$ and $W$ are subspaces.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Spans.lean
+  declaration: Arche.Lessons.First.L1Spaces.Spans.union_isSubspace_iff
+  scope: The full equivalence, by the two steps of the prose; the lemma add_notMem_union is step 2. The remark on
+    three lines in the plane over the field with two elements is the separate theorem union_three.

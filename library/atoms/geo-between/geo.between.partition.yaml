@@ -1,0 +1,23 @@
+id: geo.between.partition
+kind: statement
+cluster: geo-between
+status: draft
+title: Two disjoint convex sets divide the whole space
+gist: Any two convex sets without a common point can be enlarged until together they fill the space, and they stay
+  convex and disjoint.
+body: Let $X$ be an affine space over an ordered field, and let $A$ and $B$ be convex sets in $X$ without a common
+  point. Then there is a convex set $C$ with $A\subseteq C$ and $B\subseteq X\setminus C$ such that $X\setminus
+  C$ is convex, too.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: It says what a convex set is.
+relations:
+- relation: illuminates
+  target: geo.between.separation
+  reason: It needs neither finite dimension nor completeness. These are used only to show that the border between
+    the two parts is a hyperplane.

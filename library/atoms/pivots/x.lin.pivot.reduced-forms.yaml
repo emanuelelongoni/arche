@@ -1,0 +1,33 @@
+id: x.lin.pivot.reduced-forms
+kind: problem
+cluster: pivots
+status: draft
+title: How many reduced matrices are there?
+gist: A short list of shapes describes all matrices with two rows and three columns up to row operations.
+body: |-
+  Consider matrices with two rows and three columns over a field $K$.
+
+  (a) Sort the reduced ones by the columns in which their pivots stand. Which entries can still be chosen freely?
+
+  (b) How many reduced matrices are there if $K$ has $q$ elements?
+
+  (c) Over the field with two elements there are $64$ such matrices. How many classes do they form if two matrices belong together when row operations turn one into the other?
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+requires:
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Recognise the reduced matrices.
+- atom: ring.sets.row-equivalence
+  capability: read
+  reason: Say when two matrices are row equivalent.
+exercises:
+- atom: lin.pivot.reduced
+  capability: recognise
+- atom: ring.sets.row-representatives
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

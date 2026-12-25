@@ -146,3 +146,30 @@ piles:
       scope: In every group representatives as in line 1 exist, lines 2 and 3 hold, and they give g = ahk and g in
         ahK. In S_3, with the K, H and representatives of the explanation, there are g = ah' and h' = hk with g ≠
         hak and g not in haK. There the six products ha are four elements, and the cosets haK do not cover S_3.
+- name: objects
+  title: Count the proofs
+  show: 2
+  note: '*Proofs can be counted.* Each choice of representatives gives a bijection. Do two choices always give two bijections? Look
+    at what the small coset absorbs.'
+  items:
+  - id: grp.cosets.index-multiplicative/how-many-proofs
+    marks: {purpose: proofs-as-objects, capability: apply, about: [grp.cosets.index-multiplicative, grp.cosets.transversal], needs: [], world: any, load: 2}
+    form: numbers
+    question: '$G$ has $6$ elements, $H$ has $2$, and $K = \lbrace e \rbrace$. A choice $\sigma$ of an element $\sigma(C)$ in each left coset $C$ of $H$ gives the bijection $\Phi_\sigma(C, D) = \sigma(C)D$ from $G/H \times H/K$ to $G/K$.'
+    rows:
+    - Choices $\sigma$ of one element in each left coset of $H$
+    - Different bijections $\Phi_\sigma$
+    - All bijections from $G/H \times H/K$ to $G/K$
+    answer:
+    - 8
+    - 8
+    - 720
+    explanation: 'There are three left cosets with two elements each, so $2^3 = 8$ choices. Since $K = \lbrace e \rbrace$, $\sigma(C)K$ is the single element $\sigma(C)$, and different choices give different bijections. Both sides have six elements, and six things can be matched in $720$ ways.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProofsAsObjects.lean, declaration: Arche.Drills.Items.ProofsAsObjects.how_many_proofs, scope: 'For every group with 6 elements, every subgroup H with 2 and K = {e}, the three numbers, and that different choices give different bijections.'}
+  - id: grp.cosets.index-multiplicative/same-proof
+    marks: {purpose: proofs-as-objects, capability: explain, about: [grp.cosets.index-multiplicative, grp.cosets.transversal], needs: [], world: Z, load: 2, belief: Different representatives always give a different bijection.}
+    form: yesno
+    question: 'For $6\mathbb{Z} \subset 2\mathbb{Z} \subset \mathbb{Z}$ one person chooses $0$ and $1$ as representatives of the two cosets of $2\mathbb{Z}$, and another chooses $6$ and $1$. Each writes a coset of $6\mathbb{Z}$ as $a + (h + 6\mathbb{Z})$, with a representative $a$ and an even $h$. Do they get different bijections $(a + 2\mathbb{Z},\ h + 6\mathbb{Z}) \mapsto a + h + 6\mathbb{Z}$?'
+    answer: false
+    explanation: 'The representatives of $2\mathbb{Z}$ differ by $6$, and $6 + (h + 6\mathbb{Z}) = h + 6\mathbb{Z}$. So every small coset has the same place in both lists. With $2$ in place of $6$ the lists would differ.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProofsAsObjects.lean, declaration: Arche.Drills.Items.ProofsAsObjects.same_proof, scope: 'There is exactly one choice with the values 0 and 1, one with 6 and 1, and one with 2 and 1. The first two give the same bijection, the third gives another one, and 6 + (h + 6Z) = h + 6Z for every h.'}

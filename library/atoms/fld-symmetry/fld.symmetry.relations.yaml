@@ -1,0 +1,26 @@
+id: fld.symmetry.relations
+kind: statement
+cluster: fld-symmetry
+status: draft
+title: Symmetries preserve all relations between the roots
+gist: A permutation of the roots comes from an automorphism exactly if every polynomial equation between the roots
+  stays true after the permutation.
+body: |-
+  Let $K$ be a field, let $f\in K[X]$ be nonconstant, let $L$ be a splitting field of $f$ over $K$, and let $r_1,\ldots,r_n$ be the different roots of $f$ in $L$. For a permutation $\pi$ of $\{1,\ldots,n\}$ the following are equivalent.
+
+  (a) There is $\sigma\in\operatorname{Aut}(L/K)$ with $\sigma(r_i)=r_{\pi(i)}$ for all $i$.
+
+  (b) For every polynomial $P\in K[X_1,\ldots,X_n]$ with $P(r_1,\ldots,r_n)=0$ also $P(r_{\pi(1)},\ldots,r_{\pi(n)})=0$.
+
+  So the group of a polynomial consists of the permutations of its roots that no equation with coefficients in $K$ forbids. For $f=X^2-2$ over $\mathbb Q$ the exchange of $\sqrt2$ and $-\sqrt2$ is allowed. Over $\mathbb R$ the equation $X_1-\sqrt2=0$ forbids it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.symmetry.roots
+  capability: read
+  reason: An automorphism is determined by its permutation of the roots.
+- atom: ring.splitting.field
+  capability: read
+  reason: $L$ is generated over $K$ by the roots of $f$.

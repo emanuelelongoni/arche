@@ -1,0 +1,362 @@
+owner: dev.ring.interpolation.crt.three-theorems
+piles:
+- name: one-line-twice
+  title: One line, two problems
+  show: 3
+  place: after the guess
+  note: '*Read off, do not solve.* Everything is already in the line that is given. Which of its terms is one in the first
+    place, and which in the second? Then only a small sum is left.'
+  items:
+  - id: dev.ring.interpolation.crt.three-theorems/number-from-one-line
+    marks: {purpose: one-line-of-algebra, capability: apply, about: [ring.crt.preimage], needs: [], world: integers, load: 1,
+      belief: The remainder has to be put in front of the term that is divisible by its own modulus.}
+    form: numbers
+    question: From $1 = 3 \cdot 5 - 2 \cdot 7$ one sees that $15$ leaves $1$ on division by $7$, and that $-14$ leaves $1$
+      on division by $5$. Find the integer from $0$ to $34$ with the remainders given.
+    rows:
+    - $4$ on division by $5$, and $1$ by $7$
+    - $0$ on division by $5$, and $3$ by $7$
+    - $3$ on division by $5$, and $5$ by $7$
+    answer:
+    - 29
+    - 10
+    - 33
+    explanation: The number $15$ is $0$ modulo $5$ and $-14$ is $0$ modulo $7$. So the sums are $4 \cdot (-14) + 1 \cdot
+      15 = -41$, then $0 + 3 \cdot 15 = 45$, and $3 \cdot (-14) + 5 \cdot 15 = 33$. Multiples of $35$ may be added or taken
+      away. This gives $29$, $10$ and $33$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.number_from_one_line
+      scope: Each of 29, 10 and 33 is the only integer from 0 to 34 with the two remainders of its row. The terms 15 and
+        -14 have the remainders named, and r·(-14) + s·15 has the remainders of r and s for all integers r and s.
+  - id: dev.ring.interpolation.crt.three-theorems/polynomial-from-one-line
+    marks: {purpose: one-line-of-algebra, capability: apply, about: [ring.interpolation.crt], needs: [], world: polynomials,
+      load: 1, belief: The value at a point belongs in front of the term that vanishes there.}
+    form: choice
+    question: Let $1 = \tfrac12 (x - 5) - \tfrac12 (x - 7)$ be given. Which polynomial has the value $r$ at $5$ and the
+      value $s$ at $7$, for all rational $r$ and $s$?
+    options:
+    - $-\tfrac{r}{2} (x - 7) + \tfrac{s}{2} (x - 5)$
+    - $\tfrac{r}{2} (x - 5) - \tfrac{s}{2} (x - 7)$
+    - $\tfrac{r}{2} (x - 7) + \tfrac{s}{2} (x - 5)$
+    - $r (x - 5) + s (x - 7)$
+    notes:
+    - ''
+    - Put in $5$. The first term vanishes, and $s$ is left.
+    - Put in $5$. The value is $-r$.
+    - Put in $5$. The value is $-2s$.
+    answer: 0
+    explanation: At $5$ the first term vanishes, so $-\tfrac12 (x - 7)$ is $1$ there, and it is $0$ at $7$. So it is multiplied
+      by $r$. The term $\tfrac12 (x - 5)$ is $1$ at $7$ and $0$ at $5$, and it is multiplied by $s$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.polynomial_from_one_line
+      scope: Option 0 has the value r at 5 and s at 7 for all rational r and s; each other option fails for some r and s,
+        with the values at 5 that the notes state. Other polynomials with these values exist, and the drill does not ask
+        for them.
+  - id: dev.ring.interpolation.crt.three-theorems/any-ring-one-line
+    marks: {purpose: one-line-of-algebra, capability: state, about: [ring.crt.preimage], needs: [], world: any, load: 1,
+      belief: The element of an ideal goes with the remainder for this ideal.}
+    form: choice
+    question: In a ring $R$ let $1 = a + b$ with $a \in I$ and $b \in J$, for two two-sided ideals $I$ and $J$. Which element
+      is $r$ modulo $I$ and $s$ modulo $J$ in every such case, whatever $r$ and $s$ are?
+    options:
+    - $rb + sa$
+    - $ra + sb$
+    - $rs$
+    - $r + s$
+    notes:
+    - ''
+    - Modulo $I$ this is $s$.
+    - Modulo $I$ this is $rs$, and nothing makes it $r$.
+    - Modulo $I$ this is $r + s$.
+    answer: 0
+    explanation: Modulo $I$ the element $a$ is $0$ and $b = 1 - a$ is $1$. So $rb + sa$ is $r$ there. Modulo $J$ it is the
+      other way round, and $s$ is left.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.any_ring_one_line
+      scope: For every ring, commutative or not, and all left ideals (so all two-sided ones), rb + sa is r modulo I and
+        s modulo J for all r and s. Each other option fails for some r and s in every such case, except when both ideals
+        are the whole ring, where every option is right.
+- name: through-the-points
+  title: Through given points
+  show: 2
+  place: after the three points
+  note: '*First the zeros, then the one.* A factor for each point where the polynomial has to vanish. Then look at the value
+    in the remaining point. Counting is easy too, if one knows what two solutions differ by.'
+  items:
+  - id: dev.ring.interpolation.crt.three-theorems/one-at-one
+    marks: {purpose: build-a-basis-polynomial, capability: apply, about: [ring.interpolation.lagrange], needs: [], world: polynomials,
+      load: 1, belief: The product of the differences already has the value one.}
+    form: choice
+    question: Which polynomial with rational coefficients has the value $1$ at the point $1$ and the value $0$ at $0$ and
+      at $2$?
+    options:
+    - $x(2 - x)$
+    - $x(x - 2)$
+    - $(x - 1)(x - 2)$
+    - $\tfrac12 x(x - 1)$
+    notes:
+    - ''
+    - What is the sign at $1$?
+    - This vanishes at $1$.
+    - This is $0$ at $1$ and $1$ at $2$.
+    answer: 0
+    explanation: The product $x(x - 2)$ vanishes at $0$ and at $2$, and at $1$ it is $1 \cdot (-1) = -1$. So divide by $-1$.
+      This gives $x(2 - x)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.one_at_one
+      scope: Over every field in which 2 is not 0, option 0 has the three values and no other option has. The drill names
+        no field; the rational and the real numbers are included.
+  - id: dev.ring.interpolation.crt.three-theorems/how-many-polynomials
+    marks: {purpose: count-solutions, capability: apply, about: [ring.interpolation.unique, ring.interpolation.crt], needs: [],
+      world: field with five elements, load: 3, belief: 'Several values can always be prescribed, and they fix the polynomial.'}
+    form: numbers
+    question: The field $\mathbb{Z}/5$ has five elements. Count the polynomials $p$ with coefficients in $\mathbb{Z}/5$
+      that satisfy the conditions. The polynomial $0$ is counted with those of small degree.
+    rows:
+    - $p(0) = 1$, $p(1) = 3$, $p(2) = 2$, degree less than $3$
+    - $p(0) = 1$, $p(1) = 3$, $p(2) = 2$, degree less than $4$
+    - $p(0) = 1$, $p(1) = 3$, degree less than $3$
+    - $p(0) = 1$, $p(5) = 3$, degree less than $3$
+    answer:
+    - 1
+    - 5
+    - 5
+    - 0
+    explanation: Values at three different points fix a polynomial of degree less than $3$. Let $p$ be the one of the first
+      row. The solutions of degree less than $4$ are $p + c\,x(x - 1)(x - 2)$ with a constant $c$, and there are $5$ of
+      them. With only the first two values the solutions of degree less than $3$ are $p + c\,x(x - 1)$, again $5$. In the
+      last row $p(5)$ is $p(0)$, for $5 = 0$ in this field, so the two conditions contradict each other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.how_many_polynomials
+      scope: The four sets of polynomials over the field with five elements have 1, 5, 5 and 0 members, the polynomial 0
+        being counted with those of small degree. The solutions are p + c x(x - 1)(x - 2) and p + c x(x - 1), where p =
+        1 + x + x² is the solution of the first row.
+- name: parts-of-a-vector
+  title: Take a vector apart
+  show: 2
+  place: after the mean
+  note: '*Put the operator into the line.* Each term of the equation becomes a map, and their sum leaves every vector as
+    it is. Then ask of each part what the operator does with it, and check this by applying it.'
+  items:
+  - id: dev.ring.interpolation.crt.three-theorems/mean-and-rest
+    marks: {purpose: parts-of-a-vector, capability: apply, about: [lin.operator.primary], needs: [], world: space, load: 1,
+      belief: To take a vector apart one has to know a basis.}
+    form: numbers
+    question: 'The map $C$ of $\mathbb{R}^3$ moves the entries on: $C(a, b, c) = (c, a, b)$. Write $(1, 5, 9)$ as $u + w$
+      with $Cu = u$ and with the entries of $w$ adding up to $0$.'
+    rows:
+    - the first entry of $u$
+    - the first entry of $w$
+    - the second entry of $w$
+    answer:
+    - 5
+    - -4
+    - 0
+    explanation: The part $u = \tfrac13 (v + Cv + C^2 v)$ has the mean $\tfrac13 (1 + 5 + 9) = 5$ in every place. What is
+      left is $w = (1, 5, 9) - (5, 5, 5) = (-4, 0, 4)$, and its entries add up to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.mean_and_rest
+      scope: The only way to write (1, 5, 9) in the form asked for is (5, 5, 5) + (-4, 0, 4). For every vector v of real
+        space the first part is ⅓(v + Cv + C²v), with the mean in each place.
+  - id: dev.ring.interpolation.crt.three-theorems/two-steps-back
+    marks: {purpose: parts-of-a-vector, capability: apply, about: [lin.operator.coprime-kernels], needs: [], world: any
+        space, load: 1, belief: The part that does not change is the vector after two steps.}
+    form: choice
+    question: Let $T$ be an operator on a real vector space with $T^2 = I$. Which expression gives, for every such $T$ and
+      every vector $v$, the part $u$ in $v = u + w$ with $Tu = u$ and $Tw = -w$?
+    options:
+    - $\tfrac12 (v + Tv)$
+    - $\tfrac12 (v - Tv)$
+    - $v + Tv$
+    - $T^2 v$
+    notes:
+    - ''
+    - This is the part $w$.
+    - $T$ does not change this either. But for $Tv = v$ it is $2v$.
+    - This is $v$ itself.
+    answer: 0
+    explanation: 'Apply $T$ to $\tfrac12 (v + Tv)$. It gives $\tfrac12 (Tv + v)$, the same. The rest is $\tfrac12 (v - Tv)$,
+      and $T$ changes its sign. This is the equation $1 = \tfrac12 (x + 1) - \tfrac12 (x - 1)$ with $T$ in the place of
+      $x$. There is no other way: $v + Tv = 2u$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.two_steps_back
+      scope: For every operator with T² = I on every real vector space, each v has exactly one expression u + w of the kind
+        described, and u = ½(v + Tv). Option 1 is u only for v = 0, option 2 only if Tv = -v, option 3 only if Tv = v; for
+        the exchange of two coordinates and v = (1, 0) all three are wrong.
+- name: which-polynomials
+  title: What the polynomial tells
+  show: 3
+  place: after the quarter turns
+  note: '*Factor over the field at hand.* Two questions about each factor: is it linear, and does it occur more than once?
+    If a factor fails one of them, look for a map of the plane that does not come apart.'
+  items:
+  - id: dev.ring.interpolation.crt.three-theorems/basis-of-eigenvectors
+    marks: {purpose: read-the-polynomial, capability: apply, about: [lin.operator.diagonalisable, lin.operator.primary],
+      needs: [], world: real spaces, load: 2, belief: Every operator that satisfies an equation can be taken apart into
+        lines.}
+    form: choice
+    many: true
+    question: An operator $T$ on a real vector space of finite dimension becomes $0$ when it is put into a polynomial. For
+      which of these polynomials is it certain that the space has a basis of vectors $v$ for which $Tv$ is a multiple of
+      $v$?
+    options:
+    - $x^2 - 3x + 2$
+    - $x^3 - x$
+    - $x^2 + 1$
+    - $x^2$
+    notes:
+    - ''
+    - ''
+    - Think of a quarter turn of the plane.
+    - There are maps other than $0$ whose square is $0$.
+    answer:
+    - 0
+    - 1
+    explanation: 'It is certain when the polynomial is a product of different factors $x - \lambda$ with real $\lambda$.
+      We have $x^2 - 3x + 2 = (x - 1)(x - 2)$ and $x^3 - x = x(x - 1)(x + 1)$. For $x^2 + 1$ take the quarter turn of the
+      plane: it sends no vector except $0$ to a multiple of itself. For $x^2$ take $(a, b) \mapsto (b, 0)$. If it sends
+      $v \ne 0$ to $\lambda v$, then $\lambda^2 v = 0$, so $\lambda = 0$, and $v$ goes to $0$. With a basis of such vectors
+      the map would be $0$, and it is not.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.basis_of_eigenvectors
+      scope: For options 0 and 1, and for every product of different real factors x - λ, each operator that satisfies the
+        equation on a real space of finite dimension has a basis of the kind described. The quarter turn of the plane refutes
+        x² + 1, and (a, b) ↦ (b, 0) refutes x².
+  - id: dev.ring.interpolation.crt.three-theorems/turn-of-space
+    marks: {purpose: read-the-polynomial, capability: apply, about: [lin.operator.primary], needs: [], world: space, load: 2,
+      belief: Without enough eigenvalues the space cannot be taken apart.}
+    form: numbers
+    question: The map $T(a, b, c) = (-b, a, c)$ of $\mathbb{R}^3$ is a quarter turn about an axis. Find the dimensions.
+    rows:
+    - the space of all $v$ with $Tv = v$
+    - the space of all $v$ with $T^2 v = -v$
+    - the space of all $v$ with $Tv = -v$
+    answer:
+    - 1
+    - 2
+    - 0
+    explanation: $Tv = v$ holds only for the vectors $(0, 0, c)$ on the axis. $T^2 (a, b, c) = (-a, -b, c)$, so $T^2 v =
+      -v$ holds for the vectors $(a, b, 0)$. And $Tv = -v$ holds only for $0$. The first two spaces give all of $\mathbb{R}^3$,
+      as the factors of $(x - 1)(x^2 + 1)$ say.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.turn_of_space
+      scope: The three dimensions are 1, 2 and 0. The first two spaces are the vectors (0, 0, c) and (a, b, 0), and real
+        space is their direct sum; the third is 0. That the map is a quarter turn about an axis is read off from its formula
+        and not proved.
+  - id: dev.ring.interpolation.crt.three-theorems/coprime-or-not
+    marks: {purpose: read-the-polynomial, capability: state, about: [lin.operator.coprime-kernels], needs: [], world: any
+        space, load: 2, belief: Different polynomials are enough.}
+    form: choice
+    question: Let $T$ be an operator on a vector space $V$ over a field, and let $f$ and $g$ be polynomials with $f(T)g(T)
+      = 0$. Under which condition is it certain that $V$ is the direct sum of the kernels of $f(T)$ and $g(T)$?
+    options:
+    - $1 = af + bg$ for some polynomials $a$ and $b$
+    - $f \ne g$
+    - $V$ has finite dimension
+    - None is needed
+    notes:
+    - ''
+    - What about $f = x$ and $g = 2x$?
+    - What about $f = g = x$ and an operator with $T^2 = 0$?
+    - Take $f = g = x$ and an operator $T \ne 0$ with $T^2 = 0$.
+    answer: 0
+    explanation: 'From $1 = af + bg$ one gets $v = a(T)f(T)v + b(T)g(T)v$. The first term lies in the kernel of $g(T)$,
+      the second in that of $f(T)$. If $v$ lies in both kernels, both terms are $0$, and so $v = 0$. For $f = g = x$ and
+      an operator $T \ne 0$ with $T^2 = 0$ the two kernels are the same space, and it is not $V$. That $f$ and $g$ are different
+      does not help: take $x$ and $2x$ over the real numbers.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.coprime_or_not
+      scope: Over every field and on every vector space, also of infinite dimension, option 0 gives the direct sum of the
+        two kernels. The other options are refuted by the operator (a, b) ↦ (b, 0) of the real plane with x and 2x, or with
+        x and x. That option 0 is sufficient is proved; the drill does not claim that it is necessary.
+- name: without-division
+  title: When one cannot divide
+  show: 1
+  place: after the field in which three is zero
+  note: '*Where did we divide?* Look for the fraction in the equation for one. Then see what is left of the splitting in
+    a field where this denominator is zero.'
+  items:
+  - id: dev.ring.interpolation.crt.three-theorems/exchange-mod-two
+    marks: {purpose: when-division-fails, capability: apply, about: [lin.operator.coprime-kernels], needs: [], world: plane
+        over a field, load: 2, belief: The splitting into two parts exists over every field.}
+    form: choice
+    question: Let $K$ be a field with $1 + 1 = 0$, and let $T(a, b) = (b, a)$ on $K^2$. Let $U$ be the space of all $v$
+      with $Tv = v$, and $W$ the space of all $v$ with $Tv = -v$. What is true?
+    options:
+    - $U = W$, and it is a line
+    - $K^2$ is the direct sum of $U$ and $W$
+    - $U = K^2$ and $W = \lbrace 0 \rbrace$
+    - $U$ is a line and $W = \lbrace 0 \rbrace$
+    notes:
+    - ''
+    - What is $-v$ in this field?
+    - Is $T(1, 0) = (1, 0)$?
+    - What is $-v$ in this field?
+    answer: 0
+    explanation: In $K$ we have $-1 = 1$. So both conditions say $a = b$, and both spaces are the line of the vectors $(a,
+      a)$. The splitting into $\tfrac12 (v + Tv)$ and $\tfrac12 (v - Tv)$ needs a half, and there is none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.exchange_mod_two
+      scope: For every field with 1 + 1 = 0, finite or infinite, U = W is the line of the vectors (a, a), each other option
+        is false, and no element of the field is a half.
+- name: under-another-name
+  title: Under another name
+  show: 1
+  place: after the table
+  note: '*Look for conditions that do not touch each other.* The theorem may be hidden behind values or behind digits. Ask
+    what the remainder is in each problem, and whether two of the conditions can be in conflict.'
+  items:
+  - id: dev.ring.interpolation.crt.three-theorems/always-solvable
+    marks: {purpose: recognise-the-theorem, capability: recognise, about: [ring.crt.family, ring.interpolation.crt], needs: [],
+      world: several, load: 3, belief: Two conditions can always be met together if there are infinitely many candidates.}
+    form: choice
+    many: true
+    question: Which of these problems has a solution, whatever numbers are prescribed? In the first two the two digits may
+      be any, and so may the remainder, from $0$ to $14$ or from $0$ to $6$. In the last two the prescribed values are rational.
+    options:
+    - A positive integer with prescribed last two digits and a prescribed remainder on division by $15$
+    - A positive integer with prescribed last two digits and a prescribed remainder on division by $7$
+    - A polynomial with rational coefficients and prescribed values at $1$ and at $-1$
+    - A polynomial in $x^2$ with rational coefficients and prescribed values at $1$ and at $-1$
+    notes:
+    - Which last digits have the multiples of $5$?
+    - ''
+    - ''
+    - What are $1^2$ and $(-1)^2$?
+    answer:
+    - 1
+    - 2
+    explanation: 'To know the last two digits is to know the remainder modulo $100$. This is coprime to $7$ but not to $15$:
+      a number with the last digit $1$ is not divisible by $5$. A polynomial with rational coefficients may have any rational
+      values at two different rational points. If $p$ is a polynomial in $x^2$, then $p(1) = p(-1)$, so these two values
+      cannot be chosen freely.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeTheorems.lean
+      declaration: Arche.Drills.Items.ThreeTheorems.always_solvable
+      scope: For digits from 0 to 9 and remainders from 0 to 14 or from 0 to 6, the first problem can have no solution and
+        the second always has one. A rational polynomial can have any two rational values at two different rational points,
+        and a polynomial in x² has the same value at 1 and -1. The drill says only that the prescribed numbers are integers;
+        the theorem takes digits and possible remainders.

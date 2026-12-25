@@ -1,0 +1,48 @@
+id: lin.nearest.false-nearest.witness
+kind: witness
+cluster: lin-nearest
+status: draft
+title: Cutting off a sequence
+gist: Finite pieces of a sequence come closer and closer to it, and none of them is closest.
+body: |-
+  Let $U$ be the space of all real sequences with only finitely many terms different from $0$. Let $x=(1,\frac12,\frac14,\frac18,\ldots)$, and let $V$ consist of the sequences $u+cx$ with $u\in U$ and $c\in\mathbb R$. For $y,z\in V$ put $\langle y,z\rangle=\sum_{i\ge0}y_iz_i$. From some place on the terms of the sum are a constant multiple of $4^{-i}$, so it converges. This is an inner product on $V$.
+
+  *No nearest point*
+
+  Let $u_m\in U$ have the first $m$ terms of $x$ and then zeros. Then $\|x-u_m\|^2=\sum_{i\ge m}4^{-i}=\frac43\,4^{-m}$, which becomes as small as one likes. A nearest point $p\in U$ would have the distance $0$ from $x$, so $p=x$. But $x$ is not in $U$.
+
+  *No complement*
+
+  A sequence in $V$ that is perpendicular to $U$ is perpendicular to each sequence with a single $1$. So all its terms are $0$. Hence $U^\perp=\{0\}$. So $U+U^\perp=U$ is not $V$, and $(U^\perp)^\perp=V$ is not $U$.
+
+  *What is true*
+
+  The claim holds if $U$ has finite dimension, whatever the dimension of $V$ is. For some subspaces of infinite dimension it holds as well. Analysis has a condition that is sufficient.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.nearest.false-nearest
+requires:
+- atom: lin.nearest.false-nearest
+  capability: read
+  reason: 'Know the claim that this example refutes: has every subspace a nearest point?'
+- atom: lin.nearest.projection
+  capability: read
+  reason: Compare with the case of finite dimension.
+parts:
+- id: no-nearest-point
+  title: No nearest point
+- id: no-complement
+  title: No complement
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/NoNearest.lean
+  declaration: Arche.Lessons.First.L2Nearest.NoNearest.false_nearest
+  scope: The space of the sequences u + cx with its inner product (the terms are in the end multiples of 4^(-i),
+    and the sum converges), the distances ‖x - u_m‖² = (4/3)4^(-m), no nearest point, U^⊥ = 0, U + U^⊥ = U ≠ V and
+    (U^⊥)^⊥ = V ≠ U, so that each half of the claim is false. Also the true statement for U of finite dimension,
+    by the certified theorem lin.nearest.projection and an orthonormal basis of U from Mathlib. The bracket is Mathlib's
+    inner with the arguments exchanged. The remark on closed subspaces of infinite dimension in analysis is not
+    formalised.

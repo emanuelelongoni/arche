@@ -1,0 +1,27 @@
+id: fld.extensions.transitive
+kind: statement
+cluster: fld-extensions
+status: draft
+title: Algebraic over algebraic is algebraic
+gist: An element that satisfies an equation with algebraic coefficients also satisfies one with coefficients in
+  the base field.
+body: |-
+  Let $K\subseteq M\subseteq L$ be fields. Then $L/K$ is algebraic if and only if both $M/K$ and $L/M$ are algebraic.
+
+  In particular let $L/K$ be any extension, and let $L_0$ be the field of all elements of $L$ that are algebraic over $K$ [[fld.extensions.algebraic-elements]]. If $a\in L$ is algebraic over $L_0$, then $a\in L_0$.
+
+  For example, the root $a$ of $X^5-\sqrt2X+\sqrt[3]3$ is a root of a polynomial with rational coefficients too, for every root $a\in\mathbb C$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: An extension is algebraic if all of its elements are.
+- atom: fld.tower.extension
+  capability: read
+  reason: $M$ is a field between $K$ and $L$.
+- atom: fld.extensions.algebraic-elements
+  capability: read
+  reason: The set $L_0$ is a field.

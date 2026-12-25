@@ -1,0 +1,57 @@
+id: fld.extensions.false-finite.witness
+kind: witness
+cluster: fld-extensions
+status: draft
+title: One square root after another
+gist: Repeated square roots of 2 give a growing chain of fields whose union has no finite degree.
+body: |-
+  *The field*
+
+  For $n\ge0$ let $c_n>0$ be the real number with $c_n^{2^n}=2$. So $c_0=2$, $c_1=\sqrt2$, and $c_{n+1}^2=c_n$. Then $\mathbb Q(c_0)\subseteq\mathbb Q(c_1)\subseteq\mathbb Q(c_2)\subseteq\cdots$. Let $L$ be the union of these fields. Any two elements of $L$ lie in one of the fields $\mathbb Q(c_n)$, so their sum, product and quotient are in $L$, and $L$ is a field.
+
+  *Every element is algebraic*
+
+  An element of $L$ lies in some $\mathbb Q(c_n)$. This is a finite extension of $\mathbb Q$, because $c_n$ is algebraic. So the element is algebraic by [[fld.extensions.finite]].
+
+  *The degree is not finite*
+
+  Eisenstein's criterion [[ring.reduction.eisenstein]] says: if a prime number divides all coefficients of an integer polynomial except the leading one, and its square does not divide the constant term, then the polynomial is not a product of two integer polynomials of smaller degree. With the prime $2$ this applies to $X^{2^n}-2$. A polynomial with integer coefficients that factors over $\mathbb Q$ into polynomials of smaller degree also factors so over $\mathbb Z$ [[ring.content.transfer]]. So $X^{2^n}-2$ is irreducible over $\mathbb Q$. So it is the minimal polynomial of $c_n$, and $[\mathbb Q(c_n):\mathbb Q]=2^n$. If $[L:\mathbb Q]$ were a finite number $N$, then $2^n$ would divide $N$ for every $n$, by part (a) of [[fld.extensions.finite]]. This is impossible. $\blacksquare$
+
+  *Where the argument breaks*
+
+  Each element lies in some finite extension, but there is no single one that contains them all.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.extensions.false-finite
+requires:
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: The polynomial $X^{2^n}-2$ is not a product of integer polynomials of smaller degree.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Pass from integer factors to rational factors.
+- atom: fld.extensions.finite
+  capability: apply
+  reason: Each $\mathbb Q(c_n)$ is finite over $\mathbb Q$, so its elements are algebraic, and its degree would
+    divide the degree of $L$.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: The irreducible polynomial gives the degree of $\mathbb Q(c_n)$.
+parts:
+- id: the-field
+  title: The field
+- id: every-element-is-algebraic
+  title: Every element is algebraic
+- id: the-degree-is-not-finite
+  title: The degree is not finite
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/FalseFinite.lean
+  declaration: Arche.Lessons.First.W7Extensions.FalseFinite.witness
+  scope: 'The numbers c_n are defined by repeated square roots, and their union field, the irreducibility of X^(2^n)-2,
+    the degrees 2^n, the algebraicity of every element and the infinite degree are proved, with the negation of
+    the claim. Eisenstein''s criterion and the passage from integer to rational polynomials are taken from Mathlib.
+    The closing remark is stated as: no finite extension of ℚ inside the real numbers contains the union.'

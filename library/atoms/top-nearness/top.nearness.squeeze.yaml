@@ -1,0 +1,28 @@
+id: top.nearness.squeeze
+kind: statement
+cluster: top-nearness
+status: draft
+title: The line fits into an interval
+gist: One formula matches the real line with an interval, so open sets know neither length nor completeness.
+body: |-
+  Intervals carry the usual distance $|x-y|$.
+
+  (a) The map $h:\mathbb R\to(-1,1)$ with $h(x)=\dfrac x{1+|x|}$ is a homeomorphism. Its inverse is $y\mapsto\dfrac y{1-|y|}$.
+
+  (b) Any two nonempty open intervals of $\mathbb R$, bounded or not, are homeomorphic.
+
+  (c) $d_h(x,y)=|h(x)-h(y)|$ is a metric on $\mathbb R$ that gives the usual topology. For this metric all distances are less than $2$, and $1,2,3,\dots$ is a Cauchy sequence without a limit. So $\mathbb R$ is complete for the usual metric and not for $d_h$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.embedding
+  capability: read
+  reason: Know what a homeomorphism is.
+- atom: top.nearness.metric-topology
+  capability: read
+  reason: Two metrics may give the same open sets.
+- atom: top.compact.sequential
+  capability: read
+  reason: Know when a metric space is complete.

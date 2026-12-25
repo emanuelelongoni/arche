@@ -36,6 +36,7 @@ readings:
   - id: no-solution
     question: What prevents a system from being solvable?
     role: spine
+    exists: dev.lin.systems.obstruction.no-solution
     answer: >-
       One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution.
       Elimination finds one or the other. In terms of rank, the right side, added as a last column, brings one more
@@ -57,6 +58,7 @@ readings:
   - id: same-form
     question: Why does every road lead to the same reduced matrix?
     role: spine
+    exists: dev.lin.pivot.unique.same-form
     answer: >-
       Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the
       space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices
@@ -80,6 +82,7 @@ readings:
   - id: factorisation
     question: When is elimination a factorisation?
     role: spine
+    exists: dev.lin.pivot.lu.factorisation
     answer: >-
       When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ with ones on the
       diagonal, and $A = LU$. For an invertible matrix this happens exactly when all its leading principal minors are

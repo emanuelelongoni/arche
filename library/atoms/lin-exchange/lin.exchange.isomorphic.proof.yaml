@@ -1,0 +1,63 @@
+id: lin.exchange.isomorphic.proof
+kind: proof
+cluster: lin-exchange
+status: draft
+title: Rename the basis vectors
+gist: An isomorphism carries a basis to a basis, and a bijection between bases extends to an isomorphism.
+body: |-
+  *The idea*
+
+  A basis can be carried along an isomorphism, and a space can be rebuilt from a basis.
+
+  *The argument*
+
+  *Step 1.* If $T\colon V\to Y$ is an isomorphism, then there is a bijection from $I$ to $J$. By [[lin.bases.map-on-basis]] the family $(T(b_i))_{i\in I}$ is a basis of $Y$. By [[lin.further.basis-size]] its index set has the size of $J$.
+
+  *Step 2.* If $\beta\colon I\to J$ is a bijection, then there is an isomorphism $T\colon V\to Y$ with $T(b_i)=c_{\beta(i)}$. By [[lin.maps.extension]] there is a linear map with these values. The family $(c_{\beta(i)})_{i\in I}$ is a basis of $Y$, with other names for the indices. So $T$ is an isomorphism by [[lin.bases.map-on-basis]].
+
+  *Step 3.* If $\dim V=n$, then $V\cong K^n$, and if $K$ has $q$ elements, $V$ has $q^n$. There is a bijection between $\{1,\ldots,n\}$ and $\{1,\ldots,m\}$ only if $n=m$, so the first two steps give the claim on spaces of finite dimension. The space $K^n$ has the standard basis with $n$ vectors, so it is isomorphic to $V$. The number of columns with $n$ entries from a set of $q$ elements is $q^n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.exchange.isomorphic
+requires:
+- atom: lin.further.basis-size
+  capability: apply
+  reason: Compare two bases of the same space.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Recognise an isomorphism by the images of a basis.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Extend a bijection between bases to a linear map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T\colon V\to Y$ is an isomorphism, then there is a bijection from $I$ to $J$.
+  title: From an isomorphism to a bijection
+- id: s2
+  output: If $\beta\colon I\to J$ is a bijection, then there is an isomorphism $T\colon V\to Y$ with $T(b_i)=c_{\beta(i)}$.
+  title: From a bijection to an isomorphism
+- id: s3
+  output: If $\dim V=n$, then $V\cong K^n$, and if $K$ has $q$ elements, $V$ has $q^n$.
+  title: Coordinates and counting
+  after:
+  - s2
+hypotheses:
+- hypothesis: The two spaces are over the same field.
+  used_in:
+  - s1
+  - s2
+  note: Over $\mathbb C$ the space $\mathbb C$ has dimension $1$, and over $\mathbb R$ it has dimension $2$.
+lean:
+  path: lean/Arche/Lessons/First/L1Dimension/Dimension.lean
+  declaration: Arche.Lessons.First.L1Dimension.Dimension.isomorphic
+  scope: The criterion for bases with any index sets, with an isomorphism that takes b_i to c_(β(i)); the case of
+    finite dimension; the isomorphism with K^n; and the number q^n of vectors. That two bases have the same size
+    is imported from the certificate of lin.further.basis-size, and the extension of a map from a basis is taken
+    from Mathlib.

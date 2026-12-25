@@ -1,0 +1,23 @@
+id: lin.invariant.false-complement
+kind: refuted-claim
+cluster: lin-invariant
+status: draft
+title: Has every invariant subspace an invariant partner?
+gist: A complement can always be chosen, but the map may move every one of them.
+body: Let $T$ be an operator on a vector space $V$ of finite dimension over a field, and let $U$ be an invariant
+  subspace. Then there is an invariant subspace $W$ with $V=U\oplus W$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Know invariant subspaces.
+- atom: lin.dimension.complement
+  capability: read
+  reason: Know that every subspace has some complement.
+relations:
+- relation: contrasts-with
+  target: lin.dimension.complement
+  reason: A complement exists, but it cannot always be chosen invariant.

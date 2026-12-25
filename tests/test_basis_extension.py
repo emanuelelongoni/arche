@@ -61,5 +61,5 @@ def test_survey_claim_identifies_the_map_before_the_chapter_three_terminology():
     source = read("source.py", "arche.lin.survey")
     claim = source["atoms"][source["successors"]["false"]]
     assert claim["kind"] == "refuted-claim"
-    assert "ℚ² → ℚ" in claim["body"]
+    assert r"T\colon\mathbb Q^2\to\mathbb Q" in claim["body"]
     assert "functional" not in claim["body"]

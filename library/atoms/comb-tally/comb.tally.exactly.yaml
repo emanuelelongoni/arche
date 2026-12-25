@@ -1,0 +1,27 @@
+id: comb.tally.exactly
+kind: statement
+cluster: comb-tally
+status: draft
+title: Exactly so many conditions, and when one stops early
+gist: The sizes of the common parts also tell how many elements lie in a given number of sets, and partial sums
+  are bounds.
+body: |-
+  Let $X$ be a finite set with subsets $A_1,\ldots,A_n$, where $n\ge0$. For $I\subseteq\{1,\ldots,n\}$ let $A_I$ be the set of all $x\in X$ that lie in $A_i$ for every $i\in I$, so $A_\varnothing=X$. For $j\ge0$ let
+  $$S_j=\sum_{|I|=j}|A_I|.$$
+  So $S_0=|X|$, and $S_j=0$ for $j>n$. Let $E_m$ be the number of the elements of $X$ that lie in exactly $m$ of the sets.
+
+  (a) For $0\le m\le n$ we have $\displaystyle E_m=\sum_{j=m}^n(-1)^{j-m}\binom jmS_j$.
+
+  (b) (Bonferroni) For even $r\ge0$ we have $E_0\le S_0-S_1+S_2-\cdots+S_r$. For odd $r$ we have $E_0\ge S_0-S_1+S_2-\cdots-S_r$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: read
+  reason: It is the case of elements that lie in no set, with the whole sum.
+relations:
+- relation: generalises
+  target: comb.count.inclusion-exclusion
+  reason: Any number of sets may be prescribed in place of none.

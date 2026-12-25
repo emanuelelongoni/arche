@@ -1,0 +1,28 @@
+id: mod.first.cayley
+kind: statement
+cluster: mod-first
+status: draft
+title: Every ring consists of additive maps
+gist: Multiplication from the left represents a ring faithfully on its own additive group, and the maps that arise
+  are those that commute with multiplication from the right.
+body: |-
+  Let $R$ be a ring with $1$, and let $\operatorname{End}(R,+)$ be the ring of all additive maps $R\to R$. For $r\in R$ let $\lambda_r(x)=rx$.
+
+  (a) The map $\lambda:R\to\operatorname{End}(R,+)$, $r\mapsto\lambda_r$, is an injective ring homomorphism. So $R$ is isomorphic to a ring of additive maps of an abelian group.
+
+  (b) An additive map $f:R\to R$ is of the form $\lambda_r$ if and only if $f(xs)=f(x)s$ for all $x,s\in R$. Then $r=f(1)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.endomorphisms
+  capability: state
+  reason: The additive maps of the additive group of R form the larger ring.
+- atom: ring.forced.map
+  capability: state
+  reason: The representation has to be a ring homomorphism.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: A group is represented by permutations of its own elements, in the same way and for the same reason.

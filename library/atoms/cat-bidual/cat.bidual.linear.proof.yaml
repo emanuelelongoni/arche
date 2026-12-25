@@ -2,14 +2,17 @@ id: cat.bidual.linear.proof
 kind: proof
 cluster: cat-bidual
 status: draft
-body: Fix v. Evaluation respects pointwise sums and scalar multiples of functionals. Now test
-  at any j. Since j(v + w) = j(v) + j(w) and j(av) = a j(v), both linearity laws hold in the
-  vector input as well.
+title: The value depends linearly on both sides
+gist: One uses the operations in the dual space, and then the linearity of each functional.
+body: Fix $v\in V$. The operations in $V^*$ are defined by values, so $(f+g)(v)=f(v)+g(v)$ and $(af)(v)=a\,f(v)$.
+  This says that $E_V(v)$ is linear. Now let $v,w\in V$ and $a\in K$. Every $f\in V^*$ is linear, so $f(v+w)=f(v)+f(w)$
+  and $f(av)=a\,f(v)$. This says that $E_V(v+w)=E_V(v)+E_V(w)$ and $E_V(av)=a\,E_V(v)$. $\blacksquare$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: linear.proof
 references:
 - arche.bidual.challenge.answer
+proves: cat.bidual.linear
 requires:
 - atom: cat.bidual.evaluation
   capability: apply
@@ -23,7 +26,6 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Compare functions by all readings.
-proves: cat.bidual.linear
 steps:
 - id: fixed
   output: Hold the vector fixed.

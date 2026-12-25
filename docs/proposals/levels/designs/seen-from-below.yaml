@@ -1,0 +1,120 @@
+title: Seen from below
+question: What is a larger field, seen from a smaller one?
+answer: >-
+  A vector space whose vectors can also be multiplied. If its dimension is finite, linear algebra answers questions about numbers: a ring without zero divisors is
+  already a field, every element satisfies an equation, and degrees multiply. An element outside such a finite extension may satisfy no equation at all, and then it
+  behaves like a variable. The elements that do satisfy one form a field of their own. An element of the larger field that is a root of a polynomial over that field already lies in it.
+belongs: >-
+  A reading belongs if it looks at the larger field from the smaller one, by dimension or by equations over the small field. Maps from one extension to
+  another, and symmetries, are the next inquiries. What can be reached with ruler and compass, and the systematic use of the degree, belong to the inquiry on
+  adjoining a root.
+readings:
+  - id: a-space-with-a-product
+    question: What does a small field see in a larger one?
+    role: spine
+    answer: >-
+      A vector space, and for each element a linear map, the multiplication by it. If a ring that contains the small field has no zero divisors and only finitely many coordinates, this is
+      enough to divide: a multiplication that loses nothing reaches everything. The space alone does not tell $\mathbb Q(\sqrt2)$ from $\mathbb Q(\sqrt3)$, the multiplications do. With two coordinates the larger field comes from one square root, at least when $1+1\ne0$.
+    opening: >-
+      Is $\frac1{1+\sqrt2+\sqrt3}$ of the form $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$? One can be certain that it is before knowing a single one of the four numbers.
+    able:
+      - find a basis and the degree of a field reached in two steps
+      - invert an element by solving linear equations over the small field, and say beforehand why they have a solution
+      - decide when two square roots generate the same field
+      - say why $K[X]$ and $K\times K$ are not fields although each satisfies one of the two hypotheses
+      - say why the field with four elements is not made by a square root
+    needs:
+      basis/when-family-give-every-vector: What a basis is.
+      dimension/how-one-basis-exchanged-for: All bases have the same size.
+    helps:
+      kill/what-else-becomes-zero: Rings that are not fields, for comparison.
+    atoms: [fld.extensions.finite-domain, fld.extensions.product-basis, fld.extensions.quadratic]
+    shows:
+      terms: [ring.witt.field, ring.forced.domain, fld.tower.extension, fld.tower.degree-notation]
+      proofs: [fld.extensions.finite-domain.proof-by-multiplication, fld.extensions.product-basis.proof, fld.extensions.quadratic.proof]
+      examples: [fld.extensions.eg-four-numbers]
+      refutes: [fld.extensions.false-quadratic]
+    leaves:
+      fld.tower.arbitrary-bases: The same for infinite bases. The page needs finite ones only.
+      fld.tower.degree: The same rule with a proof that counts positions in a grid. Here it follows from the product of two bases.
+      lin.rank.extension-field: That a rank does not change over a larger field belongs where the base changes.
+    leads:
+      split-ring/which-remainders-occur: $K\times K$ is a finite-dimensional ring with zero divisors. There such rings are taken apart.
+      seen-from-below/one-equation-or-none: The second proof for inverses uses one equation. Which elements have one?
+      dimension/what-equal-dimension-buy: The theorem on injective and surjective maps, used here for one multiplication, is proved and explored there. It is the theorem itself that is carried over.
+    note: >-
+      The picture is multiplication by $1+i$ on the plane $\mathbb C$ over $\mathbb R$: the grid is turned and stretched, nothing is folded together, and so every point is reached. Order the page so that the product of two bases comes before the four numbers. The facts from elsewhere are the notion of a basis, that all bases have the same size, that in a space of dimension 2 two independent vectors are a basis, and that an injective linear map of
+      a finite-dimensional space to itself is surjective. Basis and dimension are defined in the inquiries *basis* and *dimension*, which the page links. The field with four elements is given by its two tables. That it is a quotient of a polynomial ring is explained in the next reading.
+      The word characteristic is new to a beginner. Say "$1+1\ne0$", and give the name afterwards.
+      The problem on cube roots in a denominator (x.fld.extensions.denominator) belongs at the end.
+
+  - id: one-equation-or-none
+    question: What can one new element satisfy?
+    role: spine
+    answer: >-
+      Either no polynomial equation over the small field, and then it generates a copy of the rational functions. Or exactly one irreducible monic equation, of which all others are multiples. Then the
+      polynomials in the element already form a field, and the number of coordinates is the degree of that equation.
+    opening: >-
+      Of a number $a$ you know only that $a^3=2$. Which equations for $a$ with rational coefficients are true? You need not ask whether $a$ is the real root or one of the two others: the answer is the same, and
+      one equation decides them all.
+    able:
+      - decide whether a given polynomial is the minimal polynomial of an element, in four ways
+      - compute in $K(a)$ with the powers of $a$ below the degree
+      - say how the minimal polynomial changes when the base becomes larger
+      - explain why two roots of one irreducible polynomial cannot be told apart over the small field, though they may generate different fields
+    needs:
+      seen-from-below/a-space-with-a-product: The degree, and why finite dimension gives inverses.
+      kill/polynomial-ring: Substituting an element in polynomials is a ring map, and it is free to send the variable anywhere.
+      kill/adjoin-root: The quotient by an irreducible polynomial is a field. Here one asks which subfields of a given field look like this.
+    helps:
+      kill/maps-out: The kernel of a map and the ring that remains.
+    atoms: [fld.extensions.one-element, fld.extensions.minimal-polynomial, fld.extensions.larger-base, fld.extensions.rings-between]
+    shows:
+      terms: [fld.indets.algebraic, ring.content.criteria]
+      proofs: [fld.extensions.one-element.proof, fld.extensions.minimal-polynomial.proof, fld.extensions.larger-base.proof, fld.extensions.rings-between.proof]
+      refutes: [fld.extensions.false-same-polynomial]
+    leaves:
+      fld.choices.powers: Part of the statement on one element.
+      fld.choices.binomial: Its second half is one of the four ways, and its first half belongs with radicals.
+    leads:
+      places-for-a-field/what-do-we-choose: Two roots of one irreducible polynomial give two embeddings of one field.
+      transcendence/what-algebraic-independence: The same alternative for several elements at once.
+      annihilate/when-one-vector-carry-whole: A vector and an operator have a shortest equation too. The theorem is the same one, for modules over $K[X]$.
+    note: >-
+      The minimal polynomial is defined inside the first statement (the older definition is fld.choices.generator). The picture is a table for $a^3=2$: the rows $1,a,a^2$, and below them $a^3=2$, $a^4=2a$, which fall back on the first rows. Division with remainder does this for every polynomial. For a transcendental element
+      the table never folds back. The statement calls a polynomial irreducible: for polynomials over a field say that it is not constant and not a product of two polynomials of smaller degree. Give (a) and (b) of the first statement as two results on the page, the algebraic case first. The kernel of a ring map, the theorem that its classes are the image, and the fact that every ideal of $K[X]$ has one generator (ring.ideals.polynomial-pid) are used from elsewhere
+      and must be named, with division with remainder. The existence of transcendental numbers is only mentioned: set.size.algebraic proves it. The problem on odd degree (x.fld.extensions.square) belongs here.
+
+  - id: why-sums-stay-algebraic
+    question: Why does the sum of two roots satisfy an equation too?
+    role: spine
+    answer: >-
+      Because both roots live in one extension of finite degree, and there every element has an equation: its powers have no room to be independent. The equation can be written down as well. Multiplication by the sum is a matrix
+      over the small field, and its characteristic polynomial does it. So the algebraic elements form a field, and an element of the larger field that satisfies an equation with algebraic coefficients is algebraic itself.
+    opening: >-
+      $\sqrt2$ is a root of $X^2-2$ and $\sqrt[3]3$ of $X^3-3$. Of which polynomial with rational coefficients is $\sqrt2+\sqrt[3]3$ a root? It is not clear that there is one. The smallest has degree 6.
+    able:
+      - prove that an element is algebraic without finding its equation
+      - find an equation for a sum or a product by a matrix
+      - bound a degree from above by a product and from below by divisibility
+      - give an algebraic extension that is not finite, and say what goes wrong in the attempt to prove that there is none
+    needs:
+      seen-from-below/one-equation-or-none: Algebraic means that the element generates an extension of finite degree.
+      seen-from-below/a-space-with-a-product: Degrees multiply in a tower.
+    atoms: [fld.extensions.finite, fld.extensions.algebraic-elements, fld.extensions.transitive, fld.extensions.multiplication]
+    shows:
+      terms: [lin.charpoly.polynomials]
+      proofs: [fld.extensions.finite.proof, fld.extensions.algebraic-elements.proof-by-degrees, fld.extensions.algebraic-elements.proof-by-matrices, fld.extensions.transitive.proof, fld.extensions.multiplication.proof]
+      examples: [fld.extensions.eg-sum, fld.extensions.eg-matrix, fld.extensions.algebraic-elements.comparison]
+      refutes: [fld.extensions.false-finite]
+    leaves:
+      fld.tower.obstruction: The divisibility of degrees, part of the statement on finite extensions.
+      ring.comm.integral-closure: The same theorem for roots of monic polynomials over a ring. The proof by matrices carries over word for word, and the page says so.
+    leads:
+      adjoin/how-degrees-multiply: The degree used as an obstruction.
+      constructible/which-lengths-out-reach: The first famous use. A length that ruler and compass reach has a power of 2 as its degree.
+      annihilate/why-operator-satisfy-own-polynomial: An operator satisfies its characteristic polynomial. Here this gives the equation of a number, and the theorem itself is used.
+    note: >-
+      The passage from the finite degree to an infinite extension is where a closure is met: inside a fixed larger field, the elements that are algebraic over the algebraic elements are algebraic, so taking them twice gives nothing new. Name the idea of a closure operator here. Lane w2 defines the word.
+      The picture is the grid of the products $a^ib^j$ with an arrow for multiplication by $a$ to the right and one for $b$ upwards, and with the last column and the last row folded back by the two equations. For $\sqrt2$ and $\sqrt[3]3$ it has six points.
+      The second proof and the matrix need determinants, the adjugate matrix and eigenvalues. The page recalls each in one sentence, and a reader without determinants can leave this part out. Eisenstein's criterion is stated in the refuted claim. Trace and norm are the trace and the determinant of the matrix $M_a$. Lane w8 defines them, and this page should not. The problems are x.fld.extensions.coprime and x.fld.extensions.sum-and-product.

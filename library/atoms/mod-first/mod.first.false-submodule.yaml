@@ -1,0 +1,20 @@
+id: mod.first.false-submodule
+kind: refuted-claim
+cluster: mod-first
+status: draft
+title: Is a submodule of a free module free?
+gist: Subspaces of vector spaces have bases, and so do subgroups of the free abelian groups of finite rank, so one
+  might expect this over every commutative ring.
+body: Let $R$ be a commutative ring with $1\ne0$. Then every submodule of a free $R$-module is free.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.basis
+  capability: state
+  reason: Know what a free module is.
+relations:
+- relation: contrasts-with
+  target: mod.pid.submodule-free
+  reason: Over a principal ideal domain the claim is true for finitely generated free modules.

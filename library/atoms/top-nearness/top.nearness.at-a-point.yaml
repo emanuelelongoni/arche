@@ -1,0 +1,29 @@
+id: top.nearness.at-a-point
+kind: statement
+cluster: top-nearness
+status: draft
+title: Continuity at one point
+gist: Continuity can be tested point by point if one uses neighbourhoods, which need not be open.
+body: |-
+  Let $f:X\to Y$ be a function between topological spaces and $x\in X$. We call $f$ *continuous at $x$* if $f^{-1}(N)$ is a neighbourhood of $x$ for every neighbourhood $N$ of $f(x)$.
+
+  (a) $f$ is continuous if and only if it is continuous at every point of $X$.
+
+  (b) If $X$ and $Y$ are metric spaces, with both metrics written $d$, then $f$ is continuous at $x$ if and only if for each $\varepsilon>0$ there is $\delta>0$ such that $d(f(x'),f(x))<\varepsilon$ for all $x'\in X$ with $d(x',x)<\delta$.
+
+  (c) Let $Z$ be a topological space. If $f$ is continuous at $x$ and $g:Y\to Z$ is continuous at $f(x)$, then $g\circ f$ is continuous at $x$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Compare with continuity by open sets.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: The definition at a point speaks of neighbourhoods.
+relations:
+- relation: generalises
+  target: ana.cont.continuous
+  reason: For functions of a real variable this is the definition with ε and δ.

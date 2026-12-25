@@ -160,7 +160,7 @@ export function inOrder(q: Inquiry): Member[] {
 }
 
 /** What follows a development: along the spine, off it, and in other inquiries. */
-export function nextOf(q: Inquiry, handle: string): { spine: Member[]; side: Member[]; leads: Link[] } {
+export function nextOf(q: Inquiry, handle: string): { spine: Member[]; side: Member[]; leads: Link[]; from: Link[]; used: Link[] } {
   const to = q.edges.filter((e) => e.from === handle && !e.optional).map((e) => e.to);
   const after = q.members.filter((m) => to.includes(m.handle));
   let spine = after.filter((m) => m.role === "spine");
@@ -169,5 +169,13 @@ export function nextOf(q: Inquiry, handle: string): { spine: Member[]; side: Mem
     const order = inOrder(q).filter((m) => m.role === "spine");
     spine = order.slice(order.findIndex((m) => m.handle === handle) + 1).slice(0, 1);
   }
-  return { spine, side: after.filter((m) => m.role !== "spine"), leads: links().filter((l) => l.kind === "lead" && l.from === q && l.start.handle === handle) };
+  // A link is stored at one end and shown at both. The other ends of these are shown only once they are written.
+  const all = links();
+  const leads = all.filter((l) => l.kind === "lead" && l.from === q && l.start.handle === handle);
+  const said = new Set(leads.map((l) => l.end));
+  const once = (some: Link[], end: "start" | "end") => some.filter((l, i) => l[end].dev && !said.has(l[end]) && some.findIndex((x) => x[end] === l[end]) === i);
+  const used = once(all.filter((l) => l.kind !== "lead" && l.from === q && l.start.handle === handle), "end");
+  used.forEach((l) => said.add(l.end));
+  const from = once(all.filter((l) => l.kind === "lead" && l.to === q && l.end.handle === handle), "start");
+  return { spine, side: after.filter((m) => m.role !== "spine"), leads, from, used };
 }

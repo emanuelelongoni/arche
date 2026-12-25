@@ -1,0 +1,28 @@
+id: x.comb.walks.dominoes
+kind: problem
+cluster: comb-walks
+status: draft
+title: All dominoes in a line
+gist: The tiles of a game are laid such that equal numbers touch.
+body: |-
+  A domino tile carries two numbers, which may be equal. A game has one tile for each choice of two numbers from $0,1,\ldots,q$, where the order does not matter and the two may be equal. In a line of tiles neighbouring tiles must touch with equal numbers.
+
+  (a) For $q=6$ there are $28$ tiles. Can all of them be laid in one line? Are the two numbers at the ends of the line then always equal?
+
+  (b) For $q=5$ there are $21$ tiles. How many lines are needed at least?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.eulerian
+  capability: read
+  reason: A line of tiles is to be recognised as a walk.
+exercises:
+- atom: comb.walks.open-euler
+  capability: apply
+- atom: comb.graphs.eulerian
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

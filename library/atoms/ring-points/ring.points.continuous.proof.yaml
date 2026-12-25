@@ -1,0 +1,57 @@
+id: ring.points.continuous.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: A sum of squares without zeros
+gist: An ideal without a common zero contains a finite sum of squares that is positive everywhere, and such a function
+  can be inverted.
+body: |-
+  *The argument*
+
+  *Step 1.* If the functions $f\in F\subseteq C$ have no common zero, then there are $f_1,\ldots,f_n\in F$ and $g_i\in C$ with $\sum_ig_if_i=1$. For $x\in[a,b]$ choose $f_x\in F$ with $f_x(x)\ne0$. By continuity there is an open set $U_x\subseteq\mathbb R$ with $x\in U_x$ such that $f_x$ is not $0$ at any point of $U_x\cap[a,b]$. By [[ana.line.heine-borel]] finitely many of the $U_x$ cover $[a,b]$. Let $f_1,\ldots,f_n$ be the corresponding functions. At each point one of them is not $0$, so $h=f_1^2+\cdots+f_n^2$ is positive everywhere. Hence $\frac1h$ is continuous, and with $g_i=\frac{f_i}h$ we get $\sum_ig_if_i=1$.
+
+  *Step 2.* Every maximal ideal $M$ of $C$ is $M_x$ for some $x$. If the functions in $M$ had no common zero, then $1\in M$ by Step 1, but $M$ is proper. So there is a point $x$ at which all functions of $M$ are $0$, which means $M\subseteq M_x$. As $M_x$ is a proper ideal and $M$ is maximal, $M=M_x$.
+
+  *Step 3.* Each $M_x$ is a maximal ideal, and $M_x\ne M_y$ for $x\ne y$. It is the kernel of $f\mapsto f(x)$, a homomorphism $C\to\mathbb R$ that is surjective because of the constant functions. So it is maximal by [[ring.points.kernels]]. The function $t\mapsto t-x$ lies in $M_x$ and not in $M_y$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.points.continuous
+requires:
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Finitely many of the open sets where some function is not zero cover the interval.
+- atom: ring.points.kernels
+  capability: apply
+  reason: The kernel of a surjective map to a field is maximal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the functions $f\in F\subseteq C$ have no common zero, then there are $f_1,\ldots,f_n\in F$ and $g_i\in
+    C$ with $\sum_ig_if_i=1$.
+  title: Finitely many functions suffice
+- id: s2
+  output: Every maximal ideal $M$ of $C$ is $M_x$ for some $x$.
+  title: Every maximal ideal is a point
+  after:
+  - s1
+- id: s3
+  output: Each $M_x$ is a maximal ideal, and $M_x\ne M_y$ for $x\ne y$.
+  title: Every point is a maximal ideal, and only one
+hypotheses:
+- hypothesis: The interval is closed and bounded
+  used_in:
+  - s1
+- hypothesis: The functions are continuous
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Continuous.lean
+  declaration: Arche.Lessons.First.W6Points.Continuous.continuous_functions
+  scope: Parts (a) and (b) for all real a ≤ b, with the given functions as an arbitrary set F. As in the prose,
+    open sets of real numbers around the points and the compactness of the interval, cited from Mathlib, give finitely
+    many functions, and the combination uses f_i divided by the sum of the squares. Steps 2 and 3 follow the prose,
+    with the function t - x separating the points; Mathlib's results on ideals of C(X, R) are not used.

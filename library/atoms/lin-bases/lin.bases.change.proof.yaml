@@ -1,0 +1,63 @@
+id: lin.bases.change.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: The identity has a matrix too
+gist: If the two bases differ, the map that does nothing has a matrix that is not the identity matrix.
+body: |-
+  *The idea*
+
+  Write $T=\mathrm{id}_Y\circ T\circ\mathrm{id}_V$ and use the new bases at the two ends and the old ones in the middle.
+
+  *The argument*
+
+  *Step 1.* The matrix $P$ is invertible, and $[v]_b=P[v]_{b'}$. The identity is an isomorphism, so $P$ is invertible by [[lin.bases.matrix-laws]], and its inverse is $[\mathrm{id}_V]_{b',b}$. The equation is part (a) of that statement for the identity.
+
+  *Step 2.* We have $[T]_{c',b'}=Q^{-1}[T]_{c,b}P$. The product rule for $\mathrm{id}_Y\circ T\circ\mathrm{id}_V$ gives $[T]_{c',b'}=[\mathrm{id}_Y]_{c',c}[T]_{c,b}[\mathrm{id}_V]_{b,b'}$. The first factor is $Q^{-1}$ by the first step.
+
+  *Step 3.* If $P$ is invertible, then the vectors $b'_j=\sum_ip_{ij}b_i$ form a basis. Let $T\colon V\to V$ be the linear map with $[T]_b=P$. It is an isomorphism by [[lin.bases.matrix-laws]], and $T(b_j)=b'_j$. By [[lin.bases.map-on-basis]] the $b'_j$ form a basis. The columns of $[\mathrm{id}_V]_{b,b'}$ are the coordinates of the $b'_j$ in $b$, which are the columns of $P$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.change
+requires:
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Multiply the matrices of composites, and recognise the matrix of an isomorphism.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: Know that an isomorphism sends a basis to a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $P$ is invertible, and $[v]_b=P[v]_{b'}$.
+  title: Coordinates
+- id: s2
+  output: We have $[T]_{c',b'}=Q^{-1}[T]_{c,b}P$.
+  title: Matrices of maps
+  after:
+  - s1
+- id: s3
+  output: If $P$ is invertible, then the vectors $b'_j=\sum_ip_{ij}b_i$ form a basis.
+  title: Every invertible matrix occurs
+hypotheses:
+- hypothesis: The bases are finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $P$ is invertible.
+  used_in:
+  - s3
+  note: In (a) this is proved, and in (c) it is assumed.
+lean:
+  path: lean/Arche/Lessons/First/L1Bases/Matrices.lean
+  declaration: Arche.Lessons.First.L1Bases.Matrices.change
+  scope: Parts (a), (b) with the case V = Y, and (c), for bases with finite index sets. As in the prose they follow
+    from the matrix laws for the identity, the product rule for id∘T∘id, and the fact that an isomorphism sends
+    a basis to a basis.

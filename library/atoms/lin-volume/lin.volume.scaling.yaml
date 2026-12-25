@@ -1,0 +1,32 @@
+id: lin.volume.scaling
+kind: statement
+cluster: lin-volume
+status: draft
+title: What a linear map does to every volume
+gist: A map from a space to itself multiplies all volumes by the same number, and this number is its determinant.
+body: |-
+  Let $R$ be a commutative ring, let $V$ be an $R$-module with a basis of $n$ elements, and let $T\colon V\to V$ be linear.
+
+  (a) There is exactly one $\delta\in R$ such that for every volume $f$ on $V$ and all $v_1,\ldots,v_n\in V$
+  $$f(Tv_1,\ldots,Tv_n)=\delta\,f(v_1,\ldots,v_n).$$
+
+  (b) For every basis of $V$ with $n$ elements, $\delta$ is the determinant of the matrix of $T$ in this basis. The number $\delta$ is called the *determinant* of $T$ and written $\det T$.
+
+  (c) If $S\colon V\to V$ is linear too, then $\det(ST)=\det S\cdot\det T$. The identity map has the determinant $1$.
+
+  So the matrices of $T$ in different bases have the same determinant, although their entries may differ.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.volume
+  capability: read
+  reason: Know volumes and that they can be added and multiplied by scalars.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant of a square matrix.
+relations:
+- relation: illuminates
+  target: lin.exterior.multiplicative
+  reason: The rule for products becomes the remark that two changes of scale are multiplied.

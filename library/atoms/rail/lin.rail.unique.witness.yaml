@@ -2,9 +2,12 @@ id: lin.rail.unique.witness
 kind: witness
 cluster: rail
 status: draft
-body: The meter form meets all three conditions. Its nonzero direction u = (2,1) pairs to zero
-  with everything. Every point (2t,t) reads zero, every residual reads 5 and costs 25, and every
-  residual pairs to zero with every rail point. In particular 0 and u are distinct minima.
+title: A form that sees one combination of the coordinates only
+gist: Along one line the form does not change at all, so every point of the line is closest.
+body: |-
+  On $\mathbb R^2$ let $B(v,w)=(v_1-2v_2)(w_1-2w_2)$. It is symmetric and bilinear, and $B(v,v)=(v_1-2v_2)^2\ge0$. The vector $u=(2,1)$ satisfies $B(u,w)=0$ for every $w$.
+
+  Take $x=(5,0)$ and the line of $u$. For $q=(2t,t)$ the difference $x-q=(5-2t,-t)$ has $B(x-q,x-q)=(5-2t+2t)^2=25$, whatever $t$ is. So every point of the line gives the least value, for example $0$ and $u$.
 source:
   path: library/sources/L.p222-225.rail.json
   part: unique.witness
@@ -24,8 +27,8 @@ steps:
 - id: hidden
   output: Every rail point has meter reading zero and every reach costs 25.
 - id: blind
-  output: The nonzero direction pairs to zero with everything. Every point passes the test and
-    minimises, including two distinct stops.
+  output: The nonzero direction pairs to zero with everything. Every point passes the test and minimises, including
+    two distinct stops.
   after:
   - hidden
 refutes: lin.rail.unique
@@ -33,5 +36,4 @@ object: lin.rail.device
 lean:
   path: lean/Arche/Lessons/Linear/Rail.lean
   declaration: Arche.Rail.blind
-  scope: Every test and charge on the line and two distinct minimisers. The antecedent is checked
-    in form.
+  scope: Every test and charge on the line and two distinct minimisers. The antecedent is checked in form.

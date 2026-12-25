@@ -1,0 +1,17 @@
+id: ana.near.false-nested
+kind: refuted-claim
+cluster: ana-near
+status: draft
+title: Is it enough that the sets are bounded and closed?
+gist: On the line, bounded closed intervals one inside the other always have a common point, even if they do not
+  shrink to size zero.
+body: Let $X$ be a complete metric space, and let $A_1\supseteq A_2\supseteq A_3\supseteq\cdots$ be nonempty subsets
+  that are closed and bounded, which means that each has a finite diameter. Then some point of $X$ lies in all $A_n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.nested
+  capability: read
+  reason: There the diameters tend to zero.

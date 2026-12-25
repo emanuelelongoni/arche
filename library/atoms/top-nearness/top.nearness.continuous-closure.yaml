@@ -1,0 +1,32 @@
+id: top.nearness.continuous-closure
+kind: statement
+cluster: top-nearness
+status: draft
+title: Continuous maps preserve touching
+gist: A map is continuous exactly if a point that touches a set is sent to a point that touches the image of the
+  set.
+body: |-
+  Let $f:X\to Y$ be a function between topological spaces. The following are equivalent.
+
+  (a) $f$ is continuous.
+
+  (b) $f(\overline A)\subseteq\overline{f(A)}$ for every $A\subseteq X$.
+
+  (c) $\overline{f^{-1}(B)}\subseteq f^{-1}(\overline B)$ for every $B\subseteq Y$.
+
+  For a continuous map both inclusions can be strict.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: Continuity by open sets is the first condition.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The other conditions speak of closures.
+relations:
+- relation: equivalent-to
+  target: top.limits.closed-test
+  reason: Both describe continuity without open sets, by closures here and by closed sets there.

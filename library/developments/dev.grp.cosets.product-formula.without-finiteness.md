@@ -24,7 +24,7 @@ Now try it in the integers, with $H = 6\mathbb{Z}$ and $K = 10\mathbb{Z}$. Every
 
 And yet there is something to see. The sums $h + k$ make up $2\mathbb{Z}$, and the intersection is $30\mathbb{Z}$. The sizes of these groups tell us nothing, for they are all equal. But we can count cosets.
 
-::check check-01
+::drills infinite-rows
 
 In each row the first two numbers agree. This cannot be an accident, and it cannot come from the formula either.
 
@@ -54,7 +54,7 @@ This explains the table: $6\mathbb{Z}$ is made of five cosets of $30\mathbb{Z}$,
 
 What was said about a single product survives too. If $g = hk$, then every way to write $g$ is $(hx)(x^{-1}k)$ for [exactly one $x$](/atom/grp.cosets.product-fibre-inverse) in $H \cap K$, in any group.
 
-::check check-03
+::drills not-a-subgroup
 
 Does the rule reach every coset of $K$? The cosets of $K$ fill the group. So they all lie in $HK$ only if $HK$ is everything, and then they do.
 
@@ -70,9 +70,9 @@ $$[H : H \cap K] \le [G : K] .$$
 
 If $[G : K]$ is finite, this is an inequality between whole numbers. Suppose that the two are equal. Then the rule reaches every coset, for otherwise the first number would be smaller. So $HK = G$.
 
-::check check-02
+::drills as-many
 
-The last statement sounds like the others, but it is of another kind. The others speak about one map. The last begins with two sets of the same size, and wants to conclude something about that map.
+One statement sounds like the others, but it is of another kind: that $HK = G$ as soon as there is *any* bijection between the two sets of cosets. The others speak about one map. This one begins with two sets of the same size, and wants to conclude something about that map.
 
 :::atom grp.cosets.false-relative-index-equality-without-finiteness.witness | As many, and still not all
 In $\mathbb{Z}$ let $H = 2\mathbb{Z}$ and $K = \lbrace 0 \rbrace$. Each coset of $K$ holds a single number, and we write the number for the coset. There are [as many even numbers as there are integers][^double]. But the rule sends each even number to itself, and [the odd numbers are missed][^missed].
@@ -109,9 +109,7 @@ If $H$ and $K$ have finite index, [so has their intersection][^poincare]. In an 
 
 One may also go down through $K$. So $[G : H \cap K]$ is a multiple of both indices.
 
-::check check-04
-
-::check check-06
+::drills from-above
 
 ## A table of cosets
 
@@ -137,7 +135,7 @@ Something stands in it if $ah = bk$ for some $h$ in $H$ and $k$ in $K$. Then $a^
 
 So a cell that is not empty holds exactly one coset of $H \cap K$. There cannot be more of these cosets than cells, and this is the bound.
 
-::check check-05
+::drills cells
 
 No cell is empty exactly when $HK$ is the whole group. This is true in every group. If the numbers of rows and columns are finite, we can say it with numbers.
 
@@ -155,13 +153,27 @@ Again the finite index is needed only to pass from "as many" to "all".
 In $\mathbb{Z}$ let $H = K = \lbrace 0 \rbrace$. The table has a row and a column for every integer. There are as many cells as integers, and as many filled cells. But only the diagonal is filled.
 :::
 
-::check check-07
+::drills when-equal
 
 ## What to take with you
 
 - In a proof about sizes, find the part that matches things. It often holds where nothing can be counted.
 - If a map keeps different things different, "as many" gives "all", but only for finite sets. In an infinite group look at the map itself, and ask what it misses.
 - In an infinite group measure subgroups from above. If two have finite index, so has what they share.
+
+:::write whole-proof proof | Finite index, with nothing in front of you
+Let $H$ and $K$ be subgroups of finite index in a group $G$, which may be infinite. Prove that $H \cap K$ has finite index, and that $[G : H \cap K] \le [G : H] \cdot [G : K]$. You may use that indices multiply along a chain of subgroups.
++++ hint
+Compare the cosets of $H \cap K$ in $H$ with the cosets of $K$ in $G$.
++++
+Send the coset $h(H \cap K)$ to $hK$, for $h$ in $H$. If $h(H \cap K) = h'(H \cap K)$, then $h^{-1}h'$ lies in $K$, and so $hK = h'K$. The rule is well defined.
+
+If $hK = h'K$, then $h^{-1}h'$ lies in $K$. It lies in $H$ too, so $h(H \cap K) = h'(H \cap K)$. Different cosets go to different cosets, and hence $[H : H \cap K] \le [G : K]$.
+
+Along the chain $H \cap K \le H \le G$ indices multiply, so
+
+$$[G : H \cap K] = [G : H] \cdot [H : H \cap K] \le [G : H] \cdot [G : K] .$$
+:::
 
 ## Problems
 

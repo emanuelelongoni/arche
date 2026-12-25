@@ -1,0 +1,22 @@
+id: fld.extensions.false-finite
+kind: refuted-claim
+cluster: fld-extensions
+status: draft
+title: Is every algebraic extension finite?
+gist: The claim reverses the fact that finite extensions are algebraic.
+body: If $L/K$ is an extension of fields in which every element of $L$ is algebraic over $K$, then $[L:K]$ is finite.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The hypothesis concerns each element of $L$ separately.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The conclusion concerns the whole space $L$.
+relations:
+- relation: illuminates
+  target: fld.extensions.finite
+  reason: Finitely many algebraic generators give a finite extension, and infinitely many need not.

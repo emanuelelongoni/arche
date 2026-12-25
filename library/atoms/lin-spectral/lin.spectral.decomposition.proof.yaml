@@ -1,0 +1,62 @@
+id: lin.spectral.decomposition.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Projections are diagonal too
+gist: In an orthonormal basis of eigenvectors each projection has only zeros and ones on the diagonal.
+body: |-
+  *The argument*
+
+  There is an orthonormal basis of $V$ that consists of eigenvectors of $T$, by [[lin.spectral.real-spectral]] over $\mathbb R$ and by [[lin.spectral.normal]] over $\mathbb C$.
+
+  *Step 1.* Let $e$ be a vector of this basis with $Te=\lambda_je$. Then $P_je=e$ and $P_ie=0$ for $i\ne j$. If a combination $v=\sum_ex_ee$ of the basis satisfies $Tv=\lambda_iv$, then comparing coefficients gives $x_e=0$ for every $e$ with another eigenvalue. So the vectors of the basis with the eigenvalue $\lambda_i$ form an orthonormal basis of the eigenspace. The projection $P_i$ keeps these, and it sends the others to $0$, because they are perpendicular to them.
+
+  *Step 2.* The equations in (a) hold. It is enough to check them on the vector $e$ from step 1. The sum of the $P_i$ sends $e$ to $e$. For $i\ne k$ at least one of $P_i,P_k$ sends $e$ to $0$, and the other sends $e$ to $e$ or to $0$. So $P_iP_ke=0$. The sum of the $\lambda_iP_i$ sends $e$ to $\lambda_je=Te$.
+
+  *Step 3.* The statements in (b) hold. From $Te=\lambda_je$ follows $p(T)e=p(\lambda_j)e$, and the sum of the $p(\lambda_i)P_i$ sends $e$ to the same vector. For a given $i$ let $p$ be the product of the factors $\frac{t-\lambda_k}{\lambda_i-\lambda_k}$ over all $k\ne i$. It has the value $1$ at $\lambda_i$ and $0$ at the other eigenvalues. So $p(T)=P_i$.
+
+  *Step 4.* The projections $Q_j$ are the $P_i$ in some order. Let $v\ne0$ and $Tv=\lambda v$. Applying $Q_j$ to $\sum_k\mu_kQ_kv=\lambda v$ gives $\mu_jQ_jv=\lambda Q_jv$. Since $v=\sum_jQ_jv$ is not $0$, some $Q_jv$ is not $0$, and for it $\mu_j=\lambda$. The numbers $\mu_k$ are different, so $Q_kv=0$ for all $k\ne j$, and $v=Q_jv$. Hence every eigenvalue is one of the $\mu_j$, and its eigenspace lies in the image of $Q_j$. Conversely $TQ_j=\mu_jQ_j$. So each vector in the image of $Q_j$ satisfies $Tv=\mu_jv$, and since $Q_j\ne0$ the number $\mu_j$ is an eigenvalue. So the $\mu_j$ are the eigenvalues, and $Q_j$ is the orthogonal projection onto the eigenspace of $\mu_j$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spectral.decomposition
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Find an orthonormal basis of eigenvectors over the real numbers.
+- atom: lin.spectral.normal
+  capability: apply
+  reason: Find an orthonormal basis of eigenvectors over the complex numbers.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Compute an orthogonal projection from an orthonormal basis of its image.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $e$ be a vector of this basis with $Te=\lambda_je$.
+  title: The projections on a basis
+- id: s2
+  output: The equations in (a) hold.
+  title: The sums
+  after:
+  - s1
+- id: s3
+  output: The statements in (b) hold.
+  title: Polynomials
+  after:
+  - s1
+- id: s4
+  output: The projections $Q_j$ are the $P_i$ in some order.
+  title: Uniqueness
+lean:
+  path: lean/Arche/Lessons/First/L2Spectral/Decomposition.lean
+  declaration: Arche.Lessons.First.L2Spectral.Decomposition.decomposition
+  scope: 'Parts (a), (b) and (c) for a self-adjoint operator over ℝ or ℂ and for a normal operator over ℂ, on a
+    space of finite dimension, the zero space included; that the different eigenvalues form a finite list and that
+    the projections exist is proved too. The orthonormal basis of eigenvectors is an input: from Mathlib in the
+    self-adjoint case, from the certificate of lin.channels.spectral.proof in the normal case. The rest follows
+    the four steps: coefficients in that basis, the sums checked on it, the product of the factors (t-λ_k)/(λ_i-λ_k)
+    for P_i, and Q_jT = μ_jQ_j = TQ_j for uniqueness.'

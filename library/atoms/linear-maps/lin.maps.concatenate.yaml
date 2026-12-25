@@ -2,9 +2,11 @@ id: lin.maps.concatenate
 kind: statement
 cluster: linear-maps
 status: draft
-body: Let U,W be complementary subspaces of V over a field K. Given K-bases (bᵢ) of U and (cⱼ)
-  of W, the family in V on the disjoint union of their index sets, with original bᵢ on the left
-  and cⱼ on the right, is a K-basis. Arbitrary dimensions, including zero, are allowed.
+title: Bases of complementary subspaces together form a basis
+gist: Two bases can be put side by side if the space is the direct sum.
+body: Let $V=U\oplus W$ for subspaces $U$ and $W$ of a vector space $V$ over a field. Let $(b_i)_{i\in I}$ be a
+  basis of $U$ and $(c_j)_{j\in J}$ a basis of $W$. Then the vectors $b_i$ and $c_j$ together, indexed by the disjoint
+  union of $I$ and $J$, form a basis of $V$. The dimensions may be infinite or zero.
 source:
   path: library/sources/L.p105-108.direct.json
   part: concatenate
@@ -20,5 +22,5 @@ requires:
 relations:
 - relation: illuminates
   target: grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection
-  reason: Step 4 needs exactly the two finite families in the fixed subspace and kernel after
-    Step 3 has supplied the complement.
+  reason: Step 4 needs exactly the two finite families in the fixed subspace and kernel after Step 3 has supplied
+    the complement.

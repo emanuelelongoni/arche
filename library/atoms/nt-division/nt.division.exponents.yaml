@@ -1,0 +1,31 @@
+id: nt.division.exponents
+kind: statement
+cluster: nt-division
+status: draft
+title: Calculating with exponents of primes
+gist: Exponents add up in a product, cannot fall below the smaller one in a sum, and together decide divisibility.
+body: |-
+  Let $m$ and $n$ be integers different from $0$, and let $p$ be a prime number.
+
+  (a) $v_p(mn)=v_p(m)+v_p(n)$.
+
+  (b) If $m+n\ne0$, then $v_p(m+n)\ge\min(v_p(m),v_p(n))$. If $v_p(m)\ne v_p(n)$, then $m+n\ne0$ and equality holds.
+
+  (c) We have $m\mid n$ if and only if $v_q(m)\le v_q(n)$ for every prime $q$. We have $|n|=\prod_qq^{v_q(n)}$, where $q$ runs through the primes that divide $n$.
+
+  (d) $v_p(\gcd(m,n))=\min(v_p(m),v_p(n))$ and $v_p(\operatorname{lcm}(m,n))=\max(v_p(m),v_p(n))$. Hence $\gcd(m,n)\cdot\operatorname{lcm}(m,n)=|mn|$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.exponent
+  capability: read
+  reason: The statement is about the greatest power of p that divides an integer.
+- atom: nt.division.divides
+  capability: read
+  reason: Parts (c) and (d) translate divisors, greatest common divisors and least common multiples.
+relations:
+- relation: specialises
+  target: ring.factors.exponent-order
+  reason: That statement compares exponents of irreducible elements in any domain with unique factorisation.

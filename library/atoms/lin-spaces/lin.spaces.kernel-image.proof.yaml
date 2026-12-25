@@ -1,0 +1,66 @@
+id: lin.spaces.kernel-image.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Move the question to zero
+gist: Two vectors have the same image exactly if their difference goes to zero.
+body: |-
+  *The idea*
+
+  A linear map respects differences. So the question whether $T(v)=T(w)$ is the question whether $T(v-w)=0$.
+
+  *The argument*
+
+  *Step 1.* We have $T(0)=0$ and $T(-v)=-T(v)$. By [[lin.spaces.zero-laws]] $T(0)=T(0\cdot0)=0\,T(0)=0$, and $T(-v)=T((-1)v)=(-1)T(v)=-T(v)$.
+
+  *Step 2.* Images and inverse images of subspaces are subspaces. Both contain zero by the first step. For $u,u'\in U$ and $r\in K$ we have $T(u)+rT(u')=T(u+ru')\in T(U)$. If $T(v)\in X$ and $T(v')\in X$, then $T(v+rv')=T(v)+rT(v')\in X$. The test [[lin.spaces.subspace-test]] applies in both cases. The image is $T(V)$, and the kernel is the inverse image of $\{0\}$.
+
+  *Step 3.* The map $T$ is injective if and only if $\ker T=\{0\}$. If $T$ is injective and $T(v)=0=T(0)$, then $v=0$. Conversely, let $\ker T=\{0\}$ and $T(v)=T(w)$. Then $T(v-w)=T(v)-T(w)=0$, so $v-w=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.kernel-image
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Take sums and multiples out of the map.
+- atom: lin.spaces.zero-laws
+  capability: apply
+  reason: Write zero and negatives as multiples.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Recognise images and inverse images as subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $T(0)=0$ and $T(-v)=-T(v)$.
+  title: Zero and negatives
+- id: s2
+  output: Images and inverse images of subspaces are subspaces.
+  title: Subspaces go to subspaces
+  after:
+  - s1
+- id: s3
+  output: The map $T$ is injective if and only if $\ker T=\{0\}$.
+  title: Injective maps
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ is linear.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $V$ has finite dimension.
+  used_in: []
+  note: Not assumed. No basis is used.
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Maps.lean
+  declaration: Arche.Lessons.First.L1Spaces.Maps.kernel_image
+  scope: Parts (a), (b), (c) for a function that satisfies the two equations of linearity, including the special
+    cases of the image and the kernel. The steps are those of the prose; no dimension is assumed.

@@ -1,0 +1,44 @@
+id: fld.symmetry.false-tensor.witness
+kind: witness
+cluster: fld-symmetry
+status: draft
+title: Two square roots of two
+gist: In the tensor product the square root of 2 occurs once on each side, and the two differ from each other and
+  from each other's negative.
+body: |-
+  *The ring*
+
+  Let $K=\mathbb Q$, $E=L=\mathbb Q(\sqrt2)$ and $s=\sqrt2$. The elements $1\otimes1$, $s\otimes1$, $1\otimes s$, $s\otimes s$ are a basis of $E\otimes_KL$ over $\mathbb Q$ [[lin.multilinear.tensor-basis]].
+
+  *Zero divisors*
+
+  Let $u=s\otimes1-1\otimes s$ and $v=s\otimes1+1\otimes s$. Both are not $0$, because the basis elements are independent. But
+  $$uv=s^2\otimes1-1\otimes s^2=2\otimes1-1\otimes2=0,$$
+  since the number $2$ lies in $K$ and can be moved from one side to the other. So $E\otimes_KL$ has zero divisors and is not a field. $\blacksquare$
+
+  *Where the argument breaks*
+
+  The tensor product does not know that the two square roots of $2$ are meant to be the same number. It contains one root of $X^2-2$ from each side. In a field the polynomial $X^2-2$ has only two roots, and here it has the four roots $\pm s\otimes1$ and $\pm1\otimes s$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.symmetry.false-tensor
+requires:
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: The four products of basis elements are a basis of the tensor product.
+parts:
+- id: the-ring
+  title: The ring
+- id: zero-divisors
+  title: Zero divisors
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/FalseTensor.lean
+  declaration: Arche.Lessons.First.W7Symmetry.FalseTensor.witness
+  scope: 'The negation of the claim (over fields in the lowest universe), from K = ℚ and E = L = ℚ(√2) inside ℝ.
+    The four products are a basis over ℚ, u and v are not 0 by their coordinates, and uv = 0 because 2 can be moved
+    from one side to the other. The last part is included and is slightly stronger than the prose: X² - 2 has exactly
+    the four different roots ±s⊗1, ±1⊗s in the tensor product, while in a field two roots agree up to the sign.'

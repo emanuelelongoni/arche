@@ -1,0 +1,63 @@
+id: top.nearness.metric-topology.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: The room that the triangle inequality leaves
+gist: A point inside a ball has a distance to spare, and this distance is the radius of a smaller ball around it.
+body: |-
+  *The argument*
+
+  *Step 1.* The sets that contain a ball around each of their points form a topology. The empty set has no points, and $X$ contains all balls. A point of a union of open sets lies in one of them, and this one contains a ball around it. If $x\in U\cap V$ with $B(x,r)\subseteq U$ and $B(x,s)\subseteq V$, then the ball around $x$ with the smaller of the two radii lies in $U\cap V$.
+
+  *Step 2.* Every ball $B(x,r)$ with $r>0$ is open. Let $y\in B(x,r)$ and $s=r-d(y,x)>0$. For $z\in B(y,s)$ we have $d(z,x)\le d(z,y)+d(y,x)<s+d(y,x)=r$. So $B(y,s)\subseteq B(x,r)$.
+
+  *Step 3.* A set $N$ is a neighbourhood of $x$ if and only if it contains a ball around $x$. If $x\in U\subseteq N$ with $U$ open, then $U$ contains a ball around $x$. Conversely, a ball around $x$ is an open set that contains $x$, because $d(x,x)=0$.
+
+  *Step 4.* The topologies of $d$ and $e$ agree if and only if the condition in (c) holds. If they agree, $B_d(x,r)$ is a neighbourhood of $x$ for $e$, so by Step 3 it contains a ball $B_e(x,s_1)$. In the same way $B_e(x,r)$ contains a ball $B_d(x,s_2)$. Let $s$ be the smaller one of $s_1$ and $s_2$. Conversely assume the condition. Let $U$ be open for $d$ and $x\in U$. There is $r$ with $B_d(x,r)\subseteq U$, and then $s$ with $B_e(x,s)\subseteq B_d(x,r)\subseteq U$. So $U$ is open for $e$. The other direction is the same with the letters exchanged. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.metric-topology
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: Use the triangle inequality for a point inside a ball.
+- atom: top.nearness.neighbourhood
+  capability: apply
+  reason: A set around a point is a neighbourhood if an open set lies between them.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets that contain a ball around each of their points form a topology.
+  title: A topology
+- id: s2
+  output: Every ball $B(x,r)$ with $r>0$ is open.
+  title: Balls are open
+  after:
+  - s1
+- id: s3
+  output: A set $N$ is a neighbourhood of $x$ if and only if it contains a ball around $x$.
+  title: Neighbourhoods
+  after:
+  - s2
+- id: s4
+  output: The topologies of $d$ and $e$ agree if and only if the condition in (c) holds.
+  title: Two metrics
+  after:
+  - s3
+hypotheses:
+- hypothesis: d and e are metrics
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: The first step uses none of the rules for a metric, see s1.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/MetricTopology.lean
+  declaration: Arche.Lessons.First.W4Topology.MetricTopology.metric_topology
+  scope: All three parts, in the four steps of the prose. A metric is a real function of two points with the axioms
+    as a hypothesis, so that two metrics on one set can be compared; Mathlib's metric spaces are not used. The first
+    step needs none of the axioms.

@@ -1,0 +1,43 @@
+id: geo.motions.false-any-length.witness
+kind: witness
+cluster: geo-motions
+status: draft
+title: A road with a corner that is no detour
+gist: If only the larger coordinate counts, a road may bend without becoming longer.
+body: |-
+  Let $f(t)=(t,|t|)$. For all $s,t$ we have $\bigl||s|-|t|\bigr|\le|s-t|$. So
+  $$\|f(s)-f(t)\|=\max\bigl(|s-t|,\ \bigl||s|-|t|\bigr|\bigr)=|s-t|.$$
+  The map $f$ is not affine: it sends $-1$, $0$ and $1$ to $(-1,1)$, $(0,0)$ and $(1,1)$, and the midpoint of the first and the last of these points is $(0,1)$.
+
+  *Where the argument breaks*
+
+  The points $(0,0)$ and $(0,1)$ both have the distance $1$ from $(-1,1)$ and from $(1,1)$. So the point halfway between two points is not determined by its distances.
+
+  *What is true*
+
+  The theorem holds for lengths that come from an inner product [[geo.motions.isometry]]. For the length used here it holds for maps of $\mathbb R^2$ onto itself. This is a case of a theorem of Mazur and Ulam: a surjective map between two real vector spaces that keeps distances is affine, if the length satisfies $\|v+w\|\le\|v\|+\|w\|$, $\|tv\|=|t|\|v\|$ and $\|v\|>0$ for $v\ne0$ in both.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.motions.false-any-length
+requires:
+- atom: geo.affine.map
+  capability: apply
+  reason: An affine map of the line to the plane has a line or a point as its image.
+relations:
+- relation: illuminates
+  target: geo.motions.isometry
+  reason: It shows that the inner product is needed.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/AnyLength.lean
+  declaration: Arche.Lessons.First.G1Motions.AnyLength.witness
+  scope: The map sending t to the pair of t and its absolute value keeps distances for the larger-coordinate length,
+    has the three values of the prose, and is not affine because the midpoint (0,1) is not the image of 0, so the
+    claim is false. The two points (0,0) and (0,1) with distance 1 from both (-1,1) and (1,1) are included. The
+    section "What is true" (maps of the plane onto itself and the theorem of Mazur and Ulam) is not formalised.

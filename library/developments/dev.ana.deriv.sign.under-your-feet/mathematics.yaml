@@ -2,7 +2,7 @@
 - id: m1
   place: '''A path with a hole that nobody sees'''
   claim: >
-    Among the fractions between 0 and 2 let f(x) = 0 if x^2 < 2 and 1 if x^2 > 2. No fraction has x^2 = 2. Around every
+    Among the fractions x with 0 <= x <= 2 let f(x) = 0 if x^2 < 2 and 1 if x^2 > 2. No fraction has x^2 = 2. Around every
     fraction x of the domain f is constant on the fractions near x, so f is continuous and has the slope 0 at x (as a limit
     over fractions). f(0) = 0 and f(2) = 1.
   lean:
@@ -13,8 +13,8 @@
 - id: m2
   place: '''A path with a hole that nobody sees'', two pieces and x^3'
   claim: >
-    A function on a set of two disjoint intervals can have the slope 0 at every point and two values. x^3 rises strictly
-    on the line, and its slope at 0 is 0.
+    On a set of two intervals with a number between them that belongs to neither, a function can have the slope 0 at every
+    point and two values. x^3 rises strictly on the line, and its slope at 0 is 0.
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim2.lean
     declaration: Arche.Developments.UnderYourFeet.Claim2.certificate
@@ -76,8 +76,8 @@
   place: '''Without up and down'', creeping'
   claim: >
     In a real normed space let f be continuous on [a, b] with velocities of length at most M inside, eps > 0. The least
-    upper bound t of the good times (all s in [a, t] satisfy |f(s) - f(a)| <= (M + eps)(s - a) + eps) is good and equals
-    b.
+    upper bound t of the good times (all s in [a, t] satisfy |f(s) - f(a)| <= (M + eps)(s - a) + eps) is larger than a if
+    a < b, is good and equals b.
   lean:
     path: lean/Arche/Developments/UnderYourFeet/Claim8.lean
     declaration: Arche.Developments.UnderYourFeet.Claim8.certificate

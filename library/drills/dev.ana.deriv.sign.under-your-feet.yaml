@@ -5,8 +5,7 @@ piles:
   show: 3
   place: after "needs no slope at all"
   note: '*Turn the question into one about a slope.* If two things are compared, which function should be $0$, or nowhere
-    negative? And look at the set on which the function lives. Is it one interval, and do you know the slope at every point
-    inside?'
+    negative? And before you use a theorem, check each of its hypotheses, and look for an example against it.'
   items:
   - id: dev.ana.deriv.sign.under-your-feet/must-be-constant
     marks: {purpose: where-does-level-mean-constant, capability: recognise, about: [ana.deriv.sign], needs: [], world: numbers,
@@ -18,7 +17,7 @@ piles:
     options:
     - all $x \ne 0$
     - all $x$
-    - all fractions between $0$ and $2$
+    - all fractions between $5$ and $6$
     - all $x$ with $5 < x < 6$
     notes:
     - Look at the two sides of $0$.
@@ -29,8 +28,8 @@ piles:
     - 1
     - 3
     explanation: On an interval it follows, and the whole line is one. On the numbers different from $0$ one can take $0$
-      on the left and $1$ on the right. Among the fractions one can take $0$ if $x^2 < 2$ and $1$ if $x^2 > 2$, for the
-      fractions between $0$ and $2$.
+      on the left and $1$ on the right. On the fractions between $5$ and $6$ one can take $0$ if $x^2 < 30$ and $1$ if $x^2
+      > 30$. No fraction has the square $30$, so nobody meets the step.
     lean:
       status: open
       path: lean/Arche/Drills/Items/UnderYourFeet.lean
@@ -87,8 +86,8 @@ piles:
   title: At one point
   show: 3
   place: after "and they are slopes of $f$"
-  note: '*What does the hypothesis compare?* A slope at one point compares the values near by with the value at this point,
-    and with nothing else. A slope at every point of an interval says much more. Keep the two apart.'
+  note: '*What does the hypothesis compare?* Before you answer, say which points each claim speaks about. And ask whether
+    the slope is known at one point or at every point of an interval. Keep the two apart.'
   items:
   - id: dev.ana.deriv.sign.under-your-feet/positive-at-zero
     marks: {purpose: what-one-slope-says, capability: recognise, about: [ana.deriv.sign], needs: [], world: numbers, load: 3,
@@ -109,9 +108,10 @@ piles:
     answer:
     - 0
     - 3
-    explanation: Near $0$ the quotient $\frac{f(x)}x$ is close to $1$, so $f(x) > 0$ for small $x > 0$, and even $f(x) >
-      \frac x2$. But the function need not rise on any interval around $0$. An example is $x + 2x^2\sin\frac1x$. The slopes
-      near $0$ need not be close to $1$, nor positive.
+    explanation: 'Near $0$ the quotient $\frac{f(x)}x$ is close to $1$, so $f(x) > 0$ for small $x > 0$, and even $f(x)
+      > \frac x2$. But the function need not rise for $0 \le x < \delta$, however small $\delta$ is. An example is $x +
+      2x^2\sin\frac1x$, with the value $0$ at $0$: on the right, as close to $0$ as one likes, there are points with the
+      slope $-1$.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/UnderYourFeet.lean
@@ -172,7 +172,8 @@ piles:
       belief: For a curved way one cannot say anything.}
     form: numbers
     question: A drone flies in space. Its speed is at most $3$ metres a second during the first $10$ seconds and at most
-      $5$ during the next $4$. How many metres can it be away from its start at most after $10$ seconds, and after $14$?
+      $5$ metres a second during the next $4$. We want to be sure that it is not farther than $d$ metres from its start.
+      What is the smallest such $d$ after $10$ seconds, and after $14$?
     rows:
     - after $10$ seconds
     - after $14$ seconds
@@ -180,23 +181,23 @@ piles:
     - 30
     - 50
     explanation: The distance between two positions is at most the bound for the speed times the time. After $10$ seconds
-      this is $30$. In the next $4$ seconds at most $20$ are added. If it flies straight on with the largest speed allowed,
-      it is as far as that. (A real drone cannot change its speed at once, but it can come as close to these numbers as
-      one likes.)
+      this is $30$. In the next $4$ seconds at most $20$ are added. No smaller numbers will do. A drone that flies straight
+      on, almost always with the largest speed allowed, comes as close to them as one likes.
     lean:
       status: open
       path: lean/Arche/Drills/Items/UnderYourFeet.lean
       declaration: Arche.Drills.Items.UnderYourFeet.how_far_from_home
       scope: To be written.
   - id: dev.ana.deriv.sign.under-your-feet/back-home
-    marks: {purpose: no-mean-value-for-arrows, capability: explain, about: [ana.deriv.mean-inequality], needs: [], world: motions,
-      load: 1, belief: Who comes back must have stood still.}
+    marks: {purpose: one-coordinate-at-a-time, capability: apply, about: [ana.deriv.mean-inequality], needs: [], world: motions,
+      load: 3, belief: For a motion in the plane the theorem on slopes says nothing at all.}
     form: yesno
     question: A point moves in the plane, with a velocity at every moment, and comes back to its start. Must there be a
-      moment between at which its velocity is $0$?
-    answer: false
-    explanation: Go once round a circle with constant speed. Each of the two coordinates has a moment at which its slope
-      is $0$, but these are different moments. On a line the answer would be yes.
+      moment between at which its velocity is horizontal (parallel to the first axis), or $0$?
+    answer: true
+    explanation: The height of the point, its second coordinate, comes back to its first value. So at some moment between
+      its slope is $0$, and then the velocity is horizontal or $0$. The same is true for every other direction. But the
+      moments may be different ones, and so there need not be a moment at which the velocity is $0$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/UnderYourFeet.lean

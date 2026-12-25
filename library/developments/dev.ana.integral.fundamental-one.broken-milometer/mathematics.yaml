@@ -1,0 +1,93 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Too little and too much'', the column of boxes'
+  claim: >
+    For f on [a, b] that never falls and n equal pieces, upper sum - lower sum = (b - a)(f(b) - f(a))/n exactly. For one
+    hour from 0 to 120 km/h: 2 km with 60 pieces, 1/30 km with 3600 pieces.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim1.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Too little and too much'', two cuttings'
+  claim: >
+    If a cutting gets one more point, the lower sum does not fall and the upper sum does not rise. Every lower sum is at
+    most every upper sum. If for every eps > 0 some cutting has upper - lower < eps, exactly one number lies between all
+    lower and all upper sums.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim2.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Too little and too much'', the function without an integral'
+  claim: >
+    For the function that is 1 at the rational numbers and 0 elsewhere on [0, 1], every lower sum is 0 and every upper sum
+    is 1.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim3.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''The milometer runs'''
+  claim: >
+    If f is integrable on [a, b] and continuous at x, then for every eps > 0 and all small h (x + h in [a, b]) the integral
+    of f from x to x + h differs from f(x) h by at most eps |h|; so F(x) = integral from a to x has the slope f(x) at x.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim4.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Exercise 'Both directions'
+  claim: >
+    (1) If F' = f on [a, b] with f continuous, then F(x) - F(a) is the integral of f from a to x. (2) If F' = f on [a, b]
+    and f is bounded, then for every cutting F(b) - F(a) lies between the lower and the upper sum of f.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim5.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''From the slope back to the way'', two areas'
+  claim: >
+    The integral of x^2 from 0 to 1 is 1/3; the integral of sin from 0 to pi is 2.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim6.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''From the slope back to the way'', the wild slope'
+  claim: >
+    F(x) = x^2 sin(1/x^2), F(0) = 0, has a slope at every point; for x != 0 it is 2x sin(1/x^2) - (2/x) cos(1/x^2), at 0
+    it is 0; on (0, 1] the slope is bounded neither from above nor from below.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim7.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Problem 'The average is reached'
+  claim: >
+    For f continuous on [a, b], a < b, there is t with a < t < b and f(t) = (1/(b-a)) integral of f. The function 0 on [0,
+    1], 1 on (1, 2] is integrable with the average 1/2 and never takes the value 1/2. For b > 1: ln b < b - 1, with ln b
+    = integral of 1/x from 1 to b.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim8.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'Jumps at all fractions'
+  claim: >
+    For f(x) = 1/q at x = p/q in lowest terms (q >= 1) and 0 at irrational x on [0, 1]: there are exactly 33 points with
+    f(x) >= 1/10; f is integrable with the integral 0; F(x) = integral from 0 to x is 0 for all x, so F' = f exactly at
+    the irrational numbers, and f is not continuous at any rational number.
+  lean:
+    path: lean/Arche/Developments/BrokenMilometer/Claim9.lean
+    declaration: Arche.Developments.BrokenMilometer.Claim9.certificate
+    scope: To be written.
+    status: open

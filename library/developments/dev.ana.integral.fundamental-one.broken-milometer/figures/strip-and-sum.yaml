@@ -1,0 +1,41 @@
+# Two readings of one picture: one strip, and the sum over all of them. Every strut is a true dependence.
+alt: >-
+  At the top two statements: the slope of the area is the height, and the change is the area under the slope. The first rests on the room that says that a strip is nearly a box. The second rests on the room that says that on pieces the changes are added and cancel. Both rest directly or through these rooms on the ground, the number between all lower and all upper sums. The room with the pieces rests on the mean value theorem.
+caption: 'The left side looks at one strip, the right side adds up all of them. Only the right side uses the mean value theorem.'
+height: {wide: 520, narrow: 570}
+ground: {wide: 375, narrow: 410}
+rooms:
+  one:
+    text: 'The slope of the<br>area is the height'
+    wide: [27, 80, 32, 100]
+    narrow: [26, 84, 44, 112]
+    tone: goal
+  two:
+    text: 'The change is the<br>area under the slope'
+    wide: [73, 80, 34, 100]
+    narrow: [75, 84, 47, 112]
+    tone: goal
+  strip:
+    text: 'A strip is<br>nearly a box'
+    wide: [22, 258, 26, 96]
+    narrow: [20, 280, 34, 108]
+  pieces:
+    text: 'Add the changes<br>on all pieces'
+    wide: [82, 258, 29, 96]
+    narrow: [79, 280, 38, 108]
+  enclose:
+    text: 'Between too little<br>and too much'
+    wide: [32, 460, 36, 106]
+    narrow: [28, 504, 48, 124]
+    tone: ground
+  mean:
+    text: 'The mean<br>value theorem'
+    wide: [82, 460, 28, 106]
+    narrow: [80, 504, 36, 124]
+    tone: ground
+struts:
+  - [enclose, strip, 14, 0]
+  - [strip, one, 14, 0]
+  - [enclose, two, 14, 0]
+  - [mean, pieces, 14, 0]
+  - [pieces, two, 14, 0]

@@ -617,6 +617,17 @@ import Arche.Developments.WhatWasDropped.Claim10
 import Arche.Developments.WhatWasDropped.Claim11
 import Arche.Developments.WhatWasDropped.Claim12
 import Arche.Developments.WhatWasDropped.Claim13
+import Arche.Developments.CutAndJoin.Claim1
+import Arche.Developments.CutAndJoin.Claim2
+import Arche.Developments.CutAndJoin.Claim3
+import Arche.Developments.CutAndJoin.Claim4
+import Arche.Developments.CutAndJoin.Claim5
+import Arche.Developments.AllCoordinates.Claim1
+import Arche.Developments.AllCoordinates.Claim2
+import Arche.Developments.AllCoordinates.Claim3
+import Arche.Developments.AllCoordinates.Claim4
+import Arche.Developments.AllCoordinates.Claim5
+import Arche.Developments.AllCoordinates.Claim6
 import Arche.Developments.NinePlayers.Claim1
 import Arche.Developments.NinePlayers.Claim2
 import Arche.Developments.NinePlayers.Claim3

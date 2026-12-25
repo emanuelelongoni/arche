@@ -142,7 +142,7 @@ It is a normed space like any other, if one measures a linear map by the least f
 
 *What belongs here.* A reading belongs if its theorems speak about bounded linear maps between normed spaces and need only the definition of completeness and Hahn and Banach's theorem, which is quoted. What completeness forces on a family of such maps, and which unit balls are compact, is asked in *What goes wrong in infinitely many dimensions?* What an operator is made of is asked in the inquiries on spectra.
 
-1. **When is a linear map continuous?** 3 atoms.
+1. **When is a linear map continuous?** **Exists:** `dev.ana.operators.bounded.hairs-breadth`. 3 atoms.
    - *Answer:* Exactly when it stretches all vectors by at most a fixed factor. For this it is enough that it is continuous at one point. In finite dimension every linear map is of this kind, and on every space without a finite basis some linear map is not. For one linear equation the difference can be seen in the solutions. They form a closed set, or they come near every point.
    - *Opening:* Draw a curve over the interval from 0 to 1 that never rises higher than a hair's breadth. How steep can it be at its right end? As steep as one likes. So a tiny change of a function may change its slope at a point by a huge amount, although the slope depends linearly on the function.
    - *Afterwards the reader can* decide whether a given linear map is bounded, and compute its norm in simple cases

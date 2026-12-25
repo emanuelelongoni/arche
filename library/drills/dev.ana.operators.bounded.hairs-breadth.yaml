@@ -1,0 +1,179 @@
+owner: dev.ana.operators.bounded.hairs-breadth
+piles:
+- name: factor
+  title: Is there a factor?
+  show: 2
+  place: after the function x²
+  note: '*Feed it something small.* Look for polynomials that are nowhere higher than $1$. If the numbers that come out
+    have a bound, it is a factor. If they grow beyond every bound, there is none.'
+  items:
+  - id: dev.ana.operators.bounded.hairs-breadth/which-factor
+    marks: {purpose: find-a-factor-or-refute-it, capability: recognise, about: [ana.operators.continuous, ana.operators.bounded],
+      needs: [], world: polynomials, load: 1, belief: Every linear map is continuous.}
+    form: choice
+    many: true
+    question: The length of a polynomial $p$ is its largest height above or below the axis for $0 \le x \le 1$. Which of
+      these linear maps are continuous?
+    options:
+    - $p \mapsto p\left(\frac12\right)$
+    - $p \mapsto p(0) - p(1)$
+    - $p \mapsto p(2)$
+    - $p \mapsto p'(1)$
+    notes:
+    - ''
+    - ''
+    - What is $p(2)$ for $p = x^n$?
+    - What is the slope of $x^n$ at $1$?
+    answer:
+    - 0
+    - 1
+    explanation: If $p$ is nowhere higher than $1$ on the interval, then $p\left(\frac12\right)$ lies between $-1$ and $1$,
+      and $p(0) - p(1)$ between $-2$ and $2$. But $x^n$ has the length $1$ too. Its value at $2$ is $2^n$, and its slope
+      at $1$ is $n$. The place $2$ lies outside the interval on which the length looks.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HairsBreadth.lean
+      declaration: Arche.Drills.Items.HairsBreadth.which_factor
+      scope: To be written.
+  - id: dev.ana.operators.bounded.hairs-breadth/least-factor
+    marks: {purpose: find-the-norm, capability: apply, about: [ana.operators.bounded], needs: [], world: functions, load: 2,
+      belief: Positive and negative parts cancel in the norm.}
+    form: numbers
+    question: Let $f$ run through the continuous functions on $0 \le x \le 1$, with the largest height above or below the
+      axis as length. What is the norm of each linear map?
+    rows:
+    - $f \mapsto f(0) - f(1)$
+    - $f \mapsto 3f(0) - 4f(1)$
+    - $f \mapsto x \cdot f(x)$
+    answer:
+    - 2
+    - 7
+    - 1
+    explanation: The number $f(0) - f(1)$ is $2$ for $f(x) = 1 - 2x$, which has the length $1$, and it is never more than
+      twice the length. The number $3f(0) - 4f(1)$ is $7$ for the same function. The function $x \cdot f(x)$ is nowhere
+      higher than $f(x)$, and for $f = 1$ it has the length $1$ too.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HairsBreadth.lean
+      declaration: Arche.Drills.Items.HairsBreadth.least_factor
+      scope: To be written.
+- name: matrix
+  title: Rows and columns
+  show: 1
+  place: after "the two lengths"
+  note: '*Choose the signs.* A row gives the largest number if each entry of the vector has the sign that fits. For the
+    sum as length, try the vectors with a single $1$.'
+  items:
+  - id: dev.ana.operators.bounded.hairs-breadth/row-sums
+    marks: {purpose: norm-of-a-matrix, capability: apply, about: [ana.operators.eg-row-sums], needs: [], world: matrices,
+      load: 1, belief: The norm of a matrix does not depend on the lengths.}
+    form: numbers
+    question: What is the norm of $\begin{pmatrix} 2 & -3 \\ 1 & 1 \end{pmatrix}$, if the same length is used before and
+      after?
+    rows:
+    - The length is the largest entry, without its sign.
+    - The length is the sum of the entries, without their signs.
+    answer:
+    - 5
+    - 4
+    explanation: 'The rows give $2 + 3 = 5$ and $1 + 1 = 2$. The first is reached by the vector $(1, -1)$ with the image
+      $(5, 0)$. For the sum as length the columns count: $2 + 1 = 3$ and $3 + 1 = 4$. The vector $(0, 1)$ has the length
+      $1$, and its image $(-3, 1)$ has the length $4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HairsBreadth.lean
+      declaration: Arche.Drills.Items.HairsBreadth.row_sums
+      scope: To be written.
+- name: directions
+  title: Where nothing can go wrong
+  show: 1
+  place: after "is not continuous"
+  note: '*Count the directions.* With a finite basis no linear map can escape. Without one you know that some linear map
+    has no factor, but you still have to find it.'
+  items:
+  - id: dev.ana.operators.bounded.hairs-breadth/which-spaces
+    marks: {purpose: finite-or-not, capability: recognise, about: [ana.operators.finite-dimension], needs: [], world: vector
+        spaces, load: 1, belief: Whether all linear maps are continuous depends on the length that is used.}
+    form: choice
+    many: true
+    question: On which of these spaces is *every* linear map to the numbers continuous?
+    options:
+    - the rows of $7$ numbers, with the largest entry as length
+    - the polynomials of degree at most $10$, with the largest height for $0 \le x \le 1$ as length
+    - all polynomials, with the same length
+    - the rows $(x_1, x_2, x_3, \dots)$ with only finitely many entries that are not $0$, with the sum of the entries without
+      signs as length
+    notes:
+    - ''
+    - ''
+    - What does the slope at $1$ do with $x^n$?
+    - Give the $n$th place the weight $n$.
+    answer:
+    - 0
+    - 1
+    explanation: The first two have finite bases, with $7$ and with $11$ members. Then every linear map has a factor, for
+      any length. On all polynomials the slope at $1$ has none. In the last space let $f(x) = x_1 + 2x_2 + 3x_3 + \cdots$.
+      The row with a single $1$ in the place $n$ has the length $1$ and the value $n$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HairsBreadth.lean
+      declaration: Arche.Drills.Items.HairsBreadth.which_spaces
+      scope: To be written.
+- name: solutions
+  title: Closed, or everywhere
+  show: 2
+  place: after "at almost no cost"
+  note: '*Look for a short vector with the value $1$.* If there are such vectors as short as you like, every point can be
+    repaired. If all of them have at least the length $r$, no point $x$ is closer to a solution than $r \cdot |f(x)|$.'
+  items:
+  - id: dev.ana.operators.bounded.hairs-breadth/closed-or-everywhere
+    marks: {purpose: closed-kernel-means-continuous, capability: recognise, about: [ana.operators.closed-kernel], needs: [],
+      world: sequences, load: 2, belief: The solutions of a linear equation always form a closed set.}
+    form: choice
+    many: true
+    question: Take the rows $(x_1, x_2, x_3, \dots)$ of numbers with only finitely many entries that are not $0$. The length
+      is the largest entry, without its sign. Which equations have a *closed* set of solutions?
+    options:
+    - $x_1 = 0$
+    - $x_1 + x_2 + x_3 + \cdots = 0$
+    - $x_1 - x_2 = 0$
+    - $x_1 + 2x_2 + 3x_3 + \cdots = 0$
+    notes:
+    - ''
+    - Which value have $n$ entries $\frac1n$?
+    - ''
+    - Put $\frac1n$ in the place $n$.
+    answer:
+    - 0
+    - 2
+    explanation: 'The maps $x_1$ and $x_1 - x_2$ have the factors $1$ and $2$. The sum of all entries has no factor: $n$
+      entries $\frac1n$ have the sum $1$ and the length $\frac1n$. The last map has the value $1$ at the row with the single
+      entry $\frac1n$ in the place $n$. So the solutions of the second and the fourth equation come close to every row.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HairsBreadth.lean
+      declaration: Arche.Drills.Items.HairsBreadth.closed_or_everywhere
+      scope: To be written.
+  - id: dev.ana.operators.bounded.hairs-breadth/how-far-from-solutions
+    marks: {purpose: distance-from-the-solutions, capability: apply, about: [ana.operators.closed-kernel, ana.operators.closed-kernel.proof],
+      needs: [], world: polynomials, load: 3, belief: 'If a point does not solve an equation, it has a positive distance
+        from the solutions.'}
+    form: numbers
+    question: Let the length of a polynomial be its largest height above or below the axis for $0 \le x \le 1$. How far
+      is the polynomial $2x$ from the polynomials $p$ with the given property? (Give the greatest lower bound of the distances.)
+    rows:
+    - $p'(1) = 0$
+    - $p(1) = 0$
+    - $p(0) + p(1) = 0$
+    answer:
+    - 0
+    - 2
+    - 1
+    explanation: The slope at $1$ has no factor, so there are flat-ended polynomials as close as we like. If $p(1) = 0$,
+      then at $x = 1$ the distance is at least $2$, and $p = 0$ has it. For the last let $f(p) = p(0) + p(1)$. The value
+      of $2x$ is $2$, and the norm of $f$ is $2$. So the distance is at least $1$, and $p = 2x - 1$ has it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/HairsBreadth.lean
+      declaration: Arche.Drills.Items.HairsBreadth.how_far_from_solutions
+      scope: To be written.

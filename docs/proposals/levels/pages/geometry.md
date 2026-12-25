@@ -107,7 +107,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
 
 *What belongs here.* A reading belongs if its statements use lengths and right angles, and follow from the inner product.
 
-1. **Which maps keep distances?** 5 atoms.
+1. **Which maps keep distances?** **Exists:** `dev.geo.motions.isometry.seven-trees`. 5 atoms.
    - *Answer:* Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two lists of finitely many points with the same distances can be laid on each other, with at most one mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
    - *Opening:* Two friends have the same list of all distances between seven trees, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
    - *Afterwards the reader can* prove that a map that keeps distances is affine, in two ways

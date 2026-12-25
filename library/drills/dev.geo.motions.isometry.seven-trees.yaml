@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after the formula for the inner product
   note: '*Multiply out.* The square of the length of a sum or of a difference has three terms. Two of them are squares of
-    lengths. So from three lengths one gets the term in the middle, and from this the others.'
+    lengths. So from three lengths one gets the term in the middle, and from this the length of the other one, sum or difference.'
   items:
   - id: dev.geo.motions.isometry.seven-trees/from-three-lengths
     marks: {purpose: lengths-give-products, capability: apply, about: [geo.motions.space], needs: [], world: space, load: 1,
@@ -21,17 +21,19 @@ piles:
     - 32
     explanation: We have $2\, v \cdot w = 9 + 25 - 36 = -2$. So $v \cdot w = -1$, and $|v + w|^2 = 9 - 2 + 25 = 32$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.from_three_lengths
-      scope: To be written.
+      scope: For any two vectors of any Euclidean space with these three lengths, the inner product is -1 and the square
+        of the length of the sum is 32. The length of the sum is not the sum of the lengths, and in the plane there are
+        two such vectors.
   - id: dev.geo.motions.isometry.seven-trees/which-corner-is-right
     marks: {purpose: lengths-give-products, capability: apply, about: [geo.motions.space], needs: [], world: space, load: 2,
       belief: Whether two vectors are perpendicular cannot be seen from distances alone.}
     form: choice
     many: true
-    question: Four points of a Euclidean space have the distances $|AB| = 4$, $|AC| = 3$, $|BC| = 5$, $|AD| = 12$, $|BD|
-      = 13$ and $|CD| = 12$. Which of these pairs of vectors are perpendicular?
+    question: Four points of a Euclidean space have the distances $|AB| = 12$, $|AC| = 5$, $|BC| = 13$, $|AD| = 9$, $|BD|
+      = 15$ and $|CD| = 9$. Which of these pairs of vectors are perpendicular?
     options:
     - $B - A$ and $C - A$
     - $B - A$ and $D - A$
@@ -45,13 +47,15 @@ piles:
     answer:
     - 0
     - 1
-    explanation: Two vectors $v$ and $w$ are perpendicular exactly when $|v|^2 + |w|^2 = |v - w|^2$. At $A$ we have $16
-      + 9 = 25$ and $16 + 144 = 169$, but $9 + 144 \neq 144$. At $C$ we have $9 + 25 \neq 16$.
+    explanation: Two vectors $v$ and $w$ are perpendicular exactly when $|v|^2 + |w|^2 = |v - w|^2$. At $A$ we have $144
+      + 25 = 169$ and $144 + 81 = 225$, but $25 + 81 \neq 81$. At $C$ we have $25 + 169 \neq 144$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.which_corner_is_right
-      scope: To be written.
+      scope: For four points of any Euclidean space with these six distances the first two pairs of vectors are perpendicular
+        and the other two are not. Such points exist in space. Two vectors are perpendicular exactly when the squares of
+        their lengths add up to that of their difference.
 - name: keep
   title: Does it keep distances?
   show: 2
@@ -61,10 +65,10 @@ piles:
   items:
   - id: dev.geo.motions.isometry.seven-trees/which-keep-distances
     marks: {purpose: respects-distances, capability: recognise, about: [geo.motions.isometry], needs: [], world: coordinates,
-      load: 1, belief: A map that keeps the distances from one point keeps all distances.}
+      load: 1, belief: A map that keeps some distances keeps all.}
     form: choice
     many: true
-    question: Which of these maps between a Euclidean line or plane and a Euclidean plane keep all distances?
+    question: Which of these maps from a Euclidean line or plane to a Euclidean plane keep all distances?
     options:
     - $(x, y) \mapsto (y, x)$
     - $(x, y) \mapsto (x,\; y + |x|)$
@@ -86,10 +90,11 @@ piles:
       1)$, $(1, 1)$ and $(0, 0)$, and the distance from $(1, 0)$ to $(0, 0)$ becomes $\sqrt 2$. The last map sends $(0,
       0)$ and $(1, 0)$ to $(0, 0)$ and $(1, 1)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.which_keep_distances
-      scope: To be written.
+      scope: The first, the third and the fourth map keep the distance of any two points, and the other two do not. The
+        images and the distance in the explanation are as stated.
   - id: dev.geo.motions.isometry.seven-trees/two-values
     marks: {purpose: respects-distances, capability: apply, about: [geo.motions.isometry], needs: [], world: coordinates,
       load: 1, belief: A map that keeps distances may bend a line.}
@@ -110,10 +115,11 @@ piles:
       step from $0$ to $5$ gives $(3, 4)$. This has the length $5$, as it must. So $f(10) = (4, 6) + (3, 4)$ and $f(-5)
       = (1, 2) - (3, 4)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.two_values
-      scope: To be written.
+      scope: Every map from the line to the Euclidean plane that keeps distances and has the two given values has the four
+        numbers of the key, and there is such a map. Every map from the line to the plane that keeps distances is affine.
 - name: mirror
   title: The mirror between two points
   show: 2
@@ -140,10 +146,12 @@ piles:
     explanation: The midpoint is $(2, 2)$, and the vector from the one point to the other is $(2, 4)$. So the mirror consists
       of the points with $2(x - 2) + 4(y - 2) = 0$, that is, $x + 2y = 6$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.find_the_mirror
-      scope: To be written.
+      scope: There is a reflection in the line x + 2y = 6 that exchanges the two points, and a reflection in any other set
+        of points does not exchange them; the other three lines are different from this one. The midpoint, the vector between
+        the points and the reasons in the notes are certified, too.
   - id: dev.geo.motions.isometry.seven-trees/where-does-it-go
     marks: {purpose: find-the-mirror, capability: apply, about: [geo.motions.bisector], needs: [], world: coordinates, load: 2,
       belief: A reflection moves all points by the same vector.}
@@ -159,16 +167,17 @@ piles:
       n = 20$. So the image is $P - 2 \cdot \frac{10}{20}\, n = (8, -4)$. Check it: $(10, 0)$ has the distance $10$ from
       $(0, 0)$, and $(8, -4)$ has the distance $10$ from $(2, 4)$.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.where_does_it_go
-      scope: To be written.
+      scope: Every reflection of the plane that exchanges (0, 0) and (2, 4) sends (10, 0) to (8, -4), and there is such
+        a reflection. The numbers of the explanation are certified.
 - name: count
   title: How many, and how many ways?
   show: 2
   place: after the question about turning the sheet over
-  note: '*Three points that are not on a line decide.* For fewer points, or for points on one line, there is still the mirror
-    through this line. It moves none of them.'
+  note: '*Look for a mirror that changes nothing.* Suppose that you have one isometry that does what you want. Is there
+    a reflection that leaves all the given points alone? Then you have a second isometry.'
   items:
   - id: dev.geo.motions.isometry.seven-trees/count-the-isometries
     marks: {purpose: count-the-isometries, capability: apply, about: [geo.motions.congruence, geo.motions.isometry], needs: [],
@@ -185,14 +194,18 @@ piles:
     - 0
     - 1
     explanation: 'With $|A''B''| = 2$ there is at least one, because the distances agree. If one adds the reflection in
-      the line through $A''$ and $B''$, one gets a second one. There is no third: a third point $C$ that is not on the line
-      through $A$ and $B$ has only two possible places, and three such points determine the isometry. With $|A''B''| = 3$
-      the distances do not agree. In the last case all distances agree, and three points that are not on a line are given.'
+      the line through $A''$ and $B''$, one gets a second one. There is no third: take a point $C$ that is not on the line
+      through $A$ and $B$. Its image has only two possible places, and the images of $A$, $B$ and $C$ determine the isometry.
+      With $|A''B''| = 3$ the distances do not agree. In the last case all distances agree, and three points that are not
+      on a line are given.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.count_the_isometries
-      scope: To be written.
+      scope: For any points of the plane with the given distances there are exactly 2, 0 and 1 isometries. In the first
+        case they are some isometry and the same one followed by the reflection in the line through A' and B', and each
+        point that is not on the line through A and B has exactly two possible images. Isometries that agree at three points
+        on no line are equal.
   - id: dev.geo.motions.isometry.seven-trees/which-decide
     marks: {purpose: count-the-isometries, capability: recognise, about: [geo.motions.congruence, geo.motions.isometry],
       needs: [], world: plane, load: 2, belief: 'Two points are enough, since a line goes to a line.'}
@@ -219,10 +232,12 @@ piles:
       are on one line, one can put the reflection in this line before the isometry, and no value changes. The points with
       the distances $2$, $3$ and $5$ are on one line, because $2 + 3 = 5$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.which_decide
-      scope: To be written.
+      scope: The values at the points of a set always determine an isometry of the plane exactly when the points are not
+        all on one line. So the first list and any three corners of any square decide, and the other three lists do not.
+        If all points are on one line, a reflection put before any isometry gives another one with the same values.
 - name: holes
   title: A list with holes
   show: 2
@@ -234,27 +249,31 @@ piles:
     marks: {purpose: all-distances, capability: recognise, about: [geo.motions.congruence], needs: [], world: plane, load: 2,
       belief: 'Equal sides are enough for all polygons, as for triangles.'}
     form: choice
-    question: $A, B, C, D$ and $A', B', C', D'$ are points of the Euclidean plane. Which equal distances are always enough
-      for an isometry of the plane with $A \mapsto A'$, $B \mapsto B'$, $C \mapsto C'$ and $D \mapsto D'$?
+    question: $A, B, C, D$ and $A', B', C', D'$ are points of the Euclidean plane. Which of these distances must agree in
+      both lists, so that there is always an isometry of the plane with $A \mapsto A'$, $B \mapsto B'$, $C \mapsto C'$ and
+      $D \mapsto D'$?
     options:
-    - those of $AB$, $BC$, $CD$, $DA$
-    - those of $AB$, $BC$, $CD$, $DA$ and $AC$
-    - those of $AB$, $BC$, $CA$, $AD$ and $BD$
-    - those of all six pairs
+    - $AB$, $BC$, $CD$, $DA$ are enough
+    - $AB$, $BC$, $CD$, $DA$ and $AC$ are enough
+    - $AB$, $BC$, $CA$, $AD$ and $BD$ are enough
+    - only all six are enough
     notes:
     - Think of a square made of four sticks.
-    - On which side of $AC$ is $D$?
+    - On which sides of $AC$ are $B$ and $D$?
     - On which side of $AB$ is $D$?
     - ''
     answer: 3
     explanation: If all six distances agree, there is such an isometry. With the four sides only, a square can be pushed
-      over. If the distance of $A$ and $C$ agrees in addition, $D$ and $D'$ can still be on different sides of the line
-      through $A$ and $C$. In the third case $|CD|$ is missing, and $D$ can jump over the line through $A$ and $B$.
+      over. If the distance of $A$ and $C$ agrees in addition, $B$ and $D$ can still be on different sides of the line through
+      $A$ and $C$, while $B'$ and $D'$ are on the same side of the line through $A'$ and $C'$. In the third case $|CD|$
+      is missing, and $D$ can jump over the line through $A$ and $B$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.which_suffice
-      scope: To be written.
+      scope: For any four points of the plane and any four others, equal distances of all six pairs are enough for an isometry,
+        and each of the three shorter lists fails for some points. The square that is pushed over and the point D that jumps
+        over the line through A and C, or through A and B, are given as examples.
   - id: dev.geo.motions.isometry.seven-trees/find-the-place
     marks: {purpose: all-distances, capability: apply, about: [geo.motions.bisector], needs: [], world: coordinates, load: 1,
       belief: Two distances are enough to find a point of the plane.}
@@ -271,7 +290,8 @@ piles:
       = 3$. From $9 + y^2 = 25$ we get $y = 4$ or $y = -4$. The distance from $(3, 3)$ is $1$ for $(3, 4)$ and $7$ for $(3,
       -4)$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/SevenTrees.lean
       declaration: Arche.Drills.Items.SevenTrees.find_the_place
-      scope: To be written.
+      scope: Exactly the point (3, 4) of the plane has the three distances. The first two distances alone leave exactly
+        (3, 4) and (3, -4), whose distances from (3, 3) are 1 and 7.

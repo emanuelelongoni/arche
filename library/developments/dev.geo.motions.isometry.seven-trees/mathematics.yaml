@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim1.lean
     declaration: Arche.Developments.SevenTrees.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for all real inner product spaces of any dimension. The map goes from one such space to another, and nothing is assumed of it but
+      that it keeps distances. The average (1-t)P + tQ is the one of the certificate of geo.motions.isometry, and it is shown to be the point P + t(Q - P).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: The exercise "The error is zero" and the sentences after it
   claim: >-
@@ -18,8 +24,15 @@
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim2.lean
     declaration: Arche.Developments.SevenTrees.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every point O and for two real inner product spaces of any dimension. That f is affine means f(P + v) = f(P) + L(v) for all
+      points P and all vectors v, with a linear map L; it is shown that L = g and that L keeps inner products. Bijectivity is proved for a map of a space of finite
+      dimension to itself.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The pause on the king
   claim: >-
@@ -28,8 +41,15 @@
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim3.lean
     declaration: Arche.Developments.SevenTrees.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. The board is infinite, with the fields Z x Z, and the number of moves is the distance in the graph of king moves: there is a way
+      with max(|a|,|b|) moves and none with fewer. That f(t) = (t,|t|) is not affine means that there is no linear map L with f(t + v) = f(t) + L(v) for all t and
+      v.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: The exercise "One after the other"
   claim: >-
@@ -39,19 +59,33 @@
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim4.lean
     declaration: Arche.Developments.SevenTrees.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in every real inner product space of any dimension and for lists of any length, the empty list included. It is also shown that
+      exactly one reflection exchanges g(P_k) and Q_k. A reflection is a map P -> P - 2 (n.(P - M))/(n.n) n with a vector n different from 0 and a point M.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The pause "Why are three always enough" and the paragraph on turning the sheet over
   claim: >-
-    In the Euclidean plane, for two lists of m points with equal distances: at most three reflections do it; if all points of the first list lie on one line, at most
-    two do it. If three points of the list are not on a line and Q_i = s(P_i) for a reflection s, then s is the only isometry with P_i -> Q_i; and s changes the sign
-    of det(P_2 - P_1, P_3 - P_1), while every isometry with a linear part of determinant 1 (turns and shifts) keeps this sign.
+    In the Euclidean plane, for two lists of m points with equal distances: at most three reflections do it (0 reflections: the identity); if all points of the first
+    list lie on one line, at most two do it. If three points of the list are not on a line and Q_i = s(P_i) for a reflection s, then s is the only isometry with P_i
+    -> Q_i; and s changes the sign of det(P_2 - P_1, P_3 - P_1), while every isometry with a linear part of determinant 1 (turns and shifts) keeps this sign.
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim5.lean
     declaration: Arche.Developments.SevenTrees.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, in every real inner product space of dimension 2 and for lists of any length m. The image of the list under the reflection s is
+      written out as Q_i = s(P_i), and the determinant is taken in an arbitrary basis: it is not 0, s changes its sign, and an isometry with a linear part of determinant
+      1 keeps it. The isometries with a linear part of determinant 1 are also shown to be exactly the turns about a given point followed by shifts, so none of them
+      does what s does.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"A list with a hole"'
   claim: >-
@@ -62,8 +96,16 @@
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim6.lean
     declaration: Arche.Developments.SevenTrees.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The two quadrilaterals are given in the plane of the pairs of numbers, with the squares of the diagonals 50, 50 and 80, 20; the
+      rest holds in every real inner product space of dimension 2. For the 7 points the theorem counts the pairs (21, and 15 = 3 + 4 times 3) and also gives an isometry
+      from one list to the other. The two places for given distances from A and B are S and its image under the reflection in the line AB; they coincide if S lies
+      on this line. That 15 is the smallest number of distances is not claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem "Three villages and a crossroads"
   claim: >-
@@ -74,5 +116,12 @@
   lean:
     path: lean/Arche/Developments/SevenTrees/Claim7.lean
     declaration: Arche.Developments.SevenTrees.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, in a real inner product space of any dimension, also infinite; the formula for g_ij and the sum of squares hold for any number
+      of points. For four points with all distances 1 the three vectors that go from the first point to the others are shown to be independent; the points can be
+      numbered in any order.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

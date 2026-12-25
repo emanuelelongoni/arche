@@ -274,3 +274,4 @@ import Arche.Drills.Items.TheDogIsHome
 import Arche.Drills.Items.WhenIIsAdmitted
 import Arche.Drills.Items.SeaAndGarden
 import Arche.Drills.Items.NoNumberToDivide
+import Arche.Drills.Items.SevenTrees

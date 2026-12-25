@@ -24,6 +24,13 @@ requires:
 - atom: top.net.inward.proof
   capability: apply
   reason: Every set of the filter belongs to the record.
+relations:
+- relation: uses
+  target: top.net.outward
+  reason: One inclusion gives one direction.
+- relation: uses
+  target: top.net.inward
+  reason: The other inclusion gives the other direction.
 steps:
 - id: net
   output: If the net converges to a point, so does the filter.

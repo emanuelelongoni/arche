@@ -37,6 +37,7 @@ import Arche.Lessons.First.W4Topology.Quotients
 import Arche.Lessons.First.W4Topology.RationalShifts
 import Arche.Lessons.First.W4Topology.RecogniseQuotients
 import Arche.Lessons.First.W4Topology.RestrictedQuotient
+import Arche.Lessons.First.W4Topology.Retracts
 import Arche.Lessons.First.W4Topology.RiemannSums
 import Arche.Lessons.First.W4Topology.SequencesSuffice
 import Arche.Lessons.First.W4Topology.Signs

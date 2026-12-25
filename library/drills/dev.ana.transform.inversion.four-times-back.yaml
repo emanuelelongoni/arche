@@ -1,0 +1,178 @@
+owner: dev.ana.transform.inversion.four-times-back
+piles:
+- name: rules
+  title: Read it from the table
+  show: 2
+  place: after the transforms of the bells
+  note: '*Do not integrate.* Say first what was done with $f$, and find the line of the table. At $\xi = 0$ the transform
+    is simply the integral of the function.'
+  items:
+  - id: dev.ana.transform.inversion.four-times-back/read-the-table
+    marks: {purpose: use-the-table, capability: apply, about: [ana.transform.rules], needs: [], world: the line, load: 2,
+      belief: 'If a function is squeezed, its transform is squeezed.'}
+    form: numbers
+    question: A Schwartz function $f$ has $\hat f(0) = 6$ and $\hat f(1) = 4$. Find these values of transforms.
+    rows:
+    - the transform of $f(2x)$ at $\xi = 2$
+    - the transform of $f(x - 5)$ at $\xi = 1$
+    - the transform of $e^{2\pi ix}f(x)$ at $\xi = 1$
+    answer:
+    - 2
+    - 4
+    - 6
+    explanation: The transform of $f(2x)$ is $\frac12\hat f(\frac\xi2)$, at $\xi = 2$ this is $\frac12\hat f(1)$. The shift
+      by $5$ gives the factor $e^{-10\pi i} = 1$ at $\xi = 1$. And the transform of $e^{2\pi ix}f(x)$ is $\hat f(\xi - 1)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourTimesBack.lean
+      declaration: Arche.Drills.Items.FourTimesBack.read_the_table
+      scope: To be written.
+  - id: dev.ana.transform.inversion.four-times-back/what-the-transform-keeps
+    marks: {purpose: use-the-table, capability: recognise, about: [ana.transform.rules], needs: [], world: the line, load: 2,
+      belief: A positive function has a positive transform.}
+    form: choice
+    many: true
+    question: Which statements hold for every Schwartz function $f$?
+    options:
+    - A shift of $f$ does not change $|\hat f|$.
+    - If $f$ is real and even, $\hat f$ is real.
+    - The transform of $f'$ is $0$ at $\xi = 0$.
+    - If $f(x) > 0$ for all $x$, then $\hat f(\xi)$ is real and positive for all $\xi$.
+    - If $\int f = 1$, the transform of $f(2x)$ has the value $2$ at $0$.
+    notes:
+    - ''
+    - ''
+    - ''
+    - What does a shift do?
+    - What is the integral of $f(2x)$?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'A shift gives a factor of absolute value $1$. If $f$ is real and even, the parts with $\sin$ cancel, and
+      $\hat f(\xi) = \int f(x)\cos(2\pi\xi x)\,dx$. The transform of $f''$ is $2\pi i\xi\hat f(\xi)$, which is $0$ at $0$:
+      the integral of a derivative over the line is $0$. For the fourth statement shift the bell. For the last one, $f(2x)$
+      has the value $\frac12\hat f(0)$ at $0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourTimesBack.lean
+      declaration: Arche.Drills.Items.FourTimesBack.what_the_transform_keeps
+      scope: To be written.
+- name: twice
+  title: There and there again
+  show: 1
+  place: after the pause on what the proof needed
+  note: '*Count the applications.* Two of them give the mirror image. So only the remainder after division by four matters.
+    And the value of a function at $0$ is the integral of its transform.'
+  items:
+  - id: dev.ana.transform.inversion.four-times-back/many-times
+    marks: {purpose: count-to-four, capability: apply, about: [ana.transform.inversion], needs: [], world: the line, load: 2,
+      belief: Applying the transform twice gives the function back.}
+    form: numbers
+    question: A Schwartz function $f$ has $f(0) = 2$, $f(1) = 3$ and $f(-1) = 5$. Let $T$ be the transform. Find
+    rows:
+    - $(T^2f)(1)$
+    - $(T^4f)(1)$
+    - $(T^6f)(-1)$
+    - $\int\hat f(\xi)\,d\xi$
+    answer:
+    - 5
+    - 3
+    - 3
+    - 2
+    explanation: $T^2f$ is the mirror image $f(-x)$, and $T^4f = f$. So $T^6f = T^2f$, and at $-1$ this is $f(1)$. The integral
+      of $\hat f$ is the way back at $x = 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourTimesBack.lean
+      declaration: Arche.Drills.Items.FourTimesBack.many_times
+      scope: To be written.
+- name: quarter
+  title: What the operation does to all of them
+  show: 3
+  place: after the answer to the first question
+  note: '*Look for a counterexample among a few friends.* Try the bell, a shifted bell, a squeezed bell and the function
+    $h_1$. If a statement survives all of them, look for a reason.'
+  items:
+  - id: dev.ana.transform.inversion.four-times-back/which-commute
+    marks: {purpose: recognise-numbers, capability: recognise, about: [ana.transform.inversion], needs: [], world: the line,
+      load: 2, belief: A map that commutes with differentiating is a number.}
+    form: choice
+    many: true
+    question: Which of these linear maps $S$ from the Schwartz functions to themselves satisfy both $S(f') = (Sf)'$ and
+      $S(xf) = x\,S(f)$ for all $f$? (Here $T$ is the Fourier transform.)
+    options:
+    - $Sf = 3f$
+    - $(Sf)(x) = f(x - 1)$
+    - $Sf = T^2f$
+    - $Sf = T^4f$
+    - $Sf = 0$
+    notes:
+    - ''
+    - What does it do with $xf(x)$?
+    - What is the derivative of $f(-x)$?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: By the exercise these are exactly the maps $f \mapsto cf$ with a number $c$. $T^4$ is the identity, and
+      the last map has $c = 0$. A shift commutes with differentiating, but turns $xf(x)$ into $(x - 1)f(x - 1)$. Mirroring
+      changes the sign of the derivative and of $x$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourTimesBack.lean
+      declaration: Arche.Drills.Items.FourTimesBack.which_commute
+      scope: To be written.
+  - id: dev.ana.transform.inversion.four-times-back/coordinates
+    marks: {purpose: use-eigenvectors, capability: apply, about: [ana.transform.hermite], needs: [], world: the line, load: 2,
+      belief: Applying the transform twice changes no Hermite function.}
+    form: numbers
+    question: Let $f = h_0 + 2h_1 + 3h_2$ with the Hermite functions $h_n$. Then $\hat{\hat f} = ah_0 + bh_1 + ch_2$ with
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 1
+    - -2
+    - 3
+    explanation: $T$ multiplies $h_0$, $h_1$, $h_2$ by $1$, $-i$, $-1$. Twice this gives $1$, $-1$, $1$. In accord with
+      this $h_0$ and $h_2$ are even, and $h_1$ is odd.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourTimesBack.lean
+      declaration: Arche.Drills.Items.FourTimesBack.coordinates
+      scope: To be written.
+  - id: dev.ana.transform.inversion.four-times-back/what-is-kept
+    marks: {purpose: tell-lengths-apart, capability: recognise, about: [ana.transform.plancherel], needs: [], world: the
+        line, load: 3, belief: The transform keeps every kind of size.}
+    form: choice
+    many: true
+    question: Which statements hold for every Schwartz function $f$?
+    options:
+    - $\int|f|^2 = \int|\hat f|^2$
+    - $\int|f| = \int|\hat f|$
+    - $|\hat f(\xi)| \le \int|f|$ for all $\xi$
+    - $f + T^2f$ is even.
+    - $f + Tf$ is its own transform.
+    notes:
+    - ''
+    - Squeeze the bell.
+    - ''
+    - ''
+    - Apply $T$ to it.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The first is the theorem on lengths. The third holds because each wave has the absolute value $1$. The
+      function $f + T^2f$ is $f(x) + f(-x)$. For the second statement take $e^{-4\pi x^2}$: it has the integral $\frac12$,
+      and its transform $\frac12e^{-\pi\xi^2/4}$ has the integral $1$. For the last one, $T(f + Tf) = Tf + T^2f$, and this
+      is $f + Tf$ only if $f$ is even.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourTimesBack.lean
+      declaration: Arche.Drills.Items.FourTimesBack.what_is_kept
+      scope: To be written.

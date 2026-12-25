@@ -396,3 +396,73 @@ if reading("dev.ana.fourier.heat.fine-pattern-gone"):
         for r, k in ((.3, "h"), (.6, "l"), (.8, "x")):
             p.curve(lambda t: (1 - r * r) / abs(1 - r * turn(2 * math.pi * t)) ** 2, -.5, .5, k, 300)
         p.text(-.5, 0, "−½", 6, 18); p.text(.5, 0, "½", -4, 18); p.text(0, 0, "0", 0, 18)
+
+bell = lambda x: math.exp(-math.pi * x * x)
+
+if reading("dev.ana.transform.inversion.four-times-back"):
+    with Fig("bells", 300) as f:
+        for i, s in enumerate((.5, 1, 2)):
+            base = 84 + 98 * i
+            for cx, g, k in ((66, lambda x: bell(s * x), "l"), (190, lambda x: bell(x / s) / s, "x")):
+                p = Graph(f, cx, base, 26, 32)
+                p.line(-2.1, 0, 2.1, 0); p.line(0, -.12, 0, .12)
+                p.curve(g, -2.1, 2.1, k, 160)
+
+    with Fig("nolimit", 170) as f:
+        p = Graph(f, 16, 85, 33, 46)
+        p.line(0, 0, 6.6, 0)
+        p.curve(lambda r: math.sin(2 * math.pi * r), 0, 6.5, "l", 400)
+        e, m = .28, 3000
+        steps, total = [0], 0
+        for i in range(m):
+            r = (i + .5) * 6.5 / m
+            total += 2 * math.pi * math.cos(2 * math.pi * r) * bell(e * r) * 6.5 / m
+            steps.append(total)
+        p.curve(lambda r: steps[round(r / 6.5 * m)], 0, 6.5, "x", 400)
+        p.text(6.6, 0, "_R_", 9, 5)
+
+    with Fig("hermite", 380) as f:
+        polys = [[1.0]]  # p_(n+1) = 4 pi x p_n - p_n'
+        for _ in range(3):
+            q = polys[-1]
+            up = [0.0] + [4 * math.pi * c for c in q]
+            for j in range(1, len(q)):
+                up[j - 1] -= j * q[j]
+            polys.append(up)
+        for n, q in enumerate(polys):
+            size = math.sqrt((4 * math.pi) ** n * math.factorial(n) / math.sqrt(2))
+            p = Graph(f, 128, 62 + 94 * n, 58, 36)
+            p.line(-2, 0, 2, 0); p.line(0, -.1, 0, .1)
+            p.curve(lambda x: sum(c * x ** j for j, c in enumerate(q)) * bell(x) / size, -2, 2, "x" if n else "l", 200)
+            p.text(-2, 0, f"_h_{'₀₁₂₃'[n]}", 4, -8, "start")
+
+if reading("dev.ana.transform.poisson.almost-ten"):
+    with Fig("wrap", 170) as f:
+        g = lambda x: bell(x / math.sqrt(2))
+        p = Graph(f, 128, 145, 38, 86)
+        p.line(-3.1, 0, 3.1, 0)
+        for n in range(-5, 6):
+            p.curve(lambda x: g(x - n), max(-3, n - 2.6), min(3, n + 2.6), "h" if n else "l", 120)
+            if abs(n) < 4:
+                p.text(n, 0, str(n).replace("-", "−"), 0, 17)
+        p.curve(lambda x: sum(g(x - n) for n in range(-8, 9)), -3, 3, "x", 240)
+
+    with Fig("alias", 130) as f:
+        p = Graph(f, 14, 58, 45, 40)
+        p.line(0, 0, 5.1, 0)
+        for s, k in ((.2, "x"), (1.2, "l")):
+            p.curve(lambda x: math.cos(2 * math.pi * s * x), 0, 5, k, 400)
+        for n in range(6):
+            p.dot(n, math.cos(.4 * math.pi * n), "a", 3.6)
+            p.text(n, -1, str(n), 0, 24)
+
+    with Fig("sinc", 190) as f:
+        s = lambda x: math.sin(math.pi * x) / (math.pi * x) if abs(x) > 1e-9 else 1
+        v = {-2: .35, -1: .8, 0: 1.1, 1: .3, 2: -.5}
+        p = Graph(f, 128, 120, 27, 76)
+        p.line(-4.6, 0, 4.6, 0)
+        for n, c in v.items():
+            p.curve(lambda x: c * s(x - n), -4.5, 4.5, "h", 200)
+        p.curve(lambda x: sum(c * s(x - n) for n, c in v.items()), -4.5, 4.5, "x", 240)
+        for n in range(-4, 5):
+            p.dot(n, v.get(n, 0), "a", 3.2)

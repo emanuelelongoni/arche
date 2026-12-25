@@ -1,0 +1,123 @@
+owner: dev.ana.transform.poisson.almost-ten
+piles:
+- name: sums
+  title: Look at the other side
+  show: 2
+  place: after the remark on sums of rectangles
+  note: '*Go over to the transform.* A wide bell has a narrow transform, and only the values nearest to $0$ count. A shift
+    of $f$ or a changing sign moves something on the other side.'
+  items:
+  - id: dev.ana.transform.poisson.almost-ten/nearest-whole-number
+    marks: {purpose: sum-on-the-other-side, capability: apply, about: [ana.transform.poisson], needs: [], world: the line,
+      load: 3, belief: 'If all terms of a sum are shifted, the sum changes noticeably.'}
+    form: numbers
+    question: Each sum runs over all whole numbers $n$. Which whole number is nearest to it?
+    rows:
+    - $\sum e^{-\pi n^2/49}$
+    - $\sum e^{-\pi(n + \frac12)^2/9}$
+    - $\sum(-1)^ne^{-\pi n^2/25}$
+    answer:
+    - 7
+    - 3
+    - 0
+    explanation: In the first two cases the transforms are $7e^{-49\pi\xi^2}$ and $3e^{-9\pi\xi^2}$, up to a factor of absolute
+      value $1$ for the shift. At $\xi = 0$ they are $7$ and $3$, and at the other whole numbers nearly $0$. The sign $(-1)^n
+      = e^{\pi in}$ shifts the transform by $\frac12$. So the third sum is $\sum5e^{-25\pi(k - 1/2)^2}$, and its largest
+      terms are $5e^{-25\pi/4}$, less than $10^{-7}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlmostTen.lean
+      declaration: Arche.Drills.Items.AlmostTen.nearest_whole_number
+      scope: To be written.
+  - id: dev.ana.transform.poisson.almost-ten/exactly-the-area
+    marks: {purpose: read-the-error, capability: explain, about: [ana.transform.poisson], needs: [], world: the line, load: 3,
+      belief: A sum of rectangles is never exactly the area.}
+    form: choice
+    many: true
+    question: Let $f$ be a Schwartz function. Which conditions guarantee that $\sum f(n)$ is *exactly* $\int_{-\infty}^\infty
+      f(x)\,dx$?
+    options:
+    - $\hat f(\xi) = 0$ for $|\xi| \ge 1$
+    - $\hat f(k) = 0$ for all whole numbers $k \ne 0$
+    - $\hat f(\xi) = 0$ for $|\xi| \le \frac12$
+    - $f(x) = g(x) - g(x - 1)$ with a Schwartz function $g$
+    - $f$ is even.
+    notes:
+    - ''
+    - ''
+    - What is the integral, and what is left of the sum?
+    - ''
+    - Try the bell.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The integral is $\hat f(0)$. The sum is $\sum\hat f(k)$. So they are equal exactly if the values $\hat
+      f(k)$ with $k \ne 0$ add up to $0$. This is so in the first two cases. In the fourth both sides are $0$. In the third
+      case the integral is $0$, but the values at $k = \pm1$, $\pm2$ and so on are free. The bell $e^{-\pi x^2}$ is even,
+      and its sum is larger than $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlmostTen.lean
+      declaration: Arche.Drills.Items.AlmostTen.exactly_the_area
+      scope: To be written.
+- name: samples
+  title: Only at the whole numbers
+  show: 2
+  place: after the paragraph on measuring more often than necessary
+  note: '*Move every frequency.* Add or subtract whole numbers until it lies between $-\frac12$ and $\frac12$. A cosine
+    contains two frequencies, one the negative of the other.'
+  items:
+  - id: dev.ana.transform.poisson.almost-ten/same-values
+    marks: {purpose: move-a-frequency, capability: apply, about: [ana.transform.sampling], needs: [], world: the line, load: 2,
+      belief: 'Only frequencies that differ by a whole number give the same values, so $0.7$ does not.'}
+    form: choice
+    many: true
+    question: Which of these functions have the same values as $\cos(2\pi \cdot 0.3x)$ at all whole numbers $x$?
+    options:
+    - $\cos(2\pi \cdot 0.7x)$
+    - $\cos(2\pi \cdot 1.3x)$
+    - $\cos(2\pi \cdot 0.6x)$
+    - $\sin(2\pi \cdot 0.3x)$
+    - $\cos(2\pi \cdot 2.7x)$
+    notes:
+    - ''
+    - ''
+    - Compare the values at $x = 1$.
+    - Compare the values at $x = 0$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'The cosine with the frequency $\xi$ contains $\xi$ and $-\xi$, and each counts only up to whole numbers.
+      So exactly the cosines with a frequency $m + 0.3$ or $m - 0.3$, for whole $m$, have these values. These are $0.7 =
+      1 - 0.3$, $1.3 = 1 + 0.3$ and $2.7 = 3 - 0.3$. The sine is $0$ at $0$, where the cosine is $1$. The frequency $0.6$
+      is not of this form: at $x = 1$ its cosine is $-0.81$, and that of $0.3$ is $-0.31$, rounded.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlmostTen.lean
+      declaration: Arche.Drills.Items.AlmostTen.same_values
+      scope: To be written.
+  - id: dev.ana.transform.poisson.almost-ten/rebuild
+    marks: {purpose: rebuild-from-values, capability: apply, about: [ana.transform.sampling], needs: [], world: the line,
+      load: 3, belief: Between the whole numbers $f$ is the mean of the neighbouring values.}
+    form: numbers
+    question: Let $f(x) = \int_{-1/2}^{1/2}g(\xi)e^{2\pi i\xi x}\,d\xi$ with a continuous $g$ that is $0$ outside $[-\frac12,
+      \frac12]$. Suppose $f(0) = 2$, $f(1) = f(-1) = 1$, and $f(n) = 0$ at the other whole numbers. Find
+    rows:
+    - $g(0)$
+    - $g(\frac14)$
+    - the number $a$ with $f(\frac12) = \frac a{3\pi}$
+    answer:
+    - 4
+    - 2
+    - 16
+    explanation: 'The values are the coefficients of $g$: $g(\xi) = 2 + e^{2\pi i\xi} + e^{-2\pi i\xi} = 2 + 2\cos2\pi\xi$
+      on the interval. This is $0$ at $\pm\frac12$, as it must be. And $f(\frac12) = 2s(\frac12) + s(-\frac12) + s(\frac32)
+      = \frac4\pi + \frac2\pi - \frac2{3\pi} = \frac{16}{3\pi}$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/AlmostTen.lean
+      declaration: Arche.Drills.Items.AlmostTen.rebuild
+      scope: To be written.

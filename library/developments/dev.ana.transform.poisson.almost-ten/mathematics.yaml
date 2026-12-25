@@ -1,0 +1,59 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "How large is the error exactly?"
+  claim: >-
+    The sum of e^(-pi n^2/100) over all whole numbers n is 10 times the sum of e^(-100 pi k^2). It is larger than 10, and the difference is less than 10^(-135).
+  lean:
+    path: lean/Arche/Developments/AlmostTen/Claim1.lean
+    declaration: Arche.Developments.AlmostTen.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: The formula h sum f(hn)
+  claim: >-
+    For a Schwartz function f and h > 0, h times the sum of f(hn) over all whole n is the sum of hat f(k/h) over all whole k. For every N the difference from the
+    integral of f, divided by h^N, tends to 0 for h -> 0.
+  lean:
+    path: lean/Arche/Developments/AlmostTen/Claim2.lean
+    declaration: Arche.Developments.AlmostTen.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Exercise "From the values to the function"
+  claim: >-
+    Let g be continuous on the line and 0 outside [-1/2, 1/2], and f(x) the integral of g(xi) e^(2 pi i xi x). With s(x) = sin(pi x)/(pi x), s(0) = 1, the sums over
+    |n| <= N of f(n) s(x - n) tend to f(x), uniformly in x.
+  lean:
+    path: lean/Arche/Developments/AlmostTen/Claim3.lean
+    declaration: Arche.Developments.AlmostTen.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: Exercise "The price of being exact"
+  claim: >-
+    The sum of |s(1/2 - n)| over all whole numbers n is infinite.
+  lean:
+    path: lean/Arche/Developments/AlmostTen/Claim4.lean
+    declaration: Arche.Developments.AlmostTen.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Problem "A sum with a corner"
+  claim: >-
+    For a > 0 the transform of e^(-2 pi a |x|) is a/(pi (a^2 + xi^2)), the sum of 1/(k^2 + a^2) over all whole numbers k is (pi/a) coth(pi a), and for a -> 0 one
+    gets that the sum of 1/k^2 over k >= 1 is pi^2/6.
+  lean:
+    path: lean/Arche/Developments/AlmostTen/Claim5.lean
+    declaration: Arche.Developments.AlmostTen.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem "In how many ways, on average?"
+  claim: >-
+    Let r(m) be the number of pairs (a, b) of integers with a^2 + b^2 = m. For t > 0 the sum of r(m) e^(-pi m t) over m >= 0 is theta(t)^2, and this divided by the
+    sum of e^(-pi m t) over m >= 0 tends to pi for t -> 0.
+  lean:
+    path: lean/Arche/Developments/AlmostTen/Claim6.lean
+    declaration: Arche.Developments.AlmostTen.Claim6.certificate
+    scope: To be written.
+    status: open

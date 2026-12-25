@@ -1,0 +1,277 @@
+owner: dev.ring.free.universal.what-goes-for-x
+piles:
+- name: powers
+  title: One rule for all powers
+  show: 2
+  place: after "never asked what it stood for"
+  note: '*Lower the degree step by step.* Each time a square appears, replace it by the equation. If an element is given,
+    calculate in the ring where it lives, and compare only at the end.'
+  items:
+  - id: dev.ring.free.universal.what-goes-for-x/another-rule
+    marks: {purpose: reduce-powers-by-an-equation, capability: apply, about: [ring.free.eg-fibonacci], needs: [], world: any,
+      load: 2, belief: One has to know what $s$ is.}
+    form: numbers
+    question: In some ring an element $s$ satisfies $s^2 = 2s + 3$. Then $s^3 = as + b$ and $s^4 = cs + d$ with integers
+      $a, b, c, d$ that do not depend on the ring or on $s$. Find such integers.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 7
+    - 6
+    - 20
+    - 21
+    explanation: '$s^3 = 2s^2 + 3s = 2(2s + 3) + 3s = 7s + 6$, and $s^4 = 7s^2 + 6s = 7(2s + 3) + 6s = 20s + 21$. A test:
+      the integer $3$ satisfies the equation, and $81 = 60 + 21$. So does $-1$, and $1 = -20 + 21$. These two integers also
+      show that no other numbers $c, d$ will do.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.another_rule
+      scope: In every ring, commutative or not, s² = 2s + 3 gives s³ = 7s + 6 and s⁴ = 20s + 21. The integers 3 and -1 satisfy
+        the equation, and 7, 6, 20, 21 are the only integers a, b, c, d that are right for both of them.
+  - id: dev.ring.free.universal.what-goes-for-x/who-satisfies-it
+    marks: {purpose: test-an-equation-in-a-ring, capability: recognise, about: [ring.free.eg-fibonacci], needs: [], world: several
+        rings, load: 2, belief: Only numbers can satisfy an equation.}
+    form: choice
+    many: true
+    question: Which of these satisfy $s^2 = s + 1$ in their ring? For a map, $s^2$ means that it is done twice, $1$ is the
+      map that does nothing, and sums are taken point by point.
+    options:
+    - $3$, with remainders on division by $5$
+    - $2$, with remainders on division by $7$
+    - the map $(x, y) \mapsto (y,\ x + y)$ on pairs of integers
+    - the map $(x, y) \mapsto (y, x)$ on pairs of integers
+    notes:
+    - ''
+    - Compare $4$ and $3$.
+    - ''
+    - What is it if one does it twice?
+    answer:
+    - 0
+    - 2
+    explanation: With remainders on division by $5$ we have $3^2 = 9 = 4 = 3 + 1$. For the first map, twice gives $(x, y)
+      \mapsto (x + y,\ x + 2y)$, and this is the point $(y, x + y)$ plus $(x, y)$. The exchange done twice does nothing,
+      and the exchange plus the map that does nothing is $(x, y) \mapsto (x + y, x + y)$. And $2^2 = 4$, while $2 + 1 =
+      3$, which are different remainders on division by $7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.who_satisfies_it
+      scope: '3 modulo 5 and the map (x, y) ↦ (y, x + y) satisfy s² = s + 1 in their rings, 2 modulo 7 and the exchange
+        (x, y) ↦ (y, x) do not. The values in the explanation are proved too: what each map does when it is done twice,
+        and that the exchange plus the map that does nothing is (x, y) ↦ (x + y, x + y).'
+- name: shift
+  title: Rows of coefficients
+  show: 2
+  place: after "when $a_0 + a_1\sigma + \cdots$ acts on it"
+  note: '*The coefficients live in their ring.* Multiply out as usual, and calculate with the coefficients by the rules
+    of that ring. To compare two polynomials, go back to what a polynomial is.'
+  items:
+  - id: dev.ring.free.universal.what-goes-for-x/product-over-six
+    marks: {purpose: multiply-polynomials-over-a-ring, capability: apply, about: [ring.free.shift], needs: [], world: Z/6,
+      load: 1, belief: Degrees always add.}
+    form: numbers
+    question: The coefficients are remainders on division by $6$. Find the coefficients, from $0$ to $5$, of the product
+      $(1 + 2X)(1 + 3X)$.
+    rows:
+    - the coefficient of $1$
+    - the coefficient of $X$
+    - the coefficient of $X^2$
+    answer:
+    - 1
+    - 5
+    - 0
+    explanation: Multiplying out gives $1 + 5X + 6X^2$, and $6$ is $0$ here. So the product of two polynomials of degree
+      $1$ has degree $1$. This can happen because $2 \cdot 3 = 0$ though neither factor is $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.product_over_six
+      scope: Over ℤ/6 the product (1 + 2X)(1 + 3X) is 1 + 5X, with the coefficients 1, 5, 0. Both factors and the product
+        have degree 1, and 2 · 3 = 0 though neither factor is 0.
+  - id: dev.ring.free.universal.what-goes-for-x/same-values
+    marks: {purpose: polynomial-versus-function, capability: recognise, about: [ring.free.shift], needs: [], world: Z/3,
+      load: 2, belief: Polynomials with the same values are the same.}
+    form: choice
+    question: The coefficients are remainders on division by $3$. Compare the polynomials $X^3$ and $X$.
+    options:
+    - They are the same polynomial
+    - They are different, but they have the same value at each of $0, 1, 2$
+    - They are different, and their values at $0, 1, 2$ are not all the same
+    - They are the same, because $X$ can only be $0$, $1$ or $2$
+    notes:
+    - Compare the coefficients.
+    - ''
+    - Calculate the values at $2$.
+    - $X$ is not one of these three.
+    answer: 1
+    explanation: The rows of coefficients are $0, 0, 0, 1$ and $0, 1$, so the polynomials are different. Their values at
+      $0, 1, 2$ are $0, 1, 8$ and $0, 1, 2$, and $8$ leaves the remainder $2$. In a larger ring their values may differ.
+      If $X$ itself is put in, the values are $X^3$ and $X$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.same_values
+      scope: Over ℤ/3 the polynomials X³ and X are different and have the same value at each remainder, at 2 the values
+        8 and 2, which are the same remainder. X is not a constant, and in the larger ring (ℤ/3)[X] the values at X are
+        X³ and X, which are different.
+- name: putting-in
+  title: Where does $X$ go?
+  show: 2
+  place: after "one linear map of a vector space"
+  note: '*One value decides.* A homomorphism respects sums and products, so follow $X$ and the integers, and the rest is
+    forced. When you count, do not forget that the coefficients have to be sent somewhere too.'
+  items:
+  - id: dev.ring.free.universal.what-goes-for-x/follow-x
+    marks: {purpose: follow-the-generator, capability: apply, about: [ring.free.universal], needs: [], world: Z/7, load: 1,
+      belief: The integers may be sent anywhere.}
+    form: numbers
+    question: Let $\mathbb{Z}[X]$ be the ring of polynomials with integer coefficients, and let $f$ be a ring homomorphism
+      from it to the ring $\mathbb{Z}/7$ of remainders on division by $7$, with $f(X) = 3$. Find these values, as numbers
+      from $0$ to $6$.
+    rows:
+    - $f(10)$
+    - $f(X^2 + 1)$
+    - $f(X^6)$
+    - $f(3X - 2)$
+    answer:
+    - 3
+    - 3
+    - 1
+    - 0
+    explanation: $f(10) = 10 = 3$, because $f$ sends $1$ to $1$. $f(X^2 + 1) = 9 + 1 = 3$. $f(X^6) = 3^6 = (3^2)^3 = 2^3
+      = 1$. $f(3X - 2) = 9 - 2 = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.follow_x
+      scope: There is exactly one ring homomorphism from ℤ[X] to ℤ/7 with X ↦ 3, and its values at 10, X² + 1, X⁶ and 3X
+        - 2 are the remainders 3, 3, 1, 0.
+  - id: dev.ring.free.universal.what-goes-for-x/count-the-homomorphisms
+    marks: {purpose: count-homomorphisms, capability: apply, about: [ring.free.universal], needs: [], world: small rings,
+      load: 3, belief: Only the image of $X$ matters.}
+    form: numbers
+    question: A ring homomorphism respects sums and products and sends $1$ to $1$. For a ring $R$ let $R[X]$ be the ring
+      of polynomials with coefficients in $R$, and let $\mathbb{Z}/n$ be the ring of remainders on division by $n$. How
+      many ring homomorphisms are there?
+    rows:
+    - from $\mathbb{Z}[X]$ to $\mathbb{Z}/6$
+    - from $(\mathbb{Z}/2)[X]$ to $\mathbb{Z}/2$
+    - from $(\mathbb{Z}/2)[X]$ to $\mathbb{Z}/6$
+    - from $(\mathbb{Z}/2)[X]$ to the pairs from $\mathbb{Z}/2$, added and multiplied place by place
+    answer:
+    - 6
+    - 2
+    - 0
+    - 4
+    explanation: From $\mathbb{Z}$ there is one homomorphism to each ring, so for $\mathbb{Z}[X]$ one only has to choose
+      the image of $X$, and there are $6$. From $\mathbb{Z}/2$ there is one to $\mathbb{Z}/2$, and $X$ can go to two places.
+      In $\mathbb{Z}/2$ we have $1 + 1 = 0$, but in $\mathbb{Z}/6$ we do not. So the coefficients cannot be sent there,
+      and there is no homomorphism at all. In the ring of pairs $1 + 1 = 0$ holds again. The $1$ goes to $(1, 1)$, and $X$
+      can go to any of the four pairs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.count_the_homomorphisms
+      scope: 'The four numbers of homomorphisms are 6, 2, 0 and 4. The reasons are proved too: there is exactly one homomorphism
+        from ℤ to each ring, one from ℤ/2 to ℤ/2 and one to the pairs, X can then go to any element, and there is no homomorphism
+        from (ℤ/2)[X] to a ring in which 1 + 1 is not 0.'
+- name: not-free
+  title: May this be put in?
+  show: 2
+  place: after "it does not respect products"
+  note: '*Test with coefficients that move things.* An element that commutes with all matrices commutes with the simplest
+    ones too. For a proof, name the rule that each line uses, and what this rule asks for.'
+  items:
+  - id: dev.ring.free.universal.what-goes-for-x/which-matrices
+    marks: {purpose: which-elements-can-be-substituted, capability: recognise, about: [ring.free.universal], needs: [],
+      world: 2x2 matrices, load: 2, belief: Everything can be put in place of $X$.}
+    form: choice
+    many: true
+    question: Let $R$ be the ring of $2 \times 2$ matrices with rational entries. For which matrices $s$ is there a ring
+      homomorphism from $R[X]$ to $R$ that leaves every constant $c$ in $R$ as it is and sends $X$ to $s$?
+    options:
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$
+    notes:
+    - ''
+    - ''
+    - Multiply it by $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, once from the left and once from the right, and compare.
+    - Multiply it by $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, once from the left and once from the right, and compare.
+    answer:
+    - 0
+    - 1
+    explanation: In $R[X]$ we have $Xc = cX$, so $s$ must commute with every matrix $c$, and this is enough. The matrix
+      $0$ and three times the identity do. The third matrix does not commute with $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$,
+      and the fourth not with $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.which_matrices
+      scope: For the rational 2 × 2 matrices the homomorphism exists for the matrix 0 and for three times the identity,
+        and not for (0 1; 1 0) and (1 0; 0 2). In every ring, commutative or not, it exists exactly if s commutes with all
+        elements. The products that the notes ask for are proved too, and they differ.
+  - id: dev.ring.free.universal.what-goes-for-x/where-the-square-breaks
+    marks: {purpose: which-elements-can-be-substituted, capability: explain, about: [ring.free.false-substitution], needs: [],
+      world: any, load: 2, belief: An identity between polynomials holds for all elements of the ring of coefficients.}
+    form: fault
+    question: Let $R$ be a ring that need not be commutative, and let $s$ and $c$ be any elements of $R$ with $s^2 = c^2$.
+      Someone claims that then $(s - c)(s + c) = 0$. Which is the first line that does not follow?
+    lines:
+    - Multiplying out in $R[X]$ gives $(X - c)(X + c) = X^2 + Xc - cX - c^2$.
+    - In $R[X]$ we have $Xc = cX$, so $(X - c)(X + c) = X^2 - c^2$.
+    - Putting $s$ in place of $X$ gives $(s - c)(s + c) = s^2 - c^2$.
+    - Since $s^2 = c^2$, the product $(s - c)(s + c)$ is $0$.
+    answer: 2
+    explanation: The first two lines are correct, since $X$ commutes with the coefficients. The third line puts $s$ in place
+      of $X$. This respects products only if $s$ commutes with $c$. For additive maps of pairs of integers let $s(x, y)
+      = (y, x)$ and $c(x, y) = (x, -y)$. Then $s^2 = c^2 = 1$, but $(s - c)(s + c) = sc - cs$ is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.where_the_square_breaks
+      scope: 'The first two lines hold over every ring. The third does not follow even if s² = c²: it holds exactly if s
+        and c commute, and the exchange and (x, y) ↦ (x, -y) on pairs of integers refute it, with s² = c² = 1 and (s - c)(s
+        + c) = sc - cs ≠ 0. The fourth line follows from the third.'
+- name: other-letters
+  title: Another letter
+  show: 1
+  place: after "do not know where $0$ is"
+  note: '*Go back to $X$.* If every polynomial can be written with the new letter, then $X$ itself can. This is a quick
+    test for a no. For a yes, say how to get $X$ back.'
+  items:
+  - id: dev.ring.free.universal.what-goes-for-x/letters-for-integers
+    marks: {purpose: change-the-variable, capability: recognise, about: [ring.free.universal], needs: [], world: integer
+        polynomials, load: 2, belief: Every polynomial of degree $1$ will do.}
+    form: choice
+    many: true
+    question: Consider polynomials in $X$ with integer coefficients. For which of these $u$ can every such polynomial be
+      written as $a_0 + a_1u + \cdots + a_nu^n$ with integers $a_i$?
+    options:
+    - $u = X - 5$
+    - $u = 2X$
+    - $u = 3 - X$
+    - $u = X^2$
+    notes:
+    - ''
+    - Can you write $X$ itself?
+    - ''
+    - Can you write $X$ itself?
+    answer:
+    - 0
+    - 2
+    explanation: If $u = X - 5$, then $X = u + 5$, and if $u = 3 - X$, then $X = 3 - u$. Putting this in, every polynomial
+      in $X$ becomes a polynomial in $u$. With $u = 2X$ one only gets polynomials whose coefficient at $X$ is even, so $X$
+      is not among them. With $u = X^2$ one only gets polynomials in which every exponent is even.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhatGoesForX.lean
+      declaration: Arche.Drills.Items.WhatGoesForX.letters_for_integers
+      scope: 'Every polynomial with integer coefficients can be written with X - 5 and with 3 - X. With 2X and with X² this
+        is not so, and X itself cannot be written: with 2X the coefficient at X is always even, and with X² only even exponents
+        occur.'

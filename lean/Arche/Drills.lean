@@ -180,6 +180,8 @@ import Arche.Drills.Items.RingsOfBeads
 import Arche.Drills.Items.WhatARingDoes
 import Arche.Drills.Items.OneGenerator
 import Arche.Drills.Items.ExactlyOneWay
+import Arche.Drills.Items.WhatGoesForX
+import Arche.Drills.Items.DoValuesDecide
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps

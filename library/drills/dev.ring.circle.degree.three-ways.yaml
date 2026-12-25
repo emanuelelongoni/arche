@@ -1,0 +1,186 @@
+owner: dev.ring.circle.degree.three-ways
+piles:
+- name: degree
+  title: What can be split?
+  show: 2
+  place: before "What the whole numbers have"
+  note: '*Find the degree first.* Then look for factors of smaller degree. The known formulas for sine and cosine are factorisations,
+    if one reads them from right to left.'
+  items:
+  - id: dev.ring.circle.degree.three-ways/find-degrees
+    marks: {purpose: find-the-degree, capability: apply, about: [ring.circle.degree], needs: [], world: trigonometric functions,
+      load: 1}
+    form: numbers
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Each function in $T$ is a sum of a constant and of terms $a\cos kt + b\sin kt$, one
+      for each $k = 1, 2, \dots, n$. The largest $k$ that occurs with $a$ or $b$ not $0$ is its *degree*, and a constant
+      other than $0$ has degree $0$. In products of functions other than $0$ the degrees add up. Find the degrees.
+    rows:
+    - $\sin t \cos 2t$
+    - $\cos^2t + \sin^2t$
+    - $\cos^2t - \cos 2t$
+    - $2\cos^2t - \cos 2t$
+    answer:
+    - 3
+    - 0
+    - 2
+    - 0
+    explanation: The degrees of $\sin t$ and $\cos 2t$ add up to $3$. The second function is the constant $1$. The third
+      is $\tfrac12(1 + \cos 2t) - \cos 2t = \tfrac12 - \tfrac12\cos 2t$. And $2\cos^2t - \cos 2t = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.find_degrees
+      scope: 'Proved: the degrees are 3, 0, 2 and 0, and none of the four functions is 0. Also proved: the functions in
+        T are exactly those that can be written with real numbers, cos t and sin t, each is a sum of a constant and of terms
+        a cos kt + b sin kt with one term for each k from 1 to n, the largest k that occurs is the degree, and degrees add
+        up in products. The formulas of the explanation are proved too.'
+  - id: dev.ring.circle.degree.three-ways/which-are-irreducible
+    marks: {purpose: recognise-irreducible, capability: recognise, about: [ring.circle.degree, ring.content.criteria], needs: [],
+      world: trigonometric functions, load: 1, belief: 'What has no zeros cannot be split, and what has many zeros can.'}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Each function in $T$ is a sum of a constant and of terms $a\cos kt + b\sin kt$, one
+      for each $k = 1, 2, \dots, n$. The largest $k$ that occurs with $a$ or $b$ not $0$ is its *degree*, and a constant
+      other than $0$ has degree $0$. In products of functions other than $0$ the degrees add up. An element is *irreducible*
+      if it is not $0$, has no inverse in $T$, and in each of its factorisations one factor has an inverse in $T$. Which
+      are irreducible?
+    options:
+    - $\sin t - \cos t$
+    - $5$
+    - $2 + \cos t$
+    - $\cos 2t$
+    - $1 + \cos 2t$
+    - $1 - \sin t$
+    answer:
+    - 0
+    - 2
+    - 5
+    explanation: The elements with an inverse are the constants other than $0$. So a function of degree $1$ is irreducible,
+      and this holds for the first, the third and the last one. The constant $5$ has an inverse. $\cos 2t = (\cos t - \sin
+      t)(\cos t + \sin t)$. And $1 + \cos 2t = 2\cos^2t$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.which_are_irreducible
+      scope: 'Proved: sin t - cos t, 2 + cos t and 1 - sin t are irreducible in T, and 5, cos 2t and 1 + cos 2t are not.
+        Also proved: the elements with an inverse are the constants other than 0, every function of degree 1 is irreducible,
+        and the two factorisations of the explanation have no factor cos t - sin t, cos t + sin t or cos t with an inverse.'
+- name: prime
+  title: Prime or not?
+  show: 4
+  place: before "In the language of ideals"
+  note: '*A product as a witness.* To show that an element is not prime, one product is enough. For functions look where
+    each factor is zero and where it is not.'
+  items:
+  - id: dev.ring.circle.degree.three-ways/divided-by-sine
+    marks: {purpose: divide-by-zeros, capability: recognise, about: [ring.factors.false-converse], needs: [], world: trigonometric
+        functions, load: 1, belief: One common zero is enough.}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Which of these functions are products of $\sin t$ with a function in $T$?
+    options:
+    - $\sin 2t$
+    - $\sin 3t$
+    - $1 - \cos t$
+    - $1 - \cos 2t$
+    - $\cos t$
+    - $1 + \cos t$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $\sin 2t = \sin t \cdot 2\cos t$, and $\sin 3t = \sin t\,(3 - 4\sin^2t)$, and $1 - \cos 2t = 2\sin^2t$.
+      A multiple of $\sin t$ is $0$ at $t = 0$ and at $t = \pi$. But $1 - \cos t$ is $2$ at $\pi$, and $\cos t$ is $1$ at
+      $0$, and $1 + \cos t$ is $2$ at $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.divided_by_sine
+      scope: 'Proved: sin 2t, sin 3t and 1 - cos 2t are products of sin t with a function in T, and 1 - cos t, cos t and
+        1 + cos t are not. The three products and the values in the explanation are proved too.'
+  - id: dev.ring.circle.degree.three-ways/witness-products
+    marks: {purpose: find-a-witness, capability: apply, about: [ring.factors.false-converse], needs: [], world: trigonometric
+        functions, load: 2, belief: 'If an element divides a product, it divides a factor.'}
+    form: choice
+    many: true
+    question: Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$, $\sin t$, addition,
+      subtraction and multiplication. Which of these products are divided by $\cos t$ in $T$, although $\cos t$ divides
+      neither of the two factors?
+    options:
+    - $(1 + \sin t)(1 - \sin t)$
+    - $\sin t \cdot \cos t$
+    - $(\cos t + \sin t - 1)(\cos t + \sin t + 1)$
+    - $(1 + \cos t)(1 - \cos t)$
+    answer:
+    - 0
+    - 2
+    explanation: The first product is $\cos^2t$, and $1 + \sin t$ is $2$ at $\tfrac\pi2$, while $1 - \sin t$ is $2$ at $-\tfrac\pi2$.
+      A multiple of $\cos t$ is $0$ at both places. The third product is $2\sin t\cos t$, and its factors have the values
+      $-2$ at $-\tfrac\pi2$ and $2$ at $\tfrac\pi2$. In the second product $\cos t$ is a factor. The last product is $\sin^2t$,
+      which $\cos t$ does not divide, since it is $1$ at $\tfrac\pi2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.witness_products
+      scope: 'Proved: cos t divides the first and the third product and none of their factors. It divides the second product,
+        but also its factor cos t, and it does not divide the fourth product. The values at pi/2 and -pi/2 in the explanation
+        are proved too.'
+  - id: dev.ring.circle.degree.three-ways/both-words
+    marks: {purpose: compare-the-words, capability: explain, about: [ring.factors.prime-is-irreducible, ring.factors.false-converse],
+      needs: [], world: any, load: 2, belief: Irreducible and prime mean the same.}
+    form: choice
+    many: true
+    question: Let $a$ be an element of an integral domain that is neither $0$ nor a unit. It is *irreducible* if in each
+      factorisation $a = bc$ one factor is a unit, and *prime* if it divides a product only if it divides one of the factors.
+      Which statements are always true?
+    options:
+    - If $a$ is prime, then $a$ is irreducible.
+    - If $a$ is irreducible, then $a$ is prime.
+    - If $a$ is prime and $u$ is a unit, then $ua$ is prime.
+    - Among the integers, if $a$ is irreducible, then $a$ is prime.
+    - If $a$ is prime, then $a^2$ is prime.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If a prime $a$ is $bc$, it divides a factor, say $b = ad$, and cancelling $a$ in $a = adc$ gives $dc =
+      1$. The converse fails: $\sin t$ is irreducible among the functions that one can write with $\cos t$ and $\sin t$,
+      and it divides $(\cos t + \sin t - 1)(\cos t + \sin t + 1)$ but no factor. For whole numbers both words say the same.
+      A unit changes nothing in either definition. And $a^2 = a \cdot a$ is a factorisation in which no factor is a unit.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.both_words
+      scope: 'Proved for all integral domains: the first and the third statement, and that the square of a prime is never
+        prime. The fourth is proved for the integers. The second is refuted by sin t in T, which divides (cos t + sin t
+        - 1)(cos t + sin t + 1) and neither factor. Also proved: a unit changes nothing in either definition.'
+  - id: dev.ring.circle.degree.three-ways/two-among-others
+    marks: {purpose: find-a-witness, capability: recognise, about: [ring.factors.false-converse, ring.content.criteria],
+      needs: [], world: a + b√−5, load: 2, belief: A prime number stays prime in a larger ring.}
+    form: choice
+    many: true
+    question: Among the numbers $a + b\sqrt{-5}$ with integers $a$ and $b$ we have $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 -
+      \sqrt{-5})$. Which statements are true there? (*Hint:* $a^2 + 5b^2$ respects products.)
+    options:
+    - $2$ cannot be split except by $1$ and $-1$.
+    - $2$ divides the product of $1 + \sqrt{-5}$ and $1 - \sqrt{-5}$.
+    - $2$ divides $1 + \sqrt{-5}$ or $1 - \sqrt{-5}$.
+    - $2$ is prime.
+    - $1 + \sqrt{-5}$ cannot be split except by $1$ and $-1$.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: If $2 = xy$, the values of $a^2 + 5b^2$ for $x$ and $y$ have the product $4$. The value $2$ does not occur,
+      so one of them is $1$ and belongs to $1$ or $-1$. So $2$ is irreducible. It divides $6$. But $\tfrac12(1 \pm \sqrt{-5})$
+      are not among our numbers. So $2$ divides the product and neither factor, and it is not prime. The value of $1 + \sqrt{-5}$
+      is $6$, and neither $2$ nor $3$ occurs as a value. So it is irreducible too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeWays.lean
+      declaration: Arche.Drills.Items.ThreeWays.two_among_others
+      scope: 'Proved: the first, the second and the fifth statement are true, and the third and the fourth are false. Also
+        proved: a^2 + 5b^2 respects products, is never 2 or 3, and is 1 only for 1 and -1, and 2 and 1 + sqrt(-5) are irreducible.'

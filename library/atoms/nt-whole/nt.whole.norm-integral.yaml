@@ -1,0 +1,35 @@
+id: nt.whole.norm-integral
+kind: statement
+cluster: nt-whole
+status: draft
+title: What the norm tells about whole numbers
+gist: The norm of a whole number is an integer that the number divides, and a whole number has a whole inverse exactly
+  if its norm is one or minus one.
+body: |-
+  Let $K$ be a number field of degree $n$, and let $\alpha\in K$.
+
+  (a) $\alpha\in\mathcal O_K$ if and only if all coefficients of the characteristic polynomial $\chi_\alpha$ are integers. In particular $N(\alpha)$ and $\operatorname{Tr}(\alpha)$ are integers for $\alpha\in\mathcal O_K$. For $n=2$ the converse holds: if $N(\alpha)$ and $\operatorname{Tr}(\alpha)$ are integers, then $\alpha\in\mathcal O_K$.
+
+  (b) If $\alpha\in\mathcal O_K$, then $N(\alpha)=\alpha\beta$ with some $\beta\in\mathcal O_K$.
+
+  (c) Let $\alpha\in\mathcal O_K$. There is $\beta\in\mathcal O_K$ with $\alpha\beta=1$ if and only if $N(\alpha)=1$ or $N(\alpha)=-1$.
+
+  The elements in (c) are called the *units* of $\mathcal O_K$. So one ordinary integer decides whether a whole number has a whole inverse. For other divisions the norm gives only a necessary condition: the Gaussian integers $2+i$ and $2-i$ both have the norm $5$, and neither divides the other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.norm
+  capability: read
+  reason: Know the characteristic polynomial, the norm and the trace of an element.
+- atom: nt.whole.number-field
+  capability: read
+  reason: Know the ring of integers of a number field.
+relations:
+- relation: generalises
+  target: ring.residues.gaussian-units
+  reason: Among the Gaussian integers the norm is never negative, so the units are the elements of norm 1.
+- relation: generalises
+  target: nt.ideals.integers
+  reason: In a quadratic field the trace and the norm are the only two coefficients, so they decide the question.

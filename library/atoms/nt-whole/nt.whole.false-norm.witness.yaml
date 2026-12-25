@@ -1,0 +1,43 @@
+id: nt.whole.false-norm.witness
+kind: witness
+cluster: nt-whole
+status: draft
+title: A point on the unit circle
+gist: The quotient of a number and its conjugate has norm one and need not be whole.
+body: |-
+  Let $K=\mathbb Q(i)$ and $\alpha=\frac{3+4i}5$. Then $N(\alpha)=\frac{9+16}{25}=1$. But $\operatorname{Tr}(\alpha)=\frac65$ is not an integer. So $\alpha$ is not an algebraic integer.
+
+  *Where the argument breaks*
+
+  A denominator can be hidden by a numerator. We have $\alpha=\frac{2+i}{2-i}$, and $2+i$ and $2-i$ both have the norm $5$. In the quotient the two norms cancel, and the two numbers do not.
+
+  *Norm and trace together*
+
+  In a quadratic field it is enough that the norm and the trace are integers. In degree $3$ this is no longer true. The polynomial $X^3+\frac12X+1$ has no rational root: a root would be a root of $2X^3+X+2$, so it would be $\pm1$, $\pm2$ or $\pm\frac12$, and none of these is one. As its degree is $3$, it is irreducible. For a root $\beta$ it is the minimal and the characteristic polynomial of $\beta$ in $\mathbb Q(\beta)$. So $\beta$ has the trace $0$ and the norm $-1$ there, and it is not an algebraic integer because of the coefficient $\frac12$.
+
+  *What is true*
+
+  All coefficients of the characteristic polynomial must be integers, and this is enough [[nt.whole.norm-integral]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: nt.whole.false-norm
+requires:
+- atom: nt.whole.norm-integral
+  capability: apply
+  reason: Compute the trace as well, or test the whole characteristic polynomial.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: norm-and-trace-together
+  title: Norm and trace together
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/NormExamples.lean
+  declaration: Arche.Lessons.First.W8Whole.NormExamples.false_norm
+  scope: 'The claim is refuted by (3 + 4i)/5 in the basis 1, i, with the quotient of the two numbers of norm 5.
+    Also proved: norm and trace together suffice in degree 2, the irreducible polynomial X³ + X/2 + 1 shows that
+    they do not in degree 3 (for each complex root and every basis), and integer coefficients of the whole characteristic
+    polynomial suffice.'

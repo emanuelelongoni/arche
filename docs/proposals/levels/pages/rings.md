@@ -434,6 +434,7 @@ An ideal as a place and a ring as the functions there.
 1. **What is a completion?** 6 atoms.
    - *Needs, traced:* [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian)
 2. **When does a factorisation lift?** 5 atoms.
+   - *Needs, traced:* [What happens if the digits go on to the left?](numbers.md#approximations)
 3. **What does a power series look like near a zero?** 4 atoms.
    - *Needs, traced:* [What is a completion?](#completion) · [What rings do sequences form?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
@@ -465,7 +466,7 @@ Where elements fail to factor, ideals succeed.
 2. **What do modules over such a ring look like?** 2 atoms.
    - *Needs, traced:* [Which rings have this property?](#dedekind)
 3. **How do primes split in a larger ring?** 3 atoms.
-   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [What are the integers of a field?](numbers.md#ideals) · [Which primes lie over a given one?](#integral) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
+   - *Needs, traced:* [What do modules over such a ring look like?](#dedekind) · [Which rings have this property?](#dedekind) · [Which primes lie over a given one?](#integral) · [What are the modules over a principal ideal domain?](#pid-modules) · [When is one element enough to generate an extension?](fields.md#separable) · [What do many coprime ideals give?](#split-ring) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
 
 <a id="valuations"></a>
 

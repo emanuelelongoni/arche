@@ -1,0 +1,34 @@
+id: nt.digits.euclid
+kind: statement
+cluster: nt-digits
+status: draft
+title: The digits of a fraction are the quotients in Euclid's algorithm
+gist: Repeated division with remainder writes a rational number as a continued fraction, and the only other way
+  changes the last digit.
+body: |-
+  (a) Let $a$ and $b\ge1$ be integers. Put $r_0=a$, $r_1=b$ and divide with remainder,
+  $$r_{i-1}=c_ir_i+r_{i+1},\qquad0\le r_{i+1}<r_i,$$
+  until a remainder $r_{N+1}$ is $0$. Then
+  $$\frac ab=[c_1;c_2,\ldots,c_N].$$
+  Here $c_i\ge1$ for $i\ge2$, and if $N\ge2$, then $c_N\ge2$.
+
+  (b) Every rational number is the value of exactly two finite continued fractions whose digits are integers, with all digits after the first at least $1$. One is $[c_1;c_2,\ldots,c_N]$ from (a). In the other the last digit $c_N$ is replaced by the two digits $c_N-1$ and $1$.
+
+  (c) An irrational number is not the value of a finite continued fraction with integer digits.
+
+  For an integer $c$ the two are $[c]$ and $[c-1;1]$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.finite
+  capability: read
+  reason: Know the value of a finite continued fraction.
+- atom: nt.division.euclid
+  capability: read
+  reason: Know Euclid's algorithm.
+relations:
+- relation: illuminates
+  target: nt.division.euclid
+  reason: The algorithm keeps the last remainder and throws the quotients away, and here the quotients are the result.

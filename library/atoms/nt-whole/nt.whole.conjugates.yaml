@@ -1,0 +1,30 @@
+id: nt.whole.conjugates
+kind: statement
+cluster: nt-whole
+status: draft
+title: Norm and trace from the images of a number
+gist: The norm of a number is the product of its images in the complex numbers, and the trace is their sum.
+body: |-
+  Let $K$ be a number field of degree $n$, and let $\sigma_1,\ldots,\sigma_n$ be its homomorphisms to $\mathbb C$. For every $\alpha\in K$ the characteristic polynomial over $\mathbb Q$ is
+  $$\chi_\alpha=(X-\sigma_1(\alpha))\cdots(X-\sigma_n(\alpha)).$$
+  In particular
+  $$N(\alpha)=\sigma_1(\alpha)\cdots\sigma_n(\alpha),\qquad\operatorname{Tr}(\alpha)=\sigma_1(\alpha)+\cdots+\sigma_n(\alpha).$$
+  If $m$ is the minimal polynomial of $\alpha$ over $\mathbb Q$ and $d$ its degree, then the list $\sigma_1(\alpha),\ldots,\sigma_n(\alpha)$ contains each complex root of $m$ exactly $\frac nd$ times.
+
+  The roots of $m$ are called the *conjugates* of $\alpha$. The product of the images is a rational number, although a single image need not be.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.norm
+  capability: read
+  reason: Know the characteristic polynomial, the norm and the trace of an element.
+- atom: nt.whole.embeddings
+  capability: read
+  reason: A number field of degree n has exactly n homomorphisms to the complex numbers.
+relations:
+- relation: generalises
+  target: nt.ideals.integers
+  reason: For a quadratic field the second image of a number is its conjugate, and there the norm is defined as
+    the product of the two.

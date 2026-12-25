@@ -938,6 +938,8 @@ dimension-ring/what-kahler-s-differential-measure:
 completion/what-completion:
   local/when-generators-at-one-point: ring.comm.krull-intersection uses ring.comm.determinant-trick, and 1 more
   noetherian/what-finite-generation-give: ring.comm.artin-rees uses ring.comm.noetherian-modules, and 3 more
+completion/when-factorisation-lift:
+  approximations/digits-to-the-left: nt.padic.hensel uses nt.padic.ultrametric, and 1 more
 completion/what-power-series-look-like:
   completion/what-completion: ring.completion.factorial uses ring.completion.noetherian
   first-rings/what-rings-sequences-form: ring.completion.division uses ring.seq.series.unit, and 1 more
@@ -983,12 +985,12 @@ dedekind/what-modules-over-such-ring:
 dedekind/how-primes-split-larger-ring:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
-  ideals/what-integers-field: nt.ideals.split uses nt.ideals.norm
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
   pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
+  whole-numbers/when-factors-are-ideals: nt.ideals.split uses nt.ideals.norm
 valuations/when-divisibility-total-order:
   choice/how-many-forms-choice-appear: ring.valuations.chevalley uses grp.order.zorn
 valuations/how-values-polynomial-bounded:
@@ -1800,6 +1802,7 @@ lattice-points/can-set-without-lattice-points:
   matching-c/what-prevents-matching: geo.lattice-polytopes.magic uses comb.order.hall
 lattice-points/why-convex-body-bound-class:
   lattice-points/what-volume-force: geo.lattice.linear-forms uses geo.lattice.minkowski-compact, and 4 more
+  whole-numbers/when-factors-are-ideals: nt.ideals.class-finite uses nt.ideals.factorisation, and 1 more
 polytopes/what-face:
   helly/when-can-wall-put-between: geo.polytopes.two-descriptions uses geo.convex.extreme
   inequalities/what-certifies-there-none: geo.polytopes.faces uses geo.convex.farkas
@@ -1904,7 +1907,6 @@ schemes/what-operatornamespecmathbbz-know-about-primes:
   coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
-  ideals/what-integers-field: nt.ideals.split uses nt.ideals.norm
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
   pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.riemann-hurwitz uses geo.riemann-surfaces.canonical
@@ -1912,6 +1914,7 @@ schemes/what-operatornamespecmathbbz-know-about-primes:
   surfaces/how-one-tell-two-surfaces: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.classification
   surfaces/how-surface-cut-open-sewn: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.words
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
+  whole-numbers/when-factors-are-ideals: nt.ideals.split uses nt.ideals.norm
 tropical/what-tropical-curve:
   inequalities/what-certifies-there-none: geo.tropical.newton uses geo.convex.farkas
 tropical/what-survives-classical-theorems:
@@ -2279,19 +2282,6 @@ orthogonal-polys/what-moments-determine:
   riemann-integral/why-area-slope-inverse-each: ana.integral.moments uses ana.integral.rules
 orthogonal-polys/where-should-one-sample-function:
   polynomial-choices/when-do-values-decide: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
-whole-numbers/which-numbers-are-whole:
-  integral/what-integral-element: nt.ideals.integers uses ring.comm.integral-closure
-whole-numbers/what-norm-and-trace-tell:
-  integral/which-primes-lie-over-given: nt.units.integers uses ring.valuations.extension
-  lattice-points/what-volume-force: nt.units.integers uses geo.lattice.basis-change
-whole-numbers/what-becomes-of-a-prime:
-  gaussian/which-primes-stay-prime: ring.gauss.alternative uses ring.quadratic.gaussian-unique
-  ideals/what-integers-field: nt.ideals.split uses nt.ideals.norm
-  polynomials/what-content-polynomial-carry: ring.gauss.alternative uses ring.content.ufd
-  unique-factorisation/what-prime-what-only-irreducible: ring.gauss.alternative uses ring.divisibility.positive-factors
-approximations/name-for-every-number:
-  approximations/what-euclid-writes-down: nt.continued-fractions.closest uses nt.approx.convergents
-  continued/what-continued-fraction-give: nt.continued-fractions.every-sequence uses nt.continued-fractions.error
 remainders/what-powers-modulo-n:
   polynomials/which-values-determine-polynomial: nt.modular.linear-factors uses ring.poly.too-many, and 1 more
 remainders/how-many-solutions-must-there:
@@ -2359,7 +2349,7 @@ binary-forms/what-first-cases:
   sums-squares/when-prime-sum-two-squares: nt.squares.form-three uses nt.squares.thue, and 2 more
 binary-forms/how-forms-ideals-correspond:
   dedekind/how-primes-split-larger-ring: nt.genus.classes uses nt.ideals.split, and 1 more
-  ideals/what-integers-field: nt.genus.classes uses nt.ideals.norm, and 2 more
+  whole-numbers/when-factors-are-ideals: nt.genus.classes uses nt.ideals.factorisation, and 2 more
 continued/which-numbers-resist:
   approximations/name-for-every-number: nt.continued-fractions.bounded uses nt.continued-fractions.closest
   continued/what-continued-fraction-give: nt.continued-fractions.bounded uses nt.continued-fractions.error, and 2 more
@@ -2439,8 +2429,8 @@ sieves/what-many-moduli-say-at:
   inequalities-ana/how-product-sums-bounded: nt.sieves.gallagher uses ana.ineq.cauchy-schwarz, and 1 more
   progressions/why-there-no-zero-at: nt.sieves.linnik uses nt.analytic.mertens
 ideals/what-integers-field:
+  ideals/when-ideals-restore-factorisation: nt.ideals.integers uses ring.comm.ufd-closed, and 1 more
   integral/what-integral-element: nt.ideals.integers uses ring.comm.integral-closure
-  integral/which-primes-lie-over-given: nt.units.integers uses ring.valuations.extension
   lattice-points/what-volume-force: nt.units.integers uses geo.lattice.basis-change
 ideals/what-becomes-prime-number:
   ideals/what-integers-field: nt.frobenius.factorisation uses nt.units.integers, and 2 more
@@ -2449,30 +2439,34 @@ ideals/how-many-classes-ideals-there:
   ideals/what-integers-field: nt.ideals.small-elements uses nt.ideals.norm, and 1 more
   lattice-points/what-volume-force: nt.ideals.small-elements uses geo.lattice.basis-change, and 1 more
 ideals/how-many-units:
-  approximations/what-euclid-writes-down: nt.units.pell-fraction uses nt.approx.convergents
-  continued/what-continued-fraction-give: nt.units.pell-fraction uses nt.units.half-square
+  approximations/name-for-every-number: nt.units.pell-fraction uses nt.approx.convergents
   continued/when-repeat: nt.units.pell-fraction uses nt.units.periodic
   ideals/what-integers-field: nt.units.dirichlet uses nt.units.integers
   lattice-points/what-volume-force: nt.units.dirichlet uses geo.lattice.discrete
+ideals/when-ideals-restore-factorisation:
+  dedekind/which-rings-have-this-property: ring.comm.dedekind uses ring.comm.valuation, and 1 more
 cyclotomic/what-integers-cyclotomic-field:
   kummer/which-fields-made-roots-unity: nt.frobenius.cyclotomic uses fld.galois.cyclotomic, and 2 more
-  whole-numbers/what-norm-and-trace-tell: nt.units.cyclotomic-integers uses nt.units.integers, and 1 more
+  whole-numbers/have-we-found-all: nt.units.cyclotomic-integers uses nt.units.integers, and 1 more
 cyclotomic/how-did-kummer-attack-fermat:
   cyclotomic/what-integers-cyclotomic-field: nt.units.kummer uses nt.units.cyclotomic-integers
   dedekind/which-rings-have-this-property: nt.units.kummer uses ring.valuations.dedekind
   diophantine/how-factors-decide-equation: nt.diophantine.three uses nt.diophantine.cube-form
 frobenius/what-frobenius-element-prime:
-  integral/which-primes-lie-over-given: nt.frobenius.cyclotomic uses ring.valuations.galois, and 1 more
-  kummer/which-fields-made-roots-unity: nt.frobenius.cyclotomic uses fld.galois.cyclotomic, and 1 more
+  frobenius/what-galois-group-know-modulo-p: nt.frobenius.cyclotomic uses ring.valuations.galois, and 2 more
+  kummer/which-fields-made-roots-unity: nt.frobenius.cyclotomic uses fld.galois.cyclotomic
   progressions/why-there-no-zero-at: nt.frobenius.density uses nt.analytic.dirichlet
   reciprocity/which-numbers-squares: nt.frobenius.density uses nt.reciprocity.euler-criterion
 frobenius/how-field-known-from-primes:
+  frobenius/what-galois-group-know-modulo-p: nt.dedekind-zeta.split uses ring.valuations.galois
   ideals/how-many-classes-ideals-there: nt.frobenius.hermite uses nt.units.minkowski
-  ideals/what-becomes-prime-number: nt.dedekind-zeta.split uses nt.frobenius.discriminant
   integral/which-primes-lie-over-given: nt.dedekind-zeta.split uses ring.valuations.extension
   lattice-points/what-volume-force: nt.frobenius.hermite uses nt.squares.minkowski
-  whole-numbers/what-norm-and-trace-tell: nt.frobenius.hermite uses nt.units.integers
+  whole-numbers/have-we-found-all: nt.frobenius.hermite uses nt.units.integers
+  whole-numbers/when-factors-are-ideals: nt.dedekind-zeta.split uses nt.frobenius.discriminant
   zeta-fields/how-many-ideals-have-given: nt.dedekind-zeta.primes uses nt.dedekind-zeta.class-number-formula
+frobenius/what-galois-group-know-modulo-p:
+  reciprocity/which-numbers-squares: nt.frobenius.density uses nt.reciprocity.euler-criterion, and 1 more
 zeta-fields/how-many-ideals-have-given:
   dedekind/which-rings-have-this-property: nt.dedekind-zeta.euler uses ring.valuations.dedekind
   holomorphic/what-circle-know-about-inside: nt.dedekind-zeta.euler uses ana.complex.morera
@@ -2480,7 +2474,7 @@ zeta-fields/how-many-ideals-have-given:
   integral/which-primes-lie-over-given: nt.dedekind-zeta.euler uses ring.valuations.extension
   limit-integral/what-three-theorems: nt.dedekind-zeta.lattice-points uses ana.measure.dominated
   measure/what-determinant-volume: nt.dedekind-zeta.count uses ana.lebesgue.change-of-variables, and 1 more
-  whole-numbers/what-norm-and-trace-tell: nt.dedekind-zeta.count uses nt.units.integers, and 1 more
+  whole-numbers/have-we-found-all: nt.dedekind-zeta.count uses nt.units.integers, and 1 more
 zeta-fields/what-give-for-quadratic-cyclotomic:
   cyclotomic/what-integers-cyclotomic-field: nt.dedekind-zeta.cyclotomic uses nt.frobenius.cyclotomic, and 1 more
   dedekind/how-primes-split-larger-ring: nt.dedekind-zeta.quadratic uses nt.ideals.split, and 1 more
@@ -2488,14 +2482,16 @@ zeta-fields/what-give-for-quadratic-cyclotomic:
   zeta-fields/how-many-ideals-have-given: nt.dedekind-zeta.cyclotomic uses nt.dedekind-zeta.class-number-formula, and 1 more
 adeles/what-adele:
   dedekind/which-rings-have-this-property: nt.adeles.completions uses ring.valuations.dedekind, and 2 more
-  whole-numbers/what-norm-and-trace-tell: nt.adeles.completions uses nt.units.integers, and 2 more
+  whole-numbers/have-we-found-all: nt.adeles.completions uses nt.units.integers, and 2 more
 adeles/why-finiteness-theorems-become-compactness:
   adeles/what-adele: nt.adeles.adeles uses nt.adeles.completions, and 1 more
   compact/why-products-compact-spaces-compact: nt.adeles.adeles uses top.compact.tychonoff
   cyclic/units-prime: nt.adeles.finiteness uses grp.abelian.finite-subgroup-of-field-cyclic
   lattice-points/what-volume-force: nt.adeles.finiteness uses geo.lattice.discrete
   split-ring/many-ideals: nt.adeles.adeles uses ring.crt.family
-  whole-numbers/what-norm-and-trace-tell: nt.adeles.adeles uses nt.units.integers
+  whole-numbers/have-we-found-all: nt.adeles.adeles uses nt.units.integers
+padic-analysis/what-take-for-series-p:
+  approximations/digits-to-the-left: nt.padic-analysis.mahler uses nt.padic.inverse-limit, and 1 more
 padic-analysis/where-zeros:
   approximations/digits-to-the-left: nt.padic-analysis.not-complete uses nt.padic.inverse-limit
   baire/what-exists-because-most-things: nt.padic-analysis.not-complete uses ana.fourier.baire
@@ -2503,9 +2499,8 @@ padic-analysis/where-zeros:
   pid-modules/what-modules-over-principal-ideal: nt.padic-analysis.extension uses mod.pid.torsion-free
   split-ring/many-ideals: nt.padic-analysis.extension uses ring.crt.family-product
 padic-analysis/what-bernoulli-numbers-know:
-  approximations/digits-to-the-left: nt.padic-analysis.gamma uses nt.padic.inverse-limit
+  approximations/digits-to-the-left: nt.padic-analysis.gamma uses nt.padic.inverse-limit, and 1 more
   cyclic/units-prime: nt.padic-analysis.von-staudt uses grp.foundations.units-mod-prime-cyclic
-  hasse/what-p-adic-number: nt.padic.harmonic uses nt.padic.ultrametric
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/what-characteristic: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
@@ -2823,7 +2818,7 @@ return/what-furstenberg-s-idea-say:
   return/why-almost-every-point-return: top.dynamics.multiple-recurrence uses top.dynamics.minimal
   turan/what-every-large-graph-look: nt.additive.roth uses comb.extremal.corners
 ergodic/which-digits-typical:
-  approximations/what-euclid-writes-down: ana.ergodic.gauss-map uses nt.approx.convergents
+  approximations/name-for-every-number: ana.ergodic.gauss-map uses nt.approx.convergents
   averages-settle/why-average-coins-converge: prob.limits.normal-numbers uses ana.measure.strong-law
   ergodic/which-averages-along-orbit-converge: ana.ergodic.digits uses ana.ergodic.birkhoff
   measure/what-length-for-complicated-set: ana.ergodic.gauss-map uses ana.measure.regular

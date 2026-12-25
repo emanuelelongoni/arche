@@ -1,0 +1,73 @@
+id: x.nt.whole.cube-root-two.solution
+kind: solution
+cluster: nt-whole
+status: draft
+title: A numerator that is too small
+gist: Only the denominators two and three are possible, and for both the norm would be a fraction with a small numerator.
+body: |-
+  *The answer*
+
+  No. The algebraic integers of $\mathbb Q(\theta)$ are the $a+b\theta+c\theta^2$ with integers $a,b,c$.
+
+  *The argument*
+
+  *Step 1.* Only the primes $2$ and $3$ can divide the index $f$ in $\mathcal O_K$ of the group $M$ of all $a+b\theta+c\theta^2$ with integers $a,b,c$, where $K=\mathbb Q(\theta)$. The polynomial $X^3-2$ has degree $3$ and no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$. By [[nt.whole.trace-form]] (d) its discriminant is that of the polynomial, $-27\cdot(-2)^2=-2^2\cdot3^3$ [[ring.roots.discriminant]]. Now [[nt.whole.index]] applies.
+
+  *Step 2.* If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$ and integers $a,b,c$ in $\{-1,0,1\}$, and for $p=2$ even in $\{0,1\}$. The finite group $\mathcal O_K/M$ has an element of order $p$ by Cauchy's theorem [[grp.abelian.cauchy-abelian]]. So there is $\alpha\in\mathcal O_K$ with $\alpha\notin M$ and $p\alpha\in M$. An element of $M$ may be added to $\alpha$, and this changes $a,b,c$ by any multiples of $p$. So each of them can be replaced by its remainder modulo $2$, or by one of $-1,0,1$ modulo $3$.
+
+  *Step 3.* There is no such $\alpha$. By [[nt.whole.eg-cubic-norm]]
+  $$N(\alpha)=\frac{a^3+2b^3+4c^3-6abc}{p^3}.$$
+  For $p=2$ and $a,b,c\in\{0,1\}$ the numerator is $1$ if all three are $1$, and otherwise $a+2b+4c$, which is at most $6$. So it lies between $0$ and $6$. For $p=3$ its absolute value is at most $1+2+4+6=13$. In both cases it is smaller than $p^3$. Since $N(\alpha)$ is an integer by [[nt.whole.norm-integral]], it is $0$. So $\alpha=0$, which lies in $M$, a contradiction. Hence $f=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.whole.cube-root-two
+requires:
+- atom: nt.whole.index
+  capability: apply
+  reason: Only primes whose square divides the discriminant can be missing.
+- atom: nt.whole.trace-form
+  capability: apply
+  reason: The discriminant of the powers of a generator is that of its polynomial.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: Compute the discriminant of a cubic polynomial.
+- atom: nt.whole.norm-integral
+  capability: apply
+  reason: The norm of an algebraic integer is an integer.
+- atom: nt.whole.eg-cubic-norm
+  capability: apply
+  reason: Use the formula for the norm in this field.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: A prime that divides the index is the order of a class.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Only the primes $2$ and $3$ can divide the index $f$ in $\mathcal O_K$ of the group $M$ of all $a+b\theta+c\theta^2$
+    with integers $a,b,c$, where $K=\mathbb Q(\theta)$.
+  title: Two primes are left
+- id: s2
+  output: If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$
+    and integers $a,b,c$ in $\{-1,0,1\}$, and for $p=2$ even in $\{0,1\}$.
+  title: A representative with small coefficients
+  after:
+  - s1
+- id: s3
+  output: There is no such $\alpha$.
+  title: The norm is too small
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/CubeRootTwo.lean
+  declaration: Arche.Lessons.First.W8Whole.CubeRootTwo.cube_root_two
+  scope: 'For the real cube root θ of 2 and rational a, b, c, the number a + bθ + cθ² is an algebraic integer exactly
+    if a, b, c are integers. By the three steps of the prose: only 2 and 3 can divide the index, Cauchy''s theorem
+    gives a whole number outside M with small coefficients, and its norm has too small a numerator. The norm formula
+    is proved from the matrix of the multiplication. X³ - 2 is shown to have no rational root by residues modulo
+    7.'

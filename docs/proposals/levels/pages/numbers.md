@@ -482,7 +482,7 @@ Ideals, units and the way primes behave.
 ### Can the abelian extensions of a local field be listed from within?
 
 1. **What are all local fields?** 7 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [When is the power of a sum the sum of the powers?](rings.md#first-rings) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
 2. **Which extensions are tame?** 8 atoms.
    - *Needs, traced:* [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable) · [When are there as many symmetries as the degree?](fields.md#symmetric-extension)
 3. **What does a formal group generate?** 6 atoms.

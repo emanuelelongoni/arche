@@ -36,5 +36,20 @@ import Arche.Lessons.First.W7Extensions.SamePolynomial
 import Arche.Lessons.First.W7Extensions.SumMatrix
 import Arche.Lessons.First.W7Extensions.SumOfRoots
 import Arche.Lessons.First.W7Extensions.Transitive
+import Arche.Lessons.First.W7Symmetry.BaseChange
+import Arche.Lessons.First.W7Symmetry.EqualDegrees
+import Arche.Lessons.First.W7Symmetry.FalseLargerBase
+import Arche.Lessons.First.W7Symmetry.FalseSymmetric
+import Arche.Lessons.First.W7Symmetry.FalseTensor
+import Arche.Lessons.First.W7Symmetry.HowMany
+import Arche.Lessons.First.W7Symmetry.LargerBase
+import Arche.Lessons.First.W7Symmetry.Product
+import Arche.Lessons.First.W7Symmetry.Relations
+import Arche.Lessons.First.W7Symmetry.Roots
+import Arche.Lessons.First.W7Symmetry.Square
+import Arche.Lessons.First.W7Symmetry.Tensor
+import Arche.Lessons.First.W7Symmetry.ThreePairs
+import Arche.Lessons.First.W7Symmetry.ThreeProducts
+import Arche.Lessons.First.W7Symmetry.Torsor
 
 -- Certificates of lane w7 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w7` writes the imports.

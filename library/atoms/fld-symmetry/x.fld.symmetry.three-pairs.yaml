@@ -1,0 +1,28 @@
+id: x.fld.symmetry.three-pairs
+kind: problem
+cluster: fld-symmetry
+status: draft
+title: Three pairs of roots
+gist: A problem on finding the group of a polynomial of degree six and the relation that limits it.
+body: |-
+  Let $f=(X^2-2)(X^2-3)(X^2-6)$ over $\mathbb Q$, and let $L$ be the splitting field of $f$ in $\mathbb C$.
+
+  (a) How many elements does $\operatorname{Aut}(L/\mathbb Q)$ have, and what are its orbits on the six roots of $f$?
+
+  (b) Each automorphism keeps the three pairs $\pm\sqrt2$, $\pm\sqrt3$, $\pm\sqrt6$, so it is described by three signs. Which triples of signs occur? Give an equation between the roots, with rational coefficients, that forbids the others.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: The group acts on the six roots, and the orbits are the root sets of the irreducible factors.
+exercises:
+- atom: fld.symmetry.roots
+  capability: apply
+- atom: fld.symmetry.relations
+  capability: apply
+cue: hinted
+difficulty:
+- idea

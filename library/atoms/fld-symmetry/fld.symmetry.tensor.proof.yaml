@@ -1,0 +1,67 @@
+id: fld.symmetry.tensor.proof
+kind: proof
+cluster: fld-symmetry
+status: draft
+title: Different automorphisms are independent
+gist: A linear condition that the whole image satisfied would be a linear relation between different automorphisms,
+  and there is none.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $\Phi$ is well defined, linear over $L$, and a homomorphism of rings. The expression $(a\,g(b))_g$ is linear over $K$ in $a$ and in $b$, because $g$ fixes $K$. So it defines a linear map on the tensor product [[lin.tensor.universal]]. For $c\in L$ the element $ca\otimes b$ goes to $c\,(a\,g(b))_g$. And $(aa'\otimes bb')$ goes to $(aa'\,g(b)g(b'))_g$, the product of the two images.
+
+  *Step 2.* The map $\Phi$ is surjective. Its image $W$ is a subspace over $L$ of the space of all families $(c_g)_g$, which has the finite dimension $|G|$. If $W$ were not the whole space, there would be a linear form that vanishes on $W$ and is not $0$: elements $c_g\in L$, not all $0$, with $\sum_gc_gw_g=0$ for all $w\in W$. For $w=\Phi(1\otimes b)$ this says $\sum_gc_g\,g(b)=0$ for all $b\in L$. So the different automorphisms $g$ would be linearly dependent over $L$. But different automorphisms of a field are linearly independent [[fld.galois.independence]].
+
+  *Step 3.* The map $\Phi$ is an isomorphism if and only if $L/K$ is Galois. If $b_1,\ldots,b_n$ is a basis of $L$ over $K$, then the elements $1\otimes b_i$ are a basis of $L\otimes_KL$ over $L$ [[lin.multilinear.tensor-basis]]. So this space has the dimension $n=[L:K]$ over $L$, and the target has the dimension $|G|$. A surjective linear map is an isomorphism exactly if the dimensions are equal, that is, if $|G|=[L:K]$. By [[fld.galois.equivalent]] this means that $L/K$ is Galois. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.symmetry.tensor
+requires:
+- atom: lin.tensor.universal
+  capability: apply
+  reason: A bilinear map on pairs gives a linear map on the tensor product.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: A basis of $L$ over $K$ gives a basis of $L\otimes_KL$ over $L$.
+- atom: fld.galois.independence
+  capability: apply
+  reason: Different automorphisms are linearly independent over $L$.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: $L/K$ is Galois exactly if $|G|=[L:K]$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\Phi$ is well defined, linear over $L$, and a homomorphism of rings.
+  title: The map is a homomorphism
+- id: s2
+  output: The map $\Phi$ is surjective.
+  title: It is surjective
+  after:
+  - s1
+- id: s3
+  output: The map $\Phi$ is an isomorphism if and only if $L/K$ is Galois.
+  title: The dimensions decide
+  after:
+  - s2
+hypotheses:
+- hypothesis: $[L:K]$ is finite.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $L$ is a field.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/Tensor.lean
+  declaration: Arche.Lessons.First.W7Symmetry.Tensor.tensor
+  scope: 'For every finite extension L/K the map Φ exists, is the only additive map with a⊗b ↦ (a g(b))_g, is a
+    homomorphism of rings, linear over L and surjective, and is bijective if and only if L/K is Galois (stated both
+    as "the fixed field of all automorphisms is K" and with Mathlib''s IsGalois). The three steps are those of the
+    prose: the bilinear map, a linear form that vanishes on the image contradicts the certified independence of
+    characters, and the comparison of dimensions with the certified criterion |G| = [L:K]. The example ℂ/ℝ of the
+    statement is included. The remark that compares the coordinates with the factors for L = K(a) is not formalised.'

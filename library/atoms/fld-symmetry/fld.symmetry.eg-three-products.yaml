@@ -1,0 +1,52 @@
+id: fld.symmetry.eg-three-products
+kind: example
+cluster: fld-symmetry
+status: draft
+title: Three fields after a change of base
+gist: The same operation gives equal factors, unequal factors, or an element whose power is zero, and these are
+  the Galois, the not normal and the inseparable case.
+body: |-
+  *Equal factors*
+
+  Let $K=\mathbb R$ and $L=\mathbb C=\mathbb R(i)$. Over $\mathbb C$ we have $X^2+1=(X-i)(X+i)$. So $\mathbb C\otimes_{\mathbb R}\mathbb C\cong\mathbb C\times\mathbb C$, where $1\otimes i$ corresponds to $(i,-i)$. The element
+  $$e=\tfrac12(1\otimes1-i\otimes i)$$
+  corresponds to $\frac12\bigl((1,1)-i\,(i,-i)\bigr)=(1,0)$. So $e^2=e$, and $e(1-e)=0$ with $e\ne0$ and $e\ne1$.
+
+  *Unequal factors*
+
+  Let $K=\mathbb Q$, $c=\sqrt[3]2\in\mathbb R$ and $L=\mathbb Q(c)$. Over $L$ we have $X^3-2=(X-c)(X^2+cX+c^2)$, and the second factor is irreducible over $L$. So
+  $$L\otimes_{\mathbb Q}L\cong L\times L[X]/(X^2+cX+c^2)\cong L\times\mathbb Q(c,\omega),\qquad\omega=e^{2\pi i/3}.$$
+  Only one factor is $L$, for the only automorphism of $L$. The other factor has degree $2$ over $L$.
+
+  *A power that is zero*
+
+  Let $p$ be a prime number, $K=\mathbb F_p(t)$, and $L=K(b)$ with $b^p=t$. Over $L$ we have $X^p-t=(X-b)^p$. So $L\otimes_KL\cong L[X]/((X-b)^p)$. The element $z=1\otimes b-b\otimes1$ is not $0$, and $z^p=1\otimes t-t\otimes1=0$, because $t\in K$. For $p=2$ this is an element that is not $0$ and whose square is $0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.symmetry.base-change
+  capability: apply
+  reason: Factor the minimal polynomial over the larger field.
+- atom: fld.embeddings.false-count.witness
+  capability: apply
+  reason: The minimal polynomial of the $p$th root is a $p$th power over the larger field.
+- atom: fld.extensions.larger-base
+  capability: read
+  reason: The factorisation of $X^3-2$ over $\mathbb Q(\sqrt[3]2)$ is computed there.
+parts:
+- id: equal-factors
+  title: Equal factors
+- id: unequal-factors
+  title: Unequal factors
+- id: a-power-that-is-zero
+  title: A power that is zero
+lean:
+  path: lean/Arche/Lessons/First/W7Symmetry/ThreeProducts.lean
+  declaration: Arche.Lessons.First.W7Symmetry.ThreeProducts.three_products
+  scope: 'All three examples, by the certified change of base. ℂ⊗ℂ ≅ ℂ×ℂ over ℂ with 1⊗i ↦ (i,-i) and e ↦ (1,0),
+    so e² = e, e(1-e) = 0, e ≠ 0, 1. For L = ℚ(∛2) inside ℂ: the factorisation, the irreducible second factor, L⊗L
+    ≅ L × L[X]/(X²+cX+c²) ≅ L × ℚ(c,ω), degree 2 of the second factor, which is not isomorphic to L over L, and
+    the identity as the only automorphism of L. For every prime p and every K(b) with b^p = t over 𝔽_p(t): the factorisation,
+    L⊗L ≅ L[X]/((X-b)^p), z ≠ 0 and z^p = 0; such a field exists.'

@@ -311,25 +311,39 @@ theorem which_power_of_e :
   · rw [det_exp, t1, Real.exp_eq_exp, eq_comm]
   · rw [det_exp, t3, Real.exp_eq_exp, eq_comm]
 
-/-- `order-and-volume`. For all real square matrices `A` and `B` of the same size, whether they commute
-or not, `e^(A + B)` and `e^A e^B` have the same determinant, with the steps of the explanation. The
-question is not empty: there are `A` and `B` with `AB ≠ BA` for which `e^(A + B)` and `e^A e^B` are
-different. -/
+/-- `order-and-volume`. Let `A` and `B` be real square matrices of the same size with `AB ≠ BA`, and let
+`e^A` have the determinant `5` and `e^B` the determinant `2`. Then `e^(A + B)` has the determinant `10`
+and `e^(2A + B)` the determinant `50`, with the steps of the explanation. There are such `A` and `B`, so
+the question is not empty. The last part says that `e^(A + B)` and `e^A e^B` are different for some `A`
+and `B` with `AB ≠ BA`. -/
 theorem order_and_volume :
+    (∀ (n : Type*) [Fintype n] [DecidableEq n] (A B : Matrix n n ℝ), A * B ≠ B * A →
+      (NormedSpace.exp A).det = 5 → (NormedSpace.exp B).det = 2 →
+      (NormedSpace.exp (A + B)).det = 10 ∧ (NormedSpace.exp ((2 : ℝ) • A + B)).det = 50) ∧
     (∀ (n : Type*) [Fintype n] [DecidableEq n] (A B : Matrix n n ℝ),
-      (NormedSpace.exp (A + B)).det = (NormedSpace.exp A * NormedSpace.exp B).det ∧
-      (NormedSpace.exp (A + B)).det = Real.exp (A + B).trace ∧
-      Real.exp (A + B).trace = Real.exp A.trace * Real.exp B.trace ∧
-      Real.exp A.trace * Real.exp B.trace = (NormedSpace.exp A).det * (NormedSpace.exp B).det ∧
-      (NormedSpace.exp A).det * (NormedSpace.exp B).det =
-        (NormedSpace.exp A * NormedSpace.exp B).det) ∧
+      (NormedSpace.exp A).det = Real.exp A.trace ∧
+      (NormedSpace.exp (A + B)).det = Real.exp A.trace * Real.exp B.trace ∧
+      (NormedSpace.exp ((2 : ℝ) • A + B)).det = Real.exp A.trace ^ 2 * Real.exp B.trace) ∧
+    (∃ A B : Matrix (Fin 2) (Fin 2) ℝ, A * B ≠ B * A ∧
+      (NormedSpace.exp A).det = 5 ∧ (NormedSpace.exp B).det = 2) ∧
     ∃ A B : Matrix (Fin 2) (Fin 2) ℝ, A * B ≠ B * A ∧
       NormedSpace.exp (A + B) ≠ NormedSpace.exp A * NormedSpace.exp B := by
-  refine ⟨fun n _ _ A B => ?_, ?_⟩
-  · have h : Real.exp (A + B).trace = Real.exp A.trace * Real.exp B.trace := by
-      rw [trace_add, Real.exp_add]
-    exact ⟨by rw [det_mul, det_exp, det_exp, det_exp, h], det_exp _, h, by rw [det_exp, det_exp],
-      (det_mul _ _).symm⟩
+  refine ⟨fun n _ _ A B _ hA hB => ?_, fun n _ _ A B => ⟨det_exp A, ?_, ?_⟩, ?_, ?_⟩
+  · rw [det_exp] at hA hB
+    constructor
+    · rw [det_exp, trace_add, Real.exp_add, hA, hB]
+      norm_num
+    · rw [det_exp, trace_add, trace_smul, smul_eq_mul, two_mul, Real.exp_add, Real.exp_add, hA, hB]
+      norm_num
+  · rw [det_exp, trace_add, Real.exp_add]
+  · rw [det_exp, trace_add, trace_smul, smul_eq_mul, two_mul, Real.exp_add, Real.exp_add, pow_two]
+  · refine ⟨!![Real.log 5, 1; 0, 0], !![Real.log 2, 0; 1, 0], fun e => ?_, ?_, ?_⟩
+    · have h := congrFun (congrFun e 1) 1
+      simp at h
+    · rw [det_exp]
+      simp [trace_fin_two, Real.exp_log]
+    · rw [det_exp]
+      simp [trace_fin_two, Real.exp_log]
   · have h := FalseExponential.witness
     simp only [FalseExponential.Claim, not_forall] at h
     obtain ⟨A, B, h⟩ := h

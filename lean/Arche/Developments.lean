@@ -1909,3 +1909,11 @@ import Arche.Developments.FourCorners.Claim5
 import Arche.Developments.FourCorners.Claim6
 import Arche.Developments.FourCorners.Claim7
 import Arche.Developments.FourCorners.Claim8
+import Arche.Developments.PercentsAdd.Claim1
+import Arche.Developments.PercentsAdd.Claim2
+import Arche.Developments.PercentsAdd.Claim3
+import Arche.Developments.PercentsAdd.Claim4
+import Arche.Developments.PercentsAdd.Claim5
+import Arche.Developments.PercentsAdd.Claim6
+import Arche.Developments.PercentsAdd.Claim7
+import Arche.Developments.PercentsAdd.Claim8

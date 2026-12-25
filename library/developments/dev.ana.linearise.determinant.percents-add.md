@@ -10,7 +10,7 @@ assumes: []
 
 A picture on a screen is made $1$ percent wider and $2$ percent higher. By how much does its area grow? By $3$ percent, says everybody. A calculator says $1.01 \cdot 1.02 = 1.0302$. So the percents add, with a tiny error.
 
-Now a drop of ink floats in a stream. Let us take a square for the drop. At every moment the stream widens it at the rate of $1$ percent per second, and lowers it at the same rate. At the same time it pushes the upper side forwards, so that the square leans over. After ten minutes the drop is a long, slanted thread, hundreds of times as long as the square was.
+Now a drop of ink floats in a stream. Let us take a square for the drop. At every moment the stream widens it at the rate of $1$ percent per second, and makes its height smaller at the same rate. At the same time it pushes the upper side forwards, so that the square leans over. After ten minutes the drop is a long thread, lying almost flat, more than four hundred times as long as the side of the square.
 
 :::write guess line
 At which rate does the area of the drop change at the beginning? And what has become of it after ten minutes? What does the leaning do to the area?
@@ -35,7 +35,7 @@ The entries $b$ and $c$ do not appear at the first power. Each of them alone mak
 [^strips]: ![strips]
   The unit square and its image under $1 + tH$. In red the two strips that count. For small $t$ neither the corner nor the leaning counts.
 
-In $n$ dimensions the same happens. Let $f$ be [a volume][^volume], let $v_1, \dots, v_n$ be the edges of a box, and now let $H$ itself be small. Multiply out $f(v_1 + Hv_1, \dots, v_n + Hv_n)$: one takes from each place either $v_i$ or $Hv_i$. One term contains no $H$. In $n$ terms *one* edge has been changed. In all others at least two edges have been changed, and these terms are tiny even beside the $n$ terms.
+In $n$ dimensions the same happens. Let $f$ be [a volume][^volume], let $v_1, \dots, v_n$ be the edges of a box, and now let $H$ itself be small. Multiply out $f(v_1 + Hv_1, \dots, v_n + Hv_n)$: one takes from each place either $v_i$ or $Hv_i$. One term contains no $H$. In $n$ terms *one* edge has been changed. In all others at least two edges have been changed. If $H$ is made ten times smaller, the $n$ terms become ten times smaller, but each of the others at least a hundred times.
 
 [^volume]: A function of $n$ vectors with numbers as values, where $n$ is the dimension. It is linear in each vector, and $0$ if two of them are equal.
 
@@ -47,10 +47,10 @@ But we have met these $n$ terms. Applying $H$ to one edge at a time and adding u
 Let $V$ be a real or complex vector space of finite dimension $n \ge 1$, with some norm, let $f$ be the volume with $f(b_1, \dots, b_n) = 1$ for a basis, and let $H : V \to V$ be linear.
 
 1. Show that $\det(1 + H) = 1 + \operatorname{tr}H + r(H)$, where $r(H)$ is a sum of values of $f$ in which at least two entries are of the form $Hb_i$.
-2. There is a number $C$ with $|f(v_1, \dots, v_n)| \le C\,\|v_1\| \cdots \|v_n\|$, because $f$ is a sum of products of coordinates. Show that $|r(H)| \le C'\,\|H\|^2$ for $\|H\| \le 1$, with a number $C'$ that does not depend on $H$.
+2. There is a number $C$ with $|f(v_1, \dots, v_n)| \le C\,\|v_1\| \cdots \|v_n\|$, because $f$ is a sum of products of coordinates. Let $\|H\|$ be the norm of $H$ as a map. Show that $|r(H)| \le C'\,\|H\|^2$ for $\|H\| \le 1$, with a number $C'$ that does not depend on $H$.
 3. What is the derivative of $\det$ at $1$?
 +++ hint
-$\|Hb_i\| \le \|H\|\,\|b_i\|$, where $\|H\|$ is the norm of $H$ as a map. How many terms are there?
+$\|Hb_i\| \le \|H\|\,\|b_i\|$. How many terms are there?
 +++
 1. $\det(1 + H) = f(b_1 + Hb_1, \dots, b_n + Hb_n)$. The term without $H$ is $f(b_1, \dots, b_n) = 1$. The $n$ terms with one $H$ add up to $\operatorname{tr}H \cdot f(b_1, \dots, b_n) = \operatorname{tr}H$. The others form $r(H)$.
 2. A term with $m \ge 2$ changed entries has at most the size $C\,\|H\|^m\,\|b_1\| \cdots \|b_n\|$, and $\|H\|^m \le \|H\|^2$. There are fewer than $2^n$ such terms. So take $C' = 2^nC\,\|b_1\| \cdots \|b_n\|$.
@@ -89,7 +89,7 @@ The third point is about the drop of ink, after ten minutes. We prove it now.
 
 ## The drop in the stream
 
-In our stream the water at the place $x$ has always the velocity $Ax$, with a fixed linear map $A$. What is at $x$ at the time $0$ [is at $e^{tA}x$ at the time $t$][^exp]. So the drop is moved by the linear map $e^{tA}$, and its area is multiplied by $\det(e^{tA})$. This is $1$ for $t = 0$ and never $0$, so it stays positive.
+In our stream the water at the place $x$ has always the velocity $Ax$, with a fixed linear map $A$. What is at $x$ at the time $0$ [is at $e^{tA}x$ at the time $t$][^exp]. So the drop is moved by the linear map $e^{tA}$, and its area is multiplied by $\det(e^{tA})$. This is $1$ for $t = 0$. It changes continuously, and it is never $0$, because $e^{-tA}$ undoes $e^{tA}$. So it stays positive.
 
 [^exp]: $e^{tA} = 1 + tA + \frac{(tA)^2}2 + \dots$, and its derivative with respect to $t$ is $Ae^{tA}$. [What can one do in a space whose points are maps?](/read/dev.ana.operators.exponential.carousel)
 
@@ -159,14 +159,14 @@ Let $A$ be a real square matrix with $n \ge 1$ columns $a_1, \dots, a_n$, not ne
 1. Show that $D\det(A)H$ is the sum of $n$ determinants. In the $j$th of them the column $a_j$ is replaced by $h_j$.
 2. For which $2 \times 2$ matrices $A$ is $D\det(A)$ the zero map?
 3. Show in general: $D\det(A) = 0$ if and only if $n \ge 2$ and the columns of $A$ span a subspace of dimension at most $n - 2$.
-4. Let $n = 3$, and let the edges of a box be not all $0$. How does its volume begin to grow, if the edges lie in a plane, but not on one line? And if they lie on one line?
+4. Let $n = 3$, and let the edges $a_1, a_2, a_3$ of a box be not all $0$. Change them to $a_j + t\,h_j$. Which is the lowest power of $t$ that can appear in the volume, if the edges lie in a plane, but not on one line? And if they lie on one line?
 +++ hint
 For the third part, let $n - 1$ of the columns be linearly independent. Change only the remaining one.
 +++
 1. Expand the determinant of the columns $a_1 + h_1, \dots, a_n + h_n$. The part with one $h_j$ is this sum, and it is linear in $H$. The rest contains at least two of the $h_j$ and is at most a constant times $\|H\|^2$ for $\|H\| \le 1$.
 2. Here $D\det(A)H = \det(h_1, a_2) + \det(a_1, h_2)$. If $a_1 \ne 0$, choose $h_1 = 0$ and $h_2$ not a multiple of $a_1$. In the same way for $a_2$. So it is zero only for $A = 0$, and there it is zero.
 3. Let the columns span a subspace of dimension at most $n - 2$ (so $n \ge 2$). If one column is replaced, the new columns span at most $n - 1$ dimensions. So all $n$ determinants are $0$. Otherwise there are $n - 1$ linearly independent columns. Let $a_j$ be the remaining one. Choose $h_j$ outside the span of the others, and all other $h_i = 0$. Then only the $j$th determinant is not $0$. For $n = 1$ this says that $D\det(A)$ is never zero.
-4. In the first case two of the edges are not on one line. A small push of the third one out of the plane gives a volume that grows at a steady pace. In the second case one has to push at least two edges, and the volume begins only with the square of the push.
+4. In the first case it is the first power. Two of the edges are not on one line, and one pushes the third one out of the plane. In the second case the derivative is zero, and it is the second power: one edge is not $0$, and one pushes the other two so that the three no longer lie in a plane.
 :::
 
 :::write logarithm proof | The logarithm of a volume

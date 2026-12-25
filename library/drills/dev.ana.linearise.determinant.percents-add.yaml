@@ -11,25 +11,29 @@ piles:
     marks: {purpose: first-order-change-of-a-determinant, capability: apply, about: [ana.linearise.determinant, lin.volume.trace],
       needs: [], world: numbers, load: 2, belief: To find the first-order change one must calculate the whole determinant.}
     form: numbers
-    question: Let $H = \begin{pmatrix}2 & 7 & 1\\0 & -5 & 4\\3 & 9 & 1\end{pmatrix}$. The determinant of $1 + tH$ is a polynomial
-      in $t$ with the constant term $1$. Which number stands at the first power of $t$?
+    question: Let $H = \begin{pmatrix}2 & 7 & 1\\0 & -5 & 4\\3 & 9 & 1\end{pmatrix}$. The determinant of $1 + tH$, where
+      $1$ is the identity matrix, is a polynomial in $t$ with the constant term $1$. Which number stands at the first power
+      of $t$?
     answer:
     - -2
     explanation: Only the terms in which exactly one edge of the unit cube has been changed contain $t$ exactly once. The
       $j$th edge contributes the $j$th entry on the diagonal. So the number is $2 - 5 + 1 = -2$. The other entries appear
       only at $t^2$ and $t^3$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PercentsAdd.lean
       declaration: Arche.Drills.Items.PercentsAdd.three_edges
-      scope: To be written.
+      scope: For the matrix H of the question det(1 + tH) = 1 - 2t - 52t² + 17t³, and every polynomial with these values
+        has the constant term 1 and the number -2, and no other, at the first power. For every real 3 × 3 matrix, changing
+        only the jth edge of the unit cube gives the jth entry on the diagonal, the number at the first power is the sum
+        of the diagonal, and the other entries appear only at t² and t³.
   - id: dev.ana.linearise.determinant.percents-add/nothing-at-first
     marks: {purpose: recognise-steps-that-keep-the-volume, capability: recognise, about: [ana.linearise.determinant], needs: [],
       world: numbers, load: 2, belief: Every change of the matrix changes the determinant at first order.}
     form: choice
     many: true
-    question: For small $t$ the image of the unit square under $1 + tH$ has the area $\det(1 + tH)$. For which of these
-      matrices $H$ has this area the slope $0$ at $t = 0$?
+    question: For small $t$ the image of the unit square under $1 + tH$, where $1$ is the identity matrix, has the area
+      $\det(1 + tH)$. For which of these matrices $H$ has this area the slope $0$ at $t = 0$?
     options:
     - $\begin{pmatrix}0 & 1\\0 & 0\end{pmatrix}$
     - $\begin{pmatrix}1 & 0\\0 & -1\end{pmatrix}$
@@ -49,10 +53,13 @@ piles:
       shortens the other. The third one makes both sides longer. The fourth one begins to turn the square, and the area
       $1 + t^2$ grows only with the second power.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PercentsAdd.lean
       declaration: Arche.Drills.Items.PercentsAdd.nothing_at_first
-      scope: To be written.
+      scope: The formula of the explanation holds for every real 2 × 2 matrix, det(1 + tH) is the area of the image of the
+        unit square for all small t, and its slope at t = 0 is a + d and no other number. So the slope is 0 for the first,
+        second and fourth matrix and not for the third. The matrices 1 + tH show what happens to the sides, and the fourth
+        H is the derivative at the angle 0 of the matrix of a turn.
   - id: dev.ana.linearise.determinant.percents-add/at-another-place
     marks: {purpose: differentiate-a-determinant, capability: apply, about: [ana.linearise.determinant], needs: [], world: numbers,
       load: 2, belief: The derivative of the determinant is the trace at every place.}
@@ -62,19 +69,22 @@ piles:
     answer:
     - 22
     explanation: $\det(A + tH) = (2 + 4t)(3 + 5t) - 63t^2$, and at the first power of $t$ stands $4 \cdot 3 + 2 \cdot 5
-      = 22$. So one side of the rectangle grows at a time, while the other one keeps its length. The entries $9$ and $7$
-      appear only at $t^2$.
+      = 22$. $A$ takes the unit square to a rectangle with the sides $2$ and $3$. In each of the two products one side grows,
+      while the other one keeps its length. The entries $9$ and $7$ appear only at $t^2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PercentsAdd.lean
       declaration: Arche.Drills.Items.PercentsAdd.at_another_place
-      scope: To be written.
+      scope: The formula of the explanation holds, and the slope of det(A + tH) at t = 0 is 22 and no other number. In it
+        the entries 9 and 7 appear only at t². Beyond the text, the number is compared for this A and H with det(A)tr(A⁻¹H)
+        = 6 · (4/2 + 5/3) = 22; the general rule is not proved here. That one side of a rectangle grows at a time is left
+        to judgement.
 - name: stream
   title: What a stream does to volumes
   show: 3
   place: after "The volume does not notice the difference."
-  note: '*Look for one number.* Before you calculate an exponential, ask what the question needs. In equal times all volumes
-    are multiplied by equal factors. What does this say about twice the time?'
+  note: '*Look for one number.* Before you calculate an exponential, ask what the question needs. Must one know every entry
+    of the matrix? And does a volume grow by equal amounts in equal times, or in another way?'
   items:
   - id: dev.ana.linearise.determinant.percents-add/three-seconds
     marks: {purpose: volume-in-a-linear-stream, capability: apply, about: [ana.linearise.determinant], needs: [], world: numbers,
@@ -92,10 +102,13 @@ piles:
     explanation: In the time $t$ the area is multiplied by $e^{t\operatorname{tr}A}$. For $t = 1$ this is $8$. So for $t
       = 2$ it is $8^2 = 64$, and for $t = \frac13$ it is the number whose third power is $8$, that is $2$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PercentsAdd.lean
       declaration: Arche.Drills.Items.PercentsAdd.three_seconds
-      scope: To be written.
+      scope: 'For every real 2 × 2 matrix A and every motion in which the water at x always has the velocity Ax: if the
+        area of each measurable drop is multiplied by 8 in one second, it is multiplied by 64 in two seconds and by 2 in
+        a third of a second, and by no other numbers. In the time t every area is multiplied by the exponential of t tr
+        A. Such a stream exists.'
   - id: dev.ana.linearise.determinant.percents-add/which-power-of-e
     marks: {purpose: determinant-of-an-exponential, capability: apply, about: [ana.linearise.determinant], needs: [], world: numbers,
       load: 2, belief: To find the determinant of an exponential one must first calculate the exponential.}
@@ -111,10 +124,12 @@ piles:
     explanation: The determinant of $e^A$ is $e^{\operatorname{tr}A}$, with the trace $1 - 3 = -2$. And $3A$ has the trace
       $-6$. The entries $4$ and $2$ do not matter, and one need not calculate $e^A$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PercentsAdd.lean
       declaration: Arche.Drills.Items.PercentsAdd.which_power_of_e
-      scope: To be written.
+      scope: The exponential is the sum of the series in the question. Among the real numbers p = -2 and q = -6 are the
+        only ones with det(e^A) = e^p and det(e^(3A)) = e^q. They are the traces of A and 3A, and with any other real entries
+        in the places of 4 and 2 the two determinants are the same.
   - id: dev.ana.linearise.determinant.percents-add/order-and-volume
     marks: {purpose: use-trace-and-determinant-together, capability: explain, about: [ana.linearise.determinant], needs: [],
       world: numbers, load: 2, belief: 'If A and B do not commute, nothing can be said about the determinant of the exponential
@@ -133,7 +148,9 @@ piles:
       it is $e^{\operatorname{tr}A} \cdot e^{\operatorname{tr}B} = 5 \cdot 2$, and for $2A + B$ it is $5^2 \cdot 2$. That
       $e^{A + B}$ and $e^Ae^B$ are in general different matrices does not matter.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/PercentsAdd.lean
       declaration: Arche.Drills.Items.PercentsAdd.order_and_volume
-      scope: To be written.
+      scope: For all real square matrices A and B of the same size with AB ≠ BA, det(e^A) = 5 and det(e^B) = 2, the determinant
+        of e^(A + B) is 10 and that of e^(2A + B) is 50, with the steps of the explanation. Such 2 × 2 matrices exist. There
+        are also 2 × 2 matrices with AB ≠ BA for which e^(A + B) and e^A e^B are different.

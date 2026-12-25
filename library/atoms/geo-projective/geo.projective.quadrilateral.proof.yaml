@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 proves: geo.projective.quadrilateral
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: Coordinates are chosen in which the four points are $(1:0:0)$, $(0:1:0)$, $(0:0:1)$ and $(1:1:1)$. Then
+    the diagonal points have only zeros and ones, and one determinant decides.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.projective-frames
   capability: apply

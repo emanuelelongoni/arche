@@ -28,6 +28,19 @@ source:
   original: true
 references: []
 proves: ana.near.finite-dimension
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: Vectors whose coordinates have the total size $1$ would have lengths below $\frac1k$ for every $k$.
+    A subsequence converges to a vector of size $1$ and length $0$, which cannot exist.
+  distance: 2
+  span:
+  - s2
+- atom: tech.scale-to-size-one
+  citation: Vectors that would break the inequality are divided by the sum of the absolute values of their coordinates.
+    They then have size one, so a subsequence tends to a vector that is not $0$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: ana.line.bolzano-weierstrass
   capability: apply

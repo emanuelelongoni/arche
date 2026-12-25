@@ -26,6 +26,20 @@ source:
   original: true
 references: []
 proves: top.choices.classes
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two local sections $t_i$ and $t_j$ of the torsor differ by a section $f_{ij}$ of $F$. These differences
+    alone decide whether the choices can be corrected to one global section.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.agree-on-overlaps-and-glue
+  citation: If $f_{ij}=b_j-b_i$, the corrected sections $t_i-b_i$ agree on all overlaps $U_i\cap U_j$. So they are
+    restrictions of one section over all of $X$.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: top.choices.torsor
   capability: apply

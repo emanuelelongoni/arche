@@ -1,0 +1,116 @@
+id: tech.compute-one-thing-in-two-ways
+kind: technique
+cluster: techniques
+status: draft
+title: Compute one thing in two ways
+gist: Find one thing in which both sides of the question occur, calculate it twice, and compare the results.
+body: |-
+  *What one sees*
+
+  Two numbers should be equal, and no calculation leads from one to the other. Or two things should be the same, and each is known only by an equation that it satisfies. But there is a third thing in which both have a part. For example, at a party each guest says how many hands he or she has shaken. Nobody can guess the single numbers, but their sum must be even, since each handshake has been counted by two guests. A table of numbers with finitely many entries has only one total, whether one adds the rows first or the columns.
+
+  *The move*
+
+  (a) Find one thing that can be read in two ways: a set of pairs, a product, an area, an integral.
+
+  (b) Calculate it in the first way. This uses one part of what is known.
+
+  (c) Calculate it in the second way. This uses another part.
+
+  (d) Make sure that it was the same thing both times.
+
+  (e) Set the two results equal, and read off what this says.
+
+  Step (a) is the hard one. To find the thing, take one side of the equation that you want and ask what it counts or measures. If it is a sum of counts, it counts pairs, and pairs can be sorted by either member: see [[comb.tally.double-count]]. If two things are known only by equations, write one expression that contains both.
+
+  *The same move in different places*
+
+  | | The one thing | One reading | The other reading |
+  |---|---|---|---|
+  | [[comb.count.handshake.proof|Degrees in a finite graph]] | the pairs of an edge and one of its ends | by vertices: the sum of all degrees | by edges: twice the number of edges |
+  | [[cat.iso.inverse-unique.proof|A left inverse $l$ and a right inverse $r$ of $f$]] | the composite $l\circ f\circ r$ | $l\circ f$ first: the result is $r$ | $f\circ r$ first: the result is $l$ |
+  | [[geo.plane.lattice-triangle.proof|No equilateral triangle on squared paper]] | the area of the triangle | from integer corners: a rational number | from the side: an irrational number |
+  | [[lin.spectral.self-adjoint-real.proof|Eigenvectors of a self-adjoint $T$]] | $\langle Tv,w\rangle$, where $Tv=\lambda v$ and $Tw=\mu w$ | $T$ on the left: $\lambda\langle v,w\rangle$ | $T$ on the right: $\mu\langle v,w\rangle$ |
+  | [[ana.gamma.ball.proof-by-a-bell-curve|The volume $V_n$ of the unit ball]] | the integral of $e^{-\lvert x\rvert^2}$ over $\mathbb R^n$ | by coordinates: $\pi^{n/2}$ | by distance from $0$: $V_n\,\Gamma(\frac n2+1)$ |
+
+  Step (e) can end in three ways. In the first and the last row one gets a formula. In the second row two things turn out to be one. In the third row the two results cannot be equal, so there is no such triangle, and in the fourth row they can be equal for $\lambda\ne\mu$ only if $\langle v,w\rangle=0$.
+
+  *Where it fails*
+
+  *The two readings may count different things.* The regular hexagon has $12$ symmetries. Among them are three subgroups with $4$ elements, and each contains $3$ elements of order $2$. So one could expect $9$ elements of order $2$. But there are only $7$: six reflections and the half turn. The number $9$ counts pairs of an element and a subgroup that contains it, and the half turn lies in all three subgroups. Step (d) is missing. See [[tech.count-two-ways.false-sylows-share-no-elements.witness]].
+
+  *An expression may depend on the brackets.* Read from the left, $5-3-2$ is $(5-3)-2=0$. Read from the right, it is $5-(3-2)=4$. These are two numbers, and step (d) is false. In the second row of the table it is true, because the composition of arrows is associative.
+
+  *Both readings may use the same knowledge.* A map $f$ with two left inverses $g$ and $g'$ satisfies $g\circ f=g'\circ f$, and nothing more follows. The inclusion of $\{1,2\}$ in $\{1,2,3\}$ has two left inverses. See [[grp.order.false-left-inverse-unique.witness]].
+
+  *Not the same*
+
+  Are both results known at the end, or only one? If one order of a double sum is hopeless and one only wants to replace it by the other, see [[tech.exchange-the-order]]. If one count is enough, see [[tech.count-by-fibres]]. Two special cases have names of their own. If the one thing is a finite set, it is [[tech.count-two-ways]]. If it is a product of elements, it is [[tech.evaluate-a-product-two-ways]].
+
+  *Try it*
+
+  Before you open the proofs, name the one thing and its two readings.
+
+  - [[geo.plane.pythagoras]]: which figure has an area that can be written with $a$ and $b$ alone, and also with $a$, $b$ and $c$?
+  - [[nt.functions.divisor-average]]: the number of divisors of $n$ jumps up and down when $n$ grows. What can one list instead that has no jumps?
+  - [[geo.surfaces.polyhedra]]: nothing is known about the shapes of the triangles. What can one still say about all their angles together?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.gamma.ball.proof-by-a-bell-curve
+- cat.iso.inverse-unique.proof
+- comb.count.handshake.proof
+- comb.tally.double-count
+- geo.plane.lattice-triangle.proof
+- geo.plane.pythagoras
+- geo.surfaces.polyhedra
+- grp.order.false-left-inverse-unique.witness
+- lin.spectral.self-adjoint-real.proof
+- nt.functions.divisor-average
+- tech.count-by-fibres
+- tech.count-two-ways
+- tech.count-two-ways.false-sylows-share-no-elements.witness
+- tech.evaluate-a-product-two-ways
+- tech.exchange-the-order
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.compute-one-thing-in-two-ways
+  name: Compute one thing in two ways
+  cue: The same quantity can be read by rows and by columns, or from the left and from the right.
+  move: Find one thing in which both sides of the question occur, calculate it twice, and compare the results.
+  near:
+  - tech.exchange-the-order
+  - tech.count-by-fibres
+  - tech.compare-sizes-to-force-equality
+  - tech.move-it-to-the-other-side
+relations:
+- relation: confusable-with
+  target: tech.exchange-the-order
+  reason: There only the second order of a sum of sums is worked out, because the first is too hard. Here both readings
+    are worked out, and one learns something by comparing them.
+- relation: confusable-with
+  target: tech.count-by-fibres
+  reason: There a set is counted once, sorted by the values of a map. Here it is counted a second time, and the two totals
+    are set equal.
+- relation: confusable-with
+  target: tech.compare-sizes-to-force-equality
+  reason: There two sets are measured, one inside the other, and equal sizes make them the same set. Here a single thing
+    is measured twice.
+- relation: confusable-with
+  target: tech.move-it-to-the-other-side
+  reason: There an operation is moved from one partner of a pair to the other, because it does less harm there. If one
+    evaluates both positions and compares, it is the move of this page.

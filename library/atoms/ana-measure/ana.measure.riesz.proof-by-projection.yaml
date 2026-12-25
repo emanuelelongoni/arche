@@ -19,6 +19,19 @@ source:
   original: true
 references: []
 proves: ana.measure.riesz
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The vector $u$ must be orthogonal to the kernel of $f$, so it is sought among the multiples of one vector
+    $n$ orthogonal to the kernel. The value $f(n)$ fixes the factor.
+  distance: 2
+  span:
+  - s1
+- atom: tech.correct-it-by-a-known-element
+  citation: A general vector $x$ is not in the kernel of $f$, but $x-\frac{f(x)}{f(n)}n$ is, where $n$ is orthogonal
+    to the kernel. So the product of $x$ with $n$ can be read off from $f(x)$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.measure.projection
   capability: apply

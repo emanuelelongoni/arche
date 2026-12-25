@@ -31,6 +31,17 @@ annotations:
   - '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct; existence and uniqueness separately.
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The conditions $p_i \circ \varphi = \alpha_i$ name every coordinate of $\varphi(k)$. So $\varphi(k)$
+    can only be the family $(\alpha_i(k))_i$, and this family does define a homomorphism.
+  distance: 1
+  span: whole
+- atom: tech.look-through-every-map
+  citation: One projection $p_i$ sees only one coordinate, but all projections together see the whole element of
+    the product. Two maps into the product with the same coordinates are therefore equal.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.family-product-group-laws
   capability: apply

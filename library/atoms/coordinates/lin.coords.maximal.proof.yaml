@@ -21,6 +21,14 @@ source:
   path: library/evidence/coordinates.md
 references:
 - grp.order.basis-exists.proof-maximal-independent-set
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The candidates are the independent sets, ordered by inclusion. If a largest one did not span the space,
+    a vector outside its span could be added, and the set would still be independent.
+  distance: 2
+  span:
+  - enlarge
+  - conclude
 requires:
 - atom: grp.linear.vector-space-basis
   capability: apply

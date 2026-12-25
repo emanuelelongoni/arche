@@ -68,6 +68,18 @@ annotations:
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an explicit formula, then uniqueness on generators.'
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: A word is reduced by deleting neighbours $y\,y^{-1}$. The product of the images of its letters does
+    not change, since $\varphi(y)\varphi(y)^{-1}=e$. So a word and its reduced form have the same value.
+  distance: 1
+  span:
+  - cancel
+- atom: tech.let-the-conditions-force-it
+  citation: A homomorphism that sends each x to φ(x) must send a reduced word to the product of the images of its
+    letters. This one possible formula is taken as the definition, and it works.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.free.free-group
   capability: read

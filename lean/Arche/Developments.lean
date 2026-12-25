@@ -103,6 +103,13 @@ import Arche.Developments.DoubleCosetsCount.Check05
 import Arche.Developments.DoubleCosetsCount.Check06
 import Arche.Developments.DoubleCosetsCount.Check07
 import Arche.Developments.DoubleCosetsCount.Check08
+import Arche.Developments.ThreeHeights.Claim1
+import Arche.Developments.ThreeHeights.Claim2
+import Arche.Developments.ThreeHeights.Claim3
+import Arche.Developments.ThreeHeights.Claim4
+import Arche.Developments.ThreeHeights.Claim5
+import Arche.Developments.ThreeHeights.Claim6
+import Arche.Developments.ThreeHeights.Claim7
 import Arche.Developments.TorsorFibreOfMultiplication.Check01
 import Arche.Developments.TorsorFibreOfMultiplication.Check02
 import Arche.Developments.TorsorFibreOfMultiplication.Check03

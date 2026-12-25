@@ -1,6 +1,7 @@
 // How far a reader has come in each pile of drills, and what they answered. Kept in this browser, where
 // it can be read at once; store.ts joins it to the reader's records, and so to their account.
 import { drawer, reader, type Reader } from "./reader.ts";
+import { DOOR, TRAIL } from "./trail.ts";
 
 const STORE = "arche-drills";
 const NEXT = "arche-next";
@@ -82,5 +83,7 @@ export function arrived(kept: Kept, said: unknown) {
 export const forget = (r: Reader | null) => {
   localStorage.removeItem(drawer(STORE, r));
   localStorage.removeItem(saidAt(r));
+  localStorage.removeItem(drawer(TRAIL, r));
+  localStorage.removeItem(drawer(DOOR, r));
   window.dispatchEvent(new Event(DONE));
 };

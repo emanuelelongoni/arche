@@ -58,6 +58,12 @@ jobs:
 
   anchors:
     runs-on: ubuntu-latest
+    # On main one build at a time, and at most one waiting, the newest: it holds every merge
+    # before it, and it starts from what the build before it saved. A build that was replaced
+    # shows as cancelled. `graph` runs for every merge, since it compares each with the one before.
+    concurrency:
+      group: anchors-${{ github.ref == 'refs/heads/main' && 'main' || github.run_id }}
+      cancel-in-progress: false
     defaults:
       run:
         working-directory: lean
@@ -103,7 +109,11 @@ jobs:
           path: lean/.lake/build
           key: arche-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-${{ github.sha }}
           restore-keys: arche-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-
+      # GitHub stops a job after six hours, and then nothing is saved. So on main a build from
+      # nothing is stopped before that. The check fails, and the next one goes on from what was built.
       - name: Every anchor exists in pinned Mathlib
+        id: build
+        timeout-minutes: ${{ github.ref == 'refs/heads/main' && 320 || 355 }}
         run: lake build
       # Also after a failed build: what did build need not be built again.
       - name: Save the libraries
@@ -114,7 +124,8 @@ jobs:
             lean/.lake/packages/TauCeti/.lake/build
             lean/.lake/packages/Hex*/.lake/build
             lean/.lake/packages/Foundation/.lake/build
-          key: ${{ steps.libraries.outputs.cache-primary-key }}
+          # Under its own key only when it is complete, since that one is never saved again.
+          key: ${{ steps.build.outcome == 'success' && steps.libraries.outputs.cache-primary-key || format('libraries2-{0}-partial-{1}', hashFiles('lean/lakefile.toml', 'lean/lean-toolchain'), github.sha) }}
       - name: Save our own files
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.arche.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4

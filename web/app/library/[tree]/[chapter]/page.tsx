@@ -44,12 +44,8 @@ export default async function ChapterPage({ params }: Props) {
   const beside = [shelf.chapters[at - 1], shelf.chapters[at + 1]];
   return (
     <>
-      <Header home={`/?in=${shelf.tree}`}>
+      <Header map={`/map?in=${shelf.tree}`}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={`/?in=${shelf.tree}`} className="crumbs__last">
-            Back to the plant
-          </Link>
-          <i aria-hidden="true" className="crumbs__last" />
           <Link href={`/library/${shelf.name}`}>{shelf.title} by subject</Link>
         </nav>
       </Header>

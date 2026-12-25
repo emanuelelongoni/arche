@@ -61,9 +61,27 @@ function written(page: string, name: string): Omit<Exercise, "id"> | null {
   return null;
 }
 
+/**
+ * A statement to be written down without the page, with its proof: `<atom>/from-memory`, and `~2` after it for the
+ * second time. Only a statement with a title can be asked for.
+ */
+export function fromMemory(atom: string): Omit<Exercise, "id"> | null {
+  const a = loadAtom(atom);
+  const proof = incoming(atom).proofs[0];
+  if (a?.kind !== "statement" || !a.title || !proof) return null;
+  return {
+    question: `Without looking: what does “${a.title}” say, and why is it true? Write the statement with all it assumes, and then a proof, or at least its idea.`,
+    answer: plain(`${a.body}\n\n**Proof.** ${loadAtom(proof)?.body ?? ""}`),
+  };
+}
+
 export function exercise(id: string): Exercise | null {
   const [page, name, more] = id.split("/");
   if (more !== undefined) return null;
+  if (name && /^from-memory(~\d+)?$/.test(name)) {
+    const found = fromMemory(page);
+    return found && { id, ...found };
+  }
   const problem = name === undefined ? loadAtom(id) : null;
   const found =
     name !== undefined

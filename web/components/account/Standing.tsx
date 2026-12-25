@@ -41,6 +41,7 @@ function listOf(papers: Paper[]) {
     ...count(n("answer:"), "answer", "answers"),
     ...count(n("kept:"), "kept place", "kept places"),
     ...(n("done:") ? ["your answers to exercises"] : []),
+    ...(n("set:") ? ["how you set up the front page"] : []),
   ];
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts.join("");
 }

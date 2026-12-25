@@ -1,0 +1,305 @@
+owner: dev.comb.heights.loops.which-sign-is-wrong
+piles:
+- name: signs
+  title: Where is the mistake?
+  show: 2
+  place: after the signs of the villages
+  note: '*Every bad round trip contains a mistake.* A good one may contain two that cancel. With a single mistake, ask of
+    each way whether it alone could be the reason for all that you find.'
+  items:
+  - id: dev.comb.heights.loops.which-sign-is-wrong/who-can-it-be
+    marks: {purpose: locate-a-mistake, capability: explain, about: [comb.heights.loops], needs: [], world: four villages,
+      load: 2, belief: Exactly one mistake can always be located.}
+    form: choice
+    many: true
+    question: 'Four villages $A$, $B$, $C$, $D$ are joined by five roads. On each road a sign says how much one climbs in
+      the given direction: $A \to B$: $5$, $B \to C$: $-1$, $C \to D$: $2$, $D \to A$: $-7$, $A \to C$: $4$. Exactly one
+      sign is wrong. Which of the signs could it be?'
+    options:
+    - $A \to B$
+    - $B \to C$
+    - $C \to D$
+    - $D \to A$
+    - $A \to C$
+    answer:
+    - 2
+    - 3
+    explanation: 'The round trip $A \to B \to C \to A$ gives $5 - 1 - 4 = 0$. The round trip $A \to C \to D \to A$ gives
+      $4 + 2 - 7 = -1$. If the wrong sign were on the first round trip, this one alone would make its sum different from
+      $0$. So it is $C \to D$ or $D \to A$. Both are possible: with $3$ in the place of $2$, or with $-6$ in the place of
+      $-7$, all signs fit. No cycle separates these two roads: $D$ lies on no other road, so a cycle that uses one of them
+      uses the other too.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.who_can_it_be
+      scope: The two round trips have the sums 0 and -1. If one single sign is changed to a real number, all signs fit exactly
+        if C → D becomes 3 or D → A becomes -6, so exactly these two signs can be the wrong one. Every cycle that uses one
+        of these two roads uses the other.
+  - id: dev.comb.heights.loops.which-sign-is-wrong/repair-the-tower
+    marks: {purpose: locate-a-mistake, capability: apply, about: [comb.heights.loops], needs: [], world: tower, load: 1,
+      belief: There is one right correction.}
+    form: choice
+    many: true
+    question: Around a square tower run four flights of stairs. Going around once in one direction, one reads $4$ steps
+      up on each flight. Which of these changes give signs that fit together, so that the four landings can have heights?
+    options:
+    - One flight becomes $12$ steps down.
+    - All four flights become level.
+    - One flight becomes level.
+    - Two neighbouring flights become $4$ steps down.
+    - All four flights become $4$ steps down.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If the landings have heights, the four numbers add up to $0$, since one comes back to the same height.
+      And if they add up to $0$, one can give a landing the height $0$ and climb from there. The sums are $4 + 4 + 4 - 12
+      = 0$, then $0$, then $4 + 4 + 4 + 0 = 12$, then $4 + 4 - 4 - 4 = 0$, and $-16$ in the last case.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.repair_the_tower
+      scope: Four real signs around the tower come from heights exactly if they add up to 0. They do for the first, second
+        and fourth change, whichever flight or pair of neighbouring flights is changed, and they do not for the third, whichever
+        flight it is, nor for the fifth.
+- name: follows
+  title: What is enough?
+  show: 2
+  place: after the question on corners
+  note: '*All round trips, or only one?* For each statement look for a graph with two cycles whose sums cancel, or for a
+    way to turn any round trip into one that the statement speaks about.'
+  items:
+  - id: dev.comb.heights.loops.which-sign-is-wrong/climb-and-close
+    marks: {purpose: sum-along-walks, capability: apply, about: [comb.heights.differences, comb.heights.loops], needs: [],
+      world: four places, load: 1}
+    form: numbers
+    question: A round trip leads through four places, from $A$ to $B$ to $C$ to $D$ and back to $A$. From $A$ to $B$ one
+      climbs $3$, from $B$ to $C$ one climbs $-5$ and from $C$ to $D$ one climbs $4$. The place $A$ has the height $10$.
+    rows:
+    - How high is $C$?
+    - How much does one climb from $D$ to $A$?
+    answer:
+    - 8
+    - -2
+    explanation: The height of $C$ is $10 + 3 - 5 = 8$. The sum around must be $0$, so the last step climbs $-(3 - 5 + 4)
+      = -2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.climb_and_close
+      scope: On every graph, heights with the given differences along such a round trip and the value 10 at A have the value
+        8 at C, and one climbs -2 from D to A. Such heights exist.
+  - id: dev.comb.heights.loops.which-sign-is-wrong/which-follow
+    marks: {purpose: which-tests-are-enough, capability: explain, about: [comb.heights.loops], needs: [], world: graphs,
+      load: 2, belief: One closed walk through everything tests everything.}
+    form: choice
+    many: true
+    question: On a connected graph a number $d(x, y)$ is given for each step from a vertex $x$ to a neighbour $y$, with
+      $d(y, x) = -d(x, y)$. Which of these conditions guarantee, whatever the graph is, that there are heights $h$ with
+      $h(y) - h(x) = d(x, y)$ for all neighbours?
+    options:
+    - The sum along every cycle is $0$.
+    - The graph has no cycle.
+    - There is a closed walk that uses every edge, and the sum along it is $0$.
+    - There is a vertex $o$ such that every closed walk that begins and ends at $o$ has the sum $0$.
+    notes:
+    - ''
+    - ''
+    - Could two mistakes cancel on this walk?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'The first is the theorem, and the second is a special case, since then there is nothing to test. In the
+      fourth, a round trip that begins at $x$ becomes one that begins at $o$: go from $o$ to $x$, around, and back the same
+      way. The way there and the way back cancel. The third fails on a graph that is a single cycle, if one walks around
+      it and then back again, for this has the sum $0$ whatever the numbers are.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.which_follow
+      scope: The first, second and fourth condition guarantee heights on every connected graph, finite or not, for values
+        in every abelian group. The third fails on the cycle with four vertices, with a real difference 4 on each edge and
+        the walk once around and back. A walk followed by its reverse has the sum 0 for all differences.
+- name: tests
+  title: Count the tests
+  show: 3
+  place: before "A yard with a missing stone"
+  note: '*Count points and lines.* To know how many tests a connected graph needs one does not have to find them. A list
+    is enough if every other round trip can be put together from it.'
+  items:
+  - id: dev.comb.heights.loops.which-sign-is-wrong/how-many-tests
+    marks: {purpose: which-tests-are-enough, capability: apply, about: [comb.heights.tree], needs: [], world: graphs, load: 2,
+      belief: 'Each face, or each cycle, needs its own test.'}
+    form: numbers
+    question: On a connected graph a number is given for each step from a vertex to a neighbour, and the opposite number
+      for the step back. One wants to be sure that these numbers are the differences of heights of the vertices, by testing
+      that the sum is $0$ along some closed walks, chosen in advance. What is the smallest number of closed walks that is
+      enough for all such numbers?
+    rows:
+    - a cycle with $100$ vertices
+    - a graph with $6$ vertices and $12$ edges
+    - five vertices, any two of them neighbours
+    - a tree with $30$ vertices
+    answer:
+    - 1
+    - 7
+    - 6
+    - 0
+    explanation: With $n$ vertices and $m$ edges one needs $m - n + 1$. This gives $100 - 100 + 1 = 1$, then $12 - 6 + 1
+      = 7$, then $10 - 5 + 1 = 6$, and for a tree $29 - 30 + 1 = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.how_many_tests
+      scope: On every connected graph with n vertices and m edges the smallest number of closed walks that is enough is
+        m - n + 1, for values in any abelian group with more than one element, so also for real numbers. The second row
+        is this statement for n = 6 and m = 12. The first, third and fourth row are proved separately, the last for every
+        tree with 30 vertices, and the certificate also treats a cube.
+  - id: dev.comb.heights.loops.which-sign-is-wrong/fill-the-rest
+    marks: {purpose: the-tree-decides, capability: explain, about: [comb.heights.tree], needs: [], world: graphs, load: 2,
+      belief: Each remaining edge gives a free choice.}
+    form: choice
+    question: In a connected graph with $n$ vertices and $m$ edges, where $m > n$, somebody has chosen a spanning tree and
+      has written any real numbers on its edges, each with a direction. In how many ways can one write real numbers on the
+      other edges, with chosen directions, so that all numbers are differences of heights of the vertices?
+    options:
+    - in none, for some numbers on the tree
+    - in exactly one
+    - in exactly $m - n + 1$
+    - in infinitely many
+    notes:
+    - On a tree, can two ways disagree?
+    - ''
+    - This is the number of the other edges.
+    - Two heights are known at the ends of each edge.
+    answer: 1
+    explanation: 'On the tree the numbers determine the heights of all vertices, as soon as one height is chosen, and they
+      never contradict each other. So the number on each other edge is forced: it is the difference of two known heights.
+      A different choice of the first height does not change it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.fill_the_rest
+      scope: For a spanning tree of a graph with m ≥ n and any real numbers on the tree, exactly one choice of numbers on
+        the other edges, in chosen directions, comes from heights. So the first and the last option are wrong. The number
+        m - n + 1 is different from 1 if m > n, as in the question, so the third option is wrong too.
+  - id: dev.comb.heights.loops.which-sign-is-wrong/three-and-the-road
+    marks: {purpose: which-tests-are-enough, capability: apply, about: [comb.heights.loops, comb.heights.tree], needs: [],
+      world: villages, load: 2, belief: Only the four triangles themselves will do.}
+    form: yesno
+    question: A hut $M$ in the middle is joined by paths to four villages $A$, $B$, $C$, $D$, which lie in this order on
+      a round road. A sign on each of the eight ways says how much one climbs. The signs add up to $0$ around three of the
+      four triangles with the corner $M$, and also around the round road. Do all eight signs fit together?
+    answer: true
+    explanation: 'Go around all four triangles in the same sense. Each path to the hut is taken once in each direction and
+      cancels, and the round road remains. So the sum around the fourth triangle is the sum around the road minus the other
+      three, which is $0$. And four triangles are enough: they close the four edges that lie outside the spanning tree of
+      the paths.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.three_and_the_road
+      scope: The sum around the round road is the sum of the sums around the four triangles, taken in the same sense. If
+        it is 0 and three of the triangles, whichever they are, have the sum 0, then the fourth has it too and all eight
+        signs come from heights, for values in every abelian group.
+- name: yard
+  title: Around the hole
+  show: 2
+  place: before "Two camps"
+  note: '*Count the turns.* Where all stones are in place, a round trip can be shrunk over them, and its sum does not change.
+    Only the stones that are missing count, each as often as one goes around it.'
+  items:
+  - id: dev.comb.heights.loops.which-sign-is-wrong/three-walks
+    marks: {purpose: turns-around-a-hole, capability: apply, about: [comb.heights.paving], needs: [], world: yard, load: 1,
+      belief: 'The longer the walk, the larger the sum.'}
+    form: numbers
+    question: A square yard is paved with nine stones in three rows of three. The stone in the middle is missing. For each
+      edge between two neighbouring corners of stones a sign says how much one climbs. Around each of the eight stones the
+      sum is $0$, and counterclockwise around the hole it is $5$. How much does one climb on these walks?
+    rows:
+    - once counterclockwise along the border of the yard
+    - once clockwise along the border
+    - twice counterclockwise along the border
+    - once around the lower left stone and its neighbour to the right, taken together
+    answer:
+    - 5
+    - -5
+    - 10
+    - 0
+    explanation: The line from the hole to the right crosses the border once. Counterclockwise one crosses it upwards. So
+      the three walks along the border give $5$, $-5$ and $2 \cdot 5$. The last walk goes around two stones and not around
+      the hole, and its sum is $0 + 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.three_walks
+      scope: For all real differences on the grid of three times three squares with the sum 0 around the eight outer squares
+        and 5 around the middle one, the four walks have the sums 5, -5, 10 and 0, wherever on the walk one begins, and
+        the last one in either direction. Such differences exist.
+  - id: dev.comb.heights.loops.which-sign-is-wrong/two-holes
+    marks: {purpose: turns-around-a-hole, capability: explain, about: [comb.heights.paving, comb.heights.loops], needs: [],
+      world: yard, load: 2, belief: 'If the border is right, everything inside is right.'}
+    form: choice
+    question: In a rectangular yard, paved with square stones, two stones are missing. For each edge of the grid a sign
+      says how much one climbs. Around each stone that is there the sum is $0$. Counterclockwise it is $3$ around one hole
+      and $-3$ around the other. What is true of the walk once counterclockwise along the border of the yard, and of the
+      signs?
+    options:
+    - The sum is $0$, and the signs come from heights.
+    - The sum is $0$, and the signs do not come from heights.
+    - The sum is $6$, and the signs do not come from heights.
+    - The sum depends on where the holes are.
+    notes:
+    - What is the sum around one of the holes?
+    - ''
+    - In which sense does one go around each hole?
+    - Which edges are taken twice?
+    answer: 1
+    explanation: Go around all stones and both holes, always counterclockwise. Inside, everything cancels, and the border
+      remains. So its sum is $0 + 3 - 3 = 0$. But the sum around one hole is $3$, and heights would make it $0$. Whoever
+      tests only the border sees nothing.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.two_holes
+      scope: For every rectangular grid and any two different squares in it with the sums 3 and -3, all others having the
+        sum 0, the sum along the border is 0 and the differences do not come from heights. So the other three options are
+        wrong. Such differences exist for any two squares.
+- name: camps
+  title: Friends and enemies
+  show: 1
+  place: before "What to take with you"
+  note: '*Add without carrying.* An enemy is a step into the other camp, and two such steps bring one back. So it only matters
+    whether a number of enemies is odd or even, and it must be even on every cycle.'
+  items:
+  - id: dev.comb.heights.loops.which-sign-is-wrong/possible-camps
+    marks: {purpose: parity-on-cycles, capability: apply, about: [comb.heights.loops, x.comb.heights.camps.solution], needs: [],
+      world: camps, load: 1, belief: More friends make it easier.}
+    form: choice
+    many: true
+    question: Some people know each other, and any two who do are either friends or enemies. We want to divide all of them
+      into two camps, so that friends are in the same camp and enemies in different ones. A camp may be empty. In which
+      of these cases is this always possible? In a *ring* each person knows exactly the two neighbours.
+    options:
+    - a ring of five with exactly two pairs of enemies
+    - a ring of five in which all neighbours are enemies
+    - three people who all know each other, with exactly one pair of enemies
+    - three people who all know each other, with exactly two pairs of enemies
+    - people whose acquaintances form a tree, with seven pairs of enemies
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'It is possible exactly if there is an even number of pairs of enemies on every cycle. The numbers are
+      $2$, $5$, $1$ and $2$. In a tree there is no cycle, so nothing has to be tested: begin with one person, and put the
+      others into their camps one after another.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichSignIsWrong.lean
+      declaration: Arche.Drills.Items.WhichSignIsWrong.possible_camps
+      scope: A division is possible exactly if the number of pairs of enemies is even on every cycle. It is possible for
+        every ring of five with exactly two pairs of enemies, every three with exactly two, and every tree. It is impossible
+        for a ring of five in which all neighbours are enemies and for every three with exactly one pair.

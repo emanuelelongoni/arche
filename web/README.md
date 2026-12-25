@@ -1,6 +1,6 @@
 # web
 
-The reader of Archē, first version: a garden one zooms into, with a tree for each subject, the inquiries as canopies, the developments as fronds and the atoms as leaves, roots where one subject takes from another, and a page for each development, atom, inquiry and chapter. What it looks like and why is in [DESIGN.md](DESIGN.md).
+The reader of Archē, first version: all of the plan as one crown seen from above, with a leaf for each reading, and a page for each development, atom, inquiry and chapter. What it looks like and why is in [DESIGN.md](DESIGN.md).
 
 With Git and Node 24 or later, from nothing:
 
@@ -25,26 +25,25 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
-| `library/placement/groups.yaml`, `library/placement/steps/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
+| `library/placement/*.yaml`, `library/placement/steps/*.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
 
-The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
+The crown, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
 
 The plan alone says which trees, treatises, inquiries and readings there are, and how they depend on one another ([its README](../docs/proposals/levels/README.md)). `data/garden.json` holds what concerns only this site:
 
-- `places`: where the canopy of an inquiry stands in its tree, on a wide screen and on a phone held upright. Without a place it is put in tiers by what it needs, which is orderly and not beautiful.
 - `shelves`: subjects whose atoms are also given in the order of an index of `library/index`.
 - `moved`: addresses from before the plan, and the page that took the place of each. An address stays there for good.
 
-**The garden and the outline.** An inquiry that is designed (it has a file in `designs/`) stands in the garden, and its tree with it. The others have a page with their questions and statements, under `/plan/<tree>`. When one is designed it moves into the garden without a change here.
+**The crown.** Every inquiry of the plan stands in it, designed or not. `lib/crown/data.ts` makes its data, `layout.ts` places everything, `engine.ts` draws it and answers the pointer, and `components/Crown.tsx` holds the panel and the levels. Nothing is placed by hand.
 
-**Written, gathered, planned.** A development in `library/developments/` is written, and the plan names it under `exists`. A reading of a designed inquiry that is not written and whose atoms are in the library is gathered: it has a frond, and a page at `/read/<inquiry>.<reading>` with its opening, its answer and those atoms. When it is written that address leads to the development. Everything else is a bud.
+**Written, gathered, planned.** A development in `library/developments/` is written, and the plan names it under `exists`. A reading of a designed inquiry that is not written and whose atoms are in the library is gathered: it has a page at `/read/<inquiry>.<reading>` with its opening, its answer and those atoms. When it is written that address leads to the development. Everything else is planned, and has no page of its own.
 
-**Branches and roots.** Within a tree a branch is a need from one inquiry to another. Between trees a strand is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan.
+**Links.** A branch or a thread is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan, and are fetched from `/crown/why` when an inquiry is first chosen. Those of outlines are only traced from proofs and are not shown.
 
 **Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
 
-**What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers of the reader, `lib/next.ts` works out at build what the page needs, and `/next/questions/<reading>` gives the questions of one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`.
+**What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers of the reader, `lib/next.ts` works out at build what the page needs. The browser fetches it from `/next/data`, and from `/next/questions/<reading>` all that may be asked about one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`. `node scripts/simulate-study.mjs 40 112` lets them study for sixteen weeks and compares when to assess; it takes ten minutes. The results are in [evidence.md](../docs/proposals/next/evidence.md).
 
 ## Checks
 
@@ -91,9 +90,22 @@ The strokes are what is kept. What a model reads in them is a proposal beside th
 - `components/study/InkRead.tsx` shows each line under its ink. Only confirmed words go to a review (`inWords`), and `Review.tsx` marks the lines of ink that a remark is about.
 - `node scripts/measure-reading.mjs <copy>` counts what a reader had to put right, from a copy downloaded from the desk.
 
+## The search
+
+`/find`, the finder for links and the connector's `find` ask one search, in `lib/search`. It uses no service, and no search costs anything.
+
+- **What it reads** (`index.ts`): every atom except solutions, titled or not, every reading, inquiry, family and subject, and a few pages. `npm run build` puts the index into the pack. Where the library has changed since, the index is made again at the first search, which takes about 15 seconds.
+- **Words** (`words.ts`): endings, British and American spelling, typing errors, unfinished words.
+- **Formulas** (`formula.ts`): `x^2+y^2=z^2`, `x²+y²=z²` and `$x^{2}+y^{2}=z^{2}$` are one formula, and one with other letters is found too.
+- **Other names** (`data/names.json`): "null space" for the kernel, "Burnside's lemma" for the counting of orbits. Add a name there when somebody looks for something that the library calls otherwise. A test fails if the atom does not exist.
+- **Meaning** (`meaning.ts`): a small language model, all-MiniLM-L6-v2, runs in the server and compares the question with what each page says. The build fetches the model once from Hugging Face, checks it against a fixed sum, and keeps it and its results in `.next/cache`. If it cannot be had, the build says so in a warning and the search goes by words and formulas alone.
+- **How good it is**: `npm run eval:search`, after a build. It says for two sets of questions how often a right answer comes first, among the first three and among the first ten. Run it before and after a change to the order.
+
+A function on Vercel may weigh 250 MB. `/mcp`, the heaviest, had about 165 MB on 25 December 2026: 48 for the program that runs the model, 31 for the model and its results, 36 for the index, 29 for the atoms.
+
 ## The connector
 
-`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`. `npm run build` puts the index they search into the pack. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`, and `find` is the search described below. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
 
 ## Accounts
 

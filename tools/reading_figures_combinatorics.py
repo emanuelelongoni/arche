@@ -803,3 +803,99 @@ with Fig("map", 150) as f:
     for h, (x, y) in K.items():
         sign(x, y, h); f.text(x, y + (24 if h == 3 else -13), str(h), size=13)
     f.text(144, 80, "→", size=18)
+
+# ---------------------------------------------------------------- when do differences come from heights
+page("dev.comb.heights.loops.which-sign-is-wrong")
+
+# The tower from above: four landings, four flights with their steps, each 4 up in the same sense of rotation.
+with Fig("tower", 190) as f:
+    C = [(58, 158), (198, 158), (198, 18), (58, 18)]  # counterclockwise on the page
+    rise = [4, 4, 4, 4]
+    assert sum(rise) == 16
+    for i in range(4):
+        (x, y), (u, v) = C[i], C[(i + 1) % 4]
+        ex, ey = (u - x) / 140, (v - y) / 140
+        for k in range(1, 4):  # three lines divide the flight into four steps
+            m = 13 + 28.5 * k
+            a, b = x + ex * m, y + ey * m
+            f.line(a - ey * 13, b + ex * 13, a + ey * 13, b - ex * 13, "h")
+        f.arrow(x, y, u, v, 0, cut=(16, 16))
+        mx, my = (x + u) / 2 + ey * 30, (y + v) / 2 - ex * 30
+        f.text(mx, my + 5, f"+{rise[i]}")
+    for x, y in C:
+        f.box(x - 13, y - 13, 26, 26, "wash", 5)
+        f.dot(x, y, "a", 4)
+
+# The villages and the hut, with the signs of the text, one of them wrong.
+with Fig("villages", 216) as f:
+    P = {"A": (28, 188), "B": (228, 188), "C": (228, 28), "D": (28, 28), "M": (128, 108)}
+    S = {"AB": 3, "BC": 2, "CD": -3, "DA": -2, "AM": 4, "BM": 1, "CM": -1, "DM": 7}
+    d = lambda a, b: S[a + b] if a + b in S else -S[b + a]
+    assert [sum(d(t[i], t[(i + 1) % 3]) for i in range(3)) for t in ("ABM", "BCM", "CDM", "DAM")] == [0, 0, 5, -5]
+    for e, value in S.items():
+        (x, y), (u, v) = P[e[0]], P[e[1]]
+        f.arrow(x, y, u, v, 0, cut=(9, 9))
+        L = math.hypot(u - x, v - y)
+        off = 14 if e[1] == "M" else 13
+        sx = 1 if e in ("AM", "CM") else -1
+        mx, my = (x + u) / 2 + (v - y) / L * off * (sx if e[1] == "M" else -1), (y + v) / 2 - (u - x) / L * off * (sx if e[1] == "M" else -1)
+        f.text(mx, my + 5, str(value).replace("-", "−"), size=14)
+    for name, (x, y) in P.items():
+        f.dot(x, y, "c" if name == "M" else "a", 5.5)
+        dx, dy = {"A": (-14, 14), "B": (14, 14), "C": (14, -8), "D": (-14, -8), "M": (0, 24)}[name]
+        f.text(x + dx, y + dy, f"_{name}_")
+
+# Two walks from o to x.
+with Fig("two-ways", 132) as f:
+    f.path("M30 74C70 6 170 6 222 70"); f.path("M30 74C80 132 170 134 222 70", "l", ' stroke-dasharray="5 4"')
+    f.path("M119 19L128 23L119 28"); f.path("M119 113L128 119L119 123")
+    f.dot(30, 74, "a", 5.5); f.dot(222, 70, "a", 5.5)
+    f.text(16, 79, "_o_"); f.text(238, 75, "_x_")
+    f.text(128, 48, "your way", size=13); f.text(128, 101, "their way", size=13)
+
+# The village again, with a spanning tree: the four paths to the hut.
+with Fig("spanning", 176) as f:
+    P = {"A": (48, 154), "B": (208, 154), "C": (208, 20), "D": (48, 20), "M": (128, 87)}
+    tree, rest = ["AM", "BM", "CM", "DM"], ["AB", "BC", "CD", "DA"]
+    assert len(tree) == len(P) - 1 and len(rest) == 8 - 5 + 1
+    for e in rest:
+        f.line(*P[e[0]], *P[e[1]], "h")
+    for e in tree:
+        f.path(f"M{P[e[0]][0]} {P[e[0]][1]}L{P[e[1]][0]} {P[e[1]][1]}", "l", ' style="stroke-width:3.4"')
+    for name, (x, y) in P.items():
+        f.dot(x, y, "c" if name == "M" else "a", 5.5)
+        dx, dy = {"A": (-15, 5), "B": (15, 5), "C": (15, 5), "D": (-15, 5), "M": (0, 25)}[name]
+        f.text(x + dx, y + dy, f"_{name}_")
+
+# Six stones, each with a round trip.
+with Fig("cancel", 178) as f:
+    c, x0, y0 = 72, 20, 16
+    for i in range(3):
+        for j in range(2):
+            x, y = x0 + c * i, y0 + c * j
+            f.box(x, y, c, c, "h", 0)
+            g = 11
+            q = [(x + g, y + c - g), (x + c - g, y + c - g), (x + c - g, y + g), (x + g, y + g)]
+            for k in range(4):
+                f.arrow(*q[k], *q[(k + 1) % 4], 0, cut=(3, 3), head=3.2)
+
+# The yard with one stone missing and the line to the border.
+with Fig("line", 226) as f:
+    a, b, p, q, c, x0, y0 = 5, 4, 1, 1, 40, 18, 20
+    X, Y = lambda i: x0 + c * i, lambda j: y0 + c * (b - j)
+    jump = lambda i, j: 1 if i > p and j == q else 0  # from (i, j) to (i, j + 1)
+    around = lambda i, j: jump(i + 1, j) - jump(i, j)
+    assert all(around(i, j) == (1 if (i, j) == (p, q) else 0) for i in range(a) for j in range(b))
+    f.raw(f'<rect x="{X(p)}" y="{Y(q + 1)}" width="{c}" height="{c}" style="fill:currentColor;opacity:.35"/>')
+    for i in range(a + 1):
+        for j in range(b + 1):
+            if i < a:
+                f.line(X(i), Y(j), X(i + 1), Y(j), "h")
+            if j < b:
+                if jump(i, j):
+                    f.arrow(X(i), Y(j), X(i), Y(j + 1), 0, cut=(4, 4))
+                else:
+                    f.line(X(i), Y(j), X(i), Y(j + 1), "h")
+    f.line(X(p) + c / 2, Y(q) - c / 2, X(a) + 26, Y(q) - c / 2, "x")
+    f.dot(X(p) + c / 2, Y(q) - c / 2, "x", 3)
+

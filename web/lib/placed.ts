@@ -16,23 +16,21 @@ export interface Placed {
   id: string;
   inquiry: PlanInquiry;
   reading: PlanReading;
+  /** The name of its subject, a tree of the plan. */
+  tree: string;
   needs: number[];
   questions: Asked[];
 }
 
-/**
- * The trees that the page `/next` asks about and draws. Every tree has its file in library/placement as soon as it has
- * written readings, but the page was made and tested with one. Add a name here when it can hold another.
- */
-const TREES = ["groups"];
-/** What the files of these trees say in a folder. */
-function files<T>(...folder: string[]): T[] {
-  return TREES.map((t) => path.join(...folder, `${t}.yaml`)).filter((f) => existsSync(f)).map((f) => parse(readFileSync(f, "utf8")) as T);
-}
+/** What the files of the trees say in a folder: every tree of the plan that has one there, in the order of the plan. */
+const files = <T>(plan: Plan, ...folder: string[]): [tree: string, file: T][] =>
+  plan.trees.map((t) => [t.id, path.join(...folder, `${t.id}.yaml`)] as const).flatMap(([t, f]): [string, T][] => (existsSync(f) ? [[t, parse(readFileSync(f, "utf8")) as T]] : []));
 
 /** Every reading that has questions, each after the readings it needs. */
 export function placed(root: string, plan: Plan): Placed[] {
-  const asked: Record<string, Asked[]> = Object.assign({}, ...files<{ readings: Record<string, Asked[]> }>(root, "library", "placement").map((f) => f.readings));
+  const lists = files<{ readings: Record<string, Asked[]> }>(plan, root, "library", "placement");
+  const asked: Record<string, Asked[]> = Object.assign({}, ...lists.map(([, f]) => f.readings));
+  const tree = new Map(lists.flatMap(([t, f]) => Object.keys(f.readings).map((r) => [r, t] as const)));
   const all = new Map<string, { inquiry: PlanInquiry; reading: PlanReading }>(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.flatMap((inquiry) => inquiry.readings.map((reading) => [`${inquiry.id}/${reading.id}`, { inquiry, reading }] as const)))));
   const out: Placed[] = [];
   const add = (id: string): number => {
@@ -41,7 +39,7 @@ export function placed(root: string, plan: Plan): Placed[] {
     const r = all.get(id);
     if (!r) throw new Error(`library/placement: the plan has no reading ${id}`);
     const needs = Object.keys(r.reading.needs).filter((n) => asked[n]).map(add);
-    return out.push({ id, ...r, needs, questions: asked[id] }) - 1;
+    return out.push({ id, ...r, tree: tree.get(id)!, needs, questions: asked[id] }) - 1;
   };
   Object.keys(asked).forEach(add);
   return out;
@@ -75,7 +73,7 @@ interface Written {
 
 /** The steps that are written for the readings, and those that follow an idea of the plan into another tree. */
 export function steps(root: string, plan: Plan, readings: Placed[]): Step[] {
-  const lists = files<Partial<Record<Step["kind"], Record<string, Written[]>>>>(root, "library", "placement", "steps");
+  const lists = files<Partial<Record<Step["kind"], Record<string, Written[]>>>>(plan, root, "library", "placement", "steps").map(([, f]) => f);
   const at = (id: string) => {
     const i = readings.findIndex((r) => r.id === id);
     if (i < 0) throw new Error(`library/placement/steps: ${id} is not placed`);

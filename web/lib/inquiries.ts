@@ -1,7 +1,6 @@
-// The inquiries and their readings, from the plan. What only this site needs to know is in data/garden.json.
+// The inquiries and their readings, from the plan.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import garden from "../data/garden.json";
 import { developments } from "./developments";
 import { gather, type Gathered } from "./gather";
 import { hasPlan, readPlan, type Lack, type Links, type Plan, type PlanTree, type Role } from "./plan";
@@ -31,10 +30,6 @@ export interface Edge {
   optional: boolean;
   reason: string;
 }
-export interface Place {
-  wide: [number, number];
-  tall: [number, number];
-}
 export interface Inquiry {
   tree: string;
   name: string;
@@ -44,7 +39,6 @@ export interface Inquiry {
   title: string;
   question: string;
   answer: string;
-  place: Place | null;
   members: Member[];
   edges: Edge[];
   missing: Lack[];
@@ -61,7 +55,6 @@ const planned = (inquiry: string, reading: string) => `${inquiry}.${reading}`;
 export function inquiries(): Inquiry[] {
   if (g.__archeInquiries) return g.__archeInquiries;
   const devs = developments();
-  const places = garden.places as unknown as Record<string, Place | undefined>;
   return (g.__archeInquiries = plan().trees.flatMap((t) =>
     t.treatises.flatMap((s) =>
       s.inquiries.map((q): Inquiry => {
@@ -74,7 +67,6 @@ export function inquiries(): Inquiry[] {
           title: q.title ?? q.question,
           question: q.question,
           answer: q.answer ?? "",
-          place: places[q.id] ?? null,
           missing: q.missing,
           edges: q.readings.flatMap((r) => [...own(r.needs, r.id, false), ...own(r.helps, r.id, true)]),
           members: q.readings.map((r) => {
@@ -89,7 +81,7 @@ export function inquiries(): Inquiry[] {
 
 export const inquiry = (name: string) => inquiries().find((q) => q.name === name);
 
-/** Those that stand in the garden, and their trees. */
+/** Those that are designed, and their trees. */
 export const designed = () => inquiries().filter((q) => q.designed);
 export const trees = (): PlanTree[] => plan().trees.filter((t) => designed().some((q) => q.tree === t.id));
 

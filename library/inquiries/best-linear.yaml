@@ -1,0 +1,61 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: nets
+  title: Where do small squares stay squares?
+  question: |-
+    Draw a net of small squares, and its image under a map of the plane to itself. Near each point the image looks like the image under a linear map. What can one read from it?
+
+    1. Draw the images of a net under $(x, y) \mapsto (x, y + x^2)$, under $(x, y) \mapsto (x^2 - y^2, 2xy)$, and under two maps of your own. Choose the nets so that something can be seen, and write down the derivative at a few points.
+    2. At which points do the small squares become nearly squares again? At which points do they keep nearly their area? At which points does the picture collapse? Say each time what this means for the derivative, and for the four partial derivatives.
+    3. Find a map, not linear, that keeps the area of every small square. Find another one that takes small squares nearly to squares at every point of an open set. Is there one that does both and is not a movement of the plane? Say what you can prove, and what you only suspect.
+    4. A map of the earth is such a net. Look at two maps of the world with their lines of latitude and longitude. Which of the two properties has each of them? How can you see this without a formula?
+  good:
+    - "The pictures come from calculated points, and the size of the small squares is stated."
+    - "Each property in the second part is given as a condition on the derivative, and the condition is proved."
+    - "\"Nearly\" is explained: compared with what is the error small?"
+    - "What is proved and what is only suspected is kept apart."
+  note: |-
+    What does a linear map do to the two sides of a square, if it takes this square to a square? There are two cases, one of which turns the square over.
+
+    You may look up the words *conformal* and *equal-area* in an atlas afterwards.
+  why: |-
+    *Many properties of a map are properties of its derivative at each point.* One such property, asked of every point at once, can be much stronger than it looks.
+- id: matrix-root
+  title: A square root by small corrections
+  question: |-
+    One finds $\sqrt2$ by correcting a guess $x$ again and again: replace $x^2 = 2$ near the guess by the linear equation $x^2 + 2xh = 2$, and solve it for $h$. Can one find a square root of a matrix in the same way?
+
+    1. Let $A$ be a square matrix and $X$ a guess for a root. Which equation must the correction $H$ satisfy? When has it exactly one solution? Begin with a diagonal $X$.
+    2. Try it by hand or with a computer for some matrices with two rows, from different first guesses. Record how the error $X^2 - A$ shrinks from step to step. What do you observe, and can you explain it?
+    3. Begin with a multiple of $1$. Show that then all guesses commute with $A$, as long as the method does not stop. How does this simplify the equation?
+    4. A matrix can have no root, two, four, or infinitely many. Find examples. What does the method do in each case?
+    5. Do the same for the inverse of a matrix: find a correction for a guess $X$ of $A^{-1}$ that needs no division at all.
+  good:
+    - "The equation for the correction keeps the order of the factors."
+    - "The first part says for which diagonal guesses the equation can fail to have exactly one solution, with a proof."
+    - "The table of errors is explained by the term that was left out."
+    - "The examples in the fourth part are checked by multiplying."
+  note: |-
+    What is left of $(X + H)^2 - A$, if $H$ satisfies the linear equation? For the fifth part write $f(X) = X^{-1} - A$, and use what you know about its derivative.
+  why: |-
+    *A hard equation, replaced again and again by a linear one.* It is the best linear approximation that makes this work, and it tells where it cannot work.
+- id: interaction
+  title: Do two causes act together?
+  question: |-
+    A table shows how a result depends on two things: the price on the age and the distance, the harvest on water and light, the time for a way on the day and the hour. Do the two causes act each for itself, or together?
+
+    1. Let a table be a sum $p(\text{row}) + q(\text{column})$. How can one see this from the table alone? Prove that your test is right in both directions. How many of the small sums over four corners must one check?
+    2. Do the same for tables that are products $p(\text{row}) \cdot q(\text{column})$ with positive numbers. Can one change one kind into the other?
+    3. Find two real tables, for example of prices, and test them. If the test fails, find the table of the form $p + q$ that you consider the best, and say in which sense.
+    4. Now let there be three causes, so a table in the form of a box. Which sum over eight corners says that nothing depends on all three together? What does its vanishing mean for the form of the table?
+    5. What becomes of all this if the table becomes a function of two or three numbers with continuous derivatives of every order?
+  good:
+    - "The first part has a proof in both directions."
+    - "For the real tables the source is named, and the rounding of the numbers is taken into account."
+    - "In the third part the sense of \"best\" is stated before the calculation."
+    - "The fifth part says which derivative replaces which sum, and why."
+  note: |-
+    Take the first row and the first column as given. Which entries can you calculate from them, if every sum over four corners is $0$?
+
+    You may look up *interaction* in a book on statistics afterwards.
+  why: |-
+    *The change of a change.* The mixed second derivative is the small form of a question that is asked wherever something depends on two causes.

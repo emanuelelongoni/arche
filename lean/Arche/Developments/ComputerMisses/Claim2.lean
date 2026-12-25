@@ -6,8 +6,7 @@ set_option autoImplicit false
 namespace Arche.Developments.ComputerMisses.Claim2
 
 /-!
-Certificate for the claim `m2` of `dev.cat.adjunction.equivalence.what-a-computer-misses`, stated at "The smallest
-example is this". `C ≌ D` is an equivalence of categories: two functors, and natural isomorphisms from the ways
+Certificate for the claim `m2` of `dev.cat.adjunction.equivalence.what-a-computer-misses`, stated at "A small example shows how far this can go". `C ≌ D` is an equivalence of categories: two functors, and natural isomorphisms from the ways
 there and back to the identity functors.
 -/
 

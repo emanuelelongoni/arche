@@ -190,7 +190,7 @@ For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. It is kn
 :::pause
 We have always said "finite". Where did we use it in this last part?
 +++
-We divided by $|G|$. For infinite groups the equation has no meaning. We used it again when we said that there are only finitely many ways to fill a multiplication table. And for infinite groups the number of classes tells nothing about the order: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
+We divided by $|G|$. For infinite groups the equation has no meaning. We used it again when we said that there are only finitely many ways to fill a multiplication table. And without the word "finite" the number of classes gives no bound for the order: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
 :::
 
 ::drills read-the-equation

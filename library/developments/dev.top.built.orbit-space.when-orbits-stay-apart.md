@@ -186,5 +186,5 @@ Let $C$ be a closed subset of the plane, and let $z_1^2, z_2^2, \dots$ with $z_n
 
 Now let $B$ be a closed set of orbits, and $C$ the set of the points in these orbits. It is closed, and $h(B) = f(C)$ is closed. So $h$ is a continuous bijection that carries closed sets to closed sets, and it is a homeomorphism.
 
-A sheet of paper shows it: cut the plane along a line through the origin, keep one half, and glue the two halves of its border to each other. You get a cone, and a cone over a disc can be projected straight down onto the plane.
+A sheet of paper shows it: cut the plane along a line through the origin, keep one half, and glue the two halves of its border to each other. You get a cone that widens without end, and it can be projected straight down onto the whole plane.
 :::

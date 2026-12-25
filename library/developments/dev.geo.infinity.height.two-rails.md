@@ -33,7 +33,7 @@ Let the eye be the zero of a space with three coordinates $(h, x, y)$. The first
 A line through the eye consists of the multiples of a vector $(h, x, y) \neq 0$. There are two kinds.
 
 - If $h \neq 0$, exactly one multiple has the height $1$, namely $(1, \frac xh, \frac yh)$. The line meets the ground in exactly one point.
-- If $h = 0$, all multiples have the height $0$. The line is parallel to the ground and never meets it. On the glass these lines make the horizon.
+- If $h = 0$, all multiples have the height $0$. The line is parallel to the ground and never meets it. On the glass these lines make the horizon. Only the one that runs from left to right, parallel to the glass, does not reach it.
 
 The rails are the lines $x = -1$ and $x = 1$ on the ground. Take a point $(1, 1, y)$ on the right one, far away. The line through the eye and this point goes through the glass in $(\frac1y, \frac1y, 1)$. If $y$ grows, this comes as near as we like to $(0, 0, 1)$. The left rail gives $(\frac1y, -\frac1y, 1)$, which comes near to $(0, 0, 1)$ as well.
 
@@ -49,7 +49,7 @@ We now take the lines through zero themselves as the points of a new space. A po
 Let $W$ be a vector space over a field $K$. The *projective space* $\mathbb P(W)$ is the set of all subspaces of $W$ of dimension $1$. They are called its *points*. If $W$ has the dimension $n + 1$, then $\mathbb P(W)$ has the *dimension* $n$. For a subspace $U$ of $W$ the points that lie in $U$ form a *flat* $\mathbb P(U)$. It is a *line* if $\dim U = 2$.
 :::
 
-A point is given by a vector $w \neq 0$, and $w$ and $\lambda w$ with $\lambda \neq 0$ give the same point. So the projective space is a [quotient][^quotient]: the vectors different from zero, up to a factor. For $W = K^3$ one writes $[h : x : y]$ for the point of the vector $(h, x, y)$. Then $[2 : 6 : 4] = [1 : 3 : 2]$, and this is the point of the ground with $x = 3$ and $y = 2$.
+A point is given by a vector $w \neq 0$, and $w$ and $\lambda w$ with $\lambda \neq 0$ give the same point. So the projective space is a [quotient][^quotient]: the vectors different from zero, up to a factor. For $W = K^3$ one writes $[h : x : y]$ for the point of the vector $(h, x, y)$. Over the real numbers, for example, $[2 : 6 : 4] = [1 : 3 : 2]$, and this is the point of the ground with $x = 3$ and $y = 2$.
 
 [^quotient]: To forget a difference on purpose, here the factor in front of a vector and its sign, is what a quotient does. What is left can still be calculated with, as long as every rule respects the factor.
 

@@ -1,0 +1,266 @@
+owner: top.limits.continuity
+piles:
+- name: room
+  title: Does it leave room?
+  show: 3
+  note: '*Take a point of the set, and then the worst one.* Ask what lies around it. One point without room is enough to
+    spoil the whole set.'
+  items:
+  - id: top.limits.continuity/open-on-the-line
+    marks: {purpose: open-or-not, capability: recognise, about: [top.limits.continuity], needs: [real-numbers], world: R,
+      load: 2, belief: 'A set is open when it is large, or when its points lie close together.'}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers are open, in the usual sense that with each number they contain all numbers
+      near it?
+    options:
+    - the $x$ with $x^2 < 2$
+    - the fractions
+    - the $x$ that are not whole numbers
+    - the empty set
+    - the $x$ with $0 \le x < 1$
+    notes:
+    - ''
+    - Add $\sqrt2/n$ to a fraction, with a large whole number $n$. The result is as near to the fraction as you like, and
+      it is no fraction.
+    - ''
+    - ''
+    - The point $0$ has no room on its left.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Between $-\sqrt2$ and $\sqrt2$ every number has room, and so has every number between two neighbouring
+      whole numbers. The empty set has no point that lacks room. But next to every fraction, as near as one likes, there
+      are numbers that are not fractions.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.open_on_the_line
+      scope: 'For the usual open sets of the real line, the three keyed sets are open, and the fractions and the x with
+        0 ≤ x < 1 are not. Also proved: the first set is the interval from −√2 to √2, as near to each fraction q as one
+        likes there is a number q + √2/n that is not a fraction, and 0 has no room on its left.'
+  - id: top.limits.continuity/strings
+    marks: {purpose: open-or-not, capability: recognise, about: [top.limits.continuity], needs: [], world: strings, load: 2,
+      belief: A statement is open when it is simple.}
+    form: choice
+    many: true
+    question: The points are the endless strings of $0$ and $1$. Call a set of strings open if for each string in it some
+      finite beginning already guarantees that one is in the set. Which of these are open?
+    options:
+    - somewhere there is a $1$
+    - nowhere is there a $1$
+    - the third sign is $1$
+    - there are infinitely many $1$
+    notes:
+    - ''
+    - ''
+    - ''
+    - However much you have seen, the rest may be all $0$.
+    answer:
+    - 0
+    - 2
+    explanation: If a $1$ occurs, then the beginning up to this $1$ guarantees it. The third sign is settled by the first
+      three. But the string of zeros never tells you, at any stage, that no $1$ will come. And no beginning guarantees infinitely
+      many.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.strings
+      scope: With open sets of strings defined by finite beginnings as in the drill, “somewhere there is a 1” and “the third
+        sign is 1” are open, and the other two sets are not. Every beginning of the string of zeros can be continued with
+        a 1, and every beginning of any string can be continued with zeros only.
+  - id: top.limits.continuity/three-points
+    marks: {purpose: open-or-not, capability: apply, about: [top.limits.continuity], needs: [], world: finite, load: 3}
+    form: numbers
+    question: A topology on $\lbrace 1, 2, 3 \rbrace$ is to be chosen in which $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$
+      are open.
+    rows:
+    - Number of such topologies
+    answer:
+    - 4
+    explanation: The empty set, $\lbrace 1 \rbrace$, $\lbrace 2 \rbrace$, $\lbrace 1, 2 \rbrace$ and the whole set are open
+      in any case, and they are already a topology. One may add $\lbrace 1, 3 \rbrace$ alone, or $\lbrace 2, 3 \rbrace$
+      alone. With both, their intersection $\lbrace 3 \rbrace$ is open too, and then all sets are. So there are four.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.three_points
+      scope: There are exactly four topologies on three points in which {1} and {2} are open, and their families of open
+        sets are the four that the explanation describes. If {1, 3} and {2, 3} are both open, then {3} is open and so is
+        every subset. The points 1, 2, 3 are written 0, 1, 2.
+- name: back
+  title: Pull it back
+  show: 4
+  note: '*Begin with the open set at the end.* Which points go into it? Look for the answer as a set, and only then ask
+    whether this set is open.'
+  items:
+  - id: top.limits.continuity/one-value
+    marks: {purpose: pull-back, capability: apply, about: [top.limits.continuity], needs: [], world: any, load: 1, belief: Continuity
+        always depends on what the open sets are.}
+    form: yesno
+    question: 'Let $X$ and $Y$ be spaces, with any topologies. A map $f : X \to Y$ sends all points to one and the same
+      point. Must it be continuous?'
+    answer: true
+    explanation: Let $V$ be open in $Y$. If the one value lies in $V$, then $f^{-1}(V) = X$. If not, $f^{-1}(V)$ is empty.
+      Both are open in every topology, for the empty set and the whole set always are.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.one_value
+      scope: For all spaces X and Y, a map that sends all points to one point is continuous. The inverse image of a set
+        is X if the set contains this point, and empty if not.
+  - id: top.limits.continuity/all-maps
+    marks: {purpose: pull-back, capability: explain, about: [top.limits.continuity], needs: [], world: any, load: 2, belief: Few
+        open sets make maps out of a space easy.}
+    form: choice
+    question: Let $X$ be a space. Which condition is necessary and sufficient for *every* map from $X$ to *every* space
+      to be continuous?
+    options:
+    - Every subset of $X$ is open
+    - Only $\varnothing$ and $X$ are open
+    - $X$ is finite
+    - The open sets of $X$ come from a distance
+    notes:
+    - ''
+    - That makes every map *into* $X$ continuous.
+    - The set $\lbrace 0, 1 \rbrace$ can carry the topology with only two open sets. Then the map to the same set with all
+      subsets open, which sends each point to itself, is not continuous.
+    - The real line has a distance, and there are maps with jumps.
+    answer: 0
+    explanation: If all subsets are open, then all inverse images are open. Conversely let $Y$ be the set $X$ with every
+      subset open, and send each point to itself. If this map is continuous, then every subset of $X$ is open.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.all_maps
+      scope: For every space X, every map from X to every space is continuous exactly when every subset of X is open. The
+        other three conditions are each shown not to be sufficient, by the examples in the notes, and the two about few
+        open sets and finiteness not to be necessary either; coming from a distance is necessary. If only the empty set
+        and X are open, every map into X is continuous.
+  - id: top.limits.continuity/half-lines
+    marks: {purpose: pull-back, capability: explain, about: [top.limits.continuity], needs: [real-numbers], world: R, load: 2,
+      belief: One has to test all open sets.}
+    form: yesno
+    question: A map $f$ from a space $X$ to $\mathbb R$ is given. For every real number $c$ the points with $f(x) < c$ form
+      an open set, and so do the points with $f(x) > c$. Must $f$ be continuous?
+    answer: true
+    explanation: The points with $a < f(x) < b$ are the intersection of two of these sets. Every open set of real numbers
+      is a union of open intervals. So its inverse image is a union of open sets.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.half_lines
+      scope: 'For every space X and every map f from X to the real numbers, f is continuous if the points with f(x) < c
+        and those with f(x) > c form open sets for every c. The two steps of the explanation are proved as well: the points
+        with a < f(x) < b are the intersection of two such sets, and every open set of real numbers is a union of open intervals.'
+  - id: top.limits.continuity/two-maps
+    marks: {purpose: find-the-hypothesis, capability: explain, about: [top.limits.continuity], needs: [], world: any, load: 2,
+      belief: Two different points can always be separated by open sets.}
+    form: fault
+    question: Let $f$ and $g$ be continuous maps from a space $X$ to a space $Y$. Somebody proves that the set $U$ of all
+      $x$ with $f(x) \ne g(x)$ is open. Which is the first line that does not follow?
+    lines:
+    - Let $x$ be in $U$, so that $f(x) \ne g(x)$.
+    - There are open sets $V$ around $f(x)$ and $W$ around $g(x)$ without a common point.
+    - Then $f^{-1}(V)$ and $g^{-1}(W)$ are open, and $x$ lies in both.
+    - At a point $z$ in both sets, $f(z)$ is in $V$ and $g(z)$ is in $W$. So $f(z) \ne g(z)$.
+    - So $f^{-1}(V) \cap g^{-1}(W)$ is an open set that contains $x$ and lies in $U$. As this can be done for each $x$ in
+      $U$, the set $U$ is a union of open sets.
+    answer: 1
+    explanation: In some spaces two different points have no such open sets, for instance if only $\varnothing$ and $Y$
+      are open. The rest is right. So the statement holds if any two different points of $Y$ lie in disjoint open sets.
+      Such a space is called a *Hausdorff* space.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.two_maps
+      scope: The second line fails for any two points of a space in which only the empty set and the whole are open, and
+        there are continuous f and g for which the set U is not open. The later lines are proved from the second in every
+        space, and the statement is proved when any two different points of Y lie in disjoint open sets. That the first
+        line only names a point is left to the reader.
+- name: words
+  title: Which way round?
+  show: 3
+  note: '*Forwards or backwards, more or fewer.* These are the two places where one slips. Try each sentence on a set where
+    everything is open, and on one where almost nothing is.'
+  items:
+  - id: top.limits.continuity/finer
+    marks: {purpose: which-way, capability: apply, about: [top.limits.continuity], needs: [], world: any, load: 1, belief: A
+        map to the space with more open sets is the easier one.}
+    form: choice
+    question: One set $X$ carries two topologies, $\mathcal A$ and $\mathcal B$. Take the map from $X$ with $\mathcal A$
+      to $X$ with $\mathcal B$ that sends each point to itself. Which condition is necessary and sufficient for it to be
+      continuous?
+    options:
+    - Every set that is open in $\mathcal A$ is open in $\mathcal B$
+    - Every set that is open in $\mathcal B$ is open in $\mathcal A$
+    - It is always continuous, because nothing moves
+    - The two topologies are equal
+    notes:
+    - That is the condition for the way back.
+    - ''
+    - Points do not move, but what counts as near changes.
+    - Then it is continuous, but this is more than is needed.
+    answer: 1
+    explanation: The inverse image of a set $V$ is $V$ itself. It has to be open in $\mathcal A$ whenever it is open in
+      $\mathcal B$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.finer
+      scope: For any two topologies on any set X, the map that sends each point to itself is continuous exactly when every
+        set open in the second is open in the first, and the opposite condition belongs to the way back. Topologies on two
+        points show that the opposite condition is neither sufficient nor necessary, that the map is not always continuous,
+        and that the topologies need not be equal.
+  - id: top.limits.continuity/around-the-circle
+    marks: {purpose: which-way, capability: explain, about: [top.limits.continuity], needs: [real-numbers], world: circle,
+      load: 2, belief: The inverse of a continuous map is continuous.}
+    form: yesno
+    question: Let $f$ send each $t$ with $0 \le t < 1$ to the point of the circle that one reaches from a fixed point after
+      the part $t$ of a full turn. It is continuous, one to one and onto. Is the inverse map continuous?
+    answer: false
+    explanation: 'Go a little less than a full turn. On the circle you are next to the starting point, but the inverse map
+      gives a number near $1$, far away from $0$. In open sets: the $t$ with $0 \le t < \tfrac12$ are open in the set of
+      all $t$ with $0 \le t < 1$, for within this set there is nothing on the left of $0$. The points that they reach form
+      no open set of the circle, for the starting point has no room on one side.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.around_the_circle
+      scope: For any starting point and either direction of turning, the map is continuous, one to one and onto, and its
+        inverse is not continuous. The t < 1/2 are open among the t with 0 ≤ t < 1, but the points that they reach form
+        no open set, since just behind the starting point there are none of them. As t goes to 1, the point reached goes
+        to the starting point.
+  - id: top.limits.continuity/leave-out-finitely-many
+    marks: {purpose: which-way, capability: apply, about: [top.limits.continuity], needs: [real-numbers], world: R, load: 3,
+      belief: Continuity is a property of a formula.}
+    form: choice
+    many: true
+    question: On $\mathbb R$ call a set open if it is empty or leaves out only finitely many numbers. Which of these maps
+      $\mathbb R \to \mathbb R$ are continuous for this topology on both sides?
+    options:
+    - $x \mapsto x^2$
+    - the map with $x \mapsto x$ for $x \ne 0, 1$ that exchanges $0$ and $1$
+    - $x \mapsto \sin x$
+    - $x \mapsto 5$
+    notes:
+    - ''
+    - ''
+    - The set of all numbers except $0$ is open. The $x$ with $\sin x \ne 0$ leave out infinitely many numbers.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A set that is open and not empty leaves out finitely many values. Its inverse image leaves out all $x$
+      that have one of these values. So a map is continuous if each value is taken only finitely often, whatever jumps it
+      makes. And a map with a single value is always continuous. The sine is $0$ at infinitely many numbers, and not everywhere.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ContinuousMaps.lean
+      declaration: Arche.Drills.Items.ContinuousMaps.leave_out_finitely_many
+      scope: With the open sets of the drill, which are shown to form a topology, the square, the exchange of 0 and 1 and
+        the constant map are continuous, and the sine is not. In general a map is continuous if it takes each value only
+        finitely often, or if it has a single value. The x with sin x ≠ 0 leave out infinitely many numbers, and there are
+        such x.

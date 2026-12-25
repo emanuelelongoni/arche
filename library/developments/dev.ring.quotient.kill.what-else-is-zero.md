@@ -191,7 +191,7 @@ Let $I$ and $J$ be ideals of $R$.
 The same holds for any number of ideals, also for infinitely many.
 :::
 
-For two ideals the second is easily described. It is $I + J$, the set of all sums $a + b$ with $a$ in $I$ and $b$ in $J$. For these sums form an ideal, since $r(a + b) = ra + rb$ and $(a + b)r = ar + br$. It contains $I$ and $J$, since $a = a + 0$ and $b = 0 + b$. And every ideal that contains both $I$ and $J$ contains these sums.
+For two ideals the second is easily described. It is $I + J$, the set of all sums $a + b$ with $a$ in $I$ and $b$ in $J$. For these sums form an ideal, since $(a + b) - (a' + b') = (a - a') + (b - b')$, $r(a + b) = ra + rb$ and $(a + b)r = ar + br$. It contains $I$ and $J$, since $a = a + 0$ and $b = 0 + b$. And every ideal that contains both $I$ and $J$ contains these sums.
 
 :::atom ring.ideals.principal-sum | One generator at a time
 For elements $x_1, \dots, x_n$ of a ring,

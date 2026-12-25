@@ -25,24 +25,19 @@ source:
 cited_uses:
 - atom: grp.extensions.character
   citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
-    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
-    [[tech.take-inner-products-with-the-irreducible-characters]].'
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
 - atom: grp.extensions.character-determines-representation
   citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
-    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
-    [[tech.take-inner-products-with-the-irreducible-characters]].'
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
 - atom: grp.extensions.fixed-space-dimension
   citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
-    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
-    [[tech.take-inner-products-with-the-irreducible-characters]].'
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
 - atom: grp.extensions.linear-representation
   citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
-    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
-    [[tech.take-inner-products-with-the-irreducible-characters]].'
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
 - atom: tech.take-inner-products-with-the-irreducible-characters
   citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
-    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
-    [[tech.take-inner-products-with-the-irreducible-characters]].'
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
 proves: grp.extensions.permutation-character
 scope_review: reconciled
 references:
@@ -54,8 +49,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
-    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
-    [[tech.take-inner-products-with-the-irreducible-characters]].'
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].'
   packaging:
   - Direct.
 requires:
@@ -64,12 +58,21 @@ requires:
   reason: Read the permutation action on basis vectors and its specialisation to the regular action.
 - atom: grp.extensions.fixed-space-dimension
   capability: apply
-  reason: Identify the average number of fixed points with the dimension of the space of vectors constant on
-    orbits.
+  reason: Identify the average number of fixed points with the dimension of the space of vectors constant on orbits.
 - atom: grp.extensions.character-basic-properties
   capability: apply
   reason: Subtract the trivial character for the coordinate-sum-zero summand and read degrees at the identity.
 - atom: grp.extensions.character-determines-representation
   capability: apply
-  reason: Compute regular multiplicities as inner products and expand the regular character in irreducible
-    characters.
+  reason: Compute regular multiplicities as inner products and expand the regular character in irreducible characters.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/PermutationCharacter.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.PermutationCharacter.permutation_character
+  scope: 'All four parts for a finite group acting on a finite set: the character counts fixed points, the fixed
+    vectors are those constant on orbits and their dimension is the number of orbits and the average of the character,
+    the splitting into L and S with the character of S, the values of the regular character, the multiplicities,
+    and the two formulas for a complete list of irreducible representations, together with the existence of such
+    a list. The proof follows the text and takes the dimension of the fixed space and the multiplicities as inner
+    products from the certificates of those statements. The representation is written on the functions from X to
+    the complex numbers, and the fixed vectors are identified with the functions on the set of orbits, which is
+    the basis of orbit sums.'

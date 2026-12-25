@@ -125,20 +125,30 @@
 - id: m8
   place: Problem "Is there a place for the camera?"
   claim: >-
-    As in the solution. Part 1: let f be given by a real invertible 3x3 matrix, height first, and not affine; there are orthonormal coordinate changes (rigid motions,
-    reflections allowed) in both planes after which f is (s, t) -> (p s/t, q/t) with p, q > 0. Part 2: e, m, m' in Euclidean R^3 of length 1, m and m' orthogonal
-    to e, linearly independent; the maps (s,t) -> s e + t m + (q/p) m' and (s',t') -> s' e + t' m' + p m are isometries onto planes that do not contain 0, and for
-    t not 0 the image of (s', t') = (ps/t, q/t) is p/t times the image of (s,t); no other point of the second plane lies on this line through 0. Part 3: for each
-    angle strictly between 0 and pi there are such m, m' with this angle, so infinitely many positions.
+    As in the solution. Part 1: let f be given by a real invertible 3x3 matrix, height first, and not affine; there are orthonormal coordinate changes (rigid
+    motions, reflections allowed) in both planes after which f is (s, t) -> (p s/t, q/t) with p, q > 0. Part 2: e, m, m' in Euclidean R^3 of length 1, m
+    and m' orthogonal to e, linearly independent; the maps (s,t) -> s e + t m + (q/p) m' and (s',t') -> s' e + t' m' + p m are isometries onto planes that
+    do not contain 0, and for t not 0 the image of (s', t') = (ps/t, q/t) is p/t times the image of (s,t); no other point of the second plane lies on this
+    line through 0. Part 3: for each angle strictly between 0 and pi there are such m, m' with this angle, so infinitely many positions. With the painting
+    in this place and the lens at 0 there are exactly two places for the photograph: a map that puts it isometrically into space, so that for all (s, t)
+    with t not 0 the place of (s, t), the place of its picture (ps/t, q/t) and 0 are on one line, is (s', t') -> s' e + t' m' + p m or its negative, and
+    both are such maps. Parts 1 and 2 together: for every f as in part 1 and every angle strictly between 0 and pi, the two planes can be put isometrically
+    into space, with this angle and without containing 0, so that f is the central projection from 0. For every rectangle (0,0), (r,0), (r,h), (0,h) with
+    r, h > 0 there is a projective map that sends its corners, in this order, to A' = (0,0), B' = (40,10), C' = (40,40), D' = (0,60); no such map is affine;
+    so for every rectangle and every such angle there is a place for the camera.
   lean:
     path: lean/Arche/Developments/BoatInThePainting/Claim8.lean
     declaration: Arche.Developments.BoatInThePainting.Claim8.certificate
-    scope: 'All parts of the claim. New coordinates at right angles are a zero point and an orthonormal basis of the plane, and the formula of part 1 is also proved
-      for the points at infinity. That there are infinitely many positions is shown in this way: different angles give different distances of the lens from the point
-      (0, 1) of the painting. Parts 1 and 2 are two separate statements, and that they fit together for the given map f is not stated as a theorem of its own.'
+    scope: 'All parts of the claim. New coordinates at right angles are a zero point and an orthonormal basis of the plane, and the formula of part 1 is
+      also proved for the points at infinity. That there are infinitely many positions is shown in this way: different angles give different distances of
+      the lens from the point (0, 1) of the painting. Parts 1 and 2 are joined in one statement: y is the picture of x if and only if the place of y lies
+      on the line through 0 and the place of x, for all points x, y of the two planes; the points at infinity are not in this statement. The two places
+      of the photograph are counted for a fixed place of the painting, as in part 2, and every isometric map is admitted, not only those that are given
+      by a formula. Which of the two places has the film behind the lens is not stated. That the map of a rectangle to the four corners is unique is claim
+      m2.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

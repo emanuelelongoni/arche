@@ -1,0 +1,54 @@
+id: x.top.orbits.equation-of-degree-eight.solution
+kind: solution
+cluster: top-orbits
+status: draft
+title: Solve it on the circle
+gist: On the circle the equation says that eight times an angle is the angle itself or its mirror image.
+body: |-
+  *Answer*
+
+  The solutions are $\cos\frac{2\pi k}7$ for $k=0,1,2,3$ and $\cos\frac{2\pi k}9$ for $k=1,2,3,4$. The fixed points are $1$ and $\cos\frac{2\pi}3=-\frac12$. The others form the cycles $\cos\frac{2\pi}7\to\cos\frac{4\pi}7\to\cos\frac{6\pi}7$ and $\cos\frac{2\pi}9\to\cos\frac{4\pi}9\to\cos\frac{8\pi}9$.
+
+  *The argument*
+
+  *Step 1.* We have $h(D(x))=c(h(x))$ for all $x$. This is the formula $\cos2\varphi=2\cos^2\varphi-1$ for $\varphi=2\pi x$. The values of $h$ lie in $[-1,1]$, and $c$ maps this interval to itself.
+
+  *Step 2.* If $8x\equiv x$ or $8x\equiv-x$ modulo $1$, then $t=\cos2\pi x$ is a solution. By Step 1 $c^3(t)=\cos(2\pi\cdot8x)$, and this is $\cos2\pi x$ in both cases. The first condition says that $x=\frac k7$ and the second that $x=\frac k9$ with an integer $k$.
+
+  *Step 3.* The eight numbers $\cos\frac{2\pi k}7$ for $0\le k\le3$ and $\cos\frac{2\pi k}9$ for $1\le k\le4$ are different, and they are all solutions. The angles lie between $0$ and $\pi$, where the cosine is injective. The fractions $0,\frac17,\frac27,\frac37,\frac19,\frac29,\frac39,\frac49$ are different. The equation $c^3(t)-t=0$ has the degree $8$, so it has at most $8$ real solutions.
+
+  *Step 4.* The fixed points are $1$ and $-\frac12$, and the other six solutions form two cycles of the length $3$. The equation $2t^2-1=t$ has the solutions $1$ and $-\frac12$, and $-\frac12=\cos\frac{2\pi\cdot3}9$. Every other solution is back after three steps and is not fixed, so its least period is $3$. On the circle $\frac17\mapsto\frac27\mapsto\frac47$, and $\cos\frac{8\pi}7=\cos\frac{6\pi}7$. In the same way $\frac19\mapsto\frac29\mapsto\frac49\mapsto\frac89$, and $\cos\frac{16\pi}9=\cos\frac{2\pi}9$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.orbits.equation-of-degree-eight
+requires:
+- atom: top.orbits.map-of-systems
+  capability: apply
+  reason: Three steps of $c$ become three doublings.
+- atom: top.orbits.what-maps-keep
+  capability: apply
+  reason: The period of the image divides the period of the point.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $h(D(x))=c(h(x))$ for all $x$.
+- id: s2
+  output: If $8x\equiv x$ or $8x\equiv-x$ modulo $1$, then $t=\cos2\pi x$ is a solution.
+- id: s3
+  output: The eight numbers $\cos\frac{2\pi k}7$ for $0\le k\le3$ and $\cos\frac{2\pi k}9$ for $1\le k\le4$ are
+    different, and they are all solutions.
+- id: s4
+  output: The fixed points are $1$ and $-\frac12$, and the other six solutions form two cycles of the length $3$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/DegreeEight.lean
+  declaration: Arche.Lessons.Next.N14Orbits.DegreeEight.degree_eight
+  scope: 'Parts (a), (b), (c): cos 2πx is a continuous map of systems from the doubling of ℝ/ℤ to c on [-1,1] (c
+    is a map of ℝ that is shown to keep [-1,1]); the polynomial has degree 8 and its real solutions are exactly
+    the eight stated different numbers; the fixed points are 1 and cos(2π/3) = -1/2, and the other six solutions
+    have the least period 3 and form the two stated cycles. It follows the four steps of the prose.'

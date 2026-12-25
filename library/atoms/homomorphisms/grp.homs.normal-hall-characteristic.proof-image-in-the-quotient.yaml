@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B: squeeze the order of the image of a subgroup.**
+  **Proof: squeeze the order of the image of a subgroup.**
 
   *Idea.* For a subgroup $K$ of order dividing $m$, its image $KH/H$ in $G/H$ has order dividing $\lvert K \rvert$ (it is a quotient of $K$) and dividing $n$ (it is a subgroup of $G/H$); so it is trivial.
 
@@ -11,9 +11,9 @@ body: |-
 
   $$KH/H \cong K/(K \cap H) .$$
 
-  So $\lvert KH/H \rvert$ divides $\lvert K \rvert$, which divides $m$. Also $KH/H$ is a subgroup of $G/H$, so its order divides $n$ ([[grp.cosets.lagrange]]). As $\gcd(m, n) = 1$, $\lvert KH/H \rvert = 1$, so $KH = H$ and $K \subseteq H$. This is part 2, and the case $\lvert K \rvert = m$ gives $K = H$ as in Proof A.
+  So $\lvert KH/H \rvert$ divides $\lvert K \rvert$, which divides $m$. Also $KH/H$ is a subgroup of $G/H$, so its order divides $n$ ([[grp.cosets.lagrange]]). As $\gcd(m, n) = 1$, $\lvert KH/H \rvert = 1$, so $KH = H$ and $K \subseteq H$. This is part 2, and the case $\lvert K \rvert = m$ gives $K = H$ as in the coset-order proof.
 
-  Part 1 follows: if $g^m = e$ then $\langle g \rangle$ has order dividing $m$, so $\langle g \rangle \subseteq H$ by part 2; and every element of $H$ has $h^m = e$ by Lagrange's theorem. Part 3 follows from part 2 as in Proof A. $\blacksquare$
+  Part 1 follows: if $g^m = e$ then $\langle g \rangle$ has order dividing $m$, so $\langle g \rangle \subseteq H$ by part 2; and every element of $H$ has $h^m = e$ by Lagrange's theorem. Part 3 follows from part 2 as in the coset-order proof. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
   first: 353

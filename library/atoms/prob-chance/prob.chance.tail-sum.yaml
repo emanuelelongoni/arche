@@ -1,0 +1,17 @@
+id: prob.chance.tail-sum
+kind: statement
+cluster: prob-chance
+status: draft
+title: The mean of a waiting time
+gist: The mean of a whole number is the sum of the chances that it reaches one, two, three and so on.
+body: |-
+  Let $N$ be a random variable with values in $\{0,1,2,\ldots\}$ on a countable probability space. Then
+  $$E(N)=\sum_{n=1}^\infty P(N\ge n)=\sum_{n=0}^\infty P(N>n)\in[0,\infty].$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: Expectations on a countable space may be infinite.

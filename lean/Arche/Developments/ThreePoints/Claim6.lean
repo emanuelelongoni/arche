@@ -172,6 +172,33 @@ theorem medians {V X : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V X]
   refine ⟨f G, ?_, ?_, ?_⟩ <;> rw [← image_median hf] <;> refine Set.mem_image_of_mem f ?_
   exacts [(flip_common₀ h2 h3).2, h2, h3]
 
+/-- In the triangle with three equal sides each altitude is the median from the same corner. -/
+theorem altitudes₀ : altitude A₀ B₀ C₀ = median A₀ B₀ C₀ ∧
+    altitude B₀ C₀ A₀ = median B₀ C₀ A₀ ∧ altitude C₀ A₀ B₀ = median C₀ A₀ B₀ := by
+  have hs : √(3 : ℝ) * √3 = 3 := Real.mul_self_sqrt (by norm_num)
+  refine ⟨?_, ?_, ?_⟩ <;> ext ⟨x, y⟩
+  · rw [mem_median₀]
+    simp only [altitude, dot, A₀, B₀, C₀, Set.mem_ofPred_eq, Prod.fst_sub, Prod.snd_sub]
+    constructor <;> intro h <;> linarith
+  · simp only [altitude, dot, median, line, mid_coord, A₀, B₀, C₀, Set.mem_ofPred_eq,
+      Prod.fst_sub, Prod.snd_sub, vsub_eq_sub, vadd_eq_add, Prod.ext_iff, Prod.fst_add,
+      Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    constructor
+    · intro h
+      exact ⟨(x + 1) * (2 / 3), by ring, by linear_combination (√3 / 3) * h - (y / 3) * hs⟩
+    · rintro ⟨t, h1, h2⟩
+      rw [h1, h2]
+      linear_combination (t / 2) * hs
+  · simp only [altitude, dot, median, line, mid_coord, A₀, B₀, C₀, Set.mem_ofPred_eq,
+      Prod.fst_sub, Prod.snd_sub, vsub_eq_sub, vadd_eq_add, Prod.ext_iff, Prod.fst_add,
+      Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    constructor
+    · intro h
+      exact ⟨(1 - x) * (2 / 3), by ring, by linear_combination (-√3 / 3) * h - (y / 3) * hs⟩
+    · rintro ⟨t, h1, h2⟩
+      rw [h1, h2]
+      linear_combination (-t / 2) * hs
+
 /-- The claim `m6`. -/
 theorem certificate :
     -- affine maps with an inverse send lines to lines, over every field,
@@ -208,6 +235,11 @@ theorem certificate :
     (∀ (V X : Type*) [AddCommGroup V] [Module ℝ V] [AddTorsor V X], Module.finrank ℝ V = 2 →
       ∀ A B C : X, ¬ OnOneLine ℝ A B C →
         ∃ G, G ∈ median A B C ∧ G ∈ median B C A ∧ G ∈ median C A B) ∧
+    -- in the triangle with equal sides the three altitudes are the same lines as the three medians,
+    (altitude A₀ B₀ C₀ = median A₀ B₀ C₀ ∧ altitude B₀ C₀ A₀ = median B₀ C₀ A₀ ∧
+      altitude C₀ A₀ B₀ = median C₀ A₀ B₀) ∧
+    -- and so they have a common point
+    (∃ G, G ∈ altitude A₀ B₀ C₀ ∧ G ∈ altitude B₀ C₀ A₀ ∧ G ∈ altitude C₀ A₀ B₀) ∧
     -- some affine map with an inverse sends the triangle with equal sides to a triangle such that
     -- the image of the altitude from `A₀` is none of the three altitudes
     (∃ f : ℝ × ℝ → ℝ × ℝ, IsAffine ℝ f ∧ Function.Bijective f ∧
@@ -220,7 +252,7 @@ theorem certificate :
     fun V W X Y _ _ _ _ _ _ f hf _ => map_mid hf, ⟨triangle₀, ?_, ?_, ?_⟩,
     ⟨flip_affine, fun p q => ?_, fun p => ?_, fixed_iff⟩, ⟨?_, flip_medians⟩,
     ⟨common₀, fun G => flip_common₀⟩, fun K V X _ _ _ _ hV A B C A' B' C' => unique_map hV,
-    fun V X _ _ _ _ A B C => medians, ?_⟩
+    fun V X _ _ _ _ A B C => medians, altitudes₀, ?_, ?_⟩
   · simp only [dot, A₀, B₀, Prod.fst_sub, Prod.snd_sub]
     linarith
   · norm_num [dot, B₀, C₀]
@@ -231,6 +263,8 @@ theorem certificate :
   · obtain ⟨hA, hB, hC⟩ := flip_corners
     rw [LinearMap.image_convexHull, Set.image_insert_eq, Set.image_pair, hA, hB, hC,
       Set.pair_comm]
+  · rw [altitudes₀.1, altitudes₀.2.1, altitudes₀.2.2]
+    exact medians triangle₀
   · -- the map `(x, y) ↦ (x + y, y)`
     let L : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ :=
       { toFun := fun p => (p.1 + p.2, p.2)

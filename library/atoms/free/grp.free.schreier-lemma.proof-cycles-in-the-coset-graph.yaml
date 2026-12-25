@@ -3,9 +3,9 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof C of Schreier's lemma: closed walks in the coset graph.**
+  **Proof of Schreier's lemma: closed walks in the coset graph.**
 
-  *Idea.* Draw the right cosets of $H$ as points and each generator as arrows between them. The elements of $H$ are the labels of the round trips from the coset $H$, and each arrow contributes one element $\gamma$. This is Proof A drawn as a picture.
+  *Idea.* Draw the right cosets of $H$ as points and each generator as arrows between them. The elements of $H$ are the labels of the round trips from the coset $H$, and each arrow contributes one element $\gamma$. This is the prefix-rewriting proof drawn as a picture.
 
   Form the *coset graph* of $H$ for $S$ (the graph of [[grp.free.coset-graph]], here for any group): its vertices are the right cosets of $H$, and for each vertex $v$ and each $s \in S$ there is an edge labelled $s$ from $v$ to $vs$, where $(Hg)s = Hgs$. Two different edges may join the same two vertices (for $A_3$ in $S_3$ with $S = \lbrace (1\,2), (2\,3) \rbrace$ both edges out of $H$ end at the other coset), so here a *walk* is a sequence of edges, each traversed forwards (from $v$ to $vs$) or backwards (from $vs$ to $v$), each starting where the previous one ends; its vertices are the points it passes through. A walk is read as a word: an edge labelled $s$ traversed forwards gives the letter $s$, traversed backwards the letter $s^{-1}$. By induction on the length, a walk from $Hp$ that reads the word $w_1 \cdots w_r$ ends at $Hpw_1 \cdots w_r$: one more letter $w$ moves from $Hq$ to $Hqw$ along an edge, forwards if $w \in S$ and backwards if $w^{-1} \in S$. So the walks from $H$ back to $H$ read exactly the words whose value lies in $H$, and $H$ is the set of values of the labels of these closed walks.
 

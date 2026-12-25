@@ -32,5 +32,11 @@ annotations:
 requires:
 - atom: grp.permutations.cycle
   capability: apply
-  reason: Compare the shortened cycle followed or preceded by its inserting transposition with the original
-    cycle.
+  reason: Compare the shortened cycle followed or preceded by its inserting transposition with the original cycle.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Transpositions.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Transpositions.peelOffTheLastPoint
+  scope: 'For any type X and k ≥ 2 distinct points a_0,…,a_{k-1}: the cycle that sends each a_i to the next and
+    fixes the rest exists and equals (a_0 a_{k-1})⋯(a_0 a_1) and (a_0 a_1)⋯(a_{k-2} a_{k-1}). Induction on k from
+    the two one-step identities, inserting the last point by a transposition on the left or on the right, each checked
+    at every point as in the atom.'

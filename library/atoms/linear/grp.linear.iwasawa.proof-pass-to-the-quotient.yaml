@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of statement 1 of the criterion: look at $A$ from inside $G/N$.**
+  **Proof of statement 1 of the criterion: look at $A$ from inside $G/N$.**
 
   *Idea.* In $G/N$ the image of $G_x$ is everything, so the image of $A$ is a normal subgroup of $G/N$. A normal subgroup is its own only conjugate; so the hypothesis that the conjugates of $A$ generate $G$ says, in $G/N$, that the image of $A$ is the whole group ([[tech.work-in-a-quotient]]).
 
@@ -35,8 +35,7 @@ references:
 - tech.work-in-a-quotient
 annotations:
   uses_note:
-  - '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
-    [[grp.solvable.abelian-quotient-criterion]].'
+  - '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]], [[grp.solvable.abelian-quotient-criterion]].'
   packaging:
   - Direct.
 requires:
@@ -48,5 +47,14 @@ requires:
   reason: Show the point stabiliser surjects onto the quotient by that normal subgroup.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
-  reason: Put the derived subgroup inside the normal subgroup by showing the quotient is the image of a single
-    abelian group.
+  reason: Put the derived subgroup inside the normal subgroup by showing the quotient is the image of a single abelian
+    group.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Iwasawa.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Iwasawa.passToQuotient
+  scope: 'For a primitive action, A abelian and normal in G_x with conjugates generating G, and N normal in G: N
+    lies in the kernel, or G = NA and G'' ≤ N. Primitive (own structure in Shared.lean: at least two points, transitive,
+    and the blocks are exactly the singletons and the full set, a block being a nonempty B with each gB equal to
+    B or disjoint from it). The route of the atom inside G/N: the image of G_x is everything, the image of A is
+    normal, so all conjugates of A map into it and it is G/N. The second isomorphism theorem and the normality of
+    NA are not used, unlike in the other proof.'

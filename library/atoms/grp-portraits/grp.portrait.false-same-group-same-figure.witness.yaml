@@ -1,0 +1,43 @@
+id: grp.portrait.false-same-group-same-figure.witness
+kind: witness
+cluster: grp-portraits
+status: draft
+title: The pentagon and the star
+gist: The regular pentagon and the five-pointed star on its corners have no edge in common and the same ten permutations
+  of the corners.
+body: |-
+  *The two figures*
+
+  Number the corners of a regular pentagon by $\mathbb Z/5$. In the pentagon $x$ has the neighbours $x\pm1$. In the star $x$ has the neighbours $x\pm2$. The star passes through $0,2,4,1,3$ and back to $0$. The two figures have no edge in common, and together they contain all ten pairs of corners.
+
+  *One group*
+
+  By [[grp.portrait.star-polygons]] the permutations that preserve the one figure are the ten maps $x\mapsto\pm x+b$ modulo $5$, and the same maps preserve the other.
+
+  *Where the argument fails*
+
+  The group knows which pairs of corners can be carried to one another. The pairs fall into two orbits of five pairs, those at distance $1$ and those at distance $2$. A set of pairs that the group preserves is a union of orbits, and nothing in the group says which of the two orbits one has drawn. The relabelling $x\mapsto2x$ exchanges them and carries the group to itself.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.portrait.false-same-group-same-figure
+requires:
+- atom: grp.portrait.star-polygons
+  capability: apply
+  reason: Both figures have the group of the maps $x\mapsto\pm x+b$ modulo $5$.
+parts:
+- id: the-two-figures
+  title: The two figures
+- id: one-group
+  title: One group
+- id: where-the-argument-fails
+  title: Where the argument fails
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/PentagonAndStar.lean
+  declaration: Arche.Lessons.Next.N11Portraits.PentagonAndStar.same_group_other_figure
+  scope: 'The refutation of the general claim by the pentagon and the star on ℤ/5, with the group taken from the
+    theorem on star polygons as in the prose. The remaining sentences are separate theorems of the file: two_figures
+    (the walk 0, 2, 4, 1, 3, no common edge, all ten pairs, five edges each), one_group (the same ten maps), carries_iff
+    and union_of_orbits (the two orbits of pairs, and that a preserved set of pairs is a union of orbits), exchange
+    (the relabelling x ↦ 2x). Finite checks on ℤ/5 are done by evaluation.'

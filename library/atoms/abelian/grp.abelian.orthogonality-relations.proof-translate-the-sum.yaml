@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the orthogonality relations: translate the sum.**
+  **Proof of the orthogonality relations: translate the sum.**
 
   *Idea.* Multiplying a sum over a group by one non-trivial value permutes its terms, so the sum equals a multiple of itself different from itself, and is $0$.
 
@@ -37,5 +37,12 @@ requires:
   reason: Pointwise products and inverses of characters give the products appearing in orthogonality.
 - atom: grp.abelian.character-extension
   capability: apply
-  reason: Point separation supplies a character with nontrivial value at any nonidentity element, and
-    the dual has the same order as the group.
+  reason: Point separation supplies a character with nontrivial value at any nonidentity element, and the dual has
+    the same order as the group.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/OrthogonalityTranslate.lean
+  declaration: Arche.Lessons.CertFour.AbDual.OrthogonalityTranslate.orthogonality
+  scope: 'Shared.OrthogonalityStatement for finite abelian G: relations 1, 2 and both halves of 3, sums in ℂ, each
+    as value card(G) in the equal case and 0 otherwise. As in the atom: translate the sum by h with χ(h) ≠ 1, or
+    by a character ψ with ψ(g) ≠ 1, and reduce relation 3 by conj ψ(g) = ψ(g)⁻¹. The remark that relation 1 holds
+    for every finite group is the lemma relation_one of the same file; the remark on S_3 is left out.'

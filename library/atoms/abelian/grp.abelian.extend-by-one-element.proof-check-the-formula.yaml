@@ -40,5 +40,12 @@ requires:
   reason: The exponents taking the new element into the old subgroup are integer multiples of one generator.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Faithfulness to integer multiples forces the chosen image of the new element to satisfy the
-    stated equation.
+  reason: Faithfulness to integer multiples forces the chosen image of the new element to satisfy the stated equation.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/ExtendByOneElement.lean
+  declaration: Arche.Lessons.CertFour.AbDual.ExtendByOneElement.extendByOneElement
+  scope: 'For abelian groups G, B, K ≤ G, g : K → B and x ∈ G: the integers m with mx ∈ K form a subgroup of ℤ,
+    equal to nℤ for exactly one natural number n; for this n and any d, an extension to K + ⟨x⟩ with value d at
+    x exists iff nd = g(nx), then it is unique, and every such extension is given by k + mx ↦ g(k) + md; for n =
+    0 the condition holds for every d. The proof is the atom''s: necessity, well-definedness through m − m'' = tn,
+    additivity. Mathlib supplies that subgroups of ℤ are cyclic.'

@@ -1341,3 +1341,22 @@ if reading("dev.lin.tensors.maps.in-and-out"):
         f.path("M192 86H214Q232 86 232 68V38Q232 20 214 20H42Q24 20 24 38V68Q24 86 42 86H56", "l")
         f.arrow(44, 86, 64, 86)
         f.text(128, 75, "_f_(_w_)")
+
+if reading("dev.lin.tensors.rings.cube-and-tetrahedron"):
+    # A regular tetrahedron in a slanted view: three corners below, one above; the hidden edge is light.
+    with Fig("tetrahedron", 190) as f:
+        a, b, c, d = (44, 146), (150, 172), (212, 118), (134, 22)
+        f.line(*a, *c, "h")
+        for p, q in ((a, b), (b, c), (a, d), (b, d), (c, d)):
+            f.line(*p, *q)
+        # From the midpoint of the edge b d one line in each face, perpendicular to the edge.
+        f.line(142, 97, *a, "h")
+        f.line(142, 97, *c, "h")
+        f.path("M121 107.5Q142 124 164 103.6", "l")
+        f.text(158, 128, "_α_")
+
+    with Fig("crossing", 78) as f:
+        f.text(74, 34, "_m_ _r_ ⊗ _n_")
+        f.text(128, 34, "=")
+        f.text(182, 34, "_m_ ⊗ _r_ _n_")
+        f.path("M64 44Q122 76 190 46", "h")

@@ -860,7 +860,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
    - *Leads to* [How is a character table filled in?](groups.md#characters): The trace of a tensor product of two representations is the product of their characters.
    - *Leads to* [How do degrees multiply?](fields.md#adjoin): The same matrices show that sums and products of algebraic numbers are algebraic.
    - *For the writer:* The picture shows the four by four matrix of the opening as a table of blocks. The page explains that $\otimes_K$ names the field over which the product is formed, and that a number stands for that multiple of the identity. It checks the polynomial of the opening by squaring twice. Problem x.lin.bilinear.equation belongs here.
-5. **What changes over a ring?** 2 atoms.
+5. **What changes over a ring?** **Exists:** `dev.lin.tensors.rings.cube-and-tetrahedron`. 2 atoms.
    - *Answer:* The construction and the universal property stay, and the bases go. Without a basis a tensor product of two groups can be zero although neither group is. If the ring is not commutative, the scalar crosses from the right of one factor to the left of the other. The rule for taking two arguments one after the other holds in this generality.
    - *Opening:* Find a map from pairs, a class modulo 2 and a class modulo 3, to some abelian group, that is additive in each argument. The map that is always zero is one. Is there another?
    - *Afterwards the reader can* compute the tensor product of two finite cyclic groups

@@ -42,6 +42,11 @@ import Arche.Developments.ChangingPlaces.Claim4
 import Arche.Developments.ChangingPlaces.Claim5
 import Arche.Developments.ChangingPlaces.Claim6
 import Arche.Developments.ChangingPlaces.Claim7
+import Arche.Developments.CubeAndTetrahedron.Claim1
+import Arche.Developments.CubeAndTetrahedron.Claim2
+import Arche.Developments.CubeAndTetrahedron.Claim3
+import Arche.Developments.CubeAndTetrahedron.Claim4
+import Arche.Developments.CubeAndTetrahedron.Claim5
 import Arche.Developments.DeckOfCards.Claim1
 import Arche.Developments.DeckOfCards.Claim2
 import Arche.Developments.DeckOfCards.Claim3

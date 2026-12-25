@@ -24,6 +24,7 @@ import Arche.Drills.Claims.Tiles
 import Arche.Drills.Claims.Torsor
 import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
+import Arche.Drills.Claims.WhatTensorsMeasure
 import Arche.Drills.Count
 import Arche.Drills.Items.AllLampsOn
 import Arche.Drills.Items.AllSignsPlus
@@ -34,6 +35,7 @@ import Arche.Drills.Items.AtMostThree
 import Arche.Drills.Items.BasketsAndPrices
 import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
+import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality

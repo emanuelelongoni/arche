@@ -1,0 +1,28 @@
+id: ring.factoring.weights
+kind: statement
+cluster: ring-factoring
+status: draft
+title: Gauss's lemma on a slope
+gist: Weigh each coefficient by its valuation plus a multiple of its place, and the least weights of two factors
+  add up.
+body: |-
+  Let $K$ be a field with a valuation $v:K\to\mathbb Z\cup\{\infty\}$. That is, $v(a)=\infty$ exactly for $a=0$, and $v(ab)=v(a)+v(b)$ and $v(a+b)\ge\min(v(a),v(b))$ for all $a$ and $b$. For a real number $s$ and a polynomial $f=\sum a_iX^i\ne0$ in $K[X]$ let
+  $$w_s(f)=\min\{v(a_i)+si:a_i\ne0\}.$$
+  Then $w_s(gh)=w_s(g)+w_s(h)$ for all $g,h\ne0$ in $K[X]$.
+
+  For example let $v(a)$ be the exponent of a prime $p$ in the rational number $a$. Then $w_0(f)=0$ says that all denominators of $f$ are prime to $p$ and that $p$ does not divide all numerators. So for $s=0$ the claim for all primes $p$ together is Gauss's lemma.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: Valuations of a field are defined there. Here their values are whole numbers.
+relations:
+- relation: generalises
+  target: ring.content.gauss
+  reason: For the slope zero this is Gauss's lemma, one prime at a time.
+- relation: illuminates
+  target: geo.tropical.valuations
+  reason: The graph of the least weight as a function of the slope is the tropical polynomial of $f$.

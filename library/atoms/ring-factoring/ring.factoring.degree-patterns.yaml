@@ -1,0 +1,30 @@
+id: ring.factoring.degree-patterns
+kind: statement
+cluster: ring-factoring
+status: draft
+title: What several primes say together
+gist: Modulo each prime the degrees of the factors limit the possible degrees over the rational numbers, and several
+  primes together can exclude all of them.
+body: |-
+  Let $f\in\mathbb Z[X]$ have degree $n\ge1$. For a prime $p$ that does not divide the leading coefficient, let $S_p$ be the set of all degrees of divisors of $f$ in $\mathbb F_p[X]$. If $d_1,\dots,d_r$ are the degrees of the irreducible factors there, each as often as it occurs, then $S_p$ consists of the sums $\sum_{i\in I}d_i$ with $I\subseteq\{1,\dots,r\}$.
+
+  (a) If $g\in\mathbb Q[X]$ divides $f$, then $\deg g\in S_p$ for every such $p$.
+
+  (b) If for some of these primes the sets $S_p$ have only $0$ and $n$ in common, then $f$ is irreducible in $\mathbb Q[X]$.
+
+  For example $f=X^4+X^3+X+2$ is $X(X^3+X^2+1)$ modulo $2$ and $(X^2+1)(X^2+X+2)$ modulo $3$, with irreducible factors. So $S_2=\{0,1,3,4\}$ and $S_3=\{0,2,4\}$, and $f$ is irreducible in $\mathbb Q[X]$ although it factors modulo both primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Degrees and leading coefficients are meant as usual.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Coefficients are reduced modulo a prime.
+relations:
+- relation: generalises
+  target: ring.reduction.monic-lift
+  reason: One prime with an irreducible reduction is the simplest case.

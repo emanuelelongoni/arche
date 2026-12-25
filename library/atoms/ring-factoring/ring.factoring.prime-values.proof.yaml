@@ -1,0 +1,27 @@
+id: ring.factoring.prime-values.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: One factor must be plus or minus one
+gist: At each place with a prime value one of the two factors is ±1, and a factor of degree d takes these values
+  at most 2d times.
+body: |-
+  *The argument*
+
+  *Step 1.* Suppose $f=gh$ and neither $g$ nor $h$ is a unit, that is, neither is $1$ or $-1$. If $|f(m)|=|g(m)||h(m)|$ is prime, then $g(m)=\pm1$ or $h(m)=\pm1$. If $g$ is constant, $g(m)=\pm1$ never happens. If $g$ has degree $d\ge1$, the polynomials $g-1$ and $g+1$ have together at most $2d$ roots [[ring.poly.root-bound]]. So $|f(m)|$ is prime for at most $2\deg g+2\deg h=2n$ whole numbers $m$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.prime-values
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial has at most as many roots as its degree.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose $f=gh$ and neither $g$ nor $h$ is a unit, that is, neither is $1$ or $-1$.
+  title: Count the places

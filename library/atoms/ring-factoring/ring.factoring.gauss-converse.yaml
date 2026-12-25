@@ -1,0 +1,31 @@
+id: ring.factoring.gauss-converse
+kind: statement
+cluster: ring-factoring
+status: draft
+title: Gauss's lemma holds only with unique factorisation
+gist: If products of primitive polynomials are always primitive, every irreducible element of the domain is prime.
+body: |-
+  Let $D$ be an integral domain in which every nonzero nonunit is a product of irreducible elements. The following are equivalent.
+
+  (a) The product of any two primitive polynomials in $D[X]$ is primitive.
+
+  (b) $D$ has unique factorisation.
+
+  For $D=\{a+bw:a,b\in\mathbb Z\}$ with $w=i\sqrt5$ both fail. The polynomials $2X+1+w$ and $2X+1-w$ are primitive, and $2$ divides their product:
+  $$(2X+1+w)(2X+1-w)=2\,(2X^2+2X+3).$$
+  And $2X^2+2X+3$ is irreducible in $D[X]$, although it is a product of two linear polynomials over the field of fractions of $D$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.primitive
+  capability: read
+  reason: Primitive means that only units divide all coefficients.
+- atom: ring.content.unique
+  capability: read
+  reason: Unique factorisation is meant as there.
+relations:
+- relation: generalises
+  target: ring.content.gauss-ufd
+  reason: Together the two atoms give an equivalence.

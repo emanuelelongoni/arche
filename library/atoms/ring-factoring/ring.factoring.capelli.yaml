@@ -1,0 +1,30 @@
+id: ring.factoring.capelli
+kind: statement
+cluster: ring-factoring
+status: draft
+title: When does a power minus a constant factor?
+gist: Over any field Xⁿ−a factors only for two visible reasons, that a is a p-th power for a prime p dividing n,
+  or that a is −4 times a fourth power and 4 divides n.
+body: |-
+  Let $K$ be a field, $a\in K$ and $n\ge1$. The polynomial $X^n-a$ is irreducible in $K[X]$ if and only if
+
+  (a) for no prime number $q$ that divides $n$ is $a$ a $q$th power in $K$, and
+
+  (b) if $4$ divides $n$, then $a$ is not of the form $-4b^4$ with $b\in K$.
+
+  For example $X^n+4$ is irreducible in $\mathbb Q[X]$ exactly for the $n$ that are not divisible by $4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Irreducible is meant over a field.
+relations:
+- relation: generalises
+  target: ring.factoring.quartic
+  reason: The case of the fourth power, with $a=-c$.
+- relation: generalises
+  target: ring.reduction.binomial-prime
+  reason: A constant that is exactly once divisible by a prime is no power.

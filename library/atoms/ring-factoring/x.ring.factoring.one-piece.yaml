@@ -1,0 +1,29 @@
+id: x.ring.factoring.one-piece
+kind: problem
+cluster: ring-factoring
+status: draft
+title: When does the geometric sum stay in one piece?
+gist: Modulo p the polynomial 1+X+…+X^(l−1) is irreducible exactly if the powers of p give all remainders modulo
+  l.
+body: |-
+  Let $l$ and $p$ be different primes and $S_l=1+X+\cdots+X^{l-1}$.
+
+  (a) Show that $S_l$ is irreducible in $\mathbb F_p[X]$ if and only if the powers of $p$ give all remainders modulo $l$ other than $0$.
+
+  (b) For which primes $l<20$ is $S_l$ irreducible modulo $2$?
+
+  (c) Into how many irreducible factors, and of which degrees, does $S_{23}$ split modulo $2$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factoring.roots-of-unity
+  capability: read
+  reason: Factors are counted by orbits.
+exercises:
+- atom: ring.factoring.roots-of-unity
+  capability: apply
+cue: named
+difficulty:
+- coordination

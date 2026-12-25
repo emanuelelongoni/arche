@@ -1,0 +1,46 @@
+id: x.ring.factoring.values.solution
+kind: solution
+cluster: ring-factoring
+status: draft
+title: The sum of the two factors has too many zeros
+gist: Two factors with the product −1 at n places are opposite there, so they are opposite everywhere, and the leading
+  coefficient has the wrong sign.
+body: |-
+  *Answer*
+
+  (a) The values at $0,1,2,3,4$ are $41,43,47,53,61$, all prime. (b) See the second step. (c) For example $n=4$, where the polynomial is $(X^2-5X+5)^2$.
+
+  *The argument*
+
+  *Step 1.* The five values $41,43,47,53,61$ are prime, and $5>2\cdot2$. So $X^2+X+41$ is irreducible by [[ring.factoring.prime-values]].
+
+  *Step 2.* Let $f=(X-1)\cdots(X-n)-1$ and $f=gh$ in $\mathbb Z[X]$, where neither factor is $\pm1$. The leading coefficients of $g$ and $h$ are both $1$ or both $-1$, so both factors have positive degree, and both degrees are less than $n$. For $i=1,\dots,n$ we have $g(i)h(i)=-1$, so $g(i)=-h(i)$. The polynomial $g+h$ has a degree less than $n$ and $n$ roots, so it is $0$ [[ring.poly.root-bound]]. Hence $f=-g^2$, and the leading coefficient of $f$ is negative. But it is $1$, a contradiction.
+
+  *Step 3.* For $n=4$ let $u=X^2-5X$. Then $(X-1)(X-4)=u+4$ and $(X-2)(X-3)=u+6$, and $(u+4)(u+6)+1=u^2+10u+25=(u+5)^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.factoring.values
+requires:
+- atom: ring.factoring.prime-values
+  capability: apply
+  reason: More than four prime values are enough in degree two.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial with more roots than its degree is zero.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The five values $41,43,47,53,61$ are prime, and $5>2\cdot2$.
+  title: Five prime values
+- id: s2
+  output: Let $f=(X-1)\cdots(X-n)-1$ and $f=gh$ in $\mathbb Z[X]$, where neither factor is $\pm1$.
+  title: Opposite factors
+- id: s3
+  output: For $n=4$ let $u=X^2-5X$.
+  title: Four consecutive numbers

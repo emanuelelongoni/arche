@@ -1,0 +1,66 @@
+id: ring.factoring.one-edge.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: A factor would end at a whole point of the line
+gist: The least weight of the polynomial is reached at both ends, so it is reached at both ends of each factor,
+  and this makes the degree of a factor a multiple of n.
+body: |-
+  *The idea*
+
+  Draw the points $(i,v(a_i))$. The hypothesis says that they lie on or above the segment from $(0,v(a_0))$ to $(n,v(a_n))$ and that this segment has no other point with two whole coordinates. A factor would have to use a part of it.
+
+  *The argument*
+
+  *Step 1.* Let $s=\frac mn$. Then $w_s(f)=v(a_0)=v(a_n)+sn$. The two numbers are equal by the definition of $m$, and the hypothesis says that $v(a_i)+si\ge v(a_n)+m$ for all $i$.
+
+  *Step 2.* Let $f=gh$ with $g=\sum_{i\le k}b_iX^i$ and $h=\sum_{j\le l}c_jX^j$ of the degrees $k$ and $l$. Then $w_s(g)=v(b_0)=v(b_k)+sk$. By definition $w_s(g)\le v(b_0)$ and $w_s(h)\le v(c_0)$. The sum of the left sides is $w_s(f)$ by [[ring.factoring.weights]], and the sum of the right sides is $v(b_0c_0)=v(a_0)=w_s(f)$. So both are equalities. In the same way $w_s(g)\le v(b_k)+sk$ and $w_s(h)\le v(c_l)+sl$, and the right sides have the sum $v(a_n)+sn=w_s(f)$.
+
+  *Step 3.* The degree $k$ is $0$ or $n$. By the second step $\frac{mk}n=sk=v(b_0)-v(b_k)$ is a whole number. So $n$ divides $mk$, and since $m$ and $n$ have no common divisor greater than $1$, $n$ divides $k$. As $0\le k\le n$, one of the factors is constant.
+
+  *Step 4.* The three cases follow. For (a) take for $v$ the exponent of $p$. Then $v(a_n)=0$, $m=v(a_0)=1$ and $v(a_i)\ge1\ge\frac{n-i}n$ for $i<n$. For (b) the coefficients between the ends are $0$, and $m=v(c)$. In the example $p=2$ and $m=2$. For (c) let $K$ be the field of fractions of $k[Y]$ and $v$ the exponent of the prime $Y$. If $m$ and $n$ are coprime, $X^n-Y^m$ is irreducible in $K[X]$ by (b), and as its leading coefficient is $1$, it is irreducible in $k[Y][X]$ by [[ring.content.criterion]]. If $d>1$ divides both, then $X^{n/d}-Y^{m/d}$ divides $X^n-Y^m=(X^{n/d})^d-(Y^{m/d})^d$. Neither it nor the quotient is constant. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.one-edge
+requires:
+- atom: ring.factoring.weights
+  capability: apply
+  reason: The least weights of the factors add up.
+- atom: ring.content.criterion
+  capability: apply
+  reason: A primitive polynomial that is irreducible over the field of fractions is irreducible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $s=\frac mn$.
+  title: Both ends have the least weight
+- id: s2
+  output: Let $f=gh$ with $g=\sum_{i\le k}b_iX^i$ and $h=\sum_{j\le l}c_jX^j$ of the degrees $k$ and $l$.
+  title: Both ends of each factor
+  after:
+  - s1
+- id: s3
+  output: The degree $k$ is $0$ or $n$.
+  title: The degree of a factor
+  after:
+  - s2
+- id: s4
+  output: The three cases follow.
+  title: The three cases
+  after:
+  - s3
+hypotheses:
+- hypothesis: $m$ and $n$ have no common divisor greater than $1$.
+  used_in:
+  - s3
+  note: $X^4+4$ has $m=2$, $n=4$ and factors.
+- hypothesis: $v(a_i)\ge v(a_n)+\frac{m(n-i)}n$.
+  used_in:
+  - s1
+  note: For $X^2+3X+2=(X+1)(X+2)$ and the prime $2$ we have $m=1$, but the valuation of $3$ is less than $\frac12$.

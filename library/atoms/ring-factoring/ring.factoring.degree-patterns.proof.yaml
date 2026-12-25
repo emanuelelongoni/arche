@@ -1,0 +1,51 @@
+id: ring.factoring.degree-patterns.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: Bring the factor to whole coefficients and reduce it
+gist: A rational factor can be taken with whole coefficients, and its leading coefficient survives modulo the prime.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $g\in\mathbb Q[X]$ divide $f$. After multiplication by a rational number other than $0$ we may assume that $g$ has whole coefficients and is primitive. By [[ring.content.descend]] $f=gh$ with $h\in\mathbb Z[X]$.
+
+  *Step 2.* We have $\deg g\in S_p$. The leading coefficient of $f$ is the product of those of $g$ and $h$, so $p$ does not divide that of $g$. So the reduction of $g$ has the degree $\deg g$, and it divides the reduction of $f$. This proves (a). By unique factorisation in $\mathbb F_p[X]$ [[ring.euclid.polynomials]] the divisors are, up to constants, the products of some of the irreducible factors, which gives the description of $S_p$. For (b), a factor of $f$ in $\mathbb Q[X]$ has the degree $0$ or $n$.
+
+  *Step 3.* The example is correct. The products are checked by multiplying out. Modulo $2$ the cubic $X^3+X^2+1$ has the value $1$ at $0$ and at $1$. Modulo $3$ the polynomial $X^2+1$ has the values $1,2,2$ at $0,1,2$, and $X^2+X+2$ has the values $2,1,2$. A polynomial of degree $2$ or $3$ without a root is irreducible. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.degree-patterns
+requires:
+- atom: ring.content.gauss
+  capability: apply
+  reason: Products of primitive integer polynomials are primitive.
+- atom: ring.content.descend
+  capability: apply
+  reason: A primitive factor over the rational numbers leaves a quotient with whole coefficients.
+- atom: ring.euclid.polynomials
+  capability: apply
+  reason: Factorisation over the field with p elements is unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g\in\mathbb Q[X]$ divide $f$.
+  title: A factor with whole coefficients
+- id: s2
+  output: We have $\deg g\in S_p$.
+  title: The degree survives
+  after:
+  - s1
+- id: s3
+  output: The example is correct.
+  title: The example
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ does not divide the leading coefficient of $f$.
+  used_in:
+  - s2
+  note: Otherwise the degree of a factor can drop. For $2X^2+3X+1=(2X+1)(X+1)$ and $p=2$ the reduction is $X+1$.

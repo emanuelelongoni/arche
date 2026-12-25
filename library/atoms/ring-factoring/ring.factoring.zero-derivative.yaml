@@ -1,0 +1,30 @@
+id: ring.factoring.zero-derivative
+kind: statement
+cluster: ring-factoring
+status: draft
+title: When every slope is zero
+gist: Over a finite field a polynomial with derivative zero is a p-th power, so the derivative still detects every
+  repeated factor.
+body: |-
+  Let $K$ be a field of prime characteristic $p$ in which every element is a $p$th power. Every finite field of characteristic $p$ is one.
+
+  (a) For $f\in K[X]$ we have $f'=0$ if and only if $f=g^p$ for some $g\in K[X]$.
+
+  (b) A polynomial $f\ne0$ in $K[X]$ is divisible by the square of a polynomial of positive degree if and only if $f$ and $f'$ have a common factor of positive degree.
+
+  (c) Let $f\in K[X]$ with $f'\ne0$, and let $f=c\prod_ig_i^{m_i}$ with a constant $c$ and different irreducible $g_i$ with leading coefficient $1$. Then $f/\gcd(f,f')$ is up to a constant the product of those $g_i$ for which $p$ does not divide $m_i$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The derivative is the formal one.
+relations:
+- relation: contrasts-with
+  target: ring.multiple.double
+  reason: Over an infinite field an irreducible polynomial can have the derivative zero.
+- relation: contrasts-with
+  target: ring.multiple.remove
+  reason: In characteristic zero only constants have the derivative zero.

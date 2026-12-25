@@ -1,0 +1,28 @@
+id: ring.factoring.meeting-primes
+kind: statement
+cluster: ring-factoring
+status: draft
+title: At which primes do two polynomials meet?
+gist: Two integer polynomials without a common root still have common roots modulo the primes that divide one number,
+  their resultant.
+body: |-
+  Let $f,g\in\mathbb Z[X]$ have positive degrees, and let $\rho=\operatorname{Res}(f,g)$, a whole number.
+
+  (a) There are $u,v\in\mathbb Z[X]$ with $uf+vg=\rho$. So if $f$ and $g$ have a common root in a field that contains $\mathbb F_p$, then $p$ divides $\rho$.
+
+  (b) Let $p$ be a prime that divides neither of the leading coefficients. Then $f$ and $g$ have a common root in some field that contains $\mathbb F_p$ if and only if $p$ divides $\rho$.
+
+  (c) $\rho=0$ if and only if $f$ and $g$ have a common complex root.
+
+  For example $\operatorname{Res}(X^2+1,X^3-X-1)=5$. The two polynomials have no common complex root, but modulo $5$ they have the common root $2$, and modulo no other prime do they have one in any field.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.resultant
+  capability: read
+  reason: The resultant is defined there as a determinant.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Coefficients are reduced modulo a prime.

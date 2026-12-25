@@ -1,0 +1,26 @@
+id: ring.factoring.roots-of-unity
+kind: statement
+cluster: ring-factoring
+status: draft
+title: Orbits count the factors of Xⁿ−1
+gist: Over a field with q elements the factors of Xⁿ−1 are counted by the orbits of multiplication by q on the remainders
+  modulo n.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $n\ge1$ be prime to $q$. Then $X^n-1$ has no repeated factor in $F[X]$, and the number of its irreducible factors is the number of orbits of the permutation $i\mapsto qi$ of $\mathbb Z/n$. This number is
+  $$\sum_{d\mid n}\frac{\varphi(d)}{\operatorname{ord}_d(q)},$$
+  where $\operatorname{ord}_d(q)$ is the order of $q$ in $(\mathbb Z/d)^\times$ and $\operatorname{ord}_1(q)=1$.
+
+  For $q=2$ and $n=7$ the orbits are $\{0\}$, $\{1,2,4\}$ and $\{3,6,5\}$, and
+  $$X^7-1=(X+1)(X^3+X+1)(X^3+X^2+1).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.factoring.count
+  capability: read
+  reason: The number of factors is the dimension of a space given there.
+relations:
+- relation: illuminates
+  target: nt.frobenius.cyclotomic
+  reason: There the same orbits show how a prime splits in a cyclotomic field.

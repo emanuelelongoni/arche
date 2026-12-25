@@ -1,0 +1,60 @@
+id: ring.factoring.x-itself.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: The two constant terms
+gist: If X is a product, the coefficients of the two factors produce an element equal to its own square.
+body: |-
+  *The argument*
+
+  The polynomial $X$ is not a unit. Otherwise setting $X=0$ would make $0$ a unit of $R$, and $1=0$.
+
+  *Step 1.* Let $X=fg$ with $f=a+a'X+\cdots$ and $g=b+b'X+\cdots$. Then $e=ab'$ satisfies $e^2=e$, and $1-e=a'b$. Comparing coefficients gives $ab=0$ and $ab'+a'b=1$. So $e(1-e)=ab'\cdot a'b=0$.
+
+  *Step 2.* If $0$ and $1$ are the only idempotents, one of the two factors is a unit. Exchanging $f$ and $g$ exchanges $e$ and $1-e$, so let $e=1$. Then $ab'=1$, so $a$ is a unit, and $ab=0$ gives $b=0$. Hence $g=Xg_1$ and $X=Xfg_1$. Comparing coefficients gives $fg_1=1$, and $f$ is a unit.
+
+  *Step 3.* If $e^2=e$ and $e\ne0,1$, then
+  $$X=\bigl(eX+1-e\bigr)\bigl((1-e)X+e\bigr),$$
+  since $e(1-e)=0$ and $e^2+(1-e)^2=1$. Suppose that the first factor has an inverse $h$. Setting $X=0$ and multiplying by $e$ gives $e(1-e)h(0)=e$, that is, $0=e$, a contradiction. The second factor is treated in the same way with $1-e$ for $e$. For $R=\mathbb Z/6$ and $e=4$ these are the factors $4X+3$ and $3X+4$.
+
+  *Step 4.* $X$ is prime exactly if $R$ is an integral domain. $X$ divides a polynomial exactly if the constant term is $0$, and the constant term of a product is the product of the constant terms.
+
+  *Step 5.* Modulo $4$ the only idempotents are $0$ and $1$, so $X$ is irreducible, and $X$ is not prime since $2\cdot2=0$. We have $(X+2)^2=X^2+4X+4=X^2$. Replacing $X$ by $X+2$ is an automorphism of the polynomial ring, so $X+2$ is irreducible too. A multiple of $X$ has the constant term $0$, so $X+2$ is not one. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.x-itself
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Setting X to a constant respects products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X=fg$ with $f=a+a'X+\cdots$ and $g=b+b'X+\cdots$.
+  title: A factorisation gives an idempotent
+- id: s2
+  output: If $0$ and $1$ are the only idempotents, one of the two factors is a unit.
+  title: Trivial idempotents
+  after:
+  - s1
+- id: s3
+  output: If $e^2=e$ and $e\ne0,1$, then $X=\bigl(eX+1-e\bigr)\bigl((1-e)X+e\bigr)$.
+  title: An idempotent gives a factorisation
+- id: s4
+  output: $X$ is prime exactly if $R$ is an integral domain.
+  title: Prime
+- id: s5
+  output: Modulo $4$ the only idempotents are $0$ and $1$, so $X$ is irreducible, and $X$ is not prime since $2\cdot2=0$.
+  title: Modulo four
+  after:
+  - s2
+hypotheses:
+- hypothesis: $1\ne0$ in $R$.
+  used_in:
+  - s3
+  - s4
+  note: Over the ring with one element every polynomial is $0$ and a unit.

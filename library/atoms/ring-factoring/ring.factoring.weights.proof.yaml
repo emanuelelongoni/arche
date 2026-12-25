@@ -1,0 +1,35 @@
+id: ring.factoring.weights.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: The first place where the minimum is reached
+gist: Where the first minima of the two factors meet, exactly one term of the product has the least weight.
+body: |-
+  *The argument*
+
+  Let $g=\sum b_iX^i$ and $h=\sum c_jX^j$, and put $w_s(g)=\beta$ and $w_s(h)=\gamma$. Two facts on valuations are used. First, $v(1)=0$ and $v(-1)=0$, since $v(1)=2v(1)$ and $2v(-1)=v(1)$. Second, if $v(a)<v(b)$, then $v(a+b)=v(a)$. For otherwise $v(a+b)>v(a)$, and $a=(a+b)-b$ would have a greater valuation than $v(a)$.
+
+  *Step 1.* The coefficient $d_k=\sum_{i+j=k}b_ic_j$ of $gh$ satisfies $v(d_k)+sk\ge\beta+\gamma$. For each term $v(b_ic_j)+s(i+j)=(v(b_i)+si)+(v(c_j)+sj)\ge\beta+\gamma$, and the valuation of a sum is at least the least valuation of its terms.
+
+  *Step 2.* For one $k$ we have equality. Let $i_0$ be the least $i$ with $v(b_i)+si=\beta$, and $j_0$ the least $j$ with $v(c_j)+sj=\gamma$. Let $k=i_0+j_0$. The term $b_{i_0}c_{j_0}$ has $v(b_{i_0}c_{j_0})+sk=\beta+\gamma$. In every other term of $d_k$ we have $i<i_0$ or $j<j_0$, so the same sum is greater than $\beta+\gamma$. By the second fact $v(d_k)+sk=\beta+\gamma$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.weights
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coefficient $d_k=\sum_{i+j=k}b_ic_j$ of $gh$ satisfies $v(d_k)+sk\ge\beta+\gamma$.
+  title: No coefficient is lighter
+- id: s2
+  output: For one $k$ we have equality.
+  title: One coefficient has the weight
+hypotheses:
+- hypothesis: $v(a+b)\ge\min(v(a),v(b))$.
+  used_in:
+  - s1
+  - s2
+  note: Without it a sum could have a smaller valuation than all its terms.

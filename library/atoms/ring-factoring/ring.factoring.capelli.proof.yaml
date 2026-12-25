@@ -1,0 +1,83 @@
+id: ring.factoring.capelli.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: Take the roots one prime at a time
+gist: A root of a constant that is no power can itself be a power in the larger field only if its norm is one, and
+  the single exception gives the minus four.
+body: |-
+  *The idea*
+
+  Adjoin the root in steps, for each prime factor of $n$ one step. At each step one has to know that the last root is not a power in the field reached so far. The norm brings this question back to $K$.
+
+  *The argument*
+
+  *Step 1.* If (a) or (b) fails, $X^n-a$ factors. If $q$ divides $n$ and $a=b^q$, then $X^{n/q}-b$ divides $X^n-a$, and its degree is positive and less than $n$. If $n=4k$ and $a=-4b^4$, set $X^k$ for $X$ in $X^4+4b^4=(X^2-2bX+2b^2)(X^2+2bX+2b^2)$ [[ring.factoring.quartic]].
+
+  *Step 2.* Let $q$ be prime and $a$ not a $q$th power in $K$. Then $X^q-a$ is irreducible in $K[X]$. Let $g$ be a factor of degree $d$ with $0<d<q$ and leading coefficient $1$. In a larger field in which $X^q-a$ splits, every root $\alpha$ satisfies $\alpha^q=a$. So the product $c$ of the roots of $g$, each counted as often as it occurs in $g$, satisfies $c^q=a^d$, and $c\in K$, since it is the constant term up to the sign. We have $a\ne0$, as $0$ is a $q$th power. Choose whole numbers $x$ and $y$ with $xd+yq=1$. Then $a=(a^d)^x(a^q)^y=(c^xa^y)^q$ is a $q$th power, a contradiction.
+
+  *Step 3.* Let $q$ be prime and $a$ not a $q$th power in $K$. Let $L=K(\beta)$ with $\beta^q=a$, a field of degree $q$ over $K$ [[ring.splitting.quotient]]. If $q$ is odd, $\beta$ is not a $q$th power in $L$. If $q=2$ and $a$ is not of the form $-4b^4$ with $b\in K$, then neither $\beta$ nor $-\beta$ is a square in $L$, and $\beta$ is not of the form $-4\gamma^4$ with $\gamma\in L$.
+
+  First let $q$ be odd. For $\gamma\in L$ let $N(\gamma)$ be the determinant of the $K$-linear map $z\mapsto\gamma z$ of $L$. It is multiplicative [[grp.linear.determinant-laws]]. In the basis $1,\beta,\dots,\beta^{q-1}$ the multiplication by $\beta$ moves each basis vector to the next one and the last one to $a\cdot1$. So $N(\beta)=(-1)^{q-1}a=a$. If $\beta=\gamma^q$, then $a=N(\gamma)^q$ is a $q$th power in $K$, a contradiction.
+
+  Now let $q=2$ and $\pm\beta=(x+y\beta)^2$ with $x,y\in K$. Then $x^2+ay^2=0$ and $2xy=\pm1$. So $2\ne0$ in $K$, $x\ne0$ and $y=\pm\frac1{2x}$, and $a=-\frac{x^2}{y^2}=-4x^4$, which was excluded. If $\beta=-4\gamma^4$, then $-\beta=(2\gamma^2)^2$ is a square, which has just been excluded.
+
+  *Step 4.* Let $q$ be prime and $k\ge1$. If $a$ is not a $q$th power in $K$, and in the case $q=2$, $k\ge2$ also not of the form $-4b^4$, then $X^{q^k}-a$ is irreducible in $K[X]$. We use induction on $k$, for all fields at once. For $k=1$ this is the second step. Let $k\ge2$ and let $\alpha$ be a root of $X^{q^k}-a$ in a larger field [[ring.splitting.root]]. Put $\beta=\alpha^{q^{k-1}}$. Then $\beta^q=a$, and $L=K(\beta)$ has degree $q$ over $K$ by the second step. By the third step $\beta$ satisfies the hypotheses over $L$, so $X^{q^{k-1}}-\beta$ is irreducible in $L[X]$. Its root $\alpha$ generates a field of degree $q^{k-1}$ over $L$. By [[fld.tower.degree]] $K(\alpha)$ has the degree $q^k$ over $K$, so the irreducible polynomial over $K$ that has the root $\alpha$ has the degree $q^k$, and it is $X^{q^k}-a$.
+
+  *Step 5.* If (a) and (b) hold, $X^n-a$ is irreducible. For $n=1$ this is clear. Let $\alpha$ be a root in a larger field and let $q^k$ be the greatest power of a prime $q$ that divides $n$, with $k\ge1$. Then $\alpha^{n/q^k}$ is a root of $X^{q^k}-a$, which is irreducible by the fourth step. So $q^k$ divides the degree of $K(\alpha)$ over $K$ by [[fld.tower.degree]]. This holds for all primes that divide $n$, so $n$ divides this degree. It is at most $n$, so it is $n$, and $X^n-a$ is irreducible.
+
+  *Step 6.* The number $-4$ is not a square in $\mathbb Q$. Nor is it a $q$th power for an odd prime $q$, since $4$ would be one, too, and $q$ would divide the exponent $2$ of the prime $2$ in it. And $-4=-4\cdot1^4$. So $X^n+4$ factors exactly if $4$ divides $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.capelli
+requires:
+- atom: fld.tower.degree
+  capability: apply
+  reason: Degrees of field extensions multiply.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Adjoining a root of an irreducible polynomial gives a field of that degree.
+- atom: ring.splitting.root
+  capability: apply
+  reason: Every polynomial of positive degree has a root in some larger field.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of a product is the product of the determinants.
+- atom: ring.factoring.quartic
+  capability: apply
+  reason: The identity behind the second condition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) or (b) fails, $X^n-a$ factors.
+  title: The conditions are necessary
+- id: s2
+  output: Let $q$ be prime and $a$ not a $q$th power in $K$.
+  title: Prime exponents
+- id: s3
+  output: Let $q$ be prime and $a$ not a $q$th power in $K$.
+  title: The next root is no power
+  after:
+  - s2
+- id: s4
+  output: Let $q$ be prime and $k\ge1$.
+  title: Prime powers
+  after:
+  - s2
+  - s3
+- id: s5
+  output: If (a) and (b) hold, $X^n-a$ is irreducible.
+  title: Different primes
+  after:
+  - s4
+- id: s6
+  output: The number $-4$ is not a square in $\mathbb Q$.
+  title: The example
+  after:
+  - s5

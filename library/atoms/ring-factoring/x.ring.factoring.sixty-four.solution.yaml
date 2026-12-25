@@ -1,0 +1,32 @@
+id: x.ring.factoring.sixty-four.solution
+kind: solution
+cluster: ring-factoring
+status: draft
+title: Squares, cubes and four fourth powers
+gist: The number 64 is a square and a cube, and −64 is a cube and −4 times a fourth power.
+body: |-
+  *Answer*
+
+  (a) Exactly if $2$ or $3$ divides $n$. (b) Exactly if $3$ or $4$ divides $n$. (c) $X^4+64=(X^2-4X+8)(X^2+4X+8)$ and $X^3+64=(X+4)(X^2-4X+16)$.
+
+  *The argument*
+
+  *Step 1.* We use [[ring.factoring.capelli]] with $a=\pm64$. As $64=2^6$, the number $64$ is a $q$th power in $\mathbb Q$ for a prime $q$ exactly if $q$ divides $6$. It is positive, so it is not of the form $-4b^4$. This gives (a). The number $-64=(-4)^3$ is a cube and no square, and for a prime $q\ge5$ it is no $q$th power, since $64$ would be one. Also $-64=-4\cdot2^4$. This gives (b). For (c) set $b=2$ in $X^4+4b^4=(X^2-2bX+2b^2)(X^2+2bX+2b^2)$, and use the formula for the sum of two cubes. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.factoring.sixty-four
+requires:
+- atom: ring.factoring.capelli
+  capability: apply
+  reason: The two conditions that decide.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We use [[ring.factoring.capelli]] with $a=\pm64$.
+  title: The plus case is different

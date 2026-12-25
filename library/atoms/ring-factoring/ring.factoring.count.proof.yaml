@@ -1,0 +1,67 @@
+id: ring.factoring.count.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: In a field only the constants are fixed
+gist: The remainders form a product of fields, and in each of them exactly the constants satisfy the equation.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $a\mapsto a^q$ is $F$-linear on $A$. The number $q$ is a power of the characteristic $p$, so repeated use of [[ring.characteristic.additive-power]] gives $(a+b)^q=a^q+b^q$. For $c\in F$ we have $c^q=c$ [[fld.finite.quoted-power-identity]], so $(ca)^q=ca^q$.
+
+  *Step 2.* Part (a) holds. Let $f=cf_1\cdots f_r$ with a constant $c$ and irreducible polynomials $f_i$, no two of which differ by a constant. By [[ring.crt.family-product]] $A$ is isomorphic to the product of the rings $E_i=F[X]/(f_i)$, which are fields [[ring.splitting.quotient]], and this isomorphism respects powers and multiplication by constants. In $E_i$ the equation $a^q=a$ has at most $q$ solutions [[ring.poly.root-bound]], and the $q$ constants are solutions. So $B$ corresponds to $F^r$.
+
+  *Step 3.* Part (b) holds. In $F[X]$ we have $T^q-T=\prod_{c\in F}(T-c)$, since the right side divides the left one, and degrees and leading coefficients agree. So $f$ divides $h^q-h=\prod_c(h-c)$. The factors $h-c$ are coprime in pairs, since their differences are constants other than $0$. So each irreducible factor of $f$ divides exactly one of them. As these factors are different, $f$ is the product of the $\gcd(f,h-c)$. If $1\le\deg h<n$, then $h-c\ne0$ has a smaller degree than $f$, and $f$ does not divide it.
+
+  *Step 4.* The examples are correct. Let $x$ be the class of $X$. For $f=X^5+X+1$ we have $x^5=x+1$, so $x^6=x^2+x$ and $x^8=x^4+x^3$. An element $a=c_0+c_1x+c_2x^2+c_3x^3+c_4x^4$ has the square
+  $$c_0+c_1x^2+c_2x^4+c_3(x^2+x)+c_4(x^4+x^3).$$
+  It equals $a$ exactly if $c_1=c_3$, $c_2=c_1+c_3$, $c_3=c_4$ and $c_4=c_2+c_4$, that is, $c_2=0$ and $c_1=c_3=c_4$. This gives the basis. The two polynomials of the statement have the product $f$, both are irreducible because they have no root in $\mathbb F_2$, and
+  $$h=X(X^3+X^2+1),\qquad h+1=(X^2+X+1)(X^2+1).$$
+  For $f=X^5+X^2+1$ we have $x^5=x^2+1$, $x^6=x^3+x$ and $x^8=x^5+x^3=x^3+x^2+1$. The conditions are $c_4=0$ for the constant term, $c_1=c_3$, $c_2=c_1+c_4$, $c_3=c_3+c_4$ and $c_4=c_2$. So $c_4=c_2=c_1=c_3=0$, and $B$ consists of the constants. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.count
+requires:
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Coprime factors give a product of rings.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Remainders modulo an irreducible polynomial form a field.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: In characteristic p the p-th power of a sum is the sum of the p-th powers.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Every element of F is its own q-th power.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: The equation has at most q solutions in a field.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $a\mapsto a^q$ is $F$-linear on $A$.
+  title: Linear
+- id: s2
+  output: Part (a) holds.
+  title: A product of fields
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The splitting
+- id: s4
+  output: The examples are correct.
+  title: The example
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $f$ has no repeated factor.
+  used_in:
+  - s2
+  note: For $f=X^2$ over $\mathbb F_2$ the dimension of $B$ is $1$, and there are two equal factors.

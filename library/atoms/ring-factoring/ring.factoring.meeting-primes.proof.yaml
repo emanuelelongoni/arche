@@ -1,0 +1,62 @@
+id: ring.factoring.meeting-primes.proof
+kind: proof
+cluster: ring-factoring
+status: draft
+title: One matrix, reduced modulo each prime
+gist: The matrix whose determinant is the resultant has whole entries, so it can be reduced modulo a prime, and
+  its adjugate solves the equation for the constant.
+body: |-
+  *The argument*
+
+  Let $m$ and $n$ be the degrees of $f$ and $g$, and let $M$ be the matrix of the map $(u,v)\mapsto uf+vg$ in the definition of $\operatorname{Res}(f,g)$ [[ring.roots.resultant]]. Its entries are $0$ or coefficients of $f$ and $g$, so $\rho=\det M$ is a whole number.
+
+  *Step 1.* There are $u,v\in\mathbb Z[X]$ with $uf+vg=\rho$. If $M'$ is the adjugate matrix, then $MM'=\rho I$ and $M'$ has whole entries [[lin.exterior.adjugate]]. The column of $M'$ that belongs to the constant $1$ gives $u$ and $v$. At a common root in a field that contains $\mathbb F_p$ the left side is $0$, so $\rho=0$ in this field, and $p$ divides $\rho$.
+
+  *Step 2.* If $p$ divides neither of the leading coefficients, the reductions of $f$ and $g$ have the degrees $m$ and $n$, and the matrix for them is $M$ modulo $p$. So their resultant is $\rho$ modulo $p$. It is $0$ exactly if the reductions have a common factor of positive degree [[ring.roots.resultant]]. By [[ring.splitting.common]] this is so exactly if they have a common root in some larger field.
+
+  *Step 3.* By [[ring.roots.resultant]] $\rho=0$ exactly if $f$ and $g$ have a common factor of positive degree in $\mathbb C[X]$. Such a factor has a complex root, and a common root $z$ gives the common factor $X-z$.
+
+  *Step 4.* For $f=X^2+1$ and $g=X^3-X-1$ we have $X^2=-1$ modulo $f$, so $g$ becomes $-2X-1$. The multiplication by it on the remainders $a+bX$ sends $1$ to $-1-2X$ and $X$ to $2-X$. Its determinant is $(-1)(-1)-2\cdot(-2)=5$. In whole numbers
+  $$(-2X^2+X+4)(X^2+1)+(2X-1)(X^3-X-1)=5.$$
+  Modulo $5$ we have $f(2)=5=0$ and $g(2)=5=0$. By (a) no other prime is possible. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.factoring.meeting-primes
+requires:
+- atom: ring.roots.resultant
+  capability: apply
+  reason: The resultant is zero exactly if there is a common factor.
+- atom: ring.splitting.common
+  capability: apply
+  reason: Coprime means no common root in any larger field.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: A matrix times its adjugate is the determinant times the unit matrix.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $u,v\in\mathbb Z[X]$ with $uf+vg=\rho$.
+  title: An equation with whole coefficients
+- id: s2
+  output: If $p$ divides neither of the leading coefficients, the reductions of $f$ and $g$ have the degrees $m$
+    and $n$, and the matrix for them is $M$ modulo $p$.
+  title: Reduce the matrix
+- id: s3
+  output: By [[ring.roots.resultant]] $\rho=0$ exactly if $f$ and $g$ have a common factor of positive degree in
+    $\mathbb C[X]$.
+  title: Complex roots
+- id: s4
+  output: For $f=X^2+1$ and $g=X^3-X-1$ we have $X^2=-1$ modulo $f$, so $g$ becomes $-2X-1$.
+  title: The example
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ divides neither of the leading coefficients.
+  used_in:
+  - s2
+  note: Let $f=2X+1$ and $g=2X+3$. Then $\operatorname{Res}(f,g)=4$, but modulo $2$ both are the constant $1$.

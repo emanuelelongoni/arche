@@ -171,6 +171,8 @@ import Arche.Drills.Items.ModuloP
 import Arche.Drills.Items.RotatingTuples
 import Arche.Drills.Items.ConjugatingItself
 import Arche.Drills.Items.RingsOfBeads
+import Arche.Drills.Items.SameNumber
+import Arche.Drills.Items.HowManyChoices
 import Arche.Drills.Items.OneFactorisation
 import Arche.Drills.Items.ThreePoints
 import Arche.Drills.Items.WhatIsReached

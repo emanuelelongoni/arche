@@ -1,0 +1,22 @@
+id: x.logic.finite.digit-group
+kind: problem
+cluster: logic-finite
+status: draft
+title: The group of the binary digits
+gist: Which group do the digits generate when they act on the remainders modulo an odd number?
+body: |-
+  Let $m\ge1$ be odd. The digits $0$ and $1$ act on the remainders modulo $m$ by $x\cdot0=2x$ and $x\cdot1=2x+1$. Let $k$ be the smallest integer with $k\ge1$ and $2^k\equiv1$ modulo $m$.
+
+  (a) Show that the maps $x\mapsto x\cdot u$ for all words $u$ over $\{0,1\}$ form a group with exactly $km$ elements.
+
+  (b) For which odd $m$ is this group commutative? Find its order for $m=7$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.finite.syntactic
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

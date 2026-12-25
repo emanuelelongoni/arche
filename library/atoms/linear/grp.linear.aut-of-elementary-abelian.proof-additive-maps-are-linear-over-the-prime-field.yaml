@@ -32,8 +32,8 @@ references:
 - grp.linear.order-of-gl
 annotations:
   uses_note:
-  - '[[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$
-    are given by matrices.'
+  - '[[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$ are given
+    by matrices.'
   packaging:
   - Direct.
 requires:
@@ -46,3 +46,13 @@ requires:
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Count the invertible matrices over the prime field.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/ElementaryAbelian.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.ElementaryAbelian.byLinearity
+  scope: 'For every prime p and every n, C_p^n being the functions Fin n -> Multiplicative (ZMod p) and vec its
+    reading as column vectors over F_p: each automorphism is x -> Ax for exactly one A in GL_n(F_p), each A gives
+    an automorphism, there is an isomorphism from the automorphism group (with composition) onto GL_n(F_p) that
+    sends each automorphism to its A, and the order is the product over i < n of p^n - p^i. As in the atom: an additive
+    map commutes with whole multiples, each scalar is the class of a whole number, so the map is linear and has
+    an invertible matrix. The last part, uniqueness of A, the converse, products and the order from the certificate
+    of order-of-gl, is shared with the proof by images of a generating tuple.'

@@ -33,5 +33,15 @@ requires:
   reason: The count is the product of the partition counts for the prime exponents.
 - atom: grp.foundations.cyclic-classification
   capability: apply
-  reason: There is exactly one cyclic group of the given order, so uniqueness among abelian groups implies
-    cyclicity.
+  reason: There is exactly one cyclic group of the given order, so uniqueness among abelian groups implies cyclicity.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/CountGroups.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.CountGroups.by_count
+  scope: 'Same statement as for proof-multiply-elements-of-prime-order. The number N(n) of isomorphism classes of
+    abelian groups of order n is defined as the cardinal of a quotient, and the cited count N(n) = product of P(a_p)
+    over the primes dividing n is proved in the same file (theorem count) by a bijection between choices of a partition
+    of a_p for each prime and classes: existence from the certified primary decomposition and the classification
+    of finite abelian p-groups by partitions in TauCeti (FinAbPGroupClass, whose representatives are products of
+    the groups ZMod p^part), distinctness by comparing primary parts. Then as in the atom: all abelian groups of
+    order n are cyclic iff N(n) = 1, iff every P(a_p) = 1, iff every a_p = 1. The classes are formed in universe
+    0 and the statement is carried to the other universes. The remark on S_3 is left out.'

@@ -32,8 +32,8 @@ references:
 - grp.permutations.sign
 annotations:
   uses_note:
-  - '[[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t)
-    = -1$), [[grp.cosets.index-two-normal]].'
+  - '[[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t) = -1$),
+    [[grp.cosets.index-two-normal]].'
   packaging:
   - 'Direct: a bijection between two halves of a finite set.'
 requires:
@@ -49,3 +49,14 @@ requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: Recognise normality once the two cosets are identified.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/AlternatingGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.AlternatingGroup.byTransposition
+  scope: 'Statement, for Mathlib''s alternatingGroup (Fin n): membership is EvenPerm (a product of an even number
+    of transpositions) and is sgn = 1, for all n; for n >= 2 it is normal of index 2, twice its order is n! and
+    its order is n!/2, and the odd permutations are the left and the right coset of (1 2); for n = 1 no permutation
+    is odd and A_1 = S_1 = {e}. Proof: closure of the even permutations under products and inverses, disjoint union
+    of the even and the odd ones, the bijection s -> (1 2)s between them and its inverse, so each half has n!/2
+    elements (n! from OrderOfSn); index 2 because right multiplication by (1 2) exchanges the halves (Mathlib''s
+    criterion index_eq_two_iff); normality from index 2 (Mathlib''s theorem for the cited atom). The second, direct
+    argument for normality is left out. The sign is Mathlib''s, identified with sgn.'

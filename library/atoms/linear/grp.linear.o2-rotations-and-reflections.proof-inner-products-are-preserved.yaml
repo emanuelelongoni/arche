@@ -24,16 +24,16 @@ source:
   last: 252
 cited_uses:
 - atom: grp.linear.right-angle-by-distance
-  citation: '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is
-    shared with the basis-following proof.'
+  citation: '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is shared with
+    the basis-following proof.'
 proves: grp.linear.origin-fixing-isometries-have-orthonormal-columns
 scope_review: reconciled
 references:
 - grp.linear.right-angle-by-distance
 annotations:
   uses_note:
-  - '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is shared with
-    the basis-following proof.'
+  - '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is shared with the basis-following
+    proof.'
   packaging:
   - Direct.
 requires:
@@ -43,3 +43,12 @@ requires:
 - atom: grp.linear.positive-definite-inner-product
   capability: interpret
   reason: Use the dot product in the proof of the coordinate formula for an orthonormal image basis.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/Polarisation.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.Polarisation.polarisation
+  scope: 'The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. An isometry fixing 0 is linear, is the map of a matrix whose columns are perpendicular
+    unit vectors, and is some Rot(θ) or Ref(φ). The proof is by polarisation: lengths and distances are kept, hence
+    dot products; every vector is expanded in the basis s(e₁), s(e₂) of perpendicular unit vectors, so s(x) = x₁
+    s(e₁) + x₂ s(e₂). The theorem on three points is not used in this argument. The last step, that a pair of perpendicular
+    unit vectors gives a rotation or a reflection matrix, is the lemma of the proof that follows the basis vectors, as the prose says.'

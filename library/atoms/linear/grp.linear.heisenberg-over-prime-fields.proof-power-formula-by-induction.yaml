@@ -24,20 +24,20 @@ source:
   last: 398
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
-    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]], [[grp.zoo.d4]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
-    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]], [[grp.zoo.d4]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.free.von-dyck
-  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
-    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]], [[grp.zoo.d4]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.linear.heisenberg-group
-  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
-    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]], [[grp.zoo.d4]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.zoo.d4
-  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
-    [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]], [[grp.zoo.d4]],
+    [[grp.cosets.lagrange]].'
 proves: grp.linear.heisenberg-over-prime-fields
 scope_review: reconciled
 references:
@@ -66,3 +66,15 @@ requires:
 - atom: grp.zoo.d4
   capability: apply
   reason: Compare the cyclic rotation subgroup and a reflection with the indicated Heisenberg elements.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/HeisenbergPowers.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.HeisenbergPowers.heisenbergOverPrimeFields
+  scope: 'All four parts. 1: the power formula over every commutative ring, k a natural number, the binomial coefficient
+    a natural number cast into R. 2: for p prime, order p³, centre of order p, not abelian. 3: for p odd every element
+    other than the identity has order p, and the exponent is p. 4: H(F₂) has exactly five elements of order 2 and
+    two of order 4 and is isomorphic to Mathlib''s DihedralGroup 4. The proof is the induction on k with the product
+    rule, p dividing p(p-1)/2, and, for p = 2, the elements r = (1,1,0) and s = (1,0,0): the relations give a homomorphism
+    from D₄ (checked on the normal forms rⁱ, s rⁱ of DihedralGroup instead of citing von Dyck), whose image has
+    order greater than 4 and dividing 8. That s is not a power of r is seen from the first two coordinates, not
+    by listing the powers. The counts of elements are decided over the eight triples from the criteria ab = 0 and
+    ab ≠ 0.'

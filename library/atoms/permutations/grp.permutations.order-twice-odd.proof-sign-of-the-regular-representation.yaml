@@ -54,15 +54,13 @@ scope_review: reconciled
 requires:
 - atom: grp.permutations.cycle-type-of-a-translation
   capability: apply
-  reason: Obtain an odd number of even-length cycles from an element of order equal to the full power
-    of two.
+  reason: Obtain an odd number of even-length cycles from an element of order equal to the full power of two.
 - atom: grp.permutations.cayley
   capability: apply
   reason: Use the homomorphism into permutations afforded by the regular representation.
 - atom: grp.permutations.sign-on-a-finite-set
   capability: apply
-  reason: Compose the sign with the regular representation and use the explicit odd permutation to get
-    surjectivity.
+  reason: Compose the sign with the regular representation and use the explicit odd permutation to get surjectivity.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Recognise the qualifying elements as the normal kernel of that composite.
@@ -71,5 +69,14 @@ requires:
   reason: Use the two-element image to give the kernel index two.
 - atom: grp.foundations.even-order-has-involution
   capability: apply
-  reason: Get a suitable element of order two for the special case when the group order is twice an odd
-    integer.
+  reason: Get a suitable element of order two for the special case when the group order is twice an odd integer.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/TwiceOdd.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.TwiceOdd.signOfTheRegularRepresentation
+  scope: 'For a finite group G, λ(g)(x) = gx: if card(G) = 2^a m with a ≥ 1, m odd, and some element has order 2^a,
+    the set of g with λ(g) even is a normal subgroup of index 2; if card(G) = 2m with m odd, G has a normal subgroup
+    of index 2; if card(G) = 4k+2 and t has order 2, λ(t) is a product of 2k+1 pairwise disjoint transpositions
+    and has sign -1. The proof takes the cycles of a translation from an Archē lemma (Permutations.Cycles), computes
+    the sign as (-1)^m, and gets the index from the isomorphism of G/ker with {1,-1}. The involution for a = 1 comes
+    from Mathlib''s Cauchy theorem, where the atom cites the pairing argument. The pointer to the counterexample
+    without the hypothesis is left out.'

@@ -1,0 +1,216 @@
+owner: dev.ring.cancel.divisible.the-half-turn
+piles:
+- name: angles
+  title: Is there a product?
+  show: 2
+  place: before "Count on one element"
+  note: '*Test the line of the text.* Which facts about the addition did it use? If they do not hold for a group, look for
+    a product. It may be a well-known one under another name.'
+  items:
+  - id: dev.ring.cancel.divisible.the-half-turn/which-additions
+    marks: {purpose: which-groups-carry-a-ring, capability: explain, about: [ring.cancel.divisible], needs: [], world: several
+        groups, load: 3, belief: 'If a group has no obvious product, there is none.'}
+    form: choice
+    many: true
+    question: Which of these groups are the addition of some ring with a $1$? (The case $1 = 0$ is allowed.)
+    options:
+    - the angles that are fractions of a full turn, with addition
+    - the pairs of fractions, with addition place by place
+    - the positive real numbers, with multiplication in the role of the addition
+    - the complex numbers except $0$, with multiplication in the role of the addition
+    - the group with one element
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: Pairs of fractions can be multiplied place by place. On the positive real numbers, with multiplication
+      in the role of the addition, $x * y = e^{\ln x \ln y}$ is a product that fits, because the logarithm carries everything
+      over to the real numbers. The group with one element is the addition of the ring in which $1 = 0$. The angles that
+      are fractions of a turn can all be halved, and the half turn $t$ doubles to $0$. If there were a one, it would be
+      $1 = u + u$, and then $t = t(u + u) = (t + t)u = 0$. In the same way every complex number except $0$ has a square
+      root, which is again not $0$, and $-1 \ne 1$ has the square $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.which_additions
+      scope: 'Proved: the angles that are fractions of a turn, and the complex numbers except 0 under multiplication, are
+        not the addition of any ring with 1, commutative or not. The pairs of fractions, the positive real numbers with
+        the product e^(ln x ln y), and every group with one element are, and in the last ring 1 = 0. Also proved: the facts
+        on halves, square roots, the half turn and -1 in the explanation.'
+  - id: dev.ring.cancel.divisible.the-half-turn/disguised-ring
+    marks: {purpose: which-groups-carry-a-ring, capability: apply, about: [ring.cancel.divisible], needs: [], world: positive
+        numbers, load: 2, belief: The zero of a ring is the number zero.}
+    form: choice
+    question: On the positive real numbers let $x \oplus y = xy$ be the "sum" and $x * y = e^{\ln x \ln y}$ the "product".
+      This is a ring. Which numbers are its zero and its one?
+    options:
+    - The zero is $0$, the one is $1$.
+    - The zero is $1$, the one is $0$.
+    - The zero is $1$, the one is $e$.
+    - The zero is $e$, the one is $1$.
+    notes:
+    - $0$ is not a positive number.
+    - $0$ is not a positive number.
+    - ''
+    - Test $x * 1$.
+    answer: 2
+    explanation: The zero has to satisfy $x \oplus z = x$, that is, $xz = x$. So it is the number $1$. The one has to satisfy
+      $e^{\ln x \ln u} = x$ for all $x$. So $\ln u = 1$ and $u = e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.disguised_ring
+      scope: 'Proved: the sum xy and the product e^(ln x ln y) make the positive real numbers a ring, and in every ring
+        with this sum and product the zero is the number 1 and the one is e, so the other three pairs are wrong. Also proved:
+        the two equations in the explanation have only these solutions, and x * 1 = 1 for all x.'
+- name: multiples
+  title: What the one tells
+  show: 3
+  place: before "Six elements, and four"
+  note: '*Add the one to itself and count.* What happens to the one says something about every element. Test your answer
+    on the hours of a clock.'
+  items:
+  - id: dev.ring.cancel.divisible.the-half-turn/find-characteristic
+    marks: {purpose: find-the-characteristic, capability: apply, about: [ring.characteristic], needs: [], world: several
+        rings, load: 1}
+    form: numbers
+    question: Find the characteristics of these rings. (The characteristic of a ring is the least $k \ge 1$ such that the
+      sum of $k$ ones is $0$, and it is $0$ if there is no such $k$.) (On a clock with $n$ hours one adds and multiplies
+      the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.)
+    rows:
+    - pairs of an hour from the clock with $6$ hours and one from the clock with $9$ hours
+    - pairs of an hour from the clock with $10$ hours and one from the clock with $15$ hours
+    - $2 \times 2$ matrices whose entries are hours of the clock with $5$ hours
+    - polynomials with integer coefficients
+    answer:
+    - 18
+    - 30
+    - 5
+    - 0
+    explanation: In a ring of pairs $k(1, 1) = 0$ has to hold at both places. So $k$ has to be a multiple of $6$ and of
+      $9$, and the least one is $18$. In the same way $k$ has to be a multiple of $10$ and of $15$. For the matrices the
+      identity matrix has to vanish, and this takes $5$. For the polynomials $1$ is the constant $1$, and no multiple of
+      it vanishes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.find_characteristic
+      scope: 'Proved: the characteristics are 18, 30, 5 and 0, with the characteristic defined as in the question. Also
+        proved: k(1, 1) = 0 holds exactly for the common multiples of the two numbers of hours, k times the identity matrix
+        vanishes exactly for the multiples of 5, and no multiple k1 with k >= 1 of the constant polynomial 1 vanishes.'
+  - id: dev.ring.cancel.divisible.the-half-turn/characteristic-six
+    marks: {purpose: use-the-characteristic, capability: explain, about: [ring.characteristic.divisibility, ring.characteristic.domain],
+      needs: [], world: any, load: 2, belief: In a ring of characteristic $6$ every element has order $6$.}
+    form: choice
+    many: true
+    question: A ring has characteristic $6$. What is always true? (The characteristic of a ring is the least $k \ge 1$ such
+      that the sum of $k$ ones is $0$, and it is $0$ if there is no such $k$.)
+    options:
+    - Every element added to itself $6$ times gives $0$.
+    - For $r \ne 0$ the least $k \ge 1$ with $kr = 0$ is $6$.
+    - The ring has $6$ elements.
+    - There are elements $x \ne 0$ and $y \ne 0$ with $xy = 0$.
+    - The ring is finite.
+    answer:
+    - 0
+    - 3
+    explanation: We have $6r = (6 \cdot 1)r = 0$ for all $r$. The elements $1 + 1$ and $1 + 1 + 1$ are not $0$, but their
+      product is $6 \cdot 1 = 0$. The element $1 + 1 + 1$ already vanishes when it is taken twice. The polynomials whose
+      coefficients are hours of the clock with six hours have characteristic $6$, and there are infinitely many of them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.characteristic_six
+      scope: 'Proved for every ring of characteristic 6, commutative or not: the first and the fourth statement, with the
+        zero divisors 1 + 1 and 1 + 1 + 1. The second fails in every such ring, since 1 + 1 + 1 vanishes when it is taken
+        twice. The polynomials over the clock with six hours have characteristic 6 and are infinitely many, so the third
+        and the fifth fail.'
+  - id: dev.ring.cancel.divisible.the-half-turn/fields-and-characteristic
+    marks: {purpose: use-the-characteristic, capability: recognise, about: [ring.characteristic.domain], needs: [], world: fields,
+      load: 1, belief: A field with four elements has characteristic four.}
+    form: choice
+    many: true
+    question: Which of these numbers are the characteristic of some field? (The characteristic of a ring is the least $k
+      \ge 1$ such that the sum of $k$ ones is $0$, and it is $0$ if there is no such $k$.)
+    options:
+    - $0$
+    - $1$
+    - $2$
+    - $4$
+    - $7$
+    - $9$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In a field a product is $0$ only if a factor is. So the characteristic is $0$ or a prime. The fractions
+      have characteristic $0$, and the clocks with $2$ and with $7$ hours are fields. In a ring of characteristic $4$ we
+      have $(1 + 1)(1 + 1) = 0$, and in one of characteristic $9$ we have $(1 + 1 + 1)^2 = 0$. In a ring of characteristic
+      $1$ we have $1 = 0$, which is excluded for a field.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.fields_and_characteristic
+      scope: 'Proved: the characteristic of every field is 0 or a prime, so 1, 4 and 9 do not occur; the fractions and the
+        clocks with 2 and 7 hours are fields of characteristic 0, 2 and 7. Also proved: the statements of the explanation
+        about all rings of characteristic 1, 4 and 9.'
+- name: sizes
+  title: How many elements?
+  show: 2
+  place: before "Whole proof"
+  note: '*Look at the prime factors of the number of elements.* Each of them says something about the characteristic. To
+    see that a size allows two rings, find two with different characteristics.'
+  items:
+  - id: dev.ring.cancel.divisible.the-half-turn/fifteen-elements
+    marks: {purpose: only-one-ring, capability: apply, about: [ring.cancel.squarefree], needs: [], world: fifteen elements,
+      load: 2}
+    form: numbers
+    question: A ring has $15$ elements. Nothing else is known. Find these numbers.
+    rows:
+    - its characteristic, the least $k \ge 1$ with $k1 = 0$
+    - the number of elements with an inverse
+    - the number of $x \ne 0$ with $xy = 0$ for some $y \ne 0$
+    - the number of solutions of $x^2 = x$
+    answer:
+    - 15
+    - 8
+    - 6
+    - 4
+    explanation: As $15 = 3 \cdot 5$ has no square factor, the ring is the clock with $15$ hours. Its units are $1, 2, 4,
+      7, 8, 11, 13, 14$. The other hours except $0$ are $3, 5, 6, 9, 10, 12$, and each of them is a zero divisor. The solutions
+      of $x^2 = x$ are $0, 1, 6, 10$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.fifteen_elements
+      scope: 'Proved for every ring with 15 elements, commutative or not: it is isomorphic to the clock with 15 hours, and
+        the four numbers are 15, 8, 6 and 4. Also proved: the lists of the units, of the zero divisors and of the solutions
+        of x^2 = x on the clock.'
+  - id: dev.ring.cancel.divisible.the-half-turn/which-sizes
+    marks: {purpose: only-one-ring, capability: recognise, about: [ring.cancel.squarefree], needs: [], world: finite rings,
+      load: 2, belief: The number of elements decides the ring.}
+    form: choice
+    many: true
+    question: All rings here have a $1$. For which $n$ are any two rings with $n$ elements isomorphic? (On a clock with
+      $n$ hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.)
+    options:
+    - $1$
+    - $12$
+    - $21$
+    - $30$
+    - $25$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If no square of a prime divides $n$, every ring with $n$ elements is the clock with $n$ hours. This is
+      so for $1$, $21$ and $30$. For $12 = 4 \cdot 3$ there is also the ring of pairs from the clocks with $2$ and with
+      $6$ hours, where $6 \cdot 1 = 0$. For $25$ there are the pairs from two clocks with $5$ hours, where $5 \cdot 1 =
+      0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheHalfTurn.lean
+      declaration: Arche.Drills.Items.TheHalfTurn.which_sizes
+      scope: 'Proved: any two rings with n elements are isomorphic for n = 1, 21 and 30, and every ring whose number n of
+        elements is not divisible by the square of a prime is the clock with n hours. For 12 and 25 the clock and the ring
+        of pairs in the explanation have the same number of elements and are not isomorphic, for the reason given there.'

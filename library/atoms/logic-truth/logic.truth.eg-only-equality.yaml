@@ -1,0 +1,47 @@
+id: logic.truth.eg-only-equality
+kind: example
+cluster: logic-truth
+status: draft
+title: What can be said with nothing but equality
+gist: A sentence that uses only the equality sign is true in all infinite sets or in none, and then it is settled
+  for all large finite sets.
+body: |-
+  *The axioms*
+
+  The language has no symbols. A structure is a non-empty set. For $n\ge2$ let $\lambda_n$ be the sentence "there are $x_1,\ldots,x_n$, no two of them equal". Let $T$ be the set of all $\lambda_n$. Its models are the infinite sets.
+
+  *Everything is decided*
+
+  Any two countable infinite sets are matched by a bijection, and here every bijection is an isomorphism. So by [[logic.truth.one-countable]] $T$ decides every sentence. A sentence is true in all infinite sets or in none.
+
+  *What this says about finite sets*
+
+  Let $\varphi$ be true in the infinite sets. Then $T\vdash\varphi$, by [[logic.truth.completeness]]. A derivation uses only finitely many of the $\lambda_n$. So there is a number $N$ such that $\varphi$ is true in every set with at least $N$ elements.
+
+  *Something that cannot be said*
+
+  No sentence that uses only the equality sign is true in exactly the finite sets with an even number of elements. It would be true in arbitrarily large finite sets and false in others that are arbitrarily large. But the sentence or its negation is true in all sets with at least $N$ elements, for some $N$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.one-countable
+  capability: apply
+  reason: Any two countable infinite sets are matched by a bijection.
+- atom: logic.truth.completeness
+  capability: apply
+  reason: A derivation uses finitely many axioms.
+relations:
+- relation: illuminates
+  target: logic.truth.one-countable
+  reason: The simplest list of axioms that decides everything.
+parts:
+- id: the-axioms
+  title: The axioms
+- id: everything-is-decided
+  title: Everything is decided
+- id: what-this-says-about-finite-sets
+  title: What this says about finite sets
+- id: something-that-cannot-be-said
+  title: Something that cannot be said

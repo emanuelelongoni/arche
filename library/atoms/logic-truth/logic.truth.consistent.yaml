@@ -1,0 +1,23 @@
+id: logic.truth.consistent
+kind: definition
+cluster: logic-truth
+status: draft
+title: Lists of sentences without a contradiction
+gist: A set of sentences is consistent if no contradiction can be derived from finitely many of them.
+body: |-
+  Let $T$ be a set of sentences of a language, finite or infinite. A formula $\varphi$ is *derivable from* $T$, written $T\vdash\varphi$, if $\Gamma\vdash\varphi$ for some finite $\Gamma\subseteq T$. The set $T$ is *contradictory* if $T\vdash\bot$, and otherwise *consistent*. A *model* of $T$ is a structure in which all sentences in $T$ are true.
+
+  A language is *countable* if its symbols can be put in a list, finite or infinite. Then its formulas can be put in a list too.
+
+  *Two ways to say the same.* $T\vdash\varphi$ holds if and only if $T\cup\{\neg\varphi\}$ is contradictory. For if $\varphi$ can be derived, then with $\neg\varphi$ one gets $\bot$. The other direction is the rule of contradiction. In the same way $T\vdash\neg\varphi$ holds if and only if $T\cup\{\varphi\}$ is contradictory.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.rules
+  capability: read
+  reason: What can be derived from finitely many assumptions.
+- atom: logic.sentences.truth
+  capability: read
+  reason: Structures and true sentences.

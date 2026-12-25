@@ -1,0 +1,38 @@
+id: logic.truth.listing.proof
+kind: proof
+cluster: logic-truth
+status: draft
+title: Try all words
+gist: One goes through all words and looks whether each is a proof, and with two searches at once one of them must
+  end.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Put all pairs of words in a list. For the $n$-th pair $(d,s)$ check whether $s$ is a sentence and $d$ a proof of it. If so, write down $s$. Each provable sentence is written down at some time, and nothing else is.
+
+  *Step 2.* Part (b) holds. Let $s$ be a sentence. Go through all words $d$, and check each time whether $d$ is a proof of $s$ or a proof of $\bar s$. One of the two has a proof, so the search ends. If the proof found is one of $s$, the answer is yes. If it is one of $\bar s$, then $s$ has no proof by assumption, and the answer is no. $\blacksquare$
+
+  *Remarks*
+
+  The search in Step 2 ends, but the proof gives no bound for its length. Without the assumption in (b) the search for a proof of $s$ may go on for ever, and one never knows whether it is worth waiting.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.truth.listing
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: A set can be decided if it and its complement can be listed.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Listing
+- id: s2
+  output: Part (b) holds.
+  title: Deciding

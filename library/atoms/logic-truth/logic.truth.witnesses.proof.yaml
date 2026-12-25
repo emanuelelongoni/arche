@@ -1,0 +1,55 @@
+id: logic.truth.witnesses.proof
+kind: proof
+cluster: logic-truth
+status: draft
+title: First the names, then the answers
+gist: A new name says no more than somebody exists, and if one answer to a question is impossible, the other one
+  is harmless.
+body: |-
+  *The idea*
+
+  Go through all formulas, and give a new name each time. Then go through all sentences, and decide each time. Nothing that is done later can take back what was done before.
+
+  *The argument*
+
+  *Step 1.* Let $S$ be a set of sentences and $c$ a constant that does not occur in $S$. If $S\vdash\psi$, and if the variable $y$ does not occur in the derivation, then $S\vdash\psi'$, where $\psi'$ arises from $\psi$ by replacing $c$ by $y$. Replace $c$ by $y$ in the whole derivation. The assumptions from $S$ do not change. Each rule remains correct, since $y$ occurs nowhere else. In particular $T$ is also consistent in the larger language. For a derivation of $\bot$ contains only finitely many new constants, and they can be replaced one after another.
+
+  *Step 2.* Let $S$ be a consistent set of sentences, let at most $x$ be free in $\varphi$, and let the constant $c$ occur neither in $S$ nor in $\varphi$. Then $S\cup\{\exists x\,\varphi\to\varphi[c/x]\}$ is consistent. Otherwise $S\vdash\neg(\exists x\,\varphi\to\varphi[c/x])$. Then $S\vdash\exists x\,\varphi$ and $S\vdash\neg\varphi[c/x]$. By Step 1 $S\vdash\neg\varphi[y/x]$ for a variable $y$ that does not occur in $\varphi$. As $y$ is free in no sentence of $S$, we get $S\vdash\forall y\,\neg\varphi[y/x]$. Inserting $x$ for $y$ gives $S\vdash\neg\varphi$. So $S$ together with $\varphi$ gives $\bot$. By the second rule for *some* $S\vdash\bot$, a contradiction.
+
+  *Step 3.* There is a consistent set $T'\supseteq T$ with (a). The pairs of a variable $x$ and a formula $\varphi$ of the larger language in which at most $x$ is free can be put in a list. Begin with $T$, and go through the list. For the pair $(x,\varphi)$ add the sentence $\exists x\,\varphi\to\varphi[c/x]$, where $c$ is the first new constant that occurs neither in $\varphi$ nor in a sentence added before. There is one, since these are finitely many formulas. By Step 2 the set remains consistent each time. The union $T'$ of all these sets is consistent, since a derivation of $\bot$ uses only finitely many sentences, and these lie together in one of the sets.
+
+  *Step 4.* There is a consistent set $T^*\supseteq T'$ with (b). Put all sentences in a list, and go through it. If $S$ is the set reached so far, add $\varphi$ if $S\cup\{\varphi\}$ is consistent, and otherwise add $\neg\varphi$. In the second case $S\vdash\neg\varphi$, so everything that can be derived with $\neg\varphi$ can be derived without it, and the set remains consistent. The union is consistent for the same reason as in Step 3. It contains $T'$, so (a) holds as well. $\blacksquare$
+
+  *Remarks*
+
+  The set $T^*$ depends on the lists. Another list may answer the open questions in another way. If the language is not countable, the lists can be replaced by Zorn's lemma.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.truth.witnesses
+requires:
+- atom: logic.sentences.rules
+  capability: apply
+  reason: Every rule remains correct if a constant is replaced by an unused variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $S$ be a set of sentences and $c$ a constant that does not occur in $S$.
+  title: New constants do no harm
+- id: s2
+  output: Let $S$ be a consistent set of sentences, let at most $x$ be free in $\varphi$, and let the constant $c$
+    occur neither in $S$ nor in $\varphi$.
+  title: One name
+- id: s3
+  output: There is a consistent set $T'\supseteq T$ with (a).
+  title: All names
+- id: s4
+  output: There is a consistent set $T^*\supseteq T'$ with (b).
+  title: All answers

@@ -1,0 +1,53 @@
+id: logic.truth.eg-even-or-odd
+kind: example
+cluster: logic-truth
+status: draft
+title: Somebody who is neither even nor odd
+gist: That every number is even or odd does not follow from the rules for calculating, and a world of polynomials
+  shows it.
+body: |-
+  *The question*
+
+  Can "for every $x$ there is $y$ with $x=y+y$ or $x=y+y+1$" be derived from the counting rules?
+
+  *A larger world*
+
+  Let $P$ consist of $0$ and of all polynomials $p$ in one letter $X$ with whole coefficients whose leading coefficient is positive. Add and multiply as usual, and let $p<q$ if $q-p$ has a positive leading coefficient. So $0<1<2<\cdots<X<X+1<\cdots<2X<\cdots<X^2$.
+
+  *The rules hold*
+
+  Sums and products of members of $P$ lie in $P$. The rules on $+$ and $\cdot$ hold for all polynomials. For the order one uses that sums and products of polynomials with positive leading coefficients are of the same kind, and that for $p\ne q$ exactly one of $p-q$ and $q-p$ has a positive leading coefficient. If $p<q$, then $z=q-p$ lies in $P$ and $p+z=q$. For the last rule let $p\ne0$. If $p$ is a constant, it is a positive whole number, so $p=1$ or $1<p$. Otherwise $p-1$ has the same leading coefficient as $p$, and $1<p$.
+
+  *Neither even nor odd*
+
+  In $q+q$ and in $q+q+1$ the coefficient of $X$ is even. In $X$ it is $1$. So the sentence is false in $P$.
+
+  *What it shows*
+
+  The sentence is true in $\mathbb N$ and false in $P$. So by [[logic.sentences.soundness]] neither the sentence nor its negation can be derived from the counting rules. In $\mathbb N$ one proves it by induction, and this is what the rules do not contain.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.counting-rules
+  capability: apply
+  reason: The rules that hold in this world.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: One structure is enough to show that something cannot be derived.
+relations:
+- relation: illuminates
+  target: logic.truth.completeness
+  reason: A true sentence without a derivation, and the world in which it is false.
+parts:
+- id: the-question
+  title: The question
+- id: a-larger-world
+  title: A larger world
+- id: the-rules-hold
+  title: The rules hold
+- id: neither-even-nor-odd
+  title: Neither even nor odd
+- id: what-it-shows
+  title: What it shows

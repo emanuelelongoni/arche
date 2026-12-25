@@ -1,0 +1,49 @@
+id: logic.truth.eg-rational-real
+kind: example
+cluster: logic-truth
+status: draft
+title: The rational and the real numbers agree on every sentence about their order
+gist: No sentence that uses only the order can say that the line has no gaps.
+body: |-
+  *The axioms*
+
+  The language has the relation symbol $<$. Let $T$ say that $<$ is a total order, that between any two different elements there is a third, and that to every element there is a larger and a smaller one. All this can be said in finitely many sentences.
+
+  *Everything is decided*
+
+  A model of $T$ is not finite, since every element has a larger one. By Cantor's theorem [[logic.models.dense-orders]] any two countable models are isomorphic. The rational numbers are a model, so $T$ is consistent. By [[logic.truth.one-countable]] $T$ decides every sentence.
+
+  *Three models*
+
+  The ordered sets $\mathbb Q$, $\mathbb R$ and $\mathbb R\setminus\{0\}$ are models of $T$. So exactly the same sentences about $<$ are true in all three. But no two of them are isomorphic. $\mathbb Q$ is countable and the others are not, and $\mathbb R\setminus\{0\}$ has a gap where $\mathbb R$ has none ([[logic.models.false-dense-uncountable]]).
+
+  *What cannot be said*
+
+  "Every non-empty set that has an upper bound has a least upper bound" is true in $\mathbb R$ and false in the other two. So it is equivalent to no sentence about $<$, and not even to a set of such sentences. In a sentence "every" and "some" speak of elements and not of sets of elements.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.one-countable
+  capability: apply
+  reason: Axioms with one countable model decide every sentence.
+- atom: logic.models.dense-orders
+  capability: apply
+  reason: Any two countable dense orders without ends are isomorphic.
+- atom: logic.models.false-dense-uncountable
+  capability: compare
+  reason: The line and the line without 0 are not isomorphic.
+relations:
+- relation: illuminates
+  target: logic.truth.one-countable
+  reason: Structures of different size with the same true sentences.
+parts:
+- id: the-axioms
+  title: The axioms
+- id: everything-is-decided
+  title: Everything is decided
+- id: three-models
+  title: Three models
+- id: what-cannot-be-said
+  title: What cannot be said

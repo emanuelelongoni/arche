@@ -1,0 +1,43 @@
+id: logic.truth.model-existence.proof
+kind: proof
+cluster: logic-truth
+status: draft
+title: Complete the list and take the names
+gist: The world of names for the completed list is a model, once the new names are forgotten.
+body: |-
+  *The argument*
+
+  *Step 1.* If $T$ has a model, it is consistent. If $T\vdash\bot$, then $\bot$ would be true in the model, by [[logic.sentences.soundness]]. But $\bot$ is never true.
+
+  *Step 2.* If $T$ is consistent, it has a model with finitely or countably many elements. Take $T^*\supseteq T$ from [[logic.truth.witnesses]] and the structure $M$ from [[logic.truth.world-of-names]]. Every sentence in $T$ is derivable from $T^*$, so it is true in $M$. It contains no new constants. So it remains true if one forgets which elements the new constants name. The larger language is countable, so its terms can be put in a list, and $M$ consists of classes of terms. $\blacksquare$
+
+  *Remarks*
+
+  The proof is due to Henkin, 1949. The elements of the model are made of signs, whatever the sentences are about.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.truth.model-existence
+requires:
+- atom: logic.truth.witnesses
+  capability: apply
+  reason: A completed list.
+- atom: logic.truth.world-of-names
+  capability: apply
+  reason: The names form a model of the completed list.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: What is derivable is true in every model.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $T$ has a model, it is consistent.
+  title: A model excludes contradictions
+- id: s2
+  output: If $T$ is consistent, it has a model with finitely or countably many elements.
+  title: The names

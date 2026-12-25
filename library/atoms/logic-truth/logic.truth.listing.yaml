@@ -1,0 +1,23 @@
+id: logic.truth.listing
+kind: statement
+cluster: logic-truth
+status: draft
+title: Searching through all proofs
+gist: If proofs can be checked by a program, what can be proved can be listed, and if every question has a provable
+  answer it can be decided.
+body: |-
+  Let sentences and proofs be words over a finite alphabet. Suppose that a program decides which words are sentences, that another one computes for each sentence $s$ a sentence $\bar s$, its denial, and that a third one decides for any two words $d$ and $s$ whether $d$ is a proof of the sentence $s$.
+
+  (a) The set of all sentences that have a proof can be listed by a program.
+
+  (b) If for every sentence $s$ exactly one of $s$ and $\bar s$ has a proof, a program can decide for each sentence whether it has a proof.
+
+  *What it is for.* Take a language with finitely many symbols and a finite set $T$ of sentences, or a set $T$ for which a program can decide what belongs to it. A derivation is a finite list of lines, and a program can check for each line whether it follows by a rule from earlier ones. The denial of $\varphi$ is $\neg\varphi$. So the sentences that can be derived from $T$ can be listed. If $T$ is consistent and decides every sentence, a program can find out for each sentence whether it is derivable from $T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Sets that a program can list, and sets that it can decide.

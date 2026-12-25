@@ -163,7 +163,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Afterwards the reader can* deny an implication, and tell it from its converse
    - *Afterwards the reader can* find a formula for a given table
    - *Helped by* [What does a map do to the subsets of a set?](#maps): A statement about the elements of a set is a map to the set with the two truth values.
-   - *Leads to* [What are the rules of proof?](#truth): For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and one rule produce exactly these formulas.
+   - *Leads to* [How few rules of proof are enough?](#truth): For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and one rule produce exactly these formulas.
    - *For the writer:* Return to the cards after the table for "if": only E and 7 can refute the claim, since only a true first part with a false second part does. The definition of "if" is for saying "for every n: if … then" with one meaning in all cases. Name the laws of De Morgan for the denial of "and" and "or", and let the reader check them by tables. Problem to use: `x.logic.sentences.one-sign`. The tempting step from an implication to its converse breaks in the row where the first part is false. That this is the most frequent error in proofs may be said.
 2. **When is a sentence true?** **Exists:** `dev.logic.sentences.truth.square-is-two`. 2 atoms.
    - *Answer:* When the structure in which it is read makes it true. A language fixes the symbols, terms name elements, and formulas are statements about them. A structure gives the symbols a meaning, and truth is defined along the way in which the formula is built. It depends only on the variables that are free. A term may be put in place of a variable, if none of its variables gets caught.
@@ -206,8 +206,8 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Afterwards the reader can* show that a sentence cannot be derived, by giving a structure
    - *Needs* [When is a sentence true?](#sentences): The rules for quantifiers insert terms, and soundness speaks of truth in structures.
    - *Needs* [What changes if "every" and "some" change places?](#sentences): The example derives one order of the quantifiers from the other.
-   - *Leads to* [What are the rules of proof?](#truth): Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all cases can be derived.
-   - *Leads to* [Why does a consistent theory have a model?](#truth): The same for sentences with quantifiers is Gödel's completeness theorem.
+   - *Leads to* [How few rules of proof are enough?](#truth): Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all cases can be derived.
+   - *Leads to* [Can a world be made out of words?](#truth): The same for sentences with quantifiers is Gödel's completeness theorem.
    - *For the writer:* Put each rule beside the sentence that one writes in a proof: "assume", "let x be arbitrary", "there is such an x, call it c", "we distinguish two cases". The rules are for checking a proof without understanding it, and for proving theorems about all proofs. The opening is the false claim. It breaks at "arbitrary": something had been assumed about $x$. The completeness theorem is stated and not proved. Problem to use: `x.logic.sentences.derivable`. Its third sentence is a famous one: in every room with somebody in it there is a person such that, if this person wears a hat, everybody does.
 
 <a id="proof-objects"></a>
@@ -270,7 +270,7 @@ An element of a type. A statement is read as the type of its proofs. A proof of 
    - *Afterwards the reader can* prove by induction that no tree is its own branch
    - *Afterwards the reader can* explain why the types that speak about all types of a universe lie in the next one
    - *Needs* [Which types can be given by saying how their elements are made?](#proof-objects): The type of trees is given by its constructor.
-   - *Leads to* [Why does a consistent theory have a model?](#truth): A reading of the rules in sets shows that they are free of contradiction, if there are large enough sets. What a model shows, and what it needs, is the subject there. The two situations are only alike.
+   - *Leads to* [Can a world be made out of words?](#truth): A reading of the rules in sets shows that they are free of contradiction, if there are large enough sets. What a model shows, and what it needs, is the subject there. The two situations are only alike.
    - *For the writer:* This is Russell's paradox in the form of Mirimanoff: the set of all well-founded sets. Compare with Cantor's theorem that no set is as large as the set of its subsets. The reader needs both answers to the opening: a list of names may contain its own name, but a tree cannot be built before its branches. Girard's theorem is quoted.
 6. **What if equivalent types were equal?** **Exists:** `dev.logic.objects.univalence.strokes-and-digits`. 1 atoms.
    - *Answer:* Then whatever is proved of one could be carried to the other by a function. The axiom of univalence says that the proofs of an equality between types are exactly the equivalences. It forces equations with several proofs, since the type with two elements can be exchanged with itself. In the reading by sets the axiom is false.
@@ -293,9 +293,75 @@ What a sentence can and cannot see.
 
 ### Why does everything that is true in every structure have a proof?
 
-1. **What are the rules of proof?** 2 atoms.
-2. **Why does a consistent theory have a model?** 3 atoms.
-   - *Needs, traced:* [How does one go back and forth?](#categorical) · [In how many forms does choice appear?](#choice) · [How large can models be?](#compactness) · [What are the rules of proof?](#truth)
+Because a list of sentences that does not contradict itself has a model, and the model can be made of names. So if a sentence has no proof, its denial is true somewhere. Truth here means truth in every model of the axioms, not truth for the numbers and not truth in all finite cases. If the axioms have only one countable model and no finite one, each question about them has an answer. A machine can find every proof, but as long as it finds none one does not know whether to go on waiting.
+
+*What belongs here.* A reading belongs if it asks whether a proof or a counterexample exists. What a proof is comes before, in *Sentences*. What one can build because proofs are finite is the subject of *compactness*. Which questions no machine can decide comes with the one diagonal argument.
+
+1. **How few rules of proof are enough?** 2 atoms.
+   - *Answer:* For sentences made with "if" and "not", three axioms and one rule. The table of a sentence that is true in all its rows can be turned into a derivation, row by row. None of the three axioms can be left out, and the two that speak of "if" alone do not even give every law about "if".
+   - *Opening:* Look at "if (if (if p, then q), then p), then p". The table has four rows, and the sentence is true in all of them. Now prove it. You may assume "if (if p, then q), then p", and you want p.
+   - *Afterwards the reader can* derive "if p, then p" from the axioms
+   - *Afterwards the reader can* turn a table without a false row into a derivation
+   - *Afterwards the reader can* show with a table of three values that something cannot be derived
+   - *Needs* [What do "and", "or", "if" and "not" mean?](#sentences): Tables for "if" and "not".
+   - *Needs* [What is a proof?](#sentences): What a derivation is, and that derivable sentences are true.
+   - *Helped by* [What does a proof of "and", "or" and "if" consist of?](#proof-objects): There the same sentence gets no proof as long as one may use only the rules for "if".
+   - *Leads to* [Can a world be made out of words?](#truth): With "every" and "some" there is no table with finitely many rows. What takes its place?
+   - *Leads to* [What does a term compute?](#proofs-programs): The first two axioms are the types of two programs, and the rule is applying a program to an input.
+   - *For the writer:* The wrong turn is that a law about "if" must follow from the axioms about "if". The three values refute it. The proof that teaches most melts two rows into one. Do it with the sentence of the opening, four rows, then two, then one. The picture is this tournament of rows. Say once that these axioms are derivable by the rules of *Sentences*, so that those rules are enough for "if" and "not" too. Close with x.logic.truth.three-axioms.
+2. **Can a world be made out of words?** 3 atoms.
+   - *Answer:* Yes, if the words do not contradict each other. Give a name to everything that is said to exist, answer every open question without causing a contradiction, and take the names as inhabitants. Then a sentence is true in this world exactly if it can be derived from the completed list.
+   - *Opening:* Three things are known about a land. Nobody is taller than themselves. Whoever is taller than somebody taller than me is taller than me. And for everybody there is somebody taller. Nobody has told us a name. Who lives there?
+   - *Afterwards the reader can* say which of two obstacles prevents the given names from being a world
+   - *Afterwards the reader can* build by hand a world for a short list of sentences
+   - *Afterwards the reader can* explain why the completed list, and so the world, is not unique
+   - *Needs* [When is a sentence true?](#sentences): Structures, and when a sentence is true in one.
+   - *Needs* [What is a proof?](#sentences): The rules for "every", "some" and "equal", and that derivable sentences are true.
+   - *Needs* [What fits into a list?](#sizes): The sentences of a countable language can be put in a list.
+   - *Helped by* [What is the freest algebra with given laws?](algebra.md#laws): A world of expressions for equations, where neither obstacle occurs.
+   - *Leads to* [If something cannot be proved, must it be false somewhere?](#truth): What does this say about sentences that have no proof?
+   - *Leads to* [What is the largest group that obeys given relations?](groups.md#presentations): There a group is made of words up to the equations that can be derived. Equations promise nobody without a name and leave no question open, and so the group is determined.
+   - *Leads to* [In how many forms does choice appear?](#choice): If the symbols of a language cannot be listed, Zorn's lemma answers the questions.
+   - *For the writer:* The wrong turn is to take the names at hand and to let hold what can be derived. It fails twice, for the nameless somebody and for "a or b", and each failure is one half of the repair. The proof that teaches most is the induction for the world of names. At each step ask which half is used. The picture shows the land of the opening being built. After the first name comes a taller one, then one taller than that, and beside them stands a second name about which the list says nothing. Close with x.logic.truth.rules-only.
+3. **If something cannot be proved, must it be false somewhere?** 1 atoms.
+   - *Answer:* Yes. What is true in every model of the axioms can be derived from them, and what cannot be derived is false in some model. But it need not be false in the model that one had in mind, nor in a finite one.
+   - *Opening:* Every number is even or odd. Try to prove it from the rules for calculating alone, that is, from the laws for adding, multiplying and comparing, and from the rule that nothing lies between 0 and 1.
+   - *Afterwards the reader can* show that a sentence is not derivable by finding a world where it is false
+   - *Afterwards the reader can* tell "true for the numbers", "true in all finite models" and "true in all models" apart
+   - *Afterwards the reader can* explain why the search for a counterexample is never hopeless in principle
+   - *Needs* [Can a world be made out of words?](#truth): A list of sentences without a contradiction has a model.
+   - *Needs* [What is a proof?](#sentences): Derivable sentences are true in every structure.
+   - *Leads to* [How does one show that an equation does not follow?](algebra.md#laws): For equations one single algebra refutes all equations that do not follow, and the derivations need only replacing equals by equals.
+   - *Leads to* [What can a theory of arithmetic not prove about itself?](#one-argument): More axioms can be added, and still some true sentence about numbers has no derivation. Its denial is then true in some other world.
+   - *Leads to* [Why do injective polynomial maps hit everything?](#compactness): A theorem about the complex numbers is proved there with finite fields. By completeness it also has derivations from the axioms of algebraically closed fields.
+   - *For the writer:* The wrong turn is "it is true, and everything true has a proof". It stops at the word true. The rules have other models beside the numbers, and what the rules lack is induction. The proof that teaches most has four lines and turns "it has no proof" into "its denial causes no contradiction". The picture has two columns, sentences with a derivation and sentences with a counterexample. Soundness says that no sentence stands in both, and completeness that each stands in one. Close with x.logic.truth.root-of-two.
+4. **Can a few axioms answer every question?** 2 atoms.
+   - *Answer:* Sometimes. If the axioms have no finite model and all their countable models are isomorphic, every sentence or its negation can be derived. This is so for dense orders without ends. So the rational and the real numbers agree on every sentence about their order.
+   - *Opening:* Find a sentence that is true for the real numbers and false for the rational ones. You may use "less than", "equal", "and", "or", "not", "if", and "every number" and "some number". Nothing else.
+   - *Afterwards the reader can* prove that a list of axioms decides every sentence
+   - *Afterwards the reader can* carry a sentence about order from the rational numbers to the real ones
+   - *Afterwards the reader can* say what a sentence about elements cannot express
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): A sentence that cannot be derived is false in some model.
+   - *Needs* [Can a world be made out of words?](#truth): A list without a contradiction has a finite or countable model.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences.
+   - *Needs* [What fits into a list?](#sizes): The rational numbers can be listed.
+   - *Helped by* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): What it means that the line has no gaps.
+   - *Leads to* [If every truth has a proof, can a machine find out what is true?](#truth): If each question has an answer, can it be found by searching?
+   - *Leads to* [How does one go back and forth?](#categorical): Cantor's theorem is proved there in the way that works for many other structures.
+   - *Leads to* [How large can models be?](#compactness): If no countable model is the only one, a single large size can do the same work.
+   - *For the writer:* The wrong turn is the sentence "every non-empty set with an upper bound has a least one". It stops at "every set", since the sentences here speak of elements only. The proof that teaches most says that an open question would give two worlds, and they are the same world. The picture shows two roads from the axioms, one to a world with the sentence and one to a world without it, and an isomorphism between their ends. Close with x.logic.truth.dense-ends.
+5. **If every truth has a proof, can a machine find out what is true?** *(bridge)* 2 atoms.
+   - *Answer:* It can find each proof by listing all of them. If there is none, the search may go on for ever, and looking through all finite structures for a counterexample does not help. For axioms that decide everything, and for sentences about properties of single things, a search always ends.
+   - *Opening:* Two machines work on one sentence. The first writes down all proofs, one after another, and stops if it finds one of the sentence. The second goes through all finite structures and stops if the sentence is false in one of them. Can it happen that neither ever stops?
+   - *Afterwards the reader can* say what it gives that a set can be listed, and what it does not give
+   - *Afterwards the reader can* find a sentence for which both machines run for ever
+   - *Afterwards the reader can* name kinds of sentences for which a search surely ends
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): A sentence without a derivation is false in some model.
+   - *Needs* [Can a few axioms answer every question?](#truth): Axioms that decide every sentence.
+   - *Leads to* [What does a program not know about programs?](#one-argument): Is there a better program than these two machines, one that always answers? The page on what programs cannot know prepares the answer.
+   - *Leads to* [What does a proof checker check?](#proofs-programs): Checking a proof is easy for a machine, and finding one is another matter.
+   - Joins: [How little must a machine be able to do in order to compute everything?](computation.md#little-machine)
+   - *For the writer:* The wrong turn is "either there is a proof or there is a counterexample, so one of the machines will stop". The first half is the completeness theorem. The second machine sees finite structures only, and the land of the second page has no finite likeness. The proof that teaches most is the double search, which ends though nobody knows when. The picture shows the sentences as a field. Two regions grow from its sides as the machines run, and a strip between them is never reached. Close with x.logic.truth.one-place.
 
 <a id="compactness"></a>
 
@@ -308,7 +374,7 @@ What a sentence can and cannot see.
 3. **How large can models be?** 1 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
 4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes) · [Why does a consistent theory have a model?](#truth)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
 5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
@@ -335,7 +401,7 @@ What a sentence can and cannot see.
 ### What can be defined once the language is fixed?
 
 1. **Which properties of finite graphs have a probability of zero or one?** 2 atoms.
-   - *Needs, traced:* [How does one go back and forth?](#categorical) · [What is compactness, and what does it build?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why does a consistent theory have a model?](#truth)
+   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Can a few axioms answer every question?](#truth)
 2. **What can a theory define without saying so?** 2 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Can every detour be removed?](#cut)
 3. **What can be defined with addition, multiplication and order?** 4 atoms.

@@ -1,0 +1,41 @@
+id: x.logic.truth.one-place.solution
+kind: solution
+cluster: logic-truth
+status: draft
+title: Put together what cannot be told apart
+gist: Elements with the same properties are made one, and no sentence without the equality sign notices.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $M$ be a structure, and let $h(m)$ be the set of all $i$ such that $P_i$ is true for $m$. Let $N$ be the set of all values of $h$, where $P_i$ is true for $n\in N$ if $i\in n$. Then the same sentences without the equality sign are true in $M$ and in $N$. For an assignment $a$ in $M$ the formula $\varphi$ is true for $a$ if and only if it is true in $N$ for $h\circ a$. This is clear for $\bot$ and holds for $P_i(x)$ by the choice of $h$. It passes to combinations with $\land,\lor,\to$. For $\forall x\,\varphi$ and $\exists x\,\varphi$ it is used that every element of $N$ is a value of $h$. This is the proof of [[logic.sentences.isomorphism]], and injectivity is needed there only for equations.
+
+  *Step 2.* Part (a) holds. If a sentence is false in $M$, it is false in $N$, and $N$ is a set of subsets of $\{1,\ldots,k\}$. So it has at most $2^k$ elements.
+
+  *Step 3.* Part (b) holds. By Step 1 it is enough to look at the structures whose elements are subsets of $\{1,\ldots,k\}$, where $P_i$ is true for $n$ if $i\in n$. There are $2^{2^k}-1$ non-empty sets of such elements. In each of these finite structures the truth of the sentence is computed from the definition.
+
+  *Step 4.* Part (c) holds. For each subset $n$ of $\{1,\ldots,k\}$ let $\varphi_n$ say that there is $x$ such that $P_i(x)$ is true for the $i\in n$ and false for the others. Join these $2^k$ sentences by "and". The result is true in the structure of all subsets. In a structure with fewer than $2^k$ elements it is false, since the elements promised by the $\varphi_n$ are different. So the negation of this sentence is false in some structure, but in none with fewer than $2^k$ elements. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.truth.one-place
+requires:
+- atom: logic.sentences.isomorphism
+  capability: reconstruct
+  reason: Without the equality sign injectivity is not used.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $M$ be a structure, and let $h(m)$ be the set of all $i$ such that $P_i$ is true for $m$.
+  title: Fewer elements
+- id: s2
+  output: Part (a) holds.
+  title: Small counterexamples
+- id: s3
+  output: Part (b) holds.
+  title: A procedure
+- id: s4
+  output: Part (c) holds.
+  title: No smaller number

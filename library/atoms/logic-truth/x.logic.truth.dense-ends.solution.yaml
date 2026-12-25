@@ -1,0 +1,40 @@
+id: x.logic.truth.dense-ends.solution
+kind: solution
+cluster: logic-truth
+status: draft
+title: Take off the ends
+gist: Without its ends the order is still dense, and Cantor's theorem applies to the rest.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $A$ be a model of $T$, and let $A'$ be $A$ without its least and its greatest element, as far as there are such. Then $A'$ is non-empty, dense and has no ends. There are $a<b$ in $A$, and there is $c$ with $a<c<b$. This $c$ is no end, so $c\in A'$. An element between two elements of $A'$ is no end of $A$, so $A'$ is dense. Let $m\in A'$. As $m$ is not the least element of $A$, there is $k<m$ in $A$. If $k$ is not the least element of $A$, then $k\in A'$, since it is not the greatest one either. If $k$ is the least one, there is an element between $k$ and $m$, and it lies in $A'$. So $m$ is not least in $A'$. In the same way it is not greatest.
+
+  *Step 2.* Part (a) holds. The models of $T_1$ are infinite, because $A'$ is. Let $A$ and $B$ be countable models. By Step 1 and [[logic.models.dense-orders]] there is an isomorphism $A'\to B'$. As $A$ and $B$ have the same kinds of ends, it can be extended by sending the least element to the least and the greatest to the greatest. This is an isomorphism $A\to B$. One of the four intervals is a model of $T_1$, so $T_1$ is consistent. By [[logic.truth.one-countable]] $T_1$ decides every sentence.
+
+  *Step 3.* Part (b) holds. A model of $T$ gives one answer to each of the two questions. Exactly one of the four intervals gives the same answers. By (a) and [[logic.truth.one-countable]] it has the same true sentences. The others differ from it in one of the two answers, which are sentences. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.truth.dense-ends
+requires:
+- atom: logic.truth.one-countable
+  capability: apply
+  reason: One countable model up to isomorphism.
+- atom: logic.models.dense-orders
+  capability: apply
+  reason: The parts without ends are isomorphic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $A$ be a model of $T$, and let $A'$ be $A$ without its least and its greatest element, as far as there
+    are such.
+  title: The part without ends
+- id: s2
+  output: Part (a) holds.
+  title: One countable model
+- id: s3
+  output: Part (b) holds.
+  title: Four intervals

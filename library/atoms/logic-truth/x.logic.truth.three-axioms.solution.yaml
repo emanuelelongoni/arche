@@ -1,0 +1,47 @@
+id: x.logic.truth.three-axioms.solution
+kind: solution
+cluster: logic-truth
+status: draft
+title: Three tables
+gist: For each axiom there is a table in which the other two always get the best value and this one does not.
+body: |-
+  *The answer*
+
+  No. None of them can be derived from the other two.
+
+  *The argument*
+
+  *Step 1.* Let a table give values to $\neg a$ and $a\to b$, and let one value be called good. If two of the axioms always get the good value, and if $c$ is good whenever $b$ and $b\to c$ are good, then everything that can be derived from these two axioms always gets the good value. This is seen line by line.
+
+  *Step 2.* The third axiom is needed. Take the values $0$ and $1$ with the usual table for $\to$, let $1$ be good, and let $\neg a$ have the value of $a$. The first two axioms do not contain $\neg$ and always get $1$. The third becomes $(A\to B)\to(B\to A)$. It has the value $0$ if $A$ has the value $0$ and $B$ the value $1$.
+
+  *Step 3.* The second axiom is needed. Take the values $0,1,2$, let $2$ be good, let $\neg a$ be $2-a$, and let $a\to b$ be $2$ if $a\le b$, and $2-a+b$ otherwise. The rule is respected, since $2\to b$ is $b$. The first axiom gets $2$, because $b\to a$ is never less than $a$. The third gets $2$, because $\neg a\to\neg b$ and $b\to a$ have the same value. For $A=B=1$ and $C=0$ the second axiom gets $1$: the value of $1\to(1\to0)$ is $1\to1$, so $2$. And $(1\to1)\to(1\to0)$ is $2\to1$, so $1$. Last, $2\to1$ is $1$.
+
+  *Step 4.* The first axiom is needed. Take the values $0,1,2$, let $2$ be good, and let $\neg a$ always be $0$. Let $a\to b$ be $2$ if $a=1$ or $a=b=2$, and $1$ otherwise. The rule is respected, since $2\to b$ is $2$ only for $b=2$. The value of $a\to b$ is always $1$ or $2$. The third axiom gets $2$: the value of $0\to0$ is $1$, and $1\to d$ is $2$ for every $d$. For the second axiom let $u$ be the value of $A\to(B\to C)$. If $u=1$, the axiom gets $2$. If $u=2$ and $A=1$, then $A\to B$ and $A\to C$ are $2$, and the axiom gets $2$. If $u=2$ and $A=2$, then $B\to C$ is $2$, so $B=1$ or $B=C=2$. In the first case $A\to B$ is $1$ and $(A\to B)\to(A\to C)$ is $2$. In the second case $A\to B$ and $A\to C$ are $2$. In both cases the axiom gets $2$. The value $A=0$ does not give $u=2$. But the first axiom gets $1$ for $A=2$ and $B=0$: the value of $0\to2$ is $1$, and $2\to1$ is $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.truth.three-axioms
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: The three axioms and the rule.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let a table give values to $\neg a$ and $a\to b$, and let one value be called good.
+  title: What a table shows
+- id: s2
+  output: The third axiom is needed.
+  title: The third axiom
+- id: s3
+  output: The second axiom is needed.
+  title: The second axiom
+- id: s4
+  output: The first axiom is needed.
+  title: The first axiom

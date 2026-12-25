@@ -1,0 +1,37 @@
+id: logic.truth.false-finite-truth.witness
+kind: witness
+cluster: logic-truth
+status: draft
+title: Different squares and many squares
+gist: If different elements of a finite group have different squares, then every element is a square, and the integers
+  show that finiteness is used.
+body: |-
+  *The example*
+
+  *Step 1.* The claim fails for the sentence "if $x\cdot x=y\cdot y$ implies $x=y$ for all $x,y$, then for every $x$ there is $y$ with $y\cdot y=x$". In a finite group it is true. If the map $y\mapsto y\cdot y$ is injective, it is surjective, because the group is finite. In the group $\mathbb Z$ with addition the square of $x$ is $x+x$. Different integers have different doubles, but $1$ is not a double. So the sentence is false in a group. By [[logic.sentences.soundness]] it cannot be derived from the axioms of groups.
+
+  *Where the argument stops*
+
+  *Step 2.* The axioms do not say that a group is finite, and a derivation from them holds for all groups. By the completeness theorem [[logic.truth.completeness]] every sentence that has no derivation is false in some group. Here all such groups are infinite.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.truth.false-finite-truth
+requires:
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: What is derivable is true in every group.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for the sentence "if $x\cdot x=y\cdot y$ implies $x=y$ for all $x,y$, then for every $x$
+    there is $y$ with $y\cdot y=x$".
+  title: A sentence about squares
+- id: s2
+  output: The axioms do not say that a group is finite, and a derivation from them holds for all groups.
+  title: What goes wrong

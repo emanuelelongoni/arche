@@ -1,0 +1,47 @@
+id: logic.truth.world-of-names.proof
+kind: proof
+cluster: logic-truth
+status: draft
+title: What is true is what is said
+gist: The claim passes from the parts of a sentence to the whole, and or needs the answers while some needs the
+  names.
+body: |-
+  *The idea*
+
+  Go through the ways in which a sentence can be built. Each time the rules of proof say on the side of $T^*$ what the definition of truth says on the side of $M$.
+
+  *The argument*
+
+  *Step 1.* The structure $M$ is well defined, a closed term $t$ has the value $[t]$ in it, and the claim holds for $\bot$, for equations and for relations. The rules for equality show that $\sim$ is an equivalence relation. They also allow one to replace one entry after another by an equal one. So $f^M$ and $R^M$ do not depend on the names chosen. There is at least one closed term, because (a) gives a constant. That $t$ has the value $[t]$ follows by the way in which $t$ is built. So $s=t$ is true if and only if $T^*\vdash s=t$, and likewise for relations. And $\bot$ is neither true nor derivable.
+
+  *Step 2.* If the claim holds for $\varphi$ and $\psi$, it holds for $\varphi\land\psi$, $\varphi\lor\psi$ and $\varphi\to\psi$. By (b) and consistency exactly one of $\varphi$ and $\neg\varphi$ is derivable. For $\land$ use its three rules. If $\varphi$ or $\psi$ is derivable, so is $\varphi\lor\psi$. If neither is, then $\neg\varphi$ and $\neg\psi$ are derivable, and $\varphi\lor\psi$ would give $\bot$ by cases. If $\varphi\to\psi$ is derivable and $\varphi$ too, then so is $\psi$. Conversely, if $\varphi$ is not derivable, then $\neg\varphi$ is, and so is $\varphi\to\psi$. And if $\psi$ is derivable, so is $\varphi\to\psi$.
+
+  *Step 3.* The claim holds for all sentences, by induction on the number of the signs $\land,\lor,\to,\forall,\exists$. Let $x$ be the only free variable of $\varphi$, if there is one. For each closed term $t$ the sentence $\varphi[t/x]$ has fewer signs than $\exists x\,\varphi$ and $\forall x\,\varphi$. And $\varphi[t/x]$ is true in $M$ if and only if $\varphi$ is true for the element $[t]$, by [[logic.sentences.substitution]]. If $T^*\vdash\exists x\,\varphi$, then by (a) $T^*\vdash\varphi[c/x]$ for some constant $c$. So $\varphi$ is true for $[c]$. Conversely, if $\varphi$ is true for some element $[t]$, then $T^*\vdash\varphi[t/x]$, so $T^*\vdash\exists x\,\varphi$. If $T^*\vdash\forall x\,\varphi$, then $T^*\vdash\varphi[t/x]$ for each $t$, and every element has the form $[t]$. So $\forall x\,\varphi$ is true. If $\forall x\,\varphi$ is not derivable, then neither is $\neg\exists x\,\neg\varphi$, since from this one gets $\varphi$ by contradiction and then $\forall x\,\varphi$. So by (b) $T^*\vdash\exists x\,\neg\varphi$, and by (a) $T^*\vdash\neg\varphi[c/x]$ for some $c$. Then $\varphi[c/x]$ is not derivable. So $\varphi$ is false for $[c]$, and $\forall x\,\varphi$ is false. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.truth.world-of-names
+requires:
+- atom: logic.sentences.rules
+  capability: apply
+  reason: One rule for each sign.
+- atom: logic.sentences.substitution
+  capability: apply
+  reason: Inserting a name is choosing an element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The structure $M$ is well defined, a closed term $t$ has the value $[t]$ in it, and the claim holds for
+    $\bot$, for equations and for relations.
+  title: The structure
+- id: s2
+  output: If the claim holds for $\varphi$ and $\psi$, it holds for $\varphi\land\psi$, $\varphi\lor\psi$ and $\varphi\to\psi$.
+  title: And, or and if
+- id: s3
+  output: The claim holds for all sentences, by induction on the number of the signs $\land,\lor,\to,\forall,\exists$.
+  title: Every and some

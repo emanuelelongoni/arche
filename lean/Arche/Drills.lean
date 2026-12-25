@@ -36,12 +36,14 @@ import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.ForcedToShare
+import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneInFive
+import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
 import Arche.Drills.Items.Partition
@@ -332,8 +334,11 @@ import Arche.Drills.Items.Brackets
 import Arche.Drills.Items.TheGenerousBank
 import Arche.Drills.Items.HatsInALine
 import Arche.Drills.Claims.Maps
+import Arche.Drills.Items.TwelvePlaces
+import Arche.Drills.Items.OneNumber
 import Arche.Drills.Items.FourCards
 import Arche.Drills.Items.Postman
 import Arche.Drills.Items.CoinsAndDebts
 import Arche.Drills.Items.SameStep
 import Arche.Drills.Items.NobodyInTheMiddle
+import Arche.Drills.Items.FadingWeights

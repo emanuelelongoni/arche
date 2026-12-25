@@ -1097,3 +1097,32 @@ if reading("dev.lin.invariant.flag.point-line-plane"):
         f.dot(*o, r=4)
         f.arrow(*o, 113, 20, cut=(4, 0))
         f.text(104, 112, "0", size=12)
+
+if reading("dev.lin.annihilate.equation.one-more-than-itself"):
+    # A projection of the plane onto one line along another, with a vector and its two parts.
+    with Fig("projection", 176) as f:
+        o = (70, 126)
+        im, ke = (1.0, -0.18), (0.35, -1.0)          # directions of the image and of the kernel, on the screen
+        P = lambda a, b: (o[0] + a * im[0] + b * ke[0], o[1] + a * im[1] + b * ke[1])
+        f.line(*P(-50, 0), *P(142, 0)); f.line(*P(0, -36), *P(0, 104))
+        a, b = 88, 66
+        f.line(*P(a, 0), *P(a, b), "h"); f.line(*P(0, b), *P(a, b), "h")
+        f.arrow(*o, *P(a, b), cut=(0, 0)); f.arrow(*o, *P(a, 0), cut=(0, 0)); f.arrow(*o, *P(0, b), cut=(0, 0))
+        f.dot(*o, r=3)
+        x, y = P(a, b); f.text(x + 10, y - 2, "v", size=13)
+        x, y = P(a, 0); f.text(x + 4, y + 18, "Pv", size=13)
+        x, y = P(0, b); f.text(x - 26, y + 2, "v − Pv", size=13)
+        x, y = P(142, 0); f.text(x - 6, y + 20, "image", size=12)
+        x, y = P(0, 104); f.text(x + 28, y + 8, "kernel", size=12)
+
+if reading("dev.lin.annihilate.own.four-zeros"):
+    # The equations between coefficients for size three, after multiplying: equal terms with opposite signs are joined.
+    with Fig("cancel", 164) as f:
+        rows = [("A³B₂", "", "A³"), ("A²B₁", "− A³B₂", "c₂A²"), ("AB₀", "− A²B₁", "c₁A"), ("", "− AB₀", "c₀I")]
+        X, Y = (40, 100, 180), lambda i: 24 + 34 * i
+        for i in range(3):
+            f.line(X[0] + 22, Y(i) + 2, X[1] - 4, Y(i + 1) - 16)
+        for i, (a, b, c) in enumerate(rows):
+            for x, s in zip((X[0], X[1], 142, X[2]), (a, b, "=", c)):
+                if s:
+                    f.text(x, Y(i), s, size=15)

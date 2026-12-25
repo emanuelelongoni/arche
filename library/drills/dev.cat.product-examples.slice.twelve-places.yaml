@@ -1,0 +1,292 @@
+owner: dev.cat.product-examples.slice.twelve-places
+piles:
+- name: order
+  title: What lies just below both?
+  show: 2
+  place: after "that lies in two given ones"
+  note: '*Translate first.* Write down what an arrow into both of them means. Then look for the thing that has this property
+    and to which everything else with this property has an arrow.'
+  items:
+  - id: dev.cat.product-examples.slice.twelve-places/below-both
+    marks: {purpose: product-in-an-order, capability: apply, about: [cat.product-examples.preorder], needs: [], world: orders,
+      load: 2, belief: In an order of subsets the product is always the intersection.}
+    form: numbers
+    question: In each line there is one arrow from $a$ to $b$ if the relation holds, and none otherwise. A product of $x$
+      and $y$ is an object with arrows to $x$ and to $y$ to which every other such object has an arrow. Find the product.
+    rows:
+    - $a$ divides $b$, for the integers $\ge 0$, with $x = 12$, $y = 18$
+    - $a$ divides $b$, for the integers $\ge 0$, with $x = 0$, $y = 6$
+    - $a \le b$, for the integers, with $x = 5$, $y = 8$
+    - $a \supseteq b$, for the subsets of $\{1, \dots, 9\}$, with $x = \{1, 2, 3\}$, $y = \{2, 3, 4\}$. (Give the number
+      of elements of the product.)
+    answer:
+    - 6
+    - 6
+    - 5
+    - 4
+    explanation: In the first line it is the greatest common divisor. In the second everything divides $0$, so only the
+      divisors of $6$ count, and $6$ is the one that all the others divide. In the third it is the smaller number. In the
+      last line an arrow goes from the larger set to the smaller one, so one looks for the smallest set that contains both.
+      This is the union $\{1, 2, 3, 4\}$, with $4$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.below_both
+      scope: 'Each of the four products is the only one: 6, 6, 5 and the set {1, 2, 3, 4}, which has 4 elements. Also the
+        general rule for each of the three orders: the greatest common divisor, the smaller number, and the union.'
+  - id: dev.cat.product-examples.slice.twelve-places/one-sentence-for-two
+    marks: {purpose: and-as-product, capability: apply, about: [cat.product-examples.entailment], needs: [], world: divisibility,
+      load: 2, belief: Divisible by $4$ and by $6$ means divisible by $4 \cdot 6$.}
+    form: choice
+    many: true
+    question: For an integer $n$ consider the sentences "$n$ is divisible by $4$" and "$n$ is divisible by $6$". Which sentences
+      are true for exactly those $n$ for which both of these are true?
+    options:
+    - $n$ is divisible by $24$
+    - $n$ is divisible by $12$
+    - $n$ is divisible by $2$
+    - $n$ is divisible by $10$
+    - $n^2$ is divisible by $144$
+    notes:
+    - Try $n = 12$.
+    - ''
+    - Try $n = 2$.
+    - Try $n = 10$.
+    - ''
+    answer:
+    - 1
+    - 4
+    explanation: An integer is divisible by $4$ and by $6$ exactly if it is divisible by their least common multiple $12$.
+      The number $12$ itself is not divisible by $24$, and $2$ and $10$ are not divisible by $4$. The square of $n$ is divisible
+      by $144 = 12^2$ exactly if $n$ is divisible by $12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.one_sentence_for_two
+      scope: 'The whole key, for every integer n: divisibility by 12, and of the square by 144, are each the same as divisibility
+        by 4 and by 6. The three wrong sentences fail at the numbers of the notes, 12, 2 and 10.'
+- name: structure
+  title: What do the projections force?
+  show: 2
+  place: after the figure of the square
+  note: '*Ask both sides.* The structure must be small enough for the projections to respect it, and large enough for every
+    pair of arrows to give an arrow.'
+  items:
+  - id: dev.cat.product-examples.slice.twelve-places/edges-of-a-product
+    marks: {purpose: product-of-graphs, capability: apply, about: [cat.product-examples.graphs], needs: [], world: graphs,
+      load: 2, belief: A single point changes nothing in a product.}
+    form: numbers
+    question: A directed graph has points and edges, and each edge goes from a point to a point. An edge may go from a point
+      to itself. In the product of $G$ and $H$ the points are the pairs of points, and the edges are the pairs $(e, e')$
+      of an edge $e$ of $G$ and an edge $e'$ of $H$. Let $W$ be the graph $a \to b \to c$ with three points and two edges.
+    rows:
+    - The number of points of the product of $W$ with $W$
+    - The number of edges of the product of $W$ with $W$
+    - The number of edges of the product of $W$ with the graph that has one point and one edge from it to itself
+    - The number of edges of the product of $W$ with the graph that has one point and no edge
+    answer:
+    - 9
+    - 4
+    - 2
+    - 0
+    explanation: There are $3 \cdot 3$ pairs of points and $2 \cdot 2$ pairs of edges. The graph with one point and one
+      edge has one edge to pair with each edge of $W$, so the product looks like $W$. A graph without edges leaves no pairs
+      of edges at all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.edges_of_a_product
+      scope: The numbers 9, 4, 2 and 0, the last two for every graph with one point and one edge, or no edge. In the third
+        line the first projection matches the points and edges of the product one to one with those of W. The graph of pairs
+        is a product in the category of directed graphs.
+  - id: dev.cat.product-examples.slice.twelve-places/too-few-comparisons
+    marks: {purpose: structure-of-a-product, capability: apply, about: [cat.product-examples.ordered-sets], needs: [], world: orders,
+      load: 2, belief: It is enough that the projections keep the structure.}
+    form: choice
+    question: On the pairs of integers take the relation in which $(x, y) \le (x', y')$ holds exactly if the two pairs are
+      equal. This is an order. With the usual order on the integers, which of these maps does not keep the order?
+    options:
+    - $(x, y) \mapsto x$, from the pairs to the integers
+    - $(x, y) \mapsto y$, from the pairs to the integers
+    - $x \mapsto (x, x)$, from the integers to the pairs
+    - $(x, y) \mapsto (y, x)$, from the pairs to the pairs
+    notes:
+    - Which pairs are compared at all?
+    - Which pairs are compared at all?
+    - ''
+    - Which pairs are compared at all?
+    answer: 2
+    explanation: 'Both projections keep it, since only equal pairs are compared, and so does the exchange. But $1 \le 2$,
+      and $(1, 1) \le (2, 2)$ does not hold. So with this order the pairs are not a product of the integers with themselves:
+      a pair of maps that keep the order gives a map that need not keep it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.too_few_comparisons
+      scope: 'The whole key: x -> (x, x) does not keep the order, with 1 <= 2 as the example, and the three other maps do.
+        The relation is an order. With it the pairs are not a product of the integers with themselves, whatever arrows are
+        taken as projections.'
+- name: gloves
+  title: How many pairs match?
+  show: 1
+  place: after "at the same height"
+  note: '*Go through the colours.* For each value count the elements on both sides that have it, multiply, and add over
+    all values.'
+  items:
+  - id: dev.cat.product-examples.slice.twelve-places/matching-pairs
+    marks: {purpose: matching-pairs-count, capability: apply, about: [cat.product-examples.slice], needs: [], world: integers,
+      load: 2, belief: 'If two maps have the same target, then some pair matches.'}
+    form: numbers
+    question: Let $A$ and $B$ both be the set of the integers from $1$ to $10$. For how many pairs $(a, b)$ with $a$ in
+      $A$ and $b$ in $B$ is $f(a) = g(b)$?
+    rows:
+    - $f(a)$ and $g(b)$ are the remainders of $a$ and of $b$ on division by $3$
+    - $f(a) = a$ and $g(b) = 2b$
+    - $f(a) = 0$ and $g(b) = 0$
+    - $f(a) = a$ and $g(b) = b + 10$
+    answer:
+    - 34
+    - 5
+    - 100
+    - 0
+    explanation: The remainder $1$ occurs four times from $1$ to $10$, the remainders $2$ and $0$ three times each, and
+      $4 \cdot 4 + 3 \cdot 3 + 3 \cdot 3 = 34$. For $a = 2b$ the number $b$ can be $1, \dots, 5$. If both maps are constant
+      with the same value, every pair matches. In the last line $b + 10$ is at least $11$, so nothing matches.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.matching_pairs
+      scope: 'The four numbers 34, 5, 100 and 0, counted over all pairs. Also the numbers of the explanation: how often
+        each remainder occurs, that 2b stays in the range exactly for b up to 5, and that b + 10 is at least 11.'
+- name: sums
+  title: Into it or out of it?
+  show: 2
+  place: after "it is infinite"
+  note: '*Look which way the maps go.* Then ask what one has to choose, and whether the choices are free of each other.'
+  items:
+  - id: dev.cat.product-examples.slice.twelve-places/into-and-out
+    marks: {purpose: sum-or-product, capability: apply, about: [cat.product-examples.disjoint-union, cat.product-examples.finite-ordinals],
+      needs: [], world: finite sets, load: 2, belief: A map out of a product is a pair of maps.}
+    form: numbers
+    question: Let $A$ have two elements and $B$ three, and let no element lie in both. Let $W$ be a set with two elements.
+      $A \times B$ is the set of pairs, and $A \cup B$ the union. How many maps are there?
+    rows:
+    - From $A \cup B$ to $W$
+    - From $W$ to $A \times B$
+    - From $A \times B$ to $W$
+    - From $W$ to $A \cup B$
+    answer:
+    - 32
+    - 36
+    - 64
+    - 25
+    explanation: 'A map out of the union is a map on $A$ and a map on $B$, $2^2 \cdot 2^3 = 32$. A map into the set of pairs
+      is a map to $A$ and a map to $B$, $2^2 \cdot 3^2 = 36$. For the other two one has to count directly: $2^6 = 64$ and
+      $5^2 = 25$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.into_and_out
+      scope: The four numbers, for all disjoint sets A and B with two and three elements and every set W with two. Also
+        that a map out of the union is a pair of maps out of A and B, and a map into the pairs a pair of maps into A and
+        B, with the numbers of these.
+  - id: dev.cat.product-examples.slice.twelve-places/both-at-once
+    marks: {purpose: sum-of-groups, capability: apply, about: [cat.product-examples.disjoint-union], needs: [], world: groups,
+      load: 3, belief: The direct product is a sum for all groups.}
+    form: choice
+    many: true
+    question: 'Let $C$ be a group with two elements, and let $H$ be another group. For which $H$ is it true that for *any*
+      two homomorphisms $a, b : C \to H$ the map $C \times C \to H$, $(x, y) \mapsto a(x)\,b(y)$ is a homomorphism?'
+    options:
+    - The integers modulo $4$
+    - A group with three elements
+    - $C \times C$
+    - The permutations of three things
+    - The symmetries of a square
+    notes:
+    - ''
+    - ''
+    - ''
+    - Take two different exchanges of two things.
+    - Take two reflections in neighbouring axes.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: It is a homomorphism exactly if every value of $a$ can be exchanged with every value of $b$. In a commutative
+      group this is always so. For the permutations let $a$ and $b$ have two different exchanges of two things as values.
+      For the square take the reflection in a diagonal and the reflection in a line through the midpoints of two sides.
+      In both cases the order matters.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.both_at_once
+      scope: The whole key, for every group C with two elements and every group with three elements. The map is a homomorphism
+        exactly if every value of a can be exchanged with every value of b, so always for commutative H. For the two wrong
+        options homomorphisms with the values that the explanation names are given; that sr 0 and sr 1 are the two kinds
+        of reflection of a square is read off the notation.
+- name: missing
+  title: Is there one at all?
+  show: 2
+  place: after "not part of the definition"
+  note: '*Collect all candidates.* Then see if one of them has an arrow from all the others. Perhaps there is no candidate,
+    perhaps there are several and none is best.'
+  items:
+  - id: dev.cat.product-examples.slice.twelve-places/always-a-greatest
+    marks: {purpose: missing-products, capability: apply, about: [cat.product-examples.missing, cat.product-examples.preorder],
+      needs: [], world: orders, load: 2, belief: A part of an order that has greatest lower bounds has them too.}
+    form: choice
+    many: true
+    question: A greatest lower bound of $x$ and $y$ is an element $m$ with $m \le x$ and $m \le y$, such that every $s$
+      with $s \le x$ and $s \le y$ satisfies $s \le m$. In which orders do *any* two elements have one?
+    options:
+    - The integers, with $\le$
+    - The integers $\ge 1$, where $a \le b$ means that $a$ divides $b$
+    - The integers $\ge 2$, where $a \le b$ means that $a$ divides $b$
+    - The subsets of $\{1, \dots, 5\}$ with at least two elements, where $\le$ means $\subseteq$
+    - The subsets of $\{1, \dots, 5\}$ with at most two elements, where $\le$ means $\subseteq$
+    notes:
+    - ''
+    - ''
+    - Try $2$ and $3$.
+    - Try $\{1, 2\}$ and $\{3, 4\}$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: For the integers it is the smaller one, and for the positive integers with divisibility the greatest common
+      divisor. Among the integers $\ge 2$ nothing divides both $2$ and $3$. No set with at least two elements lies in $\{1,
+      2\}$ and also in $\{3, 4\}$. If two sets have at most two elements, so has their intersection.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.always_a_greatest
+      scope: The whole key. In the three right orders the smaller number, the greatest common divisor and the intersection
+        are greatest lower bounds. In the two wrong ones 2 and 3, and {1, 2} and {3, 4}, have no lower bound at all.
+  - id: dev.cat.product-examples.slice.twelve-places/what-is-left
+    marks: {purpose: sum-of-rings, capability: apply, about: [cat.product-examples.injections], needs: [], world: rings,
+      load: 2, belief: Something that contains parts of both must be larger than each.}
+    form: numbers
+    question: Let $R$ be a ring into which there are homomorphisms from $\mathbb{Z}/m$ and from $\mathbb{Z}/n$ that send
+      $1$ to $1$. How many elements can the set $\lbrace 0, 1, 1 + 1, \dots \rbrace$ in $R$ have at most?
+    rows:
+    - $m = 2$, $n = 3$
+    - $m = 4$, $n = 6$
+    - $m = 12$, $n = 18$
+    - $m = 5$, $n = 5$
+    answer:
+    - 1
+    - 2
+    - 6
+    - 5
+    explanation: In $R$ both $m \cdot 1 = 0$ and $n \cdot 1 = 0$. So $d \cdot 1 = 0$ for the greatest common divisor $d$
+      of $m$ and $n$, since $d$ is a sum of multiples of $m$ and of $n$. This leaves at most $d$ elements. In $\mathbb{Z}/d$
+      there are $d$ of them, and it receives a homomorphism from both.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwelvePlaces.lean
+      declaration: Arche.Drills.Items.TwelvePlaces.what_is_left
+      scope: The four numbers. For all m >= 1 and n, in every ring with 1 that receives homomorphisms from Z/m and Z/n,
+        commutative or not, the set has at most as many elements as the greatest common divisor d of m and n, and in Z/d
+        it has d.

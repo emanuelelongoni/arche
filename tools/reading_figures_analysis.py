@@ -1043,3 +1043,29 @@ with Fig("takagi", 176) as f:
     for m in (1, 2, 3):
         curve(f, takagi(m), X, Y, 0, 1, "h", n=64)
     curve(f, takagi(10), X, Y, 0, 1, "l", n=1024)
+
+
+# ---------------------------------------------------------------- What does a power series do at its border?
+reading("dev.ana.series.abel.fading-weights")
+
+# The borders of the sums of z^n, z^n/n, z^n/n^2.
+with Fig("circles", 100) as f:
+    for i, s in enumerate(["1", "1/_n_", "1/_n_²"]):
+        x, y, r = 44 + 84 * i, 42, 32
+        disc(f, x, y, r, "wash")
+        if i == 0:
+            disc(f, x, y, r, "h")
+        else:
+            f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="{r}" style="stroke-width:3"/>')
+        if i == 1:
+            f.dot(x + r, y, "c")
+        f.text(x, 94, s, size=12)
+
+# Equal weights for ten terms, and the weights (1-x)x^n for x = 0.7, 0.8, 0.9.
+with Fig("weights", 150) as f:
+    X, Y = (lambda k: 54 + 6.7 * k), (lambda w: 138 - 420 * w)
+    f.box(X(-0.5), Y(0.1), 67, 42, "wash", r=0)
+    f.line(48, 138, 250, 138, "h")
+    for x in (0.7, 0.8, 0.9):
+        curve(f, lambda k: (1 - x) * x ** k, X, Y, 0, 29, "l", n=29)
+        f.text(X(0) - 7, Y(1 - x) + 4, f"_x_ = {x}", "end", 11)

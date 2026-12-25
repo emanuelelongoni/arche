@@ -696,3 +696,44 @@ if reading("dev.lin.dual.second.baskets-and-prices"):
         f.arrow(56, 26, 56, 128, cut=(16, 16)); f.arrow(200, 26, 200, 128, cut=(16, 16))
         f.text(128, 17, "_f_", size=14); f.text(128, 119, "_f_*", size=14)
         f.text(34, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">V</tspan>', size=14); f.text(222, 81, '_\u03c6_<tspan class="i" dy="3" style="font-size:10px">W</tspan>', size=14)
+
+if reading("dev.lin.rank.normal.sixteen-matrices"):
+    def rank2(M):
+        """The rank of a two by two matrix over the field with two elements."""
+        (a, b), (c, d) = M
+        return 2 if (a * d + b * c) % 2 else int(any((a, b, c, d)))
+
+    # A map of rank 2 from dimension 4 to dimension 3, in two pairs of bases.
+    with Fig("twice", 176) as f:
+        A = ((1, 2, 0, 5), (0, 0, 1, 3), (1, 2, 1, 8))
+        assert all(x + y == z for x, y, z in zip(*A))          # so the rank is 2
+        J = [[int(i == j < 2) for j in range(4)] for i in range(3)]
+        for ox, M in ((22, A), (152, J)):
+            s = [(ox, 28 + 38 * j) for j in range(4)]
+            t = [(ox + 82, 28 + 38 * i) for i in range(3)]
+            for j in range(4):
+                col = [i for i in range(3) if M[i][j]]
+                for i in col:
+                    f.arrow(*s[j], *t[i], cut=(8, 9))
+                if not col:
+                    f.arrow(*s[j], ox + 40, s[j][1], cut=(8, 0)); f.text(ox + 50, s[j][1] + 5, "0", size=13)
+            for p in s:
+                f.dot(*p, "a", 4.6)
+            for p in t:
+                f.dot(*p, "b", 4.6)
+
+    # All sixteen matrices, sorted by rank.
+    with Fig("sixteen", 206) as f:
+        allm = [((a, b), (c, d)) for a, b, c, d in it.product((0, 1), repeat=4)]
+        rows = [[M for M in allm if rank2(M) == r] for r in range(3)]
+        assert [len(r) for r in rows] == [1, 9, 6]
+        y = 14
+        for r, ms in enumerate(rows):
+            for k, M in enumerate(ms):
+                x0, y0 = 66 + 34 * (k % 5), y + 34 * (k // 5)
+                for i in range(2):
+                    for j in range(2):
+                        f.raw(f'<rect class="{"b" if M[i][j] else "h"}" {"" if M[i][j] else 'fill="none" '}x="{x0 + 12 * j}" y="{y0 + 12 * i}" width="12" height="12"/>')
+            h = 34 * ((len(ms) + 4) // 5)
+            f.text(30, y + h / 2, f"rank {r}", size=13)
+            y += h + 10

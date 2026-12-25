@@ -1,0 +1,220 @@
+owner: dev.nt.digits.euclid.what-euclid-writes-down
+piles:
+- name: digits
+  title: From the fraction to the digits, and back
+  show: 2
+  place: after "The later ones do."
+  note: '*Turn it upside down.* Take away the whole part, turn the rest upside down, and repeat. For the way back begin
+    at the last digit.'
+  items:
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/digits-of-a-fraction
+    marks: {purpose: digits-of-a-fraction, capability: apply, about: [nt.digits.euclid], needs: [], world: rational numbers,
+      load: 1, belief: The digits of a fraction are the remainders.}
+    form: numbers
+    question: We write $[a; b, c]$ for $a + \frac{1}{b + \frac 1c}$. Find integers $a$, $b \ge 1$ and $c \ge 2$ with $[a;
+      b, c] = \frac{355}{113}$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 3
+    - 7
+    - 16
+    explanation: 'Divide: $355 = 3 \cdot 113 + 16$, then $113 = 7 \cdot 16 + 1$, then $16 = 16 \cdot 1$. The quotients are
+      the digits. As a check, $7 + \frac 1{16} = \frac{113}{16}$ and $3 + \frac{16}{113} = \frac{355}{113}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.digits_of_a_fraction
+      scope: For integers a, b >= 1 and c >= 2 the number a + 1/(b + 1/c) is 355/113 exactly when a = 3, b = 7 and c = 16.
+        The three divisions with remainder and the check of the explanation are computed. That the quotients are the digits
+        for every fraction is proved separately.
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/shape-of-a-rectangle
+    marks: {purpose: digits-of-a-fraction, capability: apply, about: [nt.digits.finite, nt.digits.euclid], needs: [], world: rational
+        numbers, load: 2, belief: The numbers of squares determine nothing but the number of divisions.}
+    form: numbers
+    question: From a rectangle one cuts off squares, as large as possible each time, until nothing is left. One gets $1$
+      square of the first size, $1$ of the second, $1$ of the third, $1$ of the fourth and $2$ of the fifth. The sides are
+      coprime integers. How long are they?
+    rows:
+    - The longer side
+    - The shorter side
+    answer:
+    - 13
+    - 8
+    explanation: Go back from the end. The last strip has the ratio $2$ of its sides. Before it the ratio was $1 + \frac
+      12 = \frac 32$, then $1 + \frac 23 = \frac 53$, then $1 + \frac 35 = \frac 85$, and at the beginning $1 + \frac 58
+      = \frac{13}8$. As the sides are coprime, they are $13$ and $8$, two neighbouring Fibonacci numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.shape_of_a_rectangle
+      scope: 'The sides of the squares are listed by the cutting itself: each time the shorter side, until nothing is left.
+        For coprime natural numbers a >= b the list consists of four different squares and then two equal ones exactly when
+        a = 13 and b = 8. The ratios 2, 3/2, 5/3, 8/5, 13/8 of the explanation and the Fibonacci numbers are computed.'
+- name: names
+  title: Two names
+  show: 2
+  place: after "What did your guess leave out"
+  note: '*Only the end is free.* Two different lists can have the same value only if the last digit of one is split into
+    two digits in the other. Compare the digits from the front.'
+  items:
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/same-value
+    marks: {purpose: two-names, capability: recognise, about: [nt.digits.euclid], needs: [], world: rational numbers, load: 1,
+      belief: A 1 may be split off from any digit.}
+    form: choice
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$. Which of these is equal to $[1;
+      2, 3]$?
+    options:
+    - $[1; 2, 2, 1]$
+    - $[1; 3, 2]$
+    - $[0; 1, 2, 3]$
+    - $[1; 1, 1, 3]$
+    notes:
+    - ''
+    - The order of the digits matters.
+    - A $0$ in front turns the number upside down.
+    - Splitting $2$ into $1$ and $1$ is allowed only for the last digit.
+    answer: 0
+    explanation: The last digit $3$ may be replaced by $2$ and $1$, because $2 + \frac 11 = 3$. So the first list has the
+      same value, which is $\frac{10}7$. The others are $\frac 97$, $\frac 7{10}$ and $\frac{11}7$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.same_value
+      scope: '[1; 2, 2, 1] is equal to [1; 2, 3], and the other three lists have other values: 10/7 against 9/7, 7/10 and
+        11/7. If the last digit c is replaced by c - 1 and 1, the value stays the same, splitting any other digit in this
+        way always changes the value, and a 0 in front of a list of digits that are at least 1 gives the reciprocal.'
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/how-many-lists
+    marks: {purpose: two-names, capability: apply, about: [nt.digits.euclid], needs: [], world: rational numbers, load: 2,
+      belief: An integer has only one continued fraction.}
+    form: numbers
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$. How many lists of digits have the
+      given value and the given property? The first digit may be any integer, and all others are integers that are at least
+      $1$.
+    rows:
+    - Value $\frac{51}{22}$, any such list
+    - Value $\frac{51}{22}$, last digit at least $2$
+    - Value $5$, last digit equal to $1$
+    answer:
+    - 2
+    - 1
+    - 1
+    explanation: Every rational number has exactly two such lists. For $\frac{51}{22}$ they are $[2; 3, 7]$ and $[2; 3,
+      6, 1]$, and only the first one ends in a digit larger than $1$. For the integer $5$ they are $[5]$ and $[4; 1]$, and
+      only the second one ends in $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.how_many_lists
+      scope: The lists with the value 51/22 are exactly [2; 3, 7] and [2; 3, 6, 1], only the first one has a last digit
+        of at least 2, and the lists with the value 5 are exactly [5] and [4; 1], of which only the second one ends in 1.
+        Every rational number has exactly two lists, and two different lists with the same value differ only in that the
+        last digit c of one is replaced by c - 1 and 1 in the other.
+- name: front
+  title: From the front
+  show: 2
+  place: after "without any cancelling"
+  note: '*Two fractions are enough.* To go one digit further one needs the last two fractions and the new digit, and nothing
+    of what came before.'
+  items:
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/next-fraction
+    marks: {purpose: recursion, capability: apply, about: [nt.digits.matrix], needs: [], world: rational numbers, load: 1,
+      belief: To add a digit at the end one must calculate everything again.}
+    form: numbers
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$. We have $[1; 2, 2] = \frac 75$ and
+      $[1; 2, 2, 2] = \frac{17}{12}$. Write $[1; 2, 2, 2, 3]$ as a fraction in lowest terms.
+    rows:
+    - Numerator
+    - Denominator
+    answer:
+    - 58
+    - 41
+    explanation: 'The new numerator is the new digit times the last numerator plus the one before: $3 \cdot 17 + 7 = 58$.
+      The rule for the denominators is the same: $3 \cdot 12 + 5 = 41$. The result is in lowest terms because $58 \cdot
+      12 - 17 \cdot 41 = -1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.next_fraction
+      scope: '[1; 2, 2, 2, 3] is p/q in lowest terms with q > 0 exactly when p = 58 and q = 41, and the two given fractions
+        and the calculation are checked. For all digits that are at least 1 after the first one, the recursion gives the
+        numerator and the denominator in lowest terms from the last two fractions and the new digit.'
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/equation-from-digits
+    marks: {purpose: solve-with-the-last-but-one, capability: apply, about: [nt.digits.matrix, nt.division.linear-equation],
+      needs: [], world: integers, load: 3, belief: The fraction before the last always gives the sign that one wants.}
+    form: numbers
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$. We have $\frac{58}{41} = [1; 2,
+      2, 2, 3]$ and $[1; 2, 2, 2] = \frac{17}{12}$. Find the least positive integers $x$ and $y$ with $58x - 41y = 1$.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 29
+    - 41
+    explanation: The two fractions give $58 \cdot 12 - 41 \cdot 17 = -1$, so the sign is wrong. The other list $[1; 2, 2,
+      2, 2, 1]$ has one digit more, and without its last digit it is $\frac{2 \cdot 17 + 7}{2 \cdot 12 + 5} = \frac{41}{29}$.
+      Indeed $58 \cdot 29 - 41 \cdot 41 = 1682 - 1681 = 1$. In all other solutions $x$ differs from $29$ by a multiple of
+      $41$, and $y$ from $41$ by the same multiple of $58$. So these are the least positive ones.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.equation_from_digits
+      scope: Among all pairs of positive integers with 58x - 41y = 1 the pair x = 29, y = 41 is the least in both coordinates.
+        The integer solutions are exactly x = 29 + 41k, y = 41 + 58k. The values of the four lists of digits and the equation
+        with the wrong sign are computed.
+- name: backwards
+  title: Turned round
+  show: 2
+  place: after "is a method that knows no formulas"
+  note: '*Count, or mirror.* If all digits are at least $1$, the numerator counts the coverings of a strip in which each
+    digit is a number of colours. Turn the strip round. The denominator is the numerator for the digits without the first.'
+  items:
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/digits-reversed
+    marks: {purpose: digits-backwards, capability: apply, about: [nt.digits.matrix], needs: [], world: rational numbers,
+      load: 2, belief: Reversing the digits turns the fraction upside down.}
+    form: numbers
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$. We have $[4; 3, 1, 2] = \frac{47}{11}$.
+      Write $[2; 1, 3, 4]$ as a fraction in lowest terms.
+    rows:
+    - Numerator
+    - Denominator
+    answer:
+    - 47
+    - 17
+    explanation: The digits are the same in the opposite order, so the numerator is again $47$. The denominator is the numerator
+      of $[1; 3, 4]$. From $3 + \frac 14 = \frac{13}4$ and $1 + \frac 4{13} = \frac{17}{13}$ we get $17$. As a check, $2
+      + \frac{13}{17} = \frac{47}{17}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.digits_reversed
+      scope: '[2; 1, 3, 4] is p/q in lowest terms with q > 0 exactly when p = 47 and q = 17, and the given fraction and
+        the calculation are checked. For any number of digits that are at least 1, the numerator in lowest terms does not
+        change if the digits are read backwards, and the denominator is the numerator that belongs to the digits without
+        the first one.'
+  - id: dev.nt.digits.euclid.what-euclid-writes-down/coverings
+    marks: {purpose: digits-backwards, capability: explain, about: [nt.digits.matrix], needs: [], world: integers, load: 2,
+      belief: The coverings with a domino can be forgotten.}
+    form: numbers
+    question: A strip of cells in a row is covered by squares, each on one cell, and dominoes, each on two neighbouring
+      cells. In how many ways can this be done?
+    rows:
+    - $5$ cells, squares and dominoes of one colour
+    - $3$ cells, dominoes of one colour, and $2$, $3$ and $7$ colours for a square on the first, second and third cell
+    answer:
+    - 8
+    - 51
+    explanation: 'For the first strip count from one end: a strip of $n$ cells begins with a square or a domino, so the
+      numbers are $1, 2, 3, 5, 8$ for $n = 1, \dots, 5$. For the second there are $2 \cdot 3 \cdot 7 = 42$ ways without
+      a domino, $7$ with the domino on the first two cells and $2$ with the domino on the last two. The sum $51$ is the
+      numerator of $2 + \frac{1}{3 + \frac 17} = \frac{51}{22}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EuclidWritesDown.lean
+      declaration: Arche.Drills.Items.EuclidWritesDown.coverings
+      scope: A covering is a set of coloured squares and dominoes inside the strip such that exactly one piece lies on each
+        cell. There are 8 coverings of the first strip and 51 of the second, of which 42 have no domino, 7 have it on the
+        first two cells and 2 on the last two. For any numbers of colours the coverings are counted by the recursion of
+        the numerators, and their number does not change if the strip is turned round.

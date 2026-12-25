@@ -1,0 +1,105 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Let f be a map from R to R with f(x+y) = f(x) + f(y), f(1) = 1 and f(sqrt 2) = 0. Then f(m + n sqrt 2) = m for all integers m, n. For every positive
+    number d and every N there is an x with |x| < d and f(x) > N. The number 7 - 5 sqrt 2 lies between -0.08 and -0.07, and 99 - 70 sqrt 2 between 0.005
+    and 0.0051.
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim1.lean
+    declaration: Arche.Developments.AnyValues.Claim1.certificate
+    scope: All parts of the claim, for every map f from R to R that respects sums and has f(1) = 1 and f(sqrt 2) = 0. The bound N is any real number. The
+      x that is found is a rational combination of 1 and sqrt 2; that it can be taken as m + n sqrt 2 with integers m, n is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What the demand means"'
+  claim: The numbers 1 and sqrt 2 are independent over the rational numbers. The maps from R to R that respect sums are exactly the maps that are linear
+    over the rational numbers.
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim2.lean
+    declaration: Arche.Developments.AnyValues.Claim2.certificate
+    scope: All parts of the claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The margin on f(pi) and on continuity
+  claim: A continuous map f from R to R with f(x+y) = f(x) + f(y) has the form f(x) = f(1) x.
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim3.lean
+    declaration: Arche.Developments.AnyValues.Claim3.certificate
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The pause on families that are not independent
+  claim: 'Let (v_i) be a family that spans V over a field K, and let vectors w_i in Y be given. There is a linear map T : V -> Y with T(v_i) = w_i for all
+    i if and only if for every finite combination with sum c_i v_i = 0 also sum c_i w_i = 0. For (1,0), (0,1), (1,1) and the values 2, 3, 6 there is none.'
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim4.lean
+    declaration: Arche.Developments.AnyValues.Claim4.certificate
+    scope: All parts of the claim, for every field, all spaces and spanning families with any index set, finite or infinite. In the example, over the rational
+      numbers, it is also proved that the three vectors span the plane, and that with the values 2 and 3 at the first two vectors the value at the third
+      can be 5 and nothing else.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"So there are two different ways to fail"'
+  claim: Let (b_i) be a family in V over a field K. If it is not independent, then there is a choice of scalars r_i for which no linear map V -> K has the
+    values r_i at b_i. If it does not span V, then there are two different linear maps V -> K that agree on all b_i.
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim5.lean
+    declaration: Arche.Developments.AnyValues.Claim5.certificate
+    scope: All parts of the claim, for a family with any index set, finite or infinite.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"What the values tell about the map" and its pause'
+  claim: On the polynomials over the rational numbers the derivative is surjective and not injective. The linear map with x^n -> x^(n+1) is injective and
+    does not reach 1. The linear map with x^n -> x^(2n) is injective, and no x^(2k+1) is in its image.
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim6.lean
+    declaration: Arche.Developments.AnyValues.Claim6.certificate
+    scope: All parts of the claim. It is also proved that there is exactly one linear map with each of the two rules for the powers of x.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Squares that do not fit"
+  claim: 'Let f respect sums, f(1) = 1, f(sqrt 2) = -1; there is such an f. If a = a_1 + ... + a_k and b = b_1 + ... + b_l, then f(a) f(b) is the sum of
+    all f(a_i) f(b_j). A rectangle with the sides 1 and sqrt 2 cannot be cut into finitely many squares: there are no finitely many closed squares with
+    sides parallel to those of the rectangle and of positive side length, whose interiors are pairwise disjoint and whose union is the rectangle.'
+  lean:
+    path: lean/Arche/Developments/AnyValues/Claim7.lean
+    declaration: Arche.Developments.AnyValues.Claim7.certificate
+    scope: All parts of the claim, with the closed squares anywhere in the plane and their number any natural number. It is also proved that f(width) f(height)
+      adds up whenever a rectangle is cut in any way into finitely many rectangles. The Lean proof of this uses an integral in place of the grid of prolonged
+      sides, so the step with the grid in the text is not itself formalised. Dehn's general theorem on rational ratios is not proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

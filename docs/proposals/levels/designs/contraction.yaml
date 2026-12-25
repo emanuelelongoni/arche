@@ -96,6 +96,7 @@ readings:
   - id: when-law-change-fix-future
     question: When does a law of change fix the future?
     role: spine
+    exists: dev.ana.contract.picard.one-future
     answer: >-
       When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one
       future, for a time that one can name, and two futures part at most exponentially. If the speed is only
@@ -115,6 +116,10 @@ readings:
     shows:
       proofs: [ana.contract.sup-norm.proof, ana.contract.picard.proof, ana.contract.gronwall.proof, ana.contract.dependence.proof]
       refutes: [ana.contract.false-unique]
+    leads:
+      operators/maps-as-points: For a linear law the corrections add up to one series, the exponential of a map.
+      coset-actions/pieces: Time acts on the states, and the solutions run along the orbits.
+      nearness/what-is-complete: The space of functions had no holes, with the largest distance. With other distances it has.
 
   - id: how-many-theorems-one-contraction
     question: How many theorems is one contraction?

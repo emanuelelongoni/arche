@@ -1,0 +1,24 @@
+id: prob.chance.endless
+kind: statement
+cluster: prob-chance
+status: draft
+title: The chances of endless tossing
+gist: On the sequences of heads and tails there is exactly one probability that does not change whichever single
+  toss is turned over, and it gives no weight to a single sequence.
+body: |-
+  Let $C$ be the set of all sequences $x=(x_1,x_2,\ldots)$ with $x_k\in\{0,1\}$. For a finite word $w=(w_1,\ldots,w_n)$ with $n\ge0$ let $[w]$ be the set of all $x\in C$ that begin with $w$. Let $\mathcal A$ be the smallest set of subsets of $C$ that contains all sets $[w]$ and is closed under complements and countable unions. For $k\ge1$ let $\tau_k:C\to C$ be the map that changes $x_k$ into $1-x_k$ and leaves the other places alone.
+
+  (a) There is exactly one probability $P$ on $\mathcal A$ with $P(\tau_k(A))=P(A)$ for all $k\ge1$ and all $A\in\mathcal A$. For every word $w$ of length $n$ it has $P([w])=2^{-n}$.
+
+  (b) Every countable subset of $C$ belongs to $\mathcal A$ and has the probability $0$. In particular $P(\{x\})=0$ for each sequence $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Here not every set of outcomes is an event, and chances add over sequences of events.
+- atom: ana.measure.space
+  capability: read
+  reason: The system of events is closed under complements and countable unions.

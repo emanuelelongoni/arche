@@ -636,3 +636,163 @@ with Fig("turned", 172) as f:
     f.text(204, 114, "_i_", "start", 12)
     f.text(64, 14, "3 · 2 points"); f.text(192, 14, "3 + 2 points")
     f.text(64, 158, "the product"); f.text(192, 158, "the sum")
+
+
+# White made with three sets of lamps. The amounts are solved for, not placed.
+def _solve(cols, v):
+    """The coordinates of v in a basis of three vectors, by Cramer's rule."""
+    from fractions import Fraction
+    det = lambda a, b, c: (a[0] * (b[1] * c[2] - b[2] * c[1]) - b[0] * (a[1] * c[2] - a[2] * c[1])
+                           + c[0] * (a[1] * b[2] - a[2] * b[1]))
+    d = det(*cols)
+    return [Fraction(det(*[v if j == i else c for j, c in enumerate(cols)]), d) for i in range(3)]
+
+
+with Fig("whitelamps", 206) as f:
+    lamp = {"red": (1, 0, 0), "green": (0, 1, 0), "blue": (0, 0, 1), "yellow": (1, 1, 0), "cyan": (0, 1, 1)}
+    for row, names in enumerate((("red", "green", "blue"), ("yellow", "green", "blue"), ("yellow", "green", "cyan"))):
+        y = 42 + 64 * row
+        f.path(f"M24 {y}H232", "h")
+        for j, (nm, c) in enumerate(zip(names, _solve([lamp[n] for n in names], (1, 1, 1)))):
+            x, high = 58 + 70 * j, 26 * float(c)
+            if high:
+                f.raw(f'<rect class="{"a" if nm == "green" else "wash"}" x="{x - 9}" y="{n1(y - max(high, 0))}" width="18" height="{n1(abs(high))}" rx="2"/>')
+            f.text(x + 15, y + (-7 if c >= 0 else 20), str(c).replace("-", "−"), "start")
+            f.text(x - (13 if c < 0 else 0), y + 17, nm, "end" if c < 0 else "middle", 12)
+
+# One vector v and one basis vector b1. The coordinate of v at b1 depends on the direction of the other.
+with Fig("streets", 196) as f:
+    ox, oy, ux, uy = 40, 150, 38, 0
+    at = lambda a, b: (ox + a * ux + b * 0, oy - b * 38)          # the plane, b1 = (1, 0)
+    v = (3, 2)
+    f.path(f"M14 {oy}H246", "l")
+    for k, (d, lab) in enumerate((((0, 1), "_b_₂"), ((1, 1), "_b_₂′"))):
+        for a in range(0, 6):
+            p, q = at(a - .35 * d[0], -.35), at(a + 3.1 * d[0], 3.1)
+            if q[0] <= 250 or True:
+                t = min(1, (250 - p[0]) / (q[0] - p[0])) if q[0] > 250 else 1
+                if p[0] < 246:
+                    f.path(f"M{n1(p[0])} {n1(p[1])}L{n1(p[0] + t * (q[0] - p[0]))} {n1(p[1] + t * (q[1] - p[1]))}",
+                           "h", ' stroke-dasharray="3 4"' if k else "")
+        foot = v[0] - v[1] * d[0]                                  # v = foot * b1 + 2 * b2
+        x, y = at(foot, 0)
+        f.line(x, y, *at(*v), "x" if k else "l")
+        f.dot(x, y, "c" if k else "a", 4)
+        f.text(x, y + 20, str(foot))
+    f.arrow(*at(0, 0), *at(1, 0), 0, cut=(0, 0)); f.arrow(*at(0, 0), *at(0, 1), 0, cut=(0, 0)); f.arrow(*at(0, 0), *at(1, 1), 0, cut=(0, 0))
+    f.dot(*at(*v), "b", 5); f.text(at(*v)[0] + 10, at(*v)[1] - 8, "_v_", "start")
+    f.text(at(1, 0)[0] - 21, oy + 20, "_b_₁"); f.text(at(0, 1)[0] - 9, at(0, 1)[1] + 4, "_b_₂", "end")
+    f.text(at(1, 1)[0] + 8, at(1, 1)[1] + 2, "_b_₂′", "start")
+
+# Years of birth and ages in 2030 on one line. The ages are computed from the years.
+with Fig("birthyears", 150) as f:
+    px = lambda y: 44 + (y - 1987) * 7
+    for y, name in ((44, "born"), (104, "age in 2030")):
+        f.path(f"M14 {y}H242", "l"); f.text(14, y - 28 if y < 60 else y + 40, name, "start", 12)
+    for c, k in ((1990, "a"), (1995, "b"), (2000, "a"), (2010, "c")):
+        f.path(f"M{n1(px(c))} 44V104", "h")
+        f.dot(px(c), 44, k); f.dot(px(c), 104, k)
+        f.text(px(c), 32, str(c), size=12); f.text(px(c), 124, str(2030 - c), size=12)
+
+# The average of three corners, found in two steps.
+with Fig("stepwise", 172) as f:
+    A, B, C = (62, 22), (26, 146), (226, 146)
+    M = tuple((b + c) / 2 for b, c in zip(B, C)); S = tuple((a + b + c) / 3 for a, b, c in zip(A, B, C))
+    f.path(f"M{A[0]} {A[1]}L{B[0]} {B[1]}L{C[0]} {C[1]}Z", "l")
+    f.line(*A, *M, "x")
+    for P, Q, R in ((B, A, C), (C, A, B)):
+        f.line(*P, *[(q + r) / 2 for q, r in zip(Q, R)], "h")
+    for P in (A, B, C):
+        f.dot(*P, "a")
+    f.dot(*M, "c"); f.dot(*S, "b", 5.4)
+    f.text(A[0], A[1] - 9, "_A_"); f.text(B[0] - 4, B[1] + 20, "_B_"); f.text(C[0] + 4, C[1] + 20, "_C_")
+    f.text(M[0], M[1] + 20, "_M_"); f.text(S[0] + 12, S[1] - 6, "_S_", "start")
+
+# The signs of the three weights. The lines through the sides cut the plane into seven parts.
+with Fig("weightsigns", 216) as f:
+    A, B, C = (128, 84), (84, 158), (172, 158)
+    at = lambda a, b, c: tuple(a * p + b * q + c * r for p, q, r in zip(A, B, C))
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (A, B, C)) + "Z", "wash")
+    for P, Q in ((A, B), (B, C), (C, A)):
+        t = .92
+        f.line(*[p + t * (p - q) for p, q in zip(P, Q)], *[q + t * (q - p) for p, q in zip(P, Q)])
+    third = 1 / 3
+    for w in ((third, third, third), (.75, .75, -.5), (.75, -.5, .75), (-.5, .75, .75), (2, -.5, -.5), (-.5, 2, -.5), (-.5, -.5, 2)):
+        x, y = at(*w)
+        f.text(x, y + 4, "".join("+" if v > 0 else "−" for v in w), size=13)
+    for P, n, dx, dy in ((A, "_A_", 14, 4), (B, "_B_", -3, -10), (C, "_C_", 3, -10)):
+        f.dot(*P, "a", 4); f.text(P[0] + dx, P[1] + dy, n)
+
+# A linear map of the plane V to a line. The kernel k runs along (1, 2) and T(x, y) = 2x - y, so each line along k
+# goes to one point. C is any line through 0 in another direction, and meets each of them once.
+with Fig("kernellines", 222) as f:
+    ox, oy, u = 122, 100, 17
+    at = lambda x, y: (ox + u * x, oy - u * y)
+    T = lambda x, y: 2 * x - y
+    c = (2.2, .4)                                   # the direction of C
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (at(-7, -4.6), at(7.2, -4.6), at(7.2, 4.6), at(-7, 4.6))) + "Z", "wash")
+    for v in range(-2, 3):
+        t = v * 3.4                                  # the line where T = t
+        f.line(*at((t - 4.6) / 2, -4.6), *at((t + 4.6) / 2, 4.6), "l" if t == 0 else "h")
+        s = t / T(*c)
+        f.dot(*at(s * c[0], s * c[1]), "a" if t else "c", 4)
+        f.dot(ox + .62 * u * t, 200, "a" if t else "c", 4)
+    f.line(*at(-6.6, -6.6 * c[1] / c[0]), *at(6.6, 6.6 * c[1] / c[0]), "x")
+    f.path("M22 200H234", "l")
+    f.arrow(ox - 96, 178, ox - 96, 198, 0, cut=(0, 0)); f.text(ox - 88, 194, "_T_", "start")
+    x, y = at(2.3, 4.6); f.text(x, y - 5, "ker _T_")
+    f.text(at(6.6, 0)[0] + 2, at(6.6, 6.6 * c[1] / c[0])[1] - 6, "_C_", "end"); f.text(236, 192, "im _T_", "end")
+
+# Baskets of apples (to the right, one is 14 wide) and loaves (upwards, one is 34 high). A loaf is exchanged for 4 apples,
+# so baskets with the same x + 4y are worth the same.
+with Fig("fairlines", 190) as f:
+    ox, oy = 66, 130
+    at = lambda x, y: (ox + 14 * x, oy - 34 * y)
+    f.path("M8 130H248", "h"); f.path("M66 14V178", "h")
+    for w in (0, 4, 8, 12):
+        a, b = (-4 if w < 12 else -1), (min(12.5, w + 5))
+        f.line(*at(a, (w - a) / 4), *at(b, (w - b) / 4), "x" if w == 8 else "l" if w == 0 else "h")
+    for p in ((8, 0), (4, 1), (0, 2)):
+        f.dot(*at(*p), "a")
+    f.dot(*at(0, 0), "c")
+    f.text(at(8, 0)[0] + 6, at(8, 0)[1] - 9, "8 apples", "start", 12)
+    f.text(at(4, 1)[0] + 8, at(4, 1)[1] - 6, "4 apples, 1 loaf", "start", 12)
+    f.text(at(0, 2)[0] + 8, at(0, 2)[1] - 6, "2 loaves", "start", 12)
+    f.text(at(5, -1.25)[0] + 6, at(5, -1.25)[1] + 6, "_W_", "start")
+
+# Two cosets L and M of W, and two choices of a vector from each. Both sums lie on L + M.
+with Fig("twopairs", 190) as f:
+    O = (36, 168)
+    at = lambda a, k: (O[0] + a, O[1] - .28 * a - 34 * k)
+    for k, n, c in ((0, "_W_", "l"), (1, "_L_", "h"), (2, "_M_", "h"), (3, "_L_ + _M_", "x")):
+        f.line(*at(-24, k), *at(170, k), c); f.text(at(170, k)[0] + 6, at(170, k)[1] + 4, n, "start", 13)
+    f.dot(*at(0, 0), "c"); f.text(O[0], O[1] + 18, "0", size=13)
+    for a, b, c in ((20, 0, "a"), (84, 56, "b")):
+        p, q, r = at(a, 1), at(b, 2), at(a + b, 3)
+        f.line(*at(0, 0), *p, "h"); f.line(*at(0, 0), *q, "h"); f.line(*p, *r, "h"); f.line(*q, *r, "h")
+        for z in (p, q, r):
+            f.dot(*z, c, 4.2)
+
+# x = (1 - k) / ((1 - k)^2 - 4), the first coordinate of the solution of (A - k)v = (1, 0) for A = (1 2; 2 1).
+with Fig("knob", 200) as f:
+    px, py = lambda k: 128 + 26 * (k - 1), lambda x: 96 - 30 * x
+    f.path(f"M8 {py(0)}H248", "l")
+    for k in (-1, 3):
+        f.path(f"M{px(k)} 10V182", "h"); f.text(px(k), 196, "−1" if k < 0 else "3", size=13)
+    val = lambda k: (1 - k) / ((1 - k) ** 2 - 4)
+    for a, b in ((-3.5, -1), (-1, 3), (3, 5.5)):
+        ks = [a + (b - a) * i / 400 for i in range(401)]
+        pts = [(px(k), py(val(k))) for k in ks if abs((1 - k) ** 2 - 4) > 1e-9 and abs(val(k)) < 2.8]
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "x")
+    f.dot(px(0), py(val(0)), "a", 4); f.text(px(0) - 2, py(val(0)) + 18, "0", size=13)
+    f.text(244, 88, "_λ_", "end")
+
+# The five complex numbers with the fifth power 1.
+with Fig("fiveroots", 176) as f:
+    ox, oy, R = 128, 88, 62
+    f.path("M34 88H222", "h"); f.path("M128 6V170", "h")
+    f.raw(f'<circle class="l" cx="{ox}" cy="{oy}" r="{R}" fill="none"/>')
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        f.dot(ox + R * math.cos(a), oy - R * math.sin(a), "b" if i == 0 else "a")
+    f.text(ox + R + 10, oy - 8, "1", "start", 13)

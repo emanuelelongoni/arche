@@ -97,7 +97,7 @@ It does not. An altitude is defined by a right angle, and an affine map need not
 You have seen something like this before. From any point to any other there is exactly one shift. Now there is, from any ordered triangle to any other, exactly one invertible affine map of the plane. In both cases [a group moves the members of a set][^torsor], and there is exactly one way from each to each.
 
 [^torsor]: ![torsor]
-  Shifts move points, and affine maps move triangles. A set on which a group acts in this way, with exactly one way from each member to each, is called a [torsor](/atom/grp.actions.torsor).
+  Shifts move points, and affine maps move triangles. A set that is not empty, on which a group acts in this way, with exactly one way from each member to each, is called a [torsor](/atom/grp.actions.torsor).
 
 :::atom geo.affine.group | Triangles as a torsor
 The invertible affine maps of a plane to itself form a group under composition, the *affine group* of the plane. For any two ordered triangles of the plane there is exactly one element of this group that sends the first to the second. The set of ordered triangles is a torsor under the affine group.
@@ -148,7 +148,7 @@ The first case covers the plan. If $L$ does keep some shift $v \neq 0$, the equa
 
 There is another way to the point $P$. Start anywhere in the hall, go to the place of this point on the plan, from there to *its* place on the plan, and so on. If one [repeats such a step](/read/dev.ana.contract.banach.repeating-a-step), one comes closer and closer to $P$, since each step makes the distance to $P$ shorter by the scale of the plan.
 
-Each proof tells something that the other does not. The steps show where $P$ is. If the whole plan lies in the hall, they never leave the hall. The hall, with its edge, contains the limit $P$, and then $P = f(P)$ is also a point of the plan. The equation, on the other hand, needs distances only to see that no shift except $0$ is kept. So, in finite dimension, it also works for a map that makes every shift except $0$ longer.
+Each proof tells something that the other does not. The steps lead to $P$. If the whole plan lies in the hall, they never leave the hall. The hall, with its edge, contains the limit $P$, and then $P = f(P)$ is also a point of the plan. The equation, on the other hand, needs distances only to see that no shift except $0$ is kept. So, in finite dimension, it also works for a map that makes every shift except $0$ longer.
 
 ::drills fixed
 
@@ -171,7 +171,7 @@ $B - A$ and $C - A$ are a basis of the shifts. What must the linear part do to t
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To know a map, ask what it respects. The more it respects, the fewer of its values you need.
+- To know a map, ask what it respects. If it respects all averages, its values at three points of a plane that are not on one line give you all the others.
 - Give the points names that the map cannot change. Then read the name on one side and use it on the other.
 - One point more than is needed does not tell you more about the map. It can show you that your assumption was wrong.
 - Before you prove something for all triangles, ask which maps keep the statement, and prove it for the nicest triangle from which they reach all others.

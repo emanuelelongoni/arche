@@ -1,0 +1,200 @@
+owner: top.trace.connected
+piles:
+- name: pieces
+  title: How many pieces?
+  show: 3
+  note: '*Look for a quantity that cannot change its sign.* If a continuous function is nowhere zero and takes both signs,
+    the places where it is positive and those where it is negative are two open parts, both not empty. If you find no such
+    function, look for walks.'
+  items:
+  - id: top.trace.connected/which-connected
+    marks: {purpose: find-the-pieces, capability: recognise, about: [top.trace.connected], needs: [real-numbers], world: plane,
+      load: 2, belief: 'If one takes a point away from a connected space, it falls apart.'}
+    form: choice
+    many: true
+    question: Which of these spaces are connected?
+    options:
+    - the real line without $0$
+    - the plane without one point
+    - the points $(x, y)$ of the plane with $xy = 0$
+    - the points $(x, y)$ of the plane with $xy > 0$
+    notes:
+    - The positive and the negative numbers are two open parts.
+    - ''
+    - ''
+    - One part has $x$ and $y$ positive, the other has both negative.
+    answer:
+    - 1
+    - 2
+    explanation: 'In the plane without a point one can walk around the hole. The two axes meet at the origin, and one can
+      walk from every point to it. In the other cases a function without a zero has both signs: the number $x$, and among
+      the points with $xy > 0$ again the number $x$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.which_connected
+      scope: 'The line without 0 and the points with xy > 0 are not connected; the plane without any one point and the points
+        with xy = 0 are. Also proved: the two open parts named in the notes, the walks of the explanation (around the missing
+        point, and along the axes to the origin), and that x is nowhere zero and has both signs in the two spaces that fall
+        apart.'
+  - id: top.trace.connected/count-pieces
+    marks: {purpose: find-the-pieces, capability: apply, about: [top.trace.connected], needs: [real-numbers], world: plane,
+      load: 2}
+    form: numbers
+    question: 'Each of these spaces falls into finitely many largest connected parts: connected sets that are not contained
+      in a larger connected set. How many are there?'
+    rows:
+    - the real numbers $x$ with $x^3 \ne x$
+    - the points $(x, y)$ of the plane with $xy \ne 0$
+    - the points $(x, y)$ of the plane with $x^2 + y^2 \ne 1$
+    answer:
+    - 4
+    - 4
+    - 2
+    explanation: The numbers $-1$, $0$ and $1$ are missing, and four intervals remain. The two axes are missing, and four
+      quarters of the plane remain. The circle is missing, and the inside and the outside remain. On each part one can walk
+      from every point to every other one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.count_pieces
+      scope: 'The largest connected parts are counted: four, four and two. They are exactly the four intervals beside -1,
+        0 and 1, the four open quarters of the plane, and the inside and the outside of the circle, and in each of them
+        one can walk from every point to every other one.'
+  - id: top.trace.connected/few-open-sets
+    marks: {purpose: find-the-pieces, capability: apply, about: [top.trace.connected], needs: [], world: any, load: 1, belief: A
+        space with many points and few open sets falls into single points.}
+    form: yesno
+    question: The space $X$ is not empty, and in it only the empty set and $X$ itself are open. Must $X$ be connected?
+    answer: true
+    explanation: Two open parts that are both not empty would both be $X$. Then they have points in common.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.few_open_sets
+      scope: Every space in which only the empty set and the whole space are open is connected, and two open parts of it
+        that are not empty are both the whole space and have a common point. Every set has such a topology. The empty space
+        counts as connected.
+- name: everywhere
+  title: Here, nearby, everywhere
+  show: 3
+  note: '*Three things to check.* It holds at one point. Where it holds, it holds nearby. Where it fails, it fails nearby.
+    Most mistakes hide in the last two, so ask each time why it is true for all points of the space nearby.'
+  items:
+  - id: top.trace.connected/whole-values
+    marks: {purpose: local-to-global, capability: apply, about: [top.trace.connected], needs: [], world: any, load: 2, belief: A
+        continuous function can jump between whole numbers if the space is large enough.}
+    form: yesno
+    question: 'Let $X$ be a connected space and $f : X \to \mathbb R$ continuous. All values of $f$ are whole numbers. Must
+      $f$ be constant?'
+    answer: true
+    explanation: If $X$ is empty, there is nothing to show. Let $n$ be a value. The points with $f(x) = n$ are those with
+      $n - \frac12 < f(x) < n + \frac12$, so they form an open set. The points with another value are those with $f(x) <
+      n - \frac12$ or $f(x) > n + \frac12$, an open set as well. The first set is not empty, so the second must be empty.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.whole_values
+      scope: For every connected space, a continuous real function whose values are all whole numbers is constant. The two
+        descriptions of the points with f(x) = n and of the points with another value are proved, and that both sets are
+        open.
+  - id: top.trace.connected/all-of-it
+    marks: {purpose: local-to-global, capability: recognise, about: [top.trace.connected], needs: [], world: any, load: 1,
+      belief: An open set in a connected space that is not empty is everything.}
+    form: choice
+    question: Let $A$ be a subset of a connected space $X$, not empty. Which condition is enough to conclude $A = X$?
+    options:
+    - $A$ is open
+    - $A$ is closed
+    - $A$ is open and closed
+    - $A$ has a point in common with every open set that is not empty
+    notes:
+    - On the real line the numbers $x > 0$ form an open set.
+    - On the real line a single point is closed.
+    - ''
+    - On the real line the fractions have this property.
+    answer: 2
+    explanation: If $A$ is open and closed, then $A$ and its complement are two open parts without a common point. Since
+      $A$ is not empty, the complement must be empty.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.all_of_it
+      scope: In every connected space a set that is open, closed and not empty is the whole space, because its complement
+        is open and empty. On the real line, which is connected, the numbers x > 0, each single point and the fractions
+        refute the other three conditions.
+  - id: top.trace.connected/walks-in-a-set
+    marks: {purpose: local-to-global, capability: explain, about: [top.trace.connected], needs: [], world: plane, load: 3,
+      belief: In a connected set one can always walk from point to point.}
+    form: fault
+    question: Let $X$ be a connected subset of the plane, and $p$ a point of $X$. Somebody proves that one can walk inside
+      $X$ from $p$ to every point of $X$. Which is the first line that does not follow?
+    lines:
+    - Let $A$ be the set of all points of $X$ to which one can walk from $p$ inside $X$. It contains $p$.
+    - 'If $q$ is in $A$, then all points of $X$ near $q$ are in $A$: walk to $q$, and then straight on.'
+    - If $q$ is in $X$ and not in $A$, then no point of $X$ near $q$ is in $A$, for from there one could walk straight to
+      $q$.
+    - So $A$ and the rest of $X$ are open in $X$. Since $X$ is connected and $A$ is not empty, $A = X$.
+    answer: 1
+    explanation: 'A small disc around $q$ need not lie in $X$, and then the straight way from $q$ to a point nearby may
+      leave $X$. If $X$ is open, the line is right. In general the claim is false: add to the curve $y = \sin\frac1x$, $0
+      < x \le 1$, all points $(0, y)$ with $-1 \le y \le 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.walks_in_a_set
+      scope: 'The first line follows for every subset of the plane. The second does not: in the curve sin(1/x) with its
+        wall, which is connected, one cannot walk from (0, 0) to certain points as near to it as one likes, the straight
+        way to them leaves the set, and no disc around (0, 0) lies in the set. So the claim is false there. For open X the
+        second and the third line are right, and for connected X the last line follows from the two before it.'
+- name: words
+  title: What stays in one piece?
+  show: 2
+  note: '*Ask with two colours.* Colour the new space so that near each point the colour does not change. Can you show that
+    it has one colour only? If not, try to draw a space that has two.'
+  items:
+  - id: top.trace.connected/what-is-kept
+    marks: {purpose: stay-in-one-piece, capability: apply, about: [top.trace.connected], needs: [real-numbers], world: plane,
+      load: 2, belief: The intersection of two connected sets is connected.}
+    form: choice
+    many: true
+    question: Let $A$ and $B$ be connected subsets of the plane, and $f$ a continuous map from the plane to itself. Which
+      sets must be connected?
+    options:
+    - $f(A)$
+    - the set of all points $x$ with $f(x)$ in $A$
+    - $A \cup B$, if $A$ and $B$ have a common point
+    - $A \cap B$
+    notes:
+    - ''
+    - The map $(x, y) \mapsto (x^2, y)$ is continuous. The points that it sends to $(1, 0)$ are $(1, 0)$ and $(-1, 0)$.
+    - ''
+    - The upper and the lower half of a circle, with their ends, are connected. They have exactly two points in common.
+    answer:
+    - 0
+    - 2
+    explanation: 'If $f(A)$ had two colours, so would $A$: give each point the colour of its image. If $A$ and $B$ have
+      a common point, its colour is the colour of both.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.what_is_kept
+      scope: For all connected subsets A and B of the plane and every continuous map f, f(A) is connected, and A ∪ B is
+        if there is a common point, whose colour is then the colour of all points. The map (x, y) ↦ (x², y) and the two
+        halves of the circle refute the other two options, with exactly the two points that the notes name.
+  - id: top.trace.connected/add-the-border
+    marks: {purpose: stay-in-one-piece, capability: explain, about: [top.trace.connected], needs: [], world: any, load: 2,
+      belief: New points at the edge can tear a set apart.}
+    form: yesno
+    question: Let $A$ be a connected subset of a space $X$. A set $B$ contains $A$, and each open set of $X$ that contains
+      a point of $B$ also contains a point of $A$. Must $B$ be connected?
+    answer: true
+    explanation: Colour $B$ so that near each point the colour does not change. The set $A$ has one colour. Near each point
+      of $B$ there is a point of $A$, so the point has this colour, too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConnectedSpaces.lean
+      declaration: Arche.Drills.Items.ConnectedSpaces.add_the_border
+      scope: In every space, a set B that contains a connected set A and has the property of the question is connected.
+        In each colouring of B that does not change nearby, A has one colour and each point of B has the colour of a point
+        of A. The empty set counts as connected.

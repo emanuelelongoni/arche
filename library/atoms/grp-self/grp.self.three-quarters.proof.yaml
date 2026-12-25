@@ -1,0 +1,50 @@
+id: grp.self.three-quarters.proof
+kind: proof
+cluster: grp-self
+status: draft
+title: Two large sets overlap in more than half
+gist: An inverted element commutes with more than half of the group, so with all of it, and then the inverted elements
+  form a subgroup with more than half of the elements.
+body: |-
+  *The argument*
+
+  Let $S$ be the set of all $x$ with $f(x)=x^{-1}$. By [[grp.cosets.lagrange]] a proper subgroup of $G$ has at most $\frac12|G|$ elements.
+
+  *Step 1.* Let $x\in S$. The set $x^{-1}S$ has as many elements as $S$, so $S$ and $x^{-1}S$ have more than $\frac12|G|$ elements in common. Let $y$ be one of them. Then $x$, $y$ and $xy$ lie in $S$, so
+  $$y^{-1}x^{-1}=(xy)^{-1}=f(xy)=f(x)f(y)=x^{-1}y^{-1} .$$
+  Taking inverses we find $xy=yx$. So the subgroup of all elements that commute with $x$ has more than $\frac12|G|$ elements, and it is $G$. Hence $x$ is central.
+
+  *Step 2.* So $S$ lies in the centre of $G$. The centre then has more than $\frac34|G|$ elements, so it is $G$, and $G$ is abelian. In an abelian group $f(x)=x^{-1}$ and $f(y)=y^{-1}$ give $f(xy)=x^{-1}y^{-1}=(xy)^{-1}$, and $f(x^{-1})=x=(x^{-1})^{-1}$. So $S$ is a subgroup, and it is $G$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.self.three-quarters
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup with more than half of the elements is the whole group.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x\in S$.
+  title: Inverted elements are central
+- id: s2
+  output: So $S$ lies in the centre of $G$.
+  title: All elements
+  after:
+  - s1
+hypotheses:
+- hypothesis: More than three quarters
+  used_in:
+  - s1
+  note: For an overlap of more than one half.
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/ThreeQuarters.lean
+  declaration: Arche.Lessons.Next.N2Self.ThreeQuarters.threeQuarters
+  scope: 'The whole statement, by the two steps of the prose: the overlap of S with its translate, the centralizer,
+    the centre, and S as a subgroup. The remark on exactly three quarters is included: in the group of the square,
+    which has 8 elements and is not abelian, the identity inverts exactly 6. The count of the 6 elements is a finite
+    computation.'

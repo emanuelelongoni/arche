@@ -91,7 +91,7 @@ with the map $(a, b) \mapsto f(a) = g(b)$ to $X$ and the two projections.
 
 With $2$ red and $3$ blue left gloves and $4$ red and $1$ blue right ones there are $2 \cdot 4 + 3 \cdot 1 = 11$ matching pairs, out of $25$ pairs in all.
 
-The set $E$ is also called a *pullback* of $f$ and $g$. You may have met one as [the pairs of climbers who are at the same height](/read/dev.top.limits.pushout.factor.two-climbers).
+The set $E$ is also called a *pullback* of $f$ and $g$. You may have met one as [the pairs of places at which two climbers are at the same height](/read/dev.top.limits.pushout.factor.two-climbers).
 
 [Count them][^gloves] colour by colour.
 
@@ -139,7 +139,7 @@ Among vector spaces it is the same, with $(v, w) \mapsto a(v) + b(w)$. So $\math
 :::pause
 Does this work for all groups?
 +++
-No. In $G \times H$ the elements $(g, 1)$ and $(1, h)$ can be exchanged, $(g, 1)(1, h) = (g, h) = (1, h)(g, 1)$. So a homomorphism on $G \times H$ that sends $(g, 1)$ to $a(g)$ and $(1, h)$ to $b(h)$ exists only if $a(g)$ and $b(h)$ can always be exchanged. Two different exchanges of two among three things cannot. So if neither group is trivial, a sum among all groups is something larger. It consists of words made of elements of $G$ and of $H$ in turn, and even for two groups with two elements each it is infinite. We do not prove this here.
+No. In $G \times H$ the elements $(g, 1)$ and $(1, h)$ can be exchanged, $(g, 1)(1, h) = (g, h) = (1, h)(g, 1)$. So a homomorphism on $G \times H$ that sends $(g, 1)$ to $a(g)$ and $(1, h)$ to $b(h)$ exists only if $a(g)$ and $b(h)$ can always be exchanged. Two different exchanges of two among three things cannot. So for two groups with two elements each, $G \times H$ is not a sum among all groups. The same is true whenever neither group is trivial, but this needs another example. A sum among all groups consists of words made of elements of $G$ and of $H$ in turn, all different from $1$, together with the empty word. Even for two groups with two elements each it is infinite. We do not prove this here.
 :::
 
 ::drills sums

@@ -237,7 +237,7 @@ For (a): each term takes one entry from each of the $s$ columns, in different ro
 
 (c) Work with integers. Put $a_{ij} = 1$ if person $i$ can do task $j$, and $a_{ij} = 0$ if not. If $r$ people together can do only $t < r$ tasks, then their rows have zeros in the other $s = n - t$ columns. And $r + s = n + r - t > n$. So by the proof of (a) every term is $0$. Each way to give out the tasks would be a permutation whose term is $1$, up to the sign. So there is none.
 
-The other direction is also true: if there is no such group of people, the tasks can be given out. This is a theorem of Hall, and it needs a new idea.
+The other direction is also true: if there is no such group of people, the tasks can be given out. This is [a theorem of Hall](https://doi.org/10.1112/jlms/s1-10.37.26), and it needs a new idea.
 :::
 
 :::write fewer-vectors proof | Fewer vectors than the dimension

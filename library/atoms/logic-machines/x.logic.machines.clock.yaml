@@ -1,0 +1,22 @@
+id: x.logic.machines.clock
+kind: problem
+cluster: logic-machines
+status: draft
+title: How long must a program for a fast-growing function run?
+gist: A bound for the time of a program is also a bound for the kind of function that it computes.
+body: |-
+  Let $f:\mathbb N^n\to\mathbb N$ be computed by a register machine. Suppose that there is a primitive recursive function $T:\mathbb N^n\to\mathbb N$ such that for every $x$ the machine stops after at most $T(x)$ steps.
+
+  (a) Show that $f$ is primitive recursive.
+
+  (b) Let a register machine compute Ackermann's function $A$. Show that the number of its steps is not bounded by any primitive recursive function of the input.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.machines.one-search
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

@@ -131,7 +131,7 @@ Suppose that a subgroup contains two of the three exchanges. Why is it all of $S
 +++
 The product of two different exchanges is a rotation, for example $(1\,2)(1\,3) = (1\,3\,2)$. Each rotation is the square of the other, so $(1\,2\,3)$ is there too, and the first case leads to the second.
 
-If a subgroup contains $c = (1\,2\,3)$ and an exchange $t$, it contains $e, c, c^2$ and $t, ct, c^2 t$. These are six different elements, for otherwise $t$ would be a power of $c$.
+If a subgroup contains $c = (1\,2\,3)$ and an exchange $t$, it contains $e, c, c^2$ and $t, ct, c^2 t$. These are six different elements. For $e, c, c^2$ are different, and so are $t, ct, c^2t$, since one can cancel $t$. And if one of the first three were equal to one of the last three, $t$ would be a power of $c$.
 :::
 
 So a subgroup other than $S_3$ contains no exchange, or just one and no rotation. This leaves the sets above.

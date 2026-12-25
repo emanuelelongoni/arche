@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof C of the parity theorem: follow the number of inversions.**
+  **Proof of the parity theorem: follow the number of inversions.**
 
   *Idea.* An adjacent transposition changes the number of inversions by exactly one, and every transposition is a product of an odd number of adjacent ones. So every transposition flips the parity of the number of inversions.
 
@@ -43,12 +43,12 @@ annotations:
   - '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1),
     [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
   packaging:
-  - 'Direct: as in Proof B, a quantity with two values that every factor flips, with a reduction from
+  - 'Direct: as in the cycle-counting proof, a quantity with two values that every factor flips, with a reduction from
     all transpositions to adjacent ones.'
 relations:
 - relation: uses
   target: grp.permutations.adjacent-length-is-inversions
-  reason: Proof C tracks (-1)^inv along a product of adjacent transpositions, using the lemma inside the
+  reason: The inversion-counting proof tracks (-1)^inv along a product of adjacent transpositions, using the lemma inside the
     proof of that theorem that each one changes inv by exactly one.
 requires:
 - atom: grp.permutations.inversions

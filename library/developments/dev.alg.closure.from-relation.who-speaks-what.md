@@ -33,7 +33,7 @@ Is this always so? Begin with any group of people and any table, ask for the lan
 
 Let $X$ and $Y$ be two sets, and let a table say which $x$ in $X$ *fits* which $y$ in $Y$. For $A \subseteq X$ let $\rho(A)$ be the set of all $y$ such that *every* $x$ in $A$ fits $y$. For $B \subseteq Y$ let $\lambda(B)$ be the set of all $x$ that fit *every* $y$ in $B$. ($\rho$ leads to the right, $\lambda$ to the left.)
 
-A larger group never has more languages in common. So both maps turn inclusion round: from $A \subseteq A'$ follows $\rho(A) \supseteq \rho(A')$.
+When more people join a group, it never gains a common language. So both maps turn inclusion round: from $A \subseteq A'$ follows $\rho(A) \supseteq \rho(A')$.
 
 And there is one simple observation from which everything follows. Look at the two statements
 

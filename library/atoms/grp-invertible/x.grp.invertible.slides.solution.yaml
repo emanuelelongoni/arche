@@ -1,0 +1,44 @@
+id: x.grp.invertible.slides.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: The determinant is all that slides keep
+gist: A slide multiplies the matrix of the columns by an elementary transvection from the right, so exactly the
+  bases with the same determinant can be reached.
+body: |-
+  *Part (a)*
+
+  Add the second vector to the first, subtract the first from the second, and add the second to the first,
+  $$(u,v)\to(u+v,v)\to(u+v,-u)\to(v,-u).$$
+
+  *Part (c)*
+
+  Exactly if the matrices $X$ and $Y$ with the vectors of the two bases as columns have the same determinant. Adding $c$ times the column $i$ to the column $j$ multiplies $X$ from the right by the matrix $E_{ij}(c)$ with ones on the diagonal and one more entry $c$ at the place $(i,j)$. So slides lead from $X$ to $Y$ exactly if $X^{-1}Y$ is a product of such matrices. By [[grp.linear.transvections-generate]] these products are exactly the matrices of determinant $1$. And $\det(X^{-1}Y)=1$ means $\det X=\det Y$.
+
+  *Part (b)*
+
+  Exactly if $1+1=0$ in $F$. Exchanging two columns changes the sign of the determinant, which is not $0$. By part (c) the exchange is possible exactly if $-1=1$ in $F$. In that case part (a) already does it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.slides
+requires:
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Every matrix of determinant one is a product of slides.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-c
+  title: Part (c)
+- id: part-b
+  title: Part (b)
+lean:
+  path: lean/Arche/Lessons/Next/N11Invertible/Slides.lean
+  declaration: Arche.Lessons.Next.N11Invertible.Slides.solution
+  scope: 'All three parts over an arbitrary field: the three slides of (a), the criterion 1 + 1 = 0 of (b) for every
+    basis of the plane, and for n ≥ 2 the criterion of (c) that the matrices of the columns have equal determinants.
+    As in the prose a slide is multiplication from the right by E_ij(c), the cited theorem that these matrices generate
+    those of determinant one gives (c), and (b) follows from (c) and (a). A slide is defined on all families of
+    n vectors.'

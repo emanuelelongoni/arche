@@ -657,3 +657,451 @@ with Fig("end", 116) as f:
             v = vals[n] if n < len(vals) else 0
             f.dot(18 + 22 * n, y - 9 * v, "a" if v else "c", 3.4 if v else 2.6)
         f.text(238, y + 4, "…", "start")
+
+
+# ---------------------------------------------------------------- How many numbers have the square one?
+folder("dev.ring.cancel.square-roots.more-than-two")
+
+
+def on_clock(k, n, cx, cy, r):
+    """Hour k of n, clockwise, 0 at the top."""
+    return cx + r * math.sin(2 * math.pi * k / n), cy - r * math.cos(2 * math.pi * k / n)
+
+
+with Fig("eight", 210) as f:
+    P = [on_clock(k, 8, 128, 105, 70) for k in range(8)]
+    ones = [k for k in range(8) if k * k % 8 == 1]
+    assert ones == [1, 3, 5, 7]
+    for k in range(8):
+        if k * k % 8 != k:
+            f.arrow(*P[k], *P[k * k % 8], bend={3: -16, 5: 0, 7: 22, 2: 14, 6: -14, 4: 0}[k], k="l" if k in ones else "h", cut=(9, 9))
+    for k in range(8):
+        f.dot(*P[k], "a" if k in ones else "c", 5.4)
+        x, y = on_clock(k, 8, 128, 105, 91)
+        f.text(x, y + 5, str(k))
+
+with Fig("three", 226) as f:
+    def rows(y, n, a, x0, dx, wrap, name):
+        X = lambda k: x0 + dx * k
+        hit = {a * k % n if wrap else a * k for k in range(n)}
+        for k in range(n):
+            t = a * k % n if wrap else a * k
+            if t < n:
+                f.line(X(k), y + 5, X(t), y + 41)
+        for k in range(n):
+            f.dot(X(k), y, "a", 4); f.dot(X(k), y + 46, "b" if k in hit else "c", 4)
+        if not wrap:
+            f.text(X(n) - 6, y + 4, "…"); f.text(X(n) - 6, y + 50, "…")
+        f.text(22, y + 28, name)
+    rows(14, 8, 3, 58, 26, True, "3·")
+    rows(88, 7, 2, 58, 26, False, "2·")
+    rows(162, 8, 2, 58, 26, True, "2·")
+
+with Fig("bumps", 214) as f:
+    x0, W = 24, 208
+    def graph(y, fun, scale, k="l"):
+        f.path("M" + "L".join(f"{df.n1(x0 + W * i / 80)} {df.n1(y - scale * fun(i / 80))}" for i in range(81)), k)
+    f.path(f"M{x0} 86H{x0 + W}", "h")
+    bump = lambda c, d: (lambda x: max(0, (x - c) * (d - x)))
+    graph(86, bump(.08, .45), 1700); graph(86, bump(.55, .9), 1900)
+    f.text(x0 + W * .265, 20, "_f_"); f.text(x0 + W * .725, 20, "_g_")
+    f.path(f"M{x0} 162H{x0 + W}", "h")
+    graph(162, lambda x: x - .5, 80); f.dot(x0 + W / 2, 162, "x", 3.6)
+    f.text(x0 + W / 2 + 6, 182, "_½_".replace("_", ""), "start")
+    f.text(x0 + W - 6, 112, "_x_ − ½", "end")
+
+with Fig("cut", 128) as f:
+    s = [1, 1, -1, 1, -1, -1, -1, 1, -1]
+    e = [(1 + v) // 2 for v in s]
+    assert all(v * v == v for v in e)
+    X = lambda i: 52 + 23 * i
+    f.path("M44 36H244M44 108H244", "h")
+    for i in range(9):
+        f.dot(X(i), 36 - 18 * s[i], "a" if s[i] == 1 else "c"); f.dot(X(i), 108 - 18 * e[i], "a" if e[i] else "c")
+    f.text(20, 41, "_f_"); f.text(20, 104, "_e_")
+    f.text(36, 23, "1", "end", 11); f.text(36, 59, "−1", "end", 11); f.text(36, 94, "1", "end", 11); f.text(36, 113, "0", "end", 11)
+
+with Fig("signs", 134) as f:
+    X, Y = lambda b: 74 + 38 * b, lambda a: 40 + 34 * a
+    for n in range(15):
+        a, b = n % 3, n % 5
+        if n * n % 15 == 1:
+            assert a in (1, 2) and b in (1, 4)
+            f.box(X(b) - 14, Y(a) - 13, 28, 26, "wash", 13)
+        f.text(X(b), Y(a) + 5, str(n))
+    for b in range(5):
+        f.text(X(b), 14, str(b), size=11)
+    for a in range(3):
+        f.text(38, Y(a) + 4, str(a), size=11)
+    f.path("M54 24V124M54 24H244", "h")
+
+with Fig("mirror", 190) as f:
+    t, u, ox, oy = .5, 44, 128, 100
+    m = lambda p: (t * p[0] + (1 - t * t) * p[1], p[0] - t * p[1])
+    keep, turnd = (1 + t, 1), (t - 1, 1)
+    assert m(keep) == keep and m(turnd) == (1 - t, -1)
+    at = lambda p: (ox + u * p[0], oy - u * p[1])
+    f.path(f"M10 {oy}H246M{ox} 184V14", "h")
+    c = 1.62
+    f.raw(f'<path class="l" style="stroke-width:3" d="M{df.n1(at((-c * keep[0], -c * keep[1]))[0])} {df.n1(at((-c * keep[0], -c * keep[1]))[1])}L{df.n1(at((c * keep[0], c * keep[1]))[0])} {df.n1(at((c * keep[0], c * keep[1]))[1])}"/>')
+    for s, r in ((-1.1, .85), (.15, 1.05), (.95, .7)):
+        p = (s * keep[0] + r * turnd[0], s * keep[1] + r * turnd[1]); q = m(p)
+        f.line(*at(p), *at(q), "h"); f.arrow(*at(p), *at(q), cut=(8, 9)); f.dot(*at(p), "a"); f.dot(*at(q), "b")
+
+
+# ---------------------------------------------------------------- When does 1 + a + a^2 + ... have a meaning?
+folder("dev.ring.cancel.paths.a-sum-that-stops")
+
+ARROWS = [(1, 2), (1, 3), (2, 3), (2, 4), (3, 4)]
+with Fig("net", 150) as f:
+    P = {1: (28, 75), 2: (104, 26), 3: (152, 124), 4: (228, 75)}
+    for i, j in ARROWS:
+        f.arrow(*P[i], *P[j], cut=(9, 10))
+    for k, (x, y) in P.items():
+        f.dot(x, y, "a", 5.4)
+        f.text(x + {1: -15, 2: 0, 3: 0, 4: 15}[k], y + {1: 5, 2: -12, 3: 23, 4: 5}[k], str(k))
+
+with Fig("tele", 92) as f:
+    X = lambda k: 28 + 40 * k
+    f.box(X(1) - 17, 8, 114, 76, "wash", 14)
+    for k, s in enumerate(("1", "_a_", "_a_²", "_a_³")):
+        f.text(X(k), 34, s)
+    for k, s in enumerate(("−_a_", "−_a_²", "−_a_³", "−_a_⁴"), 1):
+        f.text(X(k), 70, s)
+    f.path("M10 46H222", "h")
+
+with Fig("powers", 92) as f:
+    A = [[int((i, j) in ARROWS) for j in range(1, 5)] for i in range(1, 5)]
+    prod = lambda S, T: [[sum(S[i][v] * T[v][j] for v in range(4)) for j in range(4)] for i in range(4)]
+    B = A
+    corner = []
+    for m in range(3):
+        x0 = 20 + 84 * m
+        corner.append(B[0][3])
+        for i in range(4):
+            for j in range(4):
+                f.text(x0 + 17 * j, 20 + 19 * i, str(B[i][j]) if B[i][j] else "·", size=14)
+        for x, s in ((x0 - 10, 1), (x0 + 61, -1)):
+            f.path(f"M{x + 4 * s} 4H{x}V84H{x + 4 * s}", "h")
+        B = prod(B, A)
+    assert corner == [0, 2, 1] and not any(map(any, B))
+
+with Fig("places", 150) as f:
+    for k in range(5):
+        for n in range(7):
+            f.dot(60 + 28 * n, 34 + 24 * k, "a" if (n >= k if k else n == 0) else "c", 4.6 if (n >= k if k else n == 0) else 2.6)
+        f.text(26, 39 + 24 * k, ("1", "_g_", "_g_²", "_g_³", "_g_⁴")[k])
+    for n in range(7):
+        f.text(60 + 28 * n, 16, ("1", "_x_", "_x_²", "_x_³", "_x_⁴", "_x_⁵", "_x_⁶")[n], size=13)
+    f.text(60, 146, "⋮"); f.text(144, 146, "⋮"); f.text(228, 146, "⋮")
+
+
+# ---------------------------------------------------------------- What does a finite ring know by counting?
+folder("dev.ring.cancel.few-divisors.nine-at-most")
+
+with Fig("spread", 92) as f:
+    for k in range(-4, 5):
+        x = 128 + 26 * k
+        for r, y in ((1, 24), (0, 60)):
+            # (k, r) kills (0, 1) if r = 0, and (0, 1) kills every (k, 0)
+            divisor = (k, r) != (0, 0) and (r == 0 or k == 0)
+            if (k, r) == (0, 0):
+                f.dot(x, y, "x", 3.4)
+            else:
+                f.dot(x, y, "a" if divisor else "c", 5)
+        f.text(x, 86, str(k).replace("-", "−"), size=11)
+
+with Fig("nine", 176) as f:
+    a, n = 3, 9
+    cols = {}
+    for y in range(n):
+        cols.setdefault(y * a % n, []).append(y)
+    assert sorted(cols) == [0, 3, 6] and all(len(c) == 3 for c in cols.values())
+    for j, v in enumerate(sorted(cols, key=lambda v: cols[v][0])):
+        x = 52 + 76 * j
+        f.box(x - 20, 6, 40, 112, "wash", 18)
+        for i, y in enumerate(cols[v]):
+            f.text(x, 32 + 34 * i, str(y))
+        f.arrow(x, 118, x, 158, cut=(4, 6))
+        f.text(x, 172, str(v))
+    f.text(76 + 14, 144, "·3", "middle", 13)
+
+
+# ---------------------------------------------------------------- What if ab = 1, but ba is not 1?
+folder("dev.ring.cancel.one-shift.the-lost-constant")
+
+with Fig("ladder", 234) as f:
+    names = ("0", "1", "_x_", "_x_²/2", "_x_³/6")
+    Y = lambda k: 214 - 44 * k
+    f.path(f"M100 {Y(1)}V12M156 {Y(1)}V12", "h")
+    for k, s in enumerate(names):
+        if k:
+            f.path(f"M100 {Y(k)}H156", "l")
+        f.text(128, Y(k) - 7 if k else Y(0) + 4, s)
+    for k in range(1, 4):
+        f.arrow(92, Y(k), 92, Y(k + 1), bend=-16, cut=(3, 4))
+    for k in range(1, 5):
+        f.arrow(164, Y(k), 164 if k > 1 else 138, Y(k - 1), bend=-16 if k > 1 else -12, cut=(3, 4) if k > 1 else (3, 6))
+    f.text(62, Y(2.5) + 5, "_J_"); f.text(194, Y(2.5) + 5, "_D_")
+
+with Fig("cut", 96) as f:
+    n = 4
+    D = [[int(j == i + 1) for j in range(n)] for i in range(n)]
+    J = [[int(i == j + 1) for j in range(n)] for i in range(n)]
+    mm = lambda S, T: [[sum(S[i][v] * T[v][j] for v in range(n)) for j in range(n)] for i in range(n)]
+    for x0, M, gone in ((38, mm(D, J), 3), (164, mm(J, D), 0)):
+        assert all(M[i][j] == int(i == j != gone) for i in range(n) for j in range(n))
+        for i in range(n):
+            for j in range(n):
+                f.text(x0 + 18 * j, 22 + 20 * i, "1" if M[i][j] else ("0" if i == j else "·"), size=14)
+        for x, s in ((x0 - 11, 1), (x0 + 65, -1)):
+            f.path(f"M{x + 4 * s} 5H{x}V88H{x + 4 * s}", "h")
+
+
+# ---------------------------------------------------------------- What does the number one know about addition?
+folder("dev.ring.cancel.divisible.the-half-turn")
+
+with Fig("sum", 176) as f:
+    cx, cy, r = 128, 90, 62
+    at = lambda s, q: (cx + q * math.cos(2 * math.pi * s), cy - q * math.sin(2 * math.pi * s))
+    def arc(q, s, e):
+        n = 60
+        return "M" + "L".join("%.1f %.1f" % at(s + (e - s) * i / n, q + (6 * i / n if q == 40 else 0)) for i in range(n + 1))
+    f.path(arc(r, 0, 1) + "Z", "h")
+    f.path(arc(30, 0, 1 / 3), "l"); f.path(arc(40, 1 / 3, 1 / 3 + 3 / 4), "l")
+    for s, name in ((0, "0"), (1 / 3, "1/3"), (1 / 12, "1/12")):
+        f.line(cx, cy, *at(s, r), "h"); f.dot(*at(s, r), "a", 4)
+        x, y = at(s, r + (26 if s == 1 / 12 else 19)); f.text(x, y + 5, name)
+
+with Fig("three", 262) as f:
+    # elements 0, 1, a, a + 1 as pairs (p, q) for p + q a, with 1 + 1 = 0
+    name = {(0, 0): "0", (1, 0): "1", (0, 1): "_a_", (1, 1): "_a_ + 1"}
+    for row, aa in enumerate(((0, 0), (0, 1), (1, 1))):
+        def mul(s, t):
+            q, u = s[0] * t[1] + s[1] * t[0], s[1] * t[1]
+            return ((s[0] * t[0] + u * aa[0]) % 2, (q + u * aa[1]) % 2)
+        y0 = 44 + 86 * row
+        order = ((0, 1), (0, 0), (1, 0), (1, 1)) if aa == (0, 0) else ((0, 0), (1, 0), (0, 1), (1, 1))
+        X = {s: 36 + 60 * i for i, s in enumerate(order)}
+        for s, x in X.items():
+            f.text(x, y0 + 6, name[s])
+            z, w = mul(s, s), lambda v: 24 if v == (1, 1) else 10
+            if z == s:
+                f.loop(x, y0 - 10)
+            else:
+                d = 1 if X[z] > x else -1
+                f.arrow(x + d * w(s), y0 - 3 * d, X[z] - d * w(z), y0 - 3 * d, cut=(0, 0))
+
+
+# ---------------------------------------------------------------- Can a part of a ring have a one of its own?
+folder("dev.ring.cancel.corner.six-is-one")
+
+with Fig("corner", 150) as f:
+    n, m, w = 4, 2, 32
+    for i in range(n):
+        for j in range(n):
+            x, y = 64 + w * j, 8 + w * i
+            f.box(x, y, w - 3, w - 3, "wash" if i < m and j < m else "c", 3)
+            f.text(x + (w - 3) / 2, y + 20, "1" if i == j < m else ("" if i < m and j < m else "0"), size=14)
+
+with Fig("stairs", 132) as f:
+    for i in range(1, 5):
+        for j in range(9):
+            f.dot(38 + 22 * j, 20 + 28 * (i - 1), "a" if j < i else "c", 6)
+        f.text(38 + 22 * 9, 24 + 28 * (i - 1), "…")
+
+
+# ---------------------------------------------------------------- What does 1 - ab know about 1 - ba?
+folder("dev.ring.cancel.rectangular.a-hundred-rows")
+
+with Fig("rects", 230) as f:
+    L, s = 92, 11
+    f.box(14, 10, s, L, "wash", 2); f.text(34, 61, "·", size=20)
+    f.box(44, 10 + L / 2 - s / 2, L, s, "wash", 2); f.text(149, 62, "=", size=18)
+    f.text(19, 116, "_u_"); f.text(90, 42, "_v_"); f.text(206, 61, "_uv_")
+    f.box(160, 10, L, L, "wash", 2)
+    y = 128
+    f.box(14, y + L / 2 - s / 2, L, s, "wash", 2); f.text(117, y + 51, "·", size=20); f.text(60, y + 34, "_v_"); f.text(148, y + 20, "_u_"); f.text(198, y + 51, "_vu_")
+    f.box(128, y, s, L, "wash", 2); f.text(153, y + 52, "=", size=18)
+    f.box(168, y + L / 2 - s / 2, s, s, "wash", 2)
+
+
+# ---------------------------------------------------------------- When is the power of a sum the sum of the powers?
+folder("dev.ring.cancel.power-additive.a-lost-mark")
+
+with Fig("pascal", 212) as f:
+    for n in range(10):
+        for k in range(n + 1):
+            f.dot(128 + 24 * (k - n / 2), 14 + 20 * n, "a" if math.comb(n, k) % 3 else "c", 6)
+
+with Fig("table", 236) as f:
+    prime = lambda m: all(m % d for d in range(2, m))
+    law = lambda m, n: prime(m) and n in (m, m ** 2, m ** 3)
+    for m in range(2, 10):
+        x = 46 + 25 * (m - 2)
+        f.text(x, 226, str(m), size=13)
+        for n in range(2, 10):
+            y = 194 - 25 * (n - 2)
+            if m == 2:
+                f.text(18, y + 5, str(n), size=13)
+            holds = all((a + b) ** n % m == (a ** n + b ** n) % m for a in range(m) for b in range(m))
+            assert holds or not law(m, n)
+            if holds:
+                f.dot(x, y, "a" if law(m, n) else "c", 6)
+    f.path("M32 6V210H236", "h")
+
+
+# ---------------------------------------------------------------- When are two factorisations the same?
+folder("dev.ring.factors.associates.forgetting-units")
+
+with Fig("hyper", 236) as f:
+    s, X, Y = 21, (lambda x: 24 + 21 * x), (lambda y: 222 - 21 * y)
+    f.path(f"M{X(0)} 4V{Y(0)}H250", "l")
+    for c, k in ((7, "l"), (1, "l")):
+        lo, hi = c / 10.2, 10.2
+        pts = [lo * (hi / lo) ** (i / 60) for i in range(61)]
+        f.path("M" + "L".join(f"{X(x):.1f} {Y(c / x):.1f}" for x in pts), k)
+    r2 = 2 ** .5
+    for a in range(0, 12):
+        for b in range(-9, 10):
+            x, y = a + b * r2, a - b * r2
+            if 0 < x < 10.4 and 0 < y < 10.2:
+                N = a * a - 2 * b * b
+                f.dot(X(x), Y(y), "a" if N in (1, 7) else "h", 4.4 if N in (1, 7) else 1.6)
+    f.text(X(4.41) + 26, Y(1.59) - 6, "3 + √2", size=12); f.text(X(1.59) + 29, Y(4.41) - 2, "3 − √2", size=12)
+    f.text(X(1) + 9, Y(1) - 5, "1", size=12); f.text(X(5.83), Y(.17) + 15, "_e_", size=13)
+
+with Fig("thirds", 164) as f:
+    X = lambda t: 24 + 70 * t
+    for row, (name, v) in enumerate((("_f_", (1, 0, 0, 1)), ("_g_", (1, 0, 0, -1)))):
+        y0 = 40 + 82 * row
+        f.path(f"M{X(0)} {y0}H{X(3)}", "h")
+        for i in range(4):
+            f.path(f"M{X(i)} {y0 - 4}V{y0 + 4}", "h")
+        f.path("M" + "L".join(f"{X(i)} {y0 - 30 * w}" for i, w in enumerate(v)), "l")
+        f.text(10, y0 + 5, name)
+
+
+# ---------------------------------------------------------------- What is a prime, and what is only irreducible?
+folder("dev.ring.circle.degree.three-ways")
+
+with Fig("square", 256) as f:
+    P = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    for n, (pairs, cx, cy) in enumerate(((((0, 2), (1, 3)), 128, 60), (((0, 1), (2, 3)), 66, 188), (((1, 2), (3, 0)), 190, 188))):
+        r = 44
+        f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 72):.1f} {cy + r * math.sin(2 * math.pi * i / 72):.1f}" for i in range(72)) + "Z", "h")
+        for i, j in pairs:
+            f.line(cx + r * P[i][0], cy - r * P[i][1], cx + r * P[j][0], cy - r * P[j][1])
+        for x, y in P:
+            f.dot(cx + r * x, cy - r * y, "a", 4)
+
+
+# ---------------------------------------------------------------- Why does one generator for every ideal make factorisation unique?
+folder("dev.ring.factors.pid-unique.two-halves")
+
+with Fig("stairs", 126) as f:
+    chain = (60, 12, 4, 2)
+    assert all(a % b == 0 and a != b for a, b in zip(chain, chain[1:]))
+    x = lambda i: 12 + 58 * i
+    y = lambda i: 112 - 26 * i
+    f.path(f"M{x(0)} {y(0)}" + "".join(f"H{x(i + 1)}V{y(min(i + 1, 3))}" for i in range(4)), "l")
+    for i, a in enumerate(chain):
+        f.text(x(i) + 29, y(i) - 10, f"({a})", size=15)
+        f.dot(x(i) + 29, y(i), "a", 3.6)
+
+
+# ---------------------------------------------------------------- Which roots belong together?
+folder("dev.ring.factoring.quartic.which-pairs")
+
+with Fig("square", 104) as f:
+    R = (1 + 1j, -1 + 1j, -1 - 1j, 1 - 1j)
+    assert all(r ** 4 == -4 for r in R)
+    for n, pairs in enumerate((((0, 3), (1, 2)), ((0, 1), (2, 3)), ((0, 2), (1, 3)))):
+        cx, cy, s = 43 + 85 * n, 52, 24
+        f.path(f"M{cx - 38} {cy}H{cx + 38}M{cx} {cy + 40}V{cy - 40}", "h")
+        for i, j in pairs:
+            f.line(cx + s * R[i].real, cy - s * R[i].imag, cx + s * R[j].real, cy - s * R[j].imag)
+        for r in R:
+            f.dot(cx + s * r.real, cy - s * r.imag, "a", 4)
+
+
+# ---------------------------------------------------------------- When does a greatest common divisor exist?
+folder("dev.ring.circle.gcd.odd-number")
+
+with Fig("beads", 112) as f:
+    P = {0: (1, 0), 1: (0, 1), 2: (-1, 0), 3: (0, -1)}  # quarter turns
+    zf, zg = [0, 1, 2, 3], [0, 0, 1, 2]
+    common = [k for k in P for _ in range(min(zf.count(k), zg.count(k)))]
+    assert common == [0, 1, 2]
+    for n, (name, z) in enumerate((("_f_", zf), ("_g_", zg), ("both", common))):
+        cx, cy, r = 43 + 85 * n, 44, 26
+        f.path("M" + "L".join(f"{cx + r * math.cos(2 * math.pi * i / 72):.1f} {cy + r * math.sin(2 * math.pi * i / 72):.1f}" for i in range(72)) + "Z", "h")
+        for k, (x, y) in P.items():
+            for j in range(z.count(k)):
+                f.dot(cx + (r + 9 * j) * x, cy - (r + 9 * j) * y, "a", 4)
+        f.text(cx, 100, name)
+
+
+# ---------------------------------------------------------------- Why does unique factorisation survive one more variable?
+folder("dev.ring.content.inheritance.two-kinds")
+
+with Fig("lines", 206) as f:
+    primes = (2, 3, 5, 7)
+    X = lambda i: 62 + 48 * i
+    Y = lambda p, r: 160 - 130 * r / p
+    for i, p in enumerate(primes):
+        f.path(f"M{X(i)} 14V176", "l")
+        for r in range(p):
+            f.dot(X(i), Y(p, r), "h", 2.2)
+        f.text(X(i), 196, str(p), size=13)
+    for name, c in (("_X_", 0), ("_X_ + 2", 2), ("_X_ + 3", 3)):
+        pts = [(X(i), Y(p, -c % p)) for i, p in enumerate(primes)]
+        for (x, y), p in zip(pts, primes):
+            assert (round((160 - y) * p / 130) + c) % p == 0
+            f.dot(x, y, "a", 4)
+        d = f"M{pts[0][0]} {pts[0][1]:.1f}"
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            d += f"C{x0 + 20} {y0:.1f} {x1 - 20} {y1:.1f} {x1} {y1:.1f}"
+        f.path(d, "l")
+        f.text(X(3) + 8, pts[-1][1] + 5, name, "start", 12)
+
+
+# ---------------------------------------------------------------- Can the values at a few whole numbers decide?
+folder("dev.ring.factoring.prime-digits.read-the-digits")
+
+with Fig("plane", 176) as f:
+    s, ox, oy = 15, 74, 88
+    f.path(f"M4 {oy - 80}H{ox}V{oy - 4 * s}A{4 * s} {4 * s} 0 0 1 {ox} {oy + 4 * s}V{oy + 80}H4Z", "wash")
+    f.path(f"M4 {oy}H252M{ox} {oy - 80}V{oy + 80}", "h")
+    z = [complex(-1, .1), complex(1, 1.5), complex(1, -1.5)]
+    F = lambda x: 2 * x ** 3 + 2 * x + 7
+    for i in range(3):
+        for _ in range(60):
+            z[i] -= F(z[i]) / (6 * z[i] ** 2 + 2)
+        assert abs(F(z[i])) < 1e-9 and (z[i].real <= 0 or abs(z[i]) < 4)
+        f.dot(ox + s * z[i].real, oy - s * z[i].imag, "a", 4)
+    assert len({(round(w.real, 3), round(w.imag, 3)) for w in z}) == 3
+    c = ox + 10 * s
+    f.path("M" + "L".join(f"{c + s * math.cos(2 * math.pi * i / 48):.1f} {oy + s * math.sin(2 * math.pi * i / 48):.1f}" for i in range(48)) + "Z", "l")
+    f.dot(c, oy, "b", 3)
+    f.text(c, oy + 34, "10", size=13); f.text(ox + 4 * s + 6, oy + 17, "4", size=13)
+
+
+# ---------------------------------------------------------------- What do the remainders of a polynomial say about its factors?
+folder("dev.ring.factoring.degree-patterns.two-witnesses")
+
+with Fig("rows", 118) as f:
+    def sums(ds):
+        s = {0}
+        for d in ds:
+            s |= {a + d for a in s}
+        return s
+    X = lambda d: 92 + 34 * d
+    for d in range(5):
+        f.text(X(d), 20, str(d), size=13)
+    f.text(10, 20, "degree", "start", 12)
+    for k, (p, ds) in enumerate(((2, (1, 3)), (3, (2, 2)))):
+        y = 52 + 36 * k
+        f.text(10, y + 5, f"modulo {p}", "start", 12)
+        for d in range(5):
+            f.dot(X(d), y, "a" if d in sums(ds) else "c", 7)

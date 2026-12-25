@@ -1,0 +1,36 @@
+id: ring.quadratic.five-forms
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: Which prime numbers are values of the five forms?
+gist: For each of the five rings with division, a prime number is a norm exactly if a quadratic polynomial has a
+  root modulo it.
+body: |-
+  Let $p$ be a prime number. Each form in the first column takes the value $p$ at some integers $x,y$ if and only if the polynomial in the second column has a root modulo $p$.
+
+  | form | polynomial | odd primes, by squares modulo $p$ |
+  | --- | --- | --- |
+  | $x^2+y^2$ | $X^2+1$ | $-1$ is a square |
+  | $x^2+2y^2$ | $X^2+2$ | $-2$ is a square |
+  | $x^2+xy+y^2$ | $X^2-X+1$ | $-3$ is a square |
+  | $x^2+xy+2y^2$ | $X^2-X+2$ | $-7$ is a square |
+  | $x^2+xy+3y^2$ | $X^2-X+3$ | $-11$ is a square |
+
+  For odd $p$ this means the condition in the third column, where $0$ counts as a square. The prime $2$ is a value of the first, second and fourth form only.
+
+  For example $-2\equiv3^2\pmod{11}$, and $11=3^2+2\cdot1^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.prime-from-root
+  capability: read
+  reason: The norm of x+yθ is a quadratic form in x and y.
+relations:
+- relation: uses
+  target: ring.quadratic.no-size
+  reason: These are the five imaginary quadratic rings of the two kinds that have division.
+- relation: illuminates
+  target: ring.gauss.fermat
+  reason: The first line gives that theorem as soon as one knows for which prime numbers −1 is a square.

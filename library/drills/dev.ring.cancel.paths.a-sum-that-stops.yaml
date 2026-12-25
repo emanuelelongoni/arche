@@ -1,0 +1,258 @@
+owner: dev.ring.cancel.paths.a-sum-that-stops
+piles:
+- name: inverses
+  title: Correct the mistake
+  show: 3
+  place: before "What the powers of a table count"
+  note: '*Look for a power that is zero.* Write the element as one minus something, and ask how long the powers of this
+    something go on. Where the ring need not be commutative, watch the order of the factors.'
+  items:
+  - id: dev.ring.cancel.paths.a-sum-that-stops/thousand-hours
+    marks: {purpose: invert-one-minus-nilpotent, capability: apply, about: [ring.divisors.geometric-inverse], needs: [],
+      world: Z/1000, load: 2}
+    form: numbers
+    question: On a clock with $1000$ hours, $10^3 = 0$. Find the inverses of these hours, as numbers from $0$ to $999$.
+      (On a clock with $n$ hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder on division
+      by $n$.)
+    rows:
+    - $991$
+    - $11$
+    answer:
+    - 111
+    - 91
+    explanation: '$991$ is $1 - 10$ on this clock, so its inverse is $1 + 10 + 100 = 111$. And $11$ is $1 - (-10)$, so its
+      inverse is $1 - 10 + 100 = 91$. Check: $991 \cdot 111 = 110001$ and $11 \cdot 91 = 1001$ both leave the remainder
+      $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.thousand_hours
+      scope: 'Proved: 10^3 = 0, 991 has the only inverse 111 and 11 the only inverse 91 on the clock with 1000 hours. Also
+        proved: the sums and the remainders in the explanation.'
+  - id: dev.ring.cancel.paths.a-sum-that-stops/second-derivative
+    marks: {purpose: invert-one-minus-nilpotent, capability: apply, about: [ring.divisors.geometric-inverse], needs: [derivatives],
+      world: polynomials, load: 2}
+    form: numbers
+    question: There is a polynomial $f = x^4 + ax^3 + bx^2 + cx + d$ with $f - f'' = x^4$, where $f''$ is the second derivative.
+      Find $a$, $b$, $c$ and $d$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 0
+    - 12
+    - 0
+    - 24
+    explanation: 'Let $E$ take the second derivative. On polynomials of degree at most $4$ we have $E^3 = 0$. So $f = (1
+      + E + E^2)x^4 = x^4 + 12x^2 + 24$. Check: $f'''' = 12x^2 + 24$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.second_derivative
+      scope: 'Proved for all real a, b, c, d: f - f'''' = x^4 exactly if they are 0, 12, 0, 24. Also proved: taking the
+        second derivative three times gives 0 on all real polynomials of degree at most 4, and the calculation in the explanation.'
+  - id: dev.ring.cancel.paths.a-sum-that-stops/sums-of-nilpotents
+    marks: {purpose: when-is-something-nilpotent, capability: explain, about: [ring.divisors.geometric-inverse], needs: [],
+      world: any, load: 3, belief: Nilpotent elements can be added and multiplied like zeros.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a ring that need not be commutative. An element is *nilpotent* if some power
+      of it is $0$, and a *unit* if it has an inverse on both sides. Which statements are always true?
+    options:
+    - If $a$ is nilpotent, then $1 + a$ is a unit.
+    - If $a$ and $b$ are nilpotent, then so is $a + b$.
+    - If $a$ and $b$ are nilpotent and $ab = ba$, then $a + b$ is nilpotent.
+    - If $a$ and $b$ are nilpotent, then so is $ab$.
+    - If $1 - a$ is a unit, then $a$ is nilpotent.
+    answer:
+    - 0
+    - 2
+    explanation: 'If $a^n = 0$, then $(-a)^n = 0$, and $1 + a = 1 - (-a)$ has an inverse. If $ab = ba$, multiply out $(a
+      + b)^m$ with a large $m$: each term is a product of a power of $a$ and a power of $b$, and one of the two exponents
+      is large. For the others take the $2 \times 2$ matrices with a single $1$, let it stand in the upper right corner
+      for $a$ and in the lower left one for $b$. Then $a^2 = b^2 = 0$. But $a + b$ has the square $1$, and $ab$ is its own
+      square and not $0$. And among the fractions $1 - 3 = -2$ is a unit, though $3$ is not nilpotent.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.sums_of_nilpotents
+      scope: Proved for every ring that 1 + a is a unit if a is nilpotent, and that a + b is nilpotent if a and b are nilpotent
+        and commute. The other three statements are refuted with the matrices of the explanation (integer entries) and with
+        3 among the fractions.
+- name: paths
+  title: Count without listing
+  show: 1
+  place: before "When the powers do not end"
+  note: '*Which arrows are there?* The number is an entry of an inverse matrix, but often one can also find it by asking
+    which points a path visits and which ones it leaves out.'
+  items:
+  - id: dev.ring.cancel.paths.a-sum-that-stops/all-upward-arrows
+    marks: {purpose: count-paths, capability: apply, about: [ring.cancel.paths], needs: [], world: networks, load: 2}
+    form: numbers
+    question: A path goes along arrows from point to point. How many paths are there in each case? (Two paths are different
+      if they do not visit the same points in the same order.)
+    rows:
+    - from $1$ to $5$, with the points $1$ to $5$ and an arrow from $i$ to $j$ whenever $i < j$
+    - from $1$ to $10$, with the points $1$ to $10$ and an arrow from $i$ to $j$ whenever $i < j$
+    - from $1$ to $12$, with the points $1, 2, 3, 4, 6, 12$ and an arrow from $i$ to $j$ whenever $i \ne j$ and $i$ divides
+      $j$
+    answer:
+    - 8
+    - 256
+    - 8
+    explanation: In the first two cases a path from the first to the last point may visit or leave out each point in between,
+      and the order is given. That makes $2^3$ and $2^8$. In the third case the paths are $1, 12$, then $1, 2, 12$ and $1,
+      3, 12$ and $1, 4, 12$ and $1, 6, 12$, and then $1, 2, 4, 12$ and $1, 2, 6, 12$ and $1, 3, 6, 12$. All these numbers
+      are entries of $(1 - A)^{-1}$, where $A$ is the table of arrows.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.all_upward_arrows
+      scope: 'Proved: the numbers of paths are 8, 256 and 8, where a path is the sequence of the points that it visits.
+        The eight paths named for the divisors of 12 are paths. In every finite network in which no path with at least one
+        step returns to its start, the numbers of paths are the entries of the two-sided inverse of 1 - A.'
+- name: endless
+  title: Does it stop?
+  show: 2
+  place: before "More room"
+  note: '*Two questions, not one.* Whether the sum comes to an end is one question, and whether there is an inverse is another.
+    For the second one may have to look for the inverse in some other way.'
+  items:
+  - id: dev.ring.cancel.paths.a-sum-that-stops/one-arrow-back
+    marks: {purpose: when-the-sum-does-not-stop, capability: explain, about: [ring.cancel.paths, ring.divisors.geometric-inverse],
+      needs: [determinants], world: networks, load: 2, belief: 'If the sum does not stop, there is no inverse.'}
+    form: choice
+    many: true
+    question: Four points have the arrows $1 \to 2$, $1 \to 3$, $2 \to 3$, $2 \to 4$, $3 \to 4$ and also $4 \to 1$. Let
+      $A$ be the matrix with the entry $1$ in row $i$ and column $j$ if there is an arrow $i \to j$, and $0$ otherwise.
+      What is true?
+    options:
+    - $A^4 = 0$
+    - No power of $A$ is $0$.
+    - $1 - A$ has an inverse among the matrices with real entries.
+    - The inverse of $1 - A$ has in row $1$ and column $4$ the number of paths from $1$ to $4$.
+    answer:
+    - 1
+    - 2
+    explanation: 'One can go round as often as one likes, so there are paths of every length, and no power of $A$ is $0$.
+      From $1$ to $4$ there are infinitely many. So no entry can count them. The matrix $1 - A$ has an inverse all the same,
+      with fractions as entries: its determinant is $-2$. For example, the entry in row $1$ and column $4$ is $-\tfrac32$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.one_arrow_back
+      scope: 'Proved for the matrix with real entries: no power of A is 0, 1 - A has the determinant -2 and an inverse,
+        and the entry of the inverse in row 1 and column 4 is -3/2. There are infinitely many paths from 1 to 4, and paths
+        of every length that begin in 1.'
+  - id: dev.ring.cancel.paths.a-sum-that-stops/does-it-stop
+    marks: {purpose: when-the-sum-does-not-stop, capability: recognise, about: [ring.divisors.geometric-inverse], needs: [],
+      world: several rings, load: 2, belief: 'If the sum does not stop, there is no inverse.'}
+    form: choice
+    many: true
+    question: For which of these elements $a$ does $1 - a$ have an inverse in the same ring, although no power $a^n$ with
+      $n \ge 1$ is $0$? (On a clock with $n$ hours one adds and multiplies the numbers $0$ to $n - 1$ and keeps the remainder
+      on division by $n$.)
+    options:
+    - $a = 6$ on the clock with $12$ hours
+    - $a = 3$ on the clock with $7$ hours
+    - $a = 4$ on the clock with $9$ hours
+    - $a = 3$ among the fractions
+    - $a = 3$ among the integers
+    answer:
+    - 1
+    - 3
+    explanation: $6$ with $12$ hours has $6^2 = 0$, so its sum stops. $3$ with $7$ hours has no power $0$, and $1 - 3 =
+      -2$ has an inverse, since $-2 \cdot 3 = -6 = 1$. $4$ with $9$ hours has no power $0$, and $1 - 4 = -3$ kills $3$,
+      so it has no inverse. $3$ among the fractions has no power $0$, and $1 - 3$ has the inverse $-\tfrac12$. Among the
+      integers $1 - 3 = -2$ has none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.does_it_stop
+      scope: Proved for each of the five elements a whether some power is 0 and whether 1 - a has an inverse, with the products
+        that the explanation names. That 1 - 6 has an inverse with 12 hours is proved too.
+- name: series
+  title: Divide by a series
+  show: 3
+  place: before "Three ways to have a sum"
+  note: '*One place after the other.* Write the product, and read off what it says at each place. A pattern in the coefficients
+    usually has a reason that one can find by multiplying with one more factor.'
+  items:
+  - id: dev.ring.cancel.paths.a-sum-that-stops/which-have-inverses
+    marks: {purpose: units-among-series, capability: recognise, about: [ring.seq.series.unit], needs: [], world: power series,
+      load: 1, belief: 'A polynomial of positive degree has no inverse, wherever one looks.'}
+    form: choice
+    many: true
+    question: Which of these power series with integer coefficients have an inverse that also has integer coefficients?
+    options:
+    - $1 + 5x$
+    - $-1 + x$
+    - $2 + x$
+    - $x + x^2$
+    - $1 + x + 2x^2 + 3x^3 + 4x^4 + \cdots$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The constant term has to be a unit of the integers, that is, $1$ or $-1$, and this is enough. The constant
+      terms are $1$, $-1$, $2$, $0$ and $1$. The series $2 + x$ does have an inverse with fractions as coefficients, which
+      begins with $\tfrac12$. And $x + x^2$ has none even there.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.which_have_inverses
+      scope: Proved for each of the five series whether it has an inverse with integer coefficients, and that in general
+        this holds exactly if the constant term is 1 or -1. Over the fractions 2 + x has an inverse that begins with 1/2,
+        and x + x^2 has none.
+  - id: dev.ring.cancel.paths.a-sum-that-stops/period-six
+    marks: {purpose: coefficients-of-an-inverse, capability: apply, about: [ring.seq.series.unit], needs: [], world: power
+        series, load: 2}
+    form: numbers
+    question: Let $c_0 + c_1x + c_2x^2 + \cdots$ be the power series that is the inverse of $1 - x + x^2$. Find $c_3$, $c_6$
+      and $c_{100}$.
+    rows:
+    - $c_3$
+    - $c_6$
+    - $c_{100}$
+    answer:
+    - -1
+    - 1
+    - -1
+    explanation: The product with $1 - x + x^2$ is $1$. This gives $c_0 = 1$, $c_1 = 1$ and $c_{n + 2} = c_{n + 1} - c_n$.
+      So the sequence is $1, 1, 0, -1, -1, 0$, and then it begins again. As $100 = 16 \cdot 6 + 4$, we have $c_{100} = c_4
+      = -1$. The reason for the pattern is $(1 + x)(1 - x + x^2) = 1 + x^3$. So the inverse is $(1 + x)(1 - x^3 + x^6 -
+      \cdots)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.period_six
+      scope: 'Proved over every commutative ring: 1 - x + x^2 has an inverse, and its coefficients satisfy c_3 = -1, c_6
+        = 1 and c_100 = -1. Also proved: the first six coefficients, the recursion, the period, (1 + x)(1 - x + x^2) = 1
+        + x^3 and the form of the inverse in the explanation.'
+  - id: dev.ring.cancel.paths.a-sum-that-stops/rule-to-fraction
+    marks: {purpose: recursion-to-quotient, capability: apply, about: [ring.seq.series.unit], needs: [], world: power series,
+      load: 2, belief: The first two terms of the sequence stand in the numerator.}
+    form: choice
+    question: A sequence begins with $c_0 = 1$ and $c_1 = 4$, and for $n \ge 0$ one has $c_{n + 2} = 2c_{n + 1} + 3c_n$.
+      Which quotient is the power series $c_0 + c_1x + c_2x^2 + \cdots$?
+    options:
+    - $\dfrac{1}{1 - 2x - 3x^2}$
+    - $\dfrac{1 + 4x}{1 - 2x - 3x^2}$
+    - $\dfrac{1 + 2x}{1 - 2x - 3x^2}$
+    - $\dfrac{1 + 2x}{1 + 2x + 3x^2}$
+    notes:
+    - Is $c_1$ right?
+    - Look at the place $x$ of the product once more.
+    - ''
+    - Check the signs.
+    answer: 2
+    explanation: Multiply the series by $1 - 2x - 3x^2$. At the place $x^{n + 2}$ stands $c_{n + 2} - 2c_{n + 1} - 3c_n
+      = 0$. At the place $1$ stands $c_0 = 1$, and at the place $x$ stands $c_1 - 2c_0 = 2$. So the product is $1 + 2x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ASumThatStops.lean
+      declaration: Arche.Drills.Items.ASumThatStops.rule_to_fraction
+      scope: 'Proved for the real sequence with this rule: its series is the third quotient and none of the other three.
+        Also proved: both denominators have an inverse, and the coefficients of the product with 1 - 2x - 3x^2.'

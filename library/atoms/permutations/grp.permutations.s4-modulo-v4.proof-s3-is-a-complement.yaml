@@ -3,11 +3,11 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B: the point stabiliser is a complement.**
+  **Proof: the point stabiliser is a complement.**
 
   *Idea.* $S$ and $V$ meet only in $e$ and their orders multiply to $24$, so $S_4 = VS$; then the quotient map, restricted to $S$, is injective and onto.
 
-  *Part 1.* $S \cap V = \lbrace e \rbrace$, as in Proof A: the elements of $V$ other than $e$ move every point. $V$ is normal ([[grp.permutations.klein-four-in-s4]]), so $VS$ is a subgroup ([[grp.homs.second-isomorphism]]), and by the product formula ([[grp.cosets.product-formula]]) it has $|V| \cdot |S| / |V \cap S| = 4 \cdot 6 / 1 = 24$ elements. So $VS = S_4$. If $v s = v' s'$ with $v, v' \in V$ and $s, s' \in S$, then $v'^{-1} v = s' s^{-1}$ lies in $V \cap S = \lbrace e \rbrace$, so $v = v'$ and $s = s'$.
+  *Part 1.* $S \cap V = \lbrace e \rbrace$, as in the pairing-action proof: the elements of $V$ other than $e$ move every point. $V$ is normal ([[grp.permutations.klein-four-in-s4]]), so $VS$ is a subgroup ([[grp.homs.second-isomorphism]]), and by the product formula ([[grp.cosets.product-formula]]) it has $|V| \cdot |S| / |V \cap S| = 4 \cdot 6 / 1 = 24$ elements. So $VS = S_4$. If $v s = v' s'$ with $v, v' \in V$ and $s, s' \in S$, then $v'^{-1} v = s' s^{-1}$ lies in $V \cap S = \lbrace e \rbrace$, so $v = v'$ and $s = s'$.
 
   *Part 2.* Let $q : S_4 \to S_4/V$ be the quotient map, $q(\sigma) = \sigma V$, a homomorphism with kernel $V$ ([[grp.cosets.quotient-group]]). Its restriction to $S$ has kernel $S \cap V = \lbrace e \rbrace$, so it is injective. $S$ and $S_4/V$ both have $6$ elements, so it is a bijection, and $S_4/V \cong S \cong S_3$. The pairing action also has kernel $V$ by [[grp.permutations.klein-four-kernel-of-pairing-action]], and hence has image of order $6$, the full symmetric group on the three pairings.
 

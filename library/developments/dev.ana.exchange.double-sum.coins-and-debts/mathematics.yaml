@@ -94,22 +94,22 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Turned over on purpose'''
-  claim: >
-    The sum of all n/2^n, n >= 1, is 2; in the table with 1/2^n in the places k <= n of row n, the column k has the sum
-    1/2^(k-1). The sum of all 1/2^n, n >= 1, is 1. The chance that a fair coin shows no head in the first k - 1 throws is
-    1/2^(k-1).
+  claim: >-
+    The sum of all n/2^n, n >= 1, is 2; in the table with 1/2^n in the places k <= n of row n, the column k has the sum 1/2^(k-1). The sum of all 1/2^n,
+    n >= 1, is 1. For independent throws of a fair coin: the chance of no head in the first k - 1 throws is 1/2^(k-1), the chance that no head ever comes
+    is 0, and the expectation of the number of throws up to the first head is 2.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim6.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim6.certificate
-    scope: All parts of the claim. The value 2 is found by turning the staircase over, as in the text. The chance is proved
-      for every sequence of independent throws of a fair coin, together with the chance 1/2^n that the first head comes
-      at the throw n, and such sequences are shown to exist. That the value 2 is the average number of throws is not stated
-      as an expectation; this reading is left to judgement.
+    scope: All parts of the claim. The value 2 of the sum is found by turning the staircase over, as in the text. The chances are proved for every sequence
+      of independent throws of a fair coin, together with the chance 1/2^n that the first head comes at the throw n, and such sequences are shown to exist.
+      The expectation is the Lebesgue integral of the number of throws; it is 2 whatever value this number is given if no head ever comes. It is found by
+      columns, as the sum of the chances that the throw k takes place, and this sum is also stated.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''A limit under a ceiling'''
@@ -169,19 +169,20 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: Problem 'A table and its mirror image'
-  claim: >
-    If a(j,k) = -a(k,j) and rows first gives R, columns first gives -R; if the sizes have bounded finite sums, R = 0. For
-    a(j,k) = 1/(j^2 - k^2), j != k, and 0 for j = k, the row j has the sum -3/(4j^2), rows first gives R = -(3/4)(1 + 1/4
-    + 1/9 + ...), which is not 0, so the finite sums of the sizes have no bound.
+  claim: >-
+    If a(j,k) = -a(k,j) and rows first gives R, columns first gives -R; if the sizes have bounded finite sums, R = 0. For a(j,k) = 1/(j^2 - k^2), j != k,
+    and 0 for j = k, the row j has the sum -3/(4j^2), rows first gives R = -(3/4)(1 + 1/4 + 1/9 + ...), which is not 0, so the finite sums of the sizes
+    have no bound. Still the entries become small in every direction: for each e > 0 only finitely many of them have a size of e or more.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim10.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim10.certificate
-    scope: 'All parts of the claim, for tables of real numbers. The row sum is found as in the text: what remains is 1/j
-      + 1/(2j) and, with a minus, 2j terms that go to 0. It is also stated that columns first gives another number than
-      rows first. That the totals agree under a common bound is taken from the certificate of ana.exchange.double-sum.'
+    scope: 'All parts of the claim, for tables of real numbers. The row sum is found as in the text: what remains is 1/j + 1/(2j) and, with a minus, 2j
+      terms that go to 0. It is also stated that columns first gives another number than rows first. That the totals agree under a common bound is taken
+      from the certificate of ana.exchange.double-sum. That the entries become small in every direction is stated as the limit 0 along the filter of the
+      sets of places that leave out only finitely many.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

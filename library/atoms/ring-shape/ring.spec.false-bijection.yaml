@@ -1,0 +1,16 @@
+id: ring.spec.false-bijection
+kind: refuted-claim
+cluster: ring-shape
+status: draft
+title: Do the points determine the space?
+gist: It is claimed that a ring map that matches the primes one to one also matches their topology.
+body: Let $\varphi:R\to S$ be a homomorphism of commutative rings such that $Q\mapsto\varphi^{-1}(Q)$ is a bijection
+  from $\operatorname{Spec}S$ to $\operatorname{Spec}R$. Then this bijection is a homeomorphism.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.map
+  capability: read
+  reason: A ring map sends primes back continuously.

@@ -1,0 +1,31 @@
+id: ring.quadratic.no-size
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: When no size at all allows division
+gist: Apart from five rings, no size with values 0, 1, 2 and so on makes division with smaller remainders possible
+  in these imaginary quadratic rings.
+body: |-
+  Let $R$ be one of the rings
+  $$\mathbb Z+\mathbb Z\,i\sqrt n\quad(n\ge3)\qquad\text{or}\qquad\mathbb Z+\mathbb Z\,\frac{1+i\sqrt m}2\quad(m\ge15,\ m\equiv3\!\!\pmod4)$$
+  with integers $n,m$. Then $R$ is not a Euclidean domain, for any Euclidean norm.
+
+  So among the rings $\mathbb Z+\mathbb Zi\sqrt n$ with $n\ge1$ and $\mathbb Z+\mathbb Z\frac{1+i\sqrt m}2$ with $m\equiv3\pmod4$, $m\ge3$, exactly five are Euclidean domains, those with $n=1,2$ and $m=3,7,11$. For these the squared absolute value is a Euclidean norm.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: A Euclidean norm may be any function with the two properties listed there.
+- atom: ring.quadratic.halves
+  capability: read
+  reason: The half-integral ring is defined there.
+relations:
+- relation: illuminates
+  target: ring.quadratic.obstruction
+  reason: That shows the failure for the squared absolute value alone.
+- relation: uses
+  target: ring.euclid.side-minimum
+  reason: An element of least size leads to very few classes.

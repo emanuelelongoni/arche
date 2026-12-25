@@ -167,7 +167,7 @@ With $60$ elements the group fills all the room that it has. With $168$ it is a 
 :::pause
 At which places did we use that $G$ is simple?
 +++
-For the number eight. To see $G$ as a group of permutations. To exclude the indices from $2$ to $6$. To see that all permutations are even. And in the theorem of Burnside. There are groups with $168$ elements that are not simple and have eight Sylow $7$-subgroups. For them the proof breaks at one of the other places.
+For the number eight, and in the same way to see that $n_3$ and $n_2$ are not $1$. To see $G$ as a group of permutations. To exclude the indices from $2$ to $6$. To see that all permutations are even. And in the theorem of Burnside. There are groups with $168$ elements that are not simple and have eight Sylow $7$-subgroups. For them the proof breaks at one of the other places.
 :::
 
 ## What to take with you

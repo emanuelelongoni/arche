@@ -5,8 +5,7 @@ set_option autoImplicit false
 namespace Arche.Developments.RuleForEveryone.Claim4
 
 /-!
-Certificate for the claim `m4` of `dev.cat.natural.power-maps.a-rule-for-everyone`, stated at "One can go
-from each row to each other one by exactly one rearrangement". A row is a linear order `r` on `X`, where
+Certificate for the claim `m4` of `dev.cat.natural.power-maps.a-rule-for-everyone`, stated at "One gets from each row to each other one by exactly one rearrangement". A row is a linear order `r` on `X`, where
 `r x y` means that `x` stands before `y` or is `y`; `Rows X` is the set of these relations.
 -/
 

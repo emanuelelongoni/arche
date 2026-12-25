@@ -7,6 +7,7 @@ belongs: >-
   A reading belongs if it asks why the factors of an element are determined, or what takes the place of a factor that does not exist. That polynomials inherit unique factorisation belongs with polynomials, the sums of two squares with the Gaussian integers, and the count of the classes of ideals with the ideals of number fields.
 readings:
   - id: what-mean-one-element-divides
+    exists: dev.ring.factors.associates.forgetting-units
     question: When are two factorisations the same?
     role: spine
     answer: >-
@@ -40,6 +41,7 @@ readings:
       The wrong turn is "if $a$ and $b$ divide each other, they differ by a unit", said of any commutative ring. The proof cancels a nonzero element, and the reader should look for a ring in which this fails. Two functions on an interval that vanish on its middle third do it, with a multiplier that changes sign there. Draw them. For the opening, show with $|a^2-2b^2|$ that $3\pm\sqrt2$ cannot be split.
 
   - id: what-prime-what-only-irreducible
+    exists: dev.ring.circle.degree.three-ways
     question: What is a prime, and what is only irreducible?
     role: spine
     answer: >-
@@ -70,11 +72,12 @@ readings:
     leads:
       ideal-points/what-is-a-value: Prime elements are the generators of those nonzero prime ideals that have a single generator.
       unique-factorisation/when-greatest-common-divisor-exist: Each of the six factors vanishes at two of four points. There the points become the factors.
-      conics/how-many-points-fix-conic: Four points of the plane and the three pairs of lines through them. On the circle the three products are proportional. The identity is $(x+y-1)(x+y+1)=2xy+(x^2+y^2-1)$, and the same for the third pair with the opposite sign.
+      conics/how-many-points-fix-conic: The conics through $(\pm1, 0)$ and $(0, \pm1)$ are $a(x^2 + y^2 - 1) + bxy = 0$. One is the circle, and three are pairs of lines, which give the three factorisations of $\sin 2t$. Any fifth point fixes the conic.
     note: >-
       Say at once which functions are allowed, those that one can write with real numbers, $\cos t$, $\sin t$, addition and multiplication. The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
 
   - id: why-principal-ideal-domains-factorial
+    exists: dev.ring.factors.pid-unique.two-halves
     question: Why does one generator for every ideal make factorisation unique?
     role: spine
     answer: >-
@@ -107,6 +110,7 @@ readings:
       The wrong turn is "split until nothing can be split, that is all". The real functions of the last page do stop, and it does not help. So write the two halves as two columns, what exists and what is unique, and let the reader put each argument in its column. The picture is the staircase $(60)\subset(12)\subset(4)\subset(2)$. For the complex functions show in three lines that a polynomial of least degree generates an ideal of $\mathbb C[X]$. The general form comes on the page about division with remainder. The page can prove uniqueness by ring.factors.matching, which is shorter than the last step of ring.factors.pid-unique.proof.
 
   - id: when-greatest-common-divisor-exist
+    exists: dev.ring.circle.gcd.odd-number
     question: When does a greatest common divisor exist?
     role: spine
     answer: >-
@@ -284,7 +288,7 @@ readings:
     leaves:
       ring.gcd.max-counterexample: If some ideal has no single generator, there is one such that every larger ideal has one. A step in the text.
     leads:
-      spectrum/what-seen-at-prime: What else the prime ideals know about a ring.
+      spectrum/what-open-sets-mean: What else the prime ideals know about a ring.
       noetherian/what-finite-generation-give: For ideals with finitely many generators the same argument works.
     note: >-
       The wrong turn is to look for a counterexample among small ideals. Let the reader enlarge one instead. The proof that teaches most is ring.spec.separation: if $a$ and $b$ lie outside, both larger ideals hit the forbidden set, and so does the product. Write the two proofs side by side and mark the lines that agree.

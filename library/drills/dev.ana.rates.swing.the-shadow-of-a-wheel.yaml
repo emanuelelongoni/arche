@@ -1,0 +1,89 @@
+owner: dev.ana.rates.swing.the-shadow-of-a-wheel
+piles:
+- name: arrow
+  title: Width and time from one arrow
+  show: 1
+  place: after the theorem on swings
+  note: '*Draw the arrow.* Its first part is the place at the beginning, its second the velocity divided by the number that
+    is squared in the law. The length gives the width, and a turn gives the time.'
+  items:
+  - id: dev.ana.rates.swing.the-shadow-of-a-wheel/from-the-beginning
+    marks: {purpose: place-and-velocity-as-an-arrow, capability: apply, about: [ana.rates.swing], needs: [], world: swing,
+      load: 2, belief: The width of a swing is the place at which it begins.}
+    form: numbers
+    question: A body follows $x^{\prime\prime} = -4x$. At the time $0$ it is at $x = 6$ and has the velocity $16$.
+    rows:
+    - its greatest distance from $0$
+    - its greatest speed
+    - how often it passes $0$ for $0 < t < \frac{3\pi}2$
+    - its place at the time $\frac\pi2$
+    answer:
+    - 10
+    - 20
+    - 3
+    - -6
+    explanation: Here $\omega = 2$, so the arrow is $(6, 8)$ with the length $10$. The velocity is greatest in the middle,
+      $\omega R = 20$. The motion crosses the middle every half turn, after the time $\frac\pi2$ each. In a time of the
+      length $\pi$ just after the beginning there are two crossings, in $\frac{3\pi}2$ there are three. After half a turn
+      the shadow is at the opposite place, $-6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheShadowOfAWheel.lean
+      declaration: Arche.Drills.Items.TheShadowOfAWheel.from_the_beginning
+      scope: To be written.
+- name: valley
+  title: What is at the bottom?
+  show: 2
+  place: after the bench with two bodies
+  note: '*Only the second derivative.* Find the lowest point first. Then differentiate the landscape twice, there and nowhere
+    else. Its square root is the speed of the wheel.'
+  items:
+  - id: dev.ana.rates.swing.the-shadow-of-a-wheel/small-periods
+    marks: {purpose: second-derivative-at-the-bottom, capability: apply, about: [ana.rates.small-swings], needs: [], world: swing,
+      load: 2, belief: 'The second derivative is taken at 0, wherever the lowest point is.'}
+    form: numbers
+    question: A body follows $x^{\prime\prime} = -V^{\prime}(x)$. For small swings about a lowest point of $V$ the number
+      $\omega$ is the limit of $2\pi$ divided by the period, as the swings get smaller and smaller. Find $\omega$.
+    rows:
+    - $V(x) = 2x^2 + x^3$, about $x = 0$
+    - $V(x) = 2x^4 - 4x^2$, about $x = 1$
+    - $V(x) = 9\,(x - \log x)$ for $x > 0$, about $x = 1$
+    answer:
+    - 2
+    - 4
+    - 3
+    explanation: $V^{\prime\prime}$ at the lowest point is $\omega^2$. In the first case $V^{\prime\prime}(0) = 4$, and
+      $x^3$ adds nothing at $0$. In the second $V^{\prime}(x) = 8x^3 - 8x$ is $0$ at $1$, and $V^{\prime\prime}(1) = 24
+      - 8 = 16$. In the third $V^{\prime}(x) = 9\,(1 - \frac1x)$ is $0$ at $1$, and $V^{\prime\prime}(x) = \frac9{x^2}$
+      is $9$ there.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheShadowOfAWheel.lean
+      declaration: Arche.Drills.Items.TheShadowOfAWheel.small_periods
+      scope: To be written.
+  - id: dev.ana.rates.swing.the-shadow-of-a-wheel/which-keep-time
+    marks: {purpose: parabola-at-the-bottom, capability: recognise, about: [ana.rates.small-swings], needs: [], world: swing,
+      load: 2, belief: Every smooth lowest point gives small swings that take the same time.}
+    form: choice
+    many: true
+    question: A body is let go at the distance $h > 0$ from $0$ and moves to and fro about $0$ by the law $x^{\prime\prime}
+      = -V^{\prime}(x)$. For which $V$ do the periods approach a positive number when $h$ goes to $0$?
+    options:
+    - $V(x) = 3x^2$
+    - $V(x) = x^4$
+    - $V(x) = 1 - \cos x$
+    - $V(x) = x^2 + x^4$
+    - $V(x) = x^6$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'They do if the second derivative at $0$ is positive. This is so for $3x^2$, for $1 - \cos x$ with the
+      value $1$, and for $x^2 + x^4$ with the value $2$. For $x^4$ it is $0$, and a swing half as wide takes twice as long,
+      so the periods grow beyond every bound. For $x^6$ it is $0$ as well: if $x(t)$ is a motion, so is $\frac12x(\frac
+      t4)$, and it takes four times as long.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheShadowOfAWheel.lean
+      declaration: Arche.Drills.Items.TheShadowOfAWheel.which_keep_time
+      scope: To be written.

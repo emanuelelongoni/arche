@@ -966,9 +966,9 @@ Often without a formula. If the rate depends on the state alone, one asks *when*
 
 *What belongs here.* A reading belongs if one number, or a number and its rate, change by a rule, and if one can say what happens with first-year calculus. Systems with many numbers stand in *How is a linear law of change solved?* That a rule has exactly one future is proved in *Repeating a step*. Heat and waves have a rule for each point of a line and stand in *How does heat forget, and how does a wave remember?*
 
-1. **What happens if the rate depends on the state alone?** 2 atoms.
+1. **What happens if the rate depends on the state alone?** **Exists:** `dev.ana.rates.travel-time.the-last-friday`. 2 atoms.
    - *Answer:* On a line there is no turning back: the state rests, or it moves in one direction for ever. The time from one place to another is the area under 1/f. If this area is finite up to infinity, the future ends on a date.
-   - *Opening:* In 1960 three engineers published in *Science* the day on which the number of people on Earth would be infinite: Friday, 13 November 2026. The day has passed. They had made no slip in the calculation. What had they calculated, and how does a law come to have a last day?
+   - *Opening:* In 1960 three researchers at the University of Illinois published in *Science* the day on which the number of people on Earth would be infinite: Friday, 13 November 2026. The day has passed. They had made no slip in the calculation. What had they calculated, and how does a law come to have a last day?
    - *Afterwards the reader can* find the time between two states as an area, and tell whether it is finite
    - *Afterwards the reader can* read the whole future of a state from the signs of its rate
    - *Afterwards the reader can* tell exponential growth from growth that ends on a date, by looking at the reciprocal

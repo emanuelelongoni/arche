@@ -1,0 +1,38 @@
+# Two theorems on uniform limits, and what each of them rests on. Every strut is a true dependence: what stands lower is used
+# by what stands higher.
+alt: >-
+  Two theorems drawn as one body. Ground: one N serves for all points. From it rise three parts. In the middle the way round by a late map. On the left, the limits of the late maps settle, which leads to the theorem that two
+  limits can be exchanged; this theorem also rests on the way round. On the right, the theorem that a uniform limit of continuous maps is continuous rests on the way round alone.
+caption: 'Each part rests on those from which a neck leads up to it. Only the left theorem needs a complete space, because there nobody knows yet where the way ends. On the right the end is $f(a)$.'
+height: {wide: 540, narrow: 640}
+ground: {wide: 390, narrow: 470}
+rooms:
+  exchange:
+    text: 'The two limits<br>can be exchanged'
+    wide: [24, 60, 34, 108]
+    narrow: [25, 62, 46, 110]
+    tone: goal
+  continuous:
+    text: 'A uniform limit of<br>continuous maps<br>is continuous'
+    wide: [76, 60, 34, 112]
+    narrow: [76, 62, 46, 116]
+    tone: goal
+  settle:
+    text: 'The limits of the late maps<br>settle, so they converge<br>*the space is complete*'
+    wide: [22, 235, 38, 112]
+    narrow: [24, 262, 48, 116]
+  round:
+    text: 'The way round<br>by a late map'
+    wide: [70, 235, 32, 100]
+    narrow: [76, 262, 44, 104]
+  root:
+    text: 'One $N$ serves for all points'
+    wide: [48, 475, 40, 112]
+    narrow: [50, 570, 56, 112]
+    tone: ground
+struts:
+  - [settle, exchange, 14, 0]
+  - [round, exchange, 14, 20]
+  - [round, continuous, 14, 0]
+  - [root, settle, 14, -20]
+  - [root, round, 14, 20]

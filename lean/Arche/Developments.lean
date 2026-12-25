@@ -1132,6 +1132,15 @@ import Arche.Developments.SquaredPaper.Claim2
 import Arche.Developments.SquaredPaper.Claim3
 import Arche.Developments.SquaredPaper.Claim4
 import Arche.Developments.SquaredPaper.Claim5
+import Arche.Developments.SyrupAndWater.Claim1
+import Arche.Developments.SyrupAndWater.Claim2
+import Arche.Developments.SyrupAndWater.Claim3
+import Arche.Developments.SyrupAndWater.Claim4
+import Arche.Developments.SyrupAndWater.Claim5
+import Arche.Developments.SyrupAndWater.Claim6
+import Arche.Developments.SyrupAndWater.Claim7
+import Arche.Developments.SyrupAndWater.Claim8
+import Arche.Developments.SyrupAndWater.Claim9
 import Arche.Developments.HalfOfGlass.Claim1
 import Arche.Developments.HalfOfGlass.Claim2
 import Arche.Developments.HalfOfGlass.Claim3

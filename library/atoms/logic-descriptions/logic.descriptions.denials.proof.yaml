@@ -1,0 +1,51 @@
+id: logic.descriptions.denials.proof
+kind: proof
+cluster: logic-descriptions
+status: draft
+title: Look at whether there is exactly one
+gist: 'The proof separates the two cases that the sentence itself puts together: one element with the description,
+  or not.'
+body: |-
+  *Step 1.* $S$ is true if and only if exactly one element is $F$ and this element is $G$, and $N$ is true if and only if exactly one element is $F$ and this element is not $G$. For $x$ in $S$ and in $N$ has $F(x)$, and every $y$ with $F(y)$ is equal to $x$. So $x$ is the only element that is $F$, and the last part speaks of it.
+
+  *Step 2.* Statement (c) holds. By Step 1 both $S$ and $N$ need exactly one element that is $F$. Without it both are false, and $W$, the denial of $S$, is true.
+
+  *Step 3.* If exactly one element $x$ is $F$, then exactly one of $S$ and $N$ is true, and $N$ and $W$ have the same truth value. The element $x$ is $G$ or it is not, and not both. By Step 1, $S$ is true in the first case only and $N$ in the second case only. So $N$ is true exactly if $S$ is false, that is, exactly if $W$ is true.
+
+  *Step 4.* Statements (a), (b) and (d) hold. (b) holds because $W$ is the denial of $S$. For (a) and (d) look at the two cases. If exactly one element is $F$, Step 3 gives (a), and it gives the truth of both conditions in (d). If not, Step 2 says that $S$ and $N$ are false and $W$ is true. So (a) holds, $N$ and $W$ differ, and neither $S$ nor $N$ is true. $\blacksquare$
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+proves: logic.descriptions.denials
+requires:
+- atom: logic.descriptions.the
+  capability: apply
+  reason: The three parts of the sentence are read off from its definition.
+steps:
+- id: s1
+  output: $S$ is true if and only if exactly one element is $F$ and this element is $G$, and $N$ is true if and
+    only if exactly one element is $F$ and this element is not $G$.
+  title: What both need
+- id: s2
+  output: Statement (c) holds.
+  title: Not exactly one
+  after:
+  - s1
+- id: s3
+  output: If exactly one element $x$ is $F$, then exactly one of $S$ and $N$ is true, and $N$ and $W$ have the same
+    truth value.
+  title: Exactly one
+  after:
+  - s1
+- id: s4
+  output: Statements (a), (b) and (d) hold.
+  title: Put together
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Descriptions.lean
+  declaration: Arche.Lessons.Descriptions.denials
+  scope: 'For all properties F and G on any type, also an empty one: Step 1 of the proof and all of (a) to (d),
+    with (c) for every G. Nothing in the statement is left out.'

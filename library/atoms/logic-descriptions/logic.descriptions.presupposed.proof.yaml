@@ -1,0 +1,38 @@
+id: logic.descriptions.presupposed.proof
+kind: proof
+cluster: logic-descriptions
+status: draft
+title: Yes and no fill the whole
+gist: A sentence without a gap is true or its denial is, in every situation, so a condition for both is a condition
+  for nothing.
+body: |-
+  *Step 1.* Statement (a) holds. $S(w)\neq *$ means that $S(w)=1$ or $S(w)=0$, that is, that $S$ is true in $w$ or $\overline S$ is. So "whenever $S(w)\neq *$, then $w\in P$" says the same as the two conditions together.
+
+  *Step 2.* Statement (b) holds. If $S$ has no gap, then $S(w)\neq *$ for every $w$. As $S$ presupposes $P$, every $w$ is in $P$.
+
+  *Step 3.* Statement (c) holds. If $w\notin P$, then $S(w)\neq *$ is excluded, so $S(w)=*$. Hence a sentence that presupposes $P$ is known as soon as its values in $P$ are known. And if values $1$ and $0$ are given in $P$, the map with these values in $P$ and the value $*$ outside presupposes $P$. $\blacksquare$
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+proves: logic.descriptions.presupposed
+requires:
+- atom: logic.descriptions.gap
+  capability: apply
+  reason: The definition of what is presupposed is turned over from "neither" to "true or false".
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Yes and no
+- id: s2
+  output: Statement (b) holds.
+  title: No gap
+- id: s3
+  output: Statement (c) holds.
+  title: Outside there is only the gap
+lean:
+  path: lean/Arche/Lessons/Descriptions.lean
+  declaration: Arche.Lessons.Descriptions.presupposed
+  scope: All of (a), (b) and (c) for every set of situations, every sentence with gaps and every P, with the three
+    values modelled as Option Bool. The first half of (c) is proved without the assumption that P is not everything,
+    which it does not need.

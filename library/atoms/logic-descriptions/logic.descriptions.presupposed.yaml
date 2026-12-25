@@ -1,0 +1,23 @@
+id: logic.descriptions.presupposed
+kind: statement
+cluster: logic-descriptions
+status: draft
+title: What both yes and no require
+gist: If a sentence and its denial both require the same condition, then the condition always holds, or the sentence
+  has a gap.
+body: |-
+  Let $\Omega$ be a set of situations, $S$ a sentence with gaps and $P\subseteq\Omega$.
+
+  (a) $S$ presupposes $P$ if and only if $P$ holds in every situation in which $S$ is true and in every situation in which $\overline S$ is true.
+
+  (b) If $S$ has no gap and presupposes $P$, then $P=\Omega$.
+
+  (c) If $P\neq\Omega$, then every sentence that presupposes $P$ is neither true nor false in every situation outside $P$. For every $P$ and every way to give the situations in $P$ the values $1$ and $0$ there is exactly one sentence that presupposes $P$ and has these values in $P$.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+requires:
+- atom: logic.descriptions.gap
+  capability: state
+  reason: Sentences with gaps, the denial and what is presupposed are defined there.

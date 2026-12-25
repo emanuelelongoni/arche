@@ -43,7 +43,7 @@ readings:
     question: What does a random variable forget?
     role: spine
     answer: >-
-      Which outcome has happened. It carries the weight of each outcome to its value, and where weights meet they are added. What arrives is its law. The law determines every average of a function of this one variable. It does not
+      It forgets how outcomes with the same value differ, and its law also forgets which outcomes have which value. The variable carries the weight of each outcome to its value, and where weights meet they are added. What arrives is its law. The law determines every average of a function of this one variable. It does not
       say how the variable moves together with another one.
     opening: >-
       Throw a die a hundred times. You write down the numbers on the top, and a friend writes down the numbers on the bottom. Can a stranger who sees only one of the two pages tell whose it is? And what does the stranger see if the pages lie side by side?
@@ -74,14 +74,14 @@ readings:
     role: spine
     answer: >-
       An average belongs to a choice of weights. On finitely many outcomes each choice gives an averaging rule that respects sums, multiples, order and the constant one, and conversely each rule with these properties comes from exactly one choice of weights. If
-      groups are asked through their members, the weights change, and the average grows by the variance divided by the old average.
+      groups are asked through their members, large groups get more weight, and the average grows by the variance divided by the old average. This is zero only if all groups have the same size.
     opening: >-
       One bus carries $10$ children, another one $90$. The company reports $50$ children in a bus on average. We ask all the children how many are on their bus and take the average of the answers. It is $82$. Who has made a mistake?
     able:
       - name the weights behind a given average, and calculate the average for other weights
       - recover the weights from an averaging rule
       - calculate from the two averages of the opening how unequal the groups are
-      - explain why an average of friends of friends is larger, and why this says nothing about most people
+      - explain why friends have on average at least as many friends, and why this need not be so for most people
     needs:
       chance-means/what-does-variable-forget: Random variables, and an average calculated from the law.
     helps:
@@ -97,7 +97,7 @@ readings:
       banach/there-enough-continuous-linear-measurements: For continuous functions on a compact metric space a theorem of Riesz, which the library does not hold yet, says the same, with a measure in place of the weights. The proof here does not carry over, since the function that is one at a single point is in general not continuous.
       independence/why-may-expectations-always-added: That expectations can be added is half a line here. There it solves problems that look hopeless.
     note: >-
-      The two buses carry both theorems. The averaging rule comes first, and then the change of weights. Do not define the variance before it appears as the difference of the two averages. Then it has a purpose. The wrong turn is that one of the two parties must have calculated badly. It breaks when the reader writes both averages as sums over the same two buses. The proof that teaches most is step 2 of
+      The two buses carry both theorems. The averaging rule comes first, and then the change of weights. Do not define the variance before it appears, as the difference of the two averages times the old average. Then it has a purpose. The wrong turn is that one of the two parties must have calculated badly. It breaks when the reader writes both averages as sums over the same two buses. The proof that teaches most is step 2 of
       prob.chance.functional.proof, where the rule is asked about one outcome at a time. The picture is a beam with the buses at $10$ and $90$. With the weights $\frac12,\frac12$ it balances at $50$, and with $\frac1{10},\frac9{10}$ at $82$. Close with x.prob.chance.friends. Its first part is the two buses again, and its last part keeps the reader from
       concluding too much. It uses that the numbers of friends add up to twice the number of friendships, [[comb.count.handshake]], which the page says in a line.
 
@@ -132,7 +132,7 @@ readings:
     note: >-
       The wrong turn is the share of a set among the first $n$ numbers. It gives the even numbers one half, as everybody expects, and it is right for finitely many sets. It breaks at the sets with one element, all of share zero, whose union has the share one. Show where the limit passes through an infinite sum. Of prob.chance.discrete only the space
       and the first head belong here, and the expectation waits for the next page. The proof is three lines long and is best found by the reader. The picture shows two ways to lay out the sand along the numbers: heaps that halve, and an equal layer that grows thinner without end and leaves nothing. Close with x.prob.chance.first-digit, where even the intersection of two sets loses its share.
-      The opening has to be taken up at the end: neither is right, because the draw that it describes does not exist.
+      The opening has to be taken up at the end: neither is right, because there is no such draw if chances add along sequences of events.
 
   - id: can-fair-bets-be-unfair
     question: Can infinitely many fair bets make an unfair game?
@@ -159,11 +159,11 @@ readings:
       refutes: [prob.chance.false-infinite-sum]
     leads:
       fair-games/what-martingale: The player who doubles the stake needs an unlimited loan. With a last round fixed in advance, no rule for stopping beats a fair game, by [[prob.finite.optional-stopping]]. What lies between these two cases is the subject there.
-      exchange/which-limit-first: The doubling player is a table of numbers in which the rows and the columns have different sums. Nothing in it is special to chance.
+      exchange/which-limit-first: The sums over the first $n$ bets and the first $m$ outcomes have two different limits, one for each order of the two steps. Nothing in this is special to chance.
       walks/depend-on-dimension: A walk that surely comes back may have an infinite mean time until it does so. The mean of a waiting time is again a sum of chances.
     note: >-
       The doubling player leads the page. The wrong turn is $E(S)=0+0+0+\cdots=0$, and yet $S=1$ always. The reader writes the table with a row for each bet and a column for each outcome $j$. The entry is $\frac12$ for $j=n$, it is $-2^{n-1-j}$ for $j>n$, and $0$ for $j<n$. The rows have the sum $0$, and the column $j$ has the sum $2^{-j}$.
-      Then the player gets a limit of $k$ bets and wins $1$ with the chance $1-2^{-k}$ and loses $2^k-1$ with the chance $2^{-k}$, so the game is fair again. What did the player without a limit need? A credit of $2^{N-1}-1$ coins, and its mean is infinite. This is the game of [[prob.chance.eg-petersburg]] in another dress, with the bank of limited wealth. Last comes the exchange that is allowed, the
+      Then the player gets a limit of $k$ bets and wins $1$ with the chance $1-2^{-k}$ and loses $2^k-1$ with the chance $2^{-k}$, so the game is fair again. What did the player without a limit need? A credit of $2^N-1$ coins, if every stake has to be covered, and its mean is infinite. This is the game of [[prob.chance.eg-petersburg]] in another dress, with the bank of limited wealth. Last comes the exchange that is allowed, the
       mean of a waiting time. Recall the staircase and the mean $2$ from the page on sums in any order in the margin, and do not prove them again as if they were new. The condition with the absolute values is enough and not necessary: put after each bet the opposite one. This is a drill. Close with x.prob.chance.bad-luck. Part (a) there is the symmetry of the first page once more.
 
   - id: what-can-one-coin-imitate
@@ -199,7 +199,7 @@ readings:
     role: spine
     answer: >-
       If a coin is tossed for ever, each single sequence has the chance zero, and one of them is the result. This is no contradiction, since chances are added along sequences of events, and the endless sequences of tosses cannot be
-      listed. So the weights of single outcomes say nothing here. The chances of events are given instead. The symmetry that turns over a single toss still determines them all.
+      listed. So the weights of single outcomes say nothing here. The chances of events are given instead. The symmetries that turn over one toss, one for each place, still determine them all.
     opening: >-
       Imagine that a fair coin is tossed for ever. The chance of the first ten results, whatever they are, is less than one in a thousand. For the first twenty it is less than one in a million, and for the whole sequence it is zero. Yet whatever comes, some sequence comes. What has gone wrong?
     able:
@@ -220,7 +220,7 @@ readings:
       examples: [prob.chance.false-zero.witness, prob.chance.eg-equal-pairs]
       refutes: [prob.chance.false-zero]
     leads:
-      measure/which-sets-have-no-length: Why are the events not simply all sets of sequences? With the axiom of choice there are sets of numbers without a length. The same argument, with the finitely many flips in place of the rational shifts, shows that no probability on all sets of sequences is unchanged by every flip.
+      measure/which-sets-have-no-length: Why are the events not simply all sets of sequences? With the axiom of choice there are sets of numbers without a length. The same argument, with the changes of finitely many places in place of the rational shifts, shows that no probability on all sets of sequences is unchanged by every such change.
       degrees/what-makes-single-sequence-random: Each sequence has the chance zero, and still one would like to call some of them random and others not. This is possible with tests that a machine can carry out. It is a second notion, built on the same chances.
       averages-settle/why-average-coins-converge: Now one can ask about the whole sequence of tosses at once, for example whether the share of heads has a limit.
       ergodic/which-digits-typical: Endless tosses and the binary digits of a random point of the line are the same thing up to a set of chance zero. This is how the proof here finds its probability.

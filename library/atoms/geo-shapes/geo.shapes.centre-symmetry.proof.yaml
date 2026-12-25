@@ -1,0 +1,73 @@
+id: geo.shapes.centre-symmetry.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: The point must stay where the triangle stays
+gist: A map that carries a triangle to itself must fix the chosen point, and different kinds of triangles have different
+  numbers of such maps.
+body: |-
+  *The idea*
+
+  If $f(T)=T$, then the rule gives $Z(T)=Z(f(T))=f(Z(T))$. So $Z(T)$ is a fixed point of $f$. The more symmetries a triangle has, the fewer points are left.
+
+  *The argument*
+
+  *Step 1.* If $Z$ is a centre and $f$ a similarity with $f(T)=T$, then $f(Z(T))=Z(T)$. If $Z$ is an affine centre, the same holds for each bijective affine map $f$ with $f(T)=T$. This is the condition $Z(f(T))=f(Z(T))$ for $f(T)=T$.
+
+  *Step 2.* Part (a) holds. If $T$ is equilateral, the turn by $120^\circ$ around its centroid carries $T$ to itself, and it has only one fixed point. If $|AB|=|AC|$, the reflection in the line through $A$ and the midpoint of $BC$ exchanges $B$ and $C$ and fixes $A$. Its fixed points are the points of this line. Now use the first step.
+
+  *Step 3.* Part (b) holds. First we show that a similarity $f$ with $f(T)=T$ is the identity. It multiplies the perimeter by its factor $k$, and the perimeter stays the same, so $k=1$. Now $f$ keeps distances and permutes the corners. The three sides have different lengths, so each side goes to itself. Each corner is the common point of two sides, so it goes to itself. By [[geo.affine.determined]] $f$ is the identity.
+
+  Now define $Z(f(T))=f(p)$ for each similarity $f$. This is well defined: if $f(T)=f'(T)$, then $f^{-1}f'$ carries $T$ to itself, so $f=f'$. For each triangle that is not similar to $T$ let $Z$ be the centroid. If $S$ is similar to $T$, say $S=f(T)$, and $h$ is a similarity, then $Z(h(S))=Z(hf(T))=h(f(p))=h(Z(S))$. If $S$ is not similar to $T$, then $h(S)$ is not either, and the centroid goes to the centroid. So $Z$ is a centre, and $Z(T)=p$.
+
+  *Step 4.* Part (c) holds. The centroid is $\frac13(A+B+C)$, and affine maps respect averages by [[geo.affine.map-averages]]. So it is an affine centre. Let $Z$ be any affine centre and $T=\{A,B,C\}$. Write $Z(T)=uA+vB+wC$ with $u+v+w=1$. By [[geo.affine.determined]] there is an affine bijection $f$ that exchanges $A$ and $B$ and fixes $C$. By the first step $f$ fixes $Z(T)$, so $uA+vB+wC=uB+vA+wC$. By [[geo.affine.coordinates]] the weights of a point are unique, so $u=v$. In the same way $v=w$. So all weights are $\frac13$. $\blacksquare$
+
+  *Remarks*
+
+  If $T$ is isosceles and not equilateral, then every point $p$ of its axis occurs as $Z(T)$ for a centre $Z$. The third step works again. The only similarities that carry $T$ to itself are the identity and the reflection in the axis, and both fix $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.centre-symmetry
+requires:
+- atom: geo.affine.coordinates
+  capability: apply
+  reason: A point of the plane has only one triple of weights with respect to a triangle.
+- atom: geo.affine.determined
+  capability: apply
+  reason: An affine map is known from the images of the three corners, and these may be chosen freely.
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: Affine maps respect averages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $Z$ is a centre and $f$ a similarity with $f(T)=T$, then $f(Z(T))=Z(T)$.
+  title: Symmetries of the triangle fix the point
+- id: s2
+  output: Part (a) holds.
+  title: Equilateral and isosceles triangles
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: No symmetry, no condition
+- id: s4
+  output: Part (c) holds.
+  title: Affine maps
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Centres.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Centres.centre_symmetry
+  scope: 'All three parts, in the complex plane. A centre is a function on sets of points, of which only the values
+    on triangles matter, and a similarity is any map that multiplies distances by a number k > 0. The four steps
+    of the prose: the turn by 120 degrees and the reflection, the rule Z(f(T)) = f(p) with the proof that it is
+    well defined, and the exchange of two corners by an affine bijection.'

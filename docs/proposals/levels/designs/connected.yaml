@@ -1,0 +1,186 @@
+title: In one piece
+question: When is a space in one piece, and when can one walk across it?
+answer: >-
+  A space with at least one point is in one piece if it cannot be painted in two colours, both of them used, so that every point has a neighbourhood in its own colour. If any two points of it are joined by a path, it is in one piece, but there are spaces in one piece that no path crosses. Where every point has a neighbourhood in which one can walk between any two points, the two properties are the same.
+belongs: >-
+  A reading belongs if it uses that a map which is constant near every point is constant on a space in one piece, or asks where this fails. Which spaces are images of an interval, and how a space is recognised by the points that cut it, is asked in *How is a familiar space recognised among strangers?* What loops see that single points do not belongs to *Loops and coverings*.
+readings:
+  - id: what-map-two-colours-detect
+    question: Can a space be painted in two colours so that nobody lives at a border?
+    role: spine
+    answer: >-
+      If both colours are to be used, only if it falls into two disjoint nonempty open parts. A space that is not empty and does not is called connected. A nonempty part of the line is connected exactly if it contains with two numbers all numbers between them, and the image of a connected space under a continuous map is connected.
+    opening: >-
+      Paint a positive fraction blue if its square is less than $2$, and red if its square is greater. No fraction is left over. So $1.41421356$ is blue and $1.41421357$ is red, and around each fraction there is a stretch, to both sides, in which all fractions have its own colour. Nobody lives at a border. Now paint all real numbers from $1$ to $2$, so that $1$ is blue, $2$ is red, and around each number there is a stretch, however short, of its own colour. Can it be done?
+    able:
+      - decide whether a given subset of the line is connected
+      - show that a space is not connected by giving a continuous map onto two colours
+      - prove that a continuous real function on a connected space takes every value between two of its values
+      - prove that a countable metric space with at least two points is not connected
+    needs:
+      line-gaps/what-missing-between-fractions: Least upper bounds, and that the root of $2$ is not a fraction.
+      line-gaps/how-many-ways-can-one: No interval with more than one point is countable.
+      without-distance/what-surrounds-a-point: Open sets, neighbourhoods and continuous maps without a distance.
+      gluing-spaces/what-a-part-inherits: The open sets of a part of a space.
+    helps:
+      continuity/why-no-value-skipped: The theorem that a continuous function on an interval skips no value. Here it becomes a statement about all connected spaces.
+    atoms: [top.connected.intervals, top.trace.test, top.trace.image]
+    shows:
+      terms: [top.connected.in-one-piece]
+      proofs: [top.connected.intervals.proof, top.trace.test.proof, top.trace.image.proof]
+      refutes: [top.trace.reverse]
+    leaves:
+      top.trace.intervals: The same as the last sentence of the new statement about subsets of the line, without a proof.
+    leads:
+      first-rings/square-one: For the continuous real functions on a space the equation $f^2=1$ has exactly two solutions if and only if the space is connected. That is a theorem, and x.ring.cancel.connected proves it.
+      graph-means/when-can-one-go: A graph with at least one vertex is connected exactly if every map on its vertices that has the same value at neighbours is constant. Its space is connected exactly if the graph is. Both are theorems, comb.walks.connected and comb.walks.space.
+    note: >-
+      The wrong turn is to walk from $1$ to $2$ in small steps, since every point agrees with its neighbours. The stretches may become shorter and shorter, and the steps need not get past some number. Among the fractions this happens at the root of $2$. In the real numbers the point where the steps pile up exists, it has a colour, and its own stretch reaches back over the last steps. This is the proof of top.connected.intervals. The fractions $1,\frac43,\frac75,\frac{24}{17}$, each made from the last by $r\mapsto\frac{2r+2}{r+2}$, are all blue and climb without end. The page about parts of a space has already shown that the fractions fall apart at the root of $2$. So recall this in two sentences, and give the room to the real numbers. Prove it first for the interval from $1$ to $2$, and then read the proof again for any set. Define the topology on two colours, in which every subset is open, in the margin. Say that a connected space is not empty. The older atoms top.trace.connected and top.trace.test let the empty space pass, and the page corrects this in one sentence. The map $x\mapsto|x|$ shows that the inverse image of a connected set need not be connected. The problem x.top.connected.distances closes the page. It uses both theorems, and its last part is an instance of a border at a distance that does not occur.
+
+  - id: why-line-not-plane
+    question: How many holes does it take to stop a walker?
+    role: spine
+    answer: >-
+      On the line one hole is enough. In the plane countably many never are, even if every disc contains some of them. So a continuous function on the plane takes every value strictly between two of its values at uncountably many points.
+    opening: >-
+      Take out of the plane every point with two rational coordinates. No disc is left whole, however small. Can one still walk from $(\sqrt2,0)$ to $(0,\sqrt2)$? Yes, straight ahead. On the way $x+y=\sqrt2$, and the sum of two rational numbers is rational. That was luck. What about any two points that are left, and any other countable set of holes?
+    able:
+      - show that two spaces are not homeomorphic by removing points
+      - prove that a set is path connected by offering more routes than there are obstacles
+      - conclude that a continuous function of two variables with only countably many zeros does not change its sign
+    needs:
+      connected/what-map-two-colours-detect: Connected spaces and their images, and the connected subsets of the line.
+      without-distance/when-spaces-are-the-same: Homeomorphisms, walks, and that the line is not the plane, by one point that stands in the way.
+      gluing-spaces/what-a-part-inherits: Two walks, one after the other, are a walk.
+      line-gaps/how-many-ways-can-one: No interval with more than one point is countable.
+    atoms: [top.trace.forward, top.connected.countable-holes]
+    shows:
+      terms: [top.trace.paths]
+      proofs: [top.trace.forward.proof, top.connected.countable-holes.proof]
+    leads:
+      connected/what-lies-one-piece-without: A path connected space with at least one point is connected. The next page asks whether the converse holds.
+      recognise/what-interval-line-rationals: The points that can be removed without cutting a space help to recognise the interval.
+      loops-first/what-can-turning-number-prove: If one removes countably many points, both the plane and space stay in one piece. So removing points and counting pieces, as on this page, does not tell them apart. A loop around one removed point does, by a theorem, top.loops.plane-and-space.
+    note: >-
+      The first wrong turn says that every path meets a hole, because the holes are dense. Dense means that every disc contains a hole, and a path of two segments contains no disc. The page about spaces that are the same has shown that one point stops a walker on the line and not in the plane, and the reader has met the fan of routes there for two holes. So recall the difference of line and plane in one sentence. New are countably many holes, dense ones included, and part (b). The points called harmless in the problem at the end are close to those that are not gates on that page. The idea of the page is in the first two steps of the proof. One does not look for a path around the holes. One offers a route for each real number, and each hole spoils at most one. Picture, two points with a fan of routes of two segments and a dust of holes. In the plane as a landscape part (b) says that every height strictly between two others is reached at uncountably many places. That no continuous function on the plane is injective was known, and now one sees how far it is from injective. The problem x.top.connected.count-holes closes the page, and x.top.connected.few-zeros is a second one for a reader who knows derivatives. Uncountably many holes may stop a walker or not. A circle around the starting point does, and a segment beside it does not. Say so in a sentence. Say first that a path cannot change its colour on the way, and that a path connected space is not empty here, although the older atoms top.trace.paths and top.trace.forward let the empty space pass.
+
+  - id: what-lies-one-piece-without
+    question: Can a space be in one piece although one cannot walk across it?
+    role: spine
+    answer: >-
+      Yes. The curve $y=\sin\frac1x$ for $0<x\le1$, together with the segment that it approaches, is connected, because a connected set stays connected if one adds points that it touches. No path leads from the segment to the curve, since in every short time after it leaves the segment it would have to reach both the height $1$ and the height $-1$.
+    opening: >-
+      Walk to the left along the curve $y=\sin\frac1x$. Between $x=0.02$ and $x=0.01$ it goes up and down about $8$ times, between $0.002$ and $0.001$ about $80$ times, and on the way to $0$ there is no last wave. Now add a wall, all points $(0,y)$ with $-1\le y\le1$. The curve for $0<x\le1$ is in one piece, so it has one colour, say blue. Can a point of the wall be red? No, for every disc around it contains points of the curve. So this is one piece. Now start on the wall and step onto the curve. Where do you go first?
+    able:
+      - show that a space is connected by finding a connected part that touches all its points
+      - build connected spaces by unions and products
+      - prove that no path joins two given points, by two heights that it would have to reach in any short time
+    needs:
+      connected/why-line-not-plane: Paths, and that a path connected space is connected.
+      without-distance/what-a-set-touches: The closure of a set.
+      gluing-spaces/how-many-coordinates-at-once: The topology of a product.
+    atoms: [top.connected.building, top.trace.aim, top.trace.close, top.trace.whole, top.trace.obstruction]
+    shows:
+      terms: [top.trace.curve]
+      proofs: [top.connected.building.proof, top.trace.aim.proof, top.trace.obstruction.proof]
+    leaves:
+      top.trace.overlap: Two connected sets with a common point. A case of the statement about unions.
+      top.trace.printed: The same with the curve for all $x>0$. The page needs only $0<x\le1$.
+      top.trace.last: The last time at which the path is on the wall. It stands inside the proof.
+      top.trace.compact: The curve with its wall is closed and bounded, hence compact. The page speaks of connected sets only.
+    leads:
+      connected/what-pieces-space: The wall and the curve are one piece for colours and two for walkers. When do the two meanings agree?
+      recognise/how-strange-can-continuum: The curve with its wall is compact and connected, but no interval can be mapped onto it continuously, since the image would be path connected. Which spaces are images of $[0,1]$ is said by a theorem of Hahn and Mazurkiewicz.
+      plane-flow/where-bounded-solution-end-up: The points to which a solution of a differential equation returns again and again, as closely as one likes, form a connected set too, if the solution stays in a compact part of the domain. That is a theorem, ana.plane-flows.limit-sets, and its proof uses compactness.
+    note: >-
+      Call the union of curve and wall $K$ and take only this space. The statement top.trace.obstruction speaks about a larger set $F$ with all $x>0$, and $K$ lies in it, so there is no path in $K$ either. The wrong turn is to walk along the curve until the wall is reached. At which height does one arrive? A path from the wall to the curve has a last moment $s$ on the wall, since the times on the wall have a least upper bound, and by continuity it is one of them. Shortly after $s$ its height differs from the height at $s$ by less than $1$. But its first coordinate becomes positive and takes all small positive values, so it passes a point of height $1$ and a point of height $-1$, whose distance is $2$. Do this proof in full. The same argument excludes a path from any point of the wall to any point of the curve, and the page says so. That $K$ is connected follows from part (b) of top.connected.building, so do not tell the older proof of top.trace.whole. Of top.trace.close the page needs only that each point of the wall is touched. Leave out the last sentence of top.trace.curve, on continua. Then come to unions, which the last problem needs, and to products, with the picture of two slices. Picture, a small disc around a point of the wall in which the curve appears as infinitely many separate strokes. The older problem x.top.trace.wall is this page itself, so do not set it. The problem x.top.connected.one-wall-point closes the page.
+
+  - id: what-pieces-space
+    question: Is a space nothing but its pieces side by side?
+    role: spine
+    answer: >-
+      Every point lies in a largest connected part, and these parts divide the space. But the space is their disjoint union only if each of them is open. This is so if every point has a path connected neighbourhood, and then two points lie in one piece exactly if a path joins them.
+    opening: >-
+      Three people stand at three different places. They may move, but no two may ever be at the same place. Call two arrangements of the same kind if one can be changed into the other. How many kinds are there? On a line there are six, one for each order. On a circular track there are two, since the order in which one meets them is kept. In a field there is only one. The arrangements are the points of a space, and we have counted its pieces. If we know the pieces, do we know the space?
+    able:
+      - find the components of a space, and decide whether they are open
+      - count the components of an open set, by continuous functions without zeros whose signs tell the parts apart and by paths inside each part
+      - conclude in an open subset of $\mathbb R^n$ from connected to path connected
+    needs:
+      connected/what-lies-one-piece-without: Unions of connected sets with a common point, and closures.
+      connected/why-line-not-plane: One can walk around finitely many points of the plane.
+      gluing-spaces/what-a-part-inherits: Walks can be joined, the points of a space fall into classes by walking, and what is open in an open part is open.
+    helps:
+      gluing-spaces/how-points-are-glued: The disjoint union of spaces.
+    atoms: [top.connected.components, top.connected.places]
+    shows:
+      proofs: [top.connected.components.proof, top.connected.places.proof]
+      refutes: [top.connected.false-sum]
+    leaves:
+      top.windows.criterion: Spaces in which every point has small connected neighbourhoods. This finer property is needed for the images of an interval.
+      top.windows.path-test: The same for paths.
+      top.windows.agree: The two kinds of pieces in open parts of such a space.
+      top.windows.book: Pieces and path pieces agree if every point has arbitrarily small path connected neighbourhoods. The new statement needs only one such neighbourhood of each point.
+      top.windows.journeys: The same for a connected space.
+      top.windows.whole: Another sufficient condition for open pieces.
+      top.windows.forget: One of the two finer properties implies the other.
+    leads:
+      best-linear/what-same-derivative-means: A function on an open set with derivative zero is constant on each piece. With several pieces there are several constants, and ana.linearise.false-zero is an example with two.
+      homology/why-has-boundary-no-boundary: For a space built from triangles the classes of corners that are joined by edges are counted by the rank of a group, by a theorem, top.simplicial.components. That each piece of the space contains exactly one such class is an easy second step.
+      gl/what-transvections-generate: The real matrices of determinant $1$ form one piece, because each slide can be done gradually.
+      braids/what-relations-between-crossings: In the plane there is one piece. What is left to study are the ways after which the same places are taken again, perhaps by other people.
+    note: >-
+      Count on the line by hand, and prove that the answer is six with the signs of the three differences. The wrong turn is to paint each piece as one likes. For the numbers $0,1,\frac12,\frac13,\dots$ the pieces are the single points. Paint $0$ red and all others blue. Then every neighbourhood of $0$ contains blue points. The set $\{0\}$ is a piece and it is not open. The proof that teaches most is Step 3 for the components. The points that can be reached form an open set, and so do those that cannot. That the assumption is needed is shown by the curve with its wall. It is one component and two path components, the curve and the wall, and a point of the wall has no path connected neighbourhood, by the page before. Local connectedness is not mentioned. The word piece has had two meanings since that page. Say at the opening that there one counts by moving, that is, by paths, and that for these spaces both counts agree in the end. The classes by walking are known from the page about parts of a space. New are the classes by colours, and the comparison of the two. Prove the counts of the opening after the theorem, and for three people only. State as a tool that disjoint nonempty open path connected sets which fill a space are its components, Step 1 of the proof. On the line there are eight patterns of signs for the three differences, and two of them are impossible. For the circle turn everything so that the first person stands at $1$, and let the angles $0<b<c<2\pi$ of the other two in one order move straight. The product of complex numbers and the homeomorphism from an open interval to the circle without a point are recalled in the margin. In the plane one person walks while the others wait. The general numbers $n!$, $(n-1)!$ and $1$ are stated with a link to the proof. That an open subset of the line is a union of countably many disjoint open intervals is a drill. Permuting the names moves the $n!$ pieces for the line, and for any two pieces there is exactly one permutation that moves the first to the second. The problem x.top.connected.cubics closes the page. Recall for it that a real polynomial of odd degree has a real root, ana.cont.odd-degree, and that with a complex root it has the conjugate one too.
+
+  - id: countably-many-points
+    question: Can countably many points hold together?
+    role: tangent
+    answer: >-
+      Countably many points with a distance cannot, if there are at least two. Seen from one of them, some distance smaller than that of another point never occurs, and there the space falls apart. But the positive integers have a topology in which any two of them lie in disjoint open sets and which is connected. On it every continuous real function is constant.
+    opening: >-
+      Paint the positive integers in two colours by the following rule. Each number $a$ chooses a step $b$ that has no common factor with it, and $a$, $a+b$, $a+2b$ and so on all have the colour of $a$. Suppose that $7$ is blue and has chosen the step $10$, so $17$, $27$ and so on are blue. Suppose that $4$ is red and has chosen the step $15$, so $19$, $34$ and so on are red. These two rows never meet. What colour has $30$?
+    able:
+      - check that a family of progressions is a base of a topology
+      - show that a space has no continuous real functions except the constant ones
+      - say what a space without a distance can do that a space with one cannot
+    needs:
+      connected/what-map-two-colours-detect: Colourings, and that countable metric spaces with at least two points are not connected.
+      without-distance/how-few-sets-suffice: Bases of a topology.
+      without-distance/what-a-set-touches: The closure of a set.
+      split-ring/which-remainders-occur: Two conditions on remainders can be met together if the two steps have no common factor.
+    atoms: [top.connected.golomb]
+    shows:
+      proofs: [top.connected.golomb.proof]
+      examples: [top.nearness.eg-progressions]
+    leads:
+      functions-enough/how-function-made-from-open: Here open sets separate any two points and continuous functions separate none. What must one ask of the open sets?
+      progressions/why-there-no-zero-at: That every nonempty open set of this space contains a prime number says the same as Dirichlet's theorem on primes in progressions. The problem at the end proves that the two are equivalent.
+    note: >-
+      The blue numbers leave the remainder $2$ after division by $5$ and the red ones the remainder $4$, so the two rows do not meet. Yet $30$ cannot be painted. Its own step $e$ has no common factor with $30$, so none with $10$ and none with $15$. So among $30$, $30+e$, $30+2e$ and so on there is a number that ends in $7$, and it is blue, and one that leaves the remainder $4$ after division by $15$, and it is red. Let the reader find this. Then say that the rule of the game is a topology, in which a set is open if it contains with each number $a$ such a row. The wrong turn is to paint the even numbers blue and the odd ones red. If the steps are free this is allowed, and in the topology with all progressions as a base it is a colouring. Here $2$ must choose an odd step and has an odd number in its colour. The general proof replaces $30$ by a common multiple of the two steps. It shows more, that two nonempty open sets always have a common point in their closures, and from this it follows at once that a continuous map to any metric space is constant. The problem x.top.connected.primes-dense closes the page.
+
+  - id: what-group-in-one-piece
+    question: What does a group gain from being in one piece?
+    role: tangent
+    answer: >-
+      Small steps lead everywhere, since every neighbourhood of the neutral element generates the group. And a normal subgroup whose points stand apart commutes with every element, because a conjugate that moves continuously among separate points does not move at all.
+    opening: >-
+      The rotations that carry a cube to itself have a normal subgroup of four elements, the half turns about the three axes through the centres of its faces, and the rotation that does nothing. Now take all rotations of space around one point. Have they a finite normal subgroup with more than one element? One could look for a suitable solid, and never be sure. It can be decided without any solid, from two facts. This group is in one piece, and only the rotation that does nothing commutes with all others.
+    able:
+      - prove a property of a connected group by checking it near the neutral element
+      - find every discrete normal subgroup of a connected group inside its centre
+      - show that a group with an open subgroup smaller than itself is not connected
+    needs:
+      connected/what-pieces-space: Components, that they are closed, and that a space crossed by paths is in one piece.
+      gluing-spaces/how-many-coordinates-at-once: The topology of a product, for a multiplication that is continuous in both factors.
+      quotient-group/testing-normality: Normal subgroups.
+      spectral/what-orthogonal-map-look-like: Rotations of space, each with an axis and an angle.
+    atoms: [top.connected.group, grp.linear.euler-rotation-theorem]
+    shows:
+      terms: [top.groups.definition]
+      proofs: [top.connected.group.proof]
+      examples: [top.connected.eg-rotations]
+    leads:
+      at-the-identity/from-small-steps: A connected group is generated by any neighbourhood of the neutral element. For groups of matrices one step along an exponential need not be enough, as grp.lie.false-surjective shows.
+      coverings/how-coverings-match-subgroups: If a covering is a homomorphism between connected groups, its kernel is discrete, so by this page it lies in the centre.
+    note: >-
+      For rotations there is a short answer by pictures, and it is the first attempt. A rotation $n$ about a line $L$ is carried by $g$ into a rotation about the line $gL$, and there are infinitely many lines. Let the reader find this. Then ask what one could do in a group without a picture. What helped was that $gng^{-1}$ moves gradually with $g$. Among points that stand apart it cannot move at all. That is part (b), two lines, and the heart of the page. A second way joins the two halves of the page. The elements $g$ with $gng^{-1}=n$ form a subgroup, it is open because $\{n\}$ is open in $N$, and an open subgroup of a connected group is everything. So $n$ commutes with all rotations. If $u$ is a unit vector on its axis, then $n(gu)=g(nu)=gu$, and $gu$ can be any unit vector, so $n$ does nothing. Now show what each assumption does. The rotations of the plane are in one piece and have finite normal subgroups of every order, all in the centre. In the group of the rotations and reflections of the plane that fix the origin the rotations by $0$, $120$ and $240$ degrees form a normal subgroup, and a reflection exchanges the last two. That group is in two pieces, and the piece of the neutral element are the rotations. Discrete is more than finite if the topology does not separate points. Give the six permutations of three things only the two open sets that every space has. Then the group is connected, and its subgroup of order three does not lie in the centre. The rational numbers are generated by every neighbourhood of $0$ and are not connected, so the converse of part (a) is false. Say on the page when two rotations are near, by the nine entries of the matrix, and that products and inverses are continuous because they are given by polynomials in the entries. Picture, the group of rotations and reflections as two circles with the three rotations on one of them. Quote Euler's theorem that each rotation has an axis. The problem x.top.connected.small-commute closes the page. It says what small steps are good for.

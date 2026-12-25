@@ -1,0 +1,42 @@
+id: geo.shapes.fixed-weights.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Exchange two names
+gist: Exchanging two corners changes the point by a multiple of a side, and the multiple must be zero.
+body: |-
+  *The argument*
+
+  *Step 1.* If the point does not depend on the names, then $\alpha=\beta=\gamma$. Exchange the names $A$ and $B$. The point changes by $(\alpha-\beta)(B-A)$. This is $0$ and $B\ne A$, so $\alpha=\beta$. In the same way $\beta=\gamma$.
+
+  *Step 2.* Each $Z_t$ is a centre, and the four values are as claimed. The formula treats the corners alike. A similarity $f$ is affine, and it carries the circumcentre of $T$ to that of $f(T)$. The weights of $O,A,B,C$ in $Z_t$ are $1-3t,t,t,t$, with the sum $1$. So $f(Z_t(T))=Z_t(f(T))$. By [[geo.plane.euler-line]] the point with $t=1$ is $H$, that with $t=\frac13$ is the centroid, and that with $t=\frac12$ is the midpoint of $O$ and $H$.
+
+  *Step 3.* Part (c) holds. We have $Z_t=O+t(H-O)$. If $O\ne H$, these are all points of the line through $O$ and $H$, each for one $t$. If $O=H$, then all $Z_t$ are equal to $O$. It remains to see that $O=H$ exactly for the equilateral triangles. In an equilateral triangle all centres coincide. Conversely let $O=H$ be the origin and $a,b,c$ the corners, so $|a|=|b|=|c|=R$ and $a+b+c=0$. Then $R^2=|a+b|^2=2R^2+2\langle a,b\rangle$, so $\langle a,b\rangle=-\frac{R^2}2$ and $|a-b|^2=3R^2$. The same holds for the other sides. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.fixed-weights
+requires:
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: The orthocentre is the sum of the three arrows from the circumcentre.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the point does not depend on the names, then $\alpha=\beta=\gamma$.
+  title: The weights are equal
+- id: s2
+  output: Each $Z_t$ is a centre, and the four values are as claimed.
+  title: The rule is a centre
+- id: s3
+  output: Part (c) holds.
+  title: The line
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Centres.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Centres.fixed_weights
+  scope: All three parts, in the complex plane, along the three steps of the prose. The rule Z_t is a function of
+    the set of the corners. The Euler line and the nine-point circle are taken from the certified geo.plane.euler-line,
+    and that all centres of an equilateral triangle coincide from part (a) of geo.shapes.centre-symmetry.

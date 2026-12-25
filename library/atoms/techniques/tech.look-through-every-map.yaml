@@ -1,0 +1,115 @@
+id: tech.look-through-every-map
+kind: technique
+cluster: techniques
+status: draft
+title: Look through every map at once
+gist: No single map sees everything. If a family of maps tells any two things apart, then equal readings under all of
+  them mean equal things.
+body: |-
+  *What one sees*
+
+  Two complicated things are to be shown equal: two functions, two points of a space, two elements of a strange ring. There are simple maps to simple places, such as a value, a coordinate or a remainder. Each of them forgets a great deal. The numbers $17$ and $32$ have the same remainder modulo $5$. But modulo $7$ the remainders are $3$ and $4$.
+
+  *The move*
+
+  (a) Choose a family of maps into places where one can calculate.
+
+  (b) Prove that the family misses nothing: for any two different things some map of the family gives different values. For maps that respect subtraction it is enough that only $0$ goes to $0$ under all of them. If the proof has a hard step, it is this one.
+
+  (c) Take one map of the family, no matter which, and show that the two things have the same value under it. The map should respect the operations in question, so that the claim becomes a claim in the simple place.
+
+  (d) This holds for every map of the family. So by (b) the two things are equal.
+
+  The family is often found by asking what one would measure if one could measure only one simple thing at a time.
+
+  *The same move in different places*
+
+  | | What is compared | The maps | Why the family misses nothing |
+  |---|---|---|---|
+  | [[lin.spaces.functions.proof|Laws for functions]] | two functions with values in a vector space | the value at $x$, for each point $x$ | functions with the same values are equal |
+  | [[cat.pairing.group-product.proof|The product of two groups]] | two codes for pairs | the reading in $G$ and the reading in $H$ | a code is made from its two readings |
+  | [[grp.geometric.residually-finite.proof|Invertible integer matrices]] | a matrix and the identity matrix | all entries modulo $m$, for each $m\ge1$ | an integer $c\ne0$ is not $0$ modulo $m>\lvert c\rvert$ |
+  | [[ana.fourier.unique.proof-by-averages|Continuous periodic functions]] | two functions with the same period | the Fourier coefficient with the number $n$ | averages made from the coefficients converge to the function |
+  | [[ring.comm.local-zero.proof|Modules over a commutative ring]] | an element $x$ and $0$ | fractions $\frac x1$ at each maximal ideal | if all are $0$, the ideal of numbers that kill $x$ lies in no maximal ideal |
+  | [[logic.models.stone.proof|Boolean algebras]] | two elements $a\ne b$ | each ultrafilter says yes or no to an element | some ultrafilter contains one and not the other |
+
+  The work sits in the last column, and it grows from row to row. In the first row it is the meaning of "function". In the fourth it is a theorem on convergence, and in the last two one has to prove that there are enough maximal ideals or ultrafilters. This is done once. Afterwards each equation needs only a calculation in a simple place.
+
+  *Where it fails*
+
+  *The family may miss something.* In the integers modulo $4$ there is only one prime ideal, $\{0,2\}$. The element $2$ is $0$ modulo this ideal, so it has the same reading as $0$. But $2\ne0$. In general the remainders modulo all prime ideals of a commutative ring do not see the elements of which some power is $0$, and only these: see [[ring.spec.radical]].
+
+  *"One or the other" need not be the same one each time.* In the integers modulo $6$ the product $2\cdot3$ is $0$. Look at the rings of fractions at the two prime ideals. In one of them $2$ becomes $0$, and in the other $3$ does. So through each map one factor is $0$, but neither factor is $0$. The move carries equations back, and not every statement. See [[ring.points.false-local-domain]].
+
+  *Readings do not make a thing.* The polynomial $(X^2+1)(X^2-2)(X^2+2)$ has a root modulo every prime: for example $1$ modulo $3$, $2$ modulo $5$ and $3$ modulo $7$. But it has no rational root. The family can show that two things are equal. It does not show that something exists. See [[nt.reciprocity.false-root-modulo-every-prime]].
+
+  *Not the same*
+
+  Do you want to show "different" or "equal"? For "different" one map will do: [[tech.send-it-through-a-map]]. Do you test on some elements, or through some maps? If the maps are fixed and the elements vary, see [[tech.check-on-generators]]. If you go on calculating with the whole list of readings, it is [[tech.replace-a-thing-by-what-it-does]].
+
+  *Try it*
+
+  - [[cat.pairing.interchange]]: $(j\times k)\circ(f\times g)=(j\circ f)\times(k\circ g)$. Both sides are arrows into a product. What do you need to know about such an arrow?
+  - [[alg.universal.free]]: the free algebra of a class lies in a product of members of the class. For what must the product have a factor?
+  - [[top.metrisation.completely-regular]]: every completely regular space lies in a cube $[0,1]^I$. Which set $I$ would you take, if it may be as large as you like?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- alg.universal.free
+- ana.fourier.unique.proof-by-averages
+- cat.pairing.group-product.proof
+- cat.pairing.interchange
+- grp.geometric.residually-finite.proof
+- lin.spaces.functions.proof
+- logic.models.stone.proof
+- nt.reciprocity.false-root-modulo-every-prime
+- ring.comm.local-zero.proof
+- ring.points.false-local-domain
+- ring.spec.radical
+- tech.check-on-generators
+- tech.replace-a-thing-by-what-it-does
+- tech.send-it-through-a-map
+- top.metrisation.completely-regular
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.look-through-every-map
+  name: Look through every map at once
+  cue: No single measurement sees everything, but any two different things are told apart by one of them.
+  move: No single map sees everything. If a family of maps tells any two things apart, then equal readings under all
+    of them mean equal things.
+  near:
+  - tech.replace-a-thing-by-what-it-does
+  - tech.send-it-through-a-map
+  - tech.check-on-generators
+  - tech.argue-one-prime-at-a-time
+relations:
+- relation: confusable-with
+  target: tech.replace-a-thing-by-what-it-does
+  reason: There the list of readings takes the place of the thing, and one goes on calculating with it. Here one only
+    wants to know whether two things are equal.
+- relation: confusable-with
+  target: tech.send-it-through-a-map
+  reason: One map is enough to show that two things are different. To show that they are equal, one needs all maps of
+    a family that misses nothing.
+- relation: confusable-with
+  target: tech.check-on-generators
+  reason: There one tests few elements, from which all others are made. Here one looks at the same two elements through
+    many simple maps.
+- relation: confusable-with
+  target: tech.argue-one-prime-at-a-time
+  reason: There the thing is taken apart into pieces, one for each prime, and put together again. Here it stays whole
+    and is looked at from several sides.

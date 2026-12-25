@@ -44,6 +44,12 @@ annotations:
     [[grp.foundations.totient]], and Bézout''s identity for integers.'
   packaging:
   - Direct; one criterion $(\ast)$, then two cases of arithmetic.
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: The element $g^k$ generates the group exactly when $g=(g^k)^u$ for some $u$. For order $n$ this means
+    $ku+nv=1$, which can be solved exactly when $k$ and $n$ are coprime.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply

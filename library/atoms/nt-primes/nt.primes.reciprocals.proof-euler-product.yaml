@@ -30,6 +30,12 @@ source:
   original: true
 references: []
 proves: nt.primes.reciprocals
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: Each factor $\frac1{1-1/p}$ is at most $e^{2/p}$, and the product of all factors is at least a harmonic
+    sum. So the sum of the $\frac1p$ is at least half the logarithm of a number that grows without bound.
+  distance: 2
+  span: whole
 requires:
 - atom: nt.primes.euler-product
   capability: apply

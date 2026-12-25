@@ -24,7 +24,9 @@ export interface Atom {
   title?: string;
   gist?: string;
   parts?: { id: string; title?: string; reason?: string }[];
-  techniques?: { atom: string; citation?: string }[];
+  techniques?: { atom: string; citation?: string; span?: "whole" | string[]; distance?: number }[];
+  /** Of a technique: the smaller ones that it is made of. */
+  components?: string[];
   references?: string[];
   exercises?: unknown;
   steps?: { id: string; output?: string; after?: string[] }[];
@@ -38,7 +40,7 @@ export interface Atom {
   relations?: { relation: string; target: string; reason?: string }[];
   lean?: LeanRecord;
   source?: { path?: string; first?: number };
-  details?: { name?: string };
+  details?: { name?: string; cue?: string; near?: string[] };
 }
 
 export const KIND: Record<string, string> = {
@@ -226,10 +228,14 @@ export interface Incoming {
   /** Atoms that name this one in a relation. Which relation and why is in the atom that says it. */
   relatedBy: string[];
   comparisons: string[];
+  /** The proofs and solutions in which this technique is at work. */
+  atWork: string[];
+  /** The techniques of which this one is a part. */
+  partOf: string[];
 }
 
 type Links = Map<string, Incoming>;
-const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], usedBy: [], relatedBy: [], comparisons: [] });
+const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], usedBy: [], relatedBy: [], comparisons: [], atWork: [], partOf: [] });
 
 const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
 
@@ -253,6 +259,8 @@ function scanLinks(): Links {
     const requires = new Set<string>();
     const relates = new Set<string>();
     const compares: string[] = [];
+    const moves = new Set<string>();
+    const pieces = new Set<string>();
     const mentions = new Set<string>();
     for (const line of readFileSync(file, "utf8").split("\n")) {
       const top = /^([a-z_]+):\s*(.*)$/.exec(line);
@@ -268,6 +276,12 @@ function scanLinks(): Links {
           if (section === "requires") requires.add(m[1]);
           if (section === "relations") relates.add(m[1]);
         }
+      } else if (section === "techniques") {
+        const m = REF.exec(line);
+        if (m) moves.add(m[1]);
+      } else if (section === "components" && kind === "technique") {
+        const m = /^\s*- ([\w.\-]+)\s*$/.exec(line);
+        if (m) pieces.add(m[1]);
       } else if (section === "compares" || section === "source_proof_group") {
         const m = /^\s*- ([\w.\-]+)\s*$/.exec(line);
         if (m) compares.push(m[1]);
@@ -278,6 +292,8 @@ function scanLinks(): Links {
     }
     for (const t of requires) at(t).usedBy.push(id);
     for (const t of relates) at(t).relatedBy.push(id);
+    for (const t of moves) at(t).atWork.push(id);
+    for (const t of pieces) at(t).partOf.push(id);
     for (const t of compares) at(t).comparisons.push(id);
     if (single.proves) at(single.proves).proofs.push(id);
     if (single.refutes) at(single.refutes).witnesses.push(id);

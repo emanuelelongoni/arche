@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: cut-and-put-together
+  title: Which solids can be cut into a cube?
+  question: |-
+    For a solid $X$ with plane faces let $D(X)$ be the sum of $l \otimes \theta$ over its edges, with the length $l$ and the angle $\theta$, in $\mathbb{R} \otimes (\mathbb{R}/\pi\mathbb{Z})$. If a plane cuts $X$ into two pieces, their $D$ add up to $D(X)$. We say that $X$ *can be cut into a cube* if it can be cut into finitely many pieces with plane faces that can be put together to a cube. Then $D(X) = 0$.
+
+    1. What is $D$ for a box? For a prism that stands upright on any polygon? Can you cut such a prism into a cube?
+    2. Take the solid with the corners $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, $(1,1,1)$. Find its six angles and $D$. Now find out how a cube can be put together from copies of it and of its mirror image.
+    3. Suppose that infinitely many moved copies of one solid fill all of space, without gaps. Do you believe that $D$ must be $0$? Try to find an argument with a very large ball.
+    4. Find $D$ for the regular octahedron, dodecahedron and icosahedron. Is it $0$ for one of them? (To see whether an angle $\theta$ is a rational multiple of $\pi$, look at $\cos 2\theta$.)
+    5. In the plane take the sum of $1 \otimes \theta$ over all corners of a polygon, and ask what a cut does to it. Why does this give nothing new?
+  good:
+    - "The angles in part 2 are calculated and not measured from a drawing."
+    - "It is said whether an angle is a rational multiple of $\\pi$, and why."
+    - "In part 3 the idea is separated from what is really shown. What happens at the surface of the ball?"
+  note: |-
+    Two checks. Three of the six angles in part 2 are right angles. For a regular octahedron with the edge $1$, $D$ is $-2$ times the $D$ of a regular tetrahedron with the edge $1$.
+  why: |-
+    *Find what a move cannot change.* Such a quantity is called an invariant, and one good invariant can replace the search through infinitely many attempts. Jean-Pierre Sydler proved in 1965 that volume and $D$ together are enough: if both are the same, one solid can be cut into pieces that make the other. Børge Jessen proved the corresponding theorem in four dimensions. From five dimensions on the question is open.
+- id: few-multiplications
+  title: Multiplying polynomials with few multiplications
+  question: |-
+    To multiply $a + bx$ and $c + dx$ one needs the numbers $ac$, $ad + bc$ and $bd$. As for complex numbers, three multiplications of numbers are enough. How many does one need for two real polynomials with $n$ coefficients each? (Additions, and multiplications by fixed numbers, are free.)
+
+    1. Find three products for $n = 2$. What are the values of the product polynomial at $0$ and at $1$?
+    2. Find a way for $n = 3$ that needs fewer than nine products. How far can you get down? (A polynomial of degree at most $d$ is known from its values at $d + 1$ places.)
+    3. Generalise it to every $n$.
+    4. Can one do with still fewer? The multiplication is a tensor $f_1 \otimes g_1 \otimes z_1 + \dots + f_r \otimes g_r \otimes z_r$. Which space must the $z_k$ span? Suppose that $r = 2n - 1$ products are enough. What can you say about the $f_k$ and $g_k$?
+    5. Over the field with two elements there are only two places where one can take values. What changes? Try $n = 2$ and $n = 3$.
+    6. Take $n = 2^k$, cut each polynomial into two halves, and use part 1 again and again. How many products does this take? Compare with $n^2$, and with your answer to part 3. What could still speak for this way?
+  good:
+    - "The formulas for $n = 3$ are written out and checked in an example."
+    - "The lower bound in part 4 is proved for all formulas of the form given there, not only for those that take values at places."
+    - "In part 5 it is said what was found by search and what was proved."
+  note: |-
+    Two checks. The product of two real polynomials with $n$ coefficients has $2n - 1$ coefficients. For $n = 4$ the way of part 6 takes $9$ products, and the usual way takes $16$.
+  why: |-
+    *The rank of a tensor is a price.* Anatoly Karatsuba found such a step in 1960 for whole numbers with $n$ digits, within a week after he had heard the conjecture that one always needs about $n^2$ steps. Computers use it to multiply large numbers.
+- id: exchange-the-factors
+  title: Exchange the factors
+  question: |-
+    On $U \otimes U$ there is an operator that $U$ alone does not have: $\tau(u \otimes v) = v \otimes u$. Let $U$ be a complex vector space of dimension $n \ge 2$, and $f$ an operator on $U$.
+
+    1. Show that $\tau$ exists. Which eigenvalues has it? Find a basis of each eigenspace, and the dimensions.
+    2. Show that $f \otimes f$ keeps both eigenspaces. If $U$ has a basis of eigenvectors of $f$ with the eigenvalues $\lambda_1, \dots, \lambda_n$, what are its eigenvalues on each of them?
+    3. Find the trace of $\tau (f \otimes f)$. Express the traces of $f \otimes f$ on the two eigenspaces by the traces of $f$ and of $f^2$, for every $f$.
+    4. For $n = 2$ one of the two spaces has the dimension $1$. By which number does $f \otimes f$ multiply there?
+    5. Now take three factors. The six permutations of the factors act on $U \otimes U \otimes U$. For example, one sends $u \otimes v \otimes w$ to $v \otimes u \otimes w$. Which tensors do not change under any of them? Which are multiplied by $-1$ whenever two factors are exchanged? Compare the dimensions with $n^3$. What about the rest?
+  good:
+    - "Part 3 is shown also for operators $f$ for which $U$ has no basis of eigenvectors."
+    - "In part 5 the dimensions are found for every $n$, and tested for $n = 2$."
+    - "It is said clearly what remains unexplained in part 5."
+  note: |-
+    Two checks. For $n = 2$ the operator $\tau$ has the trace $2$. In part 5, for $n = 2$, the tensors that do not change under any permutation form a space of dimension $4$.
+  why: |-
+    *Symmetry divides a space.* With two factors every tensor is a sum of two simple kinds. With three factors something new appears, and it leads to the representations of the group of permutations. In physics the two kinds in part 1 describe two sorts of particles.

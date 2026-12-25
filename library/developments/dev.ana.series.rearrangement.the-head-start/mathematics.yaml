@@ -1,0 +1,114 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Steps that get shorter'''
+  claim: >
+    For real b_1 >= b_2 >= ... -> 0 and S_n = b_1 - b_2 + ... (n terms): S_1, S_3, S_5, ... do not rise, S_2, S_4, ... do
+    not fall, both converge to one number S, and S lies between S_n and S_(n+1) for every n, so |S - S_n| <= b_(n+1). For
+    b_n = 1/n: 1/2 < S < 1, and S = ln 2.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim1.lean
+    declaration: Arche.Developments.TheHeadStart.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''The head start'', the bounds'
+  claim: >
+    In the order 1, 1/3, -1/2, 1/5, 1/7, -1/4, ... the sum of the first 3n terms minus S_(2n) of 1 - 1/2 + 1/3 - ... is
+    1/(2n+1) + 1/(2n+3) + ... + 1/(4n-1). These are n terms, and for n >= 1 their sum is more than 1/4 and less than 1/2.
+    The new order contains every term of the old one exactly once.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim2.lean
+    declaration: Arche.Developments.TheHeadStart.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''The head start'', the exact value'
+  claim: >
+    With H_n = 1 + ... + 1/n: S_(2n) = H_(2n) - H_n = 1/(n+1) + ... + 1/(2n). The sum of the first 3n terms of the new order
+    is (H_(4n) - H_(2n)) + (H_(2n) - H_n)/2. The new order has the value (3/2) S.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim3.lean
+    declaration: Arche.Developments.TheHeadStart.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''When no head start counts'''
+  claim: >
+    Let a_n be real with sum |a_n| finite and let sigma be a bijection of the positive integers. For eps > 0 let N be such
+    that the sum of |a_k| over k > N is less than eps. If M is such that 1..N are among sigma(1..M), then for all m >= M
+    and l >= N the difference of the sum of a_sigma(1..m) and a_1 + ... + a_l is less than eps in size. So both have the
+    same value.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim4.lean
+    declaration: Arche.Developments.TheHeadStart.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Any amount you like'''
+  claim: >
+    If the sum of the real a_n has a value and that of the |a_n| has none, then the sums of the positive terms and of the
+    sizes of the negative terms both pass every bound. The rule 'if the sum so far is at most 2, take the next positive
+    term of 1, 1/3, 1/5, ..., otherwise the next of -1/2, -1/4, ...' uses every term exactly once and leads to the value
+    2; it begins with exactly eight positive terms, then one negative one. A sum of real numbers that has a value has either
+    one value in all orders, or every real number as value of some order.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim5.lean
+    declaration: Arche.Developments.TheHeadStart.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The margin note on the plane
+  claim: >
+    Let vectors of the plane be (x_n, 0) for the terms x_n of 1 - 1/2 + 1/3 - ... and (0, 1/2^n) for n >= 1, all in one
+    sequence that takes them alternately. Its sum has a value, and the set of the values of all its orders that have one
+    is the line of all (t, 1).
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim6.lean
+    declaration: Arche.Developments.TheHeadStart.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''Two sums multiplied'''
+  claim: >
+    With B_n = b_0 + ... + b_n: c_0 + ... + c_n = a_0 B_n + a_1 B_(n-1) + ... + a_n B_0, for c_n = a_0 b_n + ... + a_n b_0.
+    If the sum of |a_n| is finite and b has the value B, this tends to AB. For |q| < 1, 1 + 2q + 3q^2 + ... = 1/(1-q)^2.
+    For a_n = b_n = (-1)^n/sqrt(n+1), n >= 0, |c_n| >= 2(n+1)/(n+2) >= 1, so the c_n have no sum.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim7.lean
+    declaration: Arche.Developments.TheHeadStart.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Exercise 'Another rhythm'
+  claim: >
+    For real b_1 >= b_2 >= ... -> 0 and real s_n with |s_1 + ... + s_n| <= M for all n: the formula of part 2, and s_1 b_1
+    + s_2 b_2 + ... has a value, while the sum of T_k (b_k - b_(k+1)) converges absolutely. The signs + + - - repeated have
+    bounded sums; + + - repeated have T_(3m) = m.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim8.lean
+    declaration: Arche.Developments.TheHeadStart.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Problem 'One forward, four back'
+  claim: >
+    Take the terms 1, 1/3, 1/5, ... and -1/2, -1/4, ... in rounds of p positive and then q negative ones, each kind in its
+    order, p, q >= 1. After n rounds the sum is H_(2pn) - H_(pn)/2 - H_(qn)/2. If p = 2^m q with an integer m (negative
+    ones allowed), the value is (1 + m/2) S, S being the value of 1 - 1/2 + 1/3 - ...; so 0 for p = 1, q = 4, 2S for p =
+    4, q = 1, S/2 for p = 1, q = 2.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim9.lean
+    declaration: Arche.Developments.TheHeadStart.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem 'Everybody may move a little'
+  claim: >
+    Let the sum of the real a_n have the value A, and let sigma be a bijection of the positive integers with |sigma(n) -
+    n| <= 100 for all n. Then the sum of a_sigma(n) has the value A. In the order of claim 2 the term -1/(2n) has the place
+    3n. If in 1 - 1/2 + 1/3 - ... each block of the terms from 2^k to 2^(k+1) - 1 is reversed, the value stays the same.
+  lean:
+    path: lean/Arche/Developments/TheHeadStart/Claim10.lean
+    declaration: Arche.Developments.TheHeadStart.Claim10.certificate
+    scope: To be written.
+    status: open

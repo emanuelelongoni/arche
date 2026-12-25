@@ -1,0 +1,162 @@
+owner: dev.ana.series.rearrangement.the-head-start
+piles:
+- name: signs
+  title: Forward and back
+  show: 2
+  place: after "need this"
+  note: '*Check three things.* Do the signs change every time? Do the sizes never rise? Do they go to $0$? If something
+    fails, try to put neighbours together, or look at whether the terms go to $0$ at all.'
+  items:
+  - id: dev.ana.series.rearrangement.the-head-start/three-conditions
+    marks: {purpose: does-it-have-a-value, capability: recognise, about: [ana.series.dirichlet-test], needs: [], world: numbers,
+      load: 2, belief: It is enough that the signs change and the sizes fall.}
+    form: choice
+    many: true
+    question: Which of these sums have a value? In each of them $n$ runs through $1, 2, 3, \dots$, and the dots go on in
+      the same way.
+    options:
+    - the sum of all $(-1)^n\dfrac1{\sqrt n}$
+    - the sum of all $(-1)^n$
+    - the sum of all $(-1)^n\left(1 + \dfrac1n\right)$
+    - $1 + \frac12 - \frac13 - \frac14 + \frac15 + \frac16 - \frac17 - \frac18 + \cdots$
+    notes:
+    - ''
+    - What are the partial sums?
+    - To which number do the sizes fall?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'In the first the signs change and the sizes fall to $0$. In the last put two neighbours together: $\left(1
+      + \frac12\right) - \left(\frac13 + \frac14\right) + \left(\frac15 + \frac16\right) - \cdots$ is of the same kind,
+      and the single terms go to $0$. In the second and in the third the terms do not go to $0$, so the partial sums keep
+      jumping.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheHeadStart.lean
+      declaration: Arche.Drills.Items.TheHeadStart.three_conditions
+      scope: To be written.
+  - id: dev.ana.series.rearrangement.the-head-start/on-which-side
+    marks: {purpose: error-of-a-partial-sum, capability: apply, about: [ana.series.dirichlet-test], needs: [], world: numbers,
+      load: 2, belief: A partial sum is always too small.}
+    form: choice
+    many: true
+    question: Let $b_1 > b_2 > b_3 > \cdots$ go to $0$, let $S$ be the value of $b_1 - b_2 + b_3 - b_4 + \cdots$, and let
+      $S_n$ be the sum of its first $n$ terms. What is always true?
+    options:
+    - $S_7 > S$
+    - $S_8 > S$
+    - $S_7 - S < b_8$
+    - $S = \frac{b_1}2$
+    notes:
+    - ''
+    - Does the eighth step go up or down?
+    - ''
+    - Try $b_n = \frac1{2^n}$.
+    answer:
+    - 0
+    - 2
+    explanation: 'After an odd number of terms the partial sum is too large, after an even number it is too small, because
+      $S$ lies strictly between two neighbours. So $S_8 < S < S_7$. The distance from $S_7$ to $S$ is less than one step,
+      $b_8$. The last one is not always true: for $b_n = \frac1{2^n}$ the value is $\frac13$, and $\frac{b_1}2 = \frac14$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheHeadStart.lean
+      declaration: Arche.Drills.Items.TheHeadStart.on_which_side
+      scope: To be written.
+- name: orders
+  title: In another order
+  show: 2
+  place: after "values of all its orders fill"
+  note: '*Look at the sizes first.* Do they have a finite sum? Then no order can change the value. If not, look at which
+    payments somebody is ahead with, and what these are worth together.'
+  items:
+  - id: dev.ana.series.rearrangement.the-head-start/same-in-every-order
+    marks: {purpose: one-value-or-every-value, capability: recognise, about: [ana.series.rearrangement, ana.second-proofs.rearrangement],
+      needs: [], world: numbers, load: 2, belief: 'If a sum has a value, the order does not matter.'}
+    form: choice
+    many: true
+    question: Which sums have the same value in every order of their terms? In each of them $n$ runs through $1, 2, 3, \dots$
+    options:
+    - the sum of all $\dfrac{(-1)^n}{n^2}$
+    - the sum of all $\dfrac{(-1)^n}{\sqrt n}$
+    - the sum of all $\left(-\dfrac12\right)^n$
+    - the sum of all $\dfrac{(-1)^n}{n + 5}$
+    notes:
+    - ''
+    - Do the sizes have a finite sum?
+    - ''
+    - Do five missing terms at the beginning change anything?
+    answer:
+    - 0
+    - 2
+    explanation: The sizes in the first are $\frac1{n^2}$, in the third $\frac1{2^n}$, and both have a finite sum. In the
+      second and in the fourth the sizes are $\frac1{\sqrt n}$ and $\frac1{n + 5}$, and their sums pass every bound. So
+      there every number is the value of some order.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheHeadStart.lean
+      declaration: Arche.Drills.Items.TheHeadStart.same_in_every_order
+      scope: To be written.
+  - id: dev.ana.series.rearrangement.the-head-start/steering
+    marks: {purpose: steer-to-a-number, capability: apply, about: [ana.second-proofs.rearrangement], needs: [], world: numbers,
+      load: 2, belief: One can only reach numbers near the original value.}
+    form: numbers
+    question: 'The terms are $1, \frac13, \frac15, \dots$ and $-\frac12, -\frac14, -\frac16, \dots$ Take them in this way:
+      if the sum so far is at most $1.2$, take the next positive one, and if it is larger, the next negative one. The first
+      term is $1$. Which denominators do these terms have?'
+    rows:
+    - the third term
+    - the fourth term
+    - the seventh term
+    answer:
+    - 2
+    - 5
+    - 4
+    explanation: The sums are $1$, then $1 + \frac13 = 1.33\dots$, then $1.33\dots - \frac12 = 0.83\dots$ Now come $\frac15$,
+      $\frac17$ and $\frac19$, with the sums $1.03\dots$, $1.17\dots$ and $1.28\dots$ So the seventh term is $-\frac14$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheHeadStart.lean
+      declaration: Arche.Drills.Items.TheHeadStart.steering
+      scope: To be written.
+- name: products
+  title: Products
+  show: 2
+  place: after "geometric mean"
+  note: '*Go along a diagonal.* Write down the products in which the two numbers have the same sum, and ask what they have
+    in common. How many are there, and how large is each?'
+  items:
+  - id: dev.ana.series.rearrangement.the-head-start/value-of-the-product
+    marks: {purpose: product-of-two-sums, capability: apply, about: [ana.series.cauchy-product], needs: [], world: numbers,
+      load: 3, belief: One multiplies two sums term by term.}
+    form: numbers
+    question: Which value does the sum have?
+    rows:
+    - $1 + 2 \cdot \frac23 + 3 \cdot \left(\frac23\right)^2 + 4 \cdot \left(\frac23\right)^3 + \cdots$
+    - $1 + \frac22 + \frac34 + \frac48 + \frac5{16} + \cdots$
+    answer:
+    - 9
+    - 4
+    explanation: In $(1 + q + q^2 + \cdots)^2$ there are $n + 1$ products $q^n$. So the first sum is $\frac1{(1 - q)^2}$
+      with $q = \frac23$, and this is $3^2 = 9$. In the second $q = \frac12$, and the value is $2^2 = 4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheHeadStart.lean
+      declaration: Arche.Drills.Items.TheHeadStart.value_of_the_product
+      scope: To be written.
+  - id: dev.ana.series.rearrangement.the-head-start/term-by-term
+    marks: {purpose: which-step-fails, capability: explain, about: [ana.series.dirichlet-test, ana.series.harmonic], needs: [],
+      world: numbers, load: 2, belief: What holds for each of two sums holds for the products of their terms.}
+    form: yesno
+    question: The sum $a_1 + a_2 + a_3 + \cdots$ and the sum $b_1 + b_2 + b_3 + \cdots$ have values, and all terms are real
+      numbers. Must $a_1b_1 + a_2b_2 + a_3b_3 + \cdots$ have a value too?
+    answer: false
+    explanation: Take $a_n = b_n = \frac{(-1)^n}{\sqrt n}$. Both sums have a value, because the signs change and the sizes
+      fall to $0$. But $a_nb_n = \frac1n$, and the sum of these passes every bound. If one of the two converges absolutely,
+      the answer is yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TheHeadStart.lean
+      declaration: Arche.Drills.Items.TheHeadStart.term_by_term
+      scope: To be written.

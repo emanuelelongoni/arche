@@ -1,0 +1,58 @@
+id: ana.operators.false-attained.witness
+kind: witness
+cluster: ana-operators
+status: draft
+title: A vector that would have to end in ones
+gist: To reach the norm all entries would have to be one, but the entries must tend to zero.
+body: |-
+  Let $V=c_0$ be the space of the real sequences with $x_n\to0$, with $\|x\|=\max_n|x_n|$. It is a Banach space by [[ana.operators.eg-null-sequences]]. Let
+  $$f(x)=\sum_{n\ge1}2^{-n}x_n.$$
+
+  *The norm is one*
+
+  We have $|f(x)|\le\sum2^{-n}|x_n|\le\|x\|$. For the sequence $x$ with $N$ ones followed by zeros $f(x)=1-2^{-N}$. So $\|f\|=1$.
+
+  *It is not reached*
+
+  Let $\|x\|\le1$. Since $x_n\to0$, there is $m$ with $|x_m|\le\frac12$. Then $|f(x)|\le\sum_{n\ne m}2^{-n}+2^{-m}\cdot\frac12<1$.
+
+  *Where the argument breaks*
+
+  In finite dimension every sequence in the unit ball has a subsequence that converges in it, so the continuous function $|f|$ has a largest value there. Here the sequences with $N$ ones come closer and closer to the norm, but no subsequence of them converges in $c_0$.
+
+  *What is true*
+
+  In the other direction there is always a maximum. For each vector $x\ne0$ there is a functional of norm $1$ with the value $\|x\|$ at $x$, by [[ana.operators.dual-norm]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.operators.false-attained
+requires:
+- atom: ana.operators.false-attained
+  capability: read
+  reason: Find a functional whose norm is not a value.
+- atom: ana.operators.eg-null-sequences
+  capability: apply
+  reason: The sequences with limit zero form a Banach space.
+relations:
+- relation: contrasts-with
+  target: ana.operators.dual-norm
+  reason: There the vector is given and the functional is found.
+parts:
+- id: the-norm-is-one
+  title: The norm is one
+- id: it-is-not-reached
+  title: It is not reached
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/NotAttained.lean
+  declaration: Arche.Lessons.First.W5Operators.NotAttained.witness
+  scope: 'The claim, stated for all real Banach spaces V ≠ 0, is refuted by c₀ and f(x) = Σ 2^{-(n+1)} x_n (terms
+    counted from 0). It is proved that c₀ is complete with the norm max|x_n|, that f has the value 1 - 2^{-N} at
+    N ones and the norm 1, and that |f(x)| < 1 on the unit ball by means of an entry with |x_m| ≤ 1/2. Also proved:
+    in finite dimension the norm is reached, by compactness, no subsequence of the sequences of ones converges,
+    and for x ≠ 0 some functional of norm 1 has the value ‖x‖. Completeness of c₀ is taken from Mathlib.'

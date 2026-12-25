@@ -1,0 +1,193 @@
+owner: dev.ana.line.equivalent-forms.six-promises
+piles:
+- name: circle
+  title: Settle, select, halve
+  show: 3
+  place: after "on the right is one"
+  note: '*Before you halve.* Ask what is passed on to a half. And before you say that a sequence converges, ask what holds
+    *all* its terms, and not only some of them.'
+  items:
+  - id: dev.ana.line.equivalent-forms.six-promises/decimals-of-a-root
+    marks: {purpose: broken-promises, capability: recognise, about: [ana.line.equivalent-forms, ana.line.cauchy], needs: [],
+      world: fractions, load: 2, belief: What rises under a ceiling converges in every system of numbers.}
+    form: choice
+    many: true
+    question: The numbers $1,\ 1.4,\ 1.41,\ 1.414,\ \dots$ are the decimals of $\sqrt2$, cut off after more and more places.
+      Suppose that there were no numbers but fractions. Which statements would still be true?
+    options:
+    - They never fall, and they have an upper bound.
+    - From some place on they are all as close to each other as one likes.
+    - They converge.
+    - One can select infinitely many of them that converge.
+    notes:
+    - ''
+    - ''
+    - What would the square of the limit be?
+    - What would the square of the limit be?
+    answer:
+    - 0
+    - 1
+    explanation: All these numbers are fractions. They never fall, since a further decimal adds something or is $0$, and
+      they are less than $2$. Those with at least $n$ decimals differ by less than $\tfrac1{10^n}$. Whatever they or infinitely
+      many of them converge to has the square $2$, so it is not a fraction. And their least upper bound would have the square
+      $2$ as well.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixPromises.lean
+      declaration: Arche.Drills.Items.SixPromises.decimals_of_a_root
+      scope: 'The key is right and the two other options are wrong. The decimals of the root of 2, cut off after n places,
+        are fractions, rise and are less than 2, and from the nth place on they differ by less than 1/10^n; neither they
+        nor any selected part of them converges to a fraction. Any limit of a selected part, and their least upper bound
+        among the real numbers, has the square 2, which no fraction has. To rise is meant with equal neighbours allowed:
+        the 12th and the 13th of these numbers are equal.'
+  - id: dev.ana.line.equivalent-forms.six-promises/passed-to-a-half
+    marks: {purpose: find-what-is-inherited, capability: recognise, about: [ana.line.bolzano-weierstrass.proof-by-bisection,
+        ana.line.heine-borel.proof-by-bisection], needs: [], world: real line, load: 2, belief: Each property of an interval
+        is passed on to one of its halves.}
+    form: choice
+    many: true
+    question: A closed interval of positive length is cut in the middle into two closed halves. Which properties must at
+      least one of the halves have if the whole interval has them?
+    options:
+    - It contains infinitely many terms of a given sequence.
+    - It contains two different points of a given set $S$.
+    - It is not covered by finitely many sets of a given family.
+    - Its left end is not an upper bound of a given set $S$, and its right end is one.
+    notes:
+    - ''
+    - Let $S$ consist of two points.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If each half contained only finitely many terms, or were covered by finitely many of the sets, then so
+      would be the whole. For the last property look at the middle: if it is an upper bound of $S$, take the left half,
+      and otherwise the right one. But of two points of $S$ one may lie in each half, away from the middle.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixPromises.lean
+      declaration: Arche.Drills.Items.SixPromises.passed_to_a_half
+      scope: The key is right and the other option is wrong, for every closed interval of positive length, every sequence,
+        every family of sets and every set S of real numbers. In the last case the half is the one that the explanation
+        names. In every such interval there are two points, one in each half and away from the middle, so that no half contains
+        both.
+  - id: dev.ana.line.equivalent-forms.six-promises/every-tenth-term
+    marks: {purpose: some-draw-all, capability: apply, about: [ana.line.cauchy], needs: [], world: real line, load: 3, belief: 'If
+        a part of a bounded sequence converges, all of it does.'}
+    form: choice
+    many: true
+    question: In a sequence $x_1, x_2, x_3, \dots$ of real numbers the terms $x_{10}, x_{20}, x_{30}, \dots$ converge to
+      $7$. Which of these facts, each by itself, would be enough to conclude that the whole sequence converges to $7$?
+    options:
+    - All terms lie between two bounds.
+    - The sequence rises.
+    - The terms are, from some place on, all as close to each other as one likes.
+    - The distance between neighbours $x_n$ and $x_{n+1}$ goes to $0$.
+    notes:
+    - The terms in between are still free.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: 'Rising: each term from $x_{10}$ on lies between two of the selected terms. Settling: the others are close
+      to the selected ones. Neighbours: each term is at most nine steps away from a selected one, and these steps become
+      short. But if all terms lie between two bounds, the others may still do what they like between them: let $x_{10},
+      x_{20}, \dots$ be $7$ and all others $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixPromises.lean
+      declaration: Arche.Drills.Items.SixPromises.every_tenth_term
+      scope: The key is right and the other option is wrong. For every sequence of real numbers whose terms at the places
+        10, 20, 30, ... converge to 7, each of the three facts makes the whole sequence converge to 7. The sequence that
+        is 7 at these places and 0 elsewhere lies between two bounds and converges to nothing.
+- name: cover
+  title: Finitely many are enough
+  show: 2
+  place: after "much more was missing than was there"
+  note: '*Open, closed, bounded.* The theorem needs all three. And if you add up lengths, ask whether you may first pass
+    to finitely many intervals.'
+  items:
+  - id: dev.ana.line.equivalent-forms.six-promises/when-finitely-many
+    marks: {purpose: open-sets-needed, capability: recognise, about: [ana.line.heine-borel], needs: [], world: real line,
+      load: 2, belief: Finitely many are always enough for a closed interval.}
+    form: choice
+    many: true
+    question: Each of these families of sets covers all real numbers from $0$ to $1$, ends included. In which cases do finitely
+      many members of the family cover them already?
+    options:
+    - For each $x$ from $0$ to $1$ the interval $x - \tfrac1{10} < y < x + \tfrac1{10}$
+    - The intervals $\tfrac1n < y < 2$ for $n = 1, 2, 3, \dots$, and $-\tfrac1{100} < y < \tfrac1{100}$
+    - The intervals $\tfrac1n < y < 2$ for $n = 1, 2, 3, \dots$, and the set $\{0\}$
+    - For each $x$ from $0$ to $1$ the set $\{x\}$
+    notes:
+    - ''
+    - ''
+    - What is covered just to the right of $0$?
+    - How many points does one set cover?
+    answer:
+    - 0
+    - 1
+    explanation: In the first two cases all sets are open, and the theorem on closed intervals applies. In the second already
+      the set round $0$ and one of the others are enough, for example the one with $n = 101$. In the third the set $\{0\}$
+      is not open. Finitely many of the others leave out a piece next to $0$. In the last each set covers one point only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixPromises.lean
+      declaration: Arche.Drills.Items.SixPromises.when_finitely_many
+      scope: The key is right and the two other options are wrong. All four families cover the numbers from 0 to 1. The
+        sets of the first two are open, and the theorem on closed intervals is proved for every family of open sets; in
+        the second the set round 0 and the interval with n = 101 are enough. The set {0} is not open, finitely many of the
+        intervals leave out a piece next to 0, and finitely many single points are not enough.
+  - id: dev.ana.line.equivalent-forms.six-promises/cover-the-others
+    marks: {purpose: length-of-a-cover, capability: explain, about: [ana.line.length-cover, top.trace.interval-uncountable],
+      needs: [], world: real line, load: 3, belief: 'Fractions and irrational numbers lie everywhere, so they need the same
+        room.'}
+    form: yesno
+    question: The *irrational* numbers between $0$ and $1$ are covered by a list of open intervals. Can the sum of their
+      lengths be less than $1$?
+    answer: false
+    explanation: Suppose that the sum is $1 - 2d$ with $d > 0$. The fractions from $0$ to $1$ fit into a list, so they can
+      be covered by open intervals of the total length $d$. Both lists together cover all numbers from $0$ to $1$, and their
+      total length is $1 - d$. This is less than $1$, and it is impossible. So the fractions need no room, and the irrational
+      numbers need all of it, although both lie everywhere.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixPromises.lean
+      declaration: Arche.Drills.Items.SixPromises.cover_the_others
+      scope: 'The answer is no: open intervals that cover the irrational numbers between 0 and 1 have an infinite sum of
+        lengths or a sum of at least 1, however many intervals there are. The fractions from 0 to 1 can be covered by a
+        list of open intervals of any total length d > 0. Between any two real numbers there are a fraction and an irrational
+        number.'
+- name: only
+  title: Between the fractions
+  show: 1
+  place: after "keep the promise"
+  note: '*Known by the fractions.* If a map keeps the order and you know it at all fractions, how much freedom is left between
+    them?'
+  items:
+  - id: dev.ana.line.equivalent-forms.six-promises/forced-by-the-order
+    marks: {purpose: forced-by-fractions, capability: apply, about: [ana.line.unique, ana.line.dense], needs: [], world: real
+        line, load: 2, belief: Knowing a map at the fractions says nothing about the other numbers.}
+    form: numbers
+    question: A map $f$ from the real numbers to the real numbers satisfies $f(x + y) = f(x) + f(y)$ for all $x$ and $y$,
+      and $f(x) \le f(y)$ whenever $x \le y$. Moreover $f(4) = 10$. What is $f(6)$? And how many such maps are there?
+    rows:
+    - $f(6)$ is
+    - the number of such maps is
+    answer:
+    - 15
+    - 1
+    explanation: From $4f(1) = f(4)$ we get $f(1) = \tfrac52$, and then $f(r) = \tfrac52r$ for each fraction $r$. For a
+      real $x$ take fractions $r < x < s$ as close to $x$ as you like. Then $\tfrac52r \le f(x) \le \tfrac52s$. So $f(x)
+      = \tfrac52x$, and there is one such map.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixPromises.lean
+      declaration: Arche.Drills.Items.SixPromises.forced_by_the_order
+      scope: 'Both numbers: each such map has f(6) = 15, and the number of such maps is 1. Each such map has f(1) = 5/2
+        and f(r) = 5/2 r for each fraction r, and the only one is f(x) = 5/2 x.'

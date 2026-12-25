@@ -1,0 +1,93 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and the note on the million
+  claim: 'Let V be a vector space with a finite basis B = (b_i) and let t be a scalar other than 0. For the basis C = (t b_i) and the maps J_B, J_C : V
+    -> V^* that send b_i to b_i^* and t b_i to (t b_i)^*, one has t^2 J_C = J_B. With t = 1/1000 over the rational numbers J_C is 1000000 times J_B.'
+  lean:
+    path: lean/Arche/Developments/BasketsAndPrices/Claim1.lean
+    declaration: Arche.Developments.BasketsAndPrices.Claim1.certificate
+    scope: All parts of the claim, for every field K, every vector space V with a finite basis B, and every t other than 0. It is also proved that the t
+      b_i form a basis. The matching J_B is defined as the linear map that sends each b_i to its coordinate functional b_i^*.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Measuring the measurements"'
+  claim: 'For every vector space V over a field, of any dimension, the evaluation E_V : V -> V^** is injective. If V has finite dimension, it is an isomorphism,
+    and for every basis B it is J_(B^*) o J_B.'
+  lean:
+    path: lean/Arche/Developments/BasketsAndPrices/Claim2.lean
+    declaration: Arche.Developments.BasketsAndPrices.Claim2.certificate
+    scope: All parts of the claim, for every field. The evaluation is proved injective in every dimension and bijective in finite dimension. For every finite
+      basis B it is proved that the functionals b_i^* form a basis B^* of the dual space and that the evaluation is J_(B^*) after J_B.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on the map 2x
+  claim: 'Let phi : R -> R^* be an isomorphism and f(x) = c x with real c. Then f^* o phi o f = c^2 phi. So for c = 2 it is not phi, and no isomorphism
+    phi fits all isomorphisms of R.'
+  lean:
+    path: lean/Arche/Developments/BasketsAndPrices/Claim3.lean
+    declaration: Arche.Developments.BasketsAndPrices.Claim3.certificate
+    scope: All parts of the claim, for every linear isomorphism phi from the real numbers to their dual space and every real c.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"In infinite dimension"'
+  claim: Let V be a vector space over a field. The evaluation V -> V^** is surjective if and only if V has finite dimension. For an infinite basis (b_i)
+    there is a functional on V^* that is 0 at all b_i^* and 1 at the functional s with s(b_i) = 1 for all i, and it is not the evaluation at any vector.
+    For the polynomials with rational coefficients V is countable and V^** is not.
+  lean:
+    path: lean/Arche/Developments/BasketsAndPrices/Claim4.lean
+    declaration: Arche.Developments.BasketsAndPrices.Claim4.certificate
+    scope: All parts of the claim, for every field and every infinite index set. It is proved that every functional on V^* that is 0 at all b_i^* and 1
+      at s is the evaluation at no vector, and that such functionals exist. The existence proof uses the axiom of choice, and so does the proof that the
+      second dual of the rational polynomials is uncountable.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "A surprising exception"
+  claim: 'Let phi : V -> V^* be linear with phi(f v)(f w) = phi(v)(w) for all isomorphisms f of V and all v, w. If the field has c other than 0 with c^2
+    not 1, then phi = 0. Over the field with two elements and in dimension 2 the rule phi(v)(w) = 1 if v and w are different and both not 0, and 0 otherwise,
+    gives an isomorphism V -> V^* that satisfies this for all isomorphisms f. Over the field with two elements and in finite dimension at least 3, phi =
+    0. In dimension 1 over the fields with two and three elements phi(x)(y) = xy on V = K is an isomorphism that satisfies this for all isomorphisms f.'
+  lean:
+    path: lean/Arche/Developments/BasketsAndPrices/Claim5.lean
+    declaration: Arche.Developments.BasketsAndPrices.Claim5.certificate
+    scope: All parts of the claim, where a field with two (or three) elements is any field with that number of elements. That phi = 0 in finite dimension
+      at least 3 is proved over every field, not only over the one with two elements. In the first part V may have any dimension.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Points and functions"
+  claim: Let X be a finite set and K a field. The linear functionals on the functions X -> K that respect products and send the constant function 1 to 1
+    are exactly the evaluations at the points of X, and different points give different functionals.
+  lean:
+    path: lean/Arche/Developments/BasketsAndPrices/Claim6.lean
+    declaration: Arche.Developments.BasketsAndPrices.Claim6.certificate
+    scope: All parts of the claim, for every field K and every finite set X, the empty set included.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

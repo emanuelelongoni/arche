@@ -1,0 +1,107 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and its picture
+  claim: For any rational y_0, ..., y_4 there is exactly one polynomial p of degree at most 4 over Q with p(i) = y_i for i = 0, ..., 4. For the values 3,
+    1, 4, 1, 5 it is x^4 - 47/6 x^3 + 19 x^2 - 85/6 x + 3.
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim1.lean
+    declaration: Arche.Developments.TwoForOne.Claim1.certificate
+    scope: 'All parts of the claim. The five values are any five rational numbers. That the polynomial for 3, 1, 4, 1, 5 is the one named is proved in both
+      directions: it has these values and degree at most 4, and no other polynomial of degree at most 4 has them.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on p + p'
+  claim: For every polynomial q over any field there is exactly one polynomial p with p + p' = q. If p is not 0, then p + p' has the same degree as p.
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim2.lean
+    declaration: Arche.Developments.TwoForOne.Claim2.certificate
+    scope: All parts of the claim, for every field, whatever its characteristic. It is also proved that p + p' is not 0 when p is not 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The pause on one equation
+  claim: 'Let V have dimension n >= 1 and let T : V -> K be linear and not 0. Then the kernel of T has dimension n - 1. So the solutions in K^n of a_1 x_1
+    + ... + a_n x_n = 0, with coefficients that are not all 0, have dimension n - 1.'
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim3.lean
+    declaration: Arche.Developments.TwoForOne.Claim3.certificate
+    scope: All parts of the claim, for every field. The solutions of the equation are treated as a subspace of K^n.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Where it stops"'
+  claim: 'On the sequences over a field with finitely many entries other than 0: the shift T is injective and does not reach (1, 0, 0, ...); the map S that
+    drops the first entry is surjective and not injective; S T = 1 and T S is not 1. An injective map from a finite set to itself is surjective; n -> n
+    + 1 on the natural numbers is injective and does not reach 0.'
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim4.lean
+    declaration: Arche.Developments.TwoForOne.Claim4.certificate
+    scope: All parts of the claim, for every field and for every finite set. The entries of a sequence are numbered 0, 1, 2, ..., and the sequences are
+      those with only finitely many entries other than 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Temperatures"
+  claim: Let P be a finite set of cells of Z^2 (the plate), and I a subset of inner cells such that the four neighbours of each cell of I lie in P. For
+    every function g on P \ I with real values there is exactly one function f on P that agrees with g outside I and whose value in each cell of I is the
+    mean of the values of its four neighbours. If I is not empty, the greatest and the least value of f on P are attained outside I; so if g has values
+    between 0 and 100, then so has f.
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim5.lean
+    declaration: Arche.Developments.TwoForOne.Claim5.certificate
+    scope: All parts of the claim, for every finite set P of cells and every subset I whose cells have their four neighbours in P. The statement on the
+      bounds 0 and 100 is proved also when I is empty.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Dividing without a formula"
+  claim: Let r be the real number with r^3 = 2. The set A of all a + b r + c r^2 with rational a, b, c is closed under sums and products, and for s in A,
+    s not 0, the number 1/s lies in A. If t is a real number that is not a root of any polynomial other than 0 with rational coefficients, then t is not
+    0, multiplication by t on the set Q[t] of all polynomials in t is injective, and 1/t does not lie in Q[t].
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim6.lean
+    declaration: Arche.Developments.TwoForOne.Claim6.certificate
+    scope: 'All parts of the claim. Also proved: there is exactly one real number r with r^3 = 2, multiplication by t maps Q[t] to itself, and there is
+      a real number t that is not a root of any polynomial other than 0 with rational coefficients. That pi is such a number, which the page gives as its
+      example, is not proved.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"A basis of the image from a basis of the kernel"'
+  claim: 'Let T : V -> Y be linear, B_0 a basis of the kernel and B a basis of V (as sets of vectors) with B_0 contained in B, and A = B \ B_0. Then T is
+    injective on A and T(A) is a basis of the image, in any dimension.'
+  lean:
+    path: lean/Arche/Developments/TwoForOne/Claim7.lean
+    declaration: Arche.Developments.TwoForOne.Claim7.certificate
+    scope: All parts of the claim, for every field and in any dimension. A basis is a set of vectors, finite or infinite, that is independent and spans.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

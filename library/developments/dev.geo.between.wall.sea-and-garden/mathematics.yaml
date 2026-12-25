@@ -1,0 +1,145 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"There is no room"'
+  claim: >-
+    In the real plane let A = {y <= 0} and B = {x > 0, y >= 1/x}. Both are closed and convex and have no common point. A line that is not horizontal meets A; a horizontal
+    line y = c with c <= 0 lies in A; for c > 0 the point (2/c, c/2) of B is below the line y = c and the point (1/c, c) of B is on it. So no line touches neither
+    of the sets. The line y = 0 is a wall. A point and a circle around it (the border only) have no wall.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim1.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim1.certificate
+    scope: All parts of the claim, in the real plane. It is shown that every line, given by a point and a direction, has a point in one of the two sets, and that
+      the zeros of an affine function that is not constant are always such a line. For the circle the statement is proved for every centre and every positive radius,
+      with the point on either side of the wall.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Paint every point", Zorn and the reason after the join'
+  claim: >-
+    In an affine space over an ordered field, for A convex and B any set with A and B disjoint: the union of a non-empty chain of convex sets that contain A and avoid
+    B is such a set, so there is a maximal one C. If C is maximal and not empty and B arbitrary, then for each P not in C there is D in C such that [P, D] meets B.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim2.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim2.certificate
+    scope: All parts of the claim, over every ordered field and for affine spaces of every dimension. Maximal means that the set is convex, contains A, avoids B and
+      lies in no larger set of this kind. The second part holds for any sets A and B, convex or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The exercise "The rest is convex, too"
+  claim: >-
+    As in the solution, over any ordered field: C convex and not empty, B convex, disjoint, for each P not in C some D in C with [P,D] meeting B; then the complement
+    of C is convex. With the identity for Z, with the stated weights: Z = (a/N)F + (b/N)G = ((1-s)(1-t)/N) R + (as/N) D + (bt/N) E, weights >= 0, sum 1, N > 0.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim3.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim3.certificate
+    scope: All parts of the claim, over every ordered field and for affine spaces of every dimension. The equation for Z is proved as an equation of shifts from every
+      origin O, which is what an average of points means. That s and t are not 1 is an assumption of the computation, and it is derived in the proof that the complement
+      is convex.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A border that is not there"'
+  claim: >-
+    The painting of the rational numbers (red: x < 0 or x^2 < 2) has both colours convex and there is no rational c with all red numbers <= c and all blue ones >=
+    c; for each rational r there is a red number > r or a blue number < r. On the real line, if two non-empty convex sets are complementary, with red on the left,
+    then for c the least upper bound of red every number < c is red and every number > c is blue.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim4.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim4.certificate
+    scope: All parts of the claim. On the real line it is also proved that one of the two colours is always on the left, and that the least upper bound exists. Red
+      on the left means that every red number is smaller than every blue one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"All differences at once", first part and the pause'
+  claim: >-
+    For A, B convex, non-empty and disjoint in R^n: M = {b - a} is convex and 0 is not in M; if u . a <= u . b for all a, b, then with c = sup u . a we have u . a
+    <= c <= u . b. For the sea and the garden M is exactly {(x, y) : y > 0}; the vectors u not 0 with u . m >= 0 for all m in M are exactly the positive multiples
+    of (0, 1); M is not closed and has elements as near to 0 as one likes.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim5.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim5.certificate
+    scope: All parts of the claim, in the space of n real coordinates with its usual dot product and length, for every n. Beyond the claim it is proved that the condition
+      u . a <= u . b for all a and b is the same as u . m >= 0 for all differences m, and that c is the least upper bound of the numbers u . a. For the sea and the
+      garden all statements about M are proved for the sets of the page.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"All differences at once", the nearest point and the step to all differences'
+  claim: >-
+    In R^n: a non-empty closed set K has a point p nearest to 0; if K is convex and 0 not in K then p . m >= |p|^2 > 0 for all m in K, by the inequality of the page
+    for 0 < t <= 1. For finitely many points, at least one, of a convex set M with 0 not in M the hull is compact, lies in M, and there is u of length 1 with u .
+    m_i >= 0. If closed subsets of the unit sphere have the finite intersection property they have a common point; so if M is not empty there is a u of length 1 with
+    u . m >= 0 for all m in M. If A is closed and B compact, M is closed.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim6.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim6.certificate
+    scope: All parts of the claim, in the space of n real coordinates with its usual dot product and length, for every n. The vector u of length 1 is obtained for
+      a list of at least one point and for a set M that is not empty, as on the page; in the space with n = 0 there would be no vector of length 1 otherwise. The
+      theorem about the sphere is proved for every family with at least one member, of any size.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Take one thing away": the pause and the last line of the table, with part (b) of the problem on half-spaces'
+  claim: >-
+    No affine function on the real vector space of polynomials that is not constant has f(0) <= 0 and f >= 0 on the polynomials with positive leading coefficient,
+    nor f(0) >= 0 and f <= 0 on them. That set is convex and does not contain 0. The hull of the line y = 0 and the point (0,1) is {0 <= y < 1} together with (0,1)
+    and is not closed; the hull of finitely many points of R^n is compact. (Reuse the certificates of geo.between.false-every-dimension and false-closed-hull.) The
+    space of polynomials can be divided into two convex parts, one containing 0 and one containing that set.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim7.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim7.certificate
+    scope: 'All parts of the claim. The signs are excluded for every affine function on the space of polynomials that is not constant, by the certificate of geo.between.false-every-dimension,
+      and the hulls are those of the certificate of geo.between.false-closed-hull. In addition: for every division of the space into a part with 0 and a rest that
+      contains the polynomials with a positive leading coefficient, no wall separates the two parts.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: Problem "A machine that knows only one line"
+  claim: >-
+    As in the solution, in R^n. 1: finite non-empty sets R, B: there is an affine f with f < 0 on R and f > 0 on B iff the hulls are disjoint. 2: the four points
+    of the square cannot be divided. 3: for n+1 affinely independent points and every marking with both colours there is such an f, namely the sum of the blue barycentric
+    coordinates minus the red ones, with values 1 and -1. 4: for any n+2 different points of R^n (n >= 1) there is a marking with both colours for which the hulls
+    have a common point.
+  lean:
+    path: lean/Arche/Developments/SeaAndGarden/Claim8.lean
+    declaration: Arche.Developments.SeaAndGarden.Claim8.certificate
+    scope: All four parts of the claim, in the space of n real coordinates for every n. A list of points is marked by marking its places. In part 3 it is also proved
+      that n + 1 points lie in no smaller flat exactly if they are affinely independent, and that the list of weights is unique. Part 4 is proved for any list of
+      n + 2 points, different or not, with the relation and the common point of the solution. The closing remark of the page, that n + 1 is the largest number of
+      points for which every marking can be learned, is not part of the theorem.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,37 @@
+id: nt.whole.gaussian-table
+kind: statement
+cluster: nt-whole
+status: draft
+title: What becomes of a prime number among the Gaussian integers
+gist: Two is a unit times a square, the primes that leave the remainder one modulo four split into two different
+  factors, and the others stay prime.
+body: |-
+  Let $p$ be a prime number.
+
+  (a) If $p\equiv3\pmod4$, then $p$ is a Gaussian prime.
+
+  (b) If $p\equiv1\pmod4$, then $p=\pi\bar\pi$ with a Gaussian prime $\pi=x+yi$, and $\pi$ and $\bar\pi$ are not associated. So $p=x^2+y^2$.
+
+  (c) We have $2=-i(1+i)^2$, and $1+i$ is a Gaussian prime.
+
+  (d) Every Gaussian prime is associated to exactly one number of the following list: $1+i$, the prime numbers $p\equiv3\pmod4$, and for each prime number $p\equiv1\pmod4$ the two numbers $\pi$ and $\bar\pi$ of a chosen factorisation as in (b).
+
+  Two numbers are associated here if one is $1$, $-1$, $i$ or $-i$ times the other. In (b) one can write $p$ as a sum of two squares of positive integers in one way only, up to the order of the two.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Know Gaussian primes, conjugates and the norm.
+- atom: ring.factors.associates
+  capability: read
+  reason: Two numbers are associated if they differ by a unit.
+relations:
+- relation: specialises
+  target: nt.whole.splitting
+  reason: It carries out the definition for the field that i generates, with numbers in place of ideals.
+- relation: generalises
+  target: ring.gauss.integer
+  reason: That theorem singles out the primes that stay prime.

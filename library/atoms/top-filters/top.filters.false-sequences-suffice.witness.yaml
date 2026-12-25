@@ -1,0 +1,64 @@
+id: top.filters.false-sequences-suffice.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: Leave out countably many points
+gist: If one may remove countably many points from every open set, no sequence can come near a point without reaching
+  it.
+body: |-
+  On $\mathbb R$ call a set open if it is empty or its complement is countable. This is a topology. The complement of a union is the intersection of the complements, which is countable if one of them is. The complement of an intersection of two sets is the union of the complements, which is countable if both are. If one of the two sets is empty, so is their intersection, and a union of empty sets is empty. Let $X$ be $\mathbb R$ with this topology, $Y$ the set $\mathbb R$ with the discrete topology and $f:X\to Y$ the identity.
+
+  *Sequences*
+
+  Let $x_n\to x$ in $X$. Remove from $\mathbb R$ all $x_n$ that are different from $x$. The remaining set $U$ is open and contains $x$. So $x_n\in U$ for all large $n$, and then $x_n=x$. So $x_n\to x$ in $Y$ as well.
+
+  *Continuity*
+
+  The set $\{0\}$ is open in $Y$. It is not open in $X$, because its complement is uncountable. So $f$ is not continuous.
+
+  *Where the argument breaks*
+
+  One would like to choose points $x_n$ that come closer and closer to $x$. A countable local base at $x$ would make this possible. In $X$ the intersection $W$ of countably many open sets around $x$ still has a countable complement. Remove from $W$ a point $y\ne x$. The result is an open set around $x$ that contains none of the given sets. So $x$ has no countable local base.
+
+  *What is true*
+
+  The claim holds if $X$ is first countable, by [[top.filters.first-countable]]. For arbitrary spaces it holds with filters or nets in place of sequences, by [[top.filters.filters-suffice]] and [[top.filters.nets-suffice]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-sequences-suffice
+requires:
+- atom: top.filters.false-sequences-suffice
+  capability: read
+  reason: Find a space with very few convergent sequences.
+- atom: top.filters.first-countable
+  capability: state
+  reason: Know the spaces in which the claim is true.
+- atom: top.trace.interval-uncountable
+  capability: recognise
+  reason: The real numbers are uncountable, since an interval is.
+relations:
+- relation: contrasts-with
+  target: top.filters.filters-suffice
+  reason: With filters in place of sequences the claim is true.
+- relation: contrasts-with
+  target: top.filters.nets-suffice
+  reason: With nets in place of sequences the claim is true as well.
+parts:
+- id: sequences
+  title: Sequences
+- id: continuity
+  title: Continuity
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/CountableComplements.lean
+  declaration: Arche.Lessons.First.W4Topology.CountableComplements.false_sequences_suffice
+  scope: 'The topology of countable complements is built, and the identity to the discrete real line respects all
+    limits of sequences and is not continuous, by the argument of the prose. Also proved: the remark on countable
+    families of open sets around a point, that no point has a countable local base, and that the claim holds for
+    first countable X, and for all spaces with proper filters or with nets. That the interval (0, 1) is uncountable
+    is taken from the library, which quotes Mathlib for it.'

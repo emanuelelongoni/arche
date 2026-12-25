@@ -1,0 +1,147 @@
+owner: dev.lin.rank.products.falling-ranks
+piles:
+- name: powers
+  title: What is lost on the way
+  show: 2
+  place: before "Two factors"
+  note: '*Count what is killed.* On a subspace a map loses as many dimensions as the subspace shares with the kernel. How
+    little can the two share, if their dimensions are given? And what happens on a subspace inside?'
+  items:
+  - id: dev.lin.rank.products.falling-ranks/image-of-a-subspace
+    marks: {purpose: loss-on-a-subspace, capability: apply, about: [lin.rank.frobenius], needs: [], world: six dimensions,
+      load: 1}
+    form: numbers
+    question: 'Let $V$ be a real vector space of dimension $6$, and $T : V \to Y$ a linear map with $\dim \ker T = 2$. Let
+      $U$ be a subspace of $V$ of dimension $5$. We look at the dimension of $T(U)$, for all such $T$ and $U$.'
+    rows:
+    - What is the smallest possible value?
+    - What is the greatest possible value?
+    answer:
+    - 3
+    - 4
+    explanation: The dimension of $T(U)$ is $5 - \dim(U \cap \ker T)$. At most $2$ dimensions are lost, and exactly $2$
+      if $\ker T \subseteq U$. This gives $3$. The two subspaces cannot meet in $0$ alone, since $5 + 2 > 6$. So at least
+      one dimension is lost, and exactly one if $U$ does not contain the whole kernel. This gives $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FallingRanks.lean
+      declaration: Arche.Drills.Items.FallingRanks.image_of_a_subspace
+      scope: For every space V of dimension 6 over every field and every linear map T on V whose kernel has dimension 2,
+        the least dimension of T(U) is 3 and the greatest is 4, for the subspaces U of dimension 5, and both occur; such
+        maps T exist. It is proved too that the dimension of T(U) is 5 minus that of the intersection of U with the kernel,
+        that it is 3 exactly if the kernel lies in U, and that U and the kernel never meet in 0 alone.
+  - id: dev.lin.rank.products.falling-ranks/lists-of-ranks
+    marks: {purpose: ranks-of-powers, capability: apply, about: [lin.rank.frobenius], needs: [], world: six dimensions,
+      load: 2, belief: The ranks of the powers only have to fall.}
+    form: choice
+    many: true
+    question: Let $A$ be a matrix with $6$ rows and $6$ columns over the rational numbers. Which lists can be the ranks
+      of $A$, $A^2$, $A^3$?
+    options:
+    - $4, 2, 0$
+    - $4, 3, 1$
+    - $3, 0, 0$
+    - $5, 4, 4$
+    - $4, 1, 0$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Put the rank $6$ of the identity matrix in front. Then the drops are $2, 2, 2$ in the first list, $2, 1,
+      2$ in the second, $3, 3, 0$ in the third, $1, 1, 0$ in the fourth and $2, 3, 1$ in the last. The drops never grow,
+      so the second and the last are impossible. The others occur, for example with maps that send basis vectors to basis
+      vectors or to $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FallingRanks.lean
+      declaration: Arche.Drills.Items.FallingRanks.lists_of_ranks
+      scope: The first, the third and the fourth list are the ranks of A, A², A³ for some rational matrix with 6 rows and
+        6 columns, and the second and the last are not. It is proved too that the drops never grow, for every square matrix
+        over every field, that the drops of the five lists are those of the explanation, and that the three possible lists
+        occur for matrices that send each basis vector to a basis vector or to 0.
+- name: products
+  title: Two factors
+  show: 2
+  place: before "A sum"
+  note: '*The space in the middle.* The first factor to act has an image, and the second has a kernel, and both lie in the
+    same space. Ask how much they must share there, and how much they can.'
+  items:
+  - id: dev.lin.rank.products.falling-ranks/bounds-for-a-product
+    marks: {purpose: rank-of-a-product, capability: apply, about: [lin.rank.product], needs: [], world: matrices, load: 1}
+    form: numbers
+    question: Let $A$ be a matrix with $4$ rows and $6$ columns of rank $3$, and $B$ a matrix with $6$ rows and $5$ columns
+      of rank $5$, both over the real numbers. We look at the rank of $AB$, for all such $A$ and $B$.
+    rows:
+    - What is the smallest possible rank?
+    - What is the greatest possible rank?
+    answer:
+    - 2
+    - 3
+    explanation: The rank is at most that of $A$, so at most $3$. The kernel of $A$ has dimension $6 - 3 = 3$, so at most
+      $3$ of the $5$ dimensions of the image of $B$ are lost, and at least $2$ remain. Both values occur.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FallingRanks.lean
+      declaration: Arche.Drills.Items.FallingRanks.bounds_for_a_product
+      scope: Over every field, for A with 4 rows, 6 columns and rank 3 and B with 6 rows, 5 columns and rank 5, the least
+        rank of AB is 2 and the greatest is 3, and both occur. It is proved too that the rank of AB is at most that of A,
+        that the kernel of A has dimension 3, and that what is lost of the image of B is what it shares with this kernel,
+        so at most 3 dimensions.
+  - id: dev.lin.rank.products.falling-ranks/product-zero
+    marks: {purpose: rank-of-a-product, capability: explain, about: [lin.rank.product], needs: [], world: square matrices,
+      load: 1, belief: 'If a product is 0, nothing can be said about the ranks of the factors.'}
+    form: yesno
+    question: Let $A$ and $B$ be matrices with $n$ rows and $n$ columns over a field, and let $AB = 0$. Must $\operatorname{rank}
+      A + \operatorname{rank} B \le n$?
+    answer: true
+    explanation: If $AB = 0$, then the image of $B$ lies in the kernel of $A$. So $\operatorname{rank} B \le n - \operatorname{rank}
+      A$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FallingRanks.lean
+      declaration: Arche.Drills.Items.FallingRanks.product_zero
+      scope: For all square matrices A and B with n rows over every field, if AB = 0, then the ranks add up to at most n.
+        It is proved too that the image of B then lies in the kernel of A, and that the rank of B is at most n minus the
+        rank of A.
+- name: sums
+  title: Sums and small changes
+  show: 2
+  place: before the proof from memory
+  note: '*Undo the change.* A bound in one direction often gives the other one too: a matrix that was changed can be changed
+    back.'
+  items:
+  - id: dev.lin.rank.products.falling-ranks/bounds-for-a-sum
+    marks: {purpose: rank-of-a-sum, capability: apply, about: [lin.rank.sum], needs: [], world: matrices, load: 1}
+    form: numbers
+    question: Let $A$ and $B$ be matrices with $10$ rows and $10$ columns over the real numbers. Let $A$ have rank $5$ and
+      $B$ rank $2$. We look at the rank of $A + B$, for all such $A$ and $B$.
+    rows:
+    - What is the smallest possible rank?
+    - What is the greatest possible rank?
+    answer:
+    - 3
+    - 7
+    explanation: The rank of the sum is at most $5 + 2 = 7$. Since $A = (A + B) + (-B)$, it is at least $5 - 2 = 3$. Both
+      occur, for example with matrices that have only zeros outside the diagonal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FallingRanks.lean
+      declaration: Arche.Drills.Items.FallingRanks.bounds_for_a_sum
+      scope: Over every field, for matrices with 10 rows and columns, A of rank 5 and B of rank 2, the least rank of A +
+        B is 3 and the greatest is 7. Both occur for matrices that have only zeros outside the diagonal.
+  - id: dev.lin.rank.products.falling-ranks/one-entry
+    marks: {purpose: rank-of-a-sum, capability: explain, about: [lin.rank.sum], needs: [], world: square matrices, load: 1,
+      belief: A small change of a matrix can destroy its rank completely.}
+    form: yesno
+    question: An invertible matrix over a field has $n \ge 2$ rows and $n$ columns. One changes a single entry. Can the
+      new matrix have rank $n - 2$?
+    answer: false
+    explanation: The change adds a matrix with one entry other than $0$, and this has rank $1$. So the rank falls by at
+      most $1$, and the new rank is $n$ or $n - 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FallingRanks.lean
+      declaration: Arche.Drills.Items.FallingRanks.one_entry
+      scope: Over every field and for every n ≥ 2, if one entry of an invertible matrix with n rows and columns is changed,
+        the new rank is n or n − 1, and so never n − 2. It is proved too that the change adds a matrix with one entry other
+        than 0, that this has rank 1, and that both ranks, n and n − 1, occur.

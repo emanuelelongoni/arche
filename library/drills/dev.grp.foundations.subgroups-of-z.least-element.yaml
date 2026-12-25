@@ -1,0 +1,237 @@
+owner: dev.grp.foundations.subgroups-of-z.least-element
+piles:
+- name: one-number
+  title: All multiples of one number
+  show: 2
+  place: after the proof by division
+  note: '*Differences decide.* The theorem speaks of any set of integers that contains $0$ and, with two numbers, their
+    difference. Such a set can be described in words that do not mention multiples at all.'
+  items:
+  - id: dev.grp.foundations.subgroups-of-z.least-element/hidden-multiples
+    marks: {purpose: hidden-multiples, capability: recognise, about: [grp.foundations.subgroups-of-z], needs: [], world: integers,
+      load: 2, belief: Every set that is made from multiples consists of the multiples of one number.}
+    form: choice
+    many: true
+    question: Which of these sets of integers consist of all multiples of one number?
+    options:
+    - all $x$ for which $6x$ is a multiple of $8$
+    - all $x$ for which $x^2$ is a multiple of $12$
+    - all $x$ that are multiples of $4$ or of $6$
+    - all sums $12a + 20b$ with integers $a, b \ge 0$
+    - all $x$ that leave the remainder $0$ or $3$ on division by $6$
+    notes:
+    - ''
+    - ''
+    - Is the difference of two such numbers always such a number?
+    - Look for a negative number.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: $6x$ is a multiple of $8$ exactly when $4$ divides $x$. And $x^2$ is a multiple of $12$ exactly when $2$
+      and $3$ divide $x$, that is, when $6$ does. The numbers with remainder $0$ or $3$ on division by $6$ are the multiples
+      of $3$. The third set contains $4$ and $6$ but not $2$. The fourth contains $12$ but not $-12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.hidden_multiples
+      scope: 'Options 0, 1 and 4 are proved to be the sets of all multiples of 4, 6 and 3, and options 2 and 3 not to be
+        the multiples of any one number, with the numbers named in the explanation. The criterion of the pile''s note is
+        proved too: a set of integers consists of all multiples of one number exactly when it contains 0 and all differences
+        of its elements.'
+  - id: dev.grp.foundations.subgroups-of-z.least-element/only-sums
+    marks: {purpose: closed-under-differences, capability: explain, about: [grp.foundations.subgroups-of-z.proof-least-positive-element],
+      needs: [], world: integers, load: 2, belief: It is enough that sums stay in the set.}
+    form: fault
+    question: 'Someone claims: *let $H$ be a set of integers that contains the sum of any two of its elements, and let it
+      have a positive element. Then $H$ consists of multiples of its least positive element.* Which is the first line that
+      does not follow?'
+    lines:
+    - Let $n$ be the least positive element of $H$.
+    - 'Let $m$ be in $H$. Divide: $m = qn + r$ with $0 \le r < n$.'
+    - Then $r = m - qn$ is in $H$.
+    - As $r$ is less than $n$, it is not positive. So $r = 0$, and $m$ is a multiple of $n$.
+    answer: 2
+    explanation: We know only that sums are in $H$. The number $-qn$ need not be in $H$, so nothing tells us that $m - qn$
+      is. The numbers $3, 5, 6, 8, 9, 10, 11, \ldots$ that are sums of threes and fives are an example. The least one is
+      $3$, and $5$ is not a multiple of it. If $H$ also contains the difference of any two of its elements, the line is
+      right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.only_sums
+      scope: For every set of integers that contains all sums of two elements and has a positive element, the lines 0, 1
+        and 3 are proved to follow; for the sums of threes and fives, line 2 and the claim are proved to fail; with all
+        differences in the set, line 2 is proved. That the line is therefore 'the first that does not follow' is the reading
+        of these facts.
+- name: divide-and-contain
+  title: From divisors to subgroups
+  show: 2
+  place: after the statement on divisors and subgroups
+  note: '*Which way round?* An intersection is smaller than the two subgroups that you began with, a sum is larger. A smaller
+    subgroup belongs to a larger number, except that $0$ belongs to the smallest one.'
+  items:
+  - id: dev.grp.foundations.subgroups-of-z.least-element/number-of-a-subgroup
+    marks: {purpose: number-of-a-subgroup, capability: apply, about: [grp.foundations.lattice-of-z], needs: [], world: integers,
+      load: 1, belief: The larger subgroup belongs to the larger number.}
+    form: numbers
+    question: Each of these is a subgroup of $\mathbb{Z}$, so it consists of the multiples of one number $n \ge 0$. Which
+      one?
+    rows:
+    - $9\mathbb{Z} \cap 15\mathbb{Z}$
+    - $9\mathbb{Z} + 15\mathbb{Z}$, all sums of a multiple of $9$ and a multiple of $15$
+    - all $x$ for which $10x$ lies in $4\mathbb{Z}$
+    - $0\mathbb{Z} + 7\mathbb{Z}$
+    - $0\mathbb{Z} \cap 7\mathbb{Z}$
+    answer:
+    - 45
+    - 3
+    - 2
+    - 7
+    - 0
+    explanation: The common multiples of $9$ and $15$ are the multiples of $45$. The sums belong to the greatest common
+      divisor $3$. That $10x$ is a multiple of $4$ means that $5x$ is even, so $x$ is even. Adding $0$ changes nothing,
+      and only $0$ is a multiple of $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.number_of_a_subgroup
+      scope: For each of the five sets it is proved that 45, 3, 2, 7 and 0 is the one number n ≥ 0 whose multiples it consists
+        of. The steps of the explanation are proved as well.
+  - id: dev.grp.foundations.subgroups-of-z.least-element/translate-containment
+    marks: {purpose: translate-containment, capability: recognise, about: [grp.foundations.lattice-of-z], needs: [], world: integers,
+      load: 2, belief: What contains an intersection must contain one of the two.}
+    form: choice
+    question: Let $a$, $b$ and $c$ be positive integers. Which condition is necessary and sufficient for $a\mathbb{Z} \cap
+      b\mathbb{Z} \subseteq c\mathbb{Z}$?
+    options:
+    - $c$ divides $\operatorname{lcm}(a, b)$.
+    - $c$ divides $a$ or $b$.
+    - $c$ divides $\gcd(a, b)$.
+    - $\operatorname{lcm}(a, b)$ divides $c$.
+    notes:
+    - ''
+    - Take $a = 4$, $b = 3$ and $c = 6$.
+    - This is the condition for $a\mathbb{Z} + b\mathbb{Z} \subseteq c\mathbb{Z}$.
+    - To contain is to divide. Which of the two is the larger subgroup here?
+    answer: 0
+    explanation: $a\mathbb{Z} \cap b\mathbb{Z}$ consists of the multiples of $\operatorname{lcm}(a, b)$. These are all multiples
+      of $c$ exactly when $c$ divides $\operatorname{lcm}(a, b)$. If $c$ divides $a$ or $b$, this is so, but $a = 4$, $b
+      = 3$, $c = 6$ shows that it is not necessary. That $c$ divides the greatest common divisor means that $a\mathbb{Z}
+      + b\mathbb{Z} \subseteq c\mathbb{Z}$. The last condition says that $c\mathbb{Z} \subseteq a\mathbb{Z} \cap b\mathbb{Z}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.translate_containment
+      scope: 'For all positive integers a, b, c the inclusion is proved to be equivalent to option 0, and none of the other
+        three conditions is equivalent to it: a = 4, b = 3, c = 6 refutes all three. What the notes and the explanation
+        say the other conditions mean is proved in general.'
+- name: one-more-coin
+  title: One more coin
+  show: 1
+  place: after several coins
+  note: '*Only one number counts.* What a set of integers generates depends only on the greatest common divisor. To see
+    what a new number adds, compare it with this number and not with all the old ones.'
+  items:
+  - id: dev.grp.foundations.subgroups-of-z.least-element/one-more-coin
+    marks: {purpose: add-a-generator, capability: apply, about: [grp.foundations.eg-generated-subgroups-of-z], needs: [],
+      world: integers, load: 2, belief: The smallest coin decides which amounts can be paid.}
+    form: choice
+    many: true
+    question: With coins of $12$ and $18$ units one can pay exactly the multiples of $6$, if change is given. For which
+      further coin can one then pay $2$ units, but not $1$ unit?
+    options:
+    - a coin of $8$ units
+    - a coin of $9$ units
+    - a coin of $10$ units
+    - a coin of $24$ units
+    - a coin of $25$ units
+    notes:
+    - ''
+    - All three coins are multiples of $3$.
+    - ''
+    - A multiple of $6$ was already possible.
+    - Pay with $25$ and get back $24 = 12 + 12$.
+    answer:
+    - 0
+    - 2
+    explanation: With a further coin of $c$ units one can pay the multiples of $\gcd(6, c)$. For $c = 8, 9, 10, 24, 25$
+      this is $2, 3, 2, 6, 1$. With $25$ one can pay $2$ units, but also $1 = 25 - 24$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.one_more_coin
+      scope: The amounts that can be paid are modelled as the sums of integer multiples of the coins. With a further coin
+        of c units they are proved to be the multiples of gcd(6, c), and each of the five options is decided, with the numbers
+        in the notes and the explanation.
+- name: in-other-groups
+  title: Exponents instead of elements
+  show: 2
+  place: after the theorem on few subgroups
+  note: '*Read the exponents.* If all powers of $g$ are different, a question about $\langle g \rangle$ is a question about
+    integers. If the powers of $g$ repeat, then $\langle g \rangle$ is finite, and exponents count only up to multiples
+    of the order of $g$.'
+  items:
+  - id: dev.grp.foundations.subgroups-of-z.least-element/which-are-g-to-the-six
+    marks: {purpose: exponents-in-an-infinite-cyclic-group, capability: apply, about: [grp.foundations.subgroups-of-infinite-cyclic],
+      needs: [], world: infinite, load: 2, belief: Two elements generate the subgroup of the product of their exponents.}
+    form: choice
+    many: true
+    question: Let $g$ be an element of infinite order. Which of these subgroups are equal to $\langle g^6 \rangle$?
+    options:
+    - $\langle g^{-6} \rangle$
+    - the subgroup generated by $g^{12}$ and $g^{18}$
+    - the subgroup generated by $g^2$ and $g^3$
+    - all $x$ in $\langle g \rangle$ with $x^2$ in $\langle g^{12} \rangle$
+    - $\langle g^6 \rangle \cap \langle g^9 \rangle$
+    notes:
+    - ''
+    - ''
+    - Look at $g^3 g^{-2}$.
+    - ''
+    - Is $g^6$ a power of $g^9$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'In the exponents: $-6$ has the same multiples as $6$, and $12$ and $18$ generate the multiples of $6$.
+      But $2$ and $3$ generate all integers. The number $2k$ is a multiple of $12$ exactly when $k$ is a multiple of $6$.
+      The common multiples of $6$ and $9$ are the multiples of $18$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.which_are_g_to_the_six
+      scope: For every group and every element g of infinite order it is proved that options 0, 1 and 3 are equal to the
+        subgroup generated by the sixth power of g, and that options 2 and 4 are not; these two are the whole of ⟨g⟩ and
+        the subgroup generated by the 18th power. The statements on exponents are proved too.
+  - id: dev.grp.foundations.subgroups-of-z.least-element/infinite-but-no-infinite-order
+    marks: {purpose: infinite-without-infinite-order, capability: apply, about: [grp.foundations.finitely-many-subgroups],
+      needs: [], world: infinite, load: 3, belief: In an infinite group the orders of the elements grow without bound.}
+    form: choice
+    many: true
+    question: An infinite group $G$ has no element of infinite order. What is sure to hold?
+    options:
+    - $G$ has infinitely many finite cyclic subgroups.
+    - There are elements of arbitrarily large order.
+    - $G$ has infinitely many subgroups.
+    - Every subgroup of $G$ other than $G$ is finite.
+    notes:
+    - ''
+    - Add infinite rows of residues modulo $2$ place by place.
+    - ''
+    - Take infinite rows of residues modulo $2$, and among them those that begin with $0$.
+    answer:
+    - 0
+    - 2
+    explanation: Every element lies in the finite subgroup that it generates. Finitely many finite subgroups cannot fill
+      an infinite group. So there are infinitely many finite cyclic subgroups, and $G$ has infinitely many subgroups. But
+      all infinite rows of residues modulo $2$, added place by place, form an infinite group in which every element except
+      the identity has order $2$. In this group the subgroup of all rows that begin with $0$ is infinite, and it is not
+      the whole group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LeastElement.lean
+      declaration: Arche.Drills.Items.LeastElement.infinite_but_no_infinite_order
+      scope: Options 0 and 2 are proved for every infinite group without an element of infinite order. Options 1 and 3 are
+        refuted by the group of all infinite rows of residues modulo 2, with the subgroup of the rows that begin with 0.

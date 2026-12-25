@@ -1,0 +1,46 @@
+id: top.built.false-hausdorff-quotient.witness
+kind: witness
+cluster: top-built
+status: draft
+title: The line modulo the rational numbers
+gist: If every class is dense, a nonempty open set of classes cannot leave any class out.
+body: |-
+  The real line is a Hausdorff space. On $\mathbb R$ let $x\sim x'$ if $x-x'$ is rational. Sums and negatives of rational numbers are rational, so this is an equivalence relation. Let $Y=\mathbb R/{\sim}$ with the quotient map $q$. There are at least two classes, because $\sqrt2\not\sim0$.
+
+  Let $V\subseteq Y$ be open and not empty. Then $q^{-1}(V)$ is open and not empty, so it contains an interval $(a,b)$ with $a<b$. Let $x\in\mathbb R$. There is a rational number $r$ with $a-x<r<b-x$. Then $x+r\in(a,b)$, and so $q(x)=q(x+r)\in V$. Hence $V=Y$. The only open sets of $Y$ are $\varnothing$ and $Y$. Two different points of $Y$ do not have disjoint open sets around them.
+
+  *Where the argument breaks*
+
+  Take disjoint open sets around two points $x$ and $y$ of $X$. Their images in $Y$ need not be disjoint, because a point of the first set may be glued to a point of the second. For a general quotient map the images need not even be open.
+
+  *What is true*
+
+  If a finite group acts on a Hausdorff space by homeomorphisms, the space of orbits is a Hausdorff space, by [[top.built.orbit-space]] (c). Here the infinite group $\mathbb Q$ acts by shifts.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.built.false-hausdorff-quotient
+requires:
+- atom: top.built.false-hausdorff-quotient
+  capability: read
+  reason: Find a gluing in which each class comes close to every point.
+- atom: top.built.orbit-space
+  capability: state
+  reason: Know which quotients by groups separate points.
+- atom: ana.line.dense
+  capability: apply
+  reason: Every interval contains a rational number.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/RationalShifts.lean
+  declaration: Arche.Lessons.First.W4Topology.RationalShifts.false_hausdorff_quotient
+  scope: The claim that quotients of Hausdorff spaces are Hausdorff spaces is false, by the line modulo rational
+    differences. As in the prose, the classes of √2 and 0 differ, every nonempty open set of classes is everything
+    (open_eq_univ, isOpen_iff), and no two points can be separated; images_meet proves that the images of any two
+    nonempty open sets of the line meet. That the line is a Hausdorff space is taken from Mathlib. The closing remark
+    on finite groups is cited and not repeated here.

@@ -184,7 +184,6 @@ What sets supply, and which categories supply it.
 2. **Which laws of exponents survive?** 8 atoms.
    - *Needs, traced:* [What does it take to name a function?](#functions-objects) · [What is an end of a category?](#uniqueness) · [What does a product look like in twelve places?](#uniqueness) · [How does one calculate with products that nobody has built?](#uniqueness)
 3. **Which spaces have function spaces?** *(bridge)* 11 atoms.
-   - *Needs, traced:* [What topology does a construction deserve?](topology.md#gluing-spaces)
    - Joins: [When do the maps between two spaces form a space?](topology.md#function-spaces)
 4. **Why does one diagonal argument prove so much?** *(bridge)* 6 atoms.
    - *Needs, traced:* [What does it take to name a function?](#functions-objects)
@@ -218,7 +217,6 @@ What sets supply, and which categories supply it.
 ### Can a group be made of something other than elements?
 
 1. **What is a group inside a category?** 9 atoms.
-   - *Needs, traced:* [What topology does a construction deserve?](topology.md#gluing-spaces)
 2. **What do groups inside groups turn out to be?** 4 atoms.
    - *Needs, traced:* [What does a product receive, and what does it send?](groups.md#direct) · [What happens when two compositions share a unit?](topology.md#interchange) · [What is a group inside a category?](#internal)
 

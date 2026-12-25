@@ -1,0 +1,107 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: In K^4 the subspaces of all (x, y, 0, 0) and of all (0, 0, z, w) have dimension 2 and intersection {0}. Two different planes through 0 in K^3 meet
+    in a line. Two subspaces of dimension 7 in a space of dimension 10 have an intersection of dimension at least 4, and 4 occurs.
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim1.lean
+    declaration: Arche.Developments.ForcedToShare.Claim1.certificate
+    scope: All parts of the claim, over every field K. The two planes in K^4 are given as the sets of all (x, y, 0, 0) and of all (0, 0, z, w). The statement
+      about dimension 10 holds for every space of that dimension, and in each of them the value 4 is reached.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The pause on k subspaces
+  claim: Let V have dimension n and let H_1, ..., H_k be subspaces of dimension n - 1. Then their intersection has dimension at least n - k. So k homogeneous
+    linear equations in n > k unknowns have a solution other than 0.
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim2.lean
+    declaration: Arche.Developments.ForcedToShare.Claim2.certificate
+    scope: All parts of the claim, over every field, for every n and k; that the dimension is at least n - k is written as n <= dimension + k. The equations
+      may also have only zero coefficients. It is also proved that the solutions of one equation whose coefficients are not all 0 have dimension n - 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"What is left without W"'
+  claim: In a space V of finite dimension every complement C of a subspace W has dimension dim V - dim W = dim (V/W). A subspace can have more than one
+    complement (example in K^2).
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim3.lean
+    declaration: Arche.Developments.ForcedToShare.Claim3.certificate
+    scope: All parts of the claim, over every field. The example is the line of all (x, 0) in K^2, with the lines spanned by (0, 1) and by (1, 1) as two
+      different complements. That a complement exists is not part of the statement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Three subspaces"'
+  claim: 'For the three lines spanned by (1,0), (0,1), (1,1) in K^2 and for the three axes in K^3: all three have dimension 1, all intersections of two
+    or three of them have dimension 0, and the sums have dimension 2 and 3. So no function of the dimensions of three subspaces and of their four intersections
+    gives the dimension of the sum. With the first three lines, W lies in U + V while W meets U and V only in 0, so W ∩ (U + V) is not (W ∩ U) + (W ∩ V).'
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim4.lean
+    declaration: Arche.Developments.ForcedToShare.Claim4.certificate
+    scope: All parts of the claim, over every field. That no function of the seven dimensions gives the dimension of the sum is proved already for the subspaces
+      of the spaces K^n over one fixed field.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Dimension without a single vector": sets'
+  claim: For a finite set with n elements every chain of subsets, each strictly contained in the next, has length at most n, and length n occurs.
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim5.lean
+    declaration: Arche.Developments.ForcedToShare.Claim5.certificate
+    scope: 'All parts of the claim, for the subsets of any finite set S with n elements: no chain is longer than n, and there is one of length n.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Two drummers"
+  claim: 'Let U be the space of the real sequences with a_(n+4) = a_n and W the space of those with a_(n+6) = a_n. dim U = 4, dim W = 6, U ∩ W is the space
+    of the sequences with a_(n+2) = a_n and has dimension 2, dim (U + W) = 8. There are different a in U and b in W that agree in the first 7 entries. If
+    a in U and b in W agree in the first 8 entries, they are equal. In general, for p, q >= 1 with greatest common divisor d: a sequence of period p and
+    one of period q that agree in the first p + q - d entries are equal, and p + q - d - 1 entries are not always enough.'
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim6.lean
+    declaration: Arche.Developments.ForcedToShare.Claim6.certificate
+    scope: 'All parts of the claim, also the general one: for all p, q >= 1 the first p + q - d entries are enough, for real sequences and for sequences
+      with values in any set, and p + q - d - 1 entries are not enough for any p and q. The examples that show the last point are real sequences; they are
+      proved to exist by a count of dimensions and are not written down.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Two polynomials without a common factor"
+  claim: Let f, g be polynomials of degree m >= 1 and n >= 1 over a field such that no polynomial of degree at least 1 divides both. Then there is exactly
+    one pair a, b with a f + b g = 1, a = 0 or deg a < n, and b = 0 or deg b < m. A polynomial divisible by f and by g is divisible by f g.
+  lean:
+    path: lean/Arche/Developments/ForcedToShare/Claim7.lean
+    declaration: Arche.Developments.ForcedToShare.Claim7.certificate
+    scope: All parts of the claim, over every field. The pair is found by division with remainder, and not by the count of dimensions that the reading uses.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

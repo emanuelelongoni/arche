@@ -1,0 +1,238 @@
+owner: dev.ana.line.supremum.the-missing-border
+piles:
+- name: border
+  title: Where is the border?
+  show: 2
+  place: after "And the upper crowd has no first"
+  note: '*A bound, and the least one.* First find any upper bound. Then ask whether a smaller one would do as well. And
+    watch from which numbers you may choose it.'
+  items:
+  - id: dev.ana.line.supremum.the-missing-border/next-fraction
+    marks: {purpose: step-towards-border, capability: apply, about: [ana.line.false-rational-supremum], needs: [], world: fractions,
+      load: 1, belief: A step towards the border must cross it at some time.}
+    form: numbers
+    question: For a positive fraction $r$ let $r' = \dfrac{2r + 2}{r + 2}$. Begin with $r = \tfrac{17}{12}$, and write $r'$
+      in lowest terms as $\tfrac pq$. What are $p$, $q$ and $p^2 - 2q^2$?
+    rows:
+    - $p$ is
+    - $q$ is
+    - $p^2 - 2q^2$ is
+    answer:
+    - 58
+    - 41
+    - 2
+    explanation: $r' = \frac{34 + 24}{17 + 24} = \frac{58}{41}$, and $58^2 - 2 \cdot 41^2 = 3364 - 3362 = 2$. Since $17^2
+      - 2 \cdot 12^2 = 1$ is positive too, both fractions have a square above $2$. But $\tfrac{58}{41}$ is smaller than
+      $\tfrac{17}{12}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.next_fraction
+      scope: Whatever fraction p/q in lowest terms follows 17/12, p is 58, q is 41 and p² − 2q² is 2. Also 17² − 2·12² =
+        1, both fractions have a square above 2, and 58/41 is smaller than 17/12.
+  - id: dev.ana.line.supremum.the-missing-border/least-among-fractions
+    marks: {purpose: find-least-bound, capability: recognise, about: [ana.line.supremum, ana.line.false-rational-supremum],
+      needs: [], world: fractions, load: 2, belief: 'If a set has no last element, it has no least upper bound.'}
+    form: choice
+    many: true
+    question: Which of these sets of fractions have a least upper bound *among the fractions*?
+    options:
+    - All fractions $x > 0$ with $x^2 < 4$
+    - All fractions $x > 0$ with $x^2 < 3$
+    - All $1 - \tfrac1n$ with $n = 1, 2, 3, \dots$
+    - All fractions $x > 0$ with $x^2 < 2$ and $x < \tfrac75$
+    notes:
+    - ''
+    - Is there a fraction with the square $3$?
+    - ''
+    - Which of the two conditions is the stronger one?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The least upper bounds are $2$, $1$ and $\tfrac75$. For the last set note that $\left(\tfrac75\right)^2
+      = \tfrac{49}{25} < 2$. So the condition $x < \tfrac75$ alone decides. The second set has fractions as upper bounds,
+      for example $2$. But no fraction has the square $3$. A positive fraction whose square is less than $3$ is no upper
+      bound, because the set contains a larger one. And below each positive fraction whose square is more than $3$ there
+      is another such fraction, which is an upper bound too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.least_among_fractions
+      scope: 'Among the fractions the first, the third and the fourth set have the least upper bounds 2, 1 and 7/5, and
+        the second set has none. The reasons are proved too: in the last set the condition x < 7/5 alone decides, no fraction
+        has the square 3, the upper bounds of the second set are exactly the positive fractions whose square is more than
+        3, and below each of these there is another one.'
+- name: demand
+  title: The two promises
+  show: 2
+  place: after "We shall need this move again"
+  note: '*Nothing above it, and no smaller bound.* A least upper bound promises both. Ask of each step of a proof which
+    of the two it uses, and where the bound itself came from.'
+  items:
+  - id: dev.ana.line.supremum.the-missing-border/first-line-that-fails
+    marks: {purpose: where-the-demand-enters, capability: explain, about: [ana.line.square-root, ana.line.false-rational-supremum],
+      needs: [], world: fractions, load: 2, belief: The calculation is what fails among the fractions.}
+    form: fault
+    question: Suppose that *number* means *fraction*. Which is the first line that does not follow?
+    lines:
+    - Let $S$ be the set of all numbers $x > 0$ with $x^2 < 2$. It contains $1$, and $2$ is an upper bound.
+    - So $S$ has a least upper bound $s$, and $s \ge 1$.
+    - If $s^2 < 2$, then $\tfrac{2s + 2}{s + 2}$ is in $S$ and larger than $s$, a contradiction.
+    - If $s^2 > 2$, then $\tfrac{2s + 2}{s + 2}$ is an upper bound of $S$ and smaller than $s$, a contradiction.
+    - Hence $s^2 = 2$.
+    answer: 1
+    explanation: Among the fractions $S$ is not empty and has an upper bound, but it has no *least* one. The third and the
+      fourth line would be right for every positive fraction $s$, and $s \ge 1$ since $1$ is in $S$. They show that no fraction
+      can be the least upper bound. In the real numbers the second line is what is demanded, and all the others hold there
+      too.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.first_line_that_fails
+      scope: Among the fractions the first line holds, and the second fails, because S has no least upper bound. The third
+        and the fourth line hold for every positive s in every ordered field, and a number s with s² < 2 or s² > 2 is not
+        the least upper bound; so the last line follows from the lines before it. Among the real numbers the second line
+        holds as well.
+  - id: dev.ana.line.supremum.the-missing-border/crowded-below
+    marks: {purpose: find-least-bound, capability: explain, about: [ana.line.supremum], needs: [], world: real line, load: 1,
+      belief: A least upper bound is always approached by other elements.}
+    form: yesno
+    question: The set $S$ of real numbers has the least upper bound $5$. Must $S$ contain a number $x$ with $4.9 < x < 5$?
+    answer: false
+    explanation: Take $S = \{1, 5\}$. Its least upper bound is $5$. Since $4.9$ is not an upper bound, some $x$ in $S$ satisfies
+      $4.9 < x \le 5$. But this $x$ may be $5$ itself. If $5$ is *not* in $S$, the answer is yes.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.crowded_below
+      scope: The set of the two numbers 1 and 5 has the least upper bound 5 and contains no x with 4.9 < x < 5. Every set
+        with the least upper bound 5 contains an x with 4.9 < x ≤ 5, and if 5 is not in the set, one with 4.9 < x < 5.
+- name: follows
+  title: What follows, and what does not
+  show: 5
+  place: after "And we know that there is none"
+  note: '*First: is there one?* A limit, a common point, a fraction in between. For each, ask what promises that it exists.
+    Only then ask where it is.'
+  items:
+  - id: dev.ana.line.supremum.the-missing-border/squaring-again
+    marks: {purpose: limit-exists-first, capability: explain, about: [ana.line.monotone, ana.line.eg-nested-root], needs: [],
+      world: real line, load: 2, belief: A solution of the equation for the limit is the limit.}
+    form: choice
+    many: true
+    question: A sequence begins with a number $x_1$, and each further term is the square of the one before. If it converges
+      to $s$, then $s = s^2$, so $s$ is $0$ or $1$. Which statements are true?
+    options:
+    - For $x_1 = \tfrac12$ it converges to $0$.
+    - For $x_1 = \tfrac{99}{100}$ it converges to $1$.
+    - For $x_1 = 2$ it converges to $1$.
+    - For $x_1 = 1$ it converges to $1$.
+    notes:
+    - ''
+    - Is the next term larger or smaller?
+    - Write down the first four terms.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: For $0 < x < 1$ we have $0 < x^2 < x$. So from $\tfrac{99}{100}$ on the sequence falls and is never below
+      $0$. It has a limit, and this is less than $1$, so it is $0$. From $2$ on we get $2, 4, 16, 256, \dots$ These numbers
+      have no upper bound, and there is no limit, although the equation has solutions.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.squaring_again
+      scope: For every such sequence a limit is 0 or 1. From 1/2 and from 99/100 it converges to 0, from 1 to 1, and from
+        2 on it has no upper bound and no limit. From any number between 0 and 1 on the sequence falls and stays positive.
+  - id: dev.ana.line.supremum.the-missing-border/rising-below-five
+    marks: {purpose: limit-exists-first, capability: apply, about: [ana.line.monotone], needs: [], world: real line, load: 1,
+      belief: The limit of numbers less than $5$ is less than $5$.}
+    form: choice
+    question: The real numbers $x_1 \le x_2 \le x_3 \le \cdots$ are all less than $5$. What can one say?
+    options:
+    - It converges to $5$.
+    - It converges to a number less than $5$.
+    - It converges to a number that is at most $5$.
+    - It need not converge.
+    notes:
+    - Try $1, 1, 1, \dots$
+    - Try $5 - \tfrac1n$.
+    - ''
+    - It rises, and it has an upper bound.
+    answer: 2
+    explanation: The sequence rises and has an upper bound, so it converges to its least upper bound. As $5$ is *an* upper
+      bound, the least one is at most $5$. It can be smaller, as for $1, 1, 1, \dots$, and it can be $5$, as for $5 - \tfrac1n$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.rising_below_five
+      scope: Every such sequence converges to its least upper bound, and this is at most 5. The sequence 1, 1, 1, … refutes
+        the first statement, the numbers 5 − 1/n refute the second, and no such sequence fails to converge.
+  - id: dev.ana.line.supremum.the-missing-border/which-nests
+    marks: {purpose: common-point, capability: recognise, about: [ana.line.nested, ana.line.false-nested-open, ana.line.archimedean],
+      needs: [], world: real line, load: 2, belief: Intervals without their ends never have a common point.}
+    form: choice
+    many: true
+    question: For $n = 1, 2, 3, \dots$ consider sets of real numbers, each inside the one before. In which cases does some
+      real number lie in all of them?
+    options:
+    - All $x$ with $0 \le x \le \tfrac1n$
+    - All $x$ with $1 < x < 1 + \tfrac1n$
+    - All $x$ with $x \ge n$
+    - All $x$ with $-\tfrac1n < x < \tfrac1n$
+    notes:
+    - ''
+    - How far would a common number be from $1$?
+    - A common number would be very large.
+    - Try $0$.
+    answer:
+    - 0
+    - 3
+    explanation: In the first and in the last case this number is $0$. In the second a common number would be larger than
+      $1$, and its distance from $1$ would be smaller than every $\tfrac1n$. In the third it would be larger than every
+      natural number. For intervals $[a_n, b_n]$ with their ends, each inside the one before, there is always a common number.
+      The last case shows that without the ends there may still be a common number.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.which_nests
+      scope: In all four cases each set lies inside the one before. In the first and the last case 0 is the only number
+        in all of them, and in the other two cases there is none. Closed intervals from a to b with a ≤ b, each inside the
+        one before, always have a common number.
+  - id: dev.ana.line.supremum.the-missing-border/ruler-fine-enough
+    marks: {purpose: fractions-everywhere, capability: apply, about: [ana.line.dense], needs: [], world: real line, load: 2,
+      belief: 'If the ruler is coarser than the gap, no mark falls into it.'}
+    form: numbers
+    question: Look for fractions strictly between $0.30$ and $0.31$. A ruler with marks at all multiples of $\tfrac1n$ is
+      certain to have one there if $\tfrac1n < 0.01$. What is the smallest $n$ with $\tfrac1n < 0.01$? And what is the smallest
+      denominator $q$ of any fraction strictly between $0.30$ and $0.31$?
+    rows:
+    - smallest $n$ with $\tfrac1n < 0.01$
+    - smallest denominator $q$
+    answer:
+    - 101
+    - 13
+    explanation: $\tfrac1n < \tfrac1{100}$ holds from $n = 101$ on. But $\tfrac4{13} = 0.307\dots$ lies between them already.
+      For $q \le 12$ no multiple of $\tfrac1q$ does. So $\tfrac1n < 0.01$ is enough, but not necessary.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.ruler_fine_enough
+      scope: The smallest n with 1/n < 0.01 is 101, and the smallest denominator of a fraction strictly between 0.30 and
+        0.31 is 13. For any two numbers x < y the ruler has a mark strictly between them if 1/n < y − x. The fraction 4/13
+        lies between 0.30 and 0.31 although 1/13 is not less than 0.01.
+  - id: dev.ana.line.supremum.the-missing-border/known-from-below
+    marks: {purpose: fractions-everywhere, capability: explain, about: [ana.line.dense], needs: [], world: real line, load: 1,
+      belief: Fractions cannot decide about numbers that are not fractions.}
+    form: yesno
+    question: Let $x$ and $y$ be real numbers. Every fraction that is smaller than $x$ is also smaller than $y$. Does it
+      follow that $x \le y$?
+    answer: true
+    explanation: If $y < x$, there would be a fraction $r$ with $y < r < x$. It is smaller than $x$, but not smaller than
+      $y$. So $x \le y$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MissingBorder.lean
+      declaration: Arche.Drills.Items.MissingBorder.known_from_below
+      scope: 'For all real numbers x and y: if every fraction smaller than x is also smaller than y, then x ≤ y. If y <
+        x, there is a fraction r with y < r < x, which is smaller than x and not smaller than y.'

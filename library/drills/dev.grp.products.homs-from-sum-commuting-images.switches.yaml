@@ -1,0 +1,203 @@
+owner: dev.grp.products.homs-from-sum-commuting-images.switches
+piles:
+- name: finitely-many
+  title: Finitely many places
+  show: 1
+  place: after the subgroup that the factors generate
+  note: '*The entries may be as large as you like.* What counts for the direct sum is only at how many places the entry
+    differs from the identity. To test a sequence, look for a place after which nothing happens any more.'
+  items:
+  - id: dev.grp.products.homs-from-sum-commuting-images.switches/finitely-many-entries
+    marks: {purpose: finitely-many-entries, capability: recognise, about: [grp.products.homs-from-sum-commuting-images],
+      needs: [], world: sequences, load: 1, belief: Entries that grow large are not allowed.}
+    form: choice
+    many: true
+    question: All sequences $(x_1, x_2, x_3, \ldots)$ of integers form a group under addition in each place. Let $W$ be
+      its subgroup of the sequences in which only finitely many entries differ from $0$. Which of these sequences lie in
+      $W$?
+    options:
+    - $x_i = i$ for $i \le 100$, and $x_i = 0$ for $i > 100$
+    - $x_i = 1$ if $i$ is a prime, and $x_i = 0$ if not
+    - $x_i = i$ if $i$ divides $12$, and $x_i = 0$ if not
+    - $x_i$ is the remainder of $12$ on division by $i$
+    - $x_i = 0$ for all $i$
+    notes:
+    - ''
+    - How many primes are there?
+    - ''
+    - What is the remainder on division by $100$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The first has a hundred entries that differ from $0$, the third has six, for the divisors $1, 2, 3, 4,
+      6, 12$, and the last has none. In the second there are infinitely many ones. In the fourth, $x_i = 12$ for every $i
+      > 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Switches.lean
+      declaration: Arche.Drills.Items.Switches.finitely_many_entries
+      scope: 'Proves for the five sequences of integers, with the places 1, 2, 3, ..., which have only finitely many entries
+        different from 0: the first, the third and the fifth. The first has exactly 100 such entries, the third has them
+        exactly at the places 1, 2, 3, 4, 6 and 12, the second is 1 at infinitely many places, and in the fourth every entry
+        after the twelfth is 12.'
+- name: landing
+  title: Into the direct sum
+  show: 1
+  place: after what the product receives
+  note: '*For each element by itself.* To land in the direct sum, each element $k$ needs a place after which its entries
+    are the identity. The place may depend on $k$. It need not be the same for all elements.'
+  items:
+  - id: dev.grp.products.homs-from-sum-commuting-images.switches/landing-in-the-sum
+    marks: {purpose: landing-in-the-sum, capability: recognise, about: [grp.products.product-universal-property-family],
+      needs: [], world: several, load: 3, belief: There must be one place after which all entries of all elements vanish.}
+    form: choice
+    many: true
+    question: Each line gives a homomorphism $\alpha_i$ from a group $K$ to a group $G_i$, for $i = 1, 2, 3, \ldots$, all
+      under addition. In which cases is it true that for every $k$ in $K$ only finitely many of the $\alpha_i(k)$ differ
+      from $0$?
+    options:
+    - $K = \mathbb{Z}$, and $\alpha_i(k)$ is $k$ modulo $i$
+    - $K$ consists of the polynomials with integer coefficients, and $\alpha_i(f)$ is the coefficient of $X^i$ in $f$
+    - $K = \mathbb{Z}$, with $\alpha_i(k) = k$ for $i \le 10$ and $\alpha_i(k) = 0$ for $i > 10$
+    - $K = \mathbb{Z}$, and $\alpha_i(k) = ik$
+    - $K$ consists of the rational numbers, where two numbers count as the same if their difference is a whole number, and
+      $\alpha_i(x) = i!\,x$ in the same group
+    notes:
+    - Take $k = 1$.
+    - ''
+    - ''
+    - Take $k = 1$.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: A polynomial of degree $d$ has the coefficient $0$ at $X^i$ for $i > d$. In the third line only the first
+      ten entries can differ from $0$. In the last, let $x$ have the denominator $n$. For $i \ge n$ the number $i! = 1 \cdot
+      2 \cdots i$ is a multiple of $n$, so $i!\,x$ is a whole number. In the first line $k = 1$ gives $1$ for every $i \ge
+      2$, and in the fourth it gives $i$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Switches.lean
+      declaration: Arche.Drills.Items.Switches.landing_in_the_sum
+      scope: 'Proves for the five families of homomorphisms, each written as it stands in the drill, whether every element
+        of K has only finitely many images different from 0: yes in the second, the third and the fifth, no in the first
+        and the fourth, where k = 1 has infinitely many. The reasons of the explanation are proved too, and that in the
+        second and the fifth line no single place serves all elements.'
+- name: families
+  title: Which families come from one map
+  show: 1
+  place: after the example in the permutations of three things
+  note: '*Only different places must commute.* The images of $G_i$ and $G_j$ must commute with each other for $i \neq j$.
+    How many places there are does not matter.'
+  items:
+  - id: dev.grp.products.homs-from-sum-commuting-images.switches/families-that-join
+    marks: {purpose: families-that-join, capability: recognise, about: [grp.products.homs-from-sum-commuting-images], needs: [],
+      world: S3, load: 2, belief: Every single image must be abelian.}
+    form: choice
+    many: true
+    question: 'For $i = 1, 2, 3, \ldots$ let $\varphi_i : G_i \to S_3$ be a homomorphism to the group of the permutations
+      of three things. Let $W$ consist of the sequences $(g_1, g_2, \ldots)$ with $g_i$ in $G_i$, in which only finitely
+      many entries differ from $e$. An element $g$ of $G_i$ stands for the sequence with $g$ at place $i$ and $e$ at all
+      others. In which cases is there a homomorphism from $W$ to $S_3$ that agrees with $\varphi_i$ on $G_i$ for every $i$?'
+    options:
+    - Each $G_i$ has two elements, and $\varphi_i$ sends the generator to $(1\,2)$.
+    - Each $G_i$ has two elements, $\varphi_1$ sends the generator to $(1\,2)$, $\varphi_2$ sends it to $(1\,3)$, and all
+      others send it to $e$.
+    - Each $G_i$ is the group of the integers, and $\varphi_i(k) = (1\,2\,3)^{ik}$.
+    - Each $G_i$ is $S_3$, $\varphi_1$ is the identity map, and all others send everything to $e$.
+    - Each $G_i$ is $S_3$, $\varphi_1$ and $\varphi_2$ are the identity map, and all others send everything to $e$.
+    notes:
+    - ''
+    - Do $(1\,2)$ and $(1\,3)$ commute?
+    - ''
+    - ''
+    - Is $S_3$ abelian?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: There is one exactly when for $i \neq j$ every element of the image of $\varphi_i$ commutes with every
+      element of the image of $\varphi_j$. In the first line all images are $\lbrace e, (1\,2) \rbrace$. In the third they
+      lie in the group of the powers of $(1\,2\,3)$. In the fourth only one image has more than one element, and $e$ commutes
+      with everything. But $(1\,2)$ and $(1\,3)$ do not commute, and in the last line two images are all of $S_3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Switches.lean
+      declaration: Arche.Drills.Items.Switches.families_that_join
+      scope: Proves for all groups G_i and K that a family of homomorphisms comes from one homomorphism out of the direct
+        sum exactly when the images for different places commute, and from this decides the five lines. In the first two
+        the G_i are any groups with two elements. In the third the G_i are the integers written as a product. Families as
+        in the first three lines exist.
+- name: unseen
+  title: What the single places do not see
+  show: 1
+  place: after the map that is trivial on every factor
+  note: '*Generated or not.* A homomorphism is known on everything that the known elements generate. Outside of this there
+    may be freedom. First ask whether there is anything outside.'
+  items:
+  - id: dev.grp.products.homs-from-sum-commuting-images.switches/no-freedom-left
+    marks: {purpose: maps-that-vanish-on-the-factors, capability: recognise, about: [grp.products.false-map-out-of-product-determined-by-factors],
+      needs: [], world: sequences, load: 2, belief: A homomorphism out of a product is known from the factors.}
+    form: choice
+    many: true
+    question: Let $P$ be the group of all sequences $(g_1, g_2, \ldots)$ with $g_i$ in a group $G_i$, multiplied place by
+      place. An element $g$ of $G_i$ stands for the sequence with $g$ at place $i$ and $e$ at all others. For which groups
+      $G_i$ is it true that a homomorphism from $P$ to any group is trivial as soon as it is trivial on every single $G_i$?
+    options:
+    - Every $G_i$ has two elements.
+    - $G_i$ has two elements if $i$ divides $100$, and one element if not.
+    - $G_i$ has two elements if $i$ is a prime, and one element if not.
+    - $G_i$ is the group of the integers for $i \le 5$, and it has one element for $i > 5$.
+    - $G_i$ has $i$ elements for every $i$.
+    notes:
+    - ''
+    - ''
+    - How many primes are there?
+    - ''
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The groups $G_i$ generate the subgroup $W$ of the sequences with only finitely many entries different from
+      $e$. It is normal in $P$. If $W = P$, a homomorphism that is trivial on every $G_i$ is trivial. If $W \neq P$, the
+      map $P \to P/W$ is trivial on every $G_i$, but not on $P$. And $W = P$ exactly when only finitely many of the $G_i$
+      have more than one element. The number $100$ has only finitely many divisors, but there are infinitely many primes.
+      In the last line all $G_i$ except $G_1$ have more than one element.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Switches.lean
+      declaration: Arche.Drills.Items.Switches.no_freedom_left
+      scope: 'Proves for all groups G_i that every homomorphism from the group of all sequences to any group that is trivial
+        on each G_i is trivial, exactly when only finitely many of the G_i have more than one element, and then the five
+        lines for all groups of the sizes named. The steps of the explanation are proved: the G_i generate W, W is normal,
+        the map to P/W is trivial on each G_i, and W = P exactly when only finitely many G_i have more than one element.'
+- name: long-run
+  title: What finitely many places cannot change
+  show: 1
+  place: at the end, after the elements of the quotient
+  note: '*Work with any member of the coset.* Two sequences that differ in finitely many places count as the same here.
+    To compare two maps, ask at how many places their results can differ.'
+  items:
+  - id: dev.grp.products.homs-from-sum-commuting-images.switches/shift-the-row
+    marks: {purpose: what-finitely-many-places-cannot-change, capability: apply, about: [grp.cosets.quotient-group], needs: [],
+      world: sequences, load: 3, belief: What is lost in the group is lost in the quotient.}
+    form: yesno
+    question: Let $P$ be the group of all sequences of residues modulo $2$, added place by place, and $W$ its subgroup of
+      the sequences with only finitely many ones. Deleting the first entry, $(x_1, x_2, x_3, \ldots) \mapsto (x_2, x_3,
+      x_4, \ldots)$, is a homomorphism from $P$ to $P$ that carries $W$ into $W$. So it gives a homomorphism from $P/W$
+      to $P/W$. Is this an isomorphism?
+    answer: true
+    explanation: On $P$ the map is not injective, since the first entry is lost. But in $P/W$ a single place does not matter.
+      Putting a $0$ in front of a sequence also carries $W$ into $W$. If one first puts $0$ in front and then deletes the
+      first entry, the sequence is as before. If one first deletes $x_1$ and then puts $0$ in front, at most the first place
+      has changed. So the two maps on $P/W$ undo each other.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Switches.lean
+      declaration: Arche.Drills.Items.Switches.shift_the_row
+      scope: Proves that deleting the first entry carries W into W and that the homomorphism that it gives from P/W to P/W
+        is bijective. On P it is not injective. Putting a 0 in front also carries W into W, and the two maps on P/W undo
+        each other, as the explanation says.

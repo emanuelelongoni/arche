@@ -1,0 +1,47 @@
+id: nt.whole.number-field
+kind: definition
+cluster: nt-whole
+status: draft
+title: Number fields and their whole numbers
+gist: In a field of finite degree over the rationals the algebraic integers play the part that the integers play
+  among the rational numbers.
+body: |-
+  A *number field* is a field $K$ with $\mathbb Q\subseteq K\subseteq\mathbb C$ whose degree $n=[K:\mathbb Q]$ is finite. So $K$ has a basis $b_1,\ldots,b_n$, and each of its elements is $x_1b_1+\cdots+x_nb_n$ with exactly one list of rational numbers $x_1,\ldots,x_n$.
+
+  *The ring of integers*
+
+  The *ring of integers* of $K$ is the set $\mathcal O_K$ of all elements of $K$ that are algebraic integers. An algebraic integer is a root of a polynomial with integer coefficients and leading coefficient $1$ [[grp.chars.integers]]. By part (b) of that theorem sums and products of elements of $\mathcal O_K$ lie in $\mathcal O_K$. It contains $0$, $1$ and $-1$, so it is a ring. By part (c)
+  $$\mathcal O_K\cap\mathbb Q=\mathbb Z,$$
+  and in particular $\mathcal O_{\mathbb Q}=\mathbb Z$. So the ordinary integers are exactly the rational numbers that are whole in this sense, and calling the others whole does no harm to them.
+
+  The elements of $\mathcal O_K$ are called the *integers of $K$*, or its *whole numbers*. One also says that they are *integral over $\mathbb Z$*. All these words mean the same.
+
+  *Why the leading coefficient must be 1*
+
+  Every element of $K$ is a root of some polynomial with integer coefficients that is not zero. For $\frac23$ take $3X-2$. If one solves an equation for the highest power of its root, one has to divide by the leading coefficient. If it is $1$, the equation writes a power $\alpha^m$ as a combination of lower powers with integer coefficients, and nothing has to be divided.
+
+  *Examples*
+
+  The number $\frac{1+\sqrt5}2$ is an algebraic integer, because it is a root of $X^2-X-1$. So it lies in $\mathcal O_K$ for $K=\mathbb Q(\sqrt5)$, although it is written with a denominator. The field $\mathbb C$ is not a number field, because its degree over $\mathbb Q$ is not finite.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.integers
+  capability: read
+  reason: Know which complex numbers are called algebraic integers.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Know what the degree of an extension is.
+relations:
+- relation: specialises
+  target: ring.comm.integral-closure
+  reason: The ring of integers of a number field is the integral closure of the ring of integers in that field.
+parts:
+- id: the-ring-of-integers
+  title: The ring of integers
+- id: why-the-leading-coefficient-must-be-1
+  title: Why the leading coefficient must be 1
+- id: examples
+  title: Examples

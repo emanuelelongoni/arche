@@ -1,0 +1,29 @@
+id: top.filters.unordered-sums
+kind: statement
+cluster: top-filters
+status: draft
+title: Sums without an order
+gist: A sum over any index set makes sense as a limit over finite parts, and it exists only if the absolute values
+  have a finite sum.
+body: |-
+  Let $(a_i)_{i\in I}$ be a family of real numbers. The finite subsets of $I$, ordered by inclusion, form a directed set. For such a set $E$ let $s_E=\sum_{i\in E}a_i$. If the net $(s_E)$ converges to $s$, one calls $s$ the *unordered sum* of the family. There is at most one such number, because the line is a Hausdorff space.
+
+  (a) Let all $a_i\ge0$. The net converges if and only if the numbers $s_E$ have an upper bound, and then the limit is their least upper bound.
+
+  (b) In general the net converges if and only if the finite sums $\sum_{i\in E}|a_i|$ have an upper bound.
+
+  (c) If the net converges, then $a_i\ne0$ for at most countably many $i$.
+
+  (d) Let $I=\{1,2,3,\dots\}$. The net converges to $s$ if and only if the series $\sum a_n$ converges absolutely and has the sum $s$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.net.limits
+  capability: read
+  reason: The sum is the limit of a net of real numbers.
+relations:
+- relation: generalises
+  target: ana.series.rearrangement
+  reason: For real series. A limit over finite parts does not see the order of the terms.

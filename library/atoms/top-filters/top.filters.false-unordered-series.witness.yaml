@@ -1,0 +1,46 @@
+id: top.filters.false-unordered-series.witness
+kind: witness
+cluster: top-filters
+status: draft
+title: Alternating signs need their order
+gist: After any finite part one can still add positive terms with a sum as large as one likes.
+body: |-
+  The series $1-\frac12+\frac13-\frac14+\cdots$ converges. The net of its finite sums does not converge. Otherwise the finite sums of $1,\frac12,\frac13,\dots$ would be bounded by [[top.filters.unordered-sums]] (b), but the harmonic series diverges.
+
+  *Where the argument breaks*
+
+  The partial sums belong to the special finite sets $\{1,\dots,n\}$. Given any finite set $E_0$ of indices, one can add to it many odd numbers $n$ and no even ones. The sums of $\frac1n$ over odd $n$ have no bound, since $\frac1{2k-1}\ge\frac1{2k}$, so they are at least half of the harmonic sums. So arbitrarily late in the net there are arbitrarily large sums.
+
+  *What is true*
+
+  A series of real numbers has an unordered sum if and only if it converges absolutely, and then the two sums are equal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.filters.false-unordered-series
+requires:
+- atom: ana.series.harmonic
+  capability: apply
+  reason: The harmonic series diverges.
+- atom: top.filters.false-unordered-series
+  capability: read
+  reason: Find a series that converges only thanks to its order.
+- atom: top.filters.unordered-sums
+  capability: state
+  reason: Know which series have an unordered sum.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: The alternating harmonic series converges.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/UnorderedSums.lean
+  declaration: Arche.Lessons.First.W4Topology.UnorderedSums.false_unordered_series
+  scope: 'The alternating harmonic series converges (by the certified test for alternating series), its net of finite
+    sums has no limit because the finite sums of 1/n are unbounded, and the claim is refuted. Also proved: to every
+    finite set one can add odd numbers only so that the sum exceeds any given number, and, under "What is true",
+    that any series of real numbers has an unordered sum if and only if it converges absolutely.'

@@ -1,0 +1,27 @@
+id: nt.whole.minimal
+kind: statement
+cluster: nt-whole
+status: draft
+title: One polynomial decides whether a number is whole
+gist: An algebraic number is an algebraic integer exactly if its minimal polynomial over the rationals has integer
+  coefficients.
+body: |-
+  Let $\alpha\in\mathbb C$ be algebraic over $\mathbb Q$, and let $m\in\mathbb Q[X]$ be its minimal polynomial. It has leading coefficient $1$. Then $\alpha$ is an algebraic integer if and only if all coefficients of $m$ are integers. In this case all complex roots of $m$ are algebraic integers.
+
+  So the question can be decided by one polynomial. For example, $X^2-X-\frac12$ is the minimal polynomial of $\frac{1+\sqrt3}2$, because this number is a root and is not rational. Its coefficient $-\frac12$ is not an integer. So no polynomial with integer coefficients and leading coefficient $1$, of whatever degree, has the root $\frac{1+\sqrt3}2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.integers
+  capability: read
+  reason: Know the definition of an algebraic integer.
+- atom: fld.extensions.one-element
+  capability: read
+  reason: Know the minimal polynomial of an algebraic number.
+relations:
+- relation: generalises
+  target: nt.approx.rational-root
+  reason: For a rational number r the minimal polynomial is X − r, and it has integer coefficients exactly if r
+    is an integer.

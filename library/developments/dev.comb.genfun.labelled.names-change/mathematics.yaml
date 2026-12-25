@@ -1,0 +1,47 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A set of tables"'
+  claim: >-
+    Let a_n be natural numbers with a_0 = 0 and A = sum a_n X^n / n!. For every k >= 0 and every set N with n elements, n! times the coefficient of X^n in A^k / k! is the sum, over all partitions of N into exactly k blocks, of the product of the numbers a_|b| over the blocks b, that is, the number of partitions into k blocks with a structure on each block. The sum over all partitions of N is n! times the coefficient of X^n in exp(A), the sum of A^k / k!.
+    For a_n = (n-1)! for n >= 1, exp(A) = 1/(1-X), and A = X + X^2/2 + X^3/3 + ....
+  lean:
+    path: lean/Arche/Developments/NamesChange/Claim1.lean
+    declaration: Arche.Developments.NamesChange.Claim1.certificate
+    scope: "The whole claim, for every finite set N and rational coefficients. The structures on the blocks are any finite types whose number depends only on the size of the block. exp(A) is the exponential series with A put into it; that each of its coefficients is a finite sum of coefficients of A^k/k! is stated too. The first part is proved by induction on the number of blocks, with the block of one element and the derivative of A^(k+1)/(k+1)!, not by dividing by the k! orders of the blocks as in the reading. The equation exp(A) = 1/(1-X) is proved with the derivative, not by cutting permutations into cycles."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The problem "The triangle and the restaurant" and the opening'
+  claim: >-
+    Let t(0,0) = 1, t(n+1,0) = t(n,n) and t(n,k+1) = t(n,k) + t(n-1,k) for 0 <= k < n. Then t(n,0) is the number of partitions of a set with n elements, for every n, with the first values 1, 1, 2, 5, 15, 52. For 0 <= k <= n, t(n,k) is the number of partitions of a set of n+1 people, one of them a new guest, k friends and n-k strangers, in which no block contains the new guest and a stranger.
+  lean:
+    path: lean/Arche/Developments/NamesChange/Claim2.lean
+    declaration: Arche.Developments.NamesChange.Claim2.certificate
+    scope: "The whole claim, for every table t that obeys the rule at the places 0 to n of each row n. The guest, the friends and the strangers are any disjoint parts of any set. That t(n,k) counts the allowed partitions is proved by sorting them by the friends who do not sit with the new guest, and not by turning one stranger into a friend as in the reading."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The problem "The hats and the restaurant"'
+  claim: >-
+    Let Z be the number of fixed points of a permutation of n things. For k <= n the average of Z(Z-1)...(Z-k+1) over all n! permutations is 1, and for m <= n the average of Z^m is the number of partitions of a set with m elements.
+    A permutation with Z fixed points, acting on lists of m things, fixes Z^m lists. Two lists of length m lie in one orbit of the group of all permutations exactly if the same pairs of places are equal in both.
+  lean:
+    path: lean/Arche/Developments/NamesChange/Claim3.lean
+    declaration: Arche.Developments.NamesChange.Claim3.certificate
+    scope: "The whole claim, for every finite set of n things, n = 0 included. The falling product is counted with sets of k fixed points times their k! orders, and the powers are written with the certificate of comb.count.stirling, as in the reading. The lists are maps from any finite set of places, on which a permutation acts entry by entry. That for m <= n the orbits are therefore as many as the partitions of the m places is not stated."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The problem "How many cycles on average?"'
+  claim: >-
+    For n >= 1 the average number of cycles of a permutation of n things, fixed points counted as cycles, is H_n = 1 + 1/2 + ... + 1/n. The average number of divisors of 1, ..., n lies above H_n - 1 and is at most H_n.
+  lean:
+    path: lean/Arche/Developments/NamesChange/Claim4.lean
+    declaration: Arche.Developments.NamesChange.Claim4.certificate
+    scope: "The whole claim. A cycle is a class of things that the permutation carries into each other, so a fixed point is a cycle. The average is p'(1)/p(1) for p = x(x+1)...(x+n-1), as in the reading. The divisors are counted by sorting them: d divides n/d, rounded down, of the numbers from 1 to n."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

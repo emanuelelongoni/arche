@@ -1,0 +1,75 @@
+id: lin.bilinear.maps.proof
+kind: proof
+cluster: lin-bilinear
+status: draft
+title: Everything is decided on products
+gist: Equal values on products give equal maps, and bases of products give the ranks, traces and determinants.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $f\otimes g$ exists, it is unique, and (a) holds. The map $(u,v)\mapsto f(u)\otimes g(v)$ is bilinear, so [[lin.bilinear.exists]] applies. In (a) both sides of each equation are linear and have the same values on all products $u\otimes v$. So they are equal.
+
+  *Step 2.* If $f$ and $g$ are injective, then so is $f\otimes g$, and the same is true for surjective. Let $(u_i)$ and $(v_j)$ be bases of $U$ and $V$. If $f$ and $g$ are injective, the $f(u_i)$ are independent and part of a basis of $U'$, and the $g(v_j)$ are part of a basis of $V'$. So the vectors $f(u_i)\otimes g(v_j)$ are part of a basis of $U'\otimes V'$, and $f\otimes g$ maps a basis to different members of a basis. If $f$ and $g$ are surjective, then every product $u'\otimes v'$ is in the image of $f\otimes g$, and the products span $U'\otimes V'$.
+
+  *Step 3.* The rank of $f\otimes g$ is $\operatorname{rank}f\cdot\operatorname{rank}g$. Write $f=if_1$ with the surjective map $f_1\colon U\to\operatorname{im}f$ and the inclusion $i$, and $g=jg_1$ in the same way. Then $f\otimes g=(i\otimes j)(f_1\otimes g_1)$. By step 2 the second factor is surjective and the first is injective. So the image has the dimension of $\operatorname{im}f\otimes\operatorname{im}g$.
+
+  *Step 4.* The coefficients are as in (c), and the trace is a product. Expanding $f(u_i)\otimes g(v_j)=\sum_{k,l}a_{ki}b_{lj}\,u_k'\otimes v_l'$ gives (c). If $f$ and $g$ are operators, the diagonal entries are $a_{ii}b_{jj}$. Their sum is $\sum_ia_{ii}\sum_jb_{jj}$.
+
+  *Step 5.* The determinant is $(\det f)^n(\det g)^m$. By (a) we have $f\otimes g=(f\otimes1)(1\otimes g)$. List the basis so that the products $u_i\otimes v_1$ come first, then the $u_i\otimes v_2$, and so on. Then the matrix of $f\otimes1$ has $n$ blocks $A$ on the diagonal and zeros elsewhere, so its determinant is $(\det A)^n$. If the products $u_1\otimes v_j$ are listed first, and so on, then the matrix of $1\otimes g$ has $m$ blocks $B$ on the diagonal, so its determinant is $(\det B)^m$. The determinant of an operator does not depend on the order of the basis. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bilinear.maps
+requires:
+- atom: lin.bilinear.exists
+  capability: apply
+  reason: Define the tensor product of two maps by its values on products.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Use the products of basis vectors as a basis.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute the determinant of a product and of a matrix with square blocks on the diagonal.
+- atom: lin.coords.between
+  capability: apply
+  reason: Extend a list of independent vectors to a basis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $f\otimes g$ exists, it is unique, and (a) holds.
+  title: The map and composites
+- id: s2
+  output: If $f$ and $g$ are injective, then so is $f\otimes g$, and the same is true for surjective.
+  title: Injective and surjective
+  after:
+  - s1
+- id: s3
+  output: The rank of $f\otimes g$ is $\operatorname{rank}f\cdot\operatorname{rank}g$.
+  title: The rank
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The coefficients are as in (c), and the trace is a product.
+  title: The matrix and the trace
+  after:
+  - s1
+- id: s5
+  output: The determinant is $(\det f)^n(\det g)^m$.
+  title: The determinant
+  after:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/Maps.lean
+  declaration: Arche.Lessons.First.L2Tensors.Maps.maps
+  scope: 'Existence and uniqueness of f ⊗ g and parts (a), (b), (c), (d), for Mathlib''s TensorProduct as the tensor
+    product; (a) and (b) hold for spaces of any dimension, with the rank as the dimension of the image, and the
+    dimensions in (c) and (d) may be 0. The proof follows the five steps: values on products, a basis sent to different
+    members of a basis, the factorisation through the images, the expansion of the coefficients, and f ⊗ 1 and 1
+    ⊗ g as matrices with equal blocks on the diagonal. The universal property, the basis of products, the extension
+    of independent vectors to a basis and the determinant of a matrix with square blocks on the diagonal are taken
+    from Mathlib, as the prose cites them.'

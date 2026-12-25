@@ -1,0 +1,36 @@
+id: x.top.filters.factorials
+kind: problem
+cluster: top-filters
+status: draft
+title: Does the sum of all factorials converge?
+gist: Measure integers by divisibility, and study a series whose terms become divisible by everything.
+body: |-
+  Call two integers $n$-close, for $n\ge1$, if their difference is divisible by $n$. Let $E_n$ be the set of all pairs of integers that are $n$-close.
+
+  (a) Show that the sets that contain some $E_n$ form a uniformity on $\mathbb Z$, and that its topology is the topology of the arithmetic progressions.
+
+  (b) Let $s_n=1!+2!+\dots+n!$. Show that $(s_n)$ is a Cauchy sequence.
+
+  (c) Does $(s_n)$ converge to an integer?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.eg-progressions
+  capability: read
+  reason: Know the topology of the arithmetic progressions.
+- atom: top.filters.uniformity
+  capability: read
+  reason: Check the rules for entourages.
+- atom: top.filters.complete
+  capability: read
+  reason: Know Cauchy sequences in a uniform space.
+exercises:
+- atom: top.filters.uniformity
+  capability: apply
+- atom: top.filters.complete
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

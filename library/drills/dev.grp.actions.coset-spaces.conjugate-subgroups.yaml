@@ -1,0 +1,235 @@
+owner: dev.grp.actions.coset-spaces.conjugate-subgroups
+piles:
+- name: another-point
+  title: At another point
+  show: 2
+  place: after going to another point
+  note: '*Read the way in the right order.* Something carries you from one point to the other. Say to yourself which way
+    it goes, and what has to be done first. The factor on the right acts first.'
+  items:
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/which-way
+    marks: {purpose: stabiliser-of-another-point, capability: apply, about: [grp.actions.stabilisers-conjugate], needs: [],
+      world: any, load: 1, belief: 'The conjugate is always written $gag^{-1}$.'}
+    form: choice
+    question: A group acts on a set. The element $a$ leaves the point $x$ in its place, and $g$ carries $y$ to $x$, that
+      is, $g \cdot y = x$. Which element is sure to leave $y$ in its place?
+    options:
+    - $gag^{-1}$
+    - $g^{-1}ag$
+    - $ga$
+    - $a$
+    notes:
+    - Here $g^{-1}$ acts first. Where does it carry $y$?
+    - ''
+    - Where does $a$ carry $y$?
+    - $a$ is known only at the point $x$.
+    answer: 1
+    explanation: Start at $y$. First $g$ carries $y$ to $x$, then $a$ leaves $x$ in its place, and $g^{-1}$ carries $x$
+      back to $y$. The element that acts first stands on the right, so this is $g^{-1}ag$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.which_way
+      scope: For every action of every group, if a leaves x in its place and g carries y to x, then g⁻¹ag leaves y in its
+        place. Each of the other three elements fails for S₃ on three points.
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/one-point-is-enough
+    marks: {purpose: one-point-is-enough, capability: apply, about: [grp.actions.stabilisers-conjugate], needs: [], world: any,
+      load: 2, belief: What an element does at one point says nothing about the others.}
+    form: yesno
+    question: An abelian group acts on a set, and any point can be carried to any other. An element $a$ leaves one point
+      in its place. Must it leave every point in its place?
+    answer: true
+    explanation: 'Let $a \cdot x = x$, and let $y = g \cdot x$ be any other point. Then $gag^{-1}$ leaves $y$ in its place.
+      But the group is abelian, so $gag^{-1} = a$. For $S_3$, which permutes $1, 2, 3$, this fails: $(1\,2)$ leaves $3$
+      in its place and moves $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.one_point_is_enough
+      scope: For every abelian group acting on any set on which any point can be carried to any other, an element that leaves
+        one point in its place leaves all. Also that gag⁻¹ leaves g·x in its place in every group, and that (1 2) in S₃
+        leaves 3 in its place and moves 1.
+- name: two-actions
+  title: Two actions on two points
+  show: 1
+  place: after the question whether isomorphic is enough
+  note: '*Count for each element.* A table of how many points each element leaves in place is quickly made. If two actions
+    differ in it, no renaming of the points can make them the same.'
+  items:
+  - check: dev.grp.actions.coset-spaces.conjugate-subgroups.check-02
+    marks: {purpose: count-points-left, needs: [], world: V4, load: 1}
+- name: where-a-stands
+  title: Where does $a$ stand?
+  show: 1
+  place: after when two subgroups give the same action
+  note: '*A rule with a name in it.* Every rule here speaks of a coset by one of its names. Take two names of one coset
+    and see whether they lead to the same place.'
+  items:
+  - check: dev.grp.actions.coset-spaces.conjugate-subgroups.check-04
+    marks: {purpose: a-map-from-cosets, needs: [], world: S3, load: 2}
+- name: same-map
+  title: Two elements, one map
+  show: 1
+  place: after the two elements that give one map
+  note: '*What does the map know of $a$?* The map is given by an element $a$. Could another element give the same map? A
+    map that respects the action is decided by a single value.'
+  items:
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/when-two-maps-agree
+    marks: {purpose: when-two-maps-agree, capability: recognise, about: [grp.actions.coset-actions-isomorphic-iff-conjugate],
+      needs: [], world: any, load: 2, belief: Different elements give different maps.}
+    form: choice
+    question: Let $H$ and $K$ be subgroups of $G$, and let $a$ and $b$ be elements with $a^{-1}Ha = K = b^{-1}Hb$. Which
+      condition is necessary and sufficient for $gH \mapsto gaK$ and $gH \mapsto gbK$ to be the same map on the left cosets
+      of $H$?
+    options:
+    - $a = b$
+    - $aK = bK$
+    - $aH = bH$
+    - They always agree.
+    notes:
+    - This is enough, but it is more than one needs.
+    - ''
+    - What is the image of the coset $H$ under each map?
+    - Let $G$ be abelian with more than one element, and take $H = K = \lbrace e \rbrace$.
+    answer: 1
+    explanation: If the maps agree, then they agree at $g = e$, and this says $aK = bK$. If $aK = bK$, then $gaK = gbK$
+      for every $g$. So the map knows the coset $aK$, and not $a$ itself. Under the conditions given, $aK = Ha$. So $aK
+      = bK$ says the same as $Ha = Hb$, but it does not say the same as $aH = bH$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.when_two_maps_agree
+      scope: 'For all subgroups H, K of any group and all a, b with a⁻¹Ha = K = b⁻¹Hb: both maps exist, they are the same
+        exactly when aK = bK, and this says the same as Ha = Hb. The condition a = b is sufficient and not necessary, aH
+        = bH is neither necessary nor sufficient, and the maps do not always agree, all by examples in the symmetry group
+        of a square; for H = K = {e} in an abelian group the maps agree only if a = b.'
+- name: list-them
+  title: Make the list
+  show: 2
+  place: after the remark on divisors
+  note: '*Subgroups, up to conjugation.* First find the subgroups. In an abelian group each of them counts. In other groups
+    one keeps one from each class of conjugate subgroups.'
+  items:
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/count-transitive-actions
+    marks: {purpose: list-the-transitive-actions, capability: apply, about: [grp.actions.coset-actions-isomorphic-iff-conjugate],
+      needs: [], world: several, load: 2, belief: There is one transitive action for each possible number of points.}
+    form: numbers
+    question: How many transitive actions on non-empty sets has each of these groups, if actions that differ only in the
+      names of the points are counted once?
+    rows:
+    - the residues modulo $7$ under addition
+    - the residues modulo $12$ under addition
+    - the pairs of residues modulo $3$ under addition
+    answer:
+    - 2
+    - 6
+    - 6
+    explanation: Every transitive action is the action on the left cosets of a subgroup, and two subgroups give the same
+      action exactly when they are conjugate. In an abelian group a subgroup is conjugate only to itself. So there is one
+      action for each subgroup. A group of order $7$ has only two subgroups, itself and the trivial one. The residues modulo
+      $12$ have one subgroup for each divisor $1, 2, 3, 4, 6, 12$. In the third group the order is $9$. There are the trivial
+      subgroup and the whole group. Each subgroup of order $3$ has two of the eight elements of order $3$, and no two share
+      one. So there are four of them, and six subgroups in all.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.count_transitive_actions
+      scope: 'Counts the transitive actions on non-empty sets up to isomorphism: 2, 6 and 6, for sets of points in the lowest
+        universe. For every abelian group and sets in any universe, each transitive action is the action on the left cosets
+        of exactly one subgroup. Also the counts of subgroups and of elements of order 3 in the explanation.'
+  - check: dev.grp.actions.coset-spaces.conjugate-subgroups.check-08
+    marks: {purpose: possible-numbers-of-points, needs: [], world: A4, load: 2}
+- name: how-many-conjugates
+  title: Count the conjugates
+  show: 2
+  place: after how many conjugates
+  note: '*Count what is easier.* Sometimes the conjugates can be listed. Sometimes one finds the elements that carry the
+    subgroup to itself. In a finite group each of the two counts gives the other.'
+  items:
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/conjugates-in-s4
+    marks: {purpose: count-the-conjugates, capability: apply, about: [grp.actions.number-of-conjugates], needs: [], world: S4,
+      load: 2, belief: There are as many conjugates as the index of the subgroup.}
+    form: numbers
+    question: How many conjugates, itself included, has each of these subgroups in $S_4$, the group of all permutations
+      of $1, 2, 3, 4$?
+    rows:
+    - $\lbrace e, (1\,2) \rbrace$
+    - the subgroup generated by $(1\,2\,3)$
+    - the subgroup generated by $(1\,2\,3\,4)$
+    - $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$
+    answer:
+    - 6
+    - 4
+    - 3
+    - 1
+    explanation: Conjugate permutations have cycles of the same lengths, and all permutations with the same lengths are
+      conjugate. There are six exchanges of two numbers, and each generates its own subgroup. There are eight cycles of
+      length three, and a subgroup contains two of them. There are six cycles of length four, and again a subgroup contains
+      two. The last subgroup contains all products of two disjoint exchanges, so it is carried to itself.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.conjugates_in_s4
+      scope: 'Counts the conjugates of the four subgroups of S₄: 6, 4, 3 and 1. Also that permutations are conjugate exactly
+        when their cycle lengths agree, the numbers 6, 8 and 6 of cycles, the two that each cyclic subgroup contains, and
+        that every element carries the last subgroup to itself.'
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/exactly-two-conjugates
+    marks: {purpose: conjugates-as-an-index, capability: apply, about: [grp.actions.number-of-conjugates], needs: [], world: any,
+      load: 2, belief: The number of conjugates says something about $H$ only.}
+    form: yesno
+    question: A subgroup $H$ of a group $G$ has exactly two conjugates, $H$ itself and one other. Must $G$ have a subgroup
+      of index $2$?
+    answer: true
+    explanation: 'The number of conjugates is the index of the normaliser of $H$, the subgroup of all $a$ with $aHa^{-1}
+      = H$. So the normaliser has index $2$. An example is the group of symmetries of a square: the reflection in one diagonal
+      generates a subgroup with two conjugates, one for each diagonal.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.exactly_two_conjugates
+      scope: For every group, finite or not, a subgroup with exactly two conjugates has a normaliser of index 2; for every
+        subgroup the conjugates correspond one to one to the left cosets of the normaliser. For the square, given by the
+        permutations of its corners that keep neighbours neighbours, the reflection in one diagonal generates a subgroup
+        with exactly two conjugates, one for each diagonal.
+- name: tell-them-apart
+  title: Tell them apart
+  show: 2
+  place: after the advice to count points
+  note: '*What does not change?* Conjugation keeps the lengths of cycles. An isomorphism of actions keeps, for each element,
+    the number of points that it leaves in place. One element may show no difference where another one does. Equal numbers
+    for all elements would prove nothing by themselves.'
+  items:
+  - check: dev.grp.actions.coset-spaces.conjugate-subgroups.check-10
+    marks: {purpose: conjugate-or-not, needs: [], world: S4, load: 2}
+  - id: dev.grp.actions.coset-spaces.conjugate-subgroups/six-points-three-ways
+    marks: {purpose: count-points-left, capability: apply, about: [grp.actions.stabilisers-under-equivariant-maps, grp.actions.coset-actions-isomorphic-iff-conjugate],
+      needs: [], world: S4, load: 3, belief: 'If one element shows no difference, there is none.'}
+    form: numbers
+    question: '$S_4$ acts on the left cosets of each of these subgroups with four elements: $W = \lbrace e, (1\,2), (3\,4),
+      (1\,2)(3\,4) \rbrace$, $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and $C$, generated by $(1\,3\,2\,4)$.
+      How many of the six cosets does the element given leave in their places?'
+    rows:
+    - $(1\,2)(3\,4)$ on the cosets of $W$
+    - $(1\,2)(3\,4)$ on the cosets of $V$
+    - $(1\,2)(3\,4)$ on the cosets of $C$
+    - $(1\,3\,2\,4)$ on the cosets of $W$
+    - $(1\,3\,2\,4)$ on the cosets of $C$
+    answer:
+    - 2
+    - 6
+    - 2
+    - 0
+    - 2
+    explanation: An element $t$ leaves $xW$ in its place exactly when $x^{-1}tx$ lies in $W$. For $t = (1\,2)(3\,4)$ the
+      conjugates $x^{-1}tx$ are the three products of two disjoint exchanges, each for $8$ of the $24$ elements $x$. One
+      of the three lies in $W$, all three lie in $V$, and one lies in $C$, the square of $(1\,3\,2\,4)$. So we have $8$,
+      $24$ and $8$ elements $x$, and four of them make a coset. No conjugate of $(1\,3\,2\,4)$ lies in $W$. Of its six conjugates
+      two lie in $C$, for $8$ elements $x$. So the three actions are different. Of the two elements given, only the second
+      tells $W$ from $C$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ConjugateSubgroups.lean
+      declaration: Arche.Drills.Items.ConjugateSubgroups.six_points_three_ways
+      scope: 'Counts the left cosets left in their places: 2, 6, 2, 0 and 2, and that there are six cosets each time. Also
+        the rule x⁻¹tx ∈ H for every group, all the numbers of elements x in the explanation, and that no two of the three
+        actions are isomorphic.'

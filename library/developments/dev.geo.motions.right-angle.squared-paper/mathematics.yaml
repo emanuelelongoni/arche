@@ -1,0 +1,97 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Squares add up"
+  claim: >-
+    The sides of the triangle (0,0),(30,0),(15,26) are 30, sqrt 901, sqrt 901, with 30.016 < sqrt 901 < 30.017; half a centimetre times the difference is less than
+    a tenth of a millimetre. In every real inner product space: |v+w|^2 = |v|^2 + 2 v.w + |w|^2, and |v+w|^2 = |v|^2+|w|^2 iff v.w = 0. In the plane, for a triangle
+    with a right angle at C, a=|BC|, b=|CA|, c=|AB|, H the foot of the height from C: HBC and HCA are copies of the whole triangle with the factors a/c and b/c (all
+    three sides), the areas are a^2/c^2 F and b^2/c^2 F, and they add up to F. The square left over in the figure with four triangles: the four points (a,0),(a+b,a),(b,a+b),(0,b)
+    are the corners of a square with side c, and (a+b)^2 = 4 ab/2 + c^2.
+  lean:
+    path: lean/Arche/Developments/SquaredPaper/Claim1.lean
+    declaration: Arche.Developments.SquaredPaper.Claim1.certificate
+    scope: All parts of the claim. The expansion of the square and the theorem of Pythagoras with its converse hold in every real inner product space; the rest is
+      stated in the plane of complex numbers, with the area of a triangle as the Lebesgue measure of the convex hull of its corners. That a part is a copy means that
+      its three sides are those of the whole triangle times the factor. For the figure with four triangles it is shown that the triangles in the corners have the
+      area ab/2 and that the four points are the corners of a square with the side c; that these five pieces fill the large square without overlap is not stated.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"The triangle that cannot be", with its margin note and the pause'
+  claim: >-
+    (ac+bd)^2+(ad-bc)^2 = (a^2+b^2)(c^2+d^2). For vectors u not 0, v of the plane, the height h over u satisfies h^2 = |v|^2 - (u.v)^2/|u|^2 and |u|^2 h^2 = (ad-bc)^2,
+    so half of |ad-bc| is the area. No equilateral triangle with integer coordinates in the plane, by the argument of the exercise (4 (ad-bc)^2 = 3 s^4). For every
+    e > 0 there is a triangle with integer coordinates whose three sides are positive and any two of which have a ratio between 1-e and 1+e. For integers (a,b) not
+    0 the points 0,(a,b),(a-b,a+b),(-b,a) are the corners of a square with integer coordinates; the quarter turn around 0 sends integer points to integer points;
+    the turn by a sixth of a full turn (either way) around an integer point sends no other integer point to an integer point.
+  lean:
+    path: lean/Arche/Developments/SquaredPaper/Claim2.lean
+    declaration: Arche.Developments.SquaredPaper.Claim2.certificate
+    scope: All parts of the claim, in the plane of complex numbers, with the area of a triangle as the Lebesgue measure of the convex hull of its corners. The height
+      is the distance of v from its foot on the line of u, and there is exactly one such foot. The quarter turn is shown to keep the integer points around every integer
+      point, not only around 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: Problem x.geo.motions.right-angle as used in "A corner between two nails", and the figure with the square root
+  claim: >-
+    In a Euclidean space, A, B different points, M the midpoint: (A-P).(B-P) = |P-M|^2 - |A-M|^2, so they are perpendicular iff |P-M| = |A-M|. For such P the foot
+    F on the line AB exists, is unique, lies between A and B, and |PF|^2 = |AF||FB|. With |AF| = 1, |FB| = 3 the height is sqrt 3, which is irrational.
+  lean:
+    path: lean/Arche/Developments/SquaredPaper/Claim3.lean
+    declaration: Arche.Developments.SquaredPaper.Claim3.certificate
+    scope: All parts of the claim, in every Euclidean space of any dimension. That F lies between A and B means F = A + t(B - A) with 0 <= t <= 1, so F may be A or
+      B, as happens for P = A or P = B. It is also shown that the lengths 1 and 3 do occur, for a point of the plane.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Four points"'
+  claim: >-
+    The four corners of a rectangle lie on the circle over a diagonal. The identity (a-c)(b-d) = (a-b)(c-d)+(b-c)(a-d) in the complex numbers, and Ptolemy's inequality
+    from it; for four different points on a circle in this order equality. The case of a rectangle with sides a, b and diagonal c gives c^2 = a^2+b^2. The midpoints
+    of ab, bc, cd, da form a parallelogram: the difference of consecutive midpoints is (c-a)/2 twice; and this stays so after every affine map.
+  lean:
+    path: lean/Arche/Developments/SquaredPaper/Claim4.lean
+    declaration: Arche.Developments.SquaredPaper.Claim4.certificate
+    scope: 'All parts of the claim, with the plane taken as the complex numbers. The corners of a rectangle are shown to lie on the circle over either diagonal, to
+      be different, and to lie on it in the order in which they are named, so that the case of a rectangle follows from Ptolemy''s equation. The order may go round
+      in either direction. Ptolemy''s inequality is proved for any four points, and the parallelogram may be flat. In addition: an affine map sends the midpoints
+      to the midpoints of the images.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Why no crystal is a pentagon"
+  claim: >-
+    p, q linearly independent vectors of the plane, crystal = all kp+lq with k, l integers. A regular n-gon, n >= 3, has corners M + r e^{i(phi + 2 pi j/n)}, r >
+    0. (1) P_{j-1}+P_{j+1}-P_j - M = (2 cos(2 pi/n) - 1)(P_j - M). (2) For n = 5 and n >= 7: 0 < |2 cos(2 pi/n) - 1| < 1, so these points are again a regular n-gon
+    with a smaller radius, in the crystal if the P_j are. (3) No crystal contains the corners of a regular n-gon with n = 5 or n >= 7; with h the distance of p from
+    the line of q, a place other than 0 has at least the distance min(h,|q|) from 0. (4) The factor is -2, -1, 0 for n = 3, 4, 6; with |p| = |q| and an angle of 60
+    degrees p, q, q-p, -p, -q, p-q are the corners of a regular hexagon in this order. (5) A regular n-gon with all corners in Z^2 exists iff n = 4.
+  lean:
+    path: lean/Arche/Developments/SquaredPaper/Claim5.lean
+    declaration: Arche.Developments.SquaredPaper.Claim5.certificate
+    scope: 'All parts of the claim, with the plane taken as the complex numbers. The corners are numbered by all integers, and the number j + n gives the same corner
+      as j. In part 4 the hexagon may go round in either direction; that p and q are linearly independent is derived from the equal lengths and the angle of 60 degrees,
+      and such p and q are shown to exist. In addition: the bound min(h, |q|) is positive, and the difference of two places is a place.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

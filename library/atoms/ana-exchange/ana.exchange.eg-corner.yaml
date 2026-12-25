@@ -1,0 +1,47 @@
+id: ana.exchange.eg-corner
+kind: example
+cluster: ana-exchange
+status: draft
+title: Smooth curves that approach a corner
+gist: The hyperbolas above the absolute value approach it at one pace, and their slopes do not.
+body: |-
+  For $n\ge1$ and $x\in\mathbb R$ let $f_n(x)=\sqrt{x^2+\frac1{n^2}}$.
+
+  *The functions converge uniformly*
+
+  We have $|x|\le f_n(x)\le|x|+\frac1n$, since $(|x|+\frac1n)^2\ge x^2+\frac1{n^2}$. So $f_n(x)\to|x|$, with an error of at most $\frac1n$ at every point. The limit is continuous, as it must be. But it has no derivative at $0$, although every $f_n$ has derivatives of all orders.
+
+  *The slopes converge at each point only*
+
+  The slope is $f_n'(x)=\dfrac x{\sqrt{x^2+1/n^2}}$. For $x>0$ it tends to $1$, for $x<0$ to $-1$, and $f_n'(0)=0$ for all $n$. This limit is not continuous at $0$, although every $f_n'$ is continuous. So the convergence of the slopes is not uniform. At the moving point $x_n=\frac1n$ the slope is always $\frac1{\sqrt2}$, and the limit there is $1$.
+
+  *What one sees*
+
+  Uniform convergence controls heights and gives no bound for the slopes. A curve that stays within $\frac1n$ of another may still turn quickly.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: apply
+  reason: Estimate the difference at all points at once.
+relations:
+- relation: illuminates
+  target: ana.exchange.derivative
+  reason: The functions converge uniformly and the derivatives only at each point.
+parts:
+- id: the-functions-converge-uniformly
+  title: The functions converge uniformly
+- id: the-slopes-converge-at-each-point-only
+  title: The slopes converge at each point only
+- id: what-one-sees
+  title: What one sees
+lean:
+  path: lean/Arche/Lessons/First/W5Exchange/Corner.lean
+  declaration: Arche.Lessons.First.W5Exchange.Corner.corner
+  scope: 'All three paragraphs for n ≥ 1: the bounds by |x| and |x| + 1/n from the squares, uniform convergence,
+    no derivative of |x| at 0, derivatives of all orders of f_n, the formula for the slope with its three limits,
+    the jump of the limit at 0, and from it that the slopes do not converge uniformly, with the moving point 1/n.
+    The last remark is made precise in turns_quickly: f_n stays within 1/n of |x|, and its slope goes from -1/√2
+    at -1/n to 1/√2 at 1/n.'

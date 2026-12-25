@@ -1,0 +1,66 @@
+id: top.built.orbit-space.proof
+kind: proof
+cluster: top-built
+status: draft
+title: Sweep an open set through the group
+gist: The union of all translates of an open set is open, so the image of an open set in the quotient is open.
+body: |-
+  *The argument*
+
+  *Step 1.* If $U\subseteq X$ is open, then $q(U)$ is open. We have $q^{-1}(q(U))=\bigcup_{g\in G}gU$. The set $gU$ is the inverse image of $U$ under the continuous map $x\mapsto g^{-1}x$, so it is open.
+
+  *Step 2.* If $X/G$ is a Hausdorff space, then $E$ is closed. Let $(x,y)\notin E$. Then $q(x)\ne q(y)$, and there are disjoint open sets $V\ni q(x)$ and $V'\ni q(y)$. The set $q^{-1}(V)\times q^{-1}(V')$ is open and contains $(x,y)$. It contains no point $(z,gz)$, since $q(z)=q(gz)$ would lie in $V$ and in $V'$. So the complement of $E$ is a neighbourhood of each of its points.
+
+  *Step 3.* If $E$ is closed, then $X/G$ is a Hausdorff space. Let $q(x)\ne q(y)$. Then $(x,y)\notin E$, and there are open sets $U\ni x$ and $U'\ni y$ with $(U\times U')\cap E=\varnothing$. By Step 1 the sets $q(U)$ and $q(U')$ are open. They are disjoint: if $q(u)=q(u')$ with $u\in U$ and $u'\in U'$, then $u'=gu$ for some $g$, and $(u,u')\in E$.
+
+  *Step 4.* If $G$ is finite and $X$ is a Hausdorff space, then $E$ is closed. The set $E$ is the union of the finitely many sets $E_g=\{(x,gx):x\in X\}$. We show that each $E_g$ is closed. Let $y\ne gx$. There are disjoint open sets $U\ni gx$ and $U'\ni y$. The set $\{z:gz\in U\}\times U'$ is open and contains $(x,y)$. For no point $(z,z')$ of it is $z'=gz$. Now use Step 3. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.built.orbit-space
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Two points have the same orbit exactly if a group element takes one to the other.
+- atom: top.built.quotient
+  capability: apply
+  reason: A set of orbits is open if its union is open.
+- atom: top.built.product-map
+  capability: apply
+  reason: Products of two open sets form a base of the product of two spaces.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U\subseteq X$ is open, then $q(U)$ is open.
+  title: The map is open
+- id: s2
+  output: If $X/G$ is a Hausdorff space, then $E$ is closed.
+  title: From separation to a closed set
+- id: s3
+  output: If $E$ is closed, then $X/G$ is a Hausdorff space.
+  title: From a closed set to separation
+  after:
+  - s1
+- id: s4
+  output: If $G$ is finite and $X$ is a Hausdorff space, then $E$ is closed.
+  title: Finite groups
+  after:
+  - s3
+hypotheses:
+- hypothesis: Each group element acts continuously
+  used_in:
+  - s1
+  - s4
+- hypothesis: G is finite and X is a Hausdorff space (in part c)
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/OrbitSpaces.lean
+  declaration: Arche.Lessons.First.W4Topology.OrbitSpaces.orbit_space
+  scope: 'All three parts, for any action of a group on a topological space in which each group element acts continuously;
+    the group carries no topology. The four steps of the prose are separate lemmas with the same sets: the union
+    of the translates of U, products of inverse images, products of small open sets, and one closed set E_g for
+    each g.'

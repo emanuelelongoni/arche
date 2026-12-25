@@ -1,0 +1,42 @@
+id: lin.bilinear.false-product.witness
+kind: witness
+cluster: lin-bilinear
+status: draft
+title: One equation that products satisfy
+gist: The four coefficients of a product of two vectors satisfy an equation that not every tensor satisfies.
+body: |-
+  Let $K$ be a field and $e_1,e_2$ the usual basis of $K^2$. The four products $e_i\otimes e_j$ are a basis of $K^2\otimes K^2$. For $x=(x_1,x_2)$ and $y=(y_1,y_2)$ the tensor $x\otimes y$ has the coefficients $c_{ij}=x_iy_j$. So
+  $$c_{11}c_{22}=x_1y_1x_2y_2=c_{12}c_{21}.$$
+  The tensor $e_1\otimes e_1+e_2\otimes e_2$ has $c_{11}c_{22}=1$ and $c_{12}c_{21}=0$. So it is not a product of two vectors.
+
+  *Where the argument fails*
+
+  The products are the image of the map $(u,v)\mapsto u\otimes v$. The image of a linear map is a subspace, but this map is bilinear, and its image need not be closed under addition.
+
+  *What is true*
+
+  Every element of $U\otimes V$ is a sum of finitely many products. If $U$ or $V$ has dimension at most $1$, one product is enough: for $U=Kw$ we have $\sum_ia_iw\otimes v_i=w\otimes\sum_ia_iv_i$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.bilinear.false-product
+requires:
+- atom: lin.bilinear.false-product
+  capability: read
+  reason: 'Know the claim that this example refutes: is every tensor a product of two vectors?'
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Compare coefficients in the basis of products.
+parts:
+- id: where-the-argument-fails
+  title: Where the argument fails
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Tensors/NotProduct.lean
+  declaration: Arche.Lessons.First.L2Tensors.NotProduct.witness
+  scope: 'Over every field, with Mathlib''s TensorProduct: the coefficients of a product, the equation, the tensor
+    that does not satisfy it, the refutation of the claim, two products whose sum is no product, and the whole passage
+    "What is true", with dimension at most 1 for either factor and the other of any dimension. The sentence that
+    the image of a linear map is a subspace is not formalised.'

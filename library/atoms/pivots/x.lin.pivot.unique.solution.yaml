@@ -2,10 +2,12 @@ id: x.lin.pivot.unique.solution
 kind: solution
 cluster: pivots
 status: draft
-body: Assume a difference and take its first column j. If both have a pivot at j, it lies in the
-  first row with only zeros to the left. Higher rows already started. The pivot row indices agree,
-  hence so do the unit columns. If j is free in R use PR = S and the free column test. If free in
-  S reverse roles using QS = R. All cases force equality at j, a contradiction.
+body: |-
+  **Answer.** Yes. Call the matrices $R$ and $S$. By assumption $S = PR$ and $R = QS$ for some square matrices $P$ and $Q$. Suppose that $R \neq S$, and let column $j$ be the first in which they differ.
+
+  If column $j$ has a pivot in both matrices, it consists of a $1$ and zeros, and the $1$ stands in the first row that is zero in all earlier columns. There $R$ and $S$ agree, so this is the same row in both. So the two columns are equal.
+
+  Suppose that column $j$ of $R$ has no pivot. If a row of $R$ is not $0$ in column $j$, its pivot stands in an earlier column. So column $j$ of $R$ is a combination of earlier pivot columns of $R$. Multiply by $P$: column $j$ of $S$ is the same combination of the same columns of $S$. These are earlier columns, in which $R$ and $S$ agree. So the two columns are equal. If column $j$ of $S$ has no pivot, exchange the roles and use $R = QS$. So in every case there is no first difference, and $R = S$.
 source:
   path: library/sources/L.p377-380.unique.json
   part: unique-task.solution
@@ -27,15 +29,16 @@ requires:
 solves: x.lin.pivot.unique
 steps:
 - id: first
-  output: Assume a difference and take its first column j.
+  output: |-
+    **Answer.** Yes. Call the matrices $R$ and $S$. By assumption $S = PR$ and $R = QS$ for some square matrices $P$ and $Q$. Suppose that $R \neq S$, and let column $j$ be the first in which they differ.
 - id: pivot
-  output: If both have a pivot at j, it lies in the first row with only zeros to the left. Higher
-    rows already started. The pivot row indices agree, hence so do the unit columns.
+  output: |-
+    If column $j$ has a pivot in both matrices, it consists of a $1$ and zeros, and the $1$ stands in the first row that is zero in all earlier columns. There $R$ and $S$ agree, so this is the same row in both. So the two columns are equal.
   after:
   - first
 - id: free
-  output: If j is free in R use PR = S and the free column test. If free in S reverse roles using
-    QS = R. All cases force equality at j, a contradiction.
+  output: |-
+    Suppose that column $j$ of $R$ has no pivot. If a row of $R$ is not $0$ in column $j$, its pivot stands in an earlier column. So column $j$ of $R$ is a combination of earlier pivot columns of $R$. Multiply by $P$: column $j$ of $S$ is the same combination of the same columns of $S$. These are earlier columns, in which $R$ and $S$ agree. So the two columns are equal. If column $j$ of $S$ has no pivot, exchange the roles and use $R = QS$. So in every case there is no first difference, and $R = S$.
   after:
   - pivot
 lean:

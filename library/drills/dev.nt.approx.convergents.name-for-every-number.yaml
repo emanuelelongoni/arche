@@ -1,0 +1,232 @@
+owner: dev.nt.approx.convergents.name-for-every-number
+piles:
+- name: digits
+  title: Digits without end
+  show: 2
+  place: after "Keep this in mind"
+  note: '*Wait for the same rest.* Keep the roots, and do not use decimals. If a rest comes back that was there before,
+    all the digits after it are known.'
+  items:
+  - id: dev.nt.approx.convergents.name-for-every-number/first-digits
+    marks: {purpose: digits-of-an-irrational, capability: apply, about: [nt.approx.continued-fraction], needs: [], world: real
+        numbers, load: 2, belief: All digits of a square root after the first are equal.}
+    form: numbers
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$, where the digits after the first
+      are integers that are at least $1$. Find the first four digits $a, b, c, d$ of $\sqrt3 = [a; b, c, d, \dots]$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 1
+    - 1
+    - 2
+    - 1
+    explanation: We have $1 < \sqrt3 < 2$, so $a = 1$. The first rest is $\frac1{\sqrt3 - 1} = \frac{\sqrt3 + 1}2 = 1.36\dots$,
+      so $b = 1$. The next is $\frac{2}{\sqrt3 - 1} = \sqrt3 + 1 = 2.73\dots$, so $c = 2$. The next is $\frac1{\sqrt3 -
+      1}$ again. So $d = 1$, and the digits $1, 2$ repeat for ever.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.first_digits
+      scope: The square root of 3 has exactly one list of digits, 1 and then 1, 2 for ever, so a, b, c, d are its first
+        four digits exactly if they are 1, 1, 2, 1. A list is the name of a number if its digits after the first are at
+        least 1 and its finite fractions converge to the number. The rests of the explanation and their decimals are computed.
+  - id: dev.nt.approx.convergents.name-for-every-number/number-from-digits
+    marks: {purpose: digits-of-an-irrational, capability: apply, about: [nt.approx.continued-fraction, nt.approx.eg-root-two],
+      needs: [], world: real numbers, load: 2, belief: A list with twos only is the square root of two.}
+    form: choice
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$, where the digits after the first
+      are integers that are at least $1$. Which number is $[2; 2, 2, 2, \dots]$, with the digit $2$ at every place?
+    options:
+    - $\sqrt2$
+    - $1 + \sqrt2$
+    - $\frac{1 + \sqrt5}2$
+    - $1 + \sqrt3$
+    notes:
+    - The first digit of $\sqrt2$ is $1$.
+    - ''
+    - This is the number with ones only.
+    - Its digits are $2, 1, 2, 1, \dots$
+    answer: 1
+    explanation: Call the number $x$. Behind the first digit the same list begins again, and a list belongs to only one
+      number, so $x = 2 + \frac1x$ and $x^2 = 2x + 1$. The positive solution is $1 + \sqrt2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.number_from_digits
+      scope: A number is the limit of [2; 2, 2, ...] exactly if it is 1 + sqrt 2, so the other three options are wrong.
+        The digits given in the notes and the equation x^2 = 2x + 1 with its only positive solution are proved.
+- name: error
+  title: Where to stop
+  show: 2
+  place: after "whether there is a largest one"
+  note: '*Look at what comes next.* The error of a convergent is governed by its denominator, which comes from the digits
+    used, and by the digit that follows. The later digits change it only a little.'
+  items:
+  - id: dev.nt.approx.convergents.name-for-every-number/where-to-stop
+    marks: {purpose: error-from-next-digit, capability: recognise, about: [nt.continued-fractions.error], needs: [], world: real
+        numbers, load: 2, belief: One should stop after a large digit.}
+    form: choice
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$, where the digits after the first
+      are integers that are at least $1$. An irrational number $\alpha$ has the digits $[1; 2, 30, 1, 500, 2, \dots]$. Four
+      convergents $\frac pq$ are offered, in lowest terms. For which one is $q^2 \left|\alpha - \frac pq\right|$ smallest?
+    options:
+    - $[1; 2]$
+    - $[1; 2, 30]$
+    - $[1; 2, 30, 1]$
+    - $[1; 2, 30, 1, 500]$
+    notes:
+    - The next digit is $30$. This is good, but there is a better one.
+    - The next digit is only $1$.
+    - ''
+    - Here one stops after the large digit, and not before it.
+    answer: 2
+    explanation: This number lies between $\frac1{a + 2}$ and $\frac1a$, where $a$ is the digit after the last one that
+      was used. For $[1; 2, 30, 1]$ this digit is $500$, so the number is less than $\frac1{500}$. For the others the next
+      digits are $30$, $1$ and $2$, and the numbers are larger than $\frac1{32}$, $\frac13$ and $\frac14$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.where_to_stop
+      scope: For every number whose digits begin with 1, 2, 30, 1, 500, 2 the value for [1; 2, 30, 1] = 94/63 is smaller
+        than those for the other three convergents, with p/q in lowest terms, and the four bounds of the explanation hold.
+        The bounds 1/(a + 2) and 1/a are proved for every irrational number and every convergent, and such numbers exist.
+  - id: dev.nt.approx.convergents.name-for-every-number/which-side
+    marks: {purpose: sides-alternate, capability: recognise, about: [nt.approx.convergents], needs: [], world: real numbers,
+      load: 1, belief: 'A convergent is always too large, because something was left out under the bar.'}
+    form: yesno
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$, where the digits after the first
+      are integers that are at least $1$. An irrational number has the digits $\alpha = [2; 1, 3, 1, \dots]$. Is $\alpha$
+      larger than $[2; 1, 3] = \frac{11}4$?
+    answer: true
+    explanation: The rest behind the digit $3$ makes $3$ larger, so $1 + \frac13$ becomes smaller, so its reciprocal becomes
+      larger, and $\alpha$ is larger than $\frac{11}4$. The convergents lie in turn below and above the number. The first,
+      $2$, is below.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.which_side
+      scope: Every number whose digits begin with 2, 1, 3 is larger than [2; 1, 3] = 11/4, whatever the other digits are.
+        The steps of the explanation are proved, and for every irrational number the convergents lie in turn below and above
+        it.
+- name: closest
+  title: Best in which sense?
+  show: 2
+  place: after "can win too"
+  note: '*Say what is measured.* The number $|q\alpha - p|$ is the error times the denominator. With this measure a large
+    denominator needs a much smaller error to win.'
+  items:
+  - id: dev.nt.approx.convergents.name-for-every-number/two-senses
+    marks: {purpose: closest-below-next-denominator, capability: recognise, about: [nt.continued-fractions.closest], needs: [],
+      world: real numbers, load: 2, belief: A convergent is closer than every fraction below the next denominator.}
+    form: choice
+    many: true
+    question: The first convergents of $\pi$ are $\frac31, \frac{22}7, \frac{333}{106}, \frac{355}{113}$. Here $p$ and $q$
+      are integers. Which claims are true?
+    options:
+    - If $1 \le q \le 105$, then $|q\pi - p| \ge |7\pi - 22|$.
+    - No fraction with a denominator from $1$ to $105$ is closer to $\pi$ than $\frac{22}7$.
+    - If $1 \le q \le 112$, then $|q\pi - p| \ge |106\pi - 333|$.
+    notes:
+    - ''
+    - The fraction $\frac{311}{99}$ is closer.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'If $1 \le q < 106$, then $|q\pi - p| \ge |7\pi - 22|$, because $106$ is the next denominator after $7$.
+      This does not say that $\frac{22}7 = 3.142\dots$ is the closest fraction: $\frac{311}{99} = 3.1414\dots$ is closer,
+      but $|99\pi - 311|$ is about twice $|7\pi - 22|$. The third claim is the same theorem one step later: the next denominator
+      after $106$ is $113$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.two_senses
+      scope: The first and the third claim hold for all integers p and q in the given ranges, and the second is false because
+        311/99 is closer to pi than 22/7. The four convergents of pi are computed, and |99 pi - 311| lies between 1.9 and
+        2.1 times |7 pi - 22|.
+  - id: dev.nt.approx.convergents.name-for-every-number/two-arrows
+    marks: {purpose: grid-combination, capability: apply, about: [nt.continued-fractions.closest], needs: [], world: integers,
+      load: 1, belief: Only points in the angle between two arrows can be combined from them.}
+    form: numbers
+    question: Two arrows go from $(0, 0)$ to the grid points $(2, 3)$ and $(5, 7)$. Find integers $u$ and $v$ with $(3,
+      4) = u\,(2, 3) + v\,(5, 7)$.
+    rows:
+    - $u$
+    - $v$
+    answer:
+    - -1
+    - 1
+    explanation: We need $2u + 5v = 3$ and $3u + 7v = 4$. Three times the first equation minus twice the second is $v =
+      1$, and then $u = -1$. As $2 \cdot 7 - 5 \cdot 3 = -1$, every point with integer coordinates can be reached in this
+      way with integers $u$ and $v$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.two_arrows
+      scope: For integers u and v the equation holds exactly if u = -1 and v = 1. The calculation of the explanation is
+        checked, and every point with integer coordinates is a combination of the two arrows with integers.
+- name: order
+  title: Larger or smaller?
+  show: 2
+  place: after the picture of the order
+  note: '*Count the bars.* A digit under one fraction bar makes the number smaller if it grows. Under two bars it makes
+    the number larger again.'
+  items:
+  - id: dev.nt.approx.convergents.name-for-every-number/compare-names
+    marks: {purpose: order-from-digits, capability: apply, about: [nt.digits.order], needs: [], world: real numbers, load: 2,
+      belief: The larger digit always belongs to the larger number.}
+    form: choice
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$, where the digits after the first
+      are integers that are at least $1$. Three irrational numbers begin with $\alpha = [1; 3, 1, \dots]$, $\beta = [1;
+      2, 3, \dots]$ and $\gamma = [1; 2, 5, \dots]$. What is their order?
+    options:
+    - $\beta < \gamma < \alpha$
+    - $\alpha < \gamma < \beta$
+    - $\alpha < \beta < \gamma$
+    - It depends on the digits that are not shown.
+    notes:
+    - This is the order of the digits as in a dictionary.
+    - Under two bars the direction is turned round twice.
+    - ''
+    - The first difference decides.
+    answer: 2
+    explanation: At the place under one bar $\alpha$ has the digit $3$ and the others have $2$. So $\alpha$ is the smallest.
+      The numbers $\beta$ and $\gamma$ first differ under two bars, and there the larger digit belongs to the larger number.
+      So $\beta < \gamma$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.compare_names
+      scope: For all three numbers whose digits begin as shown, whatever the other digits are, alpha < beta < gamma, so
+        the other two orders never hold and nothing depends on the digits that are not shown. The rule of the first difference
+        is proved for any two irrational numbers, and such numbers exist.
+  - id: dev.nt.approx.convergents.name-for-every-number/largest-with-one-two
+    marks: {purpose: order-from-digits, capability: apply, about: [nt.digits.order], needs: [], world: real numbers, load: 2,
+      belief: The largest number has the largest digits.}
+    form: numbers
+    question: We write $[a; b, c, \dots]$ for $a + \frac{1}{b + \frac{1}{c + \cdots}}$, where the digits after the first
+      are integers that are at least $1$. Among all irrational numbers whose digits are all $1$ or $2$ there is a largest
+      one. What are its first four digits?
+    rows:
+    - First digit
+    - Second digit
+    - Third digit
+    - Fourth digit
+    answer:
+    - 2
+    - 1
+    - 2
+    - 1
+    explanation: The first digit should be large, the second one, under one bar, should be small, the third one large, and
+      so on. So the number is $x = [2; 1, 2, 1, \dots]$. It satisfies $x = 2 + \frac{1}{1 + \frac1x}$, which gives $x^2
+      = 2x + 2$ and $x = 1 + \sqrt3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NameForEveryNumber.lean
+      declaration: Arche.Drills.Items.NameForEveryNumber.largest_with_one_two
+      scope: Among the irrational numbers whose digits are all 1 or 2 there is a largest one, and it is 1 + sqrt 3. Its
+        digits are 2, 1, 2, 1 and so on without end, so the first four are 2, 1, 2, 1. The equations of the explanation
+        are proved for positive x.

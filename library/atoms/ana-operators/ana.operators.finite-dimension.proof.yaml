@@ -1,0 +1,61 @@
+id: ana.operators.finite-dimension.proof
+kind: proof
+cluster: ana-operators
+status: draft
+title: Prescribe the values on a basis
+gist: A linear map is known by its values on a basis. A finite list of values has a largest one, and an infinite
+  list can grow.
+body: |-
+  *The idea*
+
+  In coordinates $T(\sum t_ib_i)=\sum t_iT(b_i)$. For a bound one needs that short vectors have small coordinates, and that the values $T(b_i)$ are bounded.
+
+  *The argument*
+
+  *Step 1.* If $V$ has a basis $b_1,\ldots,b_n$, every linear $T:V\to W$ is bounded. By [[ana.near.finite-dimension]] there is $c>0$ with $c\sum|t_i|\le\|\sum t_ib_i\|$. Let $M\ge0$ be a number with $\|T(b_i)\|\le M$ for all $i$. For $x=\sum t_ib_i$ we get $\|Tx\|\le M\sum|t_i|\le\frac Mc\|x\|$.
+
+  *Step 2.* If $V$ has no finite basis, there is an unbounded linear $f:V\to K$. By [[lin.coords.between]] the space has a basis, and it is infinite. Choose different members $b_1,b_2,\ldots$ of it. Let $f$ be the linear map with $f(b_n)=n\|b_n\|$ for $n\ge1$ and $f(b)=0$ for all other members $b$ of the basis. Then $|f(b_n)|=n\|b_n\|$ with $b_n\ne0$, so no $C$ satisfies $|f(x)|\le C\|x\|$ for all $x$. $\blacksquare$
+
+  *Remarks*
+
+  The second step uses the axiom of choice, through the existence of a basis. In a concrete space such as the polynomials one can often name an unbounded functional without it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.operators.finite-dimension
+requires:
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: The coordinates of a vector are bounded by its length.
+- atom: lin.coords.between
+  capability: apply
+  reason: Every linearly independent set can be extended to a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $V$ has a basis $b_1,\ldots,b_n$, every linear $T:V\to W$ is bounded.
+  title: Finitely many values
+- id: s2
+  output: If $V$ has no finite basis, there is an unbounded linear $f:V\to K$.
+  title: Values that grow
+hypotheses:
+- hypothesis: $V$ has a finite basis, in (a)
+  used_in:
+  - s1
+- hypothesis: $V$ has no finite basis, in (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/FiniteDimension.lean
+  declaration: Arche.Lessons.First.W5Operators.FiniteDimension.finiteDimension
+  scope: Both parts. (a) takes the bound c∑|t_i| ≤ ‖∑t_i b_i‖ from the certified ana.near.finite-dimension, and
+    M is chosen ≥ 0, which also covers V = {0}. (b) takes a basis from the certified lin.coords.between and prescribes
+    (n+1)‖b_n‖ on a sequence of different members, numbered from 0, and 0 on the others. The remark on the axiom
+    of choice is not formalised.

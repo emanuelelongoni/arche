@@ -1,0 +1,33 @@
+id: x.top.filters.ultralimit
+kind: problem
+cluster: top-filters
+status: draft
+title: A limit for every bounded sequence
+gist: Use an ultrafilter to give every bounded sequence a limit, and find out which rules this limit obeys.
+body: |-
+  Let $\mathcal U$ be an ultrafilter on the set $\mathbb N=\{0,1,2,\dots\}$ that contains no finite set. Such ultrafilters exist by [[top.compact.ultrafilter]] (a), applied to the sets with a finite complement. Let $(x_n)$ be a bounded sequence of real numbers.
+
+  (a) Show that there is exactly one real number $L$ such that $\{n:|x_n-L|<\varepsilon\}\in\mathcal U$ for every $\varepsilon>0$. We write $L=\lim_{\mathcal U}x_n$.
+
+  (b) Show that $\lim_{\mathcal U}x_n$ is the usual limit if $(x_n)$ converges. Show for bounded sequences that $\lim_{\mathcal U}(x_n+y_n)=\lim_{\mathcal U}x_n+\lim_{\mathcal U}y_n$ and $\lim_{\mathcal U}x_ny_n=\lim_{\mathcal U}x_n\cdot\lim_{\mathcal U}y_n$.
+
+  (c) Is $\lim_{\mathcal U}x_{n+1}=\lim_{\mathcal U}x_n$ for every bounded sequence?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: An ultrafilter decides which sets of indices are large.
+- atom: top.filters.ultra
+  capability: read
+  reason: Know the properties of ultrafilters.
+exercises:
+- atom: top.filters.limit-map
+  capability: apply
+- atom: top.filters.ultra
+  capability: apply
+cue: named
+difficulty:
+- coordination

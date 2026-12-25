@@ -1,0 +1,46 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: a-test-of-your-own
+  title: A test for sameness
+  question: |-
+    To show that two graphs are the same one gives a matching. To show that they are not one gives a property in which they differ. Now build a test of your own.
+
+    1. Begin with the list of the degrees. Find the smallest number of points for which there are two graphs that are not isomorphic but have the same list of degrees. Prove that no smaller number will do.
+    2. Refine the test. Give each point a sign that says how many neighbours it has. Then give it a new sign that says which old signs its neighbours have, and how often. Go on in this way. The result is the list of all signs, with the number of times that each occurs. Compare two graphs after the same number of rounds. When does a further round stop bringing anything new? Why do isomorphic graphs always give the same result?
+    3. Find two graphs that are not isomorphic and that your refined test cannot tell apart. What does the test not see? Add something to it that separates your two graphs, and then try to defeat the new test.
+    4. For trees with one marked point find a test that never fails, and prove it. What do you do if no point is marked?
+  good:
+    - "It is proved, and not only said, that the result of the test does not depend on the names of the points."
+    - "A failure of the test is given by two explicit graphs, with a reason why they are not isomorphic."
+    - "In the last part it is proved that two trees with the same result are isomorphic, for example by removing the marked point and marking its neighbours in the smaller trees that remain."
+  note: |-
+    A ring of six points and two separate triangles are a good first pair for the third part.
+- id: notes-in-a-group
+  title: Notes that must fit together
+  question: |-
+    Every line of a connected graph carries a note, and for the way back the opposite note. For heights the notes were numbers, and they fitted together exactly if the sum along each closed walk was $0$.
+
+    1. At a bank each two of several currencies have a rate of exchange. Suppose first that the rate for the way back is always the reciprocal, so that the bank takes no fee. When does it happen that somebody can change money in a round and come home with more? Translate this into the heights of mountain huts. What changes if the bank does take a fee?
+    2. Nobody wants to test all closed walks. Find a small list of cycles such that it is enough to test these. How few are enough, and why are fewer never enough? What does your list look like if any two points are neighbours?
+    3. Now let the notes be elements of a group that need not be commutative, for example turns of a cube. What should "fits together" mean? Which parts of the proof for heights survive, and where do you have to pay attention to the order?
+    4. If the notes do not fit together, measure *how much* they fail. Which changes of the notes should count as harmless, and what is left when one no longer distinguishes notes that differ by a harmless change? Work this out for a ring first.
+  good:
+    - "The smallest number of tests is found with a spanning tree, and for each smaller list there is an example of notes that pass it and still do not fit."
+    - "For groups the order of the factors is fixed once and kept."
+    - "In the last part the answer for a ring is a clear description, and it is said what changes if the group is not commutative."
+  note: |-
+    If any two points are neighbours, it is enough to test the triangles. For groups the condition for a triangle is $g_{xy}\,g_{yz} = g_{xz}$, together with $g_{yx} = g_{xy}^{-1}$, if one multiplies in the order of the walk. Compare the solutions with the heights, which are known only up to the choice of the height $0$.
+- id: another-target
+  title: Colourings with another target
+  question: |-
+    A colouring with $q$ colours is a map to the complete graph $K_q$. Nothing forces us to take a complete graph as the target. Let $H$ be a graph, and call a map $G \to H$ an $H$-colouring of $G$.
+
+    1. Choose three graphs $H$ that are not complete, and say in ordinary words what an $H$-colouring is: a timetable with which rule? Allow also points of $H$ that are neighbours of themselves. What do you get then?
+    2. For which $H$ is an $H$-colouring the same as a colouring with two colours, in the sense that the same graphs have one? Find all of them.
+    3. Take the ring $C_5$ as the target. Which conditions must a graph satisfy to have a map to $C_5$? Are your conditions enough?
+    4. Write $G \le H$ if there is a map $G \to H$. Which properties of an order does this have, and which not? Is there a smallest graph, and is there a largest? Does the answer change if points may be neighbours of themselves? When do $G \le H$ and $H \le G$ hold together? Find for two graphs a graph that lies above both and below everything else that does. Is it the only one?
+  good:
+    - "In the second part it is proved that the list is complete, and the case without edges is not forgotten."
+    - "Conditions that are necessary are not sold as sufficient."
+    - "In the fourth part something is proved about all graphs, and not only about examples."
+  note: |-
+    A test for the third part: take as points the ten pairs that can be formed from five things, and join two pairs if they have nothing in common. This graph can be coloured with three colours, and it has no cycle with fewer than five points. Is there a map to $C_5$?

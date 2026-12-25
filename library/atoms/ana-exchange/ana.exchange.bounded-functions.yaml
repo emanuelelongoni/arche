@@ -1,0 +1,26 @@
+id: ana.exchange.bounded-functions
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Bounded maps into a complete space
+gist: With the largest difference as distance, the bounded maps into a complete space form a complete space, and
+  the continuous ones are a closed part of it.
+body: |-
+  Let $S$ be a nonempty set and $Y$ a complete metric space. Let $B(S,Y)$ be the set of all maps $f:S\to Y$ that are *bounded*, which means that the distances $d(f(s),f(t))$ with $s,t\in S$ are bounded.
+
+  (a) With $d(f,g)=\sup_{s\in S}d(f(s),g(s))$ the set $B(S,Y)$ is a complete metric space. A sequence in it converges for this distance if and only if it converges uniformly.
+
+  (b) If $S$ is a metric space, the bounded continuous maps form a closed subset of $B(S,Y)$. So they are a complete metric space too.
+
+  (c) If $Y$ is a Banach space, then $B(S,Y)$ with the addition and scaling of values and the norm $\|f\|=\sup_{s\in S}\|f(s)\|$ is a Banach space, and in (b) the bounded continuous maps form a subspace.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.uniform
+  capability: read
+  reason: Convergence for this distance is uniform convergence.
+- atom: ana.near.norm
+  capability: read
+  reason: For vectors as values this is a Banach space.

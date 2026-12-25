@@ -1,0 +1,29 @@
+id: nt.digits.units
+kind: statement
+cluster: nt-digits
+status: draft
+title: Division among the p-adic integers
+gist: For a prime base one can divide by every number whose last digit is not zero, and every other number except
+  zero is such a number times a power of the prime.
+body: |-
+  Let $p$ be a prime number, and let $x$ and $y$ be $p$-adic integers.
+
+  (a) There is a $p$-adic integer $z$ with $xz=1$ if and only if the last digit $a_0$ of $x$ is not $0$. Such an $x$ is called a *unit*.
+
+  (b) If $x\ne0$, there is exactly one integer $v\ge0$ and exactly one unit $u$ with $x=p^vu$. The number $v$ says how many zeros stand at the right end of $x$.
+
+  (c) If $xy=0$, then $x=0$ or $y=0$.
+
+  An integer $b$ that is not divisible by $p$ is a unit by (a). So every fraction $\frac ab$ with $p\nmid b$ is a $p$-adic integer. For $p=5$ the number $\frac13$ has the digits $\ldots1313132$ [[nt.padic.eg-one-third]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.digits.expansion
+  capability: read
+  reason: Know the digits of a p-adic integer.
+relations:
+- relation: illuminates
+  target: nt.padic.absolute-value
+  reason: The number of zeros at the right end is the exponent that measures the size of a p-adic number.

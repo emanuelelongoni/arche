@@ -1,0 +1,246 @@
+owner: dev.nt.whole.gaussian-table.when-i-is-admitted
+piles:
+- name: sides
+  title: Sums of two squares as products
+  show: 2
+  place: after "nobody calls (-2)(-3) a new way to split 6"
+  note: '*Turn and reflect.* Multiplication by $i$ turns the plane by $90°$. This gives the four associated numbers. Changing
+    $i$ into $-i$ reflects the plane, and this gives in general a number that is not associated.'
+  items:
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/associated
+    marks: {purpose: associated-numbers, capability: recognise, about: [nt.whole.gaussian-table], needs: [], world: complex
+        numbers, load: 1, belief: Numbers with the same norm are associated.}
+    form: choice
+    many: true
+    question: Which of these numbers are $2 + 3i$ times one of $1, -1, i, -i$?
+    options:
+    - $-2 - 3i$
+    - $3 + 2i$
+    - $3 - 2i$
+    - $2 - 3i$
+    notes:
+    - ''
+    - This is $i(2 - 3i)$.
+    - ''
+    - This is the reflection of $2 + 3i$ in the horizontal axis.
+    answer:
+    - 0
+    - 2
+    explanation: We have $-(2 + 3i) = -2 - 3i$, $i(2 + 3i) = -3 + 2i$ and $-i(2 + 3i) = 3 - 2i$. The numbers $3 + 2i$ and
+      $2 - 3i$ are reflections of these. They have the same norm $13$, but they are not among the four.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.associated
+      scope: Among the four options exactly -2 - 3i and 3 - 2i are 2 + 3i times one of 1, -1, i, -i. The products and reflections
+        in the notes and the explanation are proved, and that 2 + 3i, 3 + 2i and 2 - 3i have the norm 13.
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/two-ways
+    marks: {purpose: product-of-sums, capability: apply, about: [ring.residues.gaussian-norm], needs: [], world: complex
+        numbers, load: 2, belief: A product of two sums of two squares can be written in one way only.}
+    form: numbers
+    question: We have $145 = 5 \cdot 29$ with $5 = 2^2 + 1^2$ and $29 = 5^2 + 2^2$. Use $(2 + i)(5 + 2i)$ and $(2 + i)(5
+      - 2i)$ to write $145 = x^2 + y^2$ with $0 < x < y$ in two ways. What are the two values of $x$?
+    rows:
+    - The smaller value
+    - The larger value
+    answer:
+    - 1
+    - 8
+    explanation: The products are $8 + 9i$ and $12 + i$. So $145 = 8^2 + 9^2 = 1^2 + 12^2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.two_ways
+      scope: The only pairs of integers 0 < x < y with x^2 + y^2 = 145 are (1, 12) and (8, 9), so the two values of x are
+        1 and 8. The products (2 + i)(5 + 2i) = 8 + 9i and (2 + i)(5 - 2i) = 12 + i are proved too.
+- name: divide
+  title: Division with a small remainder
+  show: 2
+  place: after "Cancel both and go on"
+  note: '*Divide in the plane, then round.* Calculate the quotient as a complex number and round both coordinates to the
+    nearest integers. The shape and the size of the cells decide whether the remainder is always small enough.'
+  items:
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/round-off
+    marks: {purpose: gaussian-division, capability: apply, about: [ring.quadratic.gaussian-unique], needs: [], world: complex
+        numbers, load: 2, belief: One must divide the coordinates separately.}
+    form: numbers
+    question: Let $\alpha = 7 + 5i$ and $\beta = 2 - i$. Let $x + yi$, with integers $x$ and $y$, be the point nearest to
+      $\frac\alpha\beta$. Find $x$, $y$ and $|\alpha - (x + yi)\beta|^2$.
+    rows:
+    - $x$
+    - $y$
+    - $|\alpha - (x + yi)\beta|^2$
+    answer:
+    - 2
+    - 3
+    - 1
+    explanation: We have $\frac{7 + 5i}{2 - i} = \frac{(7 + 5i)(2 + i)}5 = \frac{9 + 17i}5 = 1.8 + 3.4i$. The nearest point
+      is $2 + 3i$. Now $(2 + 3i)(2 - i) = 7 + 4i$, so the remainder is $i$, with the norm $1$. This is smaller than $N(\beta)
+      = 5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.round_off
+      scope: Among all x + yi with integers x and y the point 2 + 3i, and no other, is nearest to the complex number (7
+        + 5i)/(2 - i), and |7 + 5i - (2 + 3i)(2 - i)|^2 = 1. Each equation of the explanation is proved, and that 2 - i
+        has the norm 5.
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/which-grids
+    marks: {purpose: covering-the-plane, capability: recognise, about: [ring.quadratic.gaussian-unique], needs: [], world: complex
+        numbers, load: 2, belief: Division with a small remainder works in every grid.}
+    form: choice
+    question: For which of these sets does every complex number have a member of the set at a distance less than $1$?
+    options:
+    - All $a + b\sqrt{-2}$ with integers $a, b$
+    - All $a + b\sqrt{-3}$ with integers $a, b$
+    - All $a + b\sqrt{-5}$ with integers $a, b$
+    - All $a + b\sqrt{-6}$ with integers $a, b$
+    notes:
+    - ''
+    - The middle of a rectangle has the distance exactly $1$.
+    - The distance can be $\frac{\sqrt6}2$.
+    - The distance can be $\frac{\sqrt7}2$.
+    answer: 0
+    explanation: The points $a + b\sqrt{-d}$ form rectangles with the sides $1$ and $\sqrt d$. The middle of a rectangle
+      is farthest from the corners, at the distance $\frac{\sqrt{1 + d}}2$. This is less than $1$ exactly if $d < 3$. For
+      $d = 3$ it is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.which_grids
+      scope: Every complex number has a point a + b sqrt(-2) at a distance less than 1, and this is false for sqrt(-3),
+        sqrt(-5) and sqrt(-6), where the middle of a rectangle has the least distance 1, sqrt(6)/2 and sqrt(7)/2 from the
+        grid. For every integer d > 0 it is proved that no point of the plane is farther from the grid than the middle of
+        a rectangle, whose distance is sqrt(1 + d)/2, and that this is less than 1 exactly if d < 3.
+- name: who
+  title: Which prime numbers can be split?
+  show: 2
+  place: after the pause with the pairs
+  note: '*Look at the remainder modulo $4$.* It decides for every odd prime number. To find the two squares, take a root
+    of $-1$ modulo $p$, and look for a small pair.'
+  items:
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/stay-prime
+    marks: {purpose: sum-of-two-squares, capability: recognise, about: [ring.gauss.fermat, ring.gauss.split], needs: [],
+      world: integers, load: 1, belief: Every prime number is a sum of two squares.}
+    form: choice
+    many: true
+    question: For which of these prime numbers $p$ are there no integers $x, y$ with $p = x^2 + y^2$?
+    options:
+    - $p = 2$
+    - $p = 19$
+    - $p = 29$
+    - $p = 43$
+    - $p = 37$
+    notes:
+    - It is $1^2 + 1^2$.
+    - ''
+    - It is $5^2 + 2^2$.
+    - ''
+    - It is $6^2 + 1^2$.
+    answer:
+    - 1
+    - 3
+    explanation: We have $2 = 1 + 1$, $29 = 25 + 4$ and $37 = 36 + 1$. The numbers $19$ and $43$ have the remainder $3$
+      modulo $4$, and a sum of two squares never has this remainder.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.stay_prime
+      scope: The equation p = x^2 + y^2 has no solution in integers for p = 19 and p = 43, and it has one for 2, 29 and
+        37, with the squares of the notes. All five are prime numbers, and a sum of two integer squares never has the remainder
+        3 modulo 4.
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/small-pair
+    marks: {purpose: small-multiple, capability: apply, about: [ring.gauss.fermat], needs: [], world: integers, load: 2,
+      belief: Every solution modulo p is a solution.}
+    form: choice
+    many: true
+    question: Let $p$ be a prime number, let $a^2 \equiv -1 \pmod p$, and let $x$ and $y$ be integers, not both $0$, with
+      $x \equiv ay \pmod p$. Which claims must be true?
+    options:
+    - $p$ divides $x^2 + y^2$.
+    - $x^2 + y^2 = p$
+    - If $x^2 + y^2 < 2p$, then $x^2 + y^2 = p$.
+    - $x^2 + y^2 < 2p$
+    notes:
+    - ''
+    - For this the pair must be small.
+    - ''
+    - In the same example the sum is $26$, which is $2p$.
+    answer:
+    - 0
+    - 2
+    explanation: We have $x^2 + y^2 \equiv (a^2 + 1)y^2 \equiv 0$. For example, $p = 13$, $a = 5$ and $(x, y) = (5, 1)$
+      give $26 = 2 \cdot 13$. If $x^2 + y^2 < 2p$, the only positive multiple of $p$ that is left is $p$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.small_pair
+      scope: For every prime number p and all integers a, x, y as in the question, p divides x^2 + y^2, and x^2 + y^2 <
+        2p implies x^2 + y^2 = p. The other two claims fail for p = 13, a = 5 and (x, y) = (5, 1). For the last note it
+        is proved that some multiple of p, added to x, makes the sum at least 2p; not every multiple makes it grow.
+- name: factor
+  title: Factor by the norm
+  show: 2
+  place: after "one of two factors?"
+  note: '*Factor the norm first.* Each prime factor of the norm says where to look. Over a prime number $4k + 1$ there are
+    two candidates, and a division decides. If both occur, the prime number itself divides.'
+  items:
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/gaussian-primes
+    marks: {purpose: recognise-gaussian-primes, capability: recognise, about: [nt.whole.gaussian-table], needs: [], world: complex
+        numbers, load: 2, belief: A Gaussian integer whose norm is not a prime number can be split.}
+    form: choice
+    many: true
+    question: A Gaussian prime is a Gaussian integer that is not $0$, $1$, $-1$, $i$ or $-i$ and that is a product $\alpha\beta$
+      of Gaussian integers only if $\alpha$ or $\beta$ is one of $1, -1, i, -i$. Which of these numbers are Gaussian primes?
+    options:
+    - $2 + 3i$
+    - $3 + 4i$
+    - $7i$
+    - $5 + i$
+    - $1 + 4i$
+    notes:
+    - ''
+    - Its norm is $25$, and it is a square.
+    - ''
+    - It is $(1 + i)(3 - 2i)$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The norms of $2 + 3i$ and $1 + 4i$ are the prime numbers $13$ and $17$. The number $7i$ is $i$ times $7$,
+      and $7$ has the remainder $3$ modulo $4$. But $3 + 4i = (2 + i)^2$, and $5 + i = (1 + i)(3 - 2i)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.gaussian_primes
+      scope: With the definition of the question, 2 + 3i, 7i and 1 + 4i are Gaussian primes and 3 + 4i and 5 + i are not.
+        It is proved that this definition agrees with the one by divisibility of products, for all Gaussian integers. The
+        norms and the products of the notes and the explanation are proved too.
+  - id: dev.nt.whole.gaussian-table.when-i-is-admitted/which-factorisation
+    marks: {purpose: factor-by-norm, capability: apply, about: [nt.whole.gaussian-table], needs: [], world: complex numbers,
+      load: 3, belief: The norm alone determines the factors.}
+    form: choice
+    question: A Gaussian integer is a number $a + bi$ with integers $a$ and $b$. The number $7 + i$ is one of the numbers
+      $1, -1, i, -i$ times one of the following products. Which?
+    options:
+    - $(1 + i)(2 + i)(2 - i)$
+    - $(1 + i)(2 + i)^2$
+    - $(1 + i)(2 - i)^2$
+    - $(1 + i)^2(2 + i)$
+    notes:
+    - This is $5 + 5i$.
+    - ''
+    - This is $7 - i$.
+    - Its norm is $20$.
+    answer: 1
+    explanation: The norm is $50 = 2 \cdot 5^2$, so there are the factor $1 + i$ and two factors with the norm $5$. As $5$
+      does not divide $7 + i$, the two are equal up to units. And $\frac{7 + i}{2 + i} = \frac{15 - 5i}5 = 3 - i$ is a Gaussian
+      integer. So it is $2 + i$, and $(1 + i)(2 + i)^2 = -1 + 7i = i(7 + i)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhenIIsAdmitted.lean
+      declaration: Arche.Drills.Items.WhenIIsAdmitted.which_factorisation
+      scope: Of the four products only (1 + i)(2 + i)^2 is 7 + i up to a factor 1, -1, i or -i, and the notes on the other
+        three are proved. In every factorisation of 7 + i into Gaussian primes the norms are 2, 5 and 5, the number 5 does
+        not divide 7 + i, and each Gaussian prime with the norm 5 that divides 7 + i is associated to 2 + i. The equations
+        of the explanation are proved.

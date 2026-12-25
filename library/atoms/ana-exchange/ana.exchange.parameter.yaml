@@ -1,0 +1,23 @@
+id: ana.exchange.parameter
+kind: statement
+cluster: ana-exchange
+status: draft
+title: Differentiating under the integral
+gist: The derivative of an integral with respect to a parameter is the integral of the derivative, if the latter
+  is continuous in both variables.
+body: |-
+  Let $J\subseteq\mathbb R$ be an interval with more than one point, let $a<b$, and let $f:J\times[a,b]\to\mathbb R$ be a continuous function. Two points of $J\times[a,b]$ are close if they are close in both coordinates. Suppose that for each $x\in[a,b]$ the function $t\mapsto f(t,x)$ is differentiable on $J$, and that its derivative, written $\partial_tf(t,x)$, is a continuous function on $J\times[a,b]$. Then
+  $$F(t)=\int_a^bf(t,x)\,dx$$
+  is differentiable on $J$, and
+  $$F'(t)=\int_a^b\partial_tf(t,x)\,dx.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Differentiate with respect to the parameter.
+- atom: ana.integral.riemann
+  capability: read
+  reason: Integrate over a closed interval.

@@ -1,0 +1,80 @@
+id: ana.linearise.determinant.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Change one edge of the box at a time
+gist: Expand the volume of the changed box. The terms with one changed edge add up to the trace, and all others
+  are of second order.
+body: |-
+  *The idea*
+
+  A box with the edges $v_1,\ldots,v_n$ is changed into the box with the edges $v_i+Hv_i$. Its volume, multiplied out, has one term without $H$, then $n$ terms in which one edge is replaced by $Hv_i$, and then terms with at least two such replacements.
+
+  *The argument*
+
+  Let $b_1,\ldots,b_n$ be a basis of $V$, and let $f$ be the volume with $f(b_1,\ldots,b_n)=1$.
+
+  *Step 1.* Part (a) holds. We have $\det(1+H)=f(b_1+Hb_1,\ldots,b_n+Hb_n)$. Expand this into $2^n$ terms. The term without $H$ is $1$. By [[lin.volume.trace]] the terms with exactly one $H$ add up to $\operatorname{tr}H$. In coordinates $f$ is a sum of products of $n$ coordinates, so by [[ana.near.finite-dimension]] there is $C$ with $|f(v_1,\ldots,v_n)|\le C\|v_1\|\cdots\|v_n\|$. So a term with $m\ge2$ replacements is at most $C'\|H\|^m\le C'\|H\|^2$ for $\|H\|\le1$, with a constant $C'$ that does not depend on $H$. The trace is linear, and it is bounded because $L(V)$ has finite dimension.
+
+  *Step 2.* Part (b) holds. We have $\det(A+H)=\det(A)\det(1+A^{-1}H)$, because the determinant is multiplicative. By the chain rule and (a) the derivative is $H\mapsto\det(A)\operatorname{tr}(A^{-1}H)$.
+
+  *Step 3.* Part (c) holds. Let $u(t)=\det(\exp(tA))$ for real $t$. If $K=\mathbb C$, regard $L(V)$ and $\mathbb C$ as real spaces, since a complex linear derivative is also real linear. The map $\exp(tA)$ is invertible, and its derivative with respect to $t$ is $\exp(tA)A$. By (b) and the chain rule $u'(t)=u(t)\operatorname{tr}(\exp(tA)^{-1}\exp(tA)A)=u(t)\operatorname{tr}A$. So $u(t)e^{-t\operatorname{tr}A}$ has the derivative $0$. It is constant with the value $u(0)=1$. Take $t=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.determinant
+requires:
+- atom: lin.volume.scaling
+  capability: apply
+  reason: The determinant is the factor of all volumes, and it is multiplicative.
+- atom: lin.volume.trace
+  capability: apply
+  reason: Changing one edge at a time and adding gives the trace.
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: Coordinates are bounded by the length.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: Differentiate the determinant of a curve of linear maps.
+- atom: ana.operators.exponential
+  capability: apply
+  reason: The derivative of the exponential and its product rule.
+- atom: ana.linearise.growth
+  capability: apply
+  reason: A function with derivative zero is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: At the identity
+- id: s2
+  output: Part (b) holds.
+  title: At an invertible map
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Along the exponential
+  after:
+  - s2
+hypotheses:
+- hypothesis: $V$ has finite dimension
+  used_in:
+  - s1
+- hypothesis: $A$ is invertible, in (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Determinant.lean
+  declaration: Arche.Lessons.First.W5Linearise.Determinant.determinant
+  scope: 'All three parts, for every space of finite dimension over ℝ or ℂ with any norm (dimension 0 included).
+    Determinant and trace are shown to be the unique factors of the certified lin.volume.scaling and lin.volume.trace,
+    and the exponential is the certified series of ana.operators.exponential. The steps are those of the prose:
+    the 2ⁿ terms of det(1+H), the terms with one replacement as the trace, the bound of a volume by coordinates
+    for the others; then det X = det(A) det(A⁻¹X); then the derivative 0 of det(exp(tA)) e^(-t tr A) in the real
+    variable t. The chain rule, and that a function with derivative 0 is constant, are taken from Mathlib.'

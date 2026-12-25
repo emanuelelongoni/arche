@@ -1,0 +1,70 @@
+id: x.nt.digits.left-and-right.solution
+kind: solution
+cluster: nt-digits
+status: draft
+title: A number made of nines
+gist: The block times the denominator is a number that consists of nines, and nines without end on the left are
+  minus one.
+body: |-
+  *The answer*
+
+  (a) $7x=-1$.
+
+  *The argument*
+
+  *Step 1.* There are integers $k\ge1$ and $B$ with $dB=10^k-1$ and $0<B<10^k$. Since $d$ and $10$ are coprime, $10^k\equiv1\pmod d$ for $k=\varphi(d)$ by [[grp.cosets.fermat-euler]]. So $d$ divides $10^k-1$. Write $B$ with exactly $k$ decimal digits, with zeros in front if necessary. This is the block.
+
+  *Step 2.* Repeated to the right, the block gives $\frac1d$. The value is the sum of the geometric series
+  $$\frac B{10^k}+\frac B{10^{2k}}+\cdots=\frac B{10^k-1}=\frac1d.$$
+  The block does not consist of nines only, because $B<10^k-1$ for $d\ge2$. So this is the usual decimal expansion.
+
+  *Step 3.* Repeated to the left, the block gives a $10$-adic integer $y$ with $dy=-1$. For $j\ge1$ the remainder of $y$ modulo $10^{jk}$ consists of $j$ blocks:
+  $$B\,(1+10^k+\cdots+10^{(j-1)k})=B\,\frac{10^{jk}-1}{10^k-1}=\frac{10^{jk}-1}d.$$
+  So $dy\equiv10^{jk}-1\equiv-1\pmod{10^{jk}}$ for every $j\ge1$. Numbers that agree modulo $10^{jk}$ agree modulo all smaller powers of $10$. Hence $dy=-1$. This proves (b).
+
+  *Step 4.* For $d=7$ we can take $k=6$ and $B=142857$, because $7\cdot142857=999999$. So $7x=-1$ by the third step. This is (a). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.digits.left-and-right
+requires:
+- atom: nt.digits.system
+  capability: apply
+  reason: Two 10-adic integers are equal if they are congruent modulo infinitely many powers of ten.
+- atom: nt.digits.expansion
+  capability: apply
+  reason: Every sequence of digits is a 10-adic integer whose remainders are the partial sums.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Some power of ten leaves the remainder one modulo d.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $k\ge1$ and $B$ with $dB=10^k-1$ and $0<B<10^k$.
+  title: The block
+- id: s2
+  output: Repeated to the right, the block gives $\frac1d$.
+  title: To the right
+  after:
+  - s1
+- id: s3
+  output: Repeated to the left, the block gives a $10$-adic integer $y$ with $dy=-1$.
+  title: To the left
+  after:
+  - s1
+- id: s4
+  output: For $d=7$ we can take $k=6$ and $B=142857$, because $7\cdot142857=999999$.
+  title: The case of seven
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Digits/LeftAndRight.lean
+  declaration: Arche.Lessons.First.W8Digits.LeftAndRight.left_and_right
+  scope: Both parts, by the four steps of the prose. A decimal expansion is a sequence of digits, not nines from
+    some place on, whose series has the given sum; this is proved for 1/d with the block repeated to the right,
+    and for 1/7 with the block 142857. Euler's theorem and the sum of a geometric series are taken from Mathlib.

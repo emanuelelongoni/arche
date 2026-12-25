@@ -1,0 +1,157 @@
+owner: dev.top.built.initial.every-open-set-has-a-price
+piles:
+- name: instruments
+  title: What must be open?
+  show: 1
+  place: after the pause on no instrument
+  note: '*Ask each instrument.* Write down, for every open set of readings, the points that have such a reading. Then add
+    the common parts of finitely many of these sets, and then all unions.'
+  items:
+  - id: dev.top.built.initial.every-open-set-has-a-price/count-forced
+    marks: {purpose: initial-topology, capability: apply, about: [top.built.initial], needs: [], world: finite space, load: 3,
+      belief: Only the inverse images themselves are open.}
+    form: numbers
+    question: The set $\lbrace 1, 2, 3, 4 \rbrace$ gets the topology with the fewest open sets for which the functions named
+      are continuous. Let $f$ be $1$ at $1$ and $3$ and $0$ at $2$ and $4$. Let $g$ be $1$ at $1$ and $2$ and $0$ at $3$
+      and $4$. How many open sets are there, counting the empty set and the whole?
+    rows:
+    - $f$, when every set of values is open
+    - $f$ and $g$, when every set of values is open
+    - $f$, when the open sets of values are $\varnothing$, $\lbrace 1 \rbrace$ and $\lbrace 0, 1 \rbrace$
+    - $f$ and $g$, with these same open sets of values
+    answer:
+    - 4
+    - 16
+    - 3
+    - 6
+    explanation: If all four sets of values are open, $f$ gives $\varnothing$, $\lbrace 1, 3 \rbrace$, $\lbrace 2, 4 \rbrace$
+      and the whole. With $g$ we get also $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$, so each single point is a common
+      part of two open sets, and all $16$ sets are open. If only $\varnothing$, $\lbrace 1 \rbrace$ and $\lbrace 0, 1 \rbrace$
+      are open among the values, $f$ gives $\varnothing$, $\lbrace 1, 3 \rbrace$ and the whole. With $g$ there are also
+      $\lbrace 1, 2 \rbrace$, $\lbrace 1 \rbrace$ and $\lbrace 1, 2, 3 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeservedTopology.lean
+      declaration: Arche.Drills.Items.DeservedTopology.count_forced
+      scope: The topology with the fewest open sets for which the functions are continuous exists in each of the four cases,
+        and it has 4, 16, 3 and 6 open sets. The open sets are those named in the explanation. "Fewest" is defined as contained
+        in every topology for which the functions are continuous.
+- name: roads
+  title: Open for the ants?
+  show: 1
+  place: after the function of two variables
+  note: '*Travel every road.* Fix one coordinate and look at the values of the other that lie in the set. They must form
+    an open set of the line, for each choice of the fixed coordinate.'
+  items:
+  - id: dev.top.built.initial.every-open-set-has-a-price/open-on-every-road
+    marks: {purpose: final-topology, capability: recognise, about: [top.built.final], needs: [], world: plane, load: 3,
+      belief: Whatever is open on every horizontal and vertical line is open in the plane as usual.}
+    form: choice
+    many: true
+    question: Call a set of points $(x, y)$ of the plane *open for the ants* if its part on every horizontal and on every
+      vertical line is an open subset of that line. Which of these sets are open for the ants?
+    options:
+    - all points with $x^2 + y^2 < 1$
+    - the plane without the points $(1, 1), (\tfrac12, \tfrac12), (\tfrac13, \tfrac13), \dots$
+    - all points with $x = 0$ or $y = 0$
+    - all points with $x \ne y$, and the point $(0, 0)$
+    - all points for which $x$ is rational
+    notes:
+    - ''
+    - ''
+    - Look at the line $y = 1$.
+    - ''
+    - Look at the line $y = 0$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A disc without its rim meets each line in an open interval or not at all. From the second set at most one
+      point is missing on each line. For the fourth, on the line $y = c$ with $c \ne 0$ only the point $(c, c)$ is missing,
+      and on the line $y = 0$ nothing is, and the vertical lines are the same. The third set has only the point $x = 0$
+      on the line $y = 1$. The last has only the rational numbers on the line $y = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeservedTopology.lean
+      declaration: Arche.Drills.Items.DeservedTopology.open_on_every_road
+      scope: The first, second and fourth set are open for the ants, and the third and the last are not. The rule of the
+        question is taken as the definition, with each line as a subspace of the plane. The parts of the sets on the lines
+        are the ones named in the explanation. The second set is proved not to be open in the usual plane.
+- name: price
+  title: Buy more open sets
+  show: 1
+  place: after the crack in the mirror
+  note: '*Ask on which side the open sets change.* For a map out, the open sets of the target stay, and the source has more.
+    For a map in, the target has more open sets to check.'
+  items:
+  - id: dev.top.built.initial.every-open-set-has-a-price/more-open-sets
+    marks: {purpose: finer-and-coarser, capability: recognise, about: [], needs: [], world: any space, load: 2, belief: With
+        more open sets more maps into the space are continuous.}
+    form: choice
+    many: true
+    question: On a set $X$ two topologies are given, and every set that is open for the first is also open for the second.
+      Which of these statements are true for all such topologies?
+    options:
+    - Every map out of $X$ that is continuous for the first topology is continuous for the second.
+    - Every map into $X$ that is continuous for the first topology is continuous for the second.
+    - The map $x \mapsto x$ from $X$ with the second topology to $X$ with the first is continuous.
+    - Every sequence that converges to $x$ for the second topology converges to $x$ for the first.
+    - Every sequence that converges to $x$ for the first topology converges to $x$ for the second.
+    notes:
+    - ''
+    - Take $x \mapsto x$ on the line.
+    - ''
+    - ''
+    - Take $1, \tfrac12, \tfrac13, \dots$ on the line.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For a map out of $X$ the inverse images of open sets are open for the first topology, so for the second
+      too. The map $x \mapsto x$ from the second to the first is of this kind, and a sequence that finally stays in every
+      set around $x$ that is open for the second does so in every one that is open for the first. The other two fail for
+      the line. Let the first topology be the usual one, and let every set be open for the second. Then $x \mapsto x$ from
+      the first to the second is not continuous, and $1, \tfrac12, \tfrac13, \dots$ converges to $0$ for the first only.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeservedTopology.lean
+      declaration: Arche.Drills.Items.DeservedTopology.more_open_sets
+      scope: The first, third and fourth statement hold for every set X and all pairs of topologies as in the question.
+        The second and the last are false in general, and both fail for the line with its usual topology and with every
+        set open. There 1, 1/2, 1/3, ... converges to 0 for the usual topology only.
+- name: lattice
+  title: Together and in common
+  show: 1
+  place: after the order of all topologies
+  note: '*Common sets first.* They need nothing more. For the topology that both generate, add the common parts of sets
+    from the two sides, and then all unions of these.'
+  items:
+  - id: dev.top.built.initial.every-open-set-has-a-price/two-topologies
+    marks: {purpose: join-and-meet-of-topologies, capability: apply, about: [top.built.lattice], needs: [], world: finite
+        space, load: 2, belief: The smallest topology that contains two given ones always has more sets than their union.}
+    form: numbers
+    question: On $X = \lbrace 1, 2, 3 \rbrace$ two topologies $\tau$ and $\tau'$ are given. Count the open sets, with $\varnothing$
+      and $X$.
+    rows:
+    - $\tau$ has $\varnothing, \lbrace 1 \rbrace, X$, and $\tau'$ has $\varnothing, \lbrace 2, 3 \rbrace, X$. How many sets
+      are open for both?
+    - How many open sets has the smallest topology that contains these two?
+    - $\tau$ has $\varnothing, \lbrace 1 \rbrace, \lbrace 1, 2 \rbrace, X$, and $\tau'$ has $\varnothing, \lbrace 2 \rbrace,
+      \lbrace 1, 2 \rbrace, X$. How many sets are open for both?
+    - How many open sets has the smallest topology that contains these two?
+    answer:
+    - 2
+    - 4
+    - 3
+    - 5
+    explanation: In the first case only $\varnothing$ and $X$ are common. Together one has $\varnothing$, $\lbrace 1 \rbrace$,
+      $\lbrace 2, 3 \rbrace$ and $X$, and this is a topology already. In the second case $\varnothing$, $\lbrace 1, 2 \rbrace$
+      and $X$ are common. Together one has these three, $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$, and nothing has to
+      be added.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DeservedTopology.lean
+      declaration: Arche.Drills.Items.DeservedTopology.two_topologies
+      scope: All topologies of the question exist. In the first case 2 sets are open for both, and the smallest topology
+        that contains the two has 4 open sets; in the second case the numbers are 3 and 5. In both cases the smallest topology
+        consists just of the sets that are open for at least one of the two.

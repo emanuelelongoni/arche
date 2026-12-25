@@ -1,0 +1,47 @@
+id: ana.operators.eg-point-value
+kind: example
+cluster: ana-operators
+status: draft
+title: Reading off one value of a function
+gist: The value at a point is a bounded measurement for the maximum norm, and an unbounded one for the integral.
+body: |-
+  Let $V=C([0,1])$ be the space of the continuous functions $f:[0,1]\to\mathbb R$. Consider two linear functionals,
+  $$e(f)=f(0)\qquad\text{and}\qquad I(f)=\int_0^1f(x)\,dx.$$
+
+  *The maximum norm*
+
+  With $\|f\|=\max|f(x)|$ we have $|e(f)|\le\|f\|$ and $|I(f)|\le\|f\|$. For the constant function $1$ both are equalities. So both functionals have the norm $1$.
+
+  *The integral as norm*
+
+  With $\|f\|'=\int_0^1|f(x)|\,dx$ we have $|I(f)|\le\|f\|'$, so $I$ is bounded with the norm $1$. But $e$ is not bounded. The functions $f_n(x)=(1-x)^n$ have $e(f_n)=1$ and $\|f_n\|'=\frac1{n+1}$. No $C$ satisfies $1\le\frac C{n+1}$ for all $n$.
+
+  *What one sees*
+
+  Whether a measurement is continuous depends on what is called near. Two functions that are close in the mean may differ much at one point, so for the integral norm the value at a point cannot be measured continuously.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.bounded
+  capability: apply
+  reason: Decide whether a functional is bounded.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Bound an integral by the largest value.
+parts:
+- id: the-maximum-norm
+  title: The maximum norm
+- id: the-integral-as-norm
+  title: The integral as norm
+- id: what-one-sees
+  title: What one sees
+lean:
+  path: lean/Arche/Lessons/First/W5Operators/PointValue.lean
+  declaration: Arche.Lessons.First.W5Operators.PointValue.pointValue
+  scope: 'Both norms on C([0,1]) with their laws, the norm 1 of f ↦ f(0) and of the integral for the maximum norm,
+    the norm 1 of the integral for the integral norm, and with (1-x)ⁿ that f ↦ f(0) is not bounded for the integral
+    norm. The last paragraph is certified as: f ↦ f(0) is continuous for the maximum norm and not continuous for
+    the integral norm. The integral is Mathlib''s interval integral, which agrees with the Riemann integral for
+    continuous functions, and its rules are taken as known.'

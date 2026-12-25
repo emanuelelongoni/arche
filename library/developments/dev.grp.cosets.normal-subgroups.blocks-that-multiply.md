@@ -24,9 +24,7 @@ $$\begin{aligned} H &= \lbrace e, (1\,2) \rbrace \\ (1\,3)H &= \lbrace (1\,3), (
 
 To multiply two blocks, pick a member of each, multiply them, and see in which block the product lies. Let us multiply the second block by itself. With $(1\,3)$ and $(1\,3)$ we get $e$, which lies in $H$. With $(1\,2\,3)$ and $(1\,2\,3)$ we get $(1\,3\,2)$, which lies in $(2\,3)H$. We asked one question and got two answers.
 
-::check check-01
-
-[Here is the whole table][^bad] of $S_3$, coloured by blocks. If blocks could be multiplied, each of its nine squares would have one colour. For $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in place of $H$ this is [exactly what one sees][^good].
+[Here is the whole table][^bad] of $S_3$, coloured by blocks. If blocks could be multiplied, each of its nine squares would have one colour. For $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in place of $H$ there are four squares, and [each has one colour][^good].
 
 [^bad]: ![bad]
   Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column: dark for $H$, light for $(1\,3)H$, empty for $(2\,3)H$.
@@ -40,11 +38,17 @@ Look at the first table once more, inside one of the nine squares. In which dire
 Along a row the colour stays, and from one row to the other it may change. So it does no harm to pick another member of the second block. The harm comes from the first.
 :::
 
+::drills how-many-blocks
+
+:::write guess short | A guess
+What decides whether the blocks of a subgroup can be multiplied? And could it work for a cut whose blocks are not the cosets of any subgroup? Say what you expect.
+:::
+
 ## What stands in the way
 
-We can find out why. Let $H$ be any subgroup of any group. Pick two members of one block, $a$ and $an$ with $n$ in $H$, and two members of another, $b$ and $bn'$ with $n'$ in $H$. Is the product $an \cdot bn'$ in the block of $ab$?
+Let us see why the blocks failed to multiply. Let $H$ be any subgroup of any group. Pick two members of one block, $a$ and $an$ with $n$ in $H$, and two members of a second block, which may be the same one, $b$ and $bn'$ with $n'$ in $H$. Is the product $an \cdot bn'$ in the block of $ab$?
 
-The element $n'$ stands on the right, and there it does no harm. But $n$ stands on the wrong side of $b$. To bring it to the right of $b$ we have to pay:
+The element $n'$ stands on the right, and there it does no harm. But $n$ stands on the wrong side of $b$. To bring it to the right of $b$ [we have to pay][^carry]:
 
 $$nb = b\,(b^{-1}nb) .$$
 
@@ -54,7 +58,10 @@ $$an \cdot bn' = ab \cdot (b^{-1}nb)\,n' .$$
 
 This lies in $abH$ exactly when $b^{-1}nb$ lies in $H$.
 
-Every $n$ in $H$ and every $b$ in the group can occur here. So the blocks multiply exactly when $H$ contains $b^{-1}nb$ for all of them. And when $b$ runs through the group, so does its inverse. We may as well write $gng^{-1}$.
+Every $n$ in $H$ and every $b$ in the group can occur here. So the blocks multiply exactly when $H$ contains $b^{-1}nb$ for all of them. And when $b$ runs through the group, so does its inverse. We may as well write $gng^{-1}$. Such an element is called a *conjugate* of $n$.
+
+[^carry]: ![carry]
+  Two ways from $e$ to $nb$. An arrow multiplies on the right by what stands beside it. If one goes along $b$ first, the second step is $b^{-1}nb$, which need not be $n$.
 
 :::atom grp.cosets.normal-subgroup | The condition we have found
 A subgroup $H$ of a group $G$ is *normal* if
@@ -77,9 +84,6 @@ In fact $H$ is already normal if $ab$ and $a'b$ lie in the same block whenever $
 :::
 
 The last sentence is worth a look. The products $eb$ and $hb$ lie in one block exactly when $b^{-1}hb$ lies in $H$. So these few cases already contain the whole condition.
-::check check-03
-
-::check check-02
 
 In an abelian group $ghg^{-1} = h$, so there every subgroup is normal. This is why nobody has to think about it with odd and even.
 
@@ -91,15 +95,15 @@ The subgroup $\lbrace 1, -1 \rbrace$ is normal, because $1$ and $-1$ commute wit
 
 A member of a coset is a name for it: $a$ is a name for $aH$. Many rules in mathematics are stated through a name, as ours was, and one can test them all in the same way. Give the thing another name, and see whether the answer changes.
 
-::check check-04
+::drills other-names
 
 ## The same condition in other clothes
 
 If $H$ is normal, then $nb = b\,(b^{-1}nb)$ says that one may carry $n$ past $b$, and that what comes out on the other side is again in $H$. It need not be the same element.
 
-::check check-06
+::drills carry
 
-So every $nb$ lies in $bH$, and by carrying in the other direction every $bn$ lies in $Hb$. The two sets $Hb$ and $bH$ are the same, although a single element may be written in them with different members of $H$. That is another way to say that $H$ is normal, and there are more.
+So every $nb$ lies in $bH$, and by carrying in the other direction every $bn$ lies in $Hb$, the set of all $nb$ with $n$ in $H$. One calls $Hb$ a *right coset* of $H$. The two sets $Hb$ and $bH$ are the same, although a single element may be written in them with different members of $H$. Conversely, if $Hb = bH$ for every $b$, then each $nb$ is some $bn'$, and $b^{-1}nb$ lies in $H$. So this is another way to say that $H$ is normal, and there are more.
 
 :::atom grp.cosets.normal-subgroup-equivalences | Ways to say that $H$ is normal
 Let $H$ be a subgroup of $G$. Each of these says that $H$ is normal in $G$:
@@ -121,7 +125,7 @@ Because it is asked for every $g$. So it holds for $g^{-1}$ too: $g^{-1}Hg \subs
 For one single $g$ the inclusion [is not enough][^one-g].
 :::
 
-[^one-g]: Take the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$, with $\alpha$ and $\beta$ rational and $\alpha \ne 0$. Conjugating by $q \mapsto 2q$ sends the translations by integers to the translations by [even integers](/atom/grp.cosets.false-one-sided-containment).
+[^one-g]: Take the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$, with $\alpha$ and $\beta$ rational and $\alpha \ne 0$. Conjugating by $q \mapsto 2q$ sends the translations by integers to the translations by [even integers](/atom/grp.cosets.false-one-sided-containment). So there $gHg^{-1}$ is smaller than $H$.
 
 :::pause
 Why does the sixth line say the same as the first? Compare $ab$ with $ba$.
@@ -131,11 +135,11 @@ They are conjugates: $ab = a\,(ba)\,a^{-1}$. So if $H$ is normal, it contains bo
 In the other direction, let $h$ lie in $H$, and take $a = gh$ and $b = g^{-1}$. Then $ba = h$ lies in $H$, and so must $ab = ghg^{-1}$.
 :::
 
+The fourth line looks weaker than the third. But $g$ lies in $gH$, and the only right coset that contains $g$ is $Hg$. And in the last line $ab$ is one of the products, so the left coset that they make up can only be $abH$. This says that the blocks multiply.
+
 Which form should one use? The one that fits what one knows. To compute, take the first. If the cosets are at hand, compare left with right. If the conjugates are known, see whether $H$ takes each family of them whole or not at all.
 
-::check check-05
-
-::check check-07
+::drills forms
 
 ## Any blocks at all
 
@@ -151,9 +155,9 @@ Every element $c$ lies in one block with itself. So if $a \sim b$, then also $ca
 
 We were given no subgroup. If there is one, where should it be? A subgroup contains $e$. So look at the block of $e$, and call it $N$. If $x \sim e$ and $y \sim e$, then $xy \sim ee = e$. So $N$ is closed under products. The rest is yours.
 
-::check check-08
+::drills multiply-relations
 
-The last step can be taken backwards. If $a^{-1}b$ lies in $N$, multiply $e \sim a^{-1}b$ by $a$, and $a \sim b$ comes out. So the block of $a$ is the whole coset $aN$.
+The last step can be taken backwards. If $a^{-1}b$ lies in $N$, multiply $e \sim a^{-1}b$ by $a$ on the left, and $a \sim b$ comes out. So the block of $a$ is [the whole coset $aN$][^turned].
 
 :::atom grp.cosets.compatible-partition-is-normal-cosets | There are no other blocks
 Let a group be cut into blocks in such a way that the blocks multiply. Then the block of $e$ is a normal subgroup $N$, and the blocks are the cosets of $N$.
@@ -161,11 +165,27 @@ Let a group be cut into blocks in such a way that the blocks multiply. Then the 
 And the cosets of every normal subgroup are blocks that multiply.
 :::
 
+[^turned]: ![turned]
+  The residues modulo $9$. The dark block is $N = \lbrace 0, 3, 6 \rbrace$. Adding $1$ to its members gives the light block, and adding $2$ the hollow one.
+
 So one block knows all the others. If you want to cut a group into blocks that multiply, you only have to say what lies together with $e$.
+
+:::recall guess
+We looked for a condition on subgroups. Then we allowed any cut at all, and found no others that work.
+:::
+
+::drills cuts
 
 Where did we use that we are in a group? We multiplied by $x^{-1}$, by $g^{-1}$ and by $a^{-1}$. Let us see what happens where one cannot do that.
 
-::check check-09
+:::pause yes
+Cut the natural numbers $0, 1, 2, 3, \dots$ into $\lbrace 0 \rbrace$ and [all the others][^nat]. Can these two blocks be added?
++++
+A sum of two natural numbers is $0$ only if both are $0$. So if we know in which blocks $a$ and $b$ lie, we know in which block $a + b$ lies.
+:::
+
+[^nat]: ![nat]
+  Two blocks. The large one is not the small one moved along.
 
 :::atom grp.cosets.false-compatible-partition-in-a-monoid | Too much to hope for
 *"Wherever there is an associative multiplication with an identity, blocks that multiply are the translates of the block of the identity."*
@@ -180,6 +200,18 @@ The numbers $1$ and $2$ lie in one block. In a group we would multiply by an inv
 - If a rule is stated through a name, change the name and see whether the answer changes.
 - To find the right definition, write down what you want to be true and compute until you see what is missing. Give that a name.
 - In a group, a cut whose blocks multiply can be read off from the block of $e$.
+
+:::write whole-proof proof | A proof from memory
+Let $H$ be a subgroup of a group $G$. Prove that the rule $(aH)(bH) = abH$ gives the same answer for every choice of members exactly when $H$ is normal in $G$.
++++ hint
+In one direction, carry a member of $H$ past $b$. In the other direction, $eH = hH$ for each $h$ in $H$. Multiply this coset by $bH$ under both names.
++++
+Let $H$ be normal. Take other members $an$ of $aH$ and $bn'$ of $bH$, with $n$ and $n'$ in $H$. Then
+$$an \cdot bn' = ab\,(b^{-1}nb)\,n' .$$
+Here $b^{-1}nb$ lies in $H$ because $H$ is normal, and so does its product with $n'$. So $an \cdot bn'$ lies in $abH$, and the answer is the same.
+
+Now suppose that the answer never depends on the members. Let $h$ be in $H$ and $g$ in $G$, and put $b = g^{-1}$. As $eH = hH$, we get $ebH = hbH$. So $b^{-1}hb$ lies in $H$. This is $ghg^{-1}$. So $H$ is normal.
+:::
 
 The blocks can now be multiplied. Do they form a group? And if so, which one?
 

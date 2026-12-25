@@ -1,0 +1,19 @@
+id: top.filters.subnets
+kind: statement
+cluster: top-filters
+status: draft
+title: Cluster points are limits of subnets
+gist: A net comes back near a point again and again exactly if a suitable subnet converges to it.
+body: Let $(x_i)_{i\in I}$ be a net in a topological space $X$. A point $x\in X$ is a cluster point of the net if
+  and only if some subnet converges to $x$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.filters.cluster
+  capability: read
+  reason: Know cluster points of nets.
+- atom: top.net.subnet
+  capability: read
+  reason: Know subnets, which are more general than subsequences.

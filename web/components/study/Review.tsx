@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { inkOf } from "../../lib/handwriting/lines";
-import { markedUp, type Kind, type Part } from "../../lib/study/marked";
+import { markedUp, mendsMaths, type Kind, type Part } from "../../lib/study/marked";
 import { dispute, type Outcome, type Review as Told } from "../../lib/study/review";
 import type { Written } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
@@ -62,7 +62,11 @@ export function Review({ review, now, answer }: { review: Told; /** The answer a
     <section className="review" aria-label="Review">
       <div className="review__in">
         <p className="review__says redpen">
-          {review.outcome === "none" && remarks.length ? "Only small things. No fault found, which does not prove that there is none." : SAYS[review.outcome]}
+          {review.outcome === "none" && remarks.some(mendsMaths)
+            ? "Look at what is mended in the mathematics. Was it only a slip of the pen? No other fault found, which does not prove that there is none."
+            : review.outcome === "none" && remarks.length
+              ? "Only small things. No fault found, which does not prove that there is none."
+              : SAYS[review.outcome]}
           {source !== now && " You have changed your answer since."}
         </p>
         {remarks.length > 0 && (

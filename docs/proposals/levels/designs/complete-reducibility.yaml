@@ -1,0 +1,149 @@
+title: Averaging over a group
+question: When does a linear action fall into pieces?
+answer: >-
+  Whenever one can average over the group. Take any way of splitting off a kept subspace, carry it round by all elements and take the average. If the group is finite and its order can be divided by in the field, this gives a splitting that the group keeps, and so the space falls into pieces that cannot be split again.
+  Between two such pieces no map commutes with the group, unless it is zero or makes them the same. This is why a matrix with much symmetry has so few free numbers. All pieces together turn the group, with sums allowed, into a product of rings of matrices.
+  If the order of the group is zero in the field, the simplest action already refuses to split. If the group is infinite, all depends on whether an average exists and on whether what one wants to average stays bounded.
+belongs: >-
+  A reading belongs if it splits a linear action of a group, or finds what commutes with one, by averaging. What the traces of the pieces know belongs to characters. Rings whose modules all split belong to semisimple rings, and what remains if the order of the group is zero in the field belongs to modular representations.
+  Which infinite groups allow an average belongs to amenable groups.
+readings:
+  - id: what-averaging-buy
+    question: Can what a group keeps always be split off?
+    role: spine
+    answer: >-
+      For a finite group, exactly if its order is not zero in the field. Choose any projection onto the kept subspace, conjugate it by every element of the group and take the average. The result is a projection that commutes with the group, and what it sends to zero is a kept complement. Repeating this one gets pieces that contain no smaller kept subspace. If the order is zero in the field, the lists indexed by the group itself give an example that does not split.
+    opening: >-
+      A list of three numbers is its average, taken three times, and a list whose sum is zero. If the three places are permuted, both parts are permuted by themselves. Now take lists of two numbers and calculate modulo $2$. Which lists have the sum zero, and which are constant?
+    able:
+      - correct a splitting that is not kept by the group into one that is, by averaging
+      - split a small permutation action into pieces that cannot be split
+      - say where the argument divides, and give an example where one may not divide
+    needs:
+      invariant/what-kept-subspace-look-like: A kept subspace, and what it does to the matrix of a map.
+      dimension/how-one-basis-exchanged-for: A basis of a subspace can be extended, so every subspace has a complement.
+      group-laws/doing-and-undoing: The elements $hg$ run through the whole group if $g$ does.
+    helps:
+      orbit-counting/average: The projection onto the vectors that nothing moves, whose trace counts orbits.
+    atoms: [grp.extensions.maschke, grp.extensions.maschke-converse, grp.extensions.complete-reducibility]
+    shows:
+      terms: [grp.extensions.linear-representation]
+      proofs: [grp.extensions.maschke.proof-average-a-projection, grp.extensions.maschke.proof-average-an-inner-product, grp.extensions.maschke-converse.proof-a-complement-would-be-a-fixed-line, grp.extensions.complete-reducibility.proof-induct-on-the-dimension]
+      examples: [grp.extensions.eg-averaging-a-projection, grp.extensions.eg-regular-representation-of-c3-over-three-fields]
+      refutes: [grp.extensions.false-maschke-in-any-characteristic, grp.extensions.false-invariant-complement-is-unique]
+    leaves:
+      grp.extensions.maschke-over-real-or-complex: The case of the real and complex numbers, which the second proof gives.
+      grp.linear.inner-product-from-basis: Every such space has a scalar product. The second proof begins with one.
+    leads:
+      complete-reducibility/what-can-commute-with-irreducible: The average is a map that commutes with the group. Which maps do so if nothing can be split?
+      cocycle/why-coprime-orders-always-split: The same average, taken over the errors of a choice of representatives, shows that a normal abelian subgroup has a complement if its order and its index have no common divisor.
+      modular-reps/what-left-simplicity: If the order is zero in the field, kept subspaces remain, but complements may be missing.
+    note: >-
+      Modulo $2$ the lists $(0,0)$ and $(1,1)$ are both the constant ones and those with sum zero. So the two parts of the opening fall on each other, and this is the example that refuses to split. Keep it in the margin through the whole proof and ask at each line whether it still holds.
+      Then do the average with numbers. For three places take the projection onto the lists with sum zero that takes the whole sum away from the third place. It does not commute with the permutations. Its six conjugates take the sum away from one of the three places, two of them from each, and the average takes a third of it from every place. The reader sees the formula before it is written.
+      Give the general proof with one picture in words. Each conjugate is again a projection onto the same subspace, because the group keeps this subspace. An average of projections onto one subspace is a projection onto it. And a group element only changes the order of the summands.
+      The second proof averages a scalar product and takes the vectors at right angles. Compare the two in one paragraph. The first needs only division, and the second needs positivity but shows more, namely that every finite group of real matrices consists of orthogonal ones in a suitable basis.
+      The wrong turn is that the complement is determined. If the group acts by signs alone, every line can be split off in many ways. Picture: three skew lines beside a plane and their average. Close with x.grp.extensions.representations-and-maschke.14.
+
+  - id: what-can-commute-with-irreducible
+    question: Why has a symmetric rule so few free numbers?
+    role: spine
+    answer: >-
+      Because it must commute with the group, and between pieces that cannot be split almost nothing commutes. A map that commutes with the group has a kernel and an image that the group keeps. So between two such pieces it is zero or invertible. Over the complex numbers, or any field in which every polynomial that is not constant has a root, it is a number on each piece, if the piece has finite dimension. It follows that for a finite abelian group all pieces are lines.
+    opening: >-
+      Three towns are joined by roads. A rule computes from three numbers, one for each town, three new ones, and it is linear. If the towns are renamed, the rule stays the same. How many numbers must one know to know the rule? And for a hundred towns?
+    able:
+      - count the free numbers of a matrix that commutes with a given action
+      - show that a map between two pieces is zero or invertible
+      - explain why commuting operators of finite order have a common basis of eigenvectors over the complex numbers, and why not over the real ones
+    needs:
+      complete-reducibility/what-averaging-buy: Actions of finite groups split into pieces.
+      invariant/which-lines-map-keep: Eigenvectors, and that a complex matrix has one.
+    helps:
+      spectral/which-complex-operators-have-orthonormal: Operators that commute share eigenvectors.
+    atoms: [grp.extensions.schur-lemma, grp.extensions.kernel-and-image-invariant, grp.extensions.irreducibles-of-abelian-groups, grp.extensions.hom-representation]
+    shows:
+      proofs: [grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant, grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars]
+      examples: [grp.extensions.eg-standard-representation-of-s3]
+      refutes: [grp.extensions.false-schur-scalar-over-any-field, grp.extensions.false-schur-scalar-in-infinite-dimension]
+    leaves:
+      grp.extensions.schur-endomorphisms-are-scalars: The second part of Schur's lemma alone.
+      grp.extensions.schur-nonzero-intertwiner-is-isomorphism: The first part alone.
+      grp.extensions.abelian-groups-have-only-one-dimensional-irreducibles: One direction of the theorem on abelian groups.
+      grp.extensions.commutators-depend-on-cosets: A statement about commutators and the centre. It belongs to central extensions.
+    leads:
+      complete-reducibility/what-group-algebra: Knowing what commutes with an action, can one find the action itself?
+      characters/why-characters-orthogonal: Average an arbitrary linear map between two different pieces. The result commutes with the group, so it is zero. Written out in coordinates this gives equations between the traces.
+      semisimple/what-schur-s-lemma-say: The same argument for modules over any ring gives a ring in which every element except zero is invertible.
+    note: >-
+      Do the towns by hand. A rule that does not notice names has one number on the diagonal and one beside it. So two numbers are enough, for three towns and for a hundred. Then ask why two. The lists split into the constant ones and those with sum zero. On each part the rule is a multiple, and these are the two numbers.
+      This needs that the part with sum zero cannot be split. The example shows it for three towns. For a hundred say it without proof, since the direct calculation of the matrix has already given the answer.
+      Schur's lemma has two halves with different reasons. The first uses only that kernel and image are kept, and it holds over every field. For the second one takes an eigenvalue $\lambda$ and looks at $T-\lambda$, which commutes too and is not invertible. So it is zero. Let the reader find this step.
+      The wrong turn is that only numbers commute. Turns of the real plane by a third commute with all turns, and no real line is kept. There is no eigenvalue, and the step fails exactly there. Over the complex numbers the plane splits into two lines.
+      For abelian groups let the group itself play the role of the commuting maps. Each element acts as a number on each piece, so each piece is a line. Finish with a sentence on physics. If a molecule has a symmetry, the matrix of its vibrations commutes with the group, and equal frequencies come from pieces of dimension more than one. Picture: a square of matrix entries with two colours. Close with x.grp.extensions.representations-and-maschke.11.
+
+  - id: what-group-algebra
+    question: What does a group become if one may also add?
+    role: spine
+    answer: >-
+      Over the complex numbers, a product of rings of matrices. There is one ring for each kind of piece, and its size is the dimension of the piece. So the squares of the dimensions add up to the order of the group, and there are as many kinds of pieces as conjugacy classes. The reason is that a group acting on itself contains every kind of piece, each as often as its dimension.
+    opening: >-
+      Take the six permutations of three things and allow sums with complex coefficients, such as $2g-3h$. They are multiplied by multiplying out. This is a ring of dimension six in which one cannot always cancel. The rings of matrices of sizes $1$, $1$ and $2$ have together the dimension $1+1+4=6$. Is this an accident?
+    able:
+      - find the dimensions of all pieces for a small group from its order and its classes
+      - find how often each piece occurs when a group acts on itself
+      - explain why the number of kinds of pieces is the number of conjugacy classes
+    needs:
+      complete-reducibility/what-averaging-buy: Every action of a finite group on a complex space of finite dimension splits into pieces.
+      complete-reducibility/what-can-commute-with-irreducible: Between different pieces nothing commutes, and on one piece only numbers do.
+      fixed-points/conjugating-itself: Conjugacy classes.
+      split-ring/idempotent: How a ring shows that it is a product.
+    atoms: [grp.chars.group-algebra]
+    shows:
+      proofs: [grp.chars.group-algebra.proof]
+    leaves:
+      ring.noncomm.maschke: Averaging said for modules over the group algebra, also of infinite dimension. It is proved in the inquiry on semisimple rings.
+      ring.noncomm.wedderburn: The general theorem on rings whose modules split. It is proved in the same place.
+    leads:
+      semisimple/when-group-algebra-fall-apart: Over other fields rings with division take the place of the complex numbers.
+      characters/how-character-table-filled: As many kinds of pieces as classes, so the traces fill a square table.
+      duality-ab/how-many-characters-has-finite: For an abelian group all rings of matrices have size one, and the algebra is a product of $|G|$ copies of the complex numbers. This is the finite Fourier transform.
+    note: >-
+      Begin with the smallest case. For the group with two elements $\frac12(1+t)$ and $\frac12(1-t)$ are idempotents with product zero, and the algebra is $\mathbb C\times\mathbb C$. Here one already sees where one divides by the order of the group.
+      The proof needs one unusual idea. A ring can be found again from the maps that commute with its left multiplications, because these are the right multiplications. Say it first for the group. A map from the group to itself that commutes with all multiplications from the left is a multiplication from the right. Then the same with sums.
+      Now count in two ways. A homomorphism from the group algebra to a piece $V$ may send the element $1$ anywhere, so there are $\dim V$ independent ones. By Schur's lemma their number is also how often $V$ occurs. This is the heart, so give it a line of its own.
+      For the number of kinds compare the centres. The centre of a ring of matrices consists of the numbers, and an element of the group algebra is central exactly if its coefficients are constant on classes.
+      The wrong turn is that the algebra knows the group. The two non-abelian groups with eight elements both have five classes and four homomorphisms to the numbers, so both give $1+1+1+1+4=8$ and the same algebra. State this as a warning and let the reader check the numbers. Picture: a square of side six with blocks of sizes $1,1,2,2$ on the diagonal. Close with x.grp.chars.order-p-cubed.
+
+  - id: what-averaging-prove-over-what
+    question: What does averaging prove, and over what may one average?
+    role: bridge
+    joins: [invariants, semisimple, amenable, ergodic]
+    answer: >-
+      An average turns something that depends on a choice into something that the group keeps. It gives kept complements, kept scalar products, invariant polynomials and invariant ways to measure. One can average over a finite group if its order can be divided by, over a compact group because it has exactly one invariant mean for continuous functions, and over some infinite groups without any topology, such as all soluble ones.
+      Then the mean is found by a choice, and it speaks only about bounded functions. This is why the integers have a mean and still have actions that do not split.
+    opening: >-
+      The integers act on the plane, $n$ by $(x,y)\mapsto(x+ny,y)$. The line $y=0$ is kept, and no other line is. So this action does not split. But for a bounded sequence of numbers one can form averages over longer and longer stretches. If one can average over the integers, why does the proof for finite groups fail?
+    able:
+      - say what was averaged in a proof and which property of the mean was used
+      - decide whether a proof by averaging carries over to an infinite group
+      - tell apart means that are unique, means that exist by choice, and groups that have none
+    needs:
+      complete-reducibility/what-averaging-buy: The average of a projection over a finite group.
+      orbit-counting/average: The average number of fixed points.
+    atoms: [grp.extensions.maschke, grp.extensions.maschke-converse, top.haar.mean, top.haar.unitary, ring.invariants.noether, grp.amenable.means, grp.amenable.solvable, ana.ergodic.invariant-mean, ring.hopf.maschke]
+    shows:
+      refutes: [grp.extensions.false-maschke-for-infinite-groups]
+    leaves:
+      ring.noncomm.maschke: Averaging for modules of any dimension over the group algebra.
+    leads:
+      invariants/why-there-finitely-many-generators: The average of a polynomial over a finite group is invariant, and taking the average is a projection onto the invariants that respects multiplication by them. This is what makes finitely many of them generate the rest.
+      semisimple/when-group-algebra-fall-apart: In the group algebra the sum of all elements plays the role of the average. For Hopf algebras there is an element of this kind too, and all modules split exactly if a certain number belonging to it is not zero.
+      amenable/which-groups-refuse: A free group on two letters has no mean, and from this one gets the paradox of the ball.
+      ergodic/which-averages-along-orbit-converge: A continuous map of a compact space always has an invariant mean. If it has only one, the averages along every orbit converge to it.
+    note: >-
+      The page has a table as its skeleton. The rows are finite groups, compact groups, soluble groups and a single map of a compact space. The columns are what one averages, why the mean exists, whether it is unique, and what one gets. Fill it with the reader row by row and link every theorem. Nothing long is proved here.
+      Then return to the opening, which is the point of the page. Conjugate the projection $(x,y)\mapsto(x,0)$ by the element $n$. It becomes $(x,y)\mapsto(x-ny,0)$, and these entries are not bounded in $n$. A mean for bounded functions says nothing about them. For a compact group the entries are continuous, so bounded, and the proof goes through word by word.
+      The wrong turn is that a mean is a sum over the group divided by its order. For the integers each finite set has mean zero, and still the whole has mean one. So means need not respect infinite sums, and this is the price.
+      State what kind of average is used at each place. For finite groups a sum, for continuous functions on a compact group a linear map that is positive on every function $f\ge0$ other than zero, and for sets of integers only additivity for two sets. The uniqueness in the compact case is worth a line, because it makes the left mean equal to the right one.
+      Picture: three machines with an arbitrary thing going in and a kept thing coming out. Close by asking for a mean on the finite subsets and their complements in the integers, and why it does not answer the question for all sets.

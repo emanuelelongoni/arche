@@ -441,7 +441,7 @@ Clifford algebras, Hopf algebras and knots.
 1. **How does a sign rule make rotations?** 4 atoms.
    - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **Why does the table repeat after eight steps?** 3 atoms.
-   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
+   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What does a group become if one may also add?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.
    - *Needs, traced:* [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 4. **What is the square root of the Laplace operator?** *(bridge)* 1 atoms.

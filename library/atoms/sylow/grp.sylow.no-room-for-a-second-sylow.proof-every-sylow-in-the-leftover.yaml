@@ -34,8 +34,7 @@ annotations:
   uses_note:
   - '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
   packaging:
-  - 'Direct: an inclusion between two finite sets, and a bound on the larger, force equality. The move
-    is [[tech.compare-sizes-to-force-equality]].'
+  - 'Direct: an inclusion between two finite sets, and a bound on the larger, force equality. The move is [[tech.compare-sizes-to-force-equality]].'
 requires:
 - atom: grp.sylow.maximal-has-full-order
   capability: apply
@@ -46,3 +45,9 @@ requires:
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: Identifying each Sylow subgroup with the same set gives normality.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ForcedOrders.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ForcedOrders.no_room
+  scope: If at least the order of the group minus p^a elements of a finite group of order p^a m, with p not dividing
+    m, have an order that is not a power of p, there is one Sylow p-subgroup, and it is the set of all elements
+    whose order is a power of p. The proof compares sizes as in the prose.

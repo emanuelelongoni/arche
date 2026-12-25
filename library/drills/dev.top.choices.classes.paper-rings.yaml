@@ -1,0 +1,147 @@
+owner: dev.top.choices.classes.paper-rings
+piles:
+- name: strips
+  title: More strips
+  show: 1
+  place: after the two paper rings
+  note: '*Choose a tree of joints.* Begin with one piece and go on from joint to joint. Turn over each new piece if it does
+    not fit to the one you come from. Which joints did you not use?'
+  items:
+  - id: dev.top.choices.classes.paper-rings/count-ways
+    marks: {purpose: count-up-to-corrections, capability: apply, about: [top.choices.classes], needs: [], world: paper rings,
+      load: 2, belief: Every joint doubles the number of ways.}
+    form: numbers
+    question: Pieces of paper, strips or discs, with a marked side each are glued together. At each joint two marked sides
+      fit or do not fit. Two ways to glue are the same if one becomes the other by turning over whole pieces. How many different
+      ways are there?
+    rows:
+    - five strips in an open chain
+    - five strips in a ring
+    - two discs, joined by three strips, with a joint at each end of each strip
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: In an open chain one can turn over one strip after the other until all joints fit. In a ring of five all
+      joints but one can be made to fit, and the last one has the sign that says whether the number of joints that do not
+      fit is even or odd. Two discs and three strips are five pieces with six joints. Beginning at one disc, one can make
+      four joints fit, one for each other piece. The other two are free, since every turning over changes an even number
+      of signs on each round trip.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PaperRings.lean
+      declaration: Arche.Drills.Items.PaperRings.count_ways
+      scope: 'A way to glue is a sign at each joint, and turning over a piece changes the signs at its joints. If every
+        piece may be turned over, there are 1, 2 and 4 ways, and the reasons in the explanation are proved: all joints of
+        the chain fit after turning, all but one in the ring, and four of six with the discs, where the product of the signs
+        along each round trip never changes. If only the three strips may be turned over, and not the discs, the last number
+        is 8.'
+- name: torsors
+  title: Under which group?
+  show: 1
+  place: after the definition of a torsor
+  note: '*Two questions for each rule.* Can one get from each solution to each other one? And in only one way? If the answer
+    to one of them is no, it is not a torsor under this sheaf, though it can be one under another sheaf.'
+  items:
+  - id: dev.top.choices.classes.paper-rings/which-are-torsors
+    marks: {purpose: transitive-and-free, capability: apply, about: [top.choices.torsor], needs: [], world: functions on
+        the circle, load: 3, belief: 'If any two solutions differ by a section, the section is unique.'}
+    form: choice
+    many: true
+    question: The space is the circle of the complex numbers $z$ with $|z| = 1$. For an open part $U$ of it let $F(U)$ be
+      the functions from $U$ to the whole numbers that are constant near each point. Each rule names some functions over
+      $U$, its solutions, and says how such an $n$ acts on them. For which rules is there, for any two solutions over the
+      same $U$, exactly one $n$ in $F(U)$ that leads from the first to the second?
+    options:
+    - continuous functions $g$ such that $g(z)$ is an angle of $z$ in degrees; $n$ acts by adding $360n$
+    - continuous functions $g$ such that $g(z)$ is an angle of $z^2$ in degrees; $n$ acts by adding $360n$
+    - continuous complex functions $r$ with $r(z)^2 = z$; $n$ acts by multiplying with $(-1)^n$
+    - all continuous real functions; $n$ acts by adding $n$
+    - functions to the odd whole numbers that are constant near each point; $n$ acts by adding $2n$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: Two continuous angles of the same direction differ by whole turns, and these do not jump. This settles
+      the first two. Two square roots of $z$ differ by a sign, but $n = 0$ and $n = 2$ have the same effect. So $n$ is not
+      unique. Two continuous real functions need not differ by whole numbers. Two odd numbers differ by an even number $2n$,
+      with exactly one $n$, and this $n$ is constant near each point, since both functions are.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PaperRings.lean
+      declaration: Arche.Drills.Items.PaperRings.which_are_torsors
+      scope: For the first, the second and the fifth rule there is exactly one such n for any two solutions over the same
+        open part of the circle, and for the other two rules there is not. For the square roots there is always an n, and
+        two of them have the same effect exactly if they differ by even numbers; for the real functions there is at most
+        one n, and sometimes none. Each rule has solutions near each point; that the solutions form a sheaf is not stated.
+- name: names
+  title: A solution made of names
+  show: 1
+  place: after the construction of a problem from a table
+  note: '*Read the table by columns.* The solution over one of the sets has one column of the table as its family of names.
+    Then compare two columns, line by line.'
+  items:
+  - id: dev.top.choices.classes.paper-rings/columns
+    marks: {purpose: use-the-rule, capability: apply, about: [top.choices.classes, top.sheaves.cech], needs: [], world: whole
+        numbers, load: 2, belief: The families differ in each place by another number.}
+    form: numbers
+    question: For $i, j = 0, 1, 2$ let $f_{ij}$ be whole numbers with $f_{ij} + f_{jk} = f_{ik}$ for all $i$, $j$, $k$,
+      and let $f_{01} = 2$ and $f_{12} = -5$. For each $k$ let $t_k$ be the family $(f_{0k}, f_{1k}, f_{2k})$. Find $t_1$.
+      By how much is each member of $t_1$ greater than the member of $t_0$ in the same place?
+    rows:
+    - first member of $t_1$
+    - second member of $t_1$
+    - third member of $t_1$
+    - difference to $t_0$
+    answer:
+    - 2
+    - 0
+    - 5
+    - 2
+    explanation: We have $f_{11} = 0$ and $f_{21} = -f_{12} = 5$. So $t_1 = (2, 0, 5)$. In the same way $f_{02} = 2 - 5
+      = -3$, so $f_{20} = 3$ and $t_0 = (0, -2, 3)$. In each place the difference is $2$, and this is $f_{01}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PaperRings.lean
+      declaration: Arche.Drills.Items.PaperRings.columns
+      scope: Every table of whole numbers with the rule and the two given values has t_1 = (2, 0, 5) and t_0 = (0, -2, 3),
+        with the difference 2 in each place, and there is exactly one such table. In every table with the rule the columns
+        k and l differ in each place by f_kl.
+- name: scales
+  title: Which rings become plain?
+  show: 1
+  place: after the note on the sign
+  note: '*Two steps.* First use corrections that are $1$ or $-1$, and look at the signs only. Then the factors that are
+    left are positive, and there one can change the unit slowly.'
+  items:
+  - id: dev.top.choices.classes.paper-rings/which-become-plain
+    marks: {purpose: which-corrections, capability: apply, about: [top.choices.classes], needs: [], world: paper rings with
+        scales, load: 2, belief: The factors must satisfy one equation.}
+    form: choice
+    many: true
+    question: Three strips $0, 1, 2$ form a ring. Each has a scale across it, with $0$ on the middle line. At the joint
+      of $i$ and $j$ the reading on strip $j$ is $c_{ij}$ times the reading on strip $i$. On each strip one may multiply
+      the readings by a continuous function along the strip that is nowhere $0$. For which factors can one reach that $c_{01}$,
+      $c_{12}$ and $c_{02}$ all become $1$?
+    options:
+    - $c_{01} = 2$, $c_{12} = 3$, $c_{02} = 5$
+    - $c_{01} = -1$, $c_{12} = 2$, $c_{02} = 3$
+    - $c_{01} = -2$, $c_{12} = -1$, $c_{02} = 7$
+    - $c_{01} = 1$, $c_{12} = -1$, $c_{02} = -4$
+    - $c_{01} = -1$, $c_{12} = -1$, $c_{02} = -1$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: On each strip the function has the same sign everywhere, since it is continuous and nowhere $0$. If it
+      is negative on one strip, two of the three factors change their signs. So the sign of $c_{01} c_{12} c_{02}$ never
+      changes, and it must be positive. If it is, one can first make all factors positive with the signs. Then one changes
+      the units slowly along the strips.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PaperRings.lean
+      declaration: Arche.Drills.Items.PaperRings.which_become_plain
+      scope: All three factors can be made 1 for the first, the third and the fourth option, and for no other. For all factors
+        it is possible exactly if their product is positive, by continuous functions without zeros on a strip with two ends,
+        which can be chosen constant near the ends. With one constant for each strip it is possible for none of the five
+        options. How a ring of paper is described by strips, ends and factors is left to judgement.

@@ -66,19 +66,18 @@ scope_review: reconciled
 requires:
 - atom: grp.actions.coset-action
   capability: apply
-  reason: A proper coset action of a simple group is faithful, ruling out indices at most four and embedding
-    the group at index five.
+  reason: A proper coset action of a simple group is faithful, ruling out indices at most four and embedding the
+    group at index five.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Orders of possible images and possible normalisers must divide their ambient orders.
 - atom: grp.sylow.counting
   capability: apply
-  reason: The count of Sylow subgroups both supplies arithmetic constraints and equals the relevant normaliser
-    index.
+  reason: The count of Sylow subgroups both supplies arithmetic constraints and equals the relevant normaliser index.
 - atom: grp.sylow.elements-of-order-p
   capability: apply
-  reason: The six Sylow 5-subgroups provide twenty-four order-five elements, forcing an overlap if there
-    are fifteen Sylow 2-subgroups.
+  reason: The six Sylow 5-subgroups provide twenty-four order-five elements, forcing an overlap if there are fifteen
+    Sylow 2-subgroups.
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: Each subgroup of order four is abelian and hence normalises its order-two intersection.
@@ -88,3 +87,11 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: The image lies in A_5 and its order of sixty forces equality.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SimpleOfOrderSixty.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SimpleOfOrderSixty.indexFiveSubgroup
+  scope: 'Every simple group of order 60 is isomorphic to the group of even permutations of five points. All steps
+    of the prose are followed: no subgroup of index 2, 3 or 4, then n_2 = 5 or 15, then a subgroup of index 5 as
+    the normaliser of a Sylow 2-subgroup or of the intersection of two of them, found by the count 45 + 24 + 1 >
+    60, and the action on its five cosets. That there are six Sylow 5-subgroups comes from a certified lemma of
+    the library, by the same counting.'

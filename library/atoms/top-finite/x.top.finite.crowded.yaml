@@ -1,0 +1,32 @@
+id: x.top.finite.crowded
+kind: problem
+cluster: top-finite
+status: draft
+title: What can be proved by this induction?
+gist: The reader tests which properties of sets are passed to subsets and unions, and finds with one of them where
+  infinitely many points crowd together.
+body: |-
+  Recall that an ideal of subsets contains the empty set, all subsets of its members and the union of any two members.
+
+  (a) Let $f:[0,1]\to\mathbb R$ be a function and $S\subseteq[0,1]$. Which of the following families of subsets $A\subseteq[0,1]$ are ideals for every choice of $f$ and $S$?
+
+  1. The sets $A$ on which $f$ is bounded.
+  2. The sets $A$ that are empty or on which $f$ has a largest value.
+  3. The sets $A$ that lie in some interval of length $\frac12$.
+  4. The sets $A$ for which $A\cap S$ is finite.
+
+  (b) Let $X$ be a compact space and let $S\subseteq X$ be infinite. Show that there is a point $x\in X$ such that every open set around $x$ contains infinitely many points of $S$.
+
+  (c) Find for the space $(0,1)$ an ideal of subsets that contains an open set around each point and does not contain $(0,1)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: top.finite.induction
+  capability: recognise
+- atom: top.finite.induction
+  capability: apply
+cue: hinted
+difficulty:
+- idea

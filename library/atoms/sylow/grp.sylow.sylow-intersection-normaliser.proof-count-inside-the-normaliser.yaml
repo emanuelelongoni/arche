@@ -48,8 +48,8 @@ references:
 - x.grp.sylow.conjugacy-and-counting.16
 annotations:
   uses_note:
-  - '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
-    [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
+  - '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]], [[grp.sylow.counting]],
+    [[grp.sylow.counting-mod-higher-power]].'
   packaging:
   - Direct, part by part.
 requires:
@@ -67,5 +67,11 @@ requires:
   reason: The number of Sylow subgroups in the normaliser exceeds one and is congruent to one modulo p.
 - atom: grp.sylow.counting-mod-higher-power
   capability: apply
-  reason: Failure of the congruence modulo p squared guarantees an intersection of index below p squared
-    and hence of index p.
+  reason: Failure of the congruence modulo p squared guarantees an intersection of index below p squared and hence
+    of index p.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/IntersectionNormaliser.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.IntersectionNormaliser.sylow_intersection_normaliser
+  scope: Parts 1 to 3 and the paragraph on simple groups, by the steps of the prose; the congruence modulo p^2 is
+    proved in the file from the orbits of one Sylow subgroup on the others. The closing remark that D need not be
+    normal in G belongs to another atom and is not included.

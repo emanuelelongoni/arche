@@ -47,8 +47,8 @@ references:
 - grp.homs.powers-near-one
 annotations:
   uses_note:
-  - '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
-    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  - '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]], [[grp.foundations.order-of-power]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Direct; the lifting from $p^2$ to every $p^e$ is carried by the induction inside [[grp.homs.powers-near-one]].
 requires:
@@ -70,5 +70,13 @@ requires:
   reason: Start the construction with a generator of the nonzero elements of the prime field.
 - atom: grp.cosets.euler-phi
   capability: apply
-  reason: Compare the recovered order with the full order of the prime-power unit group to conclude that the
-    lift generates it.
+  reason: Compare the recovered order with the full order of the prime-power unit group to conclude that the lift
+    generates it.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsModuloPrimePowers.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsModuloPrimePowers.primitive_root_lifts
+  scope: 'The whole proposition for an odd prime p: the lifting criterion modulo p^2 for every e ≥ 1, the fact that
+    g or g+p is a primitive root modulo p meeting it, and that the unit group is cyclic of order (p-1)p^(e-1). The
+    proof follows the prose, with the binomial expansion modulo p^2 proved by induction. The order of 1+pu modulo
+    p^e, Fermat''s theorem and the existence of a primitive root modulo p, all cited in the prose, are taken from
+    Mathlib.'

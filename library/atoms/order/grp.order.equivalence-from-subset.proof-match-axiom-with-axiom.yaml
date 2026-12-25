@@ -23,17 +23,13 @@ source:
   last: 303
 cited_uses:
 - atom: grp.foundations.group
-  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
-    [[grp.foundations.subgroup-identity]].'
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]], [[grp.foundations.subgroup-identity]].'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
-    [[grp.foundations.subgroup-identity]].'
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]], [[grp.foundations.subgroup-identity]].'
 - atom: grp.foundations.subgroup
-  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
-    [[grp.foundations.subgroup-identity]].'
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]], [[grp.foundations.subgroup-identity]].'
 - atom: grp.foundations.subgroup-identity
-  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
-    [[grp.foundations.subgroup-identity]].'
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]], [[grp.foundations.subgroup-identity]].'
 proves: grp.order.equivalence-from-subset
 scope_review: reconciled
 references:
@@ -43,8 +39,7 @@ references:
 - grp.foundations.subgroup-identity
 annotations:
   uses_note:
-  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
-    [[grp.foundations.subgroup-identity]].'
+  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]], [[grp.foundations.subgroup-identity]].'
   packaging:
   - Direct; three equivalences, each proved in both directions.
 requires:
@@ -57,3 +52,9 @@ requires:
 - atom: grp.order.equivalence-and-partition
   capability: apply
   reason: Once each class is identified as a coset, the classes partition the group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ConjugatesAndSubsetRelations.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ConjugatesAndSubsetRelations.equivalence_from_subset
+  scope: 'All statements for an arbitrary subset H of any group: the three equivalences, the criterion that H is
+    a subgroup, the class of x as xH, the left cosets as a partition (non-empty, and each x in exactly one), and
+    H as the class of e. Each property is tested at pairs that start at e, as in the prose.'

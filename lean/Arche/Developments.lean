@@ -14,6 +14,13 @@ import Arche.Developments.LagrangeEqualCosets.Claim4
 import Arche.Developments.LagrangeEqualCosets.Claim5
 import Arche.Developments.LagrangeEqualCosets.Claim6
 import Arche.Developments.LagrangeEqualCosets.Claim7
+import Arche.Developments.OneAndAll.Claim1
+import Arche.Developments.OneAndAll.Claim2
+import Arche.Developments.OneAndAll.Claim3
+import Arche.Developments.OneAndAll.Claim4
+import Arche.Developments.OneAndAll.Claim5
+import Arche.Developments.OneAndAll.Claim6
+import Arche.Developments.OneAndAll.Claim7
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03

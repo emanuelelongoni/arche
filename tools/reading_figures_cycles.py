@@ -112,3 +112,53 @@ if reading("dev.grp.permutations.cycle-decomposition.eight-shuffles"):
         c = cycles(s52)[1]
         assert c == [1, 2, 4, 8, 16, 32, 13, 26] and all(s52[j] == 2 * j % 51 for j in c)
         ring(f, c, 128, 94, 58, off=19)
+
+if reading("dev.grp.permutations.conjugacy-is-cycle-type.other-names"):
+    t = shuffle(8)
+
+    with Fig("square", 132) as f:
+        # Anna's 1 goes to 2; Clara calls the places 0 and 1.
+        P = {"a": (62, 34), "ta": (190, 34), "sa": (62, 100), "sta": (190, 100)}
+        for p, q in (("a", "ta"), ("sa", "sta"), ("a", "sa"), ("ta", "sta")):
+            f.arrow(*P[p], *P[q])
+        for k, p in P.items():
+            f.dot(*p, "a" if k in ("a", "ta") else "b")
+        f.text(48, 28, "_a_"); f.text(206, 28, "_τ_(_a_)"); f.text(44, 118, "_σ_(_a_)"); f.text(208, 118, "_σ_(_τ_(_a_))")
+        f.text(126, 26, "_τ_"); f.text(126, 118, "_ρ_"); f.text(50, 72, "_σ_"); f.text(202, 72, "_σ_")
+
+    with Fig("clara", 132) as f:
+        sigma = dict(zip((1, 2, 4, 3, 6, 5, 0, 7), range(8)))
+        rho = {0: 1, 1: 2, 2: 0, 3: 4, 4: 5, 5: 3, 6: 6, 7: 7}
+        assert all(rho[sigma[i]] == sigma[t[i]] for i in range(8))
+        for c, cx in (([1, 2, 4], 62), ([3, 6, 5], 190)):
+            assert all(t[c[k]] == c[(k + 1) % 3] for k in range(3))
+            ring(f, c, cx, 74, 40)
+            for k in range(3):
+                x, y = place(k, 3, cx, 74, 23)
+                f.raw(f'<text class="b" x="{n1(x)}" y="{n1(y + 5)}" text-anchor="middle">{sigma[c[k]]}</text>')
+
+    with Fig("fillings", 124) as f:
+        spell = ["(1 2)(3 4)", "(2 1)(3 4)", "(1 2)(4 3)", "(2 1)(4 3)", "(3 4)(1 2)", "(3 4)(2 1)", "(4 3)(1 2)", "(4 3)(2 1)"]
+        assert len(set(spell)) == 8
+        for i, s in enumerate(spell):
+            f.text(70 + 116 * (i // 4), 24 + 28 * (i % 4), s)
+        f.path("M128 8V116", "h")
+
+    with Fig("ben", 128) as f:
+        A, B = [1, 2, 4], [6, 5, 3]
+        assert all(t[c[k]] == c[(k + 1) % 3] for c in (A, B) for k in range(3)) and all(a + b == 7 for a, b in zip(A, B))
+        for k in range(3):
+            p, q = place(k, 3, 58, 72, 32), place(k, 3, 194, 72, 32)
+            lift = (0, -14, 34)[k]
+            f.path(f"M{n1(p[0] + 6)} {n1(p[1] + lift / 6)}Q126 {n1(p[1] + lift * 1.6)} {n1(q[0] - 6)} {n1(q[1] + lift / 6)}", "h", ' stroke-dasharray="3 4"')
+        for c, cx in ((A, 58), (B, 194)):
+            ring(f, c, cx, 72, 32, label=False)
+            for k in range(3):
+                x, y = place(k, 3, cx, 72, 32)
+                f.text(x + (0, 9, -9)[k], y + (-10, 18, 18)[k], str(c[k]))
+
+    with Fig("cables", 104) as f:
+        for x, w, name in ((52, 34, "_S_"), (150, 60, "_P_")):
+            f.box(x, 14, w, 76, "wash", 8); f.text(x + w / 2, 57, name)
+        f.arrow(8, 34, 52, 34, cut=(0, 2)); f.arrow(86, 34, 150, 34, cut=(0, 2))
+        f.arrow(150, 70, 86, 70, cut=(0, 2)); f.arrow(52, 70, 8, 70, cut=(0, 2))

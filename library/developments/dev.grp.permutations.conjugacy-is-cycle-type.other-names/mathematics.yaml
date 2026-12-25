@@ -1,0 +1,83 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and "Renamings that nobody notices"
+  claim: Let t be the perfect shuffle of 8 cards on the places 0, ..., 7 (i goes to 2i for i < 4 and to 2i - 7 for i >= 4). Then t = (1 2 4)(3 6 5). The
+    renaming i -> 7 - i commutes with t, and exchanges the two cycles of length 3. Some renaming s has s t s^-1 = (0 1 2)(3 4 5), for example the one that
+    sends 1, 2, 4, 3, 6, 5, 0, 7 to 0, 1, 2, 3, 4, 5, 6, 7; none has s t s^-1 = (0 1 2 3)(4 5 6). Exactly 36 permutations commute with t, exactly 36 renamings
+    s have s t s^-1 = (0 1 2)(3 4 5), and exactly 1120 permutations of the 8 places are conjugate to t.
+  lean:
+    path: lean/Arche/Developments/OtherNames/Claim1.lean
+    declaration: Arche.Developments.OtherNames.Claim1.certificate
+    scope: 'Every part of the claim is proved for the permutation of the places 0, ..., 7 given by the rule i -> 2i for i < 4 and i -> 2i - 7 for i >= 4:
+      its two cycles, the renaming i -> 7 - i, the named renaming to (0 1 2)(3 4 5), that no renaming gives (0 1 2 3)(4 5 6), and the numbers 36, 36 and
+      1120. "Exchanges the two cycles" means that the renaming carries the points of each cycle to those of the other. Nothing is left out.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Six cables"'
+  claim: There are exactly 100391791500 permutations of 26 letters with six cycles of length 2 and 14 fixed points. For all permutations S, P, Q of the
+    letters (S P S^-1)(S Q S^-1) = S (P Q) S^-1, and this has the same cycle type as PQ. There are products P, Q, P', Q' of 13 disjoint exchanges of the
+    26 letters such that PQ and P'Q' have different cycle types.
+  lean:
+    path: lean/Arche/Developments/OtherNames/Claim2.lean
+    declaration: Arche.Developments.OtherNames.Claim2.certificate
+    scope: The number of permutations of 26 letters with six cycles of length 2 and 14 fixed points is 100391791500. For all permutations S, P, Q of the
+      letters (S P S^-1)(S Q S^-1) = S (P Q) S^-1, with the same cycle type as P Q, and there are P, Q, P', Q', each a product of 13 disjoint exchanges,
+      such that P Q and P' Q' have different cycle types. That real positions of the Enigma's wheels give different shapes is history and is not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "What Rejewski could expect"
+  claim: Let P and Q be permutations of a finite set with P P = 1 and Q Q = 1, neither of which fixes a point. Then for every k >= 1 the number of cycles
+    of PQ of length k, fixed points counted for k = 1, is even.
+  lean:
+    path: lean/Arche/Developments/OtherNames/Claim3.lean
+    declaration: Arche.Developments.OtherNames.Claim3.certificate
+    scope: For all permutations P, Q of a finite set with P P = 1 and Q Q = 1 that fix no point, and for every k >= 1, the number of cycles of P Q with
+      exactly k points is even. A cycle is given by the set of its points, and for k = 1 the number is shown to be the number of fixed points. Nothing is
+      left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "A film run backwards"
+  claim: Every permutation of a finite set is conjugate to its inverse in the group of all permutations of the set. In the group of non-zero real numbers
+    2 is not conjugate to its inverse, and each element is conjugate only to itself.
+  lean:
+    path: lean/Arche/Developments/OtherNames/Claim4.lean
+    declaration: Arche.Developments.OtherNames.Claim4.certificate
+    scope: For every permutation t of a finite set there is a permutation s of the set with s t s^-1 = t^-1. In the group of non-zero real numbers under
+      multiplication 2 is not conjugate to its inverse, and a and b are conjugate only if a = b. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "Who commutes with a long cycle?"
+  claim: Let c be a cycle through all points of a finite set with n >= 2 points. A permutation commutes with c exactly when it is a power of c, and there
+    are n such powers. With (1 2)(3 4) exactly 8 permutations of four points commute, among them (1 2) and (1 3)(2 4), and it has only two powers.
+  lean:
+    path: lean/Arche/Developments/OtherNames/Claim5.lean
+    declaration: Arche.Developments.OtherNames.Claim5.certificate
+    scope: For every cycle c that moves every point of a finite set with n >= 2 points, a permutation commutes with c exactly when it is a power of c, and
+      c has exactly n different powers. Exactly 8 permutations of four points commute with (1 2)(3 4), among them (1 2) and (1 3)(2 4), which are not powers
+      of it, and it has exactly two powers; the points are written 0, 1, 2, 3 there. Nothing is left out.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

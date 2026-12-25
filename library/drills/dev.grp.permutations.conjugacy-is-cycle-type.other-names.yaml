@@ -1,0 +1,239 @@
+owner: dev.grp.permutations.conjugacy-is-cycle-type.other-names
+piles:
+- name: rename
+  title: Rename
+  show: 3
+  place: before "What names cannot change, and nothing else"
+  note: '*Do not multiply.* Take each entry and write its new name in the same place. The only thing to be careful about
+    is which permutation gives the new names.'
+  items:
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/rename-a-product
+    marks: {purpose: conjugate-by-renaming, capability: apply, about: [grp.permutations.conjugation-relabels], needs: [],
+      world: S5, load: 1, belief: A conjugate has to be found by multiplying.}
+    form: choice
+    question: Let $\sigma = (1\,2\,3\,4\,5)$ and $\tau = (1\,3)(2\,5\,4)$. What is $\sigma\tau\sigma^{-1}$? (In a product
+      the factor on the right acts first.)
+    options:
+    - $(2\,4)(1\,5\,3)$
+    - $(2\,5)(1\,4\,3)$
+    - $(2\,4)(1\,3\,5)$
+    - $(1\,3)(2\,5\,4)$
+    notes:
+    - ''
+    - This is $\sigma^{-1}\tau\sigma$. It renames with $\sigma^{-1}$.
+    - The entries are right, but one cycle runs in the wrong direction.
+    - Then $\sigma$ and $\tau$ would commute.
+    answer: 0
+    explanation: $\sigma$ sends each number to the next one, and $5$ to $1$. So $(1\,3)$ becomes $(2\,4)$, and $(2\,5\,4)$
+      becomes $(3\,1\,5)$, which is the same cycle as $(1\,5\,3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.rename_a_product
+      scope: The keyed option is $\sigma\tau\sigma^{-1}$ and the other three are not. The second option is $\sigma^{-1}\tau\sigma$,
+        the third has the cycle of length 3 inverted, and the fourth is $\tau$, which would mean that $\sigma$ and $\tau$
+        commute; they do not.
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/which-side
+    marks: {purpose: conjugate-by-renaming, capability: apply, about: [grp.permutations.conjugation-relabels], needs: [],
+      world: S4, load: 1, belief: '$\sigma^{-1}\tau\sigma$ renames with $\sigma$ as well.'}
+    form: numbers
+    question: Let $\sigma = (1\,2\,3\,4)$ and $\tau = (1\,2)$. Both $\sigma\tau\sigma^{-1}$ and $\sigma^{-1}\tau\sigma$
+      exchange two points. Which? (In a product the factor on the right acts first.)
+    rows:
+    - $\sigma\tau\sigma^{-1}$ exchanges $2$ and
+    - $\sigma^{-1}\tau\sigma$ exchanges $1$ and
+    answer:
+    - 3
+    - 4
+    explanation: $\sigma\tau\sigma^{-1}$ renames with $\sigma$, which sends $1$ to $2$ and $2$ to $3$. So it is $(2\,3)$.
+      And $\sigma^{-1}\tau\sigma$ renames with $\sigma^{-1}$, which sends $1$ to $4$ and $2$ to $1$. So it is $(4\,1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.which_side
+      scope: The first product exchanges 2 and 3 and the second exchanges 1 and 4, and no other number fits in either row.
+        The values of $\sigma$ and $\sigma^{-1}$ that the explanation uses are proved too.
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/cycles-that-overlap
+    marks: {purpose: conjugate-by-renaming, capability: explain, about: [grp.permutations.conjugation-relabels], needs: [],
+      world: S4, load: 2, belief: One may rename only when the cycles are disjoint.}
+    form: yesno
+    question: Let $\tau = (1\,2\,3)(3\,4)$, a product of two cycles that are not disjoint, and let $\sigma$ be a permutation
+      of $\lbrace 1, 2, 3, 4 \rbrace$. Is $\sigma\tau\sigma^{-1} = (\sigma(1)\,\sigma(2)\,\sigma(3))(\sigma(3)\,\sigma(4))$
+      for every such $\sigma$? (In a product the factor on the right acts first.)
+    answer: true
+    explanation: Put $\sigma^{-1}\sigma$ between the two factors. Then $\sigma\tau\sigma^{-1} = \sigma(1\,2\,3)\sigma^{-1}
+      \cdot \sigma(3\,4)\sigma^{-1}$, and each of the two factors is renamed by itself. This does not use that the cycles
+      are disjoint.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.cycles_that_overlap
+      scope: The formula holds for every permutation of the four points, and the two cycles are not disjoint. In general,
+        conjugating a product of any two cycles on any set, disjoint or not, renames every entry. If the factor on the left
+        acted first, the formula would fail for some $\sigma$.
+- name: shapes
+  title: Look at the shape
+  show: 3
+  place: after the pause on the small group
+  note: '*Brackets, not entries.* Compare the lengths of the cycles, after you have made them disjoint. Then ask in which
+    group the renaming has to lie.'
+  items:
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/conjugate-pairs
+    marks: {purpose: compare-shapes, capability: recognise, about: [grp.permutations.conjugacy-is-cycle-type, grp.permutations.false-same-order-conjugate],
+      needs: [], world: S6, load: 2, belief: Permutations of the same order are conjugate.}
+    form: choice
+    many: true
+    question: Which of these pairs are conjugate in $S_6$, the group of all permutations of $\lbrace 1, \dots, 6 \rbrace$?
+      (In a product the factor on the right acts first.)
+    options:
+    - $(1\,2\,3)(4\,5)$ and $(2\,4)(1\,6\,5)$
+    - $(1\,2)(3\,4)(5\,6)$ and $(1\,2)$
+    - $(1\,2\,3\,4)$ and $(1\,2\,3\,4)(5\,6)$
+    - $(1\,2)(2\,3)$ and $(4\,5\,6)$
+    - $(1\,2\,3)$ and $(1\,3\,2)$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first two permutations both have the shape $3, 2, 1$. In the fourth pair $(1\,2)(2\,3) = (1\,2\,3)$,
+      so both have one cycle of length $3$ and three fixed points. So have $(1\,2\,3)$ and its inverse. In the second pair
+      both have order $2$, and in the third both have order $4$, but the shapes are different.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.conjugate_pairs
+      scope: The first, fourth and fifth pair are conjugate in the group of all permutations of six points, and the second
+        and third are not. The shapes of all the permutations, the product in the fourth pair and the orders in the second
+        and third pair are as the explanation says.
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/read-off-the-renaming
+    marks: {purpose: find-the-renaming, capability: apply, about: [grp.permutations.conjugacy-is-cycle-type], needs: [],
+      world: S5, load: 2}
+    form: numbers
+    question: Let $\tau = (1\,5\,2)(3\,4)$ and $\rho = (4\,1\,3)(2\,5)$. There is exactly one permutation $\sigma$ of $\lbrace
+      1, \dots, 5 \rbrace$ with $\sigma\tau\sigma^{-1} = \rho$, $\sigma(1) = 4$ and $\sigma(3) = 5$. Find its other values.
+      (In a product the factor on the right acts first.)
+    rows:
+    - $\sigma(5)$
+    - $\sigma(2)$
+    - $\sigma(4)$
+    answer:
+    - 1
+    - 3
+    - 2
+    explanation: Write $\rho$ under $\tau$ so that $4$ stands under $1$ and $5$ under $3$. That is, $(4\,1\,3)(5\,2)$ under
+      $(1\,5\,2)(3\,4)$. So $5$ goes to $1$, $2$ goes to $3$, and $4$ goes to $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.read_off_the_renaming
+      scope: There is exactly one permutation with the three given properties, and its other values are $\sigma(5) = 1$,
+        $\sigma(2) = 3$ and $\sigma(4) = 2$.
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/classes-of-five
+    marks: {purpose: compare-shapes, capability: apply, about: [grp.permutations.number-of-classes-of-sn], needs: [], world: S5,
+      load: 1}
+    form: numbers
+    question: $S_5$ is the group of all permutations of five points. Call two of its elements equivalent if they are conjugate
+      in $S_5$. How many classes are there?
+    answer: 7
+    explanation: 'There is one class for each way to write $5$ as a sum of positive whole numbers, where the order does
+      not count: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$ and $1+1+1+1+1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.classes_of_five
+      scope: For every set of five points the group of all its permutations has 7 conjugacy classes. Two permutations are
+        conjugate exactly when they have the same shape, and the shapes are exactly the ways to write 5 as a sum of positive
+        whole numbers, which are the seven of the explanation.
+- name: count
+  title: Count the spellings
+  show: 2
+  place: before "Six cables"
+  note: '*Which spellings are the same?* Each cycle can begin at any of its points, and cycles of the same length can change
+    places. Do not forget the points that stay.'
+  items:
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/shapes-in-s5
+    marks: {purpose: count-a-shape, capability: apply, about: [grp.permutations.count-by-cycle-type], needs: [], world: S5,
+      load: 2, belief: One divides only by the lengths of the cycles.}
+    form: numbers
+    question: How many permutations of five points are there with each of these shapes? (The shape is the list of the lengths
+      of the disjoint cycles, and a point that stays in its place counts as a cycle of length $1$.)
+    rows:
+    - $2, 2, 1$
+    - $3, 2$
+    - $5$
+    answer:
+    - 15
+    - 20
+    - 24
+    explanation: There are $5! = 120$ ways to fill the brackets. The first shape can be spelled in $2 \cdot 2 \cdot 2! =
+      8$ ways, and $120/8 = 15$. The second can be spelled in $3 \cdot 2 = 6$ ways, and $120/6 = 20$. The third can be spelled
+      in $5$ ways, and $120/5 = 24$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.shapes_in_s5
+      scope: For every set of five points the numbers of permutations of the three shapes are 15, 20 and 24. There are 120
+        ways to fill the brackets, each gives a permutation of the shape, and each permutation of the shape is spelled in
+        exactly 8, 6 and 5 ways.
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/how-many-commute
+    marks: {purpose: count-what-commutes, capability: apply, about: [grp.permutations.centraliser-of-permutation], needs: [],
+      world: S5, load: 2, belief: Only the powers of a permutation commute with it.}
+    form: numbers
+    question: How many permutations of $\lbrace 1, \dots, 5 \rbrace$ commute with each of these? (Count the permutation
+      itself and the identity too.)
+    rows:
+    - $(1\,2\,3)(4\,5)$
+    - $(1\,2)(3\,4)$
+    - $(1\,2)$
+    answer:
+    - 6
+    - 8
+    - 12
+    explanation: $\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$, that is, when renaming the entries
+      of $\tau$ by $\sigma$ gives $\tau$ again. For $(1\,2\,3)(4\,5)$ each cycle can be turned, which makes $3 \cdot 2 =
+      6$. For $(1\,2)(3\,4)$ the cycles can be turned and exchanged, which makes $2 \cdot 2 \cdot 2 = 8$. For $(1\,2)$ one
+      can turn the cycle and rename the three fixed points as one likes, which makes $2 \cdot 3! = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.how_many_commute
+      scope: 'Exactly 6, 8 and 12 permutations of the five points commute with the three given ones. They are described
+        as in the explanation: turns of the cycles, the exchange of the two cycles of length 2, and any renaming of the
+        three fixed points.'
+- name: cables
+  title: What the cables cannot change
+  show: 1
+  place: before "What to take with you"
+  note: '*Names and what is named.* Ask of each thing whether a letter occurs in the question or in its answer. If neither
+    contains a letter, no choice of names can change it.'
+  items:
+  - id: dev.grp.permutations.conjugacy-is-cycle-type.other-names/same-for-every-s
+    marks: {purpose: what-names-cannot-change, capability: explain, about: [grp.permutations.conjugation-relabels], needs: [],
+      world: 26 letters, load: 2, belief: 'If two permutations are renamed, nothing about their product can be known.'}
+    form: choice
+    many: true
+    question: Let $P$, $Q$ and $S$ be permutations of the $26$ letters, and let $P^\prime = SPS^{-1}$ and $Q^\prime = SQS^{-1}$.
+      For given $P$ and $Q$, which of these are the same for every $S$, whatever $P$ and $Q$ are? (In a product the factor
+      on the right acts first.)
+    options:
+    - the number of letters that $P^\prime$ leaves in their places
+    - the letter to which $P^\prime$ sends A
+    - the order of $P^\prime Q^\prime$
+    - whether $P^\prime$ and $Q^\prime$ commute
+    - the set of letters that $P^\prime Q^\prime$ leaves in their places
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $P^\prime$ and $Q^\prime$ are $P$ and $Q$ with renamed letters, and $P^\prime Q^\prime = S(PQ)S^{-1}$.
+      So the number of fixed letters and the order do not change. And $P^\prime Q^\prime = Q^\prime P^\prime$ says that
+      $S(PQ)S^{-1} = S(QP)S^{-1}$, that is, $PQ = QP$. The answer to the second is a letter, and the answer to the last
+      is a set of letters. These can get other names.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OtherNames.lean
+      declaration: Arche.Drills.Items.OtherNames.same_for_every_s
+      scope: 'For permutations of any set, the number of fixed points of $P^\prime$, the order of $P^\prime Q^\prime$ and
+        whether $P^\prime$ and $Q^\prime$ commute do not depend on $S$. For 26 letters the other two options do: for every
+        letter in place of A, and for the set of fixed letters, there are permutations for which two choices of $S$ give
+        different answers.'

@@ -854,3 +854,72 @@ with Fig("stripes", 146) as f:
                 (u, v), (w, z) = p
                 f.line(x0 + u * a / 2.5, 14 + a - v * a / 2.5, x0 + w * a / 2.5, 14 + a - z * a / 2.5, "l")
     f.text(64, 136, "whole numbers", size=13); f.text(192, 136, "fractions", size=13)
+
+
+# ---------------------------------------------------------------- What topology does a construction deserve?
+reading("dev.top.built.initial.every-open-set-has-a-price")
+
+# A vertical strip; and two strips with the rectangle in which they meet.
+with Fig("strips", 128) as f:
+    a = 104
+    for x0 in (12, 140):
+        f.raw(f'<rect class="wash" x="{x0 + 38}" y="12" width="30" height="{a}"/>')
+        f.line(x0 + 38, 12, x0 + 38, 12 + a, "l"); f.line(x0 + 68, 12, x0 + 68, 12 + a, "l")
+        f.path(f"M{x0} 12H{x0 + a}V{12 + a}H{x0}Z", "h")
+    f.dot(65, 40, "a", 4); f.dot(65, 88, "a", 4)
+    f.raw(f'<rect class="wash" x="140" y="46" width="{a}" height="26"/>')
+    f.line(140, 46, 140 + a, 46, "l"); f.line(140, 72, 140 + a, 72, "l")
+
+# Some of the roads, and the points (1/n, 1/n).
+with Fig("ants", 200) as f:
+    X, Y = (lambda x: 48 + 160 * x), (lambda y: 172 - 160 * y)
+    for k in range(-1, 5):
+        c = k / 4 + (.125 if k in (0, 1) else 0) * 0
+        f.line(X(c), Y(-.12), X(c), Y(1.08), "l" if k == 0 else "h")
+        f.line(X(-.25), Y(c), X(1.12), Y(c), "l" if k == 0 else "h") if k > -1 else None
+    for n in range(1, 14):
+        f.dot(X(1 / n), Y(1 / n), "c", 3.4 if n < 5 else 2.2)
+    f.dot(X(0), Y(0), "a", 4)
+
+# ---------------------------------------------------------------- How do gluing and matching work with spaces?
+reading("dev.top.limits.pushout.factor.two-climbers")
+
+WEST, EAST = (0, 2, 1, 3), (0, 1.5, .5, 3)
+
+# The two ways to the summit.
+with Fig("mountain", 130) as f:
+    Y = lambda h: 116 - 32 * h
+    f.path("M" + "L".join(f"{n1(12 + 116 * s / 3)} {n1(Y(h))}" for s, h in enumerate(WEST)), "l")
+    f.path("M" + "L".join(f"{n1(244 - 116 * t / 3)} {n1(Y(h))}" for t, h in enumerate(EAST)), "l")
+    dashed(f, 12 + 116 * .5 / 3, Y(1), 244 - 116 * (2 / 3) / 3, Y(1), "h")
+    f.dot(12 + 116 * .5 / 3, Y(1), "a", 4); f.dot(244 - 116 * (2 / 3) / 3, Y(1), "a", 4)
+    f.dot(128, Y(3), "c", 4)
+
+# The pairs of points at the same height, computed piece by piece.
+with Fig("pairs", 226) as f:
+    a, x0, y0 = 62, 42, 200
+    X, Y = (lambda s: x0 + a * s), (lambda t: y0 - a * t)
+    f.path(f"M{X(0)} {Y(0)}H{X(3)}V{Y(3)}H{X(0)}Z", "h")
+    for i in range(3):
+        for j in range(3):
+            p, q, u, v = WEST[i], WEST[i + 1], EAST[j], EAST[j + 1]
+            lo, hi = max(min(p, q), min(u, v)), min(max(p, q), max(u, v))
+            if lo < hi:
+                at = lambda h: (X(i + (h - p) / (q - p)), Y(j + (h - u) / (v - u)))
+                f.line(*at(lo), *at(hi), "l")
+    f.dot(X(0), Y(0), "a", 4); f.dot(X(3), Y(3), "a", 4)
+    f.text(X(1.5), Y(0) + 20, "first climber", size=13)
+    f.raw(f'<g transform="rotate(-90 {X(0) - 14} {Y(1.5)})">')
+    f.text(X(0) - 14, Y(1.5) + 4, "second climber", size=13)
+    f.raw("</g>")
+
+# Two discs on one another, and one disc with its rim drawn together.
+with Fig("discs", 196) as f:
+    ell = lambda cx, cy, rx, ry, k="l": f.raw(f'<ellipse class="{k}" fill="none" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>')
+    ell(54, 34, 38, 11); ell(54, 66, 38, 11)
+    f.arrow(108, 50, 134, 50, 0, "h")
+    ell(196, 50, 40, 40); f.path("M156 50A40 11 0 0 0 236 50", "l"); f.path("M156 50A40 11 0 0 1 236 50", "h")
+    ell(54, 146, 38, 11)
+    f.arrow(108, 146, 134, 146, 0, "h")
+    f.path("M190 112C150 122 146 186 196 186C246 186 242 122 202 112", "l")
+    ell(196, 112, 6, 2.4)

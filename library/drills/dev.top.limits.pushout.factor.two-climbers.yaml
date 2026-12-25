@@ -1,0 +1,135 @@
+owner: dev.top.limits.pushout.factor.two-climbers
+piles:
+- name: climbers
+  title: Can they keep their promise?
+  show: 1
+  place: after the theorem on climbers
+  note: '*Follow the one who has no choice.* Look for a height that one of the climbers has to pass, and ask whether the
+    other one can ever be there.'
+  items:
+  - id: dev.top.limits.pushout.factor.two-climbers/which-climbs
+    marks: {purpose: walk-in-matching-pairs, capability: apply, about: [top.limits.pullback], needs: [], world: mountain
+        ways, load: 3, belief: 'If both ways begin and end at the same heights, the climb is possible.'}
+    form: choice
+    many: true
+    question: Two climbers walk on two ways, each made of straight pieces with the heights named. Each starts at the first
+      point of their way and wants to get to the last one. They may turn back as often as they like, but at every moment
+      both must be at the same height. In which cases can they do it?
+    options:
+    - $0, 2, 1, 3$ and $0, 3$
+    - $0, 3, 2, 4$ and $0, 2, 1, 4$
+    - $1, 0, 3$ and $1, 3$
+    - $0, 3, 1, 3$ and $0, 3$
+    - $0, 2$ and $0, 3, 2$
+    notes:
+    - ''
+    - ''
+    - How low must the first climber go?
+    - ''
+    - How high must the second climber go?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the first and the fourth case the second climber has a way that only goes up, and can go to every height
+      that the first one reaches. In the second case the first one goes back down while the second one crosses the dip at
+      height $1$, and later the second one goes back while the first one crosses the dip at height $2$. In the third case
+      the first one has to pass the height $0$, and the second one is never lower than $1$. In the last case the second
+      one has to pass the height $3$, and the first one is never higher than $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoClimbers.lean
+      declaration: Arche.Drills.Items.TwoClimbers.which_climbs
+      scope: To be written.
+- name: matching
+  title: Count the matching pairs
+  show: 1
+  place: after the note on a map with itself
+  note: '*Sort by the common value.* For each value count how many points of the first set have it and how many of the second.
+    Multiply, and add over all values.'
+  items:
+  - id: dev.top.limits.pushout.factor.two-climbers/count-pairs
+    marks: {purpose: count-matching-pairs, capability: apply, about: [top.limits.pullback], needs: [], world: finite sets,
+      load: 2, belief: Each $x$ has exactly one partner $y$.}
+    form: numbers
+    question: How many pairs $(x, y)$ match, with $x$ in the first set and $y$ in the second?
+    rows:
+    - $x$ in $\lbrace 0, 1, 2, 3 \rbrace$ and $y$ in $\lbrace 0, 1, 2, 3, 4, 5 \rbrace$ match if both are even or both are
+      odd
+    - $x$ and $y$ in $\lbrace -2, -1, 0, 1, 2 \rbrace$ match if $x^2 = y^2$
+    - $x$ in $\lbrace 1, 2, 3 \rbrace$ and $y$ in $\lbrace 1, 2 \rbrace$ match if $2x = 2y + 1$
+    answer:
+    - 12
+    - 9
+    - 0
+    explanation: Among $0, 1, 2, 3$ two numbers are even and two are odd, among $0, \dots, 5$ three are even and three are
+      odd. This makes $2 \cdot 3 + 2 \cdot 3$ pairs. In the second case the value $0$ is taken once on each side, and $1$
+      and $4$ twice, so there are $1 + 4 + 4$ pairs. In the third case no value is common.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoClimbers.lean
+      declaration: Arche.Drills.Items.TwoClimbers.count_pairs
+      scope: To be written.
+- name: gluing
+  title: Along the seam
+  show: 2
+  place: after the note on an impossible sewing
+  note: '*Only the seam counts.* Away from it the pieces do not know of each other. On it, find out which points come together,
+    also through a chain of others.'
+  items:
+  - id: dev.top.limits.pushout.factor.two-climbers/two-halves
+    marks: {purpose: maps-out-of-glued-pieces, capability: recognise, about: [top.limits.pushout.factor], needs: [], world: two
+        discs, load: 2, belief: The two functions must be given by the same formula.}
+    form: choice
+    many: true
+    question: Two copies of the disc of all $(x, y)$ with $x^2 + y^2 \le 1$ are glued along their rims, each rim point to
+      the same rim point of the other disc. A continuous real function $a$ is given on the first disc, and $b$ on the second.
+      In which cases are $a$ and $b$ together a continuous function on the glued space?
+    options:
+    - $a = x$ and $b = x$
+    - $a = x^2 + y^2$ and $b = 1$
+    - $a = x$ and $b = y$
+    - $a = x^2$ and $b = 1 - y^2$
+    - $a = 0$ and $b = x^2 + y^2$
+    notes:
+    - ''
+    - ''
+    - Compare them at $(1, 0)$.
+    - ''
+    - What are the values on the rim?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: What counts is whether $a$ and $b$ agree where $x^2 + y^2 = 1$. In the first case they agree everywhere,
+      in the second both are $1$ on the rim. In the third they are $1$ and $0$ at $(1, 0)$. In the fourth $x^2 = 1 - y^2$
+      on the rim. In the last they are $0$ and $1$ on the rim.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoClimbers.lean
+      declaration: Arche.Drills.Items.TwoClimbers.two_halves
+      scope: To be written.
+  - id: dev.top.limits.pushout.factor.two-climbers/count-glued
+    marks: {purpose: classes-along-a-seam, capability: apply, about: [top.limits.pushout], needs: [], world: finite sets,
+      load: 2, belief: Points of the same piece are never glued to each other.}
+    form: numbers
+    question: Put $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 4, 5 \rbrace$ side by side and glue the pairs named, and whatever
+      else has to be glued because of them. How many points has the result?
+    rows:
+    - no pair
+    - $1$ to $4$
+    - $1$ to $4$, and $2$ to $4$
+    - $1$ to $4$, $2$ to $4$, and $2$ to $5$
+    answer:
+    - 5
+    - 4
+    - 3
+    - 2
+    explanation: With no pair, all five points remain. One pair makes two points into one. In the third case $1$, $4$ and
+      $2$ become one point, and $3$ and $5$ remain. In the last case $1$, $4$, $2$ and $5$ form a chain, and only $3$ remains
+      beside it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoClimbers.lean
+      declaration: Arche.Drills.Items.TwoClimbers.count_glued
+      scope: To be written.

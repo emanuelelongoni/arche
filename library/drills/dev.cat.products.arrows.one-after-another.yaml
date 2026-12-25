@@ -1,0 +1,301 @@
+owner: dev.cat.products.arrows.one-after-another
+piles:
+- name: tables
+  title: One table for two
+  show: 2
+  place: after "How much can be said"
+  note: '*Follow one thing through.* To find an entry of the third table, take one single thing at the start and count what
+    it becomes. The rule about rows and columns will come out by itself.'
+  items:
+  - id: dev.cat.products.arrows.one-after-another/spokes
+    marks: {purpose: compose-two-tables, capability: apply, about: [cat.examples.matrices], needs: [], world: counting,
+      load: 2, belief: The entries of two tables are multiplied place by place.}
+    form: numbers
+    question: A bicycle has $2$ wheels and $1$ frame, a tricycle has $3$ wheels and $1$ frame. A wheel is made with $20$
+      spokes and $4$ screws, a frame with no spokes and $6$ screws. How many are needed?
+    rows:
+    - Spokes for a bicycle
+    - Screws for a bicycle
+    - Spokes for a tricycle
+    - Screws for a tricycle
+    answer:
+    - 40
+    - 14
+    - 60
+    - 18
+    explanation: 'For the screws of a bicycle go through both parts: $4 \cdot 2 + 6 \cdot 1 = 14$. For a tricycle: $4 \cdot
+      3 + 6 \cdot 1 = 18$. In tables: $\begin{pmatrix} 20 & 0 \\ 4 & 6 \end{pmatrix}\begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix}
+      = \begin{pmatrix} 40 & 60 \\ 14 & 18 \end{pmatrix}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.spokes
+      scope: The four numbers 40, 14, 60 and 18 are computed by going through the wheels and the frame, and they are the
+        entries of the product of the two tables, as the explanation says.
+  - id: dev.cat.products.arrows.one-after-another/which-fit
+    marks: {purpose: compose-two-tables, capability: recognise, about: [cat.examples.matrices], needs: [], world: tables,
+      load: 1, belief: 'Any two tables can be multiplied, in both orders.'}
+    form: choice
+    question: 'A table with $n$ rows and $m$ columns turns a column of $m$ numbers into a column of $n$ numbers. Let $A$
+      have $2$ rows and $3$ columns, and $B$ have $4$ rows and $2$ columns. In $BA$, the work of $A$ is done first: what
+      comes out of $A$ is put into $B$. Which is true?'
+    options:
+    - $BA$ has $3$ rows and $4$ columns
+    - $BA$ has $4$ rows and $3$ columns
+    - $BA$ has $2$ rows and $2$ columns
+    - There is no $BA$, but there is $AB$
+    notes:
+    - How many numbers come out at the end?
+    - ''
+    - The $2$ is what the tables have in common. It lies in the middle.
+    - What comes out of $B$, and can $A$ take it?
+    answer: 1
+    explanation: $A$ turns a column of $3$ numbers into a column of $2$. This is what $B$ takes, and $B$ makes $4$ numbers
+      of it. So $BA$ turns $3$ numbers into $4$, and has $4$ rows and $3$ columns. After $B$ one has $4$ numbers, and $A$
+      cannot take them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.which_fit
+      scope: For every real table A with 2 rows and 3 columns and every B with 4 rows and 2 columns there is exactly one
+        table that does the work of first A, then B; it is the matrix product, and every such table has 4 rows and 3 columns,
+        which excludes the options with 3 and 4 and with 2 and 2. A takes no column that comes out of B, and no table does
+        the work of first B, then A.
+- name: laws
+  title: With the laws alone
+  show: 2
+  place: after "You may have seen this before"
+  note: '*Look at the ends first.* Before you ask whether an equation between arrows is true, ask whether it makes sense:
+    does each arrow begin where the one before it has ended?'
+  items:
+  - id: dev.cat.products.arrows.one-after-another/which-make-sense
+    marks: {purpose: which-composites-exist, capability: recognise, about: [cat.products.arrows], needs: [], world: any
+        category, load: 1, belief: Any two arrows can be composed.}
+    form: choice
+    many: true
+    question: 'In a category with three different objects $A$, $B$, $C$ let $f : A \to B$, $g : B \to C$ and $h : C \to
+      A$ be arrows. In $g \circ f$ the arrow $f$ comes first. Which of these are defined?'
+    options:
+    - $h \circ g \circ f$
+    - $f \circ g$
+    - $g \circ f \circ h$
+    - $g \circ h \circ f$
+    notes:
+    - ''
+    - Where does $g$ end, and where does $f$ begin?
+    - ''
+    - Where does $f$ end, and where does $h$ begin?
+    answer:
+    - 0
+    - 2
+    explanation: $h \circ g \circ f$ goes $A \to B \to C \to A$, and $g \circ f \circ h$ goes $C \to A \to B \to C$. In
+      $f \circ g$ the arrow $g$ ends at $C$, where $f$ does not begin. In $g \circ h \circ f$ the arrow $f$ ends at $B$,
+      where $h$ does not begin.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.which_make_sense
+      scope: 'For every category, any three different objects and any arrows f, g, h with the given ends: in h∘g∘f and g∘f∘h
+        each arrow begins where the one before it ends, and in f∘g and g∘h∘f this fails at the places that the explanation
+        names. The two composites go from A to A and from C to C. "Defined" is read as: each arrow begins at the object
+        where the one before it ends.'
+  - id: dev.cat.products.arrows.one-after-another/twice-is-once
+    marks: {purpose: what-makes-an-identity, capability: explain, about: [cat.iso.identity-unique], needs: [], world: sets,
+      load: 2, belief: An arrow that does not change when it is repeated does nothing.}
+    form: yesno
+    question: 'In some category let $i : A \to A$ be an arrow with $i \circ i = i$. Must $i$ be the identity of $A$?'
+    answer: false
+    explanation: Let $A$ be the set of the numbers $0$ and $1$, and let $i$ send both to $0$. Then doing $i$ twice is doing
+      it once, and yet $i$ changes something. To be the identity, $i$ must change no arrow that ends at $A$. That it does
+      not change itself is much less.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.twice_is_once
+      scope: 'Not in every category is an arrow i : A → A with i∘i = i the identity: the map of the set with the elements
+        0 and 1 that sends both to 0 is a counterexample in the category of sets. In every category i is the identity of
+        A exactly when it changes no arrow that ends at A.'
+- name: checks
+  title: What may be missing?
+  show: 2
+  place: after "only map to itself is one-to-one"
+  note: '*Two questions and no more.* Is the map that changes nothing allowed? Are two allowed maps, one after the other,
+    allowed again? Look for the simplest pair of maps that could lead out.'
+  items:
+  - id: dev.cat.products.arrows.one-after-another/which-functions
+    marks: {purpose: two-checks, capability: apply, about: [cat.examples.concrete-laws], needs: [], world: functions of
+        a real number, load: 2, belief: Every natural condition on functions gives a category.}
+    form: choice
+    many: true
+    question: The only object is the set of real numbers. Which functions from it to itself, taken as arrows and composed
+      as functions, form a category?
+    options:
+    - All $f$ with $f(x) \le f(y)$ whenever $x \le y$
+    - All $f$ with $f(x) \ge f(y)$ whenever $x \le y$
+    - All $f$ with $f(x) \ge x$ for all $x$
+    - All $f$ with $f(x) \ge 0$ for all $x$
+    - All $f$ with $|f(x) - x| \le 1$ for all $x$
+    notes:
+    - ''
+    - What do two such functions do to $x \le y$, one after the other? And is $x \mapsto x$ such a function?
+    - ''
+    - Is $x \mapsto x$ such a function?
+    - Do $x \mapsto x + 1$ twice.
+    answer:
+    - 0
+    - 2
+    explanation: In the first case $x \le y$ gives $f(x) \le f(y)$ and then $g(f(x)) \le g(f(y))$. In the third case $g(f(x))
+      \ge f(x) \ge x$. In both the identity is allowed. In the second and the fourth case the function $x \mapsto x$ is
+      not allowed, and no allowed function can take its place. In the last case $x \mapsto x + 1$ is allowed, but doing
+      it twice gives $x \mapsto x + 2$, which is not.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.which_functions
+      scope: The functions that keep the order and those with f(x) ≥ x are the arrows of a category under composition of
+        functions, and the other three kinds are not. For the functions that reverse the order and for those with f(x) ≥
+        0 the function x ↦ x is not allowed and no allowed function is an identity in its place; for |f(x) - x| ≤ 1 the
+        function x ↦ x + 1 is allowed and its composite with itself is not.
+  - id: dev.cat.products.arrows.one-after-another/at-most-double
+    marks: {purpose: two-checks, capability: explain, about: [cat.examples.concrete-laws], needs: [], world: functions of
+        a real number, load: 2, belief: A bound that each map respects is respected by composites.}
+    form: yesno
+    question: 'Objects are the sets of real numbers. Allowed are the maps that at most double distances: $|f(x) - f(y)|
+      \le 2|x - y|$ for all $x$ and $y$. Do these maps, composed as maps, form a category?'
+    answer: false
+    explanation: The identity is allowed. But $x \mapsto 2x$ is allowed on the set of all real numbers, and doing it twice
+      gives $x \mapsto 4x$, which is not. With the condition $|f(x) - f(y)| \le |x - y|$ it is a category. It is also a
+      category if one allows every map $f$ for which there is some number $c$ with $|f(x) - f(y)| \le c|x - y|$, where $c$
+      may depend on $f$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.at_most_double
+      scope: 'With all sets of real numbers as objects, the maps that at most double distances do not form a category under
+        composition of maps: the identities are allowed, x ↦ 2x is allowed on the set of all real numbers, and x ↦ 4x is
+        not. With |f(x) - f(y)| ≤ |x - y| it is a category, and also with |f(x) - f(y)| ≤ c|x - y| for some number c that
+        may depend on the map.'
+- name: not-maps
+  title: Ways and facts
+  show: 2
+  place: after "in which ways"
+  note: '*How much is remembered?* The same middle can be crossed in several ways. Ask of each kind of arrow whether it
+    still knows how many ways there were.'
+  items:
+  - id: dev.cat.products.arrows.one-after-another/ways-and-pairs
+    marks: {purpose: whether-or-in-how-many-ways, capability: apply, about: [cat.examples.relations], needs: [], world: finite
+        sets, load: 2, belief: The composite of relations counts the ways through the middle.}
+    form: numbers
+    question: Ada speaks Greek and Latin, Ben speaks Latin and Persian, and Cleo speaks none of these. In the first town
+      one speaks Greek and Latin, in the second town Latin and Persian. To get from a person to a town one needs a language
+      that both have.
+    rows:
+    - In how many ways does Ada get to the first town?
+    - How many ways are there in all, added up over all pairs of a person and a town?
+    - For how many pairs of a person and a town is there a way?
+    answer:
+    - 2
+    - 6
+    - 4
+    explanation: 'Ada gets to the first town through Greek and through Latin, and to the second through Latin. Ben gets
+      to the first through Latin, and to the second through Latin and through Persian. That makes $2 + 1 + 1 + 2 = 6$ ways.
+      But only four pairs are joined: Ada and Ben with each of the two towns. The composite of the two relations keeps the
+      pairs and forgets the ways.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.ways_and_pairs
+      scope: The numbers 2, 6 and 4 are counted from the lists of who speaks what and what is spoken where, and so are the
+        numbers of ways for each person and each town. The four pairs with a way are exactly the pairs in the composite
+        of the two relations.
+  - id: dev.cat.products.arrows.one-after-another/back-and-forth
+    marks: {purpose: order-as-category, capability: explain, about: [cat.order.thin], needs: [], world: relations, load: 2,
+      belief: A relation that goes back and on also holds from each thing to itself.}
+    form: fault
+    question: 'On a set let $\sim$ be a relation with two properties: if $a \sim b$ then $b \sim a$, and if $a \sim b$ and
+      $b \sim c$ then $a \sim c$. Take one arrow from $a$ to $b$ if $a \sim b$, and no other arrows. Someone claims: *these
+      are the arrows of a category.* Which is the first line that does not follow?'
+    lines:
+    - If there are arrows $a \to b$ and $b \to c$, there is one arrow $a \to c$, and it is the composite.
+    - There is at most one arrow from one element to another, so the laws hold as soon as identities exist.
+    - Let $a$ be an element, and choose a $b$ with $a \sim b$.
+    - Then also $b \sim a$, and so $a \sim a$. This arrow is the identity of $a$.
+    answer: 2
+    explanation: There may be no $b$ at all with $a \sim b$. On the set of the integers let $a \sim b$ mean that $a$ and
+      $b$ are both even. Both properties hold, but $1 \sim 1$ is false, so $1$ has no identity. If each $a$ has some $b$
+      with $a \sim b$, the claim is true, and this is its proof.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.back_and_forth
+      scope: The claim is false for the relation "both are even" on the integers, where 1 is related to nothing. For every
+        relation with the two properties the first, the second and the fourth line are right, the fourth for an a that has
+        a b with a ∼ b, and one gets a category exactly when each a has such a b. That the third line is the first that
+        does not follow is read off from this.
+- name: data
+  title: How much is left open?
+  show: 2
+  place: after "Every category has something of both"
+  note: '*Fill in the table.* List all pairs of arrows that can be composed. Cross out those that contain an identity. What
+    remains has to be chosen, and the law about brackets may still object.'
+  items:
+  - id: dev.cat.products.arrows.one-after-another/how-many-completions
+    marks: {purpose: composition-is-a-choice, capability: apply, about: [cat.group.composition-is-data], needs: [], world: small
+        categories, load: 2, belief: The arrows and their ends always decide what the composites are.}
+    form: numbers
+    question: In how many ways can one say what the composites are, so that a category results? In each case all objects
+      and arrows are listed, and it is known which arrows are the identities.
+    rows:
+    - One object, with the arrows $1$ and $a$
+    - Two objects $X$ and $Y$, with $1_X$, $1_Y$ and two arrows from $X$ to $Y$
+    - 'Two objects $X$ and $Y$, with $1_X$, $1_Y$, an arrow $f : X \to Y$ and an arrow $g : Y \to X$'
+    answer:
+    - 2
+    - 1
+    - 1
+    explanation: In the first case $a \circ a$ can be $1$ or $a$, and both work. In the second case every two arrows that
+      can be composed contain an identity, so nothing is left to choose. In the third case $g \circ f$ goes from $X$ to
+      $X$, and the only such arrow is $1_X$. In the same way $f \circ g = 1_Y$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.how_many_completions
+      scope: 'The composition laws that satisfy the laws of a category, for the listed objects, arrows and identities, are
+        counted: 2, 1 and 1. In the first case a∘a can be 1 and can be a; in the second any two arrows that can be composed
+        contain an identity; in the third g∘f = 1_X and f∘g = 1_Y always. The counts are for one set of names of the objects
+        and arrows; that other names change nothing is not stated.'
+  - id: dev.cat.products.arrows.one-after-another/numbers-as-arrows
+    marks: {purpose: one-object, capability: apply, about: [cat.group.monoid], needs: [], world: numbers, load: 2, belief: An
+        operation that looks natural obeys both laws.}
+    form: choice
+    many: true
+    question: There is one object. Its arrows to itself are the numbers $0, 1, 2, 3, \dots$ Which rules for the composite
+      of $m$ and $n$ give a category?
+    options:
+    - The sum $m + n$
+    - The product $mn$
+    - The larger of the two
+    - The smaller of the two
+    - The difference $|m - n|$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Which number would be the identity?
+    - Try $1, 1, 2$ with both ways of setting brackets.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'For the sum and for the larger number the identity is $0$, for the product it is $1$, and brackets do
+      not matter. For the smaller number brackets do not matter either, but no number $e$ gives $n$ together with every
+      $n$: take $n = e + 1$. For the difference $0$ is an identity, but the brackets matter: from $1, 1, 2$ one gets $|0
+      - 2| = 2$ or $|1 - 1| = 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneAfterAnother.lean
+      declaration: Arche.Drills.Items.OneAfterAnother.numbers_as_arrows
+      scope: With one object and the natural numbers from 0 on as arrows, the sum, the product and the larger number are
+        the composites of a category, for some choice of the identity, and the smaller number and the difference are not.
+        The identities 0, 0 and 1, the missing identity for the smaller number and the example 1, 1, 2 for the difference
+        are as in the explanation.

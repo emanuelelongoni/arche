@@ -34,3 +34,12 @@ requires:
 - atom: grp.order.chains-and-antichains
   capability: apply
   reason: The previously chosen increasing terms form a chain, so a strict upper bound is available.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/OrdinalClimbs.lean
+  declaration: Arche.Lessons.GroupProofs.Order.OrdinalClimbs.zorn_by_climbing
+  scope: 'Zorn''s lemma with chains nonempty, together with the remarks of the statement on the empty chain, the
+    empty poset and the integers. The climb of the outline is carried out in full: a chosen strict upper bound at
+    each stage gives a strictly increasing map on the ordinals. Of the quoted facts, the well-ordering of the ordinals
+    and Hartogs'' lemma, for the initial ordinal of the successor cardinal of P, come from Mathlib, and the recursion
+    is derived from Mathlib''s recursion on well-founded relations; it runs over all ordinals and is used below
+    h(P).'

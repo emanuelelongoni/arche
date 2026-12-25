@@ -46,8 +46,8 @@ references:
 - grp.products.internal-direct-product
 annotations:
   uses_note:
-  - '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
-    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+  - '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
   packaging:
   - Direct; the count of part 2 compares sizes.
 requires:
@@ -69,3 +69,11 @@ requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: Use uniqueness of a subgroup of order two to rule out cyclicity when there are three involutions.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsModuloPowersOfTwo.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsModuloPowersOfTwo.units_mod_power_of_two
+  scope: 'All three parts: the moduli 2 and 4, and for e ≥ 3 the unique form ±5^i, the internal direct product with
+    the orders of both factors, the isomorphism with C_2 × C_(2^(e-2)), the exponent bound, the four distinct square
+    roots of 1, and noncyclicity. The Lean follows the prose through reduction modulo 4, the count of the classes
+    and the two different subgroups of order 2. The order of 5 modulo 2^e, cited in the prose, is taken from Mathlib,
+    and the formula for 5^(2^k) is proved by induction.'

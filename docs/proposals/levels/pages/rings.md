@@ -1249,4 +1249,4 @@ A ring through its simple modules.
 ### When can fractions be formed without commutativity?
 
 1. **When is there a common multiple for every two denominators?** 4 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is the group algebra?](groups.md#complete-reducibility) · [What does Schur's lemma say of a ring?](#semisimple)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What does a group become if one may also add?](groups.md#complete-reducibility) · [What does Schur's lemma say of a ring?](#semisimple)

@@ -1,0 +1,159 @@
+owner: dev.grp.small-simple.brauer-fowler.one-involution
+piles:
+- name: conjugates
+  title: Commuting and conjugate
+  show: 1
+  place: after the quarter of the group
+  note: '*The product is the order.* The number of elements that commute with $t$, times the number of conjugates of $t$,
+    is the order of the group. Find the one that is easier to count.'
+  items:
+  - id: dev.grp.small-simple.brauer-fowler.one-involution/two-kinds-in-s4
+    marks: {purpose: commuting-and-conjugate, capability: apply, about: [grp.actions.class-size-is-centraliser-index], needs: [],
+      world: permutations, load: 1, belief: All elements of order $2$ commute with equally many elements.}
+    form: numbers
+    question: 'In the group of all $24$ permutations of $1, 2, 3, 4$ look at two elements of order $2$. Give the number
+      of:'
+    rows:
+    - conjugates of $(1\,2)(3\,4)$
+    - elements that commute with $(1\,2)(3\,4)$
+    - conjugates of $(1\,2)$
+    - elements that commute with $(1\,2)$
+    answer:
+    - 3
+    - 8
+    - 6
+    - 4
+    explanation: The conjugates of a permutation are those with cycles of the same lengths. There are three products of
+      two disjoint exchanges, so $24/3 = 8$ elements commute with $(1\,2)(3\,4)$. There are six exchanges, so $24/6 = 4$
+      elements commute with $(1\,2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInvolution.lean
+      declaration: Arche.Drills.Items.OneInvolution.two_kinds_in_s4
+      scope: 'Proved by counting among the 24 permutations of 1, 2, 3, 4: the numbers are 3, 8, 6 and 4, and both elements
+        have order 2. Two permutations are conjugate exactly if their cycles have the same lengths.'
+- name: inverse
+  title: Turn into the inverse
+  show: 1
+  place: after the two mirrors
+  note: '*Write both sides out.* Conjugate $xy$ by $x$, and invert $xy$. Then compare the two, and see which property of
+    $x$ and of $y$ is needed.'
+  items:
+  - id: dev.grp.small-simple.brauer-fowler.one-involution/other-orders
+    marks: {purpose: turn-into-the-inverse, capability: apply, about: [grp.small-simple.brauer-fowler], needs: [], world: any,
+      load: 2, belief: An element of order $2$ turns every product with it into the inverse.}
+    form: yesno
+    question: Let $x$ and $y$ be elements of a group, $x$ of order $2$ and $y$ of order $3$. Can it happen that conjugation
+      by $x$ sends $xy$ to its inverse?
+    answer: false
+    explanation: Conjugation by $x$ sends $xy$ to $x(xy)x^{-1} = yx^{-1} = yx$. The inverse of $xy$ is $y^{-1}x^{-1} = y^{-1}x$.
+      If the two are equal, then $y = y^{-1}$. But an element of order $3$ is not its own inverse.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInvolution.lean
+      declaration: Arche.Drills.Items.OneInvolution.other_orders
+      scope: 'Proved for every group, finite or not, every x of order 2 and every y of order 3: conjugation by x sends xy
+        to yx, the inverse of xy is y⁻¹x, and the two are different, because y is not its own inverse.'
+- name: pairs
+  title: In how many ways?
+  show: 2
+  place: after the bound for the number of ways
+  note: '*Choose the first factor.* If $g = xy$, the second factor is known as soon as the first is. So count the elements
+    $x$ of order $2$ for which $xg$ has order $2$ too.'
+  items:
+  - id: dev.grp.small-simple.brauer-fowler.one-involution/ways-to-write
+    marks: {purpose: ways-to-write-a-product, capability: apply, about: [grp.small-simple.brauer-fowler.proof], needs: [],
+      world: several, load: 2, belief: An element is a product of two elements of order $2$ in at most one way.}
+    form: numbers
+    question: In how many ways is $g$ a product $xy$ of two elements of order $2$ of the group? The order of the two factors
+      counts.
+    rows:
+    - $g$ a rotation through a fifth of a full turn, in the group of the ten symmetries of a regular pentagon
+    - $g = (1\,2\,3)$, among the permutations of $1, 2, 3$
+    - $g = (1\,2)(3\,4)$, in the group $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$
+    answer:
+    - 5
+    - 3
+    - 2
+    explanation: In the pentagon the product of a rotation and a reflection is a reflection. So $x$ can be any of the five
+      reflections. For $(1\,2\,3)$ the first factor can be any of the three exchanges. The product of $(1\,2)$ and $(1\,2)(3\,4)$
+      is $(3\,4)$, so $x$ can be $(1\,2)$ or $(3\,4)$ here. No other element of the group in the last line has order $2$,
+      except $g$ itself, and then $y$ would be $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInvolution.lean
+      declaration: Arche.Drills.Items.OneInvolution.ways_to_write
+      scope: 'Proved by counting: 5 ways for every rotation of the pentagon except the identity, 3 for (1 2 3), and 2 for
+        (1 2)(3 4) in the group of four elements. The possible first factors are the five reflections, the three exchanges,
+        and (1 2) and (3 4).'
+  - id: dev.grp.small-simple.brauer-fowler.one-involution/pairs-in-168
+    marks: {purpose: pairs-and-products, capability: apply, about: [grp.small-simple.brauer-fowler.proof], needs: [], world: any,
+      load: 1, belief: Every product belongs to equally many pairs.}
+    form: numbers
+    question: A group with $168$ elements has $21$ elements of order $2$. Each pair $(x, y)$ of two different ones gives
+      a product $xy \neq e$.
+    rows:
+    - number of pairs $(x, y)$
+    - number of elements different from $e$
+    - the largest number $m$ for which these two numbers alone show that some element is the product of at least $m$ pairs
+    answer:
+    - 420
+    - 167
+    - 3
+    explanation: There are $21 \cdot 20 = 420$ pairs and $167$ possible products. As $420 > 2 \cdot 167 = 334$, some product
+      takes more than two pairs, so at least three. The two numbers alone do not give four, since $420 \le 3 \cdot 167$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInvolution.lean
+      declaration: Arche.Drills.Items.OneInvolution.pairs_in_168
+      scope: 'Proved for every group with 168 elements of which 21 have order 2: there are 420 pairs, 167 elements are different
+        from e, no product is e, and some element is the product of at least 3 pairs. Such a group exists. The two numbers
+        alone do not give 4: some function from a set with 420 elements to a set with 167 elements takes no value more than
+        3 times. Whether 4 can be reached in such a group by other means is not claimed.'
+- name: bound
+  title: What is bounded?
+  show: 2
+  place: after the theorem of Brauer and Fowler
+  note: '*Where was it used that the group is simple?* A subgroup of small index gives a homomorphism to a small group.
+    Ask what its kernel can be, if the group is not simple.'
+  items:
+  - id: dev.grp.small-simple.brauer-fowler.one-involution/without-simple
+    marks: {purpose: is-there-a-bound, capability: recognise, about: [grp.small-simple.brauer-fowler], needs: [], world: polygon,
+      load: 2, belief: 'If few elements commute with $t$, the group is small.'}
+    form: yesno
+    question: An element $t$ of order $2$ in a finite group commutes only with $e$ and itself. Is there a number that the
+      order of the group cannot exceed?
+    answer: false
+    explanation: Take the symmetries of a regular polygon with $n$ sides, where $n$ is odd, and let $t$ be a reflection.
+      Only $e$ and $t$ commute with it, and the group has $2n$ elements. For a finite simple group there is a bound. If
+      it is not abelian, then by the theorem of Brauer and Fowler some subgroup has an index $k$ with $1 < k < 2 \cdot 2^2
+      = 8$, and the group is a group of permutations of $k$ things. If it is abelian, it has two elements. In the group
+      of the polygon the rotations are a normal subgroup.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInvolution.lean
+      declaration: Arche.Drills.Items.OneInvolution.without_simple
+      scope: 'Proved: for every number N there is a finite group with more than N elements and an element of order 2 that
+        commutes only with e and itself, namely a reflection of a regular polygon with an odd number of sides. The rotations
+        are a normal subgroup. In a finite simple group with such an element the order is at most 7!, by the theorem of
+        Brauer and Fowler, which the library proves.'
+  - id: dev.grp.small-simple.brauer-fowler.one-involution/finitely-many
+    marks: {purpose: is-there-a-bound, capability: apply, about: [grp.small-simple.brauer-fowler], needs: [], world: any,
+      load: 2, belief: 'There are infinitely many simple groups, and so one cannot exclude it.'}
+    form: yesno
+    question: A group with more than one element is *simple* if its only normal subgroups are itself and $\lbrace e \rbrace$.
+      Are there infinitely many finite simple groups, no two of them isomorphic, in which some element of order $2$ commutes
+      with exactly eight elements?
+    answer: false
+    explanation: If the group is abelian, the element commutes with all elements, so the group has eight elements and is
+      not simple. Otherwise the element is not in the centre, and by the theorem of Brauer and Fowler the order of the group
+      is at most $(2 \cdot 8^2 - 1)! = 127!$. There are only finitely many groups up to this order. One of them is the simple
+      group with $168$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneInvolution.lean
+      declaration: Arche.Drills.Items.OneInvolution.finitely_many
+      scope: 'Proved: among infinitely many finite simple groups in which some element of order 2 commutes with exactly
+        eight elements, two are isomorphic. An abelian group with such an element has eight elements and is not simple,
+        and otherwise the order is at most 127!, by the theorem of Brauer and Fowler, which the library proves. The 2 ×
+        2 matrices of determinant 1 modulo 7, with A and -A the same, are a simple group with 168 elements and such an element.'

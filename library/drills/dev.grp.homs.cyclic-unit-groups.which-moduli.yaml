@@ -1,0 +1,224 @@
+owner: dev.grp.homs.cyclic-unit-groups.which-moduli
+piles:
+- name: split
+  title: Count in each part
+  show: 2
+  place: after the number of units modulo 360
+  note: '*Split first.* Write the modulus as a product of powers of different primes. A unit is then a choice of one unit
+    for each of them, and everything can be counted place by place.'
+  items:
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/count-the-units
+    marks: {purpose: count-the-units, capability: apply, about: [grp.foundations.totient-multiplicative], needs: [], world: Z/n,
+      load: 1, belief: The number of units modulo a power of $p$ is a power of $p - 1$.}
+    form: numbers
+    question: How many units are there modulo each number?
+    rows:
+    - $100$
+    - $63$
+    - $1000$
+    - $162$
+    answer:
+    - 40
+    - 36
+    - 400
+    - 54
+    explanation: '$100 = 4 \cdot 25$ gives $2 \cdot 20$. $63 = 9 \cdot 7$ gives $6 \cdot 6$. $1000 = 8 \cdot 125$ gives
+      $4 \cdot 100$. And $162 = 2 \cdot 81$ gives $1 \cdot 54$: for a prime $p$ there are $p^{e-1}(p - 1)$ units modulo
+      $p^e$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.count_the_units
+      scope: The four numbers of units and the numbers in their parts. For every prime p and e at least 1 there are p^(e-1)(p
+        - 1) units modulo p^e, and the numbers of units multiply for moduli without a common divisor except 1.
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/square-roots-of-one
+    marks: {purpose: solutions-of-x-squared, capability: apply, about: [grp.homs.units-mod-n-decomposition], needs: [],
+      world: Z/n, load: 2, belief: Only $1$ and $-1$ have the square $1$.}
+    form: numbers
+    question: How many residues $x$ satisfy $x^2 = 1$ modulo each of these numbers?
+    rows:
+    - $45$
+    - $49$
+    - $105$
+    - $70$
+    answer:
+    - 4
+    - 2
+    - 8
+    - 4
+    explanation: Look at each prime power in the modulus. Modulo a power of an odd prime only $1$ and $-1$ have the square
+      $1$, because the units form a cyclic group. Modulo $2$ there is only $1$. The choices are free. $45 = 9 \cdot 5$ gives
+      $2 \cdot 2$, $49 = 7^2$ gives $2$, $105 = 3 \cdot 5 \cdot 7$ gives $2 \cdot 2 \cdot 2$, and $70 = 2 \cdot 5 \cdot
+      7$ gives $1 \cdot 2 \cdot 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.square_roots_of_one
+      scope: The four numbers of solutions. For every power of an odd prime the units form a cyclic group and only 1 and
+        -1 have the square 1; modulo 2 only 1 has. The numbers of solutions multiply for moduli without a common divisor
+        except 1.
+- name: close-to-one
+  title: Follow the prime factors
+  show: 2
+  place: after the order of one plus p
+  note: '*Start from the right power.* Write the number as $1 + p^ju$, where $p$ does not divide $u$. The start $j$ is not
+    always $1$. If $j \ge 1$, and $j \ge 2$ for $p = 2$, each $p$-th power adds one factor $p$.'
+  items:
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/count-the-prime-factors
+    marks: {purpose: count-the-prime-factors, capability: apply, about: [grp.homs.powers-near-one], needs: [], world: integers,
+      load: 2, belief: The exponent alone says how many factors there are.}
+    form: numbers
+    question: Find the largest $k$ for which the power divides the number.
+    rows:
+    - $3^k$ divides $7^{27} - 1$
+    - $3^k$ divides $10^9 - 1$
+    - $5^k$ divides $6^{25} - 1$
+    - $2^k$ divides $5^8 - 1$
+    answer:
+    - 4
+    - 4
+    - 3
+    - 5
+    explanation: 'Let $x = 1 + p^ju$ with $j \ge 1$ and an integer $u$ that $p$ does not divide. Then each $p$-th power
+      adds exactly one factor $p$ to $x - 1$; for $p = 2$ one needs $j \ge 2$. $7 = 1 + 3 \cdot 2$, and $27 = 3^3$ adds
+      three: $4$. $10 = 1 + 3^2$, and $9 = 3^2$ adds two: $4$. $6 = 1 + 5$, and $25 = 5^2$ adds two: $3$. $5 = 1 + 2^2$,
+      and $8 = 2^3$ adds three: $5$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.count_the_prime_factors
+      scope: 'The four largest exponents. For every prime p, every j at least 1 (at least 2 if p = 2) and every integer
+        u that p does not divide, x = 1 + p^j u: the largest power of p that divides x^(p^k) - 1 is p^(j+k), for every k.'
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/orders-near-one
+    marks: {purpose: orders-near-one, capability: apply, about: [grp.homs.order-of-one-plus-p], needs: [], world: Z/n, load: 2,
+      belief: All units that are $1$ modulo $p$ have the same order.}
+    form: numbers
+    question: What is the order of the unit?
+    rows:
+    - $4$ modulo $81$
+    - $10$ modulo $81$
+    - $8$ modulo $49$
+    - $5$ modulo $64$
+    answer:
+    - 27
+    - 9
+    - 7
+    - 16
+    explanation: Write the unit as $1 + p^ju$, where $1 \le j \le e$ and $p$ does not divide $u$. The order modulo $p^e$
+      is $p^{e-j}$, because each $p$-th power adds one factor $p$; for $p = 2$ this needs $j \ge 2$. Here $4 = 1 + 3$ and
+      $81 = 3^4$ give $3^3$. $10 = 1 + 3^2$ gives $3^2$. $8 = 1 + 7$ and $49 = 7^2$ give $7$. $5 = 1 + 2^2$ and $64 = 2^6$
+      give $2^4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.orders_near_one
+      scope: 'The four orders. For every prime p and every integer u that p does not divide, 1 + p^j u has the order p^(e-j)
+        modulo p^e, if j is at least 1 (at least 2 for p = 2) and at most e. For p = 2 and j = 1 this fails: 3 has the order
+        2 modulo 8.'
+- name: lift
+  title: From a prime to its square
+  show: 1
+  place: after eight modulo nine
+  note: '*One new prime to test.* There are $p(p - 1)$ units modulo $p^2$. If $g$ generates the units modulo $p$, its order
+    modulo $p^2$ is a multiple of $p - 1$. So it is $p - 1$ or $p(p - 1)$.'
+  items:
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/primitive-roots-modulo-twenty-five
+    marks: {purpose: find-primitive-roots, capability: apply, about: [grp.homs.units-mod-odd-prime-power], needs: [], world: Z/n,
+      load: 3, belief: A primitive root modulo $p$ is one modulo $p^2$.}
+    form: choice
+    many: true
+    question: A primitive root modulo $n$ is a unit $g$ such that every unit modulo $n$ is a power of $g$. Which of these
+      numbers are primitive roots modulo $25$?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $7$
+    - $8$
+    notes:
+    - ''
+    - ''
+    - It is the square of a unit.
+    - Compute $7^2$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: There are $20$ units, so one tests the exponents $10$ and $4$. $2^4 = 16$ and $2^{10} = 1024 = 24$, so
+      $2$ generates. $3^4 = 81 = 6$ and $3^{10} = 24$, so $3$ generates too. $7^2 = 49 = -1$, so $7$ has order $4$, although
+      it is a primitive root modulo $5$. $4 = 2^2$ has order $10$. And $8 = 2^3$ generates, since $3$ and $20$ have no common
+      divisor except $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.primitive_roots_modulo_twenty_five
+      scope: For each of the five numbers whether it is a primitive root modulo 25, that is, a unit such that every unit
+        is one of its powers. The test with the exponents 10 and 4, the powers and the orders in the explanation. For every
+        prime p, a primitive root g modulo p is one modulo p^2 exactly when g^(p-1) is not 1 modulo p^2.
+- name: answer
+  title: Cyclic or not
+  show: 2
+  place: after the largest order modulo thirty-five
+  note: '*How many parts of even order?* Split the modulus and count the parts in which $-1$ is not $1$. Two of them are
+    already too many. Powers of $2$ from $8$ on need a look of their own.'
+  items:
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/moduli-with-a-primitive-root
+    marks: {purpose: moduli-with-a-primitive-root, capability: recognise, about: [grp.homs.cyclic-unit-groups], needs: [],
+      world: Z/n, load: 2, belief: The units are cyclic only for a prime.}
+    form: choice
+    many: true
+    question: For which $n$ do the units modulo $n$ form a cyclic group?
+    options:
+    - $18$
+    - $20$
+    - $27$
+    - $32$
+    - $50$
+    - $55$
+    notes:
+    - ''
+    - It is $4 \cdot 5$.
+    - ''
+    - It is a power of $2$ from $8$ on. Which squares do the units modulo $8$ have?
+    - ''
+    - It is $5 \cdot 11$.
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The units modulo $n$ are cyclic exactly for $n = 1, 2, 4, p^e, 2p^e$ with an odd prime $p$ and $e \ge 1$.
+      $18 = 2 \cdot 3^2$, $27 = 3^3$ and $50 = 2 \cdot 5^2$ are of this kind. $20 = 4 \cdot 5$ and $55 = 5 \cdot 11$ split
+      into two factors larger than $2$, and $32$ is a power of $2$ that is at least $8$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.moduli_with_a_primitive_root
+      scope: For each of the six moduli whether the units form a cyclic group, and the whole theorem for every n at least
+        1. They are not cyclic for a product of two factors larger than 2 without a common divisor except 1, nor for a power
+        of 2 that is at least 8.
+  - id: dev.grp.homs.cyclic-unit-groups.which-moduli/largest-order-of-a-unit
+    marks: {purpose: largest-order-of-a-unit, capability: apply, about: [grp.homs.units-mod-n-decomposition, grp.homs.units-mod-power-of-two],
+      needs: [], world: Z/n, load: 2, belief: The largest order is the number of units.}
+    form: numbers
+    question: What is the largest order of a unit modulo each number?
+    rows:
+    - $24$
+    - $63$
+    - $16$
+    - $100$
+    answer:
+    - 2
+    - 6
+    - 4
+    - 20
+    explanation: 'The order of a unit is the least common multiple of its orders in the parts. $24 = 8 \cdot 3$: every unit
+      modulo $8$ and modulo $3$ has the square $1$. $63 = 9 \cdot 7$: two cyclic groups with $6$ elements. Modulo $16$ there
+      are $8$ units, and they do not form a cyclic group, so no order is $8$; but $5$ has order $4$. $100 = 4 \cdot 25$:
+      cyclic groups with $2$ and $20$ elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WhichModuli.lean
+      declaration: Arche.Drills.Items.WhichModuli.largest_order_of_a_unit
+      scope: The four largest orders. For two moduli without a common divisor except 1, the order of a unit modulo the product
+        is the least common multiple of its orders in the two parts. The facts on the parts that the explanation names.

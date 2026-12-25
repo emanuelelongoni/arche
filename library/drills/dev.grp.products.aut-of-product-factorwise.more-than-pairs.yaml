@@ -1,0 +1,181 @@
+owner: dev.grp.products.aut-of-product-factorwise.more-than-pairs
+piles:
+- name: factors
+  title: Factors that stay
+  show: 1
+  place: after the case of orders without a common divisor
+  note: '*Split first.* Write the group as a product of parts whose orders have no common divisor except $1$. Then count
+    the automorphisms of each part and multiply. A cyclic group has one automorphism for each generator.'
+  items:
+  - id: dev.grp.products.aut-of-product-factorwise.more-than-pairs/count-automorphisms-by-parts
+    marks: {purpose: count-automorphisms-by-parts, capability: apply, about: [grp.products.aut-of-coprime-product], needs: [],
+      world: several, load: 2, belief: The number of automorphisms of a product is always the product of the numbers.}
+    form: numbers
+    question: $C_n$ are the residues modulo $n$ under addition. $S_3$ is the group of the permutations of three things,
+      and it has $6$ automorphisms. So has $C_2 \times C_2$. How many automorphisms has each of these groups?
+    rows:
+    - $C_5 \times C_8$
+    - $S_3 \times C_5$
+    - $C_2 \times C_6$
+    answer:
+    - 16
+    - 24
+    - 12
+    explanation: In the first two lines the orders have no common divisor except $1$, so the numbers are multiplied. $C_5$
+      has $4$ generators, and $C_8$ has $4$, namely $1, 3, 5, 7$. This gives $16$. Then $6 \cdot 4 = 24$. In the last, $C_2
+      \times C_6$ is isomorphic to $C_2 \times C_2 \times C_3$. The orders $4$ and $3$ have no common divisor except $1$,
+      and $C_3$ has $2$ automorphisms. So there are $6 \cdot 2 = 12$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanPairs.lean
+      declaration: Arche.Drills.Items.MoreThanPairs.count_automorphisms_by_parts
+      scope: Proves the numbers 16, 24 and 12, and the number 6 that the question gives for S3 and for C_2 x C_2, with S3
+        as Equiv.Perm (Fin 3). It proves for all finite groups whose orders have no common divisor except 1 that the numbers
+        are multiplied, and that a finite cyclic group has as many automorphisms as generators. The generators 1, 3, 5,
+        7 of C_8 and the isomorphism from C_2 x C_6 to C_2 x C_2 x C_3 are proved too.
+- name: shears
+  title: Pushing one entry
+  show: 1
+  place: after the statement on shears
+  note: '*Two things to test.* What is pushed on must depend on the other entry through a homomorphism. And it must commute
+    with everything that it can meet in its new place.'
+  items:
+  - id: dev.grp.products.aut-of-product-factorwise.more-than-pairs/which-pushes-are-automorphisms
+    marks: {purpose: which-pushes-are-automorphisms, capability: recognise, about: [grp.products.central-automorphisms-of-product],
+      needs: [], world: several, load: 2, belief: Every homomorphism between the factors gives an automorphism.}
+    form: choice
+    many: true
+    question: Which of these maps are automorphisms? $S_3$ is the group of the permutations of three things, $C_n$ are the
+      residues modulo $n$ under addition, and $\mathbb{Z}$ are the integers under addition.
+    options:
+    - $(g, h) \mapsto (gh, h)$ on $S_3 \times S_3$
+    - $(x, y) \mapsto (x + 2y, y)$ on $C_4 \times C_2$
+    - $(x, y) \mapsto (x + 5y, y)$ on $\mathbb{Z} \times \mathbb{Z}$
+    - $(g, k) \mapsto (g \cdot (1\,2)^k, k)$ on $S_3 \times \mathbb{Z}$
+    - $(q, y) \mapsto ((-1)^y q, y)$ on the product of the quaternion group and $C_2$
+    notes:
+    - Do $(g, e)$ and $(e, h)$ still commute after they have been moved?
+    - ''
+    - ''
+    - Does $(1\,2)$ commute with every permutation?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The map $(g, h) \mapsto (g\,f(h), h)$ is an automorphism exactly when $f$ is a homomorphism whose values
+      commute with all elements of the first group. In $C_4$ and $\mathbb{Z}$ everything commutes, and $y \mapsto 2y$ and
+      $y \mapsto 5y$ are homomorphisms. The first is well defined on $C_2$ because $2 \cdot 2 = 0$ in $C_4$. In the quaternion
+      group $-1$ commutes with everything, and $(-1)^2 = 1$. In $S_3$ the identity map and $k \mapsto (1\,2)^k$ are homomorphisms,
+      but $(1\,2)$ does not commute with $(1\,2\,3)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanPairs.lean
+      declaration: Arche.Drills.Items.MoreThanPairs.which_pushes_are_automorphisms
+      scope: Proves that the three keyed maps are automorphisms and that the two maps on products with S3 are not, with
+        S3 as Equiv.Perm (Fin 3) and the quaternion group as QuaternionGroup 2. It proves for all groups and every map f
+        from H to G that (g, h) -> (g f(h), h) is an automorphism exactly when f is a homomorphism whose values commute
+        with all of G. The separate reasons of the explanation are proved too.
+- name: nothing-else
+  title: When there is nothing else
+  show: 1
+  place: after the case of several equal factors
+  note: '*Look for the usual ones first.* Is there a homomorphism, not trivial, from one factor into the centre of the other?
+    Can the factors, or parts of them, be exchanged? If you find nothing, try to prove that there is nothing.'
+  items:
+  - id: dev.grp.products.aut-of-product-factorwise.more-than-pairs/only-pairs-of-automorphisms
+    marks: {purpose: only-pairs-of-automorphisms, capability: recognise, about: [grp.products.aut-of-product-factorwise],
+      needs: [], world: several, load: 3, belief: 'If the orders have a common divisor, there are further automorphisms.'}
+    form: choice
+    many: true
+    question: $C_n$ are the residues modulo $n$ under addition. $S_3$ is the group of the permutations of three things.
+      For which of these products $G \times H$ has every automorphism the form $(g, h) \mapsto (\alpha(g), \beta(h))$, with
+      automorphisms $\alpha$ of $G$ and $\beta$ of $H$?
+    options:
+    - $S_3 \times C_3$
+    - $S_3 \times C_5$
+    - $S_3 \times C_2$
+    - $S_3 \times S_3$
+    - $C_2 \times C_4$
+    notes:
+    - ''
+    - ''
+    - Is there a homomorphism from $S_3$ onto $C_2$?
+    - Exchange the entries.
+    - Send $1$ in $C_2$ to $2$ in $C_4$.
+    answer:
+    - 0
+    - 1
+    explanation: In $S_3$ only $e$ commutes with everything, and a homomorphism from $S_3$ to $C_3$ is trivial, because
+      $S_3$ is generated by elements of order two, and $C_3$ has no such element. An automorphism carries $C_3$, the elements
+      that commute with everything, to itself. It carries $S_3$ to the pairs $(g, f(g))$ for a homomorphism $f$ to $C_3$,
+      and so to $S_3$. For $S_3 \times C_5$ the orders have no common divisor except $1$. In $S_3 \times C_2$ one can add
+      $1$ to the second entry whenever the first is an odd permutation. In $C_2 \times C_4$ the map $(x, y) \mapsto (x,
+      y + 2x)$ is another example. In $S_3 \times S_3$ one can exchange the entries.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanPairs.lean
+      declaration: Arche.Drills.Items.MoreThanPairs.only_pairs_of_automorphisms
+      scope: Proves that every automorphism has the form for S3 x C_3 and S3 x C_5, and that for each of the other three
+        products some automorphism has not, with S3 as Equiv.Perm (Fin 3). It proves for all groups that the form is forced
+        if G has trivial centre, H is abelian and only the trivial homomorphism goes from G to H, and also for finite groups
+        with orders without a common divisor except 1, and that a nontrivial homomorphism from G into the centre of H gives
+        another automorphism. The facts on S3, the sign, the map from C_2 to C_4 and the exchange are proved too.
+- name: squares
+  title: Homomorphisms in a square
+  show: 2
+  place: after the group with four times two elements
+  note: '*First everything, then what can be undone.* For abelian groups $A$ and $B$ a homomorphism from $A \times B$ to
+    itself consists of four, one from each factor to each factor. Any four will do, so the numbers of choices are multiplied.
+    Only afterwards ask which of these homomorphisms are bijective.'
+  items:
+  - id: dev.grp.products.aut-of-product-factorwise.more-than-pairs/count-with-squares
+    marks: {purpose: count-with-squares, capability: apply, about: [grp.products.endomorphisms-as-matrices], needs: [],
+      world: Z/n, load: 3, belief: Most homomorphisms from a group to itself are automorphisms.}
+    form: numbers
+    question: $C_n$ are the residues modulo $n$ under addition. How many homomorphisms are there of each kind?
+    rows:
+    - homomorphisms from $C_3 \times C_3$ to itself
+    - automorphisms of $C_3 \times C_3$
+    - homomorphisms from $C_2 \times C_6$ to itself
+    answer:
+    - 81
+    - 48
+    - 48
+    explanation: A homomorphism from $C_3 \times C_3$ to itself consists of four homomorphisms, one from each factor to
+      each factor. For each there are $3$ choices, and $3^4 = 81$. For an automorphism $(1, 0)$ can go to any of the $8$
+      elements that are not $(0, 0)$, and $(0, 1)$ to any of the $9 - 3 = 6$ that are not multiples of the first image.
+      For $C_2 \times C_6$ there are $2$, $2$, $2$ and $6$ choices for the four.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanPairs.lean
+      declaration: Arche.Drills.Items.MoreThanPairs.count_with_squares
+      scope: Proves the numbers 81, 48, 48 and 12. It proves for all abelian groups A and B that the homomorphisms from
+        A x B to itself correspond to choices of four homomorphisms, so that the numbers are multiplied, and the numbers
+        for each place. For C_3 x C_3 it proves which pairs of images of (1, 0) and (0, 1) occur, 8 for the first and then
+        6 for the second, and for C_2 x C_6 the isomorphism to C_2 x C_2 x C_3.
+  - id: dev.grp.products.aut-of-product-factorwise.more-than-pairs/one-shear-after-the-other
+    marks: {purpose: one-shear-after-the-other, capability: apply, about: [grp.products.endomorphisms-as-matrices], needs: [],
+      world: Z/n, load: 1, belief: Two shears can be exchanged.}
+    form: numbers
+    question: On the pairs of residues modulo $5$ first apply $(x, y) \mapsto (x + y, y)$, and then $(x, y) \mapsto (x,
+      x + y)$. Together they send $(x, y)$ to $(ax + by, cx + dy)$. What are the numbers from $0$ to $4$?
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 1
+    - 1
+    - 1
+    - 2
+    explanation: After the first step the pair is $(x + y, y)$. The second step keeps the first entry and adds it to the
+      second one. This gives $(x + y, x + 2y)$. In the other order one would get $(2x + y, x + y)$. So the order matters.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/MoreThanPairs.lean
+      declaration: Arche.Drills.Items.MoreThanPairs.one_shear_after_the_other
+      scope: Proves that for numbers from 0 to 4 the two maps, one after the other, give (ax + by, cx + dy) for all residues
+        x and y modulo 5 exactly when a = b = c = 1 and d = 2. It also proves the formula for the other order and that the
+        two orders give different maps.

@@ -17,6 +17,10 @@ Somebody has examined two groups with sixteen elements. Each has one element of 
 
 If they are, an isomorphism carries each element to one of the same order. So the numbers agree. Here they do agree. Does this say that there is an isomorphism?
 
+:::write guess line | A guess
+Are the two groups isomorphic? Give your reason.
+:::
+
 :::pause
 Before you look at groups with sixteen elements, look at groups with eight. In the group $D_4$ of the symmetries of a square and in the group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ of the quaternions, with $i^2 = j^2 = k^2 = -1$, count the elements of each order.
 +++
@@ -25,7 +29,10 @@ In $D_4$ the half turn and the four reflections have order $2$, and the two quar
 In $Q_8$ only $-1$ has order $2$. The other six have order $4$. The numbers are $1$, $1$ and $6$.
 :::
 
-So here the counting tells the two groups apart. This is worth noting, since other numbers do not.
+So here [the counting][^eight] tells the two groups apart. This is worth noting, since some other numbers do not.
+
+[^eight]: ![eight]
+  The eight elements of each group, sorted by their orders $1$, $2$ and $4$.
 
 :::atom grp.classification.false-agreeing-invariants-isomorphic | Three things that agree
 *Two groups that are not commutative, have equally many elements, and have centres with equally many elements, are isomorphic.*
@@ -33,7 +40,9 @@ So here the counting tells the two groups apart. This is worth noting, since oth
 This is false. $D_4$ and $Q_8$ have eight elements each, neither is commutative, and in both exactly two elements commute with all others, that is, the *centre* has two elements. But $D_4$ has five elements of order $2$, and $Q_8$ has one.
 :::
 
-A number that is the same for isomorphic groups is called an *invariant*. If an invariant differs, the groups are not isomorphic. If it agrees, one knows nothing yet.
+A number that is the same for isomorphic groups is called an *invariant*. If an invariant differs, the groups are not isomorphic. If it agrees, this alone does not prove that they are isomorphic.
+
+::drills what-refutes
 
 ## Counting all orders
 
@@ -57,10 +66,12 @@ A group has twelve elements, and exactly six of them have order $4$. Which group
 It is $\mathrm{Dic}_3$. We used that the list of the five groups is complete, and that only one row has a $6$ under $4$.
 :::
 
-One does not need all the numbers. [Two of them][^map] are enough here: how many elements of order $2$ there are, and the largest order of an element.
+::drills rows
+
+One does not need the whole row. [Two numbers][^map] that one can read off from it are enough here: how many elements of order $2$ there are, and the largest order of an element.
 
 [^map]: ![map]
-  The groups with eight elements (dark dots) and with twelve (light dots). To the right is the number of elements of order $2$, upwards the largest order of an element. No two groups lie on the same point.
+  The groups with eight elements (dark dots) and with twelve (light dots). To the right is the number of elements of order $2$, upwards the largest order of an element. (The steps upwards are not to scale.) No two groups lie on the same point.
 
 :::atom grp.classification.false-involutions-complete-on-order-8 | Counting the elements of order two
 *Two groups with eight elements that have equally many elements of order $2$ are isomorphic.*
@@ -96,6 +107,8 @@ In no row does a pair appear twice.
 
 The proof has two parts of different kinds. That the pairs differ is a small calculation. That the list is complete is the work of a whole theory, and without it the statement could not be proved in this way.
 
+::drills one-number
+
 ## Sixteen
 
 Is fifteen only the end of our list, or does something happen at sixteen? Take the group $C_4 \times C_4$ of pairs of residues modulo $4$, and the group $C_2 \times Q_8$.
@@ -110,36 +123,61 @@ In $C_2 \times Q_8$ the square of $(c, q)$ is the identity exactly when $q = \pm
 In both groups the fourth power of each element is the identity. So the other twelve have order $4$.
 :::
 
-These are the numbers from the beginning. But one group is commutative, and the other is not.
+These are the numbers from the beginning. But one group is commutative, and the other is not, since $ij = -ji$ in $Q_8$.
+
+:::recall guess
+The numbers do not decide it. Which invariant would you ask for in addition? Would it separate these two groups?
+:::
 
 :::atom grp.zoo.smallest-equal-order-statistics | The first failure
 The groups $C_4 \times C_4$ and $C_2 \times Q_8$ have the same order statistics, and they are not isomorphic. For groups with fewer than $16$ elements this does not happen.
 :::
 
-So which number does tell them apart? One could count the pairs of elements that commute. There is also a number that looks at each element alone, as the order does. Count the elements that are squares of others or of themselves.
+So which number does tell them apart? One could count the pairs of elements that commute. Another number is the number of squares. An element $s$ is a square if $s = x^2$ for some $x$ in the group.
 
 :::pause
 How many squares are there in the two groups?
 +++
-In $C_4 \times C_4$ the group operation is addition, so the square of $x$ is $x + x$. One gets the pairs of $0$ and $2$. There are four. In $C_2 \times Q_8$ a square is $(0, 1)$ or $(0, -1)$, if we write $C_2$ as the residues modulo $2$. There are two.
+In $C_4 \times C_4$ the group operation is addition, so the square of $(x, y)$ is $(2x, 2y)$. One gets the pairs of $0$ and $2$. There are four. In $C_2 \times Q_8$ a square is $(0, 1)$ or $(0, -1)$, if we write $C_2$ as the residues modulo $2$. There are two.
 
 In $C_4 \times C_4$ each square is the square of four elements. In $C_2 \times Q_8$ the element $(0, 1)$ is the square of four elements, and $(0, -1)$ of twelve.
 :::
 
-The order statistics know how many elements have order $4$. They do not know how the squares of these elements [are distributed][^squares] over the elements of order $2$.
+The order statistics know how many elements have order $4$. They do not know how the squares of these elements [are distributed][^squares] over the elements of order $2$. [A picture][^fibres] shows it.
+
+:::note
+*What cyclic groups can see.* A homomorphism from a cyclic group $C_n = \langle c \rangle$ to $G$ is known if one knows where $c$ goes, and $c$ can go to each $x$ with $x^n = e$. The number of these $x$ is the sum of the numbers of elements whose order divides $n$. So the order statistics say how many homomorphisms there are from each cyclic group to $G$. Commuting pairs are seen by another test group: the pairs $(x, y)$ with $xy = yx$ correspond to the homomorphisms from $\mathbb{Z} \times \mathbb{Z}$ to $G$. To [count homomorphisms from test groups](/atom/tech.count-homomorphisms-from-test-groups) is a way to invent invariants. The numbers for all finite test groups together even [determine a finite group](/atom/grp.products.hom-counts-determine-group) up to isomorphism.
+:::
+
+[^fibres]: ![fibres]
+  The elements in one cluster of dots all have the same square, which is written below it. Left $C_4 \times C_4$, right $C_2 \times Q_8$.
 
 [^squares]: ![squares]
   The sixteen elements of $C_4 \times C_4$ and of $C_2 \times Q_8$. The light dots are the elements that are squares.
 
+::drills what-orders-miss
+
 ## What to take with you
 
-- A different number proves that two groups are not isomorphic. Equal numbers prove nothing by themselves.
+- If an invariant differs, the groups are not isomorphic. Equal numbers alone are not a proof that they are.
 - Equal numbers prove an isomorphism if one has a complete list, and no two groups in the list share these numbers.
 - If all your numbers agree, ask what they do not see. Then look for a number that sees it.
 
+:::write whole-proof proof | One proof from memory
+Prove that $C_4 \times C_4$ and $C_2 \times Q_8$ have the same number of elements of each order, and that they are not isomorphic. Then say what, together with such numbers, would let one conclude that two groups are isomorphic.
++++ hint
+Which elements have the identity as their square? What is the fourth power of any element?
++++
+Write $C_4$ and $C_2$ as residues with addition. In $C_4 \times C_4$ twice $(x, y)$ is $(0, 0)$ exactly if $x$ and $y$ are $0$ or $2$. In $C_2 \times Q_8$ the square of $(c, q)$ is the identity exactly if $q = \pm 1$. So in both groups four elements have a trivial square: the identity and three elements of order $2$. In both groups the fourth power of each element is the identity. So the other twelve elements have order $4$.
+
+The first group is commutative. The second is not, since $ij = -ji$ in $Q_8$. An isomorphism would carry commuting elements to commuting elements. So there is none.
+
+Equal numbers are enough if one also has a complete list of the groups in question, in which no two different groups have these numbers in common. Otherwise one has to find an isomorphism, or a theorem that gives one.
+:::
+
 ## Problems
 
-*Abelian* means commutative, and an *involution* is an element of order $2$. $C_2^3$ is $C_2 \times C_2 \times C_2$. In $D_6$ let $r$ be a turn of order $6$ and $s$ a reflection. $C_G(x)$ consists of the elements of $G$ that commute with $x$, and $Z(G)$ is the centre. Two elements $x$ and $gxg^{-1}$ are called conjugate, and the elements that are conjugate to $x$ form its *conjugacy class*.
+*Abelian* means commutative, and an *involution* is an element of order $2$. $C_2^3$ is $C_2 \times C_2 \times C_2$. In $D_6$ let $r$ be a turn of order $6$ and $s$ a reflection. $C_G(x)$, the *centraliser* of $x$, consists of the elements of $G$ that commute with $x$, and $Z(G)$ is the centre. Two elements $x$ and $gxg^{-1}$ are called conjugate, and the elements that are conjugate to $x$ form its *conjugacy class*.
 
 ::problem x.grp.classification.order-8.03
 

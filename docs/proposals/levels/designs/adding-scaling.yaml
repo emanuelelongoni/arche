@@ -11,10 +11,13 @@ readings:
   - id: laws-and-examples
     question: What do columns, functions and sequences have in common?
     role: spine
+    exists: dev.lin.spaces.laws.adding-and-scaling
     answer: >-
       One can add them and scale them, and a few laws say how the two operations behave. Many examples are sets of functions with values in a field, or nonempty parts of such sets that are
       closed under both operations. The laws are strong: some commutative groups cannot be scaled by any field.
     opening: >-
+      Write down two numbers and go on, each new number the sum of the two before it, until there are ten. Their sum is eleven times the seventh, and it is enough to look at two such lists to be sure. At the end one asks why eleven, and finds
+      the answer among the remainders by 11.
       In $1,1,2,3,5,\ldots$ and in $2,1,3,4,7,\ldots$ each term is the sum of the two before it. Add the lists place by place: $3,2,5,7,12,\ldots$, and it is still true. Triple a list, and it is still true.
       What else can be added and multiplied by numbers in this way, and what can be proved about all such things at once?
     able:
@@ -22,6 +25,8 @@ readings:
       - derive $0v=0$ and $(-1)v=-v$ from the laws, and point to the one step in $rv=0$ that divides by $r$
       - decide with one condition whether a subset is a subspace
       - see a larger field as a space over a smaller one, and say what is lost
+    helps:
+      group-laws/doing-and-undoing: The vectors form a commutative group under addition, and a group is seen here to say much about the fields that could scale it.
     atoms: [lin.spaces.zero-laws, lin.spaces.functions, lin.spaces.subspace-test, lin.spaces.larger-field]
     shows:
       terms: [lin.maps.vector-laws, lin.maps.linear]

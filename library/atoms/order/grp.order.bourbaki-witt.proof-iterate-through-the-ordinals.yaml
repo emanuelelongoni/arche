@@ -39,3 +39,12 @@ requires:
 - atom: grp.order.supremum-unique
   capability: apply
   reason: A unique supremum makes the recursion rule single-valued without choice.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ChainsAndFixedPoints.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ChainsAndFixedPoints.fixed_point_by_ordinals
+  scope: For a poset in which every nonempty chain has a supremum and an inflationary map, not assumed monotone,
+    there is a fixed point above every element; the remark on admitting the empty chain is included. The map is
+    iterated through the ordinals, with suprema at limits, and the strictly increasing terms contradict Hartogs'
+    lemma. Recursion and Hartogs' lemma come from Mathlib, and the recursion runs over all ordinals of the universe
+    rather than up to the Hartogs ordinal. That no choice is needed, and that neither hypothesis can be dropped,
+    are not formalised.

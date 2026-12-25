@@ -59,3 +59,12 @@ requires:
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
   reason: The resulting order isomorphism between intervals preserves meets and joins.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/DiamondIsomorphism.lean
+  declaration: Arche.Lessons.GroupProofs.Order.DiamondIsomorphism.subgroup_diamond_by_quotients
+  scope: The whole claim for any group, with the index equality between cardinals. The map K to KN is built as the
+    composite of the correspondence for H/(H meet N), the isomorphism of the second isomorphism theorem (cited,
+    from Mathlib) and the correspondence for HN/N; the inverse uses the injectivity of that isomorphism, and the
+    indices pass through the same three maps. The correspondence for the intervals is proved in the file. For the
+    indices the second isomorphism theorem is applied to K' directly, instead of restricting the isomorphism for
+    H.

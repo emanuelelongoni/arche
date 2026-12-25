@@ -2320,8 +2320,10 @@ import Arche.Lessons.Index.Next_n14
 import Arche.Lessons.Index.Next_c4
 import Arche.Lessons.Index.Next_cx
 import Arche.Lessons.Index.Illuminating
+import Arche.Lessons.Index.Cert_3
 import Arche.Lessons.Index.CatalogueSmallGroups
 import Arche.Lessons.Index.SecondLane
 import Arche.Lessons.Index.Physics
 import Arche.Lessons.Index.Cert2
 import Arche.Lessons.Index.Cert_four
+import Arche.Lessons.Index.Astra

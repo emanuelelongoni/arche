@@ -505,7 +505,7 @@ Two things, and they are the same thing seen from two sides. What is known near 
 1. **What is the Cantor space?** 5 atoms.
    - *Needs, traced:* [What does compactness mean for a distance?](#compact)
 2. **What are the interval, the line and the rationals?** 4 atoms.
-   - *Needs, traced:* [How does one go back and forth?](logic.md#categorical) · [What is the Cantor space?](#recognise) · [How are two injections turned into a bijection?](logic.md#sizes)
+   - *Needs, traced:* [How does one go back and forth?](logic.md#categorical) · [What is the Cantor space?](#recognise) · [Has a square more points than its side?](logic.md#sizes)
 3. **How strange can a continuum be?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What are the pieces of a space?](#connected)
 

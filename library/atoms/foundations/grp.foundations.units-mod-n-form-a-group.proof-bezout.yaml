@@ -38,3 +38,11 @@ requires:
 - atom: grp.foundations.units-of-a-monoid
   capability: apply
   reason: Turn the identified invertible residues into an abelian group under multiplication.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/UnitsOfMonoidsAndResidues.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.UnitsOfMonoidsAndResidues.units_mod_by_bezout
+  scope: 'For every n at least 1: the class of an integer a is invertible if and only if a and n are coprime, a
+    condition that depends only on the class; the invertible classes form an abelian group under multiplication;
+    and its order is the number of integers from 1 to n coprime to n. As in the prose, one direction reads the inverse
+    off a Bezout equation, which Mathlib supplies, and the other shows that the greatest common divisor divides
+    1; the group comes from the theorem on monoids. That this number is called the totient is not formalised.'

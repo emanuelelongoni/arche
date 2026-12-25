@@ -23,9 +23,15 @@ annotations:
   uses_note:
   - '[[grp.foundations.group]].'
   packaging:
-  - 'Direct; a chain of equivalences. No proof by a different idea is known to the writer: the statement
-    is a restatement of the definition.'
+  - 'Direct; a chain of equivalences. No proof by a different idea is known to the writer: the statement is a restatement
+    of the definition.'
 requires:
 - atom: grp.cosets.conjugate
   capability: read
   reason: Describes the conjugacy class as the values of conjugation by group elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/ConjugationAndCommutators.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.ConjugationAndCommutators.one_element_classes
+  scope: The criterion for every x in any group, the class of the identity, and the characterisation of abelian
+    groups by classes with exactly one element. As in the prose, the equation gxg⁻¹ = x is turned into gx = xg by
+    multiplying on the right.

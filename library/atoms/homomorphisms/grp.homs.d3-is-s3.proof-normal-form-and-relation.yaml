@@ -53,5 +53,13 @@ requires:
   reason: Use unique dihedral normal forms and the reflection relation to derive the product formula.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Use preservation of identity and inverses when checking closure of the agreement subgroup for the
-    two corner maps.
+  reason: Use preservation of identity and inverses when checking closure of the agreement subgroup for the two
+    corner maps.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/PolygonCorners.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.PolygonCorners.triangle_by_normal_form
+  scope: The corner map from the isometries preserving the corner set of the standard equilateral triangle to the
+    permutations of its corners (written 0, 1, 2) is an isomorphism with the stated values on r, s and every product
+    of a power of s by a power of r. As in the prose, one product formula, derived from the relations, serves both
+    groups, so the map on normal forms is a homomorphism; its six values are checked by evaluation to be all permutations,
+    and it equals the corner map because the two agree on a subgroup containing r and s.

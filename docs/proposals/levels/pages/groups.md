@@ -63,7 +63,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): What a monoid and a group are.
    - *Needs* [In how many forms does choice appear?](logic.md#choice): The axiom of choice, and that it lets every set be well ordered.
    - *Needs* [How are two injections turned into a bijection?](logic.md#sizes): An infinite set has as many finite subsets as elements, and two injections give a bijection.
-   - *Needs* [What is always larger?](logic.md#sizes): For every set there is a well-ordered one that does not fit into it.
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](logic.md#ordinals): For every set there is a well-ordered one that does not fit into it.
    - *For the writer:* Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first proof, `set.size.hartogs`, part (a), the second. The second may not use choice, so it may use no other part of that theorem.
 
 <a id="order-of-element"></a>
@@ -422,7 +422,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Afterwards the reader can* count the actions of a small group on a given number of points, up to renaming the points
    - *Afterwards the reader can* explain why equal numbers of fixed points for every element are not enough to make two actions the same
    - *Needs* [When do two subgroups give the same action?](#coset-actions): It classifies the pieces.
-   - *Leads to* [What does averaging buy?](#complete-reducibility): Actions of a finite group on complex vector spaces of finite dimension by linear maps also fall into simplest pieces, but there the reason is an average.
+   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): Actions of a finite group on complex vector spaces of finite dimension by linear maps also fall into simplest pieces, but there the reason is an average.
    - *Leads to* [When have two collections the same number of elements?](combinatorics.md#counting-means): A finite set is known, up to a matching, by one number. A finite set on which a finite group acts is known by several numbers, one for each class of conjugate subgroups.
 
 <a id="orbit-counting"></a>
@@ -440,7 +440,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Afterwards the reader can* count orbits in a small case, with a check by listing
    - *Afterwards the reader can* say why $|X|/|G|$ is never too large, and when it is exact
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit is the index of a stabiliser.
-   - *Leads to* [What does averaging buy?](#complete-reducibility): The averaging operator is a projection onto what is fixed, and the formula is its trace.
+   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): The averaging operator is a projection onto what is fixed, and the formula is its trace.
 2. **How many necklaces, bracelets and coloured cubes are there?** **Exists:** `dev.grp.actions.orbit-counting.colourings`. 6 atoms.
    - *Answer:* A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
    - *Opening:* How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube unchanged. So only the first count is a plain division.
@@ -1083,7 +1083,7 @@ An element of the normal subgroup for each pair of cosets. This table of errors 
    - *Needs* [How many complements are there?](#complements): Complements differ by functions $d$, and conjugate ones by special functions.
    - *Needs* [Why do all the cosets of a subgroup have the same size?](#fibres): The order of a subgroup divides the order of the group.
    - *Leads to* [What if the normal subgroup is not abelian?](#cocycle): Which of the steps needed an abelian subgroup?
-   - *Leads to* [What does averaging buy?](#complete-reducibility): The same computation. A projection onto an invariant subspace fails to commute with a finite group by a function that satisfies the equation for $d$. If the order of the group is not zero in the field, one can divide, and an invariant complement appears.
+   - *Leads to* [Can what a group keeps always be split off?](#complete-reducibility): The same computation. A projection onto an invariant subspace fails to commute with a finite group by a function that satisfies the equation for $d$. If the order of the group is not zero in the field, one can divide, and an invariant complement appears.
    - *For the writer:* The wrong turn: "$n$ times the table can be chosen away, so the table can". It breaks at the division: for $\{0,2\}$ in $\mathbb Z/4$ twice the table is zero, and nothing follows. Problem: x.grp.repairs.projection. In the opening the sums of the rows are $0,5,10,0,5$, and the corrections to subtract are $0,10,5,0,10$. An earlier page finds the representative $6$ at once, because the quotient is cyclic; so say that the sum works for every quotient, and show the maps $x\mapsto ax+b$ modulo $7$ too, where the corrected maps are $2x+2$ and $4x+6$, which both fix $5$. For the orders use "two of three conditions" from the reading on complements. The example in the alternating group depends on the order of composition; it fits a drill better.
 6. **How does one add two extensions?** 2 atoms.
    - *Answer:* Take the pairs of elements that lie over the same element of $Q$, and identify $(a,0)$ with $(0,a)$ for $a\in A$. Both extensions must have the same action. The table of the result is the sum of the tables, so the classes of extensions with a given action form an abelian group. Its zero is the class of the split extension. The opposite of an extension has the same group and the same projection, but $a$ is sent to where $-a$ went before.
@@ -1147,7 +1147,7 @@ An element of the normal subgroup for each pair of cosets. This table of errors 
 ### How far do the centre and the commutators determine each other?
 
 1. **When does a large centre leave few commutators?** 3 atoms.
-   - *Needs, traced:* [What can commute with an irreducible action?](#complete-reducibility) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [Which generators of a subgroup obey no relation?](#free) · [What does the transfer map compute?](#fusion) · [What does dividing out the kernel leave?](#homs) · [How do indices multiply and intersect?](#index) · [What do centralisers and normalisers hold?](#quotient-group) · [What do commutators measure?](#solvable)
+   - *Needs, traced:* [Why has a symmetric rule so few free numbers?](#complete-reducibility) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [Which generators of a subgroup obey no relation?](#free) · [What does the transfer map compute?](#fusion) · [What does dividing out the kernel leave?](#homs) · [How do indices multiply and intersect?](#index) · [What do centralisers and normalisers hold?](#quotient-group) · [What do commutators measure?](#solvable)
 
 ## Taking apart
 
@@ -2373,26 +2373,78 @@ Averages, traces and what they prove; then the cases where averaging fails.
 
 ### When does a linear action fall into pieces?
 
-1. **What does averaging buy?** 6 atoms.
-2. **What can commute with an irreducible action?** 6 atoms.
-   - *Needs, traced:* [What does averaging buy?](#complete-reducibility)
-3. **What is the group algebra?** 3 atoms.
-   - *Needs, traced:* [How is a character table filled in?](#characters) · [What does averaging buy?](#complete-reducibility) · [What can commute with an irreducible action?](#complete-reducibility) · [What does Schur's lemma say of a ring?](rings.md#semisimple)
-4. **What does averaging prove, and over what may one average?** *(bridge)* 10 atoms.
+Whenever one can average over the group. Take any way of splitting off a kept subspace, carry it round by all elements and take the average. If the group is finite and its order can be divided by in the field, this gives a splitting that the group keeps, and so the space falls into pieces that cannot be split again. Between two such pieces no map commutes with the group, unless it is zero or makes them the same. This is why a matrix with much symmetry has so few free numbers. All pieces together turn the group, with sums allowed, into a product of rings of matrices. If the order of the group is zero in the field, the simplest action already refuses to split. If the group is infinite, all depends on whether an average exists and on whether what one wants to average stays bounded.
+
+*What belongs here.* A reading belongs if it splits a linear action of a group, or finds what commutes with one, by averaging. What the traces of the pieces know belongs to characters. Rings whose modules all split belong to semisimple rings, and what remains if the order of the group is zero in the field belongs to modular representations. Which infinite groups allow an average belongs to amenable groups.
+
+1. **Can what a group keeps always be split off?** 3 atoms.
+   - *Answer:* For a finite group, exactly if its order is not zero in the field. Choose any projection onto the kept subspace, conjugate it by every element of the group and take the average. The result is a projection that commutes with the group, and what it sends to zero is a kept complement. Repeating this one gets pieces that contain no smaller kept subspace. If the order is zero in the field, the lists indexed by the group itself give an example that does not split.
+   - *Opening:* A list of three numbers is its average, taken three times, and a list whose sum is zero. If the three places are permuted, both parts are permuted by themselves. Now take lists of two numbers and calculate modulo $2$. Which lists have the sum zero, and which are constant?
+   - *Afterwards the reader can* correct a splitting that is not kept by the group into one that is, by averaging
+   - *Afterwards the reader can* split a small permutation action into pieces that cannot be split
+   - *Afterwards the reader can* say where the argument divides, and give an example where one may not divide
+   - *Needs* [What does a kept subspace look like in the matrix?](linear.md#invariant): A kept subspace, and what it does to the matrix of a map.
+   - *Needs* [How is one basis exchanged for another?](linear.md#dimension): A basis of a subspace can be extended, so every subspace has a complement.
+   - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): The elements $hg$ run through the whole group if $g$ does.
+   - *Helped by* [How do you count orbits when the stabilisers differ?](#orbit-counting): The projection onto the vectors that nothing moves, whose trace counts orbits.
+   - *Leads to* [Why has a symmetric rule so few free numbers?](#complete-reducibility): The average is a map that commutes with the group. Which maps do so if nothing can be split?
+   - *Leads to* [Why do coprime orders always split?](#cocycle): The same average, taken over the errors of a choice of representatives, shows that a normal abelian subgroup has a complement if its order and its index have no common divisor.
+   - *Leads to* [What is left of simplicity?](#modular-reps): If the order is zero in the field, kept subspaces remain, but complements may be missing.
+   - *For the writer:* Modulo $2$ the lists $(0,0)$ and $(1,1)$ are both the constant ones and those with sum zero. So the two parts of the opening fall on each other, and this is the example that refuses to split. Keep it in the margin through the whole proof and ask at each line whether it still holds. Then do the average with numbers. For three places take the projection onto the lists with sum zero that takes the whole sum away from the third place. It does not commute with the permutations. Its six conjugates take the sum away from one of the three places, two of them from each, and the average takes a third of it from every place. The reader sees the formula before it is written. Give the general proof with one picture in words. Each conjugate is again a projection onto the same subspace, because the group keeps this subspace. An average of projections onto one subspace is a projection onto it. And a group element only changes the order of the summands. The second proof averages a scalar product and takes the vectors at right angles. Compare the two in one paragraph. The first needs only division, and the second needs positivity but shows more, namely that every finite group of real matrices consists of orthogonal ones in a suitable basis. The wrong turn is that the complement is determined. If the group acts by signs alone, every line can be split off in many ways. Picture: three skew lines beside a plane and their average. Close with x.grp.extensions.representations-and-maschke.14.
+2. **Why has a symmetric rule so few free numbers?** 4 atoms.
+   - *Answer:* Because it must commute with the group, and between pieces that cannot be split almost nothing commutes. A map that commutes with the group has a kernel and an image that the group keeps. So between two such pieces it is zero or invertible. Over the complex numbers, or any field in which every polynomial that is not constant has a root, it is a number on each piece, if the piece has finite dimension. It follows that for a finite abelian group all pieces are lines.
+   - *Opening:* Three towns are joined by roads. A rule computes from three numbers, one for each town, three new ones, and it is linear. If the towns are renamed, the rule stays the same. How many numbers must one know to know the rule? And for a hundred towns?
+   - *Afterwards the reader can* count the free numbers of a matrix that commutes with a given action
+   - *Afterwards the reader can* show that a map between two pieces is zero or invertible
+   - *Afterwards the reader can* explain why commuting operators of finite order have a common basis of eigenvectors over the complex numbers, and why not over the real ones
+   - *Needs* [Can what a group keeps always be split off?](#complete-reducibility): Actions of finite groups split into pieces.
+   - *Needs* [Which lines does a map keep?](linear.md#invariant): Eigenvectors, and that a complex matrix has one.
+   - *Helped by* [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral): Operators that commute share eigenvectors.
+   - *Leads to* [What does a group become if one may also add?](#complete-reducibility): Knowing what commutes with an action, can one find the action itself?
+   - *Leads to* [Why are characters orthogonal?](#characters): Average an arbitrary linear map between two different pieces. The result commutes with the group, so it is zero. Written out in coordinates this gives equations between the traces.
+   - *Leads to* [What does Schur's lemma say of a ring?](rings.md#semisimple): The same argument for modules over any ring gives a ring in which every element except zero is invertible.
+   - *For the writer:* Do the towns by hand. A rule that does not notice names has one number on the diagonal and one beside it. So two numbers are enough, for three towns and for a hundred. Then ask why two. The lists split into the constant ones and those with sum zero. On each part the rule is a multiple, and these are the two numbers. This needs that the part with sum zero cannot be split. The example shows it for three towns. For a hundred say it without proof, since the direct calculation of the matrix has already given the answer. Schur's lemma has two halves with different reasons. The first uses only that kernel and image are kept, and it holds over every field. For the second one takes an eigenvalue $\lambda$ and looks at $T-\lambda$, which commutes too and is not invertible. So it is zero. Let the reader find this step. The wrong turn is that only numbers commute. Turns of the real plane by a third commute with all turns, and no real line is kept. There is no eigenvalue, and the step fails exactly there. Over the complex numbers the plane splits into two lines. For abelian groups let the group itself play the role of the commuting maps. Each element acts as a number on each piece, so each piece is a line. Finish with a sentence on physics. If a molecule has a symmetry, the matrix of its vibrations commutes with the group, and equal frequencies come from pieces of dimension more than one. Picture: a square of matrix entries with two colours. Close with x.grp.extensions.representations-and-maschke.11.
+3. **What does a group become if one may also add?** 1 atoms.
+   - *Answer:* Over the complex numbers, a product of rings of matrices. There is one ring for each kind of piece, and its size is the dimension of the piece. So the squares of the dimensions add up to the order of the group, and there are as many kinds of pieces as conjugacy classes. The reason is that a group acting on itself contains every kind of piece, each as often as its dimension.
+   - *Opening:* Take the six permutations of three things and allow sums with complex coefficients, such as $2g-3h$. They are multiplied by multiplying out. This is a ring of dimension six in which one cannot always cancel. The rings of matrices of sizes $1$, $1$ and $2$ have together the dimension $1+1+4=6$. Is this an accident?
+   - *Afterwards the reader can* find the dimensions of all pieces for a small group from its order and its classes
+   - *Afterwards the reader can* find how often each piece occurs when a group acts on itself
+   - *Afterwards the reader can* explain why the number of kinds of pieces is the number of conjugacy classes
+   - *Needs* [Can what a group keeps always be split off?](#complete-reducibility): Every action of a finite group on a complex space of finite dimension splits into pieces.
+   - *Needs* [Why has a symmetric rule so few free numbers?](#complete-reducibility): Between different pieces nothing commutes, and on one piece only numbers do.
+   - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Conjugacy classes.
+   - *Needs* [What inside a ring shows that it is a product?](rings.md#split-ring): How a ring shows that it is a product.
+   - *Leads to* [When does a group algebra fall apart?](rings.md#semisimple): Over other fields rings with division take the place of the complex numbers.
+   - *Leads to* [How is a character table filled in?](#characters): As many kinds of pieces as classes, so the traces fill a square table.
+   - *Leads to* [How many characters has a finite abelian group?](#duality-ab): For an abelian group all rings of matrices have size one, and the algebra is a product of $|G|$ copies of the complex numbers. This is the finite Fourier transform.
+   - *For the writer:* Begin with the smallest case. For the group with two elements $\frac12(1+t)$ and $\frac12(1-t)$ are idempotents with product zero, and the algebra is $\mathbb C\times\mathbb C$. Here one already sees where one divides by the order of the group. The proof needs one unusual idea. A ring can be found again from the maps that commute with its left multiplications, because these are the right multiplications. Say it first for the group. A map from the group to itself that commutes with all multiplications from the left is a multiplication from the right. Then the same with sums. Now count in two ways. A homomorphism from the group algebra to a piece $V$ may send the element $1$ anywhere, so there are $\dim V$ independent ones. By Schur's lemma their number is also how often $V$ occurs. This is the heart, so give it a line of its own. For the number of kinds compare the centres. The centre of a ring of matrices consists of the numbers, and an element of the group algebra is central exactly if its coefficients are constant on classes. The wrong turn is that the algebra knows the group. The two non-abelian groups with eight elements both have five classes and four homomorphisms to the numbers, so both give $1+1+1+1+4=8$ and the same algebra. State this as a warning and let the reader check the numbers. Picture: a square of side six with blocks of sizes $1,1,2,2$ on the diagonal. Close with x.grp.chars.order-p-cubed.
+4. **What does averaging prove, and over what may one average?** *(bridge)* 9 atoms.
+   - *Answer:* An average turns something that depends on a choice into something that the group keeps. It gives kept complements, kept scalar products, invariant polynomials and invariant ways to measure. One can average over a finite group if its order can be divided by, over a compact group because it has exactly one invariant mean for continuous functions, and over some infinite groups without any topology, such as all soluble ones. Then the mean is found by a choice, and it speaks only about bounded functions. This is why the integers have a mean and still have actions that do not split.
+   - *Opening:* The integers act on the plane, $n$ by $(x,y)\mapsto(x+ny,y)$. The line $y=0$ is kept, and no other line is. So this action does not split. But for a bounded sequence of numbers one can form averages over longer and longer stretches. If one can average over the integers, why does the proof for finite groups fail?
+   - *Afterwards the reader can* say what was averaged in a proof and which property of the mean was used
+   - *Afterwards the reader can* decide whether a proof by averaging carries over to an infinite group
+   - *Afterwards the reader can* tell apart means that are unique, means that exist by choice, and groups that have none
+   - *Needs* [Can what a group keeps always be split off?](#complete-reducibility): The average of a projection over a finite group.
+   - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The average number of fixed points.
+   - *Leads to* [Why are there finitely many generators?](rings.md#invariants): The average of a polynomial over a finite group is invariant, and taking the average is a projection onto the invariants that respects multiplication by them. This is what makes finitely many of them generate the rest.
+   - *Leads to* [When does a group algebra fall apart?](rings.md#semisimple): In the group algebra the sum of all elements plays the role of the average. For Hopf algebras there is an element of this kind too, and all modules split exactly if a certain number belonging to it is not zero.
+   - *Leads to* [Which groups refuse to be averaged over?](#amenable): A free group on two letters has no mean, and from this one gets the paradox of the ball.
+   - *Leads to* [Which averages along an orbit converge?](dynamics.md#ergodic): A continuous map of a compact space always has an invariant mean. If it has only one, the averages along every orbit converge to it.
    - Joins: [When do finitely many invariants suffice?](rings.md#invariants) · [When does every module fall into simple ones?](rings.md#semisimple) · [Which infinite groups can be averaged over?](#amenable) · [When does the average over time equal the average over space?](dynamics.md#ergodic)
+   - *For the writer:* The page has a table as its skeleton. The rows are finite groups, compact groups, soluble groups and a single map of a compact space. The columns are what one averages, why the mean exists, whether it is unique, and what one gets. Fill it with the reader row by row and link every theorem. Nothing long is proved here. Then return to the opening, which is the point of the page. Conjugate the projection $(x,y)\mapsto(x,0)$ by the element $n$. It becomes $(x,y)\mapsto(x-ny,0)$, and these entries are not bounded in $n$. A mean for bounded functions says nothing about them. For a compact group the entries are continuous, so bounded, and the proof goes through word by word. The wrong turn is that a mean is a sum over the group divided by its order. For the integers each finite set has mean zero, and still the whole has mean one. So means need not respect infinite sums, and this is the price. State what kind of average is used at each place. For finite groups a sum, for continuous functions on a compact group a linear map that is positive on every function $f\ge0$ other than zero, and for sets of integers only additivity for two sets. The uniqueness in the compact case is worth a line, because it makes the left mean equal to the right one. Picture: three machines with an arbitrary thing going in and a kept thing coming out. Close by asking for a mean on the finite subsets and their complements in the integers, and why it does not answer the question for all sets.
 
 <a id="characters"></a>
 
 ### Why does the trace remember the whole representation?
 
 1. **Why are characters orthogonal?** 6 atoms.
-   - *Needs, traced:* [What does averaging buy?](#complete-reducibility) · [What can commute with an irreducible action?](#complete-reducibility)
+   - *Needs, traced:* [Can what a group keeps always be split off?](#complete-reducibility) · [Why has a symmetric rule so few free numbers?](#complete-reducibility)
 2. **How is a character table filled in?** 5 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What can commute with an irreducible action?](#complete-reducibility) · [How many characters has a finite abelian group?](#duality-ab) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What do commutators measure?](#solvable)
+   - *Needs, traced:* [Why are characters orthogonal?](#characters) · [Why has a symmetric rule so few free numbers?](#complete-reducibility) · [How many characters has a finite abelian group?](#duality-ab) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What do commutators measure?](#solvable)
 3. **Which numbers can be degrees?** 4 atoms.
-   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [What can commute with an irreducible action?](#complete-reducibility)
+   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [Why has a symmetric rule so few free numbers?](#complete-reducibility)
 4. **What do characters count?** 4 atoms.
-   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [What can commute with an irreducible action?](#complete-reducibility)
+   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [Why has a symmetric rule so few free numbers?](#complete-reducibility)
 
 <a id="induction"></a>
 
@@ -2401,7 +2453,7 @@ Averages, traces and what they prove; then the cases where averaging fails.
 1. **What is adjoint to restriction?** 3 atoms.
    - *Needs, traced:* [Why are characters orthogonal?](#characters)
 2. **What do two subgroups do to an induced representation?** 3 atoms.
-   - *Needs, traced:* [What can commute with an irreducible action?](#complete-reducibility) · [What is adjoint to restriction?](#induction) · [How large must an abelian normal subgroup be?](#nilpotent)
+   - *Needs, traced:* [Why has a symmetric rule so few free numbers?](#complete-reducibility) · [What is adjoint to restriction?](#induction) · [How large must an abelian normal subgroup be?](#nilpotent)
 3. **Do small subgroups give everything?** 3 atoms.
    - *Needs, traced:* [What is adjoint to restriction?](#induction) · [What do two subgroups do to an induced representation?](#induction)
 4. **What do characters prove about groups that counting does not?** *(bridge)* 3 atoms.
@@ -2413,11 +2465,11 @@ Averages, traces and what they prove; then the cases where averaging fails.
 ### What do the representations of the symmetric groups count?
 
 1. **Where do the irreducible ones live?** 4 atoms.
-   - *Needs, traced:* [What does averaging buy?](#complete-reducibility) · [What can commute with an irreducible action?](#complete-reducibility)
+   - *Needs, traced:* [Can what a group keeps always be split off?](#complete-reducibility) · [Why has a symmetric rule so few free numbers?](#complete-reducibility)
 2. **How are their characters computed?** 4 atoms.
    - *Needs, traced:* [Why are characters orthogonal?](#characters) · [How is a determinant computed cleverly?](linear.md#determinant) · [Where do the irreducible ones live?](#symmetric-reps)
 3. **How do matrices and permutations determine each other on tensors?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [What is the group algebra?](#complete-reducibility) · [Which matrices generate everything?](rings.md#semisimple) · [What are its representations?](algebra.md#sl2)
+   - *Needs, traced:* [What does a group become if one may also add?](#complete-reducibility) · [Which matrices generate everything?](rings.md#semisimple) · [What are its representations?](algebra.md#sl2)
    - Joins: [Why does $\mathfrak{sl}_2$ control so much?](algebra.md#sl2)
 
 <a id="finite-lie-reps"></a>
@@ -2427,7 +2479,7 @@ Averages, traces and what they prove; then the cases where averaging fails.
 1. **Which come from the triangular matrices?** 3 atoms.
    - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What are the orthogonality relations for?](#duality-ab) · [When are two matrices of size two the same up to a change of basis?](#gl) · [How many invertible matrices are there?](#gl) · [What does an endomorphism do in the long run?](#indecomposables) · [What is adjoint to restriction?](#induction)
 2. **Which do not?** 4 atoms.
-   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [What can commute with an irreducible action?](#complete-reducibility) · [What are the orthogonality relations for?](#duality-ab) · [Which come from the triangular matrices?](#finite-lie-reps) · [When are two matrices of size two the same up to a change of basis?](#gl) · [What is adjoint to restriction?](#induction)
+   - *Needs, traced:* [How is a character table filled in?](#characters) · [Why are characters orthogonal?](#characters) · [Why has a symmetric rule so few free numbers?](#complete-reducibility) · [What are the orthogonality relations for?](#duality-ab) · [Which come from the triangular matrices?](#finite-lie-reps) · [When are two matrices of size two the same up to a change of basis?](#gl) · [What is adjoint to restriction?](#induction)
    - *Missing, statement:* The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup. Says what of the $2\times2$ case is general.
 
 <a id="modular-reps"></a>
@@ -2435,11 +2487,11 @@ Averages, traces and what they prove; then the cases where averaging fails.
 ### What goes wrong when the characteristic divides the order?
 
 1. **What is left of simplicity?** 4 atoms.
-   - *Needs, traced:* [What does averaging buy?](#complete-reducibility) · [What is the group algebra?](#complete-reducibility) · [What does a prime see of a group action?](#fixed-points) · [What is the Jacobson radical?](rings.md#radical)
+   - *Needs, traced:* [Can what a group keeps always be split off?](#complete-reducibility) · [What does a group become if one may also add?](#complete-reducibility) · [What does a prime see of a group action?](#fixed-points) · [What is the Jacobson radical?](rings.md#radical)
 2. **How are the projective modules sized?** 4 atoms.
-   - *Needs, traced:* [What is the group algebra?](#complete-reducibility) · [What is left of simplicity?](#modular-reps) · [What is the Jacobson radical?](rings.md#radical) · [What does Schur's lemma say of a ring?](rings.md#semisimple) · [Why is there a subgroup of the full power of $p$?](#sylow)
+   - *Needs, traced:* [What does a group become if one may also add?](#complete-reducibility) · [What is left of simplicity?](#modular-reps) · [What is the Jacobson radical?](rings.md#radical) · [What does Schur's lemma say of a ring?](rings.md#semisimple) · [Why is there a subgroup of the full power of $p$?](#sylow)
 3. **What does reduction modulo $p$ remember?** 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What is the group algebra?](#complete-reducibility) · [How are the projective modules sized?](#modular-reps) · [What is left of simplicity?](#modular-reps)
+   - *Needs, traced:* [Why are characters orthogonal?](#characters) · [What does a group become if one may also add?](#complete-reducibility) · [How are the projective modules sized?](#modular-reps) · [What is left of simplicity?](#modular-reps)
 4. **When are there finitely many modules?** 1 atoms.
    - *Needs, traced:* [How are the projective modules sized?](#modular-reps) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
 5. **How do the modules fall into blocks?** 0 atoms.

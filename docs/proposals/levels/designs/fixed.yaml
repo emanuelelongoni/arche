@@ -1,10 +1,10 @@
 title: Near a point that stays put
 question: What happens near a point that stays put?
 answer: >-
-  If the derivative is invertible and has no eigenvalue of absolute value one, the linear part tells how many directions come in, how many go out, and what the motion
+  Take a step that is continuously differentiable near the point. If its derivative there is invertible and has no eigenvalue of absolute value one, the linear part tells how many directions come in, how many go out, and what the motion
   looks like near the point up to a continuous change of names. If all eigenvalues are smaller than one in absolute value, everything near comes in at a geometric rate. If one is
   larger, some points as near as you like go away. If none is larger but one lies on the unit circle, the derivative alone need not decide. There one has to look at the next term,
-  or find a height that cannot rise.
+  or find a height that cannot rise. For a differential equation the real parts of the eigenvalues, compared with zero, take the place of the absolute values, compared with one.
 belongs: >-
   A reading belongs if it asks what a map or a flow does near one resting point or one cycle. That a resting point exists has inquiries of its own, on contractions
   and in topology. What happens when the map itself is changed belongs to families, for example to maps of an interval. Whole
@@ -23,7 +23,7 @@ readings:
       the display is far away. What is the difference between the two resting points?
     able:
       - decide from the derivative whether a fixed point of a function attracts or repels, if its absolute value is not one, and prove it
-      - tell how many steps one more correct digit costs if the derivative is not zero
+      - tell how many steps one more correct digit costs if the absolute value of the derivative lies strictly between zero and one
       - compute the multiplier of a cycle and explain why every point of the cycle gives the same number
       - give functions with the derivative one that attract, that repel, and that do one on each side
     needs:
@@ -96,6 +96,7 @@ readings:
     needs:
       fixed/one-number: The words stable, attracting and repelling, and maps with the multiplier one.
       continuity/why-no-value-skipped: The intermediate value theorem.
+      continuity/what-closed-interval-give: A continuous function on a closed bounded interval has a least value.
       first-orbits/where-to: If an orbit of a continuous map converges, its limit is a fixed point.
       compact/what-compactness-mean-for-distance: A compact metric space, in which a cover by open sets has a finite part that covers.
     atoms: [top.fixed.line-attracts, top.fixed.common-time]
@@ -109,7 +110,7 @@ readings:
       The wrong turn is to define a stable point as one to which the near points tend. The track breaks it. The runner from $0.01$ is at $0.073$ after five steps, far away in between, and beyond $0.99$ after twenty. The map of the opening has a corner at the
       gate. The witness top.fixed.false-attracts has a smooth map, $x\mapsto x+\frac1{10}(1-\cos2\pi x)$. Draw its graph above the diagonal of the
       unit square, which it touches only in the corners. The theorem on the line surprises, because nothing is asked of the map but continuity, and it may jump over $p$ in every step.
-      The proof has two halves. First no near point moves away, because the orbit would have to come back. Then an interval is built that the map does not leave, with the square $f\circ f$ controlling
+      The proof has two halves. First no near point is moved outwards on its own side, because the orbit would have to come back: $f(x)<x$ to the right of $p$ and $f(x)>x$ to the left. It may still land farther away on the other side, as for $x\mapsto-2x$ on the right and $x\mapsto-\frac x4$ on the left. Then an interval is built that the map does not leave, with the square $f\circ f$ controlling
       what lies on the other side. Draw the second half. The example in the plane, ana.plane-flows.false-attracting, has the same picture with a circle in it
       that attracts from both sides. Close with x.top.fixed.every-second-step.
 
@@ -133,7 +134,7 @@ readings:
       best-linear/slope-becomes-map: The derivative as a linear map, and the chain rule.
       exponential/what-powers-matrix-long-run: The powers of a matrix tend to zero exactly if all eigenvalues have an absolute value less than one.
       annihilate/why-operator-satisfy-own-polynomial: The theorem of Cayley and Hamilton.
-      annihilate/what-one-equation-tell: Two polynomials without a common factor split the space on which their product vanishes.
+      canonical/how-factors-polynomial-split-space: Two polynomials without a common factor split the space on which their product vanishes.
       nearness/what-lengths-say: Norms. In a space of finite dimension any two bound each other.
     atoms: [top.fixed.fitting-norm, top.fixed.eigenvalues]
     shows:
@@ -153,13 +154,13 @@ readings:
     question: How does a differential equation show at a resting point whether the motion dies out?
     role: spine
     answer: >-
-      In the real parts of the eigenvalues of its derivative there. If all are negative, every near solution comes in at an exponential rate, and if one is positive, the point is not stable. The reason is that the map after one unit of time
-      has the eigenvalues $e^\mu$, and $|e^\mu|<1$ says that the real part of $\mu$ is negative.
+      If the law is continuously differentiable, look at the real parts of the eigenvalues of its derivative there. If all are negative, every near solution comes in at an exponential rate, and if one is positive, the point is not stable. The reason is that the map after one unit of time
+      has at the point a derivative with the eigenvalues $e^\mu$, and $|e^\mu|<1$ says that the real part of $\mu$ is negative.
     opening: >-
       A pendulum with friction obeys the law $\theta''=-\sin\theta-\frac12\theta'$. Let it hang and push it a little: the swings die out. Stand it upright and push it a little: it falls. The same law holds in both places, and it says nothing of dying out or of
       falling. Where can one read it off, without solving the equation?
     able:
-      - pass from a flow to its picture after a fixed time and back
+      - decide whether a resting point of a flow is stable or attracting by looking at the map after one fixed time, and prove that this is enough
       - decide the stability of an equilibrium from the eigenvalues, and say when they do not decide
       - tell a saddle, a node, a focus and a centre of a linear law in the plane from the trace and the determinant
     needs:
@@ -198,7 +199,8 @@ readings:
       fixed/what-eigenvalues-promise: What the eigenvalues decide, and what they leave open.
       first-orbits/what-is-kept: A quantity that never grows along the orbits finds the limit set.
       first-orbits/where-to: The limit set of an orbit in a compact space, and that a finite one is a cycle.
-      compact/what-compactness-mean-for-distance: A continuous function on a compact set that is not empty has a least value.
+      compact/what-compactness-mean-for-distance: In a compact metric space every sequence has a convergent subsequence.
+      connected/what-images-interval: A continuous function on a compact set that is not empty has a least value.
       contraction/when-law-change-fix-future: For the case of a differential equation, that solutions exist and are determined by their start.
     atoms: [top.fixed.watching, ana.plane-flows.lyapunov]
     shows:
@@ -218,7 +220,7 @@ readings:
     question: What can one still see of a motion if the points may be renamed at will, but continuously?
     role: spine
     answer: >-
-      On the line hardly more than on which side a point is, and whether it comes in or goes out. Any two continuous increasing functions on intervals $[0,a]$ and $[0,b]$ that keep $0$ and move every other point nearer to it are the same up to such a change of names. If the change of names has an invertible derivative at the
+      Near a resting point on the line, if the step is continuous and strictly increasing and moves every other near point, hardly more than on which side a point is and whether it comes in or goes out. Any two continuous, strictly increasing functions, from $[0,a]$ into itself and from $[0,b]$ into itself, that keep $0$ and move every other point nearer to it are the same up to such a change of names. If the change of names has an invertible derivative at the
       resting point, the eigenvalues can be read off again.
     opening: >-
       Halve a number again and again, and it falls to zero like $2^{-n}$. Press the sine key again and again, and it falls like $\sqrt{3/n}$. After a hundred steps from $1$ the first is below $10^{-30}$, and the second is still about $0.17$.
@@ -253,14 +255,15 @@ readings:
       Take $F(x,y)=(2x,4y+x^2)$ and its linear part $A(x,y)=(2x,4y)$. Can one get rid of the term $x^2$ by new coordinates? Try $v=y+cx^2$ and compute what one step does with $v$. Now do the same with $5y$ in place of $4y$.
     able:
       - say what a hyperbolic matrix is and split the space into its two parts
-      - state the theorem of Hartman and Grobman with its hypotheses, and give for each one a map that shows why it is there
+      - state the theorem of Hartman and Grobman with its hypotheses, and give a map that shows why no eigenvalue may lie on the unit circle and one that shows why the derivative must be invertible
       - follow the proof that a small change of a hyperbolic linear map changes only the names
       - find a term that no twice differentiable change of coordinates removes
     needs:
       fixed/names-on-the-line: How a change of names is carried on, and what it keeps.
       fixed/what-eigenvalues-promise: Norms that fit a linear map, and the splitting of the space by the eigenvalues.
       contraction/why-has-contraction-fixed-point: A contraction of a complete space has exactly one fixed point.
-      best-linear/slope-becomes-map: The derivative as a linear map, and the bound that it gives for differences.
+      best-linear/slope-becomes-map: The derivative as a linear map.
+      best-linear/what-same-derivative-means: A map moves no farther along a segment than its derivative allows.
     atoms: [top.hyperbolic-dynamics.splitting, top.hyperbolic-dynamics.global, top.hyperbolic-dynamics.hartman]
     shows:
       proofs: [top.hyperbolic-dynamics.global.proof, top.hyperbolic-dynamics.hartman.proof]
@@ -272,7 +275,7 @@ readings:
     note: >-
       The wrong turn is that one more term can always be calculated away. With $5y$ one finds $c=1$, and with $4y$ there is no $c$, because $4=2^2$. Yet the theorem says that a continuous change of names exists. In the closing problem the reader checks one with a logarithm.
       The splitting is the one of fixed/what-eigenvalues-promise with nothing on the unit circle. Say this and do not prove it again. In the proof of the global theorem the conjugacy is the fixed point of a contraction, and it is found with the two parts of the space treated in
-      opposite directions of time. That is the one proof to do in full. An example for each hypothesis: for an eigenvalue on the circle $x-x^3$, whose linear part moves nothing, and for a derivative that is not invertible $x^2$. Say that everything is local. The example of top.hyperbolic-dynamics.false-smooth needs dimension three.
+      opposite directions of time. That is the one proof to do in full. An example for each of the two hypotheses on the derivative: for an eigenvalue on the circle $x-x^3$, whose linear part moves nothing, and for a derivative that is not invertible $x^2$. Say that everything is local. The example of top.hyperbolic-dynamics.false-smooth needs dimension three.
       What it reports about dimensions one and two is quoted there and not proved. Close with x.top.fixed.in-step.
 
   - id: which-points-come-in
@@ -299,7 +302,7 @@ readings:
       hyperbolic-dyn/what-horseshoe-contain: The points that come in and the points that go out can meet again far from the saddle. What follows?
       implicit/what-invertible-derivative-give: The smoothness of the curve comes from the implicit function theorem, used for whole sequences. What does an invertible derivative give in general?
     note: >-
-      The wrong turn is that the stable set is the line of the eigenvector. The opening breaks it. Let the reader start at $(1,-1)$ too, be thrown down, and look in between. Then try $y=cx^2$ and find $c=-\frac47$. The proof by Perron asks not for a point but for a whole orbit: the part that shrinks is
+      The wrong turn is that the stable set is the line of the eigenvector. The opening breaks it. Let the reader start at $(1,-1)$ too, be thrown down, and look in between. Then let the reader guess that the points form a curve $y=cx^2$, and leave $c$ to the closing problem. The proof by Perron asks not for a point but for a whole orbit: the part that shrinks is
       computed forwards from the start, and the part that grows is computed backwards from the future. Do parts (a) and (b) in full. Part (c), that the graph is smooth, uses the implicit function theorem in a space of sequences. Quote it.
       Say that a point which leaves the small ball may come back later and tend to the saddle. It is not in the local set. Close with x.top.fixed.find-the-curve. Its part (d) is not a saddle. It looks back to the term that keeps step on the page before.
 
@@ -329,6 +332,6 @@ readings:
     note: >-
       The wrong turn is that the coordinate must be guessed. For $0<|\lambda|<1$ it is the limit of $\lambda^{-n}f^n$. For $|\lambda|>1$ one uses the same limit for the local inverse $g$, which is $\lambda^ng^n$. The opening is this second case, with $f(t)=2t^2-1$, the fixed point $1$, $\lambda=4$ and $g(t)=\sqrt{\frac{1+t}2}$. There the coordinate with derivative one is
       $-\frac12(\arccos t)^2$, because the map doubles an angle and so multiplies its square by four. The factor $2$ in the opening and the change of sign turn it into $(\arccos t)^2$, and $\arccos0=\frac\pi2$.
-      Ask the reader to find this before the theorem. For the convergence with $|\lambda|<1$ choose $s$ with $|\lambda|<s<1$ and $s^2<|\lambda|$. This is where the quadratic error is used. Facts to name: a holomorphic function with a derivative that is not zero has a holomorphic inverse near the point (ana.conformal.injective), and
-      a zero of order $m$ is the $m$-th power of a coordinate (ana.complex.local-form). For $\lambda=1$ the map $z+z^2$ has no such coordinate. For an irrational angle the answer can depend on how well the angle is approximated by fractions.
-      This is Siegel's theorem, which the library does not have yet. Close with x.top.fixed.guess-the-coordinate, whose last part returns to the map $2t^2-1$, now at its fixed point $\infty$, where the multiplier is $0$ and Böttcher's theorem applies.
+      Ask the reader to find this before the theorem. For the convergence with $|\lambda|<1$ choose $s$ with $|\lambda|<s<1$ and $s^2<|\lambda|$. This is where the quadratic error is used. Facts to name: a holomorphic function with a derivative that is not zero is injective near the point (ana.contract.inverse-function), and then its inverse is holomorphic (ana.conformal.injective).
+      A function with a zero of order $m$ at $a$ is $(z-a)^mg(z)$ with a holomorphic $g$ and $g(a)\ne0$ (ana.complex.local-form). For $\lambda=1$ the map $z+z^2$ has no such coordinate. For an irrational angle it can fail to exist if fractions approximate the angle too well (Cremer),
+      and it exists if they approximate it badly (Siegel). The library has neither theorem yet. Close with x.top.fixed.guess-the-coordinate, whose last part returns to the map $2t^2-1$, now at its fixed point $\infty$, where the multiplier is $0$ and Böttcher's theorem applies.

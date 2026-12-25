@@ -16,11 +16,11 @@ body: |-
   $$4y+x^2-\frac{4x^2(\ln|x|+\ln2)}{4\ln2}=4y-\frac{4x^2\ln|x|}{4\ln2},$$
   and this is four times the second component of $h(x,y)$. For $x=0$ both sides are $4y$.
 
-  *Step 2.* The map $h$ in (a) is continuously differentiable, with the identity as its derivative at $(0,0)$. The function $x^2\ln|x|$ has the derivative $2x\ln|x|+x$ for $x\ne0$. At $0$ it has the derivative $0$, because $x\ln|x|\to0$. For the same reason the derivative is continuous at $0$, and it vanishes there.
+  *Step 2.* The map $h$ in (a) is continuously differentiable, with the identity as its derivative at $(0,0)$. The function $x^2\ln|x|$ has the derivative $2x\ln|x|+x$ for $x\ne0$. At $0$ it has the derivative $0$, because $x\ln|x|\to0$. For the same reason the derivative is continuous at $0$, and it vanishes there. The map $h$ is a change of coordinates of the whole plane: its inverse is $(x,v)\mapsto\bigl(x,v+\frac{x^2\ln|x|}{4\ln2}\bigr)$, which is continuously differentiable as well.
 
   *Step 3.* In (b) the second row of $H$ is zero, so $H$ is not invertible. Let $ax+by$ be the second component of $Hz$ and let $\alpha$ be the coefficient of $x^2$ in the second component of $Q$. Compare the second components of $h(F(x,0))=A\,h(x,0)$ for $x\to0$. As $F(x,0)=(2x,x^2)$, the left side is $2ax+bx^2+4\alpha x^2$ and the right side is $4ax+4\alpha x^2$, both up to an error that is small compared with $x^2$. Dividing by $x$ gives $2a=4a$, so $a=0$. Then dividing by $x^2$ gives $b+4\alpha=4\alpha$, so $b=0$.
 
-  *Step 4.* This answers (c). By Taylor's theorem, used along the segments from $(0,0)$, a map that is twice continuously differentiable near $(0,0)$ has an expansion as in (b), and $H$ is its derivative at $(0,0)$. $\blacksquare$
+  *Step 4.* This answers (c). From $h(0,0)=A\,h(0,0)$ we get $h(0,0)=(0,0)$, since $1$ is not an eigenvalue of $A$. By Taylor's theorem, used along the segments from $(0,0)$, a map that is twice continuously differentiable near $(0,0)$ has an expansion as in (b), and $H$ is its derivative at $(0,0)$. $\blacksquare$
 
   *Remarks*
 

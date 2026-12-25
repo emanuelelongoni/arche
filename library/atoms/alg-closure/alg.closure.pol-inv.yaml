@@ -1,0 +1,24 @@
+id: alg.closure.pol-inv
+kind: statement
+cluster: alg-closure
+status: draft
+title: Every impossibility has a reason
+gist: On a finite set an operation that cannot be composed from given ones always violates a relation that these
+  respect.
+body: |-
+  (a) For each set $\Gamma$ of relations on a set $A$, $\operatorname{Pol}(\Gamma)$ is a clone.
+
+  (b) Let $A$ be finite and not empty, and let $C$ be a clone on $A$. Then $\operatorname{Pol}(\operatorname{Inv}(C))=C$. More precisely, for each operation $f$ with $n$ places that does not belong to $C$ there is a relation with $|A|^n$ places that all operations in $C$ preserve and $f$ does not.
+
+  So on a finite set $f$ is a composite of given operations and projections if and only if it preserves every relation that the given operations preserve.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.closure.invariant
+  capability: read
+  reason: Know when an operation preserves a relation.
+- atom: alg.laws.clone
+  capability: read
+  reason: Use clones.

@@ -1,0 +1,28 @@
+id: alg.closure.models-laws
+kind: statement
+cluster: alg-closure
+status: draft
+title: Laws and models answer each other
+gist: The laws that hold in all models of given laws are the derivable ones, and the models of all laws of given
+  algebras are the images of subalgebras of products.
+body: |-
+  Fix a signature and an infinite set $X$ of variables. For a class $\mathcal K$ of algebras let $\operatorname{Id}(\mathcal K)$ be the set of all identities over $X$ that hold in all members of $\mathcal K$. For a set $E$ of identities over $X$ let $\operatorname{Mod}(E)$ be the class of all algebras in which all identities of $E$ hold.
+
+  (a) $E\subseteq\operatorname{Id}(\mathcal K)\iff\mathcal K\subseteq\operatorname{Mod}(E)$.
+
+  (b) $\operatorname{Id}(\operatorname{Mod}(E))$ is the set of all identities that are derivable from $E$.
+
+  (c) $\operatorname{Mod}(\operatorname{Id}(\mathcal K))$ consists of the algebras $A$ for which there are a product $P$ of a family of members of $\mathcal K$, a subalgebra $U$ of $P$ and a surjective homomorphism $U\to A$.
+
+  (d) $\operatorname{Mod}$ and $\operatorname{Id}$ are bijections, inverse to each other, between the sets of identities over $X$ that contain all that is derivable from them and the varieties. They reverse inclusion.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use identities, varieties, subalgebras and products.
+- atom: alg.laws.deduction
+  capability: read
+  reason: Know what it means to derive an identity from others.

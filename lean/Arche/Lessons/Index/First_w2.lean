@@ -1,3 +1,15 @@
+import Arche.Lessons.First.W2Closure.Adjoint
+import Arche.Lessons.First.W2Closure.Answers
+import Arche.Lessons.First.W2Closure.BestAnswers
+import Arche.Lessons.First.W2Closure.Congruences
+import Arche.Lessons.First.W2Closure.Families
+import Arche.Lessons.First.W2Closure.Gates
+import Arche.Lessons.First.W2Closure.Joins
+import Arche.Lessons.First.W2Closure.Models
+import Arche.Lessons.First.W2Closure.OrderFour
+import Arche.Lessons.First.W2Closure.PolInv
+import Arche.Lessons.First.W2Closure.Relation
+import Arche.Lessons.First.W2Closure.Subalgebras
 import Arche.Lessons.First.W2Laws.Boolean
 import Arche.Lessons.First.W2Laws.Circuits
 import Arche.Lessons.First.W2Laws.Clone

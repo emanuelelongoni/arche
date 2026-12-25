@@ -182,9 +182,9 @@ Why does the product of the two signs take the value $-1$, why has $H \cap K$ in
 +++
 If the product were always $1$, the two signs would agree everywhere, and $H = K$.
 
-For the index of $H \cap K$, first see that $K$ does not lie in $H$. If it did, $H$ would contain an element $h$ outside $K$, and so both cosets $K$ and $hK$. Then $H$ would be all of $G$. In the same way $H$ does not lie in $K$. So all four pairs of signs occur. Two elements $x$ and $y$ have the same pair of signs exactly when $x^{-1}y$ lies in $H$ and in $K$. So there are four cosets of $H \cap K$.
+For the index of $H \cap K$, first see that $K$ does not lie in $H$. If it did, $H$ would contain an element $h$ outside $K$, and so both cosets $K$ and $hK$. Then $H$ would be all of $G$. In the same way $H$ does not lie in $K$. So there are an element $x$ of $H$ outside $K$ and an element $y$ of $K$ outside $H$. Their product $xy$ lies outside both, and $e$ lies in both. So all four pairs of signs occur. Two elements $u$ and $v$ have the same pair of signs exactly when $u^{-1}v$ lies in $H$ and in $K$. So there are four cosets of $H \cap K$.
 
-If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ and that of $H$, which is $1$ everywhere. But $K$ has odd elements. In the same way $L$ is not $K$.
+If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ and that of $H$, which is $1$ everywhere. But the elements outside $K$ have the sign $-1$ for $K$. In the same way $L$ is not $K$.
 :::
 
 ::drills two-signs

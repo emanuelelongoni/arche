@@ -1,0 +1,37 @@
+id: logic.machines.system
+kind: definition
+cluster: logic-machines
+status: draft
+title: Configurations and steps
+gist: Of a machine we keep only its possible situations and the rule that leads from one to the next.
+body: |-
+  A *system* consists of a set $C$, whose elements are called *configurations*, and a partial map $s:C\rightharpoonup C$, the *step*. A configuration $c$ is *final* if $s(c)$ is not defined.
+
+  The *run* from $c$ is the sequence $c_0=c$, $c_1=s(c_0)$, $c_2=s(c_1)$ and so on. It goes on as long as the step is defined. If it reaches a final configuration $c_t$, it *stops* after $t$ steps, in $c_t$. Otherwise it never stops. Which of the two happens is determined by $c$.
+
+  *Register machines*
+
+  For a register machine, as in [[logic.diagonal.register-machine]], a configuration consists of the number of the current line and the contents of the $k$ registers. So $C=\{1,\ldots,l\}\times\mathbb N^k$. The step does what the current line says. The final configurations are those in the last line, which says *stop*.
+
+  *What a configuration must contain*
+
+  A configuration has to contain everything on which the further run depends. The contents of the registers alone are not a configuration, since the next step also depends on the line.
+
+  *What is not demanded*
+
+  The word system says nothing about how the step is described or whether anybody can carry it out. For machines one demands in addition that a step looks at a bounded part of the configuration and changes a bounded part, by a finite table of rules.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: logic.diagonal.register-machine
+  reason: Register machines are the main example.
+parts:
+- id: register-machines
+  title: Register machines
+- id: what-a-configuration-must-contain
+  title: What a configuration must contain
+- id: what-is-not-demanded
+  title: What is not demanded

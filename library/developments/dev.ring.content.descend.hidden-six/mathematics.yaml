@@ -1,0 +1,115 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: If h is a polynomial with rational coefficients and h (X/2 + 1/3) has integer coefficients, then all coefficients of h are integers divisible by
+    6.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim1.lean
+    declaration: Arche.Developments.HiddenSix.Claim1.certificate
+    scope: Proved as claimed, for h of any degree. The converse is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"What all coefficients have in common"'
+  claim: Every polynomial with rational coefficients other than 0 is a rational number times a primitive polynomial with integer coefficients.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim2.lean
+    declaration: Arche.Developments.HiddenSix.Claim2.certificate
+    scope: 'Proved as claimed, with a rational number that is not 0. Also proved: only units divide all coefficients of an integer polynomial exactly when
+      no prime number does.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Gauss''s lemma"'
+  claim: If no prime divides all coefficients of the integer polynomial g, and none all coefficients of h, then no prime divides all coefficients of gh.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim3.lean
+    declaration: Arche.Developments.HiddenSix.Claim3.certificate
+    scope: 'Proved as claimed. Also proved for a single prime number: if it divides all coefficients of gh, it divides all those of g or all those of h.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Fractions do not hide behind a primitive factor"'
+  claim: If f and g have integer coefficients, g is primitive, and f = gh with h rational, then h has integer coefficients. If f, not 0, has integer coefficients
+    and f = gh with rational coefficients, there is a rational c, not 0, such that g/c and ch have integer coefficients.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim4.lean
+    declaration: Arche.Developments.HiddenSix.Claim4.certificate
+    scope: 'Proved as claimed, both parts. Also proved: the product of g/c and ch is f.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Whole numbers and fractions agree"'
+  claim: A primitive integer polynomial of positive degree is irreducible among the integer polynomials if and only if it is irreducible among the rational
+    polynomials. 2X + 4 is not irreducible among the integer polynomials and is irreducible among the rational ones.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim5.lean
+    declaration: Arche.Developments.HiddenSix.Claim5.certificate
+    scope: 'Proved as claimed. Also proved: 2X + 4 = 2(X + 2), and neither factor is a unit among the integer polynomials.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"What this says about factors", rational roots'
+  claim: If f has integer coefficients and leading coefficient 1, every rational root of f is an integer and divides f(0).
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim6.lean
+    declaration: Arche.Developments.HiddenSix.Claim6.certificate
+    scope: Proved as claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Where it fails"'
+  claim: In the ring D of the numbers a + bw with w^2 = -5, the polynomials 2X+1+w and 2X+1-w are primitive, their product is 2(2X^2+2X+3), and 2X^2+2X+3
+    is irreducible over D. In an integral domain, if q is irreducible and divides ab but neither a nor b, then qX+a and qX+b are primitive and q divides
+    all coefficients of their product.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim7.lean
+    declaration: Arche.Developments.HiddenSix.Claim7.certificate
+    scope: 'Proved as claimed; the second part holds for every integral domain. Also proved: D is the ring of the complex numbers a + bi sqrt(5) with integers
+      a and b, and the product of qX + a and qX + b is not primitive.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Matrices with whole entries"
+  claim: Every rational eigenvalue of an integer matrix is an integer. The rational polynomial m of least degree with leading coefficient 1 and m(M) = 0
+    has integer coefficients. If M is an integer 2 x 2 matrix with M^k the identity for some k at least 1, its trace is one of -2, -1, 0, 1, 2, and all
+    five values occur.
+  lean:
+    path: lean/Arche/Developments/HiddenSix/Claim8.lean
+    declaration: Arche.Developments.HiddenSix.Claim8.certificate
+    scope: 'Proved as claimed, for integer matrices of any size in the first two parts. Also proved: there is exactly one polynomial m of least degree,
+      and the trace of a 2 x 2 matrix is the sum of its two complex eigenvalues.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

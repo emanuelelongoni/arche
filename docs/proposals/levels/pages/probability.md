@@ -311,3 +311,54 @@ What data can say.
 1. **When is the sparse solution the only one?** 5 atoms.
 2. **Why do random measurements work?** 4 atoms.
    - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+
+## Models drawn from data
+
+A line, a chance, a price and a noisy motion, each with the question how far it can be trusted.
+
+<a id="straight-line"></a>
+
+### How sure is a line through a cloud of points?
+
+1. **Why squares?** 1 atoms.
+   - *Needs, traced:* [What is the adjoint of an operator?](linear.md#spectral)
+   - *Missing, statement:* The theorem of Gauss and Markov: among the linear unbiased estimators, least squares has the least variance if the errors are uncorrelated with mean zero and equal variance. It says what the method of least squares is best at.
+2. **How does one measure the noise with the same data?** 1 atoms.
+   - *Needs, traced:* [What is the square root of a positive operator?](linear.md#spectral)
+   - *Missing, statement:* For independent normal errors, the fitted values and the residual sum of squares are independent, and the latter divided by the variance has a chi-squared law. The theorem behind Student's t and Fisher's F.
+3. **Which terms of the model are needed?** 0 atoms.
+   - *Missing, statement:* Under the smaller of two nested normal linear models the quotient of mean squares has an F law. Analysis of variance as the theorem of Pythagoras.
+
+<a id="chance-as-answer"></a>
+
+### What if the answer is a chance and not a number?
+
+1. **What have the common laws in common?** 2 atoms.
+   - *Needs, traced:* [When does evidence count against a hypothesis?](#statistics)
+   - *Missing, statement:* In a regular exponential family the derivatives of the logarithm of the normalising sum are the mean and the variance of the statistic, and the equation of maximum likelihood says that the observed mean equals the expected one. Exponential families unite the binomial, Poisson and normal laws.
+2. **How can a line predict a chance?** 1 atoms.
+   - *Missing, statement:* The logarithm of the likelihood of logistic regression is concave, and it has a maximum exactly if no linear predictor puts all the answers weakly on the right side and one of them strictly. It says when the most used model of all has an answer.
+
+<a id="fair-price"></a>
+
+### What is a promise worth today?
+
+1. **What does it force that nobody wins for nothing?** 1 atoms.
+   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities)
+   - *Missing, statement:* In a one-period market with finitely many states there is no arbitrage exactly if there is a law with positive weights under which discounted prices are fair. The separation of convex sets, read as a statement about prices.
+2. **Why does the growth of the share not matter?** 1 atoms.
+   - *Needs, traced:* [Does such a motion exist?](#brownian)
+   - *Missing, statement:* The price of a European call in the model of Black and Scholes, as the expectation under the fair law and as the solution of a heat equation. It needs the change of measure and shows what it is for.
+
+<a id="driven-by-noise"></a>
+
+### What does a law of motion mean if noise pushes at every moment?
+
+1. **How can one add up along a path without a slope?** 3 atoms.
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+2. **Does the noise fix the path?** 1 atoms.
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+   - *Missing, statement:* A stochastic differential equation with Lipschitz coefficients of at most linear growth has one strong solution, up to events of probability zero. The contraction theorem on a space of processes.
+3. **Why is a solution of an equation an average over paths?** 1 atoms.
+   - *Needs, traced:* [What happens when it starts again?](#brownian) · [What does the boundary know about the inside?](analysis.md#heat-wave) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does the last zero know?](#walks)
+   - *Missing, statement:* The formula of Feynman and Kac for the heat equation with a bounded continuous potential. It lets chance solve equations and equations find chances.

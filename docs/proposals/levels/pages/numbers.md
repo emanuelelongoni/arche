@@ -259,15 +259,6 @@ Equations of degree two and what follows.
 
 ### When does an equation of degree two have a rational solution?
 
-1. **What is a $p$-adic number?** 5 atoms.
-2. **When does an approximate root become a root?** 5 atoms.
-   - *Needs, traced:* [What is a $p$-adic number?](#hasse)
-3. **Do local solutions fit together?** 5 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What do all places together know?](#hasse) · [How is a form made diagonal?](linear.md#quadratic) · [When may a part be cancelled?](linear.md#witt)
-4. **What do all places together know?** 3 atoms.
-   - *Needs, traced:* [What does the $p$-th power do to a Gaussian integer?](rings.md#gaussian) · [Which primes stay prime?](rings.md#gaussian) · [When does an approximate root become a root?](#hasse) · [How does one see the law of quadratic reciprocity?](#reciprocity)
-5. **Where does the principle fail?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What is a $p$-adic number?](#hasse) · [When does an approximate root become a root?](#hasse) · [Which numbers are squares?](#reciprocity) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
 Exactly if it has one over the real numbers and over the $p$-adic numbers for every prime $p$. For homogeneous equations solutions other than zero are meant. This is the theorem of Hasse and Minkowski, for one homogeneous equation of degree two. A solution at a single place can be found by a finite calculation, and at almost all primes there is nothing to do for three or more unknowns. For three unknowns the places where an equation fails are even in number, which is quadratic reciprocity in another form. Two equations of degree two, or one of degree three or four, can have solutions at every place and none in the rational numbers.
 
 *What belongs here.* A reading belongs if it compares rational solutions of an equation with solutions at the single places. Digits that go on to the left, and the $p$-adic integers, come before, in *Approximations*. Which numbers are sums of squares has its own inquiry. The classification of forms belongs with quadratic forms.

@@ -190,7 +190,7 @@ One more hope. Perhaps the quotient can at least be found again inside $G$, as a
 
 ::drills back
 
-So one should think of $G/N$ as a new group made from $G$. A copy of it may lie in $G$, as here, but it need not.
+So one should think of $G/N$ as a new group made from $G$. A copy of it may lie in $G$, as for $S_4$ and $V$, but it need not.
 
 ## What to take with you
 

@@ -1,0 +1,94 @@
+id: grp.solvable.hall-existence.proof-climb-a-chief-series
+kind: proof
+cluster: solvable
+status: draft
+title: Climb a chief series
+gist: Existence and conjugacy pass from a quotient by an abelian normal p-subgroup to the group itself, so one climbs
+  a chief series from the trivial group.
+body: |-
+  *The idea*
+
+  Do not look at the group as a whole. Add one layer at a time. If $M$ is an abelian normal $p$-subgroup and the theorem holds for $G/M$, it holds for $G$. Only a small situation has to be understood for this: a group whose order becomes a $\pi$-number once the layer $M$ is divided out.
+
+  *The argument*
+
+  All groups are finite. We say that a group is *good* if it has a Hall $\pi$-subgroup and any two of them are conjugate.
+
+  *Step 1.* Let $M$ be an abelian normal $p$-subgroup of $L$ such that $L/M$ is a $\pi$-group. Then $L$ is good. If $p\in\pi$, then $L$ is itself a $\pi$-group and its only Hall $\pi$-subgroup is $L$. If $p\notin\pi$, then $|M|$ and $[L:M]$ are coprime, and $[L:M]$ is the largest $\pi$-number that divides $|L|$. So the Hall $\pi$-subgroups are the subgroups with $[L:M]$ elements. These are the complements of $M$ [[grp.solvable.complement-of-normal-hall-subgroup-by-order]]. By [[grp.solvable.schur-zassenhaus-abelian-case]] complements exist and are conjugate.
+
+  *Step 2.* Let $M$ be a normal subgroup of $G$, and $H$ a Hall $\pi$-subgroup of $G$. Then $HM/M$ is a Hall $\pi$-subgroup of $G/M$. Its order is $[H:H\cap M]$, which divides $|H|$. Its index is $[G:HM]$, which divides $[G:H]$.
+
+  *Step 3.* Let $M$ be an abelian normal $p$-subgroup of $G$. If $G/M$ is good, then $G$ is good.
+
+  Existence: let $L/M$ be a Hall $\pi$-subgroup of $G/M$. By the first step $L$ has a Hall $\pi$-subgroup $H$. The index $[G:H]=[G:L][L:H]$ has no prime factor in $\pi$. So $H$ is a Hall $\pi$-subgroup of $G$.
+
+  Conjugacy: let $H$ and $K$ be Hall $\pi$-subgroups of $G$. By the second step $HM/M$ and $KM/M$ are Hall $\pi$-subgroups of $G/M$, so they are conjugate. Replace $H$ by a conjugate such that $HM=KM$, and call this group $L$. Then $L/M$ is a $\pi$-group, and $H$ and $K$ are Hall $\pi$-subgroups of $L$, since their indices in $L$ divide those in $G$. By the first step they are conjugate in $L$.
+
+  *Step 4.* The theorem holds. Let $G=G_0>G_1>\cdots>G_n=1$ be a chief series of the solvable group $G$. It exists because $G$ is finite [[grp.series.chief-series-exists]]. Each $G_i$ is normal in $G$, and each $G_{i-1}/G_i$ is an abelian group whose order is a power of a prime [[grp.solvable.chief-factors-elementary-abelian]]. The trivial group $G/G_0$ is good. If $G/G_{i-1}$ is good, then so is $G/G_i$, by the third step for the group $G/G_i$ and its normal subgroup $G_{i-1}/G_i$. After $n$ steps $G/G_n\cong G$ is good. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.solvable.hall-existence
+steps:
+- id: s1
+  title: One layer
+  output: If $L/M$ is a $\pi$-group, $L$ is good.
+- id: s2
+  title: Down to the quotient
+  output: The image of a Hall $\pi$-subgroup in $G/M$ is a Hall $\pi$-subgroup.
+- id: s3
+  title: Up from the quotient
+  output: If $G/M$ is good, so is $G$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The climb
+  output: The theorem holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ is solvable.
+  used_in:
+  - s4
+  note: It gives a chief series whose factors are abelian of prime power order.
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+requires:
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Complements of the layer exist and are conjugate.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: Hall subgroups of one layer are its complements.
+- atom: grp.solvable.chief-factors-elementary-abelian
+  capability: apply
+  reason: The layers of a solvable group.
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: The definition through order and index.
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: A finite group has a chief series.
+lean:
+  path: lean/Arche/Lessons/Solvable/ClimbAChiefSeries.lean
+  declaration: Arche.Lessons.Solvable.ClimbAChiefSeries.climbAChiefSeries
+  scope: 'Existence and conjugacy, parts (a) and (b), for every finite solvable group and every π; π is a set of
+    natural numbers, of which only the primes matter. The route of the prose: one layer (layer), the image in the
+    quotient (IsHall.image), the step from G/M to G (climb), and the climb through chief factors, whose layers are
+    abelian p-groups (chief_layer, with the certified theorem on minimal normal subgroups from FittingSolvable.lean).
+    The chief series is not written down as a list: the certificate takes a smallest normal subgroup N with G/N
+    good, and if N ≠ 1 it climbs one more chief factor N/N′. The abelian case of the theorem of Schur and Zassenhaus
+    is proved in the file by the action on classes of transversals, which Mathlib supplies; existence and conjugacy
+    are read off from its stabilisers. The remarks in the theorem on Sylow''s theorems and on groups that are not
+    solvable are not covered.'

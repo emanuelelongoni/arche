@@ -1,0 +1,77 @@
+id: nt.reciprocity.reciprocity.proof-by-frobenius.comparison
+kind: comparison
+cluster: nt-reciprocity
+status: draft
+title: Three ideas in six proofs
+gist: 'The six proofs of quadratic reciprocity use three ideas: half of the units, the sign of a permutation, and
+  a square root made of roots of unity.'
+body: |-
+  *What the proofs have in common*
+
+  The six proofs look very different. One can sort them by three ideas. Behind all of them stands Euler's criterion, which says that the symbol $\bigl(\frac ap\bigr)$ is the remainder of $a^{(p-1)/2}$.
+
+  *Half of the units.* The proofs [[nt.reciprocity.reciprocity.proof-lattice-points]] and [[nt.reciprocity.reciprocity.proof-one-product-from-two-halves]] choose one number from each pair $\{x,-x\}$. In the first, the chosen numbers are multiplied by $a$. Some land in the other half, and the product of the signs is the symbol. This is Gauss's lemma [[nt.reciprocity.gauss-lemma]]. The second compares the products of two halves of the units modulo $pq$. They differ by one sign, and Euler's criterion brings in the symbols.
+
+  *The sign of a permutation.* The proof [[nt.reciprocity.reciprocity.proof-dealing-cards]] uses that multiplication by $a$ permutes the remainders modulo $p$, and that the sign of this permutation is the symbol [[nt.reciprocity.zolotarev]].
+
+  *A square root.* In [[nt.reciprocity.reciprocity.proof-gauss-sums]] and [[nt.reciprocity.reciprocity.proof-by-frobenius]] a square root of $\pm p$ is written as a sum of $p$-th roots of unity, and one asks what the $q$-th power does to it. The two are one proof, with $p$ and $q$ exchanged in the text of the second. The first works in a field of characteristic $q$. The second starts in a number field and then passes to the remainders modulo a prime ideal, which gives such a field. The proof [[nt.reciprocity.reciprocity.proof-points-on-a-sphere]] belongs here too, although no root of unity is seen in it. If one counts the points of the sphere $x_1^2+\cdots+x_q^2=1$ modulo $p$ with roots of unity, the $q$-th power of the same sum appears.
+
+  *How far it reaches*
+
+  The square root reaches farthest. It says that $q$ splits in the field $\mathbb Q(\sqrt{\pm p})$, with the sign for which $\pm p\equiv1$ modulo $4$, exactly if $q$ is a square modulo $p$. This follows from what the $q$-th power does to roots of unity, which depends only on $q$ modulo $p$. The same is true for every field that is contained in a field of roots of unity, that is, for every Galois extension of $\mathbb Q$ with an abelian group [[nt.kronecker-weber.theorem]]: how a prime splits in it depends only on the remainder of the prime modulo a fixed number, apart from finitely many primes. This follows from the full field of roots of unity [[nt.frobenius.cyclotomic]] by restriction. We quote what follows. Sums of the same kind prove the laws for third and fourth powers. Artin's reciprocity law contains all of these laws.
+
+  The other two ideas reach into group theory. The rule for half of the units is an instance of the transfer, a homomorphism from a group to the largest abelian quotient of a subgroup of finite index. The sign of the permutation makes sense for every action of a group on a finite set.
+
+  *Where it stops*
+
+  Counting points below a line needs that only finitely many integers lie between two bounds, and this fails for the integers of most number fields. The square root stops at fields that are not Galois extensions of $\mathbb Q$ with an abelian group. There the way a prime splits is no longer determined by its remainder modulo a fixed number.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+compares:
+- nt.reciprocity.reciprocity.proof-lattice-points
+- nt.reciprocity.reciprocity.proof-one-product-from-two-halves
+- nt.reciprocity.reciprocity.proof-dealing-cards
+- nt.reciprocity.reciprocity.proof-gauss-sums
+- nt.reciprocity.reciprocity.proof-by-frobenius
+- nt.reciprocity.reciprocity.proof-points-on-a-sphere
+parts:
+- id: common
+  title: What the proofs have in common
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+requires:
+- atom: nt.reciprocity.reciprocity.proof-lattice-points
+  capability: read
+  reason: It uses Gauss's lemma.
+- atom: nt.reciprocity.reciprocity.proof-one-product-from-two-halves
+  capability: read
+  reason: It compares two halves.
+- atom: nt.reciprocity.reciprocity.proof-dealing-cards
+  capability: read
+  reason: It uses signs of permutations.
+- atom: nt.reciprocity.reciprocity.proof-gauss-sums
+  capability: read
+  reason: It uses a square root in characteristic q.
+- atom: nt.reciprocity.reciprocity.proof-by-frobenius
+  capability: read
+  reason: It uses the same square root in a number field.
+- atom: nt.reciprocity.reciprocity.proof-points-on-a-sphere
+  capability: read
+  reason: It counts points on a sphere.
+- atom: nt.reciprocity.gauss-lemma
+  capability: read
+  reason: The symbol as a product of signs.
+- atom: nt.reciprocity.zolotarev
+  capability: read
+  reason: The symbol as the sign of a permutation.
+- atom: nt.frobenius.cyclotomic
+  capability: read
+  reason: How primes split in fields of roots of unity.
+relations:
+- relation: illuminates
+  target: nt.kronecker-weber.theorem
+  reason: It says for which fields the idea with the square root works.

@@ -1,0 +1,88 @@
+id: grp.linear.orbit-of-corners.proof
+kind: proof
+cluster: linear
+status: draft
+title: Two averages
+gist: A group without an invariant line spreads each orbit evenly, and this fixes the heights of the points.
+body: |-
+  *The idea*
+
+  Look from one point $p$ of the orbit. The others lie on few circles around the axis through $p$, and only the heights of these circles are unknown. The group has no invariant line, so the orbit is spread evenly over all directions. This gives two equations, and they are enough for the heights.
+
+  *The argument*
+
+  *Step 1.* No line through $0$ is carried to itself by all of $G$. Suppose that $G$ carries the line through the unit vector $u$ to itself. Then the orbit of $u$ is contained in $\{u,-u\}$, so the stabiliser of $u$ has at least $N/2>1$ elements. So $u$ is a pole whose orbit has at most $2$ points. But in the rows considered all orbits of poles have at least $4$ points.
+
+  *Step 2.* Part (a) holds. The vector $s=\sum_{x\in O}x$ is fixed by $G$. If $s\ne0$, the line through $s$ would be carried to itself. Let $B$ be the linear map $y\mapsto\sum_{x\in O}(x\cdot y)x$. It is symmetric, and it commutes with all $g\in G$, since $g$ permutes $O$ and preserves the dot product. So $\mathbb R^3$ is the orthogonal sum of the eigenspaces of $B$, and $G$ carries each of them to itself. If there were two or three of them, one would have dimension $1$, against the first step. So $B=c\cdot\mathrm{id}$. The trace of $B$ is $\sum_{x\in O}|x|^2=|O|$. So $3c=|O|$, and $\sum_{x\in O}(x\cdot y)^2=y\cdot By=\frac{|O|}3|y|^2$.
+
+  *Step 3.* Part (b) holds. The stabiliser of $p$ is a cyclic group $C$ of rotations about $p$ with $m$ elements. Every rotation in $C$ except $e$ fixes only $p$ and $-p$. So the points of $O$ different from $\pm p$ fall into $j$ orbits of $C$ with $m$ points each, and all points of one orbit have the same height $h_i=x\cdot p$. Let $\varepsilon=1$ if $-p\in O$, and $\varepsilon=0$ otherwise. Then $|O|=1+\varepsilon+jm$. For $|O|=4$, $m=3$ this gives $\varepsilon=0$, $j=1$. For $|O|=6$, $m=4$ it gives $\varepsilon=1$, $j=1$. For $|O|=12$, $m=5$ it gives $\varepsilon=1$, $j=2$. Part (a) with $y=p$ says
+  $$1-\varepsilon+m\sum_ih_i=0,\qquad 1+\varepsilon+m\sum_ih_i^2=\frac{|O|}3.$$
+  The first equation gives $h_1=-\frac13$ for $m=3$ and $h_1=0$ for $m=4$. For $m=5$ it gives $h_2=-h_1$, and the second one gives $2+10h_1^2=4$, so $h_1=\pm\frac1{\sqrt5}$.
+
+  *Step 4.* Part (c) holds. Take $p\in O$, and $q\in O$ with $q\ne\pm p$, for $m=5$ with $q\cdot p=\frac1{\sqrt5}$. Then $O$ is determined by $p$ and $q$. For $m=3$ it consists of $p$ and the three images of $q$ under the rotations about $p$ by multiples of $\frac{2\pi}3$. For $m=4$ it consists of $\pm p$ and the four images of $q$. For $m=5$ let $Cq$ be the set of the five images of $q$. By (b), used for each point of $O$, the orbit contains with $x$ also $-x$. So the five points of height $-\frac1{\sqrt5}$ are the opposites of those in $Cq$, and $O$ consists of $\pm p$ and $\pm Cq$. Choose $p',q'\in O'$ in the same way. As $p\cdot q=p'\cdot q'$, there is a rotation $A$ with $Ap=p'$ and $Aq=q'$. It carries $O$ to $O'$.
+
+  *Step 5.* Part (d) holds. Let $R$ be the group of all rotations that carry $O$ to itself. It contains $G$. It is finite, since a rotation in $R$ is determined by the images of $p$ and $q$, which lie in $O$. Let $r\in R$ fix $p$. It carries the $m$ points of $O$ at the height $q\cdot p$ to each other. If it also fixes $q$, it is $e$, since $p$ and $q$ are linearly independent. So at most $m$ elements of $R$ fix $p$, and $|R|\le|O|\cdot m=N$. So $R=G$. If $G'$ is as in (c), its elements are the rotations that carry $O'=A(O)$ to itself, and these are the $ArA^{-1}$ with $r\in G$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+proves: grp.linear.orbit-of-corners
+steps:
+- id: s1
+  title: No invariant line
+  output: $G$ carries no line through $0$ to itself.
+- id: s2
+  title: Two averages
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The heights
+  output: Part (b) holds.
+  after:
+  - s2
+- id: s4
+  title: One orbit up to rotation
+  output: Part (c) holds.
+  after:
+  - s3
+- id: s5
+  title: The whole group
+  output: Part (d) holds.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $G$ belongs to a row $(2,3,m)$ with $m\in\{3,4,5\}$.
+  used_in:
+  - s1
+  - s3
+  note: In the other rows there is an invariant line.
+requires:
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: apply
+  reason: The stabiliser of a pole is a cyclic group of rotations about it.
+- atom: grp.linear.pole-counting-equation
+  capability: read
+  reason: The sizes of the orbits in each row.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It shows that a line that is not moved gives a pole, and it bounds the group of all rotations that preserve
+    the orbit.
+lean:
+  path: lean/Arche/Lessons/Linear/OrbitOfCorners.lean
+  declaration: Arche.Lessons.Linear.OrbitOfCorners.orbitOfCorners
+  scope: 'The full statement: the sizes, parts (a) to (d), and that two finite groups in the same one of the three
+    rows are conjugate in SO(3). G is a finite subgroup of Mathlib''s special orthogonal group of real 3 by 3 matrices,
+    a row means that the sorted list of stabiliser orders is (2, 3, m) with m = 3, 4 or 5, and unit vectors are
+    vectors with dot square 1. The route of the prose: no invariant line, then the two averages, with an orthonormal
+    basis of eigenvectors and an eigenvalue that differs from the other two in place of the dimensions of the eigenspaces;
+    then the orbits of the stabiliser and their heights; then a rotation that carries p and q to p'' and q''; then
+    the count of the rotations that preserve the orbit. The poles, the pole table and small lemmas on orbits come
+    from PolesOfRotationGroup, PoleCountingEquation, SolidModels and FiniteSubgroupsOfSO3; the classification itself
+    is not used. That the points are the corners of a regular solid, as the title says, is not formalised.'

@@ -1,0 +1,32 @@
+id: grp.zoo.five-triples
+kind: statement
+cluster: zoo
+status: draft
+title: Sixty rotations and five triples of half turns
+gist: The half turns of the largest finite rotation group fall into five triples, and the group is seen in how it
+  moves them.
+body: |-
+  Let $G$ be a finite group of rotations of space with $60$ elements in which the stabilisers of the poles have the orders $2$, $3$ and $5$. This is the last row of the table in [[grp.linear.pole-counting-equation]].
+
+  (a) $G$ contains $15$ half turns, and they form one conjugacy class.
+
+  (b) Two different half turns in $G$ commute if and only if their axes are perpendicular. Each half turn commutes with exactly two others, and these commute with each other. So the $15$ half turns fall into five triples with perpendicular axes.
+
+  (c) $G$ permutes the five triples by conjugation, and this gives an isomorphism $G\to A_5$.
+
+  No coordinates are needed. In particular the statement does not assume that $G$ is the rotation group of an icosahedron.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-queue-two.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.poles-of-a-finite-rotation-group
+  capability: apply
+  reason: What the poles of a finite rotation group are.
+- atom: grp.linear.pole-counting-equation
+  capability: apply
+  reason: The numbers of poles and the orders of their stabilisers.
+relations:
+- relation: illuminates
+  target: grp.zoo.a5-icosahedron
+  reason: The rotation group of the icosahedron is such a group.

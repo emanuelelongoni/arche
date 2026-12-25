@@ -1,0 +1,106 @@
+id: tech.prove-it-with-room
+kind: technique
+cluster: techniques
+status: draft
+title: Prove it with a little room
+gist: Prove the statement with a small amount to spare. Then let this amount go to zero.
+body: |-
+  *What one sees*
+
+  One wants to prove $a\le b$, and the argument works only if something is strict. A known theorem asks for more than a bound, and here one has exactly the bound. Or a maximum may lie at a point where two quantities are equal, and equality gives no contradiction. As soon as one gives away a very small amount, the difficulty is gone.
+
+  *The move*
+
+  (a) Find the place where the exact argument gets stuck. Often it is an equality, a border, or a greatest lower bound that is perhaps not reached.
+
+  (b) Change the problem there by a small $\varepsilon>0$: a larger body, a smaller circle, an extra term $-\varepsilon t$.
+
+  (c) Prove the changed statement for every $\varepsilon>0$.
+
+  (d) Let $\varepsilon$ go to $0$. If $a\le b+\varepsilon$ for every $\varepsilon>0$, and $a$ and $b$ do not depend on $\varepsilon$, then $a\le b$.
+
+  The idea is in (b). Ask which strict inequality would finish the proof, and add the smallest term that produces it. What must be checked is (d): every number that remains in the result has to be independent of $\varepsilon$, or has to converge.
+
+  *The same move in different places*
+
+  | | What is stuck | The room | At the end |
+  |---|---|---|---|
+  | [[geo.lattice.minkowski-compact.proof|A lattice point in a body]] | the volume is perhaps exactly the bound | the body $(1+\frac1k)C$ | one point lies in infinitely many, and $C$ is closed |
+  | [[ana.complex.schwarz.proof|A bound in the disc]] | nothing is known on the border itself | a circle of radius $r<1$, with the bound $\frac1r$ | $\frac1r\to1$ |
+  | [[ana.pde.maximum.proof|The highest temperature]] | at a maximum the heat equation is not contradicted | $u-\varepsilon t$ in place of $u$ | the error is at most $\varepsilon T$ |
+  | [[nt.padic-analysis.sums.proof|A double sum in either order]] | infinitely many terms | terms of size at most $\varepsilon$ are ignored | both sides differ by at most $\varepsilon$ |
+  | [[geo.integral.cauchy-bodies.proof|The mean shadow of a body]] | the formula is known for polyhedra | a polyhedron between $K$ and $(1+\varepsilon)K$ | the factors $(1+\varepsilon)^2$ tend to $1$ |
+
+  In every row the room has a different form, but it turns something doubtful into something certain: a volume above the bound, a circle inside the disc, a strict inequality, a finite sum, a body with flat faces.
+
+  *Where it fails*
+
+  *In step (d) a strict statement or an open set may be lost.* Let $C$ be the cube of all points in $\mathbb R^n$ with coordinates strictly between $-1$ and $1$. Each larger cube $(1+\frac1k)C$ contains the point $(1,0,\ldots,0)$. The cube $C$ itself contains no point with integer coordinates except $0$. So the first row needs that $C$ is closed. For numbers it is the same: from $a<b+\varepsilon$ for all $\varepsilon>0$ one gets $a\le b$, but $a=b$ is possible.
+
+  *In step (d) the bound may depend on the room.* For every $\varepsilon>0$ the sum $\sum_{n\ge1}\frac1{n^{1+\varepsilon}}$ is finite. It is at most $1+\frac1\varepsilon$. This bound grows without limit for $\varepsilon\to0$, and the sum $\sum\frac1n$ is infinite.
+
+  *In step (b) there may be no way to make room.* If all corner determinants of a real symmetric matrix are greater than $0$, then $x^{\mathsf T}Ax>0$ for all $x\ne0$ [[lin.forms.definite-minors]]. One might hope that determinants $\ge0$ give $x^{\mathsf T}Ax\ge0$, by adding $\varepsilon I$. Let $A$ be the diagonal matrix with the entries $0$ and $-1$. Its corner determinants are $0$ and $0$, but $x=(0,1)$ gives $-1$. The corner determinants of $A+\varepsilon I$ are $\varepsilon$ and $\varepsilon(\varepsilon-1)$, and the second is negative for $0<\varepsilon<1$. The small change does not lead into the case that is known. See [[lin.forms.false-semidefinite.witness]].
+
+  *Not the same*
+
+  Ask what tends to a limit. If it is an object that did not exist before, see [[tech.approach-and-take-the-limit]]. If it is only an error in a statement, it is the move of this page. If the changed statement says more than the old one, and not less, see [[tech.strengthen-the-statement-to-induct]].
+
+  *Try it*
+
+  In each case find the place where the exact argument is stuck, and say what you would give away.
+
+  - [[ana.deriv.mean-inequality]]: if the speed is at most $M$, the distance is at most $M(b-a)$. Suppose the bound holds up to some point. Why is it hard to go beyond this point?
+  - [[ana.operators.quotient]], part (a): the length of a class is the greatest lower bound of the lengths of its vectors. Perhaps no vector has this length. How can one still prove the triangle inequality?
+  - [[ana.measure.monotone]]: for an increasing sequence of functions $f_n\ge0$ with limit $f$, the integral of $f$ is the limit of the integrals. A function $s\le f$ need not lie below any $f_n$. What helps?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.complex.schwarz.proof
+- ana.deriv.mean-inequality
+- ana.measure.monotone
+- ana.operators.quotient
+- ana.pde.maximum.proof
+- geo.integral.cauchy-bodies.proof
+- geo.lattice.minkowski-compact.proof
+- lin.forms.definite-minors
+- lin.forms.false-semidefinite.witness
+- nt.padic-analysis.sums.proof
+- tech.approach-and-take-the-limit
+- tech.strengthen-the-statement-to-induct
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.prove-it-with-room
+  name: Prove it with a little room
+  cue: The exact statement is out of reach, but with any small amount to spare it is easy.
+  move: Prove the statement with a small amount to spare. Then let this amount go to zero.
+  near:
+  - tech.approach-and-take-the-limit
+  - tech.strengthen-the-statement-to-induct
+  - tech.split-into-few-and-small
+relations:
+- relation: confusable-with
+  target: tech.approach-and-take-the-limit
+  reason: There a new object is found as the limit of approximate ones. Here the objects may be there from the start,
+    and only an error in a statement about them shrinks.
+- relation: confusable-with
+  target: tech.strengthen-the-statement-to-induct
+  reason: There one proves more than is wanted, so that a step from one case to the next works. Here one proves a little
+    less, for every small amount.
+- relation: confusable-with
+  target: tech.split-into-few-and-small
+  reason: There finitely many terms are cut off and the rest is small. Here nothing need be a sum, and the small amount
+    may be a larger body or a smaller circle.

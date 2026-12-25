@@ -1,0 +1,27 @@
+id: grp.obey.odd-powers
+kind: statement
+cluster: grp-obey
+status: draft
+title: The groups with a^2 = b^n for odd n
+gist: For different odd n at least 1 the groups given by the single relation a^2 = b^n are not isomorphic, although
+  each has the integers as its largest commutative quotient.
+body: |-
+  For an odd number $n\ge1$ let $G_n=\langle a,b\mid a^2=b^n\rangle$.
+
+  (a) The largest commutative quotient of $G_n$ is isomorphic to $\mathbb Z$, with $a\mapsto n$, $b\mapsto2$.
+
+  (b) Let $k\ge3$ be odd. There is a homomorphism from $G_n$ onto the dihedral group $D_k$ with $2k$ elements exactly if $k$ divides $n$.
+
+  So for $m\ne n$ the groups $G_m$ and $G_n$ are not isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.free.invariants-from-presentations
+  capability: read
+  reason: Isomorphic groups have the same homomorphisms onto a given group.
+relations:
+- relation: generalises
+  target: grp.free.trefoil-quotients-and-abelianisation
+  reason: There n is 3, with the quotients Z and S_3.

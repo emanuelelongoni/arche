@@ -54,6 +54,12 @@ annotations:
     [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, through a lemma about actions.
+techniques:
+- atom: tech.frattini-argument
+  citation: $N$ alone already moves $P$ to every Sylow $p$-subgroup of $N$, and $G$ permutes these too. Each $g
+    \in G$ can be corrected by an element of $N$ until it fixes $P$, so $G = N\,N_G(P)$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.first-facts
   capability: apply

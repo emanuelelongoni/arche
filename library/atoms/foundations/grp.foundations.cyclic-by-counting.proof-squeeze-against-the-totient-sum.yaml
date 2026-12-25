@@ -20,25 +20,20 @@ source:
   last: 246
 cited_uses:
 - atom: grp.foundations.at-most-phi-elements-of-order-d
-  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
-    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
-    [[grp.foundations.roots-of-identity-among-powers]].'
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
+    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
 - atom: grp.foundations.cyclic-by-order-counts
-  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
-    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
-    [[grp.foundations.roots-of-identity-among-powers]].'
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
+    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
 - atom: grp.foundations.order-divides-group-order
-  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
-    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
-    [[grp.foundations.roots-of-identity-among-powers]].'
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
+    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
 - atom: grp.foundations.roots-of-identity-among-powers
-  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
-    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
-    [[grp.foundations.roots-of-identity-among-powers]].'
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
+    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
 - atom: grp.foundations.totient-sum
-  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
-    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
-    [[grp.foundations.roots-of-identity-among-powers]].'
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
+    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
 proves: grp.foundations.cyclic-by-counting
 scope_review: reconciled
 references:
@@ -51,10 +46,16 @@ references:
 - tech.squeeze-a-sum
 annotations:
   uses_note:
-  - '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
-    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
+  - '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and through
+    it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
   packaging:
   - Direct, as a cycle of implications. The techniques are [[tech.count-elements-by-order]] and [[tech.squeeze-a-sum]].
+techniques:
+- atom: tech.count-elements-by-order
+  citation: The $n$ elements are sorted by their order $d$. At most $\varphi(d)$ have order $d$, and the numbers
+    $\varphi(d)$ add up to exactly $n$, so an element of order $n$ must occur.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.roots-of-identity-among-powers
   capability: apply
@@ -65,3 +66,10 @@ requires:
 - atom: grp.foundations.cyclic-by-order-counts
   capability: apply
   reason: Deduce cyclicity once the termwise bounds hold for every divisor of the group order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CyclicByRootCounts.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CyclicByRootCounts.countingCriterion
+  scope: 'The equivalence of the four conditions for a finite group, by the cycle of implications of the prose.
+    The cited results are proved in the same file: the number of solutions in a cyclic group, the bound by the totient,
+    and the squeeze lemma. The remarks on fewer exponents are not part of this theorem; the bound at n/p and at
+    the full prime powers is certified with the other proof.'

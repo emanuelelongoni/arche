@@ -26,6 +26,12 @@ source:
   original: true
 references: []
 proves: nt.approx.pi
+techniques:
+- atom: tech.integer-between-zero-and-one
+  citation: If $\pi=\frac ab$, the integral of $\frac{x^n(a-bx)^n}{n!}\sin x$ from $0$ to $\pi$ is a whole number.
+    It is positive, but for large $n$ it is less than $1$.
+  distance: 1
+  span: whole
 requires:
 - atom: nt.approx.pi
   capability: read

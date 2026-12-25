@@ -428,7 +428,7 @@ Programs, and the sets out of their reach.
 ### Which ordinary mathematical questions admit no procedure?
 
 1. **Which sets of numbers can one equation describe?** 3 atoms.
-   - *Needs, traced:* [When does it repeat?](numbers.md#continued) · [What do rings of beads know about prime numbers?](groups.md#fixed-points) · [What can a theory of arithmetic not prove about itself?](#one-argument) · [What does a program not know about programs?](#one-argument)
+   - *Needs, traced:* [When does it repeat?](numbers.md#continued) · [What can a theory of arithmetic not prove about itself?](#one-argument) · [What does a program not know about programs?](#one-argument) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
 2. **What can a finite list of words hide?** 4 atoms.
    - *Needs, traced:* [What can a theory of arithmetic not prove about itself?](#one-argument) · [Which sets of numbers can one equation describe?](#undecidable-math)
 

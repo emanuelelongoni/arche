@@ -33,32 +33,25 @@ source:
 cited_uses:
 - atom: grp.cosets.dedekind-law
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 - atom: grp.order.join-of-subgroups
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 - atom: grp.order.lattice-inequalities
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 - atom: grp.order.modular-lattice
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 - atom: grp.order.order-isomorphism
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 - atom: grp.order.sublattice-and-homomorphism
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
 proves: grp.order.diamond-isomorphism
 scope_review: reconciled
 references:
@@ -71,9 +64,8 @@ references:
 - grp.order.sublattice-and-homomorphism
 annotations:
   uses_note:
-  - '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
-    [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
-    [[grp.cosets.product-formula]].'
+  - '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].'
   packaging:
   - 'Direct: two maps, each composite computed.'
 requires:
@@ -97,8 +89,16 @@ requires:
   reason: The two Dedekind identities undo the translations in the subgroup setting.
 - atom: grp.cosets.coset
   capability: apply
-  reason: The coset equality criterion proves that the interval correspondence also preserves indices
-    as cardinals.
+  reason: The coset equality criterion proves that the interval correspondence also preserves indices as cardinals.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: In a finite group it gives the index equality by cancellation of the common factor.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/DiamondIsomorphism.lean
+  declaration: Arche.Lessons.GroupProofs.Order.DiamondIsomorphism.diamond_isomorphism
+  scope: Statement 1 for every modular lattice, with the statement on covers, statement 2 for every group with the
+    index equality between cardinals, and the failure of statement 1 in the pentagon with the two intervals listed.
+    As in the prose, each composite is one use of the modular law or of Dedekind's law (cited, from Mathlib), and
+    the left cosets are matched by xK to xKN. The second derivation of the index equality for finite G by the product
+    formula is left out, since the coset bijection covers it, and so is the remark that the subgroup lattice need
+    not be modular, which is another atom.

@@ -37,11 +37,24 @@ annotations:
   - '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.check-on-generators
+  citation: The elements that commute with $x$ form a subgroup. It contains $S$, so it contains the whole subgroup
+    that $S$ generates.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Put the generated subgroup inside every subgroup containing the generators.
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Verify that the elements commuting with a fixed x form a subgroup by checking the identity,
-    products and inverses.
+  reason: Verify that the elements commuting with a fixed x form a subgroup by checking the identity, products and
+    inverses.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/GeneratorsAndIdentities.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.GeneratorsAndIdentities.check_on_generators
+  scope: Parts 1, 2 and 3 with every in particular, for arbitrary subsets of an arbitrary group. As in the prose,
+    the generated subgroup is an intersection, the elements commuting with x are checked to form a subgroup, and
+    part 3 applies part 2 twice. The pattern in the closing remark is part 1 applied to the subgroup of the elements
+    with the property; that its hypothesis cannot be dropped, a separate atom, is left out.

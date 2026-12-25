@@ -1,0 +1,46 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"One equation of degree four"'
+  claim: If fractions x, y, u, w, not all 0, satisfy 2y^2 = u^2 - 17w^2 and uw = x^2, then w is not 0 and X = x/w, Y = y/w satisfy 2Y^2 = X^4 - 17. Over
+    any field, a solution (x,y,z) other than zero of 2y^2 = x^4 - 17z^4 gives the solution (xz, y, x^2, z^2) of the pair, and it is not zero.
+  lean:
+    path: lean/Arche/Developments/OneSignTooMany/Claim1.lean
+    declaration: Arche.Developments.OneSignTooMany.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Every place says yes"'
+  claim: 'Let p be an odd prime other than 17, and let 2 not be a square modulo p. If -1 is not a square modulo p, then x^4 - 17 = 2y^2 has a solution in
+    Z_p. If -1 is a square modulo p: if 17 is not a square modulo p, then -17/2 is a square in Q_p; if 17 = d^2 in Q_p with d not a square, then d = 2e^2
+    for some e, and x = (1+i)e, y = 2ie^2 with i^2 = -1 satisfy x^4 - 17 = 2y^2.'
+  lean:
+    path: lean/Arche/Developments/OneSignTooMany/Claim2.lean
+    declaration: Arche.Developments.OneSignTooMany.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Without the symbol"'
+  claim: The equation 2y^2 = x^4 - 17z^4 has only the solution zero in the rational numbers.
+  lean:
+    path: lean/Arche/Developments/OneSignTooMany/Claim3.lean
+    declaration: Arche.Developments.OneSignTooMany.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Degree three"'
+  claim: Let p be a prime with p = 1 mod 3. Then at least one of 3, 5, 5/3, 15 is a third power in Q_p. If c^3 is 3, 5, 5/3 or 15, then (c,-1,-1), (-c,c,-1),
+    (c,0,-1) or (3c,5,-7) solves 3x^3 + 4y^3 + 5z^3 = 0.
+  lean:
+    path: lean/Arche/Developments/OneSignTooMany/Claim4.lean
+    declaration: Arche.Developments.OneSignTooMany.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '"More cheap tricks"'
+  claim: Let p, q be different primes with p = 1 mod 8, q = 1 mod 4 and q a square modulo p. Then (x^2-p)(x^2-q)(x^2-pq) = 0 has a solution in R and in
+    Q_l for every prime l, and none in Q. p = 17 and q = 13 is an example.
+  lean:
+    path: lean/Arche/Developments/OneSignTooMany/Claim5.lean
+    declaration: Arche.Developments.OneSignTooMany.Claim5.certificate
+    scope: To be written.
+    status: open

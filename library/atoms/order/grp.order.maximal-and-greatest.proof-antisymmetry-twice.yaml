@@ -42,5 +42,11 @@ requires:
   reason: Greatest and maximal elements satisfy the indicated inequalities, which reverse in the dual.
 - atom: grp.order.poset
   capability: apply
-  reason: Antisymmetry identifies elements that lie below each other, and totality makes each comparison
-    possible.
+  reason: Antisymmetry identifies elements that lie below each other, and totality makes each comparison possible.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/PosetTransport.lean
+  declaration: Arche.Lessons.GroupProofs.Order.PosetTransport.maximal_and_greatest
+  scope: All four statements for an arbitrary poset, with the definitions of greatest, least, maximal and minimal
+    written out. As in the prose, antisymmetry is applied to two greatest elements and to a greatest element and
+    anything above it, and the statements on least and minimal elements are those for the dual poset. The two closing
+    remarks that the converses of statement 2 fail, which belong to other pages, are left out.

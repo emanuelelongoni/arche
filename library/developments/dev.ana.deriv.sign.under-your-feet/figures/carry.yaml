@@ -1,0 +1,47 @@
+# One way from the points to the whole, by finding a point; another, by creeping. Every strut is a true dependence.
+alt: >-
+  At the top stand two statements. The first says that a slope that is nowhere negative means that the function never falls, the second that a bound for the speed bounds the way. The first rests on the mean value theorem, the second on creeping forward from the left end. Beside the first stands the statement that a slope skips no value, which rests on the mean value theorem and on the statement that continuous functions skip no value. The mean value theorem, creeping, and the statement on continuous functions all rest on the ground, a line without gaps.
+caption: 'The proof of Darboux''s theorem with chords is drawn. The bound for the speed has its own way up, without the mean value theorem. All ways begin with the line that has no gaps.'
+height: {wide: 520, narrow: 570}
+ground: {wide: 375, narrow: 410}
+rooms:
+  darboux:
+    text: 'A slope skips<br>no value'
+    wide: [16, 80, 25, 100]
+    narrow: [17, 84, 31, 112]
+    tone: goal
+  sign:
+    text: 'The sign on a<br>whole interval'
+    wide: [48, 80, 26, 100]
+    narrow: [50, 84, 31, 112]
+    tone: goal
+  speed:
+    text: 'The speed<br>bounds the way'
+    wide: [83, 80, 27, 100]
+    narrow: [83, 84, 31, 112]
+    tone: goal
+  between:
+    text: 'A continuous<br>function skips<br>no value'
+    wide: [16, 258, 25, 110]
+    narrow: [17, 280, 31, 124]
+  mean:
+    text: 'The mean<br>value theorem'
+    wide: [49, 258, 26, 96]
+    narrow: [50, 280, 31, 108]
+  creep:
+    text: 'Creep forward:<br>a little farther'
+    wide: [83, 258, 27, 96]
+    narrow: [83, 280, 32, 108]
+  line:
+    text: 'A line without gaps'
+    wide: [50, 460, 60, 96]
+    narrow: [50, 504, 74, 108]
+    tone: ground
+struts:
+  - [line, between, 14, 0]
+  - [line, mean, 14, 0]
+  - [line, creep, 14, 0]
+  - [between, darboux, 14, 0]
+  - [mean, darboux, 14, 0]
+  - [mean, sign, 14, 0]
+  - [creep, speed, 14, 0]

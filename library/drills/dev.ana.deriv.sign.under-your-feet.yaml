@@ -1,0 +1,204 @@
+owner: dev.ana.deriv.sign.under-your-feet
+piles:
+- name: sign
+  title: On the whole interval
+  show: 3
+  place: after "needs no slope at all"
+  note: '*Turn the question into one about a slope.* If two things are compared, which function should be $0$, or nowhere
+    negative? And look at the set on which the function lives. Is it one interval, and do you know the slope at every point
+    inside?'
+  items:
+  - id: dev.ana.deriv.sign.under-your-feet/must-be-constant
+    marks: {purpose: where-does-level-mean-constant, capability: recognise, about: [ana.deriv.sign], needs: [], world: numbers,
+      load: 2, belief: Slope zero always means constant.}
+    form: choice
+    many: true
+    question: A function has the slope $0$ at every point of the set on which it is defined. For which sets of real numbers
+      does it follow that the function is constant?
+    options:
+    - all $x \ne 0$
+    - all $x$
+    - all fractions between $0$ and $2$
+    - all $x$ with $5 < x < 6$
+    notes:
+    - Look at the two sides of $0$.
+    - ''
+    - Where could a jump hide?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: On an interval it follows, and the whole line is one. On the numbers different from $0$ one can take $0$
+      on the left and $1$ on the right. Among the fractions one can take $0$ if $x^2 < 2$ and $1$ if $x^2 > 2$, for the
+      fractions between $0$ and $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.must_be_constant
+      scope: To be written.
+  - id: dev.ana.deriv.sign.under-your-feet/largest-gap
+    marks: {purpose: prove-an-inequality-by-slopes, capability: apply, about: [ana.deriv.sign], needs: [], world: numbers,
+      load: 2, belief: Where the slope is zero one has found the answer without looking at the sign.}
+    form: numbers
+    question: For $x > 0$ look at $d(x) = x - \ln x$, where $\ln x$ has the slope $\frac1x$. At which $x$ is $d(x)$ smallest,
+      and what is its value there?
+    rows:
+    - the place $x$
+    - the value $d(x)$
+    answer:
+    - 1
+    - 1
+    explanation: The slope is $1 - \frac1x$. It is negative for $x < 1$ and positive for $x > 1$. So $d$ falls until $1$
+      and rises from there, and its smallest value is $d(1) = 1 - 0 = 1$. So $\ln x \le x - 1$ for all $x > 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.largest_gap
+      scope: To be written.
+  - id: dev.ana.deriv.sign.under-your-feet/which-bend-upwards
+    marks: {purpose: recognise-convex, capability: recognise, about: [ana.deriv.convex], needs: [], world: numbers, load: 2,
+      belief: A function that always rises bends upwards.}
+    form: choice
+    many: true
+    question: Which of these functions are convex on the whole line, that is, no chord lies below the graph at any place
+      between its ends?
+    options:
+    - $x^4$
+    - $x^3$
+    - $x^2 + \sin x$
+    - $\sin x$
+    notes:
+    - ''
+    - Look at the slope for negative $x$.
+    - What is the slope of the slope?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: The slope of $x^4$ is $4x^3$ and never falls. The slope of $x^2 + \sin x$ is $2x + \cos x$, and its slope
+      $2 - \sin x$ is positive. For $x^3$ the slope $3x^2$ falls until $0$. The slope of $\sin x$ is $\cos x$ and goes up
+      and down.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.which_bend_upwards
+      scope: To be written.
+- name: point
+  title: At one point
+  show: 3
+  place: after "and they are slopes of $f$"
+  note: '*What does the hypothesis compare?* A slope at one point compares the values near by with the value at this point,
+    and with nothing else. A slope at every point of an interval says much more. Keep the two apart.'
+  items:
+  - id: dev.ana.deriv.sign.under-your-feet/positive-at-zero
+    marks: {purpose: what-one-slope-says, capability: recognise, about: [ana.deriv.sign], needs: [], world: numbers, load: 3,
+      belief: A positive slope at a point means that the function rises around it.}
+    form: choice
+    many: true
+    question: A function $f$ on the line has a slope at every point, $f(0) = 0$ and $f'(0) = 1$. What is certain?
+    options:
+    - There is $\delta > 0$ with $f(x) > 0$ for $0 < x < \delta$.
+    - There is $\delta > 0$ such that $f$ rises for $0 \le x < \delta$.
+    - There is $\delta > 0$ with $f'(x) > 0$ for $0 < x < \delta$.
+    - There is $\delta > 0$ with $f(x) > \frac x2$ for $0 < x < \delta$.
+    notes:
+    - ''
+    - Does the slope at $0$ compare two points on the right?
+    - Need the slope be continuous?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Near $0$ the quotient $\frac{f(x)}x$ is close to $1$, so $f(x) > 0$ for small $x > 0$, and even $f(x) >
+      \frac x2$. But the function need not rise on any interval around $0$. An example is $x + 2x^2\sin\frac1x$. The slopes
+      near $0$ need not be close to $1$, nor positive.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.positive_at_zero
+      scope: To be written.
+  - id: dev.ana.deriv.sign.under-your-feet/which-can-be-slopes
+    marks: {purpose: can-this-be-a-slope, capability: recognise, about: [ana.deriv.darboux], needs: [], world: numbers,
+      load: 3, belief: Only continuous functions are slopes.}
+    form: choice
+    many: true
+    question: Which of these functions on the line are the slope of some function at every point?
+    options:
+    - $0$ for $x < 0$, and $1$ for $x \ge 0$
+    - $|x|$
+    - $2x\sin\frac1x - \cos\frac1x$ for $x \ne 0$, and $0$ at $0$
+    - $1$ at $0$, and $0$ elsewhere
+    notes:
+    - Which values are skipped?
+    - Try $\frac12x|x|$.
+    - Which function has this slope for $x \ne 0$?
+    - Which values are skipped?
+    answer:
+    - 1
+    - 2
+    explanation: A slope skips no value on an interval. The first jumps from $0$ to $1$, and the last takes the value $1$
+      only at $0$ and is $0$ elsewhere. So they skip the values between. The second is continuous, and it is the slope of
+      $\frac12x|x|$. The third is the slope of $x^2\sin\frac1x$ with the value $0$ at $0$. It is not continuous, but this
+      does not matter.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.which_can_be_slopes
+      scope: To be written.
+  - id: dev.ana.deriv.sign.under-your-feet/never-zero
+    marks: {purpose: one-sign-everywhere, capability: explain, about: [ana.deriv.darboux, ana.deriv.sign], needs: [], world: numbers,
+      load: 3, belief: One must also know that the slope is continuous.}
+    form: yesno
+    question: A function on an interval has a slope at every point, and the slope is never $0$. Must the function rise on
+      the whole interval or fall on the whole interval?
+    answer: true
+    explanation: If the slope were positive at one point and negative at another, it would be $0$ at a point between them,
+      since a slope skips no value. So it has one sign everywhere, and the function rises or falls on the whole interval.
+      It is not needed that the slope is continuous.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.never_zero
+      scope: To be written.
+- name: speed
+  title: Bounds for the way
+  show: 2
+  place: after "On a line without gaps there is none"
+  note: '*What do you know about the size of the slope, and on how long a way?* A bound for the size of all velocities gives
+    a bound for the distance between two positions. It does not say in which direction the point has gone.'
+  items:
+  - id: dev.ana.deriv.sign.under-your-feet/how-far-from-home
+    marks: {purpose: bound-the-way, capability: apply, about: [ana.deriv.mean-inequality], needs: [], world: motions, load: 2,
+      belief: For a curved way one cannot say anything.}
+    form: numbers
+    question: A drone flies in space. Its speed is at most $3$ metres a second during the first $10$ seconds and at most
+      $5$ during the next $4$. How many metres can it be away from its start at most after $10$ seconds, and after $14$?
+    rows:
+    - after $10$ seconds
+    - after $14$ seconds
+    answer:
+    - 30
+    - 50
+    explanation: The distance between two positions is at most the bound for the speed times the time. After $10$ seconds
+      this is $30$. In the next $4$ seconds at most $20$ are added. If it flies straight on with the largest speed allowed,
+      it is as far as that. (A real drone cannot change its speed at once, but it can come as close to these numbers as
+      one likes.)
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.how_far_from_home
+      scope: To be written.
+  - id: dev.ana.deriv.sign.under-your-feet/back-home
+    marks: {purpose: no-mean-value-for-arrows, capability: explain, about: [ana.deriv.mean-inequality], needs: [], world: motions,
+      load: 1, belief: Who comes back must have stood still.}
+    form: yesno
+    question: A point moves in the plane, with a velocity at every moment, and comes back to its start. Must there be a
+      moment between at which its velocity is $0$?
+    answer: false
+    explanation: Go once round a circle with constant speed. Each of the two coordinates has a moment at which its slope
+      is $0$, but these are different moments. On a line the answer would be yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/UnderYourFeet.lean
+      declaration: Arche.Drills.Items.UnderYourFeet.back_home
+      scope: To be written.

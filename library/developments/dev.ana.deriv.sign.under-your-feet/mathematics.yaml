@@ -1,0 +1,116 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''A path with a hole that nobody sees'''
+  claim: >
+    Among the fractions between 0 and 2 let f(x) = 0 if x^2 < 2 and 1 if x^2 > 2. No fraction has x^2 = 2. Around every
+    fraction x of the domain f is constant on the fractions near x, so f is continuous and has the slope 0 at x (as a limit
+    over fractions). f(0) = 0 and f(2) = 1.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim1.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''A path with a hole that nobody sees'', two pieces and x^3'
+  claim: >
+    A function on a set of two disjoint intervals can have the slope 0 at every point and two values. x^3 rises strictly
+    on the line, and its slope at 0 is 0.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim2.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Three things for nothing'''
+  claim: >
+    If f' = f on the line, then f(x) = c e^x with c = f(0). e^x >= 1 + x for every real x, with equality only at 0: the
+    slope of e^x - 1 - x is positive for x > 0 and negative for x < 0.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim3.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''One point alone'', the wobble'
+  claim: >
+    f(x) = x + 2x^2 sin(1/x), f(0) = 0: |f(x) - x| <= 2x^2, f'(0) = 1, for x != 0 f'(x) = 1 + 4x sin(1/x) - 2 cos(1/x),
+    f'(1/(2 pi n)) = -1 for n >= 1, f' is not continuous at 0, f rises on no interval around 0; f' takes, as close to 0
+    as one likes, values as close to -1 and to 3 as one likes, and near 0 it stays in [-1 - eps, 3 + eps].
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim4.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''One point alone'', a positive slope at one point'
+  claim: >
+    If f'(0) > 0, then f(h) > f(0) for small h > 0 and f(h) < f(0) for small h < 0.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim5.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''One point alone'', turn the chord'
+  claim: >
+    For f with a slope at every point of [a, b], the slope of the chord from a to x, with the value f'(a) at a, is continuous
+    on [a, b], and the slope of the chord from x to b, with the value f'(b) at b, too. They agree when x = b in the first
+    and x = a in the second. So every c between f'(a) and f'(b) is a value of one of the two, and each value is a slope
+    of f at some point of [a, b].
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim6.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''One point alone'', tilt the ground'
+  claim: >
+    If f'(a) < c < f'(b), then g(x) = f(x) - c x takes values smaller than g(a) just right of a and smaller than g(b) just
+    left of b, its least value on [a, b] is taken inside, and there f' = c.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim7.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: '''Without up and down'', creeping'
+  claim: >
+    In a real normed space let f be continuous on [a, b] with velocities of length at most M inside, eps > 0. The least
+    upper bound t of the good times (all s in [a, t] satisfy |f(s) - f(a)| <= (M + eps)(s - a) + eps) is good and equals
+    b.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim8.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim8.certificate
+    scope: To be written.
+    status: open
+- id: m9
+  place: Exercise 'Zero by zero'
+  claim: >
+    With the hypotheses of the exercise g(x) != 0 for 0 < x <= b and f(x)/g(x) tends to L. (e^x - 1 - x)/x^2 tends to 1/2
+    for x to 0 from the right. For f = x^2 sin(1/x), g = x: f/g tends to 0 and f'/g' has no limit.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim9.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim9.certificate
+    scope: To be written.
+    status: open
+- id: m10
+  place: Problem 'Two laws'
+  claim: >
+    The functions on the line with f' = 2x f are exactly c e^(x^2). If s' = c, c' = -s, s(0) = 0, c(0) = 1, then s^2 + c^2
+    = 1 and s = sin, c = cos.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim10.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim10.certificate
+    scope: To be written.
+    status: open
+- id: m11
+  place: Problem 'The shortest time'
+  claim: >
+    Let v be continuous on [0, T], with slopes of size at most 1 inside, v(0) = v(T) = 0, and w with w' = v, w(0) = 0, w(T)
+    = 1. Then v(t) <= t, w(t) <= t^2/2, 1 - w(T - t) <= t^2/2, T >= 2, and T = 2 is impossible if v has a slope at every
+    inner moment. For every T > 2 there is such a journey.
+  lean:
+    path: lean/Arche/Developments/UnderYourFeet/Claim11.lean
+    declaration: Arche.Developments.UnderYourFeet.Claim11.certificate
+    scope: To be written.
+    status: open

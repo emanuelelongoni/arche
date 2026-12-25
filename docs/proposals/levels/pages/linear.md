@@ -520,7 +520,7 @@ An operator can be put into a polynomial, and in finite dimension some nonzero p
    - *Leads to* [How do the factors of a polynomial split a space?](#canonical): Different irreducible factors cut the space into pieces.
    - *Leads to* [Why are the units modulo a prime cyclic?](groups.md#cyclic): The powers of an invertible matrix over a finite field form a cyclic group, and the problem of this page bounds its order.
    - *For the writer:* The picture shows the $n+1$ equations between coefficients, one below the other, with the terms that cancel joined by lines. The page mentions the proof over the complex numbers by triangular matrices, which was met with the triangles. Problem x.lin.annihilate.finite-field belongs here.
-3. **What do the powers of a nilpotent matrix show?** 3 atoms.
+3. **What do the powers of a nilpotent matrix show?** **Exists:** `dev.lin.annihilate.nilpotent.hundredth-power`. 3 atoms.
    - *Answer:* Nilpotent means that some power is zero. Then the power $n$ is already zero, the characteristic polynomial is $t^n$, and zero is the only eigenvalue if the space is not zero. In characteristic zero the traces of the first $n$ powers are zero only for nilpotent matrices. The trace also shows that no two matrices of size at least 1 have $AB-BA=I$ in characteristic zero, while differentiation and multiplication by $x$ satisfy this equation in infinite dimension.
    - *Opening:* A matrix of size 2 has its hundredth power equal to zero. Must its square be zero? And what if its entries are remainders modulo 4?
    - *Afterwards the reader can* decide whether a matrix is nilpotent, by its characteristic polynomial or by traces

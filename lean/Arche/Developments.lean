@@ -75,6 +75,12 @@ import Arche.Developments.FromWhatYouKnow.Claim4
 import Arche.Developments.FromWhatYouKnow.Claim5
 import Arche.Developments.FromWhatYouKnow.Claim6
 import Arche.Developments.FromWhatYouKnow.Claim7
+import Arche.Developments.HundredthPower.Claim1
+import Arche.Developments.HundredthPower.Claim2
+import Arche.Developments.HundredthPower.Claim3
+import Arche.Developments.HundredthPower.Claim4
+import Arche.Developments.HundredthPower.Claim5
+import Arche.Developments.HundredthPower.Claim6
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03

@@ -67,3 +67,6 @@ import Arche.Drills.Items.ThreeTheorems
 import Arche.Drills.Items.WhatToCheck
 import Arche.Drills.Items.WhatYouCanReach
 import Arche.Drills.Items.JustBeforeEverything
+import Arche.Drills.Items.HiddenNames
+import Arche.Drills.Items.TwoSides
+import Arche.Drills.Items.WhichSurvive

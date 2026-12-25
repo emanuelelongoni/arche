@@ -16,12 +16,14 @@ says: |-
   *Every* root of $m$ in $\Omega$ belongs to exactly one $\tau$.
 
   So there are as many of these homomorphisms as $m$ has different roots in $\Omega$, and at most $[K(a) : K]$.
-needs: 'A *homomorphism* of fields respects sums and products and sends $1$ to $1$. It sends different elements to different elements. The
+needs: 'A *homomorphism* of fields respects sums and products and sends $1$ to $1$. It sends different elements to different elements, and is therefore
+  also called an *embedding*. The
   [minimal polynomial](/atom/fld.extensions.minimal-polynomial) $m$ of $a$ over $K$ divides each polynomial over $K$ that vanishes at $a$, and every element of $K(a)$ is $f(a)$
-  for some polynomial $f$ over $K$.'
+  for some polynomial $f$ over $K$. The degree of $m$ is $[K(a):K]$, and a polynomial of degree $n$ has at most $n$ roots in a field.'
 techniques:
   - name: Follow the generator
-    says: 'To know a homomorphism from $K(a)$, ask only where $a$ goes. To build one, choose a root. Nothing else has to be checked.'
+    says: 'To know a homomorphism from $K(a)$ that leaves $K$ in its place, ask only where $a$ goes. To build one, choose a root of the
+      minimal polynomial. Nothing else has to be checked.'
   - name: Exchange the root
     says: 'If an equation with coefficients in $K$ is true for $a$, it is true for each other root of the minimal polynomial. So from one
       calculation one gets several.'
@@ -31,13 +33,14 @@ neighbours:
   same:
     items:
       - name: Homomorphisms from the ring of polynomials
-        says: 'From $K[X]$ there is one homomorphism for each element $b$ of $\Omega$, namely $f \mapsto f(b)$. It makes sense on $K(a)$ exactly when it sends
+        says: 'For each element $b$ of $\Omega$ there is one homomorphism from $K[X]$ to $\Omega$ that leaves $K$ in its place and sends $X$ to $b$,
+          namely $f \mapsto f(b)$. It makes sense on $K(a)$ exactly when it sends
           $m$ to $0$.'
   stronger:
     items:
       - atom: fld.embeddings.count
         name: Several generators
-        says: 'For a finite extension $L$ of $K$ there are at most $[L:K]$ homomorphisms, chosen one generator after the other.'
+        says: 'For a finite extension $L$ of $K$ there are at most $[L:K]$ homomorphisms that leave $K$ in its place, chosen one generator after the other.'
       - atom: fld.embeddings.extend
         name: When there is at least one
         says: 'If the polynomials of the generators fall into factors of degree $1$ over $\Omega$, there is always a next choice.'
@@ -46,8 +49,8 @@ neighbours:
       - atom: grp.free.universal-property
         name: Maps out of a group with generators
         how: only alike
-        says: 'A homomorphism is known by the images of the generators, and these must satisfy the equations between the generators. Here
-          there is one generator and one equation, $m(a) = 0$.'
+        says: 'A homomorphism is known by the images of the generators, and if there are no equations between the generators, the images are free. Here
+          there is one generator, and one equation that its image has to satisfy, $m(a) = 0$.'
   confused:
     items:
       - atom: fld.embeddings.false-count
@@ -55,8 +58,7 @@ neighbours:
         says: 'Only if $m$ has as many different roots in $\Omega$ as its degree says. Some may be missing in $\Omega$. In characteristic $p$ several may
           coincide.'
       - name: A homomorphism respects the order
-        says: 'False. $\sqrt2 \mapsto -\sqrt2$ sends a positive number to a negative one. What is said with sums and products over $K$ is kept, and
-          “positive” is not said in this way here.'
+        says: 'False. $\sqrt2 \mapsto -\sqrt2$ sends a positive number to a negative one. Equations with coefficients in $K$ are kept, and “positive” is not an equation.'
   next:
     items:
       - atom: fld.embeddings.separable
@@ -64,10 +66,11 @@ neighbours:
         says: 'Those whose minimal polynomial has no repeated roots.'
       - atom: fld.embeddings.normal
         name: Normal extensions
-        says: 'When every choice of a root leads to the same field.'
+        says: 'When in every $\Omega$ all choices lead to the same subfield.'
       - atom: fld.symmetry.torsor
         name: Galois extensions
-        says: 'When the choices are exchanged by the symmetries of the field.'
+        says: 'When there are, in a field $\Omega$ that is large enough, as many choices as the degree says, and the symmetries of the field lead from each
+          to each.'
 ---
 
 ## A calculator with a wrong sign
@@ -78,7 +81,7 @@ $$(p, q) \cdot (r, s) = (pr + 2qs, \; ps + qr) .$$
 
 Only at the end it shows a decimal number. For that it has to know what $(0, 1)$ is, and there somebody has typed $-1.41421\dots$ in place of $1.41421\dots$ When will it be noticed?
 
-Not from the sums and products. The pair $(0, 1) \cdot (0, 1)$ is $(2, 0)$, and the square of $-1.41421\dots$ is $2$ as well. The rule for multiplication uses only that the square of the new number is $2$. Whatever one calculates with sums, products and quotients, the displayed results fit together. This calculator does not calculate wrongly. It shows *another true picture* of the same field.
+Not from the sums and products. The pair $(0, 1) \cdot (0, 1)$ is $(2, 0)$, and the square of $-1.41421\dots$ is $2$ as well. The rule for multiplication uses only that the square of the new number is $2$. Whatever one calculates with sums, products and quotients, the displayed results fit together. This calculator does not calculate wrongly. Only somebody who compares sizes will wonder that $\sqrt2$ is shown as a negative number. The calculator shows *another true picture* of the same field.
 
 How many such pictures are there? For $(0, 1)$ one may type any number whose square is $2$. There are two.
 
@@ -86,10 +89,12 @@ Now take a calculator for the numbers $p + qa + ra^2$ with $a^3 = 2$. On a displ
 
 :::note
 ![three-places]
-*Three places for one element.* The three complex numbers with the cube $2$. Only one of them is real.
+*Three places for one element.* The three complex numbers with the cube $2$, on a circle around $0$. The line is the real line, and only one of them lies on it.
 :::
 
-| The field | over | into | the roots to choose from | homomorphisms |
+Let $\omega = e^{2\pi i/3}$. The last column counts the homomorphisms.
+
+| The field | over | into | the roots to choose from | how many |
 | --- | --- | --- | --- | --- |
 | $\mathbb{Q}(\sqrt2)$ | $\mathbb{Q}$ | $\mathbb{R}$ | $\sqrt2, -\sqrt2$ | $2$ |
 | $\mathbb{Q}(\sqrt[3]2)$ | $\mathbb{Q}$ | $\mathbb{R}$ | $\sqrt[3]2$ | $1$ |
@@ -97,8 +102,6 @@ Now take a calculator for the numbers $p + qa + ra^2$ with $a^3 = 2$. On a displ
 | $\mathbb{Q}(\sqrt2)$ | $\mathbb{Q}$ | $\mathbb{Q}(\sqrt3)$ | none | $0$ |
 | $\mathbb{C} = \mathbb{R}(i)$ | $\mathbb{R}$ | $\mathbb{C}$ | $i, -i$ | $2$ |
 | a field with $4$ elements | $\mathbb{F}_2$ | itself | the two roots of $X^2 + X + 1$ | $2$ |
-
-Here $\omega = e^{2\pi i/3}$.
 
 ::drills count
 
@@ -123,12 +126,12 @@ The third part is where the *minimal* polynomial is needed. Take $a = \omega$. I
 :::pause
 What are the homomorphisms from the field $\mathbb{Q}(\sqrt[3]2)$ to itself?
 +++
-They send $1$ to $1$, so they leave each rational number in its place. The element $\sqrt[3]2$ goes to a root of $X^3 - 2$ in $\mathbb{Q}(\sqrt[3]2)$. This field consists of real numbers, so there is only one root. So there is only one homomorphism, and it changes nothing. The field has degree $3$ and no symmetry.
+They send $1$ to $1$, so they leave each rational number in its place. The element $\sqrt[3]2$ goes to a root of $X^3 - 2$ in $\mathbb{Q}(\sqrt[3]2)$. This field consists of real numbers, so there is only one root. So there is only one homomorphism, and it changes nothing. The field has degree $3$ and no symmetry but the identity.
 :::
 
 ## What it gives
 
-Whatever is true for $1 + \sqrt2$ and can be said with rational numbers, sums and products, is true for $1 - \sqrt2$. If $(1 + \sqrt2)^{10} = p + q\sqrt2$ with rational $p$ and $q$, then $(1 - \sqrt2)^{10} = p - q\sqrt2$, without a new calculation. This has a curious consequence.
+Every polynomial equation with rational coefficients that is true for $1 + \sqrt2$ is true for $1 - \sqrt2$. If $(1 + \sqrt2)^{10} = p + q\sqrt2$ with rational $p$ and $q$, then $(1 - \sqrt2)^{10} = p - q\sqrt2$, without a new calculation. This has a curious consequence.
 
 :::claim nearly-whole | Powers that are nearly whole numbers
 For each $n \ge 0$ the number $(1 + \sqrt2)^n + (1 - \sqrt2)^n$ is an integer. For $n \ge 1$ it is the integer nearest to $(1 + \sqrt2)^n$.
@@ -156,11 +159,11 @@ Let $\sigma : K \to \Omega$ be a homomorphism of fields, and let $m^\sigma$ be t
 The proof is the same, with $\tau(f(a)) = f^\sigma(\tau(a))$ in place of $\tau(f(a)) = f(\tau(a))$. If $f - g = mh$, then $f^\sigma - g^\sigma = m^\sigma h^\sigma$.
 :::
 
-For example, let $K = \mathbb{Q}(\sqrt2)$ and $a = \sqrt[4]2$. Over $K$ its minimal polynomial is $X^2 - \sqrt2$. If $\sigma$ leaves $\sqrt2$ as it is, there are two real roots to choose from. If $\sigma$ sends $\sqrt2$ to $-\sqrt2$, the polynomial becomes $X^2 + \sqrt2$, and this has no real root. The first choice may lead to a dead end. Into $\mathbb{C}$ there is none.
+For example, let $K = \mathbb{Q}(\sqrt2)$ and $a = \sqrt[4]2$. Over $K$ its minimal polynomial is $X^2 - \sqrt2$. Let $\Omega = \mathbb{R}$. If $\sigma$ leaves $\sqrt2$ as it is, there are two real roots to choose from. If $\sigma$ sends $\sqrt2$ to $-\sqrt2$, the polynomial becomes $X^2 + \sqrt2$, and this has no real root. So the first choice may lead to a dead end. For $\Omega = \mathbb{C}$ this does not happen: both polynomials have two roots.
 
 | What if … | What one gets |
 | --- | --- |
-| $a$ is algebraic, and one takes a longer polynomial that vanishes at $a$ | Every $\tau(a)$ is a root of it. But not every root is a $\tau(a)$. |
+| $a$ is algebraic, and one takes a longer polynomial that vanishes at $a$ | Every $\tau(a)$ is a root of it. But a root of it need not be a $\tau(a)$. |
 | $a$ satisfies no equation over $K$ | Then $a$ can be sent to any element of $\Omega$ that satisfies none either, and to no other. |
 | $\tau$ need not leave $K$ in its place | One first chooses what happens to $K$, and then a root of the carried polynomial. |
 | $m$ has repeated roots | They count once. In characteristic $p$ it can happen that there is a single homomorphism, though the degree is $p$. |
@@ -184,5 +187,7 @@ Where would $\sqrt2$ go?
 +++
 An isomorphism sends $1$ to $1$ and so leaves every rational number in its place. So it would send $\sqrt2$ to a number $x + y\sqrt3$ with rational $x, y$ and $(x + y\sqrt3)^2 = 2$. Then $x^2 + 3y^2 = 2$ and $2xy = 0$, since $1$ and $\sqrt3$ are independent over $\mathbb{Q}$. If $y = 0$, then $x^2 = 2$. If $x = 0$, then $3y^2 = 2$, so $(3y)^2 = 6$. Neither $2$ nor $6$ is the square of a rational number.
 :::
+
+For the next problem: an extension is [normal](/atom/fld.embeddings.normal) if every irreducible polynomial over the lower field that has a root in the upper one falls into factors of degree $1$ there. The [normal closure](/atom/fld.embeddings.normal-closure) is the smallest larger field that is normal.
 
 ::problem x.fld.embeddings.fourth-root

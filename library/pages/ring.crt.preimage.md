@@ -19,7 +19,7 @@ says: |-
 needs: 'Remainders of integers. For the general statement: ideals, and the quotient ring $R/I$. $I + J$ consists of all sums $i + j$ with
   $i \in I$ and $j \in J$. An ideal is two-sided, if nothing else is said.'
 techniques:
-  - name: Build one switch for each condition
+  - name: Build one handle for each condition
     says: 'Look for an element that is $1$ for the first condition and $0$ for the second, and for one that does the opposite. All other
       solutions are put together from these two.'
   - name: Solve modulo each part
@@ -40,10 +40,10 @@ neighbours:
     items:
       - atom: ring.crt.bezout-formula
         name: The formula for whole numbers
-        says: 'One switch for each modulus, found with the algorithm of Euclid.'
+        says: 'One handle for each modulus, found with the algorithm of Euclid.'
       - atom: ring.interpolation.crt
         name: Polynomials with prescribed values
-        says: 'That $f$ has the value $r$ at $c$ is a condition on its remainder modulo $X - c$. The switches are the polynomials of Lagrange.'
+        says: 'That $f$ has the value $r$ at $c$ is a condition on its remainder modulo $X - c$. The handles are the polynomials of Lagrange.'
   elsewhere:
     items:
       - atom: cat.products.binary
@@ -64,7 +64,8 @@ neighbours:
         says: 'For commutative rings one can write the product of the ideals in place of the intersection.'
       - atom: ring.split.product
         name: How a ring falls apart
-        says: 'The classes of $a$ and $b$ are equal to their own squares. Such elements show that a ring is a product.'
+        says: 'In $R/(I \cap J)$ the classes of $a$ and $b$ are equal to their own squares and commute with every element. An element $e$
+          of this kind splits a ring into two factors, one for $e$ and one for $1 - e$.'
 ---
 
 ## A trick with two numbers
@@ -99,7 +100,7 @@ And why can there be only one number? If two numbers have the same remainders, t
 | a $2 \times 2$ matrix | its first and its second column | $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ |
 | an integer | the remainders modulo $8$ and $12$ | there are none |
 
-In the fourth line the order matters: $x = rb + sa$, with the handles on the right. For the last line, a number that leaves $1$ modulo $8$ is odd, and a number that $12$ divides is even.
+In the fourth line the order matters: $x = rb + sa$, with the handles on the right, where $b$ is the first handle and $a$ the second. There the matrices whose first column is zero are only a left ideal. The first statement needs no more. For the last line, a number that leaves $1$ modulo $8$ is odd, and a number that $12$ divides is even.
 
 ::drills occur
 
@@ -117,14 +118,14 @@ If $b$ is as in 2, then $a = 1 - b$ is the other handle, and $x = rb + sa$ is as
 *From 1 to 2.* Write $1 = a + b$ with $a \in I$ and $b \in J$. Then $b - 1 = -a \in I$.
 
 *From 2 to 3.* Put $a = 1 - b$. Then $a \in I$ and $a - 1 = -b \in J$. For $x = rb + sa$
-$$x - r = r(b - 1) + sa \in I, \qquad x - s = rb + s(a - 1) \in J .$$
+$$\begin{aligned} x - r &= r(b - 1) + sa \in I, \\ x - s &= rb + s(a - 1) \in J . \end{aligned}$$
 
 *From 3 to 1.* Take $r = 1$ and $s = 0$. There is $x$ with $x - 1 \in I$ and $x \in J$. So $1 = -(x - 1) + x$ lies in $I + J$, and with it every element $r = r \cdot 1$.
 :::
 
 So it is enough to solve *one* case, the pair $(1, 0)$. All others follow from it.
 
-How does one find the handles for two integers $m$ and $n$? With the algorithm of Euclid. It gives $u$ and $v$ with $um + vn = 1$, if $m$ and $n$ are coprime. Then $a = um$ and $b = vn$. For $3$ and $5$ one may take $2 \cdot 3 + (-1) \cdot 5 = 1$. That gives $a = 6$ and $b = -5$, and $-5$ and $10$ are the same modulo $15$.
+How does one find the handles for two integers $m$ and $n$? With the algorithm of Euclid. It gives $u$ and $v$ with $um + vn = 1$, if $m$ and $n$ are coprime. Then $a = um$ and $b = vn$. For $3$ and $5$ one may take $2 \cdot 3 + (-1) \cdot 5 = 1$. That gives $a = 6$ and $b = -5$, and $-5$ and $10$ are the same modulo $15$. The same equation shows why the two remainders together determine the one modulo $mn$: if $m$ and $n$ divide $z$, then $mn$ divides $umz + vnz = z$.
 
 :::pause
 Find an integer that leaves the remainder $4$ on division by $7$ and $2$ on division by $9$.
@@ -134,7 +135,7 @@ From $4 \cdot 7 - 3 \cdot 9 = 1$ one gets the handles $a = 28$, which is $0$ mod
 
 ## Calculating in two columns
 
-The second statement says more than that the pairs can be prescribed. One may also *calculate* with the pairs. What is $7 \cdot 8$ modulo $15$? Modulo $3$ it is $1 \cdot 2 = 2$, modulo $5$ it is $2 \cdot 3 = 6$, so $1$. The pair $(2, 1)$ belongs to $11$. And $56 = 3 \cdot 15 + 11$.
+The second statement says more than that the pairs can be prescribed. One may also *calculate* with the pairs, because remainders respect sums and products. (The proof in full is at the end of the page.) What is $7 \cdot 8$ modulo $15$? Modulo $3$ it is $1 \cdot 2 = 2$, modulo $5$ it is $2 \cdot 3 = 6$, so $1$. The pair $(2, 1)$ belongs to $11$. And $56 = 3 \cdot 15 + 11$.
 
 This helps where a direct calculation is long. It also helps to find all solutions of an equation.
 
@@ -166,8 +167,8 @@ For $8$ and $12$ the sums of multiples are the multiples of $4$. So $r$ and $s$ 
 
 | What if … | What one gets |
 | --- | --- |
-| $I + J$ is not $R$ | Not every pair occurs, but those with $r - s \in I + J$. |
-| $I$ and $J$ are only left ideals | The first statement remains true. The second has no meaning, since $R/I$ need not be a ring. |
+| $I + J$ is not $R$ | Exactly the pairs with $r - s \in I + J$ occur, and these are not all. |
+| $I$ and $J$ are only left ideals | The first statement remains true. In the second, $R/I$ need not be a ring, so one cannot speak of an isomorphism of rings. |
 | there are three moduli without a common divisor of all three | Too little. No integer leaves $0$ modulo $6$ and $1$ modulo $10$, although no prime divides $6$, $10$ and $15$. |
 | infinitely many remainders are prescribed, one for each prime | In general there is no such integer, although each finite number of these conditions can be fulfilled. |
 
@@ -194,11 +195,13 @@ Show that there are three consecutive positive integers, each divisible by the s
 +++ hint
 Which square should divide the first number, which the second?
 +++ hint
-If $9$ is to divide $x + 1$, what is the remainder of $x$ modulo $9$?
+If $9$ is to divide $x + 2$, what is the remainder of $x$ modulo $9$?
 +++
 Let $n \ge 1$, and let $p_1, \dots, p_n$ be different primes. We want $p_i^2$ to divide $x + i$. So $x$ must be $-i$ modulo $p_i^2$, for $i = 1, \dots, n$. Any two of the squares are coprime. So the theorem, used step by step, gives such an integer $x$: a number that is coprime to $p_1^2, \dots, p_{i}^2$ is coprime to their product. One may add multiples of $p_1^2 \cdots p_n^2$ until $x$ is positive.
 
-For $n = 3$ and the squares $4, 9, 25$ the first such row is $548, 549, 550$. Indeed $548 = 4 \cdot 137$, $549 = 9 \cdot 61$ and $550 = 25 \cdot 22$.
+For $n = 3$ and the squares $4, 9, 25$ in this order, the first such row is $548, 549, 550$. Indeed $548 = 4 \cdot 137$, $549 = 9 \cdot 61$ and $550 = 25 \cdot 22$. In another order there are smaller rows, for example $124, 125, 126$ with $4, 25, 9$.
 :::
+
+In the next problem, the *weights* of the solution are what is called handles here.
 
 ::problem x.ring.crt.three-moduli

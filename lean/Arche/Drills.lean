@@ -473,9 +473,11 @@ import Arche.Drills.Items.BasisPage
 import Arche.Drills.Claims.BasisPageA
 import Arche.Drills.Claims.BasisPageB
 import Arche.Drills.Items.AveragePage
+import Arche.Drills.Items.ChooseARoot
 import Arche.Drills.Items.OneIsomorphism
 import Arche.Drills.Claims.AveragePageA
 import Arche.Drills.Claims.AveragePageB
+import Arche.Drills.Claims.ChooseARoot
 import Arche.Drills.Claims.OneIsomorphism
 import Arche.Drills.Items.RankNullityPage
 import Arche.Drills.Items.ShortestEquation
@@ -485,4 +487,6 @@ import Arche.Drills.Claims.ShortestEquation
 import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds
 import Arche.Drills.Claims.DerivativeOfAFunction
+import Arche.Drills.Claims.TwoRemainders
 import Arche.Drills.Items.DerivativeOfAFunction
+import Arche.Drills.Items.TwoRemainders

@@ -1,4 +1,6 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/Laws.lean.
+# The theorems of Post and of Green and Rees are quoted from their papers, with links, and have no certificate here.
 - id: sixteen-gates
   title: Sixteen gates
   question: |-
@@ -13,7 +15,7 @@
     - "For each property it is shown that connecting does not destroy it, and that a lamp wired directly to a switch has it."
     - "In the last part it is said which steps are proved and which are only tried."
   note: |-
-    Five properties are enough for gates with any number of wires: the lamp is off if all switches are off; it is on if all are on; turning on a switch never turns it off; changing all switches at once always changes the lamp; and each switch either always changes the lamp or never does. This is a theorem of Post. For the sixteen kinds here four are enough: a kind that has the fourth property also has the fifth.
+    Five properties are enough for gates with any number of wires: the lamp is off if all switches are off; it is on if all are on; turning on a switch never turns it off; changing all switches at once always changes the lamp; and each switch either always changes the lamp or never does. This is [a theorem of Post](https://doi.org/10.1515/9781400882366), quoted here without its proof. For the sixteen kinds here four are enough: a kind that has the fourth property also has the fifth.
   why: |-
     *Build it, or say what forbids it.* A list of forbidding properties is complete when nothing falls between the two.
 - id: repeating-changes-nothing
@@ -30,7 +32,7 @@
     - "The way to decide is described so that somebody else could carry it out."
     - "The counting is done by a rule that leads from one number of letters to the next."
   note: |-
-    With two letters there are $6$, with three letters $159$. A word with at least two different letters is known, up to the law, if one knows, up to the law, the longest beginning in which one letter is missing, which letter that is, and the same for the end. This is a theorem of Green and Rees. If $c_k$ is the number of words in which exactly $k$ given letters occur, this gives $c_k = k^2 c_{k-1}^2$ for $k \ge 2$, and $c_1 = 1$.
+    With two letters there are $6$, with three letters $159$. A word with at least two different letters is known, up to the law, if one knows, up to the law, the longest beginning in which one letter is missing, which letter that is, and the same for the end. This is [a theorem of Green and Rees](https://doi.org/10.1017/S0305004100027341), quoted here without its proof. Let $c_k$ be the number of words, different by the law, in which exactly $k$ given letters occur. Then $c_1 = 1$, and $c_k = k^2 c_{k-1}^2$ for $k \ge 2$.
   why: |-
     *What does the law leave?* A normal form is found by asking what cannot be changed.
 - id: only-subtraction
@@ -47,6 +49,6 @@
     - "Laws that can be spared are derived, and laws that cannot are shown to be needed by an example."
     - "It is said where an algebra without elements would make trouble."
   note: |-
-    A single law is enough: $x - (y - (z - (x - y))) = z$. Tarski found this in 1938. To derive from it that subtraction comes from a commutative group is a long puzzle. Whoever finds three or four laws and proves that they are enough has done the work.
+    A single law is enough: $x - (y - (z - (x - y))) = z$. [Tarski found this in 1938](https://eudml.org/doc/213009). To derive from it that subtraction comes from a commutative group is a long puzzle. Whoever finds three or four laws and proves that they are enough has done the work.
   why: |-
     *The same thing, with other keys.* What a group is does not depend on which of its operations one writes down first.

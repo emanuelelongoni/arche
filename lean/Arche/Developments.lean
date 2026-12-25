@@ -4,6 +4,13 @@ import Arche.Developments.AlwaysABasis.Claim3
 import Arche.Developments.AlwaysABasis.Claim4
 import Arche.Developments.AlwaysABasis.Claim5
 import Arche.Developments.AlwaysABasis.Claim6
+import Arche.Developments.AnyValues.Claim1
+import Arche.Developments.AnyValues.Claim2
+import Arche.Developments.AnyValues.Claim3
+import Arche.Developments.AnyValues.Claim4
+import Arche.Developments.AnyValues.Claim5
+import Arche.Developments.AnyValues.Claim6
+import Arche.Developments.AnyValues.Claim7
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03

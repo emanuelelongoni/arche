@@ -382,7 +382,7 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Leads to* [How many ideals have a given norm?](numbers.md#zeta-fields): The determinant of multiplication by a number is its norm, and its size counts remainders.
    - *Leads to* [What does a determinant do to volume?](analysis.md#measure): The factor for sets of real space is the absolute value of the determinant.
    - *For the writer:* The picture shows one map acting on three different parallelograms, each with its area before and after. The rule for matrices is the rule for maps, read in one basis. Say this in a line and do not prove both at length.
-4. **What does a determinant say where one cannot divide?** 5 atoms.
+4. **What does a determinant say where one cannot divide?** **Exists:** `dev.lin.det.division.one-in-five`. 5 atoms.
    - *Answer:* Put the right side of a system in the place of one column. The new determinant is the unknown of that column times the old one. No division is needed until the last step. So a square matrix over a commutative ring can be inverted exactly when its determinant can, and it sends some nonzero column to zero exactly when something that is not zero, multiplied with the determinant, gives zero. Over a field exactly one of the two happens. Over the integers it may be neither.
    - *Opening:* The matrix with the rows $(3,1)$ and $(1,2)$ has the determinant 5. Over the rational numbers it can be inverted. Over the integers it reaches one column in five. Modulo 5 it sends $(1,2)$ to zero, and modulo 7 it can be inverted again.
    - *Afterwards the reader can* solve a system by Cramer's rule and say over which rings the answer makes sense

@@ -2,7 +2,7 @@
 
 **Status: 25 December 2026. Written by Opus 5.6. The owner asked for a long assignment that the project of davidelongoni70 can carry out for hours without anyone, and gave designs to it on that condition. The choice of inquiries, their order and the rules below are Opus 5.6's; the owner has not ruled on them.**
 
-[First words](../first-words/README.md) gave every subject a beginning, and [First readings](../first-readings/README.md) turned those designs into pages. Now the readings have caught up with the designs: in ten subjects nothing is left that can be written. 326 of the 397 inquiries of [the plan](../../proposals/levels/README.md) are still outlines, a question with a list of statements. This assignment designs the next 95 of them, from the bottom up, so that writers can go on.
+[First words](../first-words/README.md) gave every subject a beginning, and [First readings](../first-readings/README.md) turned those designs into pages. Now the readings have caught up with the designs: in ten subjects nothing is left that can be written. 326 of the 397 inquiries of [the plan](../../proposals/levels/README.md) are still outlines, a question with a list of statements. This assignment designs the next 94 of them, from the bottom up, so that writers can go on.
 
 ## What a finished design is worth
 
@@ -17,7 +17,7 @@ Each lane is a queue. Take its inquiries in the order given, unless the mathemat
 | Lane | Unit files | Inquiries |
 |---|---|---|
 | n1 rings | `03-rings` | first-rings, unique-factorisation, polynomials, gaussian, spectrum, local |
-| n2 groups, permutations and words | `01-groups` | cycles, alternating, aut, free, presentations, fg-abelian, jordan-holder, solvable |
+| n2 groups, permutations and words | `01-groups` | alternating, aut, free, presentations, fg-abelian, jordan-holder, solvable |
 | n3 fields | `04-fields` | adjoin, separable, galois, constructible, finite-fields, group-of-equation, radicals |
 | n4 topology | `08-topology` | compact, connected, functions-enough, function-spaces, baire, loops-first, coverings |
 | n5 numbers | `11-numbers` | primes-first, remainders, reciprocity, diophantine, irrational, continued, sums-squares |

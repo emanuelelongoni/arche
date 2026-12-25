@@ -1197,7 +1197,7 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
 5. **What does the commutator make of a group with small centre?** 15 atoms.
    - *Needs, traced:* [What do the maximal subgroups of a $p$-group meet in?](#p-groups)
 6. **What are the fourteen groups of order sixteen?** 5 atoms.
-   - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does an isomorphism keep?](#homs) · [Which subgroups does a quotient have?](#homs) · [When do the powers of an element come back?](#order-of-element) · [Which $p$-groups have a cyclic subgroup of index $p$?](#p-groups) · [What does the quaternion group show?](#small-specimens) · [What does a set of elements generate?](#subgroups)
+   - *Needs, traced:* [What does an isomorphism keep?](#homs) · [Which subgroups does a quotient have?](#homs) · [What does a set of elements generate?](#subgroups)
 7. **How large can the automorphism group be?** *(tangent)* 8 atoms.
    - *Needs, traced:* [What are the automorphisms of the smallest groups?](#aut) · [How many invertible matrices are there?](#gl) · [How large must an abelian normal subgroup be?](#nilpotent) · [What do the maximal subgroups of a $p$-group meet in?](#p-groups)
    - *Missing, proof:* Gaschütz: a finite $p$-group of order at least $p^2$ has an outer automorphism of order a power of $p$. `grp.pgroups.outer-automorphism-of-p-power-order` proves the abelian case only.
@@ -1212,28 +1212,93 @@ Cycles, signs, blocks, and the groups that move points as they like.
 
 ### What does the shape of a permutation decide?
 
-1. **How is a permutation cut into cycles?** 9 atoms.
-2. **When are two permutations conjugate?** 8 atoms.
-   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a group learn by conjugating itself?](#fixed-points) · [How many conjugates has a subgroup or an element?](#orbit-counting)
-3. **What is the sign?** 12 atoms.
-   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [When are two permutations conjugate?](#cycles)
-4. **What generates the symmetric group?** 6 atoms.
-   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does a set of elements generate?](#subgroups)
-5. **How many cycles has a permutation on average?** 3 atoms.
-   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [When are two permutations conjugate?](#cycles) · [Why may expectations always be added?](probability.md#independence)
+A permutation of finitely many points falls apart into cycles in one way only, and the list of their lengths, its shape, decides everything that does not depend on the names of the points: the order, the conjugates, how many exchanges are needed to make it, and whether their number is even or odd. Two permutations of the same points have the same shape exactly when one becomes the other by renaming.
+
+*What belongs here.* A reading belongs if it reads something off the cycles of a permutation of finitely many points, or says how all permutations are made from simple ones. Why the alternating group is simple, and which subgroups a symmetric group has, belongs to the next inquiry. How a group permutes the points of an action belongs to orbits and coset actions.
+
+1. **How is a permutation cut into cycles?** 5 atoms.
+   - *Answer:* Follow a point until it comes back. Its journey is a cycle, different journeys never meet, and together they are the permutation. So the permutation can be cut into disjoint cycles in one way only, and it is back at the start after $m$ steps exactly when each length divides $m$.
+   - *Opening:* Cut a deck of 52 cards into exact halves and interleave them perfectly, so that the top card stays on top. After eight such shuffles the deck is as it was. Put the two jokers in and do the same with 54 cards: now it takes 52 shuffles. How can one know this without shuffling?
+   - *Afterwards the reader can* write a permutation, also one given as a product, as disjoint cycles, reading a product from right to left
+   - *Afterwards the reader can* find the order of a permutation from its cycles, and the least number of points on which an order is possible
+   - *Afterwards the reader can* describe the cycles of a power of a cycle
+   - *Afterwards the reader can* say why the cycles must be disjoint before their lengths decide the order
+   - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): Permutations are composed and undone, and the right one acts first.
+   - *Needs* [When do the powers of an element come back?](#order-of-element): The steps after which something is back are the multiples of the first such step. Here it is used for one point at a time.
+   - *Helped by* [What does a map forget?](logic.md#maps): A relation cuts a set into classes. The journeys are the classes of one.
+   - *Leads to* [What is the order of a product of commuting elements?](#order-of-element): Disjoint cycles commute, and their orders combine to the least common multiple. For commuting elements in general the order of the product divides it, and may be smaller.
+   - *Leads to* [How many necklaces, bracelets and coloured cubes are there?](#orbit-counting): A colouring is left alone by a permutation exactly when each cycle has one colour. So with $k$ colours the number of these colourings is $k$ to the number of cycles, fixed points counted.
+   - *For the writer:* The wrong turn is to take the least common multiple of the lengths of any cycles whose product is given. $(1\,2)(2\,3)$ breaks it: two exchanges, and order three. Begin with the deck of eight cards, where the cycles can be drawn, and come back to 52 and 54 at the end. On the positions $0,\dots,n-2$ of a deck of $n$ cards, $n$ even, the shuffle is doubling modulo $n-1$, and the last card stays. The order is therefore the least $m$ for which $n-1$ divides $2^m-1$: it is $8$ for $51$ and $52$ for $53$. The page may leave this to a computation of the longest cycle, since the cycle of $1$ alone decides the order: if $2^m\cdot1$ is $1$, then $2^m x$ is $x$ for every $x$. For an infinite set a cycle need not close, and a product of infinitely many cycles has no meaning yet. One line says this.
+2. **When are two permutations conjugate?** 5 atoms.
+   - *Answer:* Exactly when they have equally many cycles of each length. The permutation $\sigma\tau\sigma^{-1}$ is $\tau$ with every point renamed by $\sigma$, and a renaming can carry the cycles of one onto those of the other as soon as the lengths agree.
+   - *Opening:* The Enigma machine had a board of cables that exchanged letters before they entered the wheels, and exchanged them again on the way out. With six cables there are more than a hundred thousand million ways to plug them. In 1932 Marian Rejewski looked for something that the cables could not change. What does an exchange of names, made before and undone after, leave as it is?
+   - *Afterwards the reader can* compute a conjugate by renaming, without multiplying
+   - *Afterwards the reader can* find one permutation that carries a given one to another, and then all of them
+   - *Afterwards the reader can* count the permutations of a given shape, and those that commute with a given one
+   - *Afterwards the reader can* see that the shapes on $n$ points are the ways to write $n$ as a sum
+   - *Needs* [How is a permutation cut into cycles?](#cycles): The cut into cycles is unique, so the list of lengths belongs to the permutation.
+   - *Helped by* [How many conjugates has a subgroup or an element?](#orbit-counting): The number of conjugates times the number of commuting elements is the order of the group. Here both are counted directly.
+   - *Leads to* [What does an eigenvalue depend on?](linear.md#invariant): A change of basis renames the vectors of a space by the same formula, $SAS^{-1}$. There too one asks what no choice of names can change.
+   - *Leads to* [When do two subgroups give the same action?](#coset-actions): To rename the points of an action by one of its own elements is to conjugate the stabilisers.
+   - *Leads to* [What does a group learn by conjugating itself?](#fixed-points): In a finite group the sizes of the classes add up to the order of the group, and each divides it.
+   - *For the writer:* The wrong turn is the order in place of the shape: $(1\,2)$ and $(1\,2)(3\,4)$ both have order two. A single position of the wheels gives an Enigma permutation that is always thirteen disjoint exchanges, so its shape says nothing. Rejewski used the product of two of them, at two positions three steps apart, and there the shape does vary. Say no more history than a source supports, and name the source. With six cables on 26 letters there are $26!/(14!\,6!\,2^6)=100\,391\,791\,500$ ways. One count gives both numbers: fill a row of empty brackets of the given lengths with the $n$ points, in $n!$ ways, and ask how many fillings spell the same permutation. That number is also the number of renamings that leave the permutation as it is. The structure of the centraliser as a product of two subgroups is left to a link. In a subgroup of $S_n$ the same shape is not enough: in the group of four elements that swap two pairs, $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ are not conjugate.
+3. **What is the sign of a permutation?** 7 atoms.
+   - *Answer:* Every permutation of finitely many points can be made by exchanging two points at a time, in many ways. The number of exchanges is not determined, but whether it is even or odd is. The sign is $+1$ or $-1$ accordingly. It respects products, and for two or more points it is the only map onto $\lbrace1,-1\rbrace$ that does.
+   - *Opening:* Eight books stand in a row. Again and again you take two of them and exchange their places. After exactly 25 exchanges, can all of them stand where they stood at the beginning?
+   - *Afterwards the reader can* write a permutation as a product of exchanges, with as few as possible
+   - *Afterwards the reader can* find the sign from the cycles, and from the pairs that stand in the wrong order
+   - *Afterwards the reader can* prove that no product of an odd number of exchanges is the identity, and say which quantity the proof watches
+   - *Afterwards the reader can* decide whether an arrangement can be reached by moves of known sign, and say what a sign alone does not prove
+   - *Afterwards the reader can* show that the even permutations are a normal subgroup, and that for $n\ge2$ they are half of all
+   - *Needs* [How is a permutation cut into cycles?](#cycles): The proof counts cycles, fixed points included.
+   - *Needs* [When are two permutations conjugate?](#cycles): All exchanges are conjugate, so a map into a commutative group cannot tell them apart.
+   - *Needs* [Which subgroups are kernels?](#homs): The even permutations are the kernel of a homomorphism, and therefore normal.
+   - *Helped by* [Why is a subgroup of index two normal?](#index): The even permutations are the first example of a subgroup with one other coset that is worth knowing by heart.
+   - *Leads to* [Why are all volumes multiples of one?](linear.md#determinant): A volume changes its sign when two edges are exchanged. Whichever way one exchanges back to the first order, the sign comes out the same. That is the theorem of this page, and these are the signs in the formula for the determinant.
+   - *Leads to* [What does dividing out the kernel leave?](#homs): All odd permutations have the same image. What is left of $S_n$ when the even ones are forgotten is a group with two elements, for $n\ge2$.
+   - *Leads to* [How small must a primitive group be?](#primitive): A group that contains all even permutations moves the points as freely as one could wish. The question becomes what else of a group of permutations forces it to contain them.
+   - *For the writer:* The wrong turn is to look for the number of exchanges: $(1\,3)=(1\,2)(2\,3)(1\,2)$ has one and three. Then ask whether the parity could go wrong as well, for with other generators it does: $(1\,2\,3)$ three times is the identity. So something about exchanges must be used, and the thing to watch is the number of cycles, which each exchange changes by exactly one. This proof gives the formula and the least number at once. The proof with inversions watches another number and does not need cycles. Set the two side by side as one idea with two counters, and put the polynomial of differences into a map of proofs, with what each shows. In the proof with cycles only multiplication on the right is needed; the left follows by conjugating. The fifteen puzzle ([[comb.games.fifteen]]) is the best use: a sign and the place of the empty cell forbid that the tiles 14 and 15 alone be exchanged. That everything the sign allows can be reached is a second theorem, which this page does not prove. In the uniqueness say: onto $\lbrace1,-1\rbrace$, for $n\ge2$. For $n\le1$ all permutations are even.
+4. **Which few permutations give all of them?** 4 atoms.
+   - *Answer:* A set of exchanges gives all permutations exactly when the lines that they draw between the points connect them, so $n-1$ exchanges are enough and fewer never are. If other permutations are allowed, two are enough. The even permutations are given by the cycles of length three.
+   - *Opening:* Five people sit round a table and may do two things: the first two exchange their seats, or everybody moves on by one seat. Can every seating be reached? With four people, let the first and the third exchange instead of the first two. Now only eight of the 24 seatings appear. What went wrong?
+   - *Afterwards the reader can* decide from a drawing whether a set of exchanges generates $S_n$, and describe what it generates if not
+   - *Afterwards the reader can* turn a product of exchanges of neighbours into sorting, and back
+   - *Afterwards the reader can* show that an exchange and a full cycle generate everything, or find the pattern that they keep
+   - *Afterwards the reader can* write an even permutation as a product of cycles of length three
+   - *Needs* [How is a permutation cut into cycles?](#cycles): Each permutation is a product of cycles.
+   - *Needs* [When are two permutations conjugate?](#cycles): Conjugating moves an exchange to other points.
+   - *Needs* [What is the sign of a permutation?](#cycles): Every permutation is a product of exchanges, and the even ones use an even number.
+   - *Needs* [What does a set of elements generate?](#subgroups): What a set of elements generates is everything that can be written with them and their inverses.
+   - *Helped by* [When can one get from every point to every other?](combinatorics.md#graph-means): The word connected, and why pieces that can be reached never overlap.
+   - *Leads to* [How few lines hold everything together?](combinatorics.md#graph-means): The smallest sets of exchanges that give all permutations are the trees on the points.
+   - *Leads to* [Which permutations of the roots are symmetries?](fields.md#symmetric-extension): Take an irreducible polynomial of prime degree $p$ over the rationals with exactly two roots that are not real. Its group contains an exchange, by complex conjugation, and a cycle of length $p$, so it contains every permutation of the roots.
+   - *For the writer:* The two openings are one theorem: the exchange of $a$ and $b$ with the full cycle of $n$ points gives everything exactly when $b-a$ and $n$ have no common divisor but one. Let the reader find the pattern that the four people keep: who sits opposite whom. The wrong turn is that any $n-1$ exchanges are enough; three exchanges that close a triangle among four points leave the fourth alone. The full theorem on the fifteen puzzle can be a last problem here, since the moves are built from cycles of length three.
+5. **How many cycles has a permutation on average?** 2 atoms.
+   - *Answer:* On $n$ points it has $1+\tfrac12+\dots+\tfrac1n$ on average, fixed points counted. A cycle of length $k$ is met $\tfrac1k$ times on average, for every $n\ge k$, because the length of the cycle through a given point takes each value from $1$ to $n$ equally often.
+   - *Opening:* A hundred people have their names in a hundred closed boxes, one in each. One after another, each may open fifty boxes, and closes them again without a word to the others. All win if everybody finds their own name. If they open boxes at random, each has a chance of one half, and all together practically none. There is a plan with which they win in more than three cases out of ten.
+   - *Afterwards the reader can* count the permutations in which a given point lies in a cycle of a given length
+   - *Afterwards the reader can* find an average by counting pairs of a permutation and a point in two ways
+   - *Afterwards the reader can* compute the chance that some cycle is longer than half of all points
+   - *Afterwards the reader can* say what changes when only the even permutations are taken
+   - *Needs* [How is a permutation cut into cycles?](#cycles): Each point lies in exactly one cycle.
+   - *Helped by* [How do you count orbits when the stabilisers differ?](#orbit-counting): The average number of fixed points is the number of orbits. For all permutations of $n\ge1$ points it is one.
+   - *Helped by* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means): The same table is added by rows and by columns.
+   - *Leads to* [Why may expectations always be added?](probability.md#independence): The averages of the single points are added although the points know of each other. There this is a law of all averages.
+   - *Leads to* [How can one see whether an infinite sum has a value?](analysis.md#series): The sum $1+\tfrac12+\tfrac13+\dots$ passes every bound, but slowly. A permutation of a million points has on average between fourteen and fifteen cycles.
+   - *For the writer:* The plan: open the box with your own number, then the box with the number found there, and go on. Everybody wins exactly when no cycle is longer than fifty. At most one cycle can be longer than half of all points, so the chance of a long one is the average number of long ones, $\tfrac1{51}+\dots+\tfrac1{100}$, about $0.688$. This needs the names numbered as the boxes are, and all arrangements equally likely. The step is the reading's own and belongs in its mathematics. Do not say that the plan is the best possible unless a source is named. The page stands beside the others: it needs only the first reading of this inquiry.
 
 <a id="alternating"></a>
 
 ### Why is the alternating group simple?
 
 1. **How does one three-cycle bring all the others?** 6 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](#cycles) · [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles)
+   - *Needs, traced:* [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles)
 2. **Which normal subgroups has the symmetric group?** 7 atoms.
-   - *Needs, traced:* [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does dividing out the kernel leave?](#homs) · [Which subgroups are kernels?](#homs) · [How do the cosets form a group?](#quotient-group)
+   - *Needs, traced:* [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does dividing out the kernel leave?](#homs) · [Which subgroups are kernels?](#homs) · [How do the cosets form a group?](#quotient-group)
 3. **Which classes split in the alternating group?** 7 atoms.
-   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles)
+   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles)
 4. **How small can the index of a subgroup be?** 7 atoms.
-   - *Needs, traced:* [Which normal subgroups has the symmetric group?](#alternating) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points)
+   - *Needs, traced:* [Which normal subgroups has the symmetric group?](#alternating) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign of a permutation?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points)
 5. **What happens when there are infinitely many points?** *(tangent)* 5 atoms.
    - *Needs, traced:* [How does one three-cycle bring all the others?](#alternating)
 
@@ -1255,7 +1320,7 @@ Cycles, signs, blocks, and the groups that move points as they like.
 2. **Which primitive groups are affine?** 6 atoms.
    - *Needs, traced:* [When is a $p$-group a vector space?](#dimension-subgroups) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What is the largest group in which a group is normal and regular?](#wreath)
 3. **How small must a primitive group be?** 5 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](#cycles) · [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does a set of elements generate?](#subgroups)
+   - *Needs, traced:* [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does a set of elements generate?](#subgroups)
 4. **What do the orbits on pairs draw?** 4 atoms.
    - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](#fixed-points) · [How do you count orbits when the stabilisers differ?](#orbit-counting)
    - *Missing, statement:* The theorem of O'Nan and Scott: the types of finite primitive groups by their socle. The answer to the inquiry's question. The library has the affine case and the product action only.
@@ -1277,9 +1342,9 @@ Cycles, signs, blocks, and the groups that move points as they like.
 ### Why has the symmetric group on six points one symmetry too many?
 
 1. **When is an automorphism conjugation by a permutation?** 8 atoms.
-   - *Needs, traced:* [What does an automorphism without fixed points force?](#aut) · [What do conjugations contribute?](#aut) · [How is a permutation cut into cycles?](#cycles) · [What generates the symmetric group?](#cycles) · [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does an isomorphism keep?](#homs)
+   - *Needs, traced:* [How is a permutation cut into cycles?](#cycles) · [Which few permutations give all of them?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [What does an isomorphism keep?](#homs)
 2. **How do six points give six other points?** 8 atoms.
-   - *Needs, traced:* [Which normal subgroups has the symmetric group?](#alternating) · [What does an automorphism without fixed points force?](#aut) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles) · [Which groups are sharply transitive on triples?](#multiply) · [When is an automorphism conjugation by a permutation?](#outer-six)
+   - *Needs, traced:* [Which normal subgroups has the symmetric group?](#alternating) · [What does an automorphism without fixed points force?](#aut) · [Is every transitive action an action on cosets?](#coset-actions) · [How is a permutation cut into cycles?](#cycles) · [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [Which groups are sharply transitive on triples?](#multiply) · [When is an automorphism conjugation by a permutation?](#outer-six)
 
 <a id="perm-machine"></a>
 
@@ -1318,7 +1383,7 @@ Linear groups through what they move: lines, flags, mirrors and lattices.
 2. **How many double cosets do the triangular matrices have?** 9 atoms.
    - *Needs, traced:* [What stabilises a flag?](#flags) · [How many invertible matrices are there?](#gl)
 3. **Which axioms does this pattern satisfy?** 1 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](#cycles) · [How many double cosets do the triangular matrices have?](#flags)
+   - *Needs, traced:* [Which few permutations give all of them?](#cycles) · [How many double cosets do the triangular matrices have?](#flags)
    - *Missing, definition:* A building as a set of chambers with a distance in a Coxeter group. The question of the atlas "of which geometry is it the shadow" cannot be stated without it.
    - *Missing, statement:* A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on a thick building gives a BN-pair. The answer.
 
@@ -1800,7 +1865,7 @@ A cabinet of specimens. Each reading is one group seen from every side the tree 
 1. **What does the tetrahedron show?** 9 atoms.
    - *Needs, traced:* [Why is a subgroup of index two normal?](#index)
 2. **What does the cube show?** 11 atoms.
-   - *Needs, traced:* [What is the sign?](#cycles) · [When are two permutations conjugate?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points)
+   - *Needs, traced:* [What is the sign of a permutation?](#cycles) · [When are two permutations conjugate?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points)
 3. **What does the icosahedron show?** 9 atoms.
    - *Needs, traced:* [When are two permutations conjugate?](#cycles) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does a prime see of a group action?](#fixed-points) · [What do the data sheets of small groups have in common?](#small-groups)
 4. **Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?** 11 atoms.

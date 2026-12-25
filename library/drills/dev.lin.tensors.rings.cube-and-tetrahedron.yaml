@@ -1,0 +1,189 @@
+owner: dev.lin.tensors.rings.cube-and-tetrahedron
+piles:
+- name: groups
+  title: What is left?
+  show: 2
+  place: before "A quantity that no cut changes"
+  note: '*Let whole numbers cross.* Ask which numbers kill the elements of one side, and what they do on the other side.
+    If something seems to remain, look for a map of pairs that is additive in each argument and is not zero.'
+  items:
+  - id: dev.lin.tensors.rings.cube-and-tetrahedron/how-many-elements
+    marks: {purpose: tensor-products-of-groups, capability: apply, about: [lin.bilinear.false-nonzero, mod.tensor.product],
+      needs: [], world: classes, load: 1}
+    form: numbers
+    question: How many elements do these tensor products of abelian groups have? Here $\mathbb{Z}/n$ is the group of the
+      integers modulo $n$, and whole numbers may cross the sign $\otimes$.
+    rows:
+    - $\mathbb{Z}/4 \otimes \mathbb{Z}/6$
+    - $\mathbb{Z}/5 \otimes \mathbb{Z}/7$
+    - $\mathbb{Z}/12 \otimes \mathbb{Z}/18$
+    answer:
+    - 2
+    - 1
+    - 6
+    explanation: Every product is $a \otimes b = ab\,(1 \otimes 1)$, so every element is a multiple of $1 \otimes 1$. In
+      the first group $4$ and $6$ kill $1 \otimes 1$, and so does $6 - 4 = 2$. The map $(a, b) \mapsto ab$ modulo $2$ shows
+      that $1 \otimes 1$ is not $0$. So there are $2$ elements. In general there are as many as the greatest common divisor
+      of the two numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CubeAndTetrahedron.lean
+      declaration: Arche.Drills.Items.CubeAndTetrahedron.how_many_elements
+      scope: 'The three tensor products of abelian groups have 2, 1 and 6 elements, and for all m, n from 1 on the tensor
+        product of the integers modulo m and modulo n has as many elements as the greatest common divisor. The steps of
+        the explanation are proved: every product is ab times the product of 1 and 1, this product is killed by 4, 6 and
+        2 in the first group, and multiplication modulo 2 shows that it is not 0.'
+  - id: dev.lin.tensors.rings.cube-and-tetrahedron/which-are-zero
+    marks: {purpose: tensor-products-of-groups, capability: explain, about: [lin.bilinear.false-nonzero], needs: [], world: fractions,
+      load: 2, belief: A tensor product of two groups that are not zero is not zero.}
+    form: choice
+    many: true
+    question: Which of these tensor products of abelian groups are $0$? (Whole numbers may cross the sign $\otimes$. The
+      group $\mathbb{Q}/\mathbb{Z}$ consists of the rational numbers, where numbers count as equal if their difference is
+      an integer.)
+    options:
+    - $\mathbb{Q} \otimes \mathbb{Z}/5$
+    - $\mathbb{Q} \otimes \mathbb{Q}/\mathbb{Z}$
+    - $\mathbb{Z} \otimes \mathbb{Z}/3$
+    - $\mathbb{Z}/2 \otimes \mathbb{Z}/4$
+    - $\mathbb{Q}/\mathbb{Z} \otimes \mathbb{Q}/\mathbb{Z}$
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: A rational number, or its class, can be divided by every $n \ge 1$. And each element of $\mathbb{Z}/5$
+      and of $\mathbb{Q}/\mathbb{Z}$ is killed by some $n \ge 1$. If $nb = 0$, then $a \otimes b = n\frac an \otimes b =
+      \frac an \otimes nb = 0$. So all products are $0$, and they generate the group. This settles the first, the second
+      and the last. The third is $\mathbb{Z}/3$, by $(k, b) \mapsto kb$. In the fourth $1 \otimes 1 \ne 0$, as $(a, b) \mapsto
+      ab$ modulo $2$ shows.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CubeAndTetrahedron.lean
+      declaration: Arche.Drills.Items.CubeAndTetrahedron.which_are_zero
+      scope: The first, second and fifth group are proved to be 0, the third and fourth not to be 0. Also proved are the
+        general rule (one group can be divided by every n from 1 on, each element of the other is killed by some such n),
+        that it applies to the three groups, that the third group is the integers modulo 3, and that multiplication modulo
+        2 is defined on the fourth.
+- name: angles
+  title: Length and angle
+  show: 2
+  place: before "From the right of one to the left of the other"
+  note: '*Divide the length, multiply the angle.* A length can be divided by any whole number, and the number can cross
+    to the angle. Ask what this does to an angle that is a rational multiple of $\pi$, and what it cannot do to others.'
+  items:
+  - id: dev.lin.tensors.rings.cube-and-tetrahedron/which-vanish
+    marks: {purpose: length-times-angle, capability: explain, about: [mod.tensor.product], needs: [], world: angles, load: 2,
+      belief: Every product with an angle can be made zero by dividing the length.}
+    form: choice
+    many: true
+    question: Lengths form the group of real numbers, and angles the group of real numbers in which $\pi$ counts as $0$.
+      The tensor product of these two abelian groups consists of sums of products $l \otimes \theta$. They are additive
+      in $l$ and in $\theta$, so whole numbers may cross, and nothing else is set equal. Let $\beta$ be an angle that is
+      not a rational multiple of $\pi$. Which of these are $0$?
+    options:
+    - $3 \otimes \frac\pi2$
+    - $\sqrt2 \otimes \frac\pi7$
+    - $1 \otimes (\beta + \pi)$
+    - $1 \otimes 2\beta - 2 \otimes \beta$
+    - $1 \otimes \beta + 2 \otimes \beta$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'A rational multiple of $\pi$ gives $0$: $\sqrt2 \otimes \frac\pi7 = 7 \cdot \frac{\sqrt2}7 \otimes \frac\pi7
+      = \frac{\sqrt2}7 \otimes \pi = 0$, and in the same way for the first. In the fourth $1 \otimes 2\beta = 2 \otimes
+      \beta$. The others are $1 \otimes \beta$ and $3 \otimes \beta$, since $\pi$ counts as $0$. They are not $0$: there
+      is a map $g$ from the angles to $\mathbb{Q}$ that is additive, with $g(\pi) = 0$ and $g(\beta) = 1$, and $l \cdot
+      g(\theta)$ is $1$ and $3$ there.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CubeAndTetrahedron.lean
+      declaration: Arche.Drills.Items.CubeAndTetrahedron.which_vanish
+      scope: For every angle that is not a rational multiple of pi, and there is one, the first, second and fourth expression
+        are 0 and the other two are not, in the tensor product over the integers of the real numbers and the real numbers
+        modulo the multiples of pi. The calculation of the explanation, the additive map g, and the values 1 and 3 are proved,
+        and that every length times a rational multiple of pi gives 0.
+  - id: dev.lin.tensors.rings.cube-and-tetrahedron/two-solids
+    marks: {purpose: length-times-angle, capability: apply, about: [mod.tensor.product], needs: [], world: solids, load: 1}
+    form: numbers
+    question: Lengths form the group of real numbers, and angles the group of real numbers in which $\pi$ counts as $0$.
+      The tensor product of these two abelian groups consists of sums of products $l \otimes \theta$. They are additive
+      in $l$ and in $\theta$, so whole numbers may cross, and nothing else is set equal. For a solid with plane faces let
+      $D$ be the sum of $l \otimes \theta$ over all edges, where $l$ is the length and $\theta$ the angle between the two
+      faces inside the solid. A regular tetrahedron has $6$ edges with an angle $\alpha$, and a regular octahedron has $12$
+      edges with the angle $\pi - \alpha$. Here $\alpha$ is not a rational multiple of $\pi$. For each solid with edges
+      of length $1$ write $D = 1 \otimes k\alpha$ with a whole number $k$. Find $k$.
+    rows:
+    - the tetrahedron
+    - the octahedron
+    answer:
+    - 6
+    - -12
+    explanation: For the tetrahedron $6\,(1 \otimes \alpha) = 1 \otimes 6\alpha$. For the octahedron $12\,(1 \otimes (\pi
+      - \alpha)) = 12\,(1 \otimes \pi) - 12\,(1 \otimes \alpha)$, and $1 \otimes \pi = 0$. So this is $1 \otimes (-12\alpha)$.
+      No other $k$ is possible, because there is an additive map $g$ from the angles to $\mathbb{Q}$ with $g(\pi) = 0$ and
+      $g(\alpha) = 1$, and $l \cdot g(\theta)$ sends $1 \otimes k\alpha$ to $k$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CubeAndTetrahedron.lean
+      declaration: Arche.Drills.Items.CubeAndTetrahedron.two_solids
+      scope: For every angle alpha that is not a rational multiple of pi, the sum over 6 edges with the angle alpha is the
+        product of 1 and k alpha exactly for k = 6, and the sum over 12 edges with the angle pi - alpha exactly for k =
+        -12. The angle with the cosine 1/3 is proved to be such an angle. The numbers of edges and the angles of the two
+        solids are taken from the drill and not proved.
+- name: sides
+  title: Which side?
+  show: 2
+  place: before "Maps out of a tensor product"
+  note: '*Test it with matrices.* A row times a column is a number, and a matrix between them may be read with the row or
+    with the column. An equation that fails for some rows, columns and matrices does not follow from the rule.'
+  items:
+  - id: dev.lin.tensors.rings.cube-and-tetrahedron/which-crossings
+    marks: {purpose: scalars-that-cross, capability: explain, about: [mod.tensor.balanced], needs: [], world: modules, load: 2,
+      belief: Scalars that cross the sign may be written in any order.}
+    form: choice
+    many: true
+    question: Let $R$ be a ring with $1$ that need not be commutative, $M$ a right $R$-module and $N$ a left $R$-module.
+      In $M \otimes_R N$ the rule is $mr \otimes n = m \otimes rn$. Which of these equations hold for all such $R$, $M$,
+      $N$ and all $m \in M$, $n \in N$, $r, s \in R$?
+    options:
+    - $mrs \otimes n = m \otimes rsn$
+    - $mrs \otimes n = m \otimes srn$
+    - $mr \otimes sn = m \otimes rsn$
+    - $mr \otimes sn = mrs \otimes n$
+    - $mr \otimes sn = ms \otimes rn$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: In the first, the third and the fourth the letters stand in the same order on both sides, and only the
+      sign moves. In the other two $r$ and $s$ change places. For $M = N = R$ the product $m \otimes n \mapsto mn$ is a
+      map that respects the rule. With $m = n = 1$ it gives $rs$ on one side and $sr$ on the other, and in a ring of matrices
+      these can be different.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CubeAndTetrahedron.lean
+      declaration: Arche.Drills.Items.CubeAndTetrahedron.which_crossings
+      scope: For all rings with 1, all right and left modules and all elements the first, third and fourth equation are
+        proved, in the quotient of the free abelian group on the pairs by the three kinds of relations. The second and fifth
+        are refuted for the ring of real matrices of size two. In every ring the product map is defined on the tensor product
+        of the ring with itself and takes the values rs and sr on the two sides of these equations.
+  - id: dev.lin.tensors.rings.cube-and-tetrahedron/row-and-column
+    marks: {purpose: scalars-that-cross, capability: apply, about: [mod.tensor.product], needs: [], world: matrices, load: 1}
+    form: numbers
+    question: Let $R$ be the ring of all real matrices with two rows and two columns. It acts on rows $(a, b)$ from the
+      right and on columns from the left, and in the tensor product of rows and columns over $R$ the rule is $xA \otimes
+      y = x \otimes Ay$ for every matrix $A$ in $R$. Find the number $c$ with $(1, 2) \otimes \begin{pmatrix} 3 \\ 4 \end{pmatrix}
+      = (c, 0) \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+    answer: 11
+    explanation: 'The map that sends $x \otimes y$ to the number $xy$ respects the rule. It gives $1 \cdot 3 + 2 \cdot 4
+      = 11$ on the left and $c$ on the right. So only $c = 11$ is possible. And it is right: with a matrix $A$ whose first
+      row is $(1, 2)$ and whose second row is $0$, the left side is $(1, 0)A \otimes y = (1, 0) \otimes Ay$, and $Ay$ is
+      the column $11, 0$. The number $11$ crosses back.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CubeAndTetrahedron.lean
+      declaration: Arche.Drills.Items.CubeAndTetrahedron.row_and_column
+      scope: In the tensor product of rows and columns over the ring of real matrices of size two, built as the quotient
+        of the free abelian group on the pairs, the equation holds exactly for c = 11, among all real numbers c. The map
+        to the number xy and the calculation with the matrix A and the crossing of 11 are proved.

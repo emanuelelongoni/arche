@@ -1458,3 +1458,122 @@ with Fig("touch", 170) as f:
     f.arrow(cx, cy, cx + 0.45 * r * k, cy - r * k, cut=(0, 0))
     f.dot(cx + 0.45 * r, cy - r, "x", 3.2); f.dot(cx, cy, "a", 2.6)
     f.text(cx + 0.45 * r * k + 8, cy - r * k + 6, "_x_", "start"); f.text(cx + 118, cy - r + 16, "_f_ = 1", "end", 12)
+
+
+# ---------------------------------------------------------------- What takes the place of the slope?
+reading("dev.ana.linearise.derivative.step-that-vanished")
+
+# A net of squares, its image under the complex square, and in red the image under the linear approximation.
+with Fig("grid", 150) as f:
+    a, s, n = complex(1.0, 0.55), 0.11, 2
+    A = lambda z: (52 + 150 * (z - a).real, 82 - 150 * (z - a).imag)
+    B = lambda w: (182 + 88 * (w - a * a).real, 82 - 88 * (w - a * a).imag)
+    rng = range(-n, n + 1)
+    for i in rng:
+        f.line(*A(a + complex(i, -n) * s), *A(a + complex(i, n) * s)); f.line(*A(a + complex(-n, i) * s), *A(a + complex(n, i) * s))
+        for g in (lambda u: complex(i, u), lambda u: complex(u, i)):
+            pts = [B((a + g(-n + 2 * n * k / 24) * s) ** 2) for k in range(25)]
+            f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l")
+            L = lambda h: B(a * a + 2 * a * h)
+            f.line(*L(g(-n) * s), *L(g(n) * s), "x")
+    f.dot(*A(a), "a", 2.8); f.dot(*B(a * a), "a", 2.8)
+    f.arrow(88, 24, 134, 24, bend=-8, cut=(0, 0)); f.text(111, 14, "_f_", "middle", 12)
+
+# The wall over the parabola and lines through 0.
+with Fig("ridge", 150) as f:
+    X, Y = (lambda x: 128 + 76 * x), (lambda y: 130 - 76 * y)
+    f.line(X(-1.5), Y(0), X(1.5), Y(0), "h")
+    curve(f, lambda x: x * x, X, Y, -1.25, 1.25, "x")
+    for m in (1.0, 0.6, 0.3):
+        f.line(X(-0.2 / max(m, .5)), Y(-0.2 * m / max(m, .5)), X(1.3), Y(1.3 * m), "l")
+        f.dot(X(m), Y(m * m), "a", 3)
+    f.raw(f'<circle cx="{n1(X(0))}" cy="{n1(Y(0))}" r="3.4" class="x" fill="none"/>')
+
+
+# ---------------------------------------------------------------- How far apart can two maps with the same derivative be?
+reading("dev.ana.linearise.antiderivatives.two-altimeters")
+
+# The cut plane: two near points, and the way round 0.
+with Fig("ramp", 140) as f:
+    cx, cy, r = 138, 70, 62
+    f.line(20, cy, cx, cy, "x"); f.dot(cx, cy, "x", 3)
+    pts = [(cx + r * math.cos(math.radians(t)), cy - r * math.sin(math.radians(t))) for t in range(-170, 171, 5)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l")
+    for s in (-1, 1):
+        t = math.radians(170 * s)
+        f.dot(cx + r * math.cos(t), cy - r * math.sin(t), "a", 3)
+    f.text(cx + 8, cy + 4, "0", "start", 12)
+    f.text(cx + r * math.cos(math.radians(170)) - 8, cy - 16, "_θ_ ≈ π", "end", 12)
+    f.text(cx + r * math.cos(math.radians(170)) - 8, cy + 24, "_θ_ ≈ −π", "end", 12)
+
+# One curve and its shifts on an interval; two pieces with shifts of their own.
+with Fig("shifts", 150) as f:
+    g = lambda x: 0.5 * math.sin(2.2 * x) + 0.25 * x
+    for c, k in ((-0.75, "l"), (-0.25, "x"), (0.25, "l"), (0.75, "l")):
+        curve(f, lambda x: g(x) + c, lambda x: 14 + 44 * x, lambda y: 84 - 42 * y, 0, 2.2, k)
+    X, Y = (lambda x: 200 + 24 * x), (lambda y: 78 - 21 * y)
+    f.line(X(0), 14, X(0), 140, "h")
+    for c, d, k in ((0.0, 1.3, "x"), (1.3, 0.2, "l")):
+        curve(f, lambda x: math.log(-x) + c, X, Y, -2.6, -0.12, k)
+        curve(f, lambda x: math.log(x) + d, X, Y, 0.12, 2.6, k)
+
+
+# ---------------------------------------------------------------- Is it enough to know how a map changes along the axes?
+reading("dev.ana.linearise.partials.fog-on-the-mountain")
+
+# Level lines of xy/(x^2 + y^2): rays through 0, with their heights.
+with Fig("rays", 172) as f:
+    cx, cy, r = 130, 86, 64
+    for k in range(24):
+        t = math.radians(15 * k); v = math.sin(2 * t)
+        f.line(cx + 5 * math.cos(t), cy - 5 * math.sin(t), cx + r * math.cos(t), cy - r * math.sin(t), "h" if abs(v) < 0.01 else "l" if v > 0 else "x")
+    for t, s in ((0, "0"), (45, "½"), (90, "0"), (135, "−½"), (180, "0"), (225, "½"), (270, "0"), (315, "−½")):
+        a = math.radians(t)
+        f.text(cx + (r + 13) * math.cos(a), cy - (r + 13) * math.sin(a) + 4, s, "middle", 12)
+    f.dot(cx, cy, "a", 3)
+
+# The box with the two edges.
+with Fig("edges", 128) as f:
+    f.box(66, 24, 124, 72, "h", r=0)
+    f.arrow(66, 96, 190, 96, cut=(4, 4)); f.arrow(190, 96, 190, 24, cut=(4, 4))
+    f.dot(66, 96, "a", 3); f.dot(190, 96, "a", 3); f.dot(190, 24, "a", 3)
+    f.text(60, 116, "(_a_, _b_)", "middle", 12); f.text(128, 112, "_h_", "middle", 12); f.text(200, 64, "_k_", "start", 12)
+    f.text(182, 16, "(_a_ + _h_, _b_ + _k_)", "middle", 12)
+
+
+# ---------------------------------------------------------------- Does it matter in which direction one differentiates first?
+reading("dev.ana.linearise.symmetric.four-corners")
+
+# A parallelogram twice, with the signs at its corners; in red the sides along which one subtracts first.
+with Fig("corners", 122) as f:
+    for i in (0, 1):
+        ox, oy = 26 + 126 * i, 92
+        P = [(ox, oy), (ox + 58, oy - 8), (ox + 20, oy - 62), (ox + 78, oy - 70)]
+        for a, b, along in ((0, 1, 0), (2, 3, 0), (0, 2, 1), (1, 3, 1)):
+            f.line(*P[a], *P[b], "x" if along == i else "h")
+        for (x, y), s, dy in zip(P, "+−−+", (18, 18, -10, -10)):
+            f.dot(x, y, "a", 3); f.text(x, y + dy, s, "middle", 15)
+    for ox in (26, 152):
+        f.text(ox - 6, 95, "_a_", "end", 12); f.text(ox + 29, 102, "_h_", "middle", 12); f.text(ox + 5, 58, "_k_", "end", 12)
+
+
+# ---------------------------------------------------------------- How does a volume begin to change?
+reading("dev.ana.linearise.determinant.percents-add")
+
+# The unit square, its image under 1 + tH, and in red the two strips that count.
+with Fig("strips", 150) as f:
+    ox, oy, s = 74, 128, 92
+    P = lambda x, y: (ox + s * x, oy - s * y)
+    a, b, c, d = 0.17, 0.10, 0.06, 0.2
+    f.path("M{} {}L{} {}L{} {}L{} {}Z".format(*(n1(v) for q in (P(0, 0), P(1 + a, c), P(1 + a + b, 1 + c + d), P(b, 1 + d)) for v in q)), "l")
+    f.box(*P(0, 1), s, s, "h", r=0)
+    f.box(*P(1, 1), s * a, s, "x", r=0); f.box(*P(0, 1 + d), s, s * d, "x", r=0)
+    f.text(*P(0.5, 0.45), "1", "middle", 12)
+
+# A square carried by the stream x' = Ax with A = (1 0.8; 0 -1), at three times; all areas are equal.
+with Fig("drop", 118) as f:
+    for i, t in enumerate((0, 0.5, 1.0)):
+        ox, oy, s = (8, 50, 124)[i], 84, 31
+        e, g = math.exp(t), math.exp(-t); k = 0.8 * (e - g) / 2
+        P = lambda x, y: (ox + s * (e * x + k * y), oy - s * g * y)
+        f.path("M{} {}L{} {}L{} {}L{} {}Z".format(*(n1(v) for q in (P(0, 0), P(1, 0), P(1, 1), P(0, 1)) for v in q)), "x" if i == 2 else "l")

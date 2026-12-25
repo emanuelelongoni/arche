@@ -96,3 +96,6 @@ import Arche.Drills.Items.DividingOut
 import Arche.Drills.Items.ComplementTransversal
 import Arche.Drills.Items.HomomorphicSection
 import Arche.Drills.Items.ConjugationTwist
+import Arche.Drills.Items.CountComplements
+import Arche.Drills.Items.NoCopyInside
+import Arche.Drills.Items.SameTwist

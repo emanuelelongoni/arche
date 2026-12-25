@@ -20,17 +20,13 @@ source:
   last: 231
 cited_uses:
 - atom: grp.actions.cauchy
-  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
 proves: grp.pgroups.abelian-unique-subgroup-of-order-p
 scope_review: reconciled
 references:
@@ -48,16 +44,24 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers
-  reason: Both show that the p-th power map has a kernel of order p, apply induction to its image and
-    take a p-th root of a generator of the image.
+  reason: Both show that the p-th power map has a kernel of order p, apply induction to its image and take a p-th
+    root of a generator of the image.
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Every nonidentity element killed by p generates a subgroup of order p.
 - atom: grp.foundations.order-of-power
   capability: apply
-  reason: The p-th power of a lift of a generator of the image has order equal to the lift order divided
-    by p.
+  reason: The p-th power of a lift of a generator of the image has order equal to the lift order divided by p.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The order of the p-th power image is the original group order divided by p.
+lean:
+  path: lean/Arche/Lessons/PGroups/AbelianUniqueSubgroupOfOrderP.lean
+  declaration: Arche.Lessons.PGroups.AbelianUniqueSubgroupOfOrderP.p_th_power_map_has_kernel_of_order_p
+  scope: 'For a prime p and an abelian group of order p^n with n at least 1: it has exactly one subgroup of order
+    p if and only if it is cyclic. The implication to cyclic follows the prose: the kernel of the p-th power map
+    is the one subgroup of order p, the image is cyclic by induction on n, and a p-th root of a generator of the
+    image generates the group. The converse, which the statement mentions and this proof does not prove, is included
+    with a short proof through Mathlib''s count of the kernel of a power map. The remarks on the quaternion group
+    and on infinite groups are not part of it.'

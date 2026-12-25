@@ -70,8 +70,8 @@ annotations:
 requires:
 - atom: grp.permutations.sign
   capability: apply
-  reason: Place the occurring three-cycles in A_n and identify the quotient by A_n as the order-two image of
-    the sign.
+  reason: Place the occurring three-cycles in A_n and identify the quotient by A_n as the order-two image of the
+    sign.
 - atom: grp.permutations.an-generated-by-3-cycles
   capability: apply
   reason: Infer that the derived subgroup of A_n is the whole group from the identity on its generators.
@@ -84,3 +84,10 @@ requires:
 - atom: grp.solvable.derived-subgroup-functorial
   capability: apply
   reason: Put the derived subgroup of A_n inside the derived subgroup of S_n for the reverse inclusion.
+lean:
+  path: lean/Arche/Lessons/Solvable/AlternatingPerfect.lean
+  declaration: Arche.Lessons.Solvable.AlternatingPerfect.alternating_perfect
+  scope: 'For n at least 5: the identity (a b c) = [(a b d), (a c e)] for any five distinct points, checked point
+    by point; every 3-cycle is a commutator of two 3-cycles; the derived subgroup of A_n is A_n; and that of S_n
+    is A_n. That the 3-cycles generate A_n is taken from Mathlib, S_n'' lies in A_n because the sign has abelian
+    target (the text uses the quotient of order 2), and the second route after the proof is not formalised.'

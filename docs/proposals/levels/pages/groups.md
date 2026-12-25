@@ -63,7 +63,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): What a monoid and a group are.
    - *Needs* [In how many forms does choice appear?](logic.md#choice): The axiom of choice, and that it lets every set be well ordered.
    - *Needs* [How are two injections turned into a bijection?](logic.md#sizes): An infinite set has as many finite subsets as elements, and two injections give a bijection.
-   - *Needs* [What is always larger?](logic.md#sizes): For every set there is a well-ordered one that does not fit into it.
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](logic.md#ordinals): For every set there is a well-ordered one that does not fit into it.
    - *For the writer:* Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first proof, `set.size.hartogs`, part (a), the second. The second may not use choice, so it may use no other part of that theorem.
 
 <a id="order-of-element"></a>

@@ -1,0 +1,49 @@
+id: ana.linearise.eg-square
+kind: example
+cluster: ana-linearise
+status: draft
+title: Squaring a matrix
+gist: The derivative of the square of a matrix is not twice the matrix, because a small change need not commute
+  with it.
+body: |-
+  Let $M_n$ be the space of the $n$ by $n$ matrices with real entries, where $n\ge1$, with any norm. Let $f(A)=A^2$.
+
+  *The derivative*
+
+  We have $(A+H)^2=A^2+AH+HA+H^2$. So
+  $$Df(A)H=AH+HA.$$
+  This is a linear map from $M_n$ to $M_n$, and no matrix "$2A$" describes it unless $A$ commutes with every $H$. For $n=1$ it is multiplication by $2A$.
+
+  *At the identity*
+
+  $Df(1)H=2H$. This map can be inverted. By [[ana.contract.inverse-function]] every matrix close enough to $1$ has exactly one square root in a certain neighbourhood of $1$.
+
+  *At a reflection*
+
+  Let $S=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. For $H=\begin{pmatrix}0&b\\c&0\end{pmatrix}$ we get $SH+HS=0$. So $Df(S)$ is not injective, although $S$ is invertible. The reason can be seen. The matrix $1=S^2$ has infinitely many square roots as near to $S$ as one likes, because $\begin{pmatrix}1&b\\0&-1\end{pmatrix}$ is a square root for every $b$, and it is near $S$ if $b$ is small.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.product
+  capability: apply
+  reason: Differentiate a product in which the order matters.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Where the derivative can be inverted, so can the map.
+parts:
+- id: the-derivative
+  title: The derivative
+- id: at-the-identity
+  title: At the identity
+- id: at-a-reflection
+  title: At a reflection
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Squares.lean
+  declaration: Arche.Lessons.First.W5Linearise.Squares.squares
+  scope: 'All claims, for n ≥ 1 and any norm on the real n by n matrices, given as a real normed space with a linear
+    bijection onto the matrices. The derivative comes from the expansion of (A+H)² and a bound for H². That no matrix
+    2A describes it is read as: if H ↦ AH+HA is H ↦ CH or H ↦ HC, then C = 2A, and this happens only if A commutes
+    with every H. The square root near 1 uses the certified ana.contract.inverse-function. At the reflection: the
+    derivative is not injective, and every neighbourhood of S contains (1, b; 0, -1) for infinitely many b.'

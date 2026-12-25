@@ -1,0 +1,28 @@
+id: ana.linearise.first-properties
+kind: statement
+cluster: ana-linearise
+status: draft
+title: What a linear approximation determines
+gist: The derivative is unique, it can be computed along lines, and it does not depend on the choice among equivalent
+  norms.
+body: |-
+  Let $V,W$ be normed spaces over $K=\mathbb R$ or $\mathbb C$, let $U\subseteq V$ be open, $f:U\to W$ and $a\in U$.
+
+  (a) At most one bounded linear map $A$ has the property in the definition of the derivative.
+
+  (b) If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+
+  (c) If $f$ is differentiable at $a$, then for every $v\in V$
+  $$Df(a)v=\lim_{t\to0}\frac{f(a+tv)-f(a)}t\qquad(t\in K,\ t\ne0).$$
+
+  (d) If the norms of $V$ and $W$ are replaced by equivalent ones, neither the differentiability at $a$ nor the derivative changes. In particular, if $V$ and $W$ have finite dimension, one may use any norms.
+
+  (e) A bounded linear map $T:V\to W$ has the derivative $T$ at every point, and a constant map has the derivative $0$. If $f$ and $g$ are differentiable at $a$, so are $f+g$ and $tf$ for $t\in K$, with $D(f+g)(a)=Df(a)+Dg(a)$ and $D(tf)(a)=tDf(a)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The definition of the derivative.

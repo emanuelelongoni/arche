@@ -1,0 +1,68 @@
+id: ana.linearise.chain.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: Follow the step through both maps
+gist: A step is first turned into a step in the middle space and then into one in the last space, and both errors
+  stay small in proportion.
+body: |-
+  *The idea*
+
+  Let $A=Df(a)$ and $B=Dg(b)$ with $b=f(a)$. A step $h$ becomes the step $k=f(a+h)-f(a)$, which is nearly $Ah$. Then $k$ becomes a step that is nearly $Bk$, and so nearly $BAh$.
+
+  *The argument*
+
+  Write $f(a+h)=b+Ah+r(h)$ and $g(b+k)=g(b)+Bk+s(k)$.
+
+  *Step 1.* For small $h$ the step $k=Ah+r(h)$ has $\|k\|\le(\|A\|+1)\|h\|$. Choose $\delta_1$ with $\|r(h)\|\le\|h\|$ for $\|h\|<\delta_1$.
+
+  *Step 2.* The error of $BA$ is small compared with $\|h\|$. We have
+  $$g(f(a+h))-g(b)=Bk+s(k)=BAh+Br(h)+s(k).$$
+  Let $\varepsilon>0$. For all small $k$ we have $\|s(k)\|\le\varepsilon\|k\|$. By Step 1 this holds for all small $h$, and then $\|s(k)\|\le\varepsilon(\|A\|+1)\|h\|$. For all small $h$ also $\|Br(h)\|\le\|B\|\varepsilon\|h\|$. So the error is at most $\varepsilon(\|A\|+1+\|B\|)\|h\|$. The map $BA$ is linear and bounded by [[ana.operators.space]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.linearise.chain
+requires:
+- atom: ana.linearise.derivative
+  capability: apply
+  reason: Write both maps as a linear part and an error.
+- atom: ana.operators.space
+  capability: apply
+  reason: A composition of bounded linear maps is bounded.
+- atom: ana.operators.bounded
+  capability: apply
+  reason: The norm of a map bounds its values.
+relations:
+- relation: generalises
+  target: ana.deriv.chain.proof
+  reason: The argument for one variable, with linear maps in the place of slopes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For small $h$ the step $k=Ah+r(h)$ has $\|k\|\le(\|A\|+1)\|h\|$.
+  title: The step in the middle space
+- id: s2
+  output: The error of $BA$ is small compared with $\|h\|$.
+  title: The two errors
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is differentiable at $a$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $g$ is differentiable at $f(a)$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W5Linearise/Chain.lean
+  declaration: Arche.Lessons.First.W5Linearise.Chain.chain
+  scope: The chain rule from the definition in ε and δ, with the bound for the middle step, the error B r(h) + s(k)
+    and the final constant of the prose. That U and U' are open is not needed and not assumed; it only makes the
+    derivatives unique.

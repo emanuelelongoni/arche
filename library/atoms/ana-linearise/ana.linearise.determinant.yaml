@@ -1,0 +1,32 @@
+id: ana.linearise.determinant
+kind: statement
+cluster: ana-linearise
+status: draft
+title: The determinant changes at the rate of the trace
+gist: Near the identity the determinant is one plus the trace of the change, and so the determinant of an exponential
+  is the exponential of the trace.
+body: |-
+  Let $V$ be a vector space of finite dimension $n\ge1$ over $K=\mathbb R$ or $\mathbb C$, with any norm. Consider the function $\det:L(V)\to K$.
+
+  (a) At the identity $\det$ is differentiable, with $D\det(1)H=\operatorname{tr}H$.
+
+  (b) If $A$ is invertible, then $\det$ is differentiable at $A$, with $D\det(A)H=\det(A)\operatorname{tr}(A^{-1}H)$.
+
+  (c) For every $A\in L(V)$ we have $\det(\exp A)=e^{\operatorname{tr}A}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative of a function on a space of linear maps.
+- atom: lin.volume.scaling
+  capability: read
+  reason: The determinant is the factor by which a map multiplies volumes.
+- atom: lin.volume.trace
+  capability: read
+  reason: The trace of a linear map.
+- atom: ana.operators.exponential
+  capability: read
+  reason: The exponential of a linear map.

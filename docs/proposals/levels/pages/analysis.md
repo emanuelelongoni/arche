@@ -169,6 +169,7 @@ It is a normed space like any other, if one measures a linear map by the least f
    - *Leads to* [What does an invertible derivative give?](#implicit): The geometric series of a map inverts every map of a complete space that is close to an invertible one.
    - *Leads to* [What is the exponential of an unbounded operator?](#evolution): The equations of heat and of waves have the same form, with maps that are not bounded.
    - *Leads to* [Why is a spectrum never empty?](#spectral-ana): The numbers for which a map minus a multiple of the identity has no inverse.
+   - *Leads to* [What takes the place of the slope?](#best-linear): The derivative of a map is a point of this space.
    - *For the writer:* The completeness proof should look at a linear map as a function on the unit ball. It then follows from the theorem on bounded functions, and only linearity of the limit is new. In the exponential the reader has met all three exchanges before and should be asked to name each. State that the product rule for differentiable functions holds for $\exp(-tA)y(t)$. Problem: x.ana.operators.volterra, in which $\|T^n\|=\frac1{n!}$ although $\|T\|^n=1$. Picture: the arrows of the equation $x'=Ax$ in the plane for the matrix of a quarter turn, with circles as solutions.
 3. **What is the length of a vector if a subspace counts as zero?** 1 atoms.
    - *Answer:* It is the distance from the subspace. If the subspace is closed, this is a norm on the quotient, and a bounded map that kills the subspace passes through the quotient with the same norm. A quotient of a complete space is complete. If the subspace is not closed, all its limits are counted as zero too.
@@ -201,6 +202,84 @@ It is a normed space like any other, if one measures a linear map by the least f
    - *Leads to* [What is no longer compact?](#banach): The unit ball of a dual space is compact in a weaker sense.
    - *Leads to* [Why does only the second dual come for free?](linear.md#dual): In finite dimension the second dual gives the space back.
    - *For the writer:* The theorem of Hahn and Banach is quoted as [[ana.duality.extension]], and the page should say so at once and say what it promises. Two suprema meet here, and the difference between them is the point of the refuted claim. For a given vector the best functional exists, and for a given functional the best vector may not. The transpose turns arrows round, $(TS)^*=S^*T^*$, and the map into the second dual is defined without a choice. The last part of the theorem says that it fits together with every bounded map. The word "natural" may be used in its everyday sense. Picture: the unit ball of a norm in the plane with a line that touches it, which is the functional of a boundary point.
+
+<a id="best-linear"></a>
+
+### What is a derivative, if not a slope?
+
+It is the linear map that a map follows near a point, with an error that is small even in comparison with the step. In one variable this linear map is multiplication by the slope. In general it takes steps to steps, and it is a point in a space of linear maps, so one can ask whether it, too, changes differentiably. With this reading the rules of calculus become shorter, and the chain rule says that approximations can be composed.
+
+*What belongs here.* A reading belongs if its theorems speak about the derivative between normed spaces and need neither an inverse function nor an integral over a surface. What an invertible derivative gives is asked in *When can an equation be solved for some of its variables?* The derivative of a function of one variable, with its sign and its extreme values, is asked in *What does the derivative know about the function?*
+
+1. **What takes the place of the slope?** 3 atoms.
+   - *Answer:* A bounded linear map. It is determined by the map and the point, and it does not depend on the choice among equivalent norms. A linear map is its own derivative at every point. The derivative of a composition is the composition of the derivatives, and every bounded bilinear product is differentiated by the same rule, with the factors kept in their order.
+   - *Opening:* Square a matrix $A$, then change $A$ by a little matrix $H$ and square again. The difference is $AH+HA+H^2$. The last term is tiny. For numbers the first two are $2AH$, and for matrices they need not be. So what is the derivative of $A^2$?
+   - *Afterwards the reader can* read off the derivative of a map by expanding $f(a+h)$ and sorting by the size of the terms
+   - *Afterwards the reader can* compute derivatives along lines, and explain why they do not suffice
+   - *Afterwards the reader can* use the chain rule and the product rule for maps between any normed spaces
+   - *Afterwards the reader can* differentiate powers and inverses of matrices
+   - *Needs* [When is a linear map continuous?](#operators): Bounded linear maps and their norm.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): Bounded linear maps can be composed, and they form a normed space.
+   - *Needs* [What are the rules?](#derivative-first): The derivative in one variable.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points and shifts. A map takes points to points, and its derivative takes shifts to shifts.
+   - *Leads to* [How far apart can two maps with the same derivative be?](#best-linear): What a derivative on a whole set says about the map.
+   - *Leads to* [Is it enough to know how a map changes along the axes?](#best-linear): How one recognises a differentiable map from formulas.
+   - *Leads to* [What does an invertible derivative give?](#implicit): If a map of $\mathbb R^n$ to itself is continuously differentiable and its derivative at a point can be inverted, the map can be inverted near this point.
+   - *Leads to* [What is a best point on a surface?](#implicit): At a best point under a condition the derivative is a multiple of the derivative of the condition.
+   - *Leads to* [What does complex differentiability say about directions?](#holomorphic): The same condition with complex linear maps.
+   - *For the writer:* Begin with the matrix and let the reader sort the terms before the definition comes. Say at once that $Df(a)$ acts on shifts, and that $f'(a)=Df(a)1$ in one variable. The proofs are those of one variable, and the page should ask at each step what has replaced the product of numbers. For the inverse it is quoted that the invertible maps form an open set on which the inverse is continuous, [[ana.contract.perturbation]], and for the square root near $1$ the inverse function theorem, [[ana.contract.inverse-function]]. At the reflection $S$ the derivative of the square kills some directions, and a whole curve of square roots of $1$ runs there. The inner product in the examples is the one of [[lin.rail.inner]]. Problems: x.ana.linearise.lengths, and part (a) of x.ana.linearise.power. Part (b) of the latter belongs to the next reading, and part (c) to the last. Pictures: a small grid and its image under $z\mapsto z^2$, with the image of the linear approximation laid over it, and the ridge over the parabola with the lines through the origin.
+2. **How far apart can two maps with the same derivative be?** 2 atoms.
+   - *Answer:* On a connected open set they differ by a constant. So the maps with a given derivative, if there are any, form an affine space over the constants, and one value picks out one of them. The reason is a bound along segments. A map moves no farther than its derivative allows.
+   - *Opening:* You know the velocity of a train at every moment, but not where it started. Then you do not know where it is, but you know how far it has come. Two people who assume different starting points disagree about every place and agree about every distance. If the record of the velocity has a gap in time, one starting point is not enough.
+   - *Afterwards the reader can* bound the distance of two values by the derivative along the segment
+   - *Afterwards the reader can* prove that a map with derivative zero on a connected open set is constant
+   - *Afterwards the reader can* describe all antiderivatives when one is known, and explain the constant of integration as a choice of origin
+   - *Afterwards the reader can* find the mistake in "all antiderivatives of $\frac1x$ are $\ln|x|+c$"
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative between normed spaces and the chain rule.
+   - *Needs* [What does its sign say?](#derivative-first): A bound for the speed bounds the distance, also for vector values.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The integral gives an antiderivative.
+   - *Needs* [What can one do with points when none of them is zero?](geometry.md#affine): Affine spaces, where points have differences and no zero.
+   - *Helped by* [What does one solution of a linear equation tell about all the others?](linear.md#adding-scaling): The solutions of a linear equation are one solution plus the solutions for zero.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): In the plane a prescribed derivative must first pass the test of equal mixed derivatives. If it does and still has no antiderivative, the holes of the set are the reason.
+   - *Leads to* [When does a law of change fix the future?](#contraction): If the derivative depends on the value too, one value still decides, under a condition.
+   - *Leads to* [What does an invertible derivative give?](#implicit): The bound with a linear map subtracted is what makes the inverse function theorem work.
+   - *For the writer:* The reader has used "$+c$" since school. Say that the antiderivatives form a torsor under the constants, in the words of affine spaces, and that a definite integral is a difference of two values of one antiderivative, so that the choice cancels. The mean value theorem as an equation fails for a motion in the plane, as [[ana.deriv.false-vector]] shows, and only the inequality survives. Say in words what a connected open set is. Picture: the graphs of all antiderivatives of one function, as one curve shifted up and down, and beside it the graphs for a set in two pieces with two independent shifts.
+3. **Is it enough to know how a map changes along the axes?** 1 atoms.
+   - *Answer:* Not at one point. Both partial derivatives of a function may exist everywhere although it is not continuous. It is enough if the partial derivatives are continuous at the point. Then the way to a nearby point can be made along the axes, one coordinate at a time, and the errors are small on each piece.
+   - *Opening:* A landscape is known only from two walks through one point, one going north and one going east. Both paths are level at this point. Is the ground level there? Along the diagonal there might be a gorge that neither walk has met.
+   - *Afterwards the reader can* compute the derivative of a map from its partial derivatives, and say when this is allowed
+   - *Afterwards the reader can* give a function with partial derivatives everywhere that is not continuous
+   - *Afterwards the reader can* prove the theorem by changing one coordinate at a time
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative and derivatives along lines.
+   - *Needs* [How far apart can two maps with the same derivative be?](#best-linear): A bound for the derivative bounds the change.
+   - *Leads to* [Does it matter in which direction one differentiates first?](#best-linear): Differentiate twice, along two axes.
+   - *Leads to* [What does complex differentiability say about directions?](#holomorphic): Four partial derivatives and two equations between them.
+   - *For the writer:* Compare with the ridge over the parabola from the first reading. There all lines were not enough, here two are not. Let the reader find where the continuity of the partial derivatives enters, namely on the second edge, which does not begin at $a$. Picture: the box from $a$ to $a+h$ with the path along its edges, and the level lines of $\frac{xy}{x^2+y^2}$, which are rays.
+4. **Does it matter in which direction one differentiates first?** 1 atoms.
+   - *Answer:* Not at a point where the derivative is itself differentiable. Then the second derivative is a symmetric bilinear map. It can be read off from the values at the four corners of a small parallelogram, and the corners do not know which side came first. If only the two mixed partial derivatives exist, they may differ.
+   - *Opening:* The change of a change. Walk east and see how the height of the ground changes, then ask how this change itself changes if you begin a little farther north. Now do it the other way round. Both questions compare the same four points. So must the answers agree?
+   - *Afterwards the reader can* read the second derivative as a bilinear map
+   - *Afterwards the reader can* prove its symmetry with the alternating sum over four corners
+   - *Afterwards the reader can* compute a function whose mixed partial derivatives differ at a point, and say which hypothesis fails
+   - *Afterwards the reader can* recognise the two orders of differentiation as two iterated limits
+   - *Needs* [Is it enough to know how a map changes along the axes?](#best-linear): Partial derivatives.
+   - *Needs* [How far apart can two maps with the same derivative be?](#best-linear): The bound along a segment, with a linear map subtracted.
+   - *Needs* [Does it matter which limit is taken first?](#exchange): Two limits taken in two orders.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): Because of this symmetry the derivative of a derivative is zero for differential forms.
+   - *For the writer:* Say how a linear map with linear maps as values becomes a bilinear map. The proof is an exchange of limits, and the common pace comes from the derivative of $Df$ at the one point $a$, which bounds the errors at all points of the small parallelogram. No continuity of the second derivative is needed, which is more than the usual theorem in textbooks says. Picture: the parallelogram with the signs plus and minus at its corners, seen once from each side.
+5. **How does a volume begin to change?** 1 atoms.
+   - *Answer:* At the rate of the trace. Near the identity the determinant is one plus the trace of the change, up to terms of second order, because a box changes first by one edge at a time. Along an exponential this rate stays proportional to the volume. So the determinant of $\exp(A)$ is $e^{\operatorname{tr}A}$.
+   - *Opening:* Every point of a fluid moves with a velocity that depends linearly on its place. Mark a small box in it. It is stretched in one direction, squeezed in another, and becomes slanted. Will its volume grow?
+   - *Afterwards the reader can* differentiate the determinant at an invertible matrix by changing one column at a time
+   - *Afterwards the reader can* explain from the derivative of the determinant why the diagonal sum of a matrix does not depend on the basis
+   - *Afterwards the reader can* compute the determinant of an exponential without computing the exponential
+   - *Needs* [What takes the place of the slope?](#best-linear): The derivative of a map on a space of matrices.
+   - *Needs* [What can one do in a space whose points are maps?](#operators): The exponential of a map.
+   - *Needs* [How far apart can two maps with the same derivative be?](#best-linear): A map with derivative zero is constant.
+   - *Needs* [What does a linear map do to every volume?](linear.md#determinant): The determinant and the trace of a linear map.
+   - *Leads to* [How is a linear law of change solved?](linear.md#exponential): The same formula for a linear law of change.
+   - *Leads to* [What does a determinant do to volume?](#measure): The absolute value of the determinant as a factor for the size of every measurable set.
+   - *For the writer:* The definition of the trace in [[lin.volume.trace]] changes one vector at a time, and the reader should recognise the product rule in it. This is the reason for that definition. Read the modules there as real or complex vector spaces. The terms with one $H$ are the diagonal sum in one basis, and the determinant does not depend on the basis, so neither does its derivative. Then the formula at an invertible map follows by moving to the identity. By [[ana.operators.exponential]] (d) a point $x_0$ of the fluid is at $\exp(tA)x_0$ at the time $t$, so $\exp(tA)$ moves the edges of the box. For drops of any shape the factor is quoted. Picture: a unit square that becomes a parallelogram under $1+\varepsilon H$, with the two thin strips and the tiny corner.
 
 ## The line and its limits
 

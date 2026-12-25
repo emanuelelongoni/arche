@@ -646,7 +646,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
    - *Leads to* [Which axes does a map prefer?](#svd): The best orthonormal bases for a given map.
    - *Leads to* [How is a large system solved by walking downhill?](#numerics): The procedure written as a factorisation of matrices.
    - *For the writer:* The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
-5. **Which solution is best when none exists?** 2 atoms.
+5. **Which solution is best when none exists?** **Exists:** `dev.lin.nearest.best.three-points`. 2 atoms.
    - *Answer:* The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
    - *Opening:* Three points are measured, and they do not lie on a line. Which line fits them best?
    - *Afterwards the reader can* fit a line, or any combination of given functions, to measured points

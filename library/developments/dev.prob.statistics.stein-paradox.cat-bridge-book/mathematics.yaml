@@ -1,0 +1,37 @@
+# The mathematics that the reading states in its own prose and that no atom holds. The certificates are still to be written.
+- id: m1
+  place: '"The results are too long"'
+  claim: For X = m + e in R^d with uncorrelated errors of mean 0 and variance 1 the mean of |cX - m|^2 is c^2 d + (1-c)^2
+    |m|^2, least exactly for c = |m|^2/(|m|^2 + d).
+  lean:
+    path: lean/Arche/Developments/CatBridgeBook/Claim1.lean
+    declaration: Arche.Developments.CatBridgeBook.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"Does it work for every true value?"'
+  claim: For x in R^d different from 0 the sum of the partial derivatives of x_i/|x|^2 is (d-2)/|x|^2. For m = 0 and d >=
+    3 the mean of 1/|X|^2 is 1/(d-2).
+  lean:
+    path: lean/Arche/Developments/CatBridgeBook/Claim2.lean
+    declaration: Arche.Developments.CatBridgeBook.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"What the cat has to do with the bridge"'
+  claim: 'For m = (3,0,0) the first coordinate of (1 - 1/|X|^2)X has a mean squared error larger than 1. (Simulated by the
+    writer, 400000 draws: 1.217.)'
+  lean:
+    path: lean/Arche/Developments/CatBridgeBook/Claim3.lean
+    declaration: Arche.Developments.CatBridgeBook.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"Where do the best corrections come from?"'
+  claim: For a positive C^2 function u on an open subset of R^d, Laplace(ln u) = Laplace(u)/u - |grad ln u|^2; for u = |x|^(2-d)
+    on the complement of 0, grad ln u = -(d-2)x/|x|^2 and Laplace(u) = 0.
+  lean:
+    path: lean/Arche/Developments/CatBridgeBook/Claim4.lean
+    declaration: Arche.Developments.CatBridgeBook.Claim4.certificate
+    scope: To be written.
+    status: open

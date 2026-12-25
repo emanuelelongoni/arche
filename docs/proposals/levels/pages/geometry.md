@@ -253,7 +253,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Afterwards the reader can* find in the plane of Moulton a figure of Desargues that does not close
    - *Needs* [What if points and equations change places?](#projective): The theorem of Desargues over a field.
    - *Helped by* [Where do the numbers of a plane come from?](#affine): The same in the affine plane, with the construction of the numbers.
-6. **When does a plane made only of points and lines have coordinates?** 4 atoms.
+6. **When does a plane made only of points and lines have coordinates?** **Exists:** `dev.geo.projective.order.one-picture-in-common`. 4 atoms.
    - *Answer:* If the theorem of Desargues holds in it. A finite plane has n squared plus n plus 1 points for some number n. If n is a power of a prime, there is one. For other n none is known, and for some, such as 6, there is a proof that there is none.
    - *Opening:* There is a plane with 7 points and 7 lines, one with 13, one with 21 and one with 31, and in each of them any two lines meet and any two points are joined. The next number would be 43. Is there one?
    - *Afterwards the reader can* translate between finite planes and families of Latin squares

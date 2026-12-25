@@ -1,0 +1,189 @@
+owner: dev.ring.cancel.rectangular.a-hundred-rows
+piles:
+- name: large
+  title: A column times a row
+  show: 3
+  place: before "Without the one"
+  note: '*Find the column and the row first.* In the other order their product is a number. The large inverse needs only
+    the inverse of a number.'
+  items:
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/three-and-two
+    marks: {purpose: invert-one-plus-a-product, capability: apply, about: [ring.cancel.eg-hundred, ring.cancel.rectangular],
+      needs: [], world: matrices, load: 2}
+    form: numbers
+    question: A matrix with ten rows and ten columns has $3$ on the diagonal and $2$ everywhere else. Its inverse has the
+      same entry at all places on the diagonal, and the same entry at all other places. Find both entries, multiplied by
+      $21$.
+    rows:
+    - $21$ times the entry on the diagonal
+    - $21$ times the other entry
+    answer:
+    - 19
+    - -2
+    explanation: 'The matrix is $1 + 2J$, where $J$ has all entries $1$, and $J^2 = 10J$. Try $1 - sJ$: the product is $1
+      + (2 - s - 20s)J$, so $s = \tfrac2{21}$. The entries are $1 - \tfrac2{21} = \tfrac{19}{21}$ and $-\tfrac2{21}$. The
+      number $21$ is $1 + 20$, one plus the row $2, \dots, 2$ times the column of ones.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.three_and_two
+      scope: 'For the matrix with ten rows, 3 on the diagonal and 2 elsewhere, over any field of characteristic 0: it is
+        invertible, and 21 times its inverse has 19 on the diagonal and -2 elsewhere. The steps of the explanation are proved
+        too.'
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/column-and-row
+    marks: {purpose: invert-one-plus-a-product, capability: apply, about: [ring.cancel.rectangular], needs: [], world: matrices,
+      load: 2}
+    form: numbers
+    question: Let $u$ be the column with the entries $1, 2, 3$ and $v$ the row with the entries $1, 1, 1$. The matrix $1
+      + uv$ has the rows $2, 1, 1$, then $2, 3, 2$, then $3, 3, 4$. Find these entries of its inverse, multiplied by $7$.
+    rows:
+    - row $1$, column $1$
+    - row $3$, column $1$
+    - row $3$, column $3$
+    answer:
+    - 6
+    - -3
+    - 4
+    explanation: We have $vu = 1 + 2 + 3 = 6$. So the inverse is $1 - u\,\tfrac1{1 + 6}\,v = 1 - \tfrac17uv$. Seven times
+      it has the rows $6, -1, -1$, then $-2, 5, -2$, then $-3, -3, 4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.column_and_row
+      scope: 'Over any field of characteristic 0: 1 + uv has the rows of the drill, vu = 6, and the inverse is 1 - uv/7.
+        All nine entries of seven times the inverse are proved, among them 6, -3 and 4.'
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/which-are-invertible
+    marks: {purpose: go-to-the-smaller-side, capability: recognise, about: [ring.cancel.rectangular], needs: [], world: matrices,
+      load: 2, belief: $1 - uv$ is invertible if $uv$ is not the identity matrix.}
+    form: choice
+    many: true
+    question: For which columns $u$ and rows $v$ is the matrix $1 - uv$ invertible, over the real numbers?
+    options:
+    - $u = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$, $v = \begin{pmatrix} 3 & -1 \end{pmatrix}$
+    - $u = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$, $v = \begin{pmatrix} 1 & 1 \end{pmatrix}$
+    - $u = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, $v = \begin{pmatrix} 0 & 5 \end{pmatrix}$
+    - $u = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$, $v = \begin{pmatrix} 0 & 1 \end{pmatrix}$
+    answer:
+    - 1
+    - 2
+    explanation: The matrix is invertible if and only if the number $1 - vu$ is not $0$. The numbers $vu$ are $3 - 2 = 1$,
+      then $1 + 1 = 2$, then $0$, then $1$. In the first and in the last case $(1 - uv)u = u - u \cdot 1 = 0$, so the matrix
+      kills the column $u$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.which_are_invertible
+      scope: 'Over the real numbers 1 - uv is invertible for the second and the third pair and not for the first and the
+        fourth. Also proved: for columns and rows of every length it is invertible exactly if the number vu is not 1, the
+        four numbers vu, and that the matrix sends the column u to 0 in the first and the last case.'
+- name: orders
+  title: Both orders
+  show: 4
+  place: before "Whole proof"
+  note: '*Look at longer products.* They contain both orders. To refute a statement, try small matrices with few entries
+    that are not $0$, or differentiation and integration.'
+  items:
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/which-pass-over
+    marks: {purpose: what-passes-over, capability: explain, about: [ring.noncomm.unit-one-minus, ring.cancel.false-product-units],
+      needs: [], world: any, load: 3, belief: What holds for $ab$ holds for $ba$.}
+    form: choice
+    many: true
+    question: Let $a$ and $b$ be elements of a ring that need not be commutative. Which statements are always true? (A *unit*
+      has an inverse on both sides.)
+    options:
+    - If $1 - ab$ is a unit, then so is $1 - ba$.
+    - If $ab$ is a unit, then so is $ba$.
+    - If $1 + ab$ is a unit, then so is $1 + ba$.
+    - If some power of $ab$ is $0$, then some power of $ba$ is $0$.
+    - If $ab = 0$, then $ba = 0$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If $u$ is the inverse of $1 - ab$, then $1 + bua$ is that of $1 - ba$. With $-a$ in place of $a$ this
+      gives the third statement. If $(ab)^n = 0$, then $(ba)^{n + 1} = b(ab)^na = 0$. For the others let $a$ differentiate
+      polynomials, and let $b$ integrate them from $0$: $ab = 1$, and $ba$ kills the constants. And take the $2 \times 2$
+      matrices $a$ and $b$ with a single entry $1$, for $a$ in the first row and first column, for $b$ in the second row
+      and first column. Then $ab = 0$ and $ba = b \ne 0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.which_pass_over
+      scope: The first, the third and the fourth statement are proved for all elements of every ring, with the formulas
+        of the explanation. The second is refuted by the derivative and the integral from 0 of real polynomials, the fifth
+        by the two matrices of the explanation.
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/formula-with-plus
+    marks: {purpose: find-the-formula, capability: apply, about: [ring.noncomm.unit-one-minus], needs: [], world: any, load: 1,
+      belief: The inverse has the same signs as before.}
+    form: choice
+    question: Let $a$ and $b$ be elements of a ring that need not be commutative, and let $1 + ab$ have the inverse $u$
+      on both sides. Which formula always gives the inverse of $1 + ba$?
+    options:
+    - $1 + bua$
+    - $1 - bua$
+    - $1 - aub$
+    - $bua$
+    notes:
+    - Look at the signs in the series.
+    - ''
+    - Which of the two has to stand on the left?
+    - Where is the $1$?
+    answer: 1
+    explanation: 'The series $1 - ba + baba - \cdots = 1 - b(1 - ab + \cdots)a$ suggests $1 - bua$. The proof: from $(1
+      + ab)u = 1$ we get $abu = 1 - u$, so $(1 + ba)(1 - bua) = 1 + ba - bua - b(1 - u)a = 1$, and in the same way in the
+      other order.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.formula_with_plus
+      scope: In every ring 1 - bua is the inverse of 1 + ba on both sides. The other three formulas are refuted by one pair
+        of 2 by 2 matrices with integer entries, where they give no inverse on either side.
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/two-by-three
+    marks: {purpose: zero-is-the-exception, capability: apply, about: [ring.cancel.rectangular], needs: [], world: matrices,
+      load: 2}
+    form: numbers
+    question: Let $a$ be a real matrix with three rows and two columns, and $b$ one with two rows and three columns, such
+      that $ba = \begin{pmatrix} 5 & 0 \\ 0 & 7 \end{pmatrix}$. The matrix $ab$ has three different eigenvalues. Which are
+      they, in increasing order?
+    rows:
+    - the smallest
+    - the middle one
+    - the largest
+    answer:
+    - 0
+    - 5
+    - 7
+    explanation: The eigenvalues other than $0$ are the same for $ab$ and $ba$. So $5$ and $7$ are eigenvalues of $ab$.
+      And $b$ takes a space of dimension three to one of dimension two, so it kills some $x \ne 0$. Then $abx = 0$, and
+      $0$ is an eigenvalue as well.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.two_by_three
+      scope: 'For all real a and b of these sizes with this product ba, the eigenvalues of ab are exactly 0, 5 and 7. Also
+        proved: such a and b exist, and for all sizes ab and ba have the same eigenvalues other than 0.'
+  - id: dev.ring.cancel.rectangular.a-hundred-rows/multiply-and-differentiate
+    marks: {purpose: zero-is-the-exception, capability: apply, about: [ring.cancel.false-product-units], needs: [derivatives],
+      world: polynomials, load: 2}
+    form: numbers
+    question: On real polynomials let $D$ be the derivative, and let $M$ multiply by $x$. In a product the map on the right
+      acts first. Find the numbers in the first two lines, and then count.
+    rows:
+    - the number $\lambda$ with $DMx^5 = \lambda x^5$
+    - the number $\lambda$ with $MDx^5 = \lambda x^5$
+    - the number of eigenvalues of $MD$ that are not eigenvalues of $DM$
+    answer:
+    - 6
+    - 5
+    - 1
+    explanation: $DMx^5 = (x^6)^\prime = 6x^5$ and $MDx^5 = x \cdot 5x^4 = 5x^5$. In general $x^n$ is multiplied by $n +
+      1$ or by $n$. The powers of $x$ form a basis, and their numbers are all different, so there are no other eigenvalues.
+      Those of $DM$ are $1, 2, 3, \dots$ and those of $MD$ are $0, 1, 2, 3, \dots$ They can differ only by $0$, and here
+      they do.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AHundredRows.lean
+      declaration: Arche.Drills.Items.AHundredRows.multiply_and_differentiate
+      scope: 'The two numbers are 6 and 5 and no others, and 0 is the only eigenvalue of MD that is not one of DM. Also
+        proved: the eigenvalues of DM are exactly 1, 2, 3, ... and those of MD exactly 0, 1, 2, ..., and for linear maps
+        a and b of any real vector space ab and ba have the same eigenvalues other than 0.'

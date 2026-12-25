@@ -856,3 +856,71 @@ with Fig("cut", 96) as f:
                 f.text(x0 + 18 * j, 22 + 20 * i, "1" if M[i][j] else ("0" if i == j else "·"), size=14)
         for x, s in ((x0 - 11, 1), (x0 + 65, -1)):
             f.path(f"M{x + 4 * s} 5H{x}V88H{x + 4 * s}", "h")
+
+
+# ---------------------------------------------------------------- What does the number one know about addition?
+folder("dev.ring.cancel.divisible.the-half-turn")
+
+with Fig("sum", 176) as f:
+    cx, cy, r = 128, 90, 62
+    at = lambda s, q: (cx + q * math.cos(2 * math.pi * s), cy - q * math.sin(2 * math.pi * s))
+    def arc(q, s, e):
+        n = 60
+        return "M" + "L".join("%.1f %.1f" % at(s + (e - s) * i / n, q + (6 * i / n if q == 40 else 0)) for i in range(n + 1))
+    f.path(arc(r, 0, 1) + "Z", "h")
+    f.path(arc(30, 0, 1 / 3), "l"); f.path(arc(40, 1 / 3, 1 / 3 + 3 / 4), "l")
+    for s, name in ((0, "0"), (1 / 3, "1/3"), (1 / 12, "1/12")):
+        f.line(cx, cy, *at(s, r), "h"); f.dot(*at(s, r), "a", 4)
+        x, y = at(s, r + (26 if s == 1 / 12 else 19)); f.text(x, y + 5, name)
+
+with Fig("three", 262) as f:
+    # elements 0, 1, a, a + 1 as pairs (p, q) for p + q a, with 1 + 1 = 0
+    name = {(0, 0): "0", (1, 0): "1", (0, 1): "_a_", (1, 1): "_a_ + 1"}
+    for row, aa in enumerate(((0, 0), (0, 1), (1, 1))):
+        def mul(s, t):
+            q, u = s[0] * t[1] + s[1] * t[0], s[1] * t[1]
+            return ((s[0] * t[0] + u * aa[0]) % 2, (q + u * aa[1]) % 2)
+        y0 = 44 + 86 * row
+        order = ((0, 1), (0, 0), (1, 0), (1, 1)) if aa == (0, 0) else ((0, 0), (1, 0), (0, 1), (1, 1))
+        X = {s: 36 + 60 * i for i, s in enumerate(order)}
+        for s, x in X.items():
+            f.text(x, y0 + 6, name[s])
+            z, w = mul(s, s), lambda v: 24 if v == (1, 1) else 10
+            if z == s:
+                f.loop(x, y0 - 10)
+            else:
+                d = 1 if X[z] > x else -1
+                f.arrow(x + d * w(s), y0 - 3 * d, X[z] - d * w(z), y0 - 3 * d, cut=(0, 0))
+
+
+# ---------------------------------------------------------------- Can a part of a ring have a one of its own?
+folder("dev.ring.cancel.corner.six-is-one")
+
+with Fig("corner", 150) as f:
+    n, m, w = 4, 2, 32
+    for i in range(n):
+        for j in range(n):
+            x, y = 64 + w * j, 8 + w * i
+            f.box(x, y, w - 3, w - 3, "wash" if i < m and j < m else "c", 3)
+            f.text(x + (w - 3) / 2, y + 20, "1" if i == j < m else ("" if i < m and j < m else "0"), size=14)
+
+with Fig("stairs", 132) as f:
+    for i in range(1, 5):
+        for j in range(9):
+            f.dot(38 + 22 * j, 20 + 28 * (i - 1), "a" if j < i else "c", 6)
+        f.text(38 + 22 * 9, 24 + 28 * (i - 1), "…")
+
+
+# ---------------------------------------------------------------- What does 1 - ab know about 1 - ba?
+folder("dev.ring.cancel.rectangular.a-hundred-rows")
+
+with Fig("rects", 230) as f:
+    L, s = 92, 11
+    f.box(14, 10, s, L, "wash", 2); f.text(34, 61, "·", size=20)
+    f.box(44, 10 + L / 2 - s / 2, L, s, "wash", 2); f.text(149, 62, "=", size=18)
+    f.text(19, 116, "_u_"); f.text(90, 42, "_v_"); f.text(206, 61, "_uv_")
+    f.box(160, 10, L, L, "wash", 2)
+    y = 128
+    f.box(14, y + L / 2 - s / 2, L, s, "wash", 2); f.text(117, y + 51, "·", size=20); f.text(60, y + 34, "_v_"); f.text(148, y + 20, "_u_"); f.text(198, y + 51, "_vu_")
+    f.box(128, y, s, L, "wash", 2); f.text(153, y + 52, "=", size=18)
+    f.box(168, y + L / 2 - s / 2, s, s, "wash", 2)

@@ -1,0 +1,43 @@
+id: fld.extensions.eg-sum
+kind: example
+cluster: fld-extensions
+status: draft
+title: The equation of a sum
+gist: The number formed by adding the square root of 2 and the cube root of 3 has a minimal polynomial of degree
+  6, and it generates both roots.
+body: |-
+  *An equation*
+
+  Let $a=\sqrt2$, $b=\sqrt[3]3$, both real, and $s=a+b$. Then $(s-a)^3=3$. Expanding and using $a^2=2$ gives $s^3-3as^2+6s-2a=3$, so
+  $$s^3+6s-3=\sqrt2\,(3s^2+2).$$
+  Squaring both sides removes the root:
+  $$s^6-6s^4-6s^3+12s^2-36s+1=0.$$
+
+  *Nothing shorter*
+
+  Since $3s^2+2>0$, the first equation gives $\sqrt2=\frac{s^3+6s-3}{3s^2+2}\in\mathbb Q(s)$. Then also $\sqrt[3]3=s-\sqrt2\in\mathbb Q(s)$. So $\mathbb Q(s)=\mathbb Q(\sqrt2,\sqrt[3]3)$.
+
+  By [[fld.extensions.finite]] the degree of this field over $\mathbb Q$ is at most $2\cdot3$. It is divisible by $2$ and by $3$, the degrees of $\sqrt2$ and $\sqrt[3]3$. So it is $6$, and by [[fld.extensions.minimal-polynomial]] the polynomial $X^6-6X^4-6X^3+12X^2-36X+1$ is the minimal polynomial of $s$. In particular it is irreducible over $\mathbb Q$, which is not easy to see from its coefficients.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.extensions.finite
+  capability: apply
+  reason: Bound the degree of the field by $6$ and see that $2$ and $3$ divide it.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: A monic polynomial of the right degree that vanishes at $s$ is the minimal polynomial.
+parts:
+- id: an-equation
+  title: An equation
+- id: nothing-shorter
+  title: Nothing shorter
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/SumOfRoots.lean
+  declaration: Arche.Lessons.First.W7Extensions.SumOfRoots.sum_of_roots
+  scope: 'Every formula of the example for the real numbers √2 and 3^(1/3): the two equations, √2 as a quotient
+    of polynomials in s, the equality of the two fields, the degree 6, the minimal polynomial and its irreducibility.
+    The steps are those of the prose; the degrees 2 and 3 of the two roots, which the prose takes as known, come
+    from Eisenstein''s criterion.'

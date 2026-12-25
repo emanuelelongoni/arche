@@ -1,0 +1,46 @@
+id: top.nearness.eg-fourteen
+kind: example
+cluster: top-nearness
+status: draft
+title: A set of real numbers that gives all fourteen
+gist: A gap, a single point and the rational numbers in an interval are enough to keep all the sets apart.
+body: |-
+  In the real line let
+  $$A=(0,1)\cup(1,2)\cup\{3\}\cup\bigl(\mathbb Q\cap[4,5]\bigr).$$
+  Write $k$ for the closure and $i$ for the interior. The rational numbers in $[4,5]$ are dense in this interval, and no interval $(a,b)$ with $a<b$ consists of rational numbers only. So
+
+  - $kA=[0,2]\cup\{3\}\cup[4,5]$,
+  - $iA=(0,1)\cup(1,2)$,
+  - $ikA=(0,2)\cup(4,5)$,
+  - $kiA=[0,2]$,
+  - $kikA=[0,2]\cup[4,5]$,
+  - $ikiA=(0,2)$.
+
+  These six sets and $A$ are different from each other. All seven are bounded, so their seven complements are unbounded. Hence no complement is one of the seven, and we have fourteen different sets.
+
+  Each piece of $A$ has a task. The gap at $1$ is closed by $k$ and not opened again by $i$. The point $3$ is lost under $i$. The rational numbers in $[4,5]$ are lost under $i$ and become an interval under $k$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.fourteen
+  capability: apply
+  reason: Write down the seven sets and compare them.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Find closures and interiors of unions of intervals and points.
+- atom: ana.line.dense
+  capability: apply
+  reason: Rational and irrational numbers lie in every interval.
+relations:
+- relation: illuminates
+  target: top.nearness.fourteen
+  reason: The bound fourteen is reached.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Fourteen.lean
+  declaration: Arche.Lessons.First.W4Topology.Fourteen.example_fourteen
+  scope: The six closures and interiors in the real line are computed, the seven sets are pairwise different, and
+    the fourteen sets are pairwise different, so closure and complement give exactly fourteen. As in the prose complements
+    are told apart by boundedness, here boundedness above; the closing remarks on the task of each piece are not
+    stated separately.

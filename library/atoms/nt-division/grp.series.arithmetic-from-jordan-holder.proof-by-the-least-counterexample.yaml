@@ -1,0 +1,74 @@
+id: grp.series.arithmetic-from-jordan-holder.proof-by-the-least-counterexample
+kind: proof
+cluster: nt-division
+status: draft
+title: Subtract to find a smaller counterexample
+gist: The least number with two factorisations would produce a still smaller one, and no greatest common divisor
+  is needed.
+body: |-
+  *The idea*
+
+  (Zermelo) Suppose that some number had two different factorisations, and take the least one. Exchange the first factor of one product for the smaller first factor of the other and subtract. The difference is a smaller number, so its factorisation is unique, and this forces a prime to divide a different prime.
+
+  *The argument*
+
+  *Step 1.* Every integer $n\ge1$ is a product of primes. For $n=1$ take the product without factors. Let $n\ge2$, and suppose that every smaller number is a product of primes. There is a prime $p\mid n$ by [[nt.primes.prime-divisor]]. The smaller number $\frac np$ is a product of primes, and $p$ is one more factor.
+
+  *Step 2.* If $n$ is the least integer with two factorisations $n=p_1\cdots p_k=q_1\cdots q_l$ that are not equal up to order, then $k,l\ge1$ and no $p_i$ is equal to a $q_j$. The number $1$ has only the product without factors, so $n>1$ and $k,l\ge1$. If some $p_i=q_j$, we could cancel it. Then $\frac n{p_i}<n$ would have two factorisations that are not equal up to order, against the choice of $n$.
+
+  *Step 3.* With $p_1<q_1$, which we may assume, the number $m=(q_1-p_1)\,q_2\cdots q_l$ satisfies $1\le m<n$ and $p_1\mid m$. We may assume it because $p_1\ne q_1$ and the two lists can be exchanged. All factors of $m$ are positive, so $m\ge1$. Moreover
+  $$m=q_1q_2\cdots q_l-p_1q_2\cdots q_l=n-p_1q_2\cdots q_l<n,$$
+  and $p_1$ divides both terms of the difference.
+
+  *Step 4.* There is no integer with two factorisations that are not equal up to order. Otherwise take the least, $n$, and $m$ as in the third step. Since $m<n$, the prime factors of $m$ are determined up to order. One factorisation of $m$ consists of $p_1$ and the prime factors of $\frac m{p_1}$. Another one consists of the prime factors of $q_1-p_1$ and of $q_2,\ldots,q_l$. So $p_1$ occurs in the second one. It is none of the $q_j$ by the second step. So it is a prime factor of $q_1-p_1$, and then $p_1$ divides $q_1$. As $q_1$ is prime and $p_1\ne1$, this gives $p_1=q_1$, against the second step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: grp.series.arithmetic-from-jordan-holder
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Every integer from 2 on has a prime divisor, which gives existence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every integer $n\ge1$ is a product of primes.
+  title: Prime factors exist
+- id: s2
+  output: If $n$ is the least integer with two factorisations $n=p_1\cdots p_k=q_1\cdots q_l$ that are not equal
+    up to order, then $k,l\ge1$ and no $p_i$ is equal to a $q_j$.
+  title: Two factorisations of the least counterexample share no prime
+- id: s3
+  output: With $p_1<q_1$, which we may assume, the number $m=(q_1-p_1)\,q_2\cdots q_l$ satisfies $1\le m<n$ and
+    $p_1\mid m$.
+  title: A smaller number with a known factorisation
+  after:
+  - s2
+- id: s4
+  output: There is no integer with two factorisations that are not equal up to order.
+  title: The contradiction
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $n\ge1$ is an integer
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.take-a-minimal-counterexample
+  citation: The least integer with two factorisations is made smaller
+  span:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W8Division/LeastCounterexample.lean
+  declaration: Arche.Lessons.First.W8Division.LeastCounterexample.unique_factorisation
+  scope: 'The same statement by Zermelo''s argument: the least number with two factorisations, no common prime,
+    the smaller number (q₁-p₁)q₂⋯q_l, and the contradiction. Neither Euclid''s lemma nor a greatest common divisor
+    is used. Step 1 is the same as in the other proof and is imported from there.'

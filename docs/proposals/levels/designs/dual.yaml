@@ -1,0 +1,132 @@
+title: Dual spaces
+question: What do the linear measurements of a space know about it?
+answer: >-
+  Enough to tell any two vectors apart, and any two subspaces. A measurement is a linear map to the scalars. A vector outside a subspace is found out by a measurement that is zero on the subspace. In finite dimension subspaces and their annihilators correspond to each other with inclusions reversed, and injective maps become surjective ones. No family of matchings of spaces with their duals fits all linear maps, but
+  each vector is a measurement of measurements without any choice, and in finite dimension these are all of them.
+belongs: >-
+  A reading belongs if it learns something about vectors, subspaces or maps from linear functionals. Functionals that come from a length or an angle belong with inner products.
+readings:
+  - id: which-basis-measures-basis
+    question: Which measurements read off the coordinates?
+    role: spine
+    answer: >-
+      The dual vectors of the basis, one for each coordinate. If the basis is finite, they are a basis of the space of all linear functionals. Other bases of measurements are possible: on polynomials of degree less than $n$ the values at $n$ different points are one, so every linear measurement of such a polynomial is a weighted sum of samples. A dual vector
+      depends on the other basis vectors too.
+    opening: >-
+      You want the area under a parabola between $0$ and $1$, and you may measure its height at three places. Take the heights at $0$, at $\frac12$ and at $1$, count the middle one four times, and divide the sum by $6$. This is the exact area for every parabola. Three heights fix the parabola, so they know the area somehow. But why is it always the same weighted sum?
+    able:
+      - find the dual basis of a given basis, and expand a functional in it
+      - find weights for a rule that computes an integral from samples
+      - explain why, in dimension at least $2$, a single vector has no dual vector
+    needs:
+      basis/what-may-map-on-basis: A linear map with prescribed values on a basis.
+      dimension/what-equal-dimension-buy: The polynomial with given values.
+    atoms: [cat.bidual.finite]
+    shows:
+      terms: [lin.maps.functional, cat.bidual.dual, lin.maps.dual]
+      proofs: [cat.bidual.finite.proof]
+      examples: [lin.dual.eg-samples, cat.bidual.independent.witness]
+      refutes: [cat.bidual.independent]
+    leaves:
+      mod.free.dual: The same for modules with a basis, finite or not, in other letters. The page says for spaces that a functional may have any values on an infinite basis.
+      mod.free.dual-sum: The same for a direct sum of modules. It is the general form of the remark that a functional may have any values on an infinite basis.
+    leads:
+      dual/why-only-second-dual-come: The matching of a basis with its dual basis depends on the basis. One asks whether anything can be matched without a choice.
+      fourier-series/why-coefficients-determine-function: On a space of functions the coefficients are measurements too, and one asks which measurements recover the function.
+    note: >-
+      What the definition is for: a functional is a question about a vector that has a number as its answer, and the questions can themselves be added and scaled. For an infinite basis the dual vectors are independent and do not span: the functional $s$ with the value $1$ at every basis vector is missing. Show this in two lines, since $s$ returns in two later readings. The cubic $x(x-\frac12)(x-1)$ is zero at all three samples and has the integral $0$, and this explains the bonus in degree $3$. The refuted claim breaks when the unit of length is doubled: the dual vector is then halved, and the two changes do not cancel.
+      The integral of a polynomial is school mathematics. Problem: x.lin.dual.two-readings. Picture: two bases of the plane with the same first vector, and the lines on which the first dual vector is $0$, $1$ and $2$ for each of them.
+
+  - id: what-subspace-become-among-measurements
+    question: What does a subspace become among the measurements?
+    role: spine
+    answer: >-
+      The space of the measurements that vanish on it, its annihilator. Every subspace is recovered as the set of their common zeros. One functional other than zero cuts out a hyperplane and is known from it up to a factor. An equation $f(v)=0$ follows from finitely many equations $f_i(v)=0$ exactly if $f$ is a combination of the $f_i$. In finite dimension this gives a
+      correspondence between subspaces of $V$ and of $V^*$ that turns inclusions round.
+    opening: >-
+      Which equations $ax+by+cz=0$ hold for both $(1,1,0)$ and $(0,1,1)$? Only $x-y+z=0$ and its multiples. So two vectors leave one equation. One vector leaves two, and three independent vectors leave none. The equations of a subspace are themselves a subspace, of another space, and when the first grows the second shrinks. Is anything lost on the way?
+    able:
+      - pass from spanning vectors to equations and back
+      - show that a vector is not in a subspace by one functional
+      - decide whether an equation with right side zero follows from others of this kind
+      - translate a statement on sums of subspaces into one on intersections
+    needs:
+      dual/which-basis-measures-basis: The dual space and dual vectors.
+      basis/why-there-always-basis: Completing an independent set to a basis.
+      dimension/how-two-subspaces-meet: Dimensions of subspaces and quotients.
+      rank/when-map-computed-from-another: A functional that is zero on the kernel of a map can be computed from the map.
+    atoms: [lin.dual.separate, lin.dual.hyperplane, lin.dual.combination, lin.further.annihilators]
+    shows:
+      terms: [lin.maps.annihilator]
+      proofs: [lin.dual.separate.proof, lin.dual.hyperplane.proof, lin.dual.combination.proof, lin.further.annihilators.proof]
+      examples: [lin.dual.false-closed.witness]
+      refutes: [lin.dual.false-closed]
+    leads:
+      projective/what-point-at-infinity: In the projective plane points and lines can change places in every theorem on incidence. For three-dimensional spaces the annihilator is what makes them do so.
+      galois/why-nothing-lost-either-direction: Subgroups and fields correspond with inclusions reversed. The form is the same, and it is proved by other means.
+    note: >-
+      Duality is met here by name: a statement about subspaces has a partner about annihilators, with sums and intersections exchanged and inclusions reversed. The refuted claim is true for a space of functionals of finite dimension. It breaks because a combination of the entries looks at finitely many places, and the sum of all entries looks at all of them, although it is a finite sum for each single sequence. The proof on
+      combinations quotes lin.factor.same-loss from the first reading on rank. The last paragraph of lin.further.annihilators, on the double dual, belongs to the last reading and is left out here. The reader may be asked for the equations of the span of $(1,1,0)$ and $(0,1,1)$. Picture: subspaces of $V$ and of $V^*$ as two ladders side by side, one upside down.
+
+  - id: what-map-becomes-among-measurements
+    question: What does a map become among the measurements?
+    role: spine
+    answer: >-
+      A map in the other direction: first apply the map, then measure. Its kernel consists of the measurements that vanish on the image, and its image of those that vanish on the kernel. So injective and surjective change places, and the dual of a quotient is a subspace of the dual. In coordinates the matrix is transposed. Whether a system of equations has a solution can be tested among the
+      measurements.
+    opening: >-
+      Lamps stand in a hall, each with a button. Pressing a button switches its own lamp and those of its neighbours. All lamps are off. Can one always reach the state in which all are on, whatever the arrangement of the lamps? Being neighbours is mutual. For three lamps in a row the middle button is enough. Try four in a row, and then a square of nine. It is always possible, and the proof never says which buttons to press.
+    able:
+      - describe the kernel and the image of the dual map
+      - prove that a system can be solved by looking for an obstruction and finding none
+      - identify the functionals on a subspace and on a quotient
+      - transpose a matrix and say what was done to the map
+    needs:
+      dual/what-subspace-become-among-measurements: Annihilators, and functionals that separate.
+      adding-scaling/make-it-zero: Maps out of a quotient.
+    helps:
+      elimination/no-solution: A system without solutions contains a combination of its equations that says $0=1$.
+    atoms: [lin.maps.dual-kernel, lin.dual.image, lin.dual.quotient]
+    shows:
+      terms: [cat.bidual.pull]
+      proofs: [lin.maps.dual-kernel.proof, lin.dual.image.proof, lin.dual.quotient.proof]
+    leads:
+      rank/why-row-rank-column-rank: The matrix of the dual map is the transposed one, and the two maps have the same rank.
+      uniqueness/product-by-its-arrows: Turning all arrows round is a step that can be taken in any category, and maps into a thing become maps out of it.
+    note: >-
+      The page derives that the matrix of the dual map in the dual bases is the transpose, in three lines: the coefficient of $b_j^*$ in $T^*(c_i^*)$ is $c_i^*(T(b_j))=a_{ij}$. The problem is x.lin.dual.lights. Say that the statement on combinations is the case of this one in which $T$ is the map of all readings. Its solution uses lin.systems.obstruction, which says that $Ax=b$ has a solution exactly if every row $y$ with $yA=0$ has $yb=0$. The page may state it as the case of a matrix of the statement on the kernel of the dual map together with the separation of a vector from a subspace. The field with two
+      elements must be recalled there, with $1+1=0$. Picture: $V\to Y$ over $V^*\leftarrow Y^*$, with kernel and image in matching colours; and a small graph with lit and unlit lamps.
+
+  - id: why-only-second-dual-come
+    question: Why does only the second dual come for free?
+    role: spine
+    answer: >-
+      A vector can be evaluated by every functional, and this makes it a functional on functionals. No basis is chosen, and the rule fits every linear map. In finite dimension it is an isomorphism $V\to V^{**}$. The matchings of $V$ with $V^*$ come from bases, and no family of them fits even the zero map of a line. In infinite dimension
+      evaluation is injective and not surjective.
+    opening: >-
+      A price list gives a number for every basket of goods. A basket also gives a number for every price list. So baskets measure price lists, and price lists measure baskets. Can one turn a basket into a price list? Copy the amounts: $2$ kilograms of flour become the price $2$ for a kilogram. Count in grams, and the same basket gives $2000$ for a gram.
+    able:
+      - define the evaluation map and prove that it is linear, without a basis
+      - check that it fits a linear map, by testing with one functional
+      - show that no choice of matchings with the first dual fits all maps
+      - show that for an infinite basis some functional on $V^*$ is no evaluation
+    needs:
+      dual/which-basis-measures-basis: The dual basis, and its dependence on the basis.
+      dual/what-map-becomes-among-measurements: The dual map.
+    atoms: [cat.bidual.matching, cat.bidual.linear, cat.bidual.invertible, cat.bidual.square, cat.bidual.split]
+    shows:
+      terms: [cat.bidual.evaluation]
+      proofs: [cat.bidual.matching.proof, cat.bidual.linear.proof, cat.bidual.invertible.proof, cat.bidual.square.proof, cat.bidual.split.proof]
+      examples: [cat.bidual.detour.witness, lin.further.false-double-dual.witness]
+      refutes: [cat.bidual.detour, lin.further.false-double-dual]
+    leaves:
+      cat.bidual.natural: The same in the language of natural transformations, for a reader who knows categories.
+      cat.bidual.journey: An equivalence of a category with itself, for a reader who knows categories.
+      cat.bidual.variance: That taking duals is a functor that turns arrows round. The page says it in words.
+      cat.bidual.forward: The first dual made into a functor that keeps directions, by using only invertible maps.
+    leads:
+      forgetting/when-two-categories-same: A passage between categories that can be undone up to such matchings is an equivalence, and the second dual is the first example of a matching that nobody has to choose.
+      duality-ab/why-double-dual-give-group: For finite abelian groups the roots of unity take the place of the field, and again the second dual gives the group back by evaluation. The pattern is the same, and the theorem is another one.
+    note: >-
+      To fit a linear map $f$ means that both ways round a square agree. For the first dual $f^*$ goes backwards, so the only way round is $f^*\circ\varphi_W\circ f=\varphi_V$. Say this before the refuted claim. Say that a family of maps is called natural if it fits all linear maps, and leave the general definition to categories. The first refuted claim breaks at the zero map, or at any map that is not injective. The second breaks because there is a functional on $V^*$ with the value $0$ at all coordinate functionals and $1$ at the sum of the coordinates. Its witness uses Zorn's lemma. The part on countable sets may be left out. The
+      reader may be asked to try the same with invertible maps only, and to test the map $x\mapsto2x$ on the real line. Picture: the square of $f$ and $f^{**}$ with the evaluations as its vertical sides.

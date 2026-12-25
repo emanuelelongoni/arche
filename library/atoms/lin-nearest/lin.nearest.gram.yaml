@@ -1,0 +1,27 @@
+id: lin.nearest.gram
+kind: statement
+cluster: lin-nearest
+status: draft
+title: A bilinear form is a matrix
+gist: A basis turns a form into a table of its values, and a change of basis multiplies the table on both sides.
+body: |-
+  Let $V$ be a vector space of finite dimension $n$ over a field $K$ with a basis $e_1,\ldots,e_n$. The *Gram matrix* of a bilinear form $b$ in this basis is the matrix $G$ with the entries $b(e_i,e_j)$.
+
+  (a) If $x$ and $y$ are the columns of coordinates of $v$ and $w$, then $b(v,w)=x^{\mathsf T}Gy$. Every $n$ by $n$ matrix over $K$ is the Gram matrix of exactly one bilinear form.
+
+  (b) Let $P$ be the matrix whose columns are the coordinates of a second basis. The Gram matrix of $b$ in the second basis is $P^{\mathsf T}GP$. So the rank of $G$ does not depend on the basis, and its determinant changes by the factor $(\det P)^2$.
+
+  (c) $b$ is symmetric if and only if $G^{\mathsf T}=G$. It is alternating if and only if $G^{\mathsf T}=-G$ and all diagonal entries of $G$ are $0$.
+
+  (d) The following are equivalent: $G$ is invertible; no $v\ne0$ has $b(v,w)=0$ for all $w\in V$; no $w\ne0$ has $b(v,w)=0$ for all $v\in V$; for every linear map $f\colon V\to K$ there is exactly one $v\in V$ with $f(w)=b(v,w)$ for all $w$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.nearest.form
+  capability: read
+  reason: Know bilinear forms and when they are nondegenerate.
+- atom: lin.rank.row-is-column
+  capability: read
+  reason: Know the rank of a matrix.

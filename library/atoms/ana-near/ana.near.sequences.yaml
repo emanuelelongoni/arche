@@ -1,0 +1,28 @@
+id: ana.near.sequences
+kind: statement
+cluster: ana-near
+status: draft
+title: What sequences see of a map
+gist: Continuity and uniform continuity can both be tested with sequences, the first with one sequence and the second
+  with pairs.
+body: |-
+  Let $f:X\to Y$ be a map between metric spaces.
+
+  (a) $f$ is continuous at $x\in X$ if and only if $f(x_n)\to f(x)$ for every sequence $(x_n)$ in $X$ with $x_n\to x$.
+
+  (b) $f$ is uniformly continuous if and only if $d(f(x_n),f(y_n))\to0$ for all sequences $(x_n)$ and $(y_n)$ in $X$ with $d(x_n,y_n)\to0$.
+
+  (c) If $f$ is uniformly continuous and $(x_n)$ is a Cauchy sequence in $X$, then $(f(x_n))$ is a Cauchy sequence in $Y$.
+
+  (d) Every Lipschitz map is uniformly continuous, and every uniformly continuous map is continuous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.maps
+  capability: read
+  reason: Know the three promises that are compared.
+- atom: top.baire.sequences
+  capability: read
+  reason: Know convergent sequences and Cauchy sequences.

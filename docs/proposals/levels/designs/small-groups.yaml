@@ -39,6 +39,7 @@ readings:
   - id: p2q
     question: What are the groups of order $p^2q$?
     role: spine
+    exists: dev.grp.classification.order-p-squared-q.two-runs
     answer: >-
       For different primes $p$ and $q$ one of the two Sylow subgroups is normal and the other is a complement. So
       every such group is a semidirect product, and there are two runs: the normal subgroup has order $p^2$, or it has
@@ -69,6 +70,7 @@ readings:
   - id: two-runs
     question: What are the groups of order $4\ell$, and of order $18$?
     role: spine
+    exists: dev.grp.classification.order-4p.twenty-and-twenty-eight
     answer: >-
       For a prime $\ell \ge 5$ the groups of order $4\ell$ are $C_{4\ell}$, $C_{2\ell} \times C_2$, the dihedral group
       $D_{2\ell}$, the dicyclic group and, exactly when four divides $\ell - 1$, a fifth. In it an element of order
@@ -98,6 +100,7 @@ readings:
   - id: up-to-fifteen
     question: What are the groups of order up to fifteen?
     role: spine
+    exists: dev.grp.classification.up-to-fifteen.twenty-eight-groups
     answer: >-
       There are $28$ of them. Order by order one asks for a large cyclic or normal subgroup and for its complement.
       Orders $8$ and $12$, with five groups each, need the most care, and $Q_8$ and the dicyclic group of order twelve
@@ -132,6 +135,7 @@ readings:
   - id: only-one
     question: Which orders allow only one group?
     role: spine
+    exists: dev.grp.classification.cyclic-orders.only-one-group
     answer: >-
       Exactly the $n$ that have no factor in common with $\varphi(n)$. If the square of a prime $p$ divides $n$, start
       from $C_p \times C_p$. If a prime factor $p$ divides $q - 1$ for another prime factor $q$, start from a
@@ -156,6 +160,7 @@ readings:
   - id: telling-apart
     question: Which numbers tell two groups apart?
     role: tangent
+    exists: dev.grp.classification.order-statistics.counting-orders
     answer: >-
       Up to order fifteen it is enough to know how many elements there are of each order. At sixteen this fails:
       $C_4 \times C_4$ and $C_2 \times Q_8$ have the same numbers, and one is commutative.
@@ -180,6 +185,7 @@ readings:
   - id: data-sheets
     question: What do the data sheets of small groups have in common?
     role: tangent
+    exists: dev.grp.zoo.data-sheets.few-points
     answer: >-
       One method. Let the group act on few points, and sort its elements by their cycles or their multipliers.
       Conjugation then gives the classes and the centralisers. A normal subgroup is a union of classes whose order

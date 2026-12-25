@@ -1,0 +1,20 @@
+id: lin.volume.false-exchange
+kind: refuted-claim
+cluster: lin-volume
+status: draft
+title: Does a change of sign give zero for equal vectors?
+gist: The usual argument divides by two at its last step.
+body: Let $K$ be a field, $V$ a vector space over $K$, and $f\colon V\times V\to K$ a map that is linear in each
+  argument with $f(v,w)=-f(w,v)$ for all $v,w\in V$. Then $f(v,v)=0$ for all $v\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.exchange
+  capability: read
+  reason: Compare with part (c), which has a condition on the values.
+relations:
+- relation: contrasts-with
+  target: lin.volume.exchange
+  reason: The condition on the values in part (c) cannot be dropped.

@@ -3,7 +3,7 @@
 // canopy fills the screen. y grows downward, as on the screen, so the plant grows toward minus y.
 import { chance, clamp, fromUp, lerp, onCubic, tangent, TAU, type Cubic, type P } from "./geometry";
 import type { Role } from "../plan";
-import { growShrub } from "./shrub";
+import { growShrub, type Shrub } from "./shrub";
 
 export type { Role } from "../plan";
 
@@ -26,7 +26,8 @@ export interface MemberIn {
   /** Its page, if it is written or gathered. */
   dev: string | null;
   gathered: boolean;
-  atoms: AtomIn[];
+  /** Only their ids, unless one can go into a reading. */
+  atoms: (AtomIn | string)[];
 }
 export interface InquiryIn {
   tree: string;
@@ -170,6 +171,13 @@ export interface Scene {
   trunks: { path: Cubic; from: number; to: number; w0: number; w1: number; slight: boolean }[];
 }
 
+/**
+ * Whether one can go into a reading and see what it is built from. Not now: a reading is the smallest
+ * thing of the tree and opens as a page. The opened form is kept for when there are levels above the
+ * inquiries, and everything moves one step in.
+ * While it is off, the atoms come without their words and needs, and their shrubs are not laid out.
+ */
+export const INTO_READINGS: boolean = false;
 /** Left below an opened sheet for the title of the development. */
 export const SKIRT = 19;
 const FOOT = { wide: { w: 246, up: 112, down: 46 }, tall: { w: 226, up: 84, down: 58 } };
@@ -223,8 +231,18 @@ export function layoutPlant(data: PlantIn, screen: Screen): Scene {
 /** Where the canopies of a tree stand: as laid down, or in tiers, each above what it takes from. */
 function placesOf(mine: InquiryIn[], data: PlantIn, mode: "wide" | "tall"): Map<string, P> {
   const known = new Set(mine.map((q) => q.name));
-  const rank = (name: string, seen: string[] = []): number =>
-    seen.includes(name) ? 0 : Math.max(0, ...data.between.filter((b) => b.to === name && known.has(b.from)).map((b) => rank(b.from, [...seen, name]) + 1));
+  const under = new Map<string, Set<string>>();
+  for (const b of data.between) if (known.has(b.from)) under.set(b.to, (under.get(b.to) ?? new Set()).add(b.from));
+  // Each is ranked once. Two inquiries may each take something from the other: the second time round adds nothing.
+  const ranked = new Map<string, number>();
+  const rank = (name: string): number => {
+    const r = ranked.get(name);
+    if (r !== undefined) return r;
+    ranked.set(name, 0);
+    const own = Math.max(0, ...[...(under.get(name) ?? [])].map((f) => rank(f) + 1));
+    ranked.set(name, own);
+    return own;
+  };
   const order = [...mine].sort((a, b) => rank(a.name) - rank(b.name));
   const out = new Map<string, P>();
   order.forEach((q, i) => {
@@ -480,10 +498,11 @@ function climb(q: InquiryIn): Spot[] {
 // ── Level 0: the atoms of one development ────────────────────────────────────────────────────
 
 function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, screen: Screen, scene: Scene): Dev {
+  const atoms = m.atoms.map((a): AtomIn => (typeof a === "string" ? { id: a, kind: "", title: "", name: "", needs: [], on: null } : a));
   const mode = screen.tall ? "tall" : "wide";
   const r = chance(m.handle + (m.dev ?? ""));
   const size = FOOT[mode];
-  const n = m.atoms.length;
+  const n = atoms.length;
   const foot: Box = { x0: Math.min(at.x + side * 8, at.x + side * size.w), x1: Math.max(at.x + side * 8, at.x + side * size.w), y0: at.y - size.up, y1: at.y + size.down - 8 };
 
   const L = n ? (mode === "tall" ? 0.72 : 1) * (52 + Math.sqrt(n) * 14.5) : 40;
@@ -499,15 +518,15 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, screen: Scree
   const wide = screen.tall ? (screen.w - 10) / scale : foot.x1 - foot.x0;
   const region: Box = screen.tall ? { ...foot, x0: side > 0 ? foot.x0 : foot.x1 - wide, x1: side > 0 ? foot.x0 + wide : foot.x1 } : foot;
   const cx = (region.x0 + region.x1) / 2;
-  const shrub = growShrub(m.atoms, m.handle, wide * scale, high * scale, screen.tall);
+  const shrub = INTO_READINGS ? growShrub(atoms, m.handle, wide * scale, high * scale, screen.tall) : bare(n);
   const set = (p: P): P => ({ x: cx + p.x / scale, y: region.y1 - p.y / scale });
   const lay = (c: Cubic) => c.map(set) as Cubic;
 
   const base = scene.leaves.length;
   // On the frond the leaves keep the order they will have when unfolded, from the foot to the tip.
-  const climbing = rowsOf(m.atoms, mode === "tall" ? 5 : n > 38 ? 6 : n > 18 ? 5 : 4).flat();
+  const climbing = rowsOf(atoms, mode === "tall" ? 5 : n > 38 ? 6 : n > 18 ? 5 : 4).flat();
   const place = new Map(climbing.map((i, k) => [i, k]));
-  m.atoms.forEach((a, i) => {
+  atoms.forEach((a, i) => {
     const own = chance(a.id + "mid");
     const k = place.get(i)!;
     const near = shrub.leaves[i];
@@ -556,6 +575,13 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, screen: Scree
     leaves: [base, base + n],
   };
 }
+
+/** Nothing where a shrub would be. */
+const bare = (n: number): Shrub => {
+  const o = { x: 0, y: 0 };
+  const none: Cubic = [o, o, o, o];
+  return { stem: none, boughs: [], sprigs: [], leaves: Array.from({ length: n }, () => ({ ...o, a: 0, s: 1, side: 1, twig: none })), room: 0 };
+};
 
 /** The outline of an opened sheet: a rounded oblong, a little uneven, that keeps its corners for the words. */
 function sheet(b: Box, name: string): P[] {

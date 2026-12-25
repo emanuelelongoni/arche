@@ -17,7 +17,7 @@ export function Mark() {
 export function Header({ children, home = "/" }: { children?: ReactNode; home?: string }) {
   return (
     <header className="top">
-      <Link href={home} className="top__home" aria-label="Archē, to the tree">
+      <Link href={home} prefetch={false} className="top__home" aria-label="Archē, to the tree">
         <Mark />
         <span>Archē</span>
       </Link>

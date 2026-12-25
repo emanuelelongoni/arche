@@ -1,0 +1,28 @@
+id: x.fld.embeddings.generator
+kind: problem
+cluster: fld-embeddings
+status: draft
+title: Which elements generate the whole field?
+gist: A problem on recognising a generator by the number of its images.
+body: |-
+  Let $L/K$ be a finite extension, and let $K\subseteq\Omega$ be a field such that there are exactly $n=[L:K]$ embeddings $\sigma_1,\ldots,\sigma_n$ of $L$ into $\Omega$ that fix the elements of $K$. Let $a\in L$.
+
+  (a) Show that $L=K(a)$ if and only if $\sigma_1(a),\ldots,\sigma_n(a)$ are different.
+
+  (b) Which of the numbers $\sqrt2+\sqrt3$, $\sqrt6$ and $1+\sqrt2+\sqrt6$ generate $\mathbb Q(\sqrt2,\sqrt3)$ over $\mathbb Q$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.count
+  capability: apply
+  reason: A separable extension has as many embeddings as its degree.
+exercises:
+- atom: fld.embeddings.count
+  capability: apply
+- atom: fld.embeddings.one-root
+  capability: apply
+cue: hinted
+difficulty:
+- idea

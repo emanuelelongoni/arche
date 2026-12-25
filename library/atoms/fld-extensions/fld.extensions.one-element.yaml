@@ -1,0 +1,32 @@
+id: fld.extensions.one-element
+kind: statement
+cluster: fld-extensions
+status: draft
+title: An element is algebraic or free
+gist: What one element generates over a field is either a copy of the polynomials and their fractions, or a field
+  of finite degree in which every element is a polynomial.
+body: |-
+  Let $L/K$ be an extension of fields and $a\in L$. Let $K[a]=\{f(a):f\in K[X]\}$, the smallest ring that contains $K$ and $a$, and let $K(a)$ be the smallest field that contains them.
+
+  (a) If $a$ is transcendental over $K$, then $f\mapsto f(a)$ is an isomorphism $K[X]\to K[a]$. It extends in exactly one way to an isomorphism from the field $K(X)$ of rational functions to $K(a)$. The ring $K[a]$ is not a field, and $[K(a):K]=\infty$.
+
+  (b) If $a$ is algebraic over $K$, there is exactly one monic polynomial $m\in K[X]$ such that the polynomials $f\in K[X]$ with $f(a)=0$ are the multiples of $m$. It is irreducible. It is the *minimal polynomial* of $a$ over $K$, because no nonzero polynomial of smaller degree vanishes at $a$. The map $f\mapsto f(a)$ gives an isomorphism $K[X]/(m)\to K[a]$. The ring $K[a]$ is a field, so $K[a]=K(a)$, and $[K(a):K]=n$, where $n$ is the degree of $m$. The powers $1,a,\ldots,a^{n-1}$ are a basis.
+
+  So for $a\in L$ three things are the same: $a$ is algebraic over $K$, the ring $K[a]$ is a field, the degree $[K(a):K]$ is finite.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The two cases are the definition of transcendental and algebraic.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The degree of $K(a)$ over $K$ distinguishes the cases.
+- atom: fld.tower.extension
+  capability: read
+  reason: $K(a)$ is the smallest field that contains $K$ and $a$.
+- atom: ring.content.criteria
+  capability: read
+  reason: The minimal polynomial is irreducible in this sense.

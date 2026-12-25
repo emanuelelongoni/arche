@@ -1,0 +1,67 @@
+id: geo.affine.equations.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Coordinates that vanish on the direction
+gist: Extend a basis of the direction to a basis of the whole space. The additional coordinates are the left sides
+  of the equations.
+body: |-
+  *The idea*
+
+  A subspace is described by the coordinates that are $0$ on it. For a flat these coordinates have constant values.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p$ be a solution. A column $x$ is a solution if and only if $A(x-p)=0$. So the solutions are the points $p+v$ with $Av=0$, as in [[grp.actions.eg-linear-equation-as-a-torsor]]. By [[grp.linear.rank-nullity]] the vectors $v$ with $Av=0$ form a space whose dimension is $n$ minus the rank of $A$.
+
+  *Step 2.* A flat $p+W$ of dimension $d$ is the set of solutions of $n-d$ equations. Let $w_1,\ldots,w_d$ be a basis of $W$, and extend it to a basis $w_1,\ldots,w_n$ of $K^n$. For $j>d$ let $\varphi_j(v)$ be the $j$-th coordinate of $v$ in this basis. Each $\varphi_j$ is a linear map $K^n\to K$, so $\varphi_j(v)=a_{j1}v_1+\cdots+a_{jn}v_n$ with certain $a_{ji}\in K$. A vector lies in $W$ if and only if $\varphi_j(v)=0$ for all $j>d$. So $x\in p+W$ if and only if $\varphi_j(x)=\varphi_j(p)$ for $j=d+1,\ldots,n$. These are $n-d$ equations.
+
+  *Step 3.* If a flat of dimension $d$ is the set of solutions of $m$ equations, then $m\ge n-d$. By Step 1 the rank of the matrix is $n-d$. The image of the matrix is a subspace of $K^m$, so the rank is at most $m$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.equations
+requires:
+- atom: grp.actions.eg-linear-equation-as-a-torsor
+  capability: apply
+  reason: Two solutions differ by a solution of the homogeneous system.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Find the dimension of the space of solutions of the homogeneous system.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Take the coordinates with respect to a basis that begins with a basis of the direction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Solutions form a flat
+- id: s2
+  output: A flat $p+W$ of dimension $d$ is the set of solutions of $n-d$ equations.
+  title: Enough equations
+- id: s3
+  output: If a flat of dimension $d$ is the set of solutions of $m$ equations, then $m\ge n-d$.
+  title: No system with fewer equations
+  after:
+  - s1
+hypotheses:
+- hypothesis: The system in part (a) has a solution.
+  used_in:
+  - s1
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Equations.lean
+  declaration: Arche.Lessons.First.G1Affine.Equations.equations
+  scope: 'Both parts for every field K and every n≥0, by the three steps of the prose: the solutions are p+v with
+    Av=0 and rank and nullity give the dimension; the additional coordinates in a basis of K^n that extends a basis
+    of W give n-dim W equations; the rank is at most the number m of equations. The dimension in (a) is written
+    as dim+rank=n.'

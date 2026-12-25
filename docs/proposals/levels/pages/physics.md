@@ -40,7 +40,7 @@ Hilbert space as a place where things happen.
    - *Needs, traced:* [Why do unitary motions come from self-adjoint operators?](analysis.md#evolution) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana) · [What does the spectral theorem say for all of them?](analysis.md#spectral-ana) · [What is the square root of a positive operator?](linear.md#spectral)
 2. **Why can position and momentum not both be sharp?** 3 atoms.
 3. **Why does matter not collapse?** 3 atoms.
-   - *Needs, traced:* [Why has a contraction a fixed point?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What are the three theorems?](analysis.md#limit-integral) · [What can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
+   - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What are the three theorems?](analysis.md#limit-integral) · [What can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
 
 <a id="entangled"></a>
 
@@ -79,7 +79,7 @@ Statistics and fields.
 - *Missing, statement:* The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double cover by $\mathrm{SL}_2(\mathbb{C})$. Forms, spinors and Möbius maps are held; the example that joins them is absent.
 - *Missing, statement:* Addition of velocities, time dilation and the reversed triangle inequality. The physical content.
 1. **What do four-vectors, circles and spinors share?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How is one basis exchanged for another?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
+   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](geometry.md#circles) · [How does a sign rule make rotations?](algebra.md#clifford) · [Where do coverings come from?](topology.md#coverings) · [How much must two subspaces share?](linear.md#dimension) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [What does dividing out the kernel leave?](groups.md#homs) · [Which finite groups turn a sphere?](groups.md#rotations)
    - Joins: [What survives when circles may become lines?](geometry.md#circles) · [What algebra does a quadratic form generate?](algebra.md#clifford) · [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [When are two quadratic forms the same?](linear.md#quadratic)
 
 <a id="gauge"></a>

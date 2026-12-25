@@ -1,0 +1,30 @@
+id: geo.affine.fixed
+kind: statement
+cluster: geo-affine
+status: draft
+title: Fixed points of an affine map
+gist: Whether an affine map leaves a point where it is depends on the vectors that its linear part does not move.
+body: |-
+  Let $X$ be an affine space of finite dimension over a field $K$ with the direction $V$. Let $f:X\to X$ be an affine map with the linear part $L$, and let $N=\{v\in V:L(v)=v\}$.
+
+  (a) If $N=\{0\}$, then $f$ has exactly one fixed point.
+
+  (b) If $f$ has a fixed point $P$, the set of all its fixed points is the flat $P+N$.
+
+  (c) Let $O$ be a point. The map $f$ has a fixed point if and only if $f(O)-O=v-L(v)$ for some $v\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.map
+  capability: read
+  reason: The map is described by its linear part.
+- atom: geo.affine.flat
+  capability: read
+  reason: The fixed points form a set of this kind.
+relations:
+- relation: illuminates
+  target: ana.contract.banach
+  reason: A contraction finds its fixed point by repetition. Here it is found by solving a linear equation, and
+    no distance is needed.

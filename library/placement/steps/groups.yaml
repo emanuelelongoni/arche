@@ -1,0 +1,226 @@
+# Steps that go deeper into a reading the reader has, or from it into another subject. The form is in ../README.md.
+# `ask` never gives away the answer, and `why` says what the reader has already that leads there.
+deepen:
+  group-laws/table:
+    - to: grp.foundations.finite-cancellative-monoid
+      ask: 'Take a finite set with an associative product, an identity and cancellation. Must it be a group?'
+      why: 'In the table of a group every row contains each element once. Here you start from cancellation and ask whether inverses follow.'
+  order-of-element/come-back:
+    - to: grp.permutations.power-of-a-cycle
+      ask: 'What does a power of a cycle look like?'
+      why: 'You know the order of $g^k$. For a cycle you can see where that number comes from, because the power may fall apart into shorter cycles.'
+      needs: [permutations]
+  subgroups/test:
+    - to: grp.foundations.torsion-subgroup-test
+      ask: 'Which condition, weaker than finiteness, makes a non-empty subset that is closed under products a subgroup?'
+      why: 'For a finite non-empty subset closure is enough. The proof uses less than finiteness, and this statement says what.'
+  fibres/equal-cosets:
+    - to: grp.abelian.converse-of-lagrange
+      ask: 'If $G$ is finite and abelian, is every divisor of $|G|$ the order of a subgroup?'
+      why: 'The order of a subgroup divides $|G|$. The converse fails for $A_4$, which has no subgroup of order $6$.'
+      after: [quotient-group/cosets-form-a-group]
+      needs: [permutations]
+    - to: grp.permutations.an-has-no-subgroup-of-index-two
+      ask: 'Does any of the alternating groups $A_n$ have a subgroup of index $2$?'
+      why: '$A_4$ has none. Such a subgroup would have six elements and contain every square, and $A_4$ has nine squares.'
+      needs: [permutations]
+  fibres/orbit-map:
+    - to: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
+      ask: 'Some element of $G$ carries $x$ to $y$. Do all the elements that do so form a right coset of the stabiliser of $x$?'
+      why: 'You know that they form a left coset of it. The side is easily confused, and a small example decides it.'
+  fibres/product-size:
+    - to: grp.order.join-of-subgroups
+      ask: 'What does the smallest subgroup that contains $H$ and $K$ look like, if $HK$ is not a subgroup?'
+      why: '$HK$ is a subgroup exactly when $HK = KH$. Otherwise products $hk$ are not enough, and longer ones are needed.'
+  fibres/without-finiteness:
+    - to: grp.products.crt
+      ask: 'When do the remainders modulo $m$ and modulo $n$ decide the remainder modulo $mn$?'
+      why: 'The map $g(H \cap K) \mapsto (gH, gK)$ is always injective. For $H = m\mathbb{Z}$ and $K = n\mathbb{Z}$ it speaks of remainders.'
+      needs: [remainders]
+  coset-actions/every-transitive-action:
+    - to: grp.permutations.index-n-subgroup-is-s-n-minus-1
+      ask: 'What does a subgroup of index $n$ in $S_n$ look like?'
+      why: 'The stabiliser of a point is one. For any other, $S_n$ acts on its $n$ cosets, and that action is worth a closer look.'
+      needs: [permutations]
+  coset-actions/kernel:
+    - to: grp.permutations.minimal-degree
+      ask: 'How many points does a finite group need, if it is to be a group of permutations of them?'
+      why: 'Cayley’s theorem uses as many points as the group has elements. The action on the cosets of a non-trivial subgroup uses fewer, and its kernel decides whether it will do.'
+      needs: [permutations]
+  coset-actions/maps:
+    - to: grp.actions.false-conjugate-inside-means-normalises
+      ask: 'If $gHg^{-1} \subseteq H$, does $g$ normalise $H$?'
+      why: 'For a finite subgroup it does, by counting. This asks what happens without finiteness.'
+  quotient-group/cosets-form-a-group:
+    - to: grp.cosets.false-index-power-lands
+      ask: 'If $[G : H] = n$, does $g^n$ lie in $H$ for every $g$ in $G$?'
+      why: 'For a normal subgroup $H$ this is Lagrange’s theorem in the group $G/H$. Here $H$ need not be normal.'
+  index/small-index:
+    - to: grp.sylow.simple-embeds-in-alternating
+      ask: 'A non-abelian simple group has a subgroup of index $n > 1$. Is it isomorphic to a subgroup of $A_n$?'
+      why: 'It acts on the $n$ cosets, and the kernel of the action is trivial. So it is isomorphic to a subgroup of $S_n$.'
+      needs: [permutations]
+  index/index-two:
+    - to: grp.cosets.false-index-three-normal
+      ask: 'Is a subgroup of index $3$ normal?'
+      why: 'Index $2$ forces normality, because there is only one other coset.'
+  index/smallest-prime:
+    - to: grp.actions.normal-of-smallest-prime-order-is-central
+      ask: 'Where does a normal subgroup of order $p$ lie, if $p$ is the smallest prime dividing $|G|$?'
+      why: 'The theorem on subgroups of index $p$ has a partner for normal subgroups of order $p$.'
+  homs/dividing-out-the-kernel:
+    - to: grp.homs.inner-automorphisms
+      ask: 'Which group do the conjugations $x \mapsto gxg^{-1}$ of a group $G$ form?'
+      why: 'Sending $g$ to the conjugation by $g$ is a homomorphism from $G$ to the group of automorphisms of $G$. Divide out its kernel.'
+  homs/subgroups-of-a-quotient:
+    - to: grp.order.false-lattice-isomorphism-keeps-normality
+      ask: 'Can one see from the diagram of its subgroups which subgroups of a group are normal?'
+      why: 'The subgroups of $G/N$ match those of $G$ that contain $N$, and normal ones match normal ones. This asks whether any matching that keeps inclusions does so.'
+  homs/diamond:
+    - to: grp.homs.butterfly
+      ask: 'Is there a diamond for two pairs $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$ of subgroups of one group?'
+      why: 'For $A = G$, $A_0 = N$, $B = H$ and $B_0 = \{e\}$ it should give $HN/N \cong H/(H \cap N)$ again.'
+  fixed-points/congruence:
+    - to: grp.actions.false-congruence-modulo-group-order
+      ask: 'A group of order $p^n$ acts on a finite set. Does the congruence for the fixed points hold modulo $p^n$ too?'
+      why: 'It holds modulo $p$, since every orbit with more than one point has a size divisible by $p$.'
+  fixed-points/cauchy:
+    - to: grp.zoo.false-group-of-even-order-has-a-central-involution
+      ask: 'Does every finite group of even order have an element of order $2$ that commutes with all others?'
+      why: 'By Cauchy’s theorem it has an element of order $2$. This asks where such an element can lie.'
+  fixed-points/conjugating-itself:
+    - to: grp.pgroups.false-every-subgroup-meets-centre
+      ask: 'Does every non-trivial subgroup of a finite $p$-group contain a central element other than $e$?'
+      why: 'Every non-trivial normal subgroup does. Here the word normal is left out.'
+  orbit-counting/average:
+    - to: grp.permutations.average-number-of-cycles
+      ask: 'How many cycles does a permutation of $n$ points have on average?'
+      why: 'Counting orbits shows that a permutation of $n \ge 1$ points fixes one point on average. A fixed point is a cycle of length one, and here the longer cycles are counted too.'
+      needs: [permutations]
+    - to: grp.actions.false-equal-fixed-point-counts-isomorphic
+      ask: 'A finite group acts on two finite sets, and every element fixes equally many points in both. Are the two actions the same after renaming the points?'
+      why: 'The numbers of fixed points decide how many orbits there are. This asks whether they decide everything.'
+  direct/from-inside:
+    - to: grp.linear.false-euclidean-group-is-a-direct-product
+      ask: 'Is the group of isometries of the plane the direct product of the translations and the isometries that fix the origin?'
+      why: 'Every isometry is a translation after an isometry that fixes the origin, in exactly one way.'
+      needs: [determinants]
+  complements/section:
+    - to: grp.products.eg-integers-do-not-split
+      ask: 'Let $n \ge 2$. Does $n\mathbb{Z}$ have a complement in $\mathbb{Z}$?'
+      why: 'A normal subgroup has a complement exactly when the projection onto the quotient has a homomorphic section.'
+      needs: [remainders]
+  complements/twist:
+    - to: grp.products.holomorph
+      ask: 'Is there a group with $G$ as a normal subgroup in which every automorphism of $G$ is a conjugation?'
+      why: 'In a semidirect product, conjugation by an element of $H$ moves $N$ just as the twist says. Take for $H$ as many automorphisms as there are.'
+  complements/how-many:
+    - to: grp.extensions.false-complement-passes-down
+      ask: 'A normal subgroup $N \ne G$ of $G$ has a complement. Does every normal subgroup of $G$ that lies in $N$ have one too?'
+      why: 'You can list the complements of $N$ when there is one. This asks what the complement of $N$ says about smaller normal subgroups.'
+  complements/no-copy:
+    - to: grp.products.dihedral-as-semidirect
+      ask: 'How is a dihedral group put together from rotations and one reflection?'
+      why: 'The quaternion group of order $8$ is not a semidirect product of smaller groups. The dihedral group of the same order is.'
+  sylow/existence:
+    - to: grp.sylow.false-stabilised-subset-is-a-subgroup
+      ask: 'A set of $p^n$ elements of $G$ has a stabiliser of order $p^n$ under left multiplication. Is the set equal to its stabiliser?'
+      why: 'A Sylow subgroup can be found as the stabiliser of such a set. This looks more closely at the set.'
+  sylow/conjugacy:
+    - to: grp.solvable.hall-existence
+      ask: 'Do existence and conjugacy of Sylow subgroups carry over to several primes at once?'
+      why: 'A Sylow subgroup takes the full power of one prime out of $|G|$. A Hall subgroup does so for a set of primes. The answer needs a condition on the group, which is called solvable.'
+    - to: grp.sylow.false-conjugacy-in-infinite-groups
+      ask: 'In an infinite group, are two maximal $p$-subgroups conjugate?'
+      why: 'In a finite group they are the Sylow $p$-subgroups, and those are conjugate.'
+  sylow/all-normal:
+    - to: grp.abelian.primary-decomposition
+      ask: 'How does a finite abelian group fall apart into its primes?'
+      why: 'When all Sylow subgroups are normal, a finite group is their direct product. In an abelian group they always are.'
+  sylow/flags:
+    - to: grp.zoo.d4-realisations
+      ask: 'Where else does the group of the square appear?'
+      why: 'You met it as a Sylow $2$-subgroup of $S_4$.'
+      needs: [permutations]
+  no-simple-order/what-a-number-forbids:
+    - to: grp.classification.simple-up-to-200
+      ask: 'Which orders up to $200$ belong to a non-abelian simple group?'
+      why: 'Below $60$ there is none. This asks how far such arguments reach.'
+  no-simple-order/order-sixty:
+    - to: grp.linear.false-simple-groups-determined-by-order
+      ask: 'Are two finite simple groups of the same order isomorphic?'
+      why: 'For order $60$ they are.'
+      needs: [determinants]
+  small-groups/order-pq:
+    - to: grp.extensions.all-sylow-cyclic
+      ask: 'Which finite groups have only cyclic Sylow subgroups?'
+      why: 'Every group whose order is the product of two different primes is one of them. You know all groups of such an order.'
+
+expand:
+  group-laws/doing-and-undoing:
+    - to: cat.iso.inverse-unique
+      in: Categories
+      ask: 'Can an arrow have a left inverse and a right inverse that differ?'
+      why: 'In a group an inverse is unique, because both candidates can be put into one product. The same can be tried with arrows between different objects.'
+  order-of-element/come-back:
+    - to: ring.characteristic.divisibility
+      in: Rings
+      ask: 'For which integers $n$ is $n \cdot 1 = 0$ in a ring?'
+      why: 'If $g$ has finite order, then $g^k = e$ exactly when the order divides $k$. Take for $g$ the one of a ring, under addition. It may also have infinite order, as in $\mathbb{Z}$.'
+  fibres/product-size:
+    - to: lin.dimension.grassmann
+      in: Linear algebra
+      ask: 'What is the dimension of the space that two subspaces span?'
+      why: 'For finite subgroups, $|HK| \cdot |H \cap K| = |H| \cdot |K|$. For subspaces, dimensions are added where sizes are multiplied.'
+  fibres/origin:
+    - to: cat.cancel.section
+      in: Categories
+      ask: 'How does one say “choose a point in every fibre” with arrows alone?'
+      why: 'A section of a family of torsors chooses an origin in each fibre.'
+    - to: affine/averages-need-no-origin
+      why: 'A torsor is a group that has forgotten its identity. The points of a plane are to its vectors what a torsor is to its group.'
+  direct/from-inside:
+    - to: uniqueness/product-by-its-arrows
+      why: 'You can recognise a direct product by two of its subgroups. Here a product is recognised by its two maps, without a look inside.'
+  quotient-group/cosets-form-a-group:
+    - to: cat.build.quotient
+      in: Categories
+      ask: 'Can arrows be put into classes that still compose?'
+      why: 'Cosets are multiplied through representatives, and the result must not depend on the choice. The same question comes back for arrows.'
+  coset-actions/kernel:
+    - to: grp.order.down-set-embedding
+      in: Order
+      ask: 'Is every partially ordered set a family of sets, ordered by inclusion?'
+      why: 'Cayley’s theorem finds every group among groups of permutations, by letting it act on itself. Here ordered sets are looked at in that way.'
+  homs/dividing-out-the-kernel:
+    - to: mod.kernel.image
+      in: Modules
+      ask: 'What is left of a linear map when its kernel is divided out?'
+      why: 'For groups, $G/\ker f$ is isomorphic to the image of $f$. Here there are scalars too.'
+  homs/kernels:
+    - to: ring.maps.injective
+      in: Rings
+      ask: 'Is a map of rings injective if only $0$ goes to $0$?'
+      why: 'For a homomorphism of groups, injective means that only $e$ goes to $e$. A map of rings has two operations to respect.'
+  homs/subgroups-of-a-quotient:
+    - to: ring.ideals.residues
+      in: Rings
+      ask: 'Let $n \ge 1$. Is every ideal of $\mathbb{Z}/n$ generated by one element?'
+      why: 'The subgroups of $G/N$ come from the subgroups of $G$ that contain $N$. An ideal of $\mathbb{Z}/n$ is a subgroup under addition, so you can already say what it looks like.'
+      needs: [remainders]
+  homs/diamond:
+    - to: ring.maps.second
+      in: Rings
+      ask: 'Is there a diamond for rings?'
+      why: 'For groups, $HN/N \cong H/(H \cap N)$. In a ring a sum takes the place of the product, and an ideal that of the normal subgroup.'
+  fixed-points/beads:
+    - to: nt.modular.korselt
+      in: Numbers
+      ask: 'For which $n$ is $a^n - a$ divisible by $n$ for every integer $a$?'
+      why: 'Rings of $p$ beads show it for every prime $p$. This asks whether there are others.'
+  sylow/flags:
+    - to: nt.primes.legendre
+      in: Numbers
+      ask: 'What is the highest power of $p$ that divides $n!$?'
+      why: 'It is the order of a Sylow $p$-subgroup of $S_n$. Here it is a statement about numbers, with a second formula from the digits of $n$.'
+      needs: [permutations]

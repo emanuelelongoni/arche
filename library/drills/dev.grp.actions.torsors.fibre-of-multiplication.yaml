@@ -1,0 +1,130 @@
+owner: dev.grp.actions.torsors.fibre-of-multiplication
+piles:
+- name: three-origins
+  title: Who is first?
+  show: 2
+  place: before the three that call themselves e
+  note: '*Change your seat.* Take each way in turn as the first one, and see what the others are called from there. The
+    same can be asked about the days of a week.'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-01
+    marks: {purpose: labels-from-an-origin, needs: [permutations], world: S3, load: 1}
+  - id: dev.grp.actions.torsors.fibre-of-multiplication/two-calendars
+    marks: {purpose: labels-from-an-origin, capability: apply, about: [grp.actions.torsor-choice-of-origin], needs: [],
+      world: days, load: 1, belief: 'A number belongs to a day, whoever counts.'}
+    form: numbers
+    question: In one and the same week, Ann counts the days from Monday, which she calls $0$, and Ben counts them from Thursday,
+      which he calls $0$. Ann calls the Saturday of this week $5$.
+    rows:
+    - What does Ben call this Saturday?
+    - What does Ann call Ben's zero?
+    - 'From the Wednesday of this week to Saturday: how many days for Ann?'
+    - And for Ben?
+    answer:
+    - 2
+    - 3
+    - 3
+    - 3
+    explanation: 'Ben counts from Thursday, so Saturday is $2$, and Ann calls Thursday $3$. From Wednesday to Saturday there
+      are three days: for Ann from $2$ to $5$, for Ben from $-1$ to $2$. Names depend on who counts, and differences do
+      not.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TorsorFibre.lean
+      declaration: Arche.Drills.Items.TorsorFibre.two_calendars
+      scope: The days are any torsor for the integers, and Monday, Wednesday, Thursday and Saturday lie in one week. The
+        four numbers are 2, 3, 3, 3, and the difference of two names is the same for every zero. If Ben's Thursday is in
+        another week, the first two numbers change.
+- name: which-moves
+  title: Which rule is an action?
+  show: 1
+  place: after the question what xy should do
+  note: '*Two steps must equal one.* Let $y$ move first and then $x$. Write the result down and compare it with what $xy$
+    does. Some of the rules do not even stay in the set.'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-02
+    marks: {purpose: rule-is-an-action, needs: [], world: any, load: 2}
+- name: two-definitions
+  title: The definition in other words
+  show: 1
+  place: after the simplest torsor
+  note: '*Exactly one is two statements.* At least one move, and at most one. Each has a name of its own, and there is a
+    third condition that is often forgotten.'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-03
+    marks: {purpose: read-the-definition, needs: [], world: any, load: 1}
+- name: is-it-a-torsor
+  title: Is it a torsor?
+  show: 4
+  place: after the definition in other words
+  note: '*Look for two failures.* Either some point cannot be reached, or it can be reached in two ways. And the empty set
+    should be looked at once.'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-04
+    marks: {purpose: torsor-or-not, needs: [permutations], world: several, load: 2}
+  - use: grp.actions.torsor/five-points
+  - use: grp.actions.torsor/integers-on-a-clock
+  - use: grp.actions.torsor/no-solution
+- name: differences
+  title: Calculate with differences
+  show: 2
+  place: after the laws for differences
+  note: '*The order matters, and nothing tells you so in the example of time.* For moments all shifts commute. In a general
+    group follow a point from step to step.'
+  items:
+  - use: grp.actions.torsor/two-steps
+  - use: grp.actions.torsor/moved-together
+- name: new-origin
+  title: Another origin
+  show: 3
+  place: before the effect of an origin is stated
+  note: '*Write the point in both ways.* Two people name the same point. Set the two expressions equal and read off the
+    one name from the other. Then ask what does not change.'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-05
+    marks: {purpose: change-the-origin, needs: [], world: any, load: 2}
+  - use: grp.actions.torsor/difference-or-name
+  - use: grp.actions.torsor/the-mover
+- name: who-moves
+  title: Which group moves them?
+  show: 1
+  place: after the coset of solutions
+  note: '*Before setting out, or after arriving.* A move that carries $x$ to $y$ may be followed by another one. Which ones
+    still leave us at $y$?'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-07
+    marks: {purpose: group-of-a-transporter, needs: [], world: any, load: 2}
+- name: sections
+  title: Choose in every fibre
+  show: 3
+  place: after the statement what a section gives
+  note: '*A choice for each point below.* The choices do not depend on each other. So one can count them, and can compare
+    two of them fibre by fibre.'
+  items:
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-08
+    marks: {purpose: compare-two-sections, needs: [], world: S3, load: 2}
+  - check: dev.grp.actions.torsors.fibre-of-multiplication.check-09
+    marks: {purpose: count-sections, needs: [permutations], world: S3, load: 2}
+  - id: dev.grp.actions.torsors.fibre-of-multiplication/three-fibres
+    marks: {purpose: count-sections, capability: apply, about: [grp.actions.sections-of-a-family-of-torsors], needs: [],
+      world: any, load: 2, belief: There are as many sections as elements of D.}
+    form: numbers
+    question: '$p \colon E \to B$ is a family of $D$-torsors: $D$ acts on $E$, and each fibre of $p$ is a torsor for $D$.
+      $B$ has $3$ points, and $D$ has $4$ elements. A section chooses one point in each fibre.'
+    rows:
+    - How many points has $E$?
+    - How many sections are there?
+    - How many of them agree with a given section $s$ over a given point $b$? (Count $s$ too.)
+    answer:
+    - 12
+    - 64
+    - 16
+    explanation: 'Each of the $3$ fibres has as many points as $D$ has elements, that is, $4$. A section chooses one of
+      $4$ points in each fibre: $4 \cdot 4 \cdot 4 = 64$ in all. If the choice over $b$ is fixed, two free choices are left,
+      $4 \cdot 4 = 16$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TorsorFibre.lean
+      declaration: Arche.Drills.Items.TorsorFibre.three_fibres
+      scope: For every family of D-torsors over 3 points with |D| = 4, E has 12 points, there are 64 sections, and 16 of
+        them agree with a given section over a given point, that section included. Such a family exists.

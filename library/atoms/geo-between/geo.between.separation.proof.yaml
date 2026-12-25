@@ -1,0 +1,104 @@
+id: geo.between.separation.proof
+kind: proof
+cluster: geo-between
+status: draft
+title: One direction for finitely many differences, then for all
+gist: A wall is a direction in which every step from the first set to the second goes upwards. For finitely many
+  steps there is one, and the sphere of directions is compact.
+body: |-
+  *The idea*
+
+  Choose a frame and compute in $X=\mathbb R^n$. We look for a vector $u\ne0$ with $u\cdot a\le u\cdot b$ for all $a\in A$ and $b\in B$. This is a condition on the differences $b-a$ only.
+
+  *The argument*
+
+  *Step 1.* The set $M=\{b-a:a\in A,b\in B\}$ is convex, not empty, and does not contain $0$. For $0\le t\le1$ we have $(1-t)(b-a)+t(b'-a')=\bigl((1-t)b+tb'\bigr)-\bigl((1-t)a+ta'\bigr)$. If $0$ were in $M$, some point would lie in both sets. Since $A$ and $B$ are not empty and have no common point, $X$ has at least two points, so $n\ge1$.
+
+  *Step 2.* For any $m_1,\ldots,m_k\in M$ with $k\ge1$ there is a vector $u$ of length $1$ with $u\cdot m_i\ge0$ for all $i$. The hull $C$ of these points is the image of the compact set of all lists of weights under a continuous map. So it is compact, hence closed. By [[geo.between.hull]] it lies in $M$, and so $0\notin C$. By [[geo.convex.separation]] there are $w\ne0$ and a number $c$ with $w\cdot y<c<w\cdot0=0$ for all $y\in C$. Take $u=-\frac w{|w|}$.
+
+  *Step 3.* There is a vector $u$ of length $1$ with $u\cdot m\ge0$ for all $m\in M$. For $m\in M$ let $S_m$ be the set of all $u$ of length $1$ with $u\cdot m\ge0$. This is a closed subset of the unit sphere, and by Step 2 any finite number of these sets have a common point. The unit sphere is compact. So all sets $S_m$ have a common point.
+
+  *Step 4.* Part (a) holds. By Step 3 we have $u\cdot a\le u\cdot b$ for all $a\in A$ and $b\in B$. Let $c$ be the least upper bound of the numbers $u\cdot a$ with $a\in A$. Then $u\cdot a\le c\le u\cdot b$ for all $a$ and $b$. Put $f(x)=u\cdot x-c$. Since $u\ne0$, it is not constant.
+
+  *Step 5.* Part (b) holds. In this case $M$ is closed. Let $b_k-a_k$ converge to $m$. Since $B$ is compact, we may pass to a subsequence for which $b_k$ converges to some $b\in B$. Then $a_k$ converges to $b-m$, which is in $A$ because $A$ is closed. So $m=b-(b-m)\in M$. By [[geo.convex.separation]], applied to $M$ and the point $0$, there are $w\ne0$ and $c<0$ with $w\cdot m<c$ for all $m\in M$. With $u=-w$ and $\delta=-c>0$ this says $u\cdot b-u\cdot a>\delta$ for all $a\in A$, $b\in B$. Let $\beta$ be the greatest lower bound of the numbers $u\cdot b$ with $b\in B$, and put $f(x)=u\cdot x-\beta+\frac\delta2$. Then $f\ge\frac\delta2$ on $B$. For $a\in A$ we have $u\cdot a\le u\cdot b-\delta$ for all $b\in B$, so $u\cdot a\le\beta-\delta$ and $f(a)\le-\frac\delta2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.between.separation
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Separate the point 0 from a closed convex set that does not contain it.
+- atom: geo.between.hull
+  capability: apply
+  reason: The hull of finitely many points of a convex set lies in this set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $M=\{b-a:a\in A,b\in B\}$ is convex, not empty, and does not contain $0$.
+  title: The set of differences
+- id: s2
+  output: For any $m_1,\ldots,m_k\in M$ with $k\ge1$ there is a vector $u$ of length $1$ with $u\cdot m_i\ge0$ for
+    all $i$.
+  title: Finitely many differences
+  after:
+  - s1
+- id: s3
+  output: There is a vector $u$ of length $1$ with $u\cdot m\ge0$ for all $m\in M$.
+  title: All differences
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The function
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The strict case
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ and $B$ are convex.
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: $A$ and $B$ are not empty.
+  used_in:
+  - s1
+  - s4
+  - s5
+- hypothesis: $A$ and $B$ have no common point.
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: The dimension is finite.
+  used_in:
+  - s2
+  - s3
+  - s5
+  note: The unit sphere must be compact.
+- hypothesis: The field is the field of real numbers.
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+  note: Closed bounded sets are compact, and least upper bounds exist.
+- hypothesis: $A$ is closed and $B$ is compact, in part (b).
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/G1Between/Separation.lean
+  declaration: Arche.Lessons.First.G1Between.Separation.separation
+  scope: Parts (a) and (b) for every affine space of finite dimension over the real numbers, where closed and compact
+    are meant in the coordinates of any given frame. That all frames give the same closed and compact sets is proved
+    too. The five steps of the prose are separate lemmas on the set of differences, with the certificate of geo.convex.separation
+    cited in Steps 2 and 5. That finite averages stay in a convex set is taken from Mathlib.

@@ -37,8 +37,13 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 | In the source | On the page |
 |---|---|
 | `:::atom <id> \| <title>` … `:::` | The atom **in the reading's own words**. Its name is a link to the page with everything about it. |
-| `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
+| `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`, or that figure of `library/drills/figures/`. |
 | `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
+| `:::pause yes` or `:::pause no` | The same for a question of yes or no. The reader presses Yes, No or Not sure, and then the answer opens. The word names the right answer. |
+| `::drills <pile>` | The pile of that name from `library/drills/<id>.yaml`, with its note in the margin |
+| `:::note` text `:::` | A note in the margin that hangs on no phrase. It stands beside what comes next. Words in italics at its beginning are its heading. |
+| `:::write <name> <size> \| <title>` question `+++ hint` … `+++` one good answer `:::` | A question to answer in writing. The size is `line`, `short` or `proof`; hints and answer may be left out. The name never changes, for the reader's answer is kept under it. |
+| `:::recall <name>` words `:::` | What the reader wrote under that name, shown again |
 | `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
 | `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about), `counts` (the numbers of Sylow subgroups that an order allows) |
 
@@ -50,6 +55,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 - At each fork say what the choices are and why this one is taken. Where a wrong turn teaches something, take it, and say what it taught.
 - A statement may come after its proof. Where the argument is how one would find the statement, argue in prose, and let the statement gather what was found. Where a reader needs to know the aim first, state it first.
 - When a proof ends, ask what it used and what it did not. When one seems too short, try it where the conclusion is false.
+- Do not define again what a reading named under `needs` in the design has defined. Recall it in the margin in two or three sentences, with a link to its page, so that a reader who comes from elsewhere can go on. The page itself begins with its own question. (The owner, 24 December 2026.)
 - Say each thing once. What a reader must remember, they meet again in words, not by number: "a coset can be named by any of its elements", never "condition (iii)".
 - Speak of the mathematics. The page never mentions the library, its atoms, the reading itself, a book or a chapter.
 - End with what to take away, as habits and not as a summary.
@@ -67,10 +73,37 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 These rules differ from the ones for atoms in `AGENTS.md`, and win for this work.
 
 - **Branch and pull request.** Branch from the inquiry's integration branch named in your ticket (for the first inquiry, `origin/claude/inquiry-uniform-fibres`), and open the draft pull request against that branch, not `main`.
-- **Who writes what.** Opus 5.6 writes the development. The check certificates are simple and are written by Sonnet 5.6 subagents in the writer's session, briefed with [docs/agents/lean-check-brief.md](../../docs/agents/lean-check-brief.md); the writer reads each Lean statement against its check and builds the files. Lean beyond a check goes to Codex. GPT-6.3 Astra reviews the mathematics on the pull request, and the writer answers each item there.
+- **Who writes what.** Opus 5.6 writes the development. The certificates of the drills and of the claims in `mathematics.yaml` are written by Opus 5.6 subagents in the writer's session, briefed as in [docs/agents/lean-check-brief.md](../../docs/agents/lean-check-brief.md); the writer reads each Lean statement against its drill or claim and builds the files. GPT-6.3 Astra reviews the mathematics on the pull request, and the writer answers each item there.
 - **Voice.** A good textbook for a mathematically serious adult: patient, exact, motivated. There is a current question and a memory of what came before, and a definition is withheld until it is wanted. The prose is yours; in the old form atoms are shown as they stand, and in the new form they are told in the reading's words.
 - **Say no more than the atoms prove.** Every error the first reviews found was in the writer's own prose or a check's explanation: "need not" turned into "does not", a claim about later developments, a qualification dropped. Each sentence of yours that asserts mathematics is either an atom's statement, or is argued where it stands and entered with its certificate in `mathematics.yaml`.
-- **Checks.** Five to ten, where the mathematics calls for one, each with `about`, a capability from the seven, a `form`, an answer key and an explanation. The question has a determinate answer and the key accepts every correct one. Each has a Lean certificate: the keyed answer is right and each other option is wrong.
+- **Drills.** A reading is written together with its drills, in the same pull request (next section). They replace the checks of the old kind. Write no new files in `checks/`.
 - **Atoms are not yours to edit.** Where an atom needs changing or is missing, open one issue, "Atom requests from <development id>", and work around the gap in prose. Requests are triaged before anything is written ([an example](../../docs/commissions/uniform-fibres-atoms-round-2.md)).
 - **When an atom you show is edited**, the editor brings your development into line in the same pull request; `python3 tools/lint_atom_edits.py` lists the developments each changed atom is shown in.
-- **Before the pull request:** render the page and answer each check right and wrong; run the validators in `AGENTS.md` and the Lean build of your files. The pull request puts judgement calls first, then the mathematics you added in prose, then each place the format was awkward. Your full report goes on the pull request; a note to a coordinating session carries the link.
+- **Before the pull request:** render the page and answer each drill right and wrong; run `python3 tools/drills.py`, the validators in `AGENTS.md` and the Lean build of your files. The pull request puts judgement calls first, then the mathematics you added in prose, then each place the format was awkward. Your full report goes on the pull request; a note to a coordinating session carries the link.
+
+## Drills, notes and pictures
+
+The owner ruled on 24 December 2026, after the prototype on cosets: every reading gets such drills, everything is illustrated, teaching notes are always on in the margin, and everything is certified in Lean and reviewed by GPT-6.3 Astra. The file format is in [library/drills/README.md](../drills/README.md); [the proposal](../../docs/proposals/mastery/README.md) shows the first reading done this way, with the reason for each drill.
+
+**Finding the drills.** Read the page as a learner would and stop wherever one may stall, guess wrong or believe too soon. A drill stands where you can name the wrong belief. Then:
+
+- repeat only a tool, in this reading perhaps one, and make that one a family with changing numbers;
+- after a tool is proved, show once what a master sees with it, then take the help away step by step;
+- ask for a guess early, and show it again after the proof;
+- after a proof, change a number or a hypothesis and ask which line breaks;
+- once, let the reader make an example, if a program can test any answer;
+- end with one proof from memory, and with problems that test what the reading promises.
+
+**Two questions for the placement.** Name in [library/placement](../placement/README.md) two questions that somebody who has this reading can answer on another day, without the page, and hardly anybody else can. They may be drills of the page if their words stand alone.
+
+**Where they are written.** In `library/drills/<reading id>.yaml`, in piles, and a line `::drills <pile>` where each stands in the text. Every drill has its marks.
+
+**The old checks.** One that still teaches something becomes an entry `check: <id>` in a pile and keeps its file, its id and its certificate. One that only asks the reader to recall what stands a few lines above is left out of the piles.
+
+**Teaching notes.** A note on why a pile stands where it does is the pile's `note`. A note that hangs on a phrase is a margin note `[a phrase][^name]`, as before; any other is a `:::note`. All are always shown. On a narrow screen a note follows its paragraph.
+
+**Pictures.** Each idea that can be seen is drawn: the opening example, each construction, each count, each counterexample. Look at every note and long explanation and ask whether a picture would carry it.
+
+**Yes, no, not sure.** Write `:::pause yes` or `:::pause no` where the question is naturally answered so. Other pauses stay as they are.
+
+**A guess, and the last proof.** Ask for the early guess with `:::write guess line`, and show it again after the proofs with `:::recall guess`. End with one proof in writing, `:::write … proof`.

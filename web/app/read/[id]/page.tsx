@@ -40,7 +40,10 @@ export default async function Read({ params }: Props) {
   const next = place && nextOf(place.inquiry, place.member.handle);
   const back = `/?at=${id}`;
   const reading = dev && readingOf(dev);
-  const certified = reading?.blocks.flatMap((b) => (b.type === "check" && b.check.lean ? [b.check] : [])) ?? [];
+  const certified =
+    reading?.blocks.flatMap((b, i) =>
+      b.type === "check" && b.check.lean ? [{ key: b.check.id, name: `Exercise ${b.check.n}`, ...b.check.lean }] : b.type === "pile" ? b.pile.lean.map((l, j) => ({ key: `${i}.${j}`, name: b.pile.title, ...l })) : [],
+    ) ?? [];
   return (
     <>
       <Header home={back}>
@@ -101,7 +104,28 @@ export default async function Read({ params }: Props) {
                 </ul>
               </>
             )}
-            {!next.spine.length && !next.side.length && !next.leads.length && <h2>This path ends here for now</h2>}
+            {next.used.length > 0 && (
+              <>
+                <h2>Built on this elsewhere</h2>
+                <ul className="rows">
+                  {next.used.map((l) => (
+                    <TieRow key={`${l.to.name}.${l.end.handle}`} to={l.to} m={l.end} why={l.reason} />
+                  ))}
+                </ul>
+              </>
+            )}
+            {/* The reason of such a link speaks from the other page, "here" and "there", so its question stands instead. */}
+            {next.from.length > 0 && (
+              <>
+                <h2>Other ways to this page</h2>
+                <ul className="rows">
+                  {next.from.map((l) => (
+                    <TieRow key={`${l.from.name}.${l.start.handle}`} to={l.from} m={l.start} why={l.start.question} />
+                  ))}
+                </ul>
+              </>
+            )}
+            {!next.spine.length && !next.side.length && !next.leads.length && !next.used.length && !next.from.length && <h2>This path ends here for now</h2>}
           </nav>
         )}
         <footer className="colophon">
@@ -111,8 +135,8 @@ export default async function Read({ params }: Props) {
               <summary>Which answers a computer has proved</summary>
               <ul>
                 {certified.map((c) => (
-                  <li key={c.id}>
-                    <a href={`#${c.id}`}>Exercise {c.n}.</a> {c.lean!.scope} <code>{c.lean!.declaration}</code>
+                  <li key={c.key}>
+                    <em dangerouslySetInnerHTML={{ __html: c.name }} />. {c.scope} <code>{c.declaration}</code>
                   </li>
                 ))}
               </ul>

@@ -2,10 +2,14 @@ id: grp.linear.rank-nullity.proof-extend-a-kernel-basis
 kind: proof
 cluster: linear
 status: draft
-source:
-  path: migration/source/groups/series/plan.yaml
+title: Extend a basis of the kernel
+gist: The added vectors are sent to a basis of the image.
 body: |-
-  *Idea.* Extend a basis of the kernel to a basis of $V$. The old vectors count $\dim \ker T$, and the images of the added ones are a basis of the image, so the added ones count $\dim \operatorname{im} T$.
+  *The idea*
+
+  Extend a basis of the kernel to a basis of $V$. The old vectors count $\dim \ker T$, and the images of the added ones are a basis of the image, so the added ones count $\dim \operatorname{im} T$.
+
+  *The argument*
 
   *Step 1: extend a kernel basis.* By [[grp.order.basis-exists]] the vector space $\ker T$ has a basis $B_0$. It is linearly independent in $V$ too, because a linear relation among its members is the same equation in $\ker T$ and in $V$. So by the same theorem it lies in a basis $B$ of $V$. Let $A = B \setminus B_0$.
 
@@ -14,9 +18,14 @@ body: |-
   *Step 3: the images of the added vectors.* By [[grp.linear.range-basis-from-kernel]], $T$ is injective on $A$ and $T(A)$ is a basis of $\operatorname{im} T$. So $\operatorname{im} T$ is finite-dimensional, whatever the codomain, and $\dim \operatorname{im} T = |T(A)| = |A|$.
 
   *Step 4: count.* The basis $B_0$ of $\ker T$ is finite, so $\ker T$ is finite-dimensional with $\dim \ker T = |B_0|$. The set $B$ is the disjoint union of $B_0$ and $A$, hence
-  $$\dim V = |B| = |B_0| + |A| = \dim \ker T + \dim \operatorname{im} T . \qquad \blacksquare$$
+  $$\dim V = |B| = |B_0| + |A| = \dim \ker T + \dim \operatorname{im} T .$$
+  This proves the claim. $\blacksquare$
 
-  *Where the hypothesis enters.* Finite dimension of $V$ is used in step 2, which makes $B_0$ and $A$ finite. Step 3 needs the finiteness of $A$ to conclude that $\operatorname{im} T$ is finite-dimensional, and step 4 needs it to add numbers. That $T(A)$ is a basis of $\operatorname{im} T$ holds without it. Nothing is assumed about the dimension of the codomain.
+  *Remarks*
+
+  Finite dimension of $V$ is used in step 2, which makes $B_0$ and $A$ finite. Step 3 needs the finiteness of $A$ to conclude that $\operatorname{im} T$ is finite-dimensional, and step 4 needs it to add numbers. That $T(A)$ is a basis of $\operatorname{im} T$ holds without it. Nothing is assumed about the dimension of the codomain.
+source:
+  path: migration/source/groups/series/plan.yaml
 references:
 - grp.linear.range-basis-from-kernel
 - grp.order.basis-exists
@@ -32,7 +41,13 @@ requires:
 - atom: grp.linear.range-basis-from-kernel
   capability: apply
   reason: The images of the added vectors are distinct and form a basis of the image.
-scope_review: reconciled
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: extend
   output: A basis B₀ of ker T lies in a basis B of V. Put A = B ∖ B₀.
@@ -55,7 +70,8 @@ lean:
   path: lean/Arche/Lessons/Linear/RankNullity.lean
   declaration: Arche.Lessons.Linear.RankNullity.count
   scope: Every linear map from a finite-dimensional space to an arbitrary one over the same field, with independent
-    universes. Concludes that the kernel and the image are finite-dimensional and that finrank V = finrank ker
-    T + finrank im T. The haves extend, finite, images and count are the four steps. The existence and extension
-    of a basis and the invariance of its size come from Mathlib, as the prose cites them. Step images applies
-    range_basis. No ready rank-nullity or quotient-dimension theorem is used.
+    universes. Concludes that the kernel and the image are finite-dimensional and that finrank V = finrank ker T
+    + finrank im T. The haves extend, finite, images and count are the four steps. The existence and extension of
+    a basis and the invariance of its size come from Mathlib, as the prose cites them. Step images applies range_basis.
+    No ready rank-nullity or quotient-dimension theorem is used.
+scope_review: reconciled

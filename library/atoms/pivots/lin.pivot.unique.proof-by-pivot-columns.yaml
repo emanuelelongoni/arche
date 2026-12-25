@@ -1,0 +1,92 @@
+id: lin.pivot.unique.proof-by-pivot-columns
+kind: proof
+cluster: pivots
+status: draft
+title: Read the matrix off its row space
+gist: The pivot columns are the places where vectors of the space begin, and each row is the only vector with prescribed
+  entries in them.
+body: |-
+  *The idea*
+
+  A reduced matrix can be described by its row space alone. The space shows where the pivots stand, and then each row is the only vector of the space with a $1$ in its own pivot column and $0$ in the others.
+
+  *The argument*
+
+  *Step 1.* If $R$ and $S$ are reduced and have the same row space, then they have the same pivot columns $p_1<\cdots<p_r$, and in both the $i$-th row has its pivot in column $p_i$ for $i\le r$. The pivot columns are the first nonzero positions of the nonzero vectors in the common row space [[lin.pivot.first]]. In a reduced matrix each nonzero row starts to the right of the rows above it and the zero rows come last, so the pivots belong to the first $r$ rows in this order.
+
+  *Step 2.* If $v=c_1R_1+\cdots+c_rR_r$, then the entry of $v$ in column $p_k$ is $c_k$. In column $p_k$ the row $R_k$ has the entry $1$ and all other rows have the entry $0$.
+
+  *Step 3.* If $R$ and $S$ are reduced and have the same row space, then $S_i=R_i$ for every $i\le r$. The row $S_i$ lies in the row space of $R$, whose rows after the $r$-th are zero, so $S_i=c_1R_1+\cdots+c_rR_r$ for some $c_1,\ldots,c_r$. By the second step $c_k$ is the entry of $S_i$ in column $p_k$. Since $p_i$ is the pivot column of $S_i$ and the other $p_k$ are pivot columns of other rows of $S$, this entry is $1$ for $k=i$ and $0$ for $k\ne i$. So $S_i=R_i$.
+
+  *Step 4.* Two reduced matrices $R$ and $S$ of the same shape with the same row space are equal. The first $r$ rows agree by the third step. All later rows are zero in both matrices by the first step. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+proves: lin.pivot.unique
+requires:
+- atom: lin.pivot.first
+  capability: apply
+  reason: Find the same pivot columns in both matrices from the common row space.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Use that a pivot is the only nonzero entry of its column, and that zero rows come last.
+- atom: lin.pivot.space
+  capability: apply
+  reason: Write each row of one matrix as a combination of the rows of the other.
+- atom: lin.pivot.rows
+  capability: read
+  reason: Compare two rows entry by entry.
+relations:
+- relation: contrasts-with
+  target: lin.pivot.unique.proof
+  reason: That proof goes through the columns to the first difference. This one describes every row by the row space
+    alone and needs no order of the columns after the pivots are found.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $R$ and $S$ are reduced and have the same row space, then they have the same pivot columns $p_1<\cdots<p_r$,
+    and in both the $i$-th row has its pivot in column $p_i$ for $i\le r$.
+  title: The pivot columns agree
+- id: s2
+  output: If $v=c_1R_1+\cdots+c_rR_r$, then the entry of $v$ in column $p_k$ is $c_k$.
+  title: Coefficients stand in the pivot columns
+- id: s3
+  output: If $R$ and $S$ are reduced and have the same row space, then $S_i=R_i$ for every $i\le r$.
+  title: The nonzero rows agree
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Two reduced matrices $R$ and $S$ of the same shape with the same row space are equal.
+  title: The matrices agree
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The two matrices have the same shape over a field.
+  used_in:
+  - s4
+- hypothesis: Both matrices are reduced.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: They have the same row space.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Linear/UniqueByPivots.lean
+  declaration: Arche.Lessons.Linear.UniqueByPivots.unique
+  scope: 'The whole statement for all m by n matrices over every field, m and n possibly 0, with equal row spaces
+    given either as equal sets of vectors or by two left multipliers P and Q; rowSpace_eq_iff proves that the two
+    forms are equivalent. The lemmas pivotsAgree, coefficient, rowsAgree and equal_of_rowSpace are steps 1 to 4:
+    the common list of pivot columns, the coefficient read in a pivot column, the nonzero rows, the zero rows. Step
+    1 imports the certificate of lin.pivot.first, as the text cites it; rows are numbered from zero, and nothing
+    is left out.'

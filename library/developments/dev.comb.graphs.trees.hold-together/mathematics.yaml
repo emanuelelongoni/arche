@@ -1,0 +1,48 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Count the pieces"'
+  claim: >-
+    Let a graph have n vertices, m edges and c components, and let its edges be drawn one after another in any order, beginning with n separate points. The number of edges that at their turn join two points of the same component is m - n + c, whatever the order. Such an edge lies on a cycle of the graph drawn so far, and the others do not.
+  lean:
+    path: lean/Arche/Developments/HoldTogether/Claim1.lean
+    declaration: Arche.Developments.HoldTogether.Claim1.certificate
+    scope: "The whole claim, for every finite graph and every order of its edges. In 'the graph drawn so far' the new edge itself is included. That a graph at the start has n separate points and at the end is G is proved too."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The note for readers who know linear algebra'
+  claim: >-
+    Over the real numbers let e_x be the basis vector of the vertex x. A set of edges of a graph contains no cycle if and only if the vectors e_x - e_y of these edges, with either choice of the direction, are linearly independent. In a connected graph a set of edges is the edge set of a spanning tree if and only if its vectors are a basis of the span of the vectors of all edges.
+  lean:
+    path: lean/Arche/Developments/HoldTogether/Claim2.lean
+    declaration: Arche.Developments.HoldTogether.Claim2.certificate
+    scope: "The whole claim, also for infinite graphs. Each edge has one of its two vectors, chosen freely. The space consists of the finite real combinations of the vertices."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The opening and "Back to the bottle"'
+  claim: >-
+    Up to isomorphism there are 2, 3 and 5 trees with 4, 5 and 6 vertices in which all degrees are at most 4.
+    Let a connected graph have k >= 1 vertices of degree 4 and h vertices of degree 1 and no others. Then the number of edges minus the number of vertices plus 1 is k + 1 - h/2, and h is even. It has no cycle if and only if h = 2k + 2. For k = 6 and h = 12 the number is 1.
+    For k = 3 there is no such graph with h = 4, and there is one with h = 6.
+  lean:
+    path: lean/Arche/Developments/HoldTogether/Claim3.lean
+    declaration: Arche.Developments.HoldTogether.Claim3.certificate
+    scope: "The whole claim. The numbers 2, 3 and 5 count the classes of isomorphic trees on n named vertices with at most four neighbours each; every tree is reached by adding a leaf to a smaller one, so nothing is left out. The part on degrees holds for every finite connected graph of this kind. It is not proved that the number 1 means exactly one cycle."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The problems "How many leaves?" and "Do the notes fit together?"'
+  claim: >-
+    In a tree with at least two vertices the number of leaves is 2 plus the sum of d(x) - 2 over all vertices x of degree at least 3. If it has exactly two leaves, no vertex has a degree above 2. If some vertex has degree 100, there are at least 100 leaves.
+    In a connected graph let real numbers a(x, y) = -a(y, x) be given for neighbours. There is a function p with p(y) - p(x) = a(x, y) for all neighbours if and only if the sum of a along every closed walk is 0, and two such functions differ by a constant. In a tree there is always one.
+  lean:
+    path: lean/Arche/Developments/HoldTogether/Claim4.lean
+    declaration: Arche.Developments.HoldTogether.Claim4.certificate
+    scope: "The whole claim. The part on leaves is for finite trees, the part on the notes also for infinite graphs. It is proved too that adding a constant to a solution gives a solution."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,194 @@
+owner: dev.lin.annihilate.own.four-zeros
+piles:
+- name: substitution
+  title: First the polynomial
+  show: 1
+  place: before "Polynomials with matrices in them"
+  note: '*Two steps, in this order.* First calculate $f(t)$ with a number $t$ until you have an ordinary polynomial. Only
+    then put the matrix for $t$. The constant term of the polynomial becomes that multiple of $I$.'
+  items:
+  - id: dev.lin.annihilate.own.four-zeros/which-functions
+    marks: {purpose: matrix-for-the-variable, capability: apply, about: [lin.charpoly.false-substitution, lin.charpoly.cayley-hamilton],
+      needs: [], world: one real matrix, load: 1, belief: 'If a function is zero at the zero matrix, then f(A) = 0.'}
+    form: choice
+    many: true
+    question: Let $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ over the real numbers. For a function $\varphi$ of
+      a matrix form the polynomial $f(t) = \varphi(tI - A)$. For which $\varphi$ is the matrix $f(A)$ equal to $0$? (The
+      options are written for a matrix with the rows $a, b$ and $c, d$. In $f(A)$ the constant term stands for that multiple
+      of $I$.)
+    options:
+    - the determinant $ad - bc$
+    - the product $ad$ of the diagonal
+    - the trace $a + d$
+    - $ad + bc$
+    - the square of the determinant
+    answer:
+    - 0
+    - 4
+    explanation: $tI - A = \begin{pmatrix} t & -1 \\ -1 & t \end{pmatrix}$, and $A^2 = I$. The five polynomials are $t^2
+      - 1$, $t^2$, $2t$, $t^2 + 1$ and $(t^2 - 1)^2$. At $A$ they give $0$, $I$, $2A$, $2I$ and $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.which_functions
+      scope: 'All five options are decided: the five polynomials of the explanation, their values 0, I, 2A, 2I and 0 at
+        A, and that the middle three are not 0. All five functions are 0 at the zero matrix.'
+- name: theorem
+  title: Its own polynomial
+  show: 2
+  place: before "What one can do with it"
+  note: '*An equation is a rule for calculating.* Ask what the theorem lets you replace, and how often you may do it. If
+    a statement sounds too strong, test it on the simplest matrices you know.'
+  items:
+  - id: dev.lin.annihilate.own.four-zeros/next-powers
+    marks: {purpose: using-the-theorem, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: size
+        two, load: 1}
+    form: numbers
+    question: Let $A$ be a real $2$ by $2$ matrix with the trace $3$ and the determinant $5$. Then $A^2 = a\,A + b\,I$ and
+      $A^3 = c\,A + d\,I$ with numbers that are the same for all such matrices. Find them.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    - $d$
+    answer:
+    - 3
+    - -5
+    - 4
+    - -15
+    explanation: The characteristic polynomial is $t^2 - 3t + 5$, so $A^2 = 3A - 5I$. Then $A^3 = 3A^2 - 5A = 9A - 15I -
+      5A = 4A - 15I$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.next_powers
+      scope: For every real 2 by 2 matrix with trace 3 and determinant 5 the numbers 3, -5 and 4, -15 are right, and no
+        others are. Such a matrix exists.
+  - id: dev.lin.annihilate.own.four-zeros/always-true
+    marks: {purpose: what-the-theorem-says, capability: explain, about: [lin.charpoly.cayley-hamilton], needs: [], world: any
+        commutative ring, load: 2, belief: Every polynomial that vanishes at A is a multiple of the characteristic polynomial.}
+    form: choice
+    many: true
+    question: Let $A$ be a $3$ by $3$ matrix over a commutative ring with $1 \ne 0$, and let $\chi_A(t) = \det(tI - A)$.
+      A combination has coefficients from the ring. Which statements are always true?
+    options:
+    - $A^3$ is a combination of $I$, $A$ and $A^2$.
+    - $A^{10}$ is a combination of $I$, $A$ and $A^2$.
+    - If $f(A) = 0$ for a polynomial $f$, then $\chi_A$ divides $f$.
+    - $I$, $A$ and $A^2$ are independent.
+    - If $\det A = 0$, then $A^3$ is a combination of $A$ and $A^2$.
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: '$\chi_A(A) = 0$ expresses $A^3$ by $I, A, A^2$. Multiply by $A$ again and again: so are all higher powers.
+      If $\det A = 0$, the constant term of $\chi_A$ is $0$. For $A = I$ the polynomial $f = t - 1$ gives $f(A) = 0$, but
+      $(t - 1)^3$ does not divide it, and $I, A, A^2$ are not independent.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.always_true
+      scope: All five options are decided over every commutative ring with 1 ≠ 0. Every power of A is a combination of I,
+        A and A^2. The two false statements fail over each such ring, for A = I.
+- name: use
+  title: High powers
+  show: 2
+  place: before "How far from the smallest?"
+  note: '*Only the remainder counts.* A root of the characteristic polynomial, put for $t$, gives one equation for the remainder.
+    Count whether you have as many equations as unknown numbers. If not, look for another way to write $t$.'
+  items:
+  - id: dev.lin.annihilate.own.four-zeros/tenth-power
+    marks: {purpose: high-powers, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: size two,
+      load: 1}
+    form: numbers
+    question: Let $A$ be a real matrix with the characteristic polynomial $(t - 1)(t - 2)$. Then $A^{10} = a\,A + b\,I$.
+      Find $a$ and $b$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 1023
+    - -1022
+    explanation: 'Divide: $t^{10} = q\,(t - 1)(t - 2) + a\,t + b$. For $t = 1$ this gives $a + b = 1$, and for $t = 2$ it
+      gives $2a + b = 1024$. So $a = 1023$ and $b = -1022$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.tenth_power
+      scope: For every real matrix with this characteristic polynomial 1023 and -1022 are right, and no other numbers are.
+        The division of the explanation is proved, and such a matrix exists.
+  - id: dev.lin.annihilate.own.four-zeros/double-root
+    marks: {purpose: high-powers, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: size two,
+      load: 2}
+    form: numbers
+    question: Let $A$ be a real matrix with the characteristic polynomial $(t - 1)^2$. Then $A^{100} = a\,A + b\,I$ with
+      numbers $a, b$ that are the same for all such matrices. Find them.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 100
+    - -99
+    explanation: $t^{100} = (1 + (t - 1))^{100} = 1 + 100(t - 1) + \dots$, and all further terms are multiples of $(t -
+      1)^2$. So the remainder is $1 + 100(t - 1) = 100t - 99$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.double_root
+      scope: The formula A^100 = 100A - 99I for every real matrix with this characteristic polynomial, and no other pair
+        of numbers serves all of them. The division of the explanation is proved.
+- name: smallest
+  title: Which one is the smallest?
+  show: 2
+  place: before "Two proofs"
+  note: '*Compare the factors.* The characteristic polynomial limits the minimal one from two sides. Ask first which irreducible
+    factors must occur, and only then how often. An irreducible factor need not have degree one.'
+  items:
+  - id: dev.lin.annihilate.own.four-zeros/which-can-be-smallest
+    marks: {purpose: minimal-from-characteristic, capability: apply, about: [lin.charpoly.minimal-divides], needs: [], world: real
+        matrices, load: 2}
+    form: choice
+    many: true
+    question: A real $4$ by $4$ matrix $A$ has the characteristic polynomial $(t - 1)^2(t - 2)^2$. Which polynomials can
+      be the monic polynomial of smallest degree that gives $0$ at $A$?
+    options:
+    - $(t - 1)(t - 2)$
+    - $(t - 1)^2(t - 2)$
+    - $(t - 1)^2$
+    - $(t - 1)^2(t - 2)^2$
+    - $(t - 1)^3(t - 2)$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'It divides $(t - 1)^2(t - 2)^2$, and it has both roots. So it is $(t - 1)^i(t - 2)^j$ with $i, j \in \{1,
+      2\}$. All four occur: put two blocks of size two on the diagonal, the first with $1$ on its diagonal and the second
+      with $2$, and in each block write $0$ in the lower left corner and $0$ or $1$ in the upper right corner.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.which_can_be_smallest
+      scope: All five options are decided. Exactly the four polynomials (t - 1)^i (t - 2)^j with i, j in {1, 2} occur, each
+        for the block matrix that the explanation describes.
+  - id: dev.lin.annihilate.own.four-zeros/possible-degrees
+    marks: {purpose: minimal-from-characteristic, capability: apply, about: [lin.charpoly.minimal-divides], needs: [], world: real
+        matrices, load: 2, belief: Only the factors of degree one must occur in the minimal polynomial.}
+    form: numbers
+    question: A real $5$ by $5$ matrix $A$ has the characteristic polynomial $(t^2 + 1)^2(t - 1)$. Let $m$ be the smallest
+      degree of a real polynomial $f \ne 0$ with $f(A) = 0$. What are the smallest and the largest possible value of $m$?
+    rows:
+    - smallest value
+    - largest value
+    answer:
+    - 3
+    - 5
+    explanation: Over the real numbers $t^2 + 1$ is irreducible, so both $t^2 + 1$ and $t - 1$ must occur. The smallest
+      candidate is $(t^2 + 1)(t - 1)$, and the largest is the characteristic polynomial. Both occur. Let $J$ be the matrix
+      of a quarter turn. The blocks $J, J, 1$ on the diagonal give $3$. If one also writes $I$ in the upper right corner
+      of the part of size four, one gets $5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FourZeros.lean
+      declaration: Arche.Drills.Items.FourZeros.possible_degrees
+      scope: The possible values of m are exactly 3 and 5, with a matrix for each. The smallest polynomial is (t^2 + 1)(t
+        - 1) or the characteristic polynomial, and t^2 + 1 is irreducible over the real numbers.

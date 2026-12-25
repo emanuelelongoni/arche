@@ -36,6 +36,7 @@ import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.FallingRanks
 import Arche.Drills.Items.ForcedToShare
+import Arche.Drills.Items.FourZeros
 import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange

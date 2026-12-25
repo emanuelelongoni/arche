@@ -63,6 +63,11 @@ import Arche.Developments.ForcedToShare.Claim4
 import Arche.Developments.ForcedToShare.Claim5
 import Arche.Developments.ForcedToShare.Claim6
 import Arche.Developments.ForcedToShare.Claim7
+import Arche.Developments.FourZeros.Claim1
+import Arche.Developments.FourZeros.Claim2
+import Arche.Developments.FourZeros.Claim3
+import Arche.Developments.FourZeros.Claim4
+import Arche.Developments.FourZeros.Claim5
 import Arche.Developments.FromWhatYouKnow.Claim1
 import Arche.Developments.FromWhatYouKnow.Claim2
 import Arche.Developments.FromWhatYouKnow.Claim3

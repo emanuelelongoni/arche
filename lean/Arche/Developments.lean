@@ -359,6 +359,12 @@ import Arche.Developments.HowManyChoices.Claim3
 import Arche.Developments.HowManyChoices.Claim4
 import Arche.Developments.HowManyChoices.Claim5
 import Arche.Developments.HowManyChoices.Claim6
+import Arche.Developments.WhatIsReached.Claim1
+import Arche.Developments.WhatIsReached.Claim2
+import Arche.Developments.WhatIsReached.Claim3
+import Arche.Developments.WhatIsReached.Claim4
+import Arche.Developments.WhatIsReached.Claim5
+import Arche.Developments.WhatIsReached.Claim6
 import Arche.Developments.DistancesAlone.Claim1
 import Arche.Developments.DistancesAlone.Claim2
 import Arche.Developments.DistancesAlone.Claim3

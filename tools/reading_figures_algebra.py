@@ -163,3 +163,61 @@ with Fig("chain", 124) as f:
             f.box(x0 - 15, Y[max(p)] - 15, 30, Y[min(p)] - Y[max(p)] + 30, "l" if len(p) > 1 else "h", 15)
         for k in range(3):
             f.dot(x0, Y[k]); f.text(x0 - 26, Y[k] + 5, str(k))
+
+# ---------------------------------------------------------------- Why need the isomorphism theorems be proved only once?
+folder("dev.alg.structures.first.once-for-all")
+GRADE = lambda p: 0 if p < 10 else 1 if p < 15 else 2
+
+with Fig("two", 150) as f:
+    vals = sorted({3 * a % 12 for a in range(12)})
+    for i, v in enumerate(vals):
+        x = 20 + 29 * i
+        heap = [a for a in range(12) if 3 * a % 12 == v]
+        assert len(heap) == 3
+        for j, a in enumerate(heap):
+            f.text(x, 98 - 21 * j, str(a), size=13)
+        f.line(x - 10, 108, x + 10, 108, "h"); f.dot(x, 122, "a", 4.4); f.text(x, 143, str(v), size=13)
+    for i, name in enumerate(("failed", "passed", "good")):
+        x = 154 + 40 * i
+        heap = [p for p in range(21) if GRADE(p) == i]
+        assert len(heap) == (10, 5, 6)[i]
+        for j, p in enumerate(heap):
+            f.dot(x, 100 - 9.6 * j, "b", 3)
+        f.line(x - 10, 108, x + 10, 108, "h"); f.dot(x, 122, "a", 4.4); f.text(x, 143, name, size=12)
+
+with Fig("triangle", 112) as f:
+    f.text(56, 28, "_A_"); f.text(200, 28, "_B_"); f.text(56, 102, "_A_/α")
+    f.arrow(68, 23, 188, 23, cut=(0, 0)); f.arrow(56, 36, 56, 84, cut=(0, 0)); f.arrow(78, 92, 192, 36, cut=(0, 0))
+    f.text(128, 16, "_f_"); f.text(45, 64, "π"); f.text(150, 78, "_f̄_")
+
+with Fig("wind", 118) as f:
+    cx, cy, r = 196, 60, 40
+    f.raw(f'<circle class="l" fill="none" cx="{cx}" cy="{cy}" r="{r}"/>')
+    f.line(12, 60, 128, 60)
+    for t, k in ((0, "a"), (.25, "b"), (.5, "b"), (.75, "b"), (.9, "b"), (.96, "b")):
+        f.dot(12 + 116 * t, 60, k, 4 if t < .9 else 3)
+        f.dot(cx + r * math.cos(2 * math.pi * t), cy - r * math.sin(2 * math.pi * t), k, 4 if t < .9 else 3)
+    f.dot(128, 60, "c", 4); f.text(12, 82, "0", size=13); f.text(128, 82, "1", size=13)
+    f.text(cx + r - 12, 65, "0", size=13)
+
+with Fig("touch", 112) as f:
+    for i in range(3):
+        y = 22 + 34 * i
+        f.box(44, y - 14, 168, 28, "wash", 14)
+        for j, a in enumerate(a for a in range(12) if a % 3 == i):
+            x = 68 + 40 * j
+            f.dot(x - 8, y, "c" if a % 2 else "a", 4.6); f.text(x + 7, y + 5, str(a), size=13)
+
+with Fig("twice", 128) as f:
+    xs = lambda p: 14 + 11.4 * p
+    g = {0: 14 + 11.4 * 4.5, 1: 14 + 11.4 * 12, 2: 14 + 11.4 * 17.5}
+    h = {0: g[0], 1: (g[1] + g[2]) / 2}
+    for p in range(21):
+        f.line(xs(p), 18, g[GRADE(p)], 66, "h"); f.dot(xs(p), 14, "b", 3.2)
+    for i, x in g.items():
+        assert (i > 0) == all(p >= 10 for p in range(21) if GRADE(p) == i)
+        f.line(x, 66, h[int(i > 0)], 112); f.dot(x, 66, "a", 4.6)
+    for x in h.values():
+        f.dot(x, 112, "a", 4.6)
+    f.text(xs(0), 34, "0", size=12); f.text(xs(20), 34, "20", size=12)
+    f.text(h[0] - 12, 117, "no", "end", 13); f.text(h[1] + 12, 117, "yes", "start", 13)

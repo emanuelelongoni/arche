@@ -19,6 +19,8 @@ The owner asked for the part of Math Academy they like, a proactive recommendati
 
 Everything you answer in the drills and exercises of a reading changes the picture too, with half the weight, because the page has just explained it.
 
+Since 25 December there is also **a path to something one wants**: [paths.md](paths.md).
+
 ## When one is assessed
 
 | When | What is asked | Questions |

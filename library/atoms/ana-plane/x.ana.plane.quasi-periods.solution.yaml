@@ -1,0 +1,36 @@
+id: x.ana.plane.quasi-periods.solution
+kind: solution
+cluster: ana-plane
+status: draft
+title: The derivative repeats
+gist: What a function gains at each step disappears when one differentiates.
+body: |-
+  *The answer*
+
+  Exactly for the pairs with $\beta=i\alpha$. The functions are $f(z)=\alpha z+c$ with $c\in\mathbb C$.
+
+  *The argument*
+
+  If $\beta=i\alpha$, the functions $\alpha z+c$ have both properties. Conversely let $f$ be such a function. By [[ana.complex.analytic]] $f'$ is holomorphic. It satisfies $f'(z+1)=f'(z)$ and $f'(z+i)=f'(z)$. So it takes all its values on the closed square with the corners $0,1,1+i,i$. There the continuous function $|f'|$ is bounded. By [[ana.complex.liouville]] $f'$ is a constant $a$. So $f(z)=az+c$, and $\alpha=a$, $\beta=ia$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.plane.quasi-periods
+requires:
+- atom: ana.complex.liouville
+  capability: apply
+  reason: The derivative is bounded on the plane.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: The derivative is holomorphic.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/Next/CxPlane/QuasiPeriods.lean
+  declaration: Arche.Lessons.Next.CxPlane.QuasiPeriods.quasiPeriods
+  scope: 'The full answer: a holomorphic function on the plane with the steps α and β exists if and only if β = iα,
+    and the functions are then exactly αz + c with complex c.'

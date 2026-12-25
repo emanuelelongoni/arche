@@ -408,7 +408,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 
 1. **What are its representations?** 5 atoms.
 2. **Where does it appear without being invited?** 4 atoms.
-   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [What do the powers of a nilpotent matrix show?](linear.md#annihilate) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [What are the pure waves on a group?](groups.md#compact-groups) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How is semisimplicity tested?](#lie-solvable) · [What does a determinant do to volume?](analysis.md#measure) · [What are its representations?](#sl2) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="lie-classification"></a>
 
@@ -428,7 +428,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 ### What labels the representations of a simple Lie algebra?
 
 1. **What happens for three by three matrices?** 4 atoms.
-   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [Which mirrors can meet?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Does the bracket determine the product?](#bracket) · [How does a Lie algebra become a set of roots, and come back?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What does one room between the mirrors know of all the others?](groups.md#reflections) · [Which mirrors can meet if whole numbers must stay whole?](groups.md#reflections) · [What are its representations?](#sl2) · [Where does it appear without being invited?](#sl2) · [How many tableaux are there?](combinatorics.md#tableaux)
 
 ## Multiplications with symmetry
 
@@ -441,7 +441,7 @@ Clifford algebras, Hopf algebras and knots.
 1. **How does a sign rule make rotations?** 4 atoms.
    - *Needs, traced:* [Where do coverings come from?](topology.md#coverings) · [How many mirrors does a symmetry need?](linear.md#form-symmetries) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 2. **Why does the table repeat after eight steps?** 3 atoms.
-   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What is the group algebra?](groups.md#complete-reducibility)
+   - *Needs, traced:* [What is a central simple algebra?](fields.md#brauer) · [How does a sign rule make rotations?](#clifford) · [What does a group become if one may also add?](groups.md#complete-reducibility)
 3. **How many fields of directions has a sphere?** 3 atoms.
    - *Needs, traced:* [How does a sign rule make rotations?](#clifford) · [Why does the table repeat after eight steps?](#clifford) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 4. **What is the square root of the Laplace operator?** *(bridge)* 1 atoms.

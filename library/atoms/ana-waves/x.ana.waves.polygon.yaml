@@ -1,0 +1,29 @@
+id: x.ana.waves.polygon
+kind: problem
+cluster: ana-waves
+status: draft
+title: The best polygon
+gist: Among polygons with a given number of corners, compare the squares of the sides with the area.
+body: |-
+  Let $n\ge3$, let $z_0,\ldots,z_{n-1}$ be complex numbers and $z_n=z_0$. Let
+  $$A=\tfrac12\sum_{j=0}^{n-1}\operatorname{Im}(\overline{z_j}\,z_{j+1}).$$
+  If the $z_j$ are the corners of a polygon without crossings in counterclockwise order, this is its area.
+
+  (a) Show that $\displaystyle\sum_{j=0}^{n-1}|z_{j+1}-z_j|^2\ge4\tan\frac\pi n\cdot A$, and find out when equality holds.
+
+  (b) Let all sides have the same length, and let $L$ be the sum of their lengths. Show that $L^2\ge4n\tan\frac\pi n\cdot A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.isoperimetric
+  capability: state
+  reason: The inequality for curves, and its proof by waves.
+exercises:
+- atom: ana.fourier.isoperimetric
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea
+- length

@@ -106,7 +106,7 @@ A basis gives every vector one list of coordinates, only finitely many of them n
    - *Needs* [When does a family give every vector exactly one name?](#basis): Coordinates.
    - *Needs* [Why is there always a basis?](#basis): Completing an independent set to a basis.
    - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): A product is known by the maps into it, and a space with a basis by the maps out of it.
-   - *Leads to* [Which maps does a free group allow?](groups.md#free): A free group has generators whose images in any other group may be chosen at will. Each choice extends to exactly one homomorphism, as values on a basis extend to exactly one linear map. With two or more such generators the group is not commutative.
+   - *Leads to* [What may one choose freely?](groups.md#free): A free group has generators whose images in any other group may be chosen at will. Each choice extends to exactly one homomorphism, as values on a basis extend to exactly one linear map. With two or more such generators the group is not commutative.
    - *Leads to* [What does a matrix know about a map?](#basis): If the images are written in coordinates too, a map becomes a table of numbers.
    - *For the writer:* A universal property is met here again. A space with a basis is free on it: maps from the basis as a mere set are the same as linear maps from the space. The refuted claim breaks at the relation $v_1+v_2-v_3=0$, which the values must satisfy too. For an independent family complete it to a basis and choose the other values as $0$: this is the half of the answer that the statement on free choices leaves to the reader. The function of the opening is built from a basis of $\mathbb R$ over $\mathbb Q$. The page needs that $\sqrt2$ is irrational. That a continuous map with this property is a multiple of the identity is said in one line. The reader may be asked to define the shift, the derivative of polynomials and a rotation by the images of a basis. Picture: arrows from two basis vectors to any two places, and the grid that follows.
 4. **What does a matrix know about a map?** **Exists:** `dev.lin.bases.matrix.two-tables`. 2 atoms.
@@ -187,7 +187,7 @@ Enough to tell any two vectors apart, and any two subspaces. A measurement is a 
    - *Needs* [What may a linear map do on a basis?](#basis): A linear map with prescribed values on a basis.
    - *Needs* [What does equal dimension buy?](#dimension): The polynomial with given values.
    - *Leads to* [Why does only the second dual come for free?](#dual): The matching of a basis with its dual basis depends on the basis. One asks whether anything can be matched without a choice.
-   - *Leads to* [Why do the coefficients determine the function?](analysis.md#fourier-series): Each Fourier coefficient of a continuous periodic function is a linear measurement. All of them together determine the function, as the values of a dual basis determine a vector. But the function need not be a finite combination of the waves $e^{inx}$.
+   - *Leads to* [Can a function hide from all waves?](analysis.md#fourier-series): Each Fourier coefficient of a continuous periodic function is a linear measurement. All of them together determine the function, as the values of a dual basis determine a vector. But the function need not be a finite combination of the waves $e^{inx}$.
    - *For the writer:* What the definition is for: a functional is a question about a vector that has a number as its answer, and the questions can themselves be added and scaled. For an infinite basis the dual vectors are independent and do not span: the functional $s$ with the value $1$ at every basis vector is missing. Show this in two lines, since $s$ returns in two later readings. The cubic $x(x-\frac12)(x-1)$ is zero at all three samples and has the integral $0$, and this explains the bonus in degree $3$. The refuted claim breaks when the unit of length is doubled: the dual vector is then halved, and the two changes do not cancel. The integral of a polynomial is school mathematics. Problem: x.lin.dual.two-readings. Picture: two bases of the plane with the same first vector, and the lines on which the first dual vector is $0$, $1$ and $2$ for each of them.
 2. **What does a subspace become among the measurements?** **Exists:** `dev.lin.dual.annihilator.equations-of-a-subspace`. 4 atoms.
    - *Answer:* The space of the measurements that vanish on it, its annihilator. Every subspace is recovered as the set of their common zeros. One functional other than zero cuts out a hyperplane and is known from it up to a factor. An equation $f(v)=0$ follows from finitely many equations $f_i(v)=0$ exactly if $f$ is a combination of the $f_i$. In finite dimension this gives a correspondence between subspaces of $V$ and of $V^*$ that turns inclusions round.
@@ -450,7 +450,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
    - *Afterwards the reader can* find a real invariant plane from a complex eigenvector
    - *Afterwards the reader can* give an operator on a complex vector space that has no eigenvalue, and say where the proof breaks for it
    - *Needs* [Which lines does a map keep?](#invariant): Eigenvalues are the roots of the characteristic polynomial.
-   - *Helped by* [What does a circle know about its inside?](analysis.md#holomorphic): Every operator on a complex space of finite dimension $n\ge1$ has an eigenvalue, because its characteristic polynomial has a complex root. That every nonconstant complex polynomial has a root follows from Cauchy's formula, by way of Liouville's theorem.
+   - *Helped by* [Where can such a function be largest?](analysis.md#holomorphic): Every operator on a complex space of finite dimension $n\ge1$ has an eigenvalue, because its characteristic polynomial has a complex root. That every nonconstant complex polynomial has a root is shown there.
    - *Leads to* [Why are characters orthogonal?](groups.md#characters): Let $T$ commute with an irreducible complex representation of a finite group. It has an eigenvalue $\lambda$. The group keeps the kernel of $T-\lambda$, so this is the whole space and $T=\lambda$. This lemma of Schur gives the orthogonality of the characters.
    - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): The first relation among $v,Tv,T^2v,\ldots$ becomes a tool of its own.
    - *For the writer:* The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which returns. The statement on $AB$ and $BA$ is here because it says that the two products have the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
@@ -726,7 +726,7 @@ A form that gives a number for two vectors decides what perpendicular means, and
    - *Needs* [How is the shadow of a vector computed?](#nearest): What is subtracted in each step.
    - *Needs* [Why are all volumes multiples of one?](#determinant): Adding a multiple of one column to another does not change a determinant.
    - *Leads to* [Which axes does a map prefer?](#svd): The best orthonormal bases for a given map.
-   - *Leads to* [How is a large system solved by walking downhill?](#numerics): The procedure written as a factorisation of matrices.
+   - *Leads to* [Which steps never enlarge an error?](computation.md#numerics): The procedure written as a factorisation of matrices, and a way to it by rotations that protects the digits.
    - *For the writer:* The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
 5. **Which solution is best when none exists?** **Exists:** `dev.lin.nearest.best.three-points`. 2 atoms.
    - *Answer:* The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
@@ -770,7 +770,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Needs* [What does one equation tell about an operator?](#annihilate): A polynomial can be applied to an operator.
    - *Helped by* [When is there a basis of eigenvectors?](#invariant): What can prevent a basis of eigenvectors for an operator without an inner product.
    - *Leads to* [What do powers of the matrix count?](combinatorics.md#spectra): Put $1$ at $(x,y)$ if the vertices $x,y$ of a finite graph are neighbours, and $0$ otherwise. This real symmetric matrix has an orthonormal basis of eigenvectors with real eigenvalues $\lambda_i$. There are $\sum\lambda_i^k$ closed walks of length $k$.
-   - *Leads to* [Why do the coefficients determine the function?](analysis.md#fourier-series): The functions $\sin kx$ are perpendicular on the interval from $0$ to $\pi$, as eigenvectors of $f\mapsto-f''$ for different eigenvalues. The waves $e^{inx}$ are perpendicular too, and their coefficients determine every continuous periodic function, also when infinitely many are not zero.
+   - *Leads to* [Can a function hide from all waves?](analysis.md#fourier-series): The functions $\sin kx$ are perpendicular on the interval from $0$ to $\pi$, as eigenvectors of $f\mapsto-f''$ for different eigenvalues. The waves $e^{inx}$ are perpendicular too, and their coefficients determine every continuous periodic function, also when infinitely many are not zero.
    - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): For a compact self-adjoint operator $T$ on a Hilbert space other than $\{0\}$ the size $|\langle Tv,v\rangle|$ still has a largest value on unit vectors, and it is reached at an eigenvector. So eigenvectors can be found one after the other, as in finite dimension.
    - *Leads to* [How does an extremal principle find an eigenvalue?](#perturb): The largest eigenvalue is a maximum. The others are a maximum of minima.
    - *For the writer:* The picture is the ellipse of the opening with its two axes. The first proof uses that a continuous function on a closed and bounded set has a largest value, and the page says that this is a theorem of analysis. The second proof uses that a complex polynomial has a root. The page compares them. The page proves the decomposition for real self-adjoint operators. The complex case has the same proof, and the page says that its first step is proved on the next page. It says that $T^2$, $T^3$ and so on are computed by taking powers of the numbers, and that this is the pattern for functions of an operator.
@@ -969,7 +969,7 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
 ### How do the symmetries of a space act on its tensors?
 
 1. **What do permutations of the factors see?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What is the group algebra?](groups.md#complete-reducibility) · [Which triangles can be reached?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What does a group become if one may also add?](groups.md#complete-reducibility) · [Which triangles can be reached?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
    - Joins: [What do the representations of the symmetric groups count?](groups.md#symmetric-reps) · [Why do pairs of standard tableaux count permutations?](combinatorics.md#tableaux)
 
 ## Inequalities and positivity
@@ -999,14 +999,3 @@ Linear algebra over an ordered field.
    - *Needs, traced:* [What prevents a matching?](combinatorics.md#matching-c)
 4. **What does a chain of chances know as a matrix?** *(bridge)* 7 atoms.
    - Joins: [What does it mean to take the exponential of an operator?](#exponential) · [When does a random walk forget where it began?](probability.md#chains) · [What do the eigenvalues of a graph know?](combinatorics.md#spectra)
-
-<a id="numerics"></a>
-
-### What does rounding do to an answer?
-
-1. **How are errors enlarged?** 2 atoms.
-   - *Needs, traced:* [Which axes does a map prefer?](#svd)
-2. **How can eigenvalues be found at all?** 2 atoms.
-   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [What does the procedure of Gram and Schmidt give?](#nearest)
-3. **How is a large system solved by walking downhill?** 3 atoms.
-   - *Needs, traced:* [What does the slope promise?](analysis.md#optimise) · [Where should one sample a function?](analysis.md#orthogonal-polys)

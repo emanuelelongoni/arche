@@ -47,8 +47,8 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.cosets.lagrange
-  reason: The cycles {x, gx, ..., g^(n-1)x} of the proof are the right cosets of the subgroup of powers
-    of g; the proof is Lagrange's argument for that one subgroup, without the word coset.
+  reason: The cycles {x, gx, ..., g^(n-1)x} of the proof are the right cosets of the subgroup of powers of g; the
+    proof is Lagrange's argument for that one subgroup, without the word coset.
 requires:
 - atom: grp.foundations.finite-group-is-torsion
   capability: apply
@@ -62,3 +62,11 @@ requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Translate a common element back to show that each of the two cycles is contained in the other.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/OrderDividesAndTwoSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.OrderDividesAndTwoSubgroups.orderDividesGroupOrder_cycles
+  scope: 'For every finite group, the order of g is finite and divides the order of the group, and g to the power
+    of the group order is the identity; the equivalence of the two conclusions and the failure in a finite monoid
+    are included. The Lean follows the prose: each cycle of left multiplication by g has exactly n elements, two
+    cycles that meet are equal, and the different cycles are counted. No coset or Lagrange theorem is used. The
+    closing remark, that these are the cycles of a permutation, is left out.'

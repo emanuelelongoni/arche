@@ -43,8 +43,8 @@ annotations:
 requires:
 - atom: grp.actions.action
   capability: apply
-  reason: Move the normal subgroup across the translating element using the action law and invert the
-    translating map.
+  reason: Move the normal subgroup across the translating element using the action law and invert the translating
+    map.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Replace the conjugated subgroup by N.
@@ -60,3 +60,11 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Obtain divisibility of the order of N when N is finite.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/NormalSubgroupOrbits.lean
+  declaration: Arche.Lessons.Catalogue.Actions.NormalSubgroupOrbits.byTranslation
+  scope: 'All three numbered parts for a transitive action of any group: translation by g carries the N-orbit of
+    x to that of gx, this is a transitive action on the set of N-orbits, any two N-orbits are in bijection, and
+    their size is the index of the stabiliser in N, with the two divisibilities in the finite cases. The route is
+    that of the prose. The case of a coset space is included, with the double cosets as unions of orbits and all
+    of one size; the two counterexamples that the statement cites from other atoms are not.'

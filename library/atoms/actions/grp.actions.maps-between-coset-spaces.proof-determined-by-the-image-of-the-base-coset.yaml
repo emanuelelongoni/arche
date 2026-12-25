@@ -40,11 +40,18 @@ requires:
   reason: Write two representatives of the same coset as differing by a subgroup element.
 - atom: grp.actions.action
   capability: apply
-  reason: Use that this subgroup element fixes the chosen target point to make the map independent of
-    representatives.
+  reason: Use that this subgroup element fixes the chosen target point to make the map independent of representatives.
 - atom: grp.actions.equivariant-map
   capability: apply
   reason: Use equivariance to recover all values of the map from the value at the base coset.
 - atom: grp.actions.left-coset-action-transitive
   capability: apply
   reason: Identify the stabiliser of the image coset to obtain the containment condition.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/MapsOutOfACosetSpace.lean
+  declaration: Arche.Lessons.Catalogue.Actions.MapsOutOfACosetSpace.maps_out_of_a_coset_space
+  scope: 'All three parts, for any group, subgroup and set: gH ↦ gx is a well-defined equivariant map for x fixed
+    by H, evaluation at the base coset is a bijection from the equivariant maps to the fixed points, and the maps
+    from G/H to G/K are the maps gH ↦ gaK with a⁻¹Ha in K, one for each such coset aK, with one existing exactly
+    when H lies in a conjugate of K. The route is that of the prose; the condition for aK to be fixed is computed
+    directly instead of citing the stabiliser.'

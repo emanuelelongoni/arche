@@ -36,9 +36,9 @@ annotations:
   uses_note:
   - '[[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].'
   packaging:
-  - Direct. The move (write an element of a proper subgroup as a product of two elements outside it) has
-    no entry in the technique registry yet; [[grp.cosets.false-periodic-outside-a-proper-subgroup]] shows
-    why the commuting of the two factors is the heart of it.
+  - Direct. The move (write an element of a proper subgroup as a product of two elements outside it) has no entry
+    in the technique registry yet; [[grp.cosets.false-periodic-outside-a-proper-subgroup]] shows why the commuting
+    of the two factors is the heart of it.
 requires:
 - atom: grp.cosets.centre
   capability: apply
@@ -48,5 +48,11 @@ requires:
   reason: Raises the commuting factorisation to a common multiple of the orders.
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: An exponent killing z is a multiple of its order, and an element and its inverse have the same
-    order.
+  reason: An exponent killing z is a multiple of its order, and an element and its inverse have the same order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/PrimeIndexAndCentre.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.PrimeIndexAndCentre.periodic_outside_centre
+  scope: 'The whole proposition for any group with proper centre: the factorisation of z into commuting elements
+    outside the centre, and parts 1 to 3, with finiteness of the orders stated separately. The proof raises the
+    factorisation to a common exponent, as in the prose. The two remarks are also proved, with the integers and
+    with the rotations in the infinite dihedral group; the prose of the proof does not treat them.'

@@ -35,7 +35,7 @@ Far more than one expects of it. Repeated division finds the greatest common div
    - *Afterwards the reader can* calculate with exponents of primes, for products, sums, greatest common divisors and least common multiples
    - *Afterwards the reader can* decide questions on powers and roots by comparing exponents
    - *Needs* [Which numbers can be reached from two?](#division): The equation $dx + ay = 1$ for coprime numbers, and what follows for a divisor of a product.
-   - *Leads to* [Why do they never end?](#primes-first): Every number has prime factors. How many primes does that require?
+   - *Leads to* [Why do they never end, and does one find them all?](#primes-first): Every number has prime factors. How many primes does that require?
    - *Leads to* [What happens if the digits go on to the left?](#approximations): The exponent of one prime becomes a measure of size.
    - *Leads to* [What becomes of a prime number when i is admitted?](#whole-numbers): The primes themselves may split when more numbers are admitted, and unique factorisation must be asked for again.
    - *For the writer:* The comparison mentions a third proof, from the theorem of Jordan and Hölder. One sentence is enough here: a number read as a group of that order has the primes as its pieces. Rings are not needed; say only that the first proof is the one that survives in other systems of numbers. For the proof with the least counterexample write $m$ out once with chosen primes. Show the irrationality of $\sqrt n$ by exponents. The picture: the divisors of $360 = 2^3 \cdot 3^2 \cdot 5$ as the points of a box with $4 \cdot 3 \cdot 2$ points, where dividing means going down along the edges, and gcd and lcm are the opposite corners of the box that two points span. Problem: x.nt.division.square-cube.
@@ -199,7 +199,7 @@ A number can be given by a list of whole numbers that describe it better and bet
    - *Needs* [What can one still do when only remainders are kept?](#division): Remainders can be added and multiplied, an integer coprime to the modulus has an inverse class, and remainders for coprime moduli can be prescribed.
    - *Needs* [Why can a number not be factored in two ways?](#division): The exponent of a prime in an integer or a fraction.
    - *Helped by* [How can every number be given a name in whole numbers?](#approximations): The same question for real numbers, which digits determine a number.
-   - *Leads to* [What is a $p$-adic number?](#hasse): The field of $p$-adic numbers, and all ways to measure the size of a fraction.
+   - *Leads to* [How many ways are there to say how large a fraction is?](#hasse): The field of $p$-adic numbers, and all ways to measure the size of a fraction.
    - *Leads to* [When does an approximate root become a root?](#hasse): The digit by digit solution, as a theorem on every polynomial.
    - *Leads to* [What is a completion?](rings.md#completion): A $p$-adic integer is a sequence of remainders modulo $p, p^2, p^3, \dots$ that fit together. With a commutative ring and the powers of an ideal in their place one gets a completion. For polynomials and the ideal of $x$ these are the power series.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two $p$-adic integers are close if many of their last digits agree. A set given by the last $n$ digits is open there, and so is its complement.
@@ -259,15 +259,89 @@ Equations of degree two and what follows.
 
 ### When does an equation of degree two have a rational solution?
 
-1. **What is a $p$-adic number?** 5 atoms.
-2. **When does an approximate root become a root?** 5 atoms.
-   - *Needs, traced:* [What is a $p$-adic number?](#hasse)
-3. **Do local solutions fit together?** 5 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What do all places together know?](#hasse) · [How is a form made diagonal?](linear.md#quadratic) · [When may a part be cancelled?](linear.md#witt)
-4. **What do all places together know?** 3 atoms.
-   - *Needs, traced:* [What does the $p$-th power do to a Gaussian integer?](rings.md#gaussian) · [Which primes stay prime?](rings.md#gaussian) · [When does an approximate root become a root?](#hasse) · [How does one see the law of quadratic reciprocity?](#reciprocity)
-5. **Where does the principle fail?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What can one still do when only remainders are kept?](#division) · [What is a $p$-adic number?](#hasse) · [When does an approximate root become a root?](#hasse) · [Which numbers are squares?](#reciprocity) · [What does an extension look like from inside itself?](fields.md#symmetric-extension)
+Exactly if it has one over the real numbers and over the $p$-adic numbers for every prime $p$. For homogeneous equations solutions other than zero are meant. This is the theorem of Hasse and Minkowski, for one homogeneous equation of degree two. A solution at a single place can be found by a finite calculation, and at almost all primes there is nothing to do for three or more unknowns. For three unknowns the places where an equation fails are even in number, which is quadratic reciprocity in another form. Two equations of degree two, or one of degree three or four, can have solutions at every place and none in the rational numbers.
+
+*What belongs here.* A reading belongs if it compares rational solutions of an equation with solutions at the single places. Digits that go on to the left, and the $p$-adic integers, come before, in *Approximations*. Which numbers are sums of squares has its own inquiry. The classification of forms belongs with quadratic forms.
+
+1. **How many ways are there to say how large a fraction is?** **Exists:** `dev.nt.places.approximation.who-pays`. 4 atoms.
+   - *Answer:* One for each prime and the usual one, up to powers and apart from the size that is $1$ for every fraction except $0$. Each has its own completion: the real numbers, and the $p$-adic numbers for each prime $p$. At finitely many of these places a fraction can be prescribed freely, up to any error. At all places together it cannot, since the product of all sizes of a fraction other than $0$ is $1$. These ways are called places.
+   - *Opening:* Look for a fraction that is close to $1$ and at the same time, in the sense of the prime $2$, close to $0$. The fraction $\frac{1024}{1025}$ is closer to $1$ than one thousandth, and it is divisible by $2$ ten times. Is there one that is also close to $1$ in the sense of $5$? Such wishes seem to cost nothing. Who pays?
+   - *Afterwards the reader can* compute the size of a fraction at every place, and find the last one from the others
+   - *Afterwards the reader can* find a fraction that is close to given numbers at finitely many places
+   - *Afterwards the reader can* say why there are no other sizes
+   - *Needs* [What happens if the digits go on to the left?](#approximations): The size at a prime, digits to the left and the $p$-adic integers.
+   - *Needs* [What is missing between the fractions?](analysis.md#line-gaps): The real numbers fill the gaps between the fractions.
+   - *Leads to* [What can one still do when only remainders are kept?](#division): To prescribe a fraction at finitely many primes is, after multiplication by a common denominator, to prescribe remainders. The Chinese remainder theorem is this statement for integers, with the size at infinity left free.
+   - *Leads to* [When do differences come from heights?](combinatorics.md#graph-means): The logarithms of all sizes of a fraction other than $0$ add up to $0$, as the differences on a round trip do. This is only a likeness. No graph stands behind it.
+   - *For the writer:* The wrong turn: finitely many wishes can be fulfilled, so all can. Wish for a fraction other than $0$ of size less than $1$ at every place. It breaks at the product: the size of $\frac{1024}{1025}$ is $\frac1{1024}$ at $2$, $25$ at $5$ and $41$ at $41$. The numbers $\frac{2^{10n}}{1+2^{10n}}$ never fulfil the second wish of the opening, since at $5$ their distance from $1$ is at least $1$. Use powers of $\frac{16}5$, which is large at infinity and at $5$ and small at $2$: the number $\frac{16^n}{16^n+5^n}$ for $n=6$ differs from $1$ by less than $\frac1{1000}$, by $5^{-6}$ at $5$, and has the size $2^{-24}$ at $2$. A small answer is $\frac{32768}{32793}$. Fold the third step of Ostrowski's proof. Of the theorem on digits show that fractions are the numbers whose digits repeat from some place on, because it answers a question left open on the page about digits.
+2. **When does an approximate root become a root?** **Exists:** `dev.nt.padic.hensel.what-will-last`. 6 atoms.
+   - *Answer:* When the value is much smaller than the slope: $|f(a)|<|f'(a)|^2$. Then the method of Newton leads to exactly one root nearby. So one looks modulo a small power of $p$, and the answer holds for ever. A unit is a square for an odd prime $p$ if it is one modulo $p$, and for $p=2$ if it is $1$ modulo $8$.
+   - *Opening:* The number $17$ has four square roots modulo $16$, namely $1$, $7$, $9$ and $15$. Modulo $32$ it again has four, $7$, $9$, $23$ and $25$. The numbers $1$ and $15$ are no longer among them, not even with $16$ added. Modulo $64$ two of the four new ones are lost again. How can one know, at an early step, what will last?
+   - *Afterwards the reader can* decide whether an approximate root is close to a root
+   - *Afterwards the reader can* decide whether a fraction is a square in the $p$-adic numbers
+   - *Afterwards the reader can* test a homogeneous equation for a nonzero $p$-adic solution
+   - *Needs* [What happens if the digits go on to the left?](#approximations): Roots found digit by digit.
+   - *Needs* [How does Newton's method find a root?](analysis.md#contraction): The step from an approximation to the zero of the tangent.
+   - *Helped by* [How many ways are there to say how large a fraction is?](#hasse): The field of $p$-adic numbers among all completions.
+   - *Leads to* [How does Newton's method find a root?](analysis.md#contraction): Over the real numbers Newton's method can run away. Here small errors never add up to a large one, and one inequality at the start is enough.
+   - *Leads to* [Why are the units modulo a prime cyclic?](groups.md#cyclic): For an odd prime half of the units are squares, because the remainders that are not $0$ form a cyclic group of even order.
+   - *For the writer:* The wrong turn: a root modulo $2^n$ is the beginning of a root. It breaks because the slope $2x$ is even: if one changes $x$ by $2^{n-1}$, the square does not change modulo $2^n$. So from $n=3$ on there are always four roots modulo $2^n$ but only two roots in $\mathbb Z_2$. For $a=7$ the value is $49-17=32$ and the slope is $14$, and $\frac1{32}<\frac14$. For $a=1$ the value is $-16$ and the slope $2$, and $\frac1{16}<\frac14$ too! So $1$ is near a root too, but this root is $9$ modulo $16$. The theorem says how near: the distance is $|f(a)/f'(a)|$, here $\frac18$. So what dies is not the root but the last digit of its name, and the wrong turn ends better than it began. Problem: x.nt.padic.minus-one. Compactness (every sequence of $p$-adic integers has a convergent subsequence) is used for homogeneous equations. Prove it with the digits.
+3. **When does $z^2=ax^2+by^2$ have only the solution zero?** **Exists:** `dev.nt.quadratic.formulas.every-second-number`. 1 atoms.
+   - *Answer:* At a prime this can be read from $a$ and $b$. If $a$ is not a square, the numbers $z^2-ay^2$ other than $0$ form a group of index two, and there is a solution other than zero exactly if $b$ lies in it. For an odd prime at which $a$ and $b$ are units there always is one. In all other cases remainders modulo $p$, or modulo $8$ for $p=2$, decide.
+   - *Opening:* For $z^2=2x^2+3y^2$ look at remainders modulo $5$, $7$ and $11$. There is always a solution other than zero. Try more primes. Then try $3$. What is special about it?
+   - *Afterwards the reader can* decide at a given prime whether such an equation has a solution other than zero
+   - *Afterwards the reader can* compute the symbol of two numbers from symbols of simpler ones
+   - *Needs* [When does an approximate root become a root?](#hasse): Which $p$-adic numbers are squares.
+   - *Needs* [Why is a subgroup of index two normal?](groups.md#index): A subgroup of index two and its two cosets.
+   - *Leads to* [Which groups have a given cyclic quotient and a given abelian kernel?](groups.md#cocycle): The numbers $z^2-ay^2$ are the norms from $\mathbb Q_p(\sqrt a)$. That $b$ is a norm means that a certain extension of the group with two elements splits. This is a theorem.
+   - *Leads to* [What are the forms over a finite field?](linear.md#quadratic): Modulo an odd prime every form with two nonzero terms has every nonzero value. The same count of squares proves it.
+   - *For the writer:* The wrong turn: a solution modulo $p$ is enough. For $z^2=2x^2+3y^2$ modulo $3$ there is the solution $x=z=0$, $y=1$. It breaks because $y$ is multiplied by $3$: modulo $9$ it is gone, and every solution modulo $9$ has all three numbers divisible by $3$. The equation fails at $2$ and $3$ and nowhere else. That units give a solution at an odd prime is shown by counting: $\frac{p+1}2$ values and $\frac{p+1}2$ values among $p$ remainders. Prove the odd primes in full. For $p=2$ show one column of the table and fold the rest.
+4. **Can such an equation fail at just one place?** **Exists:** `dev.nt.quadratic.product.never-alone`. 2 atoms.
+   - *Answer:* Not if it is $z^2=ax^2+by^2$ with rational $a,b\ne0$. The places at which such an equation has only the solution zero are finite and even in number. So whoever knows the answer at all places except one knows it there. This law is quadratic reciprocity, with its two additions, in one line. It is the only law: each finite even set of places occurs.
+   - *Opening:* Say that an equation fails at a place if it has only the solution zero there. The equation $z^2=-x^2-y^2$ fails in the real numbers and at the prime $2$, and nowhere else. The equation $z^2=-x^2+3y^2$ fails at $2$ and $3$, and $z^2=3x^2+5y^2$ at $3$ and $5$. Choose two whole numbers $a$ and $b$ so that $z^2=ax^2+by^2$ fails at $3$ only.
+   - *Afterwards the reader can* find all places at which such an equation fails, and get the last one for nothing
+   - *Afterwards the reader can* derive the law of quadratic reciprocity from the law on places, and the other way round
+   - *Afterwards the reader can* build an equation that fails at two given places
+   - *Needs* [When does $z^2=ax^2+by^2$ have only the solution zero?](#hasse): The symbol, its formulas, and that it is multiplicative.
+   - *Leads to* [How does one see the law of quadratic reciprocity?](#reciprocity): For two different odd primes $p$ and $q$ only the places $2$, $p$ and $q$ can fail for $z^2=px^2+qy^2$. That their number is even is the law of reciprocity for $p$ and $q$.
+   - *Leads to* [Which groups have a given cyclic quotient and a given abelian kernel?](groups.md#cocycle): Whether $z^2=ax^2+by^2$ has a solution other than zero is the question whether an extension of the group with two elements splits. The square of a lift is $b$ times a norm. This is a theorem.
+   - *For the writer:* The wrong turn: build one that fails only at $3$, by changing the coefficients one after the other. The table to be filled: $(-1,-1)$ fails at $\infty,2$; $(-1,3)$ at $2,3$; $(-1,21)$ at $3,7$; $(3,5)$ at $3,5$; $(3,7)$ at $2,7$; $(-3,-5)$ at $\infty,5$. It breaks only after many tries, so the page must let the reader guess the law from the table before it is proved. Reciprocity is used, not proved. The page states the three laws as facts and links their proofs, so its readings are not needed before it. The theorem on even sets needs primes in progressions; quote it at the end.
+5. **Is a solution at every place enough for three unknowns?** **Exists:** `dev.nt.quadratic.ternary.down-and-up`. 1 atoms.
+   - *Answer:* Yes. Let $a$ and $b$ be integers without square factors, as one may assume. If $z^2=ax^2+by^2$ has a nonzero solution at every place, then $a$ is a square modulo $b$. This replaces the larger coefficient by a much smaller one, and the new equation is again solvable at every place. After finitely many steps a solution can be seen, and it can be carried back.
+   - *Opening:* Compare $z^2=46x^2+59y^2$ and $z^2=46x^2+61y^2$. With $x$ and $y$ at most $4$ neither has a solution other than zero. The first has one, $39^2=46+59\cdot25$, and the second has none at all. How could one have known, without searching?
+   - *Afterwards the reader can* decide for given $a$, $b$ whether $z^2=ax^2+by^2$ has a rational solution
+   - *Afterwards the reader can* find a solution by going down to small coefficients and up again
+   - *Needs* [When does $z^2=ax^2+by^2$ have only the solution zero?](#hasse): The symbol, and that the numbers $z^2-ay^2$ form a group.
+   - *Needs* [Can such an equation fail at just one place?](#hasse): It is enough to know all places except one.
+   - *Needs* [What can one still do when only remainders are kept?](#division): A square root modulo each prime factor gives one modulo the product.
+   - *Leads to* [Which groups have a given cyclic quotient and a given abelian kernel?](groups.md#cocycle): For $k=\mathbb Q$ one gets a theorem on groups. Let $a$ not be a square. An extension of the group with two elements by the group of the nonzero elements of $\mathbb Q(\sqrt a)$, on which the first group acts by $\sqrt a\mapsto-\sqrt a$, splits exactly if it splits at every place. At a place $v$ one takes the units of $\mathbb Q_v[X]/(X^2-a)$ in place of that group, and the same square of a lift.
+   - *Leads to* [How many points fix a conic?](geometry.md#conics): The equation is a conic with rational coefficients. If it has one rational point and is not degenerate, the lines through this point give all others.
+   - *For the writer:* The wrong turn: take a solution modulo many prime powers and glue them with the Chinese remainder theorem. This gives integers for which $z^2-ax^2-by^2$ is divisible by a large number. A larger number gives other integers, and nothing makes them settle. It breaks at the word *approximate*: one needs a value $0$ and has a small value at finitely many places. At the primes the descent uses the local solutions only to know that a square root exists. At the end, when both coefficients are $\pm1$, it uses the real solution to exclude $z^2=-x^2-y^2$. The whole descent of the opening: $20^2-46=59\cdot6$, $12^2-6=46\cdot3$, $3^2-6=3\cdot1$. Going up gives $163^2=46\cdot17^2+59\cdot15^2$. The neighbour fails at $2$ and $23$. The reader should compute one step up by themselves. The coefficients are integers without square factors. Say why this may be assumed. Problem: x.nt.places.climb.
+6. **What changes with four unknowns?** 3 atoms.
+   - *Answer:* An equation can fail at a single place, so the law of even numbers no longer holds for the equation itself. But solutions at every place are still enough. One cuts the form into two pieces with two unknowns each and looks for a number that both represent. The places give conditions on this number, one more prime is needed to fulfil them, and the law for three unknowns says that this prime does no harm. For five or more unknowns one adds one unknown after the other.
+   - *Opening:* Three unknowns cannot fail at one place only. Look at $x^2+y^2+z^2=7w^2$. At $2$ it fails, since modulo $8$ the squares are $0$, $1$ and $4$. At which other places does it fail?
+   - *Afterwards the reader can* decide whether a diagonal equation of degree two in four unknowns has a rational solution
+   - *Afterwards the reader can* find a common value of two forms in two unknowns
+   - *Afterwards the reader can* say where the proof uses a prime in a progression, and where reciprocity
+   - *Needs* [Is a solution at every place enough for three unknowns?](#hasse): The theorem for three unknowns.
+   - *Needs* [How many ways are there to say how large a fraction is?](#hasse): Fractions close to given numbers at finitely many places.
+   - *Needs* [How is a form made diagonal?](linear.md#quadratic): Each form can be written without mixed terms.
+   - *Needs* [Why is there no zero at one?](#progressions): There is a prime in every possible class of remainders.
+   - *Leads to* [What about three?](#sums-squares): A positive integer that is not of the form $4^k(8m+7)$ has a sum of three rational squares by this theorem. That one can take integers is a further step.
+   - *Leads to* [When may a part be cancelled?](linear.md#witt): The same theorem decides whether two forms over the rational numbers are the same. For this one needs to cancel equal parts.
+   - *For the writer:* The question of the opening has the answer *none*. The wrong turn: choose a number that suits at the places $2$, $3$, $7$ and use only these primes. For $x^2+y^2=t=3z^2+7w^2$, up to squares, the first form allows from these primes and their products only $t=1,2$, and the second only $t=3,7$. The places ask, up to squares, for $t>0$, for $t\sim1$ at $3$, for $t\sim3$ at $7$ and for $t\sim2$ or $10$ at $2$. Put $t=2\ell$ with a prime $\ell$. Then $\ell\equiv2$ modulo $3$, $\ell\equiv5$ modulo $7$, and $\ell\equiv1$ or $5$ modulo $8$. The second choice gives $\ell=5$ and $t=10=1+9=3+7$, the first gives $\ell=89$ and $t=178=13^2+3^2=3+7\cdot5^2$. Only the place $\ell$ was not checked, and the law of even numbers settles it. It breaks at the wish to use no new prime. The solution of the whole equation is $x=3$, $y=z=w=1$. Problem: x.nt.places.one-place. Dirichlet's theorem is quoted. Diagonal forms are the starting point; that each form can be made diagonal is quoted from the reading on forms if it exists, and is otherwise proved in the margin. Show the case of four unknowns in full and the step to five as an idea.
+7. **Where does the principle fail?** 4 atoms.
+   - *Answer:* It can fail as soon as one asks for two equations of degree two, or for one of higher degree. The equation $2y^2=x^4-17z^4$ has a solution other than zero at every place and none in the rational numbers, and it is the same as two equations of degree two. The reason can be read from one sign: whatever solutions with $y\ne0$ one takes at the single places, the signs $(y,17)_v$ have the product $-1$, and for a rational number $y\ne0$ it is $1$. For degree three Selmer found $3x^3+4y^3+5z^3=0$.
+   - *Opening:* Each of the equations $2y^2=u^2-17w^2$ and $uw=x^2$ has rational solutions. Together they have a common solution other than zero in the real numbers and at every prime. Look for a rational one other than zero.
+   - *Afterwards the reader can* prove that an equation has a solution at every place by going through finitely many kinds of primes
+   - *Afterwards the reader can* prove that an equation has no rational solution although no place forbids it
+   - *Afterwards the reader can* say what the theorem of Hasse and Minkowski claims, and for which equations
+   - *Needs* [Is a solution at every place enough for three unknowns?](#hasse): The theorem for one equation of degree two in three unknowns.
+   - *Needs* [Can such an equation fail at just one place?](#hasse): The product of all signs is one.
+   - *Needs* [How does one see the law of quadratic reciprocity?](#reciprocity): A prime factor of $y$ is a square modulo $17$.
+   - *Leads to* [Where is surjectivity lost?](topology.md#sheaves): Solutions near by that do not come from a solution on the whole. There one theorem says by which class this is decided. This is a likeness. For equations with rational coefficients the page has one sign that explains one example, and no such general theorem.
+   - *Leads to* [When do differences come from heights?](combinatorics.md#graph-means): A sum that must be zero for something that exists as a whole, and is not zero. The argument has the same form. No theorem connects the two.
+   - *For the writer:* The wrong turn: each of the two equations satisfies the principle, so the pair does. It breaks because the rational solutions of the first need not be those of the second. A simpler warning is $(x^2-2)(x^2-17)(x^2-34)=0$: a root at every place, but not always the same factor. Prove the argument with signs in full and fold the elementary proof. That $17$ is not a fourth power gives $y\ne0$. For Selmer's equation show the primes that are $1$ modulo $3$ and fold the rest. That it has no rational solution is quoted from Selmer, Acta Mathematica 85 (1951), 203–362, and the page must say that the proof is not given. The proof known to us computes in the field $\mathbb Q(\sqrt[3]6)$ and needs its units and that its integers have unique factorisation. The equation of degree four is due to Lind (1940) and Reichardt (1942).
 
 <a id="sums-squares"></a>
 
@@ -277,9 +351,9 @@ Equations of degree two and what follows.
 2. **Why do four squares suffice?** 4 atoms.
    - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why does a rotation of space have two quaternions?](groups.md#rotations)
 3. **What about three?** 3 atoms.
-   - *Needs, traced:* [Do local solutions fit together?](#hasse) · [What do all places together know?](#hasse) · [When does an approximate root become a root?](#hasse)
+   - *Needs, traced:* [What changes with four unknowns?](#hasse) · [When does an approximate root become a root?](#hasse) · [When does $z^2=ax^2+by^2$ have only the solution zero?](#hasse)
 4. **In how many ways?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [Which identities follow from a small space?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
+   - *Needs, traced:* [Why has the zeta function a symmetry?](analysis.md#continuation) · [Where can such a function be largest?](analysis.md#holomorphic) · [Which identities follow from a small space?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 
 <a id="binary-forms"></a>
 
@@ -332,7 +406,7 @@ How well can a fraction imitate an irrational number?
 
 1. **Do they come near every place?** 5 atoms.
 2. **How is evenness tested?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Can a function hide from all waves?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
 3. **How even can points be?** *(tangent)* 3 atoms.
 
 ## The primes
@@ -343,14 +417,108 @@ How many, how far apart, and in which classes.
 
 ### How are the primes spread among the numbers?
 
-1. **Why do they never end?** 5 atoms.
-2. **What does a binomial coefficient know about primes?** 5 atoms.
-3. **How many are there up to $x$?** 6 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does a binomial coefficient know about primes?](#primes-first) · [What is $e$?](analysis.md#series)
-4. **Which classes contain infinitely many?** 4 atoms.
-   - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [What does the derivative detect?](fields.md#separable)
-5. **How large can a gap be?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [Why do they never end?](#primes-first)
+Every number is built from primes, and one knows how many numbers there are. This limits the primes from below and from above, without looking for a single one. They never end, and their reciprocals pass every bound, but their share of the numbers goes to $0$. Up to $x$ there are about as many as $\frac x{\ln x}$ says, up to a constant factor. Between a number and its double there is always one, and still there are gaps as long as one likes. In which classes they lie, Euclid's idea decides only in part.
+
+*What belongs here.* A reading belongs if it says how many primes there are, where they lie or which remainders they leave, and if its proofs are finite counts and simple estimates. The zeta function and the prime number theorem, characters, averages of arithmetic functions and sieves have inquiries of their own.
+
+1. **Why do they never end, and does one find them all?** 4 atoms.
+   - *Answer:* A number and the next one have no common divisor except $1$. So the number after a product of primes has a prime divisor that is new. This never stops, but it need not find all primes. If one begins with $2$ and always takes the largest new prime, $5$ never comes. A second way looks for no prime at all: with $k$ primes one can build at most $2^k\sqrt N$ of the numbers up to $N$.
+   - *Opening:* Begin with $2$. Multiply all primes that you have, add $1$, and put the largest prime divisor of the result on the list. This gives $2, 3, 7, 43, 139, 50207, \ldots$, and it goes on forever. When does $5$ come?
+   - *Afterwards the reader can* make a new prime from any finite list of primes, and say how large it is at most
+   - *Afterwards the reader can* prove that there are infinitely many primes from any infinite sequence of numbers greater than $1$ of which no two have a common factor
+   - *Afterwards the reader can* explain why a recipe that gives infinitely many primes can leave some out
+   - *Afterwards the reader can* bound the number of primes from below by counting numbers
+   - *Needs* [Why can a number not be factored in two ways?](#division): Every number from two on is a product of primes, in one way only.
+   - *Leads to* [Are the primes many or few?](#primes-first): Infinitely many can still be few. How does one compare?
+   - *Leads to* [Do the primes that end in 7 ever stop?](#primes-first): Does the number after a product also find a prime with a given last digit?
+   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): Fürstenberg's proof gives the integers a topology in which the progressions are open. There a set of prime ideals is described by divisibility, in the integers the primes that divide a given number. The two topologies are only alike.
+   - *For the writer:* The wrong turn is "the product of the first primes plus one is prime". It is right five times, and $30031=59\cdot509$. The proof needs only a prime divisor. Then ask the question of the opening, and let the reader try to reach $5$. In the proof say why the largest prime divisor matters: if $5$ is the largest, and $2$ and $3$ are excluded, the number is a power of $5$. If one keeps the smallest divisor instead, the sequence is $2,3,7,43,13,53,5$. Whether that one contains every prime is an open question (Mullin asked it in 1963; open when this was written in December 2026). The proof with $n(n+1)$ is a margin note, the order of $2$ returns on the page about classes, and Fürstenberg's proof is a link for readers who know open sets. At $1806\cdot139+1=251035=5\cdot50207$ the prime $5$ appears and is passed over, because $50207$ is larger. With another beginning it can come: $19+1=2^2\cdot5$. The picture belongs to the count: a table of the numbers up to $36$, with the squares $1,4,9,\ldots$ as columns and the products of different primes as rows. With $k$ primes there are at most $2^k$ rows. Problem: x.nt.spread.split.
+2. **Do the primes that end in 7 ever stop?** 5 atoms.
+   - *Answer:* They do not, and neither does any other class that is coprime to its modulus. This is Dirichlet's theorem, and the page quotes it. Euclid's idea proves less. The page shows that it finds infinitely many primes outside each proper subgroup of the units, and with a polynomial also in the class of $1$. The method with subgroups cannot separate the last digits $3$ and $7$, because each of them generates the whole group.
+   - *Opening:* Below a million $19617$, $19665$, $19621$ and $19593$ primes end in $1$, $3$, $7$ and $9$. Try to prove with Euclid that those with a $3$ never stop. Take $13$ and form $10\cdot13+3=133$. It ends in $3$. But $133=7\cdot19$, and no prime divisor ends in $3$. What can one save?
+   - *Afterwards the reader can* prove that infinitely many primes are $3$ modulo $4$ or $5$ modulo $6$, and say why this does not work for $3$ modulo $10$
+   - *Afterwards the reader can* find out for a given modulus what Euclid's idea gives
+   - *Afterwards the reader can* find infinitely many primes that are $1$ modulo a prime $q$, as divisors of values of a polynomial
+   - *Needs* [What can one still do when only remainders are kept?](#division): Two remainders for coprime moduli can be prescribed.
+   - *Needs* [When does a power return to 1?](#division): The classes that have an inverse, and when a power returns to $1$.
+   - *Needs* [How does one recognise a subgroup?](groups.md#subgroups): A subgroup of the group of units is closed under multiplication.
+   - *Needs* [Why do they never end, and does one find them all?](#primes-first): There are infinitely many primes, and no two Fermat numbers have a common factor.
+   - *Needs* [Do its values determine a polynomial?](rings.md#polynomial-choices): A polynomial that is not constant takes each value only finitely often.
+   - *Needs* [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element): The order of $2$ modulo $p$ divides every exponent $k$ with $2^k\equiv1$, and so it divides $p-1$. Only the second closing problem uses it.
+   - *Helped by* [Why are the units modulo a prime cyclic?](groups.md#cyclic): There the units modulo a prime are the powers of one class. Modulo $10$ this is true too, with $3$, and the page writes it out.
+   - *Leads to* [How does one see the law of quadratic reciprocity?](#reciprocity): The prime divisors of $5x^2-1$, except $2$, end in $1$ or $9$. The reason is a law on squares, and it gives infinitely many primes that end in $9$.
+   - *Leads to* [What is a character for?](#progressions): A map from the units to the complex numbers different from $0$ that turns products into products and is not always $1$ sees one proper subgroup, its kernel. Dirichlet's theorem uses all of these maps together and separates $3$ from $7$.
+   - *Leads to* [What is the Frobenius element of a prime?](#frobenius): If a root of unity of order $m$ generates the field and $p$ does not divide $m$, then the class of $p$ modulo $m$ is a symmetry of the field. Dirichlet's theorem is a case of the theorem of Chebotarev, which is quoted there.
+   - *For the writer:* The opening is the wrong turn. Begin with one sentence: back to Euclid's proof, with one condition more. Do modulo $4$ first, where the copy works, then let it break for $3$ modulo $10$ and ask what had helped. It was not the number $3$ but a set that is closed under multiplication, $\{1\}$ modulo $4$ and $\{1,9\}$ modulo $10$. The proof that teaches most is the one of nt.spread.outside, five lines long. Part (b) of the statement is its best form: the classes with infinitely many primes generate the group. The word group is only used for the units modulo $m$, and a subgroup is a set of units that contains $1$ and is closed under multiplication. In a finite group this is enough. The picture is the circle $1,3,9,7$ with $1$ and $9$ shaded. Then the values of $1+x+x^2+x^3+x^4$ for $x=2,\ldots,6$, as a surprise. Dirichlet's theorem is quoted. That a proof in the manner of Euclid, in a sense that Murty made precise, exists only for the classes with $a^2\equiv1$ is quoted too, without the definition (M. R. Murty, Primes in certain arithmetic progressions). Problems: x.nt.spread.eight, and x.nt.primes.fermat-divisors for primes that are $1$ modulo a power of $2$.
+3. **Are the primes many or few?** 4 atoms.
+   - *Answer:* Both, and one number shows it. The share of the numbers that avoid a set of primes is the product of the factors $1-\frac1p$, and it is $0$ exactly if the reciprocals of these primes pass every bound. Only the number $1$ avoids all primes, so the share for all primes is $0$. Hence their reciprocals pass every bound. And since a prime avoids all smaller primes, the primes themselves have share $0$.
+   - *Opening:* Add $\frac12+\frac13+\frac15+\frac17+\frac1{11}+\cdots$. The sum passes $1$ at the prime $5$, it passes $2$ at $277$ and $3$ at $5195977$. It passes $4$ at a prime with $19$ digits. Does it ever pass $5$? One is inclined to say no.
+   - *Afterwards the reader can* calculate the share of the numbers that avoid finitely many primes, and explain why each prime takes its share of what is left
+   - *Afterwards the reader can* decide from the reciprocals whether a set of primes leaves a positive share
+   - *Afterwards the reader can* compare two infinite sets of numbers by the sums of their reciprocals
+   - *Afterwards the reader can* explain why share $0$ does not make the sum of the reciprocals finite, while a finite sum does give share $0$
+   - *Needs* [When does a power return to 1?](#division): Euler's function counts the numbers up to $D$ that are coprime to $D$, and there is a formula for it.
+   - *Needs* [How can one see whether an infinite sum has a value?](analysis.md#series): The harmonic series has no finite sum, and the reciprocals of the squares have one.
+   - *Needs* [What is $e$?](analysis.md#series): The inequality $1+x\le e^x$.
+   - *Needs* [Why do they never end, and does one find them all?](#primes-first): Every number is a square times a product of different primes. The closing problem needs it.
+   - *Leads to* [How many primes are there up to $x$?](#primes-first): The share goes to $0$, but how fast?
+   - *Leads to* [What does a variance promise?](probability.md#averages-settle): The same alternative for independent events, where the sum of the chances decides whether infinitely many of them happen. The two are only alike, because shares of infinitely many sets may not be added as chances may.
+   - *Leads to* [What does the simplest sieve give?](#sieves): Brun proved that the reciprocals of the primes $p$ for which $p+2$ is a prime have a finite sum. By the theorem of this page a positive share of the numbers therefore has no such prime divisor.
+   - *For the writer:* Two wrong turns, one after the other. "There are infinitely many, so the sum is infinite": the squares refute it. "The primes become rarer, so the sum is finite": they are not rare enough. Up to a million there are $1000$ squares and $78498$ primes. The way from the opening to the picture: $\frac1p$ is the share of the multiples of $p$. At $5$ these shares add up to $\frac{31}{30}$, more than everything, and still $\frac4{15}$ of the numbers are left, because the multiples overlap. So one has to multiply and not to add. The function $e^x$ for real $x$, the rule $e^{a+b}=e^ae^b$ and the logarithm are taken from school, here and on the later pages, and the page says so. Define share as the limit of the count up to $x$ divided by $x$. That this limit exists for an infinite set of primes is part of the theorem. The picture is a bar of length $1$: one half goes, then a third of what is left, then a fifth of what is left. After $13$ there remains $0.19$, and after all primes up to $1000$ there remains $0.08$. For the period write out $30$ and $\varphi(30)=30\cdot\frac12\cdot\frac23\cdot\frac45$, and say that among $D$ neighbours each remainder occurs once. On the page take the primes of $S$ in their order, so that the products fall and $\delta_S$ is their limit. The step from sum to product uses that a convex curve lies below its chord, here $4^{-t}$ between $0$ and $\frac12$. Draw it. The proof that teaches most is the one of nt.spread.avoiding, and then the divergence is two lines, nt.primes.reciprocals.proof-by-shares. Euler's own way stands behind a fold, and it answers the opening with a place: $5$ is passed before $2^{44052}$. Turn nt.primes.euler-product over for it, $\prod_{p\le N}(1-\frac1p)\le1/(1+\frac12+\cdots+\frac1N)$. The converse, that a bounded sum of reciprocals gives share $0$ for any set of numbers, is for the reader; it is in the witness of nt.spread.false-positive-share. The prime at which $4$ is passed is $1801241230056600523$, found by calculation (Bach, Klyve and Sorenson, 2009). It is quoted. The problem x.nt.spread.thin closes the page. Its part (b) quotes Brun's theorem, and part (c) is Erdős's proof that the sum diverges, found by the reader.
+4. **What does a binomial coefficient know about primes?** 4 atoms.
+   - *Answer:* Write $m$ and $n$ in base $p$ and add them. The number of carries is the exponent of $p$ in $\binom{m+n}m$. So no prime power in $\binom{2n}n$ is larger than $2n$, and a prime above $\sqrt{2n}$ divides it exactly if $\frac{2n}p$, rounded down, is odd.
+   - *Opening:* There is a number whose size one knows and whose prime factors one can read off. $\binom{20}{10}=184756=2^2\cdot11\cdot13\cdot17\cdot19$. All primes between $10$ and $20$ are there. But where are $3$, $5$ and $7$? This is rare. The next numbers $n$ for which all three are missing in $\binom{2n}n$ are $756$, $757$ and $3160$.
+   - *Afterwards the reader can* find the exponent of a prime in $n!$ and in a binomial coefficient from digits
+   - *Afterwards the reader can* factor a large binomial coefficient without calculating it
+   - *Afterwards the reader can* find the rows of Pascal's triangle in which $p$ divides no entry, and those in which it divides all but the first and the last
+   - *Afterwards the reader can* bound every prime power that divides $\binom{2n}n$
+   - *Needs* [Why can a number not be factored in two ways?](#division): The exponent of a prime, and how exponents add when one multiplies.
+   - *Helped by* [What does it cost to count?](computation.md#little-machine): The odometer adds $1$ again and again, and its carries give Legendre's formula.
+   - *Leads to* [How many primes are there up to $x$?](#primes-first): The number $\binom{2n}n$ is large, and all prime powers in it are small. So there must be many primes.
+   - *Leads to* [Why is there a subgroup of the full power of $p$?](groups.md#sylow): A group with $p^am$ elements, $p\nmid m$, has $\binom{p^am}{p^a}$ subsets with $p^a$ elements. By Kummer's theorem $p$ does not divide this number, and a proof of Sylow's theorem begins there.
+   - *Leads to* [Which congruences hold better than they should?](#remainders): Here one learns whether $p$ divides a binomial coefficient, there which remainder it leaves.
+   - *For the writer:* The wrong turn is "$10!$ stands twice below the line, so the small primes cancel". Then $2$ would be missing too, and in $\binom{100}{50}$ the exponent of $3$ is $4$. Digits decide and not size: $10$ is $101$ in base $3$, $20$ in base $5$ and $13$ in base $7$, and doubling carries nowhere. In base $2$ it is $1010$, with two carries. The picture is a barcode, the primes from $11$ to $97$ with $\binom{100}{50}$: in from $51$, out from $34$ to $50$, in from $26$ to $33$, out for $23$, in again for $19,17,13,11$. Of nt.primes.central-binomial the page shows (b), (c) and (d), and (a) comes on the next page. For Sylow say why there is no carry: one adds $p^a$ and $p^a(m-1)$, and the last digit of $m-1$ is not $p-1$. Whether infinitely many $n$ have none of $3,5,7$ in $\binom{2n}n$ is a question of Graham, and no proof was known to the author of this design in December 2026. Problem: x.nt.spread.row.
+5. **How many primes are there up to $x$?** 4 atoms.
+   - *Answer:* For $x\ge2$ their number $\pi(x)$ lies between two constant multiples of $\frac x{\ln x}$. There must be many, because the least common multiple of $1,\ldots,n$ is at least $2^{n-2}$ and is built from prime powers that are at most $n$, one for each prime. There cannot be too many, because the product of all primes up to $n$ is at most $4^n$.
+   - *Opening:* Which is the least number that all of $1,2,3,\ldots,100$ divide? Without knowing a single prime one can prove that it is at least $2^{98}$. Every prime contributes a power that is at most $100$. So there are at least $15$ primes up to $100$, and nobody has looked for one.
+   - *Afterwards the reader can* prove a lower bound for the number of primes from the size of one number
+   - *Afterwards the reader can* turn a bound for a product of primes into a bound for their number
+   - *Afterwards the reader can* explain why a small positive fraction must have a large denominator, and use it
+   - *Afterwards the reader can* say what the prime number theorem adds to the result of this page
+   - *Needs* [What does a binomial coefficient know about primes?](#primes-first): The prime powers in $\binom{2n}n$ are at most $2n$.
+   - *Needs* [Why are area and slope inverse to each other?](analysis.md#riemann-integral): The integral of a polynomial from $0$ to $1$. That a smaller function has no larger integral is used too.
+   - *Needs* [What is $e$?](analysis.md#series): The inequality $1+x\le e^x$.
+   - *Helped by* [Are the primes many or few?](#primes-first): That the share of the primes goes to $0$. Here one learns how fast.
+   - *Leads to* [How far is it to the next prime?](#primes-first): How far is it to the next prime?
+   - *Leads to* [If the count of the primes follows a rule, which one can it be?](#primes-first): Does the quotient of $\pi(x)$ and $\frac x{\ln x}$ settle down, and where?
+   - *Leads to* [Why is $\zeta(3)$ irrational?](#irrational): There too a positive integral is very small, and the least common multiple of $1,\ldots,n$ clears its denominators. Here this shows that the multiple is large. There one needs that it is not too large, and concludes that a number is irrational.
+   - *For the writer:* Two wrong turns are honest attempts from earlier pages. The count of the first page promises at least $10$ primes up to a million, and there are $78498$. And "take away the multiples of all primes up to $\sqrt x$, then the share is $\prod(1-\frac1p)$": the guess is good, but the proof breaks. The only bound for the error that the last page gives is the product of these primes, which is much larger than $x$. Up to a million the guess is $80965$, and $78331$ numbers avoid the primes up to $1000$. In the long run it is too large by a fixed factor, which is quoted. The integral is the proof that teaches most. For $k=3$ it is $\frac1{140}$, and $420\cdot\frac1{140}=3$. Write the upper bound with $\binom{2m+1}m$ in full, with $m=5$ first: $\binom{11}5=462$ is divisible by $7$ and $11$. The function $\psi$ is not needed, and part (a) of nt.elementary-primes.chebyshev is only the word for $\ln L_n$. The integral is the binomial coefficient in another dress: it is equal to $1/\bigl((2k+1)\binom{2k}k\bigr)$, so the bound says $(2k+1)\binom{2k}k\ge4^k$. Say this in one line in place of a second way, and fold the constants of nt.functions.chebyshev-order. The constants are poor: for $x=100$ the bounds are $3.6$ and $108.6$, and the truth is $25$. Say that the order is the point. The picture is a staircase, $\ln\operatorname{lcm}(1,\ldots,n)$, that rises by $\ln p$ at each power of $p$ and seems to follow the line of slope $1$. That it does is the prime number theorem, which is not proved here. A drill: for which $n\ge2$ does the staircase not rise? Problem: x.nt.spread.blocks, which joins this page to the one on reciprocals.
+6. **How far is it to the next prime?** 4 atoms.
+   - *Answer:* Never farther than the number itself, since between $n$ and $2n$ there is a prime. But no fixed distance is enough. After the product of the primes up to $k$ there are $k-1$ numbers in a row that are not prime, beginning with the second number after the product, for every $k\ge2$.
+   - *Opening:* Write the numbers from $1$ to $10$ in five pairs such that both numbers of each pair add up to a prime. All sums can be $11$. For the numbers from $1$ to $8$ one sum is not enough, because $9$ is not a prime. For $1$ to $1000$ it is possible too, and in every such case. What does one have to know about primes to be sure?
+   - *Afterwards the reader can* write down as many consecutive composite numbers as wanted
+   - *Afterwards the reader can* prove that there is a prime between $n$ and $2n$, and say what each of the two bounds is used for
+   - *Afterwards the reader can* use one prime in an interval to prove that $n!$ is no square and $1+\frac12+\cdots+\frac1n$ no integer, for $n\ge2$
+   - *Needs* [What does a binomial coefficient know about primes?](#primes-first): Which primes divide $\binom{2n}n$, and that for $n\ge3$ none with $\frac23n<p\le n$ does.
+   - *Needs* [How many primes are there up to $x$?](#primes-first): The product of the primes up to $n$ is at most $4^n$, and $\binom{2n}n$ is at least $\frac{4^n}{2n}$.
+   - *Leads to* [What prevents a matching?](combinatorics.md#matching-c): Join two numbers if their sum is a prime. Then odd numbers are joined only to even ones, except that $1$ can stand beside $1$, and the pairs are a matching that uses every number. Here it is built by hand, and there one asks in general when it exists.
+   - *Leads to* [Can one walk to infinity on the Gaussian primes with steps of bounded length?](rings.md#gaussian): On the line a walker with steps of bounded length does not get far, because of the gaps. In the plane one can walk around a gap.
+   - *Leads to* [Do the primes that end in 7 ever stop?](#primes-first): How the primes are shared among the last digits.
+   - *For the writer:* The wrong turn: "near $x$ about one number in $\ln x$ is a prime, so the next one is about $\ln x$ away". A mean gives no bound for the largest value. After $1327$, where $\ln x$ is about $7$, the next prime is $1361$. And the bounds of the last page, with the constants $\frac16$ and $5$, do not even exclude that $n$ and $2n$ have the same number of primes. So one goes back to the number $\binom{2n}n$. The proof that teaches most is Bertrand's: take away the first stripe of the barcode, the second is empty anyway, and what is left cannot build so large a number. Fold the estimate of $\log_2y$, the fourth step. The gaps come first, with $30030$: from $30032$ to $30043$ none is prime. The picture is ten numbers as five arcs over the point $5\frac12$. The first prime is used for the large numbers, and what remains is the same problem for fewer numbers: $1009$ pairs $9,\ldots,1000$, then $11$ pairs $3,\ldots,8$, then $3$ pairs $1,2$. For the harmonic sum multiply by $\frac{n!}p$, where $p$ is a prime with $p\le n<2p$; the atom says the same with the absolute value of $p$. In the statement on matchings leave out the pair $1+1$, since the numbers are different. That infinitely many gaps are below one fixed bound was proved by Zhang in 2013, and whether a prime lies between any two neighbouring squares is not known. Both are quoted in one line. Problems: x.nt.primes.factorial-square and x.nt.spread.distinct.
+7. **If the count of the primes follows a rule, which one can it be?** *(tangent)* 2 atoms.
+   - *Answer:* If the quotient of $\pi(x)$ and $\frac x{\ln x}$ has a limit, then the limit is $1$. One can calculate $\ln n!$ in two ways, from the numbers and from the primes. This fixes a sum over the primes up to a bounded error, and every other factor would make this sum grow at a different rate.
+   - *Opening:* The quotient of $\pi(x)$ and $\frac x{\ln x}$ is $1.161$ for a thousand, $1.084$ for a million, $1.054$ for $10^9$ and $1.039$ for $10^{12}$. Does it go to $1$, or does it stop at $1.03$? No table can tell. A calculation with factorials excludes $1.03$ and every other value except $1$, long before anyone could prove that there is a limit.
+   - *Afterwards the reader can* derive Mertens' first theorem from a factorial
+   - *Afterwards the reader can* exclude a limit by means of a sum with weights
+   - *Afterwards the reader can* say precisely what is still missing for the prime number theorem
+   - *Needs* [What does a binomial coefficient know about primes?](#primes-first): The exponent of a prime in a factorial.
+   - *Needs* [How many primes are there up to $x$?](#primes-first): The product of the primes up to $n$ is at most $4^n$.
+   - *Needs* [How can one see whether an infinite sum has a value?](analysis.md#series): The reciprocals of the squares have a finite sum.
+   - *Needs* [Which areas can be calculated?](analysis.md#riemann-integral): The harmonic sum lies between $\ln n$ and $1+\ln n$.
+   - *Needs* [What is $e$?](analysis.md#series): The inequality $1+x\le e^x$.
+   - *Leads to* [How does analysis return to counting?](#pnt): What is missing is a step from an average back to the thing itself. There it is taken with complex numbers.
+   - *Leads to* [How far can a divergent series be summed?](analysis.md#series): A sequence can have a mean without having a limit, and conditions are known under which it has both. The prime number theorem needs such a condition too, but another one.
+   - *For the writer:* The wrong turn is "so the prime number theorem is proved". The quotient could go up and down forever, and the sum with weights does not notice it. The function $x(1+\frac1{10}\sin\ln x)$ does this, and the problem x.nt.spread.waves, which closes the page, is about it. The proof that teaches most is Mertens': about $\frac np$ of the numbers up to $n$ are multiples of $p$, and this gives $\frac np\ln p$ in $\ln n!$. The higher powers of $p$ add more, for $p=2$ as much again, but for all primes together at most $2n$. After division by $n$ this is a bounded error. The page works with $\vartheta(x)$, the sum of $\ln p$, and defines it. The other functions of the definition nt.elementary-primes.mangoldt are not needed. The picture is the barcode measured: the stripes have together the length $2n(1-\frac12+\frac13-\cdots)=2n\ln2$, and $\ln\binom{2n}n$ is about $2n\ln2$. So near $t$ one number in $\ln t$ should be prime. This is an omen and not a proof, and the page says so.
 
 <a id="arithmetic-functions"></a>
 
@@ -367,31 +535,31 @@ How many, how far apart, and in which classes.
 1. **What does the zeta function know?** 3 atoms.
    - *Needs, traced:* [What does a circle know about its inside?](analysis.md#holomorphic)
 2. **How does analysis return to counting?** 4 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [What are the three theorems?](analysis.md#limit-integral) · [What does the zeta function know?](#pnt) · [What does a binomial coefficient know about primes?](#primes-first)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [What are the three theorems?](analysis.md#limit-integral) · [What does the zeta function know?](#pnt) · [How many primes are there up to $x$?](#primes-first)
 3. **Can it be done without complex numbers?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does Möbius undo?](#arithmetic-functions) · [How many are there up to $x$?](#primes-first)
+   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does Möbius undo?](#arithmetic-functions) · [How many primes are there up to $x$?](#primes-first)
 4. **What does the best known remainder say?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does complex differentiability say about directions?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
+   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [When does a round trip cost nothing?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
 
 <a id="progressions"></a>
 
 ### How are the primes shared among the classes?
 
 1. **What is a character for?** 3 atoms.
-   - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
+   - *Needs, traced:* [How many characters has a finite abelian group?](groups.md#duality-ab) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the zeta function know?](#pnt)
 2. **Why is there no zero at one?** 3 atoms.
-   - *Needs, traced:* [How does one measure the angle along a path?](topology.md#loops-first) · [How many are there up to $x$?](#primes-first) · [What is a character for?](#progressions)
+   - *Needs, traced:* [How does one measure the angle along a path?](topology.md#loops-first) · [If the count of the primes follows a rule, which one can it be?](#primes-first) · [What is a character for?](#progressions)
 
 <a id="sieves"></a>
 
 ### How much can one count by striking out?
 
 1. **What does the simplest sieve give?** 4 atoms.
-   - *Needs, traced:* [What does Möbius undo?](#arithmetic-functions) · [How many are there up to $x$?](#primes-first) · [Why is there no zero at one?](#progressions)
+   - *Needs, traced:* [What does Möbius undo?](#arithmetic-functions) · [How many primes are there up to $x$?](#primes-first) · [Why is there no zero at one?](#progressions)
 2. **How is a better sieve chosen?** 3 atoms.
    - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What do many moduli say at once?](#sieves)
 3. **What do many moduli say at once?** 4 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why is there no zero at one?](#progressions)
+   - *Needs, traced:* [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why is there no zero at one?](#progressions)
 
 <a id="additive"></a>
 
@@ -463,7 +631,7 @@ Ideals, units and the way primes behave.
 1. **What is an adele?** 5 atoms.
    - *Needs, traced:* [Which rings have this property?](rings.md#dedekind) · [How does one know that no whole number is missing?](#whole-numbers)
 2. **Why do finiteness theorems become compactness?** 3 atoms.
-   - *Needs, traced:* [What is an adele?](#adeles) · [Why are products of compact spaces compact?](topology.md#compact) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does volume force?](geometry.md#lattice-points) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one know that no whole number is missing?](#whole-numbers)
+   - *Needs, traced:* [What is an adele?](#adeles) · [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does volume force?](geometry.md#lattice-points) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one know that no whole number is missing?](#whole-numbers)
 3. **What are the characters of the adeles?** *(tangent)* 5 atoms.
 
 <a id="padic-analysis"></a>
@@ -510,11 +678,11 @@ Cubic curves and functions with many symmetries.
 ### What do the coefficients of a modular form count?
 
 1. **What are all modular forms?** 5 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation)
 2. **Which identities follow from a small space?** 4 atoms.
-   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [Where can such a function be largest?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 3. **What do lattices have to do with it?** 3 atoms.
-   - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
+   - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Can a function hide from all waves?](analysis.md#fourier-series) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
 4. **Which forms have multiplicative coefficients?** 3 atoms.
    - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic) · [What are all modular forms?](#modular-forms) · [Which identities follow from a small space?](#modular-forms) · [What does the zeta function know?](#pnt) · [What do commuting operators share?](linear.md#several)
 

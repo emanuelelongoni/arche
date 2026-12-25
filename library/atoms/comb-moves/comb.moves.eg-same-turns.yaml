@@ -19,6 +19,12 @@ requires:
   capability: read
   reason: The lemma counts the starting places of a circle from which a walk stays positive.
 relations:
-- relation: example-of
+- relation: illuminates
   target: comb.count.cycle-lemma
   reason: A case in which different starting places give the same rotated sequence.
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/TwiceAhead.lean
+  declaration: Arche.Lessons.Next.N7Moves.TwiceAhead.sameTurns
+  scope: 'All statements of the example are computed: the six rotations of AABAAB, its partial sums and its good
+    places, the division of the fifteen orders into circles with six, six and three sequences, the good ones on
+    each circle, and the 90 pairs, 30 of them good. The general cycle lemma is not used.'

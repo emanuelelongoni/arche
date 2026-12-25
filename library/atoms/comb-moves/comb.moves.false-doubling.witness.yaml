@@ -8,7 +8,7 @@ gist: Six points give 31 regions and not 32, since the numbers 1, 2, 4, 8, 16 co
 body: |-
   *The example*
 
-  Let $n=6$. By [[comb.moves.regions]] there are $1+\binom62+\binom64=1+15+15=31$ regions, and $2^5=32$.
+  Let $n=6$. The points $(0,1)$, $(1,0)$, $(0,-1)$, $(-1,0)$, $(\frac35,\frac45)$ and $(\frac45,-\frac35)$ of the circle $x^2+y^2=1$ satisfy the assumption. By [[comb.moves.regions]] there are $1+\binom62+\binom64=1+15+15=31$ regions, and $2^5=32$.
 
   *Where the pattern comes from*
 
@@ -33,3 +33,9 @@ parts:
   title: Where the pattern comes from
 - id: where-the-argument-breaks
   title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Regions.lean
+  declaration: Arche.Lessons.Next.N7Moves.Regions.sixth_point
+  scope: The six points of the prose are shown to have no three concurrent chords and 31 regions, so the claim is
+    refuted. The sums of binomial coefficients for n ≤ 5, n = 6 and n = 10 are included. The remarks on the regular
+    hexagon (30 regions) and on which regions the chords of a new point cut are not formalised.

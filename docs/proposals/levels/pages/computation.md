@@ -191,7 +191,7 @@ Good methods and the proofs that there are no better ones.
 
 1. **What does a conversation cost?** 6 atoms.
 2. **Why can few layers not count?** 4 atoms.
-   - *Needs, traced:* [How do two counts of one thing prove something?](combinatorics.md#count-first) · [How much must two subspaces share?](linear.md#dimension)
+   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
 3. **What do almost all functions need?** 2 atoms.
    - *Needs, traced:* [Why can few layers not count?](#lower)
 

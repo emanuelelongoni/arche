@@ -42,7 +42,7 @@ requires:
   capability: compare
   reason: The example leads to the rule by which the general theorem is proved.
 relations:
-- relation: example-of
+- relation: illuminates
   target: comb.partitions.pentagonal
   reason: The cases of the numbers seven, eight and nine, with every sum written out.
 parts:
@@ -56,3 +56,10 @@ parts:
   title: Nine
 - id: the-better-rule
   title: The better rule
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Pairs.lean
+  declaration: Arche.Lessons.Next.N7Moves.Pairs.sevenEightNine
+  scope: The first rule is defined as in the prose and shown in general to keep the value, to change the number
+    of terms by one and to undo itself wherever it is allowed. The complete lists for 8, 7 and 9, the pairs, the
+    sums left over, the numbers of even and odd sums, and the move from 4+3+2 to 5+4 are computed. The better rule
+    for all numbers and the last sentence, the pentagonal number theorem, are not formalised here.

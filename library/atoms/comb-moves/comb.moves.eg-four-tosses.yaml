@@ -20,6 +20,12 @@ requires:
   capability: read
   reason: It gives the numbers for the sequences that end at zero.
 relations:
-- relation: example-of
+- relation: illuminates
   target: comb.moves.time-behind
   reason: The case of two steps up and two steps down, with all six sequences.
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/TimeBehind.lean
+  declaration: Arche.Lessons.Next.N7Moves.TimeBehind.fourTosses
+  scope: The table of the six paths is computed, and the counts 2, 2, 2 are taken from comb.moves.time-behind for
+    n = 2. For all sixteen sequences the counts 6, 4, 6, the list of the six that never go below zero, the exchange
+    of the two kinds of steps, and the comparison 4/16 < 2/6 are computed.

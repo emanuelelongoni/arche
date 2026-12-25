@@ -1,0 +1,45 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening and "To come and to go"'
+  claim: >-
+    The house has the lower corners l, r, the upper corners L, R, the tip T and the eight edges lr, lL, rR, LR, lR, rL, LT, RT. There are 44 walks that begin at l and use every edge exactly once, 44 that begin at r, and none that begins at L, R or T. Those that begin at l end at r, and conversely.
+  lean:
+    path: lean/Arche/Developments/LineOnce/Claim1.lean
+    declaration: Arche.Developments.LineOnce.Claim1.certificate
+    scope: "All parts of the claim, together with the list of the eight edges. The walks are counted as walks with a direction, by a complete search that is proved to find each of them once. The ends follow from the odd degrees of l and r, as on the page."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The problem "A door with two buttons"'
+  claim: >-
+    Let n >= 2. A sequence of the signs 0 and 1 in which every word of n signs occurs as a block of n consecutive signs has at least 2^n + n - 1 signs, and there is such a sequence with exactly 2^n + n - 1 signs. For n = 3 the sequence 0001011100 is one.
+  lean:
+    path: lean/Arche/Developments/LineOnce/Claim2.lean
+    declaration: Arche.Developments.LineOnce.Claim2.certificate
+    scope: "All parts of the claim, for every n >= 2. A sequence is a finite list of the signs 0 and 1, and a word occurs if it is a block of consecutive signs. The existence is proved as on the page, with a longest walk that uses no arrow twice."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The problem "Rounds without a common line"'
+  claim: >-
+    If all degrees of a finite graph are even, its edge set is the disjoint union of the edge sets of cycles. The graph on 1, ..., 6 in which each point is joined to all others except the opposite one has 12 edges, and they are divided into the hexagon 1, 2, 3, 4, 5, 6 and the triangles 1, 3, 5 and 2, 4, 6, and also into the four triangles 123, 345, 561 and 246.
+  lean:
+    path: lean/Arche/Developments/LineOnce/Claim3.lean
+    declaration: Arche.Developments.LineOnce.Claim3.certificate
+    scope: "All parts of the claim. The first holds for every finite graph with even degrees, connected or not; without edges the list of cycles is empty. A graph has no loops and no double lines. A cycle is found by closing a longest walk without a repeated edge, not by a tree without leaves as on the page. The two divisions of the ring with six points are given explicitly."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'The note for readers who know linear algebra'
+  claim: >-
+    Let a finite graph have n vertices, m edges and c components. The sets of edges for which every vertex is the end of an even number of edges of the set are closed under symmetric difference. There are exactly 2^(m - n + c) of them.
+  lean:
+    path: lean/Arche/Developments/LineOnce/Claim4.lean
+    declaration: Arche.Developments.LineOnce.Claim4.certificate
+    scope: "All parts of the claim, for every finite graph, connected or not, also without edges or without vertices. It is also proved that m - n + c is not negative. A graph has no loops and no double lines. The number is found by induction over the edges: an edge that joins two components of the rest is in no such set, and an edge that closes a cycle doubles the number. The note's view of the sets as solutions of a linear system over the field with two elements is not stated as such."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

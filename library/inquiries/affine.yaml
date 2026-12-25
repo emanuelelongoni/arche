@@ -1,0 +1,59 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the notes assert are in lean/Arche/Drills/Claims/WithoutOrigin.lean.
+- id: cards
+  title: Three cards that go together
+  question: |-
+    A pack of cards shows symbols with four properties: number, colour, shape and filling. Each property has three values, and each of the $81$ combinations occurs on exactly one card. Three cards *go together* if in each property they are all equal or all different.
+
+    1. Take two cards. How many cards complete them to three that go together? Name the cards by four remainders modulo $3$, and say "go together" with an equation. What are three such cards in the space of the names?
+    2. First play with two properties only, so with nine cards. How many cards can lie on the table so that no three of them go together? Prove your answer.
+    3. Which rearrangements of the nine cards carry cards that go together to cards that go together? How many are there, and are they all of the same kind?
+    4. Now take three properties, and then all four. How far do you get by thinking, how far with a computer, and how far with symmetry? Say exactly what you have proved.
+  good:
+    - "The step from the cards to the space is explained to somebody who knows only the cards."
+    - "For the largest number there are two parts: an example, and a proof that no larger one exists."
+    - "The rearrangements are used to save work, and it is said why this is allowed."
+    - "What a computer has checked is told apart from what has been proved by hand."
+  note: |-
+    With two properties the largest number is $4$.
+
+    With all four it is $20$. We quote this and do not prove it. Giuseppe Pellegrino proved it around 1970, before the card game was sold.
+  why: |-
+    *A game that is a geometry.* Four remainders modulo $3$ are a point of a space with four dimensions, and a player looks for lines in it, very fast.
+- id: honest
+  title: Honest formulas
+  question: |-
+    Ten people measure the temperature of the same lake, some in Celsius and some in Fahrenheit. From the ten results one wants a single number. Call a formula $F(x_1, \dots, x_n)$ *honest* if it does not matter whether one first changes the scale and then uses the formula, or the other way round. In symbols, $F(ax_1 + b, \dots, ax_n + b) = a\,F(x_1, \dots, x_n) + b$ for all $a > 0$ and all $b$.
+
+    1. Which of these are honest: the mean, the largest value, the middle value of an odd number of values, half of the largest plus half of the smallest, the square root of the mean of the squares, $x_1 + x_2 - x_3$? What changes if $a$ may also be negative?
+    2. Find all honest formulas of the first degree. Then find an honest formula that is none of these and is not on the list above.
+    3. For two values, find *all* honest formulas. Is there more than you expected?
+    4. The standard deviation is not honest in this sense. Say in which other sense it is. Which quantities belong to points, and which to shifts?
+    5. Look for a number in a newspaper or in a study that depends on the scale although nobody says so.
+  good:
+    - "Each no comes with numbers that show it."
+    - "The answer to the third part is a complete list with a proof."
+    - "The words point, shift and average are used where they help, and not everywhere."
+    - "The example of the fifth part is fair to its authors."
+  note: |-
+    Try values $0$ and $1$ in the third part. Every other pair of different values can be reached from this pair or from the pair $1, 0$ by a change of scale. And for equal values the rule leaves no choice. So few numbers decide everything.
+  why: |-
+    *Geometry in a table of data.* A scale without a natural zero is a line without an origin. Whoever forgets this will say that $20$ degrees are twice as warm as $10$.
+- id: one-triangle
+  title: One triangle is enough
+  question: |-
+    Any triangle can be carried to any other by an affine map. So a theorem that speaks only of what such maps keep needs to be proved for *one* triangle, and you may choose which.
+
+    1. In a triangle with three equal sides the three medians meet in one point, and one sees it at once. Say exactly why it follows for all triangles. Then take the heights of a triangle. In the equal triangle they meet in the same point. What does *not* follow, and why?
+    2. Make a list of ten theorems on triangles and quadrangles that you know. Which are of the first kind? For which can you find a figure in which they are obvious?
+    3. Find a theorem of your own. Divide sides, join points, look for lines that meet, for parallels, for equal areas. Test it in one good triangle, state it for all, and prove it.
+    4. What takes the place of the triangle in space? And what is the best *quadrangle*? Is one enough?
+  good:
+    - "For each theorem it is said which words in it are kept by affine maps."
+    - "Your theorem was tested in a figure that was not the best one, before it was proved."
+    - "The proof uses the good triangle, and does not only say that it could."
+    - "The question on quadrangles has an answer with a reason."
+  note: |-
+    Three points that are not on one line can be sent to any three others that are not on one line. With four points there is no freedom left for the last one. Look at the ratios in which the diagonals cut each other.
+  why: |-
+    *Choose the best case, and lose nothing.* This way of proving is much older than its explanation. The explanation is a sentence on groups: all triangles belong to one orbit.

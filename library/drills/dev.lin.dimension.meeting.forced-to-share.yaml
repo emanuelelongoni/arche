@@ -1,0 +1,165 @@
+owner: dev.lin.dimension.meeting.forced-to-share
+piles:
+- name: pairs
+  title: How much is shared?
+  show: 2
+  place: before "What is left without $W$"
+  note: '*Four numbers.* Write down the dimensions of both subspaces, of the sum and of the intersection. Which of them
+    do you know, and what limits the sum from both sides?'
+  items:
+  - id: dev.lin.dimension.meeting.forced-to-share/seven-and-eight
+    marks: {purpose: sum-and-intersection, capability: apply, about: [lin.dimension.grassmann], needs: [], world: any vector
+        space, load: 1}
+    form: numbers
+    question: In a space of dimension $10$ let $U$ be a subspace of dimension $7$ and $W$ one of dimension $8$.
+    rows:
+    - What is the least dimension that $U \cap W$ can have?
+    - What is the greatest?
+    answer:
+    - 5
+    - 7
+    explanation: 'We have $\dim(U \cap W) = 15 - \dim(U + W)$. The sum has at most dimension $10$, so the intersection has
+      at least dimension $5$. This occurs: take the first seven vectors of a basis for $U$, and the last eight for $W$.
+      The intersection lies in $U$, so it has at most dimension $7$, and this happens if $U$ lies in $W$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForcedToShare.lean
+      declaration: Arche.Drills.Items.ForcedToShare.seven_and_eight
+      scope: In every space of dimension 10 over every field, the least dimension of the intersection is 5 and the greatest
+        is 7, and both occur. It is proved too that the dimension of the intersection is 15 minus that of the sum, that
+        the sum has a dimension from 8 to 10, and that the intersection has dimension 7 exactly if U lies in W.
+  - id: dev.lin.dimension.meeting.forced-to-share/which-triples
+    marks: {purpose: sum-and-intersection, capability: apply, about: [lin.dimension.grassmann], needs: [], world: any vector
+        space, load: 2, belief: Two subspaces can always be put so that they share only zero.}
+    form: choice
+    many: true
+    question: In a space of dimension $5$ let $U$ and $W$ be subspaces. Which of these triples can be $\dim U$, $\dim W$,
+      $\dim(U \cap W)$, in this order?
+    options:
+    - $3,\ 3,\ 1$
+    - $3,\ 3,\ 0$
+    - $2,\ 3,\ 0$
+    - $4,\ 4,\ 2$
+    - $4,\ 2,\ 2$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The sum has the dimension $\dim U + \dim W - \dim(U \cap W)$, and this must be at most $5$. For the five
+      triples it is $5$, $6$, $5$, $6$ and $4$. So the second and the fourth are impossible. The others occur. For the first
+      take the spans of $v_1, v_2, v_3$ and of $v_3, v_4, v_5$, where $v_1, \dots, v_5$ is a basis. The other two are found
+      in the same way.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForcedToShare.lean
+      declaration: Arche.Drills.Items.ForcedToShare.which_triples
+      scope: In every space of dimension 5 over every field, the first, the third and the fifth triple occur, and the second
+        and the fourth do not. The formula for the sum, its bound 5 and the five numbers of the explanation are proved too,
+        and that spans of vectors of one basis, whichever basis it is, give the three possible triples.
+- name: rest
+  title: What is missing?
+  show: 1
+  place: before "Three subspaces"
+  note: '*Find the subspace first.* What is its dimension, and in which space does it lie? A condition that has to hold
+    often tells how many numbers are taken away.'
+  items:
+  - id: dev.lin.dimension.meeting.forced-to-share/multiples-of-a-polynomial
+    marks: {purpose: dimension-of-the-rest, capability: apply, about: [lin.dimension.quotient, lin.dimension.complement],
+      needs: [], world: polynomials, load: 2}
+    form: numbers
+    question: Let $V$ be the space of the polynomials of degree at most $6$ with rational coefficients, and $W$ the subspace
+      of those that are multiples of $x^2 + 1$.
+    rows:
+    - What is $\dim W$?
+    - What is $\dim(V/W)$?
+    - What is the dimension of a complement of $W$ in $V$?
+    answer:
+    - 5
+    - 2
+    - 2
+    explanation: 'The multiples are $(x^2 + 1)\,q$ with $q$ of degree at most $4$, so $\dim W = 5$. The quotient and every
+      complement have the dimension $7 - 5 = 2$. For example $1$ and $x$ span a complement: the remainder of a division
+      by $x^2 + 1$ is $a + bx$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForcedToShare.lean
+      declaration: Arche.Drills.Items.ForcedToShare.multiples_of_a_polynomial
+      scope: For the rational polynomials of degree at most 6, with 0 among them, the multiples of x² + 1 have dimension
+        5, the quotient has dimension 2, and every complement has dimension 2. It is proved too that the whole space has
+        dimension 7, that the multiples are the products with a polynomial of degree at most 4, that 1 and x span a complement,
+        and that the remainder of a division by x² + 1 is a + bx.
+- name: three
+  title: A third one
+  show: 1
+  place: before "Dimension without a single vector"
+  note: '*Put the third one in last.* First two of them, whose sum you know. Then ask how much of the third lies in this
+    sum already.'
+  items:
+  - id: dev.lin.dimension.meeting.forced-to-share/three-lines
+    marks: {purpose: three-subspaces, capability: explain, about: [lin.dimension.false-three-subspaces], needs: [], world: three
+        dimensions, load: 1, belief: The dimensions of all intersections decide the dimension of the sum.}
+    form: choice
+    many: true
+    question: Three different lines through $0$ in a space of dimension $3$ are given. Which dimensions can their sum have?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    answer:
+    - 1
+    - 2
+    explanation: 'Two different lines already have a sum of dimension $2$. The third lies in this plane, and then the sum
+      stays the same, or it does not, and then the sum has dimension $3$. Both occur: if $a$, $b$, $c$ is a basis, take
+      the lines of $a$, $b$ and $a + b$, or those of $a$, $b$ and $c$. In both cases any two of the lines meet only in $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForcedToShare.lean
+      declaration: Arche.Drills.Items.ForcedToShare.three_lines
+      scope: 'In every space of dimension 3 over every field, the sum of three different lines can have the dimensions 2
+        and 3, both occur, and no other does. The steps of the explanation are proved too: any two of the lines meet only
+        in 0, two of them have a sum of dimension 2, and the sum of all three stays this plane or has dimension 3.'
+- name: chains
+  title: Step by step
+  show: 2
+  place: before "What to take with you"
+  note: '*Watch the dimension along the chain.* In each step it is a whole number, and it grows. How often can that happen
+    between the two ends?'
+  items:
+  - id: dev.lin.dimension.meeting.forced-to-share/how-many-between
+    marks: {purpose: chains, capability: apply, about: [lin.exchange.chains], needs: [], world: any vector space, load: 1,
+      belief: A chain of length $k$ has $k$ members.}
+    form: numbers
+    question: A space $V$ has dimension $6$, and $U$ is a subspace of dimension $2$.
+    rows:
+    - How many subspaces are in a chain of subspaces of $V$ that is as long as possible? Count $\{0\}$ and $V$ too.
+    - How many subspaces can a chain have strictly between $U$ and $V$ at most?
+    answer:
+    - 7
+    - 3
+    explanation: 'A longest chain has length $6$, so it consists of $7$ subspaces, with the dimensions $0, 1, \dots, 6$.
+      Strictly between $U$ and $V$ the dimensions $3$, $4$ and $5$ are possible, and in a chain each occurs at most once.
+      All three occur: take a basis of $U$, extend it to a basis of $V$, and add the new vectors to $U$ one after the other.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForcedToShare.lean
+      declaration: Arche.Drills.Items.ForcedToShare.how_many_between
+      scope: In every space of dimension 6 over every field, a chain of subspaces has at most 7 members, and strictly between
+        a subspace U of dimension 2 and V it has at most 3, and both numbers occur. A chain with 7 members contains {0}
+        and V and has the dimensions 0 to 6. Three subspaces strictly between are found by adding vectors one after the
+        other from a basis of V whose first two vectors span U; it is proved that such a basis exists.
+  - id: dev.lin.dimension.meeting.forced-to-share/nothing-between
+    marks: {purpose: chains, capability: explain, about: [lin.exchange.chains], needs: [], world: any vector space, load: 2,
+      belief: Between two subspaces there is always another one.}
+    form: yesno
+    question: Let $U$ and $W$ be subspaces of a space of finite dimension. $U$ lies in $W$ and is different from it, and
+      there is no subspace strictly between the two. Must $\dim W = \dim U + 1$?
+    answer: true
+    explanation: Take a vector $w$ in $W$ that is not in $U$. The span of $U$ and $w$ has the dimension $\dim U + 1$. It
+      lies in $W$ and is larger than $U$. Since nothing lies strictly between, it is $W$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ForcedToShare.lean
+      declaration: Arche.Drills.Items.ForcedToShare.nothing_between
+      scope: 'For all subspaces of every space of finite dimension over every field: if U lies in W, is different from it,
+        and no subspace lies strictly between, then W has one dimension more than U. The steps of the explanation are proved
+        for every vector w of W that is not in U, and {0} and a line show that such pairs exist.'

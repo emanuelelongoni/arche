@@ -194,7 +194,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
 
 *What belongs here.* A reading belongs if its statements are about points, lines and flats and stay true under every projective map. Curves of degree two have an inquiry of their own.
 
-1. **What is a point at infinity?** 4 atoms.
+1. **What is a point at infinity?** **Exists:** `dev.geo.infinity.height.two-rails`. 4 atoms.
    - *Answer:* A direction. Put a plane at the height 1 above the zero of a space. Every point of the plane is a line through zero, and the lines through zero that never reach the plane are its directions. So all lines through zero together are the plane with its points at infinity, one for each class of parallel lines. With them the formula for the dimension of an intersection has no exceptions.
    - *Opening:* Two parallel rails run straight towards the horizon. On a drawing they meet there. On the ground they never do. So of what is that point the picture?
    - *Afterwards the reader can* find the points at infinity of a flat
@@ -207,7 +207,7 @@ Neither lengths nor midpoints nor parallels. Under projective maps the cross rat
    - *Leads to* [Why do distances, cones and equations give the same curves?](#conics): Circle, parabola and hyperbola differ only in their points at infinity.
    - *Leads to* [How does one count a meeting point?](#bezout): With points at infinity the number of common points of curves can be counted.
    - *For the writer:* Picture: a plane at the height 1 over a point, with one line through the point that meets the plane and one that does not; beside it two parallel lines of the plane and the two planes through the point that contain them, which meet in a line of height 0. The height is the sum of the weights from the reading on averages: height 1 is a point, height 0 a shift. This is the place to see why. A projective space is a quotient, namely of the vectors different from 0 by the factors; name it. The axioms of a projective plane come second here, as what remains true if one forgets the numbers. Tools from elsewhere: the dimension formula for subspaces. The height is written first in the new atoms and last in geo.projective.plane. Choose one order for the reading and say so.
-2. **What does a photograph of a plane keep?** 4 atoms.
+2. **What does a photograph of a plane keep?** **Exists:** `dev.geo.infinity.cross-ratio.the-car`. 4 atoms.
    - *Answer:* Straight lines, and on each line the cross ratio of four points. Taking a picture is a linear map between spaces of three dimensions, seen on the lines through zero. If it sends infinity to infinity, it is an affine map, and then it also keeps ratios. The ratio of an affine line is itself a cross ratio, with the point at infinity as one of the four points.
    - *Opening:* On a photograph of a straight railway line the first three sleepers are at 0, 10 and 15 millimetres. Where is the fourth? And where does the line end?
    - *Afterwards the reader can* compute the picture of a point under a central projection

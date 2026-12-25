@@ -1,0 +1,45 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: sums
+  title: Which degrees can a sum have?
+  question: |-
+    Let $a$ and $b$ be algebraic over $\mathbb{Q}$, of degrees $m$ and $n$. You know that $a+b$ is algebraic too, and that its degree is at most $mn$. Which degrees really occur?
+
+    1. Find the degrees over $\mathbb{Q}$ of these numbers, each with a proof. All roots are real.
+       $$\sqrt2+\sqrt3,\quad\sqrt2+\sqrt8,\quad\sqrt2+\sqrt[3]2,\quad\sqrt[4]2+\sqrt2 .$$
+    2. Take $m=n=2$. Which degrees can $a+b$ have? Show that each number on your list occurs and no other does.
+    3. Now take $m=2$ and $n=3$, and then $m=n=3$. For the second case do not look only at real numbers. How far do you get?
+    4. State a rule, for as many pairs $(m,n)$ as you dare. Mark clearly what you can prove. Then do the same for the product $ab$, and compare.
+  good:
+    - "Each degree is shown from both sides: a polynomial bounds it from above, and a reason bounds it from below."
+    - "The special cases are found: a sum that is rational, a sum whose terms lie in one field."
+    - "The rule says for which $m$ and $n$ it is meant, and it was tested on an example that did not suggest it."
+    - "Proved and guessed are kept apart."
+  why: |-
+    *The theorem says that there is an equation.* It says little about which. To ask how sharp a bound is, is one of the best ways to begin work of your own.
+- id: matrices
+  title: A field made of matrices
+  question: |-
+    Multiplication by an element $a$ of $L$ is a linear map from $L$ to itself. If $L$ has a finite basis over $K$, it becomes a matrix with entries in $K$.
+
+    1. Take $\mathbb{Q}(\sqrt2)$ with the basis $1,\sqrt2$. Which matrix belongs to $p+q\sqrt2$? What do sums, products and inverses of these matrices mean in the field?
+    2. Do the same for $\mathbb{Q}(\sqrt[3]2)$ with the basis $1,\sqrt[3]2,\sqrt[3]4$. Use it to calculate $\frac1{1+\sqrt[3]2}$.
+    3. The determinant of the matrix is a rational number that belongs to $a$. So is the sum of the entries on the diagonal. Calculate both for several elements of your two fields. What do they have to do with the minimal polynomial? What happens to them if you take another basis?
+    4. Go the other way. Which sets of $2\times2$ matrices with rational entries, closed under sums and products and containing the matrix $1$, are fields? Find as many kinds as you can, and find one that is not a field although its matrices commute.
+  good:
+    - "It says why the matrix of a product is the product of the matrices."
+    - "The third part ends in a statement that is tested on an element of $K$ and on one that does not generate $L$."
+    - "In the fourth part an example that fails is examined: which element has no inverse, and what does its matrix look like?"
+  why: |-
+    *Two subjects, one object.* Linear algebra has tools that a field alone does not offer, such as the determinant. Here you find out what they say about numbers.
+- id: teach
+  title: Teach it to someone
+  question: |-
+    Someone at school has learned to write $\frac1{1+\sqrt2}$ without a root in the denominator, by a trick. They ask you what to do with $\frac1{1+\sqrt[3]2}$. Write one page that answers this, and that lets them see why it works for *every* such number, not only for this one.
+
+    Then write three lines to yourself: what did you leave out, what did you put first, and which sentence was the hardest to write?
+  good:
+    - "It begins with the number in question and not with the definition of a field."
+    - "The reason is that there is no room for new directions, and it is said without the word dimension or explains this word."
+    - "The three lines name a real difficulty."
+  why: |-
+    *Teaching is a test.* To choose what comes first one has to know what depends on what.

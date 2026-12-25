@@ -434,3 +434,16 @@ import Arche.Developments.WhatFixedPointsKnow.Claim10
 import Arche.Developments.WhatFixedPointsKnow.Claim11
 import Arche.Developments.WhatFixedPointsKnow.Claim12
 import Arche.Developments.WhatFixedPointsKnow.Claim13
+import Arche.Developments.WhatWasDropped.Claim1
+import Arche.Developments.WhatWasDropped.Claim2
+import Arche.Developments.WhatWasDropped.Claim3
+import Arche.Developments.WhatWasDropped.Claim4
+import Arche.Developments.WhatWasDropped.Claim5
+import Arche.Developments.WhatWasDropped.Claim6
+import Arche.Developments.WhatWasDropped.Claim7
+import Arche.Developments.WhatWasDropped.Claim8
+import Arche.Developments.WhatWasDropped.Claim9
+import Arche.Developments.WhatWasDropped.Claim10
+import Arche.Developments.WhatWasDropped.Claim11
+import Arche.Developments.WhatWasDropped.Claim12
+import Arche.Developments.WhatWasDropped.Claim13

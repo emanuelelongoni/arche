@@ -76,6 +76,16 @@ interface Part extends Leg {
 /** Of several inquiries in a row the first and the last are named. */
 const named = (l: string[]) => (l.length > 1 ? `${l[0]}, ${l.length > 2 ? "and on to" : "and"} ${l.at(-1)}` : l[0]);
 
+/** One may come back to an inquiry later on the way. Then the later station says so, and no name stands twice. */
+const apart = (list: Station[]): Station[] => {
+  const met = new Map<string, number>();
+  return list.map((x) => {
+    const n = (met.get(x.title) ?? 0) + 1;
+    met.set(x.title, n);
+    return n === 1 ? x : { ...x, title: `${n === 2 ? "More on" : "Still more on"} “${x.title}”` };
+  });
+};
+
 export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: number, minutes = 30): Path | null {
   const to = aim(d, s.goal);
   if (!to) return null;
@@ -158,7 +168,7 @@ export function pathOf(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
   return {
     goal: { id: to.id, title: to.title, why: to.why },
     way,
-    stations: [...shown.map((p) => station(p, "behind")), ...ahead.map((p, k) => station(p, k === nowIn ? "now" : "ahead"))],
+    stations: apart([...shown.map((p) => station(p, "behind")), ...ahead.map((p, k) => station(p, k === nowIn ? "now" : "ahead"))]),
     now: today(d, b, log, s, now, minutes),
     reached: !ahead.length,
     all: walk.length,

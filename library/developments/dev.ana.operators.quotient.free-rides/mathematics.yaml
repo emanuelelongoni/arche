@@ -8,8 +8,14 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim1.lean
     declaration: Arche.Developments.FreeRides.Claim1.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, with the distance taken over all points of the line of the multiples of (2,1). Also
+      proved: each least length is reached from one point of the line only, and for max(|a|,|b|) this point is (8/3, 4/3).'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '''The cheapest walk'', the flat curves'
   claim: >
@@ -19,10 +25,16 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim2.lean
     declaration: Arche.Developments.FreeRides.Claim2.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim. Also proved: the length is a maximum and a norm. As in the reading, a flat polynomial
+      near p is p minus a small polynomial with the slope of p at 1, here p''(1) x^n/n.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: '''What the beginning does not matter for'''
+  place: '''When the beginning does not matter'''
   claim: >
     On the bounded real sequences with the length sup|x_n|: a sequence x has the distance 0 from the subspace of the finitely
     supported sequences if and only if x_n -> 0. For (1, 1/2, 1/3, ...) the difference to its first n entries has the length
@@ -30,8 +42,14 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim3.lean
     declaration: Arche.Developments.FreeRides.Claim3.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, for all bounded sequences of real numbers. Also proved: (1, 1/2, 1/3, ...) has the distance
+      0 from the finitely supported sequences and is not one of them. In Lean the places are numbered from 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''An old friend'''
   claim: >
@@ -42,8 +60,16 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim4.lean
     declaration: Arche.Developments.FreeRides.Claim4.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every real normed space V, complete or not. The length of a class is the greatest
+      lower bound of the lengths of its vectors, as on the page. It is also proved that every Cauchy sequence is bounded
+      (so C contains all of them), that every null sequence lies in N, and that two sequences have the same class exactly
+      if the distance of their nth terms goes to 0. That any two completions of V are the same is not part of the statement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: The footnote on rings
   claim: >
@@ -52,8 +78,16 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim5.lean
     declaration: Arche.Developments.FreeRides.Claim5.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for sequences of rational numbers with the usual distance and the termwise operations.
+      It is also proved that the quotient of this ring by this ideal is isomorphic to the ring of the real numbers, by the
+      limit, as the text before the footnote says. The limits are taken in the real numbers of Mathlib, which are not constructed
+      here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Exercise 'One equation'
   claim: >
@@ -63,8 +97,15 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim6.lean
     declaration: Arche.Developments.FreeRides.Claim6.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim, for every real normed space, complete or not. The norm of f is its least factor, the
+      norm of Mathlib. 'Reached by some u in U' is stated with u in the kernel and the length of x - u equal to the greatest
+      lower bound. The three distances of the house at (1, 3) from the kernel of a - 2b, sqrt 5, 5/2 and 5/3, are also proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'What remains of a list'
   claim: >
@@ -74,8 +115,15 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim7.lean
     declaration: Arche.Developments.FreeRides.Claim7.certificate
-    scope: To be written.
-    status: open
+    scope: 'All parts of the claim, by the lemmas of the certificate of the atom x.ana.operators.far-from-zero. The entries
+      are numbered from 0. It is also proved that the s_N do not rise, and part 3 of the problem: the limit gives a linear
+      bijection from the convergent sequences divided by the null sequences onto the real numbers, and it keeps lengths.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'A class without a shortest vector'
   claim: >
@@ -87,5 +135,12 @@
   lean:
     path: lean/Arche/Developments/FreeRides/Claim8.lean
     declaration: Arche.Developments.FreeRides.Claim8.certificate
-    scope: To be written.
-    status: open
+    scope: All parts of the claim. The entries are numbered from 0. The last part is stated for every norm on R^2, given
+      as a function with the laws of a norm, and for every subspace; it is proved for every real vector space of finite
+      dimension. The space and the functional are those of the certificate of the atom ana.operators.false-attained.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

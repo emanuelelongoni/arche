@@ -12,20 +12,20 @@ assumes: []
 
 *Somebody is awake at every moment.*
 
-The same six words. The first is how people have kept a fire burning through the night for as long as there have been fires. The second would kill whoever tried it.
+The same six words. The first is how people have kept a fire burning through the night for as long as there have been fires. The second, if it speaks of one and the same person, would kill whoever tried it.
 
 :::write guess line
 What exactly is different? Try to say it without the words "every" and "some".
 :::
 
-In a story nobody confuses the two. In mathematics it happens all the time, and it happened to the best. The reason is that both sentences speak of all moments and of some person, and one hears so little of the order. We shall see what the order does, and at the end the two sentences will be two rules of one game.
+In a story nobody confuses the two. In mathematics it happens all the time. The reason is that both sentences speak of all moments and of some person, and one hears so little of the order. We shall see what the order does, and at the end the two sentences will be two rules of one game.
 
 ## A table
 
 Four people, Ada, Ben, Cleo and Dan, keep watch over a fire for six hours. For each person and each hour we note whether the person is awake. [This is a table][^table] with four rows and six columns.
 
 [^table]: ![table]
-  Rows: Ada, Ben, Cleo, Dan. Columns: the six hours. A full circle means "awake".
+  Rows: Ada, Ben, Cleo, Dan. Columns: the six hours. A full circle means "awake", an empty one "asleep".
 
 A statement $W(x, y)$ about two things is always such a table. Let $x$ stand for a person and $y$ for an hour, and let $W(x, y)$ say that $x$ is awake in the hour $y$. Then the two sentences are
 
@@ -39,30 +39,30 @@ Exchange the letters: what do $\forall x \, \exists y \; W(x, y)$ and $\exists y
 The first says that in each row there is a full circle: everybody is awake at some time. This is true. The second says that there is a column in which all circles are full: at some hour all four are awake. This is false.
 :::
 
-And two quantifiers of the same kind? $\forall x \, \forall y$ and $\forall y \, \forall x$ both say that the whole table is full, and $\exists x \, \exists y$ and $\exists y \, \exists x$ that it is not empty. There the order does not matter. All that is interesting happens where "every" and "some" meet.
+And two quantifiers of the same kind? $\forall x \, \forall y$ and $\forall y \, \forall x$ both say that the whole table is full, and $\exists x \, \exists y$ and $\exists y \, \exists x$ that there is at least one full circle. There the order does not matter. All that is interesting happens where "every" and "some" meet.
 
 ::drills tables
 
 ## One direction
 
-If somebody is awake all the time, then at every hour somebody is awake: this very person. So one of the two steps is allowed.
+If somebody is awake all the time, then at every hour somebody is awake: this very person. So from the second sentence one may go to the first.
 
 *Proof.* Let $\exists x \, \forall y \; W(x, y)$ be true. Then there is an $x_0$ with $W(x_0, y)$ for every $y$. Now let $y$ be given. We need an $x$ with $W(x, y)$, and $x_0$ is one. $\blacksquare$
 
-The other step is not.
+The other way is not allowed.
 
 :::atom logic.sentences.false-swap | Each has one, so one is for all?
 If $\forall y \, \exists x \, \varphi$ is true in a structure, then $\exists x \, \forall y \, \varphi$ is true in it.
 :::
 
-Our four watchers refute it, and it needs even less. Take two hours and two people, each awake in one of them. Shorter still: in every set with at least two elements $\forall y \, \exists x \; x = y$ is true and $\exists x \, \forall y \; x = y$ is false.
+Our four watchers show what goes wrong, and it needs even less. Take two hours and two people, one awake only in the first and the other only in the second. And if both letters are to run through one set, as in a structure: in every set with at least two elements $\forall y \, \exists x \; x = y$ is true and $\exists x \, \forall y \; x = y$ is false.
 
 But it is not enough to see *that* a proof must fail. Let us try to prove it, and see where it breaks. Let $y$ be given. Then there is an $x$ with $W(x, y)$. Call it $x_0$. Now $x_0$ is awake in the hour $y$, and $y$ was *any* hour. So $x_0$ is awake in every hour …
 
 :::pause
-Which word is wrong?
+Which name in this proof hides something?
 +++
-"It". When we said "call it $x_0$", the hour $y$ had already been given. In another hour we would have got another person. An honest name would have been $x_y$, or $g(y)$, and then the last sentence reads: "$g(y)$ is awake in the hour $y$, for every $y$". This is true, and it is not what was claimed.
+$x_0$. When we said "call it $x_0$", the hour $y$ had already been given. In another hour we would have got another person. An honest name would have been $x_y$, or $g(y)$, and then the last sentence reads: "$g(y)$ is awake in the hour $y$, for every $y$". This is true, and it is not what was claimed.
 :::
 
 ## The rota
@@ -70,10 +70,10 @@ Which word is wrong?
 So let us use the honest name. What does somebody have in hand who knows that $\forall y \, \exists x \; W(x, y)$ is true? For each hour a person. That is [a rota][^rota]: a *map* $g$ from the hours to the people, with $W(g(y), y)$ for every hour $y$. And who knows that $\exists x \, \forall y \; W(x, y)$ is true has a rota on which there is always the same name.
 
 [^rota]: ![rota]
-  One circle has been chosen in each column. This is a map from the columns to the rows. For the second sentence the chosen circles would have to lie in one row.
+  Light: one full circle has been chosen in each column. This is a map from the columns to the rows. For the second sentence the chosen circles would have to lie in one row.
 
 :::atom logic.sentences.quantifiers | Two quantifiers and a map
-Let $M$ be a structure, $\varphi$ a formula, and $x$ and $y$ two different variables. Let all other variables have fixed values.
+Let $M$ be a structure (it has at least one element), $\varphi$ a formula, and $x$ and $y$ two different variables. Let all other variables have fixed values.
 
 1. $\forall y \, \exists x \, \varphi$ is true in $M$ exactly if there is a map $g: M \to M$ such that $\varphi$ is true for every $m$ in $M$ when $y$ is given $m$ and $x$ is given $g(m)$.
 2. $\exists x \, \forall y \, \varphi$ is true in $M$ exactly if there is such a map that is *constant*.
@@ -85,9 +85,9 @@ A constant map with the value $n$ satisfies the condition exactly if the one $n$
 
 [^choice]: For finitely many hours one makes up the rota hour by hour. For infinitely many, and without a rule, this is [the axiom of choice](/read/dev.set.maps.choice.hats-in-a-line). It says just this: from "for each there is one" you may go over to a map.
 
-In the theorem $x$ and $y$ run through the same set, because a structure has only one. For people and hours one takes a set for each, and nothing changes in the proof.
+In the theorem $x$ and $y$ run through the same set, because a structure has only one. For people and hours one takes a set for each, and the proof stays the same if there is at least one hour.
 
-Now the false step has a face. It says that each map is constant. And the letter $x$ in $\forall y \, \exists x$ has a hidden dependence, which the signs do not show. *Whatever is chosen may depend on all that stands before it.*
+Now the false step has a face. It says: where there is a rota, there is also one with always the same name. And the letter $x$ in $\forall y \, \exists x$ has a hidden dependence, which the signs do not show. *If the quantifiers stand in a row, whatever is chosen may depend on all that was named before it.*
 
 ::drills rota
 
@@ -99,7 +99,7 @@ Somebody claims: "At every moment somebody is awake." You do not believe it. Wha
 
 $$\begin{aligned} \neg \, \forall x \, \varphi \; & \text{ says the same as } \; \exists x \, \neg \, \varphi , \\ \neg \, \exists x \, \varphi \; & \text{ says the same as } \; \forall x \, \neg \, \varphi . \end{aligned}$$
 
-For the first: that $\varphi$ is *not* true for all elements means that there is one for which it is not true. The second goes the same way. Apply the rule several times, and the "not" wanders through the whole sentence from left to right. Each quantifier that it passes turns over:
+For the first: that $\varphi$ is *not* true for all elements means that there is one for which it is not true. The second goes the same way. If the quantifiers stand in a row at the beginning, apply the rule several times, and the "not" wanders past them from left to right. Each quantifier that it passes turns over:
 
 $$\begin{aligned} & \neg \, \forall y \, \exists x \; W(x, y) \\ & \exists y \, \neg \, \exists x \; W(x, y) \\ & \exists y \, \forall x \; \neg \, W(x, y) . \end{aligned}$$
 
@@ -107,7 +107,7 @@ This can be done without thinking about the meaning, and that is its great use. 
 
 Often a quantifier has a condition: "for every $\varepsilon > 0$ …". This is short for $\forall \varepsilon \, (\varepsilon > 0 \to \dots)$. And "there is a $\delta > 0$ with …" is short for $\exists \delta \, (\delta > 0 \land \dots)$. [The condition is not denied][^condition]: *not for every* $\varepsilon > 0$ means *there is an* $\varepsilon > 0$ *for which not*.
 
-[^condition]: The denial of [an "if … then"](/read/dev.logic.sentences.values.four-cards) is "the first and not the second". So $\neg (\varepsilon > 0 \to \psi)$ says $\varepsilon > 0 \land \neg \, \psi$.
+[^condition]: The denial of [an "if … then"](/read/dev.logic.sentences.values.four-cards) is "the first and not the second". So $\neg (\varepsilon > 0 \to \psi)$ says $\varepsilon > 0 \land \neg \, \psi$. And $\neg (\delta > 0 \land \psi)$ says $\delta > 0 \to \neg \, \psi$.
 
 :::pause
 A map $f$ from the real numbers to themselves is *continuous at $a$* if
@@ -130,7 +130,7 @@ Consider the numbers $x^n$ for $0 \le x < 1$. For each $x$ they become as small 
 
 *For every $x$ there is an $n$.* This is true. *There is an $n$ for every $x$*, one that serves for all, is false: whatever $n$ is, there are $x$ so near to $1$ that $x^n \ge \frac{1}{2}$. The rota $x \mapsto n$ exists, and it cannot be replaced by a constant one.
 
-If one can serve for all, one says that something happens *uniformly*. Cauchy, who taught us more than anybody else how to speak carefully about limits, wrote in 1821 that a limit of continuous functions is continuous. Read as we read it today, this is false. It becomes true if the convergence is uniform, and [there one can see](/read/dev.ana.exchange.limits.syrup-and-water) what goes wrong otherwise. It took decades until everybody saw that the whole matter hung on the order of two small words.
+If one can serve for all, one says that something happens *uniformly*. Cauchy, who taught us more than anybody else how to speak carefully about limits, wrote in 1821 that a limit of continuous functions is continuous. Read as we read it today, this is false. Take our $x^n$ and admit $x = 1$ too: each $x^n$ is continuous, and the limit jumps from $0$ to $1$. The sentence becomes true if the convergence is uniform, and [here is why](/read/dev.ana.exchange.limits.syrup-and-water). It took decades until this was clear to everybody, and in the end it hangs on the order of two small words.
 
 But suppose that only the four numbers in the table are of interest. Then $n = 693$ serves for all of them. For once the swap was allowed! Why?
 
@@ -142,31 +142,31 @@ There were *finitely many* $x$, so among the four waiting times there is a large
 Both are needed. The fire has only six hours too, but there is nobody who is awake whenever Ada *or* Ben is.
 :::
 
-So this holds: if there are only finitely many $y$, at least one, and if for any two $x$ there is a third that serves wherever one of them does, then "for every $y$ there is an $x$" gives "there is an $x$ for every $y$". Much of analysis and topology is the art of getting back to finitely many cases where there are infinitely many. The word for spaces in which this succeeds is [*compact*](/read/dev.top.separation.compact.enough-opens).
+So this holds: if there are only finitely many $y$, at least one, and if for any two $x$ there is one that serves wherever at least one of them does, then from "for every $y$ there is an $x$" follows "there is one $x$ that serves for every $y$". (Take the chosen $x$, and put them together two at a time.) Much of analysis and topology is the art of getting back to finitely many cases where there are infinitely many. In a [*compact*](/read/dev.top.separation.compact.enough-opens) space this succeeds whenever what serves for a point also serves for all points near it.
 
 ## A game
 
 Now we can answer the question of the beginning, without the words "every" and "some".
 
-Take a sentence with all its quantifiers in front. Two players sit before it. One of them, the *believer*, claims that a sentence is true. The other, the *doubter*, does not think so. They read the sentence from left to right. At each $\exists$ the believer chooses an element, and at each $\forall$ the doubter does. When all letters have been given values, one looks whether the formula at the end is true. If so, the believer has won.
+Take a sentence with all its quantifiers in front, and a set with at least one element. Two players sit before it. One of them, the *believer*, claims that a sentence is true. The other, the *doubter*, does not think so. They read the sentence from left to right. At each $\exists$ the believer chooses an element, and at each $\forall$ the doubter does. When all letters have been given values, one looks whether the formula at the end is true. If so, the believer has won.
 
 For $\forall y \, \exists x \; W(x, y)$ the doubter names an hour, and *after that* the believer names a person. For $\exists x \, \forall y \; W(x, y)$ the believer has to name the person first, and the doubter then looks for an hour in which this person sleeps. **This is the difference: who has to move first.** To move second is to know more.
 
-A sentence is true exactly if the believer can make sure to win. For $\forall y \, \exists x$ a safe way to win is an answer to each move of the doubter, that is, a map $g$: the rota. For $\exists x \, \forall y$ the answer has to be given before the question. This is the constant map.
+Such a sentence is true exactly if the believer can make sure to win. For $\forall y \, \exists x$ a safe way to win is an answer to each move of the doubter, that is, a map $g$: the rota. For $\exists x \, \forall y$ the answer has to be given before the question. This is the constant map.
 
 And now read the page once more, with the game in mind.
 
 :::pause
 What does the allowed step, from $\exists x \, \forall y$ to $\forall y \, \exists x$, say in the game? And what happens to the game if the sentence is denied?
 +++
-Whoever can win when moving first can win when moving second: they make the same move and pay no attention to what they have heard.
+If the believer can win by naming $x$ first, they can win by naming it second: they name the same $x$ and pay no attention to what they have heard.
 
 If the sentence is denied, each $\forall$ becomes $\exists$ and each $\exists$ becomes $\forall$, and at the end "true" and "false" change places. So *the two players change their seats*. That is why one can deny a sentence without thinking about its meaning.
 :::
 
 ::drills play
 
-So the laws of denial say something about games: *either the believer can make sure to win, or the doubter can.* You have seen this with [twenty-one matches](/read/dev.set.numbers.least.nobody-in-the-middle). There too one of the two could always make sure to win, whatever the other one did, and it was a statement with many quantifiers: *there is* a move of mine, such that *for every* move of yours *there is* a move of mine …
+So the laws of denial say something about these games, which end after finitely many moves: *either the believer can make sure to win, or the doubter can.* For if the sentence is false, its denial is true, and there the doubter sits in the believer's seat. It is the same when two players take turns to remove one, two or three of [twenty-one matches](/read/dev.set.numbers.least.nobody-in-the-middle), and the last match wins. One of the two can make sure to win, whatever the other one does, and this is a statement with many quantifiers: *there is* a move of mine, such that *for every* move of yours *there is* a move of mine …
 
 At every moment somebody is awake: tell me the hour, and I tell you who. Somebody is awake at every moment: I have to tell you who, before I know the hour.
 
@@ -195,9 +195,9 @@ For the third part take the rota from the second. It has only finitely many valu
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- What is chosen may depend on everything that stands before it. "For every $y$ there is an $x$" is a map. "There is an $x$ for every $y$" is a constant map.
-- From "one for all" follows "one for each". The other way is a mistake, unless there is a special reason. A good one: finitely many cases, and a largest value that serves for all.
-- To deny, turn over each quantifier from left to right, leave the conditions as they are, and deny what stands at the end.
+- What is chosen may depend on everything that was named before it. "For every $y$ there is an $x$" gives a map. "There is one $x$ that serves for every $y$" gives a constant map.
+- From "one for all" follows "one for each". The other way is a mistake, unless there is a special reason. A good one: there are only finitely many cases, and whatever is larger serves too.
+- To deny a sentence with its quantifiers in front, turn over each of them from left to right, leave the conditions as they are, and deny what stands at the end.
 - If you write "call it $x_0$", ask what $x_0$ depends on, and let the name show it.
 - If a sentence has too many quantifiers, play it.
 :::
@@ -236,13 +236,13 @@ $$\forall x \; \exists n \ge 1 \; f^n(x) = x \qquad \text{and} \qquad \exists n 
 
 1. Show that they say the same if $X$ is finite. How can one find the $n$ of the second from the numbers of the first?
 2. Find an infinite $X$ and an $f$ for which the first is true and the second is false.
-3. A group is finite. For every element $g$ there is $n \ge 1$ with $g^n = e$. Is there one $n$ for all?
+3. (If you know groups.) A group is finite. For every element $g$ there is $n \ge 1$ with $g^n = e$. Is there one $n$ for all?
 +++ hint
 If $f^n(x) = x$, for which other numbers $m$ is $f^m(x) = x$ certain?
 +++ hint
-For the second part let there be a circle of each length.
+For the second part let there be a circle of each length: $k$ elements, each sent to the next one, and the last to the first.
 +++
-1. The second implies the first. Conversely let there be a number $n_x \ge 1$ with $f^{n_x}(x) = x$ for each $x$. Then $f^m(x) = x$ for each multiple $m$ of $n_x$. Since $X$ is finite, the product $n$ of all $n_x$ is a number, and it is a multiple of each of them. So $f^n(x) = x$ for every $x$. The least common multiple serves too. This is the reason of the powers $x^n$ once more. Only "serves better" does not mean "larger" here, but "is a multiple of".
+1. The second implies the first. Conversely let there be a number $n_x \ge 1$ with $f^{n_x}(x) = x$ for each $x$. Then $f^m(x) = x$ for each multiple $m$ of $n_x$, since each further $n_x$ steps lead back to $x$. Since $X$ is finite, the product $n$ of all $n_x$ is a number, and it is a multiple of each of them. So $f^n(x) = x$ for every $x$. The least common multiple serves too. This is the argument for the powers $x^n$ once more, with "is a multiple of" in place of "is larger than".
 
 2. Let $X$ consist of circles, one with $k$ elements for each $k \ge 1$, and let $f$ go one step further on each circle. An element of the circle with $k$ elements comes home after $k$ steps. But no $n \ge 1$ serves for all: on the circle with $n + 1$ elements nobody is at home after $n$ steps.
 

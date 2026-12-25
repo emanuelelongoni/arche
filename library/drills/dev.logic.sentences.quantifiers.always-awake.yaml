@@ -1,7 +1,7 @@
 owner: dev.logic.sentences.quantifiers.always-awake
 piles:
 - name: tables
-  title: Which of them is true?
+  title: Which of them are true?
   show: 2
   place: after "every and some meet"
   note: '*Rows and columns.* Put $x$ at the rows and $y$ at the columns. What must the table look like, so that the sentence
@@ -33,10 +33,11 @@ piles:
       first and the third are true, and there is no $y$ that serves for all $x$. The fourth asks only for one pair, for
       example $1$ and $4$. For the last $x = y = 1$ is a counterexample.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.sum_is_five
-      scope: To be written.
+      scope: 'All five options, for the numbers 1, 2, 3, 4, and the reasons of the explanation: 5 - x is the only suitable
+        y, and no y serves for both 1 and 2.'
   - id: dev.logic.sentences.quantifiers.always-awake/at-most
     marks: {purpose: read-order, capability: apply, about: [logic.sentences.quantifiers, logic.sentences.false-swap], needs: [],
       world: the natural numbers, load: 2, belief: The two orders are both true or both false.}
@@ -60,10 +61,11 @@ piles:
     explanation: In the first take $y = x$. The second would need a largest number. In the third $x = 0$ serves for every
       $y$, and so the fourth, which is weaker, is true too.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.at_most
-      scope: To be written.
+      scope: 'All four options in the natural numbers from 0, and the reasons: y = x serves in the first, there is no largest
+        number, x = 0 serves for every y, and the third form implies the fourth for every statement about two natural numbers.'
 - name: rota
   title: Find the map
   show: 2
@@ -85,7 +87,7 @@ piles:
     - $g(y) = 2y$
     - $g(y) = 10$
     notes:
-    - Try a negative $y$.
+    - Try a $y$ far below $0$.
     - ''
     - ''
     - Try a negative $y$.
@@ -97,10 +99,11 @@ piles:
       > 0$. For $y = -5$ the first map gives $-4$ and the fourth gives $-10$, which are not positive. For $y = 10$ the constant
       map gives $10$, which is not larger than $10$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.which_map_serves
-      scope: To be written.
+      scope: The sentence is true for the real numbers, the second and third map serve for every y and the other three do
+        not. The calculations and the counterexamples of the explanation are proved too.
   - id: dev.logic.sentences.quantifiers.always-awake/one-serves-all
     marks: {purpose: constant-map, capability: apply, about: [logic.sentences.quantifiers, logic.sentences.false-swap],
       needs: [], world: the real numbers, load: 2, belief: 'If each has one, there is one for all.'}
@@ -127,10 +130,11 @@ piles:
     explanation: In the first, the third and the fifth $x = 0$ serves for every $y$. In the second $x$ must be $-y$, and
       in the fourth it must be larger than $y$. Both depend on $y$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.one_serves_all
-      scope: To be written.
+      scope: 'For all five statements "for every y there is an x" is true, and "there is an x for every y" is true for exactly
+        the first, third and fifth. Also proved: x = 0 serves in these three, and x + y = 0 exactly if x = -y.'
 - name: deny
   title: Say the opposite
   show: 2
@@ -150,29 +154,32 @@ piles:
     - $\forall N \, \exists n < N \; a_n \ne 0$
     - $\forall N \, \forall n \ge N \; a_n \ne 0$
     notes:
-    - The first quantifier has not been turned over.
+    - Neither quantifier has been turned over.
     - ''
     - The condition has been denied too.
     - The second quantifier has not been turned over.
     answer: 1
     explanation: 'Turn over the first quantifier and then the second, keep the condition $n \ge N$, and deny $a_n = 0$.
       In words: however far one goes, there is a number further on that is not $0$. The first sentence says that from some
-      place on none is $0$. The third looks at the numbers before $N$. The fourth says that there is no $0$ at all.'
+      place on none is $0$. The third looks at the numbers before $N$, and for $N = 0$ there are none, so it is never true.
+      The fourth says that there is no $0$ at all.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.deny_from_some_place_on
-      scope: To be written.
+      scope: 'For every sequence of real numbers the second option is equivalent to the denial, and each other option is
+        not equivalent to it for some sequence. Also proved: the first and the fourth option imply the denial, and the third
+        is false for every sequence, because there is no number before N = 0.'
   - id: dev.logic.sentences.quantifiers.always-awake/deny-in-words
     marks: {purpose: deny, capability: explain, about: [logic.sentences.quantifiers], needs: [], world: everyday sentences,
       load: 2, belief: 'To deny a claim about all, one shows the opposite for all.'}
     form: choice
-    question: '"In every village there is somebody who knows everybody in the village." What must one show in order to refute
-      this?'
+    question: 'There are many villages, and each has many inhabitants. Somebody claims: "In every village there is somebody
+      who knows everybody in the village." What must one show in order to refute this?'
     options:
     - In no village does anybody know everybody.
-    - There is a village in which nobody knows anybody.
-    - There is a village in which everybody has somebody whom they do not know.
+    - There is a village in which nobody knows anybody else of the village.
+    - There is a village in which everybody has somebody in the village whom they do not know.
     - There is a village in which nobody is known by everybody.
     notes:
     - One village is enough.
@@ -181,14 +188,18 @@ piles:
     - Who knows whom here?
     answer: 2
     explanation: 'The claim has the form: for every village there is a person such that for every person … The denial: there
-      is a village in which for every person there is somebody whom this person does not know. The first two say more than
-      is needed, and the last one is no denial: in a village where nobody is known by everybody there may still be somebody
-      who knows everybody.'
+      is a village in which for every person there is somebody in the village whom this person does not know. The first
+      two say more than is needed, and the last one is no denial: in a village where nobody is known by everybody there
+      may still be somebody who knows everybody.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.deny_in_words
-      scope: To be written.
+      scope: For all sets of villages, all sets of people in them and every relation "knows", the third option is equivalent
+        to the denial; the first (if there is a village) and the second imply it and are not needed, and the fourth neither
+        implies it nor follows from it, also if everybody knows themselves. For the second option read as "nobody knows
+        anybody else" the proof assumes at least two people in each village. That the relation renders the everyday sentences
+        is left to judgement.
 - name: play
   title: Who can make sure to win?
   show: 1
@@ -217,11 +228,13 @@ piles:
     - 0
     - 3
     explanation: In the first the believer answers $x$ with $4 - x$. In the second the doubter comes after the believer
-      and chooses a number that does not fit. In the third the doubter has the last move, and only one $z$ would fit. In
-      the fourth the believer begins with $x = 2$. Then $4 - y$ is one of $1, 2, 3$, whatever $y$ is, and this is the last
-      answer.
+      and chooses a number that does not fit. In the third the doubter has the last move, and at most one $z$ fits. In the
+      fourth the believer begins with $x = 2$. Then $4 - y$ is one of $1, 2, 3$, whatever $y$ is, and this is the last answer.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/AlwaysAwake.lean
       declaration: Arche.Drills.Items.AlwaysAwake.sums_of_choices
-      scope: To be written.
+      scope: 'All four games, with "can make sure to win" as the existence of a plan that answers all moves of the other
+        player. The believer has such a plan in the first and the fourth, the doubter in the second and the third, and the
+        four sentences are true and false accordingly. Also proved: in the third game at most one z fits, and in the fourth
+        x = 2 is the only first move that wins.'

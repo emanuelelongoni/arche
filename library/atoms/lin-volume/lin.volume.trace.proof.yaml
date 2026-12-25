@@ -1,0 +1,83 @@
+id: lin.volume.trace.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: The sum is again a volume
+gist: Two equal arguments leave two terms, and these differ by one exchange.
+body: |-
+  *The idea*
+
+  The left side of the equation is, as a function of $v_1,\ldots,v_n$, a volume again. So it is a multiple of $f$.
+
+  *The argument*
+
+  Let $b_1,\ldots,b_n$ be a basis of $V$, and let $\omega$ be the volume with $\omega(b_1,\ldots,b_n)=1$. By [[lin.exterior.characterised]] every volume $f$ is $f(b_1,\ldots,b_n)\,\omega$.
+
+  *Step 1.* For every volume $f$ the sum $f'(v_1,\ldots,v_n)=\sum_if(v_1,\ldots,Tv_i,\ldots,v_n)$ is a volume. Each term is linear in each argument. Let $v_i=v_j=x$ with $i\ne j$. The terms in which $T$ is applied at another place have two equal arguments and are $0$. In the two remaining terms the places $i$ and $j$ hold $Tx$ and $x$ in either order. By [[lin.volume.exchange]] these terms are negatives of each other.
+
+  *Step 2.* There is exactly one $\tau$ with $f'=\tau f$ for every volume $f$. We have $\omega'=\tau\omega$ with $\tau=\omega'(b_1,\ldots,b_n)$. If $f=c\,\omega$, then $f'=c\,\omega'=\tau f$. Another number with this property equals $\omega'(b_1,\ldots,b_n)$, by taking $f=\omega$ and $v_j=b_j$.
+
+  *Step 3.* For every basis with $n$ elements $\tau$ is the sum of the diagonal entries of the matrix of $T$. Let $Tb_j=\sum_ia_{ij}b_i$. In $\omega(b_1,\ldots,Tb_j,\ldots,b_n)$ expand the argument at the place $j$. The term with $b_i$, $i\ne j$, contains $b_i$ twice and is $0$. The term with $b_j$ is $a_{jj}$. So $\tau=\sum_ja_{jj}$. The property in (a) does not mention a basis, so every basis gives the same number.
+
+  *Step 4.* The trace is linear in $T$, and $\operatorname{tr}(ST)=\operatorname{tr}(TS)$. The entries of the matrix of $T$ depend linearly on $T$. If $S$ and $T$ have the matrices $(s_{ij})$ and $(t_{ij})$ in the same basis, then the diagonal entries of the two products give
+  $$\operatorname{tr}(ST)=\sum_{i,j}s_{ij}t_{ji}=\sum_{i,j}t_{ji}s_{ij}=\operatorname{tr}(TS).$$
+  $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.trace
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Conclude that the new volume is a multiple of the old one.
+- atom: lin.volume.exchange
+  capability: apply
+  reason: See that two remaining terms cancel, since they differ by an exchange.
+- atom: lin.volume.scaling
+  capability: recognise
+  reason: Follow the same plan as for the determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every volume $f$ the sum $f'(v_1,\ldots,v_n)=\sum_if(v_1,\ldots,Tv_i,\ldots,v_n)$ is a volume.
+  title: The sum is a volume
+- id: s2
+  output: There is exactly one $\tau$ with $f'=\tau f$ for every volume $f$.
+  title: The factor exists and is unique
+  after:
+  - s1
+- id: s3
+  output: For every basis with $n$ elements $\tau$ is the sum of the diagonal entries of the matrix of $T$.
+  title: The factor is the sum of the diagonal
+  after:
+  - s2
+- id: s4
+  output: The trace is linear in $T$, and $\operatorname{tr}(ST)=\operatorname{tr}(TS)$.
+  title: Linearity and exchange
+  after:
+  - s3
+hypotheses:
+- hypothesis: $V$ has a basis of $n$ elements.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $T$ is linear and maps $V$ to itself.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Scaling.lean
+  declaration: Arche.Lessons.First.L2Volume.Scaling.trace
+  scope: The sum over the places is built as an alternating map, with the exchange law taken from Mathlib; then
+    existence and uniqueness of the factor, the diagonal sum in every basis indexed by Fin n by expanding one argument,
+    linearity in T, equality for ST and TS, and the value 0 for n = 0. LinearMap.trace and Matrix.trace are not
+    used.

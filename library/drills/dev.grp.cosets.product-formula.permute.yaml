@@ -1,0 +1,216 @@
+owner: dev.grp.cosets.product-formula.permute
+piles:
+- name: sets-not-elements
+  title: What does the equation say?
+  show: 2
+  place: after the statement that a normal subgroup permutes
+  note: '*An equation between sets.* It promises that something can be written in the other order. It does not promise with
+    which letters. A proof that forgets this has one line too bold.'
+  items:
+  - id: dev.grp.cosets.product-formula.permute/what-follows
+    marks: {purpose: equation-between-sets, capability: recognise, about: [grp.cosets.product-is-subgroup], needs: [], world: any,
+      load: 2, belief: HK = KH says that hk = kh.}
+    form: choice
+    many: true
+    question: $H$ and $K$ are subgroups of a group with $HK = KH$. Which of these always follow?
+    options:
+    - $hk = kh$ for all $h \in H$ and $k \in K$
+    - For all $h \in H$ and $k \in K$ there are $h' \in H$ and $k' \in K$ with $hk = k'h'$
+    - $HK$ is a subgroup
+    - $H$ or $K$ is normal
+    notes:
+    - A turn of a triangle by a third does not commute with a reflection.
+    - ''
+    - ''
+    - If $HK$ is the whole group, then $HK = KH$ in any case.
+    answer:
+    - 1
+    - 2
+    explanation: '$HK = KH$ is an equation between sets, and it is the same as the statement that $HK$ is a subgroup. The
+      letters may change. Let $H$ be the three turns of a triangle, and let $K$ consist of $e$ and one reflection: they
+      permute, but a turn by a third and a reflection do not commute. And if $HK$ is the whole group, then $HK = KH$, whether
+      or not one of the two is normal.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsPermute.lean
+      declaration: Arche.Drills.Items.SubgroupsPermute.what_follows
+      scope: In every group HK = KH gives each hk as some k′h′, and it is equivalent to HK being a subgroup. The turns of
+        a triangle with one reflection refute the first option. Two subgroups of S₄ that are not normal and whose product
+        is the whole group refute the last.
+  - use: grp.cosets.product-is-subgroup/fault-same-letters
+- name: dedekind
+  title: Dedekind’s law
+  show: 4
+  place: after the pause on the two halves of the law
+  note: '*Two of three.* If $x = hk$ and two of the three elements lie in $L$, so does the third. Look which two you have.
+    Sometimes you have only one.'
+  items:
+  - use: grp.cosets.dedekind-law/both-sides
+  - use: grp.cosets.dedekind-law/fault-any-three
+  - use: grp.cosets.dedekind-law/always-true
+  - use: grp.cosets.dedekind-law/a-subgroup-above
+- name: push-to-the-end
+  title: Push into the interval
+  show: 2
+  place: after the prime by prime view
+  note: '*First the picture, then the numbers.* Once each prime is a place on a line, the law is something one can see.
+    Then go back to the numbers.'
+  items:
+  - id: dev.grp.cosets.product-formula.permute/clamp
+    marks: {purpose: push-into-an-interval, capability: apply, about: [grp.cosets.eg-gcd-lcm-law-in-z], needs: [], world: exponents,
+      load: 1, belief: The order of the two steps matters.}
+    form: numbers
+    question: Compute $\min(5, \max(\beta, 2))$, and check that $\max(\min(5, \beta), 2)$ gives the same.
+    rows:
+    - $\beta = 1$
+    - $\beta = 3$
+    - $\beta = 7$
+    answer:
+    - 2
+    - 3
+    - 5
+    explanation: For $\beta = 1$ the larger of $1$ and $2$ is $2$, and this is less than $5$. For $\beta = 3$ nothing changes.
+      For $\beta = 7$ the result is pushed down to $5$. In the other order one gets the same.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsPermute.lean
+      declaration: Arche.Drills.Items.SubgroupsPermute.clamp
+      scope: The three numbers, in both orders. For all integers with c ≤ a, min(a, max(b, c)) = max(min(a, b), c).
+  - id: dev.grp.cosets.product-formula.permute/gcd-lcm
+    marks: {purpose: push-into-an-interval, capability: apply, about: [grp.cosets.eg-gcd-lcm-law-in-z], needs: [], world: integers,
+      load: 1, belief: A common divisor comes out smaller if it is taken last.}
+    form: numbers
+    question: Let $a = 40$, $b = 12$ and $c = 10$, so that $c$ divides $a$.
+    rows:
+    - $\mathrm{lcm}(b, c)$
+    - $\gcd(a, \mathrm{lcm}(b, c))$
+    - $\gcd(a, b)$
+    - $\mathrm{lcm}(\gcd(a, b), c)$
+    answer:
+    - 60
+    - 20
+    - 4
+    - 20
+    explanation: For each prime, push its exponent in $b$ into the interval from its exponent in $c$ to its exponent in
+      $a$. We have $40 = 2^3 \cdot 5$, $12 = 2^2 \cdot 3$ and $10 = 2 \cdot 5$. For $2$ the exponent $2$ lies between $1$
+      and $3$ and stays. For $3$ the interval is $0$ alone, so the $3$ disappears. For $5$ the interval is $1$ alone, so
+      a $5$ comes in. This gives $2^2 \cdot 5 = 20$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsPermute.lean
+      declaration: Arche.Drills.Items.SubgroupsPermute.gcd_lcm
+      scope: The four numbers, the factorisations of 40, 12, 10 and 20, and the three exponents, each found by pushing the
+        exponent in 12 between those in 10 and 40. The general identity for gcd and lcm is not part of it.
+- name: enough-for-joins
+  title: Enough for the law with joins
+  show: 1
+  place: after the pause that proves it
+  note: '*Does the product reach the join?* The law for products always holds. For joins ask in each case whether the join
+    of $H$ and $K$ contains more than the products.'
+  items:
+  - id: dev.grp.cosets.product-formula.permute/which-condition
+    marks: {purpose: when-joins-behave, capability: recognise, about: [grp.cosets.modular-identity-for-permuting-subgroups],
+      needs: [], world: any, load: 3, belief: It is enough that one of the three subgroups is normal.}
+    form: choice
+    many: true
+    question: $H$, $K$ and $L$ are subgroups of a group, and $H \le L$. Which of these conditions make sure that $\langle
+      H, K \cap L \rangle = \langle H, K \rangle \cap L$?
+    options:
+    - $HK = KH$
+    - $K$ is normal
+    - $K \le L$
+    - $L$ is normal
+    notes:
+    - ''
+    - ''
+    - ''
+    - In the symmetries of a square, let $H$ and $K$ be generated by reflections in neighbouring axes, and $L$ by $H$ and
+      the half turn.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: If $K$ is normal, then $H$ and $K$ permute, and the law holds. If $K \le L$, both sides are $\langle H,
+      K \rangle$. That $L$ is normal does not help. In the symmetries of a square let $s$ and $t$ be reflections in two
+      neighbouring axes, $H = \lbrace e, s \rbrace$, $K = \lbrace e, t \rbrace$, and let $L$ consist of $e$, $s$, the half
+      turn and the reflection in the axis at a right angle to that of $s$. Then $L$ is normal. The left side is $H$, and
+      the right side is $L$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsPermute.lean
+      declaration: Arche.Drills.Items.SubgroupsPermute.which_condition
+      scope: In every group with H ≤ L each of the first three conditions gives the law for joins. In the symmetries of
+        a square the three subgroups of the explanation have L normal, the left side is H, the right side is L, and these
+        are different.
+- name: maximal
+  title: A subgroup and its conjugate
+  show: 1
+  place: after the remark that M was not used as maximal
+  note: '*What is generated, and what is only multiplied.* The join of two subgroups and the set of their products may differ.
+    Here one can say of both what they are.'
+  items:
+  - id: dev.grp.cosets.product-formula.permute/maximal-not-normal
+    marks: {purpose: join-and-product, capability: apply, about: [grp.cosets.maximal-permutable-normal], needs: [], world: any,
+      load: 3, belief: What two subgroups generate is the set of their products.}
+    form: choice
+    question: $M$ is a maximal subgroup of $G$, and $N = gMg^{-1}$ is a conjugate of $M$ with $N \neq M$. What is true?
+    options:
+    - $\langle M, N \rangle = G$ and $MN = G$
+    - $\langle M, N \rangle = G$ and $MN \neq G$
+    - $\langle M, N \rangle \neq G$ and $MN \neq G$
+    - This depends on $G$ and $M$
+    notes:
+    - Write $g$ itself as a product and look at $N$ again.
+    - ''
+    - $M$ is maximal. What can lie above it?
+    - Both can be decided in general.
+    answer: 1
+    explanation: 'If $N$ were contained in $M$, then $\langle M, N \rangle$ would be $M$. This cannot be: from $gMg^{-1}
+      \le M$ and $N \neq M$ one gets $M < g^{-1}Mg$, and since $g^{-1}Mg$ is a proper subgroup, $M$ would not be maximal.
+      So $\langle M, N \rangle$ is larger than $M$, and it is $G$. But no group is the product of a proper subgroup and
+      one of its conjugates.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsPermute.lean
+      declaration: Arche.Drills.Items.SubgroupsPermute.maximal_not_normal
+      scope: In every group, finite or not, a maximal subgroup M and a conjugate N ≠ M generate G, and MN ≠ G; so the other
+        options are wrong. The steps of the explanation are proved, among them that no group is the product of a proper
+        subgroup and one of its conjugates. An example in S₃ shows that such M and N exist.
+- name: permute-with-all
+  title: Permuting with everything
+  show: 1
+  place: after the last witness
+  note: '*How near is it to normal?* Two different things can be the reason why a subgroup permutes with the others. Test
+    each statement on the largest subgroup of all.'
+  items:
+  - id: dev.grp.cosets.product-formula.permute/with-every-subgroup
+    marks: {purpose: near-normal, capability: recognise, about: [grp.cosets.maximal-permutable-normal, grp.cosets.false-permutable-is-normal],
+      needs: [], world: any, load: 3, belief: A subgroup that permutes with all others is normal.}
+    form: choice
+    many: true
+    question: $B$ is a subgroup of $G$, and $BX = XB$ for every subgroup $X$ of $G$. Which of these always follow?
+    options:
+    - $BX$ is a subgroup for every subgroup $X$
+    - $bX = Xb$ for every subgroup $X$ and every $b \in B$
+    - $B$ is normal
+    - If $B$ is maximal, then $B$ is normal
+    notes:
+    - ''
+    - Try $B = G$.
+    - A group of $16$ elements shows the contrary.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'That $BX$ is a subgroup is the same as $BX = XB$. If $B$ is maximal and $N$ is a conjugate of $B$, then
+      $BN$ is a subgroup that contains $B$. It is not $G$, because no group is the product of a proper subgroup and one
+      of its conjugates. So $BN = B$, and $N$ lies in $B$. For the second statement let $B = G$ be the symmetries of a triangle.
+      This $B$ permutes with everything, but let $b$ be a turn by a third, and let $X$ consist of $e$ and one reflection:
+      $bX \neq Xb$. The third fails for a subgroup of order $2$ in a group of $16$ elements.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SubgroupsPermute.lean
+      declaration: Arche.Drills.Items.SubgroupsPermute.with_every_subgroup
+      scope: In every group the first and the last statement follow. The symmetries of a triangle, with B the whole group,
+        refute the second. The third is refuted by the subgroup of the identity and t ↦ 5t in the group of the 16 maps t
+        ↦ ut + v of the integers modulo 8 with u = 1 or 5.

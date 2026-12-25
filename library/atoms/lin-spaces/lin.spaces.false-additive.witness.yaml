@@ -1,0 +1,45 @@
+id: lin.spaces.false-additive.witness
+kind: witness
+cluster: lin-spaces
+status: draft
+title: Complex conjugation
+gist: It respects every sum, and it does not respect multiplication by i.
+body: |-
+  *The map*
+
+  Let $K=\mathbb C$ and $V=Y=\mathbb C$, a vector space over itself. Let $T(x+iy)=x-iy$ for real $x,y$. Then $T(v+w)=T(v)+T(w)$. But $T(i\cdot1)=-i$ and $i\,T(1)=i$, and $-i\ne i$.
+
+  *Where the tempting argument breaks*
+
+  Sums give $T(2v)=2T(v)$ and $T(3v)=3T(v)$, and so on. The number $i$ is not a sum of ones, and it cannot be reached from $1$ by adding, subtracting and dividing. So the values on multiples by $i$ are not decided by sums.
+
+  *What is true*
+
+  The map $T$ is linear over $\mathbb R$. Over $\mathbb Q$ and over the fields $\mathbb Z/p$ every map that respects sums is linear, by [[lin.spaces.additive-over-prime-fields]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spaces.false-additive
+requires:
+- atom: lin.spaces.false-additive
+  capability: read
+  reason: Test the claim on a map of the complex numbers.
+relations:
+- relation: contrasts-with
+  target: lin.spaces.additive-over-prime-fields
+  reason: Over the rational numbers and modulo a prime every scalar comes from the number one, and the claim is
+    true.
+parts:
+- id: the-map
+  title: The map
+- id: where-the-tempting-argument-breaks
+  title: Where the tempting argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Examples.lean
+  declaration: Arche.Lessons.First.L1Spaces.Examples.false_additive
+  scope: Conjugation x + iy ↦ x - iy respects sums and whole multiples, sends i·1 to -i while i times the image
+    of 1 is i, and so refutes the claim; it is linear over ℝ, and i is not a rational number. The closing sentence
+    on ℚ and ℤ/p is certified under lin.spaces.additive-over-prime-fields.proof.

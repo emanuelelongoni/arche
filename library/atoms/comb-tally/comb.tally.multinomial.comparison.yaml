@@ -1,0 +1,30 @@
+id: comb.tally.multinomial.comparison
+kind: comparison
+cluster: comb-tally
+status: draft
+title: Count too much and divide, or never count too much
+gist: One proof removes a symmetry at the end, the other makes choices that have none.
+body: |-
+  [[comb.tally.multinomial.proof-by-names]] counts objects with more structure than was asked for, and then divides. The division is allowed because each word can be given names in the same number of ways. The proof explains the shape of the formula: one factorial for each group of letters whose exchange is not seen. For a reader who knows groups: the permutations that only exchange names of equal letters form a group with $k_1!\cdots k_r!$ elements, and none of them except the identity leaves an arrangement with names unchanged.
+
+  [[comb.tally.multinomial.proof-by-choosing-places]] never counts anything twice. It gives a second formula, a product of binomial coefficients, and shows without any division that this product is a whole number. The formula looks different if the letters are treated in another order. All these products agree, because each of them counts the same words. The formula with factorials shows it at a glance.
+
+  The first method fails as soon as the fibres have different sizes. This happens if one tries to count selections with repetition by dividing the number of words by $k!$, as in [[comb.tally.false-divide]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+compares:
+- comb.tally.multinomial.proof-by-names
+- comb.tally.multinomial.proof-by-choosing-places
+requires:
+- atom: comb.tally.multinomial.proof-by-names
+  capability: explain
+  reason: Its division needs fibres of equal size.
+- atom: comb.tally.multinomial.proof-by-choosing-places
+  capability: explain
+  reason: Its product needs no division except inside the binomial coefficients.
+relations:
+- relation: illuminates
+  target: comb.tally.false-divide
+  reason: Division by a common fibre size is what goes wrong there.

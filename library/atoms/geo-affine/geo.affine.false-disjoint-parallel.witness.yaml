@@ -1,0 +1,36 @@
+id: geo.affine.false-disjoint-parallel.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Two skew lines
+gist: Two lines in space can miss each other because they run at different heights.
+body: |-
+  Let $K$ be any field and let $e_1,e_2,e_3$ be the standard basis of $K^3$. Let $F=Ke_1$ and $G=e_3+Ke_2$. The points of $F$ have the third coordinate $0$, those of $G$ have the third coordinate $1$. So $F$ and $G$ have no common point. Their directions $Ke_1$ and $Ke_2$ are different and have dimension $1$, so neither contains the other. The lines are not parallel. Such lines are called *skew*.
+
+  In the language of [[geo.affine.meet]] the vector $e_3$ from $F$ to $G$ is not in $Ke_1+Ke_2$.
+
+  *What is true*
+
+  If the directions together span the whole space, flats without a common point do not exist. So two lines in a plane that have no common point are parallel: if their directions were different, these would span the plane. In the same way a line that does not meet a hyperplane is parallel to it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-disjoint-parallel
+requires:
+- atom: geo.affine.flat
+  capability: apply
+  reason: Compare the directions of the two lines.
+- atom: geo.affine.meet
+  capability: apply
+  reason: It explains the example and gives the case in which the claim is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Meet.lean
+  declaration: Arche.Lessons.First.G1Affine.Meet.skew_lines
+  scope: For every field K, the lines Ke₁ and e₃+Ke₂ of K³ have third coordinates 0 and 1, so no common point; their
+    directions are different, of dimension 1, and neither contains the other; e₃ is not in Ke₁+Ke₂. The negation
+    of the refuted claim in K³ is part of the theorem. The section "What is true" (directions that span the space,
+    two lines in a plane, a line and a hyperplane) is the separate theorem what_is_true in the same file.

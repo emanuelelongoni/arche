@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* We have $\dim U^0=n-\dim U$. Let $e_1,\ldots,e_r$ be a basis of $U$ and $e_1,\ldots,e_n$ a basis of $V$ that contains it. Let $e_1^*,\ldots,e_n^*$ be the dual basis of $V^*$. A functional $f=\sum_ia_ie_i^*$ has the values $f(e_i)=a_i$. So $f\in U^0$ if and only if $a_1=\cdots=a_r=0$. So $e_{r+1}^*,\ldots,e_n^*$ is a basis of $U^0$.
 
-  *Step 2.* We have $\dim F_0=n-\dim F$. Let $f_1,\ldots,f_s$ be a basis of $F$, and let $T:V\to K^s$ be the map $v\mapsto(f_1(v),\ldots,f_s(v))$. Its kernel is $F_0$. If $T$ were not surjective, its image would lie in the kernel of a functional $(x_1,\ldots,x_s)\mapsto\sum c_ix_i$ with some $c_i\ne0$, by the first step for the image as a subspace of $K^s$. Then $\sum c_if_i=0$, which is impossible. So $\dim F_0=n-s$.
+  *Step 2.* We have $\dim F_0=n-\dim F$. Let $f_1,\ldots,f_s$ be a basis of $F$, and let $T:V\to K^s$ be the map $v\mapsto(f_1(v),\ldots,f_s(v))$. Its kernel is $F_0$. If $T$ were not surjective, its image would lie in the kernel of a functional $(x_1,\ldots,x_s)\mapsto\sum c_ix_i$ with some $c_i\ne0$, by the first step for the image as a subspace of $K^s$: its dimension would be less than $s$, so its annihilator would not be $\{0\}$, and every functional on $K^s$ has this form. Then $\sum c_if_i=0$, which is impossible. So $\dim F_0=n-s$.
 
   *Step 3.* We have $(U^0)_0=U$ and $(F_0)^0=F$. By definition $U\subseteq(U^0)_0$ and $F\subseteq(F_0)^0$. By the first two steps the dimensions of the two sides are equal in both cases. This gives (c).
 
@@ -27,7 +27,7 @@ body: |-
 
   *Remarks*
 
-  The first claim of (d), and the implication from $U\subseteq W$ to $W^0\subseteq U^0$, hold in every vector space. The equation $(F_0)^0=F$ can fail if $V$ has infinite dimension: there it may happen that $F\ne V^*$ has no common zero except $0$.
+  Some of this holds in every vector space, for example the first claim of (d), and $(U^0)_0=U$ by [[lin.dual.separate]]. The equation $(F_0)^0=F$ can fail if $V$ has infinite dimension: there it may happen that $F\ne V^*$ has no common zero except $0$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
@@ -40,6 +40,10 @@ requires:
 - atom: lin.dimension.grassmann
   capability: apply
   reason: Compute the dimension of a sum of two annihilators.
+relations:
+- relation: uses
+  target: lin.dual.separate
+  reason: The remark on spaces of any dimension quotes it.
 parts:
 - id: idea
   title: The idea

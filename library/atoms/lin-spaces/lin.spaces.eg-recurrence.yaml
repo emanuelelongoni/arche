@@ -1,0 +1,51 @@
+id: lin.spaces.eg-recurrence
+kind: example
+cluster: lin-spaces
+status: draft
+title: Sequences in which each term is the sum of the two before
+gist: The solutions of a linear rule form a space, and choosing good members of it gives a formula for all.
+body: |-
+  *The space*
+
+  Let $K$ be a field, and let $S$ be the set of the sequences $a=(a_0,a_1,a_2,\ldots)$ in $K$ with
+  $$a_{n+2}=a_{n+1}+a_n\qquad\text{for all }n\ge0.$$
+  The zero sequence belongs to $S$. If $a$ and $b$ belong to $S$ and $r\in K$, then
+  $$a_{n+2}+rb_{n+2}=(a_{n+1}+rb_{n+1})+(a_n+rb_n).$$
+  So $a+rb$ belongs to $S$, and $S$ is a subspace of the space of all sequences. For example, $1,1,2,3,5,\ldots$ and $2,1,3,4,7,\ldots$ have the sum $3,2,5,7,12,\ldots$, which obeys the same rule.
+
+  *Two numbers know everything*
+
+  The map $S\to K^2$, $a\mapsto(a_0,a_1)$, is linear. It is bijective, because the first two terms can be chosen freely and the rule then gives all others, one after another. So a sequence of this kind is known from two numbers.
+
+  *Good members*
+
+  For $\lambda\in K$ the sequence $\lambda^n$, that is $1,\lambda,\lambda^2,\ldots$, belongs to $S$ exactly if $\lambda^2=\lambda+1$. If this holds, then multiplying by $\lambda^n$ gives the rule. Conversely the rule for $n=0$ is this equation.
+
+  Take the field with $11$ elements. There $4^2=16=5=4+1$ and $8^2=64=9=8+1$. So $4^n$ and $8^n$ belong to $S$. The sequence
+  $$F_n=3\,(8^n-4^n)$$
+  then belongs to $S$ too. Its first terms are $F_0=0$ and $F_1=3\cdot4=12=1$, and the factor $3$ was chosen for this. So these are the Fibonacci numbers $0,1,1,2,3,5,8,\ldots$ modulo $11$. For this sequence a rule that looks back two steps has become a formula that looks back at nothing.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.functions
+  capability: apply
+  reason: Add and scale sequences term by term.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Check that the sequences with the rule form a subspace.
+parts:
+- id: the-space
+  title: The space
+- id: two-numbers-know-everything
+  title: Two numbers know everything
+- id: good-members
+  title: Good members
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Examples.lean
+  declaration: Arche.Lessons.First.L1Spaces.Examples.recurrence
+  scope: 'Over any field: the solutions form a subspace, the first five terms of the two sequences and of their
+    sum, the linear bijection onto pairs of first terms, and the condition λ² = λ + 1 for powers. Over the field
+    with 11 elements 4ⁿ, 8ⁿ and 3(8ⁿ - 4ⁿ) are solutions, and the last is the n-th Fibonacci number modulo 11 for
+    every n, because the first two terms agree.'

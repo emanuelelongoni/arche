@@ -1,0 +1,18 @@
+id: top.nearness.false-closed-ball
+kind: refuted-claim
+cluster: top-nearness
+status: draft
+title: Is the closure of a ball the ball with its rim?
+gist: Whether the points at distance exactly r always touch the ball of radius r.
+body: In every metric space $X$, for every $x\in X$ and $r>0$, the closure of $B(x,r)$ is $\{y\in X:d(y,x)\le r\}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Form the closure of a ball.
+- atom: top.base.metric
+  capability: read
+  reason: Compare the points with distance less than r and at most r.

@@ -1,0 +1,124 @@
+owner: grp.cosets.dedekind-law
+piles:
+- name: compute
+  title: Work out both sides
+  show: 4
+  note: '*Two ways round.* Intersect first and then add, or add first and then intersect. Do both, even if you trust
+    the law.'
+  items:
+  - id: grp.cosets.dedekind-law/both-sides
+    marks:
+      purpose: compute-both-sides
+      capability: apply
+      about:
+      - grp.cosets.dedekind-law
+      - grp.cosets.eg-gcd-lcm-law-in-z
+      needs: []
+      world: Z
+      load: 2
+    form: numbers
+    question: In $\mathbb{Z}$ let $H = 30\mathbb{Z}$, $K = 4\mathbb{Z}$ and $L = 6\mathbb{Z}$, so $H \le L$. Write
+      each subgroup as $m\mathbb{Z}$ with $m > 0$ and give $m$.
+    rows:
+    - $K \cap L$
+    - $H + (K \cap L)$
+    - $H + K$
+    - $(H + K) \cap L$
+    answer:
+    - 12
+    - 6
+    - 2
+    - 6
+    explanation: $K \cap L$ consists of the common multiples of $4$ and $6$, so $m = 12$. Adding $30\mathbb{Z}$ gives
+      the multiples of $\gcd(30, 12) = 6$. The other way round, $\gcd(30, 4) = 2$, and the common multiples of $2$
+      and $6$ are those of $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Dedekind.lean
+      declaration: Arche.Drills.Items.Dedekind.both_sides
+      scope: 30Z ≤ 6Z and all four equations hold, with K ∩ L = 12Z, H + (K ∩ L) = 6Z, H + K = 2Z and (H + K) ∩ L
+        = 6Z, where sums are sums of sets. The positive generator of a subgroup is unique, so no other numbers are
+        right.
+- name: containment
+  title: What the containment does
+  show: 4
+  note: '*Take a hypothesis away.* The law has only one. Where does the proof stop without it, and what is left?'
+  items:
+  - id: grp.cosets.dedekind-law/fault-any-three
+    marks:
+      purpose: find-the-fault
+      capability: explain
+      about:
+      - grp.cosets.dedekind-law
+      needs: []
+      world: any
+      load: 2
+    form: fault
+    question: Someone shows for *any* three subgroups that $HK \cap L \subseteq H(K \cap L)$. Which is the first line
+      that does not follow?
+    lines:
+    - Let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$.
+    - Then $k = h^{-1}x$.
+    - Both $h^{-1}$ and $x$ lie in $L$, so $k \in L$.
+    - So $k \in K \cap L$, and $x = hk \in H(K \cap L)$.
+    answer: 2
+    explanation: 'Nobody said that $h$ is in $L$. This is where $H \le L$ is needed. Without it the claim is false:
+      take $H$ and $K$ with $HK = G$, let $L$ contain more than $e$, and let $K \cap L = \lbrace e \rbrace$ and $H
+      \cap L = \lbrace e \rbrace$. Then the left side is $L$ and the right side is $H$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Dedekind.lean
+      declaration: Arche.Drills.Items.Dedekind.fault_any_three
+      scope: The first two lines hold for any three subgroups. The third does not follow, since x = hk can lie in
+        L with neither h⁻¹ nor k in L; the last line follows from the third, and H ≤ L repairs the third. For all
+        subgroups as in the explanation the two sides are L and H and the inclusion fails, and such subgroups exist,
+        in the plane.
+  - id: grp.cosets.dedekind-law/always-true
+    marks:
+      purpose: without-the-containment
+      capability: explain
+      about:
+      - grp.cosets.dedekind-law
+      needs:
+      - plane-vectors
+      world: R2
+      load: 2
+    form: choice
+    question: $H$, $K$ and $L$ are any subgroups of a group, with nothing said about $H \le L$. Which of these always
+      holds?
+    options:
+    - $H(K \cap L) \subseteq HK \cap HL$
+    - $H(K \cap L) = HK \cap HL$
+    - $H(K \cap L) \subseteq HK \cap L$
+    answer: 0
+    explanation: 'An element $hk$ with $k \in K \cap L$ is in $HK$ and in $HL$. For the others take three different
+      lines through the origin of the plane, with addition: $H + (K \cap L) = H$, while $(H + K) \cap L = L$ and $(H
+      + K) \cap (H + L)$ is the whole plane.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Dedekind.lean
+      declaration: Arche.Drills.Items.Dedekind.always_true
+      scope: The first inclusion holds for any three subgroups of any group, and the other two statements are refuted.
+        For any three different lines through the origin of the plane the three sets are H, L and the whole plane,
+        as the explanation says, and three such lines exist.
+  - id: grp.cosets.dedekind-law/a-subgroup-above
+    marks:
+      purpose: without-the-containment
+      capability: apply
+      about:
+      - grp.cosets.dedekind-law
+      - grp.cosets.dedekind-intermediate
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: $G = HK$, and $L$ is a subgroup with $H \le L \le G$. Is every element of $L$ a product of an element
+      of $H$ and an element of $K \cap L$?
+    answer: true
+    explanation: By the law $H(K \cap L) = HK \cap L = G \cap L = L$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Dedekind.lean
+      declaration: Arche.Drills.Items.Dedekind.a_subgroup_above
+      scope: For every group with G = HK and every subgroup L containing H, each element of L is a product of an element
+        of H and one of K ∩ L, and H(K ∩ L) = HK ∩ L = L. Nothing is assumed finite.

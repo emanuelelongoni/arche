@@ -1,0 +1,28 @@
+id: x.comb.genfun.push
+kind: problem
+cluster: comb-genfun
+status: draft
+title: A recurrence with a constant push
+gist: A right side is removed by finding one solution that is easy to guess.
+body: |-
+  Find a formula for $a_n$. First look for a solution that does not depend on $n$, without caring about the initial values.
+
+  (a) $a_0=0$, and $a_n=2a_{n-1}+1$ for $n\ge1$.
+
+  (b) $a_0=0$, $a_1=3$, and $a_n=5a_{n-1}-6a_{n-2}+2$ for $n\ge2$.
+
+  (c) For which recurrences $a_n=c\,a_{n-1}+d$ with real numbers $c$ and $d$ is there no constant solution?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.solutions
+  capability: apply
+  reason: The solutions with a right side are one solution plus all homogeneous ones.
+exercises:
+- atom: comb.genfun.solutions
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

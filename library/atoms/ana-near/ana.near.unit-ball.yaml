@@ -1,0 +1,24 @@
+id: ana.near.unit-ball
+kind: statement
+cluster: ana-near
+status: draft
+title: The triangle inequality says that the unit ball is convex
+gist: A length that grows in proportion obeys the triangle inequality exactly when the vectors of length at most
+  one form a convex set.
+body: |-
+  Let $V$ be a vector space over $K=\mathbb R$ or $\mathbb C$. Let $N:V\to[0,\infty)$ be a function with $N(v)=0$ only for $v=0$, and $N(tv)=|t|N(v)$ for all $v\in V$ and $t\in K$. Let $B=\{v\in V:N(v)\le1\}$. A subset $B$ of $V$ is *convex* if with any two of its points $v,w$ it contains all points $(1-s)v+sw$ with $0\le s\le1$.
+
+  (a) $N$ is a norm if and only if $B$ is convex.
+
+  (b) The set $B$ determines $N$. For $v\in V$ the number $N(v)$ is the greatest lower bound of all $r>0$ with $\frac1rv\in B$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: Compare with the three laws of a norm.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Work in a real or complex vector space.

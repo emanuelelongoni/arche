@@ -7,7 +7,7 @@ import { INK, outline } from "../../lib/study/ink";
 import type { Matrix, Space } from "../../lib/study/space";
 import { merge } from "../../lib/study/backup";
 import { blank, newId, save, usePaper, type Pt, type Stroke, type Thing } from "../../lib/study/store";
-import { tools, useTools } from "../../lib/study/tool";
+import { pencilUsed, tools, useTools } from "../../lib/study/tool";
 import { Card } from "./Card";
 import { Finder } from "./Finder";
 import { OBJECTS } from "./objects";
@@ -196,7 +196,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
           return;
         }
       }
-      if (pen && !pencil) tools.set({ pencil: true });
+      if (pen) pencilUsed();
       const moves = board && (tool === "hand" || e.button === 1 || (e.pointerType === "touch" && pencil));
       if (moves) {
         dragging = e.pointerId;

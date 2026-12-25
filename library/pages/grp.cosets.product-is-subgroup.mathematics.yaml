@@ -1,0 +1,66 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: in-s3
+  place: the text
+  claim: In S3 with H = {e, (1 2)} and K = {e, (1 3)}, products read from right to left, HK = {e, (1 2), (1 3), (1
+    3 2)}. It does not contain (1 2 3), the inverse of (1 3 2).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.in_s3
+    scope: For the two subgroups {e, (1 2)} and {e, (1 3)} of S3, the product set is exactly {e, (1 2), (1 3), (1
+      3 2)}, and (1 2 3) is the inverse of (1 3 2) and not in it. Products are read from right to left.
+- id: one-inclusion
+  place: necessary and sufficient
+  claim: For subgroups H and K, HK is a subgroup exactly when KH ⊆ HK, and also exactly when HK ⊆ KH.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.one_inclusion
+    scope: For all subgroups of every group, HK is a subgroup exactly when KH ⊆ HK, and exactly when HK ⊆ KH.
+- id: smallest
+  place: after the proofs
+  claim: Every subgroup that contains H and K contains HK.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.smallest
+    scope: In every group, a subgroup that contains H and K contains the set HK.
+- id: conjugates
+  place: problem
+  claim: If H(gHg⁻¹) = G for a subgroup H and an element g of G, then H = G.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.conjugates
+    scope: For every group, finite or not, every subgroup H and every g, if H(gHg⁻¹) is the whole group, then H is
+      the whole group.
+- id: relations
+  place: neighbours, elsewhere
+  claim: For two equivalence relations R and S on a set, the relation “x R y and y S z for some y” is an equivalence
+    relation exactly when it is the same as the one formed in the other order. For x⁻¹y ∈ H and x⁻¹y ∈ K it is x⁻¹z
+    ∈ HK.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.relations
+    scope: For equivalence relations R and S on any set, the composite is an equivalence relation exactly when it
+      is the same in both orders. In every group x⁻¹y ∈ H and x⁻¹y ∈ K are equivalence relations, and their composite
+      is x⁻¹z ∈ HK.
+- id: respects
+  place: neighbours, special case
+  claim: 'If hK = Kh for each h in H, then HK = KH. The converse is false: in S4 the stabiliser of 4 and the subgroup
+    of the powers of (1 2 3 4) have product S4, and neither condition hK = Kh for all h nor kH = Hk for all k holds.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.respects
+    scope: In every group, hK = Kh for each h in H gives HK = KH. In S4 the stabiliser of 4 and the powers of (1 2
+      3 4) have product S4 in both orders, and neither hK = Kh for all h nor kH = Hk for all k holds.
+- id: subspaces
+  place: neighbours, elsewhere
+  claim: For subspaces U and W the sums u + w form a subspace.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductSubgroup.lean
+    declaration: Arche.Drills.Claims.ProductSubgroup.subspaces
+    scope: For two subspaces of any vector space over any field, the sums u + w form a subspace, and U + W = W + U.

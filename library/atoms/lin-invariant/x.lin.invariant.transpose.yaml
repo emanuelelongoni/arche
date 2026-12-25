@@ -1,0 +1,26 @@
+id: x.lin.invariant.transpose
+kind: problem
+cluster: lin-invariant
+status: draft
+title: Transposing as an operator
+gist: Exchanging rows and columns is itself a linear map, on a space of matrices.
+body: Let $K$ be a field and $n\ge2$. The $n$ by $n$ matrices over $K$ form a vector space $V$ of dimension $n^2$,
+  and $T(X)=X^{\mathsf T}$ is an operator on $V$. Find its eigenvalues and the dimensions of its eigenspaces. Is
+  there a basis of eigenvectors? Compute the trace and the determinant of $T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.multiplicity
+  capability: read
+  reason: Know eigenspaces and when they fill the space.
+exercises:
+- atom: lin.invariant.multiplicity
+  capability: apply
+- atom: lin.volume.scaling
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,71 @@
+id: geo.infinity.duality.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Translate a known theorem on subspaces
+gist: Everything is known for subspaces and their annihilators; only the count of dimensions has to be shifted by
+  1.
+body: |-
+  *The idea*
+
+  A flat is a subspace. So the claim is a theorem on subspaces.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[lin.further.annihilators]] $U\mapsto U^0$ is a bijection from the subspaces of $W$ to those of $W^*$, and it reverses inclusions in both directions. Flats correspond to subspaces.
+
+  *Step 2.* Part (b) holds. We have $\dim U^0=(n+1)-\dim U=(n+1)-(d+1)=n-d$. So $F^\perp$ has the dimension $n-d-1$. For $d=n-1$ this is $0$, and for $d=0$ it is $n-1$.
+
+  *Step 3.* Part (c) holds. By [[geo.infinity.dimension]] the join of $\mathbb P(U)$ and $\mathbb P(U')$ is $\mathbb P(U+U')$, and the intersection is $\mathbb P(U\cap U')$. By [[lin.further.annihilators]] $(U+U')^0=U^0\cap U'^0$ and $(U\cap U')^0=U^0+U'^0$.
+
+  *Step 4.* The last claim follows. Let a theorem hold in all projective spaces of dimension $n$ over $K$. Then it holds in $\mathbb P(W^*)$. By Steps 1 to 3 it is there a statement on the flats $F^\perp$, and it can be read as a statement on the flats $F$ of $\mathbb P(W)$, with the changes described. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.duality
+requires:
+- atom: lin.further.annihilators
+  capability: apply
+  reason: It contains the statement for subspaces.
+- atom: geo.infinity.dimension
+  capability: apply
+  reason: Join and intersection of flats are given by sum and intersection of subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bijection
+- id: s2
+  output: Part (b) holds.
+  title: Dimensions
+- id: s3
+  output: Part (c) holds.
+  title: Join and intersection
+  after:
+  - s1
+- id: s4
+  output: The last claim follows.
+  title: The principle
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The dimension of $W$ is finite.
+  used_in:
+  - s1
+  - s2
+  note: Otherwise not every subspace of the dual space is an annihilator.
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/Duality.lean
+  declaration: Arche.Lessons.First.G1Infinity.Duality.duality
+  scope: 'Parts (a), (b) and (c), for every vector space of finite dimension n+1 over any field, by Steps 1 to 3
+    of the prose, with the properties of annihilators taken as known, as in the prose. The general principle of
+    Step 4, which speaks about all theorems, is not formalised. The theorem two_points_on_line in the same file
+    carries it out for one example: that two lines of a plane meet is applied in the dual plane and gives a line
+    through two points.'

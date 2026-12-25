@@ -1,0 +1,33 @@
+id: lin.nearest.projection
+kind: statement
+cluster: lin-nearest
+status: draft
+title: The nearest point of a subspace of finite dimension
+gist: Subtracting the perpendicular part gives the only nearest point, in a space of any dimension.
+body: |-
+  Let $V$ be an inner product space over $\mathbb R$ or $\mathbb C$, of any dimension. Let $U$ be a subspace of finite dimension with an orthonormal basis $e_1,\ldots,e_k$. For $v\in V$ put
+  $$Pv=\langle v,e_1\rangle e_1+\cdots+\langle v,e_k\rangle e_k.$$
+
+  (a) $Pv$ lies in $U$ and $v-Pv$ lies in $U^\perp$. So $V=U\oplus U^\perp$, and $(U^\perp)^\perp=U$.
+
+  (b) For every $u\in U$ we have $\|v-u\|^2=\|v-Pv\|^2+\|Pv-u\|^2$. So $Pv$ is the only point of $U$ with the least distance from $v$. In particular $Pv$ does not depend on the chosen basis.
+
+  (c) $P$ is linear, $P^2=P$, and $\langle Pv,w\rangle=\langle v,Pw\rangle$ for all $v,w\in V$.
+
+  (d) $\|v\|^2=|\langle v,e_1\rangle|^2+\cdots+|\langle v,e_k\rangle|^2+\|v-Pv\|^2$. So the sum of the squares $|\langle v,e_i\rangle|^2$ is at most $\|v\|^2$.
+
+  The map $P$ is called the *orthogonal projection* onto $U$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Know inner products over the real and the complex numbers.
+- atom: lin.rail.length
+  capability: read
+  reason: Know the length of a vector, which gives the distance.
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Know orthonormal bases and the perpendicular space of a subspace.

@@ -1,8 +1,8 @@
 /* The reader. Tokens and base styles come from design/; this file adds what the pages need. */
 
 :root {
-  --font-display: var(--loaded-serif), "STIX Two Text", Georgia, serif;
-  --font-body: var(--loaded-serif), "STIX Two Text", Georgia, serif;
+  --font-display: var(--loaded-macron), var(--loaded-serif), "STIX Two Text", Georgia, serif;
+  --font-body: var(--loaded-macron), var(--loaded-serif), "STIX Two Text", Georgia, serif;
   --font-mono: var(--loaded-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   /* New here: long reading. */
   --measure: 34rem;
@@ -196,7 +196,7 @@ html {
   display: block;
   font-weight: 400;
   font-style: italic;
-  font-size: 44px;
+  font-size: calc(44px * var(--names, 1));
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
 }
@@ -366,15 +366,6 @@ html {
 .listing__tree + .listing__tree {
   margin-top: 104px;
 }
-.joined {
-  margin-top: 12px;
-}
-.joined h4 {
-  margin: 16px 0 4px;
-  font-size: 16px;
-  font-weight: 500;
-  font-style: italic;
-}
 .listing p {
   margin: 4px 0 14px;
 }
@@ -397,12 +388,6 @@ html {
 }
 .listing a:hover {
   text-decoration: underline;
-}
-.listing details {
-  font-size: 15.5px;
-}
-.listing details li {
-  padding: 3px 0 3px 18px;
 }
 
 summary {
@@ -434,7 +419,7 @@ summary::marker {
     line-height: 1.24;
   }
   .word--tree b {
-    font-size: 25px;
+    font-size: calc(25px * var(--names, 1));
   }
   .word--tree {
     max-width: 176px;
@@ -622,6 +607,7 @@ summary::marker {
   font-size: 0.93em;
 }
 .md-body__table-wrap :is(th, td) {
+  overflow-wrap: normal; /* no word is cut in two: a wide table scrolls */
   padding: 7px 16px 7px 0;
   text-align: left;
   border-bottom: var(--hairline) solid var(--rule-strong);

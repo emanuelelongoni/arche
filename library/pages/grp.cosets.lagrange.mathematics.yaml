@@ -1,0 +1,48 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: free-action
+  place: the third proof and the comparison
+  claim: If a finite group G acts on a finite set X and no element except e fixes any point, then |G| divides |X|.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Actions.lean
+    declaration: Arche.Drills.Claims.Actions.free_action
+    scope: For every action of a finite group G on a finite set X in which only e fixes a point, |G| divides |X|.
+      The empty set is allowed.
+- id: below-six
+  place: problem
+  claim: Every group with fewer than six elements is commutative, and S3 is not.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Lagrange.lean
+    declaration: Arche.Drills.Claims.Lagrange.below_six
+    scope: Every finite group with fewer than six elements is commutative, and S3 has six elements and is not commutative.
+- id: left-right-pairing
+  place: third proof
+  claim: gH ↦ Hg⁻¹ is a well defined bijection from the left to the right cosets of H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.left_right_pairing
+    scope: For every subgroup H of every group, finite or not, aH = bH implies Ha⁻¹ = Hb⁻¹, and gH ↦ Hg⁻¹ is a bijection
+      from the set of left cosets to the set of right cosets.
+- id: hexagon
+  place: the text
+  claim: The symmetry group of a regular hexagon has 12 elements and exactly three subgroups with 6 elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.hexagon
+    scope: The dihedral group with 12 elements has exactly three subgroups with 6 elements (the proof is that of the
+      drill twelve-and-six). The group is Mathlib's DihedralGroup 6; that it is the symmetry group of a regular hexagon
+      is taken as known.
+- id: counts-back
+  place: neighbours
+  claim: If finitely many subsets cover a finite set and their sizes add up to its size, any two of them are disjoint.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Counting.lean
+    declaration: Arche.Drills.Claims.Counting.counts_back
+    scope: If finitely many subsets cover a finite set and their sizes add up to its size, any two with different
+      indices are disjoint. Hence, for every subset S of a finite group G, if the number of different left translates
+      of S times |S| is |G|, then different translates are disjoint. That the hypothesis holds for a subgroup (Lagrange)
+      is not proved here.

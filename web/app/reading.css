@@ -38,16 +38,10 @@
   text-decoration: underline dotted var(--moss);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-  cursor: help;
   transition: background var(--dur-fast);
 }
 .cue__stop {
   display: inline-block; /* so that the dots stop with the phrase */
-}
-.cue__box {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
 }
 .aside {
   font-size: 15.5px;
@@ -84,6 +78,10 @@
 .page .aside .katex-display > .katex {
   text-align: left;
 }
+.aside__lead {
+  color: var(--canopy);
+  font-size: 16.5px;
+}
 @media (min-width: 1000px) {
   .aside {
     float: right;
@@ -92,48 +90,31 @@
     margin: 4px calc(-1 * (var(--aside) + var(--gap))) 26px 0;
     transition: color var(--dur-fast);
   }
-  .cue__box {
+  .aside--after {
     display: none;
   }
   .cue:hover,
-  .cue:has(+ .cue__box + .aside:hover) {
+  .cue:has(+ .aside:hover) {
     background: var(--canopy-tint);
   }
-  .cue:hover + .cue__box + .aside,
+  .cue:hover + .aside,
   .aside:hover {
     color: var(--ink);
   }
 }
 @media (max-width: 999.98px) {
-  .cue {
-    cursor: pointer;
-  }
-  .cue::after {
-    content: "\2009+";
-    color: var(--sage);
-    font-style: normal;
-    font-size: 0.8em;
-    vertical-align: 0.12em;
-  }
-  .cue:has(+ .cue__box:checked)::after {
-    content: "\2009\2212";
-  }
-  .cue:has(+ .cue__box:focus-visible) {
-    outline: 1.5px solid var(--canopy);
-    outline-offset: 2px;
-  }
   .aside {
     display: none;
   }
-  .cue__box:checked + .aside {
+  .aside:is(.aside--after, .aside--teach) {
     display: block;
-    margin: 10px 0 14px;
+    margin: 12px 0 20px;
     padding: 2px 0 2px 16px;
     border-left: 2px solid var(--moss-soft);
     font-size: 16px;
   }
   .aside__fig svg {
-    max-width: 280px;
+    max-width: 256px;
   }
 }
 
@@ -334,9 +315,334 @@
   margin-bottom: 0;
 }
 
+.pause__answer {
+  margin-top: 16px;
+}
+
+/* ── Yes, no, not sure ───────────────────────────────────────────────────────────────────── */
+.bubble {
+  display: inline-flex;
+  gap: 3px;
+  margin-top: 12px;
+  padding: 3px;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background: var(--air-2);
+}
+.bubble button {
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+  min-width: 58px;
+  min-height: 38px;
+  padding: 2px 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  cursor: pointer;
+}
+.bubble button:last-child {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.bubble button:hover:enabled,
+.bubble [aria-pressed="true"] {
+  background: var(--air-3);
+}
+.bubble button:disabled {
+  cursor: default;
+}
+.bubble [data-mark="right"] {
+  color: var(--canopy-deep);
+  background: var(--canopy-tint);
+  box-shadow: inset 0 0 0 1.5px var(--canopy);
+}
+.bubble [data-mark="wrong"] {
+  color: var(--miss);
+}
+
+/* ── A pile of drills ────────────────────────────────────────────────────────────────────── */
+.page > article {
+  isolation: isolate; /* so that the cards behind a pile lie behind it and not behind the page */
+}
+.pile {
+  position: relative;
+  margin: 30px 8px 40px 0;
+  padding: 16px 22px 18px;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+}
+.pile:focus {
+  outline: none;
+}
+.pile::before,
+.pile::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px -5px -5px 5px;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+}
+.pile::after {
+  z-index: -2;
+  inset: 10px -10px -10px 10px;
+}
+.pile:is([data-last], [data-shut])::before,
+.pile:is([data-last], [data-shut])::after {
+  display: none;
+}
+.pile > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+.pile__dots {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+.pile__dots i {
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 1.4px solid var(--canopy);
+  border-radius: 50%;
+}
+.pile__dots [data-done="full"] {
+  background: var(--canopy);
+}
+.pile__dots [data-done="half"] {
+  background: linear-gradient(90deg, var(--canopy) 50%, transparent 50%);
+}
+.pile[data-shut] {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 20px;
+  background: none;
+}
+.pile[data-shut] > header {
+  flex: 1;
+  margin: 0;
+}
+.page .pile__next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+}
+.page .pile[data-shut] .pile__next {
+  margin: 0;
+}
+.drill--wait {
+  min-height: 220px;
+}
+.drill__ask > :last-child,
+.drill__after > :last-child > :last-child {
+  margin-bottom: 0;
+}
+.page .drill__tip {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.page .drill__opts {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.page ol.drill__opts {
+  padding-left: 1.4em;
+}
+.drill__opts li {
+  margin: 0;
+}
+.drill__opts li::marker {
+  color: var(--ink-3);
+}
+.page .drill__opts[data-brief] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page .drill__opts[data-many] {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.drill :is(.drill__opts, .drill__clock) button,
+.drill :is(input, select) {
+  font: inherit;
+  color: inherit;
+  background: var(--air);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.drill__opts button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  text-align: left;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.drill__opts[data-many] button {
+  padding: 8px 5px;
+  text-align: center;
+}
+.drill :is(.drill__opts, .drill__clock) button:hover:enabled {
+  border-color: var(--canopy);
+}
+.drill__opts button[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  border-color: var(--canopy);
+}
+.drill :is(button, input, select):disabled {
+  cursor: default;
+  opacity: 1;
+}
+.drill__opts [data-mark="right"],
+.drill input[data-mark="right"] {
+  box-shadow: 0 0 0 1.5px var(--canopy);
+}
+.drill .drill__opts button[data-mark="wrong"],
+.drill input[data-mark="wrong"] {
+  background: color-mix(in srgb, var(--miss) 7%, var(--air));
+  border-color: var(--miss);
+  color: var(--miss);
+}
+.drill__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 12px;
+}
+.drill__row > span {
+  flex: 1 1 200px;
+}
+.drill__row b {
+  display: block;
+  font-weight: 400;
+}
+.drill__row input {
+  width: 92px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+}
+.drill__row select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 3px 10px;
+}
+.drill__row output {
+  color: var(--canopy-deep);
+}
+.drill__clock {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 14px;
+}
+.drill__clock button {
+  min-height: 42px;
+  padding: 0;
+  cursor: pointer;
+}
+.drill .drill__clock button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.page .drill__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 16px 0 0;
+}
+.pile .btn:disabled {
+  color: var(--ink-4);
+  background: var(--air-3);
+  border-color: transparent;
+  cursor: default;
+}
+.drill__link {
+  font: inherit;
+  font-size: 16.5px;
+  color: var(--ink-3);
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.drill__after {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: var(--hairline) solid var(--rule-strong);
+  font-size: 0.93em;
+}
+.drill__shown {
+  font-size: 14.5px;
+  padding: 2px 11px;
+  border-radius: var(--r-pill);
+  background: var(--air-3);
+}
+.drill__fig {
+  margin: 14px 0;
+}
+.drill__fig svg {
+  display: block;
+  width: 100%;
+  max-width: 256px;
+  height: auto;
+  overflow: visible;
+}
+.drill__hold {
+  white-space: nowrap;
+}
+.check--plain {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.check--plain .drill__link {
+  margin-left: 18px;
+}
+
+/* ── A question to answer in writing, and an answer shown again ──────────────────────────── */
+.write {
+  margin: 38px 0;
+}
+.write > details {
+  margin-top: 10px;
+}
+.recall {
+  margin: 28px 0;
+}
+.recall blockquote {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--moss);
+}
+
 /* ── How the proofs hang together ────────────────────────────────────────────────────────── */
 .page .proofs {
   margin: 52px 0;
+  clear: right; /* it reaches into the margin, so it waits for the notes there */
 }
 .proofs__in {
   position: relative;
@@ -627,5 +933,13 @@
   .check__form .step {
     margin-left: 0;
     margin-right: 0;
+  }
+}
+@media (max-width: 640px) {
+  .pile {
+    padding: 14px 15px 16px;
+  }
+  .drill__clock {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

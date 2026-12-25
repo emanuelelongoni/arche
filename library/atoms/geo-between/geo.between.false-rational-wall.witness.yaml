@@ -1,0 +1,52 @@
+id: geo.between.false-rational-wall.witness
+kind: witness
+cluster: geo-between
+status: draft
+title: The place where the square root of 2 is missing
+gist: On the line of rational numbers a wall is a rational number, and between two sets there may be none.
+body: |-
+  Let $K=X=\mathbb Q$ and
+  $$A=\{x\in\mathbb Q:x<0\text{ or }x^2<2\},\qquad B=\{x\in\mathbb Q:x>0\text{ and }x^2>2\}.$$
+  Both sets are convex and not empty, and they have no common point. Since no rational number has the square $2$, together they are all of $\mathbb Q$.
+
+  An affine function on $\mathbb Q$ that is not constant has exactly one zero $r\in\mathbb Q$. Suppose that this hyperplane $\{r\}$ separates $A$ and $B$. The set $A$ contains all negative numbers. So $A$ lies in $\{x\le r\}$ and $B$ in $\{x\ge r\}$. Since $0\in A$, we have $r\ge0$. Let
+  $$r'=\frac{2r+2}{r+2},\qquad\text{so that}\quad r'-r=\frac{2-r^2}{r+2}\quad\text{and}\quad r'^2-2=\frac{2(r^2-2)}{(r+2)^2}.$$
+  If $r\in A$, then $r^2<2$. So $r'>r$ and $r'^2<2$, and $r'$ is an element of $A$ that is larger than $r$. If $r\in B$, then $r^2>2$. So $r'<r$, $r'>0$ and $r'^2>2$, and $r'$ is an element of $B$ that is smaller than $r$. Both are impossible.
+
+  *Where the argument breaks*
+
+  The proof over $\mathbb R$ takes a common point of infinitely many closed subsets of a sphere, and a least upper bound. Neither need exist over $\mathbb Q$.
+
+  *What is true*
+
+  Over every ordered field the space can still be divided into two convex parts that contain $A$ and $B$, by [[geo.between.partition]]. Over $\mathbb R$ and in finite dimension the border of such a division into two non-empty parts is a hyperplane. By [[geo.between.separation]] there is an affine function $f$, not constant, with $f\le0$ on one part and $f\ge0$ on the other. So the first part contains all points with $f<0$, and the second all points with $f>0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.between.false-rational-wall
+requires:
+- atom: geo.between.sides
+  capability: apply
+  reason: On a line a hyperplane is a single point.
+relations:
+- relation: contrasts-with
+  target: geo.between.partition
+  reason: The two sets fill the whole line, so they are already the two parts that the theorem promises.
+- relation: illuminates
+  target: geo.between.separation
+  reason: It shows that the completeness of the real numbers is needed.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Between/RationalWall.lean
+  declaration: Arche.Lessons.First.G1Between.RationalWall.certificate
+  scope: 'The two sets of rational numbers are convex, not empty, disjoint and fill the line, and no affine function
+    that is not constant has them on its two closed sides. The proof is that of the prose: the function has exactly
+    one zero r, A contains all negative numbers, and r'' = (2r+2)/(r+2) contradicts both cases. That A has no least
+    upper bound is included, and claim_false in the same file is the negation of the claim for all ordered fields
+    and finite dimensions; the comments on the proof over the real numbers and the section on what is true are not
+    formalised here.'

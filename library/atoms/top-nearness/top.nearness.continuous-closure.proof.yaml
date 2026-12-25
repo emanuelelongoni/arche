@@ -1,0 +1,52 @@
+id: top.nearness.continuous-closure.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: Once around the three conditions
+gist: Closed sets are pulled back to closed sets, and this is compared with the smallest closed set around a given
+  one.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f$ is continuous, then $f(\overline A)\subseteq\overline{f(A)}$. The set $f^{-1}(\overline{f(A)})$ is closed by [[top.limits.closed-test]], and it contains $A$. So it contains $\overline A$.
+
+  *Step 2.* Condition (b) implies $\overline{f^{-1}(B)}\subseteq f^{-1}(\overline B)$. Apply (b) to $A=f^{-1}(B)$. Since $f(A)\subseteq B$, we get $f(\overline A)\subseteq\overline{f(A)}\subseteq\overline B$.
+
+  *Step 3.* Condition (c) implies that $f$ is continuous. Let $B$ be a closed subset of $Y$. Then $\overline{f^{-1}(B)}\subseteq f^{-1}(\overline B)=f^{-1}(B)$. So $f^{-1}(B)$ is equal to its closure, and it is closed. By [[top.limits.closed-test]] the map is continuous.
+
+  *Step 4.* For the continuous map $f:\mathbb R\to\mathbb R$ with $f(x)=\frac1{1+x^2}$ the inclusion in (b) is strict for $A=\mathbb R$, and for the constant map with the value $0$ the inclusion in (c) is strict for $B=(0,1)$. The image of $f$ is $(0,1]$, because $y=\frac1{1+x^2}$ has the solution $x=\sqrt{\frac1y-1}$ for $0<y\le1$, and all values lie in this interval. So $f(\overline A)=(0,1]$ and $\overline{f(A)}=[0,1]$. For the constant map $f^{-1}(B)=\varnothing$ and $f^{-1}(\overline B)=\mathbb R$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.continuous-closure
+requires:
+- atom: top.limits.closed-test
+  capability: apply
+  reason: A map is continuous exactly if inverse images of closed sets are closed.
+- atom: top.nearness.touching
+  capability: apply
+  reason: A closure lies in every closed set that contains the given set.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is continuous, then $f(\overline A)\subseteq\overline{f(A)}$.
+  title: Continuity gives (b)
+- id: s2
+  output: Condition (b) implies $\overline{f^{-1}(B)}\subseteq f^{-1}(\overline B)$.
+  title: Images give inverse images
+- id: s3
+  output: Condition (c) implies that $f$ is continuous.
+  title: Inverse images give continuity
+- id: s4
+  output: For the continuous map $f:\mathbb R\to\mathbb R$ with $f(x)=\frac1{1+x^2}$ the inclusion in (b) is strict
+    for $A=\mathbb R$, and for the constant map with the value $0$ the inclusion in (c) is strict for $B=(0,1)$.
+  title: The inclusions can be strict
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ContinuousClosure.lean
+  declaration: Arche.Lessons.First.W4Topology.ContinuousClosure.continuous_closure
+  scope: The equivalence of (a), (b) and (c) by the circle of the prose, and the two strict inclusions for 1/(1+x²)
+    with A = ℝ and for the constant map 0 with B = (0,1). The test with closed sets and the closures of intervals
+    are taken from Mathlib.

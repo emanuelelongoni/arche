@@ -1,0 +1,63 @@
+id: lin.factor.same-loss.proof
+kind: proof
+cluster: lin-factor
+status: draft
+title: Define it on the image and extend it
+gist: On the image the value is forced, and elsewhere it can be zero.
+body: |-
+  *The idea*
+
+  If $S=R\circ T$, then $R$ must send $T(v)$ to $S(v)$. This makes sense if $T(v)=T(v')$ implies $S(v)=S(v')$.
+
+  *The argument*
+
+  *Step 1.* If $S=R\circ T$, then $\ker T\subseteq\ker S$. From $T(v)=0$ follows $S(v)=R(0)=0$.
+
+  *Step 2.* If $\ker T\subseteq\ker S$, then $R_0(T(v))=S(v)$ defines a linear map $R_0\colon\operatorname{im}T\to Z$, and it is the only one with $S=R_0\circ T$. If $T(v)=T(v')$, then $v-v'\in\ker T\subseteq\ker S$, so $S(v)=S(v')$. The map is linear, because $T(v)+rT(v')=T(v+rv')$ is sent to $S(v+rv')=S(v)+rS(v')$.
+
+  *Step 3.* Every linear map $R_0\colon\operatorname{im}T\to Z$ can be extended to a linear map $R\colon Y\to Z$. By [[lin.dimension.complement]] there is a subspace $C$ with $Y=\operatorname{im}T\oplus C$. For any linear $R_1\colon C\to Z$, for example $R_1=0$, the map $R(y+c)=R_0(y)+R_1(c)$ for $y\in\operatorname{im}T$ and $c\in C$ is linear, and $R\circ T=R_0\circ T=S$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.factor.same-loss
+requires:
+- atom: lin.dimension.complement
+  capability: apply
+  reason: Find a complement of the image in $Y$.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: Move the comparison of two images to the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S=R\circ T$, then $\ker T\subseteq\ker S$.
+  title: The kernel must be contained
+- id: s2
+  output: If $\ker T\subseteq\ker S$, then $R_0(T(v))=S(v)$ defines a linear map $R_0\colon\operatorname{im}T\to
+    Z$, and it is the only one with $S=R_0\circ T$.
+  title: The forced part
+- id: s3
+  output: Every linear map $R_0\colon\operatorname{im}T\to Z$ can be extended to a linear map $R\colon Y\to Z$.
+  title: The free part
+  after:
+  - s2
+hypotheses:
+- hypothesis: The scalars form a field.
+  used_in:
+  - s3
+  note: A complement of the image is used.
+- hypothesis: The dimensions are finite.
+  used_in: []
+  note: Not assumed.
+lean:
+  path: lean/Arche/Lessons/First/L1Rank/Factor.lean
+  declaration: Arche.Lessons.First.L1Rank.Factor.same_loss
+  scope: 'The equivalence and the remark on the choice of R, for spaces of any dimension. The steps are those of
+    the prose: the forced map on the image is shown to be well defined, linear and unique, then it is extended by
+    any linear map on a complement; for each complement and each linear map on it there is exactly one R. That a
+    complement exists is taken from Mathlib.'

@@ -1,0 +1,66 @@
+id: geo.affine.determined.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: The same weights in the other space
+gist: Averages must be respected, so there is only one candidate. It is affine because its linear part can be written
+  down.
+body: |-
+  *The idea*
+
+  A point of $X$ is an average of the points of the frame. Its image must be the average of the prescribed points with the same weights.
+
+  *The argument*
+
+  *Step 1.* There is at most one such map, and it is given by the formula. By [[geo.affine.coordinates]] every point is $\lambda_0P_0+\cdots+\lambda_nP_n$ with weights of sum $1$. By [[geo.affine.map-averages]] an affine map with $f(P_i)=Q_i$ sends it to $\lambda_0Q_0+\cdots+\lambda_nQ_n$.
+
+  *Step 2.* There is such a map. The vectors $v_i=P_i-P_0$ with $1\le i\le n$ are a basis of the direction of $X$. Let $L$ be the linear map with $L(v_i)=Q_i-Q_0$. The map $f(P_0+v)=Q_0+L(v)$ is affine, and $f(P_i)=Q_0+(Q_i-Q_0)=Q_i$.
+
+  *Step 3.* Part (b) holds. Since $f(P_0+v)=Q_0+L(v)$, the map $f$ is injective if and only if $L$ is injective, and surjective if and only if $L$ is. The map $L$ sends a basis to the vectors $Q_i-Q_0$. So $L$ is injective if and only if these are linearly independent, that is, if $Q_0,\ldots,Q_n$ are independent. If $L$ is bijective, $Y$ has the dimension $n$. Conversely, if $Y$ has the dimension $n$ and the $n$ vectors $Q_i-Q_0$ are independent, they are a basis, and $L$ is bijective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.determined
+requires:
+- atom: geo.affine.coordinates
+  capability: apply
+  reason: Give every point its weights.
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: An affine map must send an average to the average with the same weights.
+- atom: geo.affine.map
+  capability: apply
+  reason: A linear map and the image of one point give an affine map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is at most one such map, and it is given by the formula.
+  title: At most one map
+- id: s2
+  output: There is such a map.
+  title: The map exists
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Injective and bijective
+  after:
+  - s2
+hypotheses:
+- hypothesis: The points $P_0,\ldots,P_n$ form a frame.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Determined.lean
+  declaration: Arche.Lessons.First.G1Affine.Determined.determined
+  scope: Both parts for a frame of a space of finite dimension n and any n+1 points of a second affine space, which
+    may have infinite dimension. Uniqueness comes from the weights, existence from the linear map given on the basis,
+    and (b) from the linear part, as in the prose; that affine maps respect averages is taken from the certificate
+    of claim m5 of the reading on points without origin.

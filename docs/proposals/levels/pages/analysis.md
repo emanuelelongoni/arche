@@ -4,6 +4,75 @@
 
 A river: one source, the line without gaps; three channels, the derivative, the integral and the complex variable; and a delta where the equations are.
 
+## First words
+
+Distances, limits and linear approximation, from their definitions.
+
+<a id="nearness"></a>
+
+### What does it mean to be near?
+
+It means that a distance is small, and a distance is any function of two points that obeys three laws. From these laws alone one gets limits, continuous maps, and sequences that settle among their own members. A distance on vectors that does not change under shifts and grows in proportion comes from a length. Whether a settling sequence has a limit depends on the space. If limits are missing, they can be added, in essentially one way.
+
+*What belongs here.* A reading belongs if it speaks about distances and norms and uses neither derivatives nor integrals in its theorems. What remains when only the open sets are kept is asked in *Open sets*, and what complete spaces do for equations in *Repeating a step*.
+
+1. **What can be said with distances alone?** 3 atoms.
+   - *Answer:* Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different promises, and each is what one kind of argument needs.
+   - *Opening:* Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The three laws of a distance hold here too.
+   - *Afterwards the reader can* check that a given function of two points is a distance
+   - *Afterwards the reader can* prove that limits are unique and that convergent sequences are Cauchy sequences, in any metric space
+   - *Afterwards the reader can* tell a continuous, a uniformly continuous and a Lipschitz map apart, and test the first two with sequences
+   - *Afterwards the reader can* decide whether two distances on a set have the same limits
+   - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The distance of the opening, for any prime in the place of 2, leads to new numbers.
+   - *For the writer:* What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
+2. **When does a distance come from a length?** 3 atoms.
+   - *Answer:* When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension all lengths give the same limits, and in the space of continuous functions they do not.
+   - *Opening:* Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent. Why can a star not occur as "everything within distance one"?
+   - *Afterwards the reader can* recognise the distances that come from a norm
+   - *Afterwards the reader can* draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
+   - *Afterwards the reader can* compare two norms by constants, and prove that constants exist in finite dimension
+   - *Afterwards the reader can* find two norms on a space of functions that disagree about limits
+   - *Needs* [What can be said with distances alone?](#nearness): Distances, limits, and two distances with the same limits.
+   - *Needs* [What do columns, functions and sequences have in common?](linear.md#adding-scaling): Vector spaces, with functions as vectors.
+   - *Needs* [When does a family give every vector exactly one name?](linear.md#basis): Coordinates with respect to a basis.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points and shifts. A distance belongs to the points, and a length to the shifts.
+   - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): The limits of a space of functions depend on the norm, and with some norms they are missing.
+   - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): If the length comes from an inner product, the nearest point can be calculated.
+   - *Leads to* [What do few points decide?](geometry.md#helly): Convex sets in their own right.
+   - *For the writer:* Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence, [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve. The page uses that it respects sums and multiples, that a larger function has a larger integral, that $\int_0^1x^n\,dx=\frac1{n+1}$, and that a continuous function $f\ge0$ which is not $0$ everywhere has a positive integral. Problem: x.ana.near.hexagon. Picture: the four sets of points at length at most one, drawn into each other.
+3. **What if points come closer and closer, and there is nothing where they should meet?** 4 atoms.
+   - *Answer:* Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Nonempty closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges. Inside a complete space the complete subsets are the closed ones.
+   - *Opening:* Take ramps that rise from 0 to 1, always beginning at the middle of an interval, and make them steeper and steeper. The areas between any two late ramps are as small as one likes. The ramps ought to have a limit, and it has a jump. Among the continuous functions there is nothing where they should meet.
+   - *Afterwards the reader can* decide for familiar spaces whether they are complete
+   - *Afterwards the reader can* pass from Cauchy sequences to shrinking sets and to series, and back
+   - *Afterwards the reader can* choose a subsequence with short steps, and turn it into a series
+   - *Afterwards the reader can* prove in a second way that all norms on a space of finite dimension are equivalent, from the completeness of the scalars alone
+   - *Afterwards the reader can* explain why completeness is not decided by the limits alone
+   - *Needs* [What can be said with distances alone?](#nearness): Cauchy sequences.
+   - *Needs* [When does a distance come from a length?](#nearness): Norms, and the space of continuous functions.
+   - *Needs* [In how many ways can one say it?](#line-gaps): The line is complete, said in several ways.
+   - *Leads to* [Can what is missing be added?](#nearness): If something is missing, one can try to add it.
+   - *Leads to* [When does repeating a step lead to a solution?](#contraction): Completeness gives an equation its solution.
+   - *Leads to* [Why can small sets not fill a complete space?](topology.md#baire): A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
+   - *For the writer:* Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
+4. **Can what is missing be added?** 5 atoms.
+   - *Answer:* Yes. Every metric space lies densely in a complete one, and any two such spaces correspond in exactly one way that fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space passes through it in one way. Sums and multiples extend too, so a normed space becomes a Banach space.
+   - *Opening:* Put the numbers $1,2,3,\ldots$ at the places $1,\frac12,\frac13,\ldots$ and measure distances there. The large numbers crowd together at a place where no number stands. Add one point there, and the space is complete. In what sense is this point forced?
+   - *Afterwards the reader can* build the completion from Cauchy sequences, and from functions
+   - *Afterwards the reader can* extend a uniformly continuous map, and find a continuous one that does not extend
+   - *Afterwards the reader can* prove that two completions are the same from what they do for maps
+   - *Afterwards the reader can* carry the operations of a normed space over to its completion
+   - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Complete spaces and their closed subsets.
+   - *Needs* [What can be said with distances alone?](#nearness): Uniformly continuous maps keep Cauchy sequences.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Another thing known by the maps it receives or gives.
+   - *Helped by* [What is missing between the fractions?](#line-gaps): The rational numbers are the oldest example.
+   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Complete the rational numbers for the distance at a prime.
+   - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
+   - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
+   - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
+
 ## The line and its limits
 
 The source.
@@ -36,7 +105,7 @@ The source.
 2. **What does a closed interval give?** 2 atoms.
    - *Needs, traced:* [In how many ways can one say it?](#line-gaps)
 3. **How bad can a function be?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions?](#line-gaps)
+   - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
 
 <a id="function-limits"></a>
 
@@ -50,13 +119,53 @@ The source.
 
 ### When does repeating a step lead to a solution?
 
-1. **Why has a contraction a fixed point?** 4 atoms.
-2. **How does Newton's method find a root?** 3 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity) · [How well does a polynomial follow a function?](#derivative-first) · [What is a $p$-adic number?](numbers.md#hasse)
-3. **When does a law of change fix the future?** 5 atoms.
-   - *Needs, traced:* [Why has a contraction a fixed point?](#contraction) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why are area and slope inverse to each other?](#riemann-integral)
-4. **How many theorems is one contraction?** *(bridge)* 7 atoms.
+When the step brings any two points closer by one common factor below 1, and nothing is missing from the space. Then there is exactly one point that the step leaves alone, every start leads to it, and one knows how far one still is. The points need not be numbers. For functions the same theorem says that a law of change, if it depends on the place without sudden changes, and a starting point fix what follows, at least for a while.
+
+*What belongs here.* A reading belongs if it solves an equation by repeating a map and proves from distances alone that this must work. Fixed points found by compactness, convexity or topology belong elsewhere.
+
+1. **When does repeating a step lead to a solution?** **Exists:** `dev.ana.contract.banach.repeating-a-step`. 1 atoms.
+   - *Answer:* When one factor $q < 1$ serves for all pairs of points and the space is complete and not empty. The steps shrink like a geometric series, so the walk settles, and completeness gives it a place to settle on. If every two points come closer, but with no common factor, there may be no fixed point.
+   - *Opening:* Halve a number and add 1, again and again. Wherever you begin, you are drawn to 2. Double and subtract 2, and you run away from the solution, though it is again 2.
+   - *Afterwards the reader can* decide whether a map is a contraction, by two points or by an argument for all pairs
+   - *Afterwards the reader can* prove the theorem in two ways, and say where completeness and where the common factor are used
+   - *Afterwards the reader can* bound the error of an approximate solution without knowing how it was found
+   - *Afterwards the reader can* build a step for a given equation
+   - *Leads to* [When does a law of change fix the future?](#contraction): The points become functions, and the step becomes an integral.
+   - *Leads to* [What do fixed points know about the space?](#contraction): One asks whether the hypotheses can be weakened, and what the theorem says about the space.
+2. **What do fixed points know about the space?** 3 atoms.
+   - *Answer:* Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the space is complete. On a compact space it is enough that any two points come closer, because then some point moves least. And it is enough that some power of the map is a contraction.
+   - *Opening:* The map $x + \frac1x$ on the numbers from 1 on brings any two points closer and has no fixed point. On a bounded closed interval no such map can be found. What does the interval have that the half-line lacks?
+   - *Afterwards the reader can* find the point that moves least, and prove that it does not move
+   - *Afterwards the reader can* build a contraction without a fixed point from a Cauchy sequence without a limit
+   - *Afterwards the reader can* pass from a fixed point of a power to one of the map
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem whose hypotheses are examined.
+3. **How does Newton's method find a root?** 3 atoms.
+   - *Answer:* It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at most a constant times the square of the old one, so the number of correct digits roughly doubles. A start that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say which start leads where.
+   - *Opening:* To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is off by less than 0.00001.
+   - *Afterwards the reader can* carry out the method and bound its error
+   - *Afterwards the reader can* tell a step that divides the error from one that squares it
+   - *Afterwards the reader can* find a coordinate in which the method for a quadratic polynomial is squaring
+   - *Afterwards the reader can* lift a simple root from one modulus $p$ to all powers of $p$
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): What a fixed factor gives, so that one sees what squaring the error adds.
+   - *For the writer:* The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such as a square root of 2 modulo powers of 7.
+4. **When does a law of change fix the future?** 6 atoms.
+   - *Answer:* When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one future, for a time that one can name, and two futures part at most exponentially. If the speed is only continuous, there is a future, but there may be many.
+   - *Opening:* Let the speed at the place $x$ be $3x^{2/3}$, and start at 0. One may stay at 0 for ever. One may also stay for a while, for as long as one likes, and then leave.
+   - *Afterwards the reader can* turn a differential equation with a starting value into a fixed point problem
+   - *Afterwards the reader can* check the hypothesis of the theorem, or find where it fails
+   - *Afterwards the reader can* bound how far two solutions can part
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem, used for a space of functions.
+   - *Helped by* [What do fixed points know about the space?](#contraction): A power that contracts is what works for Volterra's equation.
+5. **How many theorems is one contraction?** *(bridge)* 5 atoms.
+   - *Answer:* Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What changes is what a point is and what near means.
+   - *Opening:* To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+   - *Afterwards the reader can* name the space, the distance, the step and the factor in each of the theorems
+   - *Afterwards the reader can* judge whether a new equation can be brought into this form
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
+   - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
+   - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
    - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
+   - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 
 ## The derivative
 
@@ -77,7 +186,7 @@ The first channel.
 ### When can an equation be solved for some of its variables?
 
 1. **What does an invertible derivative give?** 4 atoms.
-   - *Needs, traced:* [Why is no value skipped?](#continuity) · [Why has a contraction a fixed point?](#contraction) · [What are the rules?](#derivative-first)
+   - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [What are the rules?](#derivative-first)
 2. **What is a best point on a surface?** 2 atoms.
    - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [What does an invertible derivative give?](#implicit) · [What does the slope promise?](#optimise)
 
@@ -127,7 +236,7 @@ The second channel.
 1. **What are the three theorems?** 4 atoms.
    - *Needs, traced:* [What is length for a complicated set?](#measure)
 2. **How close is almost everywhere to everywhere?** 4 atoms.
-   - *Needs, traced:* [How bad can a function be?](#continuity) · [In how many ways can one say it?](#line-gaps) · [What is length for a complicated set?](#measure)
+   - *Needs, traced:* [How bad can a function be?](#continuity) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What is length for a complicated set?](#measure)
 3. **May one integrate in either order?** 4 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [What does convexity give for nothing?](#inequalities-ana) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
 
@@ -163,9 +272,8 @@ The third channel.
    - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [What does a circle know about its inside?](#holomorphic)
 2. **How does an integral count zeros?** 3 atoms.
    - *Needs, traced:* [Why is no value skipped?](#continuity) · [How rigid is such a function?](#holomorphic) · [What happens near a hole?](#residues)
-3. **Which definite integrals fall to residues?** *(tangent)* 2 atoms.
+3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
-   - *Missing, example:* Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers. The reading exists to teach a method and has no worked cases.
 
 <a id="continuation"></a>
 
@@ -178,8 +286,8 @@ The third channel.
    - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series) · [What are the three theorems?](#limit-integral) · [How is a sum compared with an integral?](#riemann-integral) · [What can be calculated?](#riemann-integral)
 4. **Can a holomorphic function be imitated by polynomials?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What does complex differentiability say about directions?](#holomorphic) · [What happens near a hole?](#residues)
-5. **When do two paths continue a function to the same value?** 0 atoms.
-   - *Missing, statement:* The monodromy theorem for analytic continuation along paths. The word "continued" in the question has no theorem.
+5. **When do two paths continue a function to the same value?** 1 atoms.
+   - *Needs, traced:* [How rigid is such a function?](#holomorphic) · [Why do loops form a group?](topology.md#loops-first)
 
 <a id="conformal"></a>
 
@@ -206,8 +314,8 @@ The third channel.
    - *Needs, traced:* [What do small averages say?](#averages) · [Are there enough continuous linear measurements?](#banach) · [What does convergence of laws mean?](probability.md#bell) · [What do functions with given zeros and poles look like?](#continuation) · [What can be built from waves?](#fourier-series) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How many zeros can a bounded function have?](#zeros)
 3. **What do boundary values allow?** *(tangent)* 7 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [What do functions with given zeros and poles look like?](#continuation) · [How rigid is such a function?](#holomorphic) · [How does a function in the disc factor?](#zeros) · [How many zeros can a bounded function have?](#zeros)
-4. **How much of an entire function do its zeros and its growth decide?** 0 atoms.
-   - *Missing, statement:* Hadamard's factorisation of entire functions of finite order. Needed for the zeta function and for the sine; the library has Weierstrass products only.
+4. **How much of an entire function do its zeros and its growth decide?** 1 atoms.
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [How many zeros can a bounded function have?](#zeros)
 
 <a id="several-complex"></a>
 
@@ -252,8 +360,8 @@ Taking a function apart into frequencies.
    - *Needs, traced:* [What do small averages say?](#averages) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What are the three theorems?](#limit-integral)
 3. **What if most frequencies are missing?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does smoothness do to coefficients?](#fourier-series)
-4. **Does the series converge at almost every point?** 0 atoms.
-   - *Missing, statement:* Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved). The question's answer in the mean; the Hilbert transform is held.
+4. **Does the series converge at almost every point?** 4 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What are the three theorems?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 
 <a id="fourier-transform"></a>
 
@@ -295,8 +403,8 @@ Taking a function apart into frequencies.
    - *Needs, traced:* [What do small averages say?](#averages) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [How does one operator bound follow from two others?](#multipliers)
 3. **How are bilinear forms bounded?** *(tangent)* 6 atoms.
    - *Needs, traced:* [How is a product of sums bounded?](#inequalities-ana) · [What does convexity give for nothing?](#inequalities-ana) · [May one integrate in either order?](#limit-integral) · [What does a determinant do to volume?](#measure) · [How does one operator bound follow from two others?](#multipliers)
-4. **How rough may a multiplier be?** 0 atoms.
-   - *Missing, statement:* The multiplier theorem of Mikhlin and Hörmander. The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition.
+4. **How rough may a multiplier be?** 4 atoms.
+   - *Needs, traced:* [How does one operator bound follow from two others?](#multipliers) · [What does the simplest singular integral do?](#multipliers)
 
 <a id="oscillation"></a>
 
@@ -306,8 +414,8 @@ Taking a function apart into frequencies.
    - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
 2. **How large are the coefficients of a large power?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
-3. **Can a Fourier transform be restricted to a sphere?** 0 atoms.
-   - *Missing, statement:* The restriction theorem of Stein and Tomas for the circle or sphere. The atlas's question about curvature; oscillating integrals prepare it.
+3. **Can a Fourier transform be restricted to a sphere?** 3 atoms.
+   - *Needs, traced:* [How is a function recovered from its transform?](#fourier-transform) · [How does one operator bound follow from two others?](#multipliers) · [What remains when everything else cancels?](#oscillation)
 
 ## Infinitely many dimensions
 
@@ -330,7 +438,7 @@ Linear algebra with limits.
 ### Which operators on a Hilbert space have enough eigenvectors?
 
 1. **Which operators are almost finite?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [How is the shadow of a vector computed?](linear.md#nearest)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
 2. **What can be known about an operator by counting solutions?** 5 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [What does an invertible derivative give?](#implicit)
 3. **What does the index count?** *(tangent)* 6 atoms.
@@ -374,9 +482,8 @@ The delta: differential equations and best functions.
    - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [Why do the coefficients determine the function?](#fourier-series) · [Why is uniform convergence the right notion?](#function-limits) · [What are the three theorems?](#limit-integral) · [What can be calculated?](#riemann-integral)
 3. **How does a string sound?** 3 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [Why are area and slope inverse to each other?](#riemann-integral)
-4. **When does a smooth solution stop being smooth?** 1 atoms.
-   - *Needs, traced:* [What does an invertible derivative give?](#implicit)
-   - *Missing, statement:* Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed. The last reading ends at the breaking and cannot go on.
+4. **When does a smooth solution stop being smooth?** 6 atoms.
+   - *Needs, traced:* [May one integrate in either order?](#limit-integral)
 5. **What does a charge want?** *(tangent)* 7 atoms.
    - *Needs, traced:* [What does the boundary know about the inside?](#heat-wave)
 
@@ -390,10 +497,9 @@ The delta: differential equations and best functions.
 3. **What is a weak derivative worth?** 4 atoms.
    - *Needs, traced:* [What is a distribution?](#distributions) · [How is a product of sums bounded?](#inequalities-ana) · [Why the ball?](geometry.md#isoperimetric)
 4. **When does a weak solution exist?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why has a contraction a fixed point?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
-5. **Why are some solutions smoother than anyone asked?** 2 atoms.
-   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
-   - *Missing, statement:* Interior regularity for weak solutions of the Laplace equation with a source in $H^k$. The last reading has the harmonic case only.
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [When does repeating a step lead to a solution?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
+5. **Why are some solutions smoother than anyone asked?** 4 atoms.
+   - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
 
 <a id="evolution"></a>
 
@@ -444,4 +550,4 @@ The delta: differential equations and best functions.
 2. **What do moments determine?** 3 atoms.
    - *Needs, traced:* [What does convergence of laws mean?](probability.md#bell) · [Can polynomials imitate every function?](#function-limits) · [How does orthogonality make a recursion?](#orthogonal-polys) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **Where should one sample a function?** *(tangent)* 5 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)

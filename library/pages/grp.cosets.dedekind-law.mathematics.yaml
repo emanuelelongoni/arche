@@ -1,0 +1,62 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: three-lines
+  place: the text and the neighbours
+  claim: For three different lines H, K, L through the origin of the plane, H + (K ∩ L) = H, (H + K) ∩ L = L, H +
+    K is the whole plane, and H is not L.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.three_lines
+    scope: Proved for any three different one-dimensional subspaces of the real plane, together with K ∩ L = 0. Three
+      such lines exist.
+- id: twenty-six-four
+  place: the text
+  claim: 6Z ∩ 4Z = 12Z, 20Z + 12Z = 4Z, 20Z + 6Z = 2Z, and 2Z ∩ 4Z = 4Z.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.twenty_six_four
+    scope: All four equations, with sums as sums of sets, and besides 20Z ≤ 4Z.
+- id: any-subsets
+  place: the proof
+  claim: If L is a subgroup of G, H any subset of L and K any subset of G, then H(K ∩ L) = HK ∩ L.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.any_subsets
+    scope: Proved for every group, every subgroup L, every subset H of L and every subset K. H and K may be empty
+      or infinite.
+- id: l-must-be-a-subgroup
+  place: the table
+  claim: In Z with H = {1}, K = {0, 1} and L = {1, 2}, H + (K ∩ L) = {2} and (H + K) ∩ L = {1, 2}.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.l_must_be_a_subgroup
+    scope: Both sides are computed, they differ, and H ⊆ L.
+- id: cancel
+  place: what it is for
+  claim: If H ≤ L, H ∩ K = L ∩ K and HK = LK for subgroups, then H = L.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.cancel
+    scope: Proved for subgroups of any group, finite or not, with HK = LK as an equation between sets.
+- id: one-inclusion-always
+  place: neighbours, easily confused
+  claim: H(K ∩ L) ⊆ HK ∩ HL for any three subgroups, and HL = L when H ≤ L.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.one_inclusion_always
+    scope: The inclusion for any three subgroups of any group, and HL = L whenever H ≤ L.
+- id: subspaces
+  place: neighbours, elsewhere
+  claim: For submodules U ⊆ W and V of a module, U + (V ∩ W) = (U + V) ∩ W. The same holds for ideals of a commutative
+    ring.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Dedekind.lean
+    declaration: Arche.Drills.Claims.Dedekind.subspaces
+    scope: Proved for submodules of a module over any ring, which includes subspaces, and for ideals of a commutative
+      ring, each both for the sum of sets and for the sum as a submodule or ideal.

@@ -1,0 +1,75 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: round-table
+  place: '"In one case"'
+  claim: Call two of the 24 seatings of four people on chairs numbered 0 to 3 alike when a rotation of the chairs
+    carries one to the other. Every class has 4 elements, and there are 6 classes.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Counting.lean
+    declaration: Arche.Drills.Claims.Counting.round_table
+    scope: There are 24 seatings of four people on four numbered chairs. Being alike by a rotation of the chairs is
+      an equivalence relation, each class has 4 elements, and there are 6 classes.
+- id: three-pairs
+  place: '"Find the map"'
+  claim: The map that sends an ordering of six people to the split {first two, next two, last two} has 48 orderings
+    over each split that it reaches, it reaches every split of the six into three pairs, and there are 15 of them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Counting.lean
+    declaration: Arche.Drills.Claims.Counting.three_pairs
+    scope: The map from the 720 orderings of six people to {first two, next two, last two} reaches exactly the sets
+      of three disjoint pairs, there are 15 of these, and the fibre over each has 48 = 2³·3! orderings. The 15 are
+      listed by computation, and 48 follows because renaming the people carries fibres onto each other. The page's
+      own count of a fibre, by exchanges within pairs and of pairs, is not formalised.
+- id: necklaces
+  place: problem
+  claim: Of the 16 strings of four beads in two colours, taken up to rotation, there are 6 classes, of sizes 1, 1,
+    2, 4, 4, 4. The four rotations leave 16, 2, 4 and 2 strings alone, and a quarter of the sum is 6.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Counting.lean
+    declaration: Arche.Drills.Claims.Counting.necklaces
+    scope: Of the 16 strings of four beads in two colours there are 6 classes under rotation, with 1, 1, 2, 4, 4 and
+      4 elements. The rotations by 0, 1, 2 and 3 places leave 16, 2, 4 and 2 strings alone, and the sum is 4·6. All
+      by computation. The general reason given in the solution, by weights, is not formalised.
+- id: infinite-fibres
+  place: the text
+  claim: 'If every non-empty fibre of f : X → Y is in bijection with F, there is a bijection X → f(X) × F whose first
+    coordinate is f.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.infinite_fibres
+    scope: For every map f from X to Y, finite or not, whose non-empty fibres are each in bijection with F, there
+      is a bijection from X to f(X) × F whose first coordinate is f. It uses the axiom of choice to choose a bijection
+      for each fibre, as the page does.
+- id: image-and-kernel
+  place: neighbours
+  claim: For a homomorphism f from a finite group G, |G| = |ker f| · |f(G)|.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.image_and_kernel
+    scope: For every homomorphism f from a finite group to any group, each non-empty fibre has |ker f| elements, and
+      |G| = |ker f| · |f(G)|, by counting the fibres.
+- id: subsets
+  place: the text
+  claim: For 0 ≤ k ≤ n, the map from the orderings of n things to the set of the first k has k!(n−k)! orderings over
+    each set of k things.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.subsets
+    scope: 'For every set of n things and every k ≤ n: the first k things of an ordering form a set with k elements,
+      and exactly k!(n − k)! orderings give each set with k elements. The resulting number of subsets is not stated.'
+- id: product-map
+  place: table and neighbours
+  claim: For subgroups H, K of a group, the fibre of (h, k) ↦ hk over ab consists of the pairs (ax, x⁻¹b) with x in
+    H ∩ K. The map is a homomorphism exactly when every element of H commutes with every element of K.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.product_map
+    scope: For any subgroups H, K of any group, the fibre over ab consists exactly of these pairs, and x ↦ (ax, x⁻¹b)
+      is a bijection from H ∩ K to it. The map is a homomorphism exactly when every element of H commutes with every
+      element of K. The formula |HK| · |H ∩ K| = |H| · |K| is not stated.

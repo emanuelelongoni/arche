@@ -1,0 +1,28 @@
+id: ring.points.continuous
+kind: statement
+cluster: ring-points
+status: draft
+title: The points of an interval are the maximal ideals of its continuous functions
+gist: From the ring of continuous functions on a closed interval one can recover the points, because the interval
+  is compact.
+body: |-
+  Let $a\le b$ be real numbers, and let $C$ be the ring of all continuous functions $[a,b]\to\mathbb R$, with sums and products taken value by value. For $x\in[a,b]$ let $M_x=\{f\in C:f(x)=0\}$.
+
+  (a) If finitely or infinitely many functions in $C$ have no common zero, then finitely many of them, $f_1,\ldots,f_n$, already have none, and there are $g_1,\ldots,g_n\in C$ with $g_1f_1+\cdots+g_nf_n=1$.
+
+  (b) $x\mapsto M_x$ is a bijection from $[a,b]$ to the set of maximal ideals of $C$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: state
+  reason: Know maximal ideals.
+- atom: ana.line.heine-borel
+  capability: read
+  reason: From a cover of a closed interval by open sets finitely many suffice.
+relations:
+- relation: same-idea-as
+  target: ring.points.finite-functions
+  reason: Compactness takes the place of finiteness.

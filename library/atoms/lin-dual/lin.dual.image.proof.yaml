@@ -1,0 +1,69 @@
+id: lin.dual.image.proof
+kind: proof
+cluster: lin-dual
+status: draft
+title: Carry a functional over to the image and extend it
+gist: A functional that ignores the kernel is a functional on the image, and functionals on subspaces can be extended.
+body: |-
+  *The idea*
+
+  A functional $f$ on $V$ is $g\circ T$ if $f(v)$ depends on $T(v)$ only. That is the case exactly if $f$ is zero on $\ker T$.
+
+  *The argument*
+
+  *Step 1.* We have $\operatorname{im}T^*=(\ker T)^0$. If $f=g\circ T$, then $f(v)=g(0)=0$ for $v\in\ker T$. Conversely let $f$ be zero on $\ker T$. By [[lin.factor.same-loss]] there is a linear map $g\colon Y\to K$ with $f=g\circ T$.
+
+  *Step 2.* The map $T^*$ is surjective if and only if $T$ is injective. By the first step $T^*$ is surjective exactly if every functional on $V$ is zero on $\ker T$. By [[lin.dual.separate]] this means $\ker T=\{0\}$, that is, $T$ is injective [[lin.spaces.kernel-image]].
+
+  *Step 3.* The map $T^*$ is injective if and only if $T$ is surjective. By [[lin.maps.dual-kernel]] $\ker T^*=(\operatorname{im}T)^0$. If $T$ is surjective, this is $\{0\}$. If $T$ is not surjective, then by [[lin.dual.separate]] there is a functional $g\ne0$ that is zero on $\operatorname{im}T$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.dual.image
+requires:
+- atom: lin.factor.same-loss
+  capability: apply
+  reason: Write a functional that is zero on $\ker T$ as a composite with $T$.
+- atom: lin.maps.dual-kernel
+  capability: apply
+  reason: Describe the kernel of $T^*$ by the image of $T$.
+- atom: lin.dual.separate
+  capability: apply
+  reason: Conclude that a subspace is everything if only the zero functional vanishes on it, and that it is zero
+    if all functionals vanish on it.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: Recognise injective maps by their kernels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\operatorname{im}T^*=(\ker T)^0$.
+  title: The image of the dual map
+- id: s2
+  output: The map $T^*$ is surjective if and only if $T$ is injective.
+  title: When the dual map is surjective
+  after:
+  - s1
+- id: s3
+  output: The map $T^*$ is injective if and only if $T$ is surjective.
+  title: When the dual map is injective
+hypotheses:
+- hypothesis: $T$ is linear.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The dimensions are finite.
+  used_in: []
+  note: Not assumed. Bases of infinite spaces are used through the cited statements.
+lean:
+  path: lean/Arche/Lessons/First/L1Dual/DualMaps.lean
+  declaration: Arche.Lessons.First.L1Dual.DualMaps.image
+  scope: Parts (a), (b) and (c) for any linear map, in any dimension, with the dual map given by g ↦ g ∘ T. The
+    steps are those of the prose; the cited kernel of the dual map is taken from Mathlib, and Mathlib's theorems
+    on its image are not used.

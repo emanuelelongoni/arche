@@ -2,6 +2,8 @@ id: lin.rail.next
 kind: statement
 cluster: rail
 status: draft
+title: One step of the procedure of Gram and Schmidt
+gist: Subtract from the next vector its parts along the orthogonal vectors found so far.
 body: |-
   Let $V$ be an inner product space over $K = \mathbb{R}$ or $\mathbb{C}$, with $\langle x, y \rangle$ linear in $x$. Let $k \ge 0$ and let $v_1, \dots, v_{k+1} \in V$. Suppose that $u_1, \dots, u_k$ are nonzero, that $\langle u_i, u_j \rangle = 0$ for $i \ne j$, and that
   $$\operatorname{span}(u_1, \dots, u_k) = \operatorname{span}(v_1, \dots, v_k).$$
@@ -40,5 +42,5 @@ requires:
 relations:
 - relation: illuminates
   target: lin.rail.coefficient
-  reason: With k = 1 the sum has one term, whose coefficient is the one that atom finds by requiring an
-    orthogonal residual. That atom also shows that no other coefficient works, which is not repeated here.
+  reason: With k = 1 the sum has one term, whose coefficient is the one that atom finds by requiring an orthogonal
+    residual. That atom also shows that no other coefficient works, which is not repeated here.

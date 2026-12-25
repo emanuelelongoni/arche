@@ -1,0 +1,47 @@
+id: ana.near.eg-three-lengths
+kind: example
+cluster: ana-near
+status: draft
+title: Four ways to measure a step in the plane
+gist: The sum, the root of the squares, the larger entry and a fourth formula, seen through the points at length
+  at most one.
+body: |-
+  For $v=(x,y)\in\mathbb R^2$ consider
+  $$\|v\|_1=|x|+|y|,\quad\|v\|_2=\sqrt{x^2+y^2},\quad\|v\|_\infty=\max(|x|,|y|),\quad N(v)=\bigl(\sqrt{|x|}+\sqrt{|y|}\bigr)^2.$$
+  Each is $0$ only for $v=0$, and each is multiplied by $|t|$ if $v$ is multiplied by $t$.
+
+  *Three norms*
+
+  The first three are norms. For $v=(3,4)$ they give $7$, $5$ and $4$. The unit balls are a square standing on a corner with the corners $(\pm1,0),(0,\pm1)$, the round disc, and the square with the corners $(\pm1,\pm1)$. Each lies inside the next, because
+  $$\|v\|_\infty\le\|v\|_2\le\|v\|_1\le2\|v\|_\infty.$$
+  So the three are equivalent, and they have the same convergent sequences.
+
+  *One that is no norm*
+
+  The fourth is not a norm. We have $N(1,0)=N(0,1)=1$, but $N(1,1)=(1+1)^2=4>1+1$. The points with $N(v)\le1$ form a star with four points at $(\pm1,0)$ and $(0,\pm1)$ and sides that bend inwards. The middle $(\frac12,\frac12)$ of $(1,0)$ and $(0,1)$ has $N=2$ and is not in the star. A detour would be shorter than the straight way.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: apply
+  reason: Decide which of the formulas obey the three laws.
+relations:
+- relation: illuminates
+  target: ana.near.unit-ball
+  reason: Three unit balls are convex and the fourth is not.
+parts:
+- id: three-norms
+  title: Three norms
+- id: one-that-is-no-norm
+  title: One that is no norm
+lean:
+  path: lean/Arche/Lessons/First/W5Near/UnitBall.lean
+  declaration: Arche.Lessons.First.W5Near.UnitBall.fourLengths
+  scope: 'The three norms and their values at (3,4), the unit balls (the two squares as convex hulls of their corners,
+    the disc by its equation), the chain of inequalities, the inclusions, the equivalence and the common convergent
+    sequences. For the fourth formula: the first two laws, the four values, that it is no norm, that its ball is
+    not convex and does not contain (1/2,1/2), and that strictly between two points of one side of the star the
+    value exceeds 1. That last claim is proved in the first quadrant, together with the symmetry in both axes. The
+    picture itself is not formalised.'

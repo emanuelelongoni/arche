@@ -1,0 +1,40 @@
+id: top.nearness.false-specialisation.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: Two topologies on the real numbers
+gist: In every space in which points are closed the preorder says only that points are equal.
+body: |-
+  On $\mathbb R$ take the usual topology and the discrete topology. In both, for $x\ne y$, there is an open set that contains $x$ and not $y$. So in both $x\preceq y$ holds only for $x=y$. But $\{0\}$ is open only in the discrete topology.
+
+  *Where the argument breaks*
+
+  One would like to argue that the preorder gives the smallest open set around each point, and that these sets give all others. In a finite space each point $x$ has indeed a smallest open set, the set of all $y$ with $x\preceq y$. In the real line the intersection of all open sets around $0$ is $\{0\}$, and it is not open. The open sets around $0$ say more together than their intersection does.
+
+  *What is true*
+
+  Two topologies on $X$ with the same specialisation preorder are equal if in both of them the intersection of every family of open sets is open. If $X$ is finite, every topology on $X$ has this property.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-specialisation
+requires:
+- atom: top.nearness.false-specialisation
+  capability: read
+  reason: Find two topologies that the comparison of points cannot distinguish.
+- atom: top.nearness.preorders
+  capability: read
+  reason: The relation is read from closures of single points.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Preorders.lean
+  declaration: Arche.Lessons.First.W4Topology.Preorders.false_specialisation
+  scope: 'The usual and the discrete topology on the real line both have equality as specialisation preorder, and
+    {0} is open only in the discrete one, so the claim is refuted. Also proved: the usual open sets around 0 intersect
+    in {0}, smallest open sets exist in finite spaces, and two topologies with the same preorder are equal if the
+    set is finite or if both are closed under all intersections.'

@@ -383,7 +383,7 @@ integer-matrices/what-integer-matrices-determinant-one:
   trees/what-product-over-common-subgroup: grp.free.psl2z-cyclic-factor-map-injective uses grp.free.free-product-normal-form, and 1 more
 integer-matrices/when-two-matrices-play-ping:
   free/what-word-cannot-shortened: grp.free.ping-pong uses grp.free.reduced-words, and 1 more
-  free/which-maps-free-group-allow: grp.free.ping-pong uses grp.free.universal-property, and 1 more
+  free/which-maps-free-group-allow: grp.free.ping-pong uses grp.free.basis-criterion, and 1 more
   homs/kernels: grp.free.ping-pong uses grp.homs.injective-iff-trivial-kernel, and 2 more
 simplicity/what-action-with-good-stabiliser:
   blocks/what-block-know-about-stabiliser: grp.linear.a5-by-iwasawa uses grp.linear.two-transitive-action-is-primitive, and 1 more
@@ -411,26 +411,6 @@ simplicity/which-simple-groups-not-any:
   fusion/when-normal-complement-at-prime: grp.small-simple.mathieu-simple uses grp.extensions.burnside-normal-complement
   multiply/what-two-fold-transitivity-force: grp.small-simple.extension uses grp.permutations.k-transitive-by-stabilisers
   sylow/normaliser: grp.small-simple.mathieu-simple uses grp.sylow.frattini-argument
-free/which-maps-free-group-allow:
-  free/what-word-cannot-shortened: grp.free.homs-from-a-free-group uses grp.free.reduced-words-form-a-group, and 1 more
-  homs/dividing-out-the-kernel: grp.free.every-group-a-quotient uses grp.homs.first-isomorphism, and 2 more
-  homs/out-of-cyclic: grp.free.free-group-unique uses grp.homs.determined-on-generators, and 2 more
-  subgroups/generate: grp.free.free-group-needs-rank-generators uses grp.foundations.generated-by-commuting, and 3 more
-free/what-subgroups-look-like-as:
-  free/how-one-tell-rank-free: grp.free.basis-from-spanning-tree uses grp.free.rank, and 1 more
-  free/what-word-cannot-shortened: grp.free.basis-from-spanning-tree uses grp.free.reduced-words, and 2 more
-  trees/which-groups-act-freely-on: grp.free.schreier-generators-form-a-basis uses grp.free.free-action-implies-free, and 1 more
-free/when-two-free-generators-appear:
-  free/what-word-cannot-shortened: grp.free.ping-pong uses grp.free.reduced-words, and 1 more
-  free/which-maps-free-group-allow: grp.free.ping-pong uses grp.free.universal-property, and 1 more
-  homs/kernels: grp.free.ping-pong uses grp.homs.injective-iff-trivial-kernel, and 1 more
-free/what-commutes-with-word:
-  free/how-one-tell-rank-free: grp.free.abelian-normal-subgroups-trivial uses grp.free.free-group-small-rank, and 3 more
-  free/what-word-cannot-shortened: grp.free.commuting-elements uses grp.free.reduced-words-form-a-group, and 2 more
-free/how-one-tell-rank-free:
-  free/what-word-cannot-shortened: grp.free.free-group-rank-one-and-nonabelianness uses grp.free.reduced-words-form-a-group, and 2 more
-  free/which-maps-free-group-allow: grp.free.free-group-rank-one-and-nonabelianness uses grp.free.free-group-unique, and 3 more
-  subgroups/generate: grp.free.fg-chain-criterion uses grp.foundations.generated-subgroup, and 2 more
 folding/how-graph-folded-until-tells:
   free/what-subgroups-look-like-as: grp.free.core-graph uses grp.free.basis-from-spanning-tree, and 1 more
 folding/how-large-intersection:
@@ -438,12 +418,13 @@ folding/how-large-intersection:
   free/what-subgroups-look-like-as: grp.free.finite-index-completion uses grp.free.basis-from-spanning-tree, and 2 more
   homs/kernels: grp.free.fg-subgroup-not-fg uses grp.homs.kernel-normal, and 1 more
 folding/how-subgroup-finite-index-counted:
-  coset-actions/every-transitive-action: grp.free.finitely-many-subgroups-of-index-n uses grp.actions.coset-action, and 1 more
+  coset-actions/every-transitive-action: grp.free.finitely-many-subgroups-of-index-n uses grp.actions.coset-action
   fibres/equal-cosets: grp.free.finitely-many-subgroups-of-index-n uses grp.cosets.coset-equality
   fixed-points/congruence: grp.free.finitely-many-subgroups-of-index-n uses grp.actions.orbit-stabiliser-index
   folding/how-graph-folded-until-tells: grp.free.counting-finite-index-subgroups uses grp.free.coset-graph-properties
-  folding/how-large-intersection: grp.free.residually-finite uses grp.free.finite-index-completion
-  homs/dividing-out-the-kernel: grp.free.normal-subgroups-by-quotient uses grp.homs.first-isomorphism, and 1 more
+  free/what-word-cannot-shortened: grp.free.residually-finite uses grp.free.reduced-words-form-a-group
+  free/which-maps-free-group-allow: grp.free.residually-finite uses grp.free.universal-property
+  homs/dividing-out-the-kernel: grp.free.normal-subgroups-by-quotient uses grp.homs.first-isomorphism
   homs/out-of-cyclic: grp.free.finitely-many-subgroups-of-index-n uses grp.homs.determined-on-generators, and 1 more
   index/multiply-and-meet: grp.free.finitely-many-subgroups-of-index-n uses grp.cosets.poincare-several-subgroups
   subgroups/generate: grp.free.finitely-many-subgroups-of-index-n uses grp.foundations.generated-subgroup, and 1 more
@@ -488,8 +469,10 @@ burnside/how-short-list-relations-leave:
   free/how-one-tell-rank-free: grp.free.positive-deficiency-infinite uses grp.free.q-not-finitely-generated
   p-groups/what-maximal-subgroups-p-group: grp.presentations.relations uses grp.pgroups.burnside-basis
   presentations/what-largest-group-obeys-given: grp.free.positive-deficiency-infinite uses grp.free.presentation-is-largest-model
+undecidable-words/when-finite-quotients-decide-equality:
+  free/which-maps-free-group-allow: grp.free.hopfian uses grp.free.homs-from-a-free-group, and 1 more
 trees/which-groups-act-freely-on:
-  free/what-word-cannot-shortened: grp.free.free-group-acts-freely-on-its-tree uses grp.free.reduced-words, and 1 more
+  free/what-word-cannot-shortened: grp.free.axis-of-a-cyclically-reduced-word uses grp.free.reduced-product-length, and 2 more
 trees/what-product-over-common-subgroup:
   subgroups/generate: grp.free.free-product-reduced-sequence-universal-property uses grp.foundations.check-on-generators, and 1 more
 trees/what-if-group-glued-itself:
@@ -513,6 +496,7 @@ negative/what-single-elements:
   negative/how-word-problem-solved-at: grp.hyperbolic.free-subgroups uses grp.hyperbolic.cone-types
   negative/why-all-triangles-thin: grp.hyperbolic.centralisers uses grp.hyperbolic.chains, and 1 more
 negative/what-at-infinity:
+  free/what-word-cannot-shortened: grp.hyperbolic.free uses grp.free.reduced-product-length
   hyperbolic/what-hyperbolic-plane-look-like: grp.hyperbolic.plane uses geo.hyperbolic.geodesics
 amenable/which-groups-allow-mean:
   amenable/how-can-ball-cut-into: grp.amenable.means uses grp.amenable.equidecomposable

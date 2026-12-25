@@ -263,3 +263,4 @@ import Arche.Drills.Items.ManyEarlyStages
 import Arche.Drills.Items.NoFirstTerm
 import Arche.Drills.Items.BoatInThePainting
 import Arche.Drills.Items.HaveWeFoundAll
+import Arche.Drills.Items.WhenIIsAdmitted

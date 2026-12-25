@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the centraliser theorem: such a map is determined by the image of $e$.**
+  **Proof of the centraliser theorem: such a map is determined by the image of $e$.**
 
   *Idea.* If $\sigma$ commutes with every left translation then $\sigma(g) = \sigma(\lambda(g)e) = \lambda(g)\sigma(e) = g\,\sigma(e)$: $\sigma$ is right multiplication by $\sigma(e)$.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Part 2.* Suppose $\lambda(g) = \rho(h)$. Evaluating at $e$ gives $g = h^{-1}$. Then $gx = xg$ for all $x$, so $g \in Z(G)$. Conversely, for $z \in Z(G)$, $\lambda(z)(x) = zx = xz = \rho(z^{-1})(x)$. So $L \cap R = \lambda(Z(G))$, and this equals $\rho(Z(G))$ because $Z(G)$ is closed under inverses. If $G$ is abelian, $L = \lambda(Z(G)) = L \cap R$ and likewise $R = L \cap R$, so $L = R$. If $L = R$, then $L = L \cap R = \lambda(Z(G))$, and since $\lambda$ is injective, $G = Z(G)$. Finally $\lambda(Z(G))$ is trivial exactly when $Z(G)$ is, again because $\lambda$ is injective.
 
-  *Part 3.* The first two identities were computed in part 4 of Proof A of [[grp.products.holomorph-as-normaliser]]: $\lambda(g^{-1})c_g$ is $x \mapsto g^{-1}gxg^{-1} = xg^{-1}$, and $\rho(g^{-1})c_g$ is $x \mapsto gxg^{-1}g = gx$. The third: $\lambda(g)\rho(g)$ is $x \mapsto gxg^{-1}$. So $\rho(g) = \lambda(g^{-1})\,c_g = \Theta(g^{-1}, c_g)$. Since $\Theta$ is an injective homomorphism with $\Theta(\widehat{G}) = L$, an element $u \in \operatorname{Hol}(G)$ commutes with every element of $\widehat{G}$ exactly when $\Theta(u)$ commutes with every element of $L$, that is, by part 1, exactly when $\Theta(u) \in R$. So the centraliser of $\widehat{G}$ is $\Theta^{-1}(R) = \lbrace (g^{-1}, c_g) : g \in G \rbrace$. $\blacksquare$
+  *Part 3.* The first two identities were computed in part 4 of the translation proof of [[grp.products.holomorph-as-normaliser]]: $\lambda(g^{-1})c_g$ is $x \mapsto g^{-1}gxg^{-1} = xg^{-1}$, and $\rho(g^{-1})c_g$ is $x \mapsto gxg^{-1}g = gx$. The third: $\lambda(g)\rho(g)$ is $x \mapsto gxg^{-1}$. So $\rho(g) = \lambda(g^{-1})\,c_g = \Theta(g^{-1}, c_g)$. Since $\Theta$ is an injective homomorphism with $\Theta(\widehat{G}) = L$, an element $u \in \operatorname{Hol}(G)$ commutes with every element of $\widehat{G}$ exactly when $\Theta(u)$ commutes with every element of $L$, that is, by part 1, exactly when $\Theta(u) \in R$. So the centraliser of $\widehat{G}$ is $\Theta^{-1}(R) = \lbrace (g^{-1}, c_g) : g \in G \rbrace$. $\blacksquare$
 source:
   path: lessons/groups/products/11-holomorph.md
   first: 404

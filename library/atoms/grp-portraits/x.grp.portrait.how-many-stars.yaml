@@ -1,0 +1,29 @@
+id: x.grp.portrait.how-many-stars
+kind: problem
+cluster: grp-portraits
+status: draft
+title: Drawing stars
+gist: One counts the regular stars with a given number of points and finds for which numbers there are exactly two
+  closed figures.
+body: |-
+  Mark $n\ge3$ points at equal distances on a circle. A figure is drawn without lifting the pen, along straight lines from point to point. It passes through every point once, returns to the beginning, and does not change if the circle is turned by one step.
+
+  (a) How many such figures are there for $n=7$, for $n=9$ and for $n=12$? Give the step lengths.
+
+  (b) For which $n$ are there exactly two such figures, the regular polygon and one star?
+
+  (c) For $n=6$ someone draws the star with six points as two triangles. Which condition is violated? Which group do the permutations of the six points form that preserve the edges of the two triangles, and is it larger than $D_6$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.portrait.star-polygons
+  capability: apply
+  reason: The figures with the group of the regular polygon are counted by units.
+exercises:
+- atom: grp.portrait.star-polygons
+  capability: apply
+cue: named
+difficulty:
+- idea

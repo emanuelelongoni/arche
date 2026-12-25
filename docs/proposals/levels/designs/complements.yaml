@@ -63,7 +63,7 @@ readings:
       grp.products.complement-exists-iff-section-exists: One half of the first statement.
     leads:
       cocycle/what-section-fail-by: A section that is not a homomorphism fails by something definite.
-      rank/when-map-computed-from-another: A surjective linear map always has a section that is linear. One chooses originals for a basis, and the other choices follow. A group need not have elements that can be chosen so freely.
+      rank/when-map-computed-from-another: 'For a surjective linear map $T$ there is a linear $R$ with $T\circ R=\mathrm{id}$, since the values of $R$ on a basis may be chosen freely. For groups this can fail: the homomorphism from $\mathbb{Z}$ onto $\mathbb{Z}/2$ has no such $R$.'
 
   - id: twist
     question: What does the twist of a semidirect product do?
@@ -133,7 +133,7 @@ readings:
       grp.products.crossed-homomorphisms-parametrise-complements: The count without its companions.
     leads:
       cocycle/when-may-better-choice-made: The same measure, taken of sections that are not homomorphisms.
-      affine/averages-need-no-origin: If $N$ is abelian, the functions $d$ can be added, but no complement is singled out as zero. Points without an origin are in the same position, since only their differences can be added.
+      affine/averages-need-no-origin: Let $N$ be an abelian normal subgroup. Two complements of $N$, subgroups with exactly one element in each coset, differ by a function with values in $N$. Such differences can be added, but no complement is zero, just as no point of a plane is.
 
   - id: no-copy
     question: How does one show that a normal subgroup has no complement?
@@ -161,7 +161,7 @@ readings:
       refutes: [grp.products.false-nonsimple-groups-split]
     leads:
       cocycle/why-coprime-orders-always-split: If $|N|$ and $|G/N|$ are coprime, there is always a copy.
-      basis/why-there-always-basis: A subspace of a vector space always has a complement, because a basis of the subspace can be completed. Which step has no counterpart in $Q_8$?
+      basis/why-there-always-basis: A subspace of a vector space always has a complement, because a basis of the subspace can be completed. A normal subgroup need not have one. In the quaternion group all subgroups except $\{1\}$ contain $-1$, so no two of them are complements.
 
   - id: same-twist
     question: When do two twists give the same group?
@@ -200,7 +200,7 @@ readings:
       grp.classification.pq-nontrivial-twists-give-isomorphic-groups: Order $pq$ again.
     leads:
       small-groups/order-pq: There it is shown, for different primes $p$ and $q$, that every group of order $pq$ is a semidirect product of two cyclic groups.
-      basis/matrix-two-bases: Let $N$ be a vector space over the field with $p$ elements, and let a generator of the cyclic group $H$ act by a matrix. A conjugate matrix is the same action in another basis, and so it gives the same group.
+      basis/matrix-two-bases: Let a generator of a finite cyclic group $H$ act on a vector space $N$ over the field with $p$ elements by a matrix. A conjugate matrix describes the same action in another basis, so the two semidirect products of $N$ and $H$ are isomorphic.
     note: >-
       The isomorphism itself need not be a pair of renamings. Conjugation by a three-cycle in $S_3$ keeps $C_3$ and
       moves the complement.

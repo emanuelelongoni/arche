@@ -1,0 +1,27 @@
+id: prob.chance.symmetry
+kind: statement
+cluster: prob-chance
+status: draft
+title: Symmetry and equal chances
+gist: A group of symmetries leaves exactly one possibility for the chances if it can carry each outcome to every
+  other, and otherwise it leaves infinitely many.
+body: |-
+  Let a group $G$ act on a finite nonempty set $\Omega$. Let $\Omega_1,\ldots,\Omega_k$ be the orbits, and let $n_i$ be the number of elements of $\Omega_i$. We call a probability $P$ on $\Omega$ *invariant* if $P(gA)=P(A)$ for all $g\in G$ and all events $A\subseteq\Omega$.
+
+  (a) For any numbers $w_1,\ldots,w_k\ge0$ with the sum $1$ there is exactly one invariant probability $P$ with $P(\Omega_i)=w_i$ for all $i$. It gives the weight $\frac{w_i}{n_i}$ to each outcome in $\Omega_i$. Every invariant probability arises in this way.
+
+  (b) There is only one invariant probability if and only if the action is transitive. In this case all outcomes have the same weight $\frac1{|\Omega|}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The question is which weights on a finite set are possible.
+- atom: grp.actions.action
+  capability: read
+  reason: The symmetries are the elements of a group that moves the outcomes.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: The outcomes fall into orbits, and the answer depends only on these.

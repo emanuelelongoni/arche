@@ -116,7 +116,7 @@ Let $G$ be a finite group of order $p^n m$, where $p$ is a prime that does not d
 
 The two bounds do different things. The size of the *subset* keeps the stabiliser from being too large. The number of *subsets* keeps one of them from being too small. Neither says anything about how $G$ multiplies.
 
-This proof was found by Helmut Wielandt in 1959. There are others. One of them places $G$ inside a group of invertible matrices, where a subgroup of the right order can be written down, and passes it on to $G$. It needs more preparation, and it shows more of what the subgroup looks like. The proof with subsets needs almost nothing, but the subgroup it gives is hard to recognise.
+This proof was published by Helmut Wielandt in 1959. There are others. One of them places $G$ inside a group of invertible matrices, where a subgroup of the right order can be written down, and passes it on to $G$. It needs more preparation, and it shows more of what the subgroup looks like. The proof with subsets needs almost nothing, but the subgroup it gives is hard to recognise.
 
 ## The same number once more
 

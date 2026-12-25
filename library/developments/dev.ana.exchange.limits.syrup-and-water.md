@@ -229,7 +229,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Two limits in two orders are two ways to a corner. The corner need not have a value.
 - To compare $f(x)$ with $L$, go round by a late map $f_n$.
-- For this $n$ must be chosen before $x$. So one late $n$ must serve for all $x$.
+- For this $n$ must be chosen before $x$. So we want one late $n$ that serves for all $x$ at once, or at least for all $x$ close to $a$.
 - To refute uniform convergence, run along with the error.
 - To take a limit is a map. Ask how it treats distances.
 :::

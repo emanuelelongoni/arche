@@ -1,0 +1,57 @@
+id: logic.machines.eg-power-of-two
+kind: example
+cluster: logic-machines
+status: draft
+title: Two registers can recognise the powers of two
+gist: A second register of the same kind reaches a set that one register cannot reach.
+body: |-
+  The following machine has two registers $A$ and $B$. It is started in line $1$ with $x$ in $A$ and $0$ in $B$.
+
+  1: $A-1\to2\mid4$
+
+  2: $A-1\to3\mid7$
+
+  3: $B+1\to1$
+
+  4: $B-1\to5\mid8$
+
+  5: $A+1\to6$
+
+  6: $B-1\to5\mid1$
+
+  7: $B-1\to8\mid9$
+
+  8: $A+1\to8$
+
+  9: *stop*
+
+  *It stops exactly for the powers of two*
+
+  Lines $1$ to $3$ subtract $2$ from $A$ and add $1$ to $B$ as often as possible. If $x=2m$, the machine arrives in line $4$ with $m$ in $B$ and $0$ in $A$. For $m=0$ it goes to line $8$ and never stops. For $m>0$ lines $4$ to $6$ bring $m$ back to $A$, and it begins again with $m$ in the place of $x$. If $x=2m+1$, it arrives in line $7$ with $m$ in $B$. For $m=0$ it stops, and for $m>0$ it never stops. So it halves as long as the number is even, and it stops exactly if $1$ is left.
+
+  *One register is not enough*
+
+  The powers of two are not eventually periodic. For given $N$ and $d$ choose a power of two $x\ge N$ with $x>d$. Then $x<x+d<2x$, so $x+d$ is not a power of two. By [[logic.machines.one-register]] no machine with one register stops exactly for the powers of two, whatever the number of its lines.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: The nine lines are read as such a machine with two registers.
+- atom: logic.machines.one-register
+  capability: apply
+  reason: The powers of two are not eventually periodic.
+parts:
+- id: it-stops-exactly-for-the-powers-of-two
+  title: It stops exactly for the powers of two
+- id: one-register-is-not-enough
+  title: One register is not enough
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/PowerOfTwo.lean
+  declaration: Arche.Lessons.Next.N13Machines.PowerOfTwo.power_of_two
+  scope: The nine lines are a well-formed machine with two registers which, started with x in A and 0 in B, stops
+    exactly if x is a power of two, and no well-formed machine with one register stops exactly for the powers of
+    two. The runs through lines 1 to 3 and 4 to 6 and the cases 2m and 2m+1 are those of the text; lines are numbered
+    from 0, and the power of two in the last part is chosen as 2^(N+d).

@@ -151,7 +151,7 @@ This is what you guessed about the clock.
 :::pause no
 Is there a transversal of $60\mathbb{Z}$ in $\mathbb{Z}$ that is a subgroup? You may pick any sixty numbers, one from each coset.
 +++
-A transversal has sixty elements, and a subgroup of $\mathbb{Z}$ with an element $x \neq 0$ contains all multiples of $x$, which are infinitely many. So there is no way to tell the time without carrying.
+A transversal has sixty elements, so it contains some $x \neq 0$. If the sum of two of its elements were always one of them, it would contain $x, 2x, 3x, \dots$, which are infinitely many. So no transversal is a subgroup, and there is no way to tell the time without carrying.
 :::
 
 Sometimes there is one. For a subgroup of index $2$ it is easy to find out.
@@ -164,7 +164,7 @@ Let $N$ be a subgroup of index $2$ in $G$. The transversals of $N$ that are subg
 - In $S_3$ with $N = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ there are three, one for each transposition.
 :::
 
-For a transversal that is a subgroup must contain $e$, which is the point it has in $N$, and one $x$ outside $N$. Then $x^2$ is $e$ or $x$, and $x^2 = x$ would mean $x = e$. In [$\mathbb{Z}/4$][^four] each element outside $N$ gives $2$ when it is doubled.
+For a transversal that is a subgroup must contain $e$, which is the point it has in $N$, and one $x$ outside $N$. Then $x^2$ is $e$ or $x$, and $x^2 = x$ would mean $x = e$. So $x^2 = e$. Conversely, if $x \notin N$ and $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup with one point in each of the two cosets. In [$\mathbb{Z}/4$][^four] each element outside $N$ gives $2$ when it is doubled.
 
 [^four]: ![four]
   Two cosets in each group, the subgroup $N$ on the left. An arc joins $x$ to $x^2$, or to $2x$ if we write a sum. A dark dot outside $N$ goes to the neutral element.
@@ -193,7 +193,7 @@ $$T = \lbrace e, (1\,3), (1\,3\,2) \rbrace .$$
 This $T$ contains one element of each left coset of $H$. But $(1\,3)$ and $(1\,3\,2)$ lie in the same right coset, $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$, and no element of $T$ lies in the right coset $\lbrace (2\,3), (1\,2\,3) \rbrace$.
 :::
 
-The number of cosets is the same on both sides, but [the cosets themselves differ][^sides]. With some care one point can serve for both: $\lbrace e, (1\,3), (2\,3) \rbrace$ is a transversal on the left and on the right. What one can always do is to invert. If $g^{-1} = th$, then $g = h^{-1}t^{-1}$. So the inverses of the points in a left transversal form a right transversal.
+The number of cosets is the same on both sides, but [the cosets themselves can differ][^sides], as here. With some care one point can serve for both: $\lbrace e, (1\,3), (2\,3) \rbrace$ is a transversal on the left and on the right. What one can always do is to invert. If $g^{-1} = th$, then $g = h^{-1}t^{-1}$. So the inverses of the points in a left transversal form a right transversal.
 
 [^sides]: ![sides]
   The four elements of $S_3$ outside $H$. The rows are left cosets, the columns right cosets. The dark dots are those of $T$: one in each row, but both in one column.

@@ -16,7 +16,7 @@ body: |-
   In words: the largest invariant factor is the product of the largest elementary divisor for each prime, the next is the product of the next largest for each prime, and so on, until the primes run out. Conversely, the elementary divisors of $G$ are the numbers $p^{v_p(d_i)}$ with $1 \le i \le r$ and $p$ a prime dividing $d_i$.
   4. $d_1 d_2 \cdots d_r = |G|$, and $d_r = \exp(G)$ when $G$ is not trivial.
 
-  *Hypotheses.* Commutativity is needed for existence: a direct product of cyclic groups is abelian, so $S_3$ has no such form. Finiteness is used in both proofs (Proof A through the structure theorem, Proof B by induction on the order); an infinite abelian $p$-group need not be a product of cyclic groups at all ([[grp.abelian.false-p-group-product-of-cyclics-infinite]]), and the finitely generated case has its own form ([[grp.abelian.finitely-generated-structure]]). The divisibility condition is what makes the list unique: without it, different lists give the same group ([[grp.abelian.false-different-lists-different-groups]]).
+  *Hypotheses.* Commutativity is needed for existence: a direct product of cyclic groups is abelian, so $S_3$ has no such form. Finiteness is used in both proofs (the prime-power collecting proof through the structure theorem, the exponent-splitting proof by induction on the order); an infinite abelian $p$-group need not be a product of cyclic groups at all ([[grp.abelian.false-p-group-product-of-cyclics-infinite]]), and the finitely generated case has its own form ([[grp.abelian.finitely-generated-structure]]). The divisibility condition is what makes the list unique: without it, different lists give the same group ([[grp.abelian.false-different-lists-different-groups]]).
 source:
   path: lessons/groups/abelian/07-invariant-factors.md
   first: 113
@@ -39,12 +39,12 @@ relations:
     divisors.
 - relation: uses
   target: grp.abelian.finite-structure
-  reason: Proof A forms the invariant factors by multiplying the largest elementary divisor for each prime,
+  reason: The prime-power collecting proof forms the invariant factors by multiplying the largest elementary divisor for each prime,
     then the next largest, and so on, and takes their uniqueness from the uniqueness of the elementary
     divisors.
 - relation: uses
   target: grp.abelian.exponent
-  reason: Proof B starts from an element whose order is the exponent, whose existence is the exponent
+  reason: The exponent-splitting proof starts from an element whose order is the exponent, whose existence is the exponent
     theorem, and splits off the cyclic subgroup it generates.
 - relation: specialises
   target: grp.abelian.finitely-generated-structure

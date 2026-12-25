@@ -99,7 +99,7 @@ What did you expect? If you wrote $H$, look for a homomorphism that misses somet
 Every homomorphism is now taken apart into [three steps][^steps]. First it forgets: $a$ becomes $aK$. Then it gives new names: $aK$ becomes $f(a)$. At last it places the image in $H$, which may be larger. Only the first step loses anything, namely the difference between elements of one coset of the kernel.
 
 [^steps]: ![steps]
-  The homomorphism $x \mapsto 4x$ from $\mathbb{Z}/6$ to itself. From left to right: the elements, the cosets of the kernel, the values, and the values among all elements of $\mathbb{Z}/6$, listed so that the arrows do not cross. Each kind of dot belongs to one coset.
+  The homomorphism $x \mapsto 4x$ from $\mathbb{Z}/6$ to itself. From left to right: the elements, the cosets of the kernel, the values, and the values among all elements of $\mathbb{Z}/6$, listed so that the arrows do not cross. Each kind of dot belongs to one coset, except the empty dots at $1$, $3$ and $5$ on the right, which are not values.
 
 If $G$ is finite, we can count. All cosets of the kernel have the same size, and there is one for each value. So $|G| = |\ker f| \cdot |\operatorname{im} f|$.
 
@@ -109,7 +109,7 @@ Send $t$ to the rotation of the plane about the origin by $t$ full turns. This i
 If one sends $t$ to $e^{2\pi i t}$ instead, one finds that $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of complex numbers of absolute value $1$.
 :::
 
-For the second version one has to know three things: $e^{2\pi i(s+t)} = e^{2\pi is}e^{2\pi it}$, so this is a homomorphism; $e^{2\pi it} = 1$ exactly when $t$ is an integer; and every complex number of absolute value $1$ is $e^{2\pi it}$ for some real $t$.
+For the second version one has to know three things: $e^{2\pi i(s+t)} = e^{2\pi is}e^{2\pi it}$, so this is a homomorphism; $e^{2\pi it} = 1$ exactly when $t$ is an integer; and the values $e^{2\pi it}$, for real $t$, are exactly the complex numbers of absolute value $1$.
 
 The theorem speaks of the image. It is easy to put the wrong group there.
 
@@ -119,7 +119,7 @@ The theorem speaks of the image. It is easy to put the wrong group there.
 The homomorphism $x + 2\mathbb{Z} \mapsto 2x + 4\mathbb{Z}$ from $\mathbb{Z}/2\mathbb{Z}$ to $\mathbb{Z}/4\mathbb{Z}$ has the kernel $\lbrace 0 \rbrace$. So the quotient has two elements, and $\mathbb{Z}/4\mathbb{Z}$ has four. The image is $\lbrace 0, 2 \rbrace$.
 :::
 
-The theorem can also rule things out. The image of $f$ is isomorphic to a quotient of $G$ by a normal subgroup. So if one knows the normal subgroups of $G$, one knows, up to isomorphism, all groups that occur as images of homomorphisms on $G$.
+The theorem can also rule things out. The image of $f$ is isomorphic to a quotient of $G$ by a normal subgroup. And each such quotient $G/N$ is an image, namely that of $a \mapsto aN$. So if one knows the normal subgroups of $G$, one knows, up to isomorphism, all groups that occur as images of homomorphisms on $G$.
 
 ::drills sizes
 

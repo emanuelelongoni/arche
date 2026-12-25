@@ -1,0 +1,50 @@
+id: prob.independence.conditioning.proof
+kind: proof
+cluster: prob-independence
+status: draft
+title: Add the proportions
+gist: Proportions determine weights up to a factor, and the factor is found by adding.
+body: |-
+  *The argument*
+
+  *Step 1.* If $Q$ is as in (a), then $Q(\omega)=\frac{P(\omega)}{P(B)}$ for $\omega\in B$ and $Q(\omega)=0$ for $\omega\notin B$. Add the equations in (a) over all $\omega'\in B$. This gives $Q(\omega)P(B)=Q(B)P(\omega)=P(\omega)$. Outside $B$ the weights have the sum $1-Q(B)=0$, and none is negative.
+
+  *Step 2.* The weights of the first step do give a probability as in (a), and $Q(A)=P(A\mid B)$. They are at least $0$, and their sum is $\frac{P(B)}{P(B)}=1$. The proportions are right, since both sides of the equation in (a) are $\frac{P(\omega)P(\omega')}{P(B)}$. The weights in $A$ have the sum $\frac{P(A\cap B)}{P(B)}$.
+
+  *Step 3.* Part (b) holds. By the definition of the conditional expectation $P(B_j)E(X\mid B_j)$ is the sum of $X(\omega)P(\omega)$ over $\omega\in B_j$. Each outcome lies in exactly one $B_j$, and $\sum_\omega|X(\omega)|P(\omega)$ is finite. So the sum over all outcomes may be taken in these groups. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.independence.conditioning
+requires:
+- atom: prob.independence.definition
+  capability: apply
+  reason: The conditional weights are the weights inside the event, divided by its chance.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: An absolutely convergent sum over the outcomes may be taken in groups.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Q$ is as in (a), then $Q(\omega)=\frac{P(\omega)}{P(B)}$ for $\omega\in B$ and $Q(\omega)=0$ for $\omega\notin
+    B$.
+  title: At most one
+- id: s2
+  output: The weights of the first step do give a probability as in (a), and $Q(A)=P(A\mid B)$.
+  title: It exists
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The mean of the means
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/Conditioning.lean
+  declaration: Arche.Lessons.Next.N12Independence.Conditioning.conditioning
+  scope: Parts (a) and (b), for outcomes with weights in [0,∞] of sum 1 (the set may be of any size; the weights
+    live on a countable part). Step 1 adds the equations over B and gives the weights, step 2 checks these weights
+    and Q(A)=P(A|B), step 3 takes the sum of X(ω)P(ω) in the groups B_j. In (b) the B_j are indexed by any countable
+    set, X is real with an absolutely convergent expectation, and the convergence of each E(X|B_j) and of the sum
+    over j is part of the statement. Nothing is left out.

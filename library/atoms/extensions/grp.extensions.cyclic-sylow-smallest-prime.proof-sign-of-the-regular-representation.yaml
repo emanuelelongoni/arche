@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof B, for $p = 2$: the sign of the regular representation.**
+  **Proof, for $p = 2$: the sign of the regular representation.**
 
   *Idea.* Let a generator $x$ of a cyclic Sylow $2$-subgroup act on $G$ by left multiplication. It moves the points in cycles of even length $2^a$, and there is an odd number of them, so it is an odd permutation. The sign then gives a normal subgroup of index $2$, and induction on $a$ gives the normal $2$-complement $K$. Finally, the commutator of an element of $N_G(P)$ with an element of $P$ lies in both $P$ and $K$, so it is trivial, which gives $N_G(P) = C_G(P)$. No transfer is used.
 
@@ -23,7 +23,7 @@ body: |-
 
   *$N_G(P) = C_G(P)$.* Let $K$ be the normal $2$-complement just found and $P$ a Sylow $2$-subgroup. By part 1 of the proposition in [[grp.extensions.normal-p-complement]], $K \cap P = \lbrace e \rbrace$ and $G/K \cong P$, which is cyclic and so abelian. Let $u \in N_G(P)$, $x \in P$, and $c = u x u^{-1} x^{-1}$. First, $c \in P$, because $u x u^{-1} \in P$ as $u$ normalises $P$. Second, $c \in K$, because its image $(uK)(xK)(uK)^{-1}(xK)^{-1}$ in the abelian group $G/K$ is $K$. So $c \in K \cap P = \lbrace e \rbrace$, that is, $u$ commutes with $x$. Hence $N_G(P) \le C_G(P)$, and $C_G(P) \le N_G(P)$ always holds. This is the first conclusion of the theorem, for $p = 2$. $\blacksquare$
 
-  So Proof B proves the whole theorem for $p = 2$; for odd $p$ the theorem is proved only by Proof A.
+  So the sign proof proves the whole theorem for $p = 2$; for odd $p$ the theorem is proved only by the automorphism-count proof.
 source:
   path: lessons/groups/extensions/08-burnside-normal-complement.md
   first: 320

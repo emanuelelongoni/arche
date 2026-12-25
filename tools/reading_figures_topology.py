@@ -759,3 +759,98 @@ with Fig("shadow", 204) as f:
             t = float(t)
             dashed(f, X(e * t), Y(e / t), X(e * t), 190, "h")
     f.line(X(-5), 190, X(5), 190, "l"); f.dot(X(0), 190, "c", 4)
+
+
+# ---------------------------------------------------------------- How are points glued?
+reading("dev.top.built.quotient-map.the-superfluous-point")
+
+
+def arc(f, c, r, a, b, k="l"):
+    """The part of the circle from a to b turns, counted against the clock."""
+    P = lambda t: (c[0] + r * math.cos(2 * math.pi * t), c[1] - r * math.sin(2 * math.pi * t))
+    n = max(2, int(40 * abs(b - a)))
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in (P(a + (b - a) * i / n) for i in range(n + 1))), k)
+    return P(a), P(b)
+
+
+# The interval, bent more and more; every curve has the same length.
+with Fig("bend", 132) as f:
+    length = 126
+    f.line(65, 16, 65 + length, 16, "l")
+    for x, t in ((65, "0"), (65 + length, "1")):
+        f.dot(x, 16, "a", 4); f.text(x, 37, t, size=13)
+    for cx, turn in ((44, .5), (132, .85), (216, 1)):
+        r = length / (2 * math.pi * turn)
+        for p in arc(f, (cx, 124 - r), r, .75 - turn / 2, .75 + turn / 2):
+            f.dot(*p, "a", 4)
+
+# An open set around the glued point.
+with Fig("collar", 140) as f:
+    f.line(20, 70, 116, 70, "h")
+    f.line(20, 70, 42, 70, "l"); f.line(94, 70, 116, 70, "l")
+    f.dot(20, 70, "a", 4); f.dot(116, 70, "a", 4); f.dot(42, 70, "c", 4); f.dot(94, 70, "c", 4)
+    f.text(20, 94, "0", size=13); f.text(116, 94, "1", size=13)
+    f.arrow(134, 70, 158, 70, 0, "h")
+    c, r = (206, 70), 36
+    ring(f, *c, r)
+    t = 22 / 96
+    p, q = arc(f, c, r, -t, t)
+    f.dot(*p, "c", 4); f.dot(*q, "c", 4); f.dot(c[0] + r, c[1], "a", 4)
+    f.text(c[0] + r + 10, 58, "_p_", size=13)
+
+# The line above the circle.
+with Fig("spiral", 220) as f:
+    cx, rx, ry, base = 128, 56, 14, 192
+    P = lambda t: (cx + rx * math.cos(2 * math.pi * t), 150 - 38 * t - ry * math.sin(2 * math.pi * t))
+    pts = [P(i / 60) for i in range(-10, 201)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l")
+    f.raw(f'<ellipse class="l" fill="none" cx="{cx}" cy="{base}" rx="{rx}" ry="{ry}"/>')
+    a = .87
+    x = cx + rx * math.cos(2 * math.pi * a)
+    y = base - ry * math.sin(2 * math.pi * a)
+    dashed(f, x, P(a + 2)[1] - 14, x, y, "h")
+    for k, s in ((0, "_t_"), (1, "_t_ + 1"), (2, "_t_ + 2")):
+        f.dot(*P(a + k), "a", 4); f.text(x + 34, P(a + k)[1] + 5, s, size=13)
+    f.dot(x, y, "a", 4)
+
+# The square with arrows, the tube and the ring.
+with Fig("square", 224) as f:
+    x0, y0, s = 80, 14, 92
+    f.path(f"M{x0} {y0}H{x0 + s}V{y0 + s}H{x0}Z", "l")
+    for x in (x0, x0 + s):
+        f.path(f"M{x - 5} {y0 + s / 2 + 4}L{x} {y0 + s / 2 - 4}L{x + 5} {y0 + s / 2 + 4}", "l")
+    for y in (y0, y0 + s):
+        for d in (-4, 4):
+            f.path(f"M{x0 + s / 2 + d - 4} {y - 5}L{x0 + s / 2 + d + 4} {y}L{x0 + s / 2 + d - 4} {y + 5}", "l")
+    f.raw('<ellipse class="l" fill="none" cx="58" cy="138" rx="24" ry="7"/>')
+    f.path("M34 138V204M82 138V204", "l"); f.path("M34 204A24 7 0 0 0 82 204", "l")
+    f.raw('<ellipse class="l" fill="none" cx="184" cy="170" rx="54" ry="32"/>')
+    f.path("M158 166Q184 186 210 166", "l"); f.path("M164 170Q184 156 204 170", "l")
+
+# ---------------------------------------------------------------- When do the orbits of a group form a good space?
+reading("dev.top.built.orbit-space.when-orbits-stay-apart")
+
+# The plane, folded along the diagonal.
+with Fig("fold", 196) as f:
+    X, Y = (lambda x: 128 + 26 * x), (lambda y: 98 - 26 * y)
+    f.raw(f'<path class="wash" d="M{X(-3.4)} {Y(-3.4)}L{X(3.4)} {Y(3.4)}L{X(-3.4)} {Y(3.4)}Z"/>')
+    f.line(X(-3.6), Y(0), X(3.6), Y(0), "h"); f.line(X(0), Y(-3.6), X(0), Y(3.6), "h")
+    f.line(X(-3.4), Y(-3.4), X(3.4), Y(3.4), "l")
+    for x, y in ((1, 3), (-2, 1)):
+        dashed(f, X(x), Y(y), X(y), Y(x), "h")
+        f.dot(X(x), Y(y), "a", 4); f.dot(X(y), Y(x), "c", 4)
+    f.dot(X(-2.4), Y(-2.4), "a", 4)
+
+# Pairs in one orbit: whole numbers, and fractions with denominators up to 5.
+with Fig("stripes", 146) as f:
+    from fractions import Fraction
+    a = 100
+    for x0, shifts in ((14, range(-2, 3)), (142, sorted({Fraction(p, q) for q in range(1, 6) for p in range(-3 * q, 3 * q + 1)}))):
+        f.path(f"M{x0} 14H{x0 + a}V{14 + a}H{x0}Z", "h")
+        for r in shifts:
+            r = float(r)   # the square shows 0 ≤ x, y ≤ 2.5
+            p = [(x, x + r) for x in (max(0, -r), min(2.5, 2.5 - r))]
+            if p[0][0] < p[1][0]:
+                (u, v), (w, z) = p
+                f.line(x0 + u * a / 2.5, 14 + a - v * a / 2.5, x0 + w * a / 2.5, 14 + a - z * a / 2.5, "l")
+    f.text(64, 136, "whole numbers", size=13); f.text(192, 136, "fractions", size=13)

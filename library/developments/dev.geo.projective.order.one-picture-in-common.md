@@ -155,7 +155,7 @@ Let there be a projective plane of order $n$, where $n$ leaves the remainder $1$
 
 The same way leads from the plane to $nr^2 = s^2 + t^2$ with $t \ne 0$. That $n$ itself is then a sum of two squares follows from [the theorem that says which numbers are sums of two squares](/atom/nt.squares.which).
 
-So there is no plane of the order $22$ either. The first number that is no power of a prime and passes the test is $10 = 3^2 + 1^2$. Here one had to go through cases again. In 1989 a computer finished a search that had taken years: there is no deck with $111$ cards. For $12$ nobody knows.
+So there is no plane of the order $22$ either. The first number that is no power of a prime and passes the test is $10 = 3^2 + 1^2$. Here one had to go through cases again. A computer search that had taken years [came to its end in January 1989](https://doi.org/10.4153/CJM-1989-049-4): there is no deck with $111$ cards. For $12$ nobody knows.
 
 ::drills exclude
 

@@ -174,7 +174,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Among positive factors with the same number and the same sum, equal ones give the largest product. So paying more often is better.
 - Sorted into the coin, its interest, the interest on the interest and so on, $e$ is the sum of all $\frac1{k!}$.
 - Whoever takes a limit in every term must see to it that nothing gets lost in the many terms.
-- After the term $\frac1{q!}$ so little is missing that it stays below $1$ even if one multiplies it by $q!$. So $e$ is not a fraction.
+- After the term $\frac1{q!}$ something is missing, but so little that it stays below $1$ even if one multiplies it by $q!$. So $e$ is not a fraction.
 - $1 + x \le e^x$.
 :::
 

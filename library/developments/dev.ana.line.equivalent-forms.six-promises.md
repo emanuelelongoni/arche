@@ -233,7 +233,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - One fault can be seen in many ways. To show that they are one, go round in a circle.
 - *Halving:* find a property that at least one half inherits. It leads to a point.
 - *Creeping:* go as far as you can, and see that nothing can stop you there.
-- To know *that* a sequence converges, look only at its own terms.
+- Among the real numbers you can see *that* a sequence converges by looking only at its own terms.
 - What is everywhere may still take up very little room.
 - The real numbers are known by what they promise, up to one matching.
 :::

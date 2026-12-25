@@ -21,7 +21,7 @@ Does this always work? And may one have to turn a sheet over? Guess in one line.
 
 ## What the list knows
 
-A distance is the length of a vector. In an affine space alone one can say that a vector is twice another one, but not that two vectors in different directions have the same length. For this one needs one thing more, *an inner product*.
+A distance is the length of a vector. In an affine space alone one can say that a vector is twice another one, but not that two vectors in different directions have the same length. For this one needs something more. We take *an inner product*.
 
 :::atom geo.motions.space | Euclidean spaces
 An *inner product* on a real vector space $V$ assigns to any two vectors a real number $v \cdot w$, with three laws: $v \cdot w = w \cdot v$, the number $v \cdot w$ is linear in $v$, and $v \cdot v > 0$ for $v \neq 0$. The *length* of $v$ is $|v| = \sqrt{v \cdot v}$.
@@ -204,7 +204,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Lengths contain the inner product, and so also the angles.
 - To show that two vectors are equal, compute the length of their difference.
-- Distances know what lies between. A map that keeps them keeps averages.
+- In a Euclidean space distances know what lies between. A map between Euclidean spaces that keeps them keeps averages. For the king this fails.
 - The mirror between a point and its goal goes through all points that are equally far from both. So one can put one point after another in its place.
 - A picture with a missing distance may bend.
 :::

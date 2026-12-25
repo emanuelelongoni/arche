@@ -15,6 +15,17 @@ statements, and three of the proofs, were written as full sentences. The claims 
 
 Run by Opus 5.6.
 
+## One record renewed after a change of wording, third inquiry of lane w3, 24 December 2026
+
+The record of `cat.yoneda.hom.proof` went stale because its statement was written as full sentences. The claim is the same.
+
+- Commit: `7b15329d31684168489ac2a3a834c794df50fe89`.
+- Comparison: the new wording was read against the declaration that the record names.
+- Test: `tests/yoneda.lean` was compiled with its line `import Arche` replaced by the module it tests. Exit code 0, and the
+  axioms are among the three standard ones.
+
+Run by Opus 5.6.
+
 ## One record renewed again after merging the linear lane, 25 December 2026
 
 The record of `cat.bidual.variance.proof` was renewed for the second inquiry of lane w3. The merge took the coverage file of the

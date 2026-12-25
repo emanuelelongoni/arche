@@ -1,0 +1,32 @@
+id: cat.universal.best-quotient
+kind: statement
+cluster: cat-universal
+status: draft
+title: Which classes of groups have best quotients?
+gist: Every group has a best quotient in a class exactly when the class is closed under subgroups and products.
+body: |-
+  Let $\mathcal P$ be a class of groups that contains with a group every group isomorphic to it. Regard $\mathcal P$ as a category with all homomorphisms between its members, and let $I$ be the inclusion into the category of groups.
+
+  (a) Suppose that $\mathcal P$ contains every subgroup of its members and the product of every family of its members, also of infinite families and of the empty family. For a group $G$ let $N$ be the intersection of all normal subgroups $M$ of $G$ with $G/M\in\mathcal P$. Then $G/N\in\mathcal P$, and the projection $G\to G/N$ is a universal arrow from $G$ to $I$.
+
+  (b) Suppose that for every group $G$ there is a universal arrow from $G$ to $I$ that is surjective. Then $\mathcal P$ contains every subgroup of its members and the product of every family of its members.
+
+  (c) If $\mathcal P$ contains every subgroup of its members, then every universal arrow from a group to $I$ is surjective.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.universal.arrow
+  capability: read
+  reason: A best quotient is a universal arrow to an inclusion of categories.
+- atom: grp.homs.quotient-universal-property
+  capability: read
+  reason: Know when a homomorphism factors through a quotient.
+relations:
+- relation: generalises
+  target: grp.solvable.abelianisation-universal-property
+  reason: For the class of abelian groups the theorem gives the abelianisation.
+- relation: contrasts-with
+  target: cat.universal.false-finite
+  reason: The class of finite groups is not closed under infinite products.

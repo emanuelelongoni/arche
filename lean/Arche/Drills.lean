@@ -124,6 +124,10 @@ import Arche.Drills.Items.OneChoice
 import Arche.Drills.Items.CountComplements
 import Arche.Drills.Items.NoCopyInside
 import Arche.Drills.Items.SameTwist
+import Arche.Drills.Items.CentreAndClasses
+import Arche.Drills.Items.WhichN
+import Arche.Drills.Items.WhichRemaindersOccur
+import Arche.Drills.Items.OneElement
 import Arche.Drills.Items.WhatElseIsZero
 import Arche.Drills.Items.MapsOut
 import Arche.Drills.Items.PolynomialRing

@@ -18,6 +18,7 @@ import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
+import Arche.Drills.Items.AnyValues
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
@@ -205,5 +206,7 @@ import Arche.Drills.Items.ArrowsBetween
 import Arche.Drills.Items.PowersReturn
 import Arche.Drills.Items.MassesAndWater
 import Arche.Drills.Items.WhatWasDropped
+import Arche.Drills.Items.NinePlayers
+import Arche.Drills.Items.OneFuture
 import Arche.Drills.Items.EuclidWritesDown
 import Arche.Drills.Items.NameForEveryNumber

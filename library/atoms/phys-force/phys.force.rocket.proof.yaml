@@ -1,0 +1,36 @@
+id: phys.force.rocket.proof
+kind: proof
+cluster: phys-force
+status: draft
+title: Divide by the mass
+gist: The equation says that the velocity changes like the logarithm of the mass.
+body: |-
+  *The argument*
+
+  *Step 1.* By the product rule $(mv)'=m'v+mv'$. So the equation says $mv'=-um'$, or $v'=-u\frac{m'}m=-u(\log m)'$.
+
+  *Step 2.* So $v+u\log m$ has the derivative $0$ and is constant. Its values at $0$ and $T$ give $v(T)-v(0)=u\log m(0)-u\log m(T)$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.force.rocket
+requires:
+- atom: ana.deriv.leibniz
+  capability: apply
+  reason: Differentiate the product of mass and velocity.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A function with the slope 0 on an interval is constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $v^{\prime}=-u(\log m)^{\prime}$.
+  title: A logarithm
+- id: s2
+  output: $v+u\log m$ is constant.
+  title: Add up
+  after:
+  - s1

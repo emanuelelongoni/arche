@@ -1,0 +1,57 @@
+id: phys.force.drag.proof
+kind: proof
+cluster: phys-force
+status: draft
+title: Insert, and count the lengths
+gist: The function is guessed from the slope of tanh, and the rest is read off.
+body: |-
+  *The argument*
+
+  *Step 1.* The derivative of $\tanh$ is $1-\tanh^2$. So for $v=W\tanh\frac t\tau$ we get $v'=\frac W\tau\bigl(1-\frac{v^2}{W^2}\bigr)=g-\frac kmv^2$, because $\frac W\tau=g$ and $\frac g{W^2}=\frac km$. As $v\ge0$, this is the equation, and $v(0)=0$.
+
+  *Step 2.* The function $f(v)=g-\frac km|v|v$ has a continuous derivative, so it satisfies a Lipschitz condition near each point. If two solutions agree at the time $0$, they agree for ever by [[ana.contract.picard]].
+
+  *Step 3.* The derivative of $\log\cosh$ is $\tanh$. So $s(t)=W\tau\log\cosh\frac t\tau$, and $W\tau=\frac{W^2}g=\frac mk$.
+
+  *Step 4.* The values of $\tanh$ for positive numbers are less than $1$ and tend to $1$. This is (a). For $t>0$ we have $v>0$, so $v'<g$, hence $v<gt$ and $s<\frac g2t^2$. Moreover $\log\cosh u-(u-\log2)=\log(1+e^{-2u})\to0$ for $u\to\infty$, which gives (b).
+
+  *Step 5.* Let $u=\frac t\tau$. Then $e^{-2ks/m}=\frac1{\cosh^2u}=1-\tanh^2u$, so $W^2(1-e^{-2ks/m})=v^2$. This is (c). $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.force.drag
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: The motion is determined by its beginning.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Compare v with gt by their slopes.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $v=W\tanh\frac t\tau$ satisfies the equation.
+  title: Insert
+- id: s2
+  output: The speed law satisfies a Lipschitz condition near each point.
+  title: No other
+- id: s3
+  output: $s=\frac mk\log\cosh\frac t\tau$.
+  title: The way
+  after:
+  - s1
+- id: s4
+  output: The fall begins like a free one and ends with a constant speed.
+  title: Early and late
+  after:
+  - s1
+  - s3
+- id: s5
+  output: $v^2=W^2(1-e^{-2ks/m})$.
+  title: Without the time
+  after:
+  - s1
+  - s3

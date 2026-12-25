@@ -1,0 +1,30 @@
+id: ana.flux.work
+kind: statement
+cluster: ana-flux
+status: draft
+title: When does the way not matter?
+gist: The work of a field depends only on the ends of the way exactly if the field is the slope of a function.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, not empty, and such that any two points can be joined in $U$ by a path that is continuous and consists of finitely many pieces with continuous derivatives. All paths below are of this kind. Let $F:U\to\mathbb R^n$ be continuous, and for a path $\gamma:[a,b]\to U$ let
+  $$\int_\gamma F=\int_a^b\langle F(\gamma(t)),\gamma'(t)\rangle\,dt.$$
+  The following are equivalent.
+
+  (1) There is a function $f:U\to\mathbb R$ with continuous partial derivatives and $F=\operatorname{grad}f$.
+
+  (2) $\int_\gamma F=0$ for every closed path $\gamma$ in $U$.
+
+  (3) $\int_\gamma F$ depends only on the first and the last point of $\gamma$.
+
+  If they hold, then $\int_\gamma F=f(q)-f(p)$ for every path from $p$ to $q$, and $f$ is determined up to a constant.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: The integral of a slope is the change.
+relations:
+- relation: illuminates
+  target: ana.forms.false-exact
+  reason: There every small piece of the plane has such a function, and the whole has not.

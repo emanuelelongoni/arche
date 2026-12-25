@@ -1,0 +1,21 @@
+id: phys.force.rocket
+kind: statement
+cluster: phys-force
+status: draft
+title: How fast a rocket gets
+gist: A rocket that throws out gas at a constant speed gains a speed that grows with the logarithm of the ratio of its
+  masses.
+body: |-
+  Let $m:[0,T]\to(0,\infty)$ and $v:[0,T]\to\mathbb R$ be differentiable: the mass of a rocket and its velocity on a line. Let $u>0$. The gas leaves with the velocity $v-u$, and no force acts from outside. So the total momentum is kept, which means
+  $$(m\,v)'=m'\,(v-u)\qquad\text{on }[0,T].$$
+  Then
+  $$v(T)-v(0)=u\,\log\frac{m(0)}{m(T)}.$$
+  How quickly the gas is thrown out has no influence.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.energy-momentum
+  capability: read
+  reason: Know the momentum and when it is kept.

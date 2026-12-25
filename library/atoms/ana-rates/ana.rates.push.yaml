@@ -1,0 +1,22 @@
+id: ana.rates.push
+kind: statement
+cluster: ana-rates
+status: draft
+title: A push in time
+gist: Without friction a periodic push keeps the swing bounded, except if it comes exactly in the rhythm of the swing
+  itself.
+body: |-
+  Let $\omega_0,\omega>0$, and let $x:\mathbb R\to\mathbb R$ be the solution of
+  $$x''+\omega_0^2x=\cos\omega t,\qquad x(0)=x'(0)=0.$$
+
+  (a) If $\omega\ne\omega_0$, then $x(t)=\dfrac{\cos\omega t-\cos\omega_0t}{\omega_0^2-\omega^2}$, and $|x(t)|\le\dfrac2{|\omega_0^2-\omega^2|}$ for all $t$.
+
+  (b) If $\omega=\omega_0$, then $x(t)=\dfrac{t\sin\omega_0t}{2\omega_0}$, and $x$ is not bounded.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.rates.swing
+  capability: apply
+  reason: Know that a solution is determined by place and velocity at one time.

@@ -1,0 +1,40 @@
+id: ana.rates.lag.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: One angle for both
+gist: Insert the wave, and use the addition theorem for the cosine once.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $w(t)=\cos\delta\cos(\omega t-\delta)$. Then
+  $$w'+aw=a\Bigl(\cos\delta\cos(\omega t-\delta)-\tfrac\omega a\cos\delta\sin(\omega t-\delta)\Bigr)=a\bigl(\cos\delta\cos(\omega t-\delta)-\sin\delta\sin(\omega t-\delta)\bigr)=a\cos\omega t.$$
+  So $w$ is a solution.
+
+  *Step 2.* By [[ana.rates.memory]] (b) the solutions are the functions $w+Ke^{-at}$.
+
+  *Step 3.* We have $\delta<\frac\pi2$, so $\frac\delta\omega$ is less than $\frac{2\pi}{4\omega}$. Since $\delta<\tan\delta=\frac\omega a$, it is also less than $\frac1a$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.lag
+requires:
+- atom: ana.rates.memory
+  capability: apply
+  reason: The difference of two solutions is a multiple of an exponential function.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $w=\cos\delta\cos(\omega t-\delta)$ is a solution.
+  title: Insert
+- id: s2
+  output: Every solution is $w+Ke^{-at}$.
+  title: All others
+  after:
+  - s1
+- id: s3
+  output: $\frac\delta\omega$ is less than a quarter period and less than $\frac1a$.
+  title: The delay

@@ -1,0 +1,46 @@
+id: phys.force.summit.proof
+kind: proof
+cluster: phys-force
+status: draft
+title: Resting on the summit is a motion too
+gist: If the body arrived it would be at rest there, and then it would always have been there.
+body: |-
+  *The argument*
+
+  *Step 1.* The constant function $b$ solves the equation, since $V'(b)=0$. Suppose that $x(t_1)=b$ for some $t_1$. The energy of $x$ is $E=V(b)$, so $x'(t_1)=0$. Then $x$ and the constant $b$ have the same place and velocity at the time $t_1$. By [[ana.contract.picard]] they agree near $t_1$, and the set of the times at which they agree in place and velocity is open and closed in the interval on which $x$ is defined. So $x=b$, against $x(0)=x_0$.
+
+  *Step 2.* So $x$ stays below $b$. As long as $x\ge x_0$, the energy gives $x'\ne0$, and since $x'(0)>0$ it stays positive. So $x$ grows and lies in $[x_0,b)$. Its velocity is bounded, and it exists for all $t\ge0$.
+
+  *Step 3.* So $x(t)$ tends to some $c\le b$. If $c<b$, then $x'(t)\to\sqrt{\frac2m(E-V(c))}>0$, and $x$ would grow beyond every bound. So $c=b$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.force.summit
+requires:
+- atom: phys.force.energy
+  capability: apply
+  reason: At the summit the velocity would be 0.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Two motions with the same place and velocity at one time agree.
+- atom: ana.line.monotone
+  capability: apply
+  reason: A bounded growing function has a limit.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A motion that reaches the summit is the state of rest there.
+  title: Not reached
+- id: s2
+  output: The motion grows for ever and stays below $b$.
+  title: It keeps climbing
+  after:
+  - s1
+- id: s3
+  output: No other limit than $b$ is possible.
+  title: The limit
+  after:
+  - s2

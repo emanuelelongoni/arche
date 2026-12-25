@@ -1,0 +1,26 @@
+id: ana.rates.one-way
+kind: statement
+cluster: ana-rates
+status: draft
+title: On a line there is no turning back
+gist: If the speed depends on the place alone, a motion on a line rests always or never, and goes in one direction only.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be such that for each $c$ there are $r>0$ and $L\ge0$ with $|f(y)-f(z)|\le L|y-z|$ for all $y,z$ with $|y-c|\le r$ and $|z-c|\le r$. Let $I$ be an interval, and let $x:I\to\mathbb R$ be differentiable with $x'=f(x)$.
+
+  (a) If $f(x(t_0))=0$ for one $t_0\in I$, then $x$ is constant.
+
+  (b) Otherwise $x$ is strictly monotone, and no zero of $f$ is a value of $x$.
+
+  (c) If $I=[0,\infty)$ and $x$ is bounded, then $x(t)$ tends to a zero of $f$ for $t\to\infty$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Pass from the sign of the slope to the direction of the motion.
+relations:
+- relation: illuminates
+  target: ana.rates.travel-time
+  reason: Between two neighbouring zeros of f the time to a zero is infinite.

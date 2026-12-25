@@ -1,0 +1,44 @@
+id: phys.force.energy.proof
+kind: proof
+cluster: phys-force
+status: draft
+title: Multiply by the velocity
+gist: The law multiplied by the velocity is the slope of a sum.
+body: |-
+  *The argument*
+
+  *Step 1.* The derivative of $\frac m2x'^2+V(x)$ is $mx'x''+V'(x)x'=x'\bigl(mx''+V'(x)\bigr)=0$. So the function is constant on the interval $I$.
+
+  *Step 2.* The rest follows from $\frac m2x'^2\ge0$, and by solving for $|x'|$.
+
+  *Step 3.* If $F$ is continuous and $x_0\in J$, then $V(x)=-\int_{x_0}^xF(s)\,ds$ has the derivative $-F$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.force.energy
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: Differentiate the square and V along the motion.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A function with the slope 0 on an interval is constant.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: A continuous force is a derivative.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The derivative of the energy is $x^{\prime}(mx^{\prime\prime}+V^{\prime}(x))=0$.
+  title: Constant
+- id: s2
+  output: $V(x(t))\le E$, with equality exactly at rest.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: A continuous force is minus the slope of its integral.
+  title: Every force on a line

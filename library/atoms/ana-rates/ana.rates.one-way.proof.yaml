@@ -1,0 +1,54 @@
+id: ana.rates.one-way.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: A distance that shrinks at most in proportion
+gist: Near a place of rest the logarithm of the distance changes at a bounded rate, so the distance cannot become 0.
+body: |-
+  *The idea*
+
+  Near a zero $c$ of $f$ the speed is at most $L$ times the distance from $c$. A distance that changes at most in proportion to itself does not reach $0$, and it does not leave $0$ either.
+
+  *The argument*
+
+  *Step 1.* Let $c=x(t_0)$ and $f(c)=0$, and suppose that $x(t_1)\ne c$ for some $t_1$. We may assume $t_1>t_0$. Otherwise look at $x(-t)$, which belongs to $-f$. Let $s$ be the largest number in $[t_0,t_1]$ with $x(s)=c$. It exists because $x$ is continuous, and $s<t_1$. Take $r$ and $L$ for this $c$, and choose $t_2\in(s,t_1]$ so near to $s$ that $u(t)=|x(t)-c|$ is at most $r$ on $[s,t_2]$. On $(s,t_2]$ we have $u>0$, and $x-c$ has only one sign. So $u$ is differentiable there, and $|u'|=|f(x)-f(c)|\le Lu$. Hence $|(\log u)'|\le L$, and
+  $$\log u(t)\ge\log u(t_2)-L(t_2-t)\ge\log u(t_2)-L(t_2-s)$$
+  for all $t\in(s,t_2]$. But $u(t)\to0$ for $t\to s$, so $\log u(t)$ falls below every bound. This is a contradiction, and (a) is proved.
+
+  *Step 2.* If $x$ is not constant, then by (a) $f(x(t))\ne0$ for all $t$. The function $f\circ x=x'$ is continuous, so it has only one sign, and $x$ is strictly monotone. This is (b).
+
+  *Step 3.* In (c) $x$ is constant or strictly monotone. In both cases it is bounded and monotone, and so it tends to a number $c$. Then $x'(t)=f(x(t))\to f(c)$. If $f(c)>0$, there would be a $T$ with $x'(t)\ge\frac12f(c)$ for all $t\ge T$, and $x$ would grow beyond every bound. For $f(c)<0$ it would fall below every bound. So $f(c)=0$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.one-way
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Bound the change of log u by the bound for its slope.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A slope of one sign gives a strictly monotone function.
+- atom: ana.line.monotone
+  capability: apply
+  reason: A bounded monotone function has a limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f(x(t_0))=0$, then $x$ is constant.
+  title: A place of rest is not left and not reached
+- id: s2
+  output: Otherwise the slope has one sign.
+  title: One direction
+  after:
+  - s1
+- id: s3
+  output: A bounded motion for all times tends to a zero of $f$.
+  title: The limit is a place of rest
+  after:
+  - s2

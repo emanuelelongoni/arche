@@ -1,0 +1,59 @@
+id: phys.force.turning.proof
+kind: proof
+cluster: phys-force
+status: draft
+title: Half a trip, and then its mirror image
+gist: The speed at each place gives the time to the other wall, and there the film runs backwards.
+body: |-
+  *The idea*
+
+  At each place the energy gives the speed, so the time from $a$ to $b$ is an integral. At $b$ the body stands still for a moment, and from there it repeats its way backwards.
+
+  *The argument*
+
+  *Step 1.* The integral is finite. Near $a$ we have $E-V(s)\ge\kappa(s-a)$ with some $\kappa>0$, because $V'(a)<0$, and $\frac1{\sqrt{s-a}}$ has a finite integral up to $a$. The same holds at $b$. Let $H$ be the value of $\int_a^b\sqrt{\frac m{2(E-V)}}\,ds$.
+
+  *Step 2.* A motion with these data has the energy $E$. As long as it exists, it stays in $[a,b]$. For it begins at $a$, and just outside of $[a,b]$ we have $V>E$. So its velocity stays bounded, and $V'$ satisfies a Lipschitz condition on $[a,b]$ and a little beyond. By [[ana.contract.picard]] there is exactly one motion, for all times. If $x'(s)=0$, then $x(s+t)=x(s-t)$ for all $t$, since both are motions with the same beginning.
+
+  *Step 3.* We have $x''(0)=-\frac{V'(a)}m>0$, so $x(t)>a$ and $x'(t)>0$ for small $t>0$. As long as $a<x<b$, $x'$ is not $0$ and keeps its sign. So $x'=\sqrt{\frac2m(E-V(x))}$, and by [[ana.rates.travel-time]] the time between two places $y<z$ in $(a,b)$ is $\int_y^z\sqrt{\frac m{2(E-V)}}\,ds\le H$. So $x$ comes as near to $b$ as one likes before the time $H$. By continuity $x(H)=b$, and then $x'(H)=0$.
+
+  *Step 4.* The motion is symmetric about the times $0$ and $H$. So $x(t+2H)=x(-t)=x(t)$. In $[0,2H)$ the value $a$ occurs only at $0$. So no smaller positive number is a period, and $T=2H$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.force.turning
+requires:
+- atom: phys.force.energy
+  capability: apply
+  reason: The energy gives the speed at each place.
+- atom: ana.rates.travel-time
+  capability: apply
+  reason: The time between two places is an integral.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Place and velocity determine the motion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral converges at both ends.
+  title: A finite time
+- id: s2
+  output: The motion exists for all times in $[a,b]$, and is symmetric about each time of rest.
+  title: It stays and is symmetric
+- id: s3
+  output: After the time $H$ it is at $b$.
+  title: To the other wall
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $2H$ is the smallest period.
+  title: And back
+  after:
+  - s2
+  - s3

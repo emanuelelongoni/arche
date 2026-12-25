@@ -1,0 +1,23 @@
+id: ana.rates.push-damped
+kind: statement
+cluster: ana-rates
+status: draft
+title: What friction leaves of a push
+gist: With friction the beginning is forgotten, and what remains swings in the rhythm of the push, widest near the rhythm
+  of the swing itself.
+body: |-
+  Let $c,\omega_0,\omega>0$ and
+  $$R=\frac1{\sqrt{(\omega_0^2-\omega^2)^2+4c^2\omega^2}}.$$
+  There is an angle $\delta\in(0,\pi)$ with $\cos\delta=R\,(\omega_0^2-\omega^2)$ and $\sin\delta=2c\omega R$.
+
+  (a) The function $w(t)=R\cos(\omega t-\delta)$ satisfies $x''+2cx'+\omega_0^2x=\cos\omega t$, and $x(t)-w(t)\to0$ for $t\to\infty$ for every other solution $x$.
+
+  (b) Fix $\omega_0$ and $c$. If $2c^2<\omega_0^2$, then $R$ is largest for $\omega=\sqrt{\omega_0^2-2c^2}$, and its value there is $\dfrac1{2c\sqrt{\omega_0^2-c^2}}$. If $2c^2\ge\omega_0^2$, then $R$ gets smaller as $\omega>0$ grows.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: apply
+  reason: Know the free swings with friction.

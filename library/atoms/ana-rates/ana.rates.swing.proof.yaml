@@ -1,0 +1,38 @@
+id: ana.rates.swing.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: A sum of squares that does not change
+gist: For the difference of two solutions the energy is 0 at the beginning, and so always.
+body: |-
+  *The argument*
+
+  *Step 1.* The function in (a) satisfies the equation and has the right values at $0$, as one sees by differentiating twice.
+
+  *Step 2.* Let $y$ be another solution with the same values at $0$, and let $u=y-x$. Then $u''=-\omega^2u$ and $u(0)=u'(0)=0$. Let $E=u'^2+\omega^2u^2$. Then $E'=2u'(u''+\omega^2u)=0$. So $E$ is constant, and its value is $E(0)=0$. A sum of squares is $0$ only if both are, so $u=0$. This proves (a).
+
+  *Step 3.* The point $(p,\frac v\omega)$ of the plane has the distance $R$ from the origin, and so there is such an angle $\varphi$. The addition theorem gives (b). For $R>0$ the function $R\cos(\omega t-\varphi)$ has the smallest positive period $\frac{2\pi}\omega$, and its zeros are the $t$ for which $\omega t-\varphi$ is an odd multiple of $\frac\pi2$. This is (c). $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.swing
+requires:
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A function with the slope 0 on the line is constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $p\cos\omega t+\frac v\omega\sin\omega t$ is a solution with the right beginning.
+  title: A solution
+- id: s2
+  output: For the difference $u$ of two solutions $u^{\prime2}+\omega^2u^2$ is constantly $0$.
+  title: No other
+- id: s3
+  output: The solution is a cosine with a shifted beginning, and one reads off period and zeros.
+  title: One cosine
+  after:
+  - s1

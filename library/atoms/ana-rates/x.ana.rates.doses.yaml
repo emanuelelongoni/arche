@@ -1,0 +1,29 @@
+id: x.ana.rates.doses
+kind: problem
+cluster: ana-rates
+status: draft
+title: A tablet every morning
+gist: Each tablet adds the same amount, and the body removes a fixed share. How much gathers, and how does one get there
+  at once?
+body: |-
+  The amount $x$ of a drug in the blood decreases at the rate $ax$ with a constant $a>0$. At the times $0,\tau,2\tau,\dots$ a tablet suddenly adds the amount $d>0$. Before the first tablet there is nothing.
+
+  (a) How much is there immediately after the $n$-th tablet? To which number does this tend?
+
+  (b) How large should the first dose be, if from the beginning the amount after each tablet is to be that number?
+
+  (c) What are (a) and (b) if half of the drug is gone after the time $\tau$?
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.rates.memory
+  capability: apply
+cue: named
+difficulty:
+- notation
+requires:
+- atom: ana.rates.memory
+  capability: apply
+  reason: Without tablets the amount decreases by a fixed factor in equal times.

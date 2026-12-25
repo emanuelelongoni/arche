@@ -1,0 +1,40 @@
+id: ana.rates.push.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: Insert, and there is no other
+gist: Two solutions differ by a free swing, and so the formulas are the only solutions.
+body: |-
+  *The argument*
+
+  *Step 1.* Two solutions with the same place and velocity at $0$ have a difference $u$ with $u''+\omega_0^2u=0$ and $u(0)=u'(0)=0$. By [[ana.rates.swing]] $u=0$. So it is enough to insert.
+
+  *Step 2.* For $\omega\ne\omega_0$ let $x$ be the function in (a). Then $x''+\omega_0^2x=\frac{(\omega_0^2-\omega^2)\cos\omega t}{\omega_0^2-\omega^2}=\cos\omega t$, and $x(0)=x'(0)=0$. The bound holds because the cosine lies between $-1$ and $1$.
+
+  *Step 3.* For $x(t)=\frac{t\sin\omega_0t}{2\omega_0}$ we get $x'(t)=\frac{\sin\omega_0t+\omega_0t\cos\omega_0t}{2\omega_0}$ and $x''(t)=\cos\omega_0t-\frac{\omega_0t\sin\omega_0t}2=\cos\omega_0t-\omega_0^2x(t)$. At $t=\frac{(4k+1)\pi}{2\omega_0}$ the value is $\frac t{2\omega_0}$, which grows beyond every bound with $k$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.push
+requires:
+- atom: ana.rates.swing
+  capability: apply
+  reason: The free swing that begins at rest at 0 is 0.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two solutions with the same beginning agree.
+  title: Only one solution
+- id: s2
+  output: The difference of two cosines is a solution, and bounded.
+  title: Another rhythm
+  after:
+  - s1
+- id: s3
+  output: $\frac{t\sin\omega_0t}{2\omega_0}$ is a solution, and not bounded.
+  title: The same rhythm
+  after:
+  - s1

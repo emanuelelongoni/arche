@@ -1,0 +1,25 @@
+id: phys.force.energy
+kind: statement
+cluster: phys-force
+status: draft
+title: The energy of a motion on a line
+gist: If the force depends on the place alone, a motion on a line has a number that does not change, and it cannot climb
+  higher than this number.
+body: |-
+  Let $J$ be an interval, $m>0$, and let $V:J\to\mathbb R$ be differentiable. Let $I$ be an interval, and let $x:I\to J$ be twice differentiable with
+  $$m\,x''(t)=-V'(x(t))\qquad\text{for all }t\in I.$$
+  Then the *energy* $E=\frac m2x'(t)^2+V(x(t))$ does not depend on $t$. So $V(x(t))\le E$ for all $t$, with equality exactly at the times with $x'(t)=0$, and $|x'(t)|=\sqrt{\frac2m\bigl(E-V(x(t))\bigr)}$.
+
+  Every continuous force $F:J\to\mathbb R$ has the form $F=-V'$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.chain
+  capability: apply
+  reason: Differentiate V along the motion.
+relations:
+- relation: illuminates
+  target: ana.variations.energy
+  reason: The case of one coordinate.

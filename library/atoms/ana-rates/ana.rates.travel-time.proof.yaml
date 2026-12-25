@@ -1,0 +1,62 @@
+id: ana.rates.travel-time.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: The place as a clock
+gist: Along a motion the function G runs exactly as fast as the time.
+body: |-
+  *The idea*
+
+  We look for the place as a function of the time. It is easier to find the time as a function of the place: a short piece $ds$ at the place $s$ takes the time $\frac{ds}{f(s)}$.
+
+  *The argument*
+
+  *Step 1.* The function $f$ is continuous and nowhere $0$, so it has only one sign on $J$. Hence $G'=\frac1f$ has one sign too, and $G$ is strictly monotone and continuous. So $G$ is injective, and $G(J)$ is an open interval. It contains $G(x_0)=0$.
+
+  *Step 2.* Since $G'(y)\ne0$ for all $y$, the inverse $x=G^{-1}$ is differentiable, and $x'(t)=\frac1{G'(x(t))}=f(x(t))$. This is (a).
+
+  *Step 3.* Let $y$ be as in (b). By the chain rule $(G\circ y)'=\frac{y'}{f(y)}=1$, and $G(y(0))=0$. So $G(y(t))=t$ for all $t\in I'$. Hence $t\in I$ and $y(t)=x(t)$.
+
+  *Step 4.* The function $t\mapsto x(t+G(x_1))$ has at $t$ the derivative $f(x(t+G(x_1)))$, since $f$ does not depend on the time. At $0$ its value is $x(G(x_1))=x_1$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.travel-time
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: The derivative of G is 1/f.
+- atom: ana.deriv.inverse
+  capability: apply
+  reason: Find the slope of the inverse of G.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: Differentiate G along a motion.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A function with a slope of one sign is strictly monotone, and one with the slope 1 is t plus a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ is strictly monotone, and $G(J)$ is an open interval that contains $0$.
+  title: G has an inverse
+- id: s2
+  output: $x=G^{-1}$ satisfies $x^{\prime}=f(x)$.
+  title: The inverse is a motion
+  after:
+  - s1
+- id: s3
+  output: $G(y(t))=t$ for every motion $y$ from $x_0$.
+  title: There is no other
+  after:
+  - s1
+- id: s4
+  output: $t\mapsto x(t+G(x_1))$ is the motion from $x_1$.
+  title: Other beginnings
+  after:
+  - s2

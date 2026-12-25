@@ -1,0 +1,52 @@
+id: ana.flux.shell.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: Count the flux through a sphere
+gist: On a sphere around the centre the field has one strength, so the flux gives it.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $F$ be such a field and $r>0$. By [[ana.forms.divergence]] for the ball of the radius $r$ around $0$,
+  $$\int_{B(0,r)}4\pi\varrho(|x|)\,dx=r^2\int_S\langle F(r\theta),\theta\rangle\,d\sigma(\theta)=4\pi r^2h(r),$$
+  since $\langle F(r\theta),\theta\rangle=h(r)$ and the unit sphere has the area $4\pi$. The left side is $4\pi\int_0^r4\pi s^2\varrho(s)\,ds=4\pi M(r)$. So $h(r)=\frac{M(r)}{r^2}$. By continuity $F(0)=\lim_{r\to0}h(r)\theta$ for every $\theta\in S$. The values for $\theta$ and $-\theta$ are opposite, so $F(0)=0$. Hence there is at most one such field.
+
+  *Step 2.* Now let $F$ be given by the formula. For $x\ne0$ and $r=|x|$ write $F_i(x)=\frac{M(r)}{r^3}x_i$. Since $M'(r)=4\pi r^2\varrho(r)$ and $\frac{\partial r}{\partial x_j}=\frac{x_j}r$,
+  $$\frac{\partial F_i}{\partial x_j}=\delta_{ij}\frac{M(r)}{r^3}+\frac{x_ix_j}{r^2}\Bigl(4\pi\varrho(r)-\frac{3M(r)}{r^3}\Bigr),$$
+  where $\delta_{ij}$ is $1$ for $i=j$ and $0$ otherwise. For $i=j$ the sum over $i$ is $\frac{3M}{r^3}+4\pi\varrho-\frac{3M}{r^3}=4\pi\varrho(r)$.
+
+  *Step 3.* For $r\to0$ we have $\frac{M(r)}{r^3}\to\frac{4\pi}3\varrho(0)$. So the bracket in Step 2 tends to $0$, and $\frac{\partial F_i}{\partial x_j}(x)\to\delta_{ij}\frac{4\pi}3\varrho(0)$. This is also the partial derivative at $0$, because $\frac{F_i(se_j)}s=\delta_{ij}\frac{M(|s|)}{|s|^3}$. So the partial derivatives are continuous at $0$, and the divergence there is $4\pi\varrho(0)$.
+
+  *Step 4.* If $\varrho=0$ below $r_0$, then $M=0$ there. If $\varrho=0$ above $r_1$, then $M(r)=M(r_1)$ for $r\ge r_1$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.flux.shell
+requires:
+- atom: ana.forms.divergence
+  capability: apply
+  reason: The sources in the ball are the flux through its surface.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate M.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $h(r)=\frac{M(r)}{r^2}$ and $F(0)=0$.
+  title: At most one
+- id: s2
+  output: $\operatorname{div}F=4\pi\varrho(|x|)$ for $x\ne0$.
+  title: The divergence
+- id: s3
+  output: The partial derivatives are continuous at $0$.
+  title: At the centre
+  after:
+  - s2
+- id: s4
+  output: Read off where $M$ is $0$ or constant.
+  title: Hollow and outside
+  after:
+  - s1

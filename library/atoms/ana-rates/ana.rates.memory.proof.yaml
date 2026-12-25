@@ -1,0 +1,46 @@
+id: ana.rates.memory.proof
+kind: proof
+cluster: ana-rates
+status: draft
+title: Multiply until the left side is one slope
+gist: A factor turns the left side into the derivative of a product.
+body: |-
+  *The argument*
+
+  *Step 1.* Multiply the equation by $e^{A(t)}$, which is never $0$. As $(e^A)'=a\,e^A$, the product rule gives $(e^Ax)'=e^A(x'+ax)$. So $x'+ax=g$ holds if and only if $(e^Ax)'=e^Ag$.
+
+  *Step 2.* This and $x(t_0)=x_0$ hold if and only if $e^{A(t)}x(t)=x_0+\int_{t_0}^te^{A(s)}g(s)\,ds$ for all $t$: both sides have the same derivative and the same value at $t_0$. This is (a). For $g=0$ it says that the solutions of $u'+au=0$ are the functions $Ke^{-A}$, and the difference of two solutions of the equation in (a) is such a $u$. This is (b).
+
+  *Step 3.* For constant $a$ we have $A(t)=a(t-t_0)$ and $-A(t)+A(s)=-a(t-s)$, which gives the formula in (c). For $x_0=1$ and $b=1$ the constant function $1$ is the solution, so the weights add up to $1$. The weights are not negative, so $x(t)$ is at least $m$ and at most $M$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.rates.memory
+requires:
+- atom: ana.deriv.leibniz
+  capability: apply
+  reason: Recognise the slope of a product.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: The integral has the slope that is asked for.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Functions with the same slope on an interval differ by a constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $x^{\prime}+ax=g$ holds exactly if $(e^Ax)^{\prime}=e^Ag$.
+  title: One slope
+- id: s2
+  output: $e^{A(t)}x(t)=x_0+\int_{t_0}^te^{A(s)}g(s)\,ds$.
+  title: Add up
+  after:
+  - s1
+- id: s3
+  output: For constant $a>0$ the solution is an average of $x_0$ and the values of $b$.
+  title: Weights
+  after:
+  - s2

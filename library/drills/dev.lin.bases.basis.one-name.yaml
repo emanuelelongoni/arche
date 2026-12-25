@@ -1,0 +1,184 @@
+owner: dev.lin.bases.basis.one-name
+piles:
+- name: names
+  title: Exactly one name?
+  show: 2
+  place: before "What makes a name ambiguous?"
+  note: '*Two questions.* Can every vector be reached? And can zero be reached with numbers that are not all $0$? Ask both,
+    one after the other. A family may fail at the first, at the second, or at both.'
+  items:
+  - id: dev.lin.bases.basis.one-name/bases-of-the-plane
+    marks: {purpose: recognise-a-basis, capability: recognise, about: [lin.coords.basis], needs: [], world: plane, load: 1,
+      belief: Any family that reaches everything is a basis.}
+    form: choice
+    many: true
+    question: The scalars are the rational numbers. Which of these families are bases of the space of all pairs of rational
+      numbers?
+    options:
+    - $(1, 1),\ (1, -1)$
+    - $(2, 4),\ (3, 6)$
+    - $(1, 0),\ (0, 1),\ (1, 1)$
+    - $(1, 2)$
+    - $(5, 0),\ (3, 7)$
+    notes:
+    - ''
+    - Is there a relation between the two?
+    - How many names has the vector $(1, 1)$?
+    - Is there a vector that it does not reach?
+    - ''
+    answer:
+    - 0
+    - 4
+    explanation: The first and the last family reach $(1, 0)$ and $(0, 1)$, and in both zero has only the name in which
+      all numbers are $0$. In the second, $3 \cdot (2, 4) - 2 \cdot (3, 6) = 0$, and it reaches only the multiples of $(1,
+      2)$. In the third, $(1, 0) + (0, 1) - (1, 1) = 0$. The fourth is independent, but reaches only a line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneName.lean
+      declaration: Arche.Drills.Items.OneName.bases_of_the_plane
+      scope: 'Over the rational numbers the first and the last family are bases of the plane and the other three are not.
+        The explanation is proved too: the second has the relation given and reaches only the multiples of (1, 2), the third
+        reaches everything and has the relation given (the vector (1, 1) has infinitely many names in it), and the fourth
+        is independent and reaches only the multiples of (1, 2).'
+  - id: dev.lin.bases.basis.one-name/find-the-name
+    marks: {purpose: find-coordinates, capability: apply, about: [lin.coords.basis], needs: [], world: plane, load: 1}
+    form: numbers
+    question: The vectors $(1, 1)$ and $(1, -1)$ are a basis of the plane. What are the coordinates of $(7, 1)$ in it?
+    rows:
+    - The coordinate that belongs to $(1, 1)$
+    - The coordinate that belongs to $(1, -1)$
+    answer:
+    - 4
+    - 3
+    explanation: If $c \cdot (1, 1) + d \cdot (1, -1) = (7, 1)$, then $c + d = 7$ and $c - d = 1$. So $c = 4$ and $d = 3$.
+      In fact $4 \cdot (1, 1) + 3 \cdot (1, -1) = (7, 1)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneName.lean
+      declaration: Arche.Drills.Items.OneName.find_the_name
+      scope: In every field of characteristic zero, so for rational, real and complex numbers, (1, 1) and (1, -1) are a
+        basis of the plane, and (7, 1) has the coordinates 4 and 3 in it and no others. That this is the same as c + d =
+        7 and c - d = 1 is proved too.
+- name: relations
+  title: How many names?
+  show: 1
+  place: before "One polynomial of each degree"
+  note: '*Begin with zero.* The names of a vector are the solutions of a linear equation. So all vectors that have a name
+    at all have equally many. Share all the names among them.'
+  items:
+  - id: dev.lin.bases.basis.one-name/several-names
+    marks: {purpose: names-and-relations, capability: apply, about: [lin.bases.coordinate-map], needs: [], world: two scalars,
+      load: 2, belief: The number of names differs from vector to vector.}
+    form: numbers
+    question: The scalars are the two numbers $0$ and $1$, with $1 + 1 = 0$. A space with $8$ vectors is spanned by a family
+      of $5$ vectors. A name for a vector is a choice of $5$ scalars with which it is a combination of the family.
+    rows:
+    - How many names are there altogether?
+    - How many names has each vector?
+    answer:
+    - 32
+    - 4
+    explanation: 'There are $2^5 = 32$ choices of $5$ scalars, and each of them is a name of one vector. The family spans
+      the space, so each vector has a name, and all its names are this one plus the names of $0$. So all vectors have equally
+      many, and each of the $8$ vectors has $32 : 8 = 4$ names.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneName.lean
+      declaration: Arche.Drills.Items.OneName.several_names
+      scope: For every space with 8 vectors over the field with two elements and every family of 5 vectors that spans it,
+        there are 32 names, each is the name of exactly one vector, and each vector has 4. There is such a space with such
+        a family. For every field and every family, also an infinite one, all names of a vector are one of them plus the
+        names of 0, so any two vectors that have a name have equally many.
+- name: degrees
+  title: Other building blocks
+  show: 2
+  place: before "A family that reaches less than it seems"
+  note: '*From the top down.* The highest power is easy to see. Compare it first, take away what you have found, and go
+    on with what is left.'
+  items:
+  - id: dev.lin.bases.basis.one-name/new-coordinates
+    marks: {purpose: find-coordinates, capability: apply, about: [lin.bases.staircase], needs: [], world: polynomials, load: 2}
+    form: numbers
+    question: Write the polynomial $3x^2 - x + 2$ as $c_0 + c_1 x + c_2\,\frac{x(x - 1)}2$, with rational numbers $c_0$,
+      $c_1$, $c_2$.
+    rows:
+    - $c_0$
+    - $c_1$
+    - $c_2$
+    answer:
+    - 2
+    - 2
+    - 6
+    explanation: 'The highest power gives $c_2 = 6$, since $6 \cdot \frac{x(x-1)}2 = 3x^2 - 3x$. Then $3x^2 - x + 2 - (3x^2
+      - 3x) = 2x + 2$. So $c_1 = 2$ and $c_0 = 2$. A check: the values at $0, 1, 2$ are $2, 4, 12$. Their differences are
+      $2, 8$, and the difference of these is $6$. The first number of each row, $2, 2, 6$, is again the answer.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneName.lean
+      declaration: Arche.Drills.Items.OneName.new_coordinates
+      scope: In every field of characteristic zero, so for rational, real and complex numbers, the equation between the
+        polynomials holds exactly for 2, 2, 6. The two steps of the explanation, the values 2, 4, 12 at 0, 1, 2 and their
+        differences are proved too. That the left edge of the table of differences gives the coordinates of every polynomial
+        is not proved here.
+  - id: dev.lin.bases.basis.one-name/bases-of-quadratics
+    marks: {purpose: recognise-a-basis, capability: apply, about: [lin.coords.basis], needs: [], world: polynomials, load: 2,
+      belief: A basis needs one polynomial of each degree.}
+    form: choice
+    many: true
+    question: Which of these families are bases of the space of all polynomials $a + bx + cx^2$ with rational coefficients?
+    options:
+    - $1,\ x + 1,\ x^2 + x$
+    - $x^2,\ x^2 + x,\ x^2 + x + 1$
+    - $x,\ x^2$
+    - $1 + x,\ x + x^2,\ 1 - x^2$
+    - $1,\ x,\ x^2,\ x^2 + 1$
+    answer:
+    - 0
+    - 1
+    explanation: 'The first has one polynomial of each degree $0$, $1$, $2$, so the numbers can be found from the highest
+      power down, in exactly one way. In the second all have the degree $2$, and still it is a basis: the differences of
+      neighbours are $x$ and $1$, so $1$, $x$ and $x^2$ are reached, and in $a x^2 + b(x^2 + x) + c(x^2 + x + 1) = 0$ the
+      constant term gives $c = 0$, then $x$ gives $b = 0$, and then $a = 0$. The third does not reach $1$. In the fourth
+      $(1 + x) - (x + x^2) - (1 - x^2) = 0$. In the last $x^2 + 1$ is the sum of $x^2$ and $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneName.lean
+      declaration: Arche.Drills.Items.OneName.bases_of_quadratics
+      scope: 'The first two families are bases of the space of all polynomials a + bx + cx² with rational coefficients,
+        and the other three are not. The explanation is proved too: the degrees, the differences of neighbours in the second
+        family, that the third does not reach 1, and that the fourth and the last are dependent by the relations given.'
+- name: finite
+  title: Reached or not?
+  show: 1
+  place: before "What to take with you"
+  note: '*Only finite sums.* It does not matter how large the numbers are, or how many of them there are at the beginning.
+    Ask what a combination of finitely many of the $e_i$ looks like far out.'
+  items:
+  - id: dev.lin.bases.basis.one-name/finite-sums-of-units
+    marks: {purpose: finite-combinations, capability: apply, about: [lin.coords.basis], needs: [], world: sequences, load: 1,
+      belief: Infinitely many vectors may be added in a combination.}
+    form: choice
+    many: true
+    question: Let $e_i$ be the sequence that has $1$ at the place $i$ and $0$ at all others, for $i = 0, 1, 2, \dots$. Which
+      of these sequences are combinations of the $e_i$?
+    options:
+    - $0, 0, 0, 0, \dots$
+    - $1, 1, 1, 1, \dots$
+    - $5, -2, 3, 0, 0, \dots$, and then only $0$
+    - $1, 0, 1, 0, 1, 0, \dots$, and so on for ever
+    - $7$ at the first million places, and then only $0$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: A combination is a finite sum, so from some place on it is $0$. Conversely a sequence that is $0$ from
+      some place on is a sum of finitely many multiples of the $e_i$. This holds for the zero sequence, which is the empty
+      sum, for the third and for the last. The other two have entries different from $0$ arbitrarily far out.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OneName.lean
+      declaration: Arche.Drills.Items.OneName.finite_sums_of_units
+      scope: For sequences with entries in any field, the combinations of the e_i are exactly the sequences that are 0 from
+        some place on. So the first, the third and the last sequence are combinations and the other two are not. That a
+        sequence of this kind is the finite sum of its entries times the e_i, and that 1, 0, 1, 0, ... has entries different
+        from 0 arbitrarily far out, is proved too.

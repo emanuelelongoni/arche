@@ -1,0 +1,93 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and its margin
+  claim: Let K be a field. No countable family (indexed by the natural numbers or by a finite set) is a basis of the space of all sequences in K. Neither
+    does a countable family span it.
+  lean:
+    path: lean/Arche/Developments/AlwaysABasis/Claim1.lean
+    declaration: Arche.Developments.AlwaysABasis.Claim1.certificate
+    scope: 'All parts of the claim, for every field K, also a finite one, and for families with any countable index set, finite or infinite: none of them
+      spans the space of all sequences, so none is a basis.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Keep what is new": the example'
+  claim: Over the rational numbers, going through the list (1,0,1), (2,0,2), (0,1,1), (1,1,2), (0,0,1) from the left, exactly the first, the third and the
+    fifth vector are not combinations of the ones before them.
+  lean:
+    path: lean/Arche/Developments/AlwaysABasis/Claim2.lean
+    declaration: Arche.Developments.AlwaysABasis.Claim2.certificate
+    scope: 'All parts of the claim, for the five vectors over the rational numbers: the first, the third and the fifth are not combinations of the ones
+      before them, and the second and the fourth are.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Can one climb to the top?": the proof, for any principle of this form'
+  claim: Let J be an independent subset of a vector space V and A a set that contains J and spans V. In the collection of the independent sets between J
+    and A the union of every non-empty chain belongs to the collection. A member of the collection that is contained in no larger one is a basis of V.
+  lean:
+    path: lean/Arche/Developments/AlwaysABasis/Claim3.lean
+    declaration: Arche.Developments.AlwaysABasis.Claim3.certificate
+    scope: All parts of the claim, for every vector space over any field. It is also proved that J belongs to the collection. Zorn's lemma, with which one
+      gets a member that is contained in no larger one, is not part of the statement.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"What a basis gives at once"'
+  claim: 'Let W be a subspace of a vector space V, J a basis of W and B a basis of V that contains J. Then the span of B without J is a complement of W:
+    V is the direct sum of the two. So every subspace has a complement.'
+  lean:
+    path: lean/Arche/Developments/AlwaysABasis/Claim4.lean
+    declaration: Arche.Developments.AlwaysABasis.Claim4.certificate
+    scope: All parts of the claim, for every subspace of any vector space over any field. That every vector is w + c for exactly one pair is proved too,
+      and also that such bases J and B exist for every subspace.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The margin on whole numbers as scalars
+  claim: 'In the integers modulo 12, with the integers as scalars, 12 x = 0 for every x. So no set with an element in it is independent over the integers,
+    and the empty set does not span: there is no basis.'
+  lean:
+    path: lean/Arche/Developments/AlwaysABasis/Claim5.lean
+    declaration: Arche.Developments.AlwaysABasis.Claim5.certificate
+    scope: 'All parts of the claim, for the integers modulo 12 with the integers as scalars: no set is a basis, and no family of any size is one.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "Which roads are needed?"
+  claim: Let a simple graph on a set of towns be given, and give each edge ab the vector e_a + e_b over the field with two elements. (a) A finite set of
+    edges has the sum 0 iff every town lies on an even number of these edges. (b) The vectors of a finite set of edges are independent iff the graph with
+    these edges has no closed trail of positive length. (c) If the graph is connected with finitely many edges, listed in any order, and one keeps each
+    edge whose vector is not a combination of the vectors before it, then the kept edges form a connected graph on the same towns without closed trails
+    of positive length.
+  lean:
+    path: lean/Arche/Developments/AlwaysABasis/Claim6.lean
+    declaration: Arche.Developments.AlwaysABasis.Claim6.certificate
+    scope: All parts of the claim, for graphs on any set of towns, also an infinite one. A round trip is a closed trail of positive length. In (c) the list
+      may be in any order, and may even name an edge twice; it is also proved that the kept graph is a part of the given one.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

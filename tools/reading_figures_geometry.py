@@ -325,7 +325,7 @@ with Fig("forget", 168) as f:
         f.line(14, y, 180, y, "h"); dashed(f, (180, y), (222, y))
         f.dot(*one(y), k); f.dot(*two(y), k); f.dot(228, y, k)
         label(f, one(y), f"_{s}_", -11, -7); label(f, two(y), f"_{s}_′", 15, -7)
-    f.text(one(8)[0] - 12, 14, "_ℓ_", size=14); f.text(two(8)[0] + 14, 14, "_ℓ_′", size=14)
+    f.text(one(150)[0] - 2, 165, "_ℓ_", size=14); f.text(two(150)[0] + 2, 165, "_ℓ_′", size=14)
 
 # The stick in the shadow of the tree.
 with Fig("tips", 158) as f:
@@ -356,3 +356,96 @@ with Fig("units", 92) as f:
         for i in range(n):
             f.arrow(x + w * i / n, y + 17 * s, x + w * (i + 1) / n, y + 17 * s, 0, "l" if i == 0 else "h", cut=(1, 1))
             f.text(x + w * (i + .5) / n, y + (17 * s) + (-8 if s < 0 else 19), str(i + 1), size=13)
+
+
+# ---------------------------------------------------------------- when do three lines meet?
+page("dev.geo.affine.ceva.masses-and-water")
+
+
+def weights(T, *m):
+    """The balance point of the masses m in the corners of T."""
+    return mix(*((w / sum(m), p) for w, p in zip(m, T)))
+
+
+def corners(f, T, at=((0, -10), (-12, 14), (12, 14)), names=("_A_", "_B_", "_C_")):
+    for p, s, d in zip(T, names, at):
+        f.dot(*p); label(f, p, s, *d)
+
+
+BIG = [(152, 22), (18, 176), (238, 176)]
+DEF = [weights(BIG, *m) for m in ((0, 2, 1), (1, 0, 2), (2, 1, 0))]
+PQT = [weights(BIG, *m) for m in ((1, 4, 2), (2, 1, 4), (4, 2, 1))]
+SIDE = ((0, 20), (16, 0), (-13, 0))
+
+# The three lines that just miss each other.
+with Fig("miss", 204) as f:
+    poly(f, PQT, "wash"); poly(f, BIG, "h")
+    for p, q in zip(BIG, DEF):
+        f.line(*p, *q)
+    corners(f, BIG)
+    for p, s, d in zip(DEF, "DEF", SIDE):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+
+# Two masses are put together, then the third.
+with Fig("together", 204) as f:
+    D, S = DEF[0], weights(BIG, 2, 2, 1)
+    poly(f, BIG, "h"); f.line(*BIG[0], *D)
+    for p, m, d, s in zip(BIG, (2, 2, 1), ((0, -14), (-2, 26), (2, 24)), ("_a_", "2", "1")):
+        f.dot(*p, "a", 4 + 1.6 * m); label(f, p, s, *d)
+    f.dot(*D, "b", 8); label(f, D, "3", 0, 26); label(f, D, "_D_", 16, -7); f.dot(*S, "c")
+
+# Three masses with the sum 0.
+with Fig("parallel", 190) as f:
+    T = [(122, 92), (66, 146), (196, 126)]
+    D = weights(T, 0, 1, 1); E = mix((2, T[0]), (-1, T[2])); F = mix((2, T[0]), (-1, T[1]))
+    poly(f, T, "wash"); poly(f, T, "h")
+    dashed(f, T[0], E); dashed(f, T[0], F)
+    for p, q in zip(T, (D, E, F)):
+        a, b = (mix((1.25, p), (-.25, q)), mix((1.25, q), (-.25, p))) if p is not T[0] else (mix((1.9, p), (-.9, q)), mix((1.9, q), (-.9, p)))
+        f.line(*a, *b)
+    corners(f, T, ((-13, 0), (-12, 14), (13, 12)))
+    for p, s, d in zip((D, E, F), "DEF", ((13, 14), (-12, -4), (13, 2))):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+
+# The three triangles of two sevenths and the one in the middle.
+with Fig("sevenths", 204) as f:
+    P, Q, T = PQT
+    A, B, C = BIG
+    for t in ((A, B, P), (B, C, Q), (C, A, T)):
+        poly(f, t, "l")
+    poly(f, PQT, "wash"); poly(f, PQT, "l")
+    corners(f, BIG)
+    for p, s, d in zip(PQT, "PQT", ((-2, 19), (13, 6), (-12, -4))):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+    for t in ((A, B, P), (B, C, Q), (C, A, T)):
+        label(f, weights(t, 1, 1, 1), "2", 0, 5, size=14)
+    label(f, weights(PQT, 1, 1, 1), "1", 0, 5, size=14)
+
+# A triangle dipped into water. The heights of the corners decide where the sides cut the surface.
+with Fig("water", 172) as f:
+    y = 78
+    T = [(92, 22), (24, 156), (136, 112)]
+    h = [y - p[1] for p in T]
+    cut = lambda i, j: mix((h[j] / (h[j] - h[i]), T[i]), (-h[i] / (h[j] - h[i]), T[j]))
+    D, E, F = cut(1, 2), cut(2, 0), cut(0, 1)
+    f.path(f"M0 {y}H256V172H0Z", "wash"); f.line(0, y, 256, y)
+    poly(f, T, "l"); dashed(f, T[2], D)
+    for p in T:
+        dashed(f, p, (p[0], y))
+    corners(f, T, ((0, -9), (-13, 6), (12, 14)))
+    for p, s, d in zip((D, E, F), "DEF", ((6, -10), (12, -9), (-13, -8))):
+        f.dot(*p, "b"); label(f, p, f"_{s}_", *d)
+
+# Two planes across three edges from O.
+with Fig("lift", 190) as f:
+    O = (128, 12)
+    ends = [(38, 168), (120, 184), (214, 150)]
+    first = [mix((1 - t, O), (t, e)) for t, e in zip((.62, .42, .66), ends)]
+    second = [mix((1 - t, O), (t, e)) for t, e in zip((.8, .92, .84), ends)]
+    for e in ends:
+        f.line(*O, *e, "h")
+    poly(f, second, "wash"); poly(f, first, "wash"); poly(f, second, "l"); poly(f, first, "l")
+    f.dot(*O, "b"); label(f, O, "_O_", 14, 6)
+    for t, s in ((first, ""), (second, "′")):
+        for p, n, d in zip(t, ("_A_", "_B_", "_C_"), ((-14, 0), (14, 16 if s else -9), (18, 0))):
+            f.dot(*p, "a", 3.6); label(f, p, n + s + ("₁" if n == "_C_" else ""), d[0], d[1] + 4)

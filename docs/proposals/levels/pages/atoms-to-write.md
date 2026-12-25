@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-129 atoms that the proposed readings need and the library does not hold: 111 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+131 atoms that the proposed readings need and the library does not hold: 113 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -48,7 +48,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-121 atoms.
+123 atoms.
 
 ### Groups
 
@@ -194,6 +194,8 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
+| statement | Multiplying integers with $n$ digits, with the carries counted, by three products of halves | Is there a faster way to multiply than the one from school? | The theorems count operations on coefficients. The question is about numbers, and the carries need a bound of their own. |
+| statement | Computing $a^n$ with at most $2\log_2n$ multiplications by repeated squaring | Is there a faster way to multiply than the one from school? | It is the fast method that is used most often when secrets are shared. |
 | statement | The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | The question of the title. |
 | statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
 | statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |

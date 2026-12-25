@@ -454,7 +454,7 @@ In a ring without zero divisors factorisation is unique exactly if splitting alw
    - *Leads to* [When does a greatest common divisor exist?](#unique-factorisation): Each of the six factors vanishes at two of four points. There the points become the factors.
    - *Leads to* [How many points fix a conic?](geometry.md#conics): Four points of the plane and the three pairs of lines through them. On the circle the three products are proportional. The identity is $(x+y-1)(x+y+1)=2xy+(x^2+y^2-1)$, and the same for the third pair with the opposite sign.
    - *For the writer:* Say at once which functions are allowed, those that one can write with real numbers, $\cos t$, $\sin t$, addition and multiplication. The wrong turn is "it cannot be split, so it occurs in every factorisation". Test it on $\sin t$ and the second product, at $t=0$ and $t=\pi$. The proof that teaches most is the one on degrees, since three lines give everything. The picture is a square in the circle with its two diagonals and its two pairs of sides.
-3. **Why does one generator for every ideal make factorisation unique?** 5 atoms.
+3. **Why does one generator for every ideal make factorisation unique?** **Exists:** `dev.ring.factors.pid-unique.two-halves`. 5 atoms.
    - *Answer:* In a domain two things are needed, and one generator gives both. Splitting stops, because in a growing chain of ideals the generator of the union already lies in one member. And an irreducible $p$ that does not divide $a$ gives $1=px+ay$. If $p$ divides $ab$, multiply this by $b$ to see that $p$ divides $b$.
    - *Opening:* Allow complex numbers as coefficients and put $u=e^{it}$. Then all three factorisations of $\sin2t$ go on, and they end in the same four factors $u-1$, $u+1$, $u-i$, $u+i$, up to units, where $u$ itself is a unit. What do the complex functions have that the real ones have not?
    - *Afterwards the reader can* prove both halves, and say what each of them uses
@@ -576,7 +576,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
 
 *What belongs here.* A reading belongs if it asks what can be known about the factors of a polynomial from its coefficients. How to make a field with a root belongs with quotients and field extensions, where real roots lie belongs with real roots, and the symmetries of the roots belong with Galois theory.
 
-1. **Which roots belong together?** 3 atoms.
+1. **Which roots belong together?** **Exists:** `dev.ring.factoring.quartic.which-pairs`. 3 atoms.
    - *Answer:* Over the complex numbers a polynomial is a constant times a product of lines, one for each root, and a root may be repeated. A factor with rational coefficients is a choice of some of these lines whose product has rational coefficients. For $X^4+c$ one can compare coefficients. Over every field only two cases allow a factorisation.
    - *Opening:* $X^4+4$ has no real root, and yet it is $(X^2-2X+2)(X^2+2X+2)$. Does $X^4+1$ split over the rational numbers, too?
    - *Afterwards the reader can* decide over a given field whether $X^4+c$ factors, and give a factorisation
@@ -587,7 +587,7 @@ One rarely has to find the factors. A factor is a choice of roots that belong to
    - *Leads to* [Can fractions help to factor an integer polynomial?](#polynomials): The factors of $X^4+4$ have whole coefficients. Was that luck?
    - *Leads to* [What do all eighth roots of unity look like at once?](fields.md#galois): The three pairings of the roots of $X^4+1$ belong to the three subgroups with two elements of a group.
    - *For the writer:* The wrong turn is "no root, so no factor". Let the reader draw the roots of $X^4+4$ and of $X^4+1$, two squares, and join them in pairs in three ways. For $X^4+1$ the pairings need $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$. For $X^4+4$ one of them needs nothing. That these are the only cases is the proof to write out. Say that a complex polynomial is a product of lines and that this is used, not proved. End with the question which coefficients one admits.
-2. **Can fractions help to factor an integer polynomial?** 5 atoms.
+2. **Can fractions help to factor an integer polynomial?** **Exists:** `dev.ring.content.descend.hidden-six`. 5 atoms.
    - *Answer:* No. If a polynomial with whole coefficients is a product of two with rational coefficients, one can move a rational number from one factor to the other, and then both have whole coefficients. The reason is Gauss's lemma. It holds over every ring with unique factorisation, and if elements can be split into irreducible ones at all, it holds only there.
    - *Opening:* Choose a rational polynomial whose product with $\frac X2+\frac13$ has whole coefficients. Whatever you chose, its own coefficients are whole numbers and all are divisible by $6$. How can one know that? And what does it say about factors?
    - *Afterwards the reader can* turn a rational factorisation into one with whole coefficients

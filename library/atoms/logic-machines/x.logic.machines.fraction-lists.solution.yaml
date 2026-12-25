@@ -1,0 +1,52 @@
+id: x.logic.machines.fraction-lists.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: Pairs first, then what is left
+gist: A fraction with both primes in the denominator waits for both registers.
+body: |-
+  *The answer*
+
+  (a) At $5^{\max(a,b)}$. (b) $\frac16,\frac52,\frac53$. (c) First $\frac56$, then $\frac12$. The other order stops at $3^b$.
+
+  *The argument*
+
+  *Step 1.* The list $\frac56,\frac52,\frac53$ stops at $5^{\max(a,b)}$. The first fraction is used as long as there is a factor $2$ and a factor $3$, so $\min(a,b)$ times. Then only one of the two primes is left, with the exponent $|a-b|$, and one of the other fractions turns each of these factors into a factor $5$. Together this gives $\min(a,b)+|a-b|=\max(a,b)$ factors $5$.
+
+  *Step 2.* The list $\frac16,\frac52,\frac53$ stops at $5^{|a-b|}$. The first fraction removes the pairs and writes nothing. The rest goes as before.
+
+  *Step 3.* The list $\frac56,\frac12$ stops at $3^{b-a}5^a$ if $a\le b$, and the list $\frac12,\frac56$ always stops at $3^b$. In the first list $\frac56$ is used $a$ times, and then no factor $2$ is left. In the second list $\frac12$ is used whenever there is a factor $2$. When there is none left, $\frac56$ cannot be used either. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.fraction-lists
+requires:
+- atom: logic.machines.fractions
+  capability: apply
+  reason: The first fraction that gives a whole number is used.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The list $\frac56,\frac52,\frac53$ stops at $5^{\max(a,b)}$.
+  title: The maximum
+- id: s2
+  output: The list $\frac16,\frac52,\frac53$ stops at $5^{|a-b|}$.
+  title: The difference
+  after:
+  - s1
+- id: s3
+  output: The list $\frac56,\frac12$ stops at $3^{b-a}5^a$ if $a\le b$, and the list $\frac12,\frac56$ always stops
+    at $3^b$.
+  title: The order
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/FractionExamples.lean
+  declaration: Arche.Lessons.Next.N13Machines.FractionExamples.solution
+  scope: For all a, b the list 5/6, 5/2, 5/3 stops at 5^max(a,b) and 1/6, 5/2, 5/3 at 5^|a-b|; 5/6, 1/2 stops at
+    3^(b-a) 5^a if a <= b; 1/2, 5/6 always stops at 3^b, and so not at 3^(b-a) 5^a if 0 < a <= b. As in the prose
+    the pairs are removed first; Steps 1 and 2 are one induction for the first fraction 5^u/6 with u = 1 and u =
+    0.

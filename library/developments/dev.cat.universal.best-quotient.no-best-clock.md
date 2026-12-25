@@ -115,7 +115,7 @@ For the first one try $\mathbb{Z}/2 \times \mathbb{Z}/2$, and count its homomorp
 1. Not every group has one. Let $V = \mathbb{Z}/2 \times \mathbb{Z}/2$, and suppose that $u : V \to X$ is universal, with $X$ cyclic. Then there are as many homomorphisms from $V$ to the cyclic group $\mathbb{Z}/2$ as from $X$ to it. From $V$ there are at least three, the two projections and the one that sends everything to $0$. But a homomorphism from the cyclic group $X$ is known by the image of one generator, so there are at most two. That is a contradiction.
 2. Every group has one. The condition holds in each subgroup if it holds in the group. And if an element of a product has finite order, so has each of its entries. So each entry is neutral, and so is the element.
 
-The second condition is not an equation. It says: *if* $x^n = e$ for some $n \ge 1$, *then* $x = e$. A sentence of this kind, "if these equations hold, then that one holds", required of all elements, still passes to subgroups and products.
+The second condition is not an equation. It says: *if* $x^n = e$ for some $n \ge 1$, *then* $x = e$. A sentence of this kind, "if these equations hold, then that one holds", required of all elements, still passes to subgroups and products. In a subgroup one calculates as in the group. And if the first equations hold in a product, they hold in each place, so the last one holds in each place too.
 :::
 
 :::write subgroup proof | What a surjective arrow needs

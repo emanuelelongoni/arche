@@ -138,7 +138,7 @@ $$a_1 u_1 M_1 + \dots + a_n u_n M_n$$
 and all the integers that differ from it by a multiple of $m$.
 :::
 
-Here $M_k$ is the product of the other moduli, so it is $0$ modulo each of them. It is coprime to $m_k$, and so some multiple of it is $1$ modulo $m_k$. Two solutions differ by a number that every $m_k$ divides, and then the product $m$ divides it as well. For $3$, $5$, $7$ the numbers $M_k$ are $35$, $21$, $15$. Of these $21$ and $15$ are right at once, and $35$ leaves $2$ when divided by $3$, so it has to be doubled.
+Here $M_k$ is the product of the other moduli, so it is $0$ modulo each of them. It is coprime to $m_k$, and so some multiple of it is $1$ modulo $m_k$. Two solutions differ by a number that every $m_k$ divides, and then the product $m$ divides it as well. For $3$, $5$, $7$ the numbers $M_k$ are $35$, $21$, $15$. Of these $21$ and $15$ are right at once. But $35$ leaves $2$ when divided by $3$, and its double $70$ leaves $1$.
 
 ::drills work-it-out
 
@@ -192,7 +192,7 @@ And the missing list is no exception. It is known that the lists cannot be count
 Infinitely many ideals can behave better. In the ring of all sequences of integers let $I_k$ consist of the sequences whose $k$-th entry is $0$. The remainder modulo $I_k$ is the $k$-th entry, and here every list occurs. Any two of these ideals are coprime as well: the sequence with a single $1$ in place $k$ lies in $I_j$ for $j \ne k$, and $1$ minus this sequence lies in $I_k$. So for infinitely many ideals coprimeness in pairs does not decide the question.
 
 :::recall guess
-Your guess was about three numbers. Does it say that any two of them are coprime? If it says less, try it on $6$, $10$ and $15$.
+Your guess was about three numbers. Does it say that any two of them are coprime? If it says less, try it on $6$, $10$ and $15$, and on $2$, $3$ and $4$.
 :::
 
 ::drills all-primes
@@ -200,7 +200,7 @@ Your guess was about three numbers. Does it say that any two of them are coprime
 ## What to take with you
 
 - To meet several conditions at once, look for elements that are $1$ in one place and $0$ in all the others. Combinations of these give a solution for every list, and two solutions differ by an element of the intersection.
-- Such an element can be found as a product, with one factor for each place where it has to be $0$.
+- For finitely many ideals, any two of them coprime, such an element can be found as a product, with one factor for each place where it has to be $0$.
 - For finitely many ideals every list of remainders occurs exactly when any two of the ideals are coprime. That the sum of all of them is the ring is not enough.
 - The theorem speaks of the intersection. In a commutative ring this is the product of the ideals, if any two of them are coprime.
 

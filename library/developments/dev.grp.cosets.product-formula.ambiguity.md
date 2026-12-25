@@ -197,7 +197,7 @@ The equation becomes
 
 $$h^{-1}h' = g\,(k\,k'^{-1})\,g^{-1} .$$
 
-The left side is still in $H$. The right side is no longer in $K$, but in $gKg^{-1}$. And any $x$ that lies in both can be passed across, past $g$:
+The left side is still in $H$. The right side lies in $gKg^{-1}$, and it need not lie in $K$ any more. And any $x$ that lies in both can be passed across, past $g$:
 
 $$hgk = (hx)\,g\,(g^{-1}x^{-1}g\,k) .$$
 
@@ -216,7 +216,7 @@ In the language of the action: $HgK$ is the orbit of $g$, and the stabiliser of 
 
 ## What to take with you
 
-- When an equation mixes letters of two subgroups, sort them. What you get lies in both.
+- When $hk = h'k'$ with letters of two subgroups, sort them. What you get lies in both.
 - To count a set of products, ask how often each is written. The division is allowed because the answer is the same for all of them, and that is where the subgroups are needed.
 - $HK$ need not be a subgroup, but it is always made of whole cosets of $K$. This is true of infinite groups too.
 - If a map takes every value equally often, look for a group that acts. The evenness is then the evenness of cosets.

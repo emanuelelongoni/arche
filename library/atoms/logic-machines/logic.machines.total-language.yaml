@@ -1,0 +1,26 @@
+id: logic.machines.total-language
+kind: statement
+cluster: logic-machines
+status: draft
+title: Programs that always stop cannot be all programs
+gist: A list of total functions that can be computed as a whole always misses a total computable function.
+body: |-
+  Let $F:\mathbb N^2\rightharpoonup\mathbb N$ be a partial function, and for $e\in\mathbb N$ let $F_e(n)=F(e,n)$. Think of $F_e$ as the function computed by the program with the number $e$. Let $d(n)=F(n,n)+1$, where both sides are defined for the same $n$.
+
+  (a) If $F$ is total, then $d$ is total and $d\ne F_e$ for all $e$.
+
+  (b) There is no total computable $F$ such that every total computable function $\mathbb N\to\mathbb N$ is one of the functions $F_e$.
+
+  (c) If $d=F_e$ for some $e$, then $F(e,e)$ is not defined.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know partial, total and computable functions.
+relations:
+- relation: contrasts-with
+  target: logic.diagonal.halting
+  reason: The same diagonal, turned into a question about programs.

@@ -3,13 +3,13 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of the theorem on orders: the kernel of a map into a product.**
+  **Proof of the theorem on orders: the kernel of a map into a product.**
 
   *Idea.* The order of an element $x$ can be read off the kernel of the homomorphism $k \mapsto x^k$ from the integers. For $x = (g, h)$ this homomorphism is the pair of the homomorphisms for $g$ and for $h$, so its kernel is the intersection of their kernels.
 
   For an element $x$ of any group $X$, the map $\varepsilon_x : \mathbb{Z} \to X$, $k \mapsto x^k$, is a homomorphism from the integers under addition, by the laws of exponents ([[grp.foundations.laws-of-exponents]]). Its kernel is a subgroup of $\mathbb{Z}$, so it equals $d\mathbb{Z}$ for exactly one integer $d \ge 0$ ([[grp.foundations.subgroups-of-z-classification]]). If $d \ge 1$ then $d$ is the least positive integer with $x^d = e$, so $|x| = d$; if $d = 0$ then no positive power of $x$ is $e$ and $x$ has infinite order. Write $o(x)$ for this $d$: it is $|x|$ when the order is finite and $0$ when it is infinite.
 
-  Now let $x = (g, h)$. Then $p_1 \circ \varepsilon_x = \varepsilon_g$ and $p_2 \circ \varepsilon_x = \varepsilon_h$. The projections are homomorphisms by [[grp.products.maps-into-product]], so they preserve integer powers by [[grp.homs.hom-preserves-structure]]. So $(g, h)^k = (g^k, h^k)$ for every $k$, without the induction of Proof A. An integer $k$ lies in the kernel of $\varepsilon_x$ exactly when $(g^k, h^k) = (e, e)$, that is, when $k$ lies in the kernels of both $\varepsilon_g$ and $\varepsilon_h$. So
+  Now let $x = (g, h)$. Then $p_1 \circ \varepsilon_x = \varepsilon_g$ and $p_2 \circ \varepsilon_x = \varepsilon_h$. The projections are homomorphisms by [[grp.products.maps-into-product]], so they preserve integer powers by [[grp.homs.hom-preserves-structure]]. So $(g, h)^k = (g^k, h^k)$ for every $k$, without the induction of the power proof. An integer $k$ lies in the kernel of $\varepsilon_x$ exactly when $(g^k, h^k) = (e, e)$, that is, when $k$ lies in the kernels of both $\varepsilon_g$ and $\varepsilon_h$. So
 
   $$o((g, h))\,\mathbb{Z} = o(g)\,\mathbb{Z} \cap o(h)\,\mathbb{Z} .$$
 

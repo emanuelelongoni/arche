@@ -3,13 +3,13 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on order $12$: act on the cosets of one Sylow $3$-subgroup.**
+  **Proof of the theorem on order $12$: act on the cosets of one Sylow $3$-subgroup.**
 
   *Idea.* A subgroup of order $3$ that is not normal has trivial core, so the action on its four cosets is faithful; no normaliser is needed for that.
 
-  *Part 2.* Suppose $n_3 \ne 1$, so that a Sylow $3$-subgroup $P$ is not normal; as in Proof A, $n_3 = 4$. (Also $N_G(P) = P$, because $P \le N_G(P)$ and $[G : N_G(P)] = n_3 = 4 = [G : P]$; this is not needed for faithfulness below, only for the comparison of the two proofs.) Let $G$ act on the four left cosets of $P$ by left multiplication ([[grp.actions.coset-action]]). This gives a homomorphism $G \to S_4$ whose kernel is the core $K = \bigcap_{g} gPg^{-1}$ of $P$ ([[grp.cosets.core]]), a normal subgroup of $G$ contained in $P$. Its order divides $3$. If it were $3$, then $K = P$ and $P$ would be normal, which it is not. So $K=\lbrace e\rbrace$ and the coset action has image of order $12$ in $S_4$. The unique subgroup of index $2$ in $S_4$ is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]). For each Sylow $3$-subgroup the same normaliser calculation gives $N_G(P)=P$. Therefore $gP\mapsto gPg^{-1}$ is a well-defined bijection from the cosets to the four Sylow $3$-subgroups and carries left multiplication to conjugation. Numbering the subgroups gives the same faithful image $A_4$.
+  *Part 2.* Suppose $n_3 \ne 1$, so that a Sylow $3$-subgroup $P$ is not normal; as in the four-subgroups proof, $n_3 = 4$. (Also $N_G(P) = P$, because $P \le N_G(P)$ and $[G : N_G(P)] = n_3 = 4 = [G : P]$; this is not needed for faithfulness below, only for the comparison of the two proofs.) Let $G$ act on the four left cosets of $P$ by left multiplication ([[grp.actions.coset-action]]). This gives a homomorphism $G \to S_4$ whose kernel is the core $K = \bigcap_{g} gPg^{-1}$ of $P$ ([[grp.cosets.core]]), a normal subgroup of $G$ contained in $P$. Its order divides $3$. If it were $3$, then $K = P$ and $P$ would be normal, which it is not. So $K=\lbrace e\rbrace$ and the coset action has image of order $12$ in $S_4$. The unique subgroup of index $2$ in $S_4$ is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]). For each Sylow $3$-subgroup the same normaliser calculation gives $N_G(P)=P$. Therefore $gP\mapsto gPg^{-1}$ is a well-defined bijection from the cosets to the four Sylow $3$-subgroups and carries left multiplication to conjugation. Numbering the subgroups gives the same faithful image $A_4$.
 
-  *Part 1* follows from Part 2 exactly as in Proof A. $\blacksquare$
+  *Part 1* follows from Part 2 exactly as in the four-subgroups proof. $\blacksquare$
 source:
   path: lessons/groups/sylow/08-counting-elements.md
   first: 380

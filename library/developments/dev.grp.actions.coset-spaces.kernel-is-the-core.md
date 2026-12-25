@@ -145,7 +145,7 @@ A group with $n$ elements is isomorphic to a subgroup of $S_n$.
 
 So the group axioms, which mention no set that is moved, describe nothing but groups of permutations, up to isomorphism.
 
-We have two proofs. In one, the theorem is the end $H = \lbrace e \rbrace$ of a statement about all subgroups. In the other, one looks at where $e$ goes. They rest on the same fact: every point has a trivial stabiliser. The second proof needs it only at the point $e$, and so it is shorter. The first also covers the cosets of larger subgroups.
+We have two proofs. In one, the theorem is the end $H = \lbrace e \rbrace$ of a statement about all subgroups. In the other, one looks at where $e$ goes. They rest on the same fact: only $e$ leaves the point $e$ in its place. The second proof uses it directly, without cosets and the core, and so it is shorter. The first also covers the cosets of larger subgroups.
 
 ::drills cayley
 

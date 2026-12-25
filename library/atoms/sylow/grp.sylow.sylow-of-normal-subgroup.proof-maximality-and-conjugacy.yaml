@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on normal subgroups (maximality, then conjugacy).**
+  **Proof of the theorem on normal subgroups (maximality, then conjugacy).**
 
   *Idea.* Do (b) first, by maximality alone: a Sylow subgroup of $N$ lies in a Sylow subgroup of $G$, and cannot be smaller than its intersection with $N$. Then every Sylow subgroup of $G$ is a conjugate of one that meets $N$ well, and conjugation by an element of $G$ is an automorphism of $N$.
 
@@ -13,13 +13,13 @@ body: |-
 
   $$P \cap N = gP'g^{-1} \cap gNg^{-1} = g (P' \cap N) g^{-1} = gQg^{-1} .$$
 
-  Conjugation by $g$ restricts to an automorphism of $N$, as in Proof A of the Frattini argument, so $gQg^{-1} \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (b) in $N$.
+  Conjugation by $g$ restricts to an automorphism of $N$, as in the conjugation proof of the Frattini argument, so $gQg^{-1} \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (b) in $N$.
 
   *(c).* Set $Q=P\cap N$. As $N$ is normal, $N_G(P)\le N_G(Q)$. By [[grp.sylow.frattini-argument]], $n_p(N)=[G:N_G(Q)]$. By [[grp.sylow.counting]], $n_p(G)=[G:N_G(P)]$. Multiplying indices gives $n_p(G)=n_p(N)[N_G(Q):N_G(P)]$.
 
 
 
-  *Comparing the two proofs.* Proof A uses the orders of Sylow subgroups (formulation B) and the arithmetic of indices; it never uses conjugacy for (a), and it gives the extra fact $[N : P \cap N] = [PN : P]$. Proof B uses no orders at all: maximality and conjugacy suffice. Proof A carries over word for word to a Hall $\pi$-subgroup $K$ of $G$ (one whose order and index are coprime, with every prime of $|K|$ in a set $\pi$): $[N : K \cap N] = [KN : K]$ divides $[G : K]$, so $K \cap N$ is a Hall $\pi$-subgroup of $N$. Proof B does not, because a maximal $\pi$-subgroup need not be a Hall subgroup. Part (c) rests on the Frattini argument in both.
+  *Comparing the two proofs.* The index proof uses the orders of Sylow subgroups (formulation B) and the arithmetic of indices; it never uses conjugacy for (a), and it gives the extra fact $[N : P \cap N] = [PN : P]$. The conjugacy proof uses no orders at all: maximality and conjugacy suffice. The index proof carries over word for word to a Hall $\pi$-subgroup $K$ of $G$ (one whose order and index are coprime, with every prime of $|K|$ in a set $\pi$): $[N : K \cap N] = [KN : K]$ divides $[G : K]$, so $K \cap N$ is a Hall $\pi$-subgroup of $N$. The conjugacy proof does not, because a maximal $\pi$-subgroup need not be a Hall subgroup. Part (c) rests on the Frattini argument in both.
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 348

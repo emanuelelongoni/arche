@@ -225,7 +225,7 @@ Let the points be the continuous functions $f$ for $0 \le t \le \tfrac12$, and l
 $$(Tf)(t) = 1 + \int_0^t f(s)\,ds .$$
 
 [^gap]: ![gap]
-  That this space is complete is [a theorem of its own](/atom/ana.contract.sup-norm). In its proof the walk converges at each $t$, and the limit is again continuous.
+  That this space is complete is [a theorem of its own](/atom/ana.contract.sup-norm). In its proof one takes any Cauchy sequence of functions. It converges at each $t$, at the same speed everywhere, and so the limit is again continuous.
 
 If two functions differ by at most $D$ everywhere, their integrals from $0$ to $t$ differ by at most $tD \le \tfrac12D$. So $T$ is a contraction with $q = \tfrac12$. Begin with the function $1$, and the walk is
 
@@ -261,7 +261,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To see whether a process settles without knowing where, compare two runs of it. One may be the other, a step ahead.
 - That steps become small proves nothing. That all the steps still to come add up to little does.
 - "It settles" and "there is something there" are two statements. The first is about the process, the second about the space.
-- An estimate of the error that uses only the answer is worth more than one that follows the computation.
+- If you know the factor, one more step tells you how good an answer is, however it was found.
 - When a proof uses only distances, look for other things that have distances.
 :::
 

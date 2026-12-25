@@ -3,11 +3,11 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on symmetric groups: the factorial splits into runs as the points split into blocks.**
+  **Proof of the theorem on symmetric groups: the factorial splits into runs as the points split into blocks.**
 
   *Idea.* Cut $(p^k)!$ into $p$ runs of $p^{k-1}$ consecutive factors, just as the points are cut into blocks: each run carries as many factors $p$ as $(p^{k-1})!$, and one extra factor $p$ appears at the very end, matching the one shift of the blocks. For general $n$, the subgroup that keeps every block in place has index prime to $p$, by the binomial congruence.
 
-  This proof shares with Proof A the check that $W_k$ is a group and its block form (Steps 2 and 4 there, which use nothing else from Proof A). It replaces the two counts.
+  This proof shares with the divisibility proof the check that $W_k$ is a group and its block form (Steps 2 and 4 there, which use nothing else from the divisibility proof). It replaces the two counts.
 
   *Step 1: the case $n = p^k$.* Let $e_k = v_p((p^k)!)$, with $e_0 = 0$. Write
 
@@ -23,7 +23,7 @@ body: |-
 
   Consider the blocks of size $p^j$. When the first of them is chosen, all smaller blocks have been placed, so $N = \sum_{i \ge j} a_i p^i = p^j M$ with $M = a_j + a_{j+1} p + \dots$, and $M \equiv a_j \pmod p$. Choosing one block of size $p^j$ leaves $p^j (M - 1)$ points. By [[grp.sylow.binomial-full-prime-power-mod-prime]], $\binom{p^j M'}{p^j} \equiv M' \pmod p$ for every $M' \ge 1$, so the $a_j$ factors for the blocks of size $p^j$ are congruent to $M, M - 1, \dots, M - a_j + 1$, that is, to $a_j, a_j - 1, \dots, 1$ modulo $p$. None of these is $0$ modulo $p$, because $1 \le a_j \le p - 1$. So $p \nmid [S_n : Y]$, and $n!$ and $|Y|$ have the same $p$-part.
 
-  The subgroup $P$ of part 4 lies in $Y$, and it is the direct product of its copies of $W_j$, one on each block of size $p^j$: copies on disjoint blocks commute, and an element of $P$, being a product of elements of the copies, restricts on each block to an element of the copy there and is the product of these restrictions. So $|P| = \prod_j |W_j|^{a_j}$, and by Step 1 each $|W_j|$ is the $p$-part of $(p^j)!$. So $|P|$ is the $p$-part of $\prod_j ((p^j)!)^{a_j} = |Y|$, which is the $p$-part of $n!$, and $P$ is a Sylow $p$-subgroup of $S_n$. Comparing exponents gives the middle expression of part 1, $e = \sum_j a_j (1 + p + \dots + p^{j-1})$, without Legendre's count; the other two expressions follow from it by the arithmetic of Proof A, Step 1. That every Sylow $p$-subgroup has the block form follows from conjugacy as in Proof A. $\blacksquare$
+  The subgroup $P$ of part 4 lies in $Y$, and it is the direct product of its copies of $W_j$, one on each block of size $p^j$: copies on disjoint blocks commute, and an element of $P$, being a product of elements of the copies, restricts on each block to an element of the copy there and is the product of these restrictions. So $|P| = \prod_j |W_j|^{a_j}$, and by Step 1 each $|W_j|$ is the $p$-part of $(p^j)!$. So $|P|$ is the $p$-part of $\prod_j ((p^j)!)^{a_j} = |Y|$, which is the $p$-part of $n!$, and $P$ is a Sylow $p$-subgroup of $S_n$. Comparing exponents gives the middle expression of part 1, $e = \sum_j a_j (1 + p + \dots + p^{j-1})$, without Legendre's count; the other two expressions follow from it by the arithmetic of the divisibility proof, Step 1. That every Sylow $p$-subgroup has the block form follows from conjugacy as in the divisibility proof. $\blacksquare$
 source:
   path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
   first: 209

@@ -98,7 +98,9 @@ theorem remainders_initial {n : ℕ} {P : ObjectProperty RingCat.{0}} (h : P (Ri
 for rings of any universe there is exactly one arrow, the evaluation. Then the set of pairs with its two
 projections: it is terminal, and the only arrow from `S` sends `s` to the pair of its two images; `S` may
 again lie in any universe. Last `ℤ/n` for `n ≥ 1`: it belongs to the rings in which `n · 1 = 0`, is initial
-among them, and has exactly one homomorphism to each such ring of any universe. -/
+among them, and has exactly one homomorphism to each such ring of any universe. Moreover `n · 1 = 0` in
+`ℤ/n` itself, and `n · 1 = 0` in every ring, of any universe, to which there is a homomorphism from `ℤ/n`:
+no weaker condition will do. -/
 theorem certificate :
     (Initial (⟨ℤ[X], X⟩ : Marked.{0}) ∧
       ∀ (R : Type u) [Ring R] (r : R), ∃ f : ℤ[X] →+* R, f X = r ∧
@@ -109,12 +111,15 @@ theorem certificate :
     ∀ n : ℕ, 1 ≤ n →
       (∃ h : Killed n (RingCat.of (ZMod n)),
         Initial (⟨RingCat.of (ZMod n), h⟩ : (Killed n).FullSubcategory)) ∧
-      ∀ (R : Type w) [Ring R], n • (1 : R) = 0 → ∃ f : ZMod n →+* R, ∀ g : ZMod n →+* R, g = f := by
+      (∀ (R : Type w) [Ring R], n • (1 : R) = 0 → ∃ f : ZMod n →+* R, ∀ g : ZMod n →+* R, g = f) ∧
+      n • (1 : ZMod n) = 0 ∧
+      ∀ (R : Type w) [Ring R], Nonempty (ZMod n →+* R) → n • (1 : R) = 0 := by
   have pairs {X Y : Type u} {S : Type v} (a : S → X) (b : S → Y) (f : S → X × Y) :
       ((∀ s, (f s).1 = a s) ∧ ∀ s, (f s).2 = b s) ↔ f = fun s => (a s, b s) :=
     ⟨fun h => funext fun s => Prod.ext (h.1 s) (h.2 s), fun h => by subst h; exact ⟨fun _ => rfl, fun _ => rfl⟩⟩
   refine ⟨⟨fun A => ?_, evaluation⟩, fun X Y => ⟨fun A => ?_, fun S => pairs⟩, fun n _ =>
-    ⟨⟨killed_self n, (remainders_initial _).mpr fun _ h => h⟩, fun R _ h => ?_⟩⟩
+    ⟨⟨killed_self n, (remainders_initial _).mpr fun _ h => h⟩, fun R _ h => ?_,
+      killed_self n, fun R _ => (from_remainders n R).mp⟩⟩
   · obtain ⟨f, hf, _, only⟩ := evaluation A.R A.mark
     exact ⟨⟨f, hf⟩, fun g => Subtype.ext (only g.1 g.2)⟩
   · exact ⟨⟨fun s => (A.fst s, A.snd s), fun _ => rfl, fun _ => rfl⟩, fun g => Subtype.ext

@@ -3,14 +3,14 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B of the theorem on groups of order $pq$: uniqueness first, normality from it.**
+  **Proof of the theorem on groups of order $pq$: uniqueness first, normality from it.**
 
   *Idea.* Prove uniqueness first, by counting; then every conjugate of the subgroup is a subgroup of the same order, so it is the subgroup itself.
 
   Cauchy's theorem gives a subgroup $Q$ of order $q$. If $Q'$ were a distinct subgroup of order $q$, their intersection would have order $1$ by Lagrange’s theorem and the equal sizes of $Q$ and $Q'$. The product formula would then give $|QQ'|=q^2>pq=|G|$, an impossibility. Thus $Q$ is unique. For $g \in G$, the conjugate $g Q g^{-1}$ is a subgroup, and $x \mapsto g x g^{-1}$ is a bijection from $Q$ to it, so it has order $q$. By uniqueness $g Q g^{-1} = Q$ for every $g \in G$, so $Q$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
 
 
-  Proof B does not use [[grp.actions.smallest-prime-index]], and it shows more: a subgroup that is the only one of its order is carried to itself by every automorphism, not only by conjugations. Proof A shows normality without uniqueness, and so would apply to any subgroup of index $p$, unique or not.
+  The uniqueness-first proof does not use [[grp.actions.smallest-prime-index]], and it shows more: a subgroup that is the only one of its order is carried to itself by every automorphism, not only by conjugations. The Cauchy proof shows normality without uniqueness, and so would apply to any subgroup of index $p$, unique or not.
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 354

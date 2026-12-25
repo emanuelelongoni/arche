@@ -86,23 +86,26 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: '''When the polynomials never arrive'', the flat function'
-  claim: >
-    f(x) = e^(-1/x^2), f(0) = 0, has derivatives of all orders on the whole line, all are 0 at 0, f(x)/x^k goes to 0 for
-    every k, and f(x) > 0 for x != 0. e^(-100) has exactly 43 zeros after the point before its first other digit. For every
-    b > 0 some derivative of f of some order is negative at some point between 0 and b.
+  place: '''When the polynomials never arrive'', the flat function; the last pause of ''Signs are enough''; part 2 of the problem ''Peak, valley or neither?'''
+  claim: >-
+    f(x) = e^(-1/x^2), f(0) = 0, has derivatives of all orders on the whole line, all are 0 at 0, f(x)/x^k goes to 0 for every k, and f(x) > 0 for x !=
+    0. e^(-100) has exactly 43 zeros after the point before its first other digit. For every b > 0 some derivative of f of some order is negative at some
+    point between 0 and b. The function that is e^(-1/x^2) for x > 0 and 0 for x <= 0 has derivatives of all orders on the whole line, and all are 0 at
+    0. The function -f has derivatives of all orders, too, and at 0 the same ones as f, all 0; but f(x) > f(0) and -f(x) < -f(0) for all x != 0, so f has
+    a valley at 0 and -f a peak.
   lean:
     path: lean/Arche/Developments/WanderingCentre/Claim6.lean
     declaration: Arche.Developments.WanderingCentre.Claim6.certificate
-    scope: 'All parts of the claim. The 43 zeros are proved as 10^(-44) < e^(-100) < 10^(-43), with f(0.1) = e^(-100). The
-      negative derivative is found by the argument of the pause: with 0 in the place of f on the left the function is smooth,
-      and Bernstein''s theorem would make it 0. That each derivative is a sum of terms c/x^k e^(-1/x^2) is not stated here;
-      it is a step in the certificate of ana.deriv.false-taylor, which this one uses.'
+    scope: 'All parts of the claim. The 43 zeros are proved as 10^(-44) < e^(-100) < 10^(-43), with f(0.1) = e^(-100). The negative derivative is found
+      by the argument of the pause: with 0 in the place of f on the left the function is smooth, and Bernstein''s theorem would make it 0. That each derivative
+      is a sum of terms c/x^k e^(-1/x^2) is not stated here; it is a step in the certificate of ana.deriv.false-taylor, which this one uses. For the function
+      glued from 0 and e^(-1/x^2) it is stated that it is smooth and that its derivatives at 0 are 0; that its derivatives are the glued derivatives of
+      f is a step of the proof. The valley and the peak hold for all x != 0, not only near 0.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Exercise 'Why the signs are enough'
@@ -150,7 +153,7 @@
     scope: All parts of the claim, by the proof of the page. It is enough that the derivatives up to the order m exist and
       are continuous near 0, so functions with continuous derivatives of all orders are included. For odd m every neighbourhood
       of 0 contains a point with a smaller and one with a larger value than f(0). What the problem says about e^(-1/x^2)
-      is not part of this certificate.
+      is not part of this certificate, but of that of m6.
     status: certified
     axioms:
     - propext

@@ -2,7 +2,7 @@ id: top.choices.false-any-cover.witness
 kind: witness
 cluster: top-choices
 status: draft
-title: The circle covered by one, two and three sets
+title: The circle covered by one set and by two
 gist: One set sees nothing. Two arcs see the hole, but only because their overlap has two parts.
 body: |-
   *The answer*
@@ -46,3 +46,14 @@ steps:
 - id: s3
   output: For two overlapping intervals the group is $0$.
   title: Two arcs of an interval
+lean:
+  path: lean/Arche/Lessons/LocalChoices/AnyCover.lean
+  declaration: Arche.Lessons.LocalChoices.AnyCover.witness
+  scope: 'Both parts of the claim are stated (`SpaceClaim`, `PatternClaim`) and refuted. One set gives the group
+    0. Any two connected open sets whose intersection consists of two disjoint connected open parts give ℤ by (a,
+    b) ↦ a - b (`two_parts`), applied to the circle without 1 and the circle without -1, which meet in the open
+    upper and lower half. The interval (a, d) covered by (a, c) and (b, d) with a < b < c < d has the same pattern
+    and the group 0. Beyond the text, the pattern does not decide for the circle alone either: the circle together
+    with one of the arcs has the same pattern and the group 0. Of the closing remarks, `pattern_decides` proves
+    that the pattern alone decides if all intersections are empty or connected, by the certificate of top.sheaves.nerve;
+    the remark on finer covers is top.choices.refine and is not formalised here.'

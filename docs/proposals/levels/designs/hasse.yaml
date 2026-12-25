@@ -1,0 +1,171 @@
+title: A solution at every place
+question: When does an equation of degree two have a rational solution?
+answer: >-
+  Exactly if it has one over the real numbers and over the $p$-adic numbers for every prime $p$. This is the theorem of Hasse and Minkowski, for one homogeneous equation of degree two. A solution at a single place can be found by a finite calculation, and at almost all primes there is nothing to do for three or more unknowns.
+  For three unknowns the places where an equation fails are even in number, which is quadratic reciprocity in another form. Two equations of degree two, or one of degree three or four, can have solutions at every place and none in the rational numbers.
+belongs: >-
+  A reading belongs if it compares rational solutions of an equation with solutions at the single places. Digits that go on to the left, and the $p$-adic integers, come before, in *Approximations*. Which numbers are sums of squares has its own inquiry. The classification of forms belongs with quadratic forms.
+readings:
+  - id: what-p-adic-number
+    question: How many ways are there to say how large a fraction is?
+    role: spine
+    answer: >-
+      One for each prime and the usual one, up to powers. Each has its own completion: the real numbers, and the $p$-adic numbers for each prime $p$. At finitely many of these places a fraction can be prescribed freely, up to any error. At all places together it cannot, since the product of all its sizes is $1$.
+    opening: >-
+      Look for a fraction that is close to $1$ and at the same time, in the sense of the prime $2$, close to $0$. The fraction $\frac{1024}{1025}$ is closer to $1$ than one thousandth, and it is divisible by $2$ ten times. Is there one that is also close to $1$ in the sense of $5$? Such wishes seem to cost nothing. Who pays?
+    able:
+      - compute the size of a fraction at every place, and find the last one from the others
+      - find a fraction that is close to given numbers at finitely many places
+      - prove that a size on the fractions belongs to one prime or is the usual one
+    needs:
+      approximations/digits-to-the-left: The size at a prime, digits to the left and the $p$-adic integers.
+      line-gaps/what-missing-between-fractions: The real numbers fill the gaps between the fractions.
+    atoms: [nt.padic.ostrowski, nt.padic.product-formula, nt.places.approximation, nt.padic.expansion]
+    shows:
+      terms: [nt.padic.absolute-value, nt.padic.numbers]
+      proofs: [nt.padic.ostrowski.proof, nt.padic.product-formula.proof, nt.places.approximation.proof]
+    leaves:
+      nt.padic.ultrametric: Shown in the reading on digits to the left.
+      nt.padic.inverse-limit: Shown there too. Here it is recalled.
+    leads:
+      division/what-remainders-keep: To prescribe a fraction at finitely many primes is to prescribe remainders. The Chinese remainder theorem is this statement for integers, with the size at infinity left free.
+      graph-means/when-differences-come-from-heights: The logarithms of all sizes of a fraction add up to $0$, as the differences on a round trip do. This is only a likeness. No graph stands behind it.
+    note: >-
+      The wrong turn: finitely many wishes can be fulfilled, so all can. Wish for a fraction of size less than $1$ at every place. It breaks at the product, which is $1$ for each fraction except $0$: the size of $\frac{1024}{1025}$ is $\frac1{1024}$ at $2$, $25$ at $5$ and $41$ at $41$.
+      In the opening, for the second wish take $c=\frac{2^{10n}}{1+2^{10n}}$ and look at it at $5$, where $2^{10n}$ is a unit; the general proof uses powers of a number that is large at one place only. Of the theorem on digits show that fractions are the numbers whose digits repeat, because it answers a question left open on the page about digits.
+
+  - id: when-approximate-root-become-root
+    question: When does an approximate root become a root?
+    role: spine
+    answer: >-
+      When the value is much smaller than the slope: $|f(a)|<|f'(a)|^2$. Then the method of Newton leads to exactly one root nearby. So one looks modulo a small power of $p$, and the answer holds for ever. A unit is a square for an odd prime $p$ if it is one modulo $p$, and for $p=2$ if it is $1$ modulo $8$.
+    opening: >-
+      The number $17$ has four square roots modulo $16$, namely $1$, $7$, $9$ and $15$. Modulo $32$ it again has four, $7$, $9$, $23$ and $25$. The numbers $1$ and $15$ are no longer among them, not even with $16$ added. How can one know, at an early step, what will last?
+    able:
+      - decide whether an approximate root is close to a root
+      - decide whether a fraction is a square in the $p$-adic numbers
+      - test a homogeneous equation for a nonzero $p$-adic solution
+    needs:
+      approximations/digits-to-the-left: Roots found digit by digit.
+      contraction/how-newton-s-method-find: The step from an approximation to the zero of the tangent.
+      hasse/what-p-adic-number: The field of $p$-adic numbers.
+    atoms: [nt.padic.hensel, nt.padic.squares, nt.padic.simple-root, nt.places.primitive, nt.padic.equations-modulo-powers, nt.padic.no-order]
+    shows:
+      proofs: [nt.padic.hensel.proof-by-newtons-method, nt.padic.squares.proof, nt.places.primitive.proof]
+      refutes: [nt.padic.false-any-root]
+    leaves:
+      nt.padic.roots-of-unity: The $p$-adic numbers contain $p-1$ roots of $x^{p-1}=1$. It is a good use of the theorem and is not needed on the way to equations of degree two.
+    leads:
+      contraction/how-newton-s-method-find: Over the real numbers Newton's method can run away. Here small errors never add up to a large one, and one inequality at the start is enough.
+      cyclic/units-prime: For an odd prime half of the units are squares, because the remainders that are not $0$ form a cyclic group of even order.
+    note: >-
+      The wrong turn: a root modulo $2^n$ is the beginning of a root. It breaks because the slope $2x$ is even: if one changes $x$ by $2^{n-1}$, the square does not change modulo $2^n$. So from $n=3$ on there are always four roots modulo $2^n$ but only two roots in $\mathbb Z_2$. For $a=7$ the value is $49-17=32$ and the slope is $14$, and $\frac1{32}<\frac14$. For $a=1$ the value is $-16$ and the slope $2$, and $\frac1{16}<\frac14$ too! So $1$ is near a root too, but this root is $9$ modulo $16$. The theorem says how near: the distance is $|f(a)/f'(a)|$, here $\frac18$. So what dies is not the root but the last digit of its name, and the wrong turn ends better than it began. Problem: x.nt.padic.minus-one.
+      Compactness (every sequence of $p$-adic integers has a convergent subsequence) is used for homogeneous equations. Prove it with the digits.
+
+  - id: what-all-places-together-know
+    question: Can an equation fail at just one place?
+    role: spine
+    answer: >-
+      Not if it is $z^2=ax^2+by^2$. The places at which such an equation has only the solution zero are finite and even in number. So whoever knows the answer at all places except one knows it there. This law is quadratic reciprocity, with its two additions, in one line. It is the only law: each finite even set of places occurs.
+    opening: >-
+      The equation $z^2=-x^2-y^2$ has only the solution zero in the real numbers. It also fails at the prime $2$, and nowhere else. The equation $z^2=-x^2+3y^2$ fails at $2$ and $3$, and $z^2=3x^2+5y^2$ at $3$ and $5$. Find one that fails at $3$ only.
+    able:
+      - find all places at which such an equation fails, and get the last one for nothing
+      - derive the law of quadratic reciprocity from the law on places, and the other way round
+      - build an equation that fails at two given places
+    needs:
+      hasse/when-approximate-root-become-root: Which $p$-adic numbers are squares.
+      reciprocity/which-numbers-squares: The rules for $-1$ and $2$.
+      reciprocity/how-one-see-law-quadratic: The law of quadratic reciprocity.
+      index/index-two: A subgroup of index two and its two cosets.
+    atoms: [nt.quadratic.formulas, nt.quadratic.product, nt.places.even-sets]
+    shows:
+      terms: [nt.quadratic.symbol]
+      proofs: [nt.quadratic.formulas.proof-subgroups-of-index-two, nt.quadratic.product.proof]
+    leads:
+      reciprocity/how-one-see-law-quadratic: For two different odd primes $p$ and $q$ only the places $2$, $p$ and $q$ can fail for $z^2=px^2+qy^2$. That their number is even is the law of reciprocity for $p$ and $q$.
+      cocycle/cyclic-quotient: Whether $z^2=ax^2+by^2$ has a solution other than zero is the question whether an extension of the group with two elements splits. The square of a lift is $b$ times a norm. This is a theorem.
+    note: >-
+      The wrong turn: build one that fails only at $3$, by changing the coefficients one after the other. The table to be filled: $(-1,-1)$ fails at $\infty,2$; $(-1,3)$ at $2,3$; $(-1,21)$ at $3,7$; $(3,5)$ at $3,5$; $(3,7)$ at $2,7$; $(-3,-5)$ at $\infty,5$. It breaks only after many tries, so the page must let the reader guess the law from the table before it is proved.
+      That a unit form has solutions at an odd prime is shown by counting: $\frac{p+1}2$ values and $\frac{p+1}2$ values among $p$ remainders. Reciprocity is used, not proved. If its readings do not exist yet, state the three laws in the margin as facts that the page assumes. The theorem on even sets needs primes in progressions; quote it at the end.
+
+  - id: local-solutions-fit-together
+    question: Is a solution at every place enough for three unknowns?
+    role: spine
+    answer: >-
+      Yes. If $z^2=ax^2+by^2$ has a nonzero solution at every place, then $a$ is a square modulo $b$. This replaces the larger coefficient by a much smaller one, and the new equation is again solvable at every place. After finitely many steps a solution can be seen, and it can be carried back.
+    opening: >-
+      Compare $z^2=46x^2+59y^2$ and $z^2=46x^2+61y^2$. For small numbers neither has a solution. The first has one, $39^2=46+59\cdot25$, and the second has none at all. How could one have known, without searching?
+    able:
+      - decide for given $a$, $b$ whether $z^2=ax^2+by^2$ has a rational solution
+      - find a solution by going down to small coefficients and up again
+    needs:
+      hasse/what-all-places-together-know: The symbol, and that it is multiplicative.
+      division/what-remainders-keep: A square root modulo each prime factor gives one modulo the product.
+    atoms: [nt.quadratic.ternary, nt.places.symbol-extension]
+    shows:
+      terms: [nt.places.everywhere]
+      proofs: [nt.quadratic.ternary.proof]
+    leads:
+      cocycle/cyclic-quotient: For $k=\mathbb Q$ one gets a theorem on groups. Let $a$ not be a square. An extension of the group with two elements by the group of the nonzero elements of $\mathbb Q(\sqrt a)$, on which the first group acts by $\sqrt a\mapsto-\sqrt a$, splits exactly if it splits at every place.
+      conics/how-many-points-fix-conic: The equation is a conic with rational coefficients. If it has one rational point and is not degenerate, the lines through this point give all others.
+    note: >-
+      The wrong turn: take a solution modulo many prime powers and glue them with the Chinese remainder theorem. This gives integers for which $z^2-ax^2-by^2$ is divisible by a large number. A larger number gives other integers, and nothing makes them settle. It breaks at the word *approximate*: one needs a value $0$ and has a small value at finitely many places. The descent uses the local solutions only to know that a square root exists.
+      The whole descent of the opening: $20^2-46=59\cdot6$, $12^2-6=46\cdot3$, $3^2-6=3\cdot1$. Going up gives $163^2=46\cdot17^2+59\cdot15^2$. The neighbour fails at $2$ and $23$. The reader should compute one step up by themselves.
+      The coefficients are integers without square factors. Say why this may be assumed. Problem: x.nt.places.climb.
+
+  - id: what-changes-with-four
+    question: What changes with four unknowns?
+    role: spine
+    answer: >-
+      An equation can fail at a single place, so the law of even numbers no longer helps. But solutions at every place are still enough. One cuts the form into two pieces with two unknowns each and looks for a number that both represent. The places give conditions on this number, one more prime is needed to fulfil them, and the law for three unknowns says that this prime does no harm. For five or more unknowns one adds one unknown after the other.
+    opening: >-
+      Three unknowns cannot fail at one place only. Look at $x^2+y^2+z^2=7w^2$. At $2$ it fails, since modulo $8$ the squares are $0$, $1$ and $4$. At which other place?
+    able:
+      - decide whether a diagonal equation of degree two in four unknowns has a rational solution
+      - find a common value of two forms in two unknowns
+      - say where the proof uses a prime in a progression, and where reciprocity
+    needs:
+      hasse/local-solutions-fit-together: The theorem for three unknowns.
+      hasse/what-p-adic-number: Fractions close to given numbers at finitely many places.
+      quadratic/how-form-made-diagonal: Each form can be written without mixed terms.
+      progressions/why-there-no-zero-at: There is a prime in every possible class of remainders.
+    atoms: [nt.quadratic.hasse-minkowski, nt.quadratic.representing, nt.quadratic.local]
+    shows:
+      proofs: [nt.quadratic.representing.proof, nt.quadratic.hasse-minkowski.proof]
+    leaves:
+      nt.quadratic.invariant: When two forms are the same at one place. It belongs to the classification of forms and needs the theorem of Witt on cancelling.
+    leads:
+      sums-squares/what-about-three: A positive integer that is not of the form $4^k(8m+7)$ has a sum of three rational squares by this theorem. That one can take integers is a further step.
+      witt/when-may-part-cancelled: The same theorem decides whether two forms over the rational numbers are the same. For this one needs to cancel equal parts.
+    note: >-
+      The wrong turn: choose a number that suits at the places $2$, $3$, $7$ and use only these primes. For $x^2+y^2=t=3z^2+7w^2$, up to squares, the first form allows from these primes and their products only $t=1,2$, and the second only $t=3,7$. With one more prime, $t=10=1+9=3+7$ works. It breaks at the wish to use no new prime. The solution of the whole equation is $x=3$, $y=z=w=1$.
+      Problem: x.nt.places.one-place. Dirichlet's theorem is quoted. Diagonal forms are the starting point; that each form can be made diagonal is quoted from the reading on forms if it exists, and is otherwise proved in the margin. Show the case of four unknowns in full and the step to five as an idea.
+
+  - id: where-principle-fail
+    question: Where does the principle fail?
+    role: spine
+    answer: >-
+      As soon as one asks for more than one equation of degree two. The equation $2y^2=x^4-17z^4$ has a solution at every place and none in the rational numbers, and it is the same as two equations of degree two. The reason can be read from one sign: whatever solutions one takes at the single places, the signs $(y,17)_v$ have the product $-1$, and for a rational number it is $1$. For degree three Selmer found $3x^3+4y^3+5z^3=0$.
+    opening: >-
+      Each of the equations $2y^2=u^2-17w^2$ and $uw=x^2$ has rational solutions. Together they have a common solution in the real numbers and at every prime. Look for a rational one.
+    able:
+      - prove that an equation has a solution at every place by going through finitely many kinds of primes
+      - prove that an equation has no rational solution although no place forbids it
+      - say what the theorem of Hasse and Minkowski claims, and for which equations
+    needs:
+      hasse/local-solutions-fit-together: The theorem that fails here for two equations.
+      hasse/what-all-places-together-know: The product of all signs is one.
+      reciprocity/how-one-see-law-quadratic: A prime factor of $y$ is a square modulo $17$.
+    atoms: [nt.places.quartic, nt.places.quartic-symbol, nt.places.selmer, nt.padic.local-global-fails]
+    shows:
+      proofs: [nt.places.quartic.proof, nt.places.quartic-symbol.proof, nt.places.selmer.proof]
+    leaves:
+      fld.galois.theorem-90: It says which elements have the norm $1$. The question here is which numbers are norms.
+    leads:
+      sheaves/where-surjectivity-lost: Solutions near by that do not come from a solution on the whole. There one theorem says by which class this is decided. For equations with rational coefficients no such theorem holds in general, and the sign here is one obstruction among several that are known.
+      graph-means/when-differences-come-from-heights: A sum that must be zero for something that exists as a whole, and is not zero. The argument has the same form. No theorem connects the two.
+    note: >-
+      The wrong turn: each of the two equations satisfies the principle, so the pair does. It breaks because the rational solutions of the first need not be those of the second. A simpler warning is $(x^2-2)(x^2-17)(x^2-34)=0$: a root at every place, but not always the same factor.
+      Prove for Selmer's equation that it is solvable at every place. That it has no rational solution is quoted from Selmer, Acta Mathematica 85 (1951), 203–362, and the page must say that the proof is not given. The proof known to us computes in the field $\mathbb Q(\sqrt[3]6)$ and needs its units and that its integers have unique factorisation.
+      The equation of degree four is due to Lind (1940) and Reichardt (1942).

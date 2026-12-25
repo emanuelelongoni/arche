@@ -1,0 +1,173 @@
+title: Local choices
+question: What stops local choices from agreeing everywhere?
+answer: >-
+  Near each point there are solutions, and two of them differ by a section of a sheaf of abelian groups. On the overlaps of a cover these differences satisfy one rule, $f_{ij}+f_{jk}=f_{ik}$. Corrections of the local
+  solutions change them in a known way, and what no correction can remove is a class in the first cohomology group of the cover. There is a solution everywhere exactly if this class is zero. Every class occurs for some problem.
+  Which corrections are allowed decides everything: with whole numbers a circle has an obstruction, with continuous real functions no metric space has one.
+belongs: >-
+  A reading belongs if it puts together local solutions of one problem, or says why this fails. How spaces themselves are glued belongs to *New spaces from old*. Differences on a graph belong to *What a graph can mean*; here they are one case. Choices of representatives in a group belong to
+  *What a choice leaves behind*. Cohomology in higher degrees belongs to *How can algebra count holes?* and to its successors.
+readings:
+  - id: what-sheaf
+    question: Which properties can be checked near each point?
+    role: spine
+    answer: >-
+      Those for which local pieces that agree on the overlaps always come from exactly one whole. A rule that gives each open set its functions of some kind, with restrictions, and has this property, is a sheaf. A section of a sheaf is known from its germs.
+      A rule without the property can be repaired: take all families of germs that near each point come from one section.
+    opening: >-
+      Take the function $x$ on the interval from $-n$ to $n$, for $n=1,2,3,\ldots$. Each of these functions is bounded, and any two agree where both are defined. Put them together, and the result is not bounded. With *continuous* instead of *bounded* this cannot happen. What is the difference between the two words?
+    able:
+      - decide whether a rule for functions can be glued, and say whether existence or uniqueness fails
+      - prove an equation between sections from their germs
+      - repair a rule that cannot be glued
+    needs:
+      gluing-spaces/what-a-part-inherits: Continuous functions on open pieces that agree on the overlaps are glued to one.
+    atoms: [top.sheaves.stalks, top.sheaves.sheafify]
+    shows:
+      terms: [top.sheaves.sheaf]
+      proofs: [top.sheaves.stalks.proof, top.sheaves.sheafify.proof]
+      examples: [top.sheaves.eg-functions]
+    leaves:
+      top.sheaves.spec: Fractions on the prime ideals of a ring form a sheaf. The proof is the average of the last reading, so its part (b) is used there. The theorem itself belongs to the inquiries on spectra.
+    leads:
+      local/which-properties-can-checked-at: For modules over a commutative ring one asks the same question, with prime ideals as points. Some properties can be checked at every prime ideal and others cannot.
+      schemes/what-affine-scheme: The fractions of a commutative ring are glued by the same rule, and then every commutative ring is a ring of functions.
+      best-solution/category-of-solutions: The repaired rule is a best solution. Every map to a sheaf goes through it in exactly one way.
+    note: >-
+      The wrong turn: to be safe, use only conditions at single points. On the plane without $0$ let $P(U)$ be the functions $e^f$ with $f$ continuous on $U$. Is this a condition near each point? The function $z$ has this form near every point, but not on the whole. Existence of the glued section fails, and uniqueness does not. Do not prove here that $z$ has no logarithm; announce it, the next reading does it.
+      Use continuous functions, so that nobody needs complex analysis. The group operation in $P$ is multiplication. Constant functions on two separate intervals are the second example, for the constant sheaf: say why *constant* fails and *locally constant* does not.
+      The empty set: over it a sheaf has exactly one section. Say it in the margin. Germ, stalk and section are defined only inside the definition of a sheaf; the page must define them in its own words.
+
+  - id: where-surjectivity-lost
+    question: Where is surjectivity lost?
+    role: spine
+    answer: >-
+      Between near and everywhere. If each section of $H$ comes near each point from a section of $G$, choose such lifts on the sets of a cover. Their differences lie in the kernel $F$ and form a cocycle. The section comes from a section of $G$ on the whole space exactly if this cocycle is a difference of sections of $F$.
+    opening: >-
+      Walk once around a lamp and say at each moment in which direction you stand, as a number of degrees that changes without a jump. Three friends watch, and each sees a little more than a third of your way. Each writes down angles without a jump. The first and the second agree where they both see you, the second and the third too. The first and the third differ by $360$. Which of them has made a mistake?
+    able:
+      - compute the differences of local lifts and test the cocycle rule
+      - change local lifts and say what remains
+      - show that a function without zeros on the plane without the origin has no logarithm
+    needs:
+      sheaves/what-sheaf: Sheaves, stalks, and surjective maps between sheaves.
+      quotient-group/lifting: Two lifts of the same element differ by an element of the kernel.
+    helps:
+      graph-means/when-differences-come-from-heights: The same test, with the edges of a graph in place of the overlaps.
+    atoms: [top.sheaves.exact, top.sheaves.exponential]
+    shows:
+      terms: [top.sheaves.cech]
+      proofs: [top.sheaves.exact.proof]
+      refutes: [top.sheaves.false-surjective]
+    leads:
+      graph-means/when-differences-come-from-heights: Cover a finite graph by the stars of its vertices. Then the cocycles with values in an abelian group are the differences on the graph, and the differences that come from heights are those that can be corrected away. This is a theorem, proved in the reading on patterns of overlaps.
+      continuation/what-functions-with-given-zeros: For holomorphic functions without zeros the same three sectors show that $z$ has no holomorphic logarithm. On a disc every such function has one.
+      loops-first/how-one-measure-angle-along: Along a path the angle can be followed without a jump, and after a closed path it has changed by a whole number of turns. Here nobody walks, and one compares fixed local angles.
+    note: >-
+      The wrong turn: the third friend subtracts $360$. Now the first and the third agree, and the second and the third do not. Let the reader look for the best corrections: whole turns $n_0,n_1,n_2$ change the three differences by $n_1-n_0$, $n_2-n_1$, $n_2-n_0$, and $c_{01}+c_{12}-c_{02}$ stays $-1$. It breaks when one adds the three changes.
+      Three open sectors of the angles $(-75,75)$, $(45,195)$, $(165,315)$ with overlaps $(45,75)$, $(165,195)$, $(285,315)$ and no common point.
+      In the theorem the cover is finite and the section has lifts on its sets. Surjectivity near each point gives only some cover, perhaps an infinite one. Say so, and say what is assumed. The definition of the groups uses all degrees; the page needs only $H^0$ and $H^1$ and should define only these. Prove the continuous case on the page: the continuous functions to $\mathbb R$, to the circle, and the kernel $\mathbb Z$. The exponential sequence for holomorphic functions is quoted, for readers who know complex analysis.
+
+  - id: what-local-choices-make
+    question: What do all local solutions together make?
+    role: spine
+    answer: >-
+      A torsor under the sheaf of their differences: near each point there are solutions, and any two differ by exactly one section. Torsors with solutions on the sets of a finite cover are the same, up to isomorphism, as classes in its first cohomology group. The class is zero exactly if there is a solution on the whole. Every cocycle belongs to such a problem.
+    opening: >-
+      Cut a paper ring into three strips and glue them again. At each of the three joints you may glue the strip as it was or turned over. That makes eight ways. Now you may also turn over whole strips before gluing. How many different rings are left?
+    able:
+      - recognise the solutions of a problem as a torsor and say under which sheaf
+      - build a problem that has a given cocycle
+      - decide with a cocycle whether two such problems are isomorphic
+    needs:
+      sheaves/where-surjectivity-lost: Cocycles, corrections and classes.
+      affine/averages-need-no-origin: A set in which one can only take differences.
+    atoms: [top.choices.classes, top.sheaves.line-bundles]
+    shows:
+      terms: [top.choices.torsor]
+      proofs: [top.choices.classes.proof]
+    leads:
+      cocycle/which-errors-build-group: There too every table that passes one test comes from an object, and one builds the object from the table. The test there has three factors of a group and here three sets of a cover. The two theorems have the same form, and neither is a case of the other.
+      bundles/how-twist-measured: Families of vector spaces are glued from matrices with the same rule. For dimension one this is the theorem here. For higher dimension the matrices do not commute, and the classes are only a set.
+      places-for-a-field/what-do-we-choose: There a finite group acts on the choices without a preferred one. Over a space the choices move with the point, and going around can exchange them.
+    note: >-
+      The wrong turn: a number other than $1$ at a joint means a twist. Glue three strips with stretching factors $1,1,2$. With constant corrections this cannot be undone. But a strip can be stretched more and more from one end to the other, with factors that go continuously from $1$ to $2$, and then all joints fit. It breaks at the words *which corrections are allowed*, that is, at the sheaf. So a problem has two parts, the local solutions and the sheaf of their differences.
+      Problem: x.top.choices.roots, on roots of a power on the circle.
+      In the opening an even number of turned joints gives the plain ring and an odd number the Möbius strip; turning over one strip changes two joints. So two rings are left. Forget here how a ring lies in space: a ring with two half turns lies there differently.
+      Show the construction of the torsor from the cocycle as families $(s_i)$ with given differences. In the proof the isomorphism is glued too, so the definition of a sheaf is used three times. Of the theorem on line bundles show (a) as a case and quote (b).
+
+  - id: what-pattern-of-overlaps-know
+    question: What does the pattern of the overlaps know?
+    role: spine
+    answer: >-
+      If the values are constants, and every set of the cover and every intersection is connected or empty, then the pattern alone decides: the group is that of a simplicial complex, and for the stars of a graph it consists of differences modulo heights. In general the group depends on the cover. A finer cover sees at least as much, and nothing is forgotten.
+    opening: >-
+      Cover each corner of an impossible triangle with your hands so that only one corner is visible. It is a perfectly good picture of a corner. Any two corners fit together too. Who is lying?
+    able:
+      - compute the first cohomology group of a cover with constants from a drawing of its overlaps
+      - say what a cover cannot see
+      - decide whether pieces of a drawing are a picture of one object
+    needs:
+      sheaves/what-local-choices-make: A class is a problem, and whether it has a solution does not depend on a cover.
+      graph-means/when-differences-come-from-heights: Differences on a graph and heights.
+    atoms: [top.sheaves.nerve, top.choices.heights, top.choices.refine]
+    shows:
+      proofs: [top.sheaves.nerve.proof, top.choices.heights.proof, top.choices.refine.proof]
+      refutes: [top.choices.false-any-cover]
+    leads:
+      graph-means/when-differences-come-from-heights: Differences on a graph are the cocycles for the cover by the stars of the vertices. For a connected graph with $n$ vertices and $e$ edges the group consists of lists of $e-n+1$ elements.
+      homology/why-count-ignores-triangles: The pattern of a cover with connected intersections still depends on the cover. When it depends only on the space is a theorem of that inquiry.
+    note: >-
+      The wrong turn: the group belongs to the space, so any cover will do. Cover the circle by one set: the group is $0$. Cover it by two arcs: they overlap in two places. Count the overlap once, and the pattern is one edge and the group $0$, as for two overlapping intervals. But a locally constant function on two separate arcs is two numbers, and the group is $\mathbb Z$. It breaks where the overlap falls into two parts.
+      Problems: x.top.choices.impossible-figure and x.top.sheaves.twisted.
+      The impossible triangle is due to Penrose, and so is this use of cohomology (Structural Topology 17, 1991, 11–16). The distances from the eye are positive numbers with multiplication, so the reader has to translate sums into products. Draw your own triangle.
+      The proof that finer covers forget nothing is one sentence with torsors and a page without them. Show it after the reader has tried the calculation. Of the theorem on the nerve only degree one is needed; the simplicial complex is then a graph with filled triangles. Do not presuppose simplicial cohomology.
+
+  - id: when-there-nothing-obstruct
+    question: When is there nothing to obstruct?
+    role: spine
+    answer: >-
+      When one may take averages. For continuous real functions on a metric space and a finite cover there are weights that add up to one and vanish outside their sets. The weighted average of the differences is a correction, so every class is zero. The same calculation works for fractions on a spectrum, with powers of the denominators as weights. Whole numbers have no averages, and signs have none.
+    opening: >-
+      The three friends around the lamp had differences $0$, $0$ and $360$ degrees, and no corrections by whole turns could remove them. Now they may correct with any continuous function. Can they agree?
+    able:
+      - write down a correction as a weighted average
+      - say for which sheaves this is allowed and for which it is not
+      - reduce a problem with continuous functions to one with signs or whole numbers
+    needs:
+      sheaves/what-local-choices-make: Classes, and that the sheaf of corrections matters.
+      sheaves/what-pattern-of-overlaps-know: The circle has a class with whole numbers that is not zero.
+      local/what-fraction: Rings of fractions, for the second example.
+    atoms: [top.sheaves.partition, top.choices.angles, top.choices.signs, top.choices.fractions]
+    shows:
+      proofs: [top.sheaves.partition.proof, top.choices.angles.proof, top.choices.signs.proof, top.choices.fractions.proof]
+    leads:
+      cocycle/why-coprime-orders-always-split: There too an average removes the error, over the elements of a finite group, and one has to be able to divide by their number. The two proofs have the same form.
+      spectrum/what-open-sets-mean: That finitely many elements have a combination equal to $1$ means that the sets where one may divide by them cover the spectrum.
+    note: >-
+      The wrong turn: average the differences, and hope for whole numbers. The averages $g_i=\sum_k\chi_kf_{ki}$ have the right differences but are not whole. It breaks at $\chi_k$. And yet nothing is lost: modulo $1$ the $g_i$ agree, and together they are the map to the circle that has this class. So every class with whole numbers comes from a map to the circle.
+      For fractions take the numbers $6,10,15$. No two of them are coprime, but $6+10-15=1$, so the sets where one may divide by $6$, by $10$ and by $15$ cover the spectrum of $\mathbb Z$. The contrast is the problem x.top.choices.missing-point: on the plane without the origin $\frac1{xy}$ is not a difference, since no combination of powers of $x$ and $y$ is $1$.
+      For the page do the case of degree one only. The weights are constructed from distances. State that the cover is finite. The friends' corrections with continuous functions are no longer angles of the walker: they have agreed on something else.
+
+  - id: does-continuous-choice-respect-products
+    question: Does a choice without jumps respect products?
+    role: tangent
+    answer: >-
+      Yes, if the kernel is discrete, the quotient is connected and the choice begins at the identity. The error of a product is a continuous function with values in a discrete set, so it never changes, and at the identity it is trivial. So an algebraic obstacle forbids a continuous choice.
+    opening: >-
+      There is no way to choose a square root for every complex number of absolute value $1$ that respects products, because $(-1)(-1)=1$. Does it follow that there is no choice that is continuous?
+    able:
+      - show with one relation in a group that a map has no continuous section
+      - say which hypothesis fails if there is a continuous section that is not a homomorphism
+    needs:
+      cocycle/what-section-fail-by: The error of a section.
+      connected/what-map-two-colours-detect: A continuous map from a connected space to a discrete one is constant.
+    atoms: [top.choices.continuous-section]
+    shows:
+      terms: [top.groups.definition]
+      proofs: [top.choices.continuous-section.proof]
+    leads:
+      cocycle/what-section-fail-by: On that page the square root is treated by hand. Here the same argument is a theorem about topological groups.
+      coverings/what-can-lifted: A homomorphism with a discrete kernel is, under mild conditions, a covering. Whether it has a continuous section is then a question about loops, and here one relation answers it.
+    note: >-
+      The wrong turn: the sum of two real numbers modulo $1$ has a continuous choice near $0$, so it has one everywhere. Look for the hypothesis that a counterexample must break: on $\mathbb R/\mathbb Z$ every section jumps. If the kernel is not discrete, the theorem is false: project $\mathbb R^2$ to the first coordinate and take $s(x)=(x,x^2)$.

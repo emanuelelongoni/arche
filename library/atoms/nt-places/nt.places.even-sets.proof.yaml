@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* The set $S(a,b)$ is finite and has an even number of elements. It consists of the places with $(a,b)_v=-1$. There are finitely many of them, and the product of all signs is $1$, by [[nt.quadratic.product]].
 
-  *Step 2.* Let $S$ be finite with an even number of elements. There is a rational $a\ne0$ that is not a square in $\mathbb Q_v$ for any $v\in S$. In each $\mathbb Q_v$ there is a number that is not a square, such as $-1$ in $\mathbb R$ and $p$ in $\mathbb Q_p$. If $a$ is close enough to it, $a$ is not a square either: in $\mathbb R$ because it is negative, and in $\mathbb Q_p$ because $|a|_p=\frac1p$. So [[nt.places.approximation]] gives $a$.
+  *Step 2.* Let $S$ be finite with an even number of elements. There is a rational $a\ne0$ that is not a square in $\mathbb Q_v$ for any $v\in S$. In each $\mathbb Q_v$ there is a number that is not a square, such as $-1$ in $\mathbb R$ and $p$ in $\mathbb Q_p$. If $a$ is close enough to it, $a$ is not a square either: in $\mathbb R$ because it is negative, and in $\mathbb Q_p$ because $|a|_p=\frac1p$. So [[nt.places.approximation]] gives $a$. For $S=\emptyset$ take $a=1$.
 
   *Step 3.* Let $\Sigma$ consist of $S$, $\infty$, $2$ and all primes $p$ with $|a|_p\ne1$. For each $v\in\Sigma$ there is $b_v\in\mathbb Q_v$, $b_v\ne0$, with $(a,b_v)_v=-1$ if $v\in S$ and $(a,b_v)_v=1$ otherwise. For $v\in S$ this is [[nt.quadratic.formulas]] (c). Otherwise take $b_v=1$.
 
@@ -65,3 +65,12 @@ steps:
   title: The signs
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Places/EvenSets.lean
+  declaration: Arche.Lessons.Places.EvenSets.evenSets
+  scope: A set of places is the set where z² = ax² + by² has only the solution zero, for some rational a, b ≠ 0,
+    exactly if it is finite and has an even number of elements. Steps 1, 2, 3 and 5 follow the prose, with the certified
+    approximation theorem of nt.places.approximation; for the empty set a = 1 is taken. Step 4, the number b = ℓm
+    from the Chinese remainder theorem and Dirichlet's theorem, is the lemma `chooseValue` that was proved in the
+    same way for nt.quadratic.hasse-minkowski; it does not record that ℓ lies outside Σ, so step 5 also treats the
+    case that ℓ lies in Σ, and it uses the parity of step 1 for the last sign.

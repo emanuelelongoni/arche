@@ -41,3 +41,16 @@ steps:
   title: Counting with a tree
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LocalChoices/Heights.lean
+  declaration: Arche.Lessons.LocalChoices.Heights.heights
+  scope: 'Both parts, for a finite graph without loops and multiple edges and any abelian group A. The model of
+    |Γ| is the subspace of ℝ^V that consists of the vertices and the segments between neighbours; `glueMap_quotient`
+    and `glueMap_fibres` show that it has the quotient topology of the vertices and the copies of [0,1] (one for
+    each direction of an edge), with exactly the gluing of the text. (a) is an isomorphism from the differences,
+    extended by 0 to pairs that are not neighbours, onto the kernel of δ in C¹, with the stated values, that matches
+    the differences of heights with the coboundaries. (b) says that the group is A^r with r + n = e + 1 for a connected
+    graph. The three steps are those of the prose: `star_connected`, `star_inter`, `no_triple`; `all_cocycles`,
+    `cocycle_bijective`, `class_zero`; `representative`, `free_choices`. Heights on the spanning tree, the numbering
+    of the other edges and their number are taken from the certificate of comb.heights.tree, the existence of a
+    spanning tree from Mathlib.'

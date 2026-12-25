@@ -25,7 +25,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Afterwards the reader can* decide whether two distances on a set have the same limits
    - *Leads to* [When does a distance come from a length?](#nearness): Some distances come from a length of vectors.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Two distances with the same limits have the same open sets. What remains if one keeps the open sets and forgets the distance?
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The halving distance, with any prime in the place of 2, leads to new numbers.
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): The halving distance, with any prime in the place of 2, leads to new numbers.
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The balls of the halving distance are cosets. Why can each element of a coset name it?
    - *Leads to* [When does repeating a step lead to a solution?](#contraction): A step that shortens all distances by one factor leads to a solution, if the space is complete.
    - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds, beyond the integers, a number that equals its own square.
@@ -71,7 +71,7 @@ It means that a distance is small, and a distance is any function of two points 
    - *Needs* [What can be said with distances alone?](#nearness): Uniformly continuous maps keep Cauchy sequences.
    - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): Another thing known by the maps it receives or gives.
    - *Helped by* [What is missing between the fractions?](#line-gaps): The rational numbers are the oldest example.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): Complete the rational numbers for the distance at a prime.
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): Complete the rational numbers for the distance at a prime.
    - *Leads to* [What does it mean to be free on something?](categories.md#free-forget): By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
    - *Leads to* [How close is almost everywhere to everywhere?](#limit-integral): The continuous functions with the integral as norm are completed there by functions one can describe.
    - *For the writer:* Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.
@@ -460,7 +460,7 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Afterwards the reader can* find a coordinate in which the method for a quadratic polynomial is squaring
    - *Afterwards the reader can* lift a simple root from one modulus $p$ to all powers of $p$
    - *Needs* [When does repeating a step lead to a solution?](#contraction): What a fixed factor gives, so that one sees what squaring the error adds.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The walk from 3 closes in on a square root of 2 modulo all powers of 7. What kind of number is that?
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): The walk from 3 closes in on a square root of 2 modulo all powers of 7. What kind of number is that?
    - *Leads to* [How many theorems is one contraction?](#contraction): If one keeps the slope of the starting point, the step becomes a contraction.
    - *Leads to* [What inside a ring shows that it is a product?](rings.md#split-ring): The last problem finds numbers that equal their own square, modulo powers of 10.
    - *For the writer:* The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such as a square root of 2 modulo powers of 7.
@@ -483,7 +483,7 @@ When the step brings any two points closer by one common factor below 1, and not
    - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
    - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
    - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
-   - *Leads to* [What is a $p$-adic number?](numbers.md#hasse): The roots modulo all powers of $p$ fit together to one new number.
+   - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): The roots modulo all powers of $p$ fit together to one new number.
    - *Leads to* [What can one do in a space whose points are maps?](#operators): Matrices were points here. Linear maps of any normed space can be.
    - *Leads to* [What if points come closer and closer, and there is nothing where they should meet?](#nearness): Why nothing was missing had a different reason each time.
    - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)

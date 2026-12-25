@@ -435,3 +435,5 @@ import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.PercentsAdd
 import Arche.Drills.Items.NormalSubgroup
 import Arche.Drills.Claims.NormalSubgroup
+import Arche.Drills.Items.QuotientGroup
+import Arche.Drills.Claims.QuotientGroup

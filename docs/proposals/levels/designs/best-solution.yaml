@@ -50,6 +50,7 @@ readings:
   - id: one-object-answers
     question: Which questions about all groups does one group answer?
     role: spine
+    exists: dev.cat.universal.represented.ask-one-group
     answer: >-
       Those whose answers are the homomorphisms from it. The integers answer "give me an element", the integers modulo $n$ answer "give me a solution of $x^n=e$", and pairs of integers answer "give me two elements that commute". One answer in the object itself is the pattern for all others, and it is called universal. The question "give me an
       element of finite order" has no such object.
@@ -84,6 +85,7 @@ readings:
   - id: category-of-solutions
     question: Where is the best solution simply the first one?
     role: spine
+    exists: dev.cat.universal.initial.write-it-once
     answer: >-
       In the category whose objects are the solutions. An arrow there is a map that turns one solution into another. The best solution is the initial object. So all proofs of uniqueness are one proof, given once for initial objects. With the arrows turned round the best solution is the terminal object. A product is terminal among the pairs of arrows to its two factors.
     opening: >-
@@ -114,6 +116,7 @@ readings:
   - id: no-best
     question: When is there no best solution?
     role: spine
+    exists: dev.cat.universal.best-quotient.no-best-clock
     answer: >-
       For quotients of groups there is a clear answer. Take a class that contains with a group all isomorphic ones. Every group has a best quotient in the class exactly when the class contains the subgroups and the products of its members, also infinite products and the empty one. The finite groups fail at infinite products. Among fields there is not even a free one with one
       generator, because a homomorphism of fields sends only zero to zero, so the generator could not go to zero in one field and to one in another.

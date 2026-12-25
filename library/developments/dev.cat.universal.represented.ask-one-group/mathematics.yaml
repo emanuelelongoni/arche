@@ -1,0 +1,61 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"There are 18 homomorphisms"'
+  claim: In the group S_3 there are exactly 18 pairs (b, c) with bc = cb, and there are exactly 18 homomorphisms from Z
+    x Z to S_3.
+  lean:
+    path: lean/Arche/Developments/AskOneGroup/Claim1.lean
+    declaration: Arche.Developments.AskOneGroup.Claim1.certificate
+    scope: The whole claim. That in every group B each commuting pair (b, c) is (h(1, 0), h(0, 1)) for exactly one homomorphism
+      h from Z x Z, and that the group of the rearrangements of three things has 36 pairs of elements, are proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"To (m, n) belongs the rule"'
+  claim: Let F(B) be the set of the commuting pairs of a group B. The natural transformations from F to the functor of the
+    elements are the rules (b, c) -> b^m c^n, one for each pair (m, n) of integers.
+  lean:
+    path: lean/Arche/Developments/AskOneGroup/Claim2.lean
+    declaration: Arche.Developments.AskOneGroup.Claim2.certificate
+    scope: The whole claim, for all groups. That (m, n) is the answer of the rule for the pair (1, 0), (0, 1) in Z x Z is
+      proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: Problem "The question for squares"
+  claim: 'The functor that sends a group to the set of its squares {c^2 : c in B} has no universal element.'
+  lean:
+    path: lean/Arche/Developments/AskOneGroup/Claim3.lean
+    declaration: Arche.Developments.AskOneGroup.Claim3.certificate
+    scope: 'The whole claim: no group with a square in it is a universal element, by the argument of the text with Z/2 and
+      Z/4.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: Problem "Which rules can be undone?"
+  claim: The natural transformations from F (commuting pairs) to F are the rules (b, c) -> (b^p c^q, b^r c^s), one for each
+    integer matrix with the rows p, q and r, s. Doing first the rule of M and then the rule of N gives the rule of N M.
+    A rule has an inverse among the rules exactly if ps - qr is 1 or -1.
+  lean:
+    path: lean/Arche/Developments/AskOneGroup/Claim4.lean
+    declaration: Arche.Developments.AskOneGroup.Claim4.certificate
+    scope: The whole claim, for all groups. The rule of M followed by the rule of N is the rule of the product N M. If ps
+      - qr is 1 or -1, the inverse is the rule of the matrix with the rows s, -q and -r, p, multiplied by ps - qr.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

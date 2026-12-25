@@ -1,0 +1,61 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"All clocks together forget nothing of an integer"'
+  claim: The homomorphism from Z to the product of all Z/n with n >= 1 that sends z to the family of its classes is injective,
+    and the product is infinite.
+  lean:
+    path: lean/Arche/Developments/NoBestClock/Claim1.lean
+    declaration: Arche.Developments.NoBestClock.Claim1.certificate
+    scope: The whole claim. The product is taken over all integers n >= 1, and an integer z is 0 as soon as it is 0 on the
+      clock with |z| + 1 hours.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"every other equation that is to hold for all elements"'
+  claim: Let w be a word in letters and their inverses. If w = e holds for all values of the letters in a group, it holds
+    in each subgroup, and if it holds in each group of a family, finite or infinite, it holds in the product.
+  lean:
+    path: lean/Arche/Developments/NoBestClock/Claim2.lean
+    declaration: Arche.Developments.NoBestClock.Claim2.certificate
+    scope: The whole claim, for words in any set of letters, for groups of any universe and families over any index set,
+      the empty one included. It is also proved that x^6 = e and xy = yx for all elements are equations of this kind.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: Problem "Factorials on every clock"
+  claim: For n >= 1 let a_n in Z/n be the class of 1! + 2! + ... + n!. If m divides n, then a_n reduced modulo m is a_m.
+    There is no integer z whose class in Z/n is a_n for all n >= 1.
+  lean:
+    path: lean/Arche/Developments/NoBestClock/Claim3.lean
+    declaration: Arche.Developments.NoBestClock.Claim3.certificate
+    scope: The whole claim, by the argument of the solution. Reducing modulo a divisor m of n is the ring homomorphism from
+      Z/n to Z/m that sends the class of z to the class of z.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"All these families form a group"'
+  claim: The families (a_n), a_n in Z/n for n >= 1, with a_n reduced modulo m equal to a_m whenever m divides n, form a
+    subgroup of the product of all Z/n. It is infinite, and the homomorphism from Z into it is injective and not surjective.
+  lean:
+    path: lean/Arche/Developments/NoBestClock/Claim4.lean
+    declaration: Arche.Developments.NoBestClock.Claim4.certificate
+    scope: The whole claim. The families that agree are a subgroup of the product of all Z/n with n >= 1. The family of
+      1! + 2! + ... + n! lies in it and comes from no integer, so the homomorphism from Z is not surjective.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

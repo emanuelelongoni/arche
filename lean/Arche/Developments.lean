@@ -421,6 +421,15 @@ import Arche.Developments.DistancesAlone.Claim10
 import Arche.Developments.DistancesAlone.Claim11
 import Arche.Developments.DistancesAlone.Claim12
 import Arche.Developments.DistancesAlone.Claim13
+import Arche.Developments.RemaindersKeep.Claim1
+import Arche.Developments.RemaindersKeep.Claim2
+import Arche.Developments.RemaindersKeep.Claim3
+import Arche.Developments.RemaindersKeep.Claim4
+import Arche.Developments.RemaindersKeep.Claim5
+import Arche.Developments.RemaindersKeep.Claim6
+import Arche.Developments.RemaindersKeep.Claim7
+import Arche.Developments.RemaindersKeep.Claim8
+import Arche.Developments.RemaindersKeep.Claim9
 import Arche.Developments.WhatFixedPointsKnow.Claim1
 import Arche.Developments.WhatFixedPointsKnow.Claim2
 import Arche.Developments.WhatFixedPointsKnow.Claim3

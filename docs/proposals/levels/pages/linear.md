@@ -407,14 +407,14 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): The formula of Cauchy and Binet turns a determinant into a count of spanning trees.
    - *Leads to* [Which triangles can be reached?](#invariant): A block of zeros below a square block on the diagonal is an invariant subspace, seen in a matrix.
    - *For the writer:* The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. The proof of the determinant of Vandermonde by division needs unique factorisation of polynomials. The page takes the other proof and mentions this one. Interpolation is proved on the page: the matrix that sends coefficients to values is the matrix of Vandermonde.
-6. **What if all the signs are plus?** *(tangent)* 2 atoms.
+6. **What if all the signs are plus?** *(tangent)* **Exists:** `dev.lin.det.permanent.all-signs-plus`. 2 atoms.
    - *Answer:* The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it is still linear in each column but not zero for two equal columns. So it is not multiplied when matrices are, and slides can change it. For some patterns one can put factors such as $1$ and $i$ on the entries, so that a determinant counts all the same.
    - *Opening:* Three people and three tasks, and a list of who can do what. In how many ways can the tasks be given out? The answer is the formula for a determinant with every minus sign changed to plus.
    - *Afterwards the reader can* count perfect matchings of a small bipartite graph with a permanent
    - *Afterwards the reader can* say which step of the proofs about determinants fails when the signs are gone
    - *Needs* [Why are all volumes multiples of one?](#determinant): The sum over permutations.
    - *Helped by* [What does a linear map do to every volume?](#determinant): The rule for products, which fails here.
-   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Another count of parts of a graph, where the signs do help.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Another count in a graph, where the signs do help.
    - *For the writer:* The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.
 
 ## One operator

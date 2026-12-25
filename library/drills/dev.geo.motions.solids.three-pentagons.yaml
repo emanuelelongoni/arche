@@ -1,0 +1,324 @@
+owner: dev.geo.motions.solids.three-pentagons
+piles:
+- name: corner
+  title: Is there room?
+  show: 2
+  place: after the paragraph on the five kinds of corners
+  note: '*Add the angles.* A regular polygon with $p$ corners can be cut into $p - 2$ triangles, and that gives the sum
+    of its angles. The gap is $360°$ minus the sum of all angles at the point.'
+  items:
+  - id: dev.geo.motions.solids.three-pentagons/two-gaps
+    marks: {purpose: find-the-gap, capability: apply, about: [grp.reflections.platonic], needs: [], world: cardboard, load: 1,
+      belief: More faces at a corner leave a larger gap.}
+    form: numbers
+    question: Regular polygons are taped together around one point. The *gap* is what is missing there to $360°$. How large
+      is the gap for three squares, and how large is it for five triangles with equal sides?
+    rows:
+    - three squares, in degrees
+    - five triangles, in degrees
+    answer:
+    - 90
+    - 60
+    explanation: A square has angles of $90°$, so the gap is $360° - 270° = 90°$. A triangle with equal sides has angles
+      of $60°$, so the gap is $360° - 300° = 60°$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.two_gaps
+      scope: 'For all regular polygons in the plane, of any size and place: the angle of a polygon with p corners is 180
+        (p - 2)/p degrees, so three squares around a point leave a gap of 90 degrees and five triangles with equal sides
+        one of 60 degrees.'
+  - id: dev.geo.motions.solids.three-pentagons/mixed-corners
+    marks: {purpose: find-the-gap, capability: recognise, about: [grp.reflections.platonic], needs: [], world: cardboard,
+      load: 2, belief: Hexagons always lie flat.}
+    form: choice
+    many: true
+    question: Regular polygons of different kinds are taped together around one point. In which cases is a gap left, so
+      that the angles add up to less than $360°$?
+    options:
+    - One pentagon and two hexagons
+    - One square and two hexagons
+    - Three triangles and two squares
+    - One triangle and two polygons with $12$ corners
+    - One square, one hexagon and one octagon
+    notes:
+    - ''
+    - ''
+    - What are three times $60°$ and two times $90°$ together?
+    - The angle of a regular polygon with $12$ corners is $150°$
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: The angles of regular polygons with $3$, $4$, $5$, $6$, $8$ and $12$ corners are $60°$, $90°$, $108°$,
+      $120°$, $135°$ and $150°$. The sums are $108 + 240 = 348$, $90 + 240 = 330$, $180 + 180 = 360$, $60 + 300 = 360$ and
+      $90 + 120 + 135 = 345$ degrees.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.mixed_corners
+      scope: For all regular polygons of the kinds of an option, in any order and of any size, the angles add up to less
+        than 360 degrees exactly for the options 0, 1 and 4. The six angles and the five sums of the explanation are proved.
+- name: gaps
+  title: All gaps together
+  show: 3
+  place: after the example of the square ring
+  note: '*A number for the whole surface.* Find out what all gaps are together. Then divide them among the corners, and
+    count corners of polygons in two ways.'
+  items:
+  - id: dev.geo.motions.solids.three-pentagons/triangles-and-squares
+    marks: {purpose: use-the-sum-of-the-gaps, capability: apply, about: [geo.surfaces.polyhedra], needs: [], world: solid,
+      load: 2, belief: The gap at a corner says nothing about the number of faces.}
+    form: numbers
+    question: A convex solid has only triangles and squares as faces, all with sides of equal length. At each corner two
+      triangles and two squares meet. How many corners, triangles and squares does it have?
+    rows:
+    - corners
+    - triangles
+    - squares
+    answer:
+    - 12
+    - 8
+    - 6
+    explanation: At a corner the angles add up to $2 \cdot 60° + 2 \cdot 90° = 300°$, so the gap is $60°$. For a convex
+      solid all gaps together are $720°$. So there are $12$ corners. This makes $24$ corners of triangles and $24$ corners
+      of squares, so $8$ triangles and $6$ squares. One gets such a solid from a cube if one cuts off its corners up to
+      the middles of the edges.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.triangles_and_squares
+      scope: A solid is a closed surface of polygons, given as a map (two permutations of darts), with angles of 60 and
+        90 degrees. Euler's formula V - E + F = 2 for a convex solid is a hypothesis, cited and not proved. From it follow
+        the gap of 60 degrees at each corner, the sum of 720 degrees, 12 corners, 8 triangles and 6 squares. The middles
+        of the edges of a cube are shown to give such a solid, with equal edges, right faces and all corners on one side
+        of each face.
+  - id: dev.geo.motions.solids.three-pentagons/pyramid
+    marks: {purpose: use-the-sum-of-the-gaps, capability: apply, about: [geo.surfaces.polyhedra], needs: [], world: solid,
+      load: 1, belief: One must know the sides of the pyramid.}
+    form: numbers
+    question: A pyramid stands on a square, and its four triangles are equal. At the top the four angles add up to $200°$.
+      How large is the gap at each of the four corners of the square? (The *gap* at a corner is $360°$ minus the sum of
+      all angles of faces there.)
+    rows:
+    - gap, in degrees
+    answer:
+    - 140
+    explanation: 'The gap at the top is $360° - 200° = 160°$. The gaps of a convex solid add up to $720°$. So $720° - 160°
+      = 560°$ are left for the four other corners. As the triangles are equal, the four edges to the top are equally long,
+      and these corners are alike: $140°$ each. Test: each triangle has the angle $50°$ at the top and so $65°$ at the square,
+      and $360° - 90° - 2 \cdot 65° = 140°$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.pyramid
+      scope: 'For every pyramid in space over a square whose four triangles have the same three side lengths, in whatever
+        order, and whose angles at the top add up to 200 degrees: the gap at each corner of the square is 140 degrees, that
+        at the top 160 degrees, and each triangle has the angles 50, 65 and 65 degrees. This is computed from the lengths,
+        without Euler''s formula. Such pyramids exist.'
+  - id: dev.geo.motions.solids.three-pentagons/box-on-a-box
+    marks: {purpose: use-the-sum-of-the-gaps, capability: recognise, about: [geo.surfaces.polyhedra], needs: [], world: solid,
+      load: 2, belief: The sum is 720° only for convex solids.}
+    form: choice
+    question: On the middle of the top of a wooden box a smaller box is glued, so that a border of the top stays free all
+      around. How much are all gaps on the surface of this body together? Where the angles add up to more than $360°$, the
+      gap counts as negative. (The *gap* at a corner is $360°$ minus the sum of all angles of faces there.)
+    options:
+    - $360°$
+    - $720°$
+    - $1080°$
+    - $1440°$
+    notes:
+    - Did you count the corners of the large box?
+    - ''
+    - What is the gap at the four lower corners of the small box?
+    - What is the gap at the four lower corners of the small box?
+    answer: 1
+    explanation: 'The eight corners of the large box have gaps of $90°$, together $720°$. So have the four upper corners
+      of the small box, together $360°$. At its four lower corners there are two angles of $90°$ and one of $270°$ on the
+      top of the large box. This is $450°$, a gap of $-90°$ each, together $-360°$. In all we get $720°$. This is no accident:
+      the surface can be blown up to a ball, and for each such surface the sum is $720°$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.box_on_a_box
+      scope: 'For all boxes with a smaller box on the inside of the top, with sides parallel to those of the large one,
+        in coordinates: the gaps are 90 degrees at the eight and at the four upper corners, -90 degrees at the four lower
+        corners of the small box, and 720 degrees together, so the other options are wrong. The angle of 270 degrees is
+        counted as three right angles of the cut top. The sum of 720 degrees is also proved for every closed surface of
+        polygons with V - E + F = 2; that a surface which can be blown up to a ball has this number is cited.'
+- name: count
+  title: Count on a ball
+  show: 2
+  place: after the pause with the orange
+  note: '*Count borders and corners twice.* Each border lies between two countries, and each corner belongs to as many countries
+    as meet there. With $V - E + F$ this is all one needs.'
+  items:
+  - id: dev.geo.motions.solids.three-pentagons/which-surface
+    marks: {purpose: count-an-even-division, capability: recognise, about: [grp.reflections.platonic], needs: [], world: map,
+      load: 1, belief: What is possible on a floor is possible on a ball.}
+    form: choice
+    question: A closed surface is divided into countries, each in one piece and without holes. Each country has $4$ borders
+      and $4$ corners, and at each corner $4$ countries meet. Each border belongs to two countries and has two ends. On
+      a ball $V - E + F = 2$, on a ring (the surface of a lifebelt) $V - E + F = 0$, where $V$, $E$ and $F$ are the numbers
+      of corners, borders and countries. On which of the two is this possible?
+    options:
+    - Only on the ball
+    - Only on the ring
+    - On both
+    - On neither
+    notes:
+    - Express $V$ and $F$ by $E$
+    - ''
+    - Express $V$ and $F$ by $E$
+    - What do you get if you glue the opposite sides of a rectangle of squared paper?
+    answer: 1
+    explanation: 'From $4F = 2E = 4V$ we get $V = F = \frac E2$. So $V - E + F = 0$. This excludes the ball. On a ring it
+      is possible: glue the opposite sides of a rectangle of squared paper that is cut along its lines.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.which_surface
+      scope: A division is a map (two permutations of darts), so each country is one piece without holes. If each country
+        has 4 borders and 4 countries meet at each corner, then 4F = 2E = 4V and V - E + F = 0, never 2. Squared paper with
+        n times m fields and glued opposite sides is such a map with V - E + F = 0. That the ball has the number 2, and
+        that a closed surface with two sides and the number 0 is a ring, is cited.
+  - id: dev.geo.motions.solids.three-pentagons/two-large-countries
+    marks: {purpose: count-an-even-division, capability: apply, about: [grp.reflections.platonic], needs: [], world: map,
+      load: 2, belief: The number of countries is not determined.}
+    form: numbers
+    question: A ball is divided into countries, each in one piece and without holes, so that three countries meet at every
+      corner. Two countries have $7$ borders each, and all others have $4$. How many countries have $4$ borders? (With $V$
+      corners, $E$ borders and $F$ countries, $V - E + F = 2$ on a ball. Each border lies between two countries and has
+      two ends.)
+    rows:
+    - countries with 4 borders
+    answer:
+    - 7
+    explanation: Let $x$ countries have $4$ borders. Then $F = x + 2$ and $2E = 4x + 14$. Three borders end at each corner,
+      so $3V = 2E$. This gives $6 = 3V - 3E + 3F = 3F - E = 3x + 6 - 2x - 7 = x - 1$, so $x = 7$. One sees it on a drum
+      whose side is divided into $7$ fields.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.two_large_countries
+      scope: 'For every map with V - E + F = 2 (the ball, cited in the question) in which three countries meet at every
+        corner, two countries have 7 borders and all others 4: exactly 7 countries have 4 borders, and V = 14, E = 21, F
+        = 9. The equations of the explanation are proved, and the drum with 7 fields around its side is shown to be such
+        a map.'
+- name: build
+  title: Building
+  show: 2
+  place: after the paragraph on the centres of the faces
+  note: '*Coordinates do the work.* The square of a distance is a sum of three squares. When you go from a solid to the
+    centres of its faces, ask what lies around one old corner.'
+  items:
+  - id: dev.geo.motions.solids.three-pentagons/inside-the-cube
+    marks: {purpose: build-the-solids, capability: apply, about: [grp.reflections.platonic], needs: [], world: solid, load: 1,
+      belief: All solids in the same cube have equally long edges.}
+    form: numbers
+    question: A cube has the corners $(\pm1, \pm1, \pm1)$. The corners whose three coordinates have the product $1$ form
+      a tetrahedron. The centres of the six faces of the cube form an octahedron. What is the square of the length of an
+      edge of the tetrahedron, and what is it for the octahedron?
+    rows:
+    - tetrahedron
+    - octahedron
+    answer:
+    - 8
+    - 2
+    explanation: 'The corners $(1, 1, 1)$ and $(1, -1, -1)$ of the tetrahedron differ by $2$ in two coordinates: $4 + 4
+      = 8$. The same holds for any two of its corners. The centres $(1, 0, 0)$ and $(0, 1, 0)$ of two faces with a common
+      edge differ by $1$ in two coordinates: $1 + 1 = 2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.inside_the_cube
+      scope: 'In space with its usual distance: any two of the four corners of the cube with the product 1 have a distance
+        with the square 8, and the centres of any two faces with a common edge one with the square 2. The centres are computed
+        as the means of the four corners of a face.'
+  - id: dev.geo.motions.solids.three-pentagons/centres-of-faces
+    marks: {purpose: build-the-solids, capability: recognise, about: [grp.reflections.platonic], needs: [], world: solid,
+      load: 1, belief: The centres of the faces give a smaller copy of the same solid.}
+    form: choice
+    question: A regular solid has triangles as faces, and $5$ of them meet at each corner. Take the centres of its faces
+      as the corners of a new solid. What does the new solid look like?
+    options:
+    - Triangles, $5$ at each corner
+    - Triangles, $3$ at each corner
+    - Pentagons, $3$ at each corner
+    - Pentagons, $5$ at each corner
+    notes:
+    - How many old faces lie around one old corner?
+    - How many corners does a new face have?
+    - ''
+    - On how many new faces is the centre of an old triangle?
+    answer: 2
+    explanation: Around an old corner there are $5$ faces. Their centres are the corners of one new face, a pentagon. An
+      old face has $3$ corners, so its centre is on $3$ new faces. So $3$ pentagons meet at each new corner.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.centres_of_faces
+      scope: 'For every closed surface given as a map whose countries are triangles, 5 at each corner: the surface of the
+        centres has countries with 5 corners, 3 at each corner, and none of the other options. For the icosahedron in coordinates,
+        the centres around each corner are shown to form a flat pentagon with equal sides and equal diagonals, and each
+        centre is on exactly three pentagons. That every regular solid of this kind is an icosahedron is not proved.'
+- name: turns
+  title: Counting turns
+  show: 2
+  place: after the paragraph on the equation that returns
+  note: '*Follow one arrow.* A turn that sends the solid to itself is known by what it does with one edge and its direction.
+    To sort the turns, go through the possible axes.'
+  items:
+  - id: dev.geo.motions.solids.three-pentagons/turns-of-the-tetrahedron
+    marks: {purpose: sort-the-turns, capability: apply, about: [grp.reflections.rotations], needs: [], world: solid, load: 1,
+      belief: Each edge has its own half turn.}
+    form: numbers
+    question: Which turns of space send a regular tetrahedron to itself? Apart from the turn by $0°$ there are half turns
+      and turns by a third of a full turn, in one direction or the other. How many are there of each?
+    rows:
+    - half turns
+    - turns by a third
+    answer:
+    - 3
+    - 8
+    explanation: 'An axis through a corner and the centre of the opposite face has two turns by a third, one in each direction,
+      and there are $4$ such axes: $8$ turns. An axis through the middles of two opposite edges has one half turn, and there
+      are $3$ such axes. With the turn by $0°$ this makes $1 + 3 + 8 = 12$, twice the number of edges.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.turns_of_the_tetrahedron
+      scope: 'For every four points of space with six equal distances: exactly 12 motions without a reflection keep the
+        four points, namely the one that moves nothing, 3 half turns and 8 turns by a third. The axes are proved as in the
+        explanation: through a corner and the centre of the opposite face, two turns each, and through the middles of two
+        opposite edges, one half turn each.'
+  - id: dev.geo.motions.solids.three-pentagons/poles-of-sixty
+    marks: {purpose: sort-the-turns, capability: apply, about: [grp.reflections.rotations], needs: [], world: solid, load: 2,
+      belief: All classes have the same number of poles.}
+    form: numbers
+    question: A finite group of turns about a point of space has $60$ elements. The ends of its axes on a sphere around
+      the point are called poles. They fall into three classes, so that the group sends each pole to every pole of its class
+      and to no other. A pole of the first class is left alone by $2$ turns of the group, one of the second by $3$, one
+      of the third by $5$, the turn by $0°$ always included. How many poles are in each class?
+    rows:
+    - first class
+    - second class
+    - third class
+    answer:
+    - 30
+    - 20
+    - 12
+    explanation: Take a pole of the third class. For each pole of the class there are as many turns that send it there as
+      there are turns that leave it alone, that is, $5$. So the class has $\frac{60}5 = 12$ poles. In the same way the others
+      have $\frac{60}2 = 30$ and $\frac{60}3 = 20$. These are the numbers of the edges, faces and corners of a solid with
+      $20$ triangles.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreePentagons.lean
+      declaration: Arche.Drills.Items.ThreePentagons.poles_of_sixty
+      scope: 'For every group of 60 rotations of space about a point: a pole left alone by 2, 3 or 5 turns has a class of
+        30, 20 or 12 poles, since each pole of a class is reached by equally many turns. The rotations of the icosahedron
+        are shown to be such a group with exactly these three classes. For a solid of 20 triangles the numbers 30, 20 and
+        12 follow from Euler''s formula, which is a hypothesis.'

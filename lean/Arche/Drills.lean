@@ -21,6 +21,7 @@ import Arche.Drills.Claims.Tower
 import Arche.Drills.Claims.Transversal
 import Arche.Drills.Count
 import Arche.Drills.Items.AllLampsOn
+import Arche.Drills.Items.AllSignsPlus
 import Arche.Drills.Items.AlternatingFour
 import Arche.Drills.Items.AlwaysABasis
 import Arche.Drills.Items.AnyValues
@@ -294,6 +295,10 @@ import Arche.Drills.Items.SyrupAndWater
 import Arche.Drills.Items.HalfOfGlass
 import Arche.Drills.Items.HairsBreadth
 import Arche.Drills.Items.OnePicture
+import Arche.Drills.Items.TheWayBack
+import Arche.Drills.Items.QuestionsAtADistance
+import Arche.Drills.Items.WhichKeys
 import Arche.Drills.Items.FreeRides
 import Arche.Drills.Items.ImpossibleBrooch
 import Arche.Drills.Items.OverTheEdge
+import Arche.Drills.Items.ThreePentagons

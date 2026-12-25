@@ -1,0 +1,296 @@
+owner: dev.set.maps.composite.the-way-back
+piles:
+- name: arrows
+  title: How many arrows arrive?
+  show: 2
+  place: after "what there is to be reached"
+  note: '*One question for each element of the target.* Do not look for a formula. Take an element of the target, and ask
+    which elements are sent to it: none, one or several.'
+  items:
+  - id: dev.set.maps.composite.the-way-back/last-digits
+    marks: {purpose: count-the-fibres, capability: apply, about: [cat.quotients.bijection], needs: [], world: finite sets,
+      load: 1, belief: Every element of the target is a value of a map.}
+    form: numbers
+    question: Send each of the numbers from $1$ to $10$ to the last digit of its square. How many of the ten numbers are
+      sent to
+    rows:
+    - the digit $0$?
+    - the digit $1$?
+    - the digit $2$?
+    - the digit $5$?
+    - the digit $6$?
+    answer:
+    - 1
+    - 2
+    - 0
+    - 1
+    - 2
+    explanation: The squares are $1, 4, 9, 16, 25, 36, 49, 64, 81, 100$, and their last digits $1, 4, 9, 6, 5, 6, 9, 4,
+      1, 0$. So as a map to the set of all ten digits this one is neither injective nor surjective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.last_digits
+      scope: All five numbers, by computing the ten squares; the squares and last digits listed in the explanation; and
+        that the map from the numbers 1 to 10 to the set of all ten digits is neither injective nor surjective.
+  - id: dev.set.maps.composite.the-way-back/which-surjective
+    marks: {purpose: the-target-matters, capability: recognise, about: [cat.quotients.bijection], needs: [], world: numbers,
+      load: 2, belief: Whether a map is surjective depends on the rule alone.}
+    form: choice
+    many: true
+    question: Let $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, and let $\mathbb{Z}$ be the set of all integers. Which
+      of these maps are surjective?
+    options:
+    - $\mathbb{N} \to \mathbb{N}$, $n \mapsto n + 1$
+    - $\mathbb{Z} \to \mathbb{Z}$, $n \mapsto n + 1$
+    - $\mathbb{Z} \to \mathbb{N}$, $n \mapsto |n|$
+    - $\mathbb{Z} \to \mathbb{N}$, $n \mapsto n^2$
+    notes:
+    - Which $n$ is sent to $0$?
+    - ''
+    - ''
+    - Which $n$ is sent to $2$?
+    answer:
+    - 1
+    - 2
+    explanation: The first two maps follow the same rule. In $\mathbb{Z}$ the equation $n + 1 = m$ always has a solution,
+      but in $\mathbb{N}$ there is none for $m = 0$. For the third, $m$ itself is sent to $m$, if $m \ge 0$. For the last,
+      no integer has the square $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.which_surjective
+      scope: 'The second and third maps are surjective, the first and fourth are not. Also the reasons given: no natural
+        number n has n + 1 = 0, m is sent to m by the absolute value, and no integer has the square 2.'
+- name: afterwards
+  title: How many ways back?
+  show: 2
+  place: after "all superfluous points there"
+  note: '*Forced or free?* Go through the target once more, now as the source of the way back. At some elements the value
+    is prescribed. At the others count the possibilities, and do not make a list.'
+  items:
+  - id: dev.set.maps.composite.the-way-back/count-ways-back
+    marks: {purpose: forced-and-free, capability: apply, about: [grp.order.one-sided-inverses], needs: [], world: finite
+        sets, load: 2, belief: 'If there is only one way back, the map is bijective.'}
+    form: numbers
+    question: 'The map $f : X \to Y$ is injective, and $X$ and $Y$ are finite. How many maps $g : Y \to X$ with $g(f(x))
+      = x$ for all $x \in X$ are there, if'
+    rows:
+    - $X$ has $2$ elements and $Y$ has $5$?
+    - $X$ has $3$ and $Y$ has $4$?
+    - $X$ has $1$ and $Y$ has $7$?
+    - $X$ has $4$ and $Y$ has $4$?
+    answer:
+    - 8
+    - 3
+    - 1
+    - 1
+    explanation: At the values of $f$ the map $g$ is prescribed. At each other element of $Y$ it may take any of the elements
+      of $X$. So there are $2 \cdot 2 \cdot 2$ maps in the first case and $3$ in the second. In the third there are six
+      free places, but only one element to which they can be sent. In the last there are no free places.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.count_ways_back
+      scope: For every injective map between any two sets of the given sizes, the number of ways back is 8, 3, 1, 1, and
+        the numbers of elements that are not values are 3, 1, 6, 0. In each of the four cases an injective map exists.
+  - id: dev.set.maps.composite.the-way-back/which-undo-tripling
+    marks: {purpose: forced-and-free, capability: recognise, about: [grp.order.one-sided-inverses], needs: [], world: numbers,
+      load: 1, belief: The way back must follow one formula everywhere.}
+    form: choice
+    many: true
+    question: 'Let $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ and $t : \mathbb{N} \to \mathbb{N}$, $t(n) = 3n$. Which
+      of these maps $g : \mathbb{N} \to \mathbb{N}$ satisfy $g(t(n)) = n$ for all $n$?'
+    options:
+    - $g(m)$ is $\tfrac{m}{3}$, rounded down
+    - $g(m) = m - 2$ for $m \ge 2$, and $g(0) = g(1) = 0$
+    - $g(m) = \tfrac{m}{3}$ if $3$ divides $m$, and $g(m) = 5$ if not
+    - $g(m)$ is $\tfrac{m}{3}$, rounded up
+    notes:
+    - ''
+    - It is right for $n = 0$ and $n = 1$. Try $n = 2$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: One needs $g(3n) = n$ and nothing else. The first and the last map round $\tfrac{m}{3}$ down and up, and
+      this changes nothing at the multiples of $3$. The third one answers $5$ whenever it is not asked anything that matters.
+      The second one is wrong already at $m = 6$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.which_undo_tripling
+      scope: 'The first, third and fourth maps undo tripling for every natural number, where rounding is that of the rational
+        number m/3. The second does not: it is right for n = 0 and n = 1 and sends 6 to 4.'
+- name: both
+  title: One side or both?
+  show: 2
+  place: after "It works for the empty set too"
+  note: '*Which side is it?* Read a composite from right to left, and say in words what is done first. Many errors with
+    inverses come from an equation that holds on one side and is used on the other.'
+  items:
+  - id: dev.set.maps.composite.the-way-back/other-side
+    marks: {purpose: one-side-is-not-the-other, capability: explain, about: [grp.order.one-sided-inverses], needs: [], world: any
+        sets, load: 2, belief: What undoes a map on one side undoes it on the other.}
+    form: fault
+    question: 'Someone claims: *if $f : X \to Y$ and $g : Y \to X$ satisfy $g \circ f = \mathrm{id}_X$, then $f \circ g
+      = \mathrm{id}_Y$.* Which is the first line that does not follow?'
+    lines:
+    - Let $y \in Y$, and let $x = g(y)$.
+    - Then $f(x) = f(g(y))$.
+    - Since $g$ undoes $f$, we have $f(g(y)) = y$.
+    - This is so for every $y$, and so $f \circ g = \mathrm{id}_Y$.
+    answer: 2
+    explanation: That $g$ undoes $f$ means $g(f(x)) = x$, first $f$, then $g$. The third line applies $g$ first. For doubling
+      and halving with rounding down, on the numbers $0, 1, 2, \dots$, one has $g(f(x)) = x$ for all $x$, but $f(g(1)) =
+      0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.other_side
+      scope: 'For all sets, the second line follows, and the last line follows from the third. The third line does not follow
+        from the assumption, and the claim is false: doubling and halving with rounding down on the natural numbers refute
+        both, with f(g(1)) = 0. That the first line only introduces names is left to the reader.'
+  - id: dev.set.maps.composite.the-way-back/twice-is-nothing
+    marks: {purpose: one-side-is-not-the-other, capability: recognise, about: [grp.order.one-sided-inverses], needs: [],
+      world: any sets, load: 1, belief: Without knowing the map one cannot say whether it is bijective.}
+    form: yesno
+    question: 'Let $X$ be any set, and let $f : X \to X$ be a map with $f(f(x)) = x$ for every $x \in X$. Must $f$ be bijective?'
+    answer: true
+    explanation: '$f \circ f = \mathrm{id}_X$ says two things at once: $f$ undoes $f$ afterwards, and $f$ undoes $f$ beforehand.
+      So $f$ is injective and surjective. Reflections are of this kind, and so is $n \mapsto -n$ on the integers.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.twice_is_nothing
+      scope: For every set X, finite or infinite, a map f from X to X with f(f(x)) = x for all x is injective and surjective.
+        The examples checked are the change of sign on the integers, the reflection of the real line in any point, and the
+        reflection of the coordinate plane in the first axis; other reflections are not covered.
+- name: in-a-row
+  title: What can one conclude?
+  show: 2
+  place: after "Each repairs what the other has done"
+  note: '*Merged or missed?* A step can spoil something in two ways. Ask of each whether it happens at the beginning or
+    at the end, and whether the other step could still hide it.'
+  items:
+  - id: dev.set.maps.composite.the-way-back/which-follow
+    marks: {purpose: read-off-the-factors, capability: apply, about: [set.maps.composite], needs: [], world: any sets, load: 2,
+      belief: 'A composite says nothing about the map that is applied last, except whether it is surjective.'}
+    form: choice
+    many: true
+    question: 'Let $f : X \to Y$ and $g : Y \to Z$ be maps. Suppose that $g \circ f$ is injective and that $f$ is surjective.
+      Which of these statements follow?'
+    options:
+    - $f$ is bijective
+    - $g$ is injective
+    - $g$ is surjective
+    - $g \circ f$ is surjective
+    notes:
+    - ''
+    - ''
+    - Could $Z$ have elements that nobody has spoken of?
+    - Could $Z$ have elements that nobody has spoken of?
+    answer:
+    - 0
+    - 1
+    explanation: Since $g \circ f$ is injective, so is $f$, and with the assumption $f$ is bijective. Then $g = (g \circ
+      f) \circ f^{-1}$ is a composite of two injective maps, and so it is injective. But nothing has been said about what
+      $g$ reaches. Take $X$ and $Y$ with one element and $Z$ with two.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.which_follow
+      scope: 'For all sets and maps with the two assumptions, f is bijective, g is injective, and g is the composite of
+        g after f with any right inverse of f. That g or the composite is surjective does not follow: for X and Y with one
+        element and Z with two, every pair of maps meets the assumptions and fails both.'
+  - id: dev.set.maps.composite.the-way-back/three-steps
+    marks: {purpose: read-off-the-factors, capability: recognise, about: [set.maps.composite], needs: [], world: any sets,
+      load: 2, belief: 'If the whole is injective, so is every step.'}
+    form: choice
+    question: $f$, $g$ and $h$ are maps from a set to itself, and $h \circ g \circ f$ is bijective. Which of the maps must
+      be injective, whatever the set and the maps are?
+    options:
+    - only $f$
+    - only $h$
+    - $f$ and $g$, but not $h$
+    - all three
+    notes:
+    - ''
+    - Does it matter if $h$ merges a point that arrives with one that never does?
+    - Does it matter if $g$ merges two points that $f$ does not reach?
+    - Does it matter if $g$ merges two points that $f$ does not reach?
+    answer: 0
+    explanation: What $f$ merges stays merged, so $f$ is injective. The other two need not be. Take the numbers $0, 1, 2,
+      \dots$, let $f$ be $n \mapsto 4n$, and let $g$ and $h$ both be halving with rounding down. Then $h(g(f(n))) = n$,
+      but $g$ and $h$ take every value twice.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.three_steps
+      scope: For every set and all maps f, g, h from it to itself with a bijective composite, f is injective. That g must
+        be injective and that h must be injective are both refuted by the maps of the explanation on the natural numbers,
+        so the other three options are wrong. Halving with rounding down takes every value exactly twice.
+- name: finite
+  title: Counting instead of looking
+  show: 2
+  place: after "equal size"
+  note: '*Compare the sizes first.* For finite sets the numbers of elements already decide much. For infinite ones the same
+    sentence may be false, so ask each time whether you have counted.'
+  items:
+  - id: dev.set.maps.composite.the-way-back/how-many-maps
+    marks: {purpose: sizes-decide, capability: apply, about: [grp.order.finite-injective-iff-surjective], needs: [], world: finite
+        sets, load: 1, belief: 'There are more surjective maps than injective ones, because they may repeat a value.'}
+    form: numbers
+    question: Let $X = \lbrace 1, 2, 3 \rbrace$.
+    rows:
+    - How many maps $X \to X$ are there?
+    - How many of them are injective?
+    - How many of them are surjective?
+    - How many maps $\lbrace 1, 2 \rbrace \to X$ are surjective?
+    answer:
+    - 27
+    - 6
+    - 6
+    - 0
+    explanation: 'For each of the three elements there are three possible values, and $3 \cdot 3 \cdot 3 = 27$. For an injective
+      map the second value must differ from the first, and the third from both: $3 \cdot 2 \cdot 1 = 6$. The surjective
+      maps from $X$ to $X$ are the same six, because the sets have the same finite size. And two elements have at most two
+      values, so three cannot be reached.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.how_many_maps
+      scope: All four numbers, by counting the maps on a set of three elements (named 0, 1, 2), and that a map from this
+        set to itself is injective exactly if it is surjective.
+  - id: dev.set.maps.composite.the-way-back/one-side-suffices
+    marks: {purpose: sizes-decide, capability: apply, about: [grp.order.finite-injective-iff-surjective, grp.order.one-sided-inverses],
+      needs: [], world: any sets, load: 2, belief: A left inverse is always also a right inverse.}
+    form: choice
+    many: true
+    question: 'Let $X$ be a set and let $f, g : X \to X$ be maps with $g \circ f = \mathrm{id}_X$. For which $X$ can one
+      conclude that $f \circ g = \mathrm{id}_X$, whatever $f$ and $g$ are?'
+    options:
+    - $X$ is the set of the letters of the alphabet
+    - $X = \lbrace 0, 1, 2, 3, \dots \rbrace$
+    - $X$ has a million elements
+    - $X$ is the set of all integers
+    notes:
+    - ''
+    - Try doubling for $f$.
+    - ''
+    - Try doubling for $f$.
+    answer:
+    - 0
+    - 2
+    explanation: $f$ is injective, since $g$ undoes it. If $X$ is finite, $f$ is then surjective, so it has an inverse,
+      and this is $g$. For the numbers $0, 1, 2, \dots$ doubling and halving with rounding down are a counterexample. For
+      the integers one can take $f(n) = 2n$ and for $g$ again halving with rounding down.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TheWayBack.lean
+      declaration: Arche.Drills.Items.TheWayBack.one_side_suffices
+      scope: On every finite set, and so on the letters of an alphabet and on every set with a million elements, g after
+        f being the identity implies the same for f after g. On the natural numbers and on the integers this fails, by doubling
+        and halving with rounding down.

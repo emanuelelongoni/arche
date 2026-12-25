@@ -951,3 +951,35 @@ if reading("dev.lin.det.clever.seventy-seven-years"):
             f.text(x0 + u * k + 9, y0 - 7, str(k + 1), size=12)
             f.text(x1 - 11, y1 + u * k + 13, str(k + 1), size=12)
         f.text(x0 + 2.5 * u - 2, y0 + 2 * u + 16, "_A_"); f.text(x1 + u - 2, y1 + 5 * u + 14, "_B_")
+
+if reading("dev.lin.det.permanent.all-signs-plus"):
+    # Three persons, three tasks, the seven allowed pairs; one matching drawn strongly.
+    with Fig("graph", 150) as f:
+        table = ((1, 1, 0), (1, 1, 1), (0, 1, 1)); way = {0: 1, 1: 0, 2: 2}
+        P = lambda i: (78, 28 + 46 * i)
+        Q = lambda j: (188, 28 + 46 * j)
+        assert sum(map(sum, table)) == 7 and all(table[i][j] for i, j in way.items())
+        for i in range(3):
+            for j in range(3):
+                if table[i][j]: f.line(*P(i), *Q(j), "l" if way[i] == j else "h")
+        for i, name in enumerate(("Ada", "Ben", "Cleo")):
+            f.dot(*P(i)); f.dot(*Q(i)); f.text(P(i)[0] - 34, P(i)[1] + 5, name, size=13); f.text(Q(i)[0] + 20, Q(i)[1] + 5, str(i + 1), size=13)
+
+    # All tilings of a board with two rows and three columns, found by trying.
+    with Fig("tilings", 78) as f:
+        def tile(free):
+            if not free: return [[]]
+            s = min(free); out = []
+            for t in ((s[0], s[1] + 1), (s[0] + 1, s[1])):
+                if t in free: out += [[(s, t)] + rest for rest in tile(free - {s, t})]
+            return out
+        ways = tile(frozenset((a, b) for a in range(2) for b in range(3)))
+        assert len(ways) == 3
+        u = 24
+        for k, w in enumerate(ways):
+            x, y = 4 + 83 * k, 14
+            for a in range(2):
+                for b in range(3):
+                    if (a + b) % 2 == 0: f.box(x + u * b, y + u * a, u, u, "wash", r=0)
+            for (a, b), (c, d) in w:
+                f.box(x + u * b + 2, y + u * a + 2, u * (d - b + 1) - 4, u * (c - a + 1) - 4, "l", r=5)

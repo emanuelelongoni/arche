@@ -138,7 +138,7 @@ So one polynomial shows both at once, normal and separable.
 *To get something invariant, take everything that the group makes of one element.* One element may be moved by the group. The set of all its images is not. So whatever is made from this set alone, in a way in which the order plays no part, is fixed: the sum, the product, or this polynomial.
 :::
 
-There is a fourth way: $L$ is a splitting field over $K$ of a polynomial without multiple roots. It is often the quickest to use, and [its proof](/atom/fld.galois.equivalent) needs nothing new.
+There is a fourth way: $L$ is a splitting field over $K$ of a polynomial without multiple roots. It is often the quickest to use. [The proof that it says the same](/atom/fld.galois.equivalent)
 
 ::drills galois
 

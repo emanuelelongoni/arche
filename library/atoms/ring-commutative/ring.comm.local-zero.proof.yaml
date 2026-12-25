@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: ring.comm.local-zero
+techniques:
+- atom: tech.look-through-every-map
+  citation: No single map $M\to M_P$ sees every element. But if $x$ becomes $0$ in $M_P$ for every maximal ideal
+    $P$, the numbers that kill $x$ lie in no maximal ideal, so $1$ kills $x$ and $x=0$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ring.maximal.above
   capability: apply

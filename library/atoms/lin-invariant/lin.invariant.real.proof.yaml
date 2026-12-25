@@ -19,6 +19,19 @@ source:
   original: true
 references: []
 proves: lin.invariant.real
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: The $n+1$ vectors $v,Tv,\ldots,T^nv$ lie in a space of dimension $n$. So they are dependent, and this
+    gives a polynomial $f\ne0$ with $f(T)v=0$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.choose-an-extremal-object
+  citation: The factors are applied to $v$ one after another, and the result is 0 in the end. The last vector $w$
+    that is not 0 is taken, and the next factor sends it to 0.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: grp.linear.eigenvalue-over-algebraically-closed-field.proof-first-relation
   capability: recognise

@@ -55,6 +55,17 @@ annotations:
     [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.determine-an-equivariant-map-at-one-point
+  citation: An automorphism of $G/H$ is known once it is known where the coset $H$ goes. If it goes to $bH$, equal
+    stabilisers force $H=bHb^{-1}$, so $b$ lies in the normaliser.
+  distance: 2
+  span: whole
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Each $n$ in $N_G(H)$ gives the automorphism $gH\mapsto gn^{-1}H$. This is a homomorphism onto the automorphism
+    group with kernel $H$, so that group is $N_G(H)/H$.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply

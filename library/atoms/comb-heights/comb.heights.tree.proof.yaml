@@ -27,6 +27,21 @@ source:
   original: true
 references: []
 proves: comb.heights.tree
+techniques:
+- atom: tech.look-at-the-difference
+  citation: From the given differences one subtracts those of heights that are right on the tree. The result is
+    0 on the tree, and its sum along $C_i$ is just its value on one other edge.
+  distance: 2
+  span:
+  - s1
+  - s3
+- atom: tech.too-many-for-the-dimension
+  citation: The values on the $r$ edges outside the tree are $r$ unknowns, and $k<r$ closed walks give only $k$
+    linear equations. So some values that are not all 0 satisfy them all.
+  distance: 2
+  span:
+  - s4
+  - s5
 requires:
 - atom: comb.heights.loops
   capability: apply

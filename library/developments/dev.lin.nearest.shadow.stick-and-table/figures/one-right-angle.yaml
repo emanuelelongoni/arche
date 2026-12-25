@@ -1,0 +1,44 @@
+# What follows from one right angle. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  One trunk with two branches. The ground is the choice of the coefficients: v minus Pv has the product 0 with each vector e_j of the orthonormal basis. Above it, v minus Pv is perpendicular to all of U. Then the trunk divides. Left: by Pythagoras every other point of U is farther away,
+  so P v is the only nearest point and does not depend on the basis. Right: the product of v with a vector u of U is the product of Pv with u, and so the product of Pv and w is that of v and Pw.
+caption: 'Read from the roots upwards. The left branch also needs Pythagoras. The right branch also needs that $Pw$ lies in $U$, and that one may exchange $v$ and $w$: both products are $\langle Pv, Pw \rangle$.'
+height: {wide: 640, narrow: 720}
+ground: {wide: 484, narrow: 552}
+rooms:
+  basisfree:
+    text: '$Pv$ does not depend<br>on the basis'
+    wide: [23, 48, 42, 80]
+    narrow: [25, 52, 48, 100]
+    tone: goal
+  symmetric:
+    text: '$\langle Pv, w \rangle = \langle v, Pw \rangle$'
+    wide: [77, 48, 42, 80]
+    narrow: [75, 52, 48, 100]
+    tone: goal
+  nearest:
+    text: '$Pv$ is the only<br>nearest point of $U$'
+    wide: [23, 196, 42, 84]
+    narrow: [25, 212, 48, 104]
+  same:
+    text: '$\langle v, u \rangle = \langle Pv, u \rangle$<br>for all $u \in U$'
+    wide: [77, 196, 42, 84]
+    narrow: [75, 212, 48, 104]
+  right:
+    text: '$v - Pv$ is perpendicular<br>to all of $U$'
+    wide: [50, 366, 46, 84]
+    narrow: [50, 402, 84, 84]
+  choice:
+    text: '$\langle v - Pv, e_j \rangle = 0$<br>for each $j$'
+    wide: [50, 566, 46, 84]
+    narrow: [50, 638, 84, 84]
+    tone: ground
+struts:
+  - [nearest, basisfree, 14, 0]
+  - [same, symmetric, 14, 0]
+  - [right, nearest, 15, -30]
+  - [right, same, 15, 30]
+  - [choice, right, 16, 0]
+routes:
+  - {text: distances, wide: [9, 122], narrow: [14, 134]}
+  - {text: products, wide: [91, 122], narrow: [87, 134]}

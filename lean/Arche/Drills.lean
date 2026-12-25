@@ -50,6 +50,7 @@ import Arche.Drills.Items.OneInFive
 import Arche.Drills.Items.OneMoreThanItself
 import Arche.Drills.Items.OneName
 import Arche.Drills.Items.OrbitStabiliser
+import Arche.Drills.Items.ParabolaAndLines
 import Arche.Drills.Items.Partition
 import Arche.Drills.Items.PerpToItself
 import Arche.Drills.Items.PlaceForPairs
@@ -67,6 +68,7 @@ import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears
 import Arche.Drills.Items.SixteenMatrices
+import Arche.Drills.Items.StickAndTable
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
@@ -380,3 +382,6 @@ import Arche.Drills.Items.WhichHand
 import Arche.Drills.Items.EveryNumberIsZero
 import Arche.Drills.Items.WholeEuros
 import Arche.Drills.Items.UnderTheBell
+import Arche.Drills.Items.AskOneGroup
+import Arche.Drills.Items.WriteItOnce
+import Arche.Drills.Items.NoBestClock

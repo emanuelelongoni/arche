@@ -1,0 +1,115 @@
+owner: dev.cat.universal.initial.write-it-once
+piles:
+- name: arrows
+  title: How many arrows between solutions?
+  show: 1
+  place: after "the second to the second"
+  note: '*The mark decides, if it generates.* First see where the marked element must go. Is there such a homomorphism at
+    all? Then see which other elements still have a choice.'
+  items:
+  - id: dev.cat.universal.initial.write-it-once/arrows-between-marked-groups
+    marks: {purpose: comma-arrows, capability: apply, about: [cat.universal.comma], needs: [], world: groups, load: 2, belief: Between
+        two groups with a marked element there is always exactly one arrow.}
+    form: numbers
+    question: The objects are the groups with one marked element. The arrows are the homomorphisms that send the marked
+      element to the marked element. How many arrows are there?
+    rows:
+    - From $\mathbb{Z}/2$ with $1$ to $\mathbb{Z}/4$ with $2$
+    - From $\mathbb{Z}/2$ with $1$ to $\mathbb{Z}/4$ with $1$
+    - From $\mathbb{Z} \times \mathbb{Z}$ with $(1, 0)$ to $\mathbb{Z}/3$ with $1$
+    - From $\mathbb{Z}$ with $2$ to $\mathbb{Z}/2$ with $0$
+    answer:
+    - 1
+    - 0
+    - 3
+    - 2
+    explanation: A homomorphism from $\mathbb{Z}/2$ is known by the image of $1$, and this has to be $2$. Since $2 + 2 =
+      0$ in $\mathbb{Z}/4$, it exists. In the second line $1$ would have to go to $1$, but $1 + 1 \ne 0$ in $\mathbb{Z}/4$.
+      In the third line $(1, 0)$ has to go to $1$, and $(0, 1)$ can go to $0$, $1$ or $2$. In the last line $2$ goes to
+      $0$, and so $1$ can go to every $c$ with $2c = 0$. These are $0$ and $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WriteItOnce.lean
+      declaration: Arche.Drills.Items.WriteItOnce.arrows_between_marked_groups
+      scope: 'The homomorphisms that send the marked element to the marked element are counted: 1, 0, 3 and 2. The reasons
+        are proved too: a homomorphism from Z/2 is known by the image of 1, in the third line each of 0, 1, 2 is the image
+        of (0, 1) for exactly one arrow, and in the last line the arrows correspond to the c with 2c = 0. For all groups
+        there is at most one arrow if the marked element generates its group.'
+- name: classes
+  title: Which maps are initial?
+  show: 1
+  place: after "every class is the class of some $a$"
+  note: '*First check the condition.* Then take another map of this kind, and try to build the step from the one to the
+    other. Could you do it, and did you have a choice?'
+  items:
+  - id: dev.cat.universal.initial.write-it-once/initial-map-from-classes
+    marks: {purpose: initial-in-solutions, capability: apply, about: [cat.quotients.class-law, cat.universal.initial], needs: [],
+      world: finite sets, load: 2, belief: The best map is the one with the most values.}
+    form: choice
+    many: true
+    question: Consider all maps $f$ from $\{1, 2, 3, 4\}$ to any set, with $f(1) = f(2)$. Such an $f$ is called *initial*
+      if for every other map $f'$ of this kind there is exactly one map $h$ from the target of $f$ to the target of $f'$
+      with $h \circ f = f'$. Different letters stand for different elements. Each line gives the values of $f$ at $1, 2,
+      3, 4$. Which are initial?
+    options:
+    - $a, a, b, c$ in the set $\{a, b, c\}$
+    - $a, a, c, c$ in the set $\{a, c\}$
+    - $7, 7, 5, 9$ in the set $\{5, 7, 9\}$
+    - $a, a, b, c$ in the set $\{a, b, c, d\}$
+    - $a, b, c, d$ in the set $\{a, b, c, d\}$
+    notes:
+    - ''
+    - Which $f'$ cannot be reached?
+    - ''
+    - What about $h(d)$?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: The first and the third are the same up to the names of the values. The second one has the value $c$ at
+      $3$ and at $4$. So no $h$ gives an $f'$ with different values there. In the fourth one the values are right, but $h(d)$
+      is free, and so there is more than one $h$ as soon as the target of $f'$ has two elements. The last one does not satisfy
+      $f(1) = f(2)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WriteItOnce.lean
+      declaration: Arche.Drills.Items.WriteItOnce.initial_map_from_classes
+      scope: For any four different elements a, b, c, d the first and the third map are initial and the other three are
+        not, where the other maps f' go to sets of any universe. The reasons in the explanation are proved, among them that
+        the first and the third differ only by the names of the values. In general a map is initial exactly if f(1) = f(2),
+        the values at 2, 3, 4 are different, and every element of the target is a value.
+- name: ends
+  title: The first one or the last one?
+  show: 1
+  place: after "All the others divide it"
+  note: '*First list the solutions.* Then look for the one that is related to all the others in the right direction. Say
+    to yourself what an arrow is in this order.'
+  items:
+  - id: dev.cat.universal.initial.write-it-once/first-or-last-solution
+    marks: {purpose: initial-terminal-in-order, capability: apply, about: [cat.universal.initial, cat.products.binary],
+      needs: [], world: numbers, load: 2, belief: The initial object is the largest of the numbers.}
+    form: numbers
+    question: 'The positive integers are ordered by divisibility: there is one arrow $a \to b$ if $a$ divides $b$, and none
+      otherwise. Take only the numbers with the given property, with the arrows between them. Which number is the initial
+      or the terminal object? (*Initial*: exactly one arrow leads from it to each of these numbers. *Terminal*: exactly
+      one leads from each of them to it.)'
+    rows:
+    - 'The numbers that divide $12$ and $18$: the terminal object'
+    - 'The numbers that $12$ and $18$ divide: the initial object'
+    - 'The squares $1, 4, 9, \dots$: the initial object'
+    - 'The numbers that $2$, $3$ and $5$ divide: the initial object'
+    answer:
+    - 6
+    - 36
+    - 1
+    - 30
+    explanation: The common divisors of $12$ and $18$ are $1, 2, 3, 6$, and all of them divide $6$. The common multiples
+      of $12$ and $18$ are the multiples of $36$. The number $1$ divides everything, and it is a square. In the last line
+      one needs the primes $2$, $3$ and $5$, and each number that $2$, $3$ and $5$ divide is a multiple of $30$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/WriteItOnce.lean
+      declaration: Arche.Drills.Items.WriteItOnce.first_or_last_solution
+      scope: The numbers with each property are made into a category with one arrow a to b if a divides b and none otherwise.
+        The terminal object is 6 in the first line, and the initial objects are 36, 1 and 30 in the others, and no other
+        number is one. The list 1, 2, 3, 6, the multiples of 36 and the multiples of 30 are proved as well.

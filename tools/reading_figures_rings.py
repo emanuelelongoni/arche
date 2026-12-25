@@ -794,3 +794,65 @@ with Fig("places", 150) as f:
     for n in range(7):
         f.text(60 + 28 * n, 16, ("1", "_x_", "_x_²", "_x_³", "_x_⁴", "_x_⁵", "_x_⁶")[n], size=13)
     f.text(60, 146, "⋮"); f.text(144, 146, "⋮"); f.text(228, 146, "⋮")
+
+
+# ---------------------------------------------------------------- What does a finite ring know by counting?
+folder("dev.ring.cancel.few-divisors.nine-at-most")
+
+with Fig("spread", 92) as f:
+    for k in range(-4, 5):
+        x = 128 + 26 * k
+        for r, y in ((1, 24), (0, 60)):
+            # (k, r) kills (0, 1) if r = 0, and (0, 1) kills every (k, 0)
+            divisor = (k, r) != (0, 0) and (r == 0 or k == 0)
+            if (k, r) == (0, 0):
+                f.dot(x, y, "x", 3.4)
+            else:
+                f.dot(x, y, "a" if divisor else "c", 5)
+        f.text(x, 86, str(k).replace("-", "−"), size=11)
+
+with Fig("nine", 176) as f:
+    a, n = 3, 9
+    cols = {}
+    for y in range(n):
+        cols.setdefault(y * a % n, []).append(y)
+    assert sorted(cols) == [0, 3, 6] and all(len(c) == 3 for c in cols.values())
+    for j, v in enumerate(sorted(cols, key=lambda v: cols[v][0])):
+        x = 52 + 76 * j
+        f.box(x - 20, 6, 40, 112, "wash", 18)
+        for i, y in enumerate(cols[v]):
+            f.text(x, 32 + 34 * i, str(y))
+        f.arrow(x, 118, x, 158, cut=(4, 6))
+        f.text(x, 172, str(v))
+    f.text(76 + 14, 144, "·3", "middle", 13)
+
+
+# ---------------------------------------------------------------- What if ab = 1, but ba is not 1?
+folder("dev.ring.cancel.one-shift.the-lost-constant")
+
+with Fig("ladder", 234) as f:
+    names = ("0", "1", "_x_", "_x_²/2", "_x_³/6")
+    Y = lambda k: 214 - 44 * k
+    f.path(f"M100 {Y(1)}V12M156 {Y(1)}V12", "h")
+    for k, s in enumerate(names):
+        if k:
+            f.path(f"M100 {Y(k)}H156", "l")
+        f.text(128, Y(k) - 7 if k else Y(0) + 4, s)
+    for k in range(1, 4):
+        f.arrow(92, Y(k), 92, Y(k + 1), bend=-16, cut=(3, 4))
+    for k in range(1, 5):
+        f.arrow(164, Y(k), 164 if k > 1 else 138, Y(k - 1), bend=-16 if k > 1 else -12, cut=(3, 4) if k > 1 else (3, 6))
+    f.text(62, Y(2.5) + 5, "_J_"); f.text(194, Y(2.5) + 5, "_D_")
+
+with Fig("cut", 96) as f:
+    n = 4
+    D = [[int(j == i + 1) for j in range(n)] for i in range(n)]
+    J = [[int(i == j + 1) for j in range(n)] for i in range(n)]
+    mm = lambda S, T: [[sum(S[i][v] * T[v][j] for v in range(n)) for j in range(n)] for i in range(n)]
+    for x0, M, gone in ((38, mm(D, J), 3), (164, mm(J, D), 0)):
+        assert all(M[i][j] == int(i == j != gone) for i in range(n) for j in range(n))
+        for i in range(n):
+            for j in range(n):
+                f.text(x0 + 18 * j, 22 + 20 * i, "1" if M[i][j] else ("0" if i == j else "·"), size=14)
+        for x, s in ((x0 - 11, 1), (x0 + 65, -1)):
+            f.path(f"M{x + 4 * s} 5H{x}V88H{x + 4 * s}", "h")

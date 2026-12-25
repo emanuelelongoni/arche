@@ -56,6 +56,7 @@ import Arche.Drills.Items.MakeItZero
 import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
+import Arche.Drills.Items.NineAtMost
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive
@@ -88,6 +89,7 @@ import Arche.Drills.Items.StickAndTable
 import Arche.Drills.Items.TablesForAdding
 import Arche.Drills.Items.TenTimes
 import Arche.Drills.Items.TestsForAnEquation
+import Arche.Drills.Items.TheLostConstant
 import Arche.Drills.Items.ThousandRows
 import Arche.Drills.Items.ThreeHeights
 import Arche.Drills.Items.TiltedEllipse

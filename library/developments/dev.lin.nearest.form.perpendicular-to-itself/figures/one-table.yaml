@@ -1,0 +1,44 @@
+# The formula for dimensions from one table. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground to one goal, the formula dim U + dim U-perp = dim V + dim of U meet V-perp. The ground is the table M of the numbers b(u_i, e_j). Left stem, by columns:
+  the solutions y of My = 0 are the vectors perpendicular to U, so their space has dimension n minus the rank. Right stem, by rows: the relations between the rows are the vectors of U that are perpendicular to everything, so their space has dimension k minus the rank of the transposed table. The two ranks are equal.
+caption: '$M$ has $k = \dim U$ rows and $n = \dim V$ columns, with the entries $b(u_i, e_j)$. Read from the roots upwards. A table and its transpose have the same rank, so one may subtract the two equations. If only $0$ is perpendicular to everything, the last term is $0$.'
+height: {wide: 580, narrow: 680}
+ground: {wide: 424, narrow: 500}
+rooms:
+  goal:
+    text: '$\dim U + \dim U^\perp$<br>$= \dim V + \dim(U \cap V^\perp)$'
+    wide: [50, 48, 50, 84]
+    narrow: [50, 50, 84, 88]
+    tone: goal
+  columns:
+    text: '$\dim U^\perp = n - \operatorname{rank} M$'
+    wide: [22, 200, 40, 72]
+    narrow: [25, 200, 48, 104]
+  rows:
+    text: '$\dim(U \cap V^\perp)$<br>$= k - \operatorname{rank} M^{\mathsf T}$'
+    wide: [78, 200, 40, 84]
+    narrow: [75, 200, 48, 104]
+  solutions:
+    text: '$My = 0$: vectors that are<br>perpendicular to $U$'
+    wide: [22, 346, 40, 84]
+    narrow: [25, 372, 48, 116]
+  relations:
+    text: 'Relations of rows: vectors of $U$<br>perpendicular to everything'
+    wide: [78, 346, 42, 84]
+    narrow: [75, 372, 48, 128]
+  table:
+    text: 'One table $M$ with<br>the entries $b(u_i, e_j)$'
+    wide: [50, 508, 50, 84]
+    narrow: [50, 596, 84, 84]
+    tone: ground
+struts:
+  - [columns, goal, 15, -30]
+  - [rows, goal, 15, 30]
+  - [solutions, columns, 14, 0]
+  - [relations, rows, 14, 0]
+  - [table, solutions, 14, -30]
+  - [table, relations, 14, 30]
+routes:
+  - {text: by columns, wide: [9, 274], narrow: [16, 288]}
+  - {text: by rows, wide: [91, 274], narrow: [86, 288]}

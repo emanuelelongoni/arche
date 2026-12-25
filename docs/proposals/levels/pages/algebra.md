@@ -239,7 +239,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
 
 *What belongs here.* A reading belongs if it needs modules, submodules, quotients and direct sums, and at the end the dimension of a vector space. What happens to an exact sequence under Hom and tensor products is the next inquiry, and resolutions come after it.
 
-1. **What does it mean that an arrow kills exactly what arrives?** 1 atoms.
+1. **What does it mean that an arrow kills exactly what arrives?** **Exists:** `dev.mod.sequences.ends.twice-on-four-hours`. 1 atoms.
    - *Answer:* That the image of one map is the kernel of the next. At a zero on the left it says that the map is injective, at a zero on the right that it is surjective. Every map stands in the middle of an exact sequence whose ends are its kernel and its cokernel: the elements it kills, and the target modulo what it reaches.
    - *Opening:* Double the numbers $0,1,2,3$ modulo $4$. You get $0,2,0,2$. Which numbers does a second doubling kill? Exactly those that the first one gave. Now try it modulo $8$.
    - *Afterwards the reader can* test a sequence for exactness at one place
@@ -249,7 +249,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [What does it mean that a ring acts?](rings.md#ring-actions): Modules, submodules and linear maps.
    - *Helped by* [What does dividing out the kernel leave?](groups.md#homs): Image and kernel of one homomorphism.
    - *For the writer:* The page may use from elsewhere: module, submodule, linear map, quotient module (mod.kernel.quotient) and that a map passes to the quotient by its kernel (mod.kernel.image). A reader who knows only abelian groups takes $R=\mathbb Z$. Of the definition show exactness and the cokernel; the commuting diagram is for a later reading. Picture: ovals side by side, in each the kernel shaded, the image of the oval before landing exactly on the shaded part.
-2. **How much do the two ends of a short sequence tell about the middle?** 2 atoms.
+2. **How much do the two ends of a short sequence tell about the middle?** **Exists:** `dev.mod.sequences.short.lock-and-counter`. 2 atoms.
    - *Answer:* Its size, if the ends are finite. A short exact sequence is a submodule with its quotient in other names. But the ends do not tell how the pieces are put together: a clock with four hours and a pair of switches both contain two elements with two classes, and they are different groups.
    - *Opening:* A group with four elements contains one with two, and dividing by it leaves two classes. Which group was it?
    - *Afterwards the reader can* recognise a submodule and its quotient behind a short exact sequence
@@ -261,7 +261,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Helped by* [When do blocks multiply?](groups.md#quotient-group): The classes of a subgroup as elements of a group.
    - *Leads to* [What does a pair of extensions add up to?](#extensions-modules): All modules with given ends are sorted there, and they can even be added.
    - *For the writer:* Show the cut of one sequence with four terms before the general statement. Problem: x.mod.sequences.missing. Picture: the four elements of the middle group as two heaps over the two elements of the quotient, once with the carry drawn as an arrow. Say that carrying in ordinary addition is this phenomenon.
-3. **When does the middle fall apart into the two ends?** 3 atoms.
+3. **When does the middle fall apart into the two ends?** **Exists:** `dev.mod.sequences.sections.two-small-clocks`. 3 atoms.
    - *Answer:* When there is a way back: a linear map from the quotient that picks one element in each class. For a cyclic group of order $mn$ and its subgroup of order $m$ this happens exactly if $m$ and $n$ have no common factor. Over a quotient with a basis there is always a way back, and any two ways differ by a map into the submodule.
    - *Opening:* Twelve hours can be told by the remainders modulo $4$ and modulo $3$. Can eight hours be told by a remainder modulo $4$ and one modulo $2$?
    - *Afterwards the reader can* find a section or show that there is none by looking at orders
@@ -274,7 +274,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Helped by* [When do two quotients of a thing make up the whole?](#structures): There an algebra is a product of two quotients. Here the second quotient is made from a section.
    - *Leads to* [Which modules lose nothing?](#exact): The modules over which every sequence splits are the projective ones.
    - *For the writer:* The example answers the opening and comes first. Name the three forms: a section goes back from the quotient, a retraction goes back to the submodule, and $A\oplus C$ consists of the pairs. Problem: x.mod.sequences.split. The page may use that a linear map can be prescribed on a basis (mod.free.extension). Picture: the plane over a line, and lines through the origin that meet each fibre once. All of them are sections, and the difference of two is a shear.
-4. **How does one follow an element through a diagram?** 1 atoms.
+4. **How does one follow an element through a diagram?** **Exists:** `dev.mod.sequences.short-five.not-yet-right`. 1 atoms.
    - *Answer:* One arrow at a time. A commuting square lets one go round the other way, exactness says that an element with image zero comes from before, and at the end an element that is not yet right is corrected by one from the left. In this way one proves that a map between two short sequences that is an isomorphism at both ends is one in the middle.
    - *Opening:* A map sends one module to another, a submodule to a submodule, and so classes to classes. On the submodules it is an isomorphism, and on the classes as well. Can it still send a nonzero element to zero?
    - *Afterwards the reader can* read a commuting diagram and name the two ways round each square
@@ -285,7 +285,7 @@ At each place that what arrives is exactly what the next arrow kills. With zeros
    - *Needs* [How much do the two ends of a short sequence tell about the middle?](#sequences): The two sequences with equal ends and different middles.
    - *Leads to* [What does chasing a diagram really prove?](#exact): Longer rows, the five lemma and the snake.
    - *For the writer:* Show here the last part of the definition, on commuting diagrams. Begin with multiplication by $-1$ and by $3$ from the example. To chase means to move an element along the arrows. Draw the diagram three times and mark the element at each stop. The correction step in the proof of surjectivity is the heart: "not yet right, but wrong only by something from the left".
-5. **What is left over if a sequence is not exact?** 1 atoms.
+5. **What is left over if a sequence is not exact?** **Exists:** `dev.mod.sequences.graph.nine-junctions`. 1 atoms.
    - *Answer:* If two arrows in a row give zero, the kernel contains the image, and their quotient is the homology. It is zero exactly where the sequence is exact. For a network of points and edges the two homology spaces count the pieces and the independent loops.
    - *Opening:* A network of wires has nine junctions and twelve wires, in one piece. How many currents can you choose freely if nothing may pile up at a junction?
    - *Afterwards the reader can* compute the homology of a small complex

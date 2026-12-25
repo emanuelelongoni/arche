@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Write it as a map"'
+  claim: >-
+    For the triangle with d(a) = [2]-[1], d(b) = [3]-[2], d(c) = [3]-[1] the kernel of d consists of the multiples of a + b - c. The element [2]-[1] is in the image
+    of d and [1] is not.
+  lean:
+    path: lean/Arche/Developments/NineJunctions/Claim1.lean
+    declaration: Arche.Developments.NineJunctions.Claim1.certificate
+    scope: 'All parts of the claim, over any field. Also proved: the formula for d on the page, and that the coefficients of everything in the image add up to 0,
+      which shows that [1] does not arrive.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Pieces and loops"'
+  claim: >-
+    Let a finite network have V junctions, E wires and c pieces, and let d send each wire to its end minus its beginning, over a field. Then the classes of one junction
+    from each piece form a basis of the cokernel of d, dim ker d = E - V + c, and ker d = 0 if and only if the network has no loop.
+  lean:
+    path: lean/Arche/Developments/NineJunctions/Claim2.lean
+    declaration: Arche.Developments.NineJunctions.Claim2.certificate
+    scope: All parts of the claim, for every finite network and every field; several wires between two junctions and wires from a junction to itself are allowed.
+      The map from the classes to the pieces that the page uses is part of the theorem. A loop is a closed walk with at least one wire that uses no wire twice.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Four, and there are four panes"'
+  claim: >-
+    For the grid of three by three junctions with twelve wires the kernel of d has dimension 4, the four currents that go round the four panes form a basis of it,
+    and their sum is the current that goes round the border.
+  lean:
+    path: lean/Arche/Developments/NineJunctions/Claim3.lean
+    declaration: Arche.Developments.NineJunctions.Claim3.certificate
+    scope: 'All parts of the claim, over any field. Also proved: each pane has a wire at the border that belongs to no other pane, and in each wire inside two of
+      the four currents flow against each other. That the walks go round the panes is given by lists of wires, not by a drawing.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Which wires may one choose?"'
+  claim: >-
+    Let a finite network be in one piece and let T be a set of wires that is a spanning tree. Then the restriction of a current without piling up to the wires outside
+    T is a bijection from ker d to all assignments of real numbers to these wires.
+  lean:
+    path: lean/Arche/Developments/NineJunctions/Claim4.lean
+    declaration: Arche.Developments.NineJunctions.Claim4.certificate
+    scope: 'All parts of the claim, over any field and for every spanning tree T: it joins all junctions and contains no loop. Also proved, as on the page: from a
+      loop one can take away any wire and one piece remains, a tree is left when no wire can be removed any more, T has V - 1 wires, and dim ker d wires lie outside
+      T.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: Problem "Put in the faces"
+  claim: >-
+    For the cube with 8 corners, 12 edges and 6 faces, with real coefficients: d_1 d_2 = 0; the kernel of d_2 is spanned by the sum of all faces with the outer sense;
+    H_0, H_1, H_2 have the dimensions 1, 0, 1. Without one face they have the dimensions 1, 0, 0.
+  lean:
+    path: lean/Arche/Developments/NineJunctions/Claim5.lean
+    declaration: Arche.Developments.NineJunctions.Claim5.certificate
+    scope: 'All parts of the claim, for every choice of directions of the twelve edges and whichever face is taken away. The outer sense is certified by coordinates:
+      the corners of each face are met anticlockwise if one looks from outside. Also proved: two faces pass each edge in opposite directions, the image of d_2 has
+      dimension 5 in both cases, and the edges of the hole bound the other five faces together. Other senses of the faces are not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: Problem "What the counting knows"
+  claim: >-
+    For a complex 0 -> C_n -> ... -> C_0 -> 0 of vector spaces of finite dimension the alternating sum of the dimensions of the C_i equals the alternating sum of
+    the dimensions of the H_i.
+  lean:
+    path: lean/Arche/Developments/NineJunctions/Claim6.lean
+    declaration: Arche.Developments.NineJunctions.Claim6.certificate
+    scope: 'The whole claim, over any field and for every length n, by the numbers z_i and b_i of the solution. Also proved: the alternating sum is 0 if the complex
+      is exact, and for homology of the dimensions 1, 0, 1 corners minus edges plus faces is 2. The tests with the tetrahedron and the pyramid are not covered.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,39 @@
+# One proof over a ring with division, and its two readings. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  One trunk with two branches. The ground is division with remainder, p = qa + r, where r is 0 or smaller than a, for whole numbers and for polynomials. Above it: if a and p both send x to 0, so does r. Above this: a was the smallest,
+  so r is 0, and exactly the multiples of a send x to 0. Then the trunk divides into two readings: over the integers the order of x divides every m with m x = 0, and over K[t] the smallest equation of v divides every h with h(T)v = 0.
+caption: 'Here $a \ne 0$ is smallest with $a\,x = 0$: the smallest number $\ge 1$, or a monic polynomial of smallest degree. For numbers "$r$ smaller than $a$" means $0 < r < a$, and for polynomials it means a smaller degree. Read from the roots upwards. On the right $x$ is $v$, and $p$ is $h$.'
+height: {wide: 580, narrow: 660}
+ground: {wide: 424, narrow: 492}
+rooms:
+  numbers:
+    text: 'Over $\mathbb{Z}$: the order of $x$<br>divides $m$ if $m\,x = 0$'
+    wide: [23, 50, 42, 84]
+    narrow: [25, 60, 48, 112]
+    tone: goal
+  polynomials:
+    text: 'Over $K[t]$: $\mu_v$ divides $h$<br>if $h(T)\,v = 0$'
+    wide: [77, 50, 42, 84]
+    narrow: [75, 60, 48, 112]
+    tone: goal
+  multiples:
+    text: '$a$ is smallest, so $r = 0$:<br>$a$ divides $p$'
+    wide: [50, 204, 46, 84]
+    narrow: [50, 226, 84, 84]
+  rest:
+    text: 'If $p\,x = 0$,<br>then $r\,x = 0$ too'
+    wide: [50, 346, 40, 84]
+    narrow: [50, 372, 76, 84]
+  divide:
+    text: '$p = qa + r$, and $r$ is $0$<br>or smaller than $a$'
+    wide: [50, 506, 46, 84]
+    narrow: [50, 578, 84, 84]
+    tone: ground
+struts:
+  - [multiples, numbers, 15, -30]
+  - [multiples, polynomials, 15, 30]
+  - [rest, multiples, 16, 0]
+  - [divide, rest, 16, 0]
+routes:
+  - {text: two readings, wide: [50, 116], narrow: [50, 140]}
+  - {text: one proof, wide: [64, 275], narrow: [74, 300]}

@@ -1,0 +1,176 @@
+owner: dev.mod.sequences.graph.nine-junctions
+piles:
+- name: complex
+  title: What is left over?
+  show: 2
+  place: after the pause on junctions in one piece
+  note: '*First test, then divide.* Do two arrows in a row give zero? If so, count what dies and what has arrived. The quotient
+    says how much more dies.'
+  items:
+  - id: dev.mod.sequences.graph.nine-junctions/size-of-the-homology
+    marks: {purpose: compute-homology, capability: apply, about: [mod.sequences.complex], needs: [], world: remainders,
+      load: 1, belief: 'If two arrows in a row give zero, nothing is left over.'}
+    form: numbers
+    question: On the clock $\mathbb{Z}/n$ every arrow multiplies by $a$. Two arrows in a row give $0$. How many elements
+      has the quotient of all hours that go to $0$ by all hours that are values?
+    rows:
+    - $n = 9$, $a = 3$
+    - $n = 16$, $a = 8$
+    - $n = 12$, $a = 6$
+    answer:
+    - 1
+    - 4
+    - 3
+    explanation: 'In $\mathbb{Z}/9$ the hours $0, 3, 6$ go to $0$, and these are the values. In $\mathbb{Z}/16$ the $8$
+      even hours go to $0$, and the values are $0$ and $8$, so $8 : 2 = 4$. In $\mathbb{Z}/12$ the $6$ even hours go to
+      $0$, and the values are $0$ and $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NineJunctions.lean
+      declaration: Arche.Drills.Items.NineJunctions.size_of_the_homology
+      scope: 'In all three rows two arrows in a row give 0, and the quotient has 1, 4 and 3 elements. Also proved: the sets
+        of hours that go to 0 and of values that the explanation lists.'
+  - id: dev.mod.sequences.graph.nine-junctions/which-give-zero
+    marks: {purpose: compute-homology, capability: recognise, about: [mod.sequences.complex], needs: [], world: whole numbers,
+      load: 1, belief: Two maps in a row always give zero.}
+    form: choice
+    many: true
+    question: An arrow with a number multiplies by this number. In which cases do the two maps, one after the other, send
+      everything to $0$?
+    options:
+    - $\mathbb{Z} \xrightarrow{2} \mathbb{Z} \xrightarrow{3} \mathbb{Z}$
+    - $\mathbb{Z} \xrightarrow{4} \mathbb{Z} \to \mathbb{Z}/2$, the second map takes the remainder
+    - $\mathbb{Z}/6 \xrightarrow{2} \mathbb{Z}/6 \xrightarrow{3} \mathbb{Z}/6$
+    - $\mathbb{Z} \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/4$, the second map takes the remainder
+    - $\mathbb{Z} \xrightarrow{0} \mathbb{Z} \xrightarrow{1} \mathbb{Z}$
+    notes:
+    - Follow $1$.
+    - ''
+    - ''
+    - Follow $1$.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: A multiple of $4$ is even. In $\mathbb{Z}/6$ we have $3 \cdot 2 = 0$. And after the map that is $0$ everything
+      stays $0$. But $3 \cdot 2 \cdot 1 = 6$ is not $0$ in $\mathbb{Z}$, and $2$ is not $0$ in $\mathbb{Z}/4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NineJunctions.lean
+      declaration: Arche.Drills.Items.NineJunctions.which_give_zero
+      scope: In the second, third and fifth case the two maps, one after the other, send everything to 0; in the first and
+        fourth they do not, and 1 shows it. An arrow with a number is read as multiplication by it. The reasons of the explanation
+        and the notes are proved too.
+- name: count
+  title: Count the loops
+  show: 2
+  place: after the remark on networks that cannot be drawn
+  note: '*Three numbers.* Count the wires, the junctions and the pieces. A junction without any wire is a piece too. Then
+    use the formula.'
+  items:
+  - id: dev.mod.sequences.graph.nine-junctions/free-currents
+    marks: {purpose: count-loops, capability: apply, about: [mod.sequences.graph], needs: [], world: networks, load: 1,
+      belief: There are as many free currents as wires minus junctions.}
+    form: numbers
+    question: In each wire of a network flows a current, a real number with a direction. At each junction as much flows
+      in as out. All such currents form a vector space. What is its dimension?
+    rows:
+    - five junctions, each pair joined by one wire
+    - two triangles that are not connected with each other
+    - two junctions, joined by four wires
+    answer:
+    - 6
+    - 2
+    - 3
+    explanation: 'It is the number of wires minus the number of junctions plus the number of pieces: $10 - 5 + 1 = 6$, then
+      $6 - 6 + 2 = 2$, then $4 - 2 + 1 = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NineJunctions.lean
+      declaration: Arche.Drills.Items.NineJunctions.free_currents
+      scope: 'The currents with as much inflow as outflow at each junction form a space of dimension 6, 2 and 3, whatever
+        directions the wires have. Also proved: the formula wires minus junctions plus pieces for every finite network,
+        and the numbers of wires, junctions and pieces in the three rows.'
+  - id: dev.mod.sequences.graph.nine-junctions/one-more-wire
+    marks: {purpose: count-loops, capability: apply, about: [mod.sequences.graph], needs: [], world: networks, load: 2,
+      belief: Every new wire makes a new loop.}
+    form: choice
+    many: true
+    question: Between two different junctions of a finite network, which may already be joined, one more wire is drawn.
+      Let $c$ be the number of pieces (two junctions lie in the same piece if one can go from one to the other along wires),
+      and $h$ the number of currents that can be chosen freely if at each junction as much flows in as out. What can happen?
+    options:
+    - $c$ becomes smaller by $1$, and $h$ stays
+    - $c$ stays, and $h$ grows by $1$
+    - $c$ becomes smaller by $1$, and $h$ grows by $1$
+    - $c$ and $h$ both stay
+    notes:
+    - ''
+    - ''
+    - What happens to $h - c$?
+    - What happens to $h - c$?
+    answer:
+    - 0
+    - 1
+    explanation: $h$ is the number of wires minus the number of junctions plus $c$. With one more wire $h - c$ grows by
+      exactly $1$. If the wire joins two pieces, $c$ becomes smaller by $1$ and $h$ stays. If both ends lie in one piece,
+      $c$ stays and $h$ grows by $1$. A single wire cannot join more than two pieces.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NineJunctions.lean
+      declaration: Arche.Drills.Items.NineJunctions.one_more_wire
+      scope: 'For every finite network and every new wire: if it joins two pieces, c becomes smaller by 1 and h stays; if
+        both ends lie in one piece, c stays and h grows by 1; h - c always grows by exactly 1, so the last two options never
+        happen. For each of the first two options an example with two different junctions is given. Here h is the dimension
+        of the space of currents.'
+- name: tree
+  title: Take away wires
+  show: 2
+  place: after the remark on electric networks
+  note: '*Cut a loop, never a bridge.* A wire may be removed as long as the network stays in one piece. How many can go
+    does not depend on the order.'
+  items:
+  - id: dev.mod.sequences.graph.nine-junctions/how-many-can-go
+    marks: {purpose: spanning-tree, capability: apply, about: [mod.sequences.eg-networks], needs: [], world: networks, load: 1,
+      belief: The number depends on which wires one removes first.}
+    form: numbers
+    question: A network is in one piece. How many wires can one remove, one after the other, so that it stays in one piece
+      and no more can be removed?
+    rows:
+    - a grid of three rows with four junctions each, with wires between neighbours in a row and in a column
+    - the corners and edges of a cube
+    - four junctions, each pair joined by one wire
+    answer:
+    - 6
+    - 5
+    - 3
+    explanation: 'What is left has one wire less than there are junctions. The grid has $3 \cdot 3 + 2 \cdot 4 = 17$ wires
+      and $12$ junctions, so $17 - 11 = 6$ can go. The cube has $12$ edges and $8$ corners: $12 - 7 = 5$. Four junctions
+      with all $6$ wires: $6 - 3 = 3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NineJunctions.lean
+      declaration: Arche.Drills.Items.NineJunctions.how_many_can_go
+      scope: In each of the three networks wires can be removed one after the other until no more can go, and every such
+        way removes 6, 5 and 3 wires. For every finite network in one piece the number does not depend on the way, and what
+        is left has one wire less than there are junctions. The numbers of wires and junctions of the explanation are proved
+        too.
+  - id: dev.mod.sequences.graph.nine-junctions/current-in-a-bridge
+    marks: {purpose: spanning-tree, capability: recognise, about: [mod.sequences.eg-networks], needs: [], world: networks,
+      load: 2, belief: In each wire of a network a current can flow.}
+    form: yesno
+    question: In a network with finitely many junctions and wires as much current flows into each junction as out of it.
+      The network is in one piece, but without the wire $e$ it would fall into two pieces. Must the current in $e$ be $0$?
+    answer: true
+    explanation: Look at all junctions on one side of $e$ together. As much flows in as out in each of them, so also in
+      all of them together. The wires between them count once as in and once as out. Only $e$ is left, so nothing flows
+      in it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NineJunctions.lean
+      declaration: Arche.Drills.Items.NineJunctions.current_in_a_bridge
+      scope: 'For every finite network in one piece that falls into two without e, every current with as much inflow as
+        outflow at each junction is 0 in e. The argument of the explanation is proved: e is the only wire between the two
+        sides, and as much flows into any set of junctions as out of it. For infinite networks the statement is false, and
+        the drill asks only about finite ones.'

@@ -1152,3 +1152,47 @@ if reading("dev.lin.annihilate.cyclic.move-the-list"):
         f.line(X[2] + 8, y, 222, y); f.line(222, y, 222, 74)
         f.arrow(222, 74, 190, 74, cut=(0, 3))
         f.text(222, y - 10, "T³v", size=14)
+
+if reading("dev.lin.annihilate.module.times-t"):
+    # The multiples of an element of order six, in a circle.
+    from math import cos, pi, sin
+    with Fig("six", 200) as f:
+        C = lambda k, r=62: (128 + r * sin(k * pi / 3), 100 - r * cos(k * pi / 3))
+        for k, s in enumerate(("0", "x", "2x", "3x", "4x", "5x")):
+            f.dot(*C(k), "a" if k == 0 else "d", 4); f.text(C(k, 82)[0], C(k, 82)[1] + 5, s, size=14)
+            f.arrow(*C(k), *C(k + 1), cut=(8, 8))
+
+if reading("dev.lin.nearest.form.perpendicular-to-itself"):
+    # The form x1 y2 + x2 y1: the curve xy = 1, both axes, and two lines that are mirror images in the first axis.
+    with Fig("mirror", 236) as f:
+        O, u = (128, 116), 34; Q = lambda x, y: (O[0] + u * x, O[1] - u * y)
+        f.line(*Q(-3.1, 0), *Q(3.1, 0)); f.line(*Q(0, -3.1), *Q(0, 3.1))
+        for s in (1, -1):
+            f.path("M" + "L".join("{:.1f} {:.1f}".format(*Q(s * x / 20, s * 20 / x)) for x in range(7, 61)), "h")
+            f.path("M{:.1f} {:.1f}L{:.1f} {:.1f}".format(*Q(-3, -s), *Q(3, s)), "l", ' stroke-dasharray="5 4"')
+        f.dot(*Q(0, 0), "a", 4); f.text(*Q(3.0, 1.25), "(3, 1)", size=13); f.text(*Q(3.0, -1.5), "(3, \u22121)", size=13)
+
+if reading("dev.lin.nearest.length.at-most-three"):
+    # v = aw + r with r perpendicular to w.
+    with Fig("rest", 160) as f:
+        O, W, A, V = (30, 128), (232, 128), (150, 128), (150, 34)
+        f.arrow(*O, *W, k="h", cut=(0, 0)); f.arrow(*O, *A, cut=(0, 0)); f.arrow(*O, *V, cut=(0, 0)); f.arrow(*A, *V, cut=(0, 0))
+        f.path(f"M{A[0] - 11} {A[1]}v-11h11", "h")
+        f.text(78, 72, "_v_"); f.text(164, 86, "_r_"); f.text(92, 148, "_aw_"); f.text(228, 148, "_w_")
+
+    # A slanted parallelogram with its diagonals.
+    with Fig("diagonals", 170) as f:
+        a, b, c, d = (34, 138), (166, 138), (222, 30), (90, 30)
+        for p, q in ((a, b), (b, c), (c, d), (d, a)):
+            f.line(*p, *q)
+        f.line(*a, *c, "h"); f.line(*b, *d, "h")
+        f.text(100, 158, "_v_"); f.text(48, 80, "_w_"); f.text(172, 48, "_v_ + _w_", size=14); f.text(118, 124, "_v_ \u2212 _w_", size=14)
+
+    # The unit square, measured by the larger coordinate.
+    with Fig("square", 150) as f:
+        x, y, u = 74, 124, 100
+        for p, q in (((x, y), (x + u, y)), ((x + u, y), (x + u, y - u)), ((x + u, y - u), (x, y - u)), ((x, y - u), (x, y))):
+            f.line(*p, *q)
+        f.line(x, y, x + u, y - u, "h"); f.line(x + u, y, x, y - u, "h")
+        f.text(x + u / 2, y + 18, "1", size=13); f.text(x + u + 11, y - u / 2 + 4, "1", size=13)
+        f.text(x + 36, y - 20, "1", size=13); f.text(x + 64, y - 20, "1", size=13)

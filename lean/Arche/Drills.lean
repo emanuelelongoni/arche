@@ -70,6 +70,13 @@ import Arche.Drills.Items.JustBeforeEverything
 import Arche.Drills.Items.HiddenNames
 import Arche.Drills.Items.TwoSides
 import Arche.Drills.Items.WhichSurvive
+import Arche.Drills.Items.HowManyGroups
+import Arche.Drills.Items.TwoRunsPSquaredQ
+import Arche.Drills.Items.TwentyAndTwentyEight
+import Arche.Drills.Items.TwentyEightGroups
+import Arche.Drills.Items.OnlyOneGroup
+import Arche.Drills.Items.CountingOrders
+import Arche.Drills.Items.FewPoints
 import Arche.Drills.Items.CountingOrbits
 import Arche.Drills.Items.Colourings
 import Arche.Drills.Items.Conjugates
@@ -119,3 +126,6 @@ import Arche.Drills.Items.MapsOut
 import Arche.Drills.Items.PolynomialRing
 import Arche.Drills.Items.AdjoinRoot
 import Arche.Drills.Items.UnitsCarried
+import Arche.Drills.Items.OnePrimeEach
+import Arche.Drills.Items.LeftAlone
+import Arche.Drills.Items.WhichRules

@@ -230,7 +230,7 @@ By taking a part, by taking lists of points, by putting spaces side by side and 
    - *Needs* [What does a part of a space inherit?](#gluing-spaces): The space of matching pairs is a part of a product.
    - *Needs* [How many coordinates may an open set restrict?](#gluing-spaces): The space of matching pairs is a part of a product.
    - *Needs* [How are points glued?](#gluing-spaces): Gluing along a map is a quotient of a disjoint union.
-   - *Helped by* [What is glued along what?](categories.md#gluing-cats): Two spaces glued along a third are known by the maps out of them: two maps that agree on the seam are one map. This property makes sense in every category, and there the glued object is called a pushout.
+   - *Helped by* [What is left of two things when they are glued along a third?](categories.md#gluing-cats): Two spaces glued along a third are known by the maps out of them: two maps that agree on the seam are one map. This property makes sense in every category, and there the glued object is called a pushout.
    - *Leads to* [What is the group of a union?](#van-kampen): The loops of a glued space, from the loops of its pieces.
    - *Leads to* [What does a product over a common subgroup look like?](groups.md#trees): A homomorphism out of the product of two groups over a common subgroup is a pair of homomorphisms that agree on it. In the same way a continuous map out of two glued spaces is a pair of continuous maps that agree on the seam.
    - *Leads to* [How many constructions are needed for all limits?](categories.md#matching): A product followed by a part gives every limit in the sense of categories, not only the space of matching pairs.

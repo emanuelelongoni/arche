@@ -27,8 +27,8 @@ piles:
     - 0
     - 2
     explanation: The first is $x \mapsto Ax + b$ with $b = (-1, 3)$, the third is linear. In the second the shift $(1, 0)$
-      becomes $(y, 0)$, and this depends on the place. In the fourth it becomes $(1, 0)$ on the right side and $(-1, 0)$
-      on the left.
+      becomes $(y, 0)$, and this depends on the place. In the fourth it becomes $(1, 0)$ if it begins at $x \ge 0$, and
+      $(-1, 0)$ if it begins at $x \le -1$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/AffineMapPage.lean
@@ -62,7 +62,8 @@ piles:
       + f(y)$?'
     answer: false
     explanation: 'For $f(x) = 3x + 2$ we get $f(0 + 0) = 2$ and $f(0) + f(0) = 4$. The equation holds only if the line goes
-      through $(0, 0)$. The function is affine: differences are respected, sums of points are not.'
+      through $(0, 0)$. The function is affine: if $x$ grows by $v$, the value grows by $3v$, wherever $x$ is. But sums
+      are not respected.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/AffineMapPage.lean
@@ -102,21 +103,22 @@ piles:
       shifts $v$. Of an affine map of the real plane to itself one knows only $L$. In which cases can one be sure that exactly
       one point stays where it is?
     options:
-    - $L(v) = \tfrac12 v$
-    - $L(v) = -v$
-    - $L(v) = v$
-    - $L$ is the mirror $(x, y) \mapsto (x, -y)$
+    - The quarter turn $(x, y) \mapsto (-y, x)$
+    - $(x, y) \mapsto (2x, 3y)$
+    - $(x, y) \mapsto (2x, y)$
+    - $(x, y) \mapsto (x + y, y)$
     notes:
     - ''
     - ''
-    - A translation has this linear part.
-    - After the mirror there may still be a shift along the $x$-axis.
+    - There may still be a shift along the $y$-axis.
+    - What does $(x + y,\ y + 1)$ do with the height $y$?
     answer:
     - 0
     - 1
     explanation: If $O$ is a point, $O + v$ stays exactly when $v - L(v) = f(O) - O$. This has exactly one solution $v$,
-      whatever the right side is, if $v \mapsto v - L(v)$ can be inverted. Here it is multiplication by $\tfrac12$ and by
-      $2$. In the last two cases $L$ leaves some shift other than $0$ unchanged.
+      whatever the right side is, if $v \mapsto v - L(v)$ can be inverted. For the quarter turn it sends $(x, y)$ to $(x
+      + y, y - x)$, and for the second map to $(-x, -2y)$. Both can be inverted. In the last two cases $L$ leaves a shift
+      other than $0$ unchanged, namely $(0, 1)$ and $(1, 0)$.
     lean:
       status: open
       path: lean/Arche/Drills/Items/AffineMapPage.lean
@@ -129,7 +131,7 @@ piles:
     question: A frog sits on a line of numbers. In each round it jumps halfway to $0$, and from there halfway to $9$.
     rows:
     - From which number does one round lead back to the same number?
-    - Two frogs begin at the distance $8$. How far apart are they after one round?
+    - Two frogs that both jump like this begin at the distance $8$. How far apart are they after one round?
     answer:
     - 6
     - 2
@@ -208,7 +210,8 @@ piles:
     - 3
     explanation: If $f = Ax + b$ and $g = A^\prime x + b^\prime$, the points are the solutions of $(A - A^\prime)x = b^\prime
       - b$. If two points agree, so does the whole line through them. If three points agree that are not on one line, the
-      maps are equal.
+      maps are equal. Take $g(x, y) = (x, y)$. Then $(x + 1, y)$ agrees with it nowhere, $(2x, 2y)$ in one point, and $(x,
+      2y)$ on a line.
     lean:
       status: open
       path: lean/Arche/Drills/Items/AffineMapPage.lean

@@ -812,3 +812,16 @@ with Fig("threecopies", 216) as f:
                            f"M{n1(x - s)} {n1(y)}a{s:.3g} {s:.3g} 0 1 0 {2 * s:.3g} 0a{s:.3g} {s:.3g} 0 1 0 {-2 * s:.3g} 0z" for x, y in at), "a")
             for x, y in T:
                 f.dot(x, y, "c", 2)
+
+# A field with four corners, and the triangles that the origin forms with its sides.
+with Fig("fieldwalk", 196) as f:
+    at = lambda x, y: (28 + 38 * x, 178 - 32 * y)
+    O, Q = at(0, 0), [at(*p) for p in ((1, 1), (5, 2), (4, 5), (2, 4))]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in Q) + "Z", "wash")
+    for x, y in Q:
+        f.line(*O, x, y, "h")
+    for i in range(4):
+        f.arrow(*Q[i], *Q[(i + 1) % 4], 0, "x" if i in (1, 2) else "h", (4, 4))
+    f.dot(*O, "c"); f.text(O[0] - 12, O[1] + 4, "_O_")
+    for (x, y), n, dx, dy in zip(Q, ("(1, 1)", "(5, 2)", "(4, 5)", "(2, 4)"), (8, 6, 8, -8), (18, 16, -4, -8)):
+        f.dot(x, y, "a", 4); f.text(x + dx, y + dy, n, "end" if dx < 0 else "start", 12)

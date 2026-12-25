@@ -13,9 +13,9 @@ says: |-
   $$f(P + v) = f(P) + L(v)$$
   for all points $P$ of $X$ and all shifts $v$. This $L$ is called the *linear part* of $f$.
 
-  With coordinates the affine maps are the maps $x \mapsto Ax + b$, and $L$ is $v \mapsto Av$.
+  In finite dimension, with coordinates, the affine maps are the maps $x \mapsto Ax + b$, and $L$ is $v \mapsto Av$.
 needs: 'Points, as in the plane, and the *shifts* between them: $Q - P$ is the shift that carries $P$ to $Q$, and $P + v$ is the point to which $v$ carries $P$. Shifts are vectors. A set of points with such shifts is an *affine space*.
-  What a *linear map* and its matrix are. An *average* of points is $\lambda_1 P_1 + \dots + \lambda_n P_n$ with numbers $\lambda_i$ whose sum is $1$. It does not depend on an origin.'
+  What a *linear map* and its matrix are. An *average* of points is $\lambda_1 P_1 + \dots + \lambda_n P_n$ with numbers $\lambda_i$ whose sum is $1$. It does not depend on an origin. The numbers come from a *field*, such as the real numbers. There is also a field with only two elements, $0$ and $1$.'
 techniques:
   - name: First the linear part
     says: 'If one map follows another, their linear parts are multiplied. So look at these first. They already show whether the result is a translation, or whether some point must stay.'
@@ -50,7 +50,7 @@ neighbours:
       - name: A map whose graph is a straight line
         says: '$x \mapsto 3x + 2$ is often called linear. It is affine, but it does not respect sums.'
       - name: A photograph taken from close by
-        says: 'It carries lines to lines, as far as they can be seen, but not midpoints to midpoints. Rails that are parallel seem to meet in it.'
+        says: 'It carries lines to lines, as far as they can be seen, but in general not midpoints to midpoints. Rails that run away from the camera seem to meet in it.'
   next:
     items:
       - atom: geo.affine.fixed
@@ -65,24 +65,24 @@ neighbours:
 
 :::note
 ![threecopies]
-*Always the same instruction.* Above, one step, beginning with a square and with a disc. Below, the picture after five steps.
+*Always the same instruction.* Above, one step, beginning with a square and with a disc. Below, the picture after five steps. The small circles are $A$, $B$ and $C$.
 :::
 
-Take any picture, and three points $A$, $B$, $C$ that are not on one line. Make three copies of the picture. The first is pulled halfway to $A$, the second halfway to $B$, the third halfway to $C$. Put the three copies together: this is the new picture. Now do the same with the new picture, and so on.
+Take any picture on a sheet of paper, and three points $A$, $B$, $C$ that are not on one line. Make three copies of the picture. The first is pulled halfway to $A$, the second halfway to $B$, the third halfway to $C$. Put the three copies together: this is the new picture. Now do the same with the new picture, and so on.
 
 Begin with a square, or with a disc, or with a face. After a few steps one can no longer see what one began with. The same lace of triangles appears each time. The picture is not hidden in the beginning. It is in the three maps.
 
-What is it that these maps do? The first sends the point $P$ to $\tfrac12 A + \tfrac12 P$. Take a second point $P + v$. Its image is $\tfrac12 A + \tfrac12 P + \tfrac12 v$. So the shift $v$ has become $\tfrac12 v$, and it does not matter where it began. For this reason a copy looks like the original. A map that shrinks some places more than others would bend the picture.
+What is it that these maps do? The first sends the point $P$ to $\tfrac12 A + \tfrac12 P$. Take a second point $P + v$. Its image is $\tfrac12 A + \tfrac12 P + \tfrac12 v$. So the shift $v$ has become $\tfrac12 v$, and it does not matter where it began. For this reason a copy looks like the original. A map that shrinks some places more than others would distort the picture.
 
 This is what the definition asks. It allows more than halving: a shift $v$ may become any $L(v)$, as long as $L$ is linear. So a copy may be turned, mirrored, squeezed in one direction, or pressed flat.
 
 :::claim three-copies | The beginning is forgotten
-Let $f_A(P) = \tfrac12 A + \tfrac12 P$, and $f_B$ and $f_C$ in the same way. Apply $n$ of these maps, one after the other, in any order. The result is an affine map with the linear part $v \mapsto 2^{-n} v$. So the images of any two points $P$ and $Q$ have the distance $2^{-n}\, |P - Q|$.
+Let $f_A(P) = \tfrac12 A + \tfrac12 P$, and $f_B$ and $f_C$ in the same way. Apply one of the three maps, then again one of them, and so on, $n$ times in all. The result is an affine map with the linear part $v \mapsto 2^{-n} v$. So the images of any two points $P$ and $Q$ have the distance $2^{-n}\, |P - Q|$.
 +++
 Each map halves every shift. After $n$ maps the shift $Q - P$ has been halved $n$ times.
 :::
 
-After ten steps every point of the beginning lies in the same place as every other, up to a thousandth of their distance. What remains depends only on the order in which the maps were used.
+Follow one copy through ten steps. All its points now lie together, up to a thousandth of the distance that they had at the beginning. Up to this small error, the place of the copy depends only on which maps were used, and in which order.
 
 ::drills sense
 
@@ -94,7 +94,7 @@ After ten steps every point of the beginning lies in the same place as every oth
 | $P \mapsto \tfrac12 A + \tfrac12 P$ | $v \mapsto \tfrac12 v$ | $A$ |
 | the half turn about $C$: $P \mapsto C - (P - C)$ | $v \mapsto -v$ | $C$ |
 | a mirror in a line of the plane, then a shift $c \ne 0$ along this line | the mirror, for shifts | none |
-| parallel rays, from space to the floor | $v$ loses its part along the rays | the points of the floor |
+| parallel rays that meet the floor, from space to the floor | $v$ loses its part along the rays | the points of the floor |
 | every point goes to $A$ | $v \mapsto 0$ | $A$ |
 
 Look at the first and the fourth line. In both the linear part leaves some shift other than $0$ unchanged. This is the only case in which it can happen, in a space of finite dimension, that no point stays.
@@ -102,9 +102,9 @@ Look at the first and the fourth line. In both the linear part leaves some shift
 *First the linear part.* Make a half turn about $C$, and then one about $D$. What is this together? The linear parts give $-(-v) = v$. So it is a translation. Which one? The point $C$ stays in the first half turn, and the second carries it to $D - (C - D) = C + 2(D - C)$. So everything is shifted by $2(D - C)$. Nothing else had to be calculated.
 
 :::pause
-Go halfway to $A$, and from there halfway to $B$. Do this again and again. Where do you end?
+Go halfway to $A$, and from there halfway to $B$. Do this again and again. Where are you after many rounds?
 +++
-The two steps together have the linear part $v \mapsto \tfrac14 v$. This leaves only $0$ unchanged, so exactly one point stays. It is $S = \tfrac13 A + \tfrac23 B$: halfway to $A$ is $\tfrac23 A + \tfrac13 B$, and halfway from there to $B$ is $\tfrac13 A + \tfrac23 B$ again. Each round makes the distance to $S$ four times smaller. So wherever you begin, you come as near to $S$ as you like.
+The two steps together have the linear part $v \mapsto \tfrac14 v$. This leaves only $0$ unchanged, so exactly one point stays. It is $S = \tfrac13 A + \tfrac23 B$: halfway to $A$ is $\tfrac23 A + \tfrac13 B$, and halfway from there to $B$ is $\tfrac13 A + \tfrac23 B$ again. Each round makes the distance to $S$ four times smaller. So wherever you begin, at the end of the rounds you come as near to $S$ as you like. In the middle of a round you are near $\tfrac23 A + \tfrac13 B$.
 :::
 
 ::drills use
@@ -115,23 +115,23 @@ The two steps together have the linear part $v \mapsto \tfrac14 v$. This leaves 
 A map of the plane sends the midpoint of any two points to the midpoint of their images. Must it respect all other averages as well? Guess in one line.
 :::
 
-In the definition stands a linear map, and one may ask where it comes from. One can ask for less and get it for free. Over the real numbers, midpoints are enough if the map does not tear.
+In the definition stands a linear map, and one may ask where it comes from. One can ask for less and get it for free. Over the real numbers, midpoints are enough if the map is continuous, that is, if it does not tear.
 
 :::claim midpoints | Midpoints are enough for a continuous map
 Let $f : \mathbb{R}^n \to \mathbb{R}^m$ be continuous, and suppose that $f(\tfrac12 P + \tfrac12 Q) = \tfrac12 f(P) + \tfrac12 f(Q)$ for all $P$ and $Q$. Then $f$ is affine.
 +++
 Let $g(x) = f(x) - f(0)$. It respects midpoints too, and $g(0) = 0$. With $Q = 0$ we get $g(\tfrac12 x) = \tfrac12 g(x)$. So $g(x + y) = 2\,g(\tfrac12 x + \tfrac12 y) = g(x) + g(y)$.
 
-Therefore $g(kx) = k\,g(x)$ for whole numbers $k$, and then $g(\tfrac{k}{m} x) = \tfrac{k}{m}\, g(x)$, because $m$ times the left side is $g(kx)$. Every real number $r$ is a limit of fractions, and $g$ is continuous. So $g(rx) = r\,g(x)$. So $g$ is linear, and $f(x) = f(0) + g(x)$.
+Therefore $g(kx) = k\,g(x)$ for whole numbers $k$, and then $g(\tfrac{k}{q} x) = \tfrac{k}{q}\, g(x)$, because $q$ times the left side is $g(kx)$. Every real number $r$ is a limit of fractions, and $g$ is continuous. So $g(rx) = r\,g(x)$. So $g$ is linear, and $f(x) = f(0) + g(x)$.
 :::
 
 Now change the words of the definition, one at a time.
 
 | If one only asks that … | then |
 | --- | --- |
-| midpoints go to midpoints, on real spaces, but $f$ may tear | $f$ need not be affine. There are maps $\mathbb{R} \to \mathbb{R}$ that respect sums and are not linear |
+| midpoints go to midpoints, on real spaces, but $f$ need not be continuous | $f$ need not be affine. There are maps $\mathbb{R} \to \mathbb{R}$ that respect sums and are not linear |
 | $f(\lambda P + \mu Q) = \lambda f(P) + \mu f(Q)$ for two points, $\lambda + \mu = 1$ | $f$ is affine, if the field has more than two elements. With two elements nothing is asked, because one weight is $0$ |
-| $f$ is a bijection of the real plane and carries lines to lines | $f$ is affine. [This is a deep theorem](/atom/geo.affine.lines). On a line nothing is asked: $x \mapsto x^3$ |
+| $f$ is a map of the real plane to itself that takes each value exactly once and carries lines to lines | $f$ is affine. [This is a deep theorem](/atom/geo.affine.lines). |
 | $f(P + v) - f(P)$ is linear in $v$ for *one* point $P$ | it is so for every point |
 
 ::drills rules

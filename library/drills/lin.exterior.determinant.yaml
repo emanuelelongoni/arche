@@ -1,0 +1,210 @@
+owner: lin.exterior.determinant
+piles:
+- name: see
+  title: One term at a time
+  show: 3
+  place: ::drills see
+  note: '*Choose and look.* A term takes one entry from each column, and no two of them stand in the same row. Its sign
+    counts exchanges.'
+  items:
+  - id: lin.exterior.determinant/walk-round
+    marks: {purpose: area-with-signs, capability: apply, about: [lin.exterior.determinant], needs: [], world: plane, load: 1,
+      belief: The sum depends on the place of the origin.}
+    form: numbers
+    question: For points $P = (x, y)$ and $Q = (x^\prime, y^\prime)$ let $[P, Q] = x y^\prime - x^\prime y$. Walk round
+      the triangle with the corners $P = (1, 1)$, $Q = (4, 2)$ and $R = (2, 5)$.
+    rows:
+    - $[P, Q] + [Q, R] + [R, P]$
+    - The same sum if all six coordinates are made larger by $10$
+    answer:
+    - 11
+    - 11
+    explanation: $[P, Q] = 2 - 4 = -2$, $[Q, R] = 20 - 4 = 16$ and $[R, P] = 2 - 5 = -3$. The sum $11$ is twice the area,
+      and the area does not change when the triangle is moved.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.walk_round
+      scope: To be written.
+  - id: lin.exterior.determinant/which-are-terms
+    marks: {purpose: recognise-a-term, capability: recognise, about: [lin.exterior.determinant], needs: [], world: matrices,
+      load: 1}
+    form: choice
+    many: true
+    question: The determinant of a $4$ by $4$ matrix is a sum of products of four entries $a_{ij}$, with signs. Which of
+      these products occur in it, with one sign or the other? ($a_{ij}$ stands in row $i$ and column $j$.)
+    options:
+    - $a_{21}\,a_{12}\,a_{33}\,a_{44}$
+    - $a_{11}\,a_{22}\,a_{33}\,a_{14}$
+    - $a_{41}\,a_{32}\,a_{23}\,a_{14}$
+    - $a_{21}\,a_{42}\,a_{23}\,a_{34}$
+    notes:
+    - ''
+    - Write down the rows of the four entries.
+    - ''
+    - Write down the rows of the four entries.
+    answer:
+    - 0
+    - 2
+    explanation: In each of the products the columns, the second numbers, are $1, 2, 3, 4$. The rows are $2, 1, 3, 4$ and
+      $4, 3, 2, 1$ in the first and the third, each row once. In the second product row $1$ occurs twice, in the fourth
+      row $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.which_are_terms
+      scope: To be written.
+  - id: lin.exterior.determinant/other-diagonal
+    marks: {purpose: sign-of-a-term, capability: apply, about: [lin.exterior.determinant], needs: [], world: permutations,
+      load: 2, belief: The other diagonal always has the sign minus.}
+    form: numbers
+    question: A matrix has $1$ on the diagonal that goes from the top right corner to the bottom left corner, and $0$ everywhere
+      else. Find its determinant for three sizes.
+    rows:
+    - $2$ by $2$
+    - $3$ by $3$
+    - $4$ by $4$
+    answer:
+    - -1
+    - -1
+    - 1
+    explanation: Only one term is not $0$. Its rows are in the reversed order. To turn round $2$ or $3$ things takes one
+      exchange, of the first and the last. For $4$ things it takes two.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.other_diagonal
+      scope: To be written.
+- name: use
+  title: Change and compare
+  show: 3
+  place: ::drills use
+  note: '*Columns, one at a time.* The determinant is linear in each column when the others are kept. Ask how many columns
+    a change touches.'
+  items:
+  - id: lin.exterior.determinant/after-changes
+    marks: {purpose: use-the-rules, capability: apply, about: [lin.exterior.determinant], needs: [], world: matrices, load: 1,
+      belief: Doubling the matrix doubles the determinant.}
+    form: numbers
+    question: A real $3$ by $3$ matrix $A$ has the determinant $5$.
+    rows:
+    - $\det(2A)$
+    - The determinant after the first two columns are exchanged
+    - $\det(A^2)$
+    answer:
+    - 40
+    - -5
+    - 25
+    explanation: In $2A$ each of the three columns is doubled, so the determinant is $2^3 \cdot 5 = 40$. An exchange changes
+      the sign. And $\det(A \cdot A) = 5 \cdot 5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.after_changes
+      scope: To be written.
+  - id: lin.exterior.determinant/one-unknown-entry
+    marks: {purpose: use-the-rules, capability: apply, about: [lin.exterior.determinant], needs: [], world: matrices, load: 2,
+      belief: A determinant of size 3 is of degree 3 in each entry.}
+    form: numbers
+    question: Let $d(x)$ be the determinant of the real matrix $\begin{pmatrix} x & 1 & 2 \\ 3 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$.
+    rows:
+    - The $x$ with $d(x) = 0$
+    - $d(7)$
+    answer:
+    - 5
+    - 2
+    explanation: The terms are $x \cdot 1 \cdot 1$, then $-1 \cdot 3 \cdot 1$ and $-2 \cdot 1 \cdot 1$, and the others are
+      $0$. So $d(x) = x - 5$. In one entry alone the determinant is always of the form $px + q$, because no term contains
+      the same entry twice.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.one_unknown_entry
+      scope: To be written.
+  - id: lin.exterior.determinant/zeros-and-ones
+    marks: {purpose: use-the-rules, capability: explain, about: [lin.exterior.determinant], needs: [], world: matrices,
+      load: 3}
+    form: numbers
+    question: All entries of a $3$ by $3$ matrix are $0$ or $1$. Between which values can its determinant lie?
+    rows:
+    - The smallest value
+    - The largest value
+    answer:
+    - -2
+    - 2
+    explanation: Three of the six terms have the sign $+$. If all three were $1$, all entries would be $1$, and the determinant
+      would be $0$. So it is at most $2$. The matrix $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$
+      has the determinant $2$, and an exchange of two columns gives $-2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.zeros_and_ones
+      scope: To be written.
+- name: rules
+  title: Which rules hold?
+  show: 3
+  place: ::drills rules
+  note: '*Try small matrices.* Before you believe a rule for all matrices, try it on the identity and on matrices with many
+    zeros.'
+  items:
+  - id: lin.exterior.determinant/which-rules-hold
+    marks: {purpose: which-rules, capability: recognise, about: [lin.exterior.determinant, lin.exterior.multiplicative],
+      needs: [], world: matrices, load: 2, belief: The determinant is linear in the matrix.}
+    form: choice
+    many: true
+    question: Which of these hold for all real $2$ by $2$ matrices $A$ and $B$? ($A^{\mathsf T}$ is $A$, mirrored in its
+      diagonal.)
+    options:
+    - $\det(AB) = \det(BA)$
+    - $\det(A + B) = \det A + \det B$
+    - $\det(A^{\mathsf T} A) \ge 0$
+    - $\det(-A) = -\det A$
+    notes:
+    - ''
+    - Try the identity for both.
+    - ''
+    - Two columns change their signs.
+    answer:
+    - 0
+    - 2
+    explanation: $\det(AB) = \det A \cdot \det B = \det(BA)$, and $\det(A^{\mathsf T} A) = (\det A)^2$. For $A = B = I$
+      the second would say $4 = 2$. And $\det(-A) = (-1)^2 \det A = \det A$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.which_rules_hold
+      scope: To be written.
+  - id: lin.exterior.determinant/rows-that-cancel
+    marks: {purpose: which-rules, capability: explain, about: [lin.exterior.determinant], needs: [], world: matrices, load: 2,
+      belief: A condition on rows says nothing about columns.}
+    form: yesno
+    question: In a real $3$ by $3$ matrix the entries of each *row* add up to $0$. Must the determinant be $0$?
+    answer: true
+    explanation: The three *columns* add up to the zero column. So add the first two columns to the third. This does not
+      change the determinant, and now the third column is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.rows_that_cancel
+      scope: To be written.
+  - id: lin.exterior.determinant/without-signs
+    marks: {purpose: which-rules, capability: apply, about: [lin.exterior.determinant, lin.exterior.permanent], needs: [],
+      world: matrices, load: 1, belief: The rule for products does not need the signs.}
+    form: numbers
+    question: Let $\operatorname{per} \begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad + bc$. Take $A = \begin{pmatrix}
+      1 & 1 \\ 0 & 1 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$.
+    rows:
+    - $\operatorname{per} A$
+    - $\operatorname{per} B$
+    - $\operatorname{per}(AB)$
+    answer:
+    - 1
+    - 1
+    - 3
+    explanation: $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, so $\operatorname{per}(AB) = 2 + 1 = 3$. The three
+      determinants are $1$, $1$ and $1$. The sign in the determinant makes the rule for products true.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DeterminantPage.lean
+      declaration: Arche.Drills.Items.DeterminantPage.without_signs
+      scope: To be written.

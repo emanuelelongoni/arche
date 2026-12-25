@@ -1,0 +1,29 @@
+id: x.top.fixed.sine-key
+kind: problem
+cluster: top-fixed
+status: draft
+title: The key with sin on it
+gist: Pressing the sine key leads to zero from every start, but, unless the start is a multiple of pi, so slowly
+  that in the long run one more digit costs a hundred times as many presses.
+body: |-
+  Press the sine key again and again, with angles in radians. Let $x_n$ be the number after $n$ presses, for the start $x_0\in\mathbb R$.
+
+  (a) Show that $x_n\to0$ for every start.
+
+  (b) Let $x_0$ be no multiple of $\pi$. Show that $\sqrt n\,|x_n|\to\sqrt3$.
+
+  (c) About how many presses are needed until $|x_n|<\frac1{1000}$? How much does the answer depend on the start?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.slow
+  capability: apply
+  reason: Compare the sine with its argument near zero.
+exercises:
+- atom: top.fixed.slow
+  capability: apply
+cue: named
+difficulty:
+- coordination

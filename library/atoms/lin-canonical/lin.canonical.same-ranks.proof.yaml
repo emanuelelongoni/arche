@@ -34,6 +34,10 @@ requires:
 - atom: lin.charpoly.companion
   capability: apply
   reason: Write down the matrix of a cyclic piece and its characteristic polynomial.
+relations:
+- relation: illuminates
+  target: lin.operator.jordan
+  reason: The count of Jordan blocks is the case in which all irreducible factors have degree one.
 parts:
 - id: argument
   title: The argument

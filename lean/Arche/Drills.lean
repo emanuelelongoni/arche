@@ -38,6 +38,7 @@ import Arche.Drills.Items.Coset
 import Arche.Drills.Items.CubeAndTetrahedron
 import Arche.Drills.Items.DeckOfCards
 import Arche.Drills.Items.Dedekind
+import Arche.Drills.Items.EightShuffles
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.FallingRanks

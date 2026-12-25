@@ -18,6 +18,13 @@ import Arche.Developments.ChangingPlaces.Claim4
 import Arche.Developments.ChangingPlaces.Claim5
 import Arche.Developments.ChangingPlaces.Claim6
 import Arche.Developments.ChangingPlaces.Claim7
+import Arche.Developments.ForcedToShare.Claim1
+import Arche.Developments.ForcedToShare.Claim2
+import Arche.Developments.ForcedToShare.Claim3
+import Arche.Developments.ForcedToShare.Claim4
+import Arche.Developments.ForcedToShare.Claim5
+import Arche.Developments.ForcedToShare.Claim6
+import Arche.Developments.ForcedToShare.Claim7
 import Arche.Developments.LagrangeEqualCosets.Check01
 import Arche.Developments.LagrangeEqualCosets.Check02
 import Arche.Developments.LagrangeEqualCosets.Check03

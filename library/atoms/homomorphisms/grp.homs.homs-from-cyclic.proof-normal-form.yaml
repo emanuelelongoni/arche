@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 2: give each element one name, and carry.**
+  **Proof of part 2: give each element one name, and carry.**
 
   *Idea.* Name each element of $A$ by its exponent between $0$ and $n - 1$ and define the map on names, so that there is nothing to check for consistency. The work moves into the product rule, where an exponent that runs past $n - 1$ is brought back by subtracting $n$, and $h^n = e$ makes that harmless.
 
-  Let $a$ have order $n$. Necessity of $h^n = e$ and uniqueness are proved as in Proof A: a homomorphism with $a \mapsto h$ sends $a^k$ to $h^k$, and $h^n = \varphi(a^n) = e$. For existence, suppose $h^n = e$. By [[grp.foundations.distinct-powers]] the elements $e = a^0, a^1, \dots, a^{n-1}$ are distinct and they are all of $A$. So the rule $\varphi(a^r) = h^r$ for $0 \le r \le n - 1$ defines a map $A \to H$, with no choice involved.
+  Let $a$ have order $n$. Necessity of $h^n = e$ and uniqueness are proved as in the well-definedness proof: a homomorphism with $a \mapsto h$ sends $a^k$ to $h^k$, and $h^n = \varphi(a^n) = e$. For existence, suppose $h^n = e$. By [[grp.foundations.distinct-powers]] the elements $e = a^0, a^1, \dots, a^{n-1}$ are distinct and they are all of $A$. So the rule $\varphi(a^r) = h^r$ for $0 \le r \le n - 1$ defines a map $A \to H$, with no choice involved.
 
   Let $x = a^r$ and $y = a^s$ with $0 \le r, s \le n - 1$. Then $0 \le r + s \le 2n - 2$ and $xy = a^{r+s}$.
 

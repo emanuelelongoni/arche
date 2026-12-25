@@ -25,8 +25,6 @@ readings:
     needs:
       seen-from-below/one-equation-or-none: The minimal polynomial says which equations an element satisfies, and every element of the field is a polynomial in it.
       kill/adjoin-root: How a field with a root is made.
-    helps:
-      fibres/origin: A torsor, a group without a chosen origin, met in many other places.
     atoms: [fld.embeddings.one-root, fld.embeddings.extend, fld.embeddings.splitting-unique, fld.embeddings.factorial]
     shows:
       terms: [fld.choices.embedding, ring.splitting.field, grp.actions.torsor]
@@ -69,7 +67,7 @@ readings:
     leaves:
       fld.choices.cube-test: The same count for the real cube root of 2, which the text uses as its example.
     leads:
-      homs/kernels: A normal subgroup is one that all conjugations preserve, and a normal middle field is one that all automorphisms preserve. The correspondence of Galois turns one into the other.
+      homs/kernels: A subgroup is normal if all conjugations preserve it. In a finite Galois extension $L/K$ a middle field is normal over $K$ exactly if all automorphisms of $L$ over $K$ preserve it, and exactly if the subgroup that fixes it is normal.
       places-for-a-field/how-many-places: The images may agree, but are there as many embeddings as the degree?
     note: >-
       The refuted claim fld.galois.false-tower says the same for Galois extensions, a word that comes later, so it is not shown here. Say once that a place is an image and an embedding is a map: $\mathbb Q(\sqrt2)$ has two embeddings into $\mathbb C$ and one place there. Put the example $\mathbb Q(\sqrt[3]2,\omega)$ before the statement on the fields between.

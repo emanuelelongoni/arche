@@ -63,6 +63,7 @@ import Arche.Drills.Items.MissedPoints
 import Arche.Drills.Items.MoreThanTwo
 import Arche.Drills.Items.MoveTheList
 import Arche.Drills.Items.NineAtMost
+import Arche.Drills.Items.OddNumber
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach
 import Arche.Drills.Items.OneInFive
@@ -82,6 +83,7 @@ import Arche.Drills.Items.PreferredRoot
 import Arche.Drills.Items.ProductFormula
 import Arche.Drills.Items.ProductSubgroup
 import Arche.Drills.Items.QuarterTurn
+import Arche.Drills.Items.ReadTheDigits
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.RootInTheAnswer
@@ -111,9 +113,11 @@ import Arche.Drills.Items.TwentySevenTerms
 import Arche.Drills.Items.TwiceIsNothing
 import Arche.Drills.Items.TwoForOne
 import Arche.Drills.Items.TwoHalves
+import Arche.Drills.Items.TwoKinds
 import Arche.Drills.Items.TwoSquares
 import Arche.Drills.Items.TwoTables
 import Arche.Drills.Items.TwoTurns
+import Arche.Drills.Items.TwoWitnesses
 import Arche.Drills.Items.Uniform
 import Arche.Drills.Items.WhichPairs
 import Arche.Drills.Items.WhichSignIsWrong
@@ -490,6 +494,10 @@ import Arche.Drills.Claims.EigenvaluePageB
 import Arche.Drills.Claims.ShortestEquation
 import Arche.Drills.Claims.LeastUpperBounds
 import Arche.Drills.Items.LeastUpperBounds
+import Arche.Drills.Items.FirstIsomorphism
+import Arche.Drills.Claims.FirstIsomorphism
+import Arche.Drills.Items.SubgroupsOfCyclic
+import Arche.Drills.Claims.SubgroupsOfCyclic
 import Arche.Drills.Claims.DerivativeOfAFunction
 import Arche.Drills.Items.DerivativeOfAFunction
 import Arche.Drills.Items.AffineMapPage
@@ -499,3 +507,5 @@ import Arche.Drills.Items.DeterminantPage
 import Arche.Drills.Claims.DeterminantPageA
 import Arche.Drills.Claims.DeterminantPageB
 import Arche.Drills.Claims.DeterminantPageC
+import Arche.Drills.Claims.ConnectedSpaces
+import Arche.Drills.Items.ConnectedSpaces

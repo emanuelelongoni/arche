@@ -3,11 +3,11 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the theorem on stabilisers: solve for the entries.**
+  **Proof of the theorem on stabilisers: solve for the entries.**
 
   *Idea.* "$g$ fixes $\infty$" and "$g$ fixes $0$" are conditions on single entries of a matrix representing $g$.
 
-  *Statement 1.* Let $g$ have rows $(a, b), (c, d)$. As in Proof A of [[grp.linear.pgl2-sharply-three-transitive]], $g \cdot \infty = \infty$ exactly when $c = 0$, which is exactly when $g \in B_2(F)$; so the stabiliser of $\infty$ is $\pi(B_2(F))$ ([[grp.linear.triangular-and-diagonal-groups]]). When $c = 0$, $d \ne 0$, and dividing the matrix by $d$ gives the same Möbius map $z \mapsto a' z + b'$ with $a' = a/d \ne 0$ and $b' = b/d$. Conversely every such map fixes $\infty$. Two pairs give the same map only if their matrices with rows $(a', b'), (0, 1)$ are proportional, and the factor is $1$ by the entry $1$; so the pairs are equal. The composition rule is $a(a'z + b') + b = aa'z + ab' + b$. Over $\mathbb{F}_q$ there are $q - 1$ choices of $a$ and $q$ of $b$.
+  *Statement 1.* Let $g$ have rows $(a, b), (c, d)$. As in the normalising proof of [[grp.linear.pgl2-sharply-three-transitive]], $g \cdot \infty = \infty$ exactly when $c = 0$, which is exactly when $g \in B_2(F)$; so the stabiliser of $\infty$ is $\pi(B_2(F))$ ([[grp.linear.triangular-and-diagonal-groups]]). When $c = 0$, $d \ne 0$, and dividing the matrix by $d$ gives the same Möbius map $z \mapsto a' z + b'$ with $a' = a/d \ne 0$ and $b' = b/d$. Conversely every such map fixes $\infty$. Two pairs give the same map only if their matrices with rows $(a', b'), (0, 1)$ are proportional, and the factor is $1$ by the entry $1$; so the pairs are equal. The composition rule is $a(a'z + b') + b = aa'z + ab' + b$. Over $\mathbb{F}_q$ there are $q - 1$ choices of $a$ and $q$ of $b$.
 
   *Statement 2.* A map $z \mapsto az + b$ fixes $0$ exactly when $b = 0$; these are the images of the invertible diagonal matrices, $\pi(T_2(F))$. By the composition rule $(z \mapsto az)(z \mapsto a'z) = (z \mapsto aa'z)$, and different $a$ give different maps by statement 1, so $a \mapsto (z \mapsto az)$ is an isomorphism from $F^\ast$.
 

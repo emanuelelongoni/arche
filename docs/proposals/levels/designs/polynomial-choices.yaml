@@ -36,7 +36,7 @@ readings:
     leads:
       kill/adjoin-root: Impose the equation $X^2=X+1$ on the polynomials, and the powers of $X$ are computed as here.
       annihilate/why-operator-satisfy-own-polynomial: A linear map of a vector space to itself is put in place of $X$. This makes the vector space a module over the polynomials.
-      affine/averages-need-no-origin: Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the last problem on the page.
+      affine/averages-need-no-origin: Over a field the substitutions for $X$ that can be undone are $X \mapsto aX + b$ with $a \ne 0$. They form a group isomorphic to that of the bijective affine maps $x \mapsto ax + b$ of the line.
       uniqueness/what-end-category: The same argument, there and back and then uniqueness, for all universal properties at once.
     note: >-
       Name the universal property, and say that it was met before for free modules. The written page kill/polynomial-ring treats the commutative case for its own purpose, so here the weight lies on the existence of the ring and on the commuting. Definition ring.poly.degree
@@ -70,7 +70,7 @@ readings:
     leads:
       polynomials/which-values-determine-polynomial: Several variables, and points that suffice.
       nullstellensatz/what-points-say-about-polynomials: The same question for all ideals, over a field in which every nonconstant polynomial has a root.
-      finite-fields/why-finite-division-ring-commutative: Another theorem that needs nothing but the number of elements.
+      finite-fields/why-finite-division-ring-commutative: That a polynomial has at most as many roots as its degree needs a commutative product. In the quaternions $X^2 + 1$ has infinitely many roots. But a finite ring with $1 \ne 0$ in which every element except $0$ has an inverse is always commutative.
     leaves:
       ring.poly.root-bound: Roots with multiplicity.
       ring.poly.evaluation: The same in several variables.
@@ -97,7 +97,7 @@ readings:
     needs:
       polynomial-choices/what-can-replace-x: The universal property for the powers of one element.
     helps:
-      group-laws/less: What a monoid is, and what a group has in addition.
+      group-laws/less: The exponents need only form a monoid, with an associative product and a neutral element. If each element also has an inverse, the monoid is a group. For a finite monoid it is enough that one can cancel on the left.
     atoms: [ring.free.monoid, ring.free.ordered]
     shows:
       terms: [grp.foundations.monoid]
@@ -106,7 +106,7 @@ readings:
       refutes: [ring.free.false-domain]
     leads:
       semisimple/when-group-algebra-fall-apart: The ring of a finite group over a field, and when it is a product of matrix rings.
-      free/which-maps-free-group-allow: Words again, now with inverses. The two universal properties are alike.
+      free/which-maps-free-group-allow: The letters in the ring of words with integer coefficients may be sent to any elements of any ring, by exactly one homomorphism. In a free group the words also contain inverses, and the letters may be sent to any elements of any group.
       free-forget/what-mean-free-on-something: Sets of letters, monoids and rings. The words in some letters are the free monoid, as [[cat.adjunction.eg-words]] explains, and the ring of a monoid is free in the same sense.
     note: >-
       The picture is the exponents of a polynomial in two variables as points of the quarter plane, with the highest one marked in the order of a dictionary. Multiplying two polynomials adds the points of one to those of the other. Terms may cancel, but the highest one survives. Show the example of the five monoids before the theorem on highest terms. Whether the group ring over a field of a group without elements

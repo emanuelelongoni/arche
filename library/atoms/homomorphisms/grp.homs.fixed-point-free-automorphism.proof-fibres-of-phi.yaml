@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 1: the fibres of $\varphi$ are cosets.**
+  **Proof of part 1: the fibres of $\varphi$ are cosets.**
 
   *Idea.* Drop the hypothesis and describe the fibres of $\varphi(a) = a^{-1} f(a)$ for any automorphism $f$: they are the right cosets of the subgroup of fixed points of $f$. Then $\varphi$ takes as many values as there are such cosets, and when only $e$ is fixed that is $|G|$.
 
-  Let $f$ be any automorphism of a group $G$, finite or not, and let $F = \lbrace x \in G : f(x) = x \rbrace$. $F$ is a subgroup ([[grp.foundations.subgroup]]): $f(e) = e$; if $f(x) = x$ and $f(y) = y$ then $f(xy^{-1}) = f(x)f(y)^{-1} = xy^{-1}$. The computation of Proof A, which uses no finiteness, shows, for $a, b \in G$,
+  Let $f$ be any automorphism of a group $G$, finite or not, and let $F = \lbrace x \in G : f(x) = x \rbrace$. $F$ is a subgroup ([[grp.foundations.subgroup]]): $f(e) = e$; if $f(x) = x$ and $f(y) = y$ then $f(xy^{-1}) = f(x)f(y)^{-1} = xy^{-1}$. The computation of the injectivity proof, which uses no finiteness, shows, for $a, b \in G$,
 
   $$\varphi(a) = \varphi(b) \iff b a^{-1} = f(b a^{-1}) \iff b a^{-1} \in F \iff b \in F a .$$
 

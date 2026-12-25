@@ -93,7 +93,7 @@ neighbours:
 
 :::note
 ![mattress]
-*Four positions.* The head of the bed is at the top. The mark is at one corner of the mattress, and it is hollow when it lies below. Each move also leads back. (The question is Brian Hayes’s, who asked it in *American Scientist* in 2005.)
+*Four positions.* The head of the bed is at the top. The mark is at one corner of the mattress, and it is hollow when it lies below. Each move also leads back, and $s$ exchanges the other two positions as well. (The question is Brian Hayes’s, who asked it in *American Scientist* in 2005.)
 :::
 
 One is told to turn a mattress every few months, so that it wears evenly. It can lie on its bed in four positions: either side can be up, and either end at the head. So one would like a simple rule: *always do the same thing*, and after four times the mattress has been in all four positions. What should one do?

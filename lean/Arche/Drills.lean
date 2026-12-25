@@ -433,3 +433,9 @@ import Arche.Drills.Items.TwoAltimeters
 import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.PercentsAdd
+import Arche.Drills.Claims.ContinuousMaps
+import Arche.Drills.Items.ContinuousMaps
+import Arche.Drills.Claims.CompactSpaces
+import Arche.Drills.Items.CompactSpaces
+import Arche.Drills.Claims.FixedPointOfAContraction
+import Arche.Drills.Items.FixedPointOfAContraction

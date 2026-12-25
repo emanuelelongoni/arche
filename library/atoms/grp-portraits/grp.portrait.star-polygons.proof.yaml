@@ -1,0 +1,52 @@
+id: grp.portrait.star-polygons.proof
+kind: proof
+cluster: grp-portraits
+status: draft
+title: Edges that a turn cannot tell apart
+gist: The turn carries the edges at one corner to the edges at every other, so the figure is known from one step
+  length.
+body: |-
+  *Step 1.* If a round trip is carried to itself by $x\mapsto x+1$, then there is a $d$ with $2d\ne0$ such that every $x$ has the neighbours $x+d$ and $x-d$. Let $d$ and $e$ be the two neighbours of $0$. The turns carry the edge between $0$ and $d$ to the edge between $-d$ and $0$. So $-d$ is a neighbour of $0$, and so is $-e$. If $-d\ne d$, then $-d=e$, and the neighbours of $0$ are $d$ and $-d$. The case $-d=d$ cannot occur. In it $-e$ would be $d$ or $e$. The first gives $e=-d=d$. The second gives $2e=0$ and $2d=0$ with $d$ and $e$ both different from $0$, so $d=e=\frac n2$. Both contradict $d\ne e$. Turning by $x$ gives the neighbours of $x$.
+
+  *Step 2.* The round trips that the turn carries to themselves are the $P_d$ with a unit $d$, and there are $\frac{\varphi(n)}2$ of them. Walking from $0$ with steps $\pm d$ one reaches exactly the multiples of $d$. These are all corners exactly if $d$ is a unit. Conversely let $d$ be a unit. Then $2d\ne0$, because $n\ge3$, so every corner has two different neighbours in $P_d$. The walk $0,d,2d,\dots$ passes through every corner once and returns, so $P_d$ is a round trip, and the turn carries it to itself. Finally $P_d=P_{d'}$ holds exactly if $d'=\pm d$, and $d\ne-d$. So the $\varphi(n)$ units give each round trip twice. This proves (a).
+
+  *Step 3.* A permutation $\pi$ carries neighbours in $P_d$ to neighbours in $P_d$ if and only if it is a map $x\mapsto\pm x+b$. These maps do so, because $\pm(x+d)+b$ and $\pm x+b$ differ by $\pm d$. Conversely let $\pi$ carry neighbours to neighbours and put $b=\pi(0)$. Then $\pi(d)=b+\varepsilon d$ with $\varepsilon=\pm1$. The corner $\pi(2d)$ is a neighbour of $\pi(d)$ and different from $\pi(0)$, so it is $b+2\varepsilon d$. In this way one finds $\pi(kd)=b+\varepsilon kd$ for all $k\ge0$. Since $d$ is a unit, these are all corners, and $\pi(x)=\varepsilon x+b$. This proves (b). Multiplication by $d$ is a permutation, it carries $x\pm1$ to $dx\pm d$, and it carries the map $x\mapsto\pm x+b$ to the map $x\mapsto\pm x+db$ by conjugation. This proves (c).
+
+  *Step 4.* For $n\ge3$ one has $\varphi(n)=2$ exactly if $n$ is $3$, $4$ or $6$. If $p^k$ is the highest power of a prime number $p\mid n$, then $p^{k-1}(p-1)$ divides $\varphi(n)$. So $\varphi(n)=2$ allows only $p=2$ with $k\le2$ and $p=3$ with $k=1$. This leaves $3$, $4$, $6$ and $12$, and $\varphi(12)=4$, while $\varphi(3)=\varphi(4)=\varphi(6)=2$. This proves (d). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.portrait.star-polygons
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: The maps $x\mapsto\pm x+b$ form the group $D_n$ and carry neighbours in the regular polygon to neighbours.
+steps:
+- id: s1
+  output: If a round trip is carried to itself by $x\mapsto x+1$, then there is a $d$ with $2d\ne0$ such that every
+    $x$ has the neighbours $x+d$ and $x-d$.
+  title: One step length
+- id: s2
+  output: The round trips that the turn carries to themselves are the $P_d$ with a unit $d$, and there are $\frac{\varphi(n)}2$
+    of them.
+  title: Units
+  after:
+  - s1
+- id: s3
+  output: A permutation $\pi$ carries neighbours in $P_d$ to neighbours in $P_d$ if and only if it is a map $x\mapsto\pm
+    x+b$.
+  title: One group
+  after:
+  - s2
+- id: s4
+  output: For $n\ge3$ one has $\varphi(n)=2$ exactly if $n$ is $3$, $4$ or $6$.
+  title: Only one polygon
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge3$
+  used_in:
+  - s2
+  - s3
+  note: For $n\ge3$ a unit $d$ is different from $-d$.

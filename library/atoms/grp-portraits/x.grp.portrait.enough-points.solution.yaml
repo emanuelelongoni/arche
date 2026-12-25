@@ -1,0 +1,37 @@
+id: x.grp.portrait.enough-points.solution
+kind: solution
+cluster: grp-portraits
+status: draft
+title: Eight points in a circle
+gist: On the group itself the automorphisms are relabellings, and for the square the corners of an octagon are enough.
+body: |-
+  *Part (a)*
+
+  The action is transitive, and all stabilisers are trivial. An automorphism carries the trivial subgroup to itself, so it is visible by [[grp.portrait.visible-automorphisms]]. For an automorphism $\alpha$ and $c\in G$ the map $\pi(x)=\alpha(x)c$ satisfies $\pi(gx)=\alpha(g)\pi(x)$, so it is a relabelling that gives $\alpha$. It carries the point $e$ to $c$. By the theorem there is exactly one relabelling that gives $\alpha$ and carries $e$ to $c$. So these are all.
+
+  *Part (b)*
+
+  Number the eight points in the order in which they follow on the way round the square by $\mathbb Z/8$, so that the corners have even numbers. The quarter turn $\rho$ is $x\mapsto x+2$. Let $\sigma$ be the reflection $x\mapsto-x$, at a diagonal. Conjugation by $x\mapsto x+1$ carries $\rho$ to itself and $\sigma$ to $x\mapsto2-x$, which is $\rho\sigma$. Conjugation by $\sigma$ carries $\rho$ to $\rho^{-1}$ and $\sigma$ to itself. So these two permutations are relabellings. The automorphism with $\rho\mapsto\rho$, $\sigma\mapsto\rho\sigma$ and the automorphism with $\rho\mapsto\rho^{-1}$, $\sigma\mapsto\sigma$ generate $\mathrm{Aut}(D_4)$ by [[grp.zoo.d4-automorphisms]]. Products of relabellings are relabellings, so all eight automorphisms are visible.
+
+  *Part (c)*
+
+  The regular octagon. Its corners are the corners of the square and the points in which the lines from the centre through the midpoints of the sides meet the circle through the corners. The two relabellings in (b) are the turn of the octagon by one step and a reflection. The octagon has $16$ symmetries. They give the eight automorphisms, each twice, because the half turn commutes with every symmetry of the octagon.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.portrait.enough-points
+requires:
+- atom: grp.portrait.visible-automorphisms
+  capability: apply
+  reason: The relabellings that give an automorphism correspond to the points with the right stabiliser.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The group of the square has eight automorphisms, and two of them generate the others.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

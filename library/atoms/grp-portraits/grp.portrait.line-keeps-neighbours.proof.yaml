@@ -1,0 +1,54 @@
+id: grp.portrait.line-keeps-neighbours.proof
+kind: proof
+cluster: grp-portraits
+status: draft
+title: Only the two shortest shifts generate all shifts
+gist: An automorphism carries the shift by one to a shift that generates all shifts, and on the line there are only
+  two of them.
+body: |-
+  Write $\tau$ for the map $x\mapsto x+1$ and $\sigma$ for the map $x\mapsto-x$. They generate $D_\infty$.
+
+  *Step 1.* If $\alpha$ is an automorphism of $D_\infty$, then $\alpha(\tau)$ is $\tau$ or $\tau^{-1}$. The elements of infinite order in $D_\infty$ are the shifts $x\mapsto x+m$ with $m\ne0$, because every map $x\mapsto b-x$ has order $2$. An automorphism carries elements of infinite order to elements of infinite order, and so does its inverse. So $\alpha$ maps the group of all shifts onto itself, and $\alpha(\tau)$ generates it. A shift by $m$ generates all shifts only if $m=\pm1$.
+
+  *Step 2.* If $\pi D_\infty\pi^{-1}=D_\infty$ for a permutation $\pi$ of $\mathbb Z$, then $\pi(x)=\varepsilon x+\pi(0)$ for all $x$, with $\varepsilon=1$ or $\varepsilon=-1$. By Step 1, applied to $g\mapsto\pi g\pi^{-1}$, the element $\pi\tau\pi^{-1}$ is a shift by some $\varepsilon=\pm1$. So $\pi(x+1)=\pi(x)+\varepsilon$ for all $x\in\mathbb Z$, and the formula follows. This proves (a).
+
+  *Step 3.* For $t\colon x\mapsto\delta x+c$ in $T$ and $g\colon x\mapsto\varepsilon x+b$ in $D_\infty$ the map $tgt^{-1}$ is $x\mapsto\varepsilon x+\delta b+(1-\varepsilon)c$. This is a calculation with $t^{-1}(x)=\delta(x-c)$. Since $(1-\varepsilon)c$ is $0$ or $2c$, it is a whole number, and $tgt^{-1}$ lies in $D_\infty$. The same holds for $t^{-1}$, so $g\mapsto tgt^{-1}$ is an automorphism, and $t\mapsto(g\mapsto tgt^{-1})$ is a homomorphism from $T$ to $\mathrm{Aut}(D_\infty)$.
+
+  *Step 4.* This homomorphism from $T$ to $\mathrm{Aut}(D_\infty)$ is bijective. By Step 3 the automorphism of $t\colon x\mapsto\delta x+c$ carries $\tau$ to $x\mapsto x+\delta$ and $\sigma$ to $x\mapsto-x+2c$. So it determines $\delta$ and $c$, and the homomorphism is injective. Now let $\alpha$ be any automorphism. By Step 1 there is $\delta=\pm1$ such that $\alpha(\tau)$ is the shift by $\delta$. The element $\alpha(\sigma)$ has order $2$, so it is $x\mapsto-x+b$ with some $b\in\mathbb Z$. Then $\alpha$ agrees on $\tau$ and $\sigma$ with the automorphism of $x\mapsto\delta x+\frac b2$, and hence everywhere. This proves (b).
+
+  *Step 5.* The automorphism of $t\colon x\mapsto\pm x+c$ is visible on $\mathbb Z$ exactly if $c$ is a whole number. If $c\in\mathbb Z$, then $t$ lies in $D_\infty$, and the automorphism is inner and visible. If it is visible, then by Step 2 it is conjugation by an element of $D_\infty\subseteq T$, and by Step 4 this element is $t$. For $t\colon x\mapsto x+\frac12$ the element $\sigma$ goes to $x\mapsto1-x$, which fixes only $\frac12$. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.portrait.line-keeps-neighbours
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: apply
+  reason: The elements are the maps $x\mapsto\pm x+b$, and they are multiplied by composition.
+steps:
+- id: s1
+  output: If $\alpha$ is an automorphism of $D_\infty$, then $\alpha(\tau)$ is $\tau$ or $\tau^{-1}$.
+  title: The shift by one
+- id: s2
+  output: If $\pi D_\infty\pi^{-1}=D_\infty$ for a permutation $\pi$ of $\mathbb Z$, then $\pi(x)=\varepsilon x+\pi(0)$
+    for all $x$, with $\varepsilon=1$ or $\varepsilon=-1$.
+  title: Relabellings
+  after:
+  - s1
+- id: s3
+  output: For $t\colon x\mapsto\delta x+c$ in $T$ and $g\colon x\mapsto\varepsilon x+b$ in $D_\infty$ the map $tgt^{-1}$
+    is $x\mapsto\varepsilon x+\delta b+(1-\varepsilon)c$.
+  title: Conjugation by half steps
+- id: s4
+  output: This homomorphism from $T$ to $\mathrm{Aut}(D_\infty)$ is bijective.
+  title: Every automorphism
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The automorphism of $t\colon x\mapsto\pm x+c$ is visible on $\mathbb Z$ exactly if $c$ is a whole number.
+  title: Visible ones
+  after:
+  - s2
+  - s4

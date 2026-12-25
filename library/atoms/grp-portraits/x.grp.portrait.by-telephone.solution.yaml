@@ -1,0 +1,37 @@
+id: x.grp.portrait.by-telephone.solution
+kind: solution
+cluster: grp-portraits
+status: draft
+title: One order is enough
+gist: The square of any single element outside the half decides between the two groups that are not commutative.
+body: |-
+  *Part (a)*
+
+  The powers of $a$ form a subgroup with six elements, so its index is $2$ and it is normal ([[grp.cosets.index-two-normal]]). Hence $bab^{-1}$ is a power of $a$. It has order six like $a$. The powers of $a$ of order six are $a$ and $a^5=a^{-1}$.
+
+  *Part (b)*
+
+  One. The elements $a$ and $b$ generate the group. If $bab^{-1}=a$, the group would be commutative. So $bab^{-1}=a^{-1}$, and [[grp.portrait.reversed-half]] applies with $2n=6$. Every element outside the powers of $a$ has the same square, which is $e$ for the group $D_6$ of the hexagon and $a^3$ for the dicyclic group $\mathrm{Dic}_3$. So one asks for the order of one element that is not a power of $a$. The answer is two or four. Without a question one cannot know, since both groups exist and they are not isomorphic.
+
+  *Part (c)*
+
+  The square of $b$ lies in $\langle a\rangle$. In a commutative group with twelve elements there are elements of order $4$ or there are none, and the group is $C_{12}$ or $C_6\times C_2$. To see this directly, let $c$ be the element $b^3$. It is outside $\langle a\rangle$, because $b^2\in\langle a\rangle$. Its square $b^6$ is $(b^2)^3$, the third power of a power of $a$, so it is $e$ or $a^3$. If $c^2=e$, then $a$ and $c$ generate $C_6\times C_2$, and there are three elements of order two, $a^3$, $c$ and $a^3c$. If $c^2=a^3$, then $c$ has order four and $a^2$ has order three, their product has order twelve, and the group is $C_{12}$ with one element of order two. So the number of elements of order two decides.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.portrait.by-telephone
+requires:
+- atom: grp.portrait.reversed-half
+  capability: apply
+  reason: The group is $D_6$ or $\mathrm{Dic}_3$, and all elements outside the half have the same square.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The powers of $a$ form a subgroup of index two, which is normal.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)

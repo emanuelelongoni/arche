@@ -1,0 +1,53 @@
+id: grp.portrait.polygon-relabellings.proof
+kind: proof
+cluster: grp-portraits
+status: draft
+title: The smallest turn goes to a turn
+gist: A relabelling carries the turn by one step to an element of order n, which is a turn by a unit, and this determines
+  it.
+body: |-
+  Write $\rho$ for the map $x\mapsto x+1$.
+
+  *Step 1.* If $a$ is a unit modulo $n$ and $\pi(x)=ax+b$, then $\pi D_n\pi^{-1}=D_n$. For $g\colon x\mapsto\varepsilon x+c$ one calculates $\pi g\pi^{-1}(x)=\varepsilon x+ac+(1-\varepsilon)b$, and this map lies in $D_n$. So $\pi D_n\pi^{-1}\subseteq D_n$, and both sets have $2n$ elements.
+
+  *Step 2.* If $\pi D_n\pi^{-1}=D_n$, then $\pi(x)=ax+b$ with a unit $a$. The element $\pi\rho\pi^{-1}$ of $D_n$ has order $n\ge3$. A map $x\mapsto c-x$ has order at most $2$. So $\pi\rho\pi^{-1}$ is a map $x\mapsto x+a$, and since it has order $n$, the class $a$ is a unit. Now $\pi(x+1)=\pi(x)+a$ for all $x$. With $b=\pi(0)$ this gives $\pi(x)=ax+b$ for all $x$.
+
+  *Step 3.* Two relabellings $\pi$ and $\pi'$ give the same automorphism exactly if $\pi^{-1}\pi'$ is $x\mapsto x+b$ with $2b=0$. They give the same automorphism exactly if $\pi^{-1}\pi'$ commutes with every element of $D_n$. It is a relabelling, so it has the form $x\mapsto ax+b$. It commutes with $\rho$ exactly if $a=1$. Then it commutes with $x\mapsto-x$ exactly if $b=-b$. Since $\rho$ and $x\mapsto-x$ generate $D_n$, nothing more is needed. So for odd $n$ only $b=0$ is possible, and for even $n$ there are the two possibilities $b=0$ and $b=\frac n2$.
+
+  *Step 4.* The number of visible automorphisms is $n\varphi(n)$ for odd $n$ and $\frac12n\varphi(n)$ for even $n$. By Steps 1 and 2 there are $n\varphi(n)$ relabellings, since different pairs $(a,b)$ give different maps. For $a=\pm1$ they are the $2n$ elements of $D_n$, because $1\ne-1$ in $\mathbb Z/n$. By Step 3 an automorphism that is visible comes from one relabelling for odd $n$ and from two for even $n$. The group $D_n$ has $n\varphi(n)$ automorphisms altogether ([[grp.zoo.dn-automorphisms]]). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.portrait.polygon-relabellings
+requires:
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The group has $n\varphi(n)$ automorphisms.
+steps:
+- id: s1
+  output: If $a$ is a unit modulo $n$ and $\pi(x)=ax+b$, then $\pi D_n\pi^{-1}=D_n$.
+  title: The maps $x\mapsto ax+b$ are relabellings
+- id: s2
+  output: If $\pi D_n\pi^{-1}=D_n$, then $\pi(x)=ax+b$ with a unit $a$.
+  title: There are no others
+- id: s3
+  output: Two relabellings $\pi$ and $\pi'$ give the same automorphism exactly if $\pi^{-1}\pi'$ is $x\mapsto x+b$
+    with $2b=0$.
+  title: Relabellings that give the same automorphism
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The number of visible automorphisms is $n\varphi(n)$ for odd $n$ and $\frac12n\varphi(n)$ for even $n$.
+  title: Counting
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $n\ge3$
+  used_in:
+  - s2
+  - s3
+  note: For $n=2$ a reflection has the same order as the turn by one step, and $1=-1$.

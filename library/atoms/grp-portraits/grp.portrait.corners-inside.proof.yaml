@@ -1,0 +1,40 @@
+id: grp.portrait.corners-inside.proof
+kind: proof
+cluster: grp-portraits
+status: draft
+title: Reflect, and compare centres
+gist: Conjugating a reflection moves its centre, and the centre is found from the reflection by dividing by two.
+body: |-
+  *Step 1.* For $g\colon x\mapsto\varepsilon x+b$ and every corner $c$ one has $g\,s_c\,g^{-1}=s_{g(c)}$. The inverse of $g$ is $x\mapsto\varepsilon(x-b)$, since $\varepsilon^2=1$. Hence
+  $$g\,s_c\,g^{-1}(x)=\varepsilon\bigl(2c-\varepsilon(x-b)\bigr)+b=2(\varepsilon c+b)-x=2g(c)-x .$$
+  Moreover $s_c$ is not the identity, because $n\ge3$, and $s_cs_c$ is the identity. So $s_c$ has order $2$. This proves (a).
+
+  *Step 2.* If $n$ is odd, the elements of order $2$ in $D_n$ are the $n$ maps $x\mapsto b-x$, and each of them is $s_c$ for exactly one $c$. A map $x\mapsto x+b$ with $b\ne0$ does not have order $2$, because $2b\ne0$ for odd $n$. Since $2$ is invertible modulo $n$, the equation $2c=b$ has exactly one solution $c$. This proves (b).
+
+  *Step 3.* If $n$ is even, $s_c=s_d$ holds exactly if $2(c-d)=0$ in $\mathbb Z/n$, that is, if $c-d$ is $0$ or $\frac n2$. A map $x\mapsto b-x$ fixes $x$ exactly if $2x=b$. For even $n$ and odd $b$ there is no such $x$. There are $\frac n2$ odd classes $b$. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.portrait.corners-inside
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: Each element of the group is one of the maps $x\mapsto\pm x+b$.
+steps:
+- id: s1
+  output: For $g\colon x\mapsto\varepsilon x+b$ and every corner $c$ one has $g\,s_c\,g^{-1}=s_{g(c)}$.
+  title: The formula
+- id: s2
+  output: If $n$ is odd, the elements of order $2$ in $D_n$ are the $n$ maps $x\mapsto b-x$, and each of them is
+    $s_c$ for exactly one $c$.
+  title: Odd polygons
+- id: s3
+  output: If $n$ is even, $s_c=s_d$ holds exactly if $2(c-d)=0$ in $\mathbb Z/n$, that is, if $c-d$ is $0$ or $\frac
+    n2$.
+  title: Even polygons
+hypotheses:
+- hypothesis: $n\ge3$
+  used_in:
+  - s1
+  note: A map $x\mapsto2c-x$ is not the identity, because $1\ne-1$ in $\mathbb Z/n$.

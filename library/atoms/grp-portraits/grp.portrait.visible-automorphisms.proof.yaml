@@ -1,0 +1,57 @@
+id: grp.portrait.visible-automorphisms.proof
+kind: proof
+cluster: grp-portraits
+status: draft
+title: A relabelling is known from one point
+gist: A relabelling is forced once the image of one point is chosen, and the choice is allowed exactly if the stabilisers
+  fit.
+body: |-
+  *Step 1.* If $\pi$ is a relabelling with $\alpha_\pi=\alpha$, then $\alpha(G_x)=G_{\pi(x)}$ for every $x\in X$. By definition $\alpha(g)(\pi(x))=\pi(g(x))$. Since $\pi$ is injective, $\alpha(g)$ fixes $\pi(x)$ exactly if $g$ fixes $x$. As $\alpha$ is onto, every element of $G_{\pi(x)}$ has the form $\alpha(g)$.
+
+  *Step 2.* If $x$ and $y$ are points with $\alpha(G_x)=G_y$, then there is exactly one relabelling $\pi$ with $\alpha_\pi=\alpha$ and $\pi(x)=y$. Such a $\pi$ must satisfy $\pi(g(x))=\alpha(g)(y)$ for all $g\in G$. Because $G$ is transitive, every point has the form $g(x)$, so there is at most one. To see that the rule defines a map, and an injective one, take $g,h\in G$. Then
+  $$g(x)=h(x)\iff h^{-1}g\in G_x\iff\alpha(h)^{-1}\alpha(g)\in G_y\iff\alpha(g)(y)=\alpha(h)(y).$$
+  The map is onto, because $\alpha$ is onto and $G$ is transitive. For $h\in G$ and a point $g(x)$ we get $\pi(h(g(x)))=\alpha(h)\alpha(g)(y)=\alpha(h)(\pi(g(x)))$. So $\pi h\pi^{-1}=\alpha(h)$ for all $h\in G$, and $\pi G\pi^{-1}=\alpha(G)=G$.
+
+  *Step 3.* The conditions (a), (b) and (c) are equivalent. From (a) follows (b) by Step 1. From (b) follows (c), because $X$ is not empty. From (c) follows (a) by Step 2.
+
+  *Step 4.* For fixed $x$, the map $\pi\mapsto\pi(x)$ is a bijection from the relabellings that give $\alpha$ to the points $y$ with $G_y=\alpha(G_x)$. Its values are such points by Step 1, and by Step 2 every such point is the value of exactly one relabelling. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.portrait.visible-automorphisms
+requires:
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: An equation between two images of a point is read as a condition on an element of the stabiliser.
+steps:
+- id: s1
+  output: If $\pi$ is a relabelling with $\alpha_\pi=\alpha$, then $\alpha(G_x)=G_{\pi(x)}$ for every $x\in X$.
+  title: A relabelling carries stabilisers to stabilisers
+- id: s2
+  output: If $x$ and $y$ are points with $\alpha(G_x)=G_y$, then there is exactly one relabelling $\pi$ with $\alpha_\pi=\alpha$
+    and $\pi(x)=y$.
+  title: One point is enough to build the relabelling
+  after:
+  - s1
+- id: s3
+  output: The conditions (a), (b) and (c) are equivalent.
+  title: The three conditions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For fixed $x$, the map $\pi\mapsto\pi(x)$ is a bijection from the relabellings that give $\alpha$ to the
+    points $y$ with $G_y=\alpha(G_x)$.
+  title: Counting
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $G$ is transitive
+  used_in:
+  - s2
+  - s4
+- hypothesis: $X$ is not empty
+  used_in:
+  - s3

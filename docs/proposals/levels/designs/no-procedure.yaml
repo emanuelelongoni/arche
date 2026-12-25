@@ -1,0 +1,229 @@
+title: No procedure
+question: Is there a question that no procedure can answer?
+answer: >-
+  Yes. One program can run every program, and for this reason no program can tell of every program whether it stops on its own number. Waiting confirms that a program stops and never that it does not. So some questions have a procedure for yes and none for no, and others have none for either. A translation carries such an impossibility from one question to the next, and in the end no question about what programs compute can be decided, unless its answer is the same for all programs. But "no procedure" always speaks of infinitely many cases at once. For each single case there is a program with the right answer, perhaps without anybody knowing which one it is.
+belongs: >-
+  A reading belongs if it asks what a program can find out about all programs, what waiting can confirm, or how one impossibility gives another. Equations, words and grammars have an inquiry of their own, and so has the argument that Cantor, Russell, Gödel and Turing share. Questions of how hard one undecidable problem is beside another belong to degrees, and translations with a bound on their time to the inquiry on hard problems.
+readings:
+  - id: what-universal-machine
+    question: How can one machine do the work of all machines?
+    role: spine
+    answer: >-
+      It gets the number of a program together with the input, and does what that program would do. With a clock added it always comes to an end and says either "finished, with this value" or "not yet". Inputs can be built into programs, and this is again done by a program.
+    opening: >-
+      Your phone was not rebuilt when you installed a game. Something was sent to it, and it was only a long row of zeros and ones. What was already in the phone, so that this row could become a game?
+    able:
+      - say what the universal function gets and what it gives back
+      - read the clock $T(e,x,t)$, and say what the value $0$ means and what it does not mean
+      - build an input into a program, and find the number of a program put together from two others
+    needs:
+      little-machine/may-it-run-for-ever: Programs as texts with numbers, and why some do not stop.
+      little-machine/what-can-be-built: Computable partial functions, and a run written as a table with one row for each time.
+    atoms: [logic.diagonal.universal]
+    shows:
+      terms: [logic.diagonal.computable]
+      proofs: [logic.diagonal.universal.proof]
+    leads:
+      no-procedure/can-one-know-in-advance: The clock says "not yet". Can some program say "never"?
+      one-argument/can-program-use-own-number: Since numbers can be built into programs, a program can even get hold of its own number.
+    note: >-
+      Show first the table of a run from the page on what can be built. A program that gets the number $e$ can find the lines of the program $e$ and write down this table row by row. This is the idea of the proof, and details of the coding stay short. Then the clock. If $T(e,x,t)=y+1$, the computation has ended with $y$, and the same holds for all large $t$. If $T(e,x,t)=0$, it has not ended by this time. The wrong turn is to let the universal program report "never" when the clock shows $0$ for long enough. Nothing in the clock says how long is enough, and the third page shows that no program can. Say that "$t$ steps" is counted by this clock and need not be the number of steps of a register machine. The picture is a table with one row for each program and one column for each input, some cells empty, and one program that can start the work in any cell. Close with x.logic.procedures.compose.
+
+  - id: can-unknown-be-decidable
+    question: Can a question be decidable although nobody knows the answer?
+    role: tangent
+    answer: >-
+      Yes. Decidable means that a program with the right answers exists, not that somebody can point to it. For a single question one of the two programs "yes" and "no" is right. So undecidability is never about one case, it is about one program for infinitely many cases.
+    opening: >-
+      Is there a row of a hundred sevens somewhere in the digits of $\pi$? A row of a million? You are asked for a program that gets a number $n$ and says whether $n$ sevens in a row occur. It must always stop and always be right. Nobody can answer the question for every $n$. Does such a program exist?
+    able:
+      - prove that a program exists without saying which one it is
+      - tell "for every $N$ there is a program" from "there is a program for every $N$"
+      - say why a single unsolved problem is not an undecidable question
+    needs:
+      no-procedure/what-universal-machine: The list of programs, for the question about a single number.
+      numbers/least: The least number that is missing in the set.
+    shows:
+      examples: [logic.procedures.eg-sevens]
+      refutes: [logic.procedures.false-single, logic.diagonal.false-subset]
+    leads:
+      no-procedure/can-one-know-in-advance: So one program for all numbers has to be asked for. Now the answer can be no.
+      proofs-programs/what-term-compute: There a proof that something exists has to come with a way to find it.
+    note: >-
+      Let the reader first search the digits. This stops if the row occurs and goes on for ever if it does not, so it is not the program that was asked for. The second wrong turn is to conclude that there is none. Then draw the set as a bar that begins at $0$. Either it goes on without end, or it stops somewhere. For each case there is a program, and one of the cases holds. Many readers feel cheated here. Take this seriously and say what the word decidable promises and what it does not. The refuted claim about a single number $e$ is the same thought once more, and it prevents the most common misunderstanding of the next page. The refuted claim about subsets shows that a part of an easy set can be hard. It quotes the next page for the set $K$, so the writer places it as an outlook at the end. Close with x.logic.procedures.one-by-one, where the reader needs the set $K$ from the page on whether names matter.
+
+  - id: can-one-know-in-advance
+    question: Can one know in advance whether a program will stop?
+    role: spine
+    answer: >-
+      Not by one program for all programs. It would also have to judge a program that asks it about itself and then does the opposite. Nor can a program compute from a program a time after which it is safe to give up. Every rule of this kind gives up too early on infinitely many programs that do stop.
+    opening: >-
+      A program tries $4,6,8,10,\ldots$ and stops at the first even number that is not a sum of two primes. Does it stop? Nobody knows. How much would you pay for a machine that looks at a program and tells you whether it will stop?
+    able:
+      - turn an open question about all numbers into a question whether one program stops
+      - prove that the halting problem is not decidable, and say where the proof uses its assumption
+      - show that no rule for giving up that can be computed is safe
+    needs:
+      no-procedure/what-universal-machine: The list of all programs and the clock.
+      little-machine/do-names-matter: The set $K$ of the programs that stop on their own number, and a first proof that it is not decidable.
+    helps:
+      sizes/what-always-larger: The same diagonal, for sets in place of programs.
+    atoms: [logic.diagonal.halting, logic.procedures.waiting-time]
+    shows:
+      proofs: [logic.diagonal.halting.proof, logic.procedures.waiting-time.proof]
+      examples: [logic.procedures.eg-open-question]
+    leads:
+      no-procedure/what-waiting-confirms: Nobody can say "never" for every program. But "it stops" can always be found out.
+      one-argument/what-program-not-know-about: The same argument belongs to a family. There it is compared with its relatives.
+      little-machine/will-it-stop: With a memory that has a known bound one can say when to give up. Here nothing bounds the memory.
+    note: >-
+      The proof that $K$ is not decidable has been given in four lines on the page about names. Recall it, and this time tell it as a story of a program that is asked about itself. Then say what it means. The machine of the opening would settle Goldbach's conjecture and every other claim that all numbers have a property which can be tested. The page does not say that these claims cannot be settled one by one. The wrong turn is a generous rule. Wait a million steps, or ten to the length of the program, or anything else that can be computed from the program. The theorem on waiting breaks all of them at once, and its proof needs only that finitely many exceptions could be written into a program. The picture is the diagonal of the table from the first page, with a light that is on where the computation ends. Close with the question whether there is a total computable function $w$ such that every program that stops on its own number does so within $w(e)$ steps, except for ten programs. The writer supplies the key, which is that finitely many exceptions are no help.
+
+  - id: what-waiting-confirms
+    question: What can one find out by waiting?
+    role: spine
+    answer: >-
+      The membership in a set that a program can list, and nothing else. To list the programs that stop one must not wait for any of them to the end, but give each a little time and come back. If waiting confirms the yes and waiting confirms the no, then the question can be decided, since one waits for both at once.
+    opening: >-
+      A hundred programs are running, and more are started all the time. You have one screen and can look at one of them at a time. You want to see each one that stops, sooner or later. In which order do you look?
+    able:
+      - run infinitely many computations side by side
+      - move between a listing, a search and a domain
+      - prove that a set is decidable by listing it and its complement
+    needs:
+      no-procedure/can-one-know-in-advance: The set $K$, which can be listed and not decided.
+      numbers/pairs-as-numbers: Pairs of numbers can be written in one row.
+    atoms: [logic.diagonal.listable, logic.diagonal.halting-listable, logic.procedures.together]
+    shows:
+      proofs: [logic.diagonal.listable.proof, logic.diagonal.halting-listable.proof, logic.procedures.together.proof]
+    leads:
+      no-procedure/what-order-tells: A list may come in any order. What if it comes in the natural one?
+      undecidable-math/which-sets-equations-describe: The sets that a program can list are exactly the sets that a polynomial equation describes.
+      one-argument/what-can-theory-arithmetic-not: The theorems of a theory can be listed. The complement of $K$ cannot, and so some truths have no proof.
+    note: >-
+      The wrong turn is to finish the first program before looking at the second. If the first never stops, nothing else is ever seen. Draw a grid with programs to the right and time upwards, and walk along its diagonals. This walk is a bijection between pairs and numbers, and it is the only idea in most proofs of the page. Prove the three descriptions of listable sets in a circle. Then the theorem that a set is decidable exactly if it and its complement are listable, with two races that run at the same time. It follows at once that the complement of $K$ is not listable. Then the rules for unions, intersections and projections. Let the reader notice that a complement is not among them. Close with a problem for which the writer supplies the key. If a listable set $S$ and a listable set $S'$ together contain all numbers, show that there is a decidable set $C\subseteq S$ whose complement lies in $S'$. One waits which of the two confirms first.
+
+  - id: what-order-tells
+    question: What does a list tell if it comes in order?
+    role: tangent
+    answer: >-
+      Whether a number is missing. A nonempty set can be listed without ever going back exactly if it is decidable. And from a list of an infinite set in any order one can pick a part that comes in order. So each infinite listable set has an infinite decidable part.
+    opening: >-
+      The winning numbers of a lottery are read out, one after the other, and nobody knows how many there are. Yours is $57$. When may you go home? Does it help if the numbers are read in increasing order?
+    able:
+      - decide a set from a list in increasing order
+      - pick an increasing list out of a list in any order
+      - notice where a proof does not say which of two cases holds
+    needs:
+      no-procedure/what-waiting-confirms: Listable sets.
+      no-procedure/can-unknown-be-decidable: A program may exist although one cannot say which one it is.
+    atoms: [logic.procedures.in-order]
+    shows:
+      proofs: [logic.procedures.in-order.proof]
+    leads:
+      degrees/what-oracle-add: Between the decidable sets and $K$ there are others that a program can list.
+    note: >-
+      The wrong turn is to sort the list before one reads it. One can sort only a list that has come to its end. A second one hides in the theorem. If the numbers come in order but repeat, and $57$ has not come yet, the last number may be repeated for ever. Then one waits for ever, although $57$ is not in the set. The proof escapes since in this case the set is finite, and a finite set is decidable. It does not say how to see from the list that this case has come. This is the thought of the page on unknown answers again. If the values grow strictly, the trouble is gone. The picture is a staircase, and one waits until it has passed the height $57$. Close with x.logic.diagonal.decidable-part.
+
+  - id: how-one-unsolvable-question-make
+    question: How does one unsolvable question make others?
+    role: spine
+    answer: >-
+      By a translation that a program carries out. If every case of the old question becomes a case of the new one with the same answer, a procedure for the new question would answer the old one. So one translates from the question that is known to be hard into the one that is to be judged. Every question that waiting can confirm translates into the halting problem.
+    opening: >-
+      Somebody has built a machine that can do only one thing. It tells of every program whether it stops on the input $0$. You would like to know whether the program with the number $x$ stops on the input $x$. Which program do you hand over?
+    able:
+      - write a translation and check it in both directions
+      - use it for "not decidable" and for "not listable"
+      - say why a translation in the wrong direction proves nothing
+    needs:
+      no-procedure/can-one-know-in-advance: The set $K$ is not decidable.
+      no-procedure/what-waiting-confirms: Listable sets, and the complement of $K$, which is not listable.
+      no-procedure/what-universal-machine: A number can be built into a program by a program.
+    helps:
+      little-machine/do-names-matter: The translation from old names to new ones was of this kind.
+    atoms: [logic.procedures.reduction]
+    shows:
+      terms: [logic.procedures.reducible]
+      proofs: [logic.procedures.reduction.proof]
+      examples: [logic.procedures.eg-stops-somewhere]
+      refutes: [logic.procedures.false-wrong-way]
+    leads:
+      no-procedure/can-behaviour-be-read: One translation has settled three questions about programs. How many could it settle?
+      hard/what-mean-reduce-one-problem: The same with a bound on the time of the translation.
+      undecidable-math/what-words-hide: Translations lead from programs to words, and from there to grammars and matrices.
+      degrees/what-oracle-add: A translation asks one question about the other set and copies the answer. What if one may ask many times?
+    note: >-
+      Do the opening first. One hands over a program that ignores its input and carries out the program $x$ on $x$. It must be said that nobody runs it. A program writes this program down, and this always comes to an end, even if the program written down never stops. Here most beginners go wrong. The second wrong turn is the direction. The refuted claim translates the empty set into $K$. Two arrows on the blackboard help, one from the old question to the new one for the translation and one back for the answer. Then define reducible, and prove the four parts of the theorem. The last part says that $K$ is the hardest of the listable sets in this sense. The picture is a box inside a box. The inner one is the machine that somebody has built, the outer one is the machine for $K$ that cannot exist. Close with x.logic.procedures.not-itself.
+
+  - id: can-behaviour-be-read
+    question: Can one read off from a program what it does?
+    role: spine
+    answer: >-
+      Not by one program for all programs, whatever one asks about the function that is computed, unless the answer is the same for all. This is Rice's theorem. Questions about the text of a program, or about its first hundred steps, are of another kind and can be decided.
+    opening: >-
+      Thirty students hand in thirty different programs for the same task. All of them should compute the square of a number. Can a program do the marking? It may take as long as it likes, but it must come to an end and be right for every program that anybody could hand in.
+    able:
+      - say whether a property of programs depends only on the function that is computed
+      - prove Rice's theorem by a translation from the halting problem
+      - see when the theorem does not apply
+    needs:
+      no-procedure/how-one-unsolvable-question-make: Translations from $K$.
+      no-procedure/what-universal-machine: Different numbers can belong to the same function.
+    helps:
+      finite-memory/what-can-be-found-out: For automata the same question has an answer, by finitely many tests.
+    atoms: [logic.diagonal.rice]
+    shows:
+      proofs: [logic.diagonal.rice.proof-by-reduction]
+    leads:
+      no-procedure/when-waiting-never-helps: Rice's theorem says that no program decides. Can waiting at least confirm that a program is right?
+      one-argument/can-program-use-own-number: There is a second proof, in which a program looks at its own number and does the opposite of what is said about it.
+    note: >-
+      The wrong turn is to test the programs on many inputs. A program may be right on all of them and wrong on the next. The proof takes one function that has the property and the function that is defined nowhere. If the latter does not have the property, let a program first carry out $\varphi_x(x)$ and then compute the former. Otherwise exchange the property and its opposite. Say where it is used that the property depends only on the function. A second wrong turn is to use the theorem for "the program has fewer than ten lines" or "it stops on $0$ within a hundred steps". Both can be decided, and both can differ for two programs with the same function. The theorem does not say that one can never prove a single program right. This happens all the time, and the marker of the opening can also be built if it may answer "I do not know". The picture is the row of all programs, coloured by the function that they compute. A border that can be computed would have to cut some colour in two. Close with the task to sort six properties into those of the text and those of the function, and to say for each whether it can be decided. The writer supplies the key.
+
+  - id: when-waiting-never-helps
+    question: Is there a question for which waiting confirms neither answer?
+    role: spine
+    answer: >-
+      Yes. Whether two programs compute the same function is one, and whether a program stops on every input is another. Harm that shows itself can be confirmed by waiting, but safety cannot. Every list of safe programs that a program can write misses infinitely many safe ones.
+    opening: >-
+      A shop for programs wants a scanner. It may be slow and may think about a program for years. But in the end it must approve every harmless program, and it must never approve a harmful one. Can it be built? And what about a scanner that reports every harmful program in the end, and never a harmless one?
+    able:
+      - confirm a property by a search over inputs and times at once
+      - show by two different translations that neither a set nor its complement is listable
+      - find out for a given property which of its two answers can be confirmed
+    needs:
+      no-procedure/how-one-unsolvable-question-make: Translations carry listability from the second set to the first.
+      no-procedure/what-waiting-confirms: Projections and unions, and the complement of $K$.
+    atoms: [logic.procedures.scanner, logic.procedures.same-function]
+    shows:
+      proofs: [logic.procedures.scanner.proof, logic.procedures.same-function.proof]
+    leads:
+      no-procedure/can-gaps-be-filled: Some programs give no answer in some cases. Can the missing answers be added?
+      degrees/what-oracle-add: The question whether a program always stops is harder than $K$ in an exact sense.
+    note: >-
+      Call a program harmful if it gives the value $0$ for some input. This stands for any event that one can see when it happens. Say that real scanners judge by the text, and that they may reject harmless programs, which the theorem allows. The wrong turn is learned from $K$. There one of the two answers can be confirmed, and so one expects that for every question the yes or the no can. The pairs of equal programs refute this. The proof needs two programs with opposite behaviour. The first is destroyed when a computation stops, the second is completed by it. Draw both as rows of cells that fill up with time. In the first row the value $0$ stands in the cells at first, and from some cell on there is no value if the computation stops. In the second row there is nothing if the computation never stops, and $0$ everywhere if it does. Then part (b) on the scanner, which says that the scanner cannot be repaired by adding programs to its list by hand. Close with x.logic.procedures.four-questions and x.logic.diagonal.total. The second one asks for the same two programs again.
+
+  - id: can-gaps-be-filled
+    question: Can a program that sometimes gives no answer be completed?
+    role: tangent
+    answer: >-
+      Not always. There is a program with the only values $0$ and $1$ such that no program that always answers agrees with it wherever it answers. So there are two sets, both of which can be listed, and every rule that decides puts some number on the wrong side.
+    opening: >-
+      A judge says "guilty" or "not guilty", and sometimes says nothing, however long one waits. To have an answer in every case, somebody proposes to write "not guilty" wherever the judge is silent. Can a program do this? Could a cleverer program at least give some answer in every case, and the judge's own answer whenever there is one?
+    able:
+      - explain why silence cannot be replaced by a value
+      - find for a given total program a number at which it does not complete the diagonal
+      - separate two sets, or show that no decidable set does it
+    needs:
+      no-procedure/can-one-know-in-advance: The diagonal of the table of all programs.
+      no-procedure/what-waiting-confirms: Listable sets that are disjoint.
+      little-machine/may-it-run-for-ever: On the diagonal some program does not stop.
+    atoms: [logic.procedures.no-completion, logic.diagonal.inseparable]
+    shows:
+      proofs: [logic.procedures.no-completion.proof, logic.diagonal.inseparable.proof]
+    leads:
+      degrees/there-problems-not-help-each: There is an infinite tree that a program can draw and on which no program finds an infinite path. The completions of a judge like this one form such a tree of choices.
+      one-argument/what-can-theory-arithmetic-not: A theory that says yes, no or nothing to every sentence is such a judge.
+    note: >-
+      The wrong turn is the proposal of the opening. To write a value where nothing comes one has to know that nothing will come. This only shows that this one way fails. The question whether some other program completes the judge is stronger, and its answer is the theorem. Begin with the function $\varphi_x(x)+1$. A completion $f$ has a number $e$, and at $e$ the value of $f$ would have to be one more than itself. Compare this with the page on programs that may run for ever. There the partial function was not in conflict with itself, since it was undefined at its own number. A total completion has no such way out. Then pass to the two values $0$ and $1$, where one adds one no longer but exchanges them. The picture has two regions that do not touch, and every border that can be computed cuts into one of them. Close with the task to show that the partial function that is $1$ on $K$ and undefined elsewhere can be completed, so that a gap is not always a problem. The writer supplies the key. The constant $1$ does it.

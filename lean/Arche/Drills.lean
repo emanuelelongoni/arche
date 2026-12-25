@@ -25,7 +25,9 @@ import Arche.Drills.Items.ChangingPlaces
 import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Dedekind
 import Arche.Drills.Items.Equality
+import Arche.Drills.Items.EquationsOfASubspace
 import Arche.Drills.Items.ForcedToShare
+import Arche.Drills.Items.FromWhatYouKnow
 import Arche.Drills.Items.IndexOfIntersection
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.MakeItZero
@@ -196,6 +198,7 @@ import Arche.Drills.Items.WhatIsAValue
 import Arche.Drills.Items.InADenominator
 import Arche.Drills.Items.AroundAPrime
 import Arche.Drills.Items.HowMany
+import Arche.Drills.Items.ASpaceFromItsRing
 import Arche.Drills.Items.EnoughOpens
 import Arche.Drills.Items.Stages
 import Arche.Drills.Items.TwoPointMaps
@@ -256,5 +259,8 @@ import Arche.Drills.Items.WhatOrdinaryIntegersKnow
 import Arche.Drills.Items.SequencesSee
 import Arche.Drills.Items.CloseEnough
 import Arche.Drills.Items.TheCar
+import Arche.Drills.Items.ManyEarlyStages
+import Arche.Drills.Items.NoFirstTerm
+import Arche.Drills.Items.BoatInThePainting
 import Arche.Drills.Items.HaveWeFoundAll
 import Arche.Drills.Items.WhenIIsAdmitted

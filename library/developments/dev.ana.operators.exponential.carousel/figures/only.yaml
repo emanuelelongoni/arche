@@ -1,0 +1,48 @@
+# The exponential of a map and the only solution. Every strut is a true dependence.
+alt: >-
+  At the top stands the only solution of the equation. Below it stand two rooms, the rule for the exponential of a sum on the left and the slope of the exponential on the right. In the ground are four rooms. The theorem that a table may be added in any order carries the rule for sums. The convergence of the series of maps carries both rooms above it. Differentiating term by term carries the slope. That slope zero means constant carries the only solution directly, and so do the rule for sums and the slope.
+caption: 'The top room needs the rule for sums only for $e^{-tA}e^{tA} = 1$, to undo the motion. That the series converges rests on the completeness of the space of maps.'
+height: {wide: 520, narrow: 590}
+ground: {wide: 375, narrow: 420}
+rooms:
+  only:
+    text: 'The only<br>solution'
+    wide: [62, 80, 28, 96]
+    narrow: [60, 84, 42, 108]
+    tone: goal
+  sum:
+    text: 'The exponential<br>of a sum'
+    wide: [27, 258, 28, 92]
+    narrow: [27, 285, 40, 104]
+  slope:
+    text: 'Its slope<br>in time'
+    wide: [60, 258, 24, 92]
+    narrow: [66, 285, 30, 104]
+  order:
+    text: 'A table<br>in any<br>order'
+    wide: [11, 460, 20, 116]
+    narrow: [12, 520, 23, 140]
+    tone: ground
+  converge:
+    text: 'The series<br>of maps<br>converges'
+    wide: [37, 460, 20, 116]
+    narrow: [38, 520, 23, 140]
+    tone: ground
+  termwise:
+    text: 'Slopes<br>term by term'
+    wide: [63, 460, 21, 116]
+    narrow: [63.5, 520, 23, 140]
+    tone: ground
+  constant:
+    text: 'Slope zero<br>means<br>constant'
+    wide: [89, 460, 20, 116]
+    narrow: [88, 520, 22, 140]
+    tone: ground
+struts:
+  - [order, sum, 12, 0]
+  - [converge, sum, 12, 0]
+  - [converge, slope, 12, 0]
+  - [termwise, slope, 12, 0]
+  - [sum, only, 13, 0]
+  - [slope, only, 13, 0]
+  - [constant, only, 12, 0]

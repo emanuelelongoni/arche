@@ -144,14 +144,14 @@ The prime ideals. An element of a commutative ring has a value at a prime ideal 
    - *Leads to* [What is a prime, and what is only irreducible?](#unique-factorisation): The prime elements are the generators of those nonzero prime ideals that have a single generator.
    - *Leads to* [Which primes stay prime?](#gaussian): The ring of all $a+bi$ with integers $a$ and $b$, and its maps to fields in which a given prime number is $0$.
    - *For the writer:* The fraction field is met here as the field to which a domain belongs, and it is constructed two readings later in greater generality, so show its two statements and their use only, and say that $\frac ab=\frac cd$ means $ad=bc$. Say in one line that every ideal of $\mathbb Z$ consists of the multiples of one number, so that the picture shows all prime ideals. The picture is the line of primes with the graph of $60$ above it, zero over $2$, $3$ and $5$, with one more point for the ideal $\{0\}$ whose field is $\mathbb Q$. The problem x.ring.points.real-polynomials closes the page. Its picture is the complex plane folded along the real axis.
-2. **Can a space be found again in its ring of functions?** 4 atoms.
+2. **Can a space be found again in its ring of functions?** **Exists:** `dev.ring.points.functions.a-space-from-its-ring`. 4 atoms.
    - *Answer:* In two cases its points are exactly the maximal ideals, for all functions from a finite set to a field, and for the continuous real functions on a closed bounded interval. In the first case an ideal is the set of functions that vanish on some set of points. In the second an ideal without a common zero contains a sum of squares that is positive everywhere, and compactness makes the sum finite. For all functions from an infinite set to a field there are maximal ideals that are not points.
    - *Opening:* Someone has the ring of continuous real functions on a closed bounded interval, only its elements, sums and products, and not the interval. Can they find the points again? They can, and an algebraic word, maximal, is all they need.
    - *Afterwards the reader can* find all ideals of the ring of functions from a finite set to a field
    - *Afterwards the reader can* use compactness to pass from no common zero to an equation $\sum g_if_i=1$
    - *Afterwards the reader can* find an ideal without a common zero when finiteness or compactness is missing
    - *Needs* [What is the value of a ring element at a point?](#ideal-points): Maximal ideals as kernels of maps onto fields.
-   - *Needs* [How do local facts become finite ones?](topology.md#compact): From a cover by open sets finitely many suffice.
+   - *Needs* [When are there enough opens to tell points apart?](topology.md#opens): Compact sets. From a cover by open sets finitely many suffice.
    - *Helped by* [What inside a ring shows that it is a product?](#split-ring): The functions that are $1$ at one point and $0$ elsewhere.
    - *Leads to* [When does an algebra come from functions?](analysis.md#operator-algebras): Gelfand's theorem finds a compact space in every commutative algebra of a certain kind. The case of the interval is the first instance.
    - *Leads to* [How does an ultraproduct prove it again?](logic.md#compactness): The maximal ideals that are no points are the ultrafilters which are not given by one element.

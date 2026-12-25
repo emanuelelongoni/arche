@@ -518,6 +518,12 @@ import Arche.Developments.HowMany.Claim4
 import Arche.Developments.HowMany.Claim5
 import Arche.Developments.HowMany.Claim6
 import Arche.Developments.HowMany.Claim7
+import Arche.Developments.ASpaceFromItsRing.Claim1
+import Arche.Developments.ASpaceFromItsRing.Claim2
+import Arche.Developments.ASpaceFromItsRing.Claim3
+import Arche.Developments.ASpaceFromItsRing.Claim4
+import Arche.Developments.ASpaceFromItsRing.Claim5
+import Arche.Developments.ASpaceFromItsRing.Claim6
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

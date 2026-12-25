@@ -348,6 +348,12 @@ import Arche.Developments.CountableLists.Claim3
 import Arche.Developments.CountableLists.Claim4
 import Arche.Developments.CountableLists.Claim5
 import Arche.Developments.ProductsComplementHomomorphicSection.Claim1
+import Arche.Developments.WhatIsReached.Claim1
+import Arche.Developments.WhatIsReached.Claim2
+import Arche.Developments.WhatIsReached.Claim3
+import Arche.Developments.WhatIsReached.Claim4
+import Arche.Developments.WhatIsReached.Claim5
+import Arche.Developments.WhatIsReached.Claim6
 import Arche.Developments.DistancesAlone.Claim1
 import Arche.Developments.DistancesAlone.Claim2
 import Arche.Developments.DistancesAlone.Claim3

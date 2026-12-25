@@ -221,6 +221,12 @@ import Arche.Developments.RootInTheAnswer.Claim3
 import Arche.Developments.RootInTheAnswer.Claim4
 import Arche.Developments.RootInTheAnswer.Claim5
 import Arche.Developments.RootInTheAnswer.Claim6
+import Arche.Developments.RowAndColumn.Claim1
+import Arche.Developments.RowAndColumn.Claim2
+import Arche.Developments.RowAndColumn.Claim3
+import Arche.Developments.RowAndColumn.Claim4
+import Arche.Developments.RowAndColumn.Claim5
+import Arche.Developments.RowAndColumn.Claim6
 import Arche.Developments.SameFactor.Claim1
 import Arche.Developments.SameFactor.Claim2
 import Arche.Developments.SameFactor.Claim3

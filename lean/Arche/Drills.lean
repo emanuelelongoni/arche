@@ -66,6 +66,7 @@ import Arche.Drills.Items.QuarterTurn
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.RootInTheAnswer
+import Arche.Drills.Items.RowAndColumn
 import Arche.Drills.Items.SameFactor
 import Arche.Drills.Items.SameSize
 import Arche.Drills.Items.SeventySevenYears

@@ -613,3 +613,58 @@ with Fig("nest", 128) as f:
         y = 24 + 26 * i
         f.line(X(r), y, X(2 / r), y); f.dot(X(r), y, "a", 3.6); f.dot(X(2 / r), y, "b", 3.6)
         r = (2 * r + 2) / (r + 2)
+
+
+# ---------------------------------------------------------------- In how many ways can one say that the line has no gaps?
+reading("dev.ana.line.equivalent-forms.six-promises")
+
+with Fig("rays", 172) as f:
+    X = lambda r: 128 + 300 * (r - math.sqrt(2))
+    lo = [1.0]
+    for _ in range(3):
+        lo.append((2 * lo[-1] + 2) / (lo[-1] + 2))
+    f.line(X(math.sqrt(2)), 8, X(math.sqrt(2)), 140, "h")
+    for i, r in enumerate(lo[1:]):
+        y = 20 + 22 * i
+        f.line(4, y, X(r) - 4, y); f.raw(f'<circle class="c" cx="{n1(X(r))}" cy="{y}" r="3.6"/>')
+        f.line(X(2 / r) + 4, y + 66, 252, y + 66); f.raw(f'<circle class="c" cx="{n1(X(2 / r))}" cy="{y + 66}" r="3.6"/>')
+    f.text(66, 166, "below 4/3, 7/5, …", size=12); f.text(196, 166, "above 3/2, 10/7, …", size=12)
+
+with Fig("halving", 138) as f:
+    pts = [.03, .1, .2, .31, .39, .44, .52, .545, .566, .578, .585, .59, .594, .597, .6, .603, .607, .613, .623, .64, .68, .77, .93]
+    a, b = 0.0, 1.0
+    for i in range(5):
+        y = 16 + 25 * i
+        X = lambda t: 12 + 232 * t
+        f.box(X(a), y - 8, X(b) - X(a), 16, "wash", r=3)
+        for t in pts:
+            if a <= t <= b:
+                f.dot(X(t), y, "a", 1.9)
+        m = (a + b) / 2
+        a, b = (a, m) if .6 < m else (m, b)
+
+with Fig("creep", 92) as f:
+    f.line(14, 58, 244, 58)
+    for a, b, k in ((6, 62, "l"), (48, 104, "l"), (92, 148, "l"), (132, 206, "l")):
+        f.path(f"M{a} 58C{a} {58 - 30} {b} {58 - 30} {b} 58", k)
+    f.dot(14, 58, "a", 4); f.dot(140, 58, "a", 4); f.dot(168, 58, "b", 4.6); f.dot(190, 58, "c", 4)
+    f.text(14, 82, "_a_"); f.text(168, 82, "_s_"); f.text(244, 82, "_b_")
+
+with Fig("umbrellas", 74) as f:
+    X = lambda t: 18 + 220 * t
+    f.line(8, 56, 248, 56)
+    w = 34.0
+    for p, q in ((0, 1), (1, 1), (1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5)):
+        x, h = X(p / q), 9 + w * .55
+        f.path(f"M{n1(x - w / 2)} {n1(56 - h)}Q{n1(x)} {n1(56 - h - w * .75)} {n1(x + w / 2)} {n1(56 - h)}Z", "wash")
+        f.path(f"M{n1(x - w / 2)} {n1(56 - h)}Q{n1(x)} {n1(56 - h - w * .75)} {n1(x + w / 2)} {n1(56 - h)}Z", "l")
+        f.line(x, 56, x, 56 - h, "h")
+        w *= .74
+
+with Fig("last", 92) as f:
+    f.line(14, 56, 244, 56)
+    for a, b in ((4, 74), (58, 128), (112, 176)):
+        f.path(f"M{a} 56C{a} 26 {b} 26 {b} 56", "h")
+    f.path("M158 56C158 18 252 18 252 56", "l")
+    f.dot(20, 56, "a", 4); f.dot(238, 56, "a", 4); f.dot(158, 56, "c", 4)
+    f.text(20, 80, "_a_"); f.text(158, 80, "_u_"); f.text(236, 80, "_b_"); f.text(252, 80, "_v_")

@@ -586,3 +586,61 @@ with Fig("smaller", 170) as f:
     f.text(P(0, 1)[0] - 8, P(0, 1)[1] - 6, "_ω_₂", "end", 13)
     f.text(P(q + part, x2)[0] + 8, P(q + part, x2)[1] + 5, "_α_", "start", 13)
     f.text(P(part, x2)[0] + 9, P(part, x2)[1] + 17, "_ω_₁'", "start", 13)
+
+
+# ------------------------------------------------- what becomes of a prime number when i is admitted?
+into("dev.nt.whole.gaussian-table.when-i-is-admitted")
+
+with Fig("nearest", 176) as f:
+    s, X, Y = 100, 78, 134
+    f.raw(f'<rect class="wash" x="{X}" y="{Y - s}" width="{s}" height="{s}"/>')
+    for k in range(2):
+        f.line(X - 34, Y - s * k, X + s + 34, Y - s * k, "h")
+        f.line(X + s * k, Y + 30, X + s * k, Y - s - 28, "h")
+    for a in range(2):
+        for b in range(2):
+            f.line(X + s / 2, Y - s / 2, X + s * a, Y - s * b, "h")
+            f.dot(X + s * a, Y - s * b, "a", 5)
+    x, y = X + 0.62 * s, Y - 0.2 * s
+    f.line(x, y, X + s, Y, "l")
+    f.dot(x, y, "b", 5)
+    f.text(x - 9, y + 5, "_α_/_β_", "end", 14)
+    f.text(X + s + 11, Y + 19, "_κ_", "start")
+    f.dot(X + s / 2, Y - s / 2, "c", 3.4)
+
+with Fig("lattice", 236) as f:
+    s, X, Y, p, a = 15.4, 128, 118, 13, 5
+    assert (a * a + 1) % p == 0
+    f.line(8, Y, 248, Y, "h")
+    f.line(X, 4, X, 232, "h")
+    f.raw(f'<circle class="l" fill="none" cx="{X}" cy="{Y}" r="{n1(s * math.sqrt(p))}"/>')
+    near = 0
+    for x in range(-7, 8):
+        for y in range(-7, 8):
+            hit = (x - a * y) % p == 0
+            if hit:
+                assert (x * x + y * y) % p == 0
+                near += x * x + y * y == p
+            f.dot(X + s * x, Y - s * y, "a" if hit else "c", 4.8 if hit else 1.5)
+    assert near == 4
+
+with Fig("plane", 250) as f:
+    s, X, Y = 16.6, 128, 125
+    prime = lambda n: n > 1 and all(n % d for d in range(2, n))
+    def gaussian_prime(x, y):
+        n = x * x + y * y
+        return prime(n) if x and y else prime(abs(x + y)) and abs(x + y) % 4 == 3
+    f.line(4, Y, 252, Y, "h")
+    f.line(X, 2, X, 248, "h")
+    for p in (5, 13, 17):
+        f.raw(f'<circle class="h" fill="none" cx="{X}" cy="{Y}" r="{n1(s * math.sqrt(p))}"/>')
+    on = {}
+    for x in range(-7, 8):
+        for y in range(-7, 8):
+            n = x * x + y * y
+            if n <= 50 and gaussian_prime(x, y):
+                on[n] = on.get(n, 0) + 1
+                f.dot(X + s * x, Y - s * y, "a", 4.6)
+            elif n <= 50:
+                f.dot(X + s * x, Y - s * y, "c", 1.3)
+    assert on[5] == on[13] == on[17] == 8 and on[9] == on[49] == on[2] == 4

@@ -591,3 +591,89 @@ if reading("dev.lin.rank.factor.from-what-you-know"):
         for ox, flip in ((20, False), (150, True)):
             triangle(f, ox, 22, 84, flip)
             f.text(ox + 42, 14, "_T_", size=13); f.text(ox + 33, 68, "_S_", size=13); f.text(ox + 96, 61, "_R_", size=13)
+
+if reading("dev.lin.dual.annihilator.equations-of-a-subspace"):
+    # W is the line through (3, 1); f(x, y) = c (x - 3 y), scaled so that f(v) = 1.
+    with Fig("outside", 176) as f:
+        d, v, u = (3, 1), (-.6, 1.15), 32
+        g = lambda p: (p[0] * d[1] - p[1] * d[0]) / (v[0] * d[1] - v[1] * d[0])
+        assert g(d) == 0 and g(v) == 1
+        Q = lambda x, y: (112 + u * x, 146 - u * y)
+        for c in (0, 1, 2):
+            p = (c * v[0], c * v[1])
+            assert abs(g(p) - c) < 1e-9
+            a, b = (-2.7 - p[0]) / d[0], (3.3 - p[0]) / d[0]
+            f.line(*Q(p[0] + a * d[0], p[1] + a * d[1]), *Q(p[0] + b * d[0], p[1] + b * d[1]), "l" if c == 0 else "h")
+            x, y = Q(p[0] + b * d[0], p[1] + b * d[1]); f.text(x + 11, y + 4, str(c), size=13)
+        f.arrow(*Q(0, 0), *Q(*v), cut=(0, 0)); f.dot(*Q(0, 0), "a", 4)
+        f.text(Q(*v)[0] - 10, Q(*v)[1] - 6, "_v_"); f.text(Q(1.7, .3)[0], Q(1.7, .3)[1] + 10, "_W_")
+
+    # A chain in a space of dimension 3 and the annihilators; dim U + dim U^0 = 3.
+    with Fig("ladders", 212) as f:
+        Y = lambda k: 180 - 50 * k
+        L, R = 62, 194
+        for k, (n, m) in enumerate((("0", "_V_*"), ("_P_", "_P_\u2070"), ("_L_", "_L_\u2070"), ("_V_", "0"))):
+            f.line(L, Y(k), R, Y(3 - k), "h")
+            f.dot(L, Y(k), "b", 4.4); f.dot(R, Y(3 - k), "b", 4.4)
+            f.text(L - 20, Y(k) + 5, n); f.text(R + 22, Y(3 - k) + 5, m)
+            if k:
+                f.line(L, Y(k - 1) - 6, L, Y(k) + 6); f.line(R, Y(k - 1) - 6, R, Y(k) + 6)
+
+    # The seven points are the vectors of F_2^3 other than 0; three lie on a line if their sum is 0.
+    with Fig("seven", 214) as f:
+        c, r = (128, 124), 98
+        A = [(c[0] + r * math.cos(t), c[1] - r * math.sin(t)) for t in (math.pi / 2, math.pi * 7 / 6, math.pi * 11 / 6)]
+        mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+        pos = {1: A[0], 2: A[1], 4: A[2], 3: mid(A[0], A[1]), 6: mid(A[1], A[2]), 5: mid(A[0], A[2]), 7: c}
+        lines = [t for t in it.combinations(pos, 3) if t[0] ^ t[1] ^ t[2] == 0]
+        assert len(lines) == 7
+        f.raw(f'<circle class="l" cx="{c[0]}" cy="{c[1]}" r="{r / 2}"/>')
+        for t in lines:
+            if set(t) != {3, 5, 6}:
+                p, q = max(it.combinations([pos[i] for i in t], 2), key=lambda e: math.dist(*e))
+                f.line(*p, *q)
+        for p in pos.values():
+            f.dot(*p, "a", 5)
+
+if reading("dev.lin.dual.transpose.all-lamps-on"):
+    cells = [(i, j) for i in range(3) for j in range(3)]
+
+    def switched(p):
+        return {q for q in cells if abs(p[0] - q[0]) + abs(p[1] - q[1]) <= 1}
+
+    def lamps(f, lit, plan, u=58):
+        P = lambda i, j: (128 + u * (j - 1), 88 + u * (i - 1))
+        for p in cells:
+            for q in switched(p):
+                if p < q:
+                    f.line(*P(*p), *P(*q), "h")
+        for p in cells:
+            f.dot(*P(*p), "b" if p in lit else "c", 11)
+            if p in plan:
+                x, y = P(*p); f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="17"/>')
+
+    with Fig("square", 176) as f:
+        assert len(switched((1, 1))) == 5
+        lamps(f, switched((1, 1)), [(1, 1)])
+
+    with Fig("five", 176) as f:
+        plan = [(0, 0), (0, 2), (2, 0), (2, 2), (1, 1)]
+        count = {q: sum(q in switched(p) for p in plan) for q in cells}
+        assert set(count.values()) == {1, 3}
+        lamps(f, {q for q in cells if count[q] % 2}, plan)
+
+    # V and Y as bars; what T loses and reaches, and the same for the dual map.
+    with Fig("arrows", 214) as f:
+        def bar(x, y, h, cut, part):
+            """A bar for a space; the part from the bottom to the cut, or above it, is shaded."""
+            a, b = (y + h - cut, cut) if part == "low" else (y, h - cut)
+            f.box(x, a, 46, b, "wash", r=0); f.box(x, y, 46, h, "l", r=0); f.line(x, y + h - cut, x + 46, y + h - cut)
+        h = 78
+        bar(42, 16, h, 30, "low"); bar(168, 16, h, 48, "low")
+        f.arrow(88, 40, 168, 74, cut=(5, 5)); f.text(128, 44, "_T_", size=14)
+        f.text(26, 60, "_V_"); f.text(230, 60, "_Y_")
+        f.text(65, 84, "ker _T_", size=13); f.text(191, 75, "im _T_", size=13)
+        bar(42, 122, h, 30, "up"); bar(168, 122, h, 48, "up")
+        f.arrow(168, 188, 88, 148, cut=(5, 5)); f.text(128, 156, "_T_*", size=14)
+        f.text(24, 166, "_V_*"); f.text(232, 166, "_Y_*")
+        f.text(65, 151, "im _T_*", size=13); f.text(191, 141, "ker _T_*", size=13)

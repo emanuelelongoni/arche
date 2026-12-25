@@ -12,6 +12,7 @@ readings:
   - id: when-same-number
     question: When have two collections the same number of elements?
     role: spine
+    exists: dev.comb.tally.rules.same-number
     answer: >-
       When they can be matched, element by element. A count matches a set with the numbers $1,\dots,n$, and two counts of the same finite set
       always end at the same $n$, because $n$ things do not fit into fewer places. Four rules follow: disjoint sets are added, a part of a
@@ -25,16 +26,17 @@ readings:
       - prove that the number of elements does not depend on the order of counting
       - count a set by the fibres of a map out of it
       - match an infinite set with a proper part of itself, and say why no finite set can be matched like that
-    atoms: [comb.tally.well-defined, comb.tally.rules]
+    atoms: [comb.tally.well-defined, comb.tally.rules, grp.order.finite-injective-iff-surjective]
     shows:
       terms: [comb.tally.number]
-      proofs: [comb.tally.well-defined.proof, comb.tally.rules.proof]
+      proofs: [comb.tally.well-defined.proof, comb.tally.rules.proof, grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres]
       examples: [comb.tally.eg-knockout, grp.order.false-injective-self-map-is-onto.witness]
       refutes: [grp.order.false-injective-self-map-is-onto]
       compares: [tech.count-by-fibres]
     leads:
       counting-means/how-many-choices: Fibres of equal size turn a sum into a product.
       fibres/equal-cosets: The same rule of fibres, and now a group makes them equal. The theorem carries over word for word.
+      uniqueness/product-by-its-arrows: The numbers from 0 to 35 with their remainders by 4 and 9 stand for pairs. What makes something as good as a set of pairs?
       independence/what-new-information-chance: If finitely many cases are equally likely, a probability is a quotient of two counts.
     note: >-
       Used from elsewhere: maps, composition, injective, surjective and bijective maps, and induction. Lane w1 defines them in the first
@@ -48,6 +50,7 @@ readings:
   - id: how-many-choices
     question: In how many ways can one choose?
     role: spine
+    exists: dev.comb.tally.multinomial.how-many-choices
     answer: >-
       That depends on two questions: does the order matter, and may something be chosen twice? Words and arrangements are built letter by letter, and the
       numbers of possibilities are multiplied. If the order does not matter, one forgets it and divides by the size of the fibres. This is allowed
@@ -72,13 +75,14 @@ readings:
     leads:
       series-memory/when-series-multiply: Words and selections of every length are counted at once.
       count-first/how-two-counts-one-thing: Identities between these numbers, each proved by counting one set twice.
+      index/multiply-and-meet: Fibres of fibres. If one forgets in two steps, the sizes are multiplied, and so are the indices along a chain of subgroups.
       orbit-counting/average: When a group confuses things and the fibres differ in size, one takes the mean number of fixed points. The theorem repairs the failed division.
     note: >-
       Used from elsewhere: commuting elements of a ring; numbers are enough at a first reading. Show comb.count.binomial after the count of
       arrangements, on which its formula rests, and leave out its last two sentences, on elements of a field. In stars and bars the
       letters $n$ and $k$ are exchanged against the selections; say so. The technique of successive choices needs that the number of
-      possibilities does not depend on the earlier choices; the pairs $i<j$ from $1,2,3$ show it. Problems: x.comb.tally.letters, and
-      x.comb.tally.compositions, whose second part is solved by matching a set with itself. The picture is a table
+      possibilities does not depend on the earlier choices; the pairs $i<j$ from $1,2,3$ show it. The page tells the problems x.comb.tally.letters and
+      x.comb.tally.compositions in its own words, whose second part is solved by matching a set with itself. The picture is a table
       with two rows and two columns, order or not and repetition or not, with the case of two letters drawn in each field, and with
       threads from the words to the selections that show the sizes 1, 2, 1.
 

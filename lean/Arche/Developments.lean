@@ -439,6 +439,15 @@ import Arche.Developments.DoValuesDecide.Claim4
 import Arche.Developments.DoValuesDecide.Claim5
 import Arche.Developments.DoValuesDecide.Claim6
 import Arche.Developments.DoValuesDecide.Claim7
+import Arche.Developments.InsteadOfExponents.Claim1
+import Arche.Developments.InsteadOfExponents.Claim2
+import Arche.Developments.InsteadOfExponents.Claim3
+import Arche.Developments.InsteadOfExponents.Claim4
+import Arche.Developments.InsteadOfExponents.Claim5
+import Arche.Developments.InsteadOfExponents.Claim6
+import Arche.Developments.InsteadOfExponents.Claim7
+import Arche.Developments.InsteadOfExponents.Claim8
+import Arche.Developments.InsteadOfExponents.Claim9
 import Arche.Developments.EnoughOpens.Claim1
 import Arche.Developments.EnoughOpens.Claim2
 import Arche.Developments.EnoughOpens.Claim3

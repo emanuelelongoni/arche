@@ -427,3 +427,67 @@ with Fig("four", 150) as f:
     for k in range(4):
         f.dot(*at[k], "a" if k % 2 == 0 else "b", 5)
         x, y = on(128, 74, 66, k, 4); f.text(x, y + 5, str(k))
+
+
+# ---------------------------------------------------------------- What can take the place of the exponents?
+folder("dev.ring.free.monoid.instead-of-exponents")
+
+with Fig("dice", 134) as f:
+    for k in range(2, 13):
+        x, ways = 18 + 22 * (k - 2), sum(1 for i in range(1, 7) for j in range(1, 7) if i + j == k)
+        for w in range(ways):
+            f.dot(x, 102 - 17 * w, "a" if k == 7 else "b", 4.6 if k == 7 else 4)
+        f.text(x, 128, str(k), size=13)
+
+
+def corner(f, ox, oy, s, m, n):
+    """The quarter plane, with the points up to (m, n)."""
+    f.path(f"M{ox} {oy - s * (n + .4)}V{oy}H{ox + s * (m + .4)}", "h")
+    for i in range(m + 1):
+        for j in range(n + 1):
+            f.dot(ox + s * i, oy - s * j, "c", 2.4)
+
+
+def times(u, v):
+    w = {}
+    for (i, j), a in u.items():
+        for (k, l), b in v.items():
+            w[i + k, j + l] = w.get((i + k, j + l), 0) + a * b
+    return w
+
+
+with Fig("plane", 158) as f:
+    u = {(0, 0): 1, (1, 0): 1, (0, 1): 1}
+    ox, oy, s = 70, 128, 46
+    corner(f, ox, oy, s, 3, 2)
+    for (i, j), c in times(u, u).items():
+        x, y = ox + s * i, oy - s * j
+        f.dot(x, y, "a", 5); f.text(x + 9, y - 7, str(c), "start", 13)
+    f.text(ox + s, oy + 21, "_X_"); f.text(ox + 2 * s, oy + 21, "_X_²"); f.text(ox - 12, oy - s + 5, "_Y_", "end"); f.text(ox - 12, oy - 2 * s + 5, "_Y_²", "end")
+
+with Fig("lex", 100) as f:
+    u, v = {(0, 0): 1, (0, 1): 1, (1, 0): 1}, {(0, 1): 1, (1, 0): 1}
+    w, s, oy = times(u, v), 25, 68
+    assert max(w) == (2, 0) and w[2, 0] == 1 and w[1, 1] == 2
+    for ox, p, m, n, t in ((16, u, 1, 1, "_u_"), (92, v, 1, 1, "_v_"), (172, w, 2, 2, "_uv_")):
+        corner(f, ox, oy, s, m, n)
+        for q in p:
+            f.dot(ox + s * q[0], oy - s * q[1], "a" if q == max(p) else "b", 5)
+            if p is w:
+                f.text(ox + s * q[0] + 9, oy - s * q[1] - 5, str(p[q]), "start", 12)
+        f.text(ox + s * m / 2, oy + 25, t)
+
+with Fig("hide", 168) as f:
+    mine = (2, 4, 1, 3, 5, 5)
+    s, ox, oy = 24, 62, 8
+    for i, a in enumerate(mine):
+        assert sum((a + b) % 2 == 0 for b in range(1, 7)) == 3
+        for b in range(1, 7):
+            if (a + b) % 2 == 0:
+                f.box(ox + s * i, oy + s * (b - 1), s - 3, s - 3, "wash", 4)
+            else:
+                f.dot(ox + s * i + (s - 3) / 2, oy + s * (b - 1) + (s - 3) / 2, "c", 1.6)
+    for b in range(1, 7):
+        f.text(ox - 12, oy + s * (b - 1) + 15, str(b), "end", 13)
+    for i, a in enumerate(mine):
+        f.text(ox + s * i + 10, oy + 6 * s + 13, str(a), size=13)

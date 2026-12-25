@@ -284,6 +284,33 @@ def place_cases():
         yield from ((m, T, g) for g in range(-20, 21) if g not in T)
 
 
+def euclid(s, row):
+    a, b, d, x0, y0 = (int(s[k].strip("()")) for k in ("a", "b", "d", "xs", "ys"))
+    n, x, y = row["answer"]
+    assert n == d == max(t for t in range(1, b + 1) if a % t == b % t == 0)
+    assert a * x + b * y == d and not any((d - a * u) % b == 0 for u in range(x)) and x >= 0
+    assert a * x0 + b * y0 == d and row["variant"] == ("shifted" if x0 < 0 else "direct")
+    assert (x, y) == ((x0 + b // d, y0 - a // d) if x0 < 0 else (x0, y0))
+    assert (s["ys"][0] == "(") == (y0 < 0) and (int(s["bb"]), int(s["aa"])) == (b // d, a // d)
+    lines = [tuple(map(int, re.fullmatch(r"(\d+) = (\d+) \\cdot (\d+) \+ (\d+)", t).groups())) for t in s["lines"].split(",\\; ")]
+    pair = (a, b)
+    for m, q, t, r in lines:
+        assert (m, t) == pair and m == q * t + r and 0 < r < t
+        pair = (t, r)
+    assert pair[0] % pair[1] == 0 and pair[1] == d and len(lines) in (2, 3)
+    return a, b
+
+
+def euclid_cases():
+    for a in range(30, 71):
+        for b in range(10, a):
+            m, n, k = a, b, 0
+            while n:
+                m, n, k = n, m % n, k + 1
+            if k in (3, 4) and 3 <= m <= 9:
+                yield a, b
+
+
 # ---------------------------------------------------------------- the files
 
 errors = []

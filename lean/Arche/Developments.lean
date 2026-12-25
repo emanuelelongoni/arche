@@ -1438,3 +1438,12 @@ import Arche.Developments.CoinsAndDebts.Claim7
 import Arche.Developments.CoinsAndDebts.Claim8
 import Arche.Developments.CoinsAndDebts.Claim9
 import Arche.Developments.CoinsAndDebts.Claim10
+import Arche.Developments.FadingWeights.Claim1
+import Arche.Developments.FadingWeights.Claim2
+import Arche.Developments.FadingWeights.Claim3
+import Arche.Developments.FadingWeights.Claim4
+import Arche.Developments.FadingWeights.Claim5
+import Arche.Developments.FadingWeights.Claim6
+import Arche.Developments.FadingWeights.Claim7
+import Arche.Developments.FadingWeights.Claim8
+import Arche.Developments.FadingWeights.Claim9

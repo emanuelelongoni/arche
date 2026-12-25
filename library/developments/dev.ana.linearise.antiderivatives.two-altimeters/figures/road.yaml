@@ -1,39 +1,45 @@
 # From the bound along a segment to the antiderivatives. Every strut is a true dependence.
 alt: >-
-  At the top stands the room that one value picks out one antiderivative. It rests on the room that derivative zero means constant on a connected set. This rests on the bound along a segment and on the ground room about connected sets. The bound along a segment rests on two ground rooms, the chain rule and the bound for the way by the speed.
-caption: 'The straight way turns a map between spaces into a motion in time. From there on it is the old theorem on speed. Only the step from ball to ball needs that $U$ is one piece.'
+  At the top stands the room that one value picks out at most one antiderivative. It rests on the room that derivative zero means constant on a connected set, and on the ground room that the derivative of a difference is the difference of the derivatives. This rests on the bound along a segment and on the ground room about connected sets. The bound along a segment rests on two other ground rooms, the chain rule and the bound for the way by the speed.
+caption: 'The straight way turns a map between spaces into a motion in time. From there on it is the old theorem on speed. Only the step from the balls to all of $U$ needs that $U$ is one piece.'
 height: {wide: 700, narrow: 780}
 ground: {wide: 552, narrow: 606}
 rooms:
   one:
-    text: 'One value picks out<br>one antiderivative'
-    wide: [56, 78, 32, 92]
-    narrow: [54, 82, 50, 104]
+    text: 'One value picks out<br>at most one<br>antiderivative'
+    wide: [44, 82, 32, 112]
+    narrow: [42, 90, 50, 126]
     tone: goal
   zero:
     text: 'Derivative zero<br>means constant'
-    wide: [56, 246, 30, 90]
-    narrow: [54, 268, 46, 102]
+    wide: [44, 252, 30, 90]
+    narrow: [42, 276, 46, 102]
   segment:
     text: 'The bound<br>along a segment'
-    wide: [36, 420, 30, 90]
-    narrow: [34, 458, 44, 102]
+    wide: [28, 420, 30, 90]
+    narrow: [28, 458, 44, 102]
   chain:
     text: 'The chain<br>rule'
-    wide: [18, 636, 24, 110]
-    narrow: [17, 706, 30, 130]
+    wide: [12, 636, 21, 110]
+    narrow: [12, 706, 22, 130]
     tone: ground
   speed:
     text: 'The speed<br>bounds the way'
-    wide: [50, 636, 26, 110]
-    narrow: [50, 706, 32, 130]
+    wide: [36, 636, 24, 110]
+    narrow: [36, 706, 24, 130]
     tone: ground
   connected:
     text: 'One piece'
-    wide: [83, 636, 24, 110]
-    narrow: [84, 706, 28, 130]
+    wide: [60, 636, 20, 110]
+    narrow: [60, 706, 21, 130]
+    tone: ground
+  minus:
+    text: 'The derivative<br>of a difference'
+    wide: [85, 636, 26, 110]
+    narrow: [86, 706, 25, 130]
     tone: ground
 struts:
+  - [minus, one, 12, 0]
   - [zero, one, 14, 0]
   - [segment, zero, 13, 0]
   - [connected, zero, 12, 0]

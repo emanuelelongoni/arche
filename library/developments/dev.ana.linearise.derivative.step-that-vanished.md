@@ -28,8 +28,6 @@ $$(A + H)^2 = A^2 + AH + HA + H^2 .$$
 
 [^order]: $AH$ and $HA$ are different in general. For numbers they are equal, and $AH + HA$ becomes the familiar $2AH$.
 
-[^left]: Suppose that $MH = SH + HS$ for all $H$. For $H = 1$ this gives $M = 2S$. But then no step except $0$ would vanish, for $2S$ is invertible.
-
 The first term is the old value. The last one is tiny: if one divides $H$ by a hundred, $H^2$ is divided by ten thousand. What remains is $AH + HA$. This is what happens to the step $H$.
 
 :::pause
@@ -39,6 +37,8 @@ $SH = \begin{pmatrix}p & q\\-r & -s\end{pmatrix}$ and $HS = \begin{pmatrix}p & -
 :::
 
 So no single number tells us what happens at $S$, and [no single matrix][^left] by which one could multiply $H$ on the left. The answer is a *rule* that takes each step to a step: $H \mapsto AH + HA$. This rule is linear in $H$. That is what takes the place of the slope.
+
+[^left]: Suppose that $MH = SH + HS$ for all $H$. For $H = 1$ this gives $M = 2S$. But then no step except $0$ would vanish, for $2S$ is invertible.
 
 :::atom ana.linearise.derivative | The derivative is a linear map
 Let $V$ and $W$ be normed spaces, both real or both complex. Let $f$ be a map to $W$ from [an open part][^open] $U$ of $V$, and let $a$ be a point of $U$. Then $f$ is *differentiable* at $a$ if there is a [bounded][^bounded] linear map $A : V \to W$ with
@@ -52,7 +52,7 @@ For the square of a matrix [this is satisfied][^matrixnorm]: $H \mapsto AH + HA$
 
 [^matrixnorm]: Take the norm of $A$ as a map, so that $\|AB\| \le \|A\|\,\|B\|$. Then $\|AH + HA\| \le 2\,\|A\|\,\|H\|$. Every other norm on the matrices gives the same derivatives, because the dimension is finite.
 
-[^bounded]: There is a number $C$ with $\|Ah\| \le C\,\|h\|$ for all $h$. The smallest such $C$ is the norm $\|A\|$. From a space of finite dimension every linear map is bounded.
+[^bounded]: There is a number $C \ge 0$ with $\|Ah\| \le C\,\|h\|$ for all $h$. The smallest such $C$ is the norm $\|A\|$. From a space of finite dimension every linear map is bounded.
 
 [^open]: A part $U$ of $V$ is *open* if around each of its points a whole ball belongs to $U$. So one may step from $a$ in all directions.
 
@@ -69,13 +69,13 @@ For the square of a matrix [this is satisfied][^matrixnorm]: $H \mapsto AH + HA$
 
 ## Is it enough to look along lines?
 
-A linear map is known if one knows what it does to each direction. So take a direction $v$ and go from $a$ to $a + tv$ with a small number $t$. Then $f(a + tv) - f(a) = t\,Df(a)v + r(tv)$. Divide by $t$. [The error disappears][^error], and
+A linear map is known if one knows what it does to each direction. So take a direction $v$ and go from $a$ to $a + tv$ with a small number $t$. Then $f(a + tv) - f(a) = t\,Df(a)v + r(tv)$. Divide by $t$, and let $t$ go to $0$:
 
 $$Df(a)v = \lim_{t \to 0}\frac{f(a + tv) - f(a)}t .$$
 
 [^error]: For $v \ne 0$ the length of $\frac{r(tv)}t$ is $\|v\| \cdot \frac{\|r(tv)\|}{\|tv\|}$, and this goes to $0$. For $v = 0$ both sides are $0$.
 
-This says two things. First, there is only one derivative, for the right side does not mention it. Second, one can find it with slopes of the old kind, along lines.
+[The error has disappeared][^error]. This says two things. First, there is only one derivative, for the right side does not mention it. Second, one can find it with slopes of the old kind, along lines.
 
 :::atom ana.linearise.false-directions | Do the lines decide?
 Let $f$ be a function on the plane with numbers as values, and let $A$ be a linear map from the plane to the numbers. Suppose that along every line through $0$ the slope is the right one: $\frac{f(tv) - f(0)}t \to Av$ as $t \to 0$, for every $v$. Then $f$ is differentiable at $0$, and $Df(0) = A$.
@@ -126,7 +126,7 @@ Let $f$ be differentiable at $a$, and let $g$ be differentiable at $f(a)$. Then 
 $$D(g \circ f)(a) = Dg(f(a)) \circ Df(a) .$$
 :::
 
-The derivative of a chain is the chain of the derivatives. It could not be simpler.
+The derivative of a chain is the chain of the derivatives, each taken at the point that one has reached. It could not be simpler.
 
 ## Products keep their order
 
@@ -143,7 +143,7 @@ $$Dp(a)h = \beta(Df(a)h,\ g(a)) + \beta(f(a),\ Dg(a)h) .$$
 :::pause
 Why? Expand $\beta(x + h, y + k)$, and use the chain rule.
 +++
-$\beta(x + h, y + k) = \beta(x, y) + \beta(h, y) + \beta(x, k) + \beta(h, k)$. Let $\|h\| + \|k\|$ be the length of the step $(h, k)$. The two middle terms are linear in it, and together at most $C\,(\|x\| + \|y\|)$ times as long. The last term has at most the length $C\,\|h\|\,\|k\| \le C\,(\|h\| + \|k\|)^2$, so it is small in comparison. So $\beta$ is differentiable. 
+$\beta(x + h, y + k) = \beta(x, y) + \beta(h, y) + \beta(x, k) + \beta(h, k)$. Let $\|h\| + \|k\|$ be the length of the step $(h, k)$. The two middle terms are linear in it, and together at most $C\,(\|x\| + \|y\|)$ times as long. The last term has at most the length $C\,\|h\|\,\|k\| \le C\,(\|h\| + \|k\|)^2$, so it is small in comparison. So $\beta$ is differentiable.
 
 Now use the chain rule for "first the pair $(f, g)$, then $\beta$". The pair has the derivative $h' \mapsto (Df(a)h', Dg(a)h')$, because the errors of $f$ and $g$ are both small in comparison with $h'$. So put in $x = f(a)$, $y = g(a)$, $h = Df(a)h'$ and $k = Dg(a)h'$.
 :::
@@ -162,7 +162,7 @@ $H\,A^{-1} + A \cdot Df(A)H = 0$, so $Df(A)H = -A^{-1}HA^{-1}$. For numbers this
 
 That it *is* differentiable [must be checked][^inverse], for we have only calculated what the derivative would have to be.
 
-[^inverse]: For small $H$ the matrix $A + H$ is invertible, too, and [the inverse is continuous](/atom/ana.contract.perturbation). Moreover $(A + H)^{-1} - A^{-1} + A^{-1}HA^{-1} = \bigl(A^{-1} - (A + H)^{-1}\bigr)HA^{-1}$, as one sees by multiplying with $A + H$ on the left. The bracket goes to $0$ with $H$. So the error is small in comparison with $\|H\|$. The same holds for [the inverse of a map](/atom/ana.linearise.eg-inverse).
+[^inverse]: For small $H$ the matrix $A + H$ is invertible, too, and [the inverse is continuous](/atom/ana.contract.perturbation). Moreover $(A + H)^{-1} - A^{-1} + A^{-1}HA^{-1} = \bigl(A^{-1} - (A + H)^{-1}\bigr)HA^{-1}$, as one sees by multiplying with $A + H$ on the left. The bracket goes to $0$ with $H$. So the error is small in comparison with $\|H\|$. The same holds for [bounded linear maps](/atom/ana.linearise.eg-inverse) of a complete normed space to itself that have a bounded inverse.
 
 ::drills rules
 
@@ -187,7 +187,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write lengths proof | The slope of a length
 1. Let $V \ne \{0\}$ be a real normed space. Show that $x \mapsto \|x\|$ is not differentiable at $0$.
 2. Let $V$ be the plane or the space with the usual length $|x| = \sqrt{\langle x, x\rangle}$. Find the derivative of $|x|$ at $a \ne 0$. Which steps does it take to $0$?
-3. Now measure the length of the point $(x, y)$ of the plane by $\max(|x|, |y|)$, the size of its largest coordinate. At which points is this differentiable?
+3. Now measure the length of the point $(x, y)$ of the plane by $\max(|x|, |y|)$, the larger of the sizes of its two coordinates. At which points is this differentiable?
 4. Compare the third part with a picture of all points of length $1$.
 +++ hint
 For the second part begin with $\langle x, x\rangle$ and the product rule. For the third part look at small steps from a point with $|x| = |y|$.
@@ -210,6 +210,6 @@ $(a - b)(a^{m - 1} + a^{m - 2}b + \dots + b^{m - 1}) = a^m - b^m$.
 +++
 1. Each of the $m$ factors has its turn. Formally: for $m = 1$ it is clear, and by the product rule for $X^m \cdot X$ the derivative of $X^{m + 1}$ is $\bigl(\sum_jA^jHA^{m - 1 - j}\bigr)A + A^mH$, which is the sum for $m + 1$.
 2. Multiplying by $A^j$ on the left multiplies row $i$ by $a_i^j$, and by $A^{m - 1 - j}$ on the right column $k$ by $a_k^{m - 1 - j}$. So the number is $\sum_ja_i^ja_k^{m - 1 - j}$. For $a_i = a_k$ it is $m\,a_i^{m - 1}$. For $a_i \ne a_k$ it is $\frac{a_i^m - a_k^m}{a_i - a_k}$.
-3. It is the slope of the chord between the points over $a_i$ and $a_k$, and for $a_i = a_k$ the slope at this point. So at a diagonal matrix the derivative multiplies each entry of $H$ by a number from a table: on the diagonal the slopes of the tangents at the points over $a_1, \dots, a_n$, and elsewhere the slopes of the chords between them.
+3. It is the slope of the chord between the points over $a_i$ and $a_k$, and for $a_i = a_k$ the slope at this point. So at a diagonal matrix the derivative multiplies each entry of $H$ by a number from a table. In row $i$ and column $k$ stands the slope of the chord between the points over $a_i$ and $a_k$, or, where $a_i = a_k$, the slope of the tangent there.
 4. For $m = 2$ the number is $a_i + a_k$. So some step vanishes exactly if $a_i + a_k = 0$ for some $i$ and $k$, where $i = k$ is allowed. For $S$ it is $1 + (-1) = 0$: the chord of the parabola between $1$ and $-1$ is level.
 :::

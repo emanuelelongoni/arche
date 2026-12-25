@@ -21,8 +21,8 @@ piles:
     - 17
     - -13
     explanation: 'The points have the distance $5$, so the values differ by at most $3 \cdot 5 = 15$. Both bounds are reached:
-      a function that rises, or falls, at the pace $3$ in the direction from $(0, 0)$ to $(3, 4)$ does it, for example $2
-      + 3 \cdot \frac{3x + 4y}5$.'
+      a function that rises, or falls, at the pace $3$ in the direction from $(0, 0)$ to $(3, 4)$ does it: $2 + 3 \cdot
+      \frac{3x + 4y}5$ for the largest value, and $2 - 3 \cdot \frac{3x + 4y}5$ for the smallest.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
@@ -50,10 +50,11 @@ piles:
     answer:
     - 0
     - 1
-    explanation: In a disc and in a half plane the segment between two points of the set lies in the set. In the third set
-      take for $f$ the angle, between $-\pi$ and $\pi$. Its derivative has the norm $\frac1r < 1$ at the distance $r$, but
-      on the two sides of the cut the angles differ by nearly $2\pi$. In the fourth set $f$ can be $0$ on one disc and $100$
-      on the other.
+    explanation: In a disc and in a half plane the segment between two points lies in the set, and along a segment in $U$
+      the value changes by at most its length times the bound for the derivative. In the third set take for $f$ the angle,
+      between $-\pi$ and $\pi$. Its derivative has the norm $\frac1r < 1$ at the distance $r$, but on the two sides of the
+      cut the angles differ by nearly $2\pi$, for points as close to each other as we like. In the fourth set let $f$ be
+      $0$ on one disc, and on the other a number larger than the distance between the two centres.
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
@@ -72,15 +73,15 @@ piles:
     form: numbers
     question: Someone knows the derivative of a function $f$ at every point of an open set $U$ and wants to know $f$ itself.
       At how many well-chosen points must they learn the value of $f$, at least? First let $U$ be all real numbers except
-      $1$, $2$ and $3$. Then let $U$ be the plane without the two circles of radius $1$ and $2$ around $0$.
+      $1$, $2$ and $3$. Then let $U$ be all points of the plane whose distance from $0$ is neither $1$ nor $2$.
     rows:
     - line without three points
-    - plane without two circles
+    - plane without two circle lines
     answer:
     - 4
     - 3
     explanation: 'One value for each piece is necessary, and it is enough. The line without three points has four pieces.
-      The plane without the two circles has three: the inner disc, the ring between the circles, and everything outside.'
+      The plane without the two circle lines has three: the inner disc, the ring between the circles, and everything outside.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/TwoAltimeters.lean
@@ -108,9 +109,9 @@ piles:
 - name: origin
   title: What does not depend on the choice
   show: 3
-  place: after "one should ask whether different ways give the same."
+  place: after "one should ask whether different routes give the same difference."
   note: '*Shift all values by the same amount.* What stays the same belongs to the derivative alone. What changes needs
-    an origin. And before you look for an antiderivative in the plane, go to one point on two ways.'
+    an origin. And before you look for an antiderivative in the plane, go to one point by two routes.'
   items:
   - id: dev.ana.linearise.antiderivatives.two-altimeters/same-for-all
     marks: {purpose: see-what-is-free-of-the-choice, capability: recognise, about: [ana.linearise.antiderivatives], needs: [],
@@ -173,15 +174,15 @@ piles:
     - $2yh + xk$
     notes:
     - ''
-    - Go to $(1, 1)$ on two ways.
+    - Go from $(0, 0)$ to $(1, 1)$ by two routes.
     - ''
-    - Go to $(1, 1)$ on two ways.
+    - Go from $(0, 0)$ to $(1, 1)$ by two routes.
     answer:
     - 0
     - 2
     explanation: $xy$ has the first derivative, and $\frac12x^2 + \frac12y^2$ the third. For the others go from $(0, 0)$
       to $(1, 1)$, first to the right and then up, or first up and then to the right. For $yh$ one gains $0$ on the first
-      way and $1$ on the second. For $2yh + xk$ one gains $1$ and $2$. A function has only one difference $f(1, 1) - f(0,
+      route and $1$ on the second. For $2yh + xk$ one gains $1$ and $2$. A function has only one difference $f(1, 1) - f(0,
       0)$.
     lean:
       status: open

@@ -79,8 +79,9 @@
   place: Problem 'Two ways to compare powers'
   claim: >
     For square matrices with |A|, |B| <= r in a norm with |XY| <= |X||Y|, and m >= 1: |A^m - B^m| <= m r^(m-1) |A - B|,
-    with the identity A^m - B^m = sum over j < m of A^(m-1-j) (A - B) B^j. The factor cannot be made smaller for all such
-    A and B: for numbers (r^m - (r - s)^m)/s -> m r^(m-1) as s -> 0, s > 0.
+    with the identity A^m - B^m = sum over j < m of A^(m-1-j) (A - B) B^j. For r > 0, and for numbers or matrices in a norm
+    with |1| = 1, the factor cannot be made smaller for all such A and B: for numbers (r^m - (r - s)^m)/s -> m r^(m-1) as
+    s -> 0, s > 0.
   lean:
     path: lean/Arche/Developments/TwoAltimeters/Claim8.lean
     declaration: Arche.Developments.TwoAltimeters.Claim8.certificate

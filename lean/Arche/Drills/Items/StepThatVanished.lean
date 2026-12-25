@@ -324,62 +324,53 @@ theorem through_two_machines :
       (4 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ - ContinuousLinearMap.snd ℝ ℝ ℝ
     exact ⟨L, L, L.hasFDerivAt, fun h k => by simp [L]⟩
 
-/-- Drill `dev.ana.linearise.derivative.step-that-vanished/the-cube`, for every size `n ≥ 2` and every
-norm. The map `H ↦ A²H + AHA + HA²` is the derivative of the cube at every `A` (option 2), and each of
-the other three maps fails to be the derivative at some `A`. Then the expansion of `(A + H)³`, sorted
-by the number of factors `H`; the case that `A` and `H` commute; and the example of the explanation,
-with two rows and filled up with zeros. -/
+/-- Drill `dev.ana.linearise.derivative.step-that-vanished/the-cube`. For every norm: the derivative of
+`X ↦ X³` at every `B` takes `K` to `KBB + BKB + BBK`, and any derivative at the given `A` takes the
+given `H` to the matrix with the rows `(0, 7)` and `(7, 0)`. Then the three products in the explanation,
+the expansion of `(B + K)³`, sorted by the number of factors `K`, and that `3A²H` has the rows `(0, 3)`
+and `(12, 0)`, so that it is not the answer. -/
 theorem the_cube {𝕜 : Type*} [RCLike 𝕜] :
-    (∀ (n : ℕ), 2 ≤ n → ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-      (e : E ≃ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜),
-      (¬ ∀ A, IsDerivative e (fun X => X ^ 3) A (fun H => (3 : 𝕜) • (A ^ 2 * H))) ∧
-      (¬ ∀ A, IsDerivative e (fun X => X ^ 3) A (fun H => (3 : 𝕜) • (H * A ^ 2))) ∧
-      (∀ A, IsDerivative e (fun X => X ^ 3) A (fun H => A ^ 2 * H + A * H * A + H * A ^ 2)) ∧
-      (¬ ∀ A, IsDerivative e (fun X => X ^ 3) A (fun H => A ^ 2 * H + H * A ^ 2))) ∧
-    (∀ (n : ℕ) (A H : Matrix (Fin n) (Fin n) 𝕜),
-      (A + H) ^ 3 = A ^ 3 + (H * A * A + A * H * A + A * A * H) +
-        (H * H * A + H * A * H + A * H * H) + H ^ 3 ∧
-      (A * H = H * A → A ^ 2 * H + A * H * A + H * A ^ 2 = (3 : 𝕜) • (A ^ 2 * H))) ∧
-    (let A : Matrix (Fin 2) (Fin 2) 𝕜 := !![1, 0; 0, 0]
-     let H : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 1; 0, 0]
-     A ^ 2 * H + A * H * A + H * A ^ 2 = H ∧ (3 : 𝕜) • (A ^ 2 * H) = (3 : 𝕜) • H ∧
-       (3 : 𝕜) • (H * A ^ 2) = 0 ∧ (3 : 𝕜) • H ≠ H ∧ H ≠ 0) ∧
-    (∀ (n : ℕ) (i j : Fin n), i ≠ j →
-      let A : Matrix (Fin n) (Fin n) 𝕜 := Matrix.single i i 1
-      let H : Matrix (Fin n) (Fin n) 𝕜 := Matrix.single i j 1
-      A ^ 2 * H + A * H * A + H * A ^ 2 = H ∧ (3 : 𝕜) • (A ^ 2 * H) = (3 : 𝕜) • H ∧
-        (3 : 𝕜) • (H * A ^ 2) = 0 ∧ (3 : 𝕜) • H ≠ H ∧ H ≠ 0) := by
-  have big (n : ℕ) (i j : Fin n) (hij : i ≠ j) :
-      let A : Matrix (Fin n) (Fin n) 𝕜 := Matrix.single i i 1
-      let H : Matrix (Fin n) (Fin n) 𝕜 := Matrix.single i j 1
-      A ^ 2 * H + A * H * A + H * A ^ 2 = H ∧ (3 : 𝕜) • (A ^ 2 * H) = (3 : 𝕜) • H ∧
-        (3 : 𝕜) • (H * A ^ 2) = 0 ∧ (3 : 𝕜) • H ≠ H ∧ H ≠ 0 := by
-    intro A H
-    have hA : A ^ 2 = A := by simp [A, pow_two]
-    have hAH : A * H = H := by simp [A, H]
-    have hHA : H * A = 0 := by simp [A, H, hij.symm]
-    refine ⟨by rw [hA, hAH, hHA]; simp, by rw [hA, hAH], by rw [hA, hHA, smul_zero],
-      fun h => ?_, fun h => ?_⟩
-    · simpa [H] using congrFun (congrFun h i) j
-    · simpa [H] using congrFun (congrFun h i) j
-  have two : (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) 𝕜) = Matrix.single 0 0 1 ∧
-      (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) 𝕜) = Matrix.single 0 1 1 := by
-    constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp
-  refine ⟨fun n hn E _ _ e => ?_, fun n A H => ⟨by noncomm_ring, fun h => ?_⟩, ?_, big⟩
-  · have cube := isDerivative_cube e
-    obtain ⟨h1, h2, h3, h4, h5⟩ := big n ⟨0, by omega⟩ ⟨1, by omega⟩ (by simp)
-    refine ⟨fun h => ?_, fun h => ?_, cube, fun h => ?_⟩
-    · exact h4 (h2.symm.trans ((congrFun ((h _).unique (cube _)) _).trans h1))
-    · exact h5 (h1.symm.trans ((congrFun ((cube _).unique (h _)) _).trans h3))
-    · have := congrFun (congrFun (congrFun ((h 1).unique (cube 1)) 1) ⟨0, by omega⟩) ⟨0, by omega⟩
-      simp only [one_pow, mul_one, Matrix.add_apply, Matrix.one_apply_eq] at this
-      norm_num at this
-  · have h1 : A * H * A = A ^ 2 * H := by rw [mul_assoc, ← h, pow_two, mul_assoc]
-    have h2 : H * A ^ 2 = A ^ 2 * H := by rw [pow_two, ← mul_assoc, ← h, h1, pow_two]
-    rw [h1, h2]
-    module
-  · rw [two.1, two.2]
-    exact big 2 0 1 (by simp)
+    let A : Matrix (Fin 2) (Fin 2) 𝕜 := !![1, 0; 0, 2]
+    let H : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 1; 1, 0]
+    (∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+      (e : E ≃ₗ[𝕜] Matrix (Fin 2) (Fin 2) 𝕜),
+      (∀ B, IsDerivative e (fun X => X ^ 3) B (fun K => K * B * B + B * K * B + B * B * K)) ∧
+      ∀ D, IsDerivative e (fun X => X ^ 3) A D → D H = !![0, 7; 7, 0]) ∧
+    (∀ B K : Matrix (Fin 2) (Fin 2) 𝕜,
+      (B + K) ^ 3 = B ^ 3 + (K * B * B + B * K * B + B * B * K) +
+        (K * K * B + K * B * K + B * K * K) + K ^ 3) ∧
+    H * A * A = !![0, 4; 1, 0] ∧ A * H * A = !![0, 2; 2, 0] ∧ A * A * H = !![0, 1; 4, 0] ∧
+    (3 : 𝕜) • (A ^ 2 * H) = !![0, 3; 12, 0] ∧
+    (!![0, 7; 7, 0] : Matrix (Fin 2) (Fin 2) 𝕜) ≠ (3 : 𝕜) • (A ^ 2 * H) := by
+  intro A H
+  have h1 : H * A * A = !![0, 4; 1, 0] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A, H]
+  have h2 : A * H * A = !![0, 2; 2, 0] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A, H]
+  have h3 : A * A * H = !![0, 1; 4, 0] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A, H]
+  have h4 : (3 : 𝕜) • (A ^ 2 * H) = !![0, 3; 12, 0] := by
+    rw [pow_two, h3]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num
+  have sort (B : Matrix (Fin 2) (Fin 2) 𝕜) :
+      (fun K => B ^ 2 * K + B * K * B + K * B ^ 2) =
+        fun K => K * B * B + B * K * B + B * B * K := by
+    funext K
+    noncomm_ring
+  refine ⟨fun E _ _ e => ⟨fun B => sort B ▸ isDerivative_cube e B, fun D hD => ?_⟩,
+    fun B K => by noncomm_ring, h1, h2, h3, h4, fun h => ?_⟩
+  · rw [hD.unique (isDerivative_cube e A), sort A]
+    change H * A * A + A * H * A + A * A * H = _
+    rw [h1, h2, h3]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num
+  · rw [h4] at h
+    have := congrFun (congrFun h 0) 1
+    norm_num at this
 
 /-- Drill `dev.ana.linearise.derivative.step-that-vanished/the-inverse`. For every norm: at every
 invertible `B` the derivative of the inverse takes `K` to `-B⁻¹KB⁻¹`, and any derivative at the given

@@ -1,0 +1,38 @@
+id: logic.finite.eg-six-permutations
+kind: example
+cluster: logic-finite
+status: draft
+title: The digits zero and one permute three remainders
+gist: What words do to the three states of the automaton for divisibility by three is the full group of permutations.
+body: |-
+  Let $D$ be the set of the binary words whose number is divisible by $3$, with the automaton $x\cdot0=2x$, $x\cdot1=2x+1$ on the remainders $0,1,2$ [[logic.finite.eg-divisible-by-three]].
+
+  *It is the smallest one*
+
+  From the state $x$ the word $w$ leads to $2^{|w|}x+[w]$. The empty word leads to $0$ only from $0$, the word $1$ only from $1$, and the word $01$ only from $2$, since $4\cdot2+1=9$. So the three states have different futures.
+
+  *Six maps*
+
+  The letter $0$ exchanges $1$ and $2$ and keeps $0$. The letter $1$ exchanges $0$ and $1$ and keeps $2$. Every permutation of three things is a product of these two exchanges. So the monoid $S(D)$ of [[logic.finite.syntactic]] is the group of all six permutations of $\{0,1,2\}$.
+
+  *Two names of the number one*
+
+  The words $1$ and $01$ stand for the same number and lead from $0$ to the same state. But $1$ exchanges two states, and $01$ sends $0$ to $1$, $1$ to $2$ and $2$ to $0$. So they are different elements of $S(D)$, and there must be a surrounding that tells them apart. Put $1$ in front. Then $11$ is $3$, which is in $D$, and $101$ is $5$, which is not.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.finite.eg-divisible-by-three
+  capability: apply
+  reason: It gives the automaton and its two maps.
+- atom: logic.finite.syntactic
+  capability: apply
+  reason: The maps of the smallest automaton form the smallest monoid.
+parts:
+- id: it-is-the-smallest-one
+  title: It is the smallest one
+- id: six-maps
+  title: Six maps
+- id: two-names-of-the-number-one
+  title: Two names of the number one

@@ -1,0 +1,40 @@
+id: logic.finite.eg-divisible-by-three
+kind: example
+cluster: logic-finite
+status: draft
+title: Three states know whether three divides
+gist: Reading binary digits from the left, one has to remember only the remainder so far.
+body: |-
+  For a word $u$ with the letters $0$ and $1$ let $[u]$ be the number with this binary form, where zeros in front are allowed and $[\varepsilon]=0$. Let $D$ be the set of all words $u$ with $3\mid[u]$.
+
+  *The automaton*
+
+  If one more digit $a$ is read, the number $[u]$ becomes $[ua]=2[u]+a$. So the remainder of $[ua]$ modulo $3$ is determined by the remainder of $[u]$ and by $a$. The automaton has the states $0,1,2$, the initial state $0$, the only accepting state $0$, and
+  $$x\cdot0=2x,\qquad x\cdot1=2x+1$$
+  modulo $3$. So $0$ goes to $0$ and $1$, state $1$ goes to $2$ and $0$, and state $2$ goes to $1$ and $2$, for the letters $0$ and $1$. After reading $u$ the state is the remainder of $[u]$, and the automaton accepts exactly $D$. For example $10101$ leads through $1,2,2,1,0$, and indeed $[10101]=21$.
+
+  *Two questions at the same time*
+
+  To find out whether $3$ and $5$ both divide the number, let the automaton for $3$ and the one for $5$ run side by side. The states are the $15$ pairs of remainders. The word is accepted if both remainders are $0$.
+
+  *The last digits are not enough*
+
+  For $k\ge0$ take a word $w$ of length $k$. The words $0w$ and $1w$ have the same last $k$ digits, and $[1w]-[0w]=2^k$ is not divisible by $3$. So at most one of them is in $D$. For some $w$ exactly one is, for example for $w=0\cdots0$. So no fixed number of last digits decides.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: recognise
+  reason: The three remainders are the states of a deterministic automaton.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The new remainder depends only on the old one.
+parts:
+- id: the-automaton
+  title: The automaton
+- id: two-questions-at-the-same-time
+  title: Two questions at the same time
+- id: the-last-digits-are-not-enough
+  title: The last digits are not enough

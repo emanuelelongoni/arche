@@ -1,0 +1,43 @@
+id: x.logic.finite.which-regular.solution
+kind: solution
+cluster: logic-finite
+status: draft
+title: One of the two counts is always nearly known
+gist: The changes from one letter to the other alternate, so there is nothing to count.
+body: |-
+  *The answer*
+
+  Only (b).
+
+  *The argument*
+
+  *Step 1.* The set $P$ of the words that are the same when read backwards is not regular. For $m,n\ge0$ the word $0^n1\,0^m$ is in $P$ if and only if $m=n$. So $0^n$ is in $(0^n1)^{-1}P$ and in none of the languages $(0^m1)^{-1}P$ with $m\ne n$. So there are infinitely many futures. Use [[logic.automata.myhill-nerode]].
+
+  *Step 2.* A word that is not empty has as many places $01$ as places $10$ if and only if its first and its last letter are equal. The letter changes from $0$ to $1$ at a place $01$ and from $1$ to $0$ at a place $10$. The two kinds of changes alternate, since after a change to $1$ the next change can only be one to $0$. So the numbers are equal if the word ends with the letter with which it began, and otherwise they differ by $1$. An automaton remembers the first letter and the last letter read. It has five states, one for $\varepsilon$ and one for each pair of letters. The empty word is accepted, and so are the pairs of equal letters.
+
+  *Step 3.* The set $E$ of the words with as many $0$ as $1$ is not regular. The word $1^m$ is in $(0^n)^{-1}E$ if and only if $m=n$. So again there are infinitely many futures. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.finite.which-regular
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Infinitely many futures show that a language is not regular.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $P$ of the words that are the same when read backwards is not regular.
+  title: Words read backwards
+- id: s2
+  output: A word that is not empty has as many places $01$ as places $10$ if and only if its first and its last
+    letter are equal.
+  title: Changes alternate
+- id: s3
+  output: The set $E$ of the words with as many $0$ as $1$ is not regular.
+  title: As many of both

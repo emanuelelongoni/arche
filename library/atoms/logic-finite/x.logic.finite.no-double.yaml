@@ -1,0 +1,26 @@
+id: x.logic.finite.no-double
+kind: problem
+cluster: logic-finite
+status: draft
+title: Words without two neighbours of one kind
+gist: Describe a language in three ways, by an automaton, by an expression and by the number of its words.
+body: |-
+  Let $L$ be the set of all words over $\{a,b\}$ in which $aa$ does not occur.
+
+  (a) Find the smallest deterministic automaton for $L$.
+
+  (b) Build $L$ from $\{a\}$, $\{b\}$ and $\{\varepsilon\}$ with unions, products and the star.
+
+  (c) Let $c_n$ be the number of the words of length $n$ in $L$. Show that $c_{n+2}=c_{n+1}+c_n$, and calculate $c_{10}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: logic.automata.kleene
+  capability: apply
+- atom: logic.automata.myhill-nerode
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

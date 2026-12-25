@@ -1,0 +1,49 @@
+id: x.logic.finite.one-letter.solution
+kind: solution
+cluster: logic-finite
+status: draft
+title: A tail that leads into a ring
+gist: With one letter there is only one way to go on, so the states form a row that ends in a circle.
+body: |-
+  *The answer*
+
+  (a) The states that are reached form a tail and a ring. (b) $31$.
+
+  *The argument*
+
+  *Step 1.* If a deterministic automaton accepts $L_S$, then $S$ is eventually periodic. Let $q_n=i\cdot a^n$. There are only finitely many states, so $q_N=q_{N+d}$ for some $N\ge0$ and $d\ge1$. Since $q_{n+1}=q_n\cdot a$, it follows that $q_n=q_{n+d}$ for all $n\ge N$. And $n\in S$ if and only if $q_n$ is accepting.
+
+  *Step 2.* If $S$ is eventually periodic with $N$ and $d$, then an automaton with $N+d$ states accepts $L_S$. Take the states $0,1,\ldots,N+d-1$, the initial state $0$, arrows from each $j$ to $j+1$, and from $N+d-1$ to $N$. Let $j$ be accepting if $j\in S$. The word $a^n$ leads to $n$ if $n<N+d$, and otherwise to the $j$ with $N\le j<N+d$ for which $n-j$ is a multiple of $d$. In both cases the state is accepting if and only if $n\in S$. This proves (a).
+
+  *Step 3.* For the set $S$ in (b) there are exactly $31$ languages $(a^n)^{-1}L_S$. The word $a^k$ is in $(a^n)^{-1}L_S$ if and only if $n+k\in S$. For $n\ge30$ these languages all contain every word. Let $0\le n<m\le30$ and $k=29-n$. Then $n+k=29\notin S$, but $m+k\ge30$ is in $S$. So the languages for $n=0,\ldots,30$ are all different. That $29\notin S$ is given. One can check it by subtracting $0$ or $15$ from $29$. The numbers $29$ and $14$ would have to be of the form $6x+10y$. The first is odd. For $14$ one tries $y=0$ and $y=1$, and $14$ and $4$ are not multiples of $6$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.finite.one-letter
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: Each state has exactly one arrow out of it.
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: The number of states is the number of futures.
+relations:
+- relation: same-idea-as
+  target: logic.machines.one-register
+  reason: A machine with one register recognises exactly the same sets of numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a deterministic automaton accepts $L_S$, then $S$ is eventually periodic.
+  title: From an automaton to a period
+- id: s2
+  output: If $S$ is eventually periodic with $N$ and $d$, then an automaton with $N+d$ states accepts $L_S$.
+  title: From a period to an automaton
+- id: s3
+  output: For the set $S$ in (b) there are exactly $31$ languages $(a^n)^{-1}L_S$.
+  title: Counting futures

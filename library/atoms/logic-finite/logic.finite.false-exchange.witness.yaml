@@ -1,0 +1,28 @@
+id: logic.finite.false-exchange.witness
+kind: witness
+cluster: logic-finite
+status: draft
+title: One path says yes and another says no
+gist: A word with a good path and a bad path is accepted before and after the exchange.
+body: |-
+  Let the alphabet be $\{a\}$. The automaton has the states $p$ and $q$, the only initial state $p$, the arrows $p\xrightarrow{a}p$ and $p\xrightarrow{a}q$, and the only accepting state $q$. It accepts all words $a^n$ with $n\ge1$. After the exchange $p$ is the only accepting state. The new automaton accepts all words $a^n$ with $n\ge0$. But the complement of the first language contains only $\varepsilon$.
+
+  *What is true*
+
+  A word is accepted if some path is good. It is not accepted if all paths are bad, and the exchange turns this into the question whether some path is bad. In a deterministic automaton there is only one path from the initial state for each word, and there the exchange is right [[logic.automata.closure]]. So one first removes the guessing [[logic.automata.determinise]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.finite.false-exchange
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: Acceptance asks for one path only.
+relations:
+- relation: contrasts-with
+  target: logic.automata.closure
+  reason: There the exchange is made in a deterministic automaton.
+parts:
+- id: what-is-true
+  title: What is true

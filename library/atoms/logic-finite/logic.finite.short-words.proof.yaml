@@ -1,0 +1,45 @@
+id: logic.finite.short-words.proof
+kind: proof
+cluster: logic-finite
+status: draft
+title: Cut out loops
+gist: A long accepted word becomes a shorter one if a loop is left out, and the loops are short.
+body: |-
+  *The argument*
+
+  *Step 1.* If $L$ is not empty, a shortest word in $L$ has length less than $n$. If $w\in L$ and $|w|\ge n$, then by [[logic.automata.pumping]] $w=xyz$ with $y\ne\varepsilon$ and $xz\in L$. So $w$ is not a shortest word. This proves (a), since the other direction is clear.
+
+  *Step 2.* If $L$ contains a word $w$ with $|w|\ge n$, then $L$ is infinite. By [[logic.automata.pumping]] all $xy^kz$ are in $L$, and they have different lengths.
+
+  *Step 3.* If $L$ is infinite, it contains a word $w$ with $n\le|w|<2n$. There are only finitely many words of length less than $n$, because the alphabet is finite. So $L$ contains words of length at least $n$. Let $w$ be a shortest one of these. Suppose that $|w|\ge2n$. By [[logic.automata.pumping]] $w=xyz$ with $1\le|y|\le|xy|\le n$ and $xz\in L$. Then $n\le|xz|<|w|$, which contradicts the choice of $w$. With Step 2 this proves (b). $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.finite.short-words
+requires:
+- atom: logic.automata.pumping
+  capability: apply
+  reason: It gives a loop of length at most n that can be left out or repeated.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L$ is not empty, a shortest word in $L$ has length less than $n$.
+  title: Not empty
+- id: s2
+  output: If $L$ contains a word $w$ with $|w|\ge n$, then $L$ is infinite.
+  title: From a word in the range to infinitely many
+- id: s3
+  output: If $L$ is infinite, it contains a word $w$ with $n\le|w|<2n$.
+  title: From infinitely many to a word in the range
+hypotheses:
+- hypothesis: The automaton has n states
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The alphabet is finite
+  used_in:
+  - s3

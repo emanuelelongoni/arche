@@ -1,0 +1,27 @@
+id: logic.finite.false-interchange.witness
+kind: witness
+cluster: logic-finite
+status: draft
+title: One digit in front changes everything
+gist: Two names of the number one are no longer equal when something stands before them.
+body: |-
+  Let $L=D$ be the set of the binary words whose number is divisible by $3$. In the smallest automaton $1$ and $01$ lead from the initial state $0$ to the state $1$. Take $x=1$ and $y=\varepsilon$. The word $11$ has the number $3$ and is in $D$. The word $101$ has the number $5$ and is not in $D$.
+
+  *What is true*
+
+  The two words may be exchanged at the beginning of a word: $uy\in L$ if and only if $vy\in L$. They may be exchanged everywhere if and only if they do the same to all states of the smallest automaton, and not only to the initial one [[logic.finite.syntactic]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.finite.false-interchange
+requires:
+- atom: logic.finite.eg-six-permutations
+  capability: apply
+  reason: It gives the two words and the automaton.
+- atom: logic.finite.syntactic
+  capability: read
+  reason: Know the relation that does allow the exchange.
+parts:
+- id: what-is-true
+  title: What is true

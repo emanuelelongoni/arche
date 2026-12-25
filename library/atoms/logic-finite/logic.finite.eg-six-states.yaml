@@ -1,0 +1,40 @@
+id: logic.finite.eg-six-states
+kind: example
+cluster: logic-finite
+status: draft
+title: Six states, all of them used, three too many
+gist: Reading the same numbers from the other end one naturally remembers more than is needed.
+body: |-
+  Let $D$ be the set of the words $u$ over $\{0,1\}$ with $3\mid[u]$, as in [[logic.finite.eg-divisible-by-three]]. Now let the units come first. For $u=a_0a_1\cdots a_{n-1}$ let
+  $$\langle u\rangle=a_0+2a_1+\cdots+2^{n-1}a_{n-1}.$$
+
+  *Six states*
+
+  A reader remembers the remainder $r$ of the sum so far and the remainder $e$ of the weight of the next digit, where $e$ is $1$ or $2$. The states are the six pairs $(r,e)$. The initial state is $(0,1)$. The letter $a$ leads from $(r,e)$ to $(r+ea,2e)$ modulo $3$. The states with $r=0$ are accepting. So $u$ is accepted if and only if $3\mid\langle u\rangle$. All six states are reached:
+  $$(0,1)\xrightarrow{0}(0,2)\xrightarrow{1}(2,1)\xrightarrow{0}(2,2),\qquad(0,1)\xrightarrow{1}(1,2)\xrightarrow{0}(1,1).$$
+
+  *The language is again $D$*
+
+  Modulo $3$ we have $2\cdot2=1$, so $2^{-j}=2^j$. The digit $a_j$ has the weight $2^{n-1-j}=2^{n-1}2^j$ in $[u]$. So $[u]=2^{n-1}\langle u\rangle$ modulo $3$ for $n\ge1$, and both are divisible by $3$ or neither is.
+
+  *Three are enough*
+
+  A word $w$ leads from $(r,e)$ to an accepting state if and only if $r+e\langle w\rangle=0$. Since $e\cdot e=1$, this means $\langle w\rangle=-re$. The number $\langle w\rangle$ takes all three remainders. So two states $(r,e)$ and $(r',e')$ have the same future if and only if $re=r'e'$. The pairs $(0,1),(0,2)$, the pairs $(1,1),(2,2)$ and the pairs $(1,2),(2,1)$ can each be put together. This gives an automaton with three states.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.finite.eg-divisible-by-three
+  capability: apply
+  reason: The language is the one treated there.
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: States with the same future can be put together.
+parts:
+- id: six-states
+  title: Six states
+- id: the-language-is-again-d
+  title: The language is again $D$
+- id: three-are-enough
+  title: Three are enough

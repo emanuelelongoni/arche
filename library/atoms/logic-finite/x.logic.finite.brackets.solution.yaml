@@ -1,0 +1,45 @@
+id: x.logic.finite.brackets.solution
+kind: solution
+cluster: logic-finite
+status: draft
+title: The first return to the ground
+gist: Cut a balanced word where its height is zero for the first time again; and remember only the height.
+body: |-
+  *The answer*
+
+  (a) Cut at the first return to the height $0$. (b) The states are the heights $0,\ldots,d$ and one state for words that are lost.
+
+  *The argument*
+
+  *Step 1.* The grammar with the rules $S\to aSbS$ and $S\to\varepsilon$ gives exactly the balanced words. If $u$ and $v$ are balanced, then so is $aubv$. So by induction on the number of steps every derived word is balanced. Conversely let $w$ be balanced, and suppose that all shorter balanced words can be derived. If $w=\varepsilon$, use the second rule. Otherwise $w$ begins with $a$. Follow the heights of the beginnings to the first place after the start where the height is $0$. There a letter $b$ has just been read. So $w=aubv$, where the beginnings of $u$ have at least the height $1$ in $w$ after the first letter, that is, at least $0$ in $u$. So $u$ is balanced, and $v$ is balanced as well. Both can be derived, and so can $w$.
+
+  *Step 2.* The language $B$ is not regular. For $m,n\ge0$ the word $b^m$ is in $(a^n)^{-1}B$ if and only if $m=n$. So the futures $(a^n)^{-1}B$ are all different. Use [[logic.automata.myhill-nerode]].
+
+  *Step 3.* The language $B_d$ has exactly $d+2$ futures. If a beginning of $u$ has a negative height or a height greater than $d$, then $u^{-1}B_d$ is empty. Otherwise the future depends only on the height $h$ of $u$, with $0\le h\le d$, since all later heights are determined by $h$ and the letters that follow. The word $b^h$ is in the future for the height $h$ and in no other. So these $d+1$ futures are different from one another and not empty. All occur, for the words $a^h$ and for the word $b$. By [[logic.automata.myhill-nerode]] $B_d$ is regular and the smallest automaton has $d+2$ states. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.finite.brackets
+requires:
+- atom: logic.automata.grammar
+  capability: apply
+  reason: A word is derived by replacing variables, and pieces can be derived separately.
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Futures are counted, infinitely many for the first language and finitely many for the second.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The grammar with the rules $S\to aSbS$ and $S\to\varepsilon$ gives exactly the balanced words.
+  title: The grammar
+- id: s2
+  output: The language $B$ is not regular.
+  title: Not regular
+- id: s3
+  output: The language $B_d$ has exactly $d+2$ futures.
+  title: Bounded height

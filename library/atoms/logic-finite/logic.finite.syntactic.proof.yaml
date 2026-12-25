@@ -1,0 +1,60 @@
+id: logic.finite.syntactic.proof
+kind: proof
+cluster: logic-finite
+status: draft
+title: Compare what words do in every surrounding
+gist: The relation is made so that it survives multiplication, and every monoid that recognises the language has
+  to respect it.
+body: |-
+  *The argument*
+
+  *Step 1.* The relation $\equiv$ is an equivalence relation, it respects multiplication, and $L$ is a union of classes. That it is an equivalence relation is clear from the definition. Let $u\equiv v$ and $u'\equiv v'$. Then $xuu'y\in L$ if and only if $xvu'y\in L$, with $u'y$ in the place of $y$. And $xvu'y\in L$ if and only if $xvv'y\in L$, with $xv$ in the place of $x$. So $uu'\equiv vv'$. The product of classes is therefore well defined, and it inherits the associative law and the neutral element from $\Sigma^*$. With $x=y=\varepsilon$ we see that $u\equiv v$ and $u\in L$ imply $v\in L$. This is (a).
+
+  *Step 2.* If $L=h^{-1}(P)$ and $h(u)=h(v)$, then $u\equiv v$. For all $x,y$ we have $h(xuy)=h(x)h(u)h(y)=h(x)h(v)h(y)=h(xvy)$. So both words are in $L$ or neither is. Hence the rule $h(u)\mapsto$ class of $u$ is well defined. It is surjective and respects products. This is (b).
+
+  *Step 3.* If $L$ is regular, then $u\equiv v$ if and only if $q\cdot u=q\cdot v$ for all states $q$ of the smallest automaton for $L$. By [[logic.automata.myhill-nerode]] the states of the smallest automaton are the languages $x^{-1}L$ with $x\in\Sigma^*$, and $x^{-1}L\cdot u=(xu)^{-1}L$. So $q\cdot u=q\cdot v$ for all $q$ means $(xu)^{-1}L=(xv)^{-1}L$ for all $x$. This says that $xuy\in L$ if and only if $xvy\in L$, for all $x$ and $y$.
+
+  *Step 4.* $L$ is regular if and only if $S(L)$ is finite, and then $S(L)$ is the monoid of the maps $q\mapsto q\cdot u$. If $L$ is regular, then by Step 3 the class of $u$ and the map $q\mapsto q\cdot u$ determine each other. Products correspond to products, since $q\cdot(uu')=(q\cdot u)\cdot u'$. There are only finitely many maps from a finite set to itself, so $S(L)$ is finite. Conversely let $S(L)$ be finite. The map that sends a word to its class is a homomorphism, and by Step 1 $L$ is the inverse image of a set of classes. So $L$ is regular by [[logic.automata.monoid]]. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.finite.syntactic
+requires:
+- atom: logic.automata.monoid
+  capability: apply
+  reason: A language that a finite monoid recognises is regular.
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: The states of the smallest automaton are the futures of words.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation $\equiv$ is an equivalence relation, it respects multiplication, and $L$ is a union of classes.
+  title: The classes can be multiplied
+- id: s2
+  output: If $L=h^{-1}(P)$ and $h(u)=h(v)$, then $u\equiv v$.
+  title: Every other monoid is at least as fine
+- id: s3
+  output: If $L$ is regular, then $u\equiv v$ if and only if $q\cdot u=q\cdot v$ for all states $q$ of the smallest
+    automaton for $L$.
+  title: The maps of the smallest automaton
+  after:
+  - s1
+- id: s4
+  output: $L$ is regular if and only if $S(L)$ is finite, and then $S(L)$ is the monoid of the maps $q\mapsto q\cdot
+    u$.
+  title: Regular and finite
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The homomorphism recognises L
+  used_in:
+  - s2
+- hypothesis: The alphabet is finite
+  used_in:
+  - s4
+  note: Used in the theorems on automata that are cited.

@@ -1,0 +1,191 @@
+owner: dev.grp.foundations.cayley-table-latin.each-once
+piles:
+- name: one-side-at-a-time
+  title: Two factors to remove
+  show: 1
+  place: after the solution on the other side
+  note: '*From the outside to the inside.* An unknown between two factors is set free in two steps. Each step multiplies
+    both sides by an inverse, on the side where the factor stands.'
+  items:
+  - id: dev.grp.foundations.cayley-table-latin.each-once/unknown-in-the-middle
+    marks: {purpose: free-the-unknown, capability: apply, about: [grp.foundations.cancellation-solve-left], needs: [], world: any,
+      load: 1, belief: It does not matter on which side one multiplies.}
+    form: choice
+    question: Let $a$, $b$, $c$ be elements of a group. Which $x$ satisfies $axb = c$, whatever the group and the elements
+      are?
+    options:
+    - $a^{-1}b^{-1}c$
+    - $ca^{-1}b^{-1}$
+    - $a^{-1}cb^{-1}$
+    - $b^{-1}ca^{-1}$
+    notes:
+    - On which side of $c$ must $b^{-1}$ stand?
+    - On which side of $c$ must $a^{-1}$ stand?
+    - ''
+    - The two inverses have changed places.
+    answer: 2
+    explanation: 'Multiply by $a^{-1}$ from the left: $xb = a^{-1}c$. Multiply by $b^{-1}$ from the right: $x = a^{-1}cb^{-1}$.
+      This is a solution, since $a(a^{-1}cb^{-1})b = c$, and the steps show that there is no other.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachOnce.lean
+      declaration: Arche.Drills.Items.EachOnce.unknown_in_the_middle
+      scope: In every group the keyed element is the one and only solution, by the two steps of the explanation. For three
+        permutations of three points none of the other options is a solution.
+- name: moved-about
+  title: Maps made from the product
+  show: 1
+  place: after multiplying is a bijection
+  note: '*How would you undo it?* For each map try to write down one that leads back. Where none is in sight, look for two
+    elements with the same image in a small group.'
+  items:
+  - id: dev.grp.foundations.cayley-table-latin.each-once/nothing-lost
+    marks: {purpose: maps-that-lose-nothing, capability: recognise, about: [grp.foundations.translations-are-bijections],
+      needs: [], world: any, load: 2, belief: Every map that is written with the product of a group is a bijection.}
+    form: choice
+    many: true
+    question: Let $a$ be an element of a group $G$. Which of these maps from $G$ to $G$ are bijections, whatever $G$ and
+      $a$ are?
+    options:
+    - $x \mapsto axa$
+    - $x \mapsto ax^{-1}$
+    - $x \mapsto xx$
+    - $x \mapsto x^{-1}$
+    - $x \mapsto xax^{-1}$
+    notes:
+    - ''
+    - ''
+    - What are the squares in a group with two elements?
+    - ''
+    - Take $a = e$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $x \mapsto axa$ is undone by $x \mapsto a^{-1}xa^{-1}$. The map $x \mapsto x^{-1}$ undoes itself, and $x
+      \mapsto ax^{-1}$ is undone by $y \mapsto y^{-1}a$. But if $x \neq e$ and $xx = e$, then $x$ and $e$ have the same
+      square. There is such an $x$ in every group with exactly two elements. And if $a = e$, then $x \mapsto xax^{-1}$ sends
+      all of $G$ to $e$. So it is not a bijection if $G$ has more than one element.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachOnce.lean
+      declaration: Arche.Drills.Items.EachOnce.nothing_lost
+      scope: In every group and for every a the first, second and fourth maps are bijections, with the maps that undo them.
+        Squaring is no bijection if some x other than e has the square e, as in every group with exactly two elements, and
+        the last map is none for a = e if the group has more than one element.
+- name: few-entries
+  title: Complete a table
+  show: 1
+  place: after the four tables with four symbols
+  note: '*Rows, columns, brackets.* First use that no element stands twice in a row or a column. If this does not suffice,
+    write an element as a product and move the brackets.'
+  items:
+  - id: dev.grp.foundations.cayley-table-latin.each-once/five-elements-from-two-products
+    marks: {purpose: complete-a-table, capability: apply, about: [grp.foundations.cayley-table-latin], needs: [], world: small,
+      load: 3, belief: Without the whole table one cannot know a single further entry.}
+    form: choice
+    question: A group has exactly five elements, the identity $e$ and $a$, $b$, $c$, $d$. We know $aa = b$ and $ab = c$.
+      Which element is $bb$?
+    options:
+    - $e$
+    - $a$
+    - $c$
+    - $d$
+    notes:
+    - Which element gives $e$ when it is multiplied by $a$?
+    - Write $b$ as $aa$ and move the brackets.
+    - Then $bb = ab$. What does cancelling give?
+    - ''
+    answer: 3
+    explanation: In the row of $a$ stand $a$, $b$ and $c$ so far, for $e$, $a$ and $b$. So $ac$ and $ad$ are $d$ and $e$
+      in some order. But in the column of $d$ there is already a $d$, from the row of $e$. So $ad = e$ and $ac = d$. Now
+      $bb = (aa)b = a(ab) = ac = d$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachOnce.lean
+      declaration: Arche.Drills.Items.EachOnce.five_elements_from_two_products
+      scope: In every group with exactly the five different elements named and the two given products, bb is d and none
+        of the other options, with the steps ad = e and ac = d. Such a group exists, the residues modulo 5 under addition.
+- name: tell-apart
+  title: The same up to names?
+  show: 2
+  place: after groups with the same number of elements
+  note: '*Count something that names cannot change.* One such number is that of the elements with $xx = e$. If two groups
+    agree in it, they may still be different. Then try to find a renaming.'
+  items:
+  - id: dev.grp.foundations.cayley-table-latin.each-once/own-inverses-counted
+    marks: {purpose: count-own-inverses, capability: apply, about: [grp.foundations.false-same-order-isomorphic], needs: [],
+      world: Z/n, load: 2, belief: Only the identity has the identity as its square.}
+    form: numbers
+    question: In each of these groups, how many elements $x$ satisfy $xx = e$, where $e$ is the identity? In the last two
+      groups the operation is multiplication.
+    rows:
+    - the residues modulo $6$ under addition
+    - the residues modulo $5$ under addition
+    - the residues $1, 5, 7, 11$ modulo $12$
+    - the residues $1, 3, 7, 9$ modulo $10$
+    answer:
+    - 2
+    - 1
+    - 4
+    - 2
+    explanation: Modulo $6$ we need $2x = 0$, so $x$ is $0$ or $3$. Modulo $5$ only $0$ is possible. Modulo $12$ we have
+      $25 = 1$, $49 = 1$ and $121 = 1$, so all four elements. Modulo $10$ we have $3 \cdot 3 = 9$ and $7 \cdot 7 = 49 =
+      9$, but $9 \cdot 9 = 81 = 1$, so $1$ and $9$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachOnce.lean
+      declaration: Arche.Drills.Items.EachOnce.own_inverses_counted
+      scope: The four numbers, and the elements that are counted. The two sets of residues under multiplication consist
+        of all residues that have an inverse, so they are groups.
+  - id: dev.grp.foundations.cayley-table-latin.each-once/like-the-clock-with-four
+    marks: {purpose: same-group-or-not, capability: recognise, about: [grp.foundations.isomorphic-groups], needs: [], world: several,
+      load: 2, belief: Groups with the same number of elements are the same up to names.}
+    form: choice
+    many: true
+    question: Which of these groups are isomorphic to the group of the residues modulo $4$ under addition?
+    options:
+    - the residues $1, 3, 7, 9$ modulo $10$ under multiplication
+    - the residues $1, 5, 7, 11$ modulo $12$ under multiplication
+    - the residues $0, 2, 4, 6$ modulo $8$ under addition
+    - the pairs of residues modulo $2$, where one adds in each place
+    notes:
+    - ''
+    - Compute the four squares.
+    - ''
+    - What is a pair added to itself?
+    answer:
+    - 0
+    - 2
+    explanation: Modulo $10$ the powers of $3$ are $1, 3, 9, 7$, and then $1$ again. So $0, 1, 2, 3 \mapsto 1, 3, 9, 7$
+      is an isomorphism. The residues $0, 2, 4, 6$ modulo $8$ are the doubles of $0, 1, 2, 3$. In the other two groups each
+      element is its own inverse. Modulo $4$ this is not so, for $1 + 1$ is not $0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachOnce.lean
+      declaration: Arche.Drills.Items.EachOnce.like_the_clock_with_four
+      scope: For each of the four groups whether there is an isomorphism from the residues modulo 4 under addition. The
+        two isomorphisms of the explanation are given, and in the other two groups every element is its own inverse.
+- name: two-by-two
+  title: Two by two
+  show: 1
+  place: after the brackets in the table with five symbols
+  note: '*Do it twice.* Look at the whole translation, and not at single products. What does multiplying by $a$ do to an
+    element, and what does it do when it is repeated? Then count.'
+  items:
+  - id: dev.grp.foundations.cayley-table-latin.each-once/five-and-an-own-inverse
+    marks: {purpose: pairs-by-translation, capability: apply, about: [grp.foundations.translations-are-bijections], needs: [],
+      world: any, load: 2, belief: What the rows and columns allow is allowed in a group.}
+    form: yesno
+    question: Can a group with exactly five elements contain an element $a \neq e$ with $aa = e$?
+    answer: false
+    explanation: Multiplying by $a$ from the left sends $x$ to $ax$, and $ax$ to $aax = x$. And $ax \neq x$, since $ax =
+      x$ would give $a = e$. So the elements are put together in pairs $\lbrace x, ax \rbrace$, and their number is even.
+      But $5$ is odd.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/EachOnce.lean
+      declaration: Arche.Drills.Items.EachOnce.five_and_an_own_inverse
+      scope: No group with exactly five elements contains an element other than e with the square e. In every group with
+        such an element multiplying by it exchanges the elements in pairs, and if the group is finite, its number of elements
+        is even.

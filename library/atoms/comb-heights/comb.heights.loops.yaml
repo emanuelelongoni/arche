@@ -1,0 +1,34 @@
+id: comb.heights.loops
+kind: statement
+cluster: comb-heights
+status: draft
+title: Differences come from heights if every round trip adds up to zero
+gist: The only thing that can prevent heights from existing is a closed walk with a sum that is not zero.
+body: |-
+  Let $G$ be a graph, $A$ an abelian group, and $d$ differences on $G$ with values in $A$. The following statements are equivalent.
+
+  (a) $d$ comes from heights.
+
+  (b) The sum of $d$ along every closed walk is $0$.
+
+  (c) The sum of $d$ along every cycle is $0$.
+
+  (d) Any two walks with the same beginning and the same end have the same sum.
+
+  If these hold and $G$ is connected, then for every vertex $o$ and every $a\in A$ there is exactly one $h$ with the differences $d$ and with $h(o)=a$.
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: It says what differences, their sums along walks, and heights are.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Closed walks, cycles and connected graphs are defined there.
+relations:
+- relation: generalises
+  target: comb.graphs.bipartite
+  reason: With two elements in the group and the difference $1$ on every edge, heights are colourings with two colours,
+    and the sum along a cycle is its length modulo $2$.

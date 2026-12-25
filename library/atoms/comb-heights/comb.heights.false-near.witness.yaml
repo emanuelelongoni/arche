@@ -1,0 +1,32 @@
+id: comb.heights.false-near.witness
+kind: witness
+cluster: comb-heights
+status: draft
+title: Four flights of stairs, all of them up
+gist: Around a tower with four corners every flight goes up, and nobody who looks at one corner sees anything wrong.
+body: |-
+  Let $G$ be a cycle with the four vertices $1,2,3,4$ and the edges $12,23,34,41$. Let $d(1,2)=d(2,3)=d(3,4)=d(4,1)=4$, with $-4$ for the way back. The values are integers.
+
+  Take a vertex, for example $2$. Its neighbours are $1$ and $3$, and they are not neighbours of each other. The heights $0,4,8$ for $1,2,3$ have the given differences. In the same way there are heights near every other vertex. But the sum along $1,2,3,4,1$ is $16$. So by [[comb.heights.loops]] $d$ does not come from heights.
+
+  *Where the hope breaks*
+
+  Near each vertex the heights are known only up to a constant. Heights near $1$ can be changed by a constant so that they agree with those near $2$ at the vertices $1$ and $2$, and these with those near $3$ at the vertices $2$ and $3$, and so on. After one round one comes back to the vertex $1$, with heights that are higher by $16$.
+
+  *What is true*
+
+  If $G$ is a tree, all differences on $G$ come from heights, since there is no cycle. In general one has to test cycles, however long they are.
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+refutes: comb.heights.false-near
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: The sum along the round trip is not $0$, so there are no heights.
+parts:
+- id: where-the-hope-breaks
+  title: Where the hope breaks
+- id: what-is-true
+  title: What is true

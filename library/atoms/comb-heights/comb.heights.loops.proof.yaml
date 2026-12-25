@@ -1,0 +1,70 @@
+id: comb.heights.loops.proof
+kind: proof
+cluster: comb-heights
+status: draft
+title: Walk, and add up on the way
+gist: The height of a place is what one has climbed on the way there, and a smallest bad round trip would be a cycle.
+body: |-
+  *The idea*
+
+  If heights exist, one finds them by walking: the height of a place is the sum on the way there. This works if the way does not matter, that is, if every round trip adds up to $0$. A round trip that visits a place twice consists of two shorter ones. So it is enough to know the round trips that cannot be cut, and these are the cycles.
+
+  *The argument*
+
+  *Step 1.* If $d$ comes from heights, then two walks with the same beginning $x$ and the same end $y$ have the same sum. Both sums are $h(y)-h(x)$.
+
+  *Step 2.* If two walks with the same beginning and the same end always have the same sum, then the sum along every closed walk, and so along every cycle, is $0$. Compare a closed walk from $x$ to $x$ with the walk of length $0$ at $x$.
+
+  *Step 3.* If the sum along every cycle is $0$, then the sum along every closed walk is $0$. Suppose not, and let $v_0,v_1,\ldots,v_k=v_0$ be a shortest closed walk with a sum that is not $0$. Then $k\ne0$. No vertex is its own neighbour, so $k\ne1$. For $k=2$ the sum is $d(v_0,v_1)+d(v_1,v_0)=0$. So $k\ge3$. The walk is not a cycle, so there are $i<j$ in $\{1,\ldots,k\}$ with $v_i=v_j$. Then $v_i,v_{i+1},\ldots,v_j$ is a closed walk of length $j-i$, and $v_0,\ldots,v_i,v_{j+1},\ldots,v_k$ is a closed walk of length $k-(j-i)$. Both are shorter, since $1\le j-i\le k-1$. So both sums are $0$. Together they are the sum of the whole walk, a contradiction.
+
+  *Step 4.* If the sum along every closed walk is $0$, then $d$ comes from heights. Choose a vertex $o$ in each component of $G$. For a vertex $x$ of this component let $h(x)$ be the sum along a walk from $o$ to $x$. It does not depend on the walk: one walk there and another one back form a closed walk, so the two sums are the same. If $y$ is a neighbour of $x$, continue a walk from $o$ to $x$ by the step to $y$. This gives $h(y)=h(x)+d(x,y)$.
+
+  *Step 5.* If $d$ comes from heights and $G$ is connected, then for each vertex $o$ and each $a\in A$ exactly one $h$ has the differences $d$ and the value $a$ at $o$. If $h$ are heights with the differences $d$, then so are $h+c$ for every constant $c$, and $c=a-h(o)$ gives the value $a$ at $o$. If $h$ and $h'$ both have the differences $d$, then $h'(y)-h(y)=h'(x)-h(x)$ for neighbours $x,y$. So $h'-h$ is constant by [[comb.walks.connected]], and if $h$ and $h'$ agree at $o$, they are equal. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+proves: comb.heights.loops
+requires:
+- atom: comb.heights.differences
+  capability: apply
+  reason: Sums telescope for heights, change sign for the way back, and are added when walks are joined.
+- atom: comb.walks.connected
+  capability: apply
+  reason: A function with the same value at neighbours is constant on a connected graph.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $d$ comes from heights, then two walks with the same beginning $x$ and the same end $y$ have the same
+    sum.
+  title: From heights to equal sums
+- id: s2
+  output: If two walks with the same beginning and the same end always have the same sum, then the sum along every
+    closed walk, and so along every cycle, is $0$.
+  title: From equal sums to closed walks and cycles
+- id: s3
+  output: If the sum along every cycle is $0$, then the sum along every closed walk is $0$.
+  title: From cycles to all closed walks
+- id: s4
+  output: If the sum along every closed walk is $0$, then $d$ comes from heights.
+  title: Heights by walking
+- id: s5
+  output: If $d$ comes from heights and $G$ is connected, then for each vertex $o$ and each $a\in A$ exactly one
+    $h$ has the differences $d$ and the value $a$ at $o$.
+  title: One height decides all others
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $A$ is abelian.
+  used_in: []
+  note: Not needed if everything is multiplied in the order of the walk, the differences of $h$ are $h(x)^{-1}h(y)$,
+    and constants are put on the left.
+- hypothesis: $d(y,x)=-d(x,y)$
+  used_in:
+  - s3
+  - s4

@@ -1,0 +1,30 @@
+id: x.comb.heights.camps
+kind: problem
+cluster: comb-heights
+status: draft
+title: Friends, enemies and two camps
+gist: Whether people can be divided so that friends stay together and enemies are apart is a question about cycles.
+body: |-
+  Among finitely many people some pairs know each other. Those who know each other are either friends or enemies. The people are divided into a left and a right camp, where a camp may be empty. The division *fits* if two friends are always in the same camp and two enemies are always in different camps. Draw the people as vertices, and join those who know each other by an edge.
+
+  (a) Show that a fitting division exists if and only if on every cycle of this graph the number of pairs of enemies is even.
+
+  (b) Derive from this that the vertices of a graph can be coloured with two colours such that neighbours have different colours if and only if the graph has no cycle of odd length.
+
+  (c) Let the graph be connected, with $n\ge1$ people and $m$ pairs who know each other. Each pair may be friends or enemies, so there are $2^m$ cases. In how many of them does a fitting division exist? How many fitting divisions are there then?
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: Camps are heights with only two values.
+exercises:
+- atom: comb.heights.loops
+  capability: apply
+- atom: comb.heights.tree
+  capability: apply
+cue: hinted
+difficulty:
+- idea

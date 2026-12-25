@@ -1,0 +1,31 @@
+id: x.comb.heights.rates
+kind: problem
+cluster: comb-heights
+status: draft
+title: Changing money in a circle
+gist: Rates between any two currencies may or may not come from prices.
+body: |-
+  There are $n\ge3$ currencies. For one unit of the currency $x$ one gets $r(x,y)>0$ units of the currency $y$, for any two different currencies $x,y$, and $r(y,x)=1/r(x,y)$. We say that the rates come from prices if there are numbers $p(x)>0$ such that $r(x,y)=p(x)/p(y)$ for all $x\ne y$.
+
+  (a) Show that the rates come from prices if and only if $r(x,y)\,r(y,z)\,r(z,x)=1$ for any three different currencies $x,y,z$.
+
+  (b) Choose one currency $o$. Show that it is enough to test the round trips of three steps that begin and end at $o$. How many are these, if a round trip and the same one in the other direction count as one?
+
+  (c) Somebody tests fewer round trips, but they may choose them freely, with as many steps as they like. Can they be sure that the rates come from prices if every one of them ends with what it began?
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.differences
+  capability: read
+  reason: Prices play the part of heights, with multiplication in the place of addition.
+exercises:
+- atom: comb.heights.loops
+  capability: apply
+- atom: comb.heights.tree
+  capability: apply
+cue: hinted
+difficulty:
+- notation
+- idea

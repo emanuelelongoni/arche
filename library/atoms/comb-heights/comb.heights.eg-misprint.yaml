@@ -1,0 +1,52 @@
+id: comb.heights.eg-misprint
+kind: example
+cluster: comb-heights
+status: draft
+title: Which sign is wrong?
+gist: One round trip shows that a sign is wrong, and several round trips that overlap can show which one.
+body: |-
+  *The signs*
+
+  Four villages $A,B,C,D$ lie on a round road, in this order. A hut $M$ lies in the middle, with a path to each village. On each of the eight ways a sign says by how much one climbs:
+  $$\begin{aligned}A\to B&:3,&B\to C&:2,&C\to D&:-3,&D\to A&:-2,\\A\to M&:4,&B\to M&:1,&C\to M&:-1,&D\to M&:7.\end{aligned}$$
+  Exactly one of the signs is wrong. Which one, and what should it say?
+
+  *The tests*
+
+  The graph has $5$ vertices and $8$ edges, so $8-5+1=4$ closed walks are enough. Take the four triangles, all in the same sense of rotation:
+  $$\begin{aligned}A\to B\to M\to A&:\ 3+1-4=0,&B\to C\to M\to B&:\ 2-1-1=0,\\C\to D\to M\to C&:\ -3+7+1=5,&D\to A\to M\to D&:\ -2+4-7=-5.\end{aligned}$$
+  If only one sign is wrong, it lies on every closed walk with a sum that is not $0$. The only way on both of these triangles is the one between $D$ and $M$. The third triangle takes it from $D$ to $M$ and has the sum $5$. So this sign says $5$ too much. It should say $2$. With the height $0$ for $A$ the heights are then $3$, $5$, $2$ for $B$, $C$, $D$ and $4$ for $M$.
+
+  *Why this works for every single mistake*
+
+  Let one sign say too much by $u\ne0$. If it is a sign on the round road, the sum is not $0$ for exactly one triangle. If it is a sign to the hut, the sums of exactly two triangles are not $0$, and they are $u$ and $-u$. These two triangles share only this one way. So the four sums always tell which sign is wrong, and by how much.
+
+  *What the round road alone would tell*
+
+  Without the hut there is one closed walk to test, $A\to B\to C\to D\to A$. If its sum is $u\ne0$, any one of the four signs may be the wrong one: subtract $u$ from any of them, and the sum is $0$. Nothing distinguishes the four.
+
+  *Two mistakes*
+
+  Let the sign $A\to B$ say too much by $u$, and the sign $B\to C$ too little by $u$. The four tests give $u$ for the first triangle, $-u$ for the second and $0$ for the others. The same happens if only the sign $B\to M$ says too much by $u$. The two sets of signs differ by something that comes from heights, namely $u$ at $B$ and $0$ elsewhere, and no closed walk sees this.
+source:
+  path: docs/proposals/levels/designs/graph-means.yaml
+  original: true
+references: []
+requires:
+- atom: comb.heights.loops
+  capability: apply
+  reason: The right differences have the sum $0$ along every closed walk.
+- atom: comb.heights.tree
+  capability: apply
+  reason: It says that four tests are enough for this graph.
+parts:
+- id: the-signs
+  title: The signs
+- id: the-tests
+  title: The tests
+- id: why-this-works-for-every-single-mistake
+  title: Why this works for every single mistake
+- id: what-the-round-road-alone-would-tell
+  title: What the round road alone would tell
+- id: two-mistakes
+  title: Two mistakes

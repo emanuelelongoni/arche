@@ -391,3 +391,63 @@ with Fig("order", 176) as f:
     third = [1 + 1 / (2 + 1 / c) for c in (1, 2, 3, 4)]
     assert third == sorted(third)
     ruler(144, 4 / 3, 1.5, (*third, 1.5), tuple(((a, b), str(i + 1)) for i, (a, b) in enumerate(zip(third, third[1:]))) + (((third[-1], 1.5), "..."),), ("4/3", "3/2"))
+
+
+# ------------------------------------------------- what happens if the digits go on to the left?
+into("dev.nt.digits.expansion.digits-to-the-left")
+
+with Fig("counter", 118) as f:
+    for y, digit in ((10, "0"), (70, "9")):
+        for i in range(6):
+            f.box(26 + 34 * i, y, 32, 38, "wash" if digit == "9" else "h", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{26 + 34 * i}" y="{y}" width="32" height="38" rx="5"/>')
+            f.text(42 + 34 * i, y + 26, digit)
+
+with Fig("tree", 250) as f:
+    leaf = lambda path: sum(d * 3 ** (2 - i) for i, d in enumerate(path))  # the first digit chosen is the last one written
+    def at(path):
+        n = len(path)
+        first = sum(d * 3 ** (2 - i) for i, d in enumerate(path))
+        return 14 + 62 * n, 16 + 8.4 * (first + (3 ** (3 - n) - 1) / 2)
+    paths = [()]
+    for n in range(3):
+        paths += [p + (d,) for p in paths if len(p) == n for d in range(3)]
+    dark = {q[:n] for q in ((2, 1, 0), (2, 1, 1)) for n in range(4)}
+    for p in paths:
+        if p:
+            f.line(*at(p[:-1]), *at(p), "l")
+    for p in paths:
+        f.dot(*at(p), "a" if p in dark else "c", 4.2 if p in dark else 2.6)
+    for q in ((2, 1, 0), (2, 1, 1)):
+        x, y = at(q)
+        f.text(x + 8, y + (0 if q[2] == 0 else 9), "..." + "".join(map(str, reversed(q))), "start", 12)
+
+with Fig("pair", 112) as f:
+    for m in range(2):
+        f.text(24, 52 + 36 * m, str(m), size=13)
+        for k in range(5):
+            if m == 0:
+                f.text(60 + 40 * k, 20, str(k), size=13)
+            d = next(c for c in range(10) if c % 2 == m and c % 5 == k)
+            f.box(42 + 40 * k, 30 + 36 * m, 36, 32, "wash" if d in (5, 6) else "h", r=5)
+            f.raw(f'<rect class="l" fill="none" x="{42 + 40 * k}" y="{30 + 36 * m}" width="36" height="32" rx="5"/>')
+            f.text(60 + 40 * k, 51 + 36 * m, str(d))
+
+with Fig("root", 210) as f:
+    one, two = [], []
+    for start, out in ((3, one), (4, two)):
+        r = start
+        for n in range(1, 6):
+            out.append(r // 7 ** (n - 1))
+            r = next(r + 7 ** n * t for t in range(7) if (r + 7 ** n * t) ** 2 % 7 ** (n + 1) == 2)
+    assert one == [3, 1, 2, 6, 1] and two == [4, 5, 4, 0, 5]
+    X, Y = lambda d: 38 + 30 * d, lambda n: 34 + 40 * n
+    for d in range(7):
+        f.text(X(d), 14, str(d), size=12)
+    for digits, k in ((one, "a"), (two, "b")):
+        for n in range(4):
+            f.line(X(digits[n]), Y(n), X(digits[n + 1]), Y(n + 1), "l")
+    for n in range(5):
+        for d in range(7):
+            k = "a" if d == one[n] else "b" if d == two[n] else "c"
+            f.dot(X(d), Y(n), k, 5 if k != "c" else 2.8)

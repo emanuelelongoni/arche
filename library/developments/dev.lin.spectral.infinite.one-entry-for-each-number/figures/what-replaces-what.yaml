@@ -1,0 +1,60 @@
+# What compactness gives (left) and what completeness gives (right). Every strut is a true dependence of the proofs on the page.
+alt: >-
+  Two separate plants. The ground of the left one has two rooms: T is its own adjoint, and T is compact. Three stems rise from them. From the first room: T keeps the space perpendicular to the eigenvectors found. From both: there is an eigenvector whose eigenvalue is plus or minus the norm of T. From the second: the eigenvalues tend to 0 if there are infinitely many. Together they give the spectral theorem, the formula for Tx.
+  The right plant has the ground "no gaps in the space". From it rises: closed subspaces have nearest points. And from this: every bounded operator has an adjoint.
+caption: 'Read from the bottom upwards. In finite dimension both plants stood on a finite basis. Now they have different grounds: eigenvectors come from the operator, if it is compact, and adjoints come from the space, if it has no gaps.'
+height: {wide: 500, narrow: 590}
+ground: {wide: 334, narrow: 408}
+rooms:
+  spectral:
+    text: '$Tx = \sum\lambda_n\langle x, e_n \rangle e_n$'
+    wide: [37, 48, 40, 80]
+    narrow: [37, 50, 66, 88]
+    tone: goal
+  adjoint:
+    text: '$T^*$ exists'
+    wide: [87, 48, 22, 80]
+    narrow: [87, 50, 25, 88]
+    tone: goal
+  keeps:
+    text: 'what is left<br>is kept'
+    wide: [12, 214, 22, 88]
+    narrow: [12, 236, 23, 116]
+  first:
+    text: 'one more<br>eigenvector'
+    wide: [37, 214, 22, 88]
+    narrow: [37, 236, 24, 116]
+  tends:
+    text: '$\lambda_n \to 0$'
+    wide: [62, 214, 22, 88]
+    narrow: [62, 236, 22, 116]
+  shadow:
+    text: 'nearest<br>points'
+    wide: [87, 214, 22, 88]
+    narrow: [87, 236, 23, 116]
+  self:
+    text: '$T^* = T$'
+    wide: [18, 416, 28, 72]
+    narrow: [17, 496, 30, 80]
+    tone: ground
+  compact:
+    text: 'compact'
+    wide: [54, 416, 28, 72]
+    narrow: [52, 496, 30, 80]
+    tone: ground
+  complete:
+    text: 'no gaps'
+    wide: [87, 416, 22, 72]
+    narrow: [86, 496, 26, 80]
+    tone: ground
+struts:
+  - [keeps, spectral, 14, -30]
+  - [first, spectral, 14, 0]
+  - [tends, spectral, 14, 30]
+  - [self, keeps, 14, 0]
+  - [self, first, 12, -10]
+  - [compact, first, 12, 10]
+  - [compact, tends, 14, 0]
+  - [shadow, adjoint, 14, 0]
+  - [complete, shadow, 14, 0]
+routes: []

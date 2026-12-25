@@ -128,6 +128,14 @@ import Arche.Developments.OneAndAll.Claim4
 import Arche.Developments.OneAndAll.Claim5
 import Arche.Developments.OneAndAll.Claim6
 import Arche.Developments.OneAndAll.Claim7
+import Arche.Developments.OneEntryForEach.Claim1
+import Arche.Developments.OneEntryForEach.Claim2
+import Arche.Developments.OneEntryForEach.Claim3
+import Arche.Developments.OneEntryForEach.Claim4
+import Arche.Developments.OneEntryForEach.Claim5
+import Arche.Developments.OneEntryForEach.Claim6
+import Arche.Developments.OneEntryForEach.Claim7
+import Arche.Developments.OneEntryForEach.Claim8
 import Arche.Developments.OneInFive.Claim1
 import Arche.Developments.OneInFive.Claim2
 import Arche.Developments.OneInFive.Claim3

@@ -1301,3 +1301,23 @@ if reading("dev.lin.spectral.root.the-preferred-root"):
             f.path("M" + "L".join("{:.1f} {:.1f}".format(O[0] + u * (a * x + b * y), O[1] - u * (b * x + a * y)) for x, y in C) + "Z", k)
         f.dot(*O, r=1.6)
         for d, t in ((3, "_R_"), (9, "_T_")): f.text(O[0] + u * d * 0.71 + 9, O[1] - u * d * 0.71 + 2, t, size=14)
+
+if reading("dev.lin.spectral.infinite.one-entry-for-each-number"):
+    # Two almost nearest points y, z of a line M, their middle, and x above it.
+    with Fig("almost-nearest", 150) as f:
+        x, y, z, m = (128, 24), (84, 118), (148, 118), (116, 118)
+        f.line(16, 118, 240, 118); f.line(*x, *y, "h"); f.line(*x, *z, "h"); f.line(*x, *m, "h")
+        for p in (x, y, z): f.dot(*p, r=3)
+        f.dot(*m, r=2.2)
+        f.text(140, 24, "_x_"); f.text(84, 138, "_y_"); f.text(148, 138, "_z_"); f.text(228, 110, "_M_")
+
+if reading("dev.lin.tensors.rank.tables-for-adding"):
+    # The corner of the table for adding, as a sum of two tables that are products.
+    with Fig("adding", 92) as f:
+        for x0, sign, entry in ((8, "=", lambda i, j: i + j), (100, "+", lambda i, j: i), (192, "", lambda i, j: j)):
+            for i in range(1, 4):
+                for j in range(1, 4):
+                    f.text(x0 + 20 * j - 10, 20 * i + 6, str(entry(i, j)))
+            f.line(x0 - 2, 10, x0 - 2, 72, "h"); f.line(x0 + 62, 10, x0 + 62, 72, "h")
+            if sign:
+                f.text(x0 + 77, 46, sign)

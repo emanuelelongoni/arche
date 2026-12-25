@@ -3,7 +3,7 @@ kind: solution
 cluster: logic-finite
 status: draft
 title: What the last letter forbids
-gist: The memory consists of the question whether an a has just been read.
+gist: One has to remember whether an a has just been read and whether the word is already lost.
 body: |-
   *The answer*
 
@@ -43,3 +43,11 @@ steps:
 - id: s3
   output: We have $c_0=1$, $c_1=2$ and $c_{n+2}=c_{n+1}+c_n$, so $c_{10}=144$.
   title: The numbers
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/NoDouble.lean
+  declaration: Arche.Lessons.Next.N13Memory.NoDouble.solution
+  scope: (a) The three futures of the prose are the only ones and are different, the automaton of the prose with
+    three states accepts L, and no automaton for L has fewer states. (b) The equality of languages with the union,
+    product and star of Mathlib, by splitting off the pieces b and ab from the front. (c) c_n is the number of words
+    of length n in L; the recurrence comes from the last letters b or ba, and all numbers from c_0 to c_10=144 are
+    given.

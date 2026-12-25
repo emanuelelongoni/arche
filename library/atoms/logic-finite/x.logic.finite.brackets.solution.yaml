@@ -43,3 +43,14 @@ steps:
 - id: s3
   output: The language $B_d$ has exactly $d+2$ futures.
   title: Bounded height
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/BracketsDepth.lean
+  declaration: Arche.Lessons.Next.N13Memory.BracketsDepth.solution
+  scope: 'Both parts, for words over a two-letter type, with height an integer and "beginning" as prefix. (a) The
+    language of the Mathlib ContextFreeGrammar with the rules S → aSbS and S → ε equals B, by induction on the steps
+    (a form stands for a product of languages) and, conversely, by strong induction on the length with the cut at
+    the first return to 0; B is not regular, because b^m is in the future of a^n if and only if m = n (Brackets.lean).
+    (b) For every d ≥ 0 the language B_d is regular and has exactly d+2 left quotients: the empty one for lost words
+    and one for each height h ≤ d, told apart by b^h. The automaton with the states 0,…,d and one lost state is
+    written out and accepts B_d, and every deterministic automaton for B_d with finitely many states has at least
+    d+2. The Myhill-Nerode theorem is used from Mathlib only for (a).'

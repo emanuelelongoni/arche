@@ -15,7 +15,7 @@ body: |-
 
   *Two questions at the same time*
 
-  To find out whether $3$ and $5$ both divide the number, let the automaton for $3$ and the one for $5$ run side by side. The states are the $15$ pairs of remainders. The word is accepted if both remainders are $0$.
+  To find out whether $3$ and $5$ both divide the number, let the automaton for $3$ and the one for $5$ run side by side. The states are the $15$ pairs of remainders. A pair is accepting if and only if both remainders are $0$.
 
   *The last digits are not enough*
 
@@ -38,3 +38,12 @@ parts:
   title: Two questions at the same time
 - id: the-last-digits-are-not-enough
   title: The last digits are not enough
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/DivisibleByThree.lean
+  declaration: Arche.Lessons.Next.N13Memory.DivisibleByThree.cert
+  scope: All three paragraphs. The number [u] is defined by [ua]=2[u]+a and shown to be the usual value of the binary
+    form. The six arrows, the state after every word as the remainder of its number, the accepted language D, and
+    the run on 10101 with [10101]=21; then the two automata side by side with 15 pairs of remainders, accepting
+    exactly when 3 and 5 both divide; and [1w]-[0w]=2^k, the words 0w and 1w for w=0...0, and the conclusion that
+    for no k is membership in D a function of the last k digits. That three states are the fewest is only suggested
+    by the title and is not part of this certificate.

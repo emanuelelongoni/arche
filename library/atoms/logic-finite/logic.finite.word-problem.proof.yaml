@@ -45,4 +45,13 @@ hypotheses:
 - hypothesis: The set S is finite
   used_in:
   - s2
-  note: The alphabet has to be finite.
+  note: Automata are defined over finite alphabets.
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/WordProblem.lean
+  declaration: Arche.Lessons.Next.N13Memory.WordProblem.word_problem
+  scope: 'For every group G and finite generating set S, with the alphabet S ∪ S⁻¹ as a subset of G: the words with
+    value 1 form a regular language if and only if G is finite, and then some deterministic automaton for them has
+    |G| states and none has fewer. Step 1 is future_eq_iff and Step 2 is the bijection futures_equiv between the
+    futures and G, followed by the certified theorem of Myhill and Nerode. The remark is included: the automaton
+    on G in which s leads from g to gs accepts the language, and for finite G every automaton with |G| states for
+    it is the same up to the names of the states. G lies in the lowest universe.'

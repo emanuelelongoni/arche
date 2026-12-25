@@ -1,0 +1,235 @@
+title: Finite memory
+question: What can be recognised with a finite memory?
+answer: >-
+  Read a word letter by letter and ask after each letter which continuations would still be good. If only finitely many answers occur in the whole language, a finite memory is enough, and these answers are the states of the smallest automaton. If infinitely many occur, no finite memory is enough. Guessing, going back, writing patterns and calculating in a finite monoid change the size of a description, sometimes very much, but not the languages that can be reached. And because a finite memory must repeat itself, finitely many tests decide what such a machine will ever accept.
+belongs: >-
+  A reading belongs if it asks what has to be remembered while a word is read, or compares two ways of describing a language that a finite memory can recognise. Machines whose memory grows belong to the little machine. Questions about them that no program answers belong to the inquiry on such questions. Infinite sequences of symbols belong to dynamics.
+readings:
+  - id: what-must-be-remembered
+    question: What must be remembered of a number that is read digit by digit?
+    role: spine
+    answer: >-
+      For divisibility by three only the remainder so far. A deterministic automaton is a finite set of such memories, with a rule how each letter changes them. Two automata can run side by side, so what is recognised separately is also recognised together.
+    opening: >-
+      Somebody reads you a binary number, one digit at a time, beginning on the left. It may have a million digits, and you never know which one is the last. When the voice stops you must say at once whether the number is divisible by $3$. You have a pencil and a very small piece of paper. What do you write on it?
+    able:
+      - turn a rule for remainders into an automaton and follow a word through it
+      - put two automata side by side for a condition with "and", "or" or "not"
+      - explain why no fixed number of last digits decides divisibility by three
+    needs:
+      division/what-remainders-keep: The remainder of $2x+a$ depends only on the remainder of $x$ and on $a$.
+      numbers/counting-on: Induction along a word, one letter at a time.
+    atoms: [logic.automata.closure]
+    shows:
+      terms: [logic.automata.automaton]
+      proofs: [logic.automata.closure.proof]
+      examples: [logic.finite.eg-divisible-by-three]
+    leads:
+      finite-memory/when-automaton-smallest: Three states are enough. Could two be?
+      finite-memory/why-guessing-not-necessary: Of the other rules in the theorem on closure, the one for $KL$ asks where to cut a word. An automaton does not know this.
+      little-machine/will-it-stop: An automaton is a system whose runs always end, since each step uses up a letter. What happens if a machine need not go forward?
+    note: >-
+      The language $D$ of the binary words with a number divisible by $3$ stays through the whole inquiry. Let the reader first try to keep the last digits, as one does for divisibility by $2$, $4$ or $5$ in the decimal system. It fails, because $0w$ and $1w$ end alike and differ by a power of two. Then write the number of $ua$ as $2[u]+a$ and draw three circles. State before the definition what the paper must hold. The empty word counts as the number $0$ and is accepted. Prove only part (a) of the theorem on closure, with pairs of states, and with accepting and other states exchanged for the complement. Say why the exchange is allowed, namely that each word leads to exactly one state. The next page but one breaks it. The picture is the graph of $D$ with three states, drawn in the way that all later pages repeat. Close with the task to build the automaton for the words in which no $aa$ occurs, and let the reader state what each state means. This is part (a) of x.logic.finite.no-double without the word smallest.
+
+  - id: when-automaton-smallest
+    question: When does an automaton remember too much?
+    role: spine
+    answer: >-
+      When two of its states have the same future, that is, when the same words lead from them to acceptance, or when a state is never reached. What must be remembered of a word $u$ is the set $u^{-1}L$ of its good continuations and nothing else. So the smallest automaton for a language is determined by the language, and its states are these sets.
+    opening: >-
+      Now the voice begins with the units. You add up digit times weight modulo $3$. The weights are $1,2,4,8$ and so on, with the remainders $1,2,1,2$. So you note the remainder of the sum and the remainder of the next weight, which makes six possible notes, and every one of them does occur. Do you need all six?
+    able:
+      - find the sets $u^{-1}L$ of a language and build the automaton whose states they are
+      - prove that no smaller automaton exists, by naming a word that tells two states apart
+      - put together the states of an automaton that have the same future
+    needs:
+      finite-memory/what-must-be-remembered: Automata, and the first automaton for $D$.
+    helps:
+      structures/once-for-all: Every automaton whose states are all reached maps onto the smallest one, as a structure maps onto its quotient.
+    atoms: [logic.automata.myhill-nerode]
+    shows:
+      proofs: [logic.automata.myhill-nerode.proof]
+      examples: [logic.finite.eg-six-states]
+    leads:
+      finite-memory/what-word-does: The set $u^{-1}L$ says what may follow $u$. What may stand on both sides of it?
+      finite-memory/what-out-reach: The theorem also speaks about languages for which there are infinitely many futures.
+      symbols/what-subshift: For sequences without beginning or end, the futures of the past again lead to a smallest graph.
+    note: >-
+      The wrong turn is that an automaton without useless states is the smallest one if every state is reached. The six states of the opening refute it. Let the reader compare what the notes $(1,1)$ and $(2,2)$ still allow. Only then write $u^{-1}L$. Prove in this order that equal states give equal futures, that futures can themselves be states, and that they form the smallest automaton. Say that uniqueness is up to names of states. Then compute the sets $u^{-1}D$. There are three, one for each remainder, and it is remarkable that reading from either end leads to the same automaton in the end. The atom gives the reason, since $2$ is its own inverse modulo $3$. Draw the six states with three bands around the pairs. Close with x.logic.automata.divisible. It asks for each odd modulus, and the reader has to find a word that tells two remainders apart.
+
+  - id: why-guessing-not-necessary
+    question: What does guessing give to a finite memory?
+    role: spine
+    answer: >-
+      Shorter descriptions, but no new languages. A deterministic automaton follows all guesses at once, since it needs to remember only the set of states that are possible now. The price is that $n$ states may become $2^n$, and for some languages nearly so many are really needed.
+    opening: >-
+      A voice reads letters $a$ and $b$ and stops without warning. Was the tenth letter from the end an $a$? A lucky machine manages with eleven states. At some $a$ it says "this is the one" and counts nine further letters. If the reading stops exactly then, it was right. What does an honest machine have to remember?
+    able:
+      - build the automaton of subsets and leave out the subsets that are not reached
+      - say when a nondeterministic automaton accepts, and why its complement needs care
+      - give a language for which guessing saves exponentially many states
+    needs:
+      finite-memory/what-must-be-remembered: Deterministic automata.
+      finite-memory/when-automaton-smallest: The lower bound compares futures, and the last theorem finds the smallest automaton.
+    atoms: [logic.automata.determinise, logic.automata.double-reversal]
+    shows:
+      proofs: [logic.automata.determinise.proof, logic.automata.double-reversal.proof]
+      refutes: [logic.automata.false-same-size, logic.finite.false-exchange]
+    leads:
+      finite-memory/what-pattern-says: With guessing one can cut a word at the right place. So one can build languages by putting them one after the other.
+      lower/what-conversation-cost: The words that must lead to different states are told apart by one question each. The same way of thinking gives lower bounds for messages.
+    note: >-
+      Give the reader time to build the honest machine for the third letter from the end. It remembers the last three letters, so eight states. Then define the nondeterministic automaton with arrows, where a word is accepted if some path is good. No chance is involved, and nobody has to find the path. The set of possible states is the main picture. Colour the states that are possible and let the colours move with each letter. The wrong turn is to exchange accepting and other states in order to get the complement. The refuted claim shows a word that is accepted before and after, with one letter and two states. The last theorem comes as a surprise at the end. Turn all arrows round, take subsets, and do both again, and the smallest automaton appears without a comparison of states. Prove it, since the proof is short, or leave it as a second pass. Close with x.logic.automata.halves. There the automaton guesses the state in the middle.
+
+  - id: what-pattern-says
+    question: Which languages can be described by a pattern?
+    role: spine
+    answer: >-
+      Exactly the regular ones. A pattern is built from single letters with "or", "followed by" and "any number of times". From a pattern one builds an automaton that guesses, and from an automaton one obtains a pattern by allowing the inner states of a path one after the other.
+    opening: >-
+      The pattern $(0\cup1(01^*0)^*1)^*$ describes binary words. The star means any number of times, also not at all. Try some words that fit, for example $11$, $110$, $1001$ and $1111$, and read them as numbers. What do they have in common, and how would anybody find such a pattern?
+    able:
+      - read and write regular expressions
+      - build an automaton for a product and for a star of languages
+      - find an expression from an automaton by taking out one state after the other
+    needs:
+      finite-memory/why-guessing-not-necessary: The automaton for a product guesses where to cut.
+      finite-memory/what-must-be-remembered: The automaton for $D$, and closure under union.
+    helps:
+      elimination/how-many-solutions: States are removed one by one, as unknowns are, and what remains takes over their work.
+    atoms: [logic.automata.closure, logic.automata.kleene]
+    shows:
+      proofs: [logic.automata.closure.proof, logic.automata.kleene.proof]
+    leads:
+      finite-memory/what-can-be-found-out: Two patterns can look quite different and mean the same. Can one find out whether they do?
+      finite-memory/what-a-grammar-adds: In a pattern pieces are repeated. What if a piece may contain a smaller copy of itself?
+    note: >-
+      The pattern of the opening is the running language $D$. Do not say this at once. A short table of values lets the reader guess it, and the proof is the way from the automaton with three states. State $2$ gives the loop $01^*0$ at state $1$, and state $1$ gives the loop $1(01^*0)^*1$ at state $0$. For the converse prove parts (b), (c) and (d) of closure. The wrong turn is in the star. For $K^*$ one is tempted to make the initial state accepting and to go back from the end to the beginning. Try it with $K=\{0\}^*\{1\}$ and the automaton that waits in its initial state while it reads $0$. The changed automaton accepts $0$, which is not in $K^*$. A new initial state repairs this. Programs that search a text know many further signs, and some of them leave the regular languages. The page uses only the three operations. Close with x.logic.finite.no-double, parts (b) and (c), where the expression also counts the words.
+
+  - id: what-word-does
+    question: What does a word do to all states at once?
+    role: spine
+    answer: >-
+      It is a map from the set of states to itself, and the maps of all words form a finite monoid. For the smallest automaton two words give the same map exactly if they may be exchanged inside every word without changing whether it belongs to the language. So the language determines a finite algebra, and it is regular exactly if this algebra is finite. The same idea shows that an automaton gains nothing if it may walk back.
+    opening: >-
+      The words $1$ and $01$ are the same number. If somebody has dictated a long binary number and you replace a $1$ somewhere in the middle by $01$, may the answer to the question about divisibility by $3$ change?
+    able:
+      - calculate the map that a word gives on the states, and multiply such maps in the order of reading
+      - find the smallest monoid of a small language
+      - explain why a two-way automaton recognises only regular languages
+    needs:
+      finite-memory/when-automaton-smallest: States are futures, and the smallest automaton is used.
+      structures/classes-that-calculate: Words that may be exchanged everywhere form classes, and one calculates with the classes.
+    helps:
+      cycles/how-permutation-cut-into-cycles: For the language $D$ the maps are permutations of three remainders.
+    atoms: [logic.automata.monoid, logic.finite.syntactic, logic.automata.two-way, logic.finite.two-way-ends]
+    shows:
+      proofs: [logic.automata.monoid.proof, logic.finite.syntactic.proof, logic.automata.two-way.proof, logic.finite.two-way-ends.proof]
+      examples: [logic.finite.eg-six-permutations]
+      refutes: [logic.finite.false-interchange]
+    leads:
+      finite-memory/what-out-reach: Every finite group acts on itself as an automaton. What happens with infinite groups?
+      fibres/origin: The maps of the words come from the right, one letter at a time. For a group that acts on itself in this way one can ask what is left of it.
+    note: >-
+      The wrong turn is the refuted claim, that two words which lead from the beginning to the same state can be exchanged everywhere. In front of the word there is something, and so it does not start in the initial state. Compare $11$ and $101$. Then write under each word the row of the three images. For $D$ the reader finds six rows, all permutations of three things. Say clearly that $q\cdot uv$ means first $u$ and then $v$. For the two-way automaton use a table of crossings. To know what the part $u$ of a word does to the rest, one needs for each state only this: if the head comes into $u$ from the right in this state, in which state does it come out again, if at all? There are finitely many such tables. The walls at the ends then cost nothing, by a short argument with futures. The number of tables is large, so walking back can save many states. Close with x.logic.finite.digit-group. The digits generate a group of order $21$ for the modulus $7$, and it is not commutative.
+
+  - id: what-out-reach
+    question: What is out of reach for a finite memory?
+    role: spine
+    answer: >-
+      Everything that has infinitely many futures, for example whether there are as many $a$ as $b$, whether a binary number is prime, and whether a product of generators of an infinite group is the neutral element. Often it is quicker to see that in a long word some piece could be repeated. But this second test can fail to notice that a language is out of reach.
+    opening: >-
+      Divisibility by $3$ needs three states and divisibility by $1001$ needs $1001$. The language of the prime numbers in binary form might need a million states, or a million million. How could one ever be sure that no number of states is enough?
+    able:
+      - prove that a language is not regular by naming infinitely many different futures
+      - use the pumping lemma, and choose the word and the number of repetitions
+      - say what it means and what it does not mean if all long words can be pumped
+    needs:
+      finite-memory/when-automaton-smallest: The number of futures is the number of states that are needed.
+      division/what-powers-do: Fermat's theorem gives the remainder of a repeated word.
+      group-laws/doing-and-undoing: Groups and inverses, for the last theorem.
+    helps:
+      counting-means/when-same-number: A long word visits some state twice.
+    atoms: [logic.automata.pumping, logic.finite.primes, logic.finite.word-problem]
+    shows:
+      proofs: [logic.automata.pumping.proof, logic.finite.primes.proof, logic.finite.word-problem.proof]
+      examples: [logic.automata.eg-equal-numbers]
+      refutes: [logic.automata.false-pumping]
+    leads:
+      finite-memory/what-a-grammar-adds: The words $a^nb^n$ are out of reach here, but two simple rules produce them.
+      little-machine/what-one-register-tells: With one letter the question is about sets of numbers, and one register that counts finds out the same sets.
+    note: >-
+      Begin with $a^nb^n$, where futures work at once. For the primes futures are hard to name, and the pumping lemma comes in. The heart is the choice of the number of repetitions. Repeating twice or three times proves nothing, since the longer number might be prime again. If the piece is repeated $p$ times, where $p$ is the prime itself, Fermat's theorem gives a multiple of $p$. The proof needs that $p$ does not divide $2^l-1$, and this is why the prime is chosen larger than $2^n$. The theorem on groups is the quiet counterpart. The future of a word is the set of the words for the inverse element, so states are group elements, and the reader who knows the Cayley graph sees that it is the automaton. The wrong turn is that a language in which all long words can be pumped is regular. Show the refuted claim after the lemma has had its success. The picture for the lemma is a path with one loop. Close with x.logic.finite.which-regular, in which one of the three languages is regular although it seems to need counting, and with x.logic.finite.one-letter.
+
+  - id: what-can-be-found-out
+    question: How many words must one test to know a language?
+    role: spine
+    answer: >-
+      Finitely many, if a bound for the numbers of states is known. Two automata with $m$ and $n$ states that agree on all words up to the length $m+n-2$ agree on all words. Whether a language is empty or infinite can be seen from short words as well. And the numbers of words of each length are determined by finitely many of them, since they satisfy a linear recurrence. But these numbers do not show whether a language is regular.
+    opening: >-
+      Two programmers have built automata with ten states each for the same task. A tester lets both read all words with at most $18$ letters and finds no difference. The manager asks whether a difference might still show up at the length $19$, or at the length one million. What should the tester say?
+    able:
+      - find out whether two automata accept the same language, and give a shortest word that tells them apart
+      - decide whether the language of an automaton is empty, finite or infinite
+      - find the recurrence for the numbers of words from an automaton
+    needs:
+      finite-memory/when-automaton-smallest: States that no word tells apart have the same future.
+      finite-memory/what-out-reach: The pumping lemma cuts long words short.
+      series-memory/what-recurrence-knows: A recurrence is the same as a quotient of two polynomials.
+    atoms: [logic.finite.tell-apart, logic.finite.short-words, logic.automata.counting]
+    shows:
+      proofs: [logic.finite.tell-apart.proof, logic.finite.short-words.proof, logic.automata.counting.proof]
+      refutes: [logic.automata.false-counting]
+    leads:
+      no-procedure/what-universal-machine: For automata all these questions can be answered. For programs in general the same questions are the first examples that no program answers.
+      symbols/what-subshift: The growth of the numbers of words is the entropy.
+    note: >-
+      Let the reader first guess a bound. A pair of states occurs again after at most $mn$ letters, and this gives a correct bound that is easy to prove, namely that $mn-1$ letters are enough. For ten and ten this is $99$. The tester has only gone to $18$, so this argument leaves the question open, and here the better proof is wanted. Sort the states by what words of length at most $k$ can see. If a round of sorting changes nothing, no later round does. Show the rounds as walls that are added in a row of twenty states. Then count. The first round makes two classes, each useful round at least one more. The tester may stop. Without a bound for the states no finite test is enough, since the difference could begin at any length. For counting use $D$, where the numbers of words of the lengths $0,1,2,\ldots$ are $1,1,2,3,6,11,22$ and $a_{n+3}=2a_{n+2}+a_{n+1}-2a_n$. The refuted claim shows that a recurrence says nothing about the language itself, since $a^nb^n$ and $a^{2n}$ have the same numbers. Close with the task to use the theorem on two of the automata for $D$, with three and with six states. How long are the words that must be tested, and are they fewer than one would fear?
+
+  - id: what-forgetting-letters-does
+    question: What remains of a language if letters may be left out?
+    role: tangent
+    answer: >-
+      Always a regular language, however complicated the language was. In every infinite sequence of words one word can be obtained from a later one by leaving out letters. So only finitely many words are minimal, and finitely many words can be tested with a finite memory. But the theorem does not say how to find them.
+    opening: >-
+      Write down a prime number and leave out digits until a prime number remains from which nothing can be left out without losing this property. From $1409$ one comes to $409$, or, more quickly, to $19$. For the decimal system the list of the primes at which one can end up in this way is known. It has $26$ members, and the largest is $66600049$. Why must such a list be finite, for the primes and for every other set of numbers?
+    able:
+      - decide whether one word arises from another by leaving out letters
+      - follow the proof with a smallest bad sequence
+      - explain why a proof that a finite list exists need not give the list
+    needs:
+      finite-memory/what-must-be-remembered: Regular languages, and unions of them.
+      finite-memory/why-guessing-not-necessary: An automaton that guesses finds the letters of a given word inside another one.
+    atoms: [logic.automata.higman, logic.automata.subwords]
+    shows:
+      proofs: [logic.automata.higman.proof, logic.automata.subwords.proof]
+    leads:
+      no-procedure/what-universal-machine: The finite list exists for every language. In general no program finds it.
+    note: >-
+      The wrong turn is to look for the reason in the prime numbers. Nothing about them is used, and any set of words has such a list. A second one is to order words by length only, which gives finitely many words of the smallest length but not all minimal ones. The minimal ones need not have the same length. Prove Higman's theorem with a bad sequence whose words are chosen as short as possible one after the other, and say where a choice is made. Draw two words under each other with lines from the letters of the shorter to those of the longer one, which do not cross. The list of minimal primes is quoted from J. Shallit, Minimal primes, Journal of Recreational Mathematics 30 (1999/2000), pages 113 to 117. Its minimality is to be read with the empty word left out, and a word that begins with $0$ is not counted as the form of a number. The page proves only that the list is finite. Close with the task to find the minimal words for the numbers that are divisible by $5$ and greater than $0$, in binary form. There are two, $101$ and $1111$, and one proves it by counting the ones.
+
+  - id: what-a-grammar-adds
+    question: What do rules add that call themselves?
+    role: tangent
+    answer: >-
+      Nesting. A context-free grammar replaces symbols by words that may contain the symbols again, so it can produce balanced brackets, which no finite memory checks. In a long word again something can be repeated, but now in two places at the same time. Three equal numbers are out of reach even for these grammars, and with them closure under intersection is lost.
+    opening: >-
+      A program checks whether the brackets in a formula fit. In $((\,)(\,))$ they do, in $(\,))(\,($ they do not, although there are three of each kind. How many states does it need, if formulas may be arbitrarily deep? How many, if nobody ever nests more than five?
+    able:
+      - write a grammar for a nested structure and draw derivation trees
+      - use the pumping lemma with two places
+      - say what a bound for the depth of nesting changes
+    needs:
+      finite-memory/what-out-reach: Pumping in one place, and languages that are not regular.
+      finite-memory/when-automaton-smallest: The states for a bounded depth are counted by futures.
+    helps:
+      series-memory/what-last-step-tells: The words of balanced brackets are cut at the first return, as there.
+    atoms: [logic.automata.context-free-pumping]
+    shows:
+      terms: [logic.automata.grammar]
+      proofs: [logic.automata.context-free-pumping.proof]
+      refutes: [logic.automata.false-intersection]
+    leads:
+      no-procedure/how-one-unsolvable-question-make: For automata one can find out whether two of them accept the same words. For two grammars no program can.
+    note: >-
+      A word is balanced if at the end there are as many closing as opening brackets and at no place more closing ones. Draw the height as a walk. The first wrong turn is to count only the totals, and the second word of the opening refutes it. The second one is that a grammar with $S\to aSb$ and $S\to\varepsilon$ is enough, which misses brackets that stand side by side. For the pumping lemma draw a tree, find a variable twice on a long path, and put one part of the tree into the other. The lemma for automata is the same picture with a path in place of the tree. For the intersection use $a^nb^nc^n$. Both conditions alone are easy. A memory that is a stack can follow one of them at a time. Say only this about stacks, since the library has no page on such machines yet. That no program compares two grammars is quoted. Close with x.logic.finite.brackets, whose answer for the depth $5$ is seven states.

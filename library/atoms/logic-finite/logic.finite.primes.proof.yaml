@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Let $[u]$ be the number with the binary form $u$. Suppose that a deterministic automaton with $n\ge1$ states accepts the language.
+  For any word $u$ over $\{0,1\}$ let $[u]$ be the number that its digits give, where zeros in front are allowed and $[\varepsilon]=0$. Suppose that a deterministic automaton with $n\ge1$ states accepts the language.
 
   *Step 1.* There are a prime number $p$ with the binary form $xyz$ and a number $l=|y|$ with $1\le l\le n$ such that $p$ does not divide $2^l-1$ and $xy^kz$ is accepted for all $k\ge0$. Choose a prime $p>2^n$ by [[nt.primes.infinite]]. Its binary form has more than $n$ digits. By [[logic.automata.pumping]] it can be written as $xyz$ with $|xy|\le n$ and $y\ne\varepsilon$ such that all $xy^kz$ are accepted. We have $0<2^l-1<2^n<p$.
 
@@ -61,3 +61,10 @@ hypotheses:
 - hypothesis: An automaton with n states accepts the language
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/Primes.lean
+  declaration: Arche.Lessons.Next.N13Memory.Primes.primes_not_regular
+  scope: 'The words over {0,1} that begin with 1 and have a prime number as binary value are not a regular language.
+    The lemmas piece, remainder and composite are Steps 1 to 3: a prime above 2^n and the certified pumping lemma,
+    the displayed formula with s_k and Fermat''s theorem modulo p, and the comparison of lengths. The value of a
+    word is defined for all words, also the empty one and those that begin with 0.'

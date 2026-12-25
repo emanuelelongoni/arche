@@ -9,7 +9,7 @@ body: |-
 
   *It is the smallest one*
 
-  From the state $x$ the word $w$ leads to $2^{|w|}x+[w]$. The empty word leads to $0$ only from $0$, the word $1$ only from $1$, and the word $01$ only from $2$, since $4\cdot2+1=9$. So the three states have different futures.
+  From the state $x$ the word $w$ leads to $2^{|w|}x+[w]$. The empty word leads to $0$ only from $0$, the word $1$ only from $1$, and the word $01$ only from $2$, since $4\cdot2+1=9$. So the three states have different futures. The words $\varepsilon$, $1$ and $10$ lead from $0$ to $0$, $1$ and $2$, so all three are reached.
 
   *Six maps*
 
@@ -36,3 +36,10 @@ parts:
   title: Six maps
 - id: two-names-of-the-number-one
   title: Two names of the number one
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/SixPermutations.lean
+  declaration: Arche.Lessons.Next.N13Memory.SixPermutations.sixPermutations
+  scope: 'Every assertion of the example: the formula 2^|w|x+[w], the three test words, the minimality of the automaton
+    with three states, the two exchanges and that they generate all permutations, the isomorphism of S(D) with the
+    group of the six permutations (first the left map), and the two words 1 and 01 with the surrounding that separates
+    them. That every state is reached is added, since minimality needs it.'

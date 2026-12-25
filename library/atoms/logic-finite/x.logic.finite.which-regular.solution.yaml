@@ -2,7 +2,7 @@ id: x.logic.finite.which-regular.solution
 kind: solution
 cluster: logic-finite
 status: draft
-title: One of the two counts is always nearly known
+title: The two counts never differ by more than one
 gist: The changes from one letter to the other alternate, so there is nothing to count.
 body: |-
   *The answer*
@@ -41,3 +41,11 @@ steps:
 - id: s3
   output: The set $E$ of the words with as many $0$ as $1$ is not regular.
   title: As many of both
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/WhichRegular.lean
+  declaration: Arche.Lessons.Next.N13Memory.WhichRegular.solution
+  scope: 'The palindromes and the words with as many 0 as 1 are not regular, by the infinitely many futures of the
+    words 0^n1 and 0^n and Mathlib''s theorem of Myhill and Nerode. For the places 01 and 10, counted among the
+    pairs of neighbouring letters, the numbers are equal exactly if the first and last letters are, and otherwise
+    differ by 1; the automaton of the prose with five states accepts this language. That the changes alternate is
+    not a separate statement: it is an induction along the word that keeps track of which number is one ahead.'

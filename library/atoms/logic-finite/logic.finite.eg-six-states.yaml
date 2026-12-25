@@ -19,7 +19,7 @@ body: |-
 
   *Three are enough*
 
-  A word $w$ leads from $(r,e)$ to an accepting state if and only if $r+e\langle w\rangle=0$. Since $e\cdot e=1$, this means $\langle w\rangle=-re$. The number $\langle w\rangle$ takes all three remainders. So two states $(r,e)$ and $(r',e')$ have the same future if and only if $re=r'e'$. The pairs $(0,1),(0,2)$, the pairs $(1,1),(2,2)$ and the pairs $(1,2),(2,1)$ can each be put together. This gives an automaton with three states.
+  A word $w$ leads from $(r,e)$ to an accepting state if and only if $r+e\langle w\rangle=0$. Since $e\cdot e=1$, this means $\langle w\rangle=-re$. The number $\langle w\rangle$ takes all three remainders. So two states $(r,e)$ and $(r',e')$ have the same future if and only if $re=r'e'$. The pairs $(0,1),(0,2)$, the pairs $(1,1),(2,2)$ and the pairs $(1,2),(2,1)$ can each be put together. This gives an automaton with three states. The three pairs have different futures, so every automaton for $D$ has at least three states.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -38,3 +38,12 @@ parts:
   title: The language is again $D$
 - id: three-are-enough
   title: Three are enough
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/SixStates.lean
+  declaration: Arche.Lessons.Next.N13Memory.SixStates.cert
+  scope: 'All three paragraphs. The automaton on the six pairs (r,e), the arrows shown, that all six states are
+    reached, and acceptance exactly when 3 divides the sum with the units first; [u]=2^(n-1)<u> modulo 3 for n≥1,
+    from the weights and 2^(-j)=2^j, and so the same language D. Then w leads from (r,e) to acceptance exactly when
+    <w>=-re, equal futures exactly when the products re are equal, the three pairs, and the automaton with three
+    states obtained by keeping only re. Added: D has exactly three left quotients, so fewer than three states do
+    not suffice, as the title says.'

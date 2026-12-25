@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* If $L=h^{-1}(P)$ and $h(u)=h(v)$, then $u\equiv v$. For all $x,y$ we have $h(xuy)=h(x)h(u)h(y)=h(x)h(v)h(y)=h(xvy)$. So both words are in $L$ or neither is. Hence the rule $h(u)\mapsto$ class of $u$ is well defined. It is surjective and respects products. This is (b).
 
-  *Step 3.* If $L$ is regular, then $u\equiv v$ if and only if $q\cdot u=q\cdot v$ for all states $q$ of the smallest automaton for $L$. By [[logic.automata.myhill-nerode]] the states of the smallest automaton are the languages $x^{-1}L$ with $x\in\Sigma^*$, and $x^{-1}L\cdot u=(xu)^{-1}L$. So $q\cdot u=q\cdot v$ for all $q$ means $(xu)^{-1}L=(xv)^{-1}L$ for all $x$. This says that $xuy\in L$ if and only if $xvy\in L$, for all $x$ and $y$.
+  *Step 3.* If $L$ is regular, then $u\equiv v$ if and only if $q\cdot u=q\cdot v$ for all states $q$ of the smallest automaton for $L$. By [[logic.automata.myhill-nerode]] the smallest automaton has as many states as there are different languages $x^{-1}L$. Let $i$ be its initial state. A word $w$ leads from $i\cdot x$ to an accepting state if and only if $w\in x^{-1}L$. So the state $i\cdot x$ determines the language $x^{-1}L$. Since the numbers are equal, every state has the form $i\cdot x$, and different states belong to different languages. The state $i\cdot x\cdot u=i\cdot xu$ belongs to $(xu)^{-1}L$. So $q\cdot u=q\cdot v$ for all $q$ means $(xu)^{-1}L=(xv)^{-1}L$ for all $x$. This says that $xuy\in L$ if and only if $xvy\in L$, for all $x$ and $y$.
 
   *Step 4.* $L$ is regular if and only if $S(L)$ is finite, and then $S(L)$ is the monoid of the maps $q\mapsto q\cdot u$. If $L$ is regular, then by Step 3 the class of $u$ and the map $q\mapsto q\cdot u$ determine each other. Products correspond to products, since $q\cdot(uu')=(q\cdot u)\cdot u'$. There are only finitely many maps from a finite set to itself, so $S(L)$ is finite. Conversely let $S(L)$ be finite. The map that sends a word to its class is a homomorphism, and by Step 1 $L$ is the inverse image of a set of classes. So $L$ is regular by [[logic.automata.monoid]]. $\blacksquare$
 source:
@@ -58,3 +58,10 @@ hypotheses:
   used_in:
   - s4
   note: Used in the theorems on automata that are cited.
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/Syntactic.lean
+  declaration: Arche.Lessons.Next.N13Memory.Syntactic.syntactic
+  scope: Parts (a), (b), (c) for every language, in the four steps of the prose. The smallest automaton is any finite
+    automaton for L with the least number of states; its states are identified with the languages x^{-1}L by the
+    certificate of Myhill and Nerode, and a product of maps means first the left one. The certificates of logic.automata.monoid
+    and logic.automata.myhill-nerode are imported. The finiteness of the alphabet is not needed.

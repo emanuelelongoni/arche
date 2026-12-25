@@ -755,8 +755,9 @@ canonical/which-operators-have-square-roots:
   canonical/how-factors-polynomial-split-space: lin.operator.square-root uses lin.operator.primary
   canonical/there-normal-form-over-every: lin.second.transpose uses mod.pid.rational-form
 several/what-commuting-operators-share:
-  spectral/what-adjoint-operator: lin.spectral.commuting uses lin.spectral.self-adjoint-real, and 1 more
-  spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
+  spectral/what-adjoint-operator: lin.spectral.normal-commuting uses lin.spectral.adjoint
+  spectral/which-complex-operators-have-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
+  spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.spectral.real-spectral
 several/how-large-can-commuting-family:
   adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
   dual/what-subspace-become-among-measurements: lin.further.commuting-bound uses lin.further.annihilators
@@ -769,27 +770,14 @@ exponential/what-powers-matrix-long-run:
   contraction/when-law-change-fix-future: ana.ode.linearise uses ana.contract.picard
   exponential/how-linear-law-change-solved: ana.ode.stability uses ana.ode.exponential
   invariant/which-triangles-can-reached: lin.positive.powers-vanish uses lin.charpoly.triangular
-spectral/what-adjoint-operator:
-  nearest/what-gram-schmidt-s-procedure: lin.spectral.kernel-image uses lin.spectral.orthonormal-basis, and 1 more
-spectral/why-has-symmetric-matrix-orthonormal:
-  spectral/what-adjoint-operator: lin.channels.adjoint uses lin.rail.slots, and 3 more
-spectral/what-orthogonal-map-look-like:
-  basis/what-may-map-on-basis: grp.linear.fixed-space-trace uses lin.maps.concatenate
-  characters/why-characters-orthogonal: grp.linear.fixed-space-trace uses grp.extensions.elementary-trace-identities
-  dimension/what-equal-dimension-buy: grp.linear.euler-rotation-theorem uses grp.linear.rank-nullity, and 1 more
-  gl/how-many-invertible-matrices-there: grp.linear.euler-rotation-theorem uses grp.linear.determinant-laws, and 1 more
-  nearest/what-gram-schmidt-s-procedure: lin.spectral.orthogonal-form uses lin.spectral.orthonormal-basis
-  rotations/which-finite-groups-turn-sphere: grp.linear.euler-rotation-theorem uses grp.linear.rotation-about-a-fixed-unit-vector
-  spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.orthogonal-form uses lin.spectral.real-spectral
-spectral/what-square-root-positive-operator:
-  spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.positive uses lin.channels.spectral, and 1 more
 svd/which-axes-map-prefer:
   nearest/what-gram-schmidt-s-procedure: lin.svd.existence uses lin.spectral.orthonormal-basis
   perturb/how-extremal-principle-find-eigenvalue: lin.svd.uniqueness uses lin.spectral.courant-fischer
   spectral/what-square-root-positive-operator: lin.svd.polar uses lin.spectral.square-root
 perturb/how-extremal-principle-find-eigenvalue:
   dimension/how-two-subspaces-meet: lin.spectral.courant-fischer uses lin.dimension.grassmann
-  spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.courant-fischer uses lin.channels.spectral
+  spectral/which-complex-operators-have-orthonormal: lin.spectral.courant-fischer uses lin.channels.spectral
+  spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.courant-fischer uses lin.spectral.real-spectral
 perturb/where-must-eigenvalues-lie:
   determinant/what-without-division: lin.positive.dominant uses lin.pivot.unit
   positive-matrices/when-chain-settle: lin.inequalities.hoffman-wielandt uses geo.convex.birkhoff
@@ -1284,7 +1272,7 @@ sl2/where-appear-without-being-invited:
   fourier-series/why-coefficients-determine-function: top.haar.su-two uses ana.fourier.unique
   lie-solvable/how-semisimplicity-tested: ring.lie-representations.casimir uses ring.lie.cartan
   measure/what-determinant-volume: top.haar.su-two uses ana.lebesgue.linear
-  spectral/why-has-symmetric-matrix-orthonormal: top.haar.su-two uses lin.channels.spectral
+  spectral/which-complex-operators-have-orthonormal: top.haar.su-two uses lin.channels.spectral
 lie-classification/which-diagrams-possible:
   lie-classification/what-root-system-record: grp.root-systems.classification uses grp.root-systems.simple, and 1 more
 lie-classification/what-solids-have-with:
@@ -2955,7 +2943,7 @@ measurement/why-matter-not-collapse:
   spectral-ana/what-self-adjoint-operator-when: ana.unbounded.hydrogen uses ana.unbounded.self-adjoint, and 1 more
 entangled/what-entanglement:
   spectral/what-square-root-positive-operator: ana.quantum.kraus uses lin.spectral.positive, and 1 more
-  spectral/why-has-symmetric-matrix-orthonormal: ana.quantum.schmidt uses lin.channels.spectral
+  spectral/which-complex-operators-have-orthonormal: ana.quantum.schmidt uses lin.channels.spectral
   svd/which-axes-map-prefer: ana.quantum.schmidt uses lin.svd.existence
 spin/what-quaternions-know-about-rotation:
   clifford/how-sign-rule-make-rotations: ring.clifford.exceptional uses ring.clifford.graded, and 1 more

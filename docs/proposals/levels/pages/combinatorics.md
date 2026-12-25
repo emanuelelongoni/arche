@@ -295,7 +295,7 @@ A finite set with a relation that is symmetric and never holds between a point a
 2. **Can one walk along every edge, or through every point?** 3 atoms.
    - *Needs, traced:* [What is a minor?](#minors)
 3. **How many friends must one have?** 3 atoms.
-   - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="colouring"></a>
 

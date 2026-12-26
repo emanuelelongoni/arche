@@ -1,0 +1,81 @@
+# What the page states in its own words and no atom was found to hold. Certificates by GPT-6.3 Astra (R16).
+- id: nearest-is-perpendicular
+  place: the claim
+  claim: Let U be a subspace of an inner product space V over ℝ or ℂ, of any dimension, v ∈ V, p ∈ U. Then ‖v − p‖ ≤ ‖v
+    − u‖ for all u ∈ U if and only if ⟨v − p, u⟩ = 0 for all u ∈ U. There is at most one such p.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Nearest.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Nearest.certificate
+    scope: "Equivalence and uniqueness without dimension or completeness assumptions. Uses the perturbation with t equal to the inverse squared norm and Pythagoras at the new point. Inner arguments reversed to match the page."
+- id: recording
+  place: the opening
+  claim: For v = (6, 0, −2, −4), a = (1, 1, −1, −1), b = (1, −1, 1, −1) in ℝ⁴ the point of the span of a and b nearest
+    to v is 3a + 2b = (5, 1, −1, −5), the rest is (1, −1, −1, 1), and 56 = 52 + 4 for the squares of the lengths. If c
+    is perpendicular to a and b and not 0, the nearest point in the span of a, b, c is 3a + 2b plus a multiple of c.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Recording.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Recording.certificate
+    scope: "Checks the coordinates, products, squared lengths and unique nearest point. Also gives the coefficient for any nonzero perpendicular third pattern."
+- id: equations
+  place: the second proof
+  claim: If b_1, …, b_k is a basis of a subspace U of an inner product space over ℝ or ℂ, the equations Σ_j x_j ⟨b_j,
+    b_i⟩ = ⟨v, b_i⟩, i = 1, …, k, have exactly one solution for every v, and Σ x_j b_j is the nearest point of U to v.
+    For a symmetric bilinear form over any field and U with U ∩ U^⊥ = 0 the same equations have exactly one solution,
+    and v − Σ x_j b_j is perpendicular to U.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Equations.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Equations.certificate
+    scope: "Both square systems have a unique solution by triviality of the kernel. The sum is nearest over real or complex scalars and the residual is perpendicular for a symmetric bilinear form with trivial restricted radical over any field."
+- id: least-distance
+  place: the third proof
+  claim: If U is a subspace of finite dimension of an inner product space V and v ∈ V, there is p ∈ U with ‖v − p‖ ≤ ‖v
+    − u‖ for all u ∈ U.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Least.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Least.certificate
+    scope: "Minimizes the continuous distance on the compact sublevel set inside the finite dimensional subspace. The ambient space may be incomplete."
+- id: midpoint
+  place: the pause
+  claim: If p ≠ q are points of an inner product space with ‖v − p‖ = ‖v − q‖ = d and m = (p + q)/2, then ‖v − m‖² + ‖m
+    − p‖² = d², so ‖v − m‖ < d.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Midpoint.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Midpoint.certificate
+    scope: "Parallelogram identity and strict improvement over both equal distances in any real or complex inner product space. The midpoint is specified by m+m=p+q."
+- id: neighbours
+  place: neighbours
+  claim: '(1) A linear map P : V → V on an inner product space with an image of finite dimension satisfies P² = P and
+    ⟨Pv, w⟩ = ⟨v, Pw⟩ for all v, w if and only if it is the orthogonal projection onto its image. (2) In a complete inner
+    product space every non-empty closed convex set has exactly one nearest point to every v. (3) For w ≠ 0 the nearest
+    multiple of w to v is ⟨v, w⟩/⟨w, w⟩ · w, and it is not longer than v. (4) Among the lists (c, …, c) in ℝⁿ, n ≥ 1,
+    the one with c = the mean of the x_i is nearest to (x_1, …, x_n). (5) P(x, y) = (x, x) satisfies P² = P, sends (0,
+    2) to (0, 0), and (1, 1) is nearer to (0, 2).'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Neighbours.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Neighbours.certificate
+    scope: "All five parts. The convex assertion uses the real inner product including the underlying real structure of complex spaces. Uses Mathlib for the projection criterion and convex existence. Compares squared Euclidean distances in the last example."
+- id: hyperplane
+  place: problem
+  claim: 'Let V be an inner product space over ℝ or ℂ, w ≠ 0, c a scalar, H = {x : ⟨x, w⟩ = c}. For every v there is exactly
+    one point of H nearest to v, and its distance from v is |⟨v, w⟩ − c| / ‖w‖.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Hyperplane.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Hyperplane.certificate
+    scope: "For arbitrary real or complex inner product spaces the explicit displacement along w gives a unique closest point and the exact distance, by Pythagoras."
+- id: sum-of-two
+  place: problem
+  claim: Let P, Q be the orthogonal projections of an inner product space onto subspaces U, W of finite dimension. P +
+    Q is an orthogonal projection onto some subspace of finite dimension if and only if ⟨u, w⟩ = 0 for all u ∈ U, w ∈
+    W, and then it is the one onto U + W.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinNearestProjection2/Sum.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinNearestProjection2.Sum.certificate
+    scope: "Both directions for real and complex spaces with finite dimensional summands, including identification of the projection onto the sum. Uses the residual and norm comparison."

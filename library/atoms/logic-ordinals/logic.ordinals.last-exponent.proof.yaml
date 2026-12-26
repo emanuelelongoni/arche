@@ -1,0 +1,48 @@
+id: logic.ordinals.last-exponent.proof
+kind: proof
+cluster: logic-ordinals
+status: draft
+title: What lies close behind and close before
+gist: Before a sum that ends with a power of omega come only ordinals that end with smaller powers, and all smaller
+  powers occur.
+body: |-
+  *The argument*
+
+  *Step 1.* The claim holds for $\xi=1$. An ordinal $\delta+1$ is isolated in $X$, since nothing lies between $\delta$ and $\delta+1$. A limit ordinal $\beta$ is not, since $\delta<\beta$ implies $\delta<\delta+1<\beta$. The last exponent of $\beta>0$ is $0$ exactly if $\beta$ has the form $\delta+1$.
+
+  *Step 2.* If the claim holds for $\xi$, it holds for $\xi+1$. Let $\beta\in X_\xi$, and let $\eta\ge\xi$ be its last exponent. Write $\beta=\sigma+\omega^\eta$, where $\sigma$ is $0$ or a sum of powers with exponents at least $\eta$. First let $\eta=\xi$. An ordinal strictly between $\sigma$ and $\beta$ is $\sigma+\rho$ with $0<\rho<\omega^\xi$. Its last exponent is that of $\rho$, so it is smaller than $\xi$. So no element of $X_\xi$ lies strictly between $\sigma$ and $\beta$, and $\beta$ is isolated. Now let $\eta>\xi$ and $\delta<\beta$. There is $\rho<\omega^\eta$ with $\delta\le\sigma+\rho$, namely $\rho=0$ if $\delta\le\sigma$, and otherwise the $\rho$ with $\delta=\sigma+\rho$. By [[x.logic.sets.closed-under-sums]] $\rho+\omega^\xi<\omega^\eta$. So $\sigma+\rho+\omega^\xi$ lies strictly between $\delta$ and $\beta$. Its last exponent is $\xi$, so it is in $X_\xi$. So $\beta$ is not isolated.
+
+  *Step 3.* Let $\xi$ be a limit ordinal, and let the claim hold for all $\zeta$ with $1\le\zeta<\xi$. The last exponent of $\beta$ is at least $\xi$ exactly if it is at least $\zeta$ for all these $\zeta$. So the claim holds for $\xi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.ordinals.last-exponent
+requires:
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: The normal form and its order.
+- atom: x.logic.sets.closed-under-sums
+  capability: apply
+  reason: The ordinals below a power of omega are closed under sums.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds for $\xi=1$.
+  title: The first round
+- id: s2
+  output: If the claim holds for $\xi$, it holds for $\xi+1$.
+  title: One more round
+- id: s3
+  output: Let $\xi$ be a limit ordinal, and let the claim hold for all $\zeta$ with $1\le\zeta<\xi$.
+  title: Infinitely many rounds
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/LastExponent.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.LastExponent.last_exponent
+  scope: 'The whole statement for every ordinal γ and every ξ ≥ 1, by the three steps of the prose, and the example
+    (what the first and the second round erase, and that ω² is left after the second). The last exponent is that
+    of the normal form of logic.sets.normal-form, and it is proved to be the same for every normal form of β. "σ
+    is 0 or a sum of powers with exponents at least η" is expressed as: ω^η divides σ. That sums of two ordinals
+    below ω^η stay below is taken from the certificate of x.logic.sets.closed-under-sums.'

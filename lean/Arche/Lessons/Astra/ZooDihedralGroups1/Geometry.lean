@@ -270,5 +270,110 @@ theorem normal_form (n : ℕ) [NeZero n] :
     ext i j
     fin_cases i <;> fin_cases j <;> norm_num [mirrorMat]
 
+def fixedVerts (k : ZMod n) := {x : ZMod n | plane n (sr k) (v x) = v x}
+
+def swaps (k : ZMod n) := {x : ZMod n | plane n (sr k) (v x) = v (x+1) ∧
+  plane n (sr k) (v (x+1)) = v x}
+
+lemma labels (k x : ZMod n) : plane n (sr k) (v x) = v (-x-k) := by
+  change ref (rot k (v x)) = _
+  rw [rot_v,ref_v]
+  congr 1
+  abel
+
+lemma fix_eq (k x : ZMod n) : x ∈ fixedVerts k ↔ 2*x = -k := by
+  change plane n (sr k) (v x) = v x ↔ _
+  rw [labels,v_injective.eq_iff]
+  constructor <;> intro h <;> linear_combination -h
+
+lemma swaps_eq (k x : ZMod n) : x ∈ swaps k ↔ 2*x = -k-1 := by
+  unfold swaps
+  simp only [Set.mem_setOf,labels,v_injective.eq_iff]
+  constructor
+  · intro h
+    linear_combination -h.1
+  · intro h
+    constructor <;> linear_combination -h
+
+lemma odd_axes (ho : Odd n) (k : ZMod n) :
+    ∃ x, fixedVerts k = {x} ∧ swaps k = {x + (n/2 : ℕ)} ∧
+      x + (n/2 : ℕ) + 1 = x - (n/2 : ℕ) := by
+  obtain ⟨x,hx,huniq⟩ := half_odd ho (-k)
+  have he : 2 * ((n/2 : ℕ) : ZMod n) + 1 = 0 := by
+    have eq : 2*(n/2) + 1 = n := by obtain ⟨m,hm⟩ := ho; omega
+    simpa using congrArg (fun t : ℕ => (t : ZMod n)) eq
+  refine ⟨x,?_,?_,by linear_combination he⟩
+  · ext y
+    rw [fix_eq,Set.mem_singleton_iff]
+    exact ⟨huniq _,fun h => h.symm ▸ hx⟩
+  · ext y
+    rw [swaps_eq,Set.mem_singleton_iff]
+    constructor
+    · intro hy
+      exact sub_eq_iff_eq_add.mp (huniq (y - (n/2 : ℕ)) (by linear_combination hy - he))
+    · rintro rfl
+      linear_combination hx + he
+
+lemma double_even (hn : 3 ≤ n) (he : Even n) (k : ℕ) :
+    (∃ x : ZMod n, x ≠ x + (n/2 : ℕ) ∧
+      {y : ZMod n | 2*y = -((2*k : ℕ) : ZMod n)} = {x,x + (n/2 : ℕ)}) ∧
+    {y : ZMod n | 2*y = -((2*k+1 : ℕ) : ZMod n)} = ∅ := by
+  constructor
+  · refine ⟨-(k : ZMod n),fun h => half_ne_zero hn (by exact add_left_cancel (by simpa using h.symm :
+      -(k : ZMod n) + (n/2 : ℕ) = -(k : ZMod n) + 0)),?_⟩
+    ext y
+    simp only [Set.mem_setOf,Set.mem_insert_iff,Set.mem_singleton_iff]
+    rw [← mirror_eq_iff hn he,mirror,mirror,reflect_injective.eq_iff]
+    push_cast
+    rw [mul_neg,eq_comm]
+  · ext y
+    simp only [Set.mem_setOf,Set.notMem_empty,iff_false]
+    intro h
+    exact reflect_odd_fixes_none he k (-y) (by rw [reflect_apply]; linear_combination h)
+
+lemma even_axes (hn : 3 ≤ n) (he : Even n) (k : ZMod n) :
+    (Even k.val → ∃ x, x ≠ x + (n/2 : ℕ) ∧ fixedVerts k = {x,x + (n/2 : ℕ)} ∧ swaps k = ∅) ∧
+    (Odd k.val → ∃ x, x ≠ x + (n/2 : ℕ) ∧ swaps k = {x,x + (n/2 : ℕ)} ∧ fixedVerts k = ∅) := by
+  have eq₁ : fixedVerts k = {y : ZMod n | 2*y = -(k.val : ZMod n)} := by
+    ext y
+    simp [fix_eq]
+  have eq₂ : swaps k = {y : ZMod n | 2*y = -((k.val+1 : ℕ) : ZMod n)} := by
+    ext y
+    simp [swaps_eq,sub_eq_add_neg,add_comm]
+  rw [eq₁,eq₂]
+  constructor
+  · rintro ⟨m,hm⟩
+    rw [hm,← two_mul]
+    obtain ⟨⟨x,hx,hf⟩,hs⟩ := double_even hn he m
+    exact ⟨x,hx,hf,hs⟩
+  · rintro ⟨m,hm⟩
+    rw [hm,show 2*m+1+1 = 2*(m+1) by omega]
+    obtain ⟨x,hx,hs⟩ := (double_even hn he (m+1)).1
+    exact ⟨x,hx,hs,(double_even hn he m).2⟩
+
+lemma half_count (he : Even n) (e : ℕ) (h : e ≤ 1) :
+    {g : DihedralGroup n | ∃ k : ZMod n, g = sr k ∧ k.val % 2 = e}.ncard = n/2 := by
+  let f (i : Fin (n/2)) : DihedralGroup n := sr ((2*i.val+e : ℕ) : ZMod n)
+  have val (i : Fin (n/2)) : ((2*i.val+e : ℕ) : ZMod n).val = 2*i.val+e := by
+    rw [ZMod.val_natCast,Nat.mod_eq_of_lt (by omega)]
+  have inj : Function.Injective f := by
+    intro i j hij
+    have t := congrArg ZMod.val (sr.inj hij)
+    rw [val,val] at t
+    exact Fin.ext (by omega)
+  have eq : {g : DihedralGroup n | ∃ k : ZMod n, g = sr k ∧ k.val % 2 = e} = Set.range f := by
+    ext g
+    constructor
+    · rintro ⟨k,rfl,hk⟩
+      have := ZMod.val_lt k
+      obtain ⟨m,hm⟩ := he
+      refine ⟨⟨k.val/2,by omega⟩,?_⟩
+      unfold f
+      simp only [sr.injEq]
+      rw [show 2*(k.val/2)+e = k.val by omega,ZMod.natCast_zmod_val]
+    · rintro ⟨i,rfl⟩
+      exact ⟨_,rfl,by rw [val];omega⟩
+  rw [eq,← Nat.card_coe_set_eq,← Nat.card_congr (Equiv.ofInjective _ inj),Nat.card_fin]
+
 end
 end Arche.Lessons.Astra.ZooDihedralGroups1.Geometry

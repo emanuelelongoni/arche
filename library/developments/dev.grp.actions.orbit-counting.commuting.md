@@ -100,7 +100,7 @@ The proof can be read from [a square][^bound]: at most a quarter of the rows are
 
 So a finite group that is not abelian cannot be nearly abelian in this sense. Between $\frac58$ and $1$ [there is nothing][^elsewhere].
 
-[^elsewhere]: If the centre has index $4$, name each class modulo the centre by two bits. Two elements commute exactly if $x_1y_2 - x_2y_1$ is even. This is [a perpendicularity in which every vector is perpendicular to itself](/read/dev.lin.nearest.form.perpendicular-to-itself).
+[^elsewhere]: If the centre has index $4$, the four classes modulo the centre form a group in which every square is the identity. Name them by the four pairs of bits, each by another pair, and the centre by $(0, 0)$. Two elements in the classes $(x_1, x_2)$ and $(y_1, y_2)$ commute exactly if $x_1y_2 - x_2y_1$ is even, that is, if one class is the centre or both are the same. This is [a perpendicularity in which every vector is perpendicular to itself](/read/dev.lin.nearest.form.perpendicular-to-itself).
 
 :::recall guess
 Did you expect a gap? There are two reasons for it. By Lagrange's theorem a centraliser that is not the whole group has at most half of the elements. And $G/Z(G)$ is not cyclic, so the centre has at most a quarter.
@@ -151,7 +151,7 @@ Let $G$ be a finite group.
 4. If $|G| \ge 3$, then $G$ has at least three classes.
 :::
 
-For one class the equation is $1 = \frac{1}{c_1}$, so $|G| = 1$. For two classes the equation is $1 = \frac1a + \frac1b$, and only $\frac12 + \frac12$ is possible, so $|G| = 2$. And a group with two elements is abelian and has two classes. A group with three elements is cyclic, and as it is abelian, it has three classes. For three classes and six elements the group is not abelian. It is known that $S_3$ is the only such group with six elements, up to isomorphism. The last statement follows from the first two.
+For one class the equation is $1 = \frac{1}{c_1}$, so $|G| = 1$. For two classes the equation is $1 = \frac1a + \frac1b$, and only $\frac12 + \frac12$ is possible, so $|G| = 2$. And a group with two elements is abelian and has two classes. A group with three elements is cyclic, and as it is abelian, it has three classes. Now let $G$ have three classes and six elements. As we saw, the classes have $1$, $2$ and $3$ elements. Let $G$ act by conjugation on the class with three. The centraliser of each $x$ in it has $6/3 = 2$ elements, so it is $\lbrace e, x \rbrace$. Only $e$ lies in all three centralisers. So different elements of $G$ permute the three points differently, and as there are six permutations, $G$ is isomorphic to $S_3$. And $S_3$ has three classes. The last statement follows from the first two.
 
 The same argument works for every number of classes. For three fractions we found a bound for the first denominator, then one for the second. We can always go on like this.
 
@@ -188,7 +188,7 @@ How good is the bound? One can find all solutions for small $k$ in the same way 
 | $5$ | $147$ | $1806$ |
 :::
 
-For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. It is known that the largest finite group with four classes is $A_4$, the group of the even permutations of four points, with only twelve elements. The equation knows only the sizes. The group has to do more than to satisfy the equation.
+For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. The largest finite group with four classes [is known to be](/atom/x.grp.actions.classes-and-subgroups.16) $A_4$, the group of the even permutations of four points, with only twelve elements. The equation knows only the sizes. The group has to do more than to satisfy the equation.
 
 :::pause
 We have always said "finite". Where did we use it in this last part?

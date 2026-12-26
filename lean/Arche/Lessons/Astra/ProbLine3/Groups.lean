@@ -101,42 +101,49 @@ lemma splitSS (hn : ∀ g, 0 < n g) (y : V n) :
 section
 open Matrix
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
--- Same finite covariance expansion as ThreeAngles2.Degrees.formula.
+-- Expand the input of Q along its coordinate axes, then integrate one column at a time.
 private lemma formula {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (ε : Ω → ι → ℝ) (v : ℝ)
     (hint : ∀ i j, Integrable (fun ω => ε ω i * ε ω j) μ)
     (hcov : ∀ i j, (∫ ω, ε ω i * ε ω j ∂μ) = if i = j then v else 0)
     (Q : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) :
     (∫ ω, ε ω ⬝ᵥ Q (ε ω) ∂μ) = LinearMap.trace ℝ _ Q * v := by
-  let A := LinearMap.toMatrix' Q
-  have he (ω : Ω) : ε ω ⬝ᵥ Q (ε ω) =
-      ∑ i, ∑ j, A i j * (ε ω i * ε ω j) := by
-    have hh : Q (ε ω) = A *ᵥ ε ω := by simp [A]
-    rw [hh]
-    simp only [dotProduct, mulVec, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    ring
-  simp_rw [he]
-  rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ =>
-    (hint i j).const_mul (A i j))]
-  rw [LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ ι), LinearMap.toMatrix_eq_toMatrix',
-    Matrix.trace, Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [integral_finsetSum _ (fun j _ => (hint i j).const_mul (A i j))]
-  simp [integral_const_mul, hcov, A]
+  let axis (j : ι) : ι → ℝ := Pi.single j 1
+  have decomp (x : ι → ℝ) : Q x = ∑ j, x j • Q (axis j) := by
+    have de : (∑ j, x j • axis j) = x := by
+      funext k
+      simp [Finset.sum_apply, axis, Pi.single_apply]
+    simp_rw [← map_smul, ← map_sum, de]
+  let col (j : ι) (ω : Ω) := ε ω ⬝ᵥ (ε ω j • Q (axis j))
+  have expand (j : ι) (ω : Ω) :
+      col j ω = ∑ k, ε ω k * ε ω j * Q (axis j) k := by
+    simp [col,dotProduct,mul_assoc]
+  have ic (j : ι) : Integrable (col j) μ := by
+    rw [funext (expand j)]
+    exact integrable_finsetSum _ fun k _ => (hint k j).mul_const _
+  have ec (j : ι) : ∫ ω, col j ω ∂μ = Q (axis j) j * v := by
+    simp_rw [expand]
+    rw [integral_finsetSum _ (fun k _ => (hint k j).mul_const (Q (axis j) k))]
+    simp [integral_mul_const,hcov,ite_mul,mul_comm]
+  simp_rw [decomp (ε _), dotProduct_sum]
+  change (∫ ω, ∑ j, col j ω ∂μ) = _
+  rw [integral_finsetSum _ (fun j _ => ic j),
+      LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ ι), LinearMap.toMatrix_eq_toMatrix']
+  simp only [ec, Matrix.trace, Matrix.diag_apply, LinearMap.toMatrix'_apply,axis,Finset.sum_mul]
 end
+
+def Unbiased {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (m v : ℝ) (e : Ω → V n) : Prop :=
+    (∫ ω, between n (C n m + e ω) / ((q : ℝ)-1) ∂μ) = v ∧
+    (∫ ω, withinSS n (C n m + e ω) / ((N n : ℝ)-q) ∂μ) = v
 
 theorem expected {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (hn : ∀ g, 0 < n g) (h : q < N n) (hq : 2 ≤ q)
     (m v : ℝ) (e : Ω → V n)
     (hint : ∀ i j, Integrable (fun ω => e ω i * e ω j) μ)
     (cov : ∀ i j, (∫ ω, e ω i * e ω j ∂μ) = if i = j then v else 0) :
-    (∫ ω, between n (C n m + e ω) / ((q : ℝ)-1) ∂μ) = v ∧
-    (∫ ω, withinSS n (C n m + e ω) / ((N n : ℝ)-q) ∂μ) = v := by
+    Unbiased n μ m v e := by
+  unfold Unbiased
   obtain ⟨r,hp,ort⟩ := projection n hn
   obtain ⟨r₀,hp₀,ort₀⟩ := nullProjection n h
   have mc : C n m ∈ LinearMap.range (C n) := ⟨m,rfl⟩
@@ -170,7 +177,7 @@ def fisher (y : V n) :=
     finrank ℝ (LinearMap.range (C n)))) /
   (ss n (y - P n y) / ((Fintype.card (I n) : ℝ) - finrank ℝ (LinearMap.range (X n))))
 
-theorem anova (hn : ∀ g, 0 < n g) (h : q < N n) (hq : 2 ≤ q) (y : V n) :
+def Anova (y : V n) : Prop :=
     LinearMap.range (C n) < LinearMap.range (X n) ∧
     finrank ℝ (LinearMap.range (C n)) = 1 ∧ finrank ℝ (LinearMap.range (X n)) = q ∧
     (∀ w ∈ LinearMap.range (X n), (y - P n y) ⬝ᵥ w = 0) ∧
@@ -178,7 +185,11 @@ theorem anova (hn : ∀ g, 0 < n g) (h : q < N n) (hq : 2 ≤ q) (y : V n) :
     ss n (y - P₀ n y) = withinSS n y + between n y ∧
     ss n (P n y - P₀ n y) = between n y ∧ ss n (y - P n y) = withinSS n y ∧
     (withinSS n y ≠ 0 → fisher n y =
-      (between n y / ((q : ℝ)-1)) / (withinSS n y / ((N n : ℝ)-q))) := by
+      (between n y / ((q : ℝ)-1)) / (withinSS n y / ((N n : ℝ)-q)))
+
+theorem anova (hn : ∀ g, 0 < n g) (h : q < N n) (hq : 2 ≤ q) (y : V n) :
+    Anova n y := by
+  unfold Anova
   obtain ⟨r,_,o⟩ := projection n hn
   obtain ⟨r₀,_,o₀⟩ := nullProjection n h
   refine ⟨lt_of_le_of_ne (nest n) ?_,r₀,r,o y,o₀ y,splitSS n hn y,(formulas n y).1,
@@ -197,22 +208,28 @@ def width (c : ℝ) (y : V sizes) := c * se y
 def interval (c : ℝ) (y : V sizes) :=
   Set.Icc (weights ⬝ᵥ y - width c y) (weights ⬝ᵥ y + width c y)
 
-lemma contrast :
+def Contrast : Prop :=
     weights ∈ LinearMap.range (X sizes) ∧
     ss sizes weights = 2/3 ∧
     (∀ m, weights ⬝ᵥ X sizes m = m 1 - m 0) ∧
     (∀ y, weights ⬝ᵥ y = avg sizes y 1 - avg sizes y 0) ∧
-    X sizes ![1,0] ⬝ᵥ X sizes ![0,1] = 0 := by
+    X sizes ![1,0] ⬝ᵥ X sizes ![0,1] = 0
+
+lemma contrast : Contrast := by
+  unfold Contrast
   refine ⟨⟨_,rfl⟩,?_,?_,?_,?_⟩ <;>
     norm_num [ss,dotProduct,Fintype.sum_sigma,sizes,Fin.sum_univ_succ,weights,X,avg] <;>
-    intros <;> ring
+    intros <;> ring!
 
-lemma data :
+def Data : Prop :=
     N sizes = 6 ∧ avg sizes Y = ![5,10] ∧
     P sizes Y = X sizes ![5,10] ∧
     Y - P sizes Y = (fun i => ![-2,0,2] i.2) ∧
     withinSS sizes Y = 16 ∧ s2 Y = 4 ∧
-    grand sizes Y = 7.5 ∧ between sizes Y = 37.5 ∧ weights ⬝ᵥ Y = 5 := by
+    grand sizes Y = 7.5 ∧ between sizes Y = 37.5 ∧ weights ⬝ᵥ Y = 5
+
+lemma data : Data := by
+  unfold Data
   have av : avg sizes Y = ![5,10] := by
     funext g
     fin_cases g <;> norm_num [avg,sizes,Y,Fin.sum_univ_succ]
@@ -228,17 +245,22 @@ lemma data :
   · rw [contrast.2.2.2.1 Y]
     norm_num [s2,withinSS,between,av,g,sizes,Fin.sum_univ_succ,Y]
 
-lemma observed :
+def Observed : Prop :=
     fisher sizes Y = 9.375 ∧ fisher sizes Y > 7.71 ∧
     se Y = 2 * √(2/3) ∧ (weights ⬝ᵥ Y / se Y)^2 = fisher sizes Y ∧
     4.5325 < width 2.776 Y ∧ width 2.776 Y < 4.5335 ∧
     0.465 < weights ⬝ᵥ Y - width 2.776 Y ∧ weights ⬝ᵥ Y - width 2.776 Y < 0.475 ∧
     9.525 < weights ⬝ᵥ Y + width 2.776 Y ∧ weights ⬝ᵥ Y + width 2.776 Y < 9.535 ∧
     0 ∉ interval 2.776 Y ∧ 7.705 < (2.776:ℝ)^2 ∧ (2.776:ℝ)^2 < 7.715 ∧
-    (∀ c : ℝ, 0 ≤ c → (0 ∉ interval c Y ↔ c^2 < fisher sizes Y)) := by
-  obtain ⟨hn,_,_,_,hw,hs,_,hb,hc⟩ := data
+    (∀ c : ℝ, 0 ≤ c → (0 ∉ interval c Y ↔ c^2 < fisher sizes Y))
+
+lemma observed : Observed := by
+  unfold Observed
+  have d := data
+  unfold Data at d
+  obtain ⟨hn,_,_,_,hw,hs,_,hb,hc⟩ := d
   have f : fisher sizes Y = 9.375 := by
-    rw [(anova sizes (by intro i; decide) (by rw [hn]; decide) (by decide) Y).2.2.2.2.2.2.2.2
+    rw [(anova sizes (by intro i; exact Nat.zero_lt_succ 2) (by rw [hn]; decide) (by decide) Y).2.2.2.2.2.2.2.2
       (by rw [hw]; norm_num),hw,hb,hn]
     norm_num
   have s : se Y = 2 * √(2/3) := by rw [se,hs,contrast.2.1]; norm_num
@@ -265,3 +287,19 @@ lemma observed :
       exact h ⟨by linarith,by linarith⟩
     · intro h hh
       linarith [hh.1]
+
+theorem two_groups :
+    Contrast ∧ Data ∧ Observed ∧
+    (∀ (q : ℕ) (n : Fin q → ℕ), (∀ g, 0 < n g) → q < N n → 2 ≤ q →
+      ∀ y : V n, Anova n y) ∧
+    (∀ (q : ℕ) (n : Fin q → ℕ), (∀ g, 0 < n g) → q < N n → 2 ≤ q →
+      ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+        (m v : ℝ) (e : Ω → V n),
+        (∀ i j, Integrable (fun ω => e ω i * e ω j) μ) →
+        (∀ i j, (∫ ω, e ω i * e ω j ∂μ) = if i = j then v else 0) →
+        Unbiased n μ m v e) :=
+  ⟨contrast,data,observed,fun _ n => anova n,
+    fun _ n hn h hq _ _ μ _ m v e => expected n μ hn h hq m v e⟩
+
+end
+end Arche.Lessons.Astra.ProbLine3.Groups

@@ -73,18 +73,24 @@ annotations:
 requires:
 - atom: grp.free.von-dyck
   capability: apply
-  reason: Extend generator substitutions respecting the relations to homomorphisms and map the presentation
-    onto the concrete model.
+  reason: Extend generator substitutions respecting the relations to homomorphisms and map the presentation onto
+    the concrete model.
 - atom: grp.free.presentation
   capability: interpret
   reason: Read the two lists of defining relations when reducing every word to a prescribed normal form.
 - atom: grp.products.direct-product
   capability: apply
-  reason: Multiply the chosen model elements coordinatewise and compare the coordinates to prove the twelve
-    representatives are distinct.
+  reason: Multiply the chosen model elements coordinatewise and compare the coordinates to prove the twelve representatives
+    are distinct.
 - atom: grp.permutations.sign
   capability: apply
   reason: Use the sign condition to realise a subgroup of index two in the product.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Find the size of the concrete subgroup from the kernel of its surjective sign map.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationFiveGroupsOfOrder1/Maps.lean
+  declaration: Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Maps.certificate
+  scope: Both inverse substitutions, both normal form bijections and group sizes, generator orders, noncommutativity,
+    sole involution and centre. Collects words in G₁, realizes twelve distinct words in the sign kernel in S₃ ×
+    C₄ and checks the G₁ product table. The equivalent relation a⁻¹ = a⁵ uses a⁶ = 1.

@@ -1,0 +1,34 @@
+id: x.alg.points.boolean
+kind: problem
+cluster: alg-points
+status: draft
+title: Finite sets and their complements
+gist: Find all ultrafilters among the finite sets of numbers and their complements, show that this algebra is no
+  algebra of all subsets, and follow a map to the points.
+body: |-
+  Let $B$ be the Boolean algebra of those sets of natural numbers that are finite or have a finite complement.
+
+  (a) Find all ultrafilters in $B$.
+
+  (b) Show that $B$ is not isomorphic to the algebra of all subsets of any set.
+
+  (c) Let $g:\mathbb N\to\mathbb N$ be a map for which the inverse image of each finite set is finite. Show that $U\mapsto g^{-1}(U)$ is a homomorphism $B\to B$. Which map of the ultrafilters belongs to it?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.points.stone-round
+  capability: apply
+  reason: Homomorphisms and continuous maps.
+- atom: logic.models.boolean-ultrafilter
+  capability: apply
+  reason: An ultrafilter decides about each element.
+exercises:
+- atom: alg.points.stone-round
+  capability: apply
+- atom: logic.models.boolean-ultrafilter
+  capability: apply
+cue: named
+difficulty:
+- coordination

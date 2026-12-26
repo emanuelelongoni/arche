@@ -48,16 +48,21 @@ references:
 - grp.classification.standard-invariants
 annotations:
   uses_note:
-  - '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
-    (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
+  - '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]] (the values
+    of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
   packaging:
   - Direct, by cases on whether each of the two groups is abelian.
 requires:
 - atom: grp.classification.solutions-of-x-to-the-d-in-abelian
   capability: apply
-  reason: Use the divisibility of the number of roots of the identity to separate most nonabelian models from
-    all abelian ones of their orders.
+  reason: Use the divisibility of the number of roots of the identity to separate most nonabelian models from all
+    abelian ones of their orders.
 - atom: grp.classification.eg-table-up-to-15
   capability: apply
-  reason: Compare the root counts of Q_8 with the abelian models and the remaining same-order pairs by their
-    element orders.
+  reason: Compare the root counts of Q_8 with the abelian models and the remaining same-order pairs by their element
+    orders.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationListUpTo1/Test.lean
+  declaration: Arche.Lessons.Astra.ClassificationListUpTo1.Test.certificate
+  scope: Part one as linked. Uses divisibility of root counts on the twenty abelian models, seven explicit violations,
+    and the second and fourth powers for Q8. Compares abelian pairs by largest order and nonabelian pairs by involutions.

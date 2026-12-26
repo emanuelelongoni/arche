@@ -28,7 +28,7 @@ theorem m2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   have hs (x) : S x = A x - μ • x := rfl
   let n := finrank ℝ E
   have hn : finrank ℝ E = n := rfl
-  haveI : Nonempty (Fin n) := ⟨⟨0, finrank_pos⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0, finrank_pos⟩⟩
   let e := hA.eigenvectorBasis hn
   let a := hA.eigenvalues hn
   obtain ⟨j, -, hj⟩ := Finset.univ.exists_min_image (fun i => |a i - μ|) Finset.univ_nonempty
@@ -51,7 +51,7 @@ theorem m2 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
       rw [hs, map_sub, map_smul, PiLp.sub_apply, PiLp.smul_apply,
         smul_eq_mul, sub_mul]
       exact congrArg (· - μ * e.repr y i) (hA.eigenvectorBasis_apply_self_apply hn y i)
-    rw [he, norm_mul, Real.norm_eq_abs, mul_comm |a i - μ|, mul_pow]
+    rw [he, norm_mul, Real.norm_eq_abs (a i - μ), mul_comm |a i - μ|, mul_pow]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le (hj i (Finset.mem_univ _)) 2)
       (sq_nonneg _)
   · intro r hr x hx

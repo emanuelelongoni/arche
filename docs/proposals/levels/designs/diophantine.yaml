@@ -1,7 +1,7 @@
 title: Equations in integers
 question: What can be done with an equation in integers?
 answer: >-
-  There is no method for all of them, and this is a theorem. But a few ideas settle many equations completely. One draws lines through a known solution. One shows that the value lies between two neighbouring squares. One makes from every solution a smaller one, until nothing or a single one is left. Or one admits more numbers, such as $a+b\sqrt{-2}$, until the equation is a product. Each idea has a place where it breaks. Twice in this inquiry a careless proof loses true solutions there.
+  There is no method for all of them, and this is a theorem. But a few ideas settle many equations completely. One draws lines through a known solution. One shows that the value lies between two neighbouring squares. One makes from every solution a smaller one, until nothing or a single one is left. Or one admits more numbers, such as $a+b\sqrt{-2}$, until the equation is a product. Each idea has a place where it breaks. Three times in this inquiry a careless proof loses true solutions there.
 belongs: >-
   A reading belongs if it asks for all integer or rational solutions of one equation, or of a family that a single idea settles. Sums of squares, Pell's equation, equations without solutions at some place, cubic curves as groups and approximation of algebraic numbers have inquiries of their own.
 readings:
@@ -13,10 +13,10 @@ readings:
     opening: >-
       A clay tablet, nearly four thousand years old, has the numbers $12709$ and $18541$ in one row. They are a side and the longest side of a right triangle, since $18541^2-12709^2=13500^2$. How did anyone find them? How can one make as many such triangles as one likes, and be sure that none is missing?
     able:
-      - find all points with rational coordinates of a circle, an ellipse, a parabola or a hyperbola on which one of them is known
+      - find all points with rational coordinates of a circle, an ellipse, a parabola or a hyperbola whose equation has rational coefficients, if one of them is known
       - find the pair $(m,n)$ that belongs to a given triangle whose sides have no common factor
     needs:
-      division/why-one-factorisation: If two coprime numbers have a square as product, both are squares.
+      division/why-one-factorisation: Exponents of primes in a product and in a greatest common divisor. From them this page proves that coprime numbers whose product is a square are squares.
       division/reached-from-two: Greatest common divisors.
     atoms: [nt.squares.triples, nt.squares.pythagorean, nt.squares.coprime-factors]
     shows:
@@ -25,10 +25,10 @@ readings:
     leads:
       diophantine/why-no-smallest-solution: What if the two short sides have to be squares themselves?
       gaussian/which-angles-never-close: The rational points of the circle can also be multiplied. There one sees which angles they have.
-      elliptic-curves/what-group-cubic: On a curve of degree three a line through two known points gives a third one, if a point of contact counts twice and one point at infinity is added. This is how one calculates with such points.
+      elliptic-curves/what-group-cubic: On a curve $y^2=x^3+ax+b$ without a multiple root a line through two known points gives a third one, if a point of contact counts twice and one point at infinity is added. This is how one calculates with such points.
       hasse/when-such-equation-fail-at-prime: The lines need a first point. The circle $x^2+y^2=3$ has no rational point at all. How does one find out?
     note: >-
-      The wrong turn is "the slope is in lowest terms, so the triangle is too". The slope $\frac13$ gives $8,6,10$. A factor $2$ appears exactly if $m$ and $n$ are both odd. The cure is to exchange the two short sides. The slope $\frac nm$ becomes $\frac{m-n}{m+n}$, here $\frac12$, and the triangle $3,4,5$ appears. The proof that teaches most is the one with lines. A quadratic equation with rational coefficients and one rational root has a second rational root. In degree three the two other roots need not be rational, and the argument stops. Give the second proof shorter, because the page on descent uses its lemma on coprime factors. With the numbers of the opening it is a pleasure, since $18541-13500=71^2$ and $18541+13500=179^2$.
+      The wrong turn is "the slope is in lowest terms, so the triangle is too". The slope $\frac13$ gives $8,6,10$. A factor $2$ appears exactly if $m$ and $n$ are both odd. The cure is to exchange the two short sides. The slope $\frac nm$ becomes $\frac{m-n}{m+n}$, here $\frac12$, and the triangle $3,4,5$ appears. The proof that teaches most is the one with lines. A quadratic equation with rational coefficients and one rational root has a second rational root. In degree three the two other roots need not be rational, and the argument stops. Give the second proof too, but shorter. The page on descent uses its lemma on coprime factors. The numbers of the opening show it well, since $\frac{18541-12709}2=54^2$ and $\frac{18541+12709}2=125^2$.
       For the tablet, Plimpton 322, the line through the point of the row has the slope $\frac{54}{125}$. The number $13500$ is not on what is left of the tablet, and how its writer found the rows is disputed. Say so. The picture is the circle with the point $(-1,0)$, the slopes $\frac12$, $\frac13$, $\frac23$, $\frac14$, and the points where the lines arrive. Problem: x.nt.equations.three-squares. As a drill find the rational points of $x^2+y^2=2$ from $(1,1)$. The tangent and the vertical line need a word there.
 
   - id: why-no-smallest-solution
@@ -44,7 +44,7 @@ readings:
     needs:
       diophantine/which-triples-pythagorean: All primitive Pythagorean triples, and that coprime factors of a square are squares.
       division/what-remainders-keep: An equation between integers holds modulo every number.
-      division/reached-from-two: Among positive integers there is always a least one, so going down ends.
+      division/reached-from-two: Going down in positive integers ends, as in Euclid's algorithm.
     helps:
       remainders/when-every-clock-agrees: Other equations that have solutions modulo every number and none in integers.
     atoms: [nt.squares.fermat-four]
@@ -69,21 +69,21 @@ readings:
       Begin with $1,1,1$. Keep two of the numbers and replace the third by another one so that $x^2+y^2+z^2=3xyz$ stays true. There is always just one other number. One gets $1,1,2$, then $1,2,5$, and from there $1,5,13$ or $2,5,29$. If one keeps a $1$ and goes on, one meets $1,2,5,13,34,89$, every second Fibonacci number. A search among all positive numbers up to $199$ finds nine solutions, up to order, and all are reached in this way. Is there an island farther out?
     able:
       - find the way from a given solution down to the first one
-      - build such a step for another equation in which the square of a letter has the coefficient $1$, and check that the other root is positive
+      - build such a step for another equation that has degree two in a letter, whose square has the coefficient $1$, and check that the other root is positive
       - decide by going down whether all solutions come from one
     needs:
       division/reached-from-two: Going down in positive integers ends.
       diophantine/why-no-smallest-solution: The idea of a descent, and squares modulo a small number.
     helps:
-      free/what-word-cannot-shortened: Words in which nothing can be cancelled. The words here have the same form. This is only for a remark in the margin.
+      free/what-word-cannot-shortened: Words in which nothing can be cancelled. Here each letter is its own inverse, so exactly the words without equal neighbours cannot be shortened. This is only for a remark in the margin.
     atoms: [nt.diophantine.markov, nt.equations.markov-words, nt.equations.markov-only-three]
     shows:
       proofs: [nt.diophantine.markov.proof, nt.equations.markov-words.proof, nt.equations.markov-only-three.proof]
       examples: [nt.equations.eg-two-families]
     leads:
-      continued/which-numbers-resist: Markov met these numbers in a question about quadratic forms. The same numbers tell which irrational numbers are hardest to approximate by fractions.
+      continued/which-numbers-resist: Markov met these numbers in a question about quadratic forms. By another theorem of his, quoted there, they tell which irrational numbers are hardest to approximate by fractions.
       diophantine/when-size-is-enough: Stepping needs a second root. Is there an equation that size alone decides?
-      diophantine/how-factors-decide-equation: Exchanging needs an equation that is quadratic in a letter. What can be done with a cube?
+      diophantine/how-factors-decide-equation: In $y^2+2=x^3$ the exchange gives only $-y$ for $y$. What else can one do?
     note: >-
       The wrong turn is "one climbs without end, so all solutions are found". Climbing shows that there are infinitely many, and nothing more. The equation $x^2-2y^2=7$ shows it. Its step comes from Pell's equation and is no exchange of roots, so give it and let the reader multiply out. One climbs from $(3,1)$ to $(13,9)$ and $(75,53)$ and never meets $(5,3)$. So one must go down. From $(2,5,29)$ the exchange of $2$ gives $433$, that of $5$ gives $169$, and that of $29$ gives $1$. Only one way is down. The proof that teaches most is the second step of the proof of Markov's theorem. The middle number lies between the two roots, by one sign, and this excludes the island. Then the words. One reads the address of a solution backwards, by going down. The group in part (c) of nt.equations.markov-words belongs in a margin note for readers who know free products. The proof why only the factors $1$ and $3$ occur is short and uses the same exchange on a least solution. Put it last.
       The picture is the tree with the triples up to $(1,13,34)$, $(5,13,194)$, $(2,29,169)$ and $(5,29,433)$, with the exchanged number on each edge. It shows the triples up to order. The addresses belong to ordered triples, so say how the two fit together, with one ordered branch. It is an open question of Frobenius whether the largest number determines the triple up to order. Say so, after checking its state on the day of writing. Problem: x.nt.diophantine.jumping. Go down directly. The chain $30,8,2,0$ keeps the greatest common divisor $2$, and the quotient is $2^2$. Drill: go down from $(75,53)$ and from $(27,19)$ in $x^2-2y^2=7$.
@@ -111,12 +111,12 @@ readings:
       Integers have gaps and fractions have none. So the argument says nothing about rational solutions. The picture is the number line at $x=5$ with $55^2=3025$, $4\cdot781=3124$ and $56^2=3136$. Problem: x.nt.equations.seven-places.
 
   - id: how-factors-decide-equation
-    question: What if an equation has no factors among the integers?
+    question: What if an equation does not factor over the integers?
     role: spine
     answer: >-
-      Then one admits more numbers until it has some. Among the numbers $a+b\sqrt{-2}$ the equation $y^2+2=x^3$ says that two factors without a common divisor have a cube as product. So each is a cube, and comparing coefficients leaves only $x=3$. This step is safe if the numbers have unique factorisation. The first ring that contains the root need not have it.
+      Then one admits more numbers until it has some. Among the numbers $a+b\sqrt{-2}$ the equation $y^2+2=x^3$ says that two factors without a common divisor have a cube as product. So each is a cube, and comparing coefficients leaves only $x=3$. That each factor is a cube is safe if the numbers have unique factorisation and every unit is a cube. The first ring that contains the root need not have it.
     opening: >-
-      $26$ stands between a square and a cube, $25$ and $27$. Fermat claimed that $25$ is the only square to which one adds $2$ and gets a cube. How could one prove this for all squares? Among the integers $y^2+2$ has no factors. Admit $\sqrt{-2}$ as a number and try again.
+      $26$ stands between a square and a cube, $25$ and $27$. Fermat claimed that $25$ is the only square to which one adds $2$ and gets a cube. How could one prove this for all squares? With integer coefficients the polynomial $y^2+2$ is no product of two factors of degree one. Admit $\sqrt{-2}$ as a number and try again.
     able:
       - find all integers with $y^2+d=x^3$ for $d=1$, $2$ and $11$
       - name the three places where such a proof can break, which are common divisors, units and unique factorisation
@@ -155,11 +155,11 @@ readings:
       proofs: [nt.diophantine.cube-form.proof, nt.diophantine.three.proof]
       examples: [nt.equations.eg-near-cubes]
     leads:
-      real-roots/why-fermat-s-equation-easy: For polynomials without a common root the same equation has only constant solutions, and a derivative shows it in a few lines. Integers have no derivative.
+      real-roots/why-fermat-s-equation-easy: For polynomials with complex coefficients, of which no two have a common root, the same equation has only constant solutions, and a derivative shows it in a few lines. Integers have no derivative.
       cyclotomic/how-did-kummer-attack-fermat: For larger exponents one takes the roots of $1$ of a higher order. The plan is the same, but unique factorisation can fail.
     note: >-
       The zero is used in the first step. Without it the product is $z^3+1$ or $z^3-1$, which need not be a cube, and common factors cannot be divided out. The identity of nt.equations.eg-near-cubes stands in a margin note at the opening.
-      The wrong turn is "$p+q\sqrt{-3}$ and $p-q\sqrt{-3}$ are coprime, so each is a cube of some $a+b\sqrt{-3}$". The conclusion is true, but the reason is not, for the same sentence about squares fails, as $2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})$ shows. Among the numbers $a+b\omega$ with $\omega=\frac{-1+\sqrt{-3}}2$ factorisation is unique, and each factor is a unit times a cube. Two things remain. The unit could be $\omega$ or $\omega^2$, which are not cubes, and the root may have halves. The number $10+9\sqrt{-3}$ has the cube roots $-2+\sqrt{-3}$, $\frac{-1-3\sqrt{-3}}2$ and $\frac{5+\sqrt{-3}}2$, and exactly one has no halves. Counting modulo $2$ settles both. This is the second step of nt.diophantine.cube-form, and it teaches most. There are only the classes $0,1,\omega,\omega^2$, and multiplying by $\omega$ moves every number of odd norm to the class of $1$ after at most two turns. Show the four classes in three lines. The page on division writes $\frac{1+\sqrt{-3}}2$, which is $1+\omega$.
+      The wrong turn is "$p+q\sqrt{-3}$ and $p-q\sqrt{-3}$ are coprime, so each is a cube of some $a+b\sqrt{-3}$". The conclusion is true, but the reason is not, for the same sentence about squares fails, as $2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})$ shows. Among the numbers $a+b\omega$ with $\omega=\frac{-1+\sqrt{-3}}2$ factorisation is unique, and each factor is a unit times a cube. Two things remain. The unit could be $\omega$ or $\omega^2$, which are not cubes, and the root may have halves. The number $10+9\sqrt{-3}$ has the cube roots $-2+\sqrt{-3}$, $\frac{-1-3\sqrt{-3}}2$ and $\frac{5+\sqrt{-3}}2$, and exactly one has no halves. Counting modulo $2$ settles both. This is the second step of nt.diophantine.cube-form, and it teaches most. There are only the classes $0,1,\omega,\omega^2$, and multiplying by $\omega$ moves every number of odd norm to the class of $1$ after at most two turns. Show the four classes in three lines. The page gaussian/which-quadratic-rings-allow-division writes $\frac{1+\sqrt{-3}}2$, which is $1+\omega$.
       The hypothesis "coprime" is needed. We have $14^2+3\cdot7^2=343$ too, but $14+7\sqrt{-3}$ is no such cube. Let the reader find what fails. The page says why negative integers are allowed here, although the page on fourth powers used positive ones. The printed proof of Euler from 1770 is said not to justify the step to $a+b\sqrt{-3}$. Check this in a source before writing it.
       The picture is the hexagonal grid in four colours, with the three cube roots of $10+9\sqrt{-3}$ on three colours, a third of a turn apart. Problem: (a) prove the theorem on $x^3+y^3=2z^3$ with the same steps. It has the true solutions $x=y$ and $x=-y$, so watch that the descent does not end at one of them. (b) Deduce that $8$ and $9$ are the only positive cube and square with $y^2=x^3+1$. For odd $y$ the hint is $k(k+1)=2m^3$. The solutions are the proofs of nt.diophantine.double-cube and nt.diophantine.eight-nine.
 
@@ -167,7 +167,7 @@ readings:
     question: Which solutions does factoring overlook?
     role: tangent
     answer: >-
-      If numbers do not factor uniquely, ideals still do, in the ring of all integers of the field. A solution is overlooked if it comes from an ideal that has no generator, although its cube has one. If there is no such ideal, comparing coefficients finds everything. For a squarefree $d$ that is $1$ or $2$ modulo $4$ the equation $y^2+d=x^3$ is then solvable only if $d$ is one more or one less than three times a square.
+      If numbers do not factor uniquely, ideals still do, in the ring of all integers of the field. A solution is overlooked if it comes from an ideal that has no generator, although its cube has one. Let $d$ be squarefree and $1$ or $2$ modulo $4$. If there is no such ideal, comparing coefficients finds everything, and the equation $y^2+d=x^3$ is solvable only if $d$ is one more or one less than three times a square.
     opening: >-
       $70^2+13=17^3$ and $985^2+74=99^3$. Who would try these? A formula gives them, because $13=3\cdot2^2+1$ and $74=3\cdot5^2-1$. For $26=3\cdot3^2-1$ it gives $207^2+26=35^3$. But everybody sees that $1^2+26=3^3$, and this it does not give. Why not?
     able:
@@ -184,9 +184,8 @@ readings:
       examples: [nt.equations.false-twenty-six.witness]
     leads:
       cyclotomic/how-did-kummer-attack-fermat: Kummer's word "regular" is the same condition with a prime $p$ in place of $3$, for the ring of the $p$-th roots of $1$.
-      ideals/how-many-classes-ideals-there: How does one find out whether an ideal without a generator has a cube with one?
     note: >-
-      Two wrong turns. The first is "factorisation is not unique, so the method is worthless". For $d=5$ it is not unique, and the method proves that there is no solution. The second is "the method found a solution, so it has found all". For $26$ it finds one and overlooks a smaller one. The proof that teaches most is the third step of nt.equations.mordell-family. The sentence "the cube of $I$ has a generator, so $I$ has one" is the only place where the classes enter. The conditions on $d$ make $\mathbb Z[\sqrt{-d}]$ the ring of all integers of its field. For $d=11$ it is not, as the page before the last showed. The condition on classes is enough, but it is not necessary. The theorem for $5$ is the case with no $a$. For $5$ the condition holds because there are two classes. An ideal whose cube has a generator has a class of order $1$ or $3$, and $3$ does not divide $2$.
+      Two wrong turns. The first is "factorisation is not unique, so the method is worthless". For $d=5$ it is not unique, and the method proves that there is no solution. The second is "the method found a solution, so it has found all". For $26$ it finds one and overlooks a smaller one. The proof that teaches most is the third step of nt.equations.mordell-family. The sentence "the cube of $I$ has a generator, so $I$ has one" is the only place where the classes enter. The conditions on $d$ make $\mathbb Z[\sqrt{-d}]$ the ring of all integers of its field. For $d=11$ it is not, as the page before the last showed. The condition on classes is enough. Nothing here says that it is necessary. The theorem for $5$ is the case with no $a$. For $5$ the condition holds because there are two classes. An ideal whose cube has a generator has a class of order $1$ or $3$, and $3$ does not divide $2$.
       The picture is a table with the rows $d=1,2,5,13,26,74$, the formula's $a$ and the solutions. For $26$ the page shows the ideal $(3,1+\sqrt{-26})$ whose cube is $(1+\sqrt{-26})$. It must not claim that the two solutions for $26$ are all, since this is not proved here. Problem: solve $y^2+d=x^3$ for $d=6$ and $d=10$, if one may use that in both rings the square of every ideal has a generator.
 
   - id: how-often-square-plus-seven
@@ -207,7 +206,7 @@ readings:
       proofs: [nt.equations.seven-sequence.proof, nt.diophantine.ramanujan-nagell.proof]
     leads:
       padic-analysis/what-take-for-series-p: The zeros of every sequence with such a rule are, up to finitely many, whole progressions of places. The proof does with power series what is done here by hand.
-      undecidable-math/which-sets-equations-describe: Every equation of this inquiry had its own idea. There one sees that no single method decides all equations.
+      undecidable-math/which-sets-equations-describe: Each idea of this inquiry settled some equations and failed at others. There one sees that no single method decides all equations.
     note: >-
-      The wrong turn is "find a modulus that excludes the rest". First one shows that for odd $m>1$ the value $1$ does not occur. The odd places with the value $-1$ then lie in the classes of $3$, $5$ and $13$ modulo $42$. Each of these classes contains a true solution, so no modulus can empty it. The step that helps compares two solutions in one class. If their places differ by $d\ne0$, then a higher power of $7$ divides $d$ than divides $d$. This is the fifth step of the proof of Nagell's theorem, and it teaches most.
+      The wrong turn is "find a modulus that excludes the rest". First one shows that for odd $m>1$ the value $1$ does not occur. The odd places with the value $-1$ then lie in the classes of $3$, $5$ and $13$ modulo $42$. For an odd modulus the sequence is periodic from the start. So beside the true solutions $3,5,13$ infinitely many other places have the value $-1$, and no odd modulus excludes them. Do not claim this for even moduli. A search by computer found an even number of $15$ digits that does exclude the rest. The step that helps compares two solutions in one class. If their places differ by $d\ne0$, then a higher power of $7$ divides $d$ than divides $d$. This is the fifth step of the proof of Nagell's theorem, and it teaches most.
       Begin with nt.equations.seven-sequence, because then the reader can calculate places and guess. The picture is the strip of $u_1,\dots,u_{14}$ with the five places marked, over a wheel of $42$ places with the three classes. Problem: for which $m$ from $1$ to $14$ is $u_m$ divisible by $7$, and why is $2^{m+2}$ then a square modulo $343$? The answer is $m=7$ and $m=14$, with $13^2=2^9-343$ in the first case.

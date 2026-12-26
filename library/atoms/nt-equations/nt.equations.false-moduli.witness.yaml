@@ -3,7 +3,8 @@ kind: witness
 cluster: nt-equations
 status: draft
 title: Two fourth powers and a square
-gist: The sum of two nonzero fourth powers is never a square, but modulo every number there are nonzero solutions.
+gist: The sum of two nonzero fourth powers is never a square, but modulo every number there are nonzero solutions
+  without a common divisor.
 body: |-
   *The example*
 
@@ -11,11 +12,11 @@ body: |-
 
   *The check*
 
-  Let $m\ge1$ and take $(x,y,z)=(1,m,1)$. None of them is $0$, and $1+m^4\equiv1\pmod m$.
+  Let $m\ge1$ and take $(x,y,z)=(1,m,1)$. None of them is $0$, their greatest common divisor is $1$, and $1+m^4\equiv1\pmod m$.
 
   *What is true*
 
-  If there are no solutions modulo some $m$, then there are none in integers. The converse fails. One may object that $m$ is $0$ modulo $m$, so that the solution is not a serious one. But for each equation $x^n+y^n=z^n$ and every sufficiently large prime $p$ there are solutions modulo $p$ in which no number is divisible by $p$ [[comb.ramsey.fermat]].
+  If no integers at all satisfy the equation modulo some $m$, then it has no solution in integers. The converse fails. One may object that $m$ is $0$ modulo $m$. For small moduli the objection is right. Modulo $5$ one of $x$ and $y$ is always divisible by $5$, because fourth powers are $0$ or $1$ there and $2$ is no square. For large primes it is not. For each equation $x^n+y^n=z^n$ and every sufficiently large prime $p$ there are solutions modulo $p$ in which no number is divisible by $p$ [[comb.ramsey.fermat]].
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -39,7 +40,9 @@ parts:
 lean:
   path: lean/Arche/Lessons/Next/N5Equations/FalseModuli.lean
   declaration: Arche.Lessons.Next.N5Equations.FalseModuli.falseModuli
-  scope: 'The claim, for equations P = Q between polynomials over ℤ in any finite number of variables, is false:
-    x⁴ + y⁴ = z² has no solution in positive integers (from the certified theorem), and (1, m, 1) satisfies it modulo
-    every m ≥ 1. Also proved: an equation without solutions modulo some m has none in integers. The last sentence,
-    on xⁿ + yⁿ = zⁿ modulo large primes, is the certified theorem of comb.ramsey.fermat, imported.'
+  scope: 'The claim, for equations P = Q between polynomials over ℤ in any finite number of variables and for integers
+    different from 0, is false: x⁴ + y⁴ = z² has no solution in positive integers (from the certified theorem),
+    hence none in integers different from 0, since the exponents are even; and (1, m, 1) satisfies it modulo every
+    m ≥ 1. Also proved: an equation without solutions modulo some m has none in integers, both for integers different
+    from 0 and for all integers. The last sentence, on xⁿ + yⁿ = zⁿ modulo large primes, is the certified theorem
+    of comb.ramsey.fermat, imported.'

@@ -10,13 +10,13 @@
     2. Let $f$ be a slope. Show that $f(n)/n$ comes near to one number when $n$ grows. Begin by comparing $f(mn)$ with $m f(n)$.
     3. Call two slopes *the same* if their difference stays between two bounds. When do two slopes belong to the same number? Add two slopes, and put one after the other. What happens to the numbers?
     4. So one could *define* the real numbers as classes of slopes, with integers alone. How would you define when one of them is greater than another? Show that each one except zero has an inverse.
-    5. What do you get if you replace the first $\mathbb Z$ by $\mathbb Z^2$? And if you allow a small error for homomorphisms into a finite group?
+    5. What do you get if you replace the first $\mathbb Z$ by $\mathbb Z^2$? And if the target is a finite group? Then ask that $f(m + n)\,f(n)^{-1}f(m)^{-1}$ takes only finitely many values. What does this say, and what remains of the classes?
   good:
-  - "The estimates have explicit bounds that depend only on the bounds of the error."
+  - "The estimates in part 2 have explicit bounds that depend only on the bounds of the error. For one slope after the other it is said what else the bound uses."
   - "For sums and for one after the other it is shown that the class does not depend on the slope that one takes."
   - "Part 4 uses no real numbers in the definition."
   note: |-
-    To test part 1, compute the error for $\alpha = \frac12$ and for $\alpha = -\frac13$ with several $m$ and $n$. Which values occur? This way to the real numbers is due to Stephen Schanuel. That it gives the usual ones we quote from Norbert A'Campo, *A natural construction for the real numbers* (2003).
+    To test part 1, compute the error for $\alpha = \frac12$ and for $\alpha = -\frac13$ with several $m$ and $n$. Which values occur? This way to the real numbers is due to Stephen Schanuel. We quote this from R. D. Arthan, *The Eudoxus Real Numbers* (2004). That it gives the usual ones we quote from Norbert A'Campo, *A natural construction for the real numbers* (2003).
   why: |-
     *What is left if one forgives a little?* Exact homomorphisms of $\mathbb Z$ know only the integers. Almost exact ones know all real numbers.
 - id: what-replaces-the-kernel
@@ -25,7 +25,7 @@
     A homomorphism of groups is known, up to names in the image, by its kernel. Which part of this is true for other things?
 
     1. For a map $f$ between sets let $x \sim y$ mean $f(x) = f(y)$. Say the theorem "what remains is the image" for sets. What takes the place of the kernel?
-    2. Do the same for homomorphisms of *monoids*, where nothing need have an inverse. Show with $n \mapsto \min(n, 1)$ on the natural numbers with addition that the elements that go to the identity do not tell enough. Choose the target well.
+    2. Do the same for homomorphisms of *monoids*, where no element except the identity need have an inverse. Show with $n \mapsto \min(n, 1)$ on the natural numbers with addition that the elements that go to the identity do not tell enough. Choose the target well.
     3. An equivalence relation on a monoid that respects the product is called a *congruence*. Find all congruences on the natural numbers with addition. Compare with the integers.
     4. For which structures is a congruence known by the class of one single element? Try groups, rings, vector spaces, and sets with an order in which any two elements have a greatest lower bound. Look for the property that makes it work.
     5. State one theorem that has the theorems for sets, groups, rings and monoids as special cases, and prove it once.
@@ -36,4 +36,4 @@
   note: |-
     To test part 3, let $5$ and $8$ be in the same class. Which other numbers must then be together? Where does the repeating begin, and how long is the period? Is every congruence of this kind, apart from equality?
   why: |-
-    *A kernel is a luxury.* In a group one class knows all the others, since one can shift it. Where one cannot, one has to carry the whole relation along.
+    *A kernel is a luxury.* In a group one class knows all the others, since one can shift it. Where one cannot, one class may tell too little. Then one has to carry the whole relation along.

@@ -26,10 +26,10 @@ piles:
     explanation: 'The rest at the finish gives no jump, because no place lies behind it. $T(4)$ is the time of arrival,
       before the rest there: $4 \cdot 10 + 5 = 45$. And $T(6) = 6 \cdot 10 + 5 + 10 = 75$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.three_rests
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Rest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Rest.three_rests
+      scope: "Earliest arrival throughout the 95-minute walk. Exactly two jumps at 1 and 4, with arrival times 45 and 75 at kilometres 4 and 6."
   - id: dev.ana.cont.injective-monotone.first-arrivals/what-is-sure-of-the-inverse
     marks: {purpose: inverse-needs-only-order, capability: recognise, about: [ana.cont.injective-monotone], needs: [], world: real
         line, load: 2, belief: The inverse of a function that jumps must jump.}
@@ -55,10 +55,10 @@ piles:
       - \varepsilon)$ and $f(x_0 + \varepsilon)$ comes from a point between $x_0 - \varepsilon$ and $x_0 + \varepsilon$,
       and where one of these points falls outside $[0, 1]$, no condition is needed on that side.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.what_is_sure_of_the_inverse
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Inverse.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Inverse.what_is_sure_of_the_inverse
+      scope: "Injectivity and continuity of the inverse on the image, with an endpoint jump disproving both remaining options."
   - id: dev.ana.cont.injective-monotone.first-arrivals/where-the-way-back-tears
     marks: {purpose: interval-is-needed, capability: recognise, about: [ana.cont.injective-monotone], needs: [], world: real
         line, load: 2, belief: 'If the domain has a gap, the inverse jumps.'}
@@ -83,10 +83,10 @@ piles:
       from nearly $1$ to $2$. In the fourth the domain has a gap as well, but so have the values: they are the numbers with
       $0 \le t \le 1$ and with $2 \le t \le 3$, and $f^{-1}(t) = t$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.where_the_way_back_tears
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Inverse.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Inverse.where_the_way_back_tears
+      scope: "All four continuity and strict increase hypotheses and each inverse tested on its image. Exactly the third inverse is discontinuous."
 - name: pairs
   title: No value twice
   show: 2
@@ -119,10 +119,10 @@ piles:
       twice and is continuous there, but $-1 < 1$ gives $-1 < 1$, while $1 < 2$ gives $1 > \tfrac12$. Without continuity
       exchange two values of the function $x$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.which_force_monotone
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Pairs.which_force_monotone
+      scope: "Both interval results, with the reciprocal on the punctured line and a swap of endpoints on the unit interval as counterexamples."
   - id: dev.ana.cont.injective-monotone.first-arrivals/line-of-the-moving-pair
     marks: {purpose: where-continuity-enters, capability: explain, about: [ana.cont.changing-places, ana.cont.injective-monotone],
       needs: [], world: circle, load: 2, belief: Two points that change places prove the claim for all functions.}
@@ -141,10 +141,10 @@ piles:
       and this follows if $f$ is continuous. For a function that jumps it fails: name each point of the circle by its angle
       $x$ with $0 \le x < 360$. This function takes no value twice.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.line_of_the_moving_pair
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Pairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Pairs.line_of_the_moving_pair
+      scope: "Actual half turns on the circle of degrees. Lines one and two hold, continuity suffices for line three, but principal angle is injective and disproves line three."
 - name: jumps
   title: Jumps in a list
   show: 2
@@ -175,10 +175,10 @@ piles:
       interval that is longer than a point contains points where $f$ is continuous. But jumps may lie at every fraction,
       so there may be infinitely many, even between any two points. And then no jump has a next one to the right.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.about_the_jumps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Jumps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Jumps.about_the_jumps
+      scope: "Countability and a continuity point in every nondegenerate open interval. A staircase jumping at all rationals disproves finite and next-jump assertions."
   - id: dev.ana.cont.injective-monotone.first-arrivals/only-three-high-jumps
     marks: {purpose: heights-add-up, capability: apply, about: [ana.cont.monotone-jumps], needs: [], world: real line, load: 2,
       belief: There may be infinitely many high jumps.}
@@ -200,7 +200,7 @@ piles:
       reaches these numbers, for the last one with nine jumps of height $\tfrac19$. So for each $n$ only finitely many jumps
       are higher than $\tfrac1n$. This gives another list of all jumps.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FirstArrivals.lean
-      declaration: Arche.Drills.Items.FirstArrivals.only_three_high_jumps
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaContInjectiveMonotoneFirstArrivals2/Heights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Heights.certificate
+      scope: "Sharp maxima 3, 10 and 9 for the specified one-sided gaps, with attainment, finiteness above each positive reciprocal and countability."

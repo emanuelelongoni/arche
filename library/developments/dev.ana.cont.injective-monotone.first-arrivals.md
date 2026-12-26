@@ -22,7 +22,7 @@ How can one story be continuous and the other not, when they tell the same run? 
 
 ## The picture, turned over
 
-Let $s(t)$ be her place at the time $t$, and let $T(x)$ be the time when she first arrives at the place $x$. [Draw $s$][^turn], with the time to the right and the place upwards. For $T$ the place goes to the right and the time upwards. So the two pictures are the same curve, reflected in the diagonal.
+Let $s(t)$ be her place at the time $t$, and let $T(x)$ be the time when she first arrives at the place $x$. [Draw $s$][^turn], with the time to the right and the place upwards. For $T$ the place goes to the right and the time upwards. So reflect the first picture in the diagonal, and over each place keep only the lowest point, the time of the first arrival. This is the second picture.
 
 [^turn]: ![turn]
   Left, the place at each time. The rest is a level piece. Right, the time of arrival at each place. The level piece has become a jump.

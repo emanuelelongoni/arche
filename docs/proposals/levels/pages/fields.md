@@ -643,16 +643,6 @@ One asks it questions. Take an equation without multiple roots. An expression in
 
 ### Which equations can be solved by radicals?
 
-1. **What does a radical step look like in the group?** 5 atoms.
-   - *Needs, traced:* [Do the subgroups find every field in between?](#galois) · [Which subgroups are kernels?](groups.md#homs) · [What does an extension look like from inside itself?](#symmetric-extension)
-2. **Why does the fifth degree fail?** 3 atoms.
-   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Which symmetries does a field in between have itself?](#galois) · [What if a prime divides almost all coefficients?](rings.md#polynomials) · [How small must a primitive group be?](groups.md#primitive) · [What does a radical step look like in the group?](#radicals) · [Does the order of the factors matter, and how much?](groups.md#solvable) · [Do nested commutators always come to an end?](groups.md#solvable) · [When are there as many symmetries as the degree?](#symmetric-extension)
-3. **Why must cubic equations with real roots pass through complex numbers?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [What does the cubic show?](#group-of-equation) · [When are there as many symmetries as the degree?](#symmetric-extension)
-4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Do the subgroups find every field in between?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Do nested commutators always come to an end?](groups.md#solvable)
-5. **What do the roots do when the coefficients go round a loop?** 4 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can one see that a factor occurs twice without finding it?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
 In characteristic $0$ exactly those whose group can be taken apart into commutative layers. For if the roots of unity are there, one root sign adds one such layer, and each cyclic layer is made by one root sign. From degree five on some equations have a group without such layers, and others have a formula. If one asks for one formula for all values of the coefficients, loops of the coefficients give the same answer without the group of a field, and then even all continuous functions do not help.
 
 *What belongs here.* A reading belongs if it asks what root signs can reach. How one finds the group of an equation is the inquiry before. What a field with enough roots of unity knows about all its $n$th roots at once, and which groups occur, are inquiries of their own.

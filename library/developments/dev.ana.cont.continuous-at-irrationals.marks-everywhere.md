@@ -120,11 +120,11 @@ Let $f(x + y) = f(x) + f(y)$ for all $x$ and $y$. Suppose that $f$ is continuous
 
 ## The wild shop
 
-And if there is no calm point? Then the oscillation is infinite everywhere. In every window, however small, the prices are not bounded. Even more is true. Suppose that $f(a) \ne a f(1)$ for some amount $a$. In the plane take the two arrows from the origin to $(1, f(1))$ and to $(a, f(a))$. They do not point along the same line. With fractions $r$ and $s$ the combinations of these arrows
+And if there is no calm point? Then the oscillation is infinite everywhere. In every window, however small, the prices are not bounded. Even more is true. Suppose that $f(a) \ne a f(1)$ for some amount $a$. In the plane take the two arrows from the origin to $(1, f(1))$ and to $(a, f(a))$. They do not point along the same line. With fractions $r$ and $s$ each combination of these arrows
 
 $$\begin{aligned} & r\,(1, f(1)) + s\,(a, f(a)) \\ &\qquad = (r + sa,\; f(r + sa)) \end{aligned}$$
 
-are all points of the graph. With arbitrary numbers $r$ and $s$ the combinations would be all points of the plane. With fractions one comes [as close as one likes to every point of the plane][^dust].
+is a point of the graph. With arbitrary numbers $r$ and $s$ the combinations would be all points of the plane. With fractions one comes [as close as one likes to every point of the plane][^dust].
 
 [^dust]: ![dust]
   Some points of one such graph, with $f(1) = 1$ and $f(\sqrt2) = 0$, and the line that a calm function with $f(1) = 1$ would have.

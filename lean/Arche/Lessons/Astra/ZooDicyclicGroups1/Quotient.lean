@@ -177,7 +177,7 @@ theorem certificate (hn : 1 ≤ n) :
   refine ⟨card_K n, ox n,oy n,conj_x n,forms hn,fun h => ⟨centre h,klein h⟩,
     fun e => e.symm ▸ small, mem_Z n, zpowers_le.mpr (mul_mem (half hn) (square hn)),
     (Nat.card_zpowers _).trans (order_z n),?_⟩
-  letI := Z_normal n hn
+  let := Z_normal n hn
   let q := QuotientGroup.mk' (Z n)
   refine ⟨card_quotient n, (quotientOrder (H := Z n) (x n) ?_).trans (ox n),
     (quotientOrder (H := Z n) (y n) ?_).trans (oy n),?_,?_,?_⟩

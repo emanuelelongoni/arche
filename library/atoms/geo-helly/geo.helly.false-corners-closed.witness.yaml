@@ -1,0 +1,28 @@
+id: geo.helly.false-corners-closed.witness
+kind: witness
+cluster: geo-helly
+status: draft
+title: Two tips above and below a point of a circle
+gist: A circle and a short vertical segment through one of its points have a hull in which this point is no corner,
+  but its neighbours on the circle are.
+body: |-
+  In $\mathbb R^3$ let $K$ be the circle of the points $(x,y,0)$ with $(x-1)^2+y^2=1$, and let $p=(0,0,1)$ and $p'=(0,0,-1)$. Let $C$ be the convex hull of $K$, $p$ and $p'$. By [[geo.helly.compact-hull]] it is compact.
+
+  The point $0$ lies on $K$ and is the middle of $p$ and $p'$. So it is not extreme.
+
+  Every other point $q$ of $K$ is extreme. Let $\pi$ be the projection to the first two coordinates. It carries $C$ into the disc $D$ with the boundary $\pi(K)$, since it carries $K$, $p$ and $p'$ into it. Let $q$ be the middle of $x,y\in C$. Points on the boundary of a disc are extreme, so $\pi(x)=\pi(y)=\pi(q)$. The point $x$ is $\lambda k+\mu p+\nu p'$ with $k$ in the hull of $K$ and weights $\lambda,\mu,\nu\ge0$ with the sum $1$. So $\pi(q)=\lambda\pi(k)+(1-\lambda)\cdot0$. As $\pi(q)$ is extreme in $D$ and not $0$, this is possible only for $\lambda=1$. So $x$ has the height $0$, and $x=q$. In the same way $y=q$.
+
+  There are points $q\ne0$ of $K$ as close to $0$ as one likes. So the set of the extreme points is not closed.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.helly.false-corners-closed
+requires:
+- atom: geo.helly.compact-hull
+  capability: apply
+  reason: The hull is compact.
+relations:
+- relation: illuminates
+  target: geo.convex.extreme
+  reason: The theorem speaks of all extreme points, and in the plane they form a closed set.

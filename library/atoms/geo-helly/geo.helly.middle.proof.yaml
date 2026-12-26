@@ -1,0 +1,39 @@
+id: geo.helly.middle.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: Count what the large groups miss
+gist: Groups with more than d over d plus one of the points overlap in any d plus one, so by Helly their hulls have
+  a common point.
+body: |-
+  *The argument*
+
+  *Step 1.* The convex hulls of all groups with more than $\frac{dn}{d+1}$ members have a common point $c$. Here a group is a set $Y$ of indices, and its hull is the hull of the $x_i$ with $i\in Y$. Each of $d+1$ such groups misses less than $\frac n{d+1}$ of the indices. Together they miss less than $n$. So some index lies in all of them, and its point lies in all hulls. If there are at most $d+1$ groups of this kind, this gives $c$ at once. Otherwise use [[geo.convex.helly]] (a).
+
+  *Step 2.* The point $c$ has the property. Let $H$ be a closed half-space with $c\in H$, and suppose that less than $\frac n{d+1}$ of the indices have their points in $H$. The others form a group with more than $\frac{dn}{d+1}$ members, and their points lie in the complement of $H$. This is convex, so the hull of the group lies in it too, and $c\in H$ is not in this hull. This contradicts the first step.
+
+  *Step 3.* The number cannot be larger. Let $e_0,\dots,e_d$ be the corners of a simplex, and take each of them $m$ times, so $n=m(d+1)$. Let $c$ be any point, with the affine coordinates $\lambda_0,\dots,\lambda_d$. Their sum is $1$, so some $\lambda_i$ is positive. The points whose $i$-th coordinate is at least $\lambda_i$ form a closed half-space that contains $c$, and $e_i$ is its only corner of the simplex. So it contains exactly $m=\frac n{d+1}$ of the points. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.middle
+requires:
+- atom: geo.convex.helly
+  capability: apply
+  reason: The hulls of the large groups have a common point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The convex hulls of all groups with more than $\frac{dn}{d+1}$ members have a common point $c$.
+  title: The hulls of large groups
+- id: s2
+  output: The point $c$ has the property.
+  title: The middle
+  after:
+  - s1
+- id: s3
+  output: The number cannot be larger.
+  title: No better number

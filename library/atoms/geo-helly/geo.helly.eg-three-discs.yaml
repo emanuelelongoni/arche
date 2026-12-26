@@ -1,0 +1,41 @@
+id: geo.helly.eg-three-discs
+kind: example
+cluster: geo-helly
+status: draft
+title: Three discs that almost meet
+gist: Any two of three discs have a common point, and one line of calculation shows that all three have none.
+body: |-
+  *The discs*
+
+  Let $a=(0,0)$, $b=(1.8,\,0)$ and $c=(0.9,\,1.5)$, and take the three closed discs with the radius $1$ around these points. The distances are $|a-b|=1.8$ and $|a-c|=|b-c|=\sqrt{3.06}<1.75$. So any two of the discs have a common point.
+
+  *The proof that all three have none*
+
+  For every point $x$ of the plane
+  $$0.34\,|x-a|^2+0.34\,|x-b|^2+0.32\,|x-c|^2=1.0404+|x-z|^2,\qquad z=(0.9,\,0.48).$$
+  The weights have the sum $1$ and $0.34a+0.34b+0.32c=z$. So both sides have the same terms in $x$, and at $x=z$ all three distances have the square $0.81+0.2304=1.02^2=1.0404$. In a common point of the discs the left side would be at most $1$, but the right side is greater than $1$.
+
+  *Three walls*
+
+  For $s\in\{a,b,c\}$ let $g_s(x)=1-|x-s|^2+|x-z|^2$. The squares of $x$ cancel, so $g_s$ is affine, and $g_s\ge0$ on the disc around $s$. The sum with the weights $0.34$, $0.34$, $0.32$ is $1-1.0404=-0.0404$ everywhere. Divide by $0.0404$, and this is a proof as in [[geo.helly.many-walls]].
+
+  *Where the numbers come from*
+
+  The point $z$ is the centre of the smallest disc that contains $a$, $b$, $c$, and $1.02$ is its radius. The weights write $z$ as an average of the three points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: geo.helly.many-walls
+  reason: The three inequalities come from the smallest circle around the three centres.
+parts:
+- id: the-discs
+  title: The discs
+- id: the-proof-that-all-three-have-none
+  title: The proof that all three have none
+- id: three-walls
+  title: Three walls
+- id: where-the-numbers-come-from
+  title: Where the numbers come from

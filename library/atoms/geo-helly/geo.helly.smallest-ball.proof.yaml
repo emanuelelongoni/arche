@@ -1,0 +1,63 @@
+id: geo.helly.smallest-ball.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: One identity for the squares of distances
+gist: If the centre is an average of points on the boundary, then from every other place one of these points is
+  farther away.
+body: |-
+  *The idea*
+
+  If all points that touch the ball lie on one side of its centre, move the centre to this side, and the ball can shrink. If they lie around the centre, every move takes it away from one of them.
+
+  *The argument*
+
+  *Step 1.* There is a ball with the smallest radius. For $x\in\mathbb R^n$ let $\rho(x)$ be the greatest distance from $x$ to a point of $S$. By the triangle inequality $|\rho(x)-\rho(y)|\le|x-y|$, so $\rho$ is continuous. It tends to infinity as $|x|$ grows. So it has a least value.
+
+  *Step 2.* Let $c=\sum t_is_i$ be a convex combination of points $s_i$ at the distance $R$ from $c$. Then for every $x$
+  $$\sum t_i|x-s_i|^2=|x-c|^2+R^2.$$
+  Write $x-s_i=(x-c)-(s_i-c)$ and multiply out. The mixed terms have the sum $-2(x-c)\cdot\sum t_i(s_i-c)=0$. So for each $x\ne c$ one of the points $s_i$ has a distance greater than $R$ from $x$.
+
+  *Step 3.* Let $B$ contain $S$, and suppose that $c\notin\operatorname{conv}T$; then a ball with a smaller radius contains $S$. If $T$ is empty, then $\rho(c)<R$, and the ball around $c$ with the radius $\rho(c)$ will do. Let $T$ be not empty. It is compact, so $\operatorname{conv}T$ is compact by [[geo.helly.compact-hull]]. By [[geo.convex.separation]] (a) there are a unit vector $u$ and $\eta>0$ with $u\cdot(s-c)\ge\eta$ for all $s\in T$. Let $S'$ be the set of all $s\in S$ with $u\cdot(s-c)\le\frac\eta2$. It is compact and contains no point of $T$. So there is $R'<R$ such that all its points have a distance of at most $R'$ from $c$. Let $0<\varepsilon<\min(\eta,R-R')$. From $c+\varepsilon u$ the points of $S'$ have distances of at most $R'+\varepsilon<R$. For the other $s\in S$ we have
+  $$|s-c-\varepsilon u|^2=|s-c|^2-2\varepsilon\,u\cdot(s-c)+\varepsilon^2\le R^2-\varepsilon\eta+\varepsilon^2<R^2.$$
+  So $\rho(c+\varepsilon u)<R$.
+
+  *Step 4.* The claims hold. If $c\in\operatorname{conv}T$, then by the second step no other point is the centre of a ball of radius at most $R$ that contains $S$, and around $c$ no smaller ball contains $S$, because $T$ is not empty. So $B$ is the smallest ball and the only one with its radius. If $c\notin\operatorname{conv}T$, it is not the smallest by the third step. This is (b). A ball with the smallest radius exists by the first step. By (b) its centre is in $\operatorname{conv}T$, so it is the only one. This is (a). For (c) write $c$ by [[geo.convex.caratheodory]] as a convex combination of at most $n+1$ points of $T$, and apply (b) to the set of these points and to $B$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.smallest-ball
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: If the centre is not in the hull, there is a direction in which to move it.
+- atom: geo.helly.compact-hull
+  capability: apply
+  reason: The hull of the points on the boundary is closed.
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: It leaves at most n plus one points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a ball with the smallest radius.
+  title: A least radius
+- id: s2
+  output: Let $c=\sum t_is_i$ be a convex combination of points $s_i$ at the distance $R$ from $c$.
+  title: An average of boundary points
+- id: s3
+  output: Let $B$ contain $S$, and suppose that $c\notin\operatorname{conv}T$; then a ball with a smaller radius
+    contains $S$.
+  title: If it is no average
+- id: s4
+  output: The claims hold.
+  title: The claims
+  after:
+  - s1
+  - s2
+  - s3

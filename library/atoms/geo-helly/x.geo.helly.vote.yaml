@@ -1,0 +1,26 @@
+id: x.geo.helly.vote
+kind: problem
+cluster: geo-helly
+status: draft
+title: Where shall we meet?
+gist: Everybody votes for the nearer of two places. Is there a place that never loses badly?
+body: |-
+  People live at the points $x_1,\dots,x_n$ of $\mathbb R^d$ with $n\ge1$. If two places $y$ and $z$ are proposed, everybody votes for the one that is nearer to them, and those with equal distances do not vote.
+
+  (a) Three people live at the corners of a triangle in the plane. Show that for every place there is another one that wins against it by two votes to one or by two votes to none.
+
+  (b) Show that there is a place $c$ such that no other place gets more than $\frac{dn}{d+1}$ votes against it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.helly.middle
+  capability: apply
+  reason: It gives a place with many points in every half-space around it.
+exercises:
+- atom: geo.helly.middle
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

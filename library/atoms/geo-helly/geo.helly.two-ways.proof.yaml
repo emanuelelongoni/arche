@@ -1,0 +1,45 @@
+id: geo.helly.two-ways.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: The first weight that vanishes
+gist: Change the weights along a relation until one of them becomes zero, first in one direction and then in the
+  other.
+body: |-
+  *The argument*
+
+  *Step 1.* There are real numbers $c_1,\dots,c_m$, not all $0$, with $\sum c_i=0$ and $\sum c_ix_i=0$. The map $c\mapsto(\sum c_i,\sum c_ix_i)$ from $\mathbb R^m$ to $\mathbb R^{n+1}$ is linear, and $m>n+1$. By [[grp.linear.rank-nullity]] it sends a vector other than $0$ to $0$. As the sum is $0$, some $c_i$ is positive and some is negative.
+
+  *Step 2.* The two indices exist. For every real $\lambda$ we have $p=\sum(t_i-\lambda c_i)x_i$, and the sum of the new weights is $1$. Let $\lambda$ be the smallest of the numbers $\frac{t_i}{c_i}$ with $c_i>0$, attained at the index $i$. Then the weight of $x_i$ is $0$. The other weights are at least $0$, by the choice of $\lambda$ if the coefficient is positive, and because $\lambda>0$ if it is not. In the same way, with $-c$ in place of $c$, one finds an index $j$ with $c_j<0$. So $i\ne j$.
+
+  *Step 3.* The last claim holds. Leave out $x_i$ and all points whose weight has become $0$. If more than $n+1$ points are left, repeat this. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.two-ways
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: More unknowns than equations leave a solution other than zero.
+relations:
+- relation: same-idea-as
+  target: geo.convex.caratheodory.proof
+  reason: The same sliding, done with averages instead of cones.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are real numbers $c_1,\dots,c_m$, not all $0$, with $\sum c_i=0$ and $\sum c_ix_i=0$.
+  title: The relation
+- id: s2
+  output: The two indices exist.
+  title: Two directions
+  after:
+  - s1
+- id: s3
+  output: The last claim holds.
+  title: Few points
+  after:
+  - s2

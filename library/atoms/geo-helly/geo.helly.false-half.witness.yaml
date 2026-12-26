@@ -1,0 +1,19 @@
+id: geo.helly.false-half.witness
+kind: witness
+cluster: geo-helly
+status: draft
+title: Three points are enough
+gist: For the corners of a triangle every place has a half-plane with only one corner.
+body: |-
+  Let $X$ consist of the corners of a triangle. By the third step of [[geo.helly.middle.proof]] with $d=2$ and $m=1$ every point $c$ lies in a closed half-plane that contains only one corner. This is less than half of three.
+
+  One can also ask for less, only for the half-planes with vertical and horizontal boundaries. Then the medians of the coordinates give such a point. But take $50$ points at $(-1,2)$, or very close to it, $50$ at $(2,-1)$ and one at $(0,0)$. The medians give a point close to $(0,0)$, and a half-plane whose boundary is close to the line $x+y=0$ contains it and only one of the $101$ points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.helly.false-half
+relations:
+- relation: contrasts-with
+  target: geo.helly.middle
+  reason: A third is possible.

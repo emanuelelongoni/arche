@@ -1,0 +1,46 @@
+id: x.geo.helly.triangle-coin.solution
+kind: solution
+cluster: geo-helly
+status: draft
+title: Two points or three hold the coin
+gist: The centre is an average of the points on the boundary, so these are two opposite points or all three corners.
+body: |-
+  *The answer*
+
+  (c) The smallest disc has the centre $(0,0)$ and the radius $5$. The circle through the points has the centre $(0,-12)$ and the radius $13$.
+
+  *The argument*
+
+  Let $M$ be the middle of $AB$. For every point $X$ we have $(A-X)\cdot(B-X)=|X-M|^2-\frac14|A-B|^2$. So the angle at $X$ in the triangle $AXB$ is at least $90^\circ$ exactly if $X$ lies in the disc with the diameter $AB$.
+
+  *Step 1.* Part (a) holds. The disc with the diameter $AB$ contains $C$. Its centre is the middle of $A$ and $B$, which lie on its boundary. By [[geo.helly.smallest-ball]] (b) it is the smallest.
+
+  *Step 2.* Part (b) holds. Let $c$ and $R$ be the centre and the radius of the smallest disc, and let $T$ be the set of the corners on its boundary, so that $c\in\operatorname{conv}T$. As $R>0$, $T$ is not a single point. If $T$ were two corners, say $A$ and $B$, then $c$ would be a point of the segment $AB$ with equal distances from the ends, so its middle. Then $C$ would lie in the disc with the diameter $AB$, and the angle at $C$ would be at least $90^\circ$. So $T$ consists of all three corners, and the boundary is the circle through them.
+
+  *Step 3.* Part (c) holds. For $A=(-5,0)$, $B=(5,0)$ and $C=(0,1)$ we have $(A-C)\cdot(B-C)=-25+1<0$, so the angle at $C$ is greater than $90^\circ$. Use (a). The point $(0,-12)$ has the distance $13$ from all three points, since $25+144=169$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.helly.triangle-coin
+requires:
+- atom: geo.helly.smallest-ball
+  capability: apply
+  reason: The centre is in the hull of the points on the boundary.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An angle of at least a right angle
+- id: s2
+  output: Part (b) holds.
+  title: Three smaller angles
+- id: s3
+  output: Part (c) holds.
+  title: The example
+  after:
+  - s1

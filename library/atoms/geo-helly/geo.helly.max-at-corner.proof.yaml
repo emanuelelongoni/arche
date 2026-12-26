@@ -1,0 +1,26 @@
+id: geo.helly.max-at-corner.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: An average cannot exceed all its terms
+gist: Write a point with the greatest value as an average of extreme points.
+body: |-
+  *The argument*
+
+  *Step 1.* Some extreme point has the greatest value. As $C$ is compact, $f$ has a greatest value at some $x\in C$. By [[geo.convex.extreme]] $x=\sum t_ie_i$ with finitely many extreme points $e_i$, $t_i>0$ and $\sum t_i=1$. As $f$ is convex, $f(x)\le\sum t_if(e_i)\le\max_if(e_i)\le f(x)$. So $f(e_i)=f(x)$ for some $i$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.max-at-corner
+requires:
+- atom: geo.convex.extreme
+  capability: apply
+  reason: Every point is an average of extreme points.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some extreme point has the greatest value.
+  title: The greatest value

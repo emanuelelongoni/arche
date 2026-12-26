@@ -1,0 +1,46 @@
+id: geo.helly.jung.proof
+kind: proof
+cluster: geo-helly
+status: draft
+title: Look at the cloud from its own points
+gist: Take the identity for the smallest ball at the points that hold the ball, and add.
+body: |-
+  *The argument*
+
+  *Step 1.* We may assume that $S$ has at most $n+1$ points. If every such subset lies in a closed ball of the given radius, so does $S$, by [[geo.helly.coin]].
+
+  *Step 2.* The estimate holds. Let $c$ and $R$ be the centre and the radius of the smallest ball. By [[geo.helly.smallest-ball]] $c=\sum_{i=1}^kt_is_i$ with $t_i>0$, $\sum t_i=1$ and different points $s_i\in S$ at the distance $R$ from $c$, and $k\le n+1$. Take the identity in Step 2 of [[geo.helly.smallest-ball.proof]] at $x=s_j$:
+  $$2R^2=\sum_{i\ne j}t_i|s_j-s_i|^2\le(1-t_j)\,d^2.$$
+  Add this for $j=1,\dots,k$. We get $2kR^2\le(k-1)d^2$, so $R^2\le\frac{k-1}{2k}d^2\le\frac n{2n+2}d^2$, because $\frac{k-1}{2k}=\frac12-\frac1{2k}$ grows with $k$.
+
+  *Step 3.* The last claim holds. Let $s_0,\dots,s_n$ have the distances $d$, and let $c$ be their mean. The identity $\sum_i\frac1{n+1}|x-s_i|^2=|x-c|^2+\sum_i\frac1{n+1}|c-s_i|^2$ holds for every $x$, by the same calculation. At $x=s_j$ the left side is $\frac n{n+1}d^2$ for each $j$. So all $|s_j-c|$ are equal to one number $R$ with $2R^2=\frac n{n+1}d^2$. The mean is in the hull of the points, so by [[geo.helly.smallest-ball]] (b) the ball around $c$ with the radius $R$ is the smallest. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.helly.jung
+requires:
+- atom: geo.helly.coin
+  capability: apply
+  reason: It is enough to cover any n plus one points.
+- atom: geo.helly.smallest-ball
+  capability: apply
+  reason: The centre is an average of points on the boundary.
+- atom: geo.helly.smallest-ball.proof
+  capability: apply
+  reason: It contains the identity for the squares of distances.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $S$ has at most $n+1$ points.
+  title: Few points
+- id: s2
+  output: The estimate holds.
+  title: The estimate
+  after:
+  - s1
+- id: s3
+  output: The last claim holds.
+  title: Equal distances

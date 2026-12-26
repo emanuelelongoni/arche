@@ -1,0 +1,19 @@
+id: geo.helly.middle
+kind: statement
+cluster: geo-helly
+status: draft
+title: Every cloud has a middle
+gist: For finitely many points in the plane there is a place such that every half-plane that contains it contains
+  at least a third of the points.
+body: |-
+  Let $d\ge1$, and let $x_1,\dots,x_n\in\mathbb R^d$ with $n\ge1$, where points may be repeated. There is a point $c\in\mathbb R^d$ such that for every closed half-space $H$ with $c\in H$ at least $\frac n{d+1}$ of the indices $i$ satisfy $x_i\in H$.
+
+  The number $\frac1{d+1}$ cannot be replaced by a larger one that depends only on $d$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: equivalent-to
+  target: x.geo.discrete.centre-point
+  reason: The same claim is proved there by a division into groups.

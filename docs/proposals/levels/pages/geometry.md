@@ -712,7 +712,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
    - *Afterwards the reader can* describe a closed convex set by half-spaces
    - *Needs* [What lies between two points, and between many?](#positive-weights): Hulls, and the two sides of a hyperplane.
    - *Helped by* [What is left of distance when only the open sets are kept?](topology.md#opens): A set is closed if the points outside it form an open set. If two non-empty convex sets in $\mathbb{R}^n$ have no common point, one is closed and the other closed and bounded, then a wall fits between them that touches neither.
-   - *Leads to* [When can a wall be put between?](#helly): What walls say about the points of a convex set, and which of them are corners.
+   - *Leads to* [Which points of a convex set do the walls find?](#helly): What walls say about the points of a convex set, and which of them are corners.
    - *Leads to* [What certifies that there is none?](linear.md#inequalities): If finitely many linear inequalities over $\mathbb{R}$ have no common solution, one can add multiples of them, with factors that are not negative, and get $0\le-1$. The factors come from a wall between a closed convex cone and a point outside it.
    - *For the writer:* Picture: a half-plane and a branch of a hyperbola with the only line that fits between them; and the triangle of three points with a segment entering it, for the proof of the division. Tools from elsewhere: Zorn's lemma, which may be replaced by adding one point after another if the space is countable; compactness of the sphere; least upper bounds. State each of them in the text before it is used, with "if any finitely many of the closed sets meet, all of them meet". Three of the refuted claims remove one assumption each: put each beside the step where the assumption is used. The fourth, on the hull of a closed set, belongs to the step in which the hull of finitely many points is closed. A second surprise after the opening: on the rational line paint red every negative number and every number whose square is less than 2, and the rest blue. No red number lies between two blue ones, and no blue one between two red ones, and there is no border. This division is a cut in the sense of Dedekind. Say so. The proof that takes a wall for finitely many steps and then for all is a compactness argument; name it. The separation of a point from a closed convex set (geo.convex.separation) is taken up in `helly`. Prove it here in a few lines by the nearest point, since otherwise the case of one point looks circular. Say that "wall" means a hyperplane that separates, and that both sets may lie in the wall. Problem: x.geo.between.half-spaces.
 
@@ -720,9 +720,78 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 
 ### When must many convex sets share a point?
 
-1. **What do few points decide?** 6 atoms.
-2. **When can a wall be put between?** 4 atoms.
-   - *Needs, traced:* [What do few points decide?](#helly)
+In a space of dimension $n$ it is enough that any $n+1$ of them do, if there are finitely many or if they are compact. The reason is always a sum with weights that are not negative. Among more than $n+1$ points there is a relation, and one can slide along it until a point drops out. So a cloud can be covered by a coin if any three of its points can, at most three points hold the smallest coin, and three walls prove that a coin is too small. The same count gives every cloud a middle.
+
+*What belongs here.* A reading belongs if finitely many points of a convex set, or finitely many convex sets, decide a question about all. That an average is a sum with weights, and that a wall fits between two sets, is taken from the inquiry on positive weights. Systems of linear inequalities belong to the inquiry on inequalities, and faces and edges to polytopes.
+
+1. **What do few points decide?** 4 atoms.
+   - *Answer:* If any three of at least three, but finitely many, convex sets in the plane have a common point, all have one. In a space of dimension $n$ one has to test $n+1$ at a time. In the same way every average of points in the plane is an average of at most three of them. Both follow from one relation between $n+2$ points.
+   - *Opening:* A thousand crumbs lie on a table, and you have a coin. You find that any two crumbs can be covered with it. This says little about three. Now you find that any three can be covered. Then the coin covers all thousand at once, and with a million it would be the same.
+   - *Afterwards the reader can* write a point as an average of fewer points by sliding along a relation
+   - *Afterwards the reader can* divide four points of the plane into two groups whose hulls meet
+   - *Afterwards the reader can* turn a question for one thing that suits many into a question for a common point of convex sets
+   - *Needs* [What lies between two points, and between many?](#positive-weights): Averages with weights, and hulls.
+   - *Needs* [What does equal dimension buy?](linear.md#dimension): A linear map to a space of smaller dimension sends some vector other than zero to zero.
+   - *Helped by* [Is there one margin for all points?](topology.md#compact): Compactness carries a statement from every finite number of sets to all of them, and here the finite number becomes $n+1$.
+   - *Leads to* [Where does the smallest coin lie?](#helly): How small may the coin be?
+   - *Leads to* [Has a cloud a middle?](#helly): The convex sets may also be hulls of parts of one cloud.
+   - *For the writer:* The wrong turn is to take for four sets a point in each three of them and to hope for the middle of the four points. Let the sets be the hulls of three of the points $(0,0)$, $(4,0)$, $(0,4)$, $(1,1)$. The middle $(\frac54,\frac54)$ is not in the hull of $(0,0)$, $(0,4)$, $(1,1)$. It breaks because $(4,0)$ has a weight in it. So one looks for a point that can be written without $(4,0)$, and also without each of the others. Two groups without a common member do this, and $(1,1)=\frac12(0,0)+\frac14(4,0)+\frac14(0,4)$ is such a point. The proof that teaches most is Step 1 of geo.convex.helly.proof-by-radon. The picture is a square with its middle and four equal weights. The relation is $(1,-1,1,-1)$. Sliding one way ends on one diagonal and sliding the other way on the other. This is geo.helly.two-ways and Radon's theorem in one drawing. A reader of the inquiry on positive weights may have met Radon's relation in a problem there, so be quick with it. Say that infinitely many closed half-lines $[k,\infty)$ refute the theorem without compactness. Close with x.geo.convex.transversal, a line through many segments.
+2. **Where does the smallest coin lie?** 3 atoms.
+   - *Answer:* Around every compact set that is not empty there is exactly one smallest ball. A ball that contains the set is the smallest exactly if its centre is an average of points of the set on its boundary. So at most $n+1$ points hold it. If no two points are farther apart than $d$, its radius is at most $d\sqrt{\frac n{2n+2}}$.
+   - *Opening:* No two crumbs on the table are more than 10 cm apart. How large a disc do you need to cover them all? A diameter of 10 is not always enough. A radius of 5.78 is, whatever the cloud looks like. And in a space with a million dimensions a ball of the radius 7.08 is still enough.
+   - *Afterwards the reader can* find the smallest disc for a few points and prove by weights that it is the smallest
+   - *Afterwards the reader can* bound the size of a cloud from the distances of its points
+   - *Afterwards the reader can* decide when the circle through three points is the smallest one around them
+   - *Needs* [What do few points decide?](#helly): A coin that covers any three points covers all.
+   - *Needs* [When does a wall fit between two sets?](#positive-weights): A wall between a point and a convex set.
+   - *Needs* [What does positivity add?](linear.md#nearest): Inner products, and the square of the length of a sum.
+   - *Leads to* [How can one show that there is no common point?](#helly): The coin is a little too small. How does one prove it to somebody who does not want to calculate the smallest coin?
+   - *Leads to* [What does a variance promise?](probability.md#averages-settle): The identity of this page also says that the mean is the place with the smallest mean of the squares of the distances.
+   - *For the writer:* The wrong turn is that three crumbs hold the coin, so that one takes the circle through them. For $(-5,0)$, $(5,0)$, $(0,1)$ this circle has the radius 13, and a disc of the radius 5 covers all three. It breaks because the three points lie on one side of its centre. Being on the boundary is not enough, they must lie around the centre. The proof that teaches most is one line, $\sum t_i|x-s_i|^2=|x-c|^2+R^2$, in Step 2 of geo.helly.smallest-ball.proof. It proves that the ball is the smallest and the only one, and with $x=s_j$ it gives Jung's bound. A reader who takes a finite set does not need geo.helly.compact-hull. For Jung's bound do the plane first, where $\frac{10}{\sqrt3}<5.78$. The bound for all dimensions is smaller than $\frac{10}{\sqrt2}<7.08$. The picture is the flat triangle with its large circle and its small disc, and beside it a triangle with three acute angles where the two agree. Then set the smallest coin against the mean. If 999 crumbs lie in one place and one lies 2 cm away, the coin has its centre 1 cm from the heap, and the mean is 0.002 cm from it. Close with x.geo.helly.triangle-coin.
+3. **How can one show that there is no common point?** 2 atoms.
+   - *Answer:* With a few walls. If compact convex sets in a space of dimension $n$ have no common point, there are at most $n+1$ of them and an affine function for each, not negative on its set, such that the functions have the sum $-1$ everywhere. Whoever sees the functions can check this by adding, and needs no picture.
+   - *Opening:* Three discs of the radius 1 have their centres at $a=(0,0)$, $b=(1.8,\,0)$ and $c=(0.9,\,1.5)$. Any two of them overlap. In a good drawing all three seem to meet in one point. They do not, and one line proves it. For every point $x$ the number $0.34\,|x-a|^2+0.34\,|x-b|^2+0.32\,|x-c|^2$ is at least $1.0404$.
+   - *Afterwards the reader can* check a proof that several sets have no common point by adding
+   - *Afterwards the reader can* build such a proof for discs from the smallest circle around their centres
+   - *Afterwards the reader can* find a line with the smallest greatest error for a few measured points
+   - *Needs* [Where does the smallest coin lie?](#helly): The smallest circle around three points, and the weights of its centre.
+   - *Needs* [When does a wall fit between two sets?](#positive-weights): A wall between two convex sets.
+   - *Leads to* [What certifies that there is none?](linear.md#inequalities): If the sets are half-spaces, the functions are given, and the same sum works without compactness.
+   - *For the writer:* The wrong turn is to put a wall between two of the discs, which cannot be done, since any two overlap. Then one puts a wall between the third disc and the common part of the first two. This wall exists, but it speaks of the common part, and nobody sees what it says about each of the two. Three walls must work together. The proof that teaches most is Step 2 of geo.helly.many-walls.proof. For two sets one looked at differences, and for $k$ sets one looks at lists, so that a common point becomes a point of the diagonal. Do $k=3$ in the plane on the page. Of geo.convex.caratheodory show part (b). The remark at the end proves Helly's theorem again for compact sets, and the page should say what is new, a proof that can be handed on. The picture is the three discs, a half-plane around each, and a small empty triangle between the three half-planes. For closed sets that are not bounded such functions need not exist. The two sets of geo.between.false-gap, which come as close to each other as one likes, have none. Close with x.geo.helly.best-line, where three measured points out of many decide which line is best.
+4. **Has a cloud a middle?** 1 atoms.
+   - *Answer:* On a line the median has at least half of the points on each side, itself included. In the plane half is too much to ask, but there is always a place such that every closed half-plane that contains it contains at least a third of the points. In a space of dimension $d$ the number is $\frac1{d+1}$, and no larger number works for all clouds.
+   - *Opening:* Three friends live at the corners of a triangle and vote on a place to meet. Everybody votes for the nearer of two places. Somebody proposes a place, and somebody else finds another that wins against it by two votes. This goes on for ever, because against every place in the plane there is one that wins.
+   - *Afterwards the reader can* test whether a place is a middle, and find one for a few points
+   - *Afterwards the reader can* use Helly's theorem by choosing large sets and counting what they miss
+   - *Afterwards the reader can* say what changes with the dimension
+   - *Needs* [What do few points decide?](#helly): Helly's theorem.
+   - *Leads to* [Can a cloud be divided into groups around one point?](#helly): Can one see the middle directly, as a point that lies in many triangles at once?
+   - *Leads to* [Can votes be added up fairly?](combinatorics.md#together-c): On a line the median wins against every other place. How should votes be added up if there is no such place?
+   - *Leads to* [What do combinatorial coverings of a sphere prove?](topology.md#degree): One line can halve two clouds at once. This is another question, and its proof needs topology.
+   - *For the writer:* The wrong turn is to take the median of the first coordinates and the median of the second ones. Put 50 crumbs at $(-1,2)$, 50 at $(2,-1)$ and one at $(0,0)$. Both medians are 0, and the half-plane $x+y\le0$ contains only one of the 101 crumbs. It breaks because only two directions were asked. All directions have to be asked at once, and this is a question about a common point of many convex sets. The proof that teaches most is Step 1 of geo.helly.middle.proof. One does not look at the half-planes but at the hulls of all large groups, and counts what each three of them miss. The picture is nine crumbs, the half-planes that contain fewer than three of them, and the convex region that is left. The sentence that the voting goes on for ever is proved in x.geo.helly.vote (a), by the foot of a perpendicular. Close with part (b) of this problem. There is a place that never loses by more than two thirds of the votes.
+5. **Which points of a convex set do the walls find?** 3 atoms.
+   - *Answer:* The corners, the points that are not in the middle between two others of the set. A compact convex set in a space of finite dimension is the hull of its corners. A wall that touches the set touches it in a flatter part, a wall inside this part touches a still flatter one, and at the end one stands at a corner. So a continuous convex function on the set is largest at a corner.
+   - *Opening:* Lay two equal coins side by side, a little apart, and stretch a rubber band around them. Which points of this shape must you keep, so that averages of them give all the others? The two outer half circles with their four ends, and nothing else. Now look for a line that touches the shape only in one of these four ends. There is none.
+   - *Afterwards the reader can* find the corners of a given convex set
+   - *Afterwards the reader can* find a corner by a wall and then a wall inside the wall
+   - *Afterwards the reader can* find the greatest value of a convex function by testing corners
+   - *Needs* [What do few points decide?](#helly): Averages of few points.
+   - *Needs* [When does a wall fit between two sets?](#positive-weights): A wall between a point and a convex set.
+   - *Leads to* [What is a face?](#polytopes): What if a set has only finitely many corners?
+   - *Leads to* [When does a chain settle?](linear.md#positive-matrices): The matrices of numbers that are not negative, with the sum 1 in every row and column, form a compact convex set. Its corners are the permutations.
+   - *Leads to* [What do convex compact sets look like?](analysis.md#banach): In spaces of infinite dimension averages are not enough, and one needs limits of averages.
+   - *For the writer:* The wrong turn is that a corner is a point that some wall touches alone. For the hull of the unit discs around $(-1,0)$ and $(1,0)$ the point $(1,1)$ is a corner, and the only wall there contains the whole segment from $(-1,1)$ to $(1,1)$. But inside this segment the point is an end. So the repair is a wall inside the wall, and this is the induction of the proof. The proof that teaches most is Step 1 of geo.convex.extreme.proof. Of geo.convex.separation part (a) is known, and only the limit in part (b) is new. The picture is the band with the line of height 1, and beside it a cube that is touched in a face, an edge and a corner. A closed half-plane is not bounded and an open disc is not closed, and neither has a corner. In space the corners need not form a closed set. As a problem let the reader show that $C$ without the point $e$ is still convex exactly if $e$ is a corner.
+6. **Can a cloud be divided into groups around one point?** *(tangent)* 2 atoms.
+   - *Answer:* Yes. Any $(r-1)(d+1)+1$ points of a space of dimension $d$ can be divided into $r$ groups whose hulls have a common point. For $r=2$ this is Radon's theorem. The proof gives each point $r$ places in a larger space, one for each group, and lets a nearest choice decide.
+   - *Opening:* Put seven crumbs on the table, wherever you like. They can always be divided into three groups whose hulls have a common point, such as a triangle and two segments that cross inside it. With six crumbs this can fail.
+   - *Afterwards the reader can* exchange one corner after the other until a coloured triangle contains a given point
+   - *Afterwards the reader can* divide seven points of the plane into three groups in an example
+   - *Afterwards the reader can* find a middle of a cloud from such a division
+   - *Needs* [What do few points decide?](#helly): Radon's theorem, the case of two groups.
+   - *Needs* [Has a cloud a middle?](#helly): The middle of a cloud.
+   - *Needs* [What does the procedure of Gram and Schmidt give?](linear.md#nearest): Perpendicular directions and the nearest point.
+   - *Leads to* [What do combinatorial coverings of a sphere prove?](topology.md#degree): Radon's theorem holds for every continuous map of a simplex to the space, not only for affine ones.
+   - *For the writer:* The wrong turn is to repeat Radon's theorem. Four crumbs give two groups and a point. Take four such fours and apply the theorem to their four points. This does give a point in four hulls, but it uses 16 crumbs, and 10 are enough. Nothing is wrong, only wasteful, since each step forgets everything but one point. The proof that teaches most is that of geo.discrete.colourful-caratheodory. Three triangles, red, green and blue, contain the origin. Choose one corner of each colour so that the hull comes as near to the origin as possible. If it misses the origin, two of the corners already give the nearest point, and the third can be exchanged for one of its own colour on the other side. Show this first in the plane. Then do the step to geo.discrete.tverberg for $r=3$, with three vectors that have the sum zero. The page may end after the colours if it becomes long. The picture is the three coloured triangles with a bad choice and one exchange, and beside it seven crumbs with their point. Close with x.geo.discrete.centre-point, a second proof that every cloud has a middle.
 
 <a id="lattice-points"></a>
 
@@ -747,7 +816,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 ### How many faces can a polytope have?
 
 1. **What is a face?** 3 atoms.
-   - *Needs, traced:* [When can a wall be put between?](#helly) · [What certifies that there is none?](linear.md#inequalities)
+   - *Needs, traced:* [Which points of a convex set do the walls find?](#helly) · [What certifies that there is none?](linear.md#inequalities)
 2. **Which counts are possible?** 3 atoms.
    - *Needs, traced:* [What is a face?](#polytopes)
 3. **What do the edges alone determine?** *(tangent)* 1 atoms.
@@ -781,7 +850,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 
 1. **How far is a norm from a Euclidean one?** 5 atoms.
 2. **What do slices and sections look like?** 4 atoms.
-   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [When can a wall be put between?](#helly) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why the ball?](#isoperimetric) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [Which points of a convex set do the walls find?](#helly) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [Why the ball?](#isoperimetric) · [May one integrate in either order?](analysis.md#limit-integral)
 
 <a id="packing"></a>
 

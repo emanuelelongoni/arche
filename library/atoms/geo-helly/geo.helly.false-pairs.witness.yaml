@@ -1,0 +1,19 @@
+id: geo.helly.false-pairs.witness
+kind: witness
+cluster: geo-helly
+status: draft
+title: The walls of a simplex
+gist: Any two sides of a triangle have a common corner, but all three have no common point.
+body: Let $e_0,\dots,e_n$ be the corners of a simplex, that is, points of $\mathbb R^n$ that do not lie in one hyperplane.
+  Let $C_i$ be the convex hull of all corners but $e_i$, for $i=0,\dots,n$. These are $n+1$ convex sets. Any $n$
+  of them, all but $C_i$, have the common point $e_i$. A common point of all of them would have the affine coordinate
+  $0$ at every corner, but the sum of the coordinates is $1$. For $n=2$ these are the three sides of a triangle.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.helly.false-pairs
+relations:
+- relation: contrasts-with
+  target: geo.convex.helly
+  reason: With groups of n plus one the claim is true.

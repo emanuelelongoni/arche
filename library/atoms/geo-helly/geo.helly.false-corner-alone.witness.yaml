@@ -1,0 +1,29 @@
+id: geo.helly.false-corner-alone.witness
+kind: witness
+cluster: geo-helly
+status: draft
+title: A rubber band around two coins
+gist: Where the straight part of the band meets the round part there is a corner, but the only supporting line there
+  contains the whole straight part.
+body: |-
+  Let $C$ be the convex hull of the two discs with the radius $1$ around $(-1,0)$ and $(1,0)$, and let $e=(1,1)$.
+
+  The point $e$ is extreme. All points of $C$ have a second coordinate of at most $1$. So if $e$ is the middle of $x,y\in C$, both have the second coordinate $1$. The points of $C$ with the second coordinate $1$ are those from $(-1,1)$ to $(1,1)$, because each disc has only one point of this height. And $e$ is an end of this segment. So $x=y=e$.
+
+  Suppose that $u\cdot y\le u\cdot e$ for all $y\in C$ and $u\ne0$. This holds in particular for the disc around $(1,0)$. On this disc $u\cdot y$ is greatest only at $(1,0)+\frac u{|u|}$. So $u$ is a positive multiple of $(0,1)$. Then $u\cdot y=u\cdot e$ also for $y=(-1,1)$. And $u=0$ does not have the property in the claim either.
+
+  *What is true*
+
+  A wall touches $C$ in a flatter convex set, and in this set $e$ is an extreme point again. In the example a second wall inside the line of height $1$ separates $e$ from the rest of the segment.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: geo.helly.false-corner-alone
+relations:
+- relation: illuminates
+  target: geo.convex.extreme.proof
+  reason: There one looks for a corner of the part in the wall, and here one sees that this is necessary.
+parts:
+- id: what-is-true
+  title: What is true

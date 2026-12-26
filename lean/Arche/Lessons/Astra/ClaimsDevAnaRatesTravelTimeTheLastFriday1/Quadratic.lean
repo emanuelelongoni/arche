@@ -43,7 +43,7 @@ theorem m5 {k x₀ : ℝ} (hk : 0 < k) (hx : 0 < x₀) {I : Set ℝ} (hI : OrdCo
     rw [show -(k * x t ^ 2) / x t ^ 2 + k * 1 = 0 by
       have hp := pos t ht
       field_simp
-      <;> ring] at this
+      ring] at this
     exact this.mono inter_subset_left
   have hf := monotone hj hd (fun _ _ => le_rfl)
   have hg := monotone hj (x := -f) (v := fun _ => -(0:ℝ))
@@ -68,3 +68,57 @@ theorem m5 {k x₀ : ℝ} (hk : 0 < k) (hx : 0 < x₀) {I : Set ℝ} (hI : OrdCo
     field_simp at he
     linarith
 
+noncomputable def curve (t : ℝ) := 200 / (200-t)
+
+private lemma travel {y : ℝ} (hy : 0 < y) :
+    (∫ s in (1:ℝ)..y, 200/s^2) = 200 * (1 - 1/y) := by
+  have pos (s) (hs : s ∈ uIcc 1 y) : 0 < s :=
+    lt_of_lt_of_le (lt_min zero_lt_one hy) hs.1
+  have h (s) (hs : s ∈ uIcc 1 y) :
+      HasDerivAt (fun z : ℝ => -200 * z⁻¹) (200/s^2) s := by
+    convert! (hasDerivAt_inv (pos s hs).ne').const_mul (-200) using 1
+    ring
+  have hi : ContinuousOn (fun s : ℝ => 200/s^2) (uIcc 1 y) :=
+    continuousOn_const.div (by fun_prop) (fun s hs => pow_ne_zero _ (pos s hs).ne')
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h hi.intervalIntegrable]
+  simp only [inv_one]
+  ring
+
+theorem m1 :
+    curve 0 = 1 ∧
+    (∀ t ∈ Ico (0:ℝ) 200, HasDerivAt curve (curve t ^ 2 / 200) t) ∧
+    (∀ I : Set ℝ, I.OrdConnected → 0 ∈ I → ∀ x : ℝ → ℝ, x 0 = 1 →
+      (∀ t ∈ I, HasDerivWithinAt x (x t ^ 2 / 200) I t) →
+      (∀ t ∈ I, t < 200) ∧ ∀ t ∈ I, 0 ≤ t → x t = curve t) ∧
+    curve 100 = 2 ∧ curve 150 = 4 ∧ curve 175 = 8 ∧ curve 187.5 = 16 ∧
+    (∀ c : ℝ, 0 < c → ∀ (I : Set ℝ) (x : ℝ → ℝ),
+      (∀ t ∈ I, HasDerivWithinAt x (x t / 70) I t) →
+      ∀ t ∈ I, HasDerivWithinAt (fun s => c*x s) (c*x t / 70) I t) ∧
+    (∀ y : ℝ, 0 < y → (∫ s in (1:ℝ)..y, 200/s^2) = 200 * (1-1/y) ∧
+      200 * (1-1/y) < 200) ∧
+    (∫ s in (1:ℝ)..2, 200/s^2) = 100 := by
+  refine ⟨by norm_num [curve], ?_, ?_, by norm_num [curve], by norm_num [curve],
+    by norm_num [curve], by norm_num [curve], ?_, ?_, ?_⟩
+  · intro t ht
+    have h := sub_pos.mpr ht.2
+    convert! (hasDerivAt_const t (200:ℝ)).div
+      ((hasDerivAt_const t (200:ℝ)).sub (hasDerivAt_id' t)) h.ne' using 1
+    simp [curve]
+    ring
+  · intro I hI h0 x init ode
+    have ho (t) (ht : t ∈ I) : HasDerivWithinAt x (1/200 * x t ^ 2) I t := by
+      rw [show 1/200 * x t ^ 2 = x t ^ 2 / 200 by ring]
+      exact ode t ht
+    obtain ⟨bound, eq, _⟩ := m5 (by norm_num : (0:ℝ) < 1/200) zero_lt_one hI h0 x init ho
+    refine ⟨by norm_num at bound; exact bound, fun t ht hn => ?_⟩
+    rw [(eq t ht hn).2.2, curve, show (1:ℝ)-1/200*1*t = (200-t)/200 by ring]
+    ring
+  · intro c _ I x hx t ht
+    rw [mul_div_assoc]
+    exact (hx t ht).const_mul c
+  · intro y hy
+    exact ⟨travel hy, by linarith [one_div_pos.mpr hy]⟩
+  · rw [travel (by norm_num)]
+    norm_num
+
+end Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Quadratic

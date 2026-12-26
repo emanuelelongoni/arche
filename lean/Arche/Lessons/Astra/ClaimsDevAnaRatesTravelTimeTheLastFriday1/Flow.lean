@@ -59,6 +59,7 @@ lemma drain (k h t : ℝ) :
   unfold height
   rw [Real.sqrt_sq (le_max_right _ _)]
   convert (positive_square _).comp t dx using 1
+  · rfl
   ring
 
 def Motion (k h : ℝ) (x : ℝ → ℝ) :=
@@ -66,7 +67,7 @@ def Motion (k h : ℝ) (x : ℝ → ℝ) :=
 
 lemma exists_motion {k h : ℝ} (hh : 0 ≤ h) : Motion k h (height k h) := by
   refine ⟨?_,fun t _ => ⟨sq_nonneg _, (drain k h t).hasDerivWithinAt⟩⟩
-  simp [height, max_eq_left (sqrt_nonneg h),sq_sqrt hh]
+  simp [height,sq_sqrt hh]
 
 /-- Two forward solutions cannot separate because the speed is antitone. -/
 lemma unique {x y : ℝ → ℝ} {k h : ℝ} (hk : 0 < k)

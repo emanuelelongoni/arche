@@ -40,7 +40,7 @@ lemma invert {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) : sigmoid (clock p) = p := b
   have h₁ := sub_pos.mpr hp.2
   rw [clock,sigmoid,exp_neg,exp_log (div_pos h₀ h₁)]
   field_simp
-  <;> ring
+  ring
 
 def path (p t : ℝ) := sigmoid (t + clock p)
 
@@ -51,7 +51,7 @@ lemma motion {p : ℝ} (hp : p ∈ Ioo (0 : ℝ) 1) :
       ∀ t, path p t = q ↔ t = clock q - clock p := by
   refine ⟨by simp [path,invert hp], fun t => ⟨⟨sigmoid_pos _, sigmoid_lt_one _⟩, ?_⟩,
     tendsto_sigmoid_atTop.comp (tendsto_atTop_add_const_right _ _ tendsto_id), ?_⟩
-  · simpa only [Solves,path,Function.comp_def,mul_one] using
+  · simpa only [Solves,path,Function.comp_def,mul_one] using!
       (hasDerivAt_sigmoid _).comp t ((hasDerivAt_id' t).add_const (clock p))
   intro q hq
   have h : q ∈ Ioo (0:ℝ) 1 := ⟨hp.1.trans hq.1,hq.2⟩
@@ -70,7 +70,7 @@ lemma area {p q : ℝ} (hp : 0 < p) (hpq : p < q) (hq : q < 1) :
     exact ⟨hp.trans_le hs.1, hs.2.trans_lt hq⟩
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s hs => clock_deriv (mid s hs))
   apply ContinuousOn.intervalIntegrable
-  exact continuousOn_const.div (by fun_prop) fun s hs =>
+  exact continuousOn_const.div (continuousOn_id.mul (continuousOn_const.sub continuousOn_id)) fun s hs =>
     (mul_pos (mid s hs).1 (sub_pos.mpr (mid s hs).2)).ne'
 
 lemma decimal : (4.59 : ℝ) < log 99 ∧ log 99 < 4.60 := by
@@ -107,7 +107,8 @@ theorem m7 :
   intro x t h
   unfold Solves at *
   convert (h.comp t (hasDerivAt_neg' t)).const_sub 1 using 1
-  ring
+  · rfl
+  · ring
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Logistic

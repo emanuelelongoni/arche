@@ -12,7 +12,7 @@ A shepherd cannot count. He knows two words for the size of a flock: *none* and 
 
 His arithmetic is not bad. $x + y = y + x$ is true for him, and $x + 0 = x$, if $0$ is his "none". It does not matter how he sets the brackets. One would think that all our rules hold for him too, only with fewer numbers.
 
-One evening two flocks come home, and each is joined by a flock of the same size $z$. Afterwards the two are equally large. We conclude that they were equally large before: from $x + z = y + z$ follows $x = y$. The shepherd concludes the same, and he can be wrong. *None* and some is some, and *some* and some is some.
+One evening two flocks come home, and each is joined by a flock of the same size $z$. If we count and find the two equally large now, we know that they were equally large before: from $x + z = y + z$ follows $x = y$. The shepherd only sees that both are now *some*. If he concludes that they had the same name before, he can be wrong. *None* and some is some, and *some* and some is some.
 
 :::write guess line
 The order and the brackets do not matter for him either. But this rule has not survived his ignorance. What distinguishes it from the others? Guess.
@@ -97,7 +97,7 @@ A group has the inverse among its keys. From $xz = yz$ one gets $(xz)z^{-1} = (y
 
 So it helps to give a name to what one knows to exist. In $\mathbb{Z}$ with the keys $+$ and $0$, each $x$ has a partner $y$ with $x + y = 0$. The part $\mathbb{N}$ has lost most of these partners. As soon as the change of sign is a key, $\mathbb{N}$ is no part any more, and the partner is described by the law $x + (-x) \approx 0$.
 
-There are other kinds of statements too. Here is a list. Each "yes" is proved in one or two lines. A statement that speaks about all elements, and does not say that one exists, holds in a part too. In an image one lifts elements, and in a product one looks at the components. Try some of them.
+There are other kinds of statements too. Here is a list. Each "yes" is proved in one or two lines. A statement that speaks about all elements, and does not say that one exists, holds in a part too. In an image one lifts elements, and in a product one [looks at the components][^partners]. Try some of them.
 
 | Statement | in parts | in images | in products |
 |---|---|---|---|
@@ -105,6 +105,8 @@ There are other kinds of statements too. Here is a list. Each "yes" is proved in
 | a rule: if $p = q$, then $t = t'$ | yes | no | yes |
 | existence: to each $x$ there is a $y$ with $t = t'$ | no | yes | yes |
 | a choice: for all values $t = t'$ or $p = q$ | yes | yes | no |
+
+[^partners]: For existence, let $x$ be an element of the product. Choose for each component of $x$ a partner in that component. Together the partners form an element $y$, and the equation holds in every component. For infinitely many factors this choice uses the axiom of choice.
 
 A "no" means that the statement *can* be lost, not that it always is.
 

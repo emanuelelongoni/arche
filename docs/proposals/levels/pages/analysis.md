@@ -1754,12 +1754,55 @@ Then it is no longer free to begin as it likes, and there may be one solution, n
 
 ### What turns a differential equation into algebra?
 
-1. **What does a weighted sum over all times remember?** 0 atoms.
-   - *Missing, statement:* Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal. Lerch's theorem lets one calculate with transforms at all.
-   - *Missing, statement:* The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product. The rules that solve linear equations with a source.
-2. **How does a system answer a sudden push?** 1 atoms.
-   - *Needs, traced:* [How is a linear law of change solved?](linear.md#exponential)
-   - *Missing, statement:* The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse. It joins the transform to the variation of constants.
+Weigh all times with $e^{-pt}$ and add up. For each rate $p$ one number is left, and the numbers for all rates together forget nothing. In this form a derivative is a multiplication by $p$, and a sum over the whole past is a product. So a differential equation becomes an equation that one solves by dividing. Behind the calculation stands an idea that needs no transform. A thing whose law does not change with time, and for which causes add up, is known completely from its answer to one short push. The operation that puts the answers together can be calculated with like a product, and sometimes it can be undone. Then one hears a singer in a church where they never sang, and finds the shape of a hill from the times of the way down.
+
+*What belongs here.* A reading belongs if time has a beginning, the law is linear and the same at all times, and a sum over the past is treated as a product. Waves that go on for ever in both directions belong to *How is a function made of waves?*, functions on a ring to *Of which pure waves is a function made?*, and series as such to *What does a whole sequence know as one function?* A linear law with several unknowns belongs to the exponential of a matrix. What is held at two ends belongs to *What if a motion is held at both ends?*
+
+1. **What does a weighted sum over all times remember?** **Exists:** `dev.ana.laplace.unique.price-of-promises`. 3 atoms.
+   - *Answer:* Everything, and one need not even ask for all weights. A stream of payments has a price for each rate of interest. Two streams with the same prices at the rates one, two, three and so on are the same stream, since the time can be squeezed into the unit interval, and there the prices are moments. No finite number of prices is enough. In prices a growth of the payments becomes a multiplication, and so equations for rates of change are solved by dividing. But only exact prices know the stream. A fast ripple changes them by almost nothing.
+   - *Opening:* Somebody promises you payments that go on for ever, and does not say how large they will be. You may only ask a bank what the promise is worth today. The answer depends on the rate of interest, so you ask for the price at one per cent, at two, at three and so on. Can you find out from the prices when how much will be paid?
+   - *Afterwards the reader can* find the price of a simple stream at each rate
+   - *Afterwards the reader can* turn a differential equation with a start into an equation for prices, and solve it
+   - *Afterwards the reader can* explain why the prices at equally spaced rates decide the stream, and why finitely many do not
+   - *Afterwards the reader can* give two streams that no bank can tell apart in practice
+   - *Needs* [Which areas can be calculated?](#riemann-integral): Integration by parts, and integrals over all times.
+   - *Helped by* [How does heat spread?](#heat-wave): There too something is not lost and yet cannot be found again.
+   - *Helped by* [Can polynomials imitate every function?](#function-limits): Polynomials come close to every continuous function, and so moments decide it.
+   - *Leads to* [How does a system answer a sudden push?](#to-algebra): The price of a solution is a product. Which stream has a product as its price?
+   - *Leads to* [What can one read off a denominator?](combinatorics.md#generating): A sequence as one function, with a power of a number in the place of the discount. Its denominator too tells how the numbers grow.
+   - *Leads to* [How does heat spread?](#heat-wave): Exact knowledge and no practical use, for the same reason. Fine patterns are pressed down.
+   - *Leads to* [How is a function recovered from its transform?](#fourier-transform): If the rate is allowed to be imaginary, the weights are waves.
+   - *For the writer:* Interest that is added at every moment: one unit after the time t is worth $e^{-pt}$ today. The price of 1 for ever is $\frac1p$, so 20 at five per cent. The constant stream 1 and the growing stream $\frac t{20}$ have the same price at five per cent, and at no other rate. This is the first wrong turn, one price is enough. The second one is to trust the theorem: payments that swing between 0 and 2 once a day around 1 have a price that differs from that of the steady stream by less than $\frac1{2200}$. Order: the riddle; prices of simple streams; rates of change; solve $x'+2x=e^{-t}$ and the swing that is pushed in its own rhythm, where the squared denominator shows the growth; the theorem with its proof in three steps (integrate, squeeze the time, moments), which is the treasure of the page; the ripple. Say that the transform is Laplace's by name, and tell no story about it. The exact class of functions stands once, in the margin.
+2. **How does a system answer a sudden push?** **Exists:** `dev.ana.laplace.impulse.balloon-in-a-church`. 5 atoms.
+   - *Answer:* In a way that contains all other answers. If causes add up and the law is the same at all times, each push is a row of short pushes, and the answer is the sum of the answers to the short ones, each of them as old as the push that caused it. This sum is a product in disguise. For sequences it is the product of power series, and for functions the prices are multiplied. The price of the answer to one push is one over the polynomial of the equation. So its roots decide whether the answer dies out, goes on or explodes.
+   - *Opening:* In 2010 a balloon was popped in Hagia Sophia, in Istanbul, and what the building did with the sound was recorded for more than ten seconds. Some years later a choir sang in a concert hall in California, and the audience heard them as they would sound under the great dome. How can one bang know what the building does with every voice?
+   - *Afterwards the reader can* calculate the answer of a linear rule to any signal from its answer to one click
+   - *Afterwards the reader can* say which assumptions are used, and find rules for which they fail
+   - *Afterwards the reader can* find the answer of a swing to a sudden push, and from it the answer to every push from rest
+   - *Afterwards the reader can* decide from the roots of a polynomial if bounded pushes have bounded answers
+   - *Afterwards the reader can* take an echo away, and say when this is dangerous
+   - *Needs* [What does a weighted sum over all times remember?](#to-algebra): The price of a stream, and what happens to a derivative.
+   - *Helped by* [What happens to objects when their series are multiplied?](combinatorics.md#series-memory): The product of power series.
+   - *Helped by* [What does a push at one place do everywhere?](#two-ends): The same idea in space, with two ends in place of a beginning.
+   - *Leads to* [What do the times of the way down know about a hill?](#to-algebra): What if one knows the answers and looks for the cause?
+   - *Leads to* [What does a push at one place do everywhere?](#two-ends): There the answer depends on the place and not only on the distance, since the ends are fixed.
+   - *Leads to* [What can one read off a denominator?](combinatorics.md#generating): The product of power series counts pairs, and here it adds echoes.
+   - *Leads to* [How is a linear law of change solved?](linear.md#exponential): With several unknowns the answer to a push is the exponential of a matrix.
+   - *For the writer:* Source for the opening: the pages of the project Icons of Sound at Stanford. Four recordings of balloons, on 5 and 6 May and 9 December 2010, a reverberation of more than ten seconds, concerts in 2013 and 2016 with a convolution in real time. Say only this. Begin with sequences, since a digital recording is one, and since there the theorem needs no analysis: linear and without a clock is enough, and that the future has no influence comes out by itself. The wrong turn: any device can be learned from one click. A device that is overloaded, or one that is slowly turned up, cannot. Then the swing $x''+2cx'+x=g$. The unit of the push is an integral, not a height. Then one over the polynomial. The pushed swing without friction: a bounded push in its own rhythm has an unbounded answer. The end is an echo that is taken away.
+3. **What do the times of the way down know about a hill?** *(tangent)* **Exists:** `dev.ana.laplace.abel.hill-from-times`. 3 atoms.
+   - *Answer:* How long the way is up to each height, and nothing more. The time from the height $h$ is a sum over all heights below, each with the weight one over the root of the height above it. If one takes the same kind of sum a second time, all that is left is an ordinary integral, since the weights combine to the constant $\pi$. So the first sum is half an integral, and it can be undone. If all times are equal, the hill is a cycloid, or any other path with the same lengths.
+   - *Opening:* A hill is hidden behind a curtain. You may let a bead slide down from any height you like, and you measure how long it takes. The clock shows the same time, from whatever height the bead starts. What does the hill look like?
+   - *Afterwards the reader can* write the time of the way down as a sum over heights
+   - *Afterwards the reader can* undo a sum with the weight one over the root
+   - *Afterwards the reader can* find the lengths on the hill from simple rules for the time
+   - *Afterwards the reader can* say what the times do not tell
+   - *Needs* [How does a system answer a sudden push?](#to-algebra): A sum over the past, and that it can be treated as a product.
+   - *Helped by* [Must a roller be round?](geometry.md#curves): The cycloid, and why the time on it is always the same.
+   - *Helped by* [May one integrate in either order?](#limit-integral): The order of two integrals over a triangle.
+   - *Leads to* [How far inside can a lane be?](geometry.md#curves): Huygens built a clock on this curve. Which cheeks make a pendulum follow a cycloid?
+   - *Leads to* [Can one see how large a dust is from its shadows?](#measure): Orders of integration that are not whole numbers, and dimensions that are not.
+   - *Leads to* [What equation must a best function satisfy?](#best-function): The same curve is the way that takes the least time. Is this a coincidence?
+   - *For the writer:* Abel's papers are of 1823 (in Norwegian, *Magazin for Naturvidenskaberne*) and 1826 (*Journal für die reine und angewandte Mathematik* 1, 153 to 157). Huygens found the curve of equal times before, from the curve. The page goes the other way. The path need not be in a plane, and the bead needs to stay on it. In a vertical plane $s'\ge1$, and so the cycloid ends at the height $2r$. The wrong turn: a straight slope. There the time grows like the root of the height. The formula is found by the question what undoes the first sum. Half an integral, as a name, is explained: twice of it is an integral. The problem x.ana.laplace.half does this with transforms.
 
 <a id="large-parameter"></a>
 

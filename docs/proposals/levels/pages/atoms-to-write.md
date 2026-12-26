@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-113 atoms that the proposed readings need and the library does not hold: 98 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
+110 atoms that the proposed readings need and the library does not hold: 95 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -36,7 +36,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-108 atoms.
+105 atoms.
 
 ### Groups
 
@@ -124,9 +124,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |
 | statement | Let $f$ be a real function on an open convex set $U$ of $n$-space, twice differentiable at every point. Then $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h$ | When is a lowest point nearby the lowest of all? | The test in one variable is here; the test in several is used by the pages on descent. |
 | refuted-claim | If a differentiable function on the plane has exactly one critical point, and this is a strict local minimum, then it is the least value on the plane | When is a lowest point nearby the lowest of all? | The function $x^2+y^2(1-x)^3$ refutes it. In one variable the claim is true. |
-| statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
-| statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
-| statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |
 | statement | For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle | Which way leads through the pass? | The method of steepest descent joins the two methods before it. |
 | statement | A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error | What does a fast wave do in a medium that changes slowly? | The WKB method away from turning points. |
 | statement | For the linear problem with a small positive coefficient before the second derivative and a coefficient of the first derivative that is bounded below by a positive number, the solution is close to the reduced solution outside a thin layer at one end, and the layer has the width of the small coefficient | Where does the solution hurry? | The simplest boundary layer that can be proved in full. |

@@ -1,0 +1,16 @@
+id: ana.laplace.false-near
+kind: refuted-claim
+cluster: ana-laplace
+status: draft
+title: If the transforms are close, the functions are close
+gist: A fast ripple is nearly invisible for every rate.
+body: Let $f_1,f_2,\ldots$ be continuous functions on $[0,\infty)$ with $|f_n|\le1$, and suppose that their Laplace transforms
+  tend to $0$ uniformly on $(0,\infty)$. Then $f_n(t)\to0$ for each $t>0$.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know the transform.

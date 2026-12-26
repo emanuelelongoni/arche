@@ -1,0 +1,57 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''A tap on a swing'', the first pause'
+  claim: The function sin t satisfies k'' + k = 0, k(0) = 0, k'(0) = 1, and t e^(-t) satisfies k'' + 2k' + k = 0, k(0) =
+    0, k'(0) = 1.
+  lean:
+    path: lean/Arche/Developments/LaplaceBalloon/Claim1.lean
+    declaration: Arche.Developments.LaplaceBalloon.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''A tap on a swing'', the second pause'
+  claim: Let c be real, k the solution of k'' + 2c k' + k = 0 with k(0) = 0, k'(0) = 1, and g continuous on [0, infinity).
+    Then x(t) = integral over s in [0,t] of k(t-s) g(s) satisfies x'' + 2c x' + x = g and x(0) = x'(0) = 0.
+  lean:
+    path: lean/Arche/Developments/LaplaceBalloon/Claim2.lean
+    declaration: Arche.Developments.LaplaceBalloon.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''One over the polynomial'', the second pause'
+  claim: Let P be a monic polynomial of degree n >= 1 whose roots all have a negative real part and k as in ana.laplace.impulse.
+    Then |k| is integrable over (0, infinity), and the integral of k over (0, infinity) is 1/P(0).
+  lean:
+    path: lean/Arche/Developments/LaplaceBalloon/Claim3.lean
+    declaration: Arche.Developments.LaplaceBalloon.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The margin note on resonance
+  claim: For t = m pi with an integer m >= 1, sin(t-s) sin(s) has for all s in [0,t] the same sign or is 0. The integral
+    of sin(t-s) sin(s) over [0,t] is (sin t - t cos t)/2 for all t.
+  lean:
+    path: lean/Arche/Developments/LaplaceBalloon/Claim4.lean
+    declaration: Arche.Developments.LaplaceBalloon.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Take the echo away'''
+  claim: For real c and an integer d >= 1 the power series 1 + c z^d has the inverse sum of (-c)^m z^(dm). For c = 1 and
+    the sequence e with e_(jd) = (-1)^j/1000 and e_n = 0 otherwise, the product of the inverse and e has at the place md
+    the size (m+1)/1000.
+  lean:
+    path: lean/Arche/Developments/LaplaceBalloon/Claim5.lean
+    declaration: Arche.Developments.LaplaceBalloon.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: Problem 'How many taps for a stop?'
+  claim: 'For real a, s: sin t + a sin(t-s) = 0 for all t if and only if s = 2 pi m and a = -1, or s = (2m+1) pi and a =
+    1, with an integer m. sin t + sin(t-s) + sin(t-2s) = (1 + 2 cos s) sin(t-s) for all t and s, and the smallest s > 0
+    for which this is 0 for all t is 2 pi/3.'
+  lean:
+    path: lean/Arche/Developments/LaplaceBalloon/Claim6.lean
+    declaration: Arche.Developments.LaplaceBalloon.Claim6.certificate
+    scope: To be written.
+    status: open

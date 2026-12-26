@@ -1,0 +1,27 @@
+id: x.ana.laplace.echo
+kind: problem
+cluster: ana-laplace
+status: draft
+title: Take away an echo
+gist: A room adds an echo to a recording. Find the recording again, and see when a small error spoils it.
+body: |-
+  A recording is a sequence $u=(u_0,u_1,\ldots)$ of real numbers. A room adds an echo that comes $d\ge1$ steps later and is $c$ times as strong, with $c>0$:
+  $$v_n=u_n+c\,u_{n-d},\qquad u_m=0\text{ for }m<0.$$
+
+  (a) Find a formula for $u_n$ in terms of $v$.
+
+  (b) The microphone makes an error of at most $\varepsilon$ in each $v_n$. For which $c$ is the error in all $u_n$ bounded, whatever the errors are? How large can it become?
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.laplace.machine
+  capability: read
+  reason: Know the rule for machines without a clock.
+exercises:
+- atom: ana.laplace.machine
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

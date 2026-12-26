@@ -1,0 +1,30 @@
+id: ana.laplace.false-near.witness
+kind: witness
+cluster: ana-laplace
+status: draft
+title: A ripple
+gist: Faster and faster oscillations have smaller and smaller transforms.
+body: |-
+  Let $f_n(t)=\sin nt$. For $p>0$ the transform is $\frac n{p^2+n^2}<\frac1n$, so the transforms tend to $0$ uniformly. But at $t=\frac\pi2$ we have $|f_n(t)|=1$ for all odd $n$.
+
+  *What is true*
+
+  If the transforms agree exactly at $1,2,3,\ldots$, the functions agree, by [[ana.laplace.unique]]. If $|f_n|\le1$ and the transforms tend to $0$ at each of the points $1,2,3,\ldots$, then $\int_0^tf_n\to0$ for each $t$. To see this, let $\varepsilon>0$ and let $u(x)=\frac1x$ for $e^{-t}\le x\le1$ and $u(x)=0$ for $0\le x<e^{-t}$. Up to an error of $\varepsilon$ in the integral $\int_0^1|u-c|\,dx$ one can replace $u$ by a continuous $c$, and this by a polynomial, by [[ana.integral.weierstrass]]. With $x=e^{-s}$ the number $\int_0^tf_n(s)\,ds=\int_0^\infty e^{-s}u(e^{-s})f_n(s)\,ds$ is, up to $2\varepsilon$, a finite sum of multiples of the transforms at $1,2,3,\ldots$ So amounts over a period of time can be read off nearly, but values at one moment cannot.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+refutes: ana.laplace.false-near
+requires:
+- atom: ana.laplace.rules
+  capability: apply
+  reason: Find the transform of a ripple.
+- atom: ana.laplace.unique
+  capability: read
+  reason: Compare with exact equality.
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Replace a jump by a polynomial in the mean.
+parts:
+- id: what-is-true
+  title: What is true

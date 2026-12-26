@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: room
+  title: Sing in a room where you are not
+  question: |-
+    One bang tells what a room does with every sound. Try it with a room of your own, a staircase, a tunnel or a church.
+
+    1. Record a short loud sound in the room, a clap or a balloon. Record your voice in a place with as little echo as possible. Write a program that computes the convolution of the two lists of numbers, first by the formula. Test it on short lists that you can check by hand.
+    2. Your clap is not a single click. Write $b$ for the clap itself and $k$ for the answer of the room to a click. What have you recorded, and what do you hear in the end instead of your voice in the room? How could one get closer to $k$?
+    3. Sing the same in the real room and compare. Which differences come from the clap, which from the microphone, and which from the assumption that the room is linear and does not change?
+    4. The formula needs a number of multiplications that is the product of the two lengths. How long would it take for a minute of singing? Find out how it can be done much faster, and explain the idea in your own words.
+  good:
+    - "The program is tested on lists that were calculated by hand."
+    - "The second part is an argument with products and not only a description."
+    - "The differences are shown with a measurement or a picture, and causes that were not tested are called guesses."
+    - "The last part says which theorem makes the fast way possible."
+  note: |-
+    One records $b * k$. If one uses it for the voice $u$, one hears $(b * k) * u = b * (k * u)$: the voice in the room, sent through a device that answers a click by the clap $b$.
+  why: |-
+    *Algebra and an experiment.* That products can be regrouped is here something that one can hear.
+- id: ten-prices
+  title: What can ten prices tell?
+  question: |-
+    The prices at all whole rates determine a stream. In life one has ten prices, and each is rounded. What can one still know?
+
+    1. Look for a stream of the form $c_1e^{-t} + c_2e^{-2t} + \cdots + c_me^{-mt}$ whose prices at the rates $1, 2, \ldots, m$ are given. Write this as a system of linear equations. Show that it always has exactly one solution.
+    2. Choose a stream, compute its prices, and find it again with your system for $m = 3, 5, 10$, with exact fractions. Then round the prices to six digits and do it again. What happens?
+    3. Find a combination of the first ten prices that tells well how much is paid during the first year in all. How large can its error be if each payment is at most $1$ per year and each price has an error of at most $10^{-6}$?
+    4. Suppose that you know that the stream never increases. How much more can you now find out? Make a claim, test it, and prove what you can.
+  good:
+    - "The calculation with exact fractions and the one with rounded numbers are kept apart."
+    - "The error in the third part has two sources, and both are bounded."
+    - "It is said what was proved and what was only seen in examples."
+    - "The claim in the last part is precise enough to be wrong."
+  note: |-
+    The matrix of the system has the entries $\frac1{i + j}$. For $m = 10$ the quotient of its largest and its smallest eigenvalue is about $4\cdot10^{13}$.
+  why: |-
+    *Analysis and calculating.* A theorem of uniqueness and a computer look at the same question from two sides.
+- id: track
+  title: Find the track from the clock
+  question: |-
+    Abel's formula turns the times of the way down into a track. How good is it with times that somebody has really measured?
+
+    1. Choose a track by a formula for its length $s(y)$ and compute the times from twenty heights. Then find the track again from the twenty times. How do you deal with the infinite weight at $h = y$?
+    2. Add errors of one hundredth of a second and do it again. Where on the track are the errors largest? Compare with the prices of a stream, where small errors spoil everything. Why is this case so much milder?
+    3. Build a track, for example from a bent rail or a cable channel, and measure. A marble rolls and does not slide. How does this change the formula? Say what else you have left out.
+    4. The same formula finds the density of a ball from pictures of it taken from one side, if the density depends only on the distance from the centre. Find out how, and derive the equation.
+  good:
+    - "The method is tested on a straight slope and on a cycloid, where the answer is known."
+    - "The reason in the second part is an estimate and not only a comparison of pictures."
+    - "The measured times are given with their spread."
+    - "In the last part the substitution that leads to Abel's equation is written out."
+  note: |-
+    On a straight slope with the angle $\alpha$ the time from the height $h$ is $\frac1{\sin\alpha}\sqrt{\frac{2h}g}$. A full ball that rolls without slipping, and is small compared with the bends of the track, has $\sqrt{\frac57}$ of the speed of a bead that slides.
+  why: |-
+    *Mechanics and an integral equation.* One looks for a cause of which only the sums are known. This is the task of many instruments.

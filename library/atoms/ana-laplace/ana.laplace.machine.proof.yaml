@@ -1,0 +1,46 @@
+id: ana.laplace.machine.proof
+kind: proof
+cluster: ana-laplace
+status: draft
+title: Cut off the future
+gist: What has not begun yet at the time n cannot be heard at the time n.
+body: |-
+  *The argument*
+
+  *Step 1.* For fixed $n$ we have $u=\sum_{j=0}^nu_jS^j\delta+S^{n+1}w$ with $w=(u_{n+1},u_{n+2},\ldots)$. The sum has the first $n+1$ members of $u$, and the rest begins at the place $n+1$.
+
+  *Step 2.* The formula holds. Apply $T$. As $T$ is linear and $TS=ST$, we get $Tu=\sum_{j=0}^nu_jS^jk+S^{n+1}Tw$. The last term is $0$ at the place $n$, and $(S^jk)_n=k_{n-j}$.
+
+  *Step 3.* The other claims hold. The formula is that for the coefficients of a product of power series. Multiplication by a power series is linear and commutes with $S$, which is the multiplication by $z$. Two multiplications commute. If $k_0\ne0$, by [[comb.genfun.invertible]] the series has an inverse, and the multiplication by it is $T^{-1}$. If $k_0=0$, then $(Tu)_0=0$ for all $u$, and $T$ is not surjective. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+proves: ana.laplace.machine
+requires:
+- atom: ana.laplace.machine
+  capability: read
+  reason: Know the claim.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: Undo the machine.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For fixed $n$ we have $u=\sum_{j=0}^nu_jS^j\delta+S^{n+1}w$ with $w=(u_{n+1},u_{n+2},\ldots)$.
+  title: Now and later
+- id: s2
+  output: The formula holds.
+  title: Linear and without a clock
+- id: s3
+  output: The other claims hold.
+  title: Power series
+hypotheses:
+- hypothesis: $TS=ST$
+  used_in:
+  - s2
+- hypothesis: $T$ is linear
+  used_in:
+  - s2

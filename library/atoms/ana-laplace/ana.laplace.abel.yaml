@@ -1,0 +1,29 @@
+id: ana.laplace.abel
+kind: statement
+cluster: ana-laplace
+status: draft
+title: A hill from the times of the way down
+gist: Averaging twice with the weight one over the root is the same as summing up. So the average can be undone.
+body: |-
+  (Abel) Let $H>0$.
+
+  (a) Let $\varphi$ be continuous on $(0,H]$ with $\int_0^H|\varphi|<\infty$, and let
+  $$T(h)=\int_0^h\frac{\varphi(y)}{\sqrt{h-y}}\,dy\qquad(0<h\le H).$$
+  Then for $0<y\le H$
+  $$\int_0^y\varphi(v)\,dv=\frac1\pi\int_0^y\frac{T(h)}{\sqrt{y-h}}\,dh.$$
+  So $T$ determines $\varphi$.
+
+  (b) If $T$ has a continuous derivative on $[0,H]$, then exactly one $\varphi$ as in (a) belongs to it, namely
+  $$\varphi(y)=\frac1\pi\Bigl(\frac{T(0)}{\sqrt y}+\int_0^y\frac{T'(h)}{\sqrt{y-h}}\,dh\Bigr).$$
+
+  (c) A bead slides without friction down a path on which the height falls all the way to $0$. Let $s(y)$ be the length of the path from its lowest point up to the height $y$, and suppose that $s$ is continuous on $[0,H]$ and has a continuous derivative on $(0,H]$. A bead that starts at rest at the height $h$ reaches the bottom after the time $\frac1{\sqrt{2g}}\int_0^h\frac{s'(y)}{\sqrt{h-y}}\,dy$. If this time is the same number $\tau$ for all $h\in(0,H]$, then
+  $$s(y)^2=8ry\qquad\text{with }r=\frac{g\tau^2}{\pi^2}.$$
+  This is the length on the cycloid in [[geo.curves.cycloid]].
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: geo.curves.cycloid
+  capability: read
+  reason: Know the curve of equal times.

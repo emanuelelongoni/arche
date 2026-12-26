@@ -1,0 +1,46 @@
+id: x.ana.laplace.zero-product.solution
+kind: solution
+cluster: ana-laplace
+status: draft
+title: Holomorphic functions have no zero divisors
+gist: The product of two holomorphic functions is zero only if one of them is.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let both have the exponent $a$. By [[ana.laplace.rules]] $F$ and $G$ are holomorphic for $\operatorname{Re}p>a$ and $FG=0$. Suppose that $F\ne0$. Then $F(p_0)\ne0$ for some $p_0$, and so $F\ne0$ in a small disc around $p_0$. There $G=0$. By [[ana.complex.identity]] $G=0$ everywhere, and by [[ana.laplace.unique]] $g=0$.
+
+  *Step 2.* Part (b) holds for $f(t)=e^{it}$ and $g(t)=e^{2it}$. For $(f\star g)(t)=e^{it}\int_0^{2\pi}e^{-is}e^{2is}ds=e^{it}\int_0^{2\pi}e^{is}ds=0$. $\blacksquare$
+
+  *Remarks*
+
+  So the functions of moderate growth, with $+$ and $*$, form a commutative ring without zero divisors, though without a one. One can form fractions as with integers. In them $\frac1p$ is the integration, and its inverse behaves like the derivative.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+solves: x.ana.laplace.zero-product
+requires:
+- atom: x.ana.laplace.zero-product
+  capability: read
+  reason: Know the question.
+- atom: ana.laplace.rules
+  capability: apply
+  reason: Pass to the transforms.
+- atom: ana.laplace.unique
+  capability: apply
+  reason: Return from the transform to the function.
+- atom: ana.complex.identity
+  capability: apply
+  reason: A holomorphic function that is zero on a disc is zero.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Pass to the transforms
+- id: s2
+  output: Part (b) holds for $f(t)=e^{it}$ and $g(t)=e^{2it}$.
+  title: Two waves on a circle

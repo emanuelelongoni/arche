@@ -1,0 +1,153 @@
+owner: dev.ana.laplace.unique.price-of-promises
+piles:
+- name: prices
+  title: Prices of simple streams
+  show: 2
+  place: after it is clear that no finite list of prices is enough
+  note: '*First the weight, then the payment.* A decreasing factor $e^{-bt}$ in the payments works like a rate of interest
+    that is higher by $b$.'
+  items:
+  - id: dev.ana.laplace.unique.price-of-promises/price-list
+    marks: {purpose: price-of-a-stream, capability: apply, about: [ana.laplace.rules], needs: [], world: payments, load: 1,
+      belief: 'The price is the payment of one year divided by the rate, whatever comes later.'}
+    form: numbers
+    question: The rate of interest is $p = \frac1{10}$. What is each stream worth today?
+    rows:
+    - $2$ per year for ever
+    - $t$ per year at the time $t$
+    - $e^{-t/10}$ per year at the time $t$
+    answer:
+    - '20'
+    - '100'
+    - '5'
+    explanation: The prices are $\frac2p = 20$, $\frac1{p^2} = 100$ and $\frac1{p + 1/10} = 5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LaplacePromises.lean
+      declaration: Arche.Drills.Items.LaplacePromises.price_list
+      scope: To be written.
+  - id: dev.ana.laplace.unique.price-of-promises/whose-price
+    marks: {purpose: stream-of-a-price, capability: apply, about: [ana.laplace.rules], needs: [], world: payments, load: 1,
+      belief: A product of prices is the price of the product.}
+    form: choice
+    question: Which stream has the price $\frac1{p(p + 1)}$ at every rate $p > 0$?
+    options:
+    - $e^{-t}$
+    - $1 - e^{-t}$
+    - $1 + e^{-t}$
+    - $t\,e^{-t}$
+    notes:
+    - Its price has only one factor in the denominator.
+    - ''
+    - Add the two prices. What is the numerator?
+    - What is the slope of $\frac1{p + 1}$?
+    answer: 1
+    explanation: $\frac1{p(p + 1)} = \frac1p - \frac1{p + 1}$, and this is the price of $1 - e^{-t}$. The others have the
+      prices $\frac1{p + 1}$, $\frac1p + \frac1{p + 1}$ and $\frac1{(p + 1)^2}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LaplacePromises.lean
+      declaration: Arche.Drills.Items.LaplacePromises.whose_price
+      scope: To be written.
+- name: solve
+  title: Equations without derivatives
+  show: 2
+  place: after the swing that is pushed in its own rhythm
+  note: '*Do not forget the start.* The price of $x''$ is $pX - x(0)$. Write it down first, then collect everything with
+    $X$ on one side.'
+  items:
+  - id: dev.ana.laplace.unique.price-of-promises/price-of-the-solution
+    marks: {purpose: solve-by-dividing, capability: apply, about: [ana.laplace.rules], needs: [], world: equations, load: 1,
+      belief: One must solve the equation before one can find the price of the solution.}
+    form: numbers
+    question: Let $x' + x = 1$ and $x(0) = 4$. Find the price $X(p)$ of the solution at three rates.
+    rows:
+    - $p = 1$
+    - $p = 2$
+    - $p = 3$
+    answer:
+    - 5/2
+    - 3/2
+    - 13/12
+    explanation: From $pX - 4 + X = \frac1p$ we get $X = \frac{4 + 1/p}{p + 1}$. For $p = 1$ this is $\frac52$, for $p =
+      2$ it is $\frac{4.5}3 = \frac32$, and for $p = 3$ it is $\frac{13/3}4 = \frac{13}{12}$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LaplacePromises.lean
+      declaration: Arche.Drills.Items.LaplacePromises.price_of_the_solution
+      scope: To be written.
+  - id: dev.ana.laplace.unique.price-of-promises/which-grow
+    marks: {purpose: read-the-denominator, capability: apply, about: [ana.laplace.rules], needs: [], world: swing, load: 2,
+      belief: Every push that goes on for ever makes the swing go higher and higher.}
+    form: choice
+    many: true
+    question: Each motion begins with $x(0) = x'(0) = 0$. Which of them are unbounded?
+    options:
+    - $x'' + x = \sin2t$
+    - $x'' + x = \cos t$
+    - $x'' + 4x = \sin2t$
+    - $x'' + x = 1$
+    notes:
+    - In which rhythm does this swing move by itself?
+    - ''
+    - ''
+    - Is any zero of the denominator repeated?
+    answer:
+    - 1
+    - 2
+    explanation: The prices are $\frac2{(p^2 + 1)(p^2 + 4)}$, $\frac p{(p^2 + 1)^2}$, $\frac2{(p^2 + 4)^2}$ and $\frac1{p(p^2
+      + 1)}$. A squared factor $p^2 + 1$ or $p^2 + 4$ gives a term with $t\cos$ or $t\sin$. In the first and the fourth
+      all zeros of the denominator are simple, and the motions are combinations of sines, cosines and constants.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LaplacePromises.lean
+      declaration: Arche.Drills.Items.LaplacePromises.which_grow
+      scope: To be written.
+- name: back
+  title: From the prices to the stream
+  show: 2
+  place: after the two streams that no bank can tell apart
+  note: '*Exact or nearly?* The theorem needs prices that are equal, at infinitely many equally spaced rates. Where the
+    rates begin and how far apart they are does not matter.'
+  items:
+  - id: dev.ana.laplace.unique.price-of-promises/what-is-enough
+    marks: {purpose: which-prices-suffice, capability: recognise, about: [ana.laplace.unique], needs: [], world: payments,
+      load: 1, belief: 'One needs the prices at all rates, also at the low ones.'}
+    form: choice
+    many: true
+    question: A stream is continuous and bounded. Which information determines it completely?
+    options:
+    - The prices at $1, 2, 3, \ldots, 100$ per cent
+    - The prices at all even numbers $2, 4, 6, \ldots$ of per cent
+    - The prices at all rates $p > 10$
+    - The price at five per cent and the total of the first year
+    notes:
+    - How many linear conditions are these?
+    - ''
+    - ''
+    - How many linear conditions are these?
+    answer:
+    - 1
+    - 2
+    explanation: The rates $2, 4, 6, \ldots$ per cent are equally spaced without end. All rates above $10$ contain $11,
+      12, 13, \ldots$ A hundred prices are a finite list. In the last case one can add a stream of the form $a + b\,e^{-t}
+      + c\,e^{-2t}$ that is not $0$ and changes neither of the two numbers.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LaplacePromises.lean
+      declaration: Arche.Drills.Items.LaplacePromises.what_is_enough
+      scope: To be written.
+  - id: dev.ana.laplace.unique.price-of-promises/one-moment
+    marks: {purpose: close-prices, capability: recognise, about: [ana.laplace.false-near], needs: [], world: payments, load: 2,
+      belief: 'If all prices are close, the payments at each moment are close.'}
+    form: yesno
+    question: The prices of two continuous bounded streams differ by less than $10^{-6}$ at every rate $p > 0$. Can one
+      of them pay $0$ per year at the moment $t = 1$, and the other $1$ per year?
+    answer: true
+    explanation: Take the streams $0$ and $\sin kt$ with $k = \frac\pi2 + 2\pi n$. At $t = 1$ the second one pays $\sin
+      k = 1$. The prices differ by $\frac k{p^2 + k^2} < \frac1k$, and this is less than $10^{-6}$ if $n$ is large.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LaplacePromises.lean
+      declaration: Arche.Drills.Items.LaplacePromises.one_moment
+      scope: To be written.

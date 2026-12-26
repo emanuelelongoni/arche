@@ -807,7 +807,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 
 1. **How are boxes counted?** 3 atoms.
 2. **What does self-similarity give?** 4 atoms.
-   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [How few sets decide a measure?](analysis.md#measure)
 
 <a id="lattices-flow"></a>
 

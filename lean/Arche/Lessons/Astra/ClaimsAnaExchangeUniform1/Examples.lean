@@ -69,11 +69,27 @@ theorem which_uniform :
     ¬ TendstoUniformlyOn (fun (n : ℕ) (x : ℝ) => x^n * (1-x^n)) (fun _ => 0) atTop (Icc 0 1) ∧
     TendstoUniformlyOn (fun (n : ℕ) (x : ℝ) => Real.sin (n*x) / n) (fun _ => 0) atTop (Icc 0 1) ∧
     ¬ TendstoUniformlyOn (fun (n : ℕ) (x : ℝ) => n*x * (1-x)^n) (fun _ => 0) atTop (Icc 0 1) ∧
+    (∀ n : ℕ, ∀ x ∈ Icc (0 : ℝ) 1, x^n * (1-x) ≤ 1 / ((n : ℝ)+1)) ∧
+    (∀ n : ℕ, 1 ≤ n → ∃ x ∈ Icc (0 : ℝ) 1, x^n = 1/2 ∧ x^n * (1-x^n) = 1/4) ∧
+    (∀ n : ℕ, 2 ≤ n → (1 / 4 : ℝ) ≤ (1 - 1 / (n : ℝ)) ^ n) ∧
     ∀ x ∈ Icc (0 : ℝ) 1,
       Tendsto (fun n : ℕ => x^n * (1-x)) atTop (𝓝 0) ∧
       Tendsto (fun n : ℕ => x^n * (1-x^n)) atTop (𝓝 0) ∧
       Tendsto (fun n : ℕ => Real.sin (n*x) / n) atTop (𝓝 0) ∧
       Tendsto (fun n : ℕ => n*x * (1-x)^n) atTop (𝓝 0) := by
+  have low (n : ℕ) (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) :
+      x^n * (1-x) ≤ 1 / ((n : ℝ)+1) := by
+    have hx0 := hx.1
+    rw [le_div_iff₀ (by positivity), mul_comm]
+    exact (first_bound n hx).trans (sub_le_self _ (by positivity))
+  have witness (n : ℕ) (hn' : 1 ≤ n) :
+      ∃ x ∈ Icc (0 : ℝ) 1, x^n = 1/2 ∧ x^n * (1-x^n) = 1/4 := by
+    have hne : n ≠ 0 := by omega
+    obtain ⟨x, hx, hp⟩ := intermediate_value_Icc (f := fun x : ℝ => x^n)
+      (show (0 : ℝ) ≤ 1 by norm_num) (by fun_prop)
+      (show (1/2 : ℝ) ∈ Icc ((0 : ℝ)^n) (1^n) by norm_num [zero_pow hne])
+    change x^n = 1/2 at hp
+    exact ⟨x, hx, hp, by rw [hp]; norm_num⟩
   have ha : TendstoUniformlyOn (fun (n : ℕ) (x : ℝ) => x^n * (1-x)) (fun _ => 0)
       atTop (Icc 0 1) := by
     refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
@@ -82,9 +98,7 @@ theorem which_uniform :
     have hx0 := hx.1
     have hx1 := sub_nonneg.mpr hx.2
     rw [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg (by positivity)]
-    refine lt_of_le_of_lt ?_ hn
-    rw [le_div_iff₀ (by positivity), mul_comm]
-    exact (first_bound n hx).trans (sub_le_self _ (by positivity))
+    exact lt_of_le_of_lt (low n x hx) hn
   have hc : TendstoUniformlyOn (fun (n : ℕ) (x : ℝ) => Real.sin (n*x) / n) (fun _ => 0)
       atTop (Icc 0 1) := by
     refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
@@ -92,14 +106,11 @@ theorem which_uniform :
       with n hn x _
     rw [Real.dist_eq, zero_sub, abs_neg, abs_div, Nat.abs_cast]
     exact lt_of_le_of_lt (div_le_div_of_nonneg_right (Real.abs_sin_le_one _) (by positivity)) hn
-  refine ⟨ha, ?_, hc, ?_, ?_⟩
+  refine ⟨ha, ?_, hc, ?_, low, witness, fourth_bound, ?_⟩
   · intro h
     obtain ⟨n, hn, hn'⟩ := ((Metric.tendstoUniformlyOn_iff.mp h (1/4) (by norm_num)).and
       (eventually_ge_atTop 1)).exists
-    have hne : n ≠ 0 := by omega
-    obtain ⟨x, hx, hp⟩ := intermediate_value_Icc (f := fun x : ℝ => x^n)
-      (show (0 : ℝ) ≤ 1 by norm_num) (by fun_prop)
-      (show (1/2 : ℝ) ∈ Icc ((0 : ℝ)^n) (1^n) by norm_num [zero_pow hne])
+    obtain ⟨x, hx, _, hp⟩ := witness n hn'
     specialize hn x hx
     rw [Real.dist_eq, hp] at hn
     norm_num at hn

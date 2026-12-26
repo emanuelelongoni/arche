@@ -52,6 +52,7 @@ lemma finite_limit (hF : ∀ n, Integrable (F n) μ) (hf : Measurable f)
     (fun n => (hF _).1) hf.aestronglyMeasurable hu
   exact memLp_one_iff_integrable.mp ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).mpr (lim.trans_lt ENNReal.ofReal_lt_top))
 
+omit [IsFiniteMeasure μ] in
 /-- Small sets for the limit and the finite initial segment, then Markov for the tail. -/
 lemma necessary (hF : ∀ n, Integrable (F n) μ) (hf : Integrable f μ)
     (h : Tendsto (fun n => ∫ x, ‖F n x - f x‖ ∂μ) atTop (𝓝 0)) : Small μ F := by
@@ -96,7 +97,7 @@ lemma clip_bound (hm : 0 < M) (z : ℂ) : ‖clip M z‖ ≤ M := by
     have hz : 0 < ‖z‖ := hm.trans (lt_of_not_ge h)
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (div_pos hm hz),div_mul_cancel₀ _ hz.ne']
 
-lemma residual (hm : 0 < M) (z : ℂ) (h : M < ‖z‖) :
+lemma residual (_hm : 0 < M) (z : ℂ) (h : M < ‖z‖) :
     z - clip M z = (1-M/‖z‖) • z := by
   rw [clip,ite_eq_right (not_le.mpr h),sub_smul,one_smul]
 
@@ -121,6 +122,7 @@ lemma contraction (hm : 0 < M) (z w : ℂ) : ‖clip M z-clip M w‖ ≤ ‖z-w�
 
 def excess (M : ℝ) (f : X → ℂ) := {x | M < ‖f x‖}.indicator (fun x => ‖f x‖)
 
+omit [MeasurableSpace X] in
 lemma error (hm : 0 < M) (f : X → ℂ) (x : X) :
     ‖f x - clip M (f x)‖ ≤ excess M f x := by
   unfold excess
@@ -131,3 +133,61 @@ lemma error (hm : 0 < M) (f : X → ℂ) (x : X) :
       div_mul_cancel₀ _ hx.ne']
     linarith
   · simp [h,clip,le_of_not_gt h]
+
+lemma estimate (hm : 0 < M) {δ : ℝ} (hd : 0 < δ) {g : X → ℂ}
+    (hg : Integrable g μ) (hf : Integrable f μ) :
+    (∫ x, ‖g x - f x‖ ∂μ) ≤ tail μ g M + tail μ f M + μ.real univ * δ +
+      μ.real {x | δ ≤ ‖g x - f x‖} * (2*M) := by
+  let S := {x | δ ≤ ‖g x - f x‖}
+  have ms : NullMeasurableSet S μ := aestronglyMeasurable_const.nullMeasurableSet_le (hg.sub hf).norm.1
+  have i : Integrable (excess M g) μ := hg.norm.integrableOn.integrable_indicator₀ (tail_meas hg M)
+  have j : Integrable (excess M f) μ := hf.norm.integrableOn.integrable_indicator₀ (tail_meas hf M)
+  have k : Integrable (fun _ : X => δ) μ := integrable_const _
+  have l : Integrable (S.indicator (fun _ => 2*M)) μ :=
+    (integrable_const _).integrableOn.integrable_indicator₀ ms
+  calc
+    _ ≤ ∫ x, excess M g x + excess M f x + δ + S.indicator (fun _ => 2*M) x ∂μ := by
+      refine integral_mono (hg.sub hf).norm (((i.add j).add k).add l) fun x => ?_
+      change ‖g x - f x‖ ≤ excess M g x + excess M f x + δ + S.indicator (fun _ => 2*M) x
+      have u := norm_sub_le_norm_sub_add_norm_sub (g x) (clip M (g x)) (f x)
+      have v := norm_sub_le_norm_sub_add_norm_sub (clip M (g x)) (clip M (f x)) (f x)
+      rw [norm_sub_rev (clip M (f x)) (f x)] at v
+      have h := error hm g x
+      have h' := error hm f x
+      by_cases hx : x ∈ S
+      · rw [indicator_of_mem hx]
+        linarith [norm_sub_le (clip M (g x)) (clip M (f x)),clip_bound hm (g x),clip_bound hm (f x)]
+      · rw [indicator_of_notMem hx]
+        have e : ‖g x-f x‖ < δ := lt_of_not_ge hx
+        linarith [contraction hm (g x) (f x)]
+    _ = _ := by
+      rw [integral_add ((i.add j).add k) l,integral_add (i.add j) k,integral_add i j]
+      unfold excess tail
+      rw [integral_indicator₀ (tail_meas hg M),integral_indicator₀ (tail_meas hf M),
+        integral_const,integral_indicator₀ ms,setIntegral_const,smul_eq_mul,smul_eq_mul]
+
+theorem exactly_when (hF : ∀ n, Integrable (F n) μ) (hf : Measurable f)
+    (h : TendstoInMeasure μ F atTop f) :
+    (Integrable f μ ∧ Tendsto (fun n => ∫ x, ‖F n x - f x‖ ∂μ) atTop (𝓝 0)) ↔ Small μ F := by
+  refine ⟨fun a => necessary hF a.1 a.2, fun small => ?_⟩
+  have fi := finite_limit hF hf h small
+  refine ⟨fi,Metric.tendsto_nhds.mpr fun ε he => ?_⟩
+  let δ := ε / (3 + μ.real univ)
+  have den : 0 < 3 + μ.real univ := by positivity
+  have hd : 0 < δ := div_pos he den
+  have budget : δ*(3 + μ.real univ) = ε := div_mul_cancel₀ _ den.ne'
+  obtain ⟨a,ha⟩ := small δ hd
+  have single : Small μ (fun _ => f) :=
+    necessary (fun _ => fi) fi (by simpa using (tendsto_const_nhds (x := (0:ℝ)) (f := atTop (α := ℕ))))
+  obtain ⟨b,hb⟩ := single δ hd
+  let M := max 1 (max a b)
+  have hm : 0 < M := lt_of_lt_of_le one_pos (le_max_left _ _)
+  have u := (tendstoInMeasure_iff_measureReal_norm.mp h δ hd).mul_const (2*M)
+  rw [zero_mul] at u
+  filter_upwards [u.eventually (gt_mem_nhds hd)] with n hn
+  rw [Real.dist_eq,sub_zero,abs_of_nonneg (integral_nonneg (fun _ => norm_nonneg _))]
+  have v := (decrease (hF n) (show a ≤ M by unfold M; exact le_max_of_le_right (le_max_left _ _))).trans_lt (ha n)
+  have w := (decrease fi (show b ≤ M by unfold M; exact le_max_of_le_right (le_max_right _ _))).trans_lt (hb 0)
+  exact lt_of_le_of_lt (estimate hm hd (hF n) fi) (by linarith)
+
+end Arche.Lessons.Astra.AnaIntegrateAnalysis1.Vitali

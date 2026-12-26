@@ -96,7 +96,7 @@ Let $x_1, \dots, x_n \in \mathbb{R}^p$ and $y_1, \dots, y_n \in \{0, 1\}$ with $
 (c) If $L$ has a maximum, it is the only one if and only if $x_1, \dots, x_n$ span $\mathbb{R}^p$.
 :::
 
-One step is still missing. If no direction separates the data, then the hill goes down in *every* direction. But there are infinitely many directions. Could it go down so slowly in some of them that far away there are always points as high as we like?
+One step is still missing. If no direction separates the data, then the hill goes down in *every* direction that changes at least one of the products $x_i \cdot \beta$. (In the other directions it is flat.) But there are infinitely many directions. Could it go down so slowly in some of them that far away there are always points as high as we like?
 
 :::pause
 Suppose that the $x_i$ span $\mathbb{R}^p$ and that nothing separates the data. For a vector $\beta$ of length $1$ let $m(\beta)$ be the largest of the numbers $-z_i \cdot \beta$. What do you know about $m$ on the sphere of all these $\beta$?
@@ -108,7 +108,7 @@ It is positive everywhere. Otherwise all $z_i \cdot \beta \ge 0$. As $\beta$ doe
 
 ## Two groups
 
-The simplest case can be solved by hand. There are two groups, $x = 0$ and $x = 1$. In the first group $k_0$ of $n_0$ persons answer yes, in the second $k_1$ of $n_1$. The equation says that in each group the predicted number is the observed one. So $\sigma(a) = \frac{k_0}{n_0}$ and $\sigma(a + b) = \frac{k_1}{n_1}$, and
+The simplest case can be solved by hand. There are two groups, $x = 0$ and $x = 1$, and neither is empty. In the first group $k_0$ of $n_0$ persons answer yes, in the second $k_1$ of $n_1$. The equation says that in each group the predicted number is the observed one. So $\sigma(a) = \frac{k_0}{n_0}$ and $\sigma(a + b) = \frac{k_1}{n_1}$, and
 
 $$b = \ln\left(\frac{k_1}{n_1 - k_1} : \frac{k_0}{n_0 - k_0}\right) ,$$
 

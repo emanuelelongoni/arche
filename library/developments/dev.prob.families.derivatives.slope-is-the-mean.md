@@ -91,7 +91,7 @@ Take an exponential family with the density $e^{\eta \cdot T(x) - A(\eta)}$ for 
 
 For infinitely many $x$, or for densities, one has to justify that one may differentiate term by term. In the interior of $H$ this is always allowed.
 
-Part (c) is what we have seen three times. The logarithm of the product for $n$ observations with the average $\bar x$ is
+Part (c) is what we have seen three times. The logarithm of the product for $n$ observations with the average $\bar x$ is, up to a number that does not depend on $\eta$,
 
 $$n\left(\eta\bar x - A(\eta)\right) .$$
 
@@ -157,8 +157,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In an exponential family observation and parameter meet only in a product in the exponent.
 - The logarithm of the normalising sum knows the law: its slope is the mean and its curvature the variance.
-- The best parameter is the one whose mean is the observed average.
-- There is one hill at most. If the average lies on the border of what is possible, it has no top.
+- The best parameter is the one whose mean is the observed average, unless the hill has its top at the edge of the allowed parameters or no top at all.
+- There is one hill at most. For a coin that showed only heads, or a telephone that never rang, it has no top.
 :::
 
 ## Problems

@@ -24,10 +24,10 @@ piles:
     - 4/5
     explanation: The chances of two heads are $0$, $\frac14$ and $1$. The old weights are equal and cancel. The sum is $\frac54$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighedBoxes.lean
-      declaration: Arche.Drills.Items.WeighedBoxes.three_coins
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes2.Weights.three_coins
+      scope: "Normalizes equal prior weights times squared heads probabilities, proving evidence 5/12 and all three posterior entries."
   - id: dev.prob.statistics.bayes.weighed-boxes/beta-mean
     marks: {purpose: posterior-mean-of-a-coin, capability: apply, about: [prob.statistics.bayes], needs: [], world: some
         tosses, load: 2, belief: The mean after the data is the share of heads.}
@@ -45,10 +45,10 @@ piles:
     explanation: 'The mean is $\frac{k+1}{n+2}$: $\frac{4}{5}$ for three heads in three tosses. For the second row one goes
       on from there: seven heads in eight tosses give $\frac{8}{10}$. For the last row $\frac{2}{3}$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighedBoxes.lean
-      declaration: Arche.Drills.Items.WeighedBoxes.beta_mean
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Beta.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes2.Beta.beta_mean
+      scope: "Derives the uniform-prior posterior mean by a ratio of integrals for every head count k ≤ n and evaluates all three rows."
   - id: dev.prob.statistics.bayes.weighed-boxes/what-the-posterior-needs
     marks: {purpose: same-likelihood, capability: explain, about: [prob.statistics.bayes, x.prob.evidence.two-plans], needs: [],
       world: pairs of reports, load: 2, belief: The posterior depends only on the share of heads.}
@@ -71,15 +71,12 @@ piles:
     answer:
     - 0
     - 1
-    explanation: The posterior depends only on $\theta^k(1-\theta)^{n-k}$, up to a factor without $\theta$. The order and
-      the plan give no such factor. For $2$ heads in $4$ tosses the function is $\theta^2(1-\theta)^2$, and for $4$ in $8$
-      it is the square of this. That at least one toss was heads has the chance $1 - (1-\theta)^2$, and that the first was
-      heads has the chance $\theta$.
+    explanation: The posterior depends only on the chance of the report as a function of $\theta$, up to a factor without $\theta$. For given results with $k$ heads in $n$ tosses this is $\theta^k(1-\theta)^{n-k}$, whatever the order and the plan were. For $2$ heads in $4$ tosses the function is $\theta^2(1-\theta)^2$, and for $4$ in $8$ it is the square of this. That at least one toss was heads has the chance $1 - (1-\theta)^2$, and that the first was heads has the chance $\theta$. For a prior with the weights $\frac12$ and $\frac12$ for $\theta = \frac12$ and $\theta = \frac14$ the posteriors differ in both cases.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighedBoxes.lean
-      declaration: Arche.Drills.Items.WeighedBoxes.what_the_posterior_needs
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Reports.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes2.Reports.what_the_posterior_needs
+      scope: "Uses posterior integrals for arbitrary priors on (0,1). Proves equality for both ordered report pairs and disproves universal equality for both other pairs with the equal prior on 1/2 and 1/4."
 - name: belief
   title: Beginnings and orders
   show: 3
@@ -106,10 +103,10 @@ piles:
       it by $3$. After one it is $\frac13$, after two $1$, and after three $3$. The weights of $A$ are $\frac14$, $\frac12$
       and $\frac34$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighedBoxes.lean
-      declaration: Arche.Drills.Items.WeighedBoxes.odds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes2.Weights.odds
+      scope: "Computes relative weights for every count of repeated independent observations and the normalized first three probabilities."
   - id: dev.prob.statistics.bayes.weighed-boxes/will-they-agree
     marks: {purpose: when-beliefs-agree, capability: explain, about: [prob.statistics.bayes-consistent], needs: [], world: three
         chances, load: 2, belief: With enough data every prior leads to the truth.}
@@ -135,10 +132,10 @@ piles:
       from it. If its weight is $0$, all products for it are $0$, and it stays $0$. In the last case the weight of $\frac12$
       is $1$ for ever, and that of $\frac34$ is $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighedBoxes.lean
-      declaration: Arche.Drills.Items.WeighedBoxes.will_they_agree
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Agree.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes2.Agree.will_they_agree
+      scope: "For independent tosses with true bias 3/4 checks all four almost sure convergence decisions, positivity of denominators and persistent zero weights."
   - id: dev.prob.statistics.bayes.weighed-boxes/which-are-exchangeable
     marks: {purpose: recognise-exchangeable, capability: recognise, about: [prob.statistics.de-finetti], needs: [], world: four
         sequences, load: 3, belief: Exchangeable means independent.}
@@ -164,7 +161,7 @@ piles:
       1$. In the third one the first result is certain and the others are not. The last is a mixture of two coins, and the
       formula of the theorem holds with two weights.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/WeighedBoxes.lean
-      declaration: Arche.Drills.Items.WeighedBoxes.which_are_exchangeable
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes2/Exchange.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes2.Exchange.which_are_exchangeable
+      scope: "Checks all permutations of all finite prefixes under the four given prefix laws. Supplies unequal probabilities in both negative cases and proves the two mixture identities or invariances."

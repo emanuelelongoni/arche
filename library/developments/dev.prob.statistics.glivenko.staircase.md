@@ -97,7 +97,7 @@ The rule "take the law that explains the data best" is called *maximum likelihoo
 
 Usually the parameter runs through an interval, for example the chance $\theta$ of heads. Then there are always wrong laws very close to the true one, and no duel with *all* of them is ever over. The best explanation $\hat\theta$ will miss the true $\theta_0$ a little. By how much?
 
-Take the logarithm of the product and differentiate it for $\theta$. The best explanation is a zero of the sum
+Take the logarithm of the product and differentiate it for $\theta$. A best explanation that does not lie at the edge of the interval is a zero of the sum
 
 $$U_n(\theta) = \sum_{i=1}^n \frac{p_\theta'(X_i)}{p_\theta(X_i)} .$$
 
@@ -114,11 +114,11 @@ $$\frac{\sqrt{nI}}{nI} = \frac{1}{\sqrt{nI}} .$$
 Let the densities be positive on the same set for all parameters of an open interval, with logarithms that have three continuous derivatives for $\theta$. Suppose that at the true $\theta_0$ the first derivative has the mean $0$ and the variance $I$ with $0 < I < \infty$, that the second one has the mean $-I$, and that near $\theta_0$ the third one is bounded by a function of the observation with a finite mean. Let $\hat\theta_n$ solve $U_n(\hat\theta_n) = 0$ and be close to $\theta_0$, both with a chance that tends to $1$. Then the law of $\sqrt n\,(\hat\theta_n - \theta_0)$ tends to the normal law with the mean $0$ and the variance $\frac1I$.
 :::
 
-The value $\frac{1}{nI}$ is the smallest variance that an unbiased rule can have in such models. So in the limit the best explanation reaches the bound for unbiased rules.
+No unbiased rule can have a variance below $\frac{1}{nI}$ in such models. For many observations the limit law gives the best explanation just this spread, although it need not be unbiased itself.
 
 But read what the theorem does *not* say. It does not say that the equation has only one solution, nor which one to take if there are several. And "for large $n$" is no number.
 
-In practice one puts $\hat\theta$ into the unknown $I$, and gets an interval that contains the true parameter with a chance near $0.95$:
+In practice one puts $\hat\theta$ into the unknown $I$. If $I$ depends continuously on $\theta$, this gives an interval that contains the true parameter with a chance near $0.95$:
 
 $$\hat\theta \pm \frac{1.96}{\sqrt{nI(\hat\theta)}} .$$
 

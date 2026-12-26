@@ -584,14 +584,6 @@ Several laws could have produced it, and it favours some of them more than other
    - *Leads to* [Does it depend on the dimension?](#walks): Three is also the first dimension in which a simple walk on a grid may never return. The two facts are related by a theorem of Lawrence Brown, which the page only mentions.
    - *Leads to* [Which terms of the model are needed?](#straight-line): Leaving out a true term of a model is another way to win by being a little wrong.
    - *For the writer:* It leaves the spine after the first page and returns to it at the page on terms of a model. The wrong turn is the opening. It breaks with a small calculation: the squared length of the observations is on average larger than that of the true means, by the number of dimensions. The reader should object that the units are arbitrary, and the page should answer that this is right, and that the total error in these units has no meaning for a cat and a bridge. The theorem is true all the same. The case $d=2$ is a good drill: where does the proof use $d\ge3$?
-1. **How well can a parameter be estimated?** 5 atoms.
-   - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
-2. **When does evidence count against a hypothesis?** 4 atoms.
-   - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
-3. **What should one believe after seeing the data?** 3 atoms.
-   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What is the Gamma function?](analysis.md#continuation) · [May one integrate in either order?](analysis.md#limit-integral) · [What fills the gaps between functions?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
-4. **Can three unrelated guesses help each other?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
 
 <a id="learning"></a>
 

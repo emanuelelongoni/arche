@@ -58,7 +58,7 @@ If the new terms are useless, both parts are $\sigma^2$ on average, and $F$ shou
 
 $$F = \frac{6.4/1}{3.6/3} = 5.33 .$$
 
-Is this large? If the errors are independent and normal, the two sides are independent, and $\sigma$ cancels. So the law of $F$ contains no unknown if the new terms are useless. For one and three dimensions, values above $10.13$ have the chance $0.05$. So a value such as $5.33$ is not rare enough to exclude that the slope is an accident.
+Is this large? If the errors are independent and normal, the two sides are independent, and $\sigma$ cancels. So the law of $F$ contains no unknown if the new terms are useless. For one and three dimensions, values above $10.13$ have the chance $0.05$, rounded. So a value such as $5.33$ is not rare enough to exclude that the slope is an accident.
 
 :::pause
 In the table of the $t$ law with $3$ degrees of freedom stands the number $3.18$ for the chance $0.95$. What has it to do with $10.13$?
@@ -183,7 +183,7 @@ This was your choice among the three curves:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Every new term brings the fit closer to the data. A useless one gains $\sigma^2$ on average.
+- No new term takes the fit farther from the data. A useless one still gains $\sigma^2$ on average, if it adds a dimension.
 - Two models inside each other make a right-angled triangle. Compare its short sides, each divided by its number of dimensions.
 - The error on the old data is too friendly by $2r\sigma^2$ on average.
 - "Is the term there?" and "Does it help to predict?" are two questions. A small true term can do harm.
@@ -194,7 +194,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write three-groups proof | Three groups
 Three groups have the results $2, 4, 6$ and $4, 6, 8$ and $5, 8, 11$. The numbers are invented. Suppose that all nine results are independent and normal with the same variance.
 
-(a) Test whether the three means are equal. For the $F$ law with $2$ and $6$ degrees of freedom values above $5.14$ have the chance $0.05$.
+(a) Test whether the three means are equal. For the $F$ law with $2$ and $6$ degrees of freedom values above $5.14$ have the chance $0.05$, rounded.
 
 (b) Say in words what the numerator and the denominator measure.
 

@@ -104,7 +104,7 @@ theorem certificate (p : ℕ) [Fact p.Prime] :
       · intro hy
         obtain ⟨d,e,f,rfl⟩ := exists_el y
         obtain ⟨rfl,rfl⟩ := Prod.mk.inj (same hy).1
-        exact ⟨el 0 0 (f-c), ⟨_,rfl⟩, by simp [el_mul,el_inj]⟩
+        exact ⟨el 0 0 (f-c), ⟨_,rfl⟩, by simp [el_mul]⟩
       · rintro ⟨_,⟨z,rfl⟩,rfl⟩
         simp only [Set.mem_ofPred_eq,el_mul,add_zero,mul_zero]
         exact move a b c z hn

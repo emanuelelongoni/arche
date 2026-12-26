@@ -36,7 +36,7 @@ theorem m2 (K : Type*) [Field K] :
     · apply Matrix.ext; intro i j
       fin_cases i <;> fin_cases j <;> simp [S, A, Matrix.mul_apply, Fin.sum_univ_two]
     · apply Matrix.ext; intro i j
-      fin_cases i <;> fin_cases j <;> simp [S, A, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      fin_cases i <;> fin_cases j <;> simp [S, A, Matrix.mul_apply, Fin.sum_univ_two]; ring
   intro f h _
   let B : Module.Basis (Fin f.natDegree) K (AdjoinRoot f) := (AdjoinRoot.powerBasis' h).basis
   have val (i : Fin f.natDegree) (x : AdjoinRoot f) :
@@ -48,8 +48,11 @@ theorem m2 (K : Type*) [Field K] :
   have prod (i j : Fin f.natDegree) :
       (gram f * comp h) i j = cyc h (B i) (AdjoinRoot.root f * B j) := by
     rw [Matrix.mul_apply]
-    simp only [comp, companion, Algebra.leftMulMatrix_eq_repr_mul]
-    exact val i (AdjoinRoot.root f * B j)
+    rw [← val]
+    apply Finset.sum_congr rfl
+    intro k _
+    erw [comp, companion, Algebra.leftMulMatrix_eq_repr_mul]
+    rfl
   have hs : (gram f).IsSymm := by
     apply Matrix.ext; intro i j
     rw [Matrix.transpose_apply, gram_apply h, gram_apply h, cyc_symm]

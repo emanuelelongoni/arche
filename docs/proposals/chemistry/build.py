@@ -79,10 +79,14 @@ def read():
     return treatises, inquiries, courses, left
 
 
+# Inquiries of this map that already stand in ../levels, because they are designed.
+DESIGNED = {"count-isomers"}
+
+
 def faults(inquiries, courses, left, plan):
     out, ids = [], [q["id"] for q in inquiries]
     out += [f"{i} is used twice" for i, n in Counter(ids).items() if n > 1]
-    out += [f"{i} is already an inquiry of the plan" for i in ids if i in plan]
+    out += [f"{i} is already an inquiry of the plan" for i in ids if i in plan - DESIGNED]
     covered = {c for q in inquiries for c in q["courses"]}
     out += [f"no inquiry carries {c}, {courses[c][0]}" for c in courses if c not in covered and c not in left]
     out += [f"{c} is left out and carried" for c in left if c in covered]

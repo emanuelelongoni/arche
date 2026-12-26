@@ -158,10 +158,73 @@ lemma semi (hn : 4 ≤ n) (card : Nat.card G = 2 ^ n) (h : IsPair 2 n x y (-1+2^
     congr 1
     ring
   have hz := half (by omega) h
-  have h2 : (x ^ 2 ^ (n-2)) ^ 2 = 1 := by rw [← hz]; exact pow_orderOf_eq_one _
+  have h2 : (x ^ 2 ^ (n-2)) ^ 2 = 1 := orderOf_dvd_iff_pow_eq_one.mp hz.dvd
   rw [twice card (noOne h c),e]
   constructor
   · rintro ⟨k,rfl⟩
     simp [← two_mul,pow_mul,h2]
   · rintro ⟨k,rfl⟩
     simp [pow_succ,pow_mul,h2,hz]
+
+lemma modular (hn : 4 ≤ n) (card : Nat.card G = 2 ^ n) (h : IsPair 2 n x y (1+2^(n-2)) 0) :
+    ModData n x y := by
+  have der : commutator G = zpowers (x ^ 2 ^ (n-2)) := by
+    rw [commutator_eq_zpowers (by omega) card h,add_sub_cancel_left,← zpow_natCast x]
+    push_cast
+    rfl
+  have cnt : Nat.card (commutator G) = 2 := by rw [der,Nat.card_zpowers,half (by omega) h]
+  have cen := centerByOrder (by omega) card h cnt (by decide)
+  have size : Nat.card (center G) = 2 ^ (n-2) := by
+    rw [cen,Nat.card_zpowers,orderOf_pow' _ two_ne_zero,h.order,
+      Nat.gcd_eq_right (dvd_pow_self 2 (by omega)),show n-1 = n-2+1 by omega,pow_succ]
+    simp
+  have adm := modular_admissible (p := 2) (by omega : 3 ≤ n)
+  refine ⟨cen,size,indexFour (by omega) card size,cnt,by rw [der]; exact twoSet (half (by omega) h),
+    (counts (by omega) card h (card_model (by omega) adm) (isPair_model adm)).trans
+      (involutions_modular hn),fun c => ?_⟩
+  have e : (x^c*y)^2 = x ^ (2*c*(1+2^(n-3))) := by
+    rw [square h,← zpow_natCast x (2*c*(1+2^(n-3)))]
+    push_cast
+    congr 1
+    rw [show n-2 = n-3+1 by omega,pow_succ]
+    ring
+  refine ⟨e,?_,?_⟩
+  · intro hc
+    rw [twice card (noOne h c),e,mul_comm 2 c,pow_mul,pow_mul,hc]
+    simp
+  · intro hc
+    have cop : Nat.Coprime 2 (1+2^(n-3)) := by
+      rw [Nat.coprime_add_iff_left (dvd_pow_self 2 (by omega : n-3 ≠ 0))]
+      simp
+    have cp : Nat.Coprime (orderOf ((x^c)^2)) (1+2^(n-3)) :=
+      (cop.pow_left n).of_dvd_left (card ▸ _root_.orderOf_dvd_natCard _)
+    rw [twice card (noOne h c),e,mul_comm 2 c,pow_mul,pow_mul,twice card hc,
+      orderOf_pow' _ (by positivity : 1+2^(n-3) ≠ 0),cp.gcd_eq_one,Nat.div_one]
+
+lemma limits (hn : 3 ≤ n) (card : Nat.card G = 2 ^ n) (nab : ¬ IsMulCommutative G) :
+    Group.nilpotencyClass G ≤ n-1 ∧ 4 ≤ Nat.card (G ⧸ commutator G) := by
+  have : Finite G := Nat.finite_of_card_ne_zero (by rw [card]; positivity)
+  obtain ⟨hnil, bound⟩ := Nilpotent.SharpClassBound.abelianisation_is_not_cyclic card (by omega)
+  have h2 : 2 ≤ Group.nilpotencyClass G := by
+    have := mt Group.IsNilpotent.nilpotencyClass_le_one_iff.mp nab
+    omega
+  have hd := LieRings.MaximalClass.sq_dvd_index (IsPGroup.of_card card) hnil h2
+  have eq : LieRings.MaximalClass.γ G 2 = commutator G := by
+    change gamma G 2 = _
+    rw [gamma_succ (by decide : 1 ≤ 1),gamma_one]; rfl
+  rw [eq,index_eq_card] at hd
+  exact ⟨bound,Nat.le_of_dvd Nat.card_pos hd⟩
+
+theorem certificate (hn : 3 ≤ n) (card : Nat.card G = 2 ^ n) :
+    (¬ IsMulCommutative G → Group.nilpotencyClass G ≤ n-1 ∧ 4 ≤ Nat.card (G ⧸ commutator G)) ∧
+    ∀ x y : G,
+      (∀ r s : ℤ, IsPair 2 n x y r s →
+        ∀ g : G, g ∉ zpowers x ↔ ∃ c : ℕ, c < 2 ^ (n - 1) ∧ g = x ^ c * y) ∧
+      (IsPair 2 n x y (-1) 0 → DihedralData n x y) ∧
+      (IsPair 2 n x y (-1) (2^(n-2)) → QuaternionData n x y) ∧
+      (4 ≤ n → IsPair 2 n x y (-1+2^(n-2)) 0 → SemiData n x y) ∧
+      (4 ≤ n → IsPair 2 n x y (1+2^(n-2)) 0 → ModData n x y) :=
+  ⟨limits hn card,fun _ _ => ⟨fun _ _ => outside hn card,dihedral hn card,quaternion hn card,
+    fun hn4 => semi hn4 card, fun hn4 => modular hn4 card⟩⟩
+
+end Arche.Lessons.Astra.PgroupsCyclicMaximalSubgroup1.Families

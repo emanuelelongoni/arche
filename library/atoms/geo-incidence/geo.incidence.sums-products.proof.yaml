@@ -1,0 +1,55 @@
+id: geo.incidence.sums-products.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: Draw a line for each pair
+gist: The sums and products are the two sides of a grid, and for every pair of numbers there is a line with many
+  points of this grid.
+body: |-
+  *The idea*
+
+  (Elekes) For numbers $a,b\in A$ look at the line $y=a(x-b)$. At $x=b+c$ it has the height $ac$. So for each $c\in A$ it passes through a point whose coordinates are a sum and a product.
+
+  *The argument*
+
+  *Step 1.* There are $N=|A+A|\cdot|A\cdot A|$ points and $L\ge n(n-1)$ lines such that each line contains at least $n$ of the points. The points are the pairs in $(A+A)\times(A\cdot A)$. The lines are $y=a(x-b)$ with $a,b\in A$ and $a\ne0$. Different pairs $(a,b)$ give different lines, because the slope is $a$ and the zero is $b$. The points $(b+c,ac)$ with $c\in A$ are different and lie on the line.
+
+  *Step 2.* The bound holds. By [[comb.probabilistic.incidences]] $nL\le4(LN)^{2/3}+L+4N$, so $(n-1)L\le4(LN)^{2/3}+4N$. One of the two terms on the right is at least $\frac{(n-1)L}2$. We use $n-1\ge\frac n2$.
+
+  If $4N\ge\frac{(n-1)L}2$, then $N\ge\frac{n(n-1)^2}8\ge\frac{n^3}{32}\ge\frac{n^{5/2}}{100}$.
+
+  If $4(LN)^{2/3}\ge\frac{(n-1)L}2$, then $LN\ge\left(\frac{(n-1)L}8\right)^{3/2}$. So
+  $$N\ge\frac{(n-1)^{3/2}L^{1/2}}{8^{3/2}}\ge\frac{(n-1)^2n^{1/2}}{8^{3/2}}\ge\frac{n^{5/2}}{4\cdot8^{3/2}}\ge\frac{n^{5/2}}{100},$$
+  because $4\cdot8^{3/2}<91$.
+
+  In both cases the larger one of the two factors of $N$ is at least $\sqrt N\ge\frac{n^{5/4}}{10}$. $\blacksquare$
+
+  *Remarks*
+
+  The real numbers matter. If $A$ is a finite field with $n$ elements, there are only $n$ sums and $n$ products.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.sums-products
+requires:
+- atom: comb.probabilistic.incidences
+  capability: apply
+  reason: Rich lines need many points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are $N=|A+A|\cdot|A\cdot A|$ points and $L\ge n(n-1)$ lines such that each line contains at least
+    $n$ of the points.
+  title: Lines in a grid
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1

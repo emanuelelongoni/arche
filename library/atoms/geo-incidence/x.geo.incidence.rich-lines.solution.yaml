@@ -1,0 +1,39 @@
+id: x.geo.incidence.rich-lines.solution
+kind: solution
+cluster: geo-incidence
+status: draft
+title: One of two terms is large
+gist: In the bound of Szemerédi and Trotter one of two terms is at least half of the left side.
+body: |-
+  *The answer*
+
+  The bound follows from the theorem of Szemerédi and Trotter. For small $k$ it is of the order $\frac{n^2}{k^3}$, while pairs of points give only $\frac{n^2}{k^2}$.
+
+  *The argument*
+
+  *Step 1.* The bound holds. Let $m\ge1$ be the number of such lines, or of finitely many of them. They have at least $km$ incidences with the points. By [[comb.probabilistic.incidences]] $km\le4(mn)^{2/3}+m+4n$, so $(k-1)m\le4(mn)^{2/3}+4n$. One of the two terms on the right is at least $\frac{(k-1)m}2$. If it is $4n$, then $m\le\frac{8n}{k-1}$. If it is the other one, then $m^{1/3}\le\frac{8n^{2/3}}{k-1}$, so $m\le\frac{512n^2}{(k-1)^3}$.
+
+  *Step 2.* The comparison. Each such line contains at least $\frac{k(k-1)}2$ pairs of the points, and no pair lies on two lines. So $m\le\frac{n(n-1)}{k(k-1)}$. If $k\le\sqrt n$, then $(k-1)^2\le n$, and the second term $\frac{8n}{k-1}$ is at most $\frac{8n^2}{(k-1)^3}$. So the bound is at most $\frac{520n^2}{(k-1)^3}$. Up to a constant it is better than the count of pairs by the factor $k$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.incidence.rich-lines
+requires:
+- atom: comb.probabilistic.incidences
+  capability: apply
+  reason: It bounds the number of meetings of points and lines.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: Two cases
+- id: s2
+  output: The comparison.
+  title: The comparison
+  after:
+  - s1

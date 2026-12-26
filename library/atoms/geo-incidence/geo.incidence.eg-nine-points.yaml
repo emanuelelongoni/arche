@@ -1,0 +1,33 @@
+id: geo.incidence.eg-nine-points
+kind: example
+cluster: geo-incidence
+status: draft
+title: Nine points on paper and nine points modulo three
+gist: The lines through exactly two of nine grid points are bent together in threes if one calculates modulo three.
+body: |-
+  *On paper*
+
+  Let $S$ be the set of the nine points $(x,y)$ with $x,y\in\{0,1,2\}$ in the real plane. They form $\binom92=36$ pairs. Eight lines contain three of the points, the three rows, the three columns and the two diagonals. Each of them contains three pairs, so $24$ pairs are used. Every other line contains at most two of the points. The other $12$ pairs lie on $12$ lines with exactly two points. For example the line through $(0,0)$ and $(1,2)$ is one of them.
+
+  *Modulo three*
+
+  Read the same nine pairs as the points of $\mathbb F_3^2$. Now every line has exactly three points, and two points lie on exactly one line. So there are $\frac{36}3=12$ lines. The rows, the columns and the two diagonals are lines again, since the points of each satisfy the same equation as before. The four others are
+  $$\{(0,0),(1,2),(2,1)\},\quad\{(1,0),(0,1),(2,2)\},\quad\{(1,0),(2,1),(0,2)\},\quad\{(2,0),(0,1),(1,2)\}.$$
+  The equations are $x+y=0$, $x+y=1$, $x-y=1$ and $x-y=2$. Each of these lines contains three of the $12$ pairs from above. So the $12$ lines with two points on paper are bent together, three at a time, to four lines with three points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.false-sylvester.witness
+  capability: apply
+  reason: In the plane over the field with three elements every line has three points.
+relations:
+- relation: illuminates
+  target: geo.plane.sylvester-gallai
+  reason: One sees where the lines with two points go when the theorem fails.
+parts:
+- id: on-paper
+  title: On paper
+- id: modulo-three
+  title: Modulo three

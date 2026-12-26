@@ -1,0 +1,27 @@
+id: geo.incidence.lattice-triangles
+kind: statement
+cluster: geo-incidence
+status: draft
+title: Pick's theorem by smallest triangles
+gist: A convex lattice polygon can be cut into triangles without further lattice points, always the same number
+  of them, and each has the area one half.
+body: |-
+  Let $P$ be a convex polygon in $\mathbb R^2$ with interior points whose corners are in $\mathbb Z^2$. Let $I$ be the number of points of $\mathbb Z^2$ in the interior of $P$ and $B$ the number on its boundary.
+
+  (a) If the corners $a,b,c$ of a triangle are points of $\mathbb Z^2$, not on one line, and the triangle contains no other point of $\mathbb Z^2$, its area is $\frac12$.
+
+  (b) $P$ can be divided into triangles as in (a) with disjoint interiors, and every such division has $2I+B-2$ triangles.
+
+  (c) The area of $P$ is $I+\frac B2-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.incidence.triangles
+  capability: apply
+  reason: It gives the number of the triangles.
+relations:
+- relation: equivalent-to
+  target: geo.lattice-polytopes.pick
+  reason: The formula for the area is the same, and here it comes from a count of triangles.

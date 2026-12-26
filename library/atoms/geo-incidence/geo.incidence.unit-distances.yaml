@@ -1,0 +1,25 @@
+id: geo.incidence.unit-distances
+kind: statement
+cluster: geo-incidence
+status: draft
+title: Equal distances and circles that cross
+gist: Among n points in the plane the distance one occurs at most about n to the power four thirds times.
+body: |-
+  (Spencer, Szemerédi, Trotter) We use the following fact on drawings, without a proof here. Let a finite graph without loops and multiple edges be drawn in the plane, with different points as vertices and simple arcs as edges that contain no vertices but their ends. If two edges without a common end never meet, then a graph with $v\ge1$ vertices has at most $3v$ edges.
+
+  Let $u$ be the number of pairs $\{p,q\}$ at the distance $1$ in a set of $n\ge1$ points of $\mathbb R^2$. Then
+  $$u\le4n^{4/3}+5n .$$
+
+  *Remark on the fact.* If no two edges meet except in common ends, this is a consequence of Euler's formula. That edges with a common end may cross without harm is a consequence of a theorem of Hanani and Tutte.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.incidence.crossing
+  capability: read
+  reason: Its hypothesis is a fact on drawings here.
+relations:
+- relation: generalises
+  target: comb.probabilistic.incidences
+  reason: Lines are replaced by circles of one size, and the same drawing is used.

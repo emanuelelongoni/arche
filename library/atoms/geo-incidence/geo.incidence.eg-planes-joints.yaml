@@ -1,0 +1,37 @@
+id: geo.incidence.eg-planes-joints
+kind: example
+cluster: geo-incidence
+status: draft
+title: Planes that make many joints
+gist: The lines in which k planes meet have as many joints as the best bound allows, up to a factor.
+body: |-
+  *The planes*
+
+  Let $k\ge3$, and let $E_i$ be the plane $x+iy+i^2z=i^3$ in $\mathbb R^3$ for $i=1,\dots,k$. Any three of the planes have exactly one common point, because the determinant of the three equations is that of Vandermonde. No four have a common point: if $(x,y,z)$ lies on $E_i$, then $i$ is a zero of the polynomial $T^3-zT^2-yT-x$, and this has at most three zeros.
+
+  *Lines and joints*
+
+  Any two of the planes meet in a line. Different pairs give different lines, since a line in three of the planes would give them more than one common point. So there are $L=\frac{k(k-1)}2$ lines. The common point of three planes lies on the three lines of its pairs. These have linearly independent directions, because a plane that contained the three directions would contain the direction of $E_i\cap E_j$ and of $E_i\cap E_l$, so it would be parallel to $E_i$, and in the same way to $E_j$. So it is a joint. Different triples give different joints. Two of the lines meet only if their pairs have a common plane, since no four planes have a common point. A point in which three lines with independent directions meet lies on exactly three planes. So there are exactly $\frac{k(k-1)(k-2)}6$ joints.
+
+  *Numbers*
+
+  For $k=5$ there are $10$ lines and $10$ joints. For large $k$ the number of joints divided by $L^{3/2}$ tends to $\frac16\cdot2^{3/2}=\frac{\sqrt2}3$. For the lines of a cubic grid the quotient is $3^{-3/2}$, which is less than half as large.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.incidence.joints
+  capability: read
+  reason: It defines joints and bounds their number.
+relations:
+- relation: illuminates
+  target: comb.incidence.joints
+  reason: The order of magnitude of the bound is reached.
+parts:
+- id: the-planes
+  title: The planes
+- id: lines-and-joints
+  title: Lines and joints
+- id: numbers
+  title: Numbers

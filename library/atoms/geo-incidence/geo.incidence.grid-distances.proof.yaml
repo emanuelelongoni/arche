@@ -1,0 +1,40 @@
+id: geo.incidence.grid-distances.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: Five is a sum of two squares
+gist: A power of five is a sum of two squares in many ways, and each way gives many pairs in the grid.
+body: |-
+  *The argument*
+
+  *Step 1.* There are exactly $4(j+1)$ pairs $(x,y)$ of integers with $x^2+y^2=m$. The divisors of $5^j$ are $1,5,\dots,5^j$, and each leaves the remainder $1$ after division by $4$. Now use [[nt.q-series.two-squares]].
+
+  *Step 2.* For each such vector $v=(x,y)$ there are at least $\frac9{16}k^2$ points $p$ of the grid $\{1,\dots,k\}^2$ with $p+v$ in the grid. Their number is $(k-|x|)(k-|y|)$, and $|x|,|y|\le\sqrt m\le\frac k4$.
+
+  *Step 3.* The claims hold. The vectors $v$ and $-v$ give the same pairs $\{p,p+v\}$. So the grid has at least $2(j+1)\cdot\frac9{16}k^2\ge(j+1)k^2$ pairs at the distance $\sqrt m$. Divide all coordinates by $\sqrt m$. For the last sentence choose $j\ge C$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.grid-distances
+requires:
+- atom: nt.q-series.two-squares
+  capability: apply
+  reason: It gives the number of the ways.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly $4(j+1)$ pairs $(x,y)$ of integers with $x^2+y^2=m$.
+  title: Many vectors
+- id: s2
+  output: For each such vector $v=(x,y)$ there are at least $\frac9{16}k^2$ points $p$ of the grid $\{1,\dots,k\}^2$
+    with $p+v$ in the grid.
+  title: Many pairs for each vector
+- id: s3
+  output: The claims hold.
+  title: The count
+  after:
+  - s1
+  - s2

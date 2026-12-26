@@ -1,0 +1,74 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: wave
+  place: When is the sea calm?
+  claim: 'For w: ℝ → ℝ with w(0) ≠ 0 and w(x) = 0 for |x| ≥ 1, the maps f_n(s) = w(s − n) are 0 at each s for all large
+    n, and do not converge uniformly to 0 on ℝ; they converge uniformly on each bounded interval.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Wave.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave.certificate
+    scope: "Eventual vanishing at every point, failure of uniform convergence on the line, and uniform convergence on every set bounded above."
+- id: table
+  place: the first table, and the text below it
+  claim: 'For n ≥ 1, with d_n the least upper bound of the errors: floor(10^n x)/10^n → x on x ≥ 0 with d_n = 10^(−n); x^n
+    → 0 on [0, 1/2] with d_n = 2^(−n); x^n on [0, 1] tends to 0 for x < 1 and to 1 for x = 1, with d_n = 1; x/n → 0 on [0,
+    1] with d_n = 1/n; x/n → 0 pointwise on ℝ with unbounded errors; 2nx/(1 + n²x²) → 0 pointwise on [0, 1] with d_n = 1,
+    taken at x = 1/n, and the value at x > 0 is less than 2/(nx).'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Table.certificate
+    scope: "All six limits and uniform classifications with exact error suprema or unboundedness, the value at 1/n and the strict positive-x estimate."
+- id: areas
+  place: The move it allows
+  claim: If f_n and f are continuous on [a, b] and |f_n(x) − f(x)| ≤ d for all x in [a, b], then |∫f_n − ∫f| ≤ d·(b − a).
+    For n ≥ 1 and all x, |x| ≤ √(x² + 1/n²) ≤ |x| + 1/n; this function has the derivative x/√(x² + 1/n²), which is 0 at
+    0 and tends to 1 for n → ∞ at each x > 0; |x| has no derivative at 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Areas.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Areas.certificate
+    scope: "Integral comparison on ordered endpoints a ≤ b and all bounds, derivatives, limits and failure of differentiability for the corner. Uses the existing Corner theorem."
+- id: arrive
+  place: It is enough to ask those who arrive
+  claim: Let X be a compact metric space and f_1, f_2, … and f functions X → ℝ. Then f is continuous and f_n → f uniformly
+    if and only if f_n(x_n) → f(x) whenever x_n → x in X.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Arrive.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Arrive.certificate
+    scope: "Both directions on any compact metric space. Extends subsequences by the limit and uses joint convergence and compactness."
+- id: rivals
+  place: the second table
+  claim: 'For functions S → ℝ: if one N satisfies |f_n(s) − f(s)| < ε for all ε > 0, s, n ≥ N, then f_n = f for n ≥ N. If
+    for each ε > 0 there are infinitely many n with all errors less than ε, then a subsequence converges uniformly to f;
+    for f_n = 0 (n even), 1 (n odd), f = 0 and S not empty this holds, and f_n does not converge to f. If for each ε > 0
+    there is N with |f_n(s) − f_m(s)| < ε for all s and n, m ≥ N, then there is exactly one f with f_n → f uniformly; and
+    conversely. x/n → 0 uniformly on each bounded interval and not on ℝ. If continuous f_n: ℝ → ℝ converge uniformly on
+    each bounded interval to f, then f is continuous.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Rivals.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Rivals.certificate
+    scope: "All second-table claims, including an increasing subsequence, failure of pointwise convergence to zero, unique uniform limits and continuity from uniform convergence on closed bounded intervals."
+- id: neighbours
+  place: Techniques, and Its neighbours
+  claim: On a finite set pointwise convergence is uniform. The partial sums of the constants (−1)^k/k converge, and Σ 1/k
+    is infinite. Functions ℝ → ℝ converge uniformly on a neighbourhood of each point if and only if they converge uniformly
+    on each bounded interval. For x in [0, 1] with x^n = 1/2 the error of x^n is 1/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Neighbours.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Neighbours.certificate
+    scope: "Finite domains with real-valued maps, alternating and harmonic partial sums from k=1, neighbourhoods versus closed bounded intervals (other bounded intervals follow by restriction), and the half-error identity."
+- id: problems
+  place: Problems
+  claim: '(1) If f_n: [0, 1] → ℝ are continuous, f_n(x) ≥ f_{n+1}(x) and f_n(x) → 0 for each x, then f_n → 0 uniformly;
+    x^n on [0, 1) decreases to 0 pointwise and not uniformly. (2) If real polynomials p_n converge uniformly on ℝ to f,
+    then there are N and numbers c_n, c with p_n = p_N + c_n for n ≥ N and f = p_N + c. (3) On each bounded interval the
+    partial sums Σ_{k ≤ n} x^k/k! converge uniformly to e^x.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform2/Problems.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Problems.certificate
+    scope: "All three listed assertions, without the question about the humps, including polynomial identities with convergence of the additive constants, and exponential partial sums through n on every bounded set."

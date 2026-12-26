@@ -71,9 +71,9 @@ theorem certificate :
     rcases hu with rfl | rfl | rfl
     · simp [ha,hac]
     · simp [hb,hbc]
-    · simp [t,hcc]
+    · simp only [t,div_mul_cancel₀ _ hcc,sub_self]
   all_goals
-    try simp only [← real_inner_self_eq_norm_sq,hr,hp]
-    norm_num [a,b,v,EuclideanSpace.inner_eq_star_dotProduct,dotProduct,Fin.sum_univ_succ]
+    simp only [← real_inner_self_eq_norm_sq,EuclideanSpace.inner_eq_star_dotProduct]
+    norm_num [a,b,v,p,dotProduct,Fin.sum_univ_succ]
 
 end Arche.Lessons.Astra.ClaimsLinNearestProjection2.Recording

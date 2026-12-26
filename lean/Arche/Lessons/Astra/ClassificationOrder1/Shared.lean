@@ -50,12 +50,13 @@ lemma inverted (n : Nat.card G = 8) (nc : ¬ Comm G) (h : ∀ g : G, orderOf g �
   have k : b*a^j*b⁻¹ = (a^j)⁻¹ := by
     change MulAut.conj b (a^j) = _
     rw [map_zpow,MulAut.conj_apply,i,inv_zpow]
-  rw [← mul_inv_eq_iff_eq_mul.mp hj.symm]
+  rw [mul_inv_eq_iff_eq_mul.mp hj.symm]
   calc
-    _ = a^j * (b*a^j*b⁻¹) * b^2 := by group
+    _ = a^j * (b*a^j*b⁻¹) * b^2 := by rw [sq]; group
     _ = _ := by rw [k,mul_inv_cancel,one_mul]
 
 lemma treeCore (n : Nat.card G = 8) (nc : ¬ Comm G) : Core G := by
+  have : Finite G := Nat.finite_of_card_ne_zero (by omega)
   rcases splitOrders n with ⟨a,ha⟩|h|⟨h,k⟩
   · exact (nc (cyclic_comm (isCyclic_of_orderOf_eq_card a (ha.trans n.symm)))).elim
   · exact (nc (elementary h)).elim

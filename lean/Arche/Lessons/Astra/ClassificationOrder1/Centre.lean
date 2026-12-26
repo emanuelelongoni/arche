@@ -34,7 +34,11 @@ lemma sizes (n : Nat.card G = 8) (nc : ¬ ∀ x y : G, x*y = y*x) :
   rw [q] at d h
   exact orderOf_dvd_iff_pow_eq_one.mp ((Nat.dvd_prime_pow Nat.prime_two).mp
     (show orderOf x ∣ 2^2 from d) |>.elim fun k ⟨hk,e⟩ => by
-      interval_cases k <;> norm_num at e <;> omega)
+      have : k ≤ 1 := by
+        by_contra hn
+        rw [show k = 2 by omega] at e
+        exact h e
+      rw [e]; exact pow_dvd_pow 2 this)
 
 lemma four_cosets {T : Type*} [Group T] (n : Nat.card T = 4) (sq : ∀ x : T, x^2 = 1)
     (u v : T) (hu : u ≠ 1) (hv : v ≠ 1) (hne : v ≠ u) :
@@ -63,5 +67,87 @@ lemma constant (size : Nat.card (center G) = 2) (g t : G)
   have h := comm.mul_pow 2
   rw [mul_inv_cancel_left,central_square size hy,mul_one] at h
   exact h
+
+theorem core (n : Nat.card G = 8) (nc : ¬ ∀ x y : G, x*y = y*x) :
+    (∃ a : G, orderOf a = 4) ∧ ∀ a : G, orderOf a = 4 → ∀ b : G, b ∉ zpowers a →
+      b*a*b⁻¹ = a⁻¹ ∧ (b^2 = 1 ∨ b^2 = a^2) ∧ ∀ c : G, c ∉ zpowers a → c^2 = b^2 := by
+  obtain ⟨size,qsize,qsq⟩ := sizes n nc
+  let q := QuotientGroup.mk' (center G)
+  have ker (x : G) : q x = 1 ↔ x ∈ center G := QuotientGroup.eq_one_iff _
+  have sq (x : G) : x^2 ∈ center G := (ker _).mp (by rw [map_pow,qsq])
+  constructor
+  · obtain ⟨x,hx⟩ := not_forall.mp (show ¬ ∀ x : G, x^2 = 1 from fun e => nc (exponent_two e))
+    exact ⟨x,orderOf_eq_prime_pow (p := 2) (n := 1) hx
+      (show x^4 = 1 by rw [show (4:ℕ) = 2*2 from rfl,pow_mul,central_square size (sq x)])⟩
+  intro a ha b hb
+  have a2 : a^2 ≠ 1 := fun e => by
+    have := orderOf_dvd_of_pow_eq_one e
+    rw [ha] at this
+    contradiction
+  have z : (center G : Set G) = {1,a^2} := by
+    have : Finite (center G) := Nat.finite_of_card_ne_zero (by omega)
+    apply Set.eq_of_subset_of_ncard_le (s := {1,a^2}) _ _ |>.symm
+    · rintro _ (rfl|rfl)
+      · exact one_mem _
+      · exact sq _
+    · rw [Set.ncard_pair a2.symm]
+      exact size.le
+  have inside {x : G} (h : x ∈ center G) : x ∈ zpowers a := by
+    change x ∈ (center G : Set G) at h
+    rw [z] at h
+    rcases h with rfl|rfl
+    · exact one_mem _
+    · exact pow_mem (mem_zpowers _) _
+  have outside {x : G} (h : x ∉ zpowers a) : q x ≠ 1 ∧ q x ≠ q a := by
+    refine ⟨fun e => h (inside ((ker _).mp e)),fun e => ?_⟩
+    have h' : a⁻¹*x ∈ center G := QuotientGroup.eq.mp e.symm
+    apply h
+    simpa using mul_mem (mem_zpowers a) (inside h')
+  have qa : q a ≠ 1 := fun e => a2 (central_square size ((ker a).mp e))
+  have all := four_cosets qsize qsq (q a) (q b) qa (outside hb).1 (outside hb).2
+  -- If a commuted with b, all four cosets would centralize a.
+  have noncomm : ¬ Commute b a := by
+    intro h
+    apply qa
+    apply (ker _).mpr
+    rw [mem_center_iff]
+    intro x
+    have step (t : G) (ht : Commute t a) (e : q x = q t) : x*a = a*x := by
+      have hy : t⁻¹*x ∈ center G := QuotientGroup.eq.mp e.symm
+      have cy : Commute a (t⁻¹*x) := mem_center_iff.mp hy a
+      simpa using (ht.mul_left cy.symm).eq
+    rcases all (q x) with e|e|e|e
+    · exact step 1 (Commute.one_left _) (e.trans (map_one q).symm)
+    · exact step a (Commute.refl _) e
+    · exact step b h e
+    · exact step (a*b) ((Commute.refl a).mul_left h) (e.trans (map_mul q a b).symm)
+  have comm : b*a*b⁻¹*a⁻¹ ∈ center G := by
+    apply (ker _).mp
+    rw [map_mul,map_mul,map_mul,map_inv,map_inv,exponent_two qsq (q b) (q a),
+      mul_inv_cancel_right,mul_inv_cancel]
+  change b*a*b⁻¹*a⁻¹ ∈ (center G : Set G) at comm
+  rw [z] at comm
+  have val : b*a*b⁻¹*a⁻¹ = a^2 := by
+    rcases comm with e|e
+    · exact (noncomm (commutatorElement_eq_one_iff_commute.mp e)).elim
+    · exact e
+  have prod : b*a = a^2*a*b := by rw [← val]; group
+  have sqz := central_square size (sq a)
+  have product_square : (a*b)^2 = a^2 * a^2 * b^2 := by
+    calc
+      _ = a * (b*a) * b := by simp only [pow_two,mul_assoc]
+      _ = a * (a^2*a*b) * b := by rw [prod]
+      _ = _ := by simp only [pow_two,mul_assoc]
+  refine ⟨?_,?_,?_⟩
+  · rw [eq_inv_iff_mul_eq_one,prod,mul_inv_cancel_right, mul_assoc (a^2),← pow_two,← pow_two]
+    exact sqz
+  · have h : b^2 ∈ (center G : Set G) := sq b
+    rwa [z] at h
+  · intro c hc
+    rcases all (q c) with e|e|e|e
+    · exact ((outside hc).1 e).elim
+    · exact ((outside hc).2 e).elim
+    · exact constant size c b e.symm
+    · rw [constant size c (a*b) ((map_mul q a b).trans e.symm),product_square,← pow_two,sqz,one_mul]
 
 end Arche.Lessons.Astra.ClassificationOrder1.Centre

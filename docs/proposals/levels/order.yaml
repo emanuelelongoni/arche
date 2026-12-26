@@ -1129,14 +1129,9 @@ forcing/how-condition-decide-formula:
 forcing/which-universe-is-smallest:
   compactness/how-large-can-models: logic.sets.constructible-gch uses logic.models.lowenheim-skolem
   sizes/are-two-copies-more-than-one: logic.sets.constructible-gch uses set.size.square
-function-spaces/what-mean-for-family-maps:
-  functions-objects/which-spaces-have-function-spaces: top.exponential.identity uses top.exponential.composite, and 3 more
-function-spaces/when-must-sequence-functions-have:
-  function-limits/can-polynomials-imitate-every-function: top.compact.stone-weierstrass uses ana.integral.weierstrass
-  line-gaps/how-many-ways-can-one: ana.contract.arzela-ascoli uses ana.line.bolzano-weierstrass
 baire/what-exists-because-most-things:
   function-limits/can-polynomials-imitate-every-function: ana.second-proofs.nowhere uses ana.integral.weierstrass
-  function-spaces/when-must-sequence-functions-have: ana.second-proofs.nowhere uses ana.contract.sup-norm
+  function-limits/why-uniform-convergence-right-notion: ana.second-proofs.nowhere uses ana.contract.sup-norm
   line-gaps/how-many-ways-can-one: ana.second-proofs.nowhere uses ana.line.bolzano-weierstrass
   series/which-tests-decide: ana.deriv.nowhere uses ana.series.comparison-test
 recognise/what-cantor-space:
@@ -1688,7 +1683,7 @@ fourier-converge/what-happens-at-a-jump:
   limit-integral/may-one-integrate-either-order: ana.fourier-pointwise.jordan uses ana.measure.fubini
 fourier-converge/what-can-go-wrong:
   averages/what-small-averages-say: ana.fourier-pointwise.fejer-lebesgue uses ana.lebesgue.differentiation
-  function-spaces/when-must-sequence-functions-have: ana.fourier.divergence uses ana.contract.sup-norm
+  function-limits/why-uniform-convergence-right-notion: ana.fourier.divergence uses ana.contract.sup-norm
   limit-integral/what-three-theorems: ana.fourier-pointwise.uniqueness uses ana.measure.dominated
 fourier-converge/what-if-most-frequencies-missing:
   fourier-series/what-smoothness-coefficients: ana.fourier-pointwise.lacunary uses ana.fourier.smooth
@@ -1776,7 +1771,7 @@ spectral-ana/why-spectrum-never-empty:
   implicit/what-invertible-derivative-give: ana.hilbert.spectrum uses ana.contract.perturbation
 spectral-ana/what-function-operator:
   compact/why-products-compact-spaces-compact: ana.banach-algebras.characters uses top.compact.tychonoff
-  function-spaces/when-must-sequence-functions-have: ana.banach-algebras.c-star uses top.compact.stone-weierstrass, and 1 more
+  function-limits/can-polynomials-imitate-every-function: ana.banach-algebras.c-star uses top.compact.stone-weierstrass, and 1 more
   spectral-ana/why-spectrum-never-empty: ana.banach-algebras.characters uses ana.banach-algebras.gelfand-mazur
 spectral-ana/what-spectral-theorem-say-for:
   banach/there-enough-continuous-linear-measurements: ana.unbounded.unitary-model uses ana.measure.projection
@@ -1786,6 +1781,7 @@ spectral-ana/what-spectral-theorem-say-for:
   limit-integral/may-one-integrate-either-order: ana.unbounded.unitary-model uses ana.measure.continuous-dense
   spectral-ana/what-self-adjoint-operator-when: ana.unbounded.resolvent uses ana.unbounded.closed, and 1 more
 operator-algebras/when-algebra-come-from-functions:
+  function-limits/can-polynomials-imitate-every-function: ana.banach-algebras.c-star uses top.compact.stone-weierstrass, and 1 more
   spectral-ana/why-spectrum-never-empty: ana.banach-algebras.characters uses ana.banach-algebras.gelfand-mazur, and 1 more
 operator-algebras/what-positivity:
   operator-algebras/when-algebra-come-from-functions: ana.cstar.order uses ana.banach-algebras.c-star, and 2 more
@@ -1832,7 +1828,7 @@ distributions/when-weak-solution-exist:
 distributions/why-some-solutions-smoother-than:
   averages/what-small-averages-say: ana.pde.weyl-lemma uses ana.lebesgue.differentiation
   distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing, and 1 more
-  function-spaces/when-must-sequence-functions-have: ana.sobolev.many-derivatives uses ana.contract.sup-norm
+  function-limits/why-uniform-convergence-right-notion: ana.sobolev.many-derivatives uses ana.contract.sup-norm
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value, and 1 more
   measure/what-determinant-volume: ana.distributions.weyl uses ana.lebesgue.polar
 evolution/what-these-motions-long-run:
@@ -2297,7 +2293,7 @@ concentration/what-special-about-gaussian-case:
 concentration/what-large-random-matrix-look:
   averages-settle/what-variance-promise: prob.concentration.wigner-moments uses prob.finite.markov-chebyshev
   concentration/how-single-changes-bounded: prob.concentration.random-matrix uses prob.concentration.differences
-  function-spaces/when-must-sequence-functions-have: prob.concentration.semicircle uses top.compact.stone-weierstrass
+  function-limits/can-polynomials-imitate-every-function: prob.concentration.semicircle uses top.compact.stone-weierstrass
   limit-integral/how-close-almost-everywhere-everywhere: prob.concentration.wigner-moments uses ana.measure.borel-cantelli
   series-memory/what-last-step-tells: prob.concentration.wigner-moments uses comb.count.catalan
 thresholds/when-random-graph-hold-together:
@@ -2391,7 +2387,7 @@ circle/when-there-change-coordinates:
 circle/what-families-circle-maps:
   circle/what-rotation-number: top.circle-maps.arnold uses top.circle-maps.continuity, and 1 more
   continuity/why-no-value-skipped: top.circle-maps.arnold uses ana.cont.intermediate
-  function-spaces/when-must-sequence-functions-have: top.circle-maps.degree uses ana.contract.sup-norm
+  function-limits/why-uniform-convergence-right-notion: top.circle-maps.degree uses ana.contract.sup-norm
   holomorphic/how-rigid-such-function: top.circle-maps.arnold uses ana.complex.identity
 interval/what-period-three-imply:
   continuity/why-no-value-skipped: top.dynamics.period-three uses ana.cont.intermediate
@@ -2521,7 +2517,7 @@ conserved/why-symmetry-conserve-something:
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
 conserved/how-coupled-things-oscillate:
   contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
-  function-spaces/when-must-sequence-functions-have: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+  function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
 measurement/what-states-observables:
   evolution/why-unitary-motions-come-from: ana.unbounded.spectral uses ana.semigroups.stone
   inequalities-ana/how-product-sums-bounded: ana.quantum.uncertainty uses ana.ineq.cauchy-schwarz

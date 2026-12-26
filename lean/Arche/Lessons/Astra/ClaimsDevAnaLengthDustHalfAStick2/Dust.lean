@@ -31,7 +31,9 @@ lemma decreasing (a s w : ℝ) (hw : 0 < w) (hs : 2*w ≤ s) : Antitone (keep a 
   induction n generalizing a s w with
   | zero => exact inside a s w hw hs 1
   | succ n ih =>
-    rw [keep,keep a s w (n+1)]
+    change keep a s w (n+1+1) ⊆ keep a s w (n+1)
+    rw [keep]
+    conv_rhs => rw [keep]
     exact union_subset_union (ih _ _ _ (by linarith) (by linarith))
       (ih _ _ _ (by linarith) (by linarith))
 

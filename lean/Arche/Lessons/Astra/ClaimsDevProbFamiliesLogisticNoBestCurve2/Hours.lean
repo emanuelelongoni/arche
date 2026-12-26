@@ -61,6 +61,7 @@ theorem one_best_or_many (x : Fin n → ℝ) (yes : Fin n → Bool)
       rintro _ ⟨w,rfl⟩
       exact ha w
     have e := congrFun (Unique.unique S ⟨c,rfl⟩ ⟨d,rfl⟩ (top c hc) (top d hd)) i
+    change (Z *ᵥ c) i = (Z *ᵥ d) i at e
     rw [row, row] at e
     have he : predictor (x i) c = predictor (x i) d := by split at e <;> simpa using e
     rw [chance, chance, he]

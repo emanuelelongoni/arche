@@ -24,5 +24,15 @@ import Arche.Lessons.Next.N7Moves.Subsets
 import Arche.Lessons.Next.N7Moves.TimeBehind
 import Arche.Lessons.Next.N7Moves.TwiceAhead
 import Arche.Lessons.Next.N7Moves.Zeckendorf
+import Arche.Lessons.Next.N7Series.Backwards
+import Arche.Lessons.Next.N7Series.Branches
+import Arche.Lessons.Next.N7Series.Coins
+import Arche.Lessons.Next.N7Series.Connected
+import Arche.Lessons.Next.N7Series.Forests
+import Arche.Lessons.Next.N7Series.FreeTrees
+import Arche.Lessons.Next.N7Series.Kinds
+import Arche.Lessons.Next.N7Series.Pointings
+import Arche.Lessons.Next.N7Series.Rigid
+import Arche.Lessons.Next.N7Series.Shapes
 
 -- Certificates of lane n7 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n7` writes the imports.

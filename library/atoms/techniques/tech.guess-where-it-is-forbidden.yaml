@@ -1,0 +1,104 @@
+id: tech.guess-where-it-is-forbidden
+kind: technique
+cluster: techniques
+status: draft
+title: Calculate where it is forbidden, then check
+gist: Do the calculation as if it were allowed and keep its result as a guess. Then prove the result in an allowed way.
+body: |-
+  *What one sees*
+
+  One looks for a formula: an inverse, a sum, the value of an integral. There is a short way to it, but a step of this way is not justified. A series is used where it does not converge, or in a ring where infinite sums have no meaning. Such a step does not belong in a proof: the rule $1+x+x^2+\cdots=\frac1{1-x}$ would give $1+2+4+\cdots=-1$ for $x=2$, and no sum of positive numbers is $-1$. But on paper it can show what the answer to a question could be.
+
+  *The move*
+
+  (a) Carry out the calculation as if every step were allowed.
+
+  (b) Look at the result. Forget where it came from, and ask whether it has a meaning by itself.
+
+  (c) Prove the result by means that are allowed. A candidate for an inverse is multiplied out. A series is cut off after $N$ terms, and the rest is estimated.
+
+  Step (c) is the proof, and nothing from (a) may be used in it as a reason. The calculation often shows what to do there: keep the same steps, but with finitely many terms and a rest. If the check fails, the difference between the two sides may show which term is missing.
+
+  *The same move in different places*
+
+  | | The forbidden calculation | What it suggests | The allowed check |
+  |---|---|---|---|
+  | [[ring.noncomm.unit-one-minus.proof|The inverse of]] $1-ba$ in a ring | $1+ba+baba+\cdots$ | $1+b(1-ab)^{-1}a$ | multiply out, on both sides |
+  | [[ana.asymptotics.watson.proof|An integral for large]] $\lambda$ | an expansion valid near $0$ is used for all $t$ | one power of $\lambda$ for each term | stop after $N$ terms, the rest is of smaller order |
+  | [[ana.fourier-pointwise.uniqueness.proof|A trigonometric series with sum]] $0$ | integrate it twice, term by term | a function with second derivative $0$, so a line | its second difference quotients tend to $0$ |
+  | [[geo.lattice-polytopes.generating-functions.proof|All lattice points of a cone]] | add up all monomials $z^m$ | a quotient of polynomials | multiply by factors $1-z^u$ until finitely many terms remain |
+
+  In the first row the check does not use the series at all. In the second row it repeats the calculation with finitely many terms and a rest. In the last two rows it replaces the forbidden operation by a finite one that is allowed: a difference quotient, a multiplication.
+
+  *Where it fails*
+
+  *The result of (a) may be false.* Let $A$ be a square matrix. Put $A$ for $t$ in $\det(tI-A)$. "This gives $\det(A-A)=0$, so $A$ satisfies its characteristic equation." The conclusion is true, but the calculation does not prove it. With the trace the same words give a false result. For the diagonal matrix $A$ with the entries $1$ and $0$ the trace of $tI-A$ is $2t-1$. If one puts $A$ for $t$ in this polynomial, one gets $2A-I$, the diagonal matrix with the entries $1$ and $-1$, and not $0$. See [[lin.charpoly.false-substitution.witness]].
+
+  *Two forbidden ways may give two results.* Take an infinite square table with $1$ on the diagonal, $-1$ directly to the right of each $1$, and $0$ elsewhere. Added row by row it gives $0$. Added column by column it gives $1$. Without a check one cannot know which of them answers the question. See [[ana.exchange.false-double-sum.witness]].
+
+  *In step (c) the result may be true only in a weaker sense.* Expanding $\frac1{1+t}$ in $\int_0^\infty\frac{e^{-\lambda t}}{1+t}\,dt$ gives $\sum(-1)^k\frac{k!}{\lambda^{k+1}}$. This series converges for no $\lambda>0$, so it is not equal to the integral. But for $\lambda=10$ its first ten terms give the integral with an error below $0.00004$ [[ana.asymptotics.eg-divergent]].
+
+  *Not the same*
+
+  Ask whether the calculation is a part of the proof. If one finds a place where it is allowed, for example the ring of power series [[comb.genfun.invertible]], it is, and then see [[tech.enlarge-the-problem]]. If one starts from a solution and concludes what it must be, see [[tech.let-the-conditions-force-it]]. If the doubtful step is an exchange of two sums or integrals, look first for a theorem that allows it: see [[tech.exchange-the-order]].
+
+  *Try it*
+
+  First calculate as if everything were allowed. Then find a proof that a strict reader accepts.
+
+  - [[ring.cancel.rectangular]]: for a column $u$ and a row $v$ the inverse of the large matrix $1-uv$ can be found from the inverse of a much smaller one. Which formula do you expect, and in which order must the factors stand?
+  - [[ana.gamma.reflection]]: the integral of $\frac{s^{x-1}}{1+s}$ from $0$ to $1$ is a part of this formula, for $0<x<1$. Which series would you use for $\frac1{1+s}$? It does not converge at $s=1$. What can you do about it?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.asymptotics.eg-divergent
+- ana.asymptotics.watson.proof
+- ana.exchange.false-double-sum.witness
+- ana.fourier-pointwise.uniqueness.proof
+- ana.gamma.reflection
+- ana.gamma.reflection.proof-by-an-integral
+- comb.genfun.invertible
+- geo.lattice-polytopes.generating-functions.proof
+- lin.charpoly.false-substitution.witness
+- ring.cancel.rectangular
+- ring.noncomm.unit-one-minus.proof
+- tech.enlarge-the-problem
+- tech.exchange-the-order
+- tech.let-the-conditions-force-it
+grain: tactic
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.guess-where-it-is-forbidden
+  name: Calculate where it is forbidden, then check
+  cue: There is a calculation that would give the answer at once, if only it were allowed.
+  move: Do the calculation as if it were allowed and keep its result as a guess. Then prove the result in an allowed
+    way.
+  near:
+  - tech.enlarge-the-problem
+  - tech.let-the-conditions-force-it
+  - tech.exchange-the-order
+relations:
+- relation: confusable-with
+  target: tech.enlarge-the-problem
+  reason: There one moves to a larger place in which the calculation is allowed, and it then is a proof. Here it stays
+    forbidden, and the result needs a proof of its own.
+- relation: confusable-with
+  target: tech.let-the-conditions-force-it
+  reason: There one supposes that a solution exists and derives what it must be. Each step of this is allowed. Here a
+    step may have no meaning at all.
+- relation: confusable-with
+  target: tech.exchange-the-order
+  reason: Exchanging two sums is a frequent forbidden step. If a theorem allows the exchange, nothing has to be guessed.

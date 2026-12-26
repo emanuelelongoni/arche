@@ -27,6 +27,19 @@ source:
   original: true
 references: []
 proves: ana.deriv.mean-inequality
+techniques:
+- atom: tech.prove-it-with-room
+  citation: Instead of the bound $M(y-a)$ the weaker $(M+\varepsilon)(y-a)+\varepsilon$ is proved. The room $\varepsilon$
+    lets the bound pass from each point to the next ones, and at the end $\varepsilon$ tends to $0$.
+  distance: 1
+  span: whole
+- atom: tech.open-and-closed
+  citation: The weaker bound holds near $a$, and by continuity it holds at the last point $s$ reached. If $s<b$,
+    the derivative at $s$ would carry it a little farther. So it reaches $b$.
+  distance: 2
+  span:
+  - s1
+  - s2
 requires:
 - atom: ana.line.supremum
   capability: apply

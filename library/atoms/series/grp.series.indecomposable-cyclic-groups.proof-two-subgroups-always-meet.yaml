@@ -59,8 +59,8 @@ annotations:
     [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
   packaging:
   - Direct. The mathematics offers one idea here. Part 3 for $\mathbb{Q}$ is also the first step of [[grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands]],
-    and part 3 of [[grp.abelian.subgroups-of-prufer]] already states that a Prüfer group is not a direct
-    sum of two non-zero subgroups.
+    and part 3 of [[grp.abelian.subgroups-of-prufer]] already states that a Prüfer group is not a direct sum of
+    two non-zero subgroups.
 requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
@@ -74,8 +74,19 @@ requires:
   reason: Use a common nonidentity element of any two nontrivial subgroups in the abelian examples.
 - atom: grp.zoo.z-subgroups
   capability: apply
-  reason: Express two nonzero integer subgroups by positive generators so their product as integers furnishes
-    a common multiple.
+  reason: Express two nonzero integer subgroups by positive generators so their product as integers furnishes a
+    common multiple.
 - atom: grp.abelian.subgroups-of-prufer
   capability: apply
   reason: Find the first nontrivial layer inside every nontrivial subgroup of a Prüfer group.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/IndecomposableCyclic.lean
+  declaration: Arche.Lessons.GroupSeries.IndecomposableCyclic.indecomposable_cyclic_groups
+  scope: 'All three parts: a finite cyclic group of order n at least 2 is indecomposable exactly when n is a prime
+    power; its subgroups whose orders are the full prime powers in n form a Remak decomposition, and the factors
+    of every Remak decomposition are these, up to order; and the additive groups of integers, of rationals and the
+    Prüfer groups (elements of p-power order in the rationals modulo the integers) are indecomposable. It follows
+    the prose: the only subgroup of order p, the coprime splitting, and the common elements of two subgroups, which
+    are found from two given non-zero elements. For a Prüfer group it is shown directly that every non-zero subgroup
+    contains the class of 1/p, instead of quoting the list of its subgroups. The remark that an indecomposable abelian
+    group need not be cyclic is not formalised.'

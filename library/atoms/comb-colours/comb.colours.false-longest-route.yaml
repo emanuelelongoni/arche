@@ -1,0 +1,17 @@
+id: comb.colours.false-longest-route
+kind: refuted-claim
+cluster: comb-colours
+status: draft
+title: Is the longest way to a vertex always a colour?
+gist: It is claimed that for every orientation the ends of an edge have different numbers, if each vertex gets the
+  length of the longest directed path that ends there.
+body: Let every edge of a finite graph have a direction. Give each vertex $v$ the largest number of vertices of
+  a directed path of different vertices that ends at $v$. Then neighbours have different numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.chromatic.gallai-roy
+  capability: compare
+  reason: Its proof first leaves out some edges.

@@ -1,0 +1,61 @@
+id: fld.radical.eg-solvable-neighbour
+kind: example
+cluster: fld-radicals
+status: draft
+title: A neighbour with a formula
+gist: For the same quintic with 12 as the last coefficient the real root is a sum of four fifth roots.
+body: |-
+  Let $f=x^5-5x+12$. If $x$ is replaced by $x-2$, the polynomial becomes $x^5-10x^4+40x^3-80x^2+75x-10$, so $f$ is irreducible by Eisenstein's criterion for $5$. All the same it is solvable by radicals.
+
+  *The root*
+
+  Let $r=\sqrt{\frac{25-11\sqrt5}5}$ and $r'=\sqrt{\frac{25+11\sqrt5}5}$, and let $a,b,c,d$ be the real numbers with
+  $$a^5=-1+\tfrac2{\sqrt5}+\tfrac35r,\quad d^5=-1+\tfrac2{\sqrt5}-\tfrac35r,\quad c^5=-1-\tfrac2{\sqrt5}+\tfrac35r',\quad b^5=-1-\tfrac2{\sqrt5}-\tfrac35r' .$$
+  Then $a+b+c+d=-1.84208\ldots$ is the real root of $f$. The other four are $\zeta^ka+\zeta^{2k}b+\zeta^{3k}c+\zeta^{4k}d$ with $\zeta=e^{2\pi i/5}$ and $k=1,2,3,4$.
+
+  *Why*
+
+  For any numbers $a,b,c,d$ the product of the five factors $x-\zeta^ka-\zeta^{2k}b-\zeta^{3k}c-\zeta^{4k}d$ with $k=0,\ldots,4$ is $x^5+Ax^3+Bx^2+Cx+D$ with
+  $$A=-5(ad+bc),\qquad B=-5(a^2c+b^2a+c^2d+d^2b),$$
+  $$C=-5(a^3b+c^3a+b^3d+d^3c)+5(a^2d^2+b^2c^2)-5abcd,$$
+  $$D=-(a^5+b^5+c^5+d^5)+5(a^3cd+b^3ac+c^3bd+d^3ab)-5(a^2b^2d+a^2c^2b+c^2d^2a+b^2d^2c) .$$
+  We have $a^5d^5=\bigl(1-\frac2{\sqrt5}\bigr)^2-\frac9{25}r^2=-\frac{\sqrt5}{125}$, so $ad=-\frac1{\sqrt5}$. In the same way $bc=\frac1{\sqrt5}$. So $A=0$. Also $r'=\frac{11+5\sqrt5}2\,r$, since both sides are positive and have the same square. The number
+  $$q=\frac{-2\sqrt5+(5+3\sqrt5)r}{10}$$
+  satisfies $q^5=(a^5)^2c^5$, as one checks by multiplying out in $\mathbb Q(\sqrt5,r)$, so $a^2c=q$. In the same way $b^2a=q'$ with $q'=\frac{\sqrt5+(5+2\sqrt5)r}5$. If $r$ and $r'$ are replaced by $-r$ and $-r'$, then $a$ and $d$ are exchanged, and so are $b$ and $c$. So $d^2b$ is $q$ with $-r$ in the place of $r$, and $c^2d$ is $q'$ with $-r$. The sum of the four is $0$, so $B=0$.
+
+  The other products follow from these. For example $a^3b=\frac{(a^2c)(ab^2)}{bc}$ and $a^3cd=(a^2c)(ad)$. One gets
+  $$a^3b+d^3c=\tfrac{4-2\sqrt5}5,\qquad c^3a+b^3d=\tfrac{4+2\sqrt5}5,\qquad C=-5\cdot\tfrac85+5\cdot\tfrac25+5\cdot\tfrac15=-5 .$$
+  In $D$ the first bracket is $-4$. The second one is $(a^2c+d^2b)ad+(b^2a+c^2d)bc=\frac25+\frac25=\frac45$. The third one is $(a^2c+d^2b)bc+(b^2a+c^2d)ad=-\frac45$. So $D=4+4+4=12$.
+
+  *The group*
+
+  A computer finds that the group has ten elements, the symmetries of a regular pentagon. This is not shown here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.radical.resolvent-values
+  capability: read
+  reason: Sums of the roots with fifth roots of 1 as factors.
+relations:
+- relation: contrasts-with
+  target: fld.radical.unsolvable-neighbour
+  reason: One coefficient changes, and a formula exists.
+parts:
+- id: the-root
+  title: The root
+- id: why
+  title: Why
+- id: the-group
+  title: The group
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/SolvableNeighbour.lean
+  declaration: Arche.Lessons.Next.N3Radicals.SolvableNeighbour.main
+  scope: 'The polynomial with x-2 in the place of x, its irreducibility over Q by Eisenstein''s criterion for 5,
+    and solvability by radicals as a chain of single steps inside C (the definition in the certificate of fld.galois.radicals)
+    that contains the splitting field. The real numbers a, b, c, d exist and are unique; their sum is the only real
+    root and lies between -1.84209 and -1.84208; the five numbers with k = 0,...,4 are different and are all the
+    complex roots. The steps are those of the prose: the product of the five factors in any commutative ring, ad
+    and bc, r'', the four fifth powers, and A = B = 0, C = -5, D = 12. The remark that the group has ten elements
+    is not formalised.'

@@ -21,6 +21,20 @@ source:
   original: true
 references: []
 proves: alg.laws.values
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: The generated subalgebra is the intersection of all subalgebras that contain $S$. Seen from inside,
+    it is the set of all values of terms at elements of $S$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.follow-the-way-it-is-built
+  citation: A subalgebra that contains $S$ contains the value of each term at elements of $S$. This holds for variables,
+    and each symbol hands it on from the parts of a term to the whole.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: alg.structures.homomorphisms
   capability: apply

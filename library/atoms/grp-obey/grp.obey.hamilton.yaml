@@ -1,0 +1,29 @@
+id: grp.obey.hamilton
+kind: statement
+cluster: grp-obey
+status: draft
+title: Hamilton's line without the minus one
+gist: Three elements with i^2 = j^2 = k^2 = ijk have a common value whose square is the identity, and the largest
+  group with such generators is the quaternion group with eight elements.
+body: |-
+  In $1843$ Hamilton found numbers with $i^2=j^2=k^2=ijk=-1$. Leave out the $-1$.
+
+  (a) Let $i,j,k$ be elements of any group with
+  $$i^2=j^2=k^2=ijk .$$
+  Then the common value $z$ satisfies $z^2=e$.
+
+  (b) The group $\langle i,j,k\mid i^2=j^2=k^2=ijk\rangle$ is isomorphic to $Q_8$, and $i,j,k$ go to the elements of $Q_8$ with the same names.
+
+  Three elements that obey the line need not generate $Q_8$. In $C_2\times C_2$ the three elements of order two obey it with $z=e$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group and its elements.
+relations:
+- relation: generalises
+  target: grp.free.quaternion-presentation
+  reason: The third element is a product of the other two.

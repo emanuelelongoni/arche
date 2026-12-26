@@ -23,6 +23,19 @@ source:
   original: true
 references: []
 proves: fld.galois.artin
+techniques:
+- atom: tech.average-over-the-group
+  citation: The factor $x-\alpha$ is multiplied with its images under the group, one for each point of the orbit.
+    The group only permutes the factors, so the product has coefficients in $K$.
+  distance: 2
+  span:
+  - s1
+- atom: tech.choose-an-extremal-object
+  citation: An element $\alpha$ of greatest degree over $K$ is chosen. If some $\beta$ were not in $K(\alpha)$,
+    one element would generate $K(\alpha,\beta)$ and have a greater degree.
+  distance: 1
+  span:
+  - s2
 requires:
 - atom: fld.galois.primitive.proof-by-exceptions
   capability: apply

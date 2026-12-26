@@ -1,0 +1,21 @@
+id: geo.incidence.sums-products
+kind: statement
+cluster: geo-incidence
+status: draft
+title: Sums or products, with a number for the constant
+gist: A finite set of real numbers cannot have few sums and few products at the same time.
+body: |-
+  Let $A$ be a set of $n\ge2$ real numbers. Let $A+A$ be the set of all sums and $A\cdot A$ the set of all products of two elements of $A$, equal ones allowed. Then
+  $$\max\bigl(|A+A|,|A\cdot A|\bigr)\ge\frac{n^{5/4}}{10}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.probabilistic.incidences
+  capability: read
+  reason: Its constant is used.
+relations:
+- relation: specialises
+  target: comb.incidence.sum-product
+  reason: There the bound for points and lines is a hypothesis, and here it is proved and has a constant.

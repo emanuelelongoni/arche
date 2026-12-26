@@ -34,5 +34,11 @@ requires:
   reason: A commutator subgroup with a normal term lies inside that term and is carried to itself by conjugation.
 - atom: grp.nilpotent.central-modulo-n
   capability: apply
-  reason: The lower term is central in the quotient by its successor because their commutators are in
-    that successor.
+  reason: The lower term is central in the quotient by its successor because their commutators are in that successor.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesFactors.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesFactors.commutators_with_a_normal_subgroup
+  scope: 'The whole statement for an arbitrary group, with the series numbered from γ_1 = G: normal terms, γ_2 =
+    G'', descending, central factors, and stalling. Normality is proved by induction through the conjugates of the
+    generators [a, g], centrality through the certified lemma on being central modulo a normal subgroup, and stalling
+    by repeating the recursion.'

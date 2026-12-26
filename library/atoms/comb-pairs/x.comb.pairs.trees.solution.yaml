@@ -1,0 +1,67 @@
+id: x.comb.pairs.trees.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: The partner lives in the odd piece
+gist: Send each vertex to its neighbour in the odd piece, and show that this neighbour sends it back.
+body: |-
+  *The answer*
+
+  No, a tree has at most one perfect matching.
+
+  *The argument*
+
+  *Step 1.* If $T$ has a perfect matching $M$, then for every vertex $v$ exactly one component of $T-v$ is odd, and it contains the partner of $v$. In a component of $T-v$ that does not contain the partner of $v$ all vertices have their partners in the same component. So it is even. The number of vertices of $T$ is even, so $T-v$ has an odd number of vertices. So the component with the partner is odd.
+
+  *Step 2.* The condition is sufficient. For every vertex $v$ let $f(v)$ be the neighbour of $v$ in the odd component of $T-v$. There is exactly one such neighbour, because two of them would give a cycle in $T$. We show $f(f(v))=v$. Let $w=f(v)$. The number of vertices of $T$ is even, because $T-v$ has exactly one odd component. Remove the edge $vw$. Then $T$ falls into the odd component of $T-v$ that contains $w$ and the rest, which contains $v$. So the rest also has an odd number of vertices. It is connected, and it is the component of $T-w$ that contains $v$. So it is the odd component of $T-w$, and $f(w)=v$. Hence the edges $vf(v)$ form a perfect matching.
+
+  *Step 3.* There is at most one perfect matching. By the first step the partner of $v$ in any perfect matching is the neighbour of $v$ in the only odd component of $T-v$. $\blacksquare$
+
+  *Remarks*
+
+  There is a second reason for the third step. Lay two different perfect matchings over each other. By [[comb.matchings.exchange]] every component is a path or a cycle, and both matchings cover every vertex, so there would be a cycle in $T$. The condition of [[comb.matchings.tutte]] for the sets with one vertex says that no $T-v$ has more than one odd component. If the number of vertices is even, there is at least one. So for a tree with an even number of vertices it is enough to test the sets with one vertex.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.trees
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Without an edge a tree falls into two pieces, and each piece of T - v has one neighbour of v.
+- atom: comb.matchings.matching
+  capability: apply
+  reason: The number of vertices and the number of odd components are compared.
+relations:
+- relation: illuminates
+  target: comb.matchings.tutte
+  reason: For a tree with an even number of vertices it is enough to test its condition for single vertices.
+- relation: uses
+  target: comb.matchings.exchange
+  reason: It gives a second reason why there is at most one perfect matching.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $T$ has a perfect matching $M$, then for every vertex $v$ exactly one component of $T-v$ is odd, and
+    it contains the partner of $v$.
+  title: The condition is needed
+- id: s2
+  output: The condition is sufficient.
+  title: It is enough
+- id: s3
+  output: There is at most one perfect matching.
+  title: Only one
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Trees.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Trees.trees
+  scope: A finite tree has a perfect matching exactly if for every vertex v exactly one component of T-v has an
+    odd number of vertices, and it has at most one perfect matching. The three steps of the prose are followed;
+    that the odd component contains the partner of v is a separate lemma (partner_mem).

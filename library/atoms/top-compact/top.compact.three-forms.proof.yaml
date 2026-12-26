@@ -36,6 +36,13 @@ steps:
 - id: s3
   output: (c) implies (a).
   title: Then they are compact
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: If no subsequence converges, each point has a ball that contains $x_n$ for only finitely many $n$. Finitely
+    many of these balls cover $X$, so there would be only finitely many $n$.
+  distance: 2
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/CompactSpaces/ThreeForms.lean
   declaration: Arche.Lessons.CompactSpaces.ThreeForms.cycle

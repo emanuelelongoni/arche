@@ -1,0 +1,19 @@
+id: fld.equation.everywhere-reducible
+kind: statement
+cluster: fld-equation
+status: draft
+title: Why some irreducible polynomials factor modulo every prime
+gist: An irreducible integer polynomial of degree n can stay irreducible modulo a prime only if some symmetry moves
+  all n roots in one cycle.
+body: |-
+  Let $f\in\mathbb Z[x]$ have the leading coefficient $1$ and the degree $n\ge2$, and let $f$ be irreducible over $\mathbb Q$. If the group of $f$ over $\mathbb Q$ contains no element that moves the $n$ roots in one cycle of length $n$, then $f$ modulo $p$ is reducible for every prime $p$.
+
+  This applies to every irreducible quartic whose group has $12$ elements, and to every one whose group has $4$ elements and is not cyclic. For example $x^4+1$ and $x^4+8x+12$ factor modulo every prime.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.prime-shows-element
+  capability: read
+  reason: A prime shows an element of the group.

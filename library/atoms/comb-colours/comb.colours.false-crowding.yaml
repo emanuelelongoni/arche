@@ -1,0 +1,19 @@
+id: comb.colours.false-crowding
+kind: refuted-claim
+cluster: comb-colours
+status: draft
+title: Does crowding tell the number of colours?
+gist: It is claimed that in a graph that looks the same from every vertex the number of colours is the number of
+  vertices divided by the size of the largest set without edges, rounded up.
+body: Let $G$ be a finite graph with $n\ge1$ vertices such that for any two vertices $x$, $y$ some permutation of
+  the vertices carries edges to edges, pairs without an edge to such pairs, and $x$ to $y$. Let $a$ be the largest
+  number of vertices without an edge between them. Then $G$ can be coloured with $\lceil\frac na\rceil$ colours
+  such that neighbours have different colours.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: compare
+  reason: Its part (b) says that the number of colours cannot be smaller.

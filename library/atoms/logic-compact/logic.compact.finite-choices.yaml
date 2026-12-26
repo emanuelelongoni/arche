@@ -1,0 +1,28 @@
+id: logic.compact.finite-choices
+kind: statement
+cluster: logic-compact
+status: draft
+title: When finite pieces are enough
+gist: If each place has only finitely many possible values and each condition looks at finitely many places, all
+  conditions can be met as soon as any finitely many can.
+body: |-
+  Let $V$ be a set, and for each $v\in V$ let $F_v$ be a finite non-empty set. A *choice* is a map $f$ on $V$ with $f(v)\in F_v$ for all $v$. Let conditions on choices be given, such that for each condition there is a finite set $E\subseteq V$ so that the values $f(v)$ with $v\in E$ determine whether $f$ satisfies it.
+
+  If for any finitely many of the conditions there is a choice that satisfies them, there is a choice that satisfies all conditions.
+
+  *Why each $F_v$ is finite.* Let $V$ have one element $v$, let $F_v$ be $\mathbb N$, and let the conditions be $f(v)>0$, $f(v)>1$, $f(v)>2$ and so on. Any finitely many can be satisfied, and all together cannot.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.compactness
+  capability: read
+  reason: Sentences whose finite parts have models.
+relations:
+- relation: generalises
+  target: logic.models.colouring
+  reason: There the values are colours and each condition is an edge.
+- relation: generalises
+  target: comb.order.hall-infinite
+  reason: There the values are partners, and two people may not have the same one.

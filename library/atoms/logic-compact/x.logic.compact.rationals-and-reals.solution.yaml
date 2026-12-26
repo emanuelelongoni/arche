@@ -1,0 +1,65 @@
+id: x.logic.compact.rationals-and-reals.solution
+kind: solution
+cluster: logic-compact
+status: draft
+title: Vector spaces with one large size
+gist: Groups in which every number of equal parts can be formed in one way are vector spaces over the rational numbers,
+  and a large one is determined by its size.
+body: |-
+  *The answer*
+
+  (a) For example "for every $x$ there is $y$ with $y+y=x$".
+
+  *The argument*
+
+  *Step 1.* The sentence in (a) is true in $\mathbb Q$. It is false in $\mathbb Z$ for $x=1$.
+
+  *Step 2.* Let $T$ consist of the axioms of commutative groups, of "there is $x\ne0$", and for each $n\ge2$ of the sentence "for every $x$ there is exactly one $y$ with $y+\cdots+y=x$", with $n$ summands. Both $\mathbb Q$ and $\mathbb R$ are models. In a model one can multiply by $\frac mn$ in one way, and the model becomes a vector space over $\mathbb Q$. As it is not $0$, it is infinite.
+
+  *Step 3.* Part (b) holds. Let $V$ be a model of the size of $\mathbb R$, and let $B$ be a basis of the vector space, by [[grp.order.basis-exists]]. If $B$ were finite or countable, $V$ would be countable, because each vector is given by finitely many elements of $B$ and rational coefficients. In general $V$ has at most the size of the set of the finite sequences of elements of $B\times\mathbb Q$. For infinite $B$ this is the size of $B$, by [[set.size.square]]. So $B$ has the size of $\mathbb R$. If $V'$ is another model of this size, there is a bijection between the bases, and it extends to an isomorphism. So any two models of the size of $\mathbb R$ are isomorphic. By [[logic.models.vaught]] $T$ is complete. A sentence that is true in $\mathbb Q$ is not refuted by $T$, so it follows from $T$, and it is true in $\mathbb R$. The same holds with $\mathbb Q$ and $\mathbb R$ exchanged.
+
+  *Step 4.* Part (c) holds. A sentence that is true in $\mathbb Q$ follows from $T$, so by [[logic.models.compactness]] from finitely many sentences of $T$. In the cyclic group of order $p$ every $x$ is $n$ times exactly one $y$, if $p$ does not divide $n$. So these finitely many sentences are true if $p$ is large. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.compact.rationals-and-reals
+requires:
+- atom: logic.models.vaught
+  capability: apply
+  reason: The theory is complete.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: A basis.
+- atom: set.size.square
+  capability: apply
+  reason: Counting the vectors of a space.
+- atom: logic.models.compactness
+  capability: apply
+  reason: A sentence that follows from T follows from finitely many sentences.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sentence in (a) is true in $\mathbb Q$.
+  title: Halves
+- id: s2
+  output: Let $T$ consist of the axioms of commutative groups, of "there is $x\ne0$", and for each $n\ge2$ of the
+    sentence "for every $x$ there is exactly one $y$ with $y+\cdots+y=x$", with $n$ summands.
+  title: A list of axioms
+- id: s3
+  output: Part (b) holds.
+  title: One model of the size of the line
+- id: s4
+  output: Part (c) holds.
+  title: Large primes
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/RationalsReals.lean
+  declaration: Arche.Lessons.Next.N8Compact.RationalsReals.rationals_and_reals
+  scope: Parts (a), (b) and (c) in the language with the symbols + and 0 only. The theory T is that of step 2; its
+    models become vector spaces over ℚ, bases of models of the size of ℝ have that size (by counting finite sequences
+    in B × ℚ), and Vaught's test from Mathlib gives completeness; (c) uses compactness. Part (c) is stated for every
+    commutative group of order p, for all primes p from some number on; such groups are the cyclic ones.

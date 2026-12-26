@@ -1,0 +1,27 @@
+id: x.top.turns.moore
+kind: problem
+cluster: top-turns
+status: draft
+title: Walks with a clock that runs on
+gist: If each loop may last as long as it likes, joining is associative and has a neutral element without any deformation,
+  but no walk except the empty one can be undone.
+body: |-
+  Let $b$ be a point of a space $X$. A *walk* at $b$ is a pair $(r,\alpha)$ of a real number $r\ge0$ and a continuous map $\alpha:[0,r]\to X$ with $\alpha(0)=\alpha(r)=b$. The product $(r,\alpha)(q,\beta)$ is the walk $(r+q,\gamma)$ with $\gamma(s)=\alpha(s)$ for $s\le r$ and $\gamma(s)=\beta(s-r)$ for $s\ge r$.
+
+  (a) Show that this product is associative and that there is a walk $\varepsilon$ with $\varepsilon w=w=w\varepsilon$ for all walks $w$. Here equal means equal, not homotopic.
+
+  (b) For which walks $w$ is there a walk $v$ with $wv=\varepsilon$?
+
+  (c) Let $\Phi(r,\alpha)$ be the class in $\pi_1(X,b)$ of the loop $s\mapsto\alpha(rs)$ on $[0,1]$. Show that $\Phi(wv)=\Phi(w)\Phi(v)$ and that every element of $\pi_1(X,b)$ is some $\Phi(w)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Loops, their products and their classes.
+exercises:
+- atom: top.loops.group-laws
+  capability: apply
+cue: hinted

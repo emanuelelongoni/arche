@@ -30,13 +30,125 @@ theorem eigen (A : GL (Fin 2) F) (v : Fin 2 → F) (h : v ≠ 0) :
   · rintro ⟨t, ht, he⟩
     exact ⟨Units.mk0 t ht, he.symm⟩
 
-#check quadratic_eq_zero_iff
-#check discrim
-#check Module.End.hasEigenvalue_iff_isRoot_charpoly
-#check Matrix.hasEigenvalue_iff_isRoot_charpoly
-#check Projectivization.independent_mk_iff_LinearIndependent
-#check LinearIndependent.span_eq_top_of_card_eq_finrank
-#check Module.End.HasEigenvalue.exists_hasEigenvector
-#check Matrix.charpoly_toLin'
-#check Module.End.HasEigenvector.apply_eq_smul
-#check LinearIndependent.pair
+
+def Delta (A : GL (Fin 2) F) : F :=
+  (A 0 0 + A 1 1)^2 - 4*(A 0 0*A 1 1 - A 0 1*A 1 0)
+
+private lemma atMost {X : Type*} [Nonempty X] {f : X → Prop}
+    (h : Two f ∨ OneOnly f ∨ ∀ x, ¬ f x) : AtMostTwo f := by
+  rcases h with ⟨x,y,_,h⟩|⟨x,_,h⟩|h
+  · exact ⟨x,y,fun z => (h z).mp⟩
+  · exact ⟨x,x,fun z hz => Or.inl (h z hz)⟩
+  · obtain ⟨x⟩ := ‹Nonempty X›
+    exact ⟨x,x,fun z hz => (h z hz).elim⟩
+
+private theorem quadBound (A : GL (Fin 2) F) (hg : mk A ≠ 1) : AtMostTwo (Fix A) := by
+  by_cases hc : A 1 0 = 0
+  · by_cases hd : A 1 1 = A 0 0
+    · have hb : A 0 1 ≠ 0 := by
+        intro hb
+        apply hg
+        apply eq_one_of_fix ((fix_infty A).mpr hc)
+        · exact (coord A 0).mpr (by simp [hc, hd, hb])
+        · exact (coord A 1).mpr (by simp [hc, hd, hb])
+      refine ⟨∞,∞,?_⟩
+      intro z
+      induction z using OnePoint.rec with
+      | infty => simp
+      | coe z => simp [coord, hc, hd, hb]
+    · refine ⟨∞,↑(A 0 1 / (A 1 1 - A 0 0)),?_⟩
+      intro z
+      induction z using OnePoint.rec with
+      | infty => simp
+      | coe z =>
+        intro hz
+        right
+        rw [coe_eq_coe, eq_div_iff (sub_ne_zero.mpr hd), mul_comm]
+        simpa [hc, sub_eq_zero] using (coord A z).mp hz
+  · by_cases hx : ∃ x : F, Fix A x
+    · obtain ⟨x,hx⟩ := hx
+      refine ⟨↑x,↑((A 0 0 - A 1 1)/A 1 0 - x),?_⟩
+      intro z
+      induction z using OnePoint.rec with
+      | infty => simp [Fix, fix_infty, hc]
+      | coe z =>
+        intro hz
+        by_cases he : z = x
+        · exact Or.inl (by rw [he])
+        right
+        rw [coe_eq_coe, eq_sub_iff_add_eq, eq_div_iff hc]
+        apply sub_eq_zero.mp
+        apply (mul_eq_zero.mp (show (z-x)*((z+x)*A 1 0 - (A 0 0 - A 1 1)) = 0 by
+          linear_combination (coord A z).mp hz - (coord A x).mp hx)).resolve_left
+        exact sub_ne_zero.mpr he
+    · refine ⟨∞,∞,?_⟩
+      intro z
+      induction z using OnePoint.rec with
+      | infty => simp
+      | coe z => exact fun hz => (hx ⟨z,hz⟩).elim
+
+theorem quadratic (A : GL (Fin 2) F) :
+    (∀ z : F, Fix A z ↔ A 1 0*z^2 + (A 1 1 - A 0 0)*z - A 0 1 = 0) ∧
+    (Fix A ∞ ↔ A 1 0 = 0) ∧
+    Delta A = (A 1 1 - A 0 0)^2 + 4*A 0 1*A 1 0 ∧
+    (mk A ≠ 1 → AtMostTwo (Fix A) ∧ ((2:F) ≠ 0 →
+      (IsSquare (Delta A) → Delta A ≠ 0 → Two (Fix A)) ∧
+      (Delta A = 0 → OneOnly (Fix A)) ∧
+      (¬ IsSquare (Delta A) → ∀ x, ¬ Fix A x))) := by
+  have hd : Delta A = (A 1 1 - A 0 0)^2 + 4*A 0 1*A 1 0 := by unfold Delta; ring
+  refine ⟨coord A, fix_infty A, hd, fun hg => ⟨quadBound A hg, fun ht => ?_⟩⟩
+  have : NeZero (2:F) := ⟨ht⟩
+  by_cases hc : A 1 0 = 0
+  · simp only [hc, mul_zero, add_zero] at hd
+    have sq : IsSquare (Delta A) := ⟨_, hd.trans (pow_two _)⟩
+    refine ⟨fun _ hn => ?_, fun hz => ?_, fun h => (h sq).elim⟩
+    · have ne : A 1 1 - A 0 0 ≠ 0 := fun h => hn (by rw [hd,h]; simp)
+      refine ⟨∞, ↑(A 0 1 / (A 1 1 - A 0 0)), infty_ne_coe _, ?_⟩
+      intro z
+      induction z using OnePoint.rec with
+      | infty => simp [Fix, fix_infty, hc]
+      | coe z =>
+        simp [coord, hc, sub_eq_zero, eq_div_iff ne, mul_comm]
+    · have h : A 1 1 - A 0 0 = 0 := sq_eq_zero_iff.mp (hd.symm.trans hz)
+      refine ⟨∞,(fix_infty A).mpr hc,?_⟩
+      intro z
+      induction z using OnePoint.rec with
+      | infty => simp
+      | coe z =>
+        intro he
+        apply False.elim
+        apply hg
+        have hb := (coord A z).mp he
+        simp [hc,h] at hb
+        apply eq_one_of_fix ((fix_infty A).mpr hc)
+        · exact (coord A 0).mpr (by simp [hc,h,hb])
+        · exact (coord A 1).mpr (by simp [hc,h,hb])
+  · have roots (s : F) (hs : Delta A = s*s) (x : OnePoint F) :
+        Fix A x ↔ x = ↑((-(A 1 1 - A 0 0) + s)/(2*A 1 0)) ∨
+          x = ↑((-(A 1 1 - A 0 0) - s)/(2*A 1 0)) := by
+      induction x using OnePoint.rec with
+      | infty => simp [Fix,fix_infty,hc]
+      | coe x =>
+        have hh : discrim (A 1 0) (A 1 1 - A 0 0) (-A 0 1) = s*s := by
+          rw [← hs,hd]; unfold discrim; ring
+        simpa only [coord, coe_eq_coe, pow_two, sub_eq_add_neg] using
+          (quadratic_eq_zero_iff hc hh x)
+    refine ⟨?_, ?_, ?_⟩
+    · rintro ⟨s,hs⟩ hn
+      refine ⟨_,_,?_,roots s hs⟩
+      intro he
+      have e := (div_left_inj' (mul_ne_zero ht hc)).mp (coe_eq_coe.mp he)
+      have hz : 2*s = 0 := by linear_combination e
+      exact hn (by rw [hs,(mul_eq_zero.mp hz).resolve_left ht,zero_mul])
+    · intro hz
+      have r := roots 0 (by simp [hz])
+      simp only [add_zero,sub_zero,or_self] at r
+      exact ⟨_, (r _).mpr rfl,fun x => (r x).mp⟩
+    · intro hn x hx
+      induction x using OnePoint.rec with
+      | infty => exact hc ((fix_infty A).mp hx)
+      | coe x =>
+        apply hn
+        refine ⟨2*A 1 0*x + (A 1 1 - A 0 0), ?_⟩
+        rw [hd]
+        linear_combination -4*A 1 0 * (coord A x).mp hx

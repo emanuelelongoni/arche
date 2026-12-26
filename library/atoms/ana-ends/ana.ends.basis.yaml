@@ -1,0 +1,26 @@
+id: ana.ends.basis
+kind: statement
+cluster: ana-ends
+status: draft
+title: Every shape is a mixture of tones
+gist: The eigenfunctions are an orthonormal basis, and the series of an admissible function converges evenly.
+body: |-
+  Let $L$, $w$ and a condition at each end be as in [[ana.ends.problem]], and let $u_1,u_2,\ldots$ be the real eigenfunctions of [[ana.ends.tones]], each multiplied by a number such that $\int_a^bwu_n^2\,dx=1$. For a measurable $f:[a,b]\to\mathbb C$ with $\int_a^bw|f|^2\,dx<\infty$ let $c_n=\int_a^bwfu_n\,dx$.
+
+  (a) The functions $u_n$ form an orthonormal basis of the space of all such $f$, with the inner product $\int_a^bwf\bar g\,dx$. So $\int_a^bw|f-\sum_{n\le N}c_nu_n|^2dx\to0$ for $N\to\infty$, and $\int_a^bw|f|^2dx=\sum_n|c_n|^2$.
+
+  (b) If $f$ is admissible, then $f(x)=\sum_nc_nu_n(x)$ for every $x\in[a,b]$. The series converges absolutely, and uniformly on $[a,b]$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know the equation and its conditions at the ends.
+- atom: ana.ends.tones
+  capability: read
+  reason: Know the eigenfunctions.
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal bases.

@@ -1,0 +1,65 @@
+id: ana.ends.trace.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: A kernel that is never negative on the diagonal
+gist: Take away finitely many tones. What is left pushes back at every place, so the series on the diagonal is bounded.
+body: |-
+  *The argument*
+
+  By [[ana.ends.tones]] only finitely many $\lambda_n$ are negative. Let $N$ be so large that $\lambda_n>0$ for $n>N$, and let $G_N(x,s)=G(x,s)-\sum_{n\le N}\frac{u_n(x)u_n(s)}{\lambda_n}$.
+
+  *Step 1.* We have $G_N(x,x)\ge0$ for all $x$. Let $\varphi$ be real and continuous on $[a,b]$ and $c_n=\int_a^bw\varphi u_n$. Let $v(x)=\int_a^bG(x,s)w(s)\varphi(s)\,ds$. It is admissible with $Lv=w\varphi$, and by [[ana.ends.identity]] (b) $\lambda_n\int wvu_n=\int v\,Lu_n=\int u_n\,Lv=c_n$. So by [[ana.ends.basis]] (a) $\int wv\varphi=\sum_n\frac{c_n^2}{\lambda_n}$, and
+  $$\int_a^b\int_a^bG_N(x,s)\,w(x)\varphi(x)\,w(s)\varphi(s)\,ds\,dx=\sum_{n>N}\frac{c_n^2}{\lambda_n}\ge0.$$
+  If $G_N(x_0,x_0)<0$ for some $x_0$, then $G_N<0$ on a small square around $(x_0,x_0)$, and a function $\varphi\ge0$, $\varphi\ne0$, that is $0$ outside the side of this square makes the double integral negative. This is a contradiction.
+
+  *Step 2.* For each $x$ the series $\sum_{n>N}\frac{u_n(x)^2}{\lambda_n}$ converges, and its sum is at most $C=\max_xG_N(x,x)$. This is the first step for all larger $N$.
+
+  *Step 3.* Part (a) holds. Fix $x$. By the inequality of Cauchy and Schwarz
+  $$\sum_{n>K}\frac{|u_n(x)u_n(s)|}{\lambda_n}\le\Bigl(\sum_{n>K}\frac{u_n(x)^2}{\lambda_n}\Bigr)^{1/2}\sqrt C\qquad(K\ge N).$$
+  So the series in (a) converges absolutely, and uniformly in $s$, to a continuous function of $s$. Its coefficients in the basis $(u_n)$ are $\frac{u_n(x)}{\lambda_n}$. The function $s\mapsto G(x,s)$ has the same coefficients, because $u_n(x)=\lambda_n\int_a^bG(x,s)w(s)u_n(s)\,ds$. So the two continuous functions are equal.
+
+  *Step 4.* Part (b) holds. Take $s=x$ in (a), multiply by $w$ and integrate. The terms with $n>N$ are not negative, so by [[ana.measure.monotone]] one may integrate term by term, and $\int_a^bwu_n^2=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.trace
+requires:
+- atom: ana.ends.trace
+  capability: read
+  reason: Know the claim.
+- atom: ana.ends.tones
+  capability: apply
+  reason: Only finitely many tones are negative.
+- atom: ana.ends.identity
+  capability: apply
+  reason: Move the operator to the other factor.
+- atom: ana.ends.basis
+  capability: apply
+  reason: Calculate with coefficients.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Integrate the series term by term.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $G_N(x,x)\ge0$ for all $x$.
+  title: No negative values on the diagonal
+- id: s2
+  output: For each $x$ the series $\sum_{n>N}\frac{u_n(x)^2}{\lambda_n}$ converges, and its sum is at most $C=\max_xG_N(x,x)$.
+  title: The series on the diagonal
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The series for the kernel
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Integrate the diagonal
+  after:
+  - s3

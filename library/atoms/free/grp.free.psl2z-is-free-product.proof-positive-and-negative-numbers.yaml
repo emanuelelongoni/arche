@@ -38,7 +38,7 @@ body: |-
   Now let $w$ be a non-empty reduced sequence of $C_2 \ast C_3$. Its terms are $s$ and $u^{\pm 1}$, alternately, and $f(w)$ is the product of the corresponding elements $\overline{S}$ and $\overline{U}^{\pm 1}$, which are non-identity elements taken alternately from $K$ and $H$. So $f(w) \ne e$. The kernel of $f$ is trivial, $f$ is injective, and with the previous paragraph $f$ is an isomorphism. The last sentence of statement 3 is statement 4 of [[grp.free.free-product-normal-form]] carried over by $f$. $\blacksquare$
 
 
-  Note which group is which. The powers of $\overline{U}$ send positive numbers to negative ones, but they do not send all negative numbers to positive ones: $\overline{U} \cdot z = -1/(z+1)$ is negative for $-1 < z < 0$. So $\overline{U}$ has to play the part of $H$, whose elements are only asked to move $B$. The sets $A$ and $B$ fill $\Omega$, so no point is left over for the form with a point, and the hypothesis on three elements is what makes the lemma apply.
+  Note which group is which. The two non-identity powers of $\overline{U}$ send positive numbers to negative ones, but they do not send all negative numbers to positive ones: $\overline{U} \cdot z = -1/(z+1)$ is negative for $-1 < z < 0$. So $\overline{U}$ has to play the part of $H$, whose elements are only asked to move $B$. The sets $A$ and $B$ fill $\Omega$, so no point is left over for the form with a point, and the hypothesis on three elements is what makes the lemma apply.
 source:
   path: lessons/groups/free/12-ping-pong.md
   first: 402
@@ -92,3 +92,8 @@ requires:
 - atom: grp.free.free-product-reduced-sequence-universal-property
   capability: apply
   reason: Extend the factor maps and identify the induced map to the generated group.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePingPong1/Signs.lean
+  declaration: Arche.Lessons.Astra.FreePingPong1.Signs.certificate
+  scope: Orders, generation by Mathlib’s Euclidean reduction, and the prescribed isomorphism by positive and negative
+    irrationals. Includes unique alternating words and the common nonidentity power upstairs.

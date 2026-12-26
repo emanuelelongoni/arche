@@ -130,7 +130,7 @@ Try it with the swing, with $h = \frac{1}{10}$ and all numbers rounded to whole 
 
 The second program of the beginning used a step that looks the same from both ends. It is called *leapfrog*: half a push, a drift, and half a push.
 
-$$\begin{gathered} p' = p + \tfrac h2b(q), \qquad q_1 = q + h\,a(p'), \\ p_1 = p' + \tfrac h2b(q_1) . \end{gathered}$$
+$$\begin{gathered} \tilde p = p + \tfrac h2b(q), \qquad q_1 = q + h\,a(\tilde p), \\ p_1 = \tilde p + \tfrac h2b(q_1) . \end{gathered}$$
 
 It is made of shears, so all we have said is true of it. And there is something new: the step with $-h$ [undoes the step with $h$][^palindrome]. The true motion has this property too. It has a surprising consequence for the error.
 

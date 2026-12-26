@@ -21,7 +21,7 @@ body: |-
 
   *Remarks*
 
-  The number of steps is $\frac{t_k}h$, and so one power of $h$ is lost between the error of one step and the error at the end. The term $\frac\rho h$ grows if $h$ becomes smaller. So with rounding there is a best size of the step.
+  The number of steps is $\frac{t_k}h$, and so one power of $h$ is lost between the error of one step and the error at the end. The term $\frac\rho h$ grows if $h$ becomes smaller. So for $C,p,\rho>0$ this bound is smallest for some size of the step, and smaller steps make it worse again. The error itself can behave better than the bound.
 source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
@@ -50,3 +50,8 @@ hypotheses:
 - hypothesis: L is positive
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaStepsComputation1/OneStep.lean
+  declaration: Arche.Lessons.Astra.AnaStepsComputation1.OneStep.certificate
+  scope: All k up to N, real orders, arbitrary positive h and real normed spaces, hence complex spaces by restriction
+    of scalars.

@@ -448,7 +448,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Afterwards the reader can* count necklaces of any length with Euler's function
    - *Afterwards the reader can* count bracelets, and say where the parity of the length enters
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The formula is applied, not proved.
-   - *Leads to* [What is a species?](combinatorics.md#generating): A species gives every finite set its structures of one kind, for example all trees on it. For each permutation one counts the structures that it leaves unchanged. From these numbers one series gives both counts, with labels and without.
+   - *Leads to* [How many shapes are left when the names are taken away?](combinatorics.md#generating): On ten named points there are $100\,000\,000$ trees, and without names only $106$ shapes are left. Dividing by $10!$ does not give this number. What does it count, and how does one find the shapes?
 3. **How many conjugates has a subgroup or an element?** **Exists:** `dev.grp.actions.orbit-counting.conjugates`. 5 atoms.
    - *Answer:* As many as the cosets of what leaves it alone: the centraliser for an element, the normaliser for a subgroup. Hence the conjugates of a proper subgroup are too few to fill a finite group.
    - *Opening:* A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them? For the rotations of space, those about one axis do.

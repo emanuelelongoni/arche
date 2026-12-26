@@ -41,8 +41,7 @@ readings:
     question: Has a map of the circle one angle, although each point moves by a different amount?
     role: spine
     answer: >-
-      Yes, if it is a homeomorphism that keeps the orientation. Choose a lift, a function on the line that describes the map. In the long run all points move forward at the same average speed, because no point can overtake another. Another lift changes this speed by a whole number. The speed is rational exactly if some orbit closes, and it changes
-      continuously with the map. A conjugacy that keeps the orientation keeps it modulo one, and one that reverses the orientation changes its sign.
+      Yes, if it is a homeomorphism that keeps the orientation. Choose a lift, a function on the line that describes the map. In the long run all points have the same average step, counted with its sign, because no point can overtake another. Another lift changes this number by a whole number. It is rational exactly if some orbit closes. It changes continuously with the lift, and modulo one it changes continuously with the map of the circle. A conjugacy that keeps the orientation keeps it modulo one, and one that reverses the orientation changes its sign.
     opening: >-
       A homeomorphism of the circle that keeps the orientation is given by an increasing function $F$ on the line with $F(x+1)=F(x)+1$. You do not know $F$. Somebody has repeated it five times, begun at $0$, and measured the way: $0.41$, $0.77$, $1.18$, $1.62$, $2.02$. The steps have the lengths $0.41$, $0.36$, $0.41$, $0.44$, $0.40$. Another starting point may give other steps. What can you say about the average
       step of that other point after a million repetitions?
@@ -50,7 +49,7 @@ readings:
       - define the rotation number by a lift and prove that it exists and does not depend on the point
       - bound the rotation number from a few points of one orbit
       - prove that it is rational exactly if there is a periodic point
-      - show that two rotations are the same up to names only if their angles are equal or opposite
+      - show that two rotations are the same up to names only if their angles are equal or opposite modulo one
     needs:
       first-orbits/same-motion: What it means that two systems are conjugate.
       continuity/why-no-value-skipped: The intermediate value theorem.
@@ -93,7 +92,7 @@ readings:
       refutes: [top.circle.false-factor]
     leads:
       circle/when-there-change-coordinates: When does the renaming join no points?
-      symbols/how-complicated-must-sequence: Write down on which side of a mark an orbit of a rotation is at each moment. Which sequences of two letters arise?
+      symbols/how-complicated-must-sequence: Rotate by an irrational $\alpha$ with $0<\alpha<1$. At each moment write $1$ if the point is in the arc $[1-\alpha,1)$ and $0$ if it is not. Which sequences of two letters arise?
     note: >-
       The wrong turn is that the same rotation number makes two maps the same. For a rational number the map with one gate breaks it, and for an irrational one the next page does. The order for the opening is the one of the numbers $n(\sqrt2-1)$ modulo $1$. The proof of the theorem of Poincaré has one idea: name the point
       $F^n(0)+m$ by $n\alpha+m$. The names are increasing and dense, so all other points get their names by squeezing. Draw both lines, one above the other. For a map with a finite order the names come from an average instead. There is no single argument for both, so do not promise one. Part (c) of the theorem tells what is left open. Close with
@@ -134,8 +133,7 @@ readings:
     answer: >-
       Because a crossing survives small changes. If some points are ahead after $q$ steps and others behind, compared with $p$ whole turns, this stays so for all near maps, and it holds the average speed at $\frac pq$. A cycle with a multiplier between $0$ and $1$ gives such a crossing. In the family $x+a+\frac b{2\pi}\sin2\pi x$ with $0<b\le1$ every rational rotation number belongs to a whole interval of values $a$, and every irrational one to a single value.
     opening: >-
-      Two clocks that influence each other may tick at slightly different rates. Take the map $x\mapsto x+a+\frac b{2\pi}\sin2\pi x$ with $b=0.8$ and compute the average step after many repetitions. For $a=0.49$ it is $0.5$, for $a=0.50$ it is $0.5$, and for $a=0.51$ it is $0.5$ again. For $a=0.53$ it is about $0.519$.
-      Why does it not move at first?
+      Two clocks that influence each other may tick at slightly different rates. Take the map $x\mapsto x+a+\frac b{2\pi}\sin2\pi x$ with $b=0.8$ begin at $0$ and compute the average step after $100000$ repetitions. For $a=0.49$, $a=0.50$ and $a=0.51$ it is $0.500$, rounded to three places, and for $a=0.53$ it is $0.519$. For the first three values the limit is even exactly $\frac12$. Why does it not move at first?
     able:
       - show that a rational rotation number survives small changes if the graph of an iterate crosses the shifted diagonal
       - prove that in this family each irrational rotation number belongs to one parameter only
@@ -174,7 +172,7 @@ readings:
       proofs: [top.circle-maps.degree.proof]
       refutes: [top.circle-maps.false-degree]
     leads:
-      hyperbolic-dyn/why-chaos-survive-small-changes: If a map is close to doubling and its derivative is close to $2$ everywhere, it is doubling with other names. Hyperbolic maps of a torus have the same property. Closeness of the values alone is not enough.
+      hyperbolic-dyn/why-chaos-survive-small-changes: If a map is close to doubling and its derivative is close to $2$ everywhere, it is doubling with other names. Hyperbolic automorphisms of a torus, which are invertible, have the same property. Closeness of the values alone is not enough.
       degree/how-often-map-cover-sphere: The number $d$ is the degree of the map. What takes its place in higher dimensions?
     note: >-
       The wrong turn is that irregular maps need irregular counting. The limit $\lim\frac{F^n(x)}{d^n}$ should remind the reader of the rotation number, $\lim\frac{F^n(x)}n$. There one divides by the time and gets one number for all points, and here one divides by $d^n$ and gets a name for each. Each step makes a new bounded error, and the one of step $n+1$ is divided by $d^{n+1}$. For $d=3$ and $F(x)=3x$ the circle map of $x+\frac12$ is a renaming too, so uniqueness needs the exact equation on the line. That expansion matters is shown by a map that agrees with doubling except near $0$, where it stands still on a short interval: it has infinitely many fixed points.

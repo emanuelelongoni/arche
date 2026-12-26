@@ -22,17 +22,17 @@ source:
   last: 341
 cited_uses:
 - atom: grp.cosets.normal-intersection-and-product
-  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
-    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]], [[grp.products.product-commutative-associative]],
+    [[grp.products.factors-in-product]].'
 - atom: grp.products.factors-in-product
-  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
-    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]], [[grp.products.product-commutative-associative]],
+    [[grp.products.factors-in-product]].'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
-    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]], [[grp.products.product-commutative-associative]],
+    [[grp.products.factors-in-product]].'
 - atom: grp.products.product-commutative-associative
-  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
-    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]], [[grp.products.product-commutative-associative]],
+    [[grp.products.factors-in-product]].'
 proves: grp.products.internal-product-of-many
 scope_review: reconciled
 references:
@@ -65,3 +65,8 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Identify coordinate subgroups as kernels of maps which erase their own coordinate.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsInternalDirectProduct1/Many.lean
+  declaration: Arche.Lessons.Astra.ProductsInternalDirectProduct1.Many.induction_on_factors
+  scope: Both parts for all finite families. Identifies ordered set products and joins, using the existing two-factor
+    induction, coordinate-kernel image and erasure lemmas to close the cycle and prove the external case.

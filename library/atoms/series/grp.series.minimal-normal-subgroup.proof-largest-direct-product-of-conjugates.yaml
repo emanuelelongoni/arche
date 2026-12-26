@@ -25,20 +25,20 @@ source:
   last: 347
 cited_uses:
 - atom: grp.cosets.normal-intersection-and-product
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
 - atom: grp.products.internal-product-of-many
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
 - atom: grp.series.direct-factors-and-normality
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
 - atom: grp.series.minimal-normal-subgroup-exists
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
 - atom: grp.series.minimal-normal-subgroups-commute
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
 proves: grp.series.minimal-normal-subgroup
 scope_review: reconciled
 references:
@@ -53,8 +53,7 @@ annotations:
   - '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
     [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
   packaging:
-  - Choice of an extremal object (a longest independent list), with a contradiction in Step 3. The move
-    is [[tech.maximal-direct-product-of-conjugates]].
+  - Choice of an extremal object (a longest independent list), with a contradiction in Step 3. The move is [[tech.maximal-direct-product-of-conjugates]].
 requires:
 - atom: grp.series.minimal-normal-subgroup-exists
   capability: apply
@@ -71,3 +70,8 @@ requires:
 - atom: grp.series.direct-factors-and-normality
   capability: apply
   reason: Show that any normal subgroup of the chosen direct factor is normal in N, so the factor is simple.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMinimalNormalSubgroups1/Orbit.lean
+  declaration: Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Orbit.conjugates
+  scope: Both parts for finite N in arbitrary G by the largest independent list of conjugates. The first conjugator
+    is identity and the choice of minimal normal subgroup of N is arbitrary.

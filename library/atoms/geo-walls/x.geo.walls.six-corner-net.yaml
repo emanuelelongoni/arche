@@ -1,0 +1,26 @@
+id: x.geo.walls.six-corner-net
+kind: problem
+cluster: geo-walls
+status: draft
+title: Six corners and nine edges
+gist: Find the facets of a solid from its net.
+body: A polytope of dimension $3$ has six vertices $a_1,a_2,a_3,b_1,b_2,b_3$ and nine edges. The $a_i$ are joined
+  with each other, the $b_i$ are joined with each other, and $a_i$ is joined with $b_i$ for $i=1,2,3$. Find the
+  vertex sets of its facets from this list alone.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.kalai
+  capability: read
+  reason: It says that the faces can be found from the net.
+- atom: geo.polytopes.euler
+  capability: apply
+  reason: It gives the number of the facets.
+exercises:
+- atom: geo.polytopes.kalai
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

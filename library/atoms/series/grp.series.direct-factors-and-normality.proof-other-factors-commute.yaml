@@ -36,15 +36,19 @@ annotations:
 requires:
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: Compare two factorizations to show that distinct factors meet trivially and read each element by
-    its unique coordinates.
+  reason: Compare two factorizations to show that distinct factors meet trivially and read each element by its unique
+    coordinates.
 - atom: grp.cosets.disjoint-normals-commute
   capability: apply
-  reason: Obtain elementwise commutation of disjoint normal factors and cancel all unrelated coordinates in
-    conjugation.
+  reason: Obtain elementwise commutation of disjoint normal factors and cancel all unrelated coordinates in conjugation.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Express centralising a factor as commuting with all elements of just that factor.
 - atom: grp.cosets.centre
   capability: interpret
   reason: Identify the centre of the product by imposing the centrality condition on every coordinate.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMinimalNormalSubgroups1/Factors.lean
+  declaration: Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Factors.other_factors_commute
+  scope: All four parts including coordinate formulas for conjugation and centralizers and the explicit multiplication
+    isomorphism for the product of centers.

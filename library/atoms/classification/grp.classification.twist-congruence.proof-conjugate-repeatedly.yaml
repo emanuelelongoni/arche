@@ -48,8 +48,7 @@ references:
 - grp.foundations.order-of-power
 annotations:
   uses_note:
-  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
-    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Part 1 by induction on $k$; parts 2 to 4 direct.
 requires:
@@ -67,5 +66,10 @@ requires:
   reason: Identify a generator for the units of the prime field and count the p-th roots as powers of it.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Rule out any nonidentity solution when the two orders are coprime and show the specified solutions
-    include every subgroup of order p.
+  reason: Rule out any nonidentity solution when the two orders are coprime and show the specified solutions include
+    every subgroup of order p.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders2pPqAndPSquared1/Repeat.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders2pPqAndPSquared1.Repeat.certificate
+  scope: All four parts by iterated conjugation, conjugate order and counting powers of a generator of the units,
+    including uniqueness and generation of the subgroup.

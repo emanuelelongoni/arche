@@ -1273,7 +1273,7 @@ Equations and integrals with a very large or a very small number in them, and eq
 ### What is the cheapest way to move a heap?
 
 1. **What do prices prove about the cheapest plan?** 2 atoms.
-   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities) · [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [What certifies that there is none?](linear.md#inequalities) · [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
    - *Missing, statement:* Kantorovich's duality: for a continuous cost on compact metric spaces the least cost of a plan is the greatest value of a pair of prices. The infinite form of the duality of linear programs.
 2. **How far apart are two heaps?** 0 atoms.
    - *Missing, statement:* On a compact metric space the least cost of transport, with the distance as cost, is a metric for the convergence of laws. It gives the space of probability measures a geometry.

@@ -90,7 +90,7 @@ theorem real_pieces (T : End ℝ V) (hd : finrank ℝ V = 10)
 /-- A decomposition of the kind in the question exists for each such operator. -/
 theorem exists_pieces (T : End ℝ V) (hd : finrank ℝ V = 10)
     (hz : (T ^ 2 + 1)^3 = 0) :
-    ∃ k (u : Fin (k+1) → V) (f : Fin (k+1) → ℝ[X]),
+    ∃ (k : ℕ) (u : Fin (k+1) → V) (f : Fin (k+1) → ℝ[X]),
       (DirectSum.IsInternal fun i => cyc T (u i)) ∧
       (∀ i, VectorMinimal T (u i) (f i)) ∧
       ∀ i, f i = p ∨ f i = p^2 ∨ f i = p^3 := by

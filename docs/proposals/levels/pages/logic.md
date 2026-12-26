@@ -432,7 +432,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
    - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): What a group is.
    - *Needs* [Can every order be made from rankings, and how many does it take?](#order-laws): Total orders.
    - *Helped by* [If any finitely many wishes can be granted, can all?](topology.md#compact): The same theorem on finite choices, there as a theorem on a compact space of attempts.
-   - *Leads to* [What prevents a matching?](combinatorics.md#matching-c): Infinitely many people find different partners as soon as any finitely many of them do, if each of them has only finitely many candidates.
+   - *Leads to* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c): Infinitely many people find different partners as soon as any finitely many of them do, if each of them has only finitely many candidates.
    - Joins: [What do the laws of a group already force?](groups.md#group-laws)
    - *For the writer:* The wrong turn is to order a part first, looking only at products and conjugates inside the part, and then to go on. In commutative groups without elements of finite order this works, and the reader should try it there first. In the triples of logic.compact.false-extend an element outside the part takes a positive element to a negative one. So the test must allow conjugates by all elements of the group, and one asks for all signs at once. Define conjugates and finite order in the margin. The proof that teaches most is the last step for logic.compact.signs, where the wish "no product is 1" turns out to contain all laws of an order. The picture is the sheet, with an arrow b that the move a turns round. Close with x.logic.compact.commuting-powers.
 5. **Can sentences tell the size of a world?** 3 atoms.
@@ -461,7 +461,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
    - *Needs* [Can infinitely many structures vote on what is true?](#compactness): A sentence is true in the result exactly if a winning set of voters calls it true.
    - *Needs* [What do all algebraically closed fields have in common?](fields.md#transcendence): An algebraically closed field of characteristic 0 with the size of the line is the field of the complex numbers.
    - *Needs* [Is there a field where nothing is missing?](fields.md#adjoin): Every field has an algebraic closure.
-   - *Needs* [Which contains which?](fields.md#finite-fields): Finitely many algebraic elements over the field with p elements lie in a finite field.
+   - *Needs* [Which finite field lies in which?](fields.md#finite-fields): Finitely many algebraic elements over the field with p elements lie in a finite field.
    - *Needs* [Has a square more points than its side?](#sizes): There are as many sequences of zeros and ones, and as many sequences of natural numbers, as real numbers.
    - *Needs* [How are two injections turned into a bijection?](#sizes): Two injective maps, one each way, give a bijection.
    - *Needs* [What fits into a list?](#sizes): The polynomials over a finite field can be listed.

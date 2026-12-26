@@ -20,7 +20,7 @@ const BEYOND = {
   points: [...[...Array(42).keys()].map((i) => [0, i]), ...[...Array(61).keys()].map((i) => [1, i - 30])],
   walls: [[0, -1], [FAR, 0]],
   at: ([c, i]) => (c ? 0.76 + 0.24 * Math.tanh(i / 9) : 0.46 * (1 - 0.9 ** i)),
-  name: "0, 1, 2, … and a whole line after them",
+  name: "0, 1, 2, … and all the integers after them",
   open: true,
 };
 

@@ -181,3 +181,10 @@ def test_a_story_of_the_day_comes_with_what_it_computes(repo):
     tree = astra.Tree(head)
     assert "story:Wager" in tree.units() and tree.parts("story:Wager") == [f"{stories}/Wager.tsx"]
     assert tree.context("story:Wager") == ["web/components/days/Target.tsx", "web/lib/days/target.ts"]
+
+
+def test_a_guide_is_read_with_its_claims(repo):
+    guide = "library/guides/reading-a-proof"
+    tree = astra.Tree(commit(repo, {f"{guide}.md": "Read.\n", f"{guide}.mathematics.yaml": "- id: one\n"}))
+    assert [u for u in tree.units() if u.startswith("guide:")] == ["guide:reading-a-proof"]
+    assert tree.parts("guide:reading-a-proof") == [f"{guide}.md", f"{guide}.mathematics.yaml"]

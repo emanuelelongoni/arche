@@ -89,6 +89,22 @@ lemma onto : Function.Surjective f := by
   · exact ⟨_,image false⟩
   · exact ⟨_,image true⟩
 
+abbrev upstairs (i : Bool) := zpowers (if i then U else S)
+abbrev inclusionUp (i : Bool) : upstairs i →* Mat := (upstairs i).subtype
+
+lemma obstruction : ¬ Function.Injective (lift inclusionUp) := by
+  let a : upstairs false := ⟨S^2,pow_mem (mem_zpowers S) _⟩
+  let b : upstairs true := ⟨U^3,pow_mem (mem_zpowers U) _⟩
+  intro inj
+  have e : of (M := fun i => ↥(upstairs i)) (i := false) a = of (M := fun i => ↥(upstairs i)) (i := true) b := by
+    apply inj
+    rw [lift_of,lift_of]
+    exact sqS.trans cubeU.symm
+  let r : ∀ i, upstairs i →* Mat := fun i => if i then 1 else inclusionUp i
+  have v := congrArg (lift r) e
+  rw [lift_of,lift_of] at v
+  exact (by decide : S^2 ≠ (1 : Mat)) v
+
 def Claim : Prop :=
   (S^2 = (-1 : Mat) ∧ U^3 = -1 ∧ orderOf S = 4 ∧ orderOf U = 6 ∧
     orderOf (bar S) = 2 ∧ orderOf (bar U) = 3) ∧
@@ -96,13 +112,13 @@ def Claim : Prop :=
     S⁻¹ * U = T ∧ S⁻¹ * U^2 = L ∧ Subgroup.closure ({bar S,bar U} : Set Proj) = ⊤) ∧
   (Function.Bijective f ∧ (∀ i, f (of (unitGen i)) = gen i) ∧
     ∀ x : Proj, ∃! w : Word Cy, f w.prod = x) ∧
-  (S^2 = U^3 ∧ S^2 ≠ (1 : Mat) ∧ S^2 ∈ zpowers S ⊓ zpowers U)
+  (S^2 = U^3 ∧ S^2 ≠ (1 : Mat) ∧ S^2 ∈ zpowers S ⊓ zpowers U) ∧ ¬ Function.Injective (lift inclusionUp)
 
 theorem conclude (inj : Function.Injective f) : Claim := by
   refine ⟨⟨sqS,cubeU,fourth,sixth,ordS,ordU⟩,
     ⟨SpecialLinearGroup.SL2Z_generators,generated,eqT,eqL,projGen⟩,
-    ⟨⟨inj,onto⟩,image,?_⟩,sqS.trans cubeU.symm,by decide,
-    pow_mem (mem_zpowers _) _,by rw [sqS,← cubeU]; exact pow_mem (mem_zpowers _) _⟩
+    ⟨⟨inj,onto⟩,image,?_⟩,⟨sqS.trans cubeU.symm,by decide,
+    pow_mem (mem_zpowers _) _,by rw [sqS,← cubeU]; exact pow_mem (mem_zpowers _) _⟩,obstruction⟩
   intro x
   let e := (Word.equiv (M := Cy)).symm.trans (Equiv.ofBijective f ⟨inj,onto⟩)
   exact ⟨e.symm x,e.apply_symm_apply x,fun w h => e.injective (h.trans (e.apply_symm_apply x).symm)⟩

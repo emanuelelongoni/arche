@@ -157,21 +157,19 @@ lemma sylow (i : Label) :
     (rotations i).range.Normal ∧ Nat.card (rotations i).range = 9 ∧
     Nonempty (K i ≃* (rotations i).range) ∧
     ∀ x : M i, orderOf x = 2 → ∀ v, x * rotations i v * x⁻¹ = rotations i (act i v) := by
-  let e := MonoidHom.ofInjective (rotations i) inl_injective
+  let e : K i ≃* (rotations i).range := MonoidHom.ofInjective inl_injective
   refine ⟨?_,(Nat.card_congr e.toEquiv).symm.trans (size i),⟨e⟩,?_⟩
   · rw [rotations,range_inl_eq_ker_rightHom]; infer_instance
   intro x hx v
   have t := ((invol_iff i _).mp hx).2
   rw [← inl_left_mul_inr_right x,t,mul_inv_rev]
   change _ = (inl (act i v) : M i)
-  rw [← atB,inl_aut,← map_inv,← map_inv]
-  let y : M i := inr b
-  have c : Commute (inl x.left : M i) (inl (action i b v)) := (Commute.all _ _).map _
-  rw [inl_aut] at c
-  rw [map_inv,map_inv]
+  have c : Commute (inl x.left : M i) (inl (act i v)) :=
+    (Commute.all _ _).map (rotations i)
   calc
-    _ = inl x.left * (y * inl v * y⁻¹) * (inl x.left)⁻¹ := by unfold y rotations; group
-    _ = _ := by rw [show inl x.left * (y * inl v * y⁻¹) = _ from c.eq,mul_assoc,mul_inv_cancel,mul_one]
+    _ = inl x.left * (inr b * inl v * inr b⁻¹) * (inl x.left)⁻¹ := by
+      unfold rotations; rw [map_inv]; group
+    _ = _ := by rw [← inl_aut,atB,c.eq,mul_assoc,mul_inv_cancel,mul_one]
 
 lemma detect (i : Label) :
     (∀ x : M i, x^9 = 1 → x^3 = 1) ↔ (data i).2.2 = true := by
@@ -206,12 +204,79 @@ theorem different (i j : Label) (e : M i ≃* M j) : i = j := by
   clear f e
   cases i <;> cases j <;> simp_all [data]
 
-#check MulEquiv.prodMultiplicative
-#check MulEquiv.multiplicativeProd
-#check AddEquiv.toMultiplicative
-#check MulEquiv.prodMultiplicative
-#check SemidirectProduct.congr
-#check AddEquiv.prodMultiplicative
-#check orderOf_ofAdd
-#check ZMod.addOrderOf_one
+open Arche.Drills.Items.TwentyEightGroups (dihedral_of_rules cyclic_comm order_two_p)
+
+def crt (m : ℕ) (h : m.Coprime 2) : C m × C 2 ≃* C (m*2) :=
+  ((MulEquiv.prodMultiplicative _ _).symm.trans
+    (AddEquiv.toMultiplicative (ZMod.chineseRemainder h).symm.toAddEquiv))
+
+lemma direct (i : Label) (h : act i = 1) : Nonempty (M i ≃* K i × C 2) := by
+  have t : action i = 1 := by
+    apply MonoidHom.ext
+    intro z
+    rcases two z with rfl|rfl
+    · exact map_one _
+    · exact (atB _).trans h
+  unfold M
+  rw [t]
+  exact ⟨mulEquivProd⟩
+
+lemma triangle : Nonempty (DihedralGroup 3 ≃* Equiv.Perm (Fin 3)) := by
+  have h : Nat.card (Equiv.Perm (Fin 3)) = 2*3 := by rw [Nat.card_perm,Nat.card_fin]; decide
+  rcases order_two_p Nat.prime_three (by decide) h with hc|⟨⟨he⟩⟩
+  · have e := cyclic_comm hc (Equiv.swap 0 1) (Equiv.swap 1 2)
+    exfalso; revert e; decide
+  exact ⟨he.symm⟩
+
+lemma dihedral {n : ℕ} [NeZero n] (φ : C 2 →* MulAut (C n))
+    (h : ∀ v, φ b v = v⁻¹) : Nonempty ((C n ⋊[φ] C 2) ≃* DihedralGroup n) := by
+  let a : C n := Multiplicative.ofAdd 1
+  apply dihedral_of_rules (a := inl a) (b := inr b)
+  · rw [Nat.card_congr equivProd,Nat.card_prod,card_C,card_C,mul_comm]
+  · rw [orderOf_injective _ inl_injective]
+    exact ZMod.addOrderOf_one _
+  · rintro ⟨k,hk⟩
+    have e := congrArg (rightHom : C n ⋊[φ] C 2 →* C 2) hk
+    rw [map_zpow,rightHom_inl,one_zpow,rightHom_inr] at e
+    exact (by decide : (1 : C 2) ≠ b) e
+  · rw [← map_pow,pow_C,map_one]
+  · rw [← map_inv,← inl_aut,h,map_inv]
+
+def flip3 : C 2 →* MulAut (C 3) :=
+  fromC 2 (MulEquiv.inv (C 3)) (by rw [sq]; apply MulEquiv.ext; decide)
+
+def mixedSplit : M mixed ≃* (C 3 ⋊[flip3] C 2) × C 3 where
+  toFun x := (⟨x.left.2,x.right⟩,x.left.1)
+  invFun y := ⟨(y.2,y.1.left),y.1.right⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' x y := by
+    obtain ⟨v,z⟩ := x
+    have e : action mixed z y.left = (y.left.1,flip3 z y.left.2) := by
+      rcases two z with rfl|rfl
+      · rw [map_one,map_one]; rfl
+      · rw [atB,flip3,fromC_gen]; rfl
+    simp only [mul_left,mul_right,e]
+    rfl
+
+theorem names :
+    Nonempty (M cyclic ≃* C 18) ∧ Nonempty (M abelian ≃* C 6 × C 3) ∧
+    Nonempty (M polygon ≃* DihedralGroup 9) ∧
+    Nonempty (M mixed ≃* Equiv.Perm (Fin 3) × C 3) ∧
+    (∀ v : Plane, act inverted v = v⁻¹) := by
+  obtain ⟨e⟩ := direct cyclic rfl
+  obtain ⟨f⟩ := direct abelian rfl
+  obtain ⟨d⟩ := dihedral flip3 (fun v => by rw [flip3,fromC_gen]; rfl)
+  obtain ⟨s⟩ := triangle
+  refine ⟨⟨e.trans (crt 9 (by decide))⟩,?_,?_,
+    ⟨mixedSplit.trans (MulEquiv.prodCongr (d.trans s) (MulEquiv.refl _))⟩,fun _ => rfl⟩
+  · exact ⟨f.trans (MulEquiv.prodAssoc.trans (MulEquiv.prodComm.trans
+      (MulEquiv.prodCongr (crt 3 (by decide)) (MulEquiv.refl _))))⟩
+  · exact dihedral (action polygon) (fun v => DFunLike.congr_fun (atB polygon) v)
+
+theorem certificate :
+    (type_of% names) ∧ (type_of% card) ∧ (type_of% values) ∧
+    (type_of% sylow) ∧ (type_of% sqAct) ∧ (type_of% different) :=
+  ⟨names,card,values,sylow,sqAct,different⟩
+
 end Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Models

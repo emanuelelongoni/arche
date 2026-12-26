@@ -66,13 +66,87 @@ theorem every (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q) (cg : Nat.card G = p^
   rcases order_p2q hp hq ne cg with l|l
   · have := normal_of_count l P
     refine ⟨.inl ⟨P,by assumption,cp⟩,?_⟩
-    rcases order_sq hp cp with ⟨a⟩|⟨a⟩
+    rcases order_sq hp cp with ⟨⟨a⟩⟩|⟨⟨a⟩⟩
     · exact .inl (transport e c a b)
     exact .inr (.inl (transport e c a b))
   · have := normal_of_count l Q
     refine ⟨.inr ⟨Q,by assumption,cq⟩,.inr (.inr ?_)⟩
     rw [mul_comm] at e
-    rcases order_sq hp cp with ⟨a⟩|⟨a⟩
+    rcases order_sq hp cp with ⟨⟨a⟩⟩|⟨⟨a⟩⟩
     · exact .inl (transport e c.symm b a)
     exact .inr (transport e c.symm b a)
 
+lemma holder (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
+    (cg : Nat.card G = p^2*q) (ca : Nat.card A = p^2) (f : A →* G)
+    (hf : Function.Injective f) : ∃ P : Sylow p G, Nonempty (A ≃* P) := by
+  have := Fact.mk hp
+  have := Nat.finite_of_card_ne_zero (cg.trans_ne (mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero))
+  let a := MonoidHom.ofInjective (f := f) hf
+  have c := (Nat.card_congr a.toEquiv).symm.trans ca
+  have isp : IsPGroup p f.range := IsPGroup.iff_card.mpr ⟨2,c⟩
+  have idx : f.range.index = q := by
+    apply Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos 2)
+    rw [←cg,←c,f.range.card_mul_index]
+  exact ⟨isp.toSylow (by rw [idx];exact fun h => ne ((Nat.prime_dvd_prime_iff_eq hp hq).mp h)),⟨a⟩⟩
+
+theorem different (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q) (cg : Nat.card G = p^2*q)
+    (a : C (p^2) →* G) (b : C p × C p →* G) (ha : Function.Injective a)
+    (hb : Function.Injective b) : False := by
+  have := Fact.mk hp
+  have := Nat.finite_of_card_ne_zero (cg.trans_ne (mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero))
+  obtain ⟨P,⟨f⟩⟩ := holder hp hq ne cg (card_C _) a ha
+  obtain ⟨Q,⟨g⟩⟩ := holder hp hq ne cg (by rw [Nat.card_prod,card_C,sq]) b hb
+  let e := (f.trans (Sylow.equiv P Q)).trans g.symm
+  let x : C (p^2) := Multiplicative.ofAdd 1
+  have pow : (e x)^p = 1 := Prod.ext (pow_C p _) (pow_C p _)
+  have dvd := orderOf_dvd_of_pow_eq_one pow
+  simp only [MulEquiv.orderOf_eq,x,orderOf_ofAdd_eq_addOrderOf,ZMod.addOrderOf_one] at dvd
+  exact (not_le_of_gt (show p < p^2 by nlinarith [hp.one_lt])) (Nat.le_of_dvd hp.pos dvd)
+
+theorem cross (hp : p.Prime) (hq : q.Prime) (ne : p ≠ q)
+    (ca : Nat.card A = p^2) (cb : Nat.card B = p^2)
+    (φ : C q →* MulAut A) (ψ : B →* MulAut (C q)) :
+    Nonempty ((A ⋊[φ] C q) ≃* (C q ⋊[ψ] B)) ↔
+      φ = 1 ∧ ψ = 1 ∧ Nonempty (A ≃* B) := by
+  have c : Nat.card (A ⋊[φ] C q) = p^2*q := by rw [SemidirectProduct.card,ca,card_C]
+  have c' : Nat.card (C q ⋊[ψ] B) = p^2*q := by rw [SemidirectProduct.card,cb,card_C,mul_comm]
+  constructor
+  · rintro ⟨f⟩
+    have na : ∃ N : Subgroup (A ⋊[φ] C q), N.Normal ∧ Nat.card N = p^2 :=
+      ⟨_,semidirectBaseNormal φ,(Nat.card_congr (MonoidHom.ofInjective
+        (inl_injective (φ := φ))).toEquiv).symm.trans ca⟩
+    have nb : ∃ N : Subgroup (C q ⋊[ψ] B), N.Normal ∧ Nat.card N = q :=
+      ⟨_,semidirectBaseNormal ψ,(Nat.card_congr (MonoidHom.ofInjective
+        (inl_injective (φ := ψ))).toEquiv).symm.trans (card_C _)⟩
+    have := Fact.mk hp
+    have := Nat.finite_of_card_ne_zero (c.trans_ne (mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero))
+    obtain ⟨P,⟨a⟩⟩ := holder hp hq ne c ca inl inl_injective
+    obtain ⟨Q,⟨b⟩⟩ := holder hp hq ne c cb (f.symm.toMonoidHom.comp inr)
+      (f.symm.injective.comp inr_injective)
+    exact ⟨Classical.byContradiction fun h => semidirect_not_comm h ((both_iff_comm hp hq ne c).mp
+      ⟨na,normal_transport f.symm nb⟩),
+      Classical.byContradiction fun h => semidirect_not_comm h ((both_iff_comm hp hq ne c').mp
+      ⟨normal_transport f na,nb⟩),⟨(a.trans (Sylow.equiv P Q)).trans b.symm⟩⟩
+  · rintro ⟨rfl,rfl,⟨e⟩⟩
+    exact ⟨((mulEquivProd.trans (e.prodCongr (MulEquiv.refl _))).trans
+      (MulEquiv.prodComm)).trans mulEquivProd.symm⟩
+
+theorem second (φ ψ : H →* MulAut (C q)) :
+    equivalentActions φ ψ ↔ ∃ b : MulAut H, ∀ h, ψ (b h) = φ h := by
+  constructor
+  · rintro ⟨a,b,e⟩
+    refine ⟨b,fun h => ?_⟩
+    rw [(Criterion.compat φ ψ a b).mpr e h]
+    apply (IsCyclic.mulAutMulEquiv (C q)).injective
+    rw [map_mul,map_mul,map_inv,mul_comm _ (IsCyclic.mulAutMulEquiv _ (φ h)),
+      mul_assoc,mul_inv_cancel,mul_one]
+  · rintro ⟨b,e⟩
+    exact ⟨1,b,fun h n => by rw [e]; rfl⟩
+
+theorem certificate :
+    (type_of% (@split)) ∧ (type_of% (@same)) ∧ (type_of% (@every)) ∧
+    (type_of% (@different)) ∧ (type_of% (@cross)) ∧ (type_of% (@Prime.certificate)) ∧
+    (type_of% (@second)) ∧ (type_of% (@Criterion.direct)) ∧ (type_of% (@two_lists)) :=
+  ⟨@split,@same,@every,@different,@cross,@Prime.certificate,@second,@Criterion.direct,@two_lists⟩
+
+end Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Scheme

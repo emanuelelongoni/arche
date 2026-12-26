@@ -70,7 +70,7 @@ theorem three_rests :
     arrival 4 = 45 ∧ arrival 6 = 75 := by
   have eq : {x ∈ Icc (0 : ℝ) 6 | ¬ ContinuousWithinAt arrival (Icc 0 6) x} = {1, 4} := by
     ext x
-    simp only [mem_setOf_eq, mem_insert_iff, mem_singleton_iff]
+    simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
     refine ⟨fun h => ?_, fun h => ⟨?_, jump x h⟩⟩
     · by_contra! e
       exact h.2 (away x e.1 e.2).continuousWithinAt

@@ -37,7 +37,9 @@ export default function Seventh({ post }: PostProps) {
   const [D, E, F] = [on(B, C, 1 / 3), on(C, A, 1 / 3), on(A, B, 1 / 3)];
   // Where the lines meet, as balance points of masses in the corners.
   const [X, Y, Z] = [mean(A, B, C, 1, 4, 2), mean(A, B, C, 2, 1, 4), mean(A, B, C, 4, 2, 1)];
+  // Too small for numbers, and no triangle at all.
   const flat = area(A, B, C) < 0.02 * box[0] * box[1];
+  const gone = area(A, B, C) < 1;
   const put = (i: number, p: P) => {
     const next = at.map((q, j): P => (j === i ? [Math.min(0.985, Math.max(0.015, p[0])), Math.min(0.97, Math.max(0.03, p[1]))] : q));
     setAt(next);
@@ -59,7 +61,7 @@ export default function Seventh({ post }: PostProps) {
       post={post}
       className={`${display.variable} ${text.variable}`}
       art={
-        <svg ref={svg} viewBox={`0 0 ${box[0]} ${box[1]}`} role="group" aria-label="A triangle with a line from each corner to a point one third along the opposite side. The lines leave a small black triangle in the middle." onPointerMove={drag} onPointerUp={() => setHeld(null)} onPointerCancel={() => setHeld(null)}>
+        <svg ref={svg} viewBox={`0 0 ${box[0]} ${box[1]}`} role="group" aria-label={gone ? "Three corners on one line." : "A triangle with a line from each corner to a point one third along the opposite side. The lines leave a small black triangle in the middle."} onPointerMove={drag} onPointerUp={() => setHeld(null)} onPointerCancel={() => setHeld(null)}>
           <path d={path(A, B, X)} fill="#0E638E" />
           <path d={path(B, C, Y)} fill="#D42A20" />
           <path d={path(C, A, Z)} fill="#FAC22B" />
@@ -88,7 +90,7 @@ export default function Seventh({ post }: PostProps) {
       }
     >
       <p className="stage__told" role="status">
-        {cut ? "Seven pieces of the same area. A dashed line ends in the middle of a side, so it halves its triangle. And the half that touches the black one has a side as long on the same line, and the same corner opposite." : ""}
+        {cut && gone ? "The three corners lie on one line. Move one of them off it to see the seven pieces." : cut ? "Seven pieces of the same area. A dashed line ends in the middle of a side, so it halves its triangle. And the half that touches the black one has a side as long on the same line, and the same corner opposite." : ""}
       </p>
       <div className="stage__acts">
         <button type="button" aria-pressed={cut} onClick={() => setCut(!cut)}>

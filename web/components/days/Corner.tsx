@@ -52,7 +52,7 @@ export function Corner() {
         ) : c.gap === 0 ? (
           <>No gap. The cards lie flat, and one can tile a whole floor in this way, but build no corner of a solid.</>
         ) : (
-          <>{-c.gap}° too much. The cards must go up and down like a saddle. With every corner like this one they never close to a ball.</>
+          <>{-c.gap}° too much: in the drawing, cards lie on top of each other. They must go up and down like a saddle. With every corner like this one they never close to a ball.</>
         )}
       </p>
     </figure>

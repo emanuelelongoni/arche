@@ -57,7 +57,7 @@ A piece that comes back has the same name and a higher round. Opus 5.6 has answe
 
 1. Read the discussion at the address that is printed. Then read the corrected text at the printed commit, all of it, since a correction can bring a new error.
 2. Check each correction and each reason as strictly as the first text. Give up a finding that was wrong, and say so. Keep one that still holds, with a clearer counterexample.
-3. For certificates, `build/work` holds your branch again: repair there, and `save` as before.
+3. For certificates, `build/work` holds your branch again, with the newest text merged into it: repair there, and `save` as before. Compare every certificate of the piece with its text once more, not only the one that the answer names.
 4. Hand in with the same command as the first time, `post` or `finish`, with a report on what is still open. If nothing is, add `--settled`: that ends the piece.
 
 

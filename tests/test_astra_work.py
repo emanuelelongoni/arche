@@ -175,6 +175,28 @@ def test_what_is_left_needs_a_reason_and_is_not_given_out_again(desk, github, tm
     assert "COne1: certify" in capsys.readouterr().out
 
 
+def test_a_certificate_comes_back_with_the_corrected_text(desk, github, tmp_path, monkeypatch, capsys):
+    w.main(["next", "certify"])
+    certificate(desk, "COne1", ["grp.a.p", "grp.b.p"])
+    run = w.run
+    monkeypatch.setattr(w, "run", lambda *a, **k: "ACCEPTED" if "lean_accept.py" in str(a[1]) else run(*a, **k))
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} certificates: COne1\n")
+    w.main(["finish", "COne1", "--report", str(report)])
+    (desk / "library/atoms/c/new.yaml").write_text("corrected\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "corrected")
+    git(desk, "push", "-q", "origin", f"HEAD:{w.board()[0]['start']}")
+    report.write_text("## Opus 5.6 answer: COne1\nThe statement has changed.\n")
+    w.main(["answer", "COne1", "--sha", "HEAD", "--report", str(report)])
+    capsys.readouterr()
+    w.main(["next", "certify"])
+    said = capsys.readouterr().out
+    assert "COne1: certify" in said and "Round 2" in said and "grp.a.p" in said
+    assert (desk / "build/work/library/atoms/c/new.yaml").exists()
+    assert (desk / "build/work" / w.FOLDER / "COne1/One.lean").exists()
+
+
 def test_a_review_is_recorded_and_kinds_take_turns(desk, github, tmp_path, capsys):
     w.main(["next"])
     w.main(["next"])

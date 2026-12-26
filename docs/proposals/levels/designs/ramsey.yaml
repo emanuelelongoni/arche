@@ -1,0 +1,212 @@
+title: How much disorder is possible?
+question: How wildly can one colour a large whole, if no part of it may be orderly?
+answer: >-
+  Not wildly enough. If all pairs, or all numbers, get finitely many colours, then a sufficiently large whole has an orderly part of any size one likes. The proofs repeat one step. They choose one thing, keep the many others that behave alike towards it, and go on among these. Three questions remain each time. Which order is forced? How large must the whole be? And what does the proof not tell? Often it gives a number that is far too large, a colour that one cannot choose, or a colouring that nobody has seen.
+belongs: >-
+  A reading belongs if it finds an orderly part in every colouring, or a colouring that avoids one. Colourings in which neighbours must differ have an inquiry of their own. Uncountable sets are treated with the ordinals, and the approach by motion and return belongs to dynamics.
+readings:
+  - id: why-must-six-people-contain
+    question: Why are there three friends or three strangers among any six people?
+    role: spine
+    answer: >-
+      One of them has five others around, so three of these stand in the same relation to this person, and these three decide. For larger groups one has to ask for $s$ friends or $t$ strangers, with two different numbers. Then the same step works again, and some number of people is always enough. For three and four it is nine, for four and four it is at most eighteen.
+    opening: >-
+      Mark six points and join every two of them by a red or a blue line, so that no triangle has only one colour. Try it for a minute. Then try it with five points. Two people either know each other or they do not, so your drawing is a party. What is different with six?
+    able:
+      - find a triangle of one colour among six points without trying all cases
+      - bound the number of people for $s$ friends or $t$ strangers from smaller cases
+      - show by one colouring that a number is not enough
+    needs:
+      counting-means/what-counting-twice-gives: Boxes and what must lie in them, and the sum of all degrees of a graph.
+      graph-means/when-same-graph: A graph, and the graph of all missing lines.
+    atoms: [comb.ramsey.six, comb.disorder.recursion, comb.ramsey.graphs, comb.disorder.nine]
+    shows:
+      proofs: [comb.ramsey.six.proof-by-one-point, comb.ramsey.six.proof-by-angles, comb.disorder.recursion.proof, comb.ramsey.graphs.proof, comb.disorder.nine.proof]
+      compares: [comb.ramsey.six.comparison]
+    leaves:
+      comb.ramsey.divides: Among any $n+1$ of the numbers from $1$ to $2n$ one divides another. Here one has to find the boxes.
+    leads:
+      ramsey/how-long-can-order-be-avoided: Eight people are not enough for three and four. How many people can avoid order in general?
+      ramsey/can-numbers-be-sorted-without-sums: What if there are three kinds of relations, or a hundred?
+      ramsey/what-happens-infinite-sets: And what if there are infinitely many people?
+    note: >-
+      Begin with the drawing. With five points the sides of a pentagon in red and its diagonals in blue avoid both triangles. The wrong turn is a guess and a proof that stops. If six are enough for three, perhaps eight are enough for four. But three tables with three friends each are nine people without four of a kind. So try the old proof for four. One person has many friends. Among these one needs three friends or four strangers, and this is a new question, because the two numbers differ. The heart is to accept it. Ask for $s$ friends or $t$ strangers from the beginning, and each step makes one of the two numbers smaller. The sum of two numbers $R(s-1,t)+R(s,t-1)$ is enough. If one adds from the diagonal up, these are the numbers of Pascal's triangle. Then the gift for three and four. The sum is $4+6=10$, and nine are enough, because nine people with exactly three friends each would give an odd sum of degrees. The circle with eight points and the differences $1$, $4$ and $7$ shows that eight are not enough. Say each time which half of the claim a colouring proves and which half an argument proves. The proof by angles comes after the first proof as a second look. It finds two triangles, and the first proof only one. The picture shows one point with five lines, three of them red. For practice find the two triangles in a drawing with six points. Close with comb.ramsey.divides as a problem.
+
+  - id: how-long-can-order-be-avoided
+    question: How many people can avoid a group of friends and a group of strangers?
+    role: spine
+    answer: >-
+      Exponentially many. With tables of equal size, the plan that comes to mind first, $(k-1)^2$ people avoid $k$ friends and $k$ strangers. This is not the best. If one counts all colourings and the bad ones among them, one sees that every number of people up to $2^{k/2}$ can avoid it. But the count shows no colouring.
+    opening: >-
+      Nobody wants ten friends or ten strangers in one group. Seat nine friends at each of nine tables, and let people at different tables be strangers. These are $81$ people, and it works. Can you add one more person? Can you find a plan for a hundred?
+    able:
+      - show that something exists by counting the bad cases
+      - test a colouring of a circle with the help of its symmetries
+      - say what such a count proves and what it leaves open
+    needs:
+      ramsey/why-must-six-people-contain: The numbers $R(s,t)$ and the bounds for three and four.
+      counting-means/how-many-choices: The number of ways to choose $k$ from $n$.
+    helps:
+      orders-first/how-wide-order: Its last problem finds a rising or a falling part in every sequence with more than $(k-1)^2$ terms.
+    atoms: [comb.ramsey.lower, comb.disorder.eighteen]
+    shows:
+      proofs: [comb.ramsey.lower.proof, comb.disorder.eighteen.proof]
+      refutes: [comb.disorder.false-tables]
+    leads:
+      chance-exists/what-average-guarantee: The mean number of bad groups is less than one, so some colouring has none. What else does a mean guarantee?
+    note: >-
+      The wrong turn is to believe in the tables. There is even a reason for it. If people stand in a row with different heights, and a pair is red if the later one is taller, then more than $(k-1)^2$ people always contain $k$ of one kind. The proof prolongs a chain at its last member. It breaks here because a friend of a friend can be a stranger. The pentagon already shows it, with five people in place of four. For four, seventeen people avoid what nine avoid at tables. Put them on a circle and call two of them friends if their distance is a square modulo $17$. Multiplication by $3$ exchanges friends and strangers, and with shifts and multiplications only three points have to be tested. Together with the page before, eighteen is the exact number. The heart is the count for a hundred people. There are $17\,310\,309\,456\,440$ groups of ten. A given group is of one kind in one of $2^{44}$ colourings, and $2^{44}$ is $17\,592\,186\,044\,416$. So the bad colourings do not use up all colourings. One exists, and we have not seen it. Do this as x.comb.disorder.hundred, and then the general theorem has the same proof with an estimate. For $101$ people the count says nothing, neither yes nor no. At the end draw a line of numbers with what is known for $R(k,k)$. It is $6$ and $18$ for three and four. For five it lies between $43$ and $46$. The lower bound was found by Exoo in 1989 and the upper bound by Angeltveit and McKay in 2024, both with computers, and it is only quoted. The writer should look this up again. The picture shows the seventeen points with the eight lines from one of them.
+
+  - id: can-numbers-be-sorted-without-sums
+    question: Can one sort the numbers into lists so that no list contains a sum of its own members?
+    role: spine
+    answer: >-
+      Not with finitely many lists. Put marks on a ruler and give each pair of marks the list of its distance. A triangle of one colour is then a sum in one list. The same idea finds nonzero solutions of $x^n+y^n=z^n$ in every finite field that is large enough for $n$. And the few small fields without a solution give good colourings.
+    opening: >-
+      Write the numbers $1,2,3,4,5$ into two lists. If $x$ and $y$ are in a list, $x+y$ must not be in the same list, and $x=y$ is allowed. So $1$ and $2$ are in different lists. Go on. How far do you get with two lists, and how far with three?
+    able:
+      - turn a question about sums into a question about triangles
+      - force a triangle of one colour for any number of colours
+      - decide for a small exponent in which finite fields Fermat's equation has a solution without zero
+    needs:
+      ramsey/why-must-six-people-contain: The proof by one point, for two colours.
+      fibres/equal-cosets: The cosets of a subgroup, and how many there are.
+    helps:
+      finite-fields/why-there-one-field-for: The fields with four, eight, nine and sixteen elements. A reader who knows only prime numbers can leave them out.
+      remainders/when-one-clock-forbids: There one looks for a modulus that forbids a solution, and Fermat's equation escapes all large primes.
+    atoms: [comb.disorder.many-colours, comb.ramsey.schur, comb.disorder.fields, comb.disorder.seventeen]
+    shows:
+      proofs: [comb.disorder.many-colours.proof, comb.ramsey.schur.proof-with-a-number, comb.disorder.fields.proof, comb.disorder.seventeen.proof]
+      examples: [comb.disorder.eg-cubes]
+    leads:
+      ramsey/which-patterns-survive-every-colouring: A list always contains two numbers and their sum. Must some list also contain three numbers with equal steps?
+      ramsey/can-all-sums-have-one-colour: Can one find infinitely many numbers with all their sums in one list?
+    note: >-
+      With two lists $1$ goes left, $2$ right, $4$ left, $3$ right, and $5$ has no place. With three lists one gets to $13$, for instance with $1,4,10,13$ and $2,3,11,12$ and the numbers from $5$ to $9$. The wrong turn is to look for a pattern in the best lists and to prove by cases that they end. This does not help for a hundred lists. The heart is to change the objects. Put marks at $0,1,\ldots,N$ on a ruler. The three distances between three marks are $x$, $y$ and $x+y$. So colour the pairs of marks, and ask for a triangle of one colour. For $c$ colours the proof by one point runs again. Many lines from one point have the same colour, and among their ends this colour occurs or is missing. This gives $3$, $6$, $17$ and $66$ points. Then the surprise. The colour need not be a list. In a finite field let it be the coset of the difference with respect to the $n$-th powers. A triangle of one colour is $gx^n+gy^n=gz^n$, and $g$ can be cancelled. So $x^3+y^3=z^3$ has solutions without zero modulo each prime except $2$, $7$ and $13$. Whoever hoped to prove the theorem of Fermat for cubes with remainders modulo one prime has to give up here. Modulo $7$ one learns only that one of the three numbers is divisible by $7$. At the end turn the argument round. In the field with $16$ elements no sum of two nonzero cubes is a nonzero cube, so its cosets colour the pairs of $16$ points without a triangle, and $17$ is exact. In the same way the pentagon comes from the squares modulo $5$. The picture shows a ruler with three marks and the distances $x$, $y$, $x+y$, and beside it the pentagon with the numbers $0$ to $4$. Close with x.comb.disorder.squares.
+
+  - id: what-happens-infinite-sets
+    question: Does an infinite crowd contain infinitely many people of one kind?
+    role: spine
+    answer: >-
+      Yes, infinitely many who all know each other or infinitely many who all do not. But it may be the kind that one did not expect, even if the other kind has groups of every finite size. From the theorem on infinite sets one gets theorems on finite ones. The proof says that some number is enough and does not say which.
+    opening: >-
+      In a hall there is a table with one person, a table with two, a table with three, and so on without end. At each table all are friends. People at different tables are strangers. So there are a hundred friends in one group, and a million. Are there infinitely many people who are all friends of each other? And are there infinitely many who are all strangers?
+    able:
+      - choose an infinite orderly part step by step
+      - give a colouring with groups of every size and no infinite group
+      - turn a theorem on an infinite set into one on finite sets with the help of a tree
+    needs:
+      ramsey/why-must-six-people-contain: Choosing one point and keeping those that behave alike.
+    helps:
+      compact/can-all-wishes-be-granted: From all finite parts to the whole, by the same kind of argument.
+    atoms: [comb.ramsey.infinite, comb.ramsey.konig, comb.ramsey.hypergraph, comb.disorder.large-sets]
+    shows:
+      proofs: [comb.ramsey.infinite.proof-by-successive-choices, comb.ramsey.konig.proof, comb.ramsey.hypergraph.proof, comb.disorder.large-sets.proof]
+      refutes: [comb.disorder.false-all-sizes, comb.ramsey.false-konig]
+    leads:
+      strength/which-processes-end-for-reason: The last theorem speaks only of finite sets, but the axioms of Peano do not prove it. Which other true statements about whole numbers need more?
+      ordinals/what-becomes-of-ramsey: Do uncountably many people contain uncountably many of one kind? For the real numbers this is false.
+      ramsey/how-many-points-force-convex: What does the theorem for groups of four say about points in the plane?
+      strength/which-orders-have-no-infinite: Every infinite sequence of whole numbers has an infinite part that never falls. For which other orders is this true?
+    note: >-
+      The wrong turn is to use the first page for every size. It gives orderly groups of one kind with ten, a hundred and a million people, so there should be an infinite one. The tables refute this. The groups do not lie in each other. The colour that wins is the other one, one person from each table. The heart is the choice step by step. Take a person, keep infinitely many who are in the same relation to this person, and take the next one among these. In the row that arises, the relation of two people depends only on the earlier one. So one more choice between two kinds is enough. For the way back from infinite to finite suppose that there are bad colourings for every number of points. They form a tree, since a part of a bad colouring is bad. The lemma of König finds an endless branch. Show with the comb that it needs finite branching. Prove the theorem for pairs in this way, and fold the case of larger groups. At the end comes the theorem of comb.disorder.large-sets. In place of a prescribed size it asks for a group with at least as many members as its smallest number says. For triangles the first case is six again, which the reader can check. The proof takes a piece of an infinite set. Quote the theorem of Paris and Harrington, that the axioms of Peano arithmetic cannot prove this statement for all numbers, if they are consistent. So here infinite sets are really needed, in a precise sense. The picture shows the points $x_1,x_2,x_3$, each with a smaller cloud behind it in its colour. For practice colour two numbers red if they have no common prime factor, and find an infinite red and an infinite blue set.
+
+  - id: which-patterns-survive-every-colouring
+    question: Must one colour contain numbers with equal steps?
+    role: spine
+    answer: >-
+      Yes. For every length and every finite number of colours, a sufficiently long piece of the whole numbers contains a row of that length with equal steps in one colour. For three terms and two colours, nine numbers are enough. An endless row cannot be promised. But one can demand in addition that the step itself has the same colour.
+    opening: >-
+      Colour the numbers $1$ to $8$ red and blue so that no three of them with equal steps have the same colour. For instance $1,4,7$ must not all be red. It can be done. Now add the number $9$ to your colouring. What happens?
+    able:
+      - find three equal steps in one colour among nine numbers
+      - explain how two rows can aim at one number
+      - say what a theorem on rows of every length does not promise
+    needs:
+      counting-means/what-counting-twice-gives: Boxes and what must lie in them.
+    helps:
+      ramsey/can-numbers-be-sorted-without-sums: The theorem on sums, which the last problem contains.
+    atoms: [comb.disorder.three-in-row, comb.disorder.three-blocks]
+    shows:
+      proofs: [comb.disorder.three-in-row.proof, comb.disorder.three-blocks.proof]
+    leaves:
+      comb.ramsey.van-der-waerden: The theorem for all lengths and all numbers of colours. It is stated here, and the next page proves it.
+    leads:
+      ramsey/can-noughts-and-crosses-end-in-a-draw: How does the step with two aiming rows work for all lengths and all numbers of colours?
+      additive/how-one-find-three-row: Is it enough that a set of numbers is large, without any colouring?
+      return/when-must-patterns-repeat: The same theorem from a point that comes nearly back after $n$, after $2n$ and after $3n$ steps. A theorem carries the one to the other.
+    note: >-
+      For eight numbers there are three colourings up to the exchange of the colours, and one of them is red, red, blue, blue, red, red, blue, blue. For nine the proof begins with the colour of $5$ and ends after a few lines. It is short and exact, and it teaches nothing about four in a row. The wrong turn is the trick of the ruler. Colour the pairs by the colour of their distance, and a triangle gives distances $x$, $y$ and $x+y$. But rows are about places and not about distances, and the trick says nothing about them. The heart is a wasteful proof that can be repeated. Cut the numbers from $1$ to $325$ into $65$ blocks of five. Two of the first $33$ blocks have the same pattern. In the first of them two of the first three places have the same colour, say red, and the third place of this row is blue, or one is finished. Now look at the block that follows after the same gap again. One of its places would complete a red row, and it would also complete a blue row. It has to have some colour. So whole patterns are used as colours. Then state the theorem of van der Waerden and say what it does not promise. An endless row can always be avoided, for instance if the colour changes after one, then after two, then after three numbers and so on. The picture shows three blocks with equal gaps and the undecided place in the third. For practice use x.ana.recurrence.no-endless-row. Close with x.comb.disorder.steps.
+
+  - id: can-noughts-and-crosses-end-in-a-draw
+    question: Can noughts and crosses end in a draw in every dimension?
+    role: spine
+    answer: >-
+      No. For every length of the side there is a dimension in which each full board has a line with only one sign, and this holds for any finite number of players. If one reads a cell as a number, lines become rows with equal steps. If one reads it as a point of a grid, one finds a copy of every finite shape in one colour.
+    opening: >-
+      On the usual board with nine cells a draw is easy. Fill the board with crosses and noughts so that no line has only one sign. Now take a cube with $27$ cells, where a line also has three cells. Is a draw still possible? And what if the side has a hundred cells, and seven players play in as many dimensions as you like?
+    able:
+      - describe the lines of a board by words with a star
+      - turn a pattern of numbers or points into a line of words
+      - explain why the first player can force a win without naming the moves
+    needs:
+      ramsey/which-patterns-survive-every-colouring: Two rows that aim at one number, and patterns used as colours.
+    helps:
+      games/when-has-game-winner-before: One player can force a win if there is no draw, and a stolen strategy.
+    atoms: [comb.disorder.two-letters, comb.ramsey.hales-jewett, comb.ramsey.van-der-waerden, comb.disorder.shapes]
+    shows:
+      proofs: [comb.disorder.two-letters.proof, comb.ramsey.hales-jewett.proof, comb.ramsey.van-der-waerden.proof, comb.disorder.shapes.proof]
+    leads:
+      games/when-has-game-winner-before: The first player can force a win, and the proof names no move. In which other games does this happen?
+    note: >-
+      In the cube a draw is impossible, however the cells are filled. This is a finite check by computer and is only told. The wrong turn is to let the side grow in a fixed dimension. Longer lines are easier to spoil, and on every square board with at least three cells in a row a full board without a line exists. So the dimension must grow. Describe a cell by a word and a line by a word with stars. Each star moves from $1$ to $k$, and all of them move together. So some lines of the game do not count, such as one of the two diagonals of the square, and the theorem says more with fewer lines. There are $(k+1)^n-k^n$ of them. In this strict sense the cube with $27$ cells still has a draw. Begin with two letters. Among the words $111$, $112$, $122$ and $222$ two have the same colour if there are three colours, and any two of them form a line. This is the box principle for words. The heart is the step from the page before in the new language. Two parts of a word take the places of the block and of the place in the block. Show it first for three letters and two colours, and then in general. Afterwards the applications cost one line each. Give each word the colour of the sum of its letters, and lines become rows with equal steps. Let the letters stand for the points of a shape, and every colouring of squared paper has four points of one colour at the corners of a square. The picture shows the nine cells as words, with the seven lines that count. Close with x.comb.disorder.noughts, where a strategy is stolen. It must be said there that an additional sign of one's own never harms.
+
+  - id: how-many-points-force-convex
+    question: How many points in the plane force a convex polygon?
+    role: spine
+    answer: >-
+      For a quadrilateral five points are enough, if no three lie on a line. For every number of corners some number of points is enough. This follows from colouring groups of four, but the number is enormous. A proof that looks at the points from left to right finds a cup or a cap and needs only $\binom{2n-4}{n-2}+1$ points for $n$ corners. For cups and caps this kind of number is exact, and for convex polygons it is not.
+    opening: >-
+      Mark five points on paper, no three on a line. Four of them are the corners of a quadrilateral without a dent. Try to avoid it. Then look for eight points without a convex pentagon. Begin with a small square, and put a larger square around it, turned a little.
+    able:
+      - find four points in convex position among any five
+      - find a long cup or a long cap in a set of points
+      - compare a general proof with one made for the question
+    needs:
+      ramsey/what-happens-infinite-sets: The theorem for colourings of groups with more than two members, in its finite form.
+      helly/what-few-points-decide: Convex sets, and a point in the hull of others.
+    helps:
+      orders-first/how-wide-order: Rising and falling parts of a sequence. Cups and caps ask the same of the slopes.
+    atoms: [comb.ramsey.happy-ending, comb.second-proofs.cups-caps, comb.second-proofs.convex-polygon, comb.second-proofs.cups-caps-sharp]
+    shows:
+      proofs: [comb.ramsey.happy-ending.proof, comb.second-proofs.cups-caps.proof, comb.second-proofs.convex-polygon.proof, comb.second-proofs.cups-caps-sharp.proof]
+      examples: [comb.disorder.eg-eight-points, comb.second-proofs.eg-six-points]
+    leads:
+      helly/can-crumbs-be-shared: Another order that every cloud with enough points has. How can one divide it into groups around one point?
+    note: >-
+      For five points look at the hull. If it is a triangle, the line through the two inner points leaves two corners on one side, and these four points are convex. The wrong turn is to let the polygon grow, corner by corner. A new point inside the quadrilateral helps nobody, and all other points may lie inside. First use the theorem of the page on infinite sets. Colour a group of four by whether it is convex. Among five points some four are convex, so only convex groups can fill a large part, and a set in which every four points are convex is convex. This proves that some number exists. Then the heart. Do not let a closed polygon grow but an open chain from left to right, because a chain has an end where one can continue. Collect all right ends of cups. If a cap begins where a cup ends, one of the two becomes longer. This gives $7$ points for a quadrilateral and $21$ for a pentagon, where $5$ and $9$ are enough. The eight points of comb.disorder.eg-eight-points show that eight are too few for a pentagon. That nine are enough for a pentagon and seventeen for a hexagon is quoted, the second from a computer proof by Szekeres and Peters. Erdős and Szekeres conjectured $2^{n-2}+1$ in general. The writer should look up what is known for seven corners. The proof that the number for cups and caps is exact may be folded, with the six points as its picture. The picture of the page shows a cup and a cap that meet in one point. Close with x.comb.disorder.quadrilaterals.
+
+  - id: can-all-sums-have-one-colour
+    question: Can infinitely many numbers have all their sums in one colour?
+    role: tangent
+    answer: >-
+      Yes, in every colouring with finitely many colours there are such numbers. The proof fixes once and for all what it means that most numbers have a property, and it does this in a way that respects adding. Then the numbers can be chosen one after another.
+    opening: >-
+      Colour a number red if it has an odd number of binary digits, and blue otherwise. So $1$, $4$, $5$, $6$ and $7$ are red. Find infinitely many numbers such that every sum of finitely many different ones among them has the same colour. Then colour a number by whether its binary form has an even or an odd number of ones, and try again.
+    able:
+      - find such numbers for a simple colouring by hand
+      - use a word such as most as an exact statement
+      - say where the proof uses a choice that nobody can write down
+    needs:
+      ramsey/what-happens-infinite-sets: The choice step by step, and the theorem for pairs.
+      convergence/what-if-a-filter-decides-everything: Ultrafilters, which decide about every set.
+    helps:
+      ramsey/can-numbers-be-sorted-without-sums: Two numbers and their sum in one colour.
+    atoms: [comb.ramsey.hindman]
+    shows:
+      proofs: [comb.ramsey.infinite.proof-by-an-ultrafilter, comb.ramsey.hindman.proof]
+      compares: [comb.ramsey.infinite.comparison]
+    leads:
+      return/no-size-kept: The proof finds a smallest closed set that is mapped into itself. What does such a set say about a motion?
+    note: >-
+      For the first colouring $1,4,16,64$ and so on work, and for the second $3,12,48,192$ and so on. The wrong turn is to colour the pair of $m$ and $n$ by the colour of $m+n$ and to use the theorem for pairs. Then all sums of two numbers have one colour. But the numbers themselves can have the other one. Let the odd numbers be red and the even ones blue, and take the odd numbers. One can go on with sums of three and four, and this never ends. So decide first what most numbers do. Prove the theorem for pairs again with an ultrafilter. A colour that most numbers have together with $x$ is unique, and any finitely many demands of this kind can be met by one number. For sums the word most must fit with adding. If most numbers lie in $A$, then for most $m$ the number $m+n$ must lie in $A$ for most $n$. An ultrafilter with this property exists, and the proof of this may be folded. The heart is the last step. With it one chooses $x_1$, $x_2$ and so on, and each time all old sums and all new ones stay in $A$. Say that the ultrafilter comes from Zorn's lemma, so nobody can point to it. The picture shows the set $A$ and its shifted copies $A-s$, which still have infinitely many numbers in common. For practice answer the colouring of the wrong turn.

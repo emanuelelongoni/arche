@@ -30,3 +30,9 @@ steps:
 - id: s2
   output: If $n<c$, some colouring has no line of one colour.
   title: Short words
+lean:
+  path: lean/Arche/Lessons/Next/N7Ramsey/Words.lean
+  declaration: Arche.Lessons.Next.N7Ramsey.Words.two_letters
+  scope: The equivalence for all n,c>=1, with the letters written 0 and 1 and lines as in Mathlib's Combinatorics.Line.
+    If n>=c, the certified pigeonhole principle is applied to the staircase w_0,...,w_n, and the star is put at
+    the places where two of these words differ. If n<c, words are coloured by the number of their letters 2.

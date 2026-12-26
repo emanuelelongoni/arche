@@ -44,6 +44,13 @@ import Arche.Lessons.Next.N7Pairs.Permutation
 import Arche.Lessons.Next.N7Pairs.Refuted
 import Arche.Lessons.Next.N7Pairs.Trees
 import Arche.Lessons.Next.N7Pairs.Triangles
+import Arche.Lessons.Next.N7Ramsey.Colours
+import Arche.Lessons.Next.N7Ramsey.Fields
+import Arche.Lessons.Next.N7Ramsey.Infinite
+import Arche.Lessons.Next.N7Ramsey.Numbers
+import Arche.Lessons.Next.N7Ramsey.Points
+import Arche.Lessons.Next.N7Ramsey.Rows
+import Arche.Lessons.Next.N7Ramsey.Words
 import Arche.Lessons.Next.N7Series.Backwards
 import Arche.Lessons.Next.N7Series.Branches
 import Arche.Lessons.Next.N7Series.Coins

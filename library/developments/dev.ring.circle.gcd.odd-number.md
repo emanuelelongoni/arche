@@ -59,7 +59,7 @@ Factorisation is unique. So a divisor of $90$ has only the primes $2$, $3$ and $
 Let $R$ be an integral domain with unique factorisation. Let $p_1, \dots, p_n$ be irreducible elements, no two of which differ by a unit, and let $a = u\prod p_i^{e_i}$ and $b = v\prod p_i^{f_i}$ with units $u$ and $v$ and exponents $\ge 0$. Then $\prod p_i^{\min(e_i, f_i)}$ is a greatest common divisor of $a$ and $b$.
 :::
 
-So in $T$ unique factorisation must fail. Indeed the function $\sin t\cos t$ has two factorisations, as we saw at the beginning. All four factors have degree $1$, so they are irreducible. But if one allows complex coefficients, every ideal has one generator, and [factorisation becomes unique][^complex]. Let us go there and look back.
+So in $T$ unique factorisation must fail. Indeed we saw two different factorisations of $\sin t\cos t$ at the beginning. All four factors have degree $1$, so they are irreducible. But if one allows complex coefficients, every ideal has one generator, and [factorisation becomes unique][^complex]. Let us go there and look back.
 
 [^complex]: [Why does one generator for every ideal make factorisation unique?](/read/dev.ring.factors.pid-unique.two-halves)
 
@@ -94,9 +94,9 @@ Conversely, each list of $2n$ numbers with these properties belongs to a functio
 That the number is even one can also understand without complex numbers. When $t$ has gone once around, the function is back at its old value, so it has changed its sign an even number of times. And it changes its sign exactly at those zeros that occur an odd number of times. So there is an even number of these, and the others add an even number, too.
 
 :::pause
-Let $f, g \ne 0$ be in $T$, and let each zero of $f$ occur in $g$ at least as often. Then $g = hf$ with a complex function $h$. Why is $h$ in $T$?
+Let $f, g \ne 0$ be in $T$, and let each zero of $f$ occur in $g$ at least as often. Cancel the factors of $f$ in $g$. This gives $g = hf$, where $h = \sum c_ku^k$ has complex coefficients. Why is $h$ in $T$?
 +++
-$h^*f = h^*f^* = (hf)^* = g^* = g = hf$. Cancel $f \ne 0$: we get $h^* = h$. In $h = \sum c_ku^k$ this says that $c_{-k}$ is the conjugate of $c_k$. So $c_ku^k + c_{-k}u^{-k}$ is $a \cos kt + b \sin kt$ with real $a$ and $b$ for $k \ge 1$, and $c_0$ is real. Hence $h$ is in $T$.
+$h^*f = h^*f^* = (hf)^* = g^* = g = hf$. Cancel $f \ne 0$: we get $h^* = h$. For the coefficients of $h$ this says that $c_{-k}$ is the conjugate of $c_k$. So $c_ku^k + c_{-k}u^{-k}$ is $a \cos kt + b \sin kt$ with real $a$ and $b$ for $k \ge 1$, and $c_0$ is real. Hence $h$ is in $T$.
 :::
 
 For the converse in the box one has to find a function for every list. Two points $e^{i\alpha}$ and $e^{i\beta}$ of the circle belong to $\cos\tfrac{\alpha - \beta}2 - \cos\bigl(t - \tfrac{\alpha + \beta}2\bigr)$, the function of [the line through them][^chord], or of the tangent if they are equal. A pair $a, 1/\bar a$ belongs to $1 + a\bar a - \bar au - au^{-1}$. Every list is made of such pairs, and one multiplies their functions.

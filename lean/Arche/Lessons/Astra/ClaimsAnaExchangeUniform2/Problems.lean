@@ -80,8 +80,24 @@ theorem certificate :
         ∑ k ∈ Finset.range (n+1), x^k / (k.factorial : ℝ)) Real.exp atTop s) := by
   refine ⟨?_,fun n => (continuous_id.pow n).continuousOn,?_,not_uniform,polynomials,exp_series⟩
   · intro F hc ha ht
-    exact Antitone.tendstoUniformly_of_forall_tendsto hc
-      (antitone_nat_of_succ_le ha) continuous_const ht
+    have anti : Antitone F := antitone_nat_of_succ_le ha
+    have nonneg (n : ℕ) (x) : 0 ≤ F n x :=
+      le_of_tendsto (ht x) ((eventually_ge_atTop n).mono fun _ h => anti h x)
+    refine Metric.tendstoUniformly_iff.mpr fun ε hε => ?_
+    by_contra bad
+    have high (n : ℕ) : ∃ x, ε ≤ F n x := by
+      by_contra! h
+      apply bad
+      filter_upwards [eventually_ge_atTop n] with k hk x
+      rw [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg (nonneg k x)]
+      exact (anti hk x).trans_lt (h x)
+    choose x hx using high
+    obtain ⟨y,_,σ,hσ,lim⟩ := isCompact_univ.tendsto_subseq (fun n => mem_univ (x n))
+    have at_y (m : ℕ) : ε ≤ F m y := by
+      apply ge_of_tendsto ((hc m).continuousAt.tendsto.comp lim)
+      filter_upwards [hσ.tendsto_atTop.eventually (eventually_ge_atTop m)] with n hn
+      exact (hx (σ n)).trans (anti hn (x (σ n)))
+    exact hε.not_ge (ge_of_tendsto' (ht y) at_y)
   · intro x hx
     exact ⟨fun _ _ h => pow_le_pow_of_le_one hx.1 hx.2.le h,
       tendsto_pow_atTop_nhds_zero_of_lt_one hx.1 hx.2⟩

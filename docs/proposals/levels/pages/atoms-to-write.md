@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-120 atoms that the proposed readings need and the library does not hold: 103 statement, 7 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+119 atoms that the proposed readings need and the library does not hold: 103 statement, 7 definition, 1 example, 6 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -37,13 +37,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-114 atoms.
+113 atoms.
 
 ### Groups
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement, with what each instance adds | How is the same argument used for modules and for groups? | The bridge reading would otherwise invent the comparison in prose. |
 | proof | Huppert: a finite group whose maximal subgroups all have prime index is supersolvable | What does it mean that every chief factor is cyclic? | `grp.solvable.huppert-converse` proves two steps and leaves the last case. |
 | statement | Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of finite length) | When does a group fail to be a sum? | Says how far the description does reach; without it the inquiry has no end. |
 | statement | Frobenius's criterion for a normal $p$-complement | When does a normal complement at a prime exist? | The library has Burnside's; the reading compares them. |

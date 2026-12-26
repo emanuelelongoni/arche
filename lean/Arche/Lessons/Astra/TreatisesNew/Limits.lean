@@ -160,7 +160,7 @@ private lemma recur (x : ℝ) : takagi x = tent x + takagi (2 * x) / 2 := by
   congr 1
   apply tsum_congr
   intro n
-  rw [pow_succ, mul_assoc, div_div_eq_mul_div]
+  rw [pow_succ, mul_assoc]
   ring
 
 
@@ -193,8 +193,93 @@ private lemma tentMid {x w : ℝ} (hw : 0 < w) (j : ℤ)
 
 private lemma integerZero (k : ℤ) : takagi k = 0 := by
   unfold takagi
-  apply tsum_eq_zero
+  rw [← tsum_zero (β := ℕ) (α := ℝ)]
+  apply tsum_congr
   intro n
   rw [show (2 : ℝ) ^ n * k = ↑((2 : ℤ) ^ n * k) by push_cast; rfl, tent, round_intCast]
   simp
 
+
+private lemma dyadic (n : ℕ) (k : ℤ) (x w : ℝ)
+    (hx : 2 ^ n * x = (k : ℝ)) (hw : 2 ^ n * w = 1) :
+    2 * takagi (x + w / 2) - takagi x - takagi (x + w) = w := by
+  induction n generalizing x w with
+  | zero =>
+    simp only [pow_zero, one_mul] at hx hw
+    subst x w
+    have e : takagi ((k : ℝ) + 1) = 0 := by simpa using integerZero (k + 1)
+    have e' : takagi (2 * ((k : ℝ) + 1 / 2)) = 0 := by
+      convert integerZero (2 * k + 1) using 2
+      push_cast
+      ring
+    rw [recur ((k : ℝ) + 1 / 2), e', integerZero, e,
+      tentCell k (by linarith) (by linarith), min_eq_left (by linarith)]
+    ring
+  | succ n ih =>
+    rw [pow_succ, mul_assoc] at hx hw
+    have I := ih (2 * x) (2 * w) hx hw
+    have hw' : 0 < w := by
+      by_contra! h
+      linarith [mul_nonpos_of_nonneg_of_nonpos (by positivity : 0 ≤ (2 : ℝ) ^ n)
+        (by linarith : 2 * w ≤ 0)]
+    let j := ⌊2 * x⌋
+    have hj : 2 * (x + w) ≤ (j : ℝ) + 1 := by
+      have hj' : 2 * x < (j : ℝ) + 1 := Int.lt_floor_add_one _
+      have h : (k : ℝ) < 2 ^ n * ((j : ℝ) + 1) := by
+        rw [← hx]
+        exact mul_lt_mul_of_pos_left hj' (by positivity)
+      have h' : k < (2 : ℤ) ^ n * (j + 1) := by exact_mod_cast h
+      have h'' : (k : ℝ) + 1 ≤ 2 ^ n * ((j : ℝ) + 1) := by
+        exact_mod_cast (show k + 1 ≤ (2 : ℤ) ^ n * (j + 1) by omega)
+      apply le_of_mul_le_mul_left _ (by positivity : 0 < (2 : ℝ) ^ n)
+      rw [mul_add 2, mul_add, hx, hw]
+      exact h''
+    rw [recur (x + w / 2), recur x, recur (x + w),
+      show 2 * (x + w / 2) = 2 * x + 2 * w / 2 by ring, mul_add 2 x w]
+    linarith [tentMid hw' j (Int.floor_le _) hj]
+
+/-- The excess of the dyadic midpoint over the chord is half its width.
+A differentiable graph would have excess little-o of that width. -/
+theorem takagiNowhere (a : ℝ) : ¬ DifferentiableAt ℝ takagi a := by
+  intro hd
+  let m := deriv takagi a
+  obtain ⟨δ, hδ, err⟩ := Metric.continuousAt_iff.mp
+    (continuousAt_dslope_same.mpr hd) (1 / 8) (by norm_num)
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (1 / δ) (show (1 : ℝ) < 2 by norm_num)
+  let k := ⌊(2 : ℝ) ^ n * a⌋
+  let w := 1 / (2 : ℝ) ^ n
+  let x := (k : ℝ) / (2 : ℝ) ^ n
+  have p : 0 < (2 : ℝ) ^ n := by positivity
+  have hw : 0 < w := by unfold w; positivity
+  have small : w < δ := by
+    unfold w
+    rw [div_lt_iff₀ p]
+    rw [div_lt_iff₀ hδ] at hn
+    linarith
+  have hx : 2 ^ n * x = (k : ℝ) := mul_div_cancel₀ _ p.ne'
+  have hw' : 2 ^ n * w = 1 := mul_div_cancel₀ _ p.ne'
+  have left : x ≤ a := (div_le_iff₀ p).mpr (by rw [mul_comm]; exact Int.floor_le _)
+  have right : a ≤ x + w := by
+    apply le_of_mul_le_mul_left _ p
+    rw [mul_add, hx, hw']
+    exact (Int.lt_floor_add_one _).le
+  have approx (z : ℝ) (hz : x ≤ z) (hz' : z ≤ x + w) :
+      |takagi z - takagi a - m * (z - a)| ≤ w / 8 := by
+    have d : |z - a| ≤ w := abs_le.mpr ⟨by linarith, by linarith⟩
+    have e := err (show dist z a < δ by rw [Real.dist_eq]; exact d.trans_lt small)
+    rw [Real.dist_eq, dslope_same] at e
+    have eq : dslope takagi a z * (z - a) = takagi z - takagi a := by
+      by_cases h : z = a
+      · simp [h]
+      rw [dslope_of_ne _ h, slope_def_field, div_mul_cancel₀ _ (sub_ne_zero.mpr h)]
+    rw [← eq, ← sub_mul, abs_mul]
+    exact (mul_le_mul e.le d (abs_nonneg _) (by norm_num)).trans (by linarith)
+  have v := (abs_le.mp (approx (x + w / 2) (by linarith) (by linarith))).2
+  have u := (abs_le.mp (approx x le_rfl (by linarith))).1
+  have t := (abs_le.mp (approx (x + w) (by linarith) le_rfl)).1
+  linarith [dyadic n k x w hx hw']
+
+theorem takagiCurve : Continuous takagi ∧ ∀ x : ℝ, ¬ DifferentiableAt ℝ takagi x :=
+  ⟨takagiContinuous, takagiNowhere⟩
+
+end Arche.Lessons.Astra.TreatisesNew.Limits

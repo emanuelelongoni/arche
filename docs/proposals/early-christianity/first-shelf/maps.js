@@ -27,25 +27,28 @@ function loom() {
     g.append(svg('circle', { cx: x, cy: y, r: 22, class: 'hit' }), svg('circle', { cx: x, cy: y, r: 8 }));
     const words = t.short.split(' '), rows = ['']; for (const w of words) { if ((rows.at(-1) + ' ' + w).length > 13 && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = (rows.at(-1) + ' ' + w).trim(); }
     rows.forEach((r, i) => g.append(text(x, y + 23 + i * 14, r, 'name')));
-    g.addEventListener('click', () => pick(t.id)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(t.id); } });
+    const go = () => { pick(t.id); if (innerWidth < 760) seek(); else { const y = out.getBoundingClientRect().top - innerHeight + 280; if (y > 0) scrollBy({ top: y, behavior: still ? 'auto' : 'smooth' }); } }; g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     nodes[t.id] = g; s.append(g);
   });
   const scroll = make('div', 'scroll'), out = live('panel threads'), key = make('p', 'key');
-  key.innerHTML = '<span><i class="before"></i>what reached it</span><span><i class="after"></i>what it reached</span><span><i class="shown"></i>the source says so</span><span><i class="argued"></i>argued by scholars</span><span><i class="ours"></i>our own link</span><span><i class="sought"></i>looked for, not found</span>';
-  scroll.append(s); root.append(scroll, key, out);
+  key.innerHTML = '<span><i class="before"></i>before it</span><span><i class="after"></i>after it</span><span><i class="shown"></i>the source says so</span><span><i class="argued"></i>reported or argued by scholars</span><span><i class="ours"></i>our own link</span><span><i class="sought"></i>looked for, not found</span>';
+  scroll.append(s); root.append(make('p', 'small drag', 'Drag the picture sideways. It goes from Aristotle to 1935.'), scroll, key, out);
   function pick(id) {
-    chosen = id; const real = THREADS.filter(t => t.how !== 'sought'), up = along(id, real, 'to', 'from'), down = along(id, real, 'from', 'to');
+    chosen = id; const real = THREADS.filter(t => t.how === 'shown' || t.how === 'argued'), up = along(id, real, 'to', 'from'), down = along(id, real, 'from', 'to');
+    /* A link of our own lights the thing at its other end, and nothing beyond. */
+    THREADS.forEach(t => { if (t.how === 'ours') { if (t.to === id) up.add(t.from); if (t.from === id) down.add(t.to); } });
     s.classList.add('picked');
     for (const k in nodes) { nodes[k].classList.toggle('on', k === id); nodes[k].classList.toggle('up', up.has(k)); nodes[k].classList.toggle('down', down.has(k)); }
-    THREADS.forEach((t, i) => { const c = lines[i].classList, r = t.how !== 'sought'; c.toggle('up', r && (t.to === id || up.has(t.to))); c.toggle('down', r && (t.from === id || down.has(t.from))); c.toggle('near', !r && (t.from === id || t.to === id)); });
+    THREADS.forEach((t, i) => { const c = lines[i].classList, r = t.how === 'shown' || t.how === 'argued', o = t.how === 'ours'; c.toggle('up', (r && (t.to === id || up.has(t.to)) && up.has(t.from)) || (o && t.to === id)); c.toggle('down', (r && (t.from === id || down.has(t.from)) && down.has(t.to)) || (o && t.from === id)); c.toggle('near', t.how === 'sought' && (t.from === id || t.to === id)); });
     const t = thingOf(id), p = pageOf(t.page), head = make('div', 'what'), a = make('a', 'go', 'Read: ' + p.title); a.href = hrefOf(p);
     head.append(make('p', 'count', when(t)), make('h3', '', t.name), a);
     const side = (list, end, title) => {
       const e = make('div', end === 'from' ? 'before' : 'after'); e.append(make('h4', '', title)); if (!list.length) e.append(make('p', 'small', 'No thread on this shelf.'));
       list.forEach(x => { const d = threadCard(x, end), o = thingOf(x[end]); $('p.how', d).append(' ', button('Follow it to ' + o.short, () => { pick(o.id); centre(o.id); }, 'plain')); e.append(d); }); return e;
     };
-    out.replaceChildren(head, side(THREADS.filter(x => x.to === id), 'from', 'What reached it'), side(THREADS.filter(x => x.from === id), 'to', 'What it reached'));
+    out.replaceChildren(head, side(THREADS.filter(x => x.to === id), 'from', 'Before it'), side(THREADS.filter(x => x.from === id), 'to', 'After it'));
   }
+  const seek = () => out.scrollIntoView({ block: innerWidth < 760 ? 'start' : 'nearest', behavior: still ? 'auto' : 'smooth' });
   const centre = id => { const [x] = at(thingOf(id)), k = s.getBoundingClientRect().width / W; scroll.scrollTo({ left: x * k - scroll.clientWidth / 2, behavior: still ? 'auto' : 'smooth' }); };
   pick('didache'); requestAnimationFrame(() => { const [x] = at(thingOf('didache')); scroll.scrollLeft = x * s.getBoundingClientRect().width / W - scroll.clientWidth / 2; });
 }
@@ -57,7 +60,7 @@ function degree() {
   const block = (o, kind) => {
     const e = button('', () => pick(o.id), 'block ' + kind), r = o.readings || [], a = o.atoms || [];
     const lit = [...r, ...a].filter(x => page.has(String(x).toLowerCase())).length;
-    e.append(says('b', '', o.title)); const d = make('span', 'dots');
+    e.append(says('b', '', o.title)); e.addEventListener('click', () => out.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })); const d = make('span', 'dots');
     d.setAttribute('aria-hidden', 'true'); r.forEach(x => d.append(make('i', page.has(String(x).toLowerCase()) ? 'r lit' : 'r'))); a.forEach(x => d.append(make('i', page.has(String(x).toLowerCase()) ? 'a lit' : 'a')));
     e.append(d); if (lit || INQ[o.id]) e.classList.add('lit');
     ALL.push(o); (o.needs || []).forEach(n => links.push({ from: n, to: o.id })); els[o.id] = e; return e;
@@ -66,7 +69,7 @@ function degree() {
   const note = x => { const e = make('details', 'high'); e.append(says('summary', '', x.title), says('p', '', x.says)); if (x.through) e.append(says('p', 'small', 'Through ' + (Array.isArray(x.through) ? x.through.join(', ') : x.through))); return e; };
   const cols = DEGREE.treatises.map(t => { const e = make('div', 'column'); e.append(says('h3', '', t.title), says('p', 'small', t.argument)); t.inquiries.forEach(i => e.append(block(i, 'inq'))); return e; });
   root.append(layer(6, 'Atlas. One question put to every subject', DEGREE.atlas.map(note)), layer(5, 'Arcs. One question through several subjects', DEGREE.arcs.map(note)), layer(4, 'Trees. The subject and its neighbours', DEGREE.trees.map(note)),
-    out, layer(3, 'Treatises. One argument each, and under it the inquiries of level 2. A bar is a reading of level 1, a dot is a thing of level 0', cols, 'columns'),
+    layer(3, 'Treatises. One argument each, and under it the inquiries of level 2. A bar is a reading of level 1, a dot is a thing of level 0', cols, 'columns'),
     layer('Below', 'What one brings or learns first', DEGREE.prerequisites.map(p => block(p, 'pre'))));
   function pick(id) {
     const o = ALL.find(x => x.id === id), up = along(id, links, 'to', 'from'), down = along(id, links, 'from', 'to'), name = x => ALL.find(y => y.id === x).title;
@@ -77,6 +80,7 @@ function degree() {
     if (INQ[id]) { const a = make('a', 'go', 'Read it'); a.href = hrefOf(pageOf(INQ[id])); head.append(a); }
     const r = make('ul'), l = make('ul', 'inline'); (o.readings || []).forEach(x => r.append(item(x))); (o.atoms || []).forEach(x => l.append(item(x)));
     head.append(make('h4', '', 'Readings, level 1'), r, make('h4', '', 'Things to know, level 0'), l);
+    (els[id].closest('.column') || els[id]).after(out);
     out.replaceChildren(head, go(links.filter(x => x.to === id).map(x => x.from), 'What it needs', 'before'), go(links.filter(x => x.from === id).map(x => x.to), 'What builds on it', 'after'));
   }
   pick('nuisance');

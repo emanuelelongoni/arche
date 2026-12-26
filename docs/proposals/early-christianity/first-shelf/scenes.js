@@ -6,7 +6,7 @@ const text = (x, y, t, cls = '', more = {}) => { const e = svg('text', { x, y, c
 /* ---- Hypostasis ---- */
 SCENES.jar = root => {
   const L = [
-    ['mud, dregs', '#6b4a2b', 'Aristotle’s school watched what settles: at the bottom of liquids, in the body, in urine. The verb behind the word means “to stand under”.', 'hyp-urine'],
+    ['mud, dregs', '#6b4a2b', 'Aristotle’s school watched what settles: at the bottom of liquids, in the body, in urine. In the passage below, the dictionary says, it is the urine itself. The verb behind the word means “to stand under”.', 'hyp-urine'],
     ['something to stand on', '#94683a', 'The foundation of a temple. Firm ground under the feet. When the singer of the Psalm sinks, this is what he does not have.', 'hyp-psalm'],
     ['courage, a promise', '#b98324', 'Soldiers who do not give way have it. In papyri of the third century BC it can be an undertaking that somebody gives. A person, too, can stand firm.', 'heb-3'],
     ['what is really there', '#2c7a69', 'On one side is how a thing looks, and on the other what there is to it. Later, among philosophers and bishops, it is a thing that exists, or what makes it what it is.', 'hyp-dream'],
@@ -104,22 +104,22 @@ SCENES.scrap = root => {
     if (whole) out.innerHTML += '<p>The page was about 21 by 20 centimetres. Seven lines are here in part. The pale strokes are lines of which nothing is left.</p>';
   }
   row.append(flip, fill, page); draw(); what();
-  root.append(s, row, out, caption('Our drawing, not a photograph. The outline is rough. Which letters can be seen follows the published transcription, and the pale ones are put in from other copies.'));
+  root.append(s, row, out, caption('Our drawing, not a photograph. The outline is rough. Which letters can be seen follows the published transcription, and the pale ones are put in from other copies. We wrote the name Jesus in full, although scribes often shortened it. Whether this one did is disputed, since the place is lost.'));
 };
 SCENES.arithmetic = root => {
   const step = (n, t) => { const e = make('div', 'step'); e.append(make('b', '', n), make('div', '', t)); return e; };
   const a = make('div', 'steps');
   a.append(step(1, '<p>Fill the lines of the front with the words of John and count the letters. We get 35, 34, 31, 34, 32 and 31. On the back they are a little shorter. So a line has about <b>32</b>.</p>'));
-  const s2 = step(2, '<p>From the start of the last line on the front to the first letter on the back, John has 389 letters. How many lines is that?</p>');
-  const s3 = step(3, '<p>One of these twelve is the last line on the scrap itself. So eleven are lost, and the page had <b>18</b> lines. The whole Gospel has about 72,300 letters. Move the two numbers and see the book grow.</p>'); s3.hidden = true;
-  const f = drill({ id: 'p52-count', once: true, type: 'number', ask: '389 letters, 32 to a line', answer: 12, within: .3, hint: 'Divide 389 by 32.', why: '389 divided by 32 is a little more than 12. So twelve lines, the last one not quite full.' }, () => { s3.hidden = false; });
+  const s2 = step(2, '<p>From the start of the last line on the front to the first letter on the back, John has 388 letters, as we count them in a modern edition. How many lines is that?</p>');
+  const s3 = step(3, '<p>One of these twelve is the last line on the scrap itself. So eleven are lost, and the page had <b>18</b> lines. The whole Gospel has about 71,300 letters. Move the two numbers and see the book grow.</p>'); s3.hidden = true;
+  const f = drill({ id: 'p52-count', once: true, type: 'number', ask: '388 letters, 32 to a line', answer: 12, within: .3, hint: 'Divide 388 by 32.', why: '388 divided by 32 is a little more than 12. So about twelve lines.' }, () => { s3.hidden = false; });
   $('div', s2).append(f);
   const out = live('panel'), book = svg('svg', { viewBox: '30 36 260 70', 'aria-hidden': 'true', class: 'book' });
   const slide = (t, min, max, v) => { const l = make('label', 'slide'), i = make('input'), o = make('output'); i.type = 'range'; i.min = min; i.max = max; i.value = v; l.append(t + ' ', o, i); i.addEventListener('input', show); return [l, i, o]; };
   const [l1, n, o1] = slide('Letters in a line', 28, 36, 32), [l2, m, o2] = slide('Lines on a page', 15, 21, 18);
   function show() {
     o1.textContent = n.value; o2.textContent = m.value;
-    const pages = Math.round(72300 / (n.value * m.value)), t = pages / 2 * .55; out.innerHTML = `<p>About <b>${pages} pages</b>, on ${Math.ceil(pages / 2)} leaves.</p>`;
+    const pages = Math.round(71300 / (n.value * m.value)), t = pages / 2 * .55; out.innerHTML = `<p>About <b>${pages} pages</b>, on ${Math.ceil(pages / 2)} leaves.</p>`;
     book.replaceChildren(svg('path', { d: `M60 ${100 - t} L240 ${100 - t} L262 ${88 - t} L82 ${88 - t} Z`, class: 'sheet' }), svg('rect', { x: 60, y: 100 - t, width: 180, height: t, class: 'bulk' }), svg('path', { d: `M240 ${100 - t} L262 ${88 - t} L262 88 L240 100 Z`, class: 'bulk' }));
     for (let y = 100 - t + 2; y < 100; y += 2.2) book.append(svg('path', { d: `M60 ${y} H240 L262 ${y - 12}`, class: 'leafline' }));
   }
@@ -136,7 +136,7 @@ SCENES.toolong = root => {
       if (i === 1 && on) { d.firstChild.after(says('mark', 'g', 'ΕΙϹΤΟΥΤΟ'), says('span', 'g', l.slice(3).replaceAll('Σ', 'Ϲ'))); }
       d.append(make('span', 'n', String(n))); box.append(d);
     });
-    out.innerHTML = on ? '<p>38 letters. The other lines have between 28 and 33. This one would stick out by five letters or more.</p>' : '<p>30 letters. It sits well among the others.</p>';
+    out.innerHTML = on ? '<p>38 letters. The other lines on this side have between 28 and 33. Even on the front the longest has 35. So this would be the longest line of all.</p>' : '<p>30 letters. It sits well among the others.</p>';
   }
   root.append(b, box, out, caption('Lost letters are filled in. Every letter counts as one, although some are wider than others.')); draw();
 };
@@ -158,7 +158,7 @@ SCENES.print = root => {
   const P = [
     ['verse', 'Mark 1.1 as he prints it', [[0, 100, 'the text', '“Beginning of the gospel of Jesus Christ.” After the last word he prints a comma, and nothing more. Everything below is about what could stand after it.']]],
     ['short', 'Who has nothing more', [[0, 14, 'ιυ χυ', '“Jesus Christ”, in the short form used for holy names: first letter, last letter, and a line above.'], [15, 50, 'sine additam', '“Without addition.” So these witnesses stop at “Jesus Christ”.'], [51, 62, 'cum', '“With.” Now the witnesses follow.'], [63, 71, 'ℵ*', 'The Codex Sinaiticus, a Bible of the fourth century. The star means the first hand, what the scribe wrote before anybody corrected it.'], [72, 93, '28. 255.', 'Numbers stand for later manuscripts in small letters.'], [94, 100, 'Ir', 'Irenaeus, bishop of Lyons in the late second century, in one place where he quotes the verse. In others he has the longer text. A quotation is a witness too. Tischendorf’s list goes on with other writers, Origen among them.']]],
-    ['add', 'Who has “son of God”', [[0, 16, 'Ln Ti', 'Two editors who printed the longer text: Lachmann, and Tischendorf himself, in an earlier edition.'], [18, 28, 'add', '“Add.”'], [30, 56, 'υιου θεου', '“Son of God”, without the article.'], [57, 68, 'cum', '“With.”'], [70, 76, 'ℵᵃ', 'The Codex Sinaiticus once more. The small letter means an early corrector, who put the words in.'], [76.5, 87, 'B D L', 'The Vaticanus of the fourth century, the Codex Bezae of about 400, and the Regius of the eighth.'], [88, 100, '102', 'A later manuscript in small letters.']]],
+    ['add', 'Who has “son of God”', [[0, 16, 'Ln Ti', 'Two editors who printed the longer text: Lachmann, and Tischendorf himself, in an earlier edition.'], [18, 28, 'add', '“Add.”'], [30, 56, 'υιου θεου', '“Son of God”, without the article.'], [57, 68, 'cum', '“With.”'], [70, 76, 'ℵᵃ', 'The Codex Sinaiticus once more. The small letter means an early corrector, who put the words in.'], [76.5, 87, 'B D L', 'The Vaticanus of the fourth century, the Codex Bezae of about 400, and the Regius of the eighth.'], [88, 100, '102', 'Readings that somebody had noted in the margin of a printed New Testament. Scholars later concluded that they were taken from B. If so, B is counted twice here.']]],
     ['item', 'Who has “son of the God”', [[2, 20, 'item', '“Likewise.”'], [21, 27, 'ς', 'The old printed text, from which the King James Bible was made, more or less.'], [28, 81, 'υιου του θεου', '“Son of <i>the</i> God.” The Greek now has the article. In English one cannot see the difference.'], [82, 98, 'cum', '“With.”']]],
     ['most', 'and these are', [[1, 76, 'A E F G … Π', 'Manuscripts in capital letters, most of them from the eighth to the tenth century. A, the Alexandrinus, is from the fifth.'], [77, 100, 'al pler', '<i>Alii plerique</i>, “most others”. Hundreds of manuscripts, in two short words.']]],
     ['latin', 'and the translations', [[0, 32, 'Item filii dei', '“Likewise, <i>filii dei</i>”, the same in Latin. Latin has no article.'], [33, 47, 'it vg', 'The Old Latin translations, and the Vulgate.'], [48, 57, 'cop', 'The Coptic, from Egypt.'], [59, 74, 'syr utr', 'Two Syriac translations.'], [76, 87, 'arm', 'The Armenian.'], [88, 100, 'aeth', 'The Ethiopic.']]],
@@ -172,7 +172,7 @@ SCENES.print = root => {
     });
     f.append(make('p', 'count', t), i); root.append(f);
   });
-  root.append(out, caption('Cut from Tischendorf’s eighth edition, 1869, pages 214 and 215. We left out the long quotations between the lines. He calls the manuscripts by letters and numbers that are still in use.'));
+  root.append(out, caption('Cut from Tischendorf’s eighth edition, 1869, pages 214 and 215. We left out the long quotations between the lines. Most of his letters for manuscripts are still in use. Some of his numbers now mean other books.'));
 };
 SCENES.eyeslip = root => {
   const T = ['ΑΡΧΗΤΟΥΕΥΑΓΓΕΛΙΟΥ', 'ΙΥ', 'ΧΥ', 'ΥΥ', 'ΘΥ', 'ΚΑΘΩϹ'], M = ['', 'Jesus', 'Christ', 'son', 'God', '“As it is written”'];
@@ -181,7 +181,7 @@ SCENES.eyeslip = root => {
     if (i === 0 || i === 5) { src.append(says('span', '', t)); return; }
     const b = button('<span class="over">' + t + '</span>', () => {
       copy.replaceChildren(says('span', '', T[0]), ...[1, 2].map(k => make('span', 'over', T[k])), ...T.slice(i + 1).map((x, k) => { const s = says('span', i + 1 + k < 5 ? 'over' : '', x); return s; }));
-      out.innerHTML = '<p>' + ({ 1: 'You went on after the first name, and wrote “Christ” twice. That happens too. It is easy to see and easy to correct.', 2: 'You went on in the right place. The copy has all four names.', 3: 'You went on after the third name. The copy says “of Jesus Christ God”. Somebody will notice.', 4: 'You went on after the fourth name. The copy says “of Jesus Christ. As it is written”. It makes good sense, and nobody will notice. “Son of God” is gone.' })[i] + '</p>';
+      out.innerHTML = '<p>' + ({ 1: 'You went on after the first name, and wrote “Christ” twice. That happens too. It is easy to see and easy to correct.', 2: 'You went on in the right place. The copy has all four names.', 3: 'You went on after the third name. The copy says “of Jesus Christ God”. Somebody will notice.', 4: 'You went on after the fourth name. The copy says “of Jesus Christ. As it is written”. It makes good sense, so it is easy to miss. “Son of God” is gone.' })[i] + '</p>';
     });
     b.setAttribute('aria-label', 'after ' + t + ', ' + M[i]); src.append(b);
   });
@@ -203,16 +203,16 @@ SCENES.buildapp = root => {
     out.innerHTML = got.join() === want.join() ? '<p><b>That is a critical apparatus.</b> Read it so: we print ' + print + '; instead of it, ' + other + ' stands in ' + want.join(' and ') + '. The witness that has the printed word need not be named. A careful editor would add that C is a rewriting, and would ask whether its author had “love” from his Didache or from his own memory.</p>'
       : '<p>Behind the bracket stands the word that you do <i>not</i> print. Which witnesses have it?</p>';
   }
-  root.append(make('p', '', '“Love those who hate you.” M has one Greek verb for love, and P and C have another.'), g, make('p', 'count', '1. Which word do you print?'), row, make('p', 'count', '2. Name the witnesses for the other word'), pick, line, out); row.start();
+  root.append(make('p', '', '“Love those who hate you.” Greek has two common verbs for it. M has ἀγαπᾶτε, <i>agapate</i>, which the Gospels like for love of neighbour and enemy. P and C have φιλεῖτε, <i>phileite</i>, which is also what one says of friends. There is no wrong choice in step 1.'), g, make('p', 'count', '1. Which word do you print?'), row, make('p', 'count', '2. Name the witnesses for the other word'), pick, line, out); row.start();
 };
 
 /* ---- The year ---- */
 SCENES.sliderule = root => {
   const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const w = innerWidth < 600 ? 400 : 900, step = 96, mid = w / 2; let t = 325 + 4.6 / 12;
+  const w = innerWidth < 600 ? 400 : 640, step = 96, mid = w / 2; let t = 325 + 4.6 / 12;
   /* name, colour, where in the year a new number begins, the number from the year of Christ in which it begins */
   const S = [
-    ['from Christ', '#18282c', 0, y => y], ['consuls', '#5b6b6c', 0, y => ({ 325: 'Paulinus, Julian', 525: 'Probus the younger' })[y] || '·'],
+    ['from Christ', '#18282c', 0, y => y], ['consuls', '#5b6b6c', 0, y => ({ 325: 'Paulinus, Julian', 525: 'Probus, Philoxenus' })[y] || '·'],
     ['from the founding of Rome', '#c23a22', 0, y => y + 753], ['from Seleucus', '#2c7a69', 9 / 12, y => y + 312],
     ['from Diocletian', '#b98324', 7.93 / 12, y => y - 283], ['indiction', '#1f4e8c', 8 / 12, y => (y + 3) % 15 + 1],
   ];
@@ -224,13 +224,13 @@ SCENES.sliderule = root => {
     S.forEach(([n, c, at, f], i) => {
       const y = 26 + i * 58; g.append(svg('rect', { x: 0, y, width: w, height: 36, class: 'tape' }), text(8, y - 5, n, 'lab'));
       for (let k = Math.floor(t) - 6; k <= t + 6; k++) {
-        const x = mid + (k + at - t) * step; if (x > -step && x < w) { g.append(svg('path', { d: `M${x} ${y} v36`, stroke: c, 'stroke-width': 2 }), text(x + step / 2, y + 24, f(k), i === 1 ? 'yr small' : 'yr', { fill: c })); }
+        const x = mid + (k + at - t) * step; if (x > -step && x < w) { g.append(svg('path', { d: `M${x} ${y} v36`, stroke: c, 'stroke-width': 2 }), text(x + step / 2, y + 24, i === 5 && k < 312 ? '·' : f(k), i === 1 ? 'yr small' : 'yr', { fill: c })); }
         if (k + at <= t && t < k + at + 1) now.push(f(k));
       }
     });
     const year = Math.floor(t + 1e-9), m = MON[Math.min(11, Math.floor((t - year) * 12 + 1e-6))];
-    const con = now[1] === '·' ? '' : ' The consul' + (year === 325 ? 's were Paulinus and Julian.' : ' was Probus the younger.');
-    out.innerHTML = `<p><b>${m} ${year}</b> by our count.${con} From the founding of Rome <b>${now[2]}</b>, from Seleucus <b>${now[3]}</b>, from Diocletian <b>${now[4] > 0 ? now[4] : 'not yet'}</b>, indiction <b>${now[5]}</b>.</p>`;
+    const con = now[1] === '·' ? '' : ' The consul' + (year === 325 ? 's were Paulinus and Julian.' : 's were Probus and Philoxenus. Dionysius names only Probus.');
+    out.innerHTML = `<p><b>${m} ${year}</b> by our count.${con} From the founding of Rome <b>${now[2]}</b>, from Seleucus <b>${now[3]}</b>, from Diocletian <b>${now[4] > 0 ? now[4] : 'not yet'}</b>, indiction <b>${year < 312 || t < 312 + 8 / 12 ? 'not yet' : now[5]}</b>.</p>`;
     r.value = Math.round(t * 12); r.setAttribute('aria-valuetext', m + ' ' + year);
   }
   const r = make('input'); r.type = 'range'; r.min = 290 * 12; r.max = 560 * 12; r.step = 1; r.setAttribute('aria-label', 'Month and year');
@@ -253,18 +253,19 @@ SCENES.witnesses = root => {
     ['Apostolic Constitutions', '#1f4e8c', k => .7, 'Late fourth century, Greek. It takes in nearly the whole book, and rewrites it. So it is a witness that must be cross-examined.'],
     ['Epistle of Barnabas', '#2c7a69', k => k < 6 ? .5 : 0, 'Second century or earlier. It is another book, with much of the two ways in another order. A cousin rather than a copy.'],
   ];
-  const s = svg('svg', { viewBox: '0 0 640 330', role: 'img', 'aria-label': 'Which of the sixteen chapters each witness has' }), out = live('panel'), gs = [];
-  C.forEach((c, i) => s.append(text(118 + i * 32, 22, i + 1, 'tick')));
-  [[0, 5, 'the two ways'], [6, 9, 'water, bread'], [10, 14, 'people'], [15, 15, 'end']].forEach(([a, b, t]) => s.append(svg('path', { d: `M${106 + a * 32} 32 H${130 + b * 32}`, class: 'mark' }), text(118 + (a + b) * 16, 48, t, 'tick')));
+  const thin = innerWidth < 600, X = thin ? 4 : 105, step = thin ? 22 : 32, cell = step - (thin ? 3 : 5), at = i => X + i * step, high = thin ? 62 : 52;
+  const s = svg('svg', { viewBox: thin ? '0 0 360 380' : '0 0 640 330', role: 'img', 'aria-label': 'Which of the sixteen chapters each witness has' }), out = live('panel'), gs = [];
+  C.forEach((c, i) => s.append(text(at(i) + cell / 2, 22, i + 1, 'tick')));
+  [[0, 5, 'the two ways'], [6, 9, 'water, bread'], [10, 14, 'people'], [15, 15, 'end']].forEach(([a, b, t]) => s.append(svg('path', { d: `M${at(a)} 32 H${at(b) + cell}`, class: 'mark' }), text((at(a) + at(b) + cell) / 2, 48, t, 'tick')));
   W.forEach(([n, c, f, d], j) => {
-    const y = 66 + j * 52, g = svg('g', { class: 'wrow' }); g.append(svg('rect', { x: 0, y: y - 6, width: 640, height: 46, class: 'hit' }));
-    const words = n.split(' '), half = Math.ceil(words.length / 2); g.append(text(4, y + 14, words.slice(0, half).join(' '), 'side'), text(4, y + 28, words.slice(half).join(' '), 'side'));
-    C.forEach((_, i) => { const v = f(i + 1); g.append(svg('rect', { x: 105 + i * 32, y, width: 27, height: 34, class: 'cell' })); if (v) g.append(svg('rect', { x: 105 + i * 32, y: y + 34 * (1 - v), width: 27, height: 34 * v, fill: c })); });
+    const y = (thin ? 84 : 66) + j * high, g = svg('g', { class: 'wrow' }); g.append(svg('rect', { x: 0, y: y - 18, width: 640, height: high, class: 'hit' }));
+    const words = n.split(' '), half = Math.ceil(words.length / 2);
+    if (thin) g.append(text(4, y - 5, n, 'side')); else g.append(text(4, y + 14, words.slice(0, half).join(' '), 'side'), text(4, y + 28, words.slice(half).join(' '), 'side'));
+    C.forEach((_, i) => { const v = f(i + 1); g.append(svg('rect', { x: at(i), y, width: cell, height: 34, class: 'cell' })); if (v) g.append(svg('rect', { x: at(i), y: y + 34 * (1 - v), width: cell, height: 34 * v, fill: c })); });
     g.addEventListener('click', () => row.go(j)); s.append(g); gs.push(g);
   });
   const row = tabs(W.map(w => w[0]), j => { gs.forEach((g, k) => g.classList.toggle('dim', k !== j)); out.innerHTML = '<p><b>' + W[j][0] + '.</b> ' + W[j][3] + '</p>'; });
-  const sc = make('div', 'scroll broad'); sc.append(s);
-  root.append(sc, row, out, caption('How high a box is filled is a rough picture of how much of the chapter is there, and not a measurement.')); row.start();
+  root.append(s, row, out, caption('How high a box is filled is a rough picture of how much of the chapter is there, and not a measurement.')); row.start();
 };
 SCENES.gate = root => {
   const s = svg('svg', { viewBox: '0 0 640 240', role: 'img', 'aria-label': 'Dusk. A traveller with a staff stands at the door of a house in which a lamp is burning.' });
@@ -309,7 +310,7 @@ SCENES.council = root => {
     ['A man says that he is a Christian. He is asked again, with a threat of death. He says it a second time, and a third.', ['pl-three'], 'He had them led away, which means to death. Look at the reason. He did not know what the crime was, and he was sure of the obstinacy.', 'one man'],
     ['Another says the same. He is a Roman citizen.', ['pl-citizens'], 'He did not judge them himself. A citizen could not simply be put to death in a province.', 'a man in a toga'],
     ['A woman’s name is on the paper without a signature. She denies that she is or ever was a Christian.', ['pl-deny'], 'It took a test, and she would have had to pass it in front of everybody.', 'a woman'],
-    ['A man says: Yes, I was one. I stopped twenty years ago.', ['pl-past'], 'He did not know. They had all worshipped the image of the emperor and cursed Christ. He put the case off, and this is why he wrote to the emperor.', 'an old man'],
+    ['A man says: Yes, I was one. I stopped twenty years ago.', ['pl-past'], 'These too worshipped the image of the emperor and cursed Christ. Should they go free? He was not sure. He put the matter off and wrote to the emperor, most of all, he says, because so many people were in danger.', 'an old man'],
   ];
   const A = ['Punish', 'Let go', 'Send to Rome', 'Ask the emperor']; let i = 0; const mine = [];
   const s = svg('svg', { viewBox: '0 0 640 250', role: 'img', 'aria-label': 'The governor on his platform, a brazier, small statues, and before him the accused.' });
@@ -339,25 +340,37 @@ SCENES.council = root => {
   function rule() {
     const [a, b, c, d] = mine, r = [];
     if (a === 0 && (d === 1)) r.push('You punished the one who said yes, and let the one go who had left. So for you the crime was <b>being</b> a Christian now, the name. Trajan will say nearly the same.');
-    else if (a === 0 && d === 0) r.push('You punished the one who said yes, and also the one who had left. So for you it was something that they <b>had done</b>, and that does not go away. Then you should be able to say what it was.');
-    else if (a === 1 && d === 1) r.push('You let both go. You would want a <b>deed</b> first, and proof of it. A Christian named Justin asks for just that, some forty years later: “By the mere application of a name, nothing is decided.”');
-    else if (a === 0) r.push('You punished the one who said yes, and hesitated with the one who had left. That is where Pliny stood when he wrote.');
-    else r.push('You held back with the first. Pliny did not, and yet he had the same doubts as you.');
+    else if (a === 0 && d === 0) r.push('You punished the one who said yes, and also the one who had left. So perhaps for you it was something that they <b>had done</b>, and that does not go away. Then you should be able to say what it was. Or do you think that it is enough to have borne the name once? Pliny asks that too.');
+    else if (a === 1 && d === 1) r.push('You let both go. Perhaps you would want a <b>deed</b> first, and proof of it. A Christian named Justin asks for just that, some forty years later: “By the mere application of a name, nothing is decided.”');
+    else if (a === 0) r.push('You punished the one who said yes, and did not decide about the one who had left. That is where Pliny stood when he wrote.');
+    else if (a === 1 && d === 0) r.push('You let the one go who said yes, and punished the one who had left. That is the reverse of what Trajan will say. What had the second one done that the first had not?');
+    else if (a === 1) r.push('You let the first one go. Pliny did not, although he says himself that he did not know what is usually punished.');
+    else r.push('With the first you passed the decision on. Pliny did not, although he says himself that he did not know what is usually punished.');
     if (b !== a && b === 2) r.push('A citizen got another treatment from you, as from him. The crime was then the same, and the person not.');
     if (c === 0) r.push('You punished somebody for a name on a paper. Trajan will find that beneath his age.');
-    if (mine.includes(3) && d !== 3) r.push('You asked the emperor where Pliny decided alone.');
+    if (c === 3) r.push('In the third case you asked the emperor. There Pliny decided alone.');
     card.replaceChildren(make('p', 'count', 'What you advised'), make('ol', '', mine.map((m, k) => '<li>' + K[k][3] + ': ' + ['punish', 'let go', 'send to Rome', 'ask the emperor'][m] + '</li>').join('')), ...r.map(x => make('p', '', x)), button('Begin again', () => { i = 0; show(); }));
   }
   root.append(s, card, caption('Our drawing. That there were statues of the gods, an image of the emperor, incense and wine, Pliny says himself.')); show();
 };
 SCENES.whisper = root => {
-  const T = [['before daybreak', 1, 1, 1], ['a song to Christ as to a god', 1, 1, 1], ['theft and robbery', 1, 0, 1], ['adultery', 1, 1, 1], ['breaking one’s word', 1, 0, 0], ['keeping what was left in one’s care', 1, 0, 0], ['fraud and treachery', 0, 1, 0], ['murder', 0, 1, 1], ['greed', 0, 0, 1], ['harmless food', 1, 0, 0], ['two women tortured', 1, 0, 0]];
+  /* the word, then what each of the three has, then what one can say about it */
+  const T = [
+    ['before daybreak', 'before light', 'before daybreak', 'early in the morning', 'It goes through all three.'],
+    ['a song to Christ', 'as to a god', 'as to a god', 'as to a god', 'It goes through all three.'],
+    ['adultery', 'adultery', 'adultery', 'adultery', 'It goes through all three.'],
+    ['murder', '', 'murder', 'murder', 'Pliny does not have it. It comes in with Tertullian, and Eusebius takes it from him.'],
+    ['theft', 'theft and robbery', '', '', 'Tertullian does not name it, though “the other crimes” may cover it. Eusebius has a robbery in the older English, but it stands where Tertullian has treachery.'],
+    ['cheating', 'breaking one’s word, keeping a deposit', 'fraud, treachery', 'avarice, robbery', 'Pliny is exact, like a lawyer. Tertullian may be summing him up in two words. In the same two places the English Eusebius has avarice and robbery.'],
+    ['harmless food', 'ordinary and harmless food', '', '', 'It is lost at the first telling.'],
+    ['the two women', 'two slaves, tortured', '', '', 'They are lost at the first telling.'],
+  ];
   const N = [['Pliny', 'about 112'], ['Tertullian', 'about 197, in Latin'], ['Eusebius', 'early 4th century, in Greek']], g = make('div', 'three mouths'), out = live('panel');
   const col = N.map(([n, d]) => { const e = make('div', 'mouth'); e.append(make('b', '', n), make('span', 'small', d), make('p', 'has')); g.append(e); return e; });
   const row = tabs(T.map(t => t[0]), i => {
-    const t = T[i]; col.forEach((c, k) => { c.classList.toggle('on', !!t[k + 1]); $('.has', c).textContent = t[k + 1] ? t[0] : 'nothing'; });
-    out.innerHTML = '<p>' + (t[1] && t[2] && t[3] ? 'It goes through all three.' : t[1] && !t[2] && t[3] ? 'Tertullian leaves it out, or puts it among “the other crimes”. In Eusebius it stands again, although he says that he is following Tertullian.' : t[1] ? 'It is lost at the first telling.' : t[2] ? 'Pliny does not have it. It comes in with Tertullian' + (t[3] ? ', and Eusebius takes it from him.' : ', and Eusebius does not repeat it.') : 'Only Eusebius has it.') + '</p>';
-  }, 7);
+    const t = T[i]; col.forEach((c, k) => { c.classList.toggle('on', !!t[k + 1]); $('.has', c).textContent = t[k + 1] || 'nothing'; });
+    out.innerHTML = '<p>' + t[4] + '</p>';
+  }, 3);
   const q = make('details'); q.append(make('summary', '', 'The three passages'), ...['pl-guilt', 'tert-found', 'eus-found', 'eus-pliny'].map(quoted));
   root.append(row, g, out, q); row.start();
 };
@@ -367,7 +380,7 @@ const NT = 'Matthew Mark Luke John Acts Romans 1_Corinthians 2_Corinthians Galat
 const FEW = { Hebrews: 1, James: 1, '1 Peter': 1, '2 Peter': 1, '1 John': 1, '2 John': 1, '3 John': 1, Jude: 1, Revelation: 1 };
 /* no: not named. doubt: named with a doubt, or unclear. lost: the page is lost. extra: [name, how it is treated] */
 const LISTS = [
-  { n: 'Muratorian fragment', d: 'date disputed', no: ['Hebrews', 'James', '1 Peter', '2 Peter'], doubt: ['1 John', '2 John', '3 John'], lost: ['Matthew', 'Mark'], extra: [['Wisdom of Solomon', 'received'], ['Apocalypse of Peter', 'some do not want it read in church'], ['The Shepherd', 'to be read, but not in church']], t: 'The beginning is lost. The third Gospel is Luke, so two stood before it. Of John it counts two letters, and it is not clear which.' },
+  { n: 'Muratorian fragment', d: 'date disputed', no: ['Hebrews', 'James', '1 Peter', '2 Peter'], doubt: ['1 John', '2 John', '3 John'], lost: ['Matthew', 'Mark'], extra: [['Wisdom of Solomon', 'received'], ['Apocalypse of Peter', 'some do not want it read in church'], ['The Shepherd', 'to be read, but not in church']], t: 'The beginning is lost. It calls Luke the third Gospel, so two stood before it. Of John it counts two letters, and it is not clear which.' },
   { n: 'Eusebius', d: 'early 4th century', no: [], doubt: ['James', '2 Peter', '2 John', '3 John', 'Jude', 'Revelation'], extra: [['Acts of Paul', 'not accepted'], ['The Shepherd', 'not accepted'], ['Apocalypse of Peter', 'not accepted'], ['Barnabas', 'not accepted'], ['Didache', 'not accepted']], t: 'He sorts by what the churches do. Revelation he puts under “accepted” and again under “not accepted”, each time “if it seem proper”. He counts Hebrews among Paul’s letters, and knows that some reject it.' },
   { n: 'Cyril of Jerusalem', d: 'about 350', no: ['Revelation'], doubt: [], extra: [], t: 'Twenty-six, for people who were about to be baptised.' },
   { n: 'Codex Sinaiticus', d: '4th century', no: [], doubt: [], extra: [['Barnabas', 'after Revelation'], ['The Shepherd', 'after it, in part']], t: 'Not a list but a book. All twenty-seven are in it, and two more follow, without a word to say whether they count.' },
@@ -402,7 +415,7 @@ SCENES.cupboard = root => {
     const n = NT.filter(b => stateOf(l, b) === 'yes').length, d = l.doubt.length, m = l.lost?.length || 0;
     out.innerHTML = `<p><b>${l.n}</b>, ${l.d}. ${n} of the twenty-seven${d ? `, and ${d} more in doubt` : ''}${m ? `, and ${m} on the lost page` : ''}. ${l.t}</p>` + (l.extra.length ? '<p class="small">On the lower shelf: ' + l.extra.map(x => x[0] + ' (' + x[1] + ')').join('; ') + '.</p>' : '<p class="small">Nothing on the lower shelf.</p>');
   }
-  const row = tabs(LISTS.map(l => l.n), i => draw(LISTS[i])); root.append(row, s, out, caption('Our drawing. A pale outline is a book that is not named, a dotted one stood on a page that is lost, and a question mark is a doubt in the list or in our reading of it.')); row.start();
+  const row = tabs(LISTS.map(l => l.n), i => draw(LISTS[i])); root.append(row, out, s, caption('Our drawing. A pale outline is a book that is not named, a dotted one stood on a page that is lost, and a question mark is a doubt in the list or in our reading of it.')); row.start();
 };
 SCENES.matrix = root => {
   const t = make('table', 'matrix'), h = make('tr'); h.append(make('th', '', '')); LISTS.forEach(l => h.append(make('th', '', '<span>' + l.n + '</span>'))); t.append(h);
@@ -418,7 +431,7 @@ SCENES.had = root => {
     ['a meeting of bishops says so', '419 or before', 419, 'Carthage, for Africa, repeating what an older meeting had said. No meeting for all churches is among our lists.'],
     ['a Bible contains them', '4th century', 350, 'The Codex Sinaiticus. It has the twenty-seven, and two more besides. So it has them all, and it does not have only them.'],
     ['every church agrees', 'no year', null, 'The old Syriac Bible has twenty-two. For churches that kept to it, the question had another answer for a long time.'],
-    ['most were in use', 'before any list', null, 'Most of the twenty-seven stand without doubt in every list that survives. The lists found them there, and argue about the edge.'],
+    ['most were in use', 'early', null, 'Eighteen of the twenty-seven stand without a doubt in all eight lists of our cupboard, if we allow for the lost page. Other old lists have other gaps. But most of the quarrel is about the edge.'],
   ];
   const out = live('panel'), draw = i => {
     const g = +store.get('guess'), a = A[i]; out.innerHTML = `<p class="big-year">${a[1]}</p><p>${a[3]}</p>`;

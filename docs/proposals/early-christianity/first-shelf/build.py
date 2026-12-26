@@ -46,12 +46,15 @@ def passage(r):
             f'{link(r["url"], "See the source")}; {esc(translated(r))}.</figcaption></figure>')
 
 
+via = lambda who: 'the Wikipedia article' if 'Wikipedia' in who else who.split()[-1]
+
+
 def seen(r):
     if r['seen'] == 'direct':
         return '<span class="seen direct">we read this page</span>'
     if r['seen'] == 'abstract':
         return '<span class="seen">we read only the summary</span>'
-    return f'<span class="seen">known to us through {esc(POS[r["via"]]["who"].split()[-1])}</span>'
+    return f'<span class="seen">known to us through {esc(via(POS[r["via"]]["who"]))}</span>'
 
 
 def position(r):

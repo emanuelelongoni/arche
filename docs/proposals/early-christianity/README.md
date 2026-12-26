@@ -1,4 +1,4 @@
-# Early Christian Studies: two inquiries
+# Early Christian Studies: a map of the degree, a first shelf, two inquiries
 
 Status: a proposal, not ruled on. The form of pages outside mathematics is undecided, so nothing here is on the site.
 Written by Opus 5.6. No independent review has happened, and no historian has read it.
@@ -11,7 +11,11 @@ from the marble calendar of Ravenna, through the quarrel of about 190, Nicaea an
 question is what people heard in it before, at and after the council of Nicaea. It goes from a painted scroll, through
 two creeds, a battle at night, one letter more and a lump of bronze, back to the scroll.
 
-## The files
+[programme.md](programme.md) maps a whole master's degree onto the levels 0 to 6, with its prerequisites. It is written by
+`programme.py` from `programme.yaml`. [first-shelf](first-shelf) has five pages of level 0 and two readings of level 1, with
+drills, written answers and threads of influence. Its own README says how it is made.
+
+## The files of the inquiries
 
 Both folders have the same files, except where a line says otherwise.
 

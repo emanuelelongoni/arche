@@ -30,21 +30,21 @@ drills:
   - ["A roll. The writer ran out of room and went on behind.", false, "Then the back would go on from the end of the roll, and not from a few verses further down."]
   - ["A book with pages. The text goes on overleaf.", true, "Front and back are a few verses apart, as the two sides of one leaf are. Such a book is called a codex."]
   - ["Two different works. The papyrus was used twice.", false, "That did happen often. But here both sides are John, and nearly the same place."]
-- id: p52-lines
+- id: p52-leaves
   page: p52
   type: number
-  ask: The front has 7 lines at the top of a page. Eleven more are lost below them. How many lines had the page?
-  answer: 18
+  ask: The article says about 130 pages. How many leaves of papyrus is that?
+  answer: 65
   within: 0
-  hint: Add them.
-  why: 7 and 11 make 18. The back confirms it, since it starts at the top of the next page.
+  hint: Our scrap is one leaf. How many pages has it?
+  why: Each leaf has a front and a back, so 130 pages are 65 leaves. A sheet folded once makes two leaves.
 - id: p52-overline
   page: p52
   type: choice
-  ask: "In the third line of the front, ΠΕΝϹΗΜΑΙΝΩ survives. In John the passage runs εἶ<b>πεν σημαίνω</b>ν ποίῳ θανάτῳ, “he said, showing by what death”. Which letters come next in the gap?"
+  ask: "In the third line of the front, ΠΕΝϹΗΜΑΙΝΩ survives. Other copies have ΕΙ<b>ΠΕΝ ϹΗΜΑΙΝΩ</b>Ν ΠΟΙΩ ΘΑΝΑΤΩ, “he said, showing by what death”. Which letters come next in the gap?"
   options:
-  - ["ΝΠΟΙΩ", true, "The Ν ends σημαίνων, and ποίῳ follows without a space. The editor puts them in from other copies, so nobody has seen them on the scrap."]
-  - ["ΠΟΙΩ", false, "The word σημαίνων still wants its last letter."]
+  - ["ΝΠΟΙΩ", true, "The Ν ends the word for “showing”, and the word for “what” follows without a space. The editor puts them in from other copies, so nobody has seen them on the scrap."]
+  - ["ΠΟΙΩ", false, "The word for “showing” still wants its last letter, Ν."]
   - ["ΕΙΠΕΝ", false, "That word is already at the start of the line, cut in two at the line’s end."]
 - id: p52-claim
   page: p52
@@ -87,11 +87,11 @@ drills:
 - id: year-indiction
   page: year
   type: number
-  ask: Dionysius writes in 525, “the third indiction”. When was the next third indiction?
+  ask: Dionysius writes in 525, in the third indiction. In which year did the next third indiction end?
   answer: 540
   within: 0
   hint: The round has fifteen years.
-  why: 525 and 15 make 540. A letter with nothing but “third indiction” fits both years, and 510 too.
+  why: 525 and 15 make 540. If the year began in September, it ran from September 539 to August 540. A letter with nothing but “third indiction” fits this round, and the one before, and many others.
 - id: year-diocletian
   page: year
   type: number
@@ -124,7 +124,7 @@ drills:
   items:
   - ["An apostle has slept here one night, and asks for bread for the road.", 0, "One day is allowed, two if need be. Bread until the next lodging is what he may take."]
   - ["An apostle has been here three days.", 1, "“If he remain three days, he is a false prophet.”"]
-  - ["A prophet, speaking in the Spirit, has a table laid for the poor, and does not touch the food.", 0, "He orders a meal and does not eat from it. That is the mark of a true one."]
+  - ["A prophet, speaking in the Spirit, has a table laid for the poor, and does not touch the food.", 0, "He does not eat from it, so he passes this test. The book adds that his way of life must be right too."]
   - ["A prophet, speaking in the Spirit, says: Give me money.", 1, "“You shall not listen to him.”"]
   - ["A prophet, speaking in the Spirit, says: Give to the widow next door.", 0, "He asks for somebody else. “Let no one judge him.”"]
   - ["A carpenter, a Christian, wants to settle here.", 0, "“Let him work and eat.”"]
@@ -161,9 +161,9 @@ drills:
   type: choice
   ask: Which defence of Trajan fits his own words best?
   options:
-  - ["Christians were innocent, and he knew it.", false, "Then he could not order them to be punished. That is just Tertullian’s point."]
+  - ["The name was no crime. He punished people only for refusing an order.", false, "Pliny has a thought of this kind, about obstinacy. Trajan’s words speak of being convicted and of denying that one is a Christian, and of no order."]
   - ["The state steps in when somebody is accused, and does not spend its soldiers on a search.", true, "Roman courts usually waited for an accuser. Tertullian answers that bandits and traitors are hunted. So the question becomes which kind of offence this is, and the letter does not tell."]
-  - ["He wanted them punished in secret.", false, "Nothing in the letter says so, and the trials were public."]
+  - ["He wanted to spare them, and hoped that nobody would report them.", false, "It may be so. But he does not say it. His words are that they are to be punished, if they are reported and convicted."]
 - id: pliny-chain
   page: pliny
   type: choice
@@ -178,16 +178,16 @@ drills:
   ask: The list says that the Shepherd was written “very recently, in our times”. How strong is this as evidence for the date?
   options:
   - ["Decisive. The author tells us when he lived.", false, "Only if he is honest. A forger would write the same."]
-  - ["Strong if the text is what it says it is, and worthless if it is a fake.", true, "So the date needs support from outside, for example from somebody who knew the list. That is where Guignard points to Chromatius."]
+  - ["Strong only if the text is honest, and if “our times” means the writer’s own lifetime.", true, "Both have been doubted. So the date needs support from outside, for example from somebody who knew the list. That is where Guignard points to Chromatius."]
   - ["Worthless. Ancient authors do not know dates.", false, "He gives a date by a bishop of Rome, as people did."]
 - id: canon-count
   page: canon
-  type: number
-  ask: "Eusebius accepts without a doubt the four Gospels, Acts, the letters of Paul (fourteen by his count), one letter of John and one of Peter. How many books is that?"
-  answer: 21
-  within: 0
-  hint: 4 and 1 and 14 and 1 and 1.
-  why: 21. Five more are disputed. Revelation stands in both columns. That makes 27 names, but not 27 accepted books.
+  type: choice
+  ask: "Eusebius counts fourteen letters of Paul. The Muratorian fragment names thirteen. Which one makes the difference?"
+  options:
+  - ["Philemon", false, "The fragment has it, with a word about why a private letter is read."]
+  - ["Hebrews", true, "The fragment does not name it. Eusebius counts it as Paul’s, and says that some reject it."]
+  - ["Romans", false, "Both have it."]
 - id: canon-silence
   page: canon
   type: choice
@@ -220,7 +220,7 @@ asks:
   pliny:
     ask: "What was the crime? Give your own answer in about a hundred words, so that somebody who disagrees would still call it fair."
     criteria: [It keeps apart the name and the deeds thought to go with it., "It uses at least one definite detail from the letter, for example the pardon for those who deny.", "It says what speaks against its own answer, or what one letter cannot show."]
-    shown: "Pliny about 112 executed those who confessed three times; sent citizens to Rome; released those who denied and offered incense; was unsure about those who had left long ago; asked whether the name itself or the shameful deeds that go with it is punished. Trajan: not to be sought out, punished if reported and convicted, pardoned if they deny and offer; no anonymous lists; no general rule. Tertullian: contradiction. De Ste Croix: normal charge was being a Christian. Sherwin-White: the name points to a man who may be punished. Corke-Webster: the name is a red flag, many charges were used."
+    shown: "Pliny about 112 had those who confessed three times led away to death, sure at least that stubbornness and obstinacy deserved punishment; sent citizens to Rome; released those who denied, called on the gods, offered incense and wine to the image and cursed Christ; heard from former members of a song to Christ, an oath not to steal, rob, commit adultery or break their word, and a harmless meal; had two slave women tortured and found only superstition. Tacitus says people hated the Christians for shameful deeds. Pliny also was unsure about those who had left long ago; asked whether the name itself or the shameful deeds that go with it is punished. Trajan: not to be sought out, punished if reported and convicted, pardoned if they deny and offer; no anonymous lists; no general rule. Tertullian: contradiction. De Ste Croix: normal charge was being a Christian. Sherwin-White: the name points to a man who may be punished. Corke-Webster: the name is a red flag, many charges were used."
   canon:
     ask: "A friend says: “The council of Nicaea decided which books are in the Bible.” Answer with what you found in the cupboard."
     criteria: ["It uses at least two of the lists, with their dates.", "It shows that lists still differed after 325.", "It says what the lists on this page cannot prove."]

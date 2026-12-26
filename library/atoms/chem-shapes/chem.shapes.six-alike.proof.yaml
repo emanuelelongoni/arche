@@ -1,0 +1,63 @@
+id: chem.shapes.six-alike.proof
+kind: proof
+cluster: chem-shapes
+status: draft
+title: Find the same ring in each
+gist: One distance occurs just between places with neighbouring numbers, so every symmetry is a symmetry of the ring from
+  1 to 6.
+body: |-
+  *The idea*
+
+  A symmetry keeps distances. If the pairs $\{i,i+1\}$ can be recognised by their distance, a symmetry must take the ring $1,2,\dots,6$ to itself, and there are only twelve ways to do that.
+
+  *The argument*
+
+  *Step 1.* In the hexagon the neighbours are at the smallest distance. In the prism let $a$ be the side of the triangles and $h$ the height. Then $i$ and $i+2$ have the distance $a$, $i$ and $i+3$ the distance $h$, and $i$ and $i+1$ are joined by a diagonal of a side face, with the distance $\sqrt{a^2+h^2}$, greater than both. In the two planes the squares of the distances are $r^2+4t^2$ between $i$ and $i+1$, $3r^2$ between $i$ and $i+2$, and $4r^2+4t^2$ between $i$ and $i+3$. The third is the greatest, and the first two are different, because $2t^2\ne r^2$. So in all three shapes a symmetry takes places with neighbouring numbers to places with neighbouring numbers. The image of $1$ can be chosen in six ways, that of $2$ is then one of two neighbours, and the others follow one after the other. These are the twelve ways of (a), and there are no more.
+
+  *Step 2.* All twelve occur in the hexagon. The turn by $60°$ about the axis through its middle, perpendicular to its plane, gives $i\mapsto i+1$. The half turn about the line through the places $1$ and $4$ gives $i\mapsto2-i$. Together they give all twelve, and so each comes from a turn.
+
+  *Step 3.* In the prism the turn by $120°$ about its axis gives $i\mapsto i+2$. The reflection in the plane half-way between the triangles exchanges the ends of the upright edges, and gives $i\mapsto i+3$. The reflection in the plane through the axis and the edge from $1$ to $4$ gives $i\mapsto2-i$. In the two planes the turn by $60°$, followed by the reflection in the middle plane, gives $i\mapsto i+1$, and the reflection in the plane through the axis and the places $1$ and $4$ gives $i\mapsto2-i$. In both shapes these maps together give all twelve. This proves (a).
+
+  *Step 4.* The six places of the prism do not lie in a plane, and neither do those of the two planes. So the way in which the places move determines the symmetry of space, and it is a turn exactly if it is made of turns and an even number of reflections. In the prism $i+2$ is a turn and $i+3$ is not, so $i+k$ is a turn exactly for even $k$. In the two planes $i+1$ is not a turn, and the result is the same. The map $2-i$ is not a turn in either shape, so $k-i$, which is $2-i$ followed by $i+(k-2)$, is a turn exactly for odd $k$. This is (b).
+
+  *Step 5.* Forms up to mirror images are what these twelve permutations of the places make of the labellings, and forms are what the turns among them make. Both are the same in the shapes named in (c), and so are all counts that are made from them. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+proves: chem.shapes.six-alike
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Count forms by the permutations that symmetries and turns cause.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every symmetry of each shape is one of twelve maps of the ring.
+  title: The ring can be seen in the distances
+- id: s2
+  output: All twelve come from turns.
+  title: The hexagon
+  after:
+  - s1
+- id: s3
+  output: All twelve come from symmetries.
+  title: Prism and two planes
+  after:
+  - s1
+- id: s4
+  output: In the prism and in the two planes $k+i$ is a turn for even $k$, and $k-i$ for odd $k$.
+  title: Which of them are turns
+  after:
+  - s3
+- id: s5
+  output: Equal permutations give equal counts.
+  title: What follows for the counts
+  after:
+  - s2
+  - s3
+  - s4

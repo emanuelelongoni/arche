@@ -1,0 +1,30 @@
+id: chem.shapes.third-change
+kind: statement
+cluster: chem-shapes
+status: draft
+title: What a third change tells
+gist: On a ring of six equal places a pair of neighbours, of places with one between and of opposite places lead to two,
+  three and one products.
+body: |-
+  Let six places be numbered round a ring from $1$ to $6$, and let them be moved by the twelve maps $i\mapsto k+i$ and $i\mapsto k-i$ modulo $6$. Count forms up to these maps.
+
+  (a) If two places are changed equally, there are three forms: the changed places are neighbours, or have one place between them, or are opposite. If three places are changed equally, there are three forms, those of $\{1,2,3\}$, $\{1,2,4\}$ and $\{1,3,5\}$.
+
+  (b) Change one more place in a form with two equal changes. This gives two forms from the neighbours, three from the pair with one between, and one from the opposite pair. The numbers are the same whether the third change is equal to the first two or different from them.
+
+  (c) Read backwards, for three equal changes: $\{1,2,4\}$ can be made from each of the three pairs, $\{1,2,3\}$ from the neighbours and from the pair with one between, and $\{1,3,5\}$ only from the pair with one between.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.forms
+  capability: read
+  reason: Know what a form up to mirror images is.
+relations:
+- relation: illuminates
+  target: chem.shapes.six-alike
+  reason: The twelve maps are those of the hexagon, and as well those of the prism and of six places in two planes.
+- relation: same-idea-as
+  target: grp.actions.orbit-counting
+  reason: There the forms are counted by an average, here by hand.

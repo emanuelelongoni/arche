@@ -1,0 +1,40 @@
+id: chem.shapes.mirror.proof
+kind: proof
+cluster: chem-shapes
+status: draft
+title: Undo the mirror by a turn
+gist: If a turn brings the mirror image back, then the mirror followed by this turn leaves the labelling unchanged.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $s$ be a symmetry of $P$ that is not a turn. If the form of $f$ is not handed, there is a turn $t$ with $tsf=f$. The symmetry $ts$ takes $f$ to itself, and it is not a turn, since otherwise $s=t^{-1}(ts)$ would be one. Conversely, let $u$ be a symmetry that is not a turn, with $uf=f$. Then $f=u^{-1}f$ gives $sf=su^{-1}f$, and $su^{-1}$ is a turn, being made of two symmetries that exchange left and right. So $sf$ has the form of $f$. This is (a).
+
+  *Step 2.* Every symmetry is a turn $t$ or of the kind $ts$ with a turn $t$. So the labellings that are equal to $f$ up to a mirror image have the form of $f$ or the form of $sf$. These are the same if the form is not handed, and otherwise two. The mirror image of $sf$ is $s^2f$, and $s^2$ is a turn, so it has the form of $f$. Adding up over all classes gives (b).
+
+  *Step 3.* If $P$ lies in a plane, the reflection in this plane is not a turn, and it takes every labelling to itself. By (a) no form is handed. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+proves: chem.shapes.mirror
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Work with turns and with symmetries that are not turns.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The form of $f$ is handed exactly if only turns fix $f$.
+  title: One mirror that changes nothing
+- id: s2
+  output: A class up to mirror images holds one form that is not handed, or two that are.
+  title: One form or two
+  after:
+  - s1
+- id: s3
+  output: The reflection in the plane fixes every labelling.
+  title: In a plane
+  after:
+  - s1

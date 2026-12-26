@@ -1,0 +1,40 @@
+id: chem.shapes.octahedron.proof
+kind: proof
+cluster: chem-shapes
+status: draft
+title: Three axes
+gist: The corners are the ends of three axes, and these can be exchanged and reversed at will.
+body: |-
+  *The argument*
+
+  *Step 1.* The corners are the ends of three axes, which cross at right angles in their middles and are equally long. An axis can be reversed by the reflection in the plane of the two others. Two axes can be exchanged by a reflection as well. So the symmetries permute the axes in all ways and exchange the ends of each at will.
+
+  *Step 2.* Two corners are the ends of one axis, or they lie on two axes. By Step 1 any two pairs of the same kind can be taken to one another. This is (a). Three corners lie on three different axes, or they are both ends of one axis and one end of another. Again Step 1 takes any two of the same kind to one another. This is (b).
+
+  *Step 3.* If the changed places lie on at most two axes, the reflection in the plane of two such axes takes each of them to itself. If they are one end of each axis, a reflection that exchanges two of these ends does it. So by [[chem.shapes.mirror]] none of the forms is handed. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+proves: chem.shapes.octahedron
+requires:
+- atom: chem.shapes.mirror
+  capability: apply
+  reason: One reflection that leaves the labelling unchanged is enough.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Axes can be exchanged and reversed at will.
+  title: What the symmetries can do
+- id: s2
+  output: There are two kinds of pairs and two kinds of triples.
+  title: Sort by axes
+  after:
+  - s1
+- id: s3
+  output: Each form is fixed by a reflection.
+  title: Find a mirror
+  after:
+  - s1

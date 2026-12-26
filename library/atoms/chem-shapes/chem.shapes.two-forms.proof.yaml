@@ -1,0 +1,59 @@
+id: chem.shapes.two-forms.proof
+kind: proof
+cluster: chem-shapes
+status: draft
+title: Join the pairs of the smaller class
+gist: The two classes of pairs are two networks on six points, and only one of them can be drawn in space with equal distances.
+body: |-
+  *The idea*
+
+  Draw a line between two places if they belong to the first of the two classes. Each place then has equally many lines, and either the lines or the missing lines are few. That leaves three cases, and distances rule out two of them.
+
+  *The argument*
+
+  *Step 1.* By (ii) the fifteen pairs fall into two classes, and within each class all distances are equal. By (i) every place lies in the same number $d$ of pairs of the first class, and so in $5-d$ pairs of the second. Both numbers are at least $1$, because neither class is empty. So one of them is $1$ or $2$. Let $E$ be the class for which this holds, and join the pairs in $E$.
+
+  *Step 2.* Let the number be $2$. Then the lines form closed rings with at least three places each, so there is one ring of six or there are two triangles. In a ring of six a symmetry keeps the lines, and so it keeps the distance along the ring. Then the pairs at the distances $2$ and $3$ along the ring are two different classes beside $E$, which contradicts (ii).
+
+  *Step 3.* Let the lines form two triangles $ABC$ and $A'B'C'$. Both are equilateral, and all nine distances between a corner of one and a corner of the other are equal, since these pairs are the second class. So $A'$, $B'$ and $C'$ each have equal distances from $A$, $B$ and $C$. All such points lie on one line, the perpendicular through the middle of the triangle $ABC$. But three corners of an equilateral triangle do not lie on a line. So the number is $1$.
+
+  *Step 4.* Now the lines join three separate pairs $\{A,A'\}$, $\{B,B'\}$, $\{C,C'\}$, all equally long, say with the length $2q$, and all other distances are equal. Let $\alpha$ be the plane of all points at equal distances from $A$ and $A'$, and $\beta$ and $\gamma$ the same for the two other pairs. The points $B,B',C,C'$ lie in $\alpha$, and correspondingly for $\beta$ and $\gamma$. So the line $AA'$ is perpendicular to the lines $BB'$ and $CC'$, and these are perpendicular to each other. Hence the three planes are perpendicular to each other and meet in one point $O$. The line $AA'$ is the intersection of $\beta$ and $\gamma$, so $O$ lies on it, and since $O$ lies in $\alpha$, it is the middle between $A$ and $A'$. In the same way it is the middle of the two others. So the six places are the ends of three axes of the same length $2q$, which cross at right angles in their middles. This is a regular octahedron. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+proves: chem.shapes.two-forms
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Pairs in one class have the same distance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One of the two classes gives each place one or two lines.
+  title: Two networks
+- id: s2
+  output: If each place has two lines, there are two triangles.
+  title: No ring of six
+  after:
+  - s1
+- id: s3
+  output: Each place has one line.
+  title: No two triangles
+  after:
+  - s2
+- id: s4
+  output: The places are the ends of three equal axes at right angles.
+  title: Three axes
+  after:
+  - s3
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: Two classes of pairs and equal places are all that is given. They force first the network of the smaller class,
+    then the equal distances, and at last the three axes.
+  distance: 1
+  span: whole

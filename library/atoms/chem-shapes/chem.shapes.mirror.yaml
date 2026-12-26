@@ -1,0 +1,22 @@
+id: chem.shapes.mirror
+kind: statement
+cluster: chem-shapes
+status: draft
+title: When a form differs from its mirror image
+gist: A form is handed exactly if nothing but turns leaves it unchanged, so nothing in a plane is handed.
+body: |-
+  Let $P$ be a finite set of places in space with a symmetry that is not a turn.
+
+  (a) The form of a labelling $f$ is handed if and only if every symmetry of $P$ that takes $f$ to itself is a turn.
+
+  (b) The labellings that are equal to $f$ up to a mirror image have either one form, which is not handed, or exactly two forms, which are handed and mirror images of each other. So the number of pairs of handed forms is the number of forms minus the number of forms up to mirror images.
+
+  (c) If $P$ lies in a plane, no form is handed.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Use what a form, a turn and a handed form are.

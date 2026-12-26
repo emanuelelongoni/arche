@@ -1,0 +1,50 @@
+id: x.chem.shapes.two-clamps.solution
+kind: solution
+cluster: chem-shapes
+status: draft
+title: The prism is not yet ruled out
+gist: A prism with two clamps can be handed too.
+body: |-
+  *Answer*
+
+  (a) Three forms: one with $A$ opposite to $B$, not handed, and a handed pair with $A$ next to $B$. (b) A hexagon lies in a plane. (c) Put $A$ on a corner above and $B$ at the other end of a diagonal of a side face, and clamp the two other corners above and the two other corners below. (d) Only the hexagon.
+
+  *The argument*
+
+  *Step 1.* Write the corners of the octahedron as $\pm x,\pm y,\pm z$. Let $A$ be on $+z$ and $B$ on $-z$. The clamps join neighbours among $\pm x,\pm y$, so they are $\{+x,+y\},\{-x,-y\}$ or $\{+x,-y\},\{-x,+y\}$. A quarter turn about the axis $z$ exchanges the two ways. The reflection that exchanges $x$ and $y$ takes the first to itself. So there is one form, and by [[chem.shapes.mirror]] it is not handed.
+
+  *Step 2.* Let $A$ be on $+x$ and $B$ on $+y$. The corners $+z$ and $-z$ cannot be clamped together, so one is clamped to $-x$ and the other to $-y$. The only symmetries that leave $A$ and $B$ where they are, are the identity and the reflection that reverses the axis $z$, and this one exchanges the two ways. So only the identity takes a labelling to itself, and the two ways are handed forms, mirror images of each other. This is (a).
+
+  *Step 3.* A hexagon lies in a plane, so (b) is a case of [[chem.shapes.mirror]].
+
+  *Step 4.* Number the corners of the prism so that $1$, $3$, $5$ are above and $4$, $6$, $2$ under them. Put $A$ on $1$ and $B$ on $2$, and clamp $3$ to $5$ and $4$ to $6$. These clamps are edges of the triangles, and the greatest distance is that of the diagonals of the side faces. A symmetry that leaves $1$ and $2$ where they are leaves every place where it is, by the list in [[chem.shapes.six-alike]]. So this form is handed. This is (c), and with (a) and (b) it gives (d). $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+solves: x.chem.shapes.two-clamps
+requires:
+- atom: chem.shapes.mirror
+  capability: apply
+  reason: Look for symmetries that fix a form.
+- atom: chem.shapes.six-alike
+  capability: apply
+  reason: Know all symmetries of the prism.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is one form, not handed.
+  title: A opposite to B
+- id: s2
+  output: There is a handed pair.
+  title: A next to B
+- id: s3
+  output: Nothing is handed.
+  title: In a plane
+- id: s4
+  output: It has a handed form.
+  title: The prism

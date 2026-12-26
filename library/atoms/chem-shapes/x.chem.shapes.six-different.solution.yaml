@@ -1,0 +1,54 @@
+id: x.chem.shapes.six-different.solution
+kind: solution
+cluster: chem-shapes
+status: draft
+title: Divide by the number of turns
+gist: Only the identity leaves six different labels unchanged, so every form has as many labellings as there are turns.
+body: |-
+  *Answer*
+
+  (a) $60$ forms, none handed. (b) $120$ forms, in $60$ handed pairs. (c) $30$ forms, in $15$ handed pairs.
+
+  *The argument*
+
+  *Step 1.* There are $6!=720$ labellings. A symmetry that takes one of them to itself moves no place. So all forms consist of equally many labellings, as many as there are ways in which turns move the places.
+
+  *Step 2.* By [[chem.shapes.six-alike]] these are $12$ for the hexagon and $6$ for the prism. This gives $720/12=60$ and $720/6=120$. Up to mirror images there are $720/12=60$ in both. By [[chem.shapes.mirror]] the numbers of handed pairs are $60-60=0$ and $120-60=60$.
+
+  *Step 3.* The symmetries of the octahedron permute its three axes in $6$ ways and exchange the ends of each, which makes $6\cdot8=48$. Reversing one axis is a reflection, so half of them are turns, $24$. This gives $720/24=30$ forms, $720/48=15$ up to mirror images, and $30-15=15$ handed pairs. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+solves: x.chem.shapes.six-different
+requires:
+- atom: chem.shapes.six-alike
+  capability: apply
+  reason: Take the numbers of symmetries and turns.
+- atom: chem.shapes.mirror
+  capability: apply
+  reason: Subtract to find the handed pairs.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each form has as many labellings as there are turns.
+  title: Nothing is left unchanged
+- id: s2
+  output: There are $60$ and $120$ forms.
+  title: Hexagon and prism
+  after:
+  - s1
+- id: s3
+  output: There are $30$ forms in $15$ pairs.
+  title: Octahedron
+  after:
+  - s1
+techniques:
+- atom: tech.count-by-fibres
+  citation: The 720 labellings are sorted by their form, and over every form lie as many as there are turns.
+  distance: 1
+  span: whole

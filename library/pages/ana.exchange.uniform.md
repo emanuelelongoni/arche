@@ -24,7 +24,7 @@ techniques:
     says: 'From $f(x)$ to $f_n(x)$, from there to $f_n(a)$, and back to $f(a)$. The first and the last step are small at all places if $n$ is large. In the middle one uses what is known about the single map $f_n$.'
   - atom: ana.exchange.majorant
     name: Put a series of numbers above it
-    says: 'If $|u_k(s)| \le M_k$ at all places, and $M_1 + M_2 + \cdots$ has a finite sum, then the sums $u_1 + \dots + u_n$ converge uniformly. What is still missing after $n$ terms is at most $M_{n + 1} + M_{n + 2} + \cdots$, at every place.'
+    says: 'Let the $u_k$ be real functions. If $|u_k(s)| \le M_k$ at all places, and $M_1 + M_2 + \cdots$ has a finite sum, then the sums $u_1 + \dots + u_n$ converge uniformly. What is still missing after $n$ terms is at most $M_{n + 1} + M_{n + 2} + \cdots$, at every place.'
 neighbours:
   same:
     items:
@@ -44,7 +44,7 @@ neighbours:
     items:
       - atom: ana.exchange.majorant
         name: A series under a series of numbers
-        says: 'If the terms are bounded by numbers with a finite sum, the partial sums converge uniformly. Not conversely: let $u_k$ be the constant $\frac{(-1)^k}k$. The partial sums converge uniformly, since nothing depends on the place, and $1 + \frac12 + \frac13 + \cdots$ is infinite.'
+        says: 'If the terms are real functions $u_k$ with $|u_k(s)| \le M_k$ at all places, and $M_1 + M_2 + \cdots$ has a finite sum, the partial sums converge uniformly. Not conversely: let $S$ be not empty and $u_k$ the constant $\frac{(-1)^k}k$. The partial sums converge uniformly, since nothing depends on the place, and $1 + \frac12 + \frac13 + \cdots$ is infinite.'
   elsewhere:
     items:
       - atom: ana.cont.uniform

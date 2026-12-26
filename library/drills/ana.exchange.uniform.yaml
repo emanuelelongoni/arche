@@ -20,7 +20,7 @@ piles:
     - 44
     explanation: At $x = \frac1{10}$ we have $x^2 = \frac1{100}$, which is not less, so $N = 3$. For $0 \le x \le \frac12$
       the worst place is $\frac12$, and $2^6 = 64$, $2^7 = 128$. For $0 \le x \le \frac9{10}$ the worst place is $\frac9{10}$,
-      where $x^{43} \approx 0.0108$ and $x^{44} \approx 0.0097$. The nearer to $1$ one goes, the larger $N$ becomes.
+      where $x^{43} \approx 0.0108$ and $x^{44} \approx 0.0097$. If the end of the interval moves towards $1$, the least $N$ never becomes smaller, and in the end it exceeds every bound.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Examples.lean
@@ -111,7 +111,7 @@ piles:
   title: One number for all
   show: 3
   note: '*Who may depend on whom?* Read the sentence from left to right. What is chosen later may depend on everything before
-    it, and on nothing after it. A finite choice is harmless: take the largest.'
+    it, and on nothing after it. Finitely many numbers $N$, each of which serves from there on, are harmless: take the largest.'
   items:
   - id: ana.exchange.uniform/negation
     marks: {purpose: order-the-words, capability: recognise, about: [ana.exchange.uniform], needs: [], world: R, load: 2,

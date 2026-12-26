@@ -70,6 +70,7 @@ import Arche.Drills.Items.NearEachPoint
 import Arche.Drills.Items.NeverAlone
 import Arche.Drills.Items.NeverAgain
 import Arche.Drills.Items.NineAtMost
+import Arche.Drills.Items.NearEachPoint
 import Arche.Drills.Items.OddNumber
 import Arche.Drills.Items.OneAndAll
 import Arche.Drills.Items.OneEntryForEach

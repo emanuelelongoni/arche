@@ -1,0 +1,29 @@
+id: top.connected.places
+kind: statement
+cluster: top-connected
+status: draft
+title: People who may move but never meet
+gist: The arrangements of n different points form n factorial pieces on a line, one piece for each cyclic order
+  on a circle and a single piece in the plane.
+body: |-
+  Let $n\ge1$. For a space $Y$ let $F_n(Y)$ be the set of all $n$-tuples $(y_1,\dots,y_n)$ of points of $Y$ that are different from each other, with the subspace topology from $Y^n$. Let $S$ be the circle of all complex numbers of absolute value $1$.
+
+  (a) $F_n(\mathbb R)$ has $n!$ components, one for each order in which the points can stand on the line.
+
+  (b) $F_n(S)$ has $(n-1)!$ components, one for each cyclic order in which the points can stand on the circle. That is, two arrangements belong to one component if and only if one meets the points in the same order when one starts at the first point and goes round once in the positive sense.
+
+  (c) $F_n(\mathbb R^2)$ has one component.
+
+  In all three spaces the components are open, and any two arrangements in one component are joined by a path in $F_n(Y)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.components
+  capability: read
+  reason: The statement counts the components of a space of arrangements.
+relations:
+- relation: illuminates
+  target: top.connected.components
+  reason: Three spaces of arrangements in which the pieces are open.

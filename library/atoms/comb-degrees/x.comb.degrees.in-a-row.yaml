@@ -1,0 +1,19 @@
+id: x.comb.degrees.in-a-row
+kind: problem
+cluster: comb-degrees
+status: draft
+title: In a row and not in a circle
+gist: Show that a path through all points needs one less than a circle, and that two less are not enough.
+body: Let $G$ be a graph with $n\ge1$ vertices such that $d(x)+d(y)\ge n-1$ for any two different vertices that
+  are not neighbours. Show that $G$ has a path through all vertices. Is $n-2$ enough?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.ore
+  capability: apply
+  reason: It gives a cycle after a point has been added.
+cue: named
+difficulty:
+- idea

@@ -3,40 +3,61 @@
   place: The opening
   claim: f = X^5 - X^4 - 3X^3 + X^2 + 3X + 1 = (X^2 - X - 1)^2 (X + 1) in Q[X], and X^2 - X - 1 is a greatest common divisor of f and its derivative.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.Examples.opening
+    scope: "Over Q proves the displayed factorization, divisibility of f and its derivative by the quadratic, and divisibility of the quadratic by every common divisor using an explicit Bezout identity."
 - id: m2
   place: '"How often does a factor remain?"'
   claim: Let K be a field of characteristic 0, g irreducible in K[X], f = g^m u with m at least 1 and g not dividing u. Then g divides f' exactly m - 1
     times. For f not 0 and D a gcd of f and f', f/D is up to a constant the product of the different irreducible factors of f.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/CharZeroFactors.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.CharZeroFactors.certificate
+    scope: "In characteristic zero the derivative multiplicity is exactly m−1, with both divisibility and nondivisibility checked. For nonzero f and any gcd, f/D is associated to the product of all distinct normalized irreducible factors."
 - id: m3
   place: '"When does a multiple root appear?"'
   claim: For rational q, X^3 - 3X + q has a multiple root in some larger field if and only if q = 2 or q = -2. X^3 - 3X + 2 = (X-1)^2 (X+2) and X^3 - 3X
     - 2 = (X+1)^2 (X-2).
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.Examples.critical_cubic
+    scope: "For each rational q and every characteristic-zero extension field the cubic has a root with square linear factor exactly at q = 2 or −2. Both rational factorizations are included."
 - id: m4
   place: '"When the derivative is zero"'
   claim: Let K be a finite field of characteristic p. For f in K[X], f' = 0 if and only if f is a p-th power in K[X]. If f' is not 0 and D is a gcd of f
     and f', f/D is up to a constant the product of the irreducible factors whose exponent in f is not divisible by p. If D is divided by these factors as
     often as possible, the quotient is a p-th power.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/FiniteFactors.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.FiniteFactors.finite_factors
+    scope: "Over every finite field proves the zero-derivative criterion and identifies the quotient for any gcd by filtering distinct monic factors on their multiplicities. Proves complete stripping exists and every such remainder is a pth power by coprimality and the derivative test."
 - id: m5
   place: '"What goes wrong modulo a prime", the example'
   claim: Over F_2, X^5 + X^3 = X^3 (X+1)^2, its derivative is X^4 + X^2, and this divides it with quotient X.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.Examples.binary
+    scope: "Over the field of two elements proves the factorization of X^5+X^3, computes its derivative and verifies exact division with quotient X."
 - id: m6
   place: '"An irreducible polynomial with a double root"'
   claim: An irreducible polynomial over a field of characteristic 0 or over a finite field has no multiple root in any larger field. X^2 - t is irreducible
     over the field of rational functions F_2(t) and has a double root in a larger field.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/Separable.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.Separable.certificate
+    scope: "All irreducibles over finite fields or characteristic-zero fields have root multiplicity at most one in every extension. Over F₂(t), X²−t is irreducible and equals the square of a linear factor in the algebraic closure, of exact root multiplicity two."
 - id: m7
   place: The problem "Three real roots and an angle"
   claim: For real q the polynomial X^3 - 3X + q has three different real roots if |q| < 2 and exactly one real root if |q| > 2. If 2 cos(phi) = -q, then
     2 cos((phi + 2 pi k)/3) is a root for k = 0, 1, 2.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked1/RealCubic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked1.RealCubic.real_roots
+    scope: "Gives all three distinct real roots when the absolute parameter is below two and uniqueness above two, with the angle formula for every natural k, in particular zero through two."

@@ -1,0 +1,31 @@
+id: x.logic.self.bound-decides
+kind: problem
+cluster: logic-self
+status: draft
+title: A bound would answer everything
+gist: If a program could bound the values of the programs up to n, it could decide which programs stop.
+body: |-
+  Let $B(n)$ be the largest value $\varphi_e(0)$ with $e\le n$, as in [[logic.diagonal.busy-beaver]], and let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined.
+
+  (a) Find a total computable $s$ such that for every $e\in K$ the program $\varphi_e(e)$ stops within $B(s(e))$ steps or fewer.
+
+  (b) Let $f:\mathbb N\to\mathbb N$ be total with $f(n)\ge B(n)$ for all $n$. Show how one could decide with the values of $f$ whether $e\in K$.
+
+  (c) Conclude that no total computable $f$ satisfies $f(n)\ge B(n)$ for all $n$. Where does the proof in [[logic.diagonal.busy-beaver]] use a program that knows its own number, and what takes its place here?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.busy-beaver
+  capability: read
+  reason: The largest value of the programs up to n.
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: The clock, and inputs built into programs.
+exercises:
+- atom: logic.diagonal.busy-beaver
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

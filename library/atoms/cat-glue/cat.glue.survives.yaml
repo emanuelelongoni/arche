@@ -1,0 +1,27 @@
+id: cat.glue.survives
+kind: statement
+cluster: cat-glue
+status: draft
+title: What is left of a set that is glued to another
+gist: If the seam lies in one set without repetition, the other set survives whole in the glued set.
+body: |-
+  Let $f:Z\to X$ be an injective function and $g:Z\to Y$ any function. Let $Q$ be the disjoint union of $Y$ and $X\setminus f(Z)$. Let $j:Y\to Q$ be the inclusion, and let $i:X\to Q$ send $f(z)$ to $g(z)$ and leave the other elements of $X$ alone.
+
+  (a) Then $Q$ with $i$ and $j$ is a pushout of $f$ and $g$.
+
+  (b) In every pushout of $f$ and $g$ in the category of sets, with legs $i:X\to Q$ and $j:Y\to Q$, the function $j$ is injective. For $x\in X$ and $y\in Y$ we have $i(x)=j(y)$ if and only if there is a $z\in Z$ with $x=f(z)$ and $y=g(z)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: The glued set is a pushout.
+relations:
+- relation: illuminates
+  target: cat.pushouts.sets
+  reason: There pushouts are made for any two functions, by classes.
+- relation: illuminates
+  target: grp.trees.amalgam-normal-form
+  reason: For groups the same holds if both maps are injective, and this is much harder.

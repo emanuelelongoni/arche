@@ -1,0 +1,29 @@
+id: x.cat.match.enough
+kind: problem
+cluster: cat-match
+status: draft
+title: Which remainders are enough?
+gist: Find out which sets of moduli determine a compatible list of remainders, and see that determining is less
+  than being able to replace.
+body: |-
+  A *list* consists of a class $x_m\in\mathbb Z/m$ for each $m\ge1$ such that $x_m$ is the class of $x_n$ whenever $m$ divides $n$. Let $M$ be a set of positive integers. Say that $M$ *determines* the lists if two lists with $x_m=y_m$ for all $m\in M$ are equal.
+
+  (a) Show that the set of all powers of primes determines the lists, although $6$ does not divide any of them.
+
+  (b) Show that the set of all powers of $2$ does not.
+
+  (c) Show that $M$ determines the lists if and only if every power of a prime divides some element of $M$.
+
+  (d) Let $M$ consist of $6$ and of all powers of primes except $2$ and $1$. Give classes $x_m$ for $m\in M$ such that $x_m$ is the class of $x_n$ whenever $m,n\in M$ and $m$ divides $n$, and which do not come from a list.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.cofinal.factorials
+  capability: compare
+  reason: The factorials are enough, because each number divides one of them.
+cue: hinted
+difficulty:
+- idea
+- coordination

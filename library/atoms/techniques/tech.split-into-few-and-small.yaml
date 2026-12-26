@@ -1,0 +1,113 @@
+id: tech.split-into-few-and-small
+kind: technique
+cluster: techniques
+status: draft
+title: Split into few and small
+gist: Cut off finitely many terms. The rest is small as a whole, and the few are harmless because they are only finitely
+  many.
+body: |-
+  *What one sees*
+
+  A sum with infinitely many terms, or an average of very many numbers, should come close to something. Most terms behave well, but not all. The averages of $100,0,0,0,\ldots$ begin with $100$, $50$, $33\frac13$, and the first number spoils them. After $10\,000$ terms its share is $\frac1{100}$. The good terms are too many to be treated one by one, and the bad ones are too large for a common estimate.
+
+  *The move*
+
+  (a) Fix the error $\varepsilon>0$ that is allowed.
+
+  (b) Cut. Choose a finite set of terms such that all the others *together* have an effect of at most $\varepsilon$.
+
+  (c) Now the few are fixed. Treat each of them alone. For each there is a moment from which on it does no harm. As they are finitely many, there is a latest of these moments.
+
+  (d) Add the two errors. Both can be made as small as one likes.
+
+  The hard step is (b). That each single term of the rest is small does not help. One needs a reason for all of them: a sum of absolute values that is finite, weights with a bounded sum, or an inequality in which small things stay small when they are added. Check the order of the choices: first $\varepsilon$, then the cut, then the moment. The cut must not depend on the moment.
+
+  *The same move in different places*
+
+  | | The few | Why they do no harm | Why the rest is small |
+  |---|---|---|---|
+  | [[ana.series.cesaro.proof|Averages of a convergent sequence]] | the first $N$ terms | their total error is fixed and is divided by $n$ | each is within $\varepsilon$ of the limit, so their average error is too |
+  | [[ana.series.rearrangement.proof|Adding in another order]] | $a_1,\ldots,a_N$ | after some time both orders have used them | the later absolute values add up to less than $\varepsilon$ |
+  | [[top.compact.countable-product.proof|A distance for infinitely many coordinates]] | the first $N$ coordinates | finitely many conditions describe an open set | each counts at most $2^{-n}$, and these add up to $2^{-N}$ for $n>N$ |
+  | [[nt.padic-analysis.sums.proof|A table of $p$-adic numbers, by rows or by columns]] | the entries of size more than $\varepsilon$ | both ways of adding contain them | a sum of entries of size at most $\varepsilon$ has size at most $\varepsilon$ |
+  | [[nt.primes.reciprocals.proof-small-prime-factors|The reciprocals of the primes, if their sum were finite]] | $k$ small primes | they alone build at most $2^k\sqrt N$ numbers up to $N$ | the other primes divide fewer than $\frac N2$ numbers up to $N$ |
+
+  About the few, little more is used than that they are finitely many. For the rest each row has a reason of its own. In the last row the two groups together do not reach $N$ if $N$ is large. So the assumption was false, and the sum of the reciprocals is infinite.
+
+  *Where it fails*
+
+  *Each term of the rest is small, but the rest is not.* The numbers $\frac1n$ tend to $0$. But however late one cuts, $\frac1{n+1}+\cdots+\frac1{2n}$ is a sum of $n$ terms that are at least $\frac1{2n}$, so it is at least $\frac12$. See [[nt.padic.false-real.witness]].
+
+  *The cut has to move.* In the $n$-th row of a table let $1$ stand at the place $n$ and $0$ elsewhere. In each column the entries tend to $0$. But every row has the sum $1$. A cut after $N$ places leaves the whole of row $N+1$ in the rest. So no cut serves for all rows. See [[ana.exchange.false-termwise-limit.witness]].
+
+  *The rest is small in one order only.* In $1-\frac12+\frac13-\frac14+\cdots$ the rest after $N$ terms is at most $\frac1{N+1}$ in absolute value, if one adds in this order. But if one picks only terms with a plus sign from the rest, one gets sums as large as one likes. See [[top.filters.false-unordered-series.witness]].
+
+  *Not the same*
+
+  Ask what is divided. If it is a way between two things, with a stop in between, see [[tech.go-through-a-third-point]]. If the infinitely many others do not matter at all, see [[tech.reduce-to-finitely-many]]. If one estimate covers every term, nothing has to be divided, see [[tech.compare-with-a-known-one]].
+
+  *Try it*
+
+  - [[ana.series.abel]]: the value of the power series at $x$ is an average of the partial sums. Which of them are the few, and what takes away their weight?
+  - [[ana.series.cauchy-product]]: one series converges absolutely, and the other need not. Where is the cut, and which part needs which assumption?
+  - [[ana.tauberian.toeplitz]]: condition (2) has three parts. Which part serves the few, which serves the rest, and what is the third one for?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.exchange.false-termwise-limit.witness
+- ana.series.abel
+- ana.series.cauchy-product
+- ana.series.cesaro.proof
+- ana.series.rearrangement.proof
+- ana.tauberian.toeplitz
+- nt.padic-analysis.sums.proof
+- nt.padic.false-real.witness
+- nt.primes.reciprocals.proof-small-prime-factors
+- tech.compare-with-a-known-one
+- tech.go-through-a-third-point
+- tech.reduce-to-finitely-many
+- top.compact.countable-product.proof
+- top.filters.false-unordered-series.witness
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.split-into-few-and-small
+  name: Split into few and small
+  cue: All but finitely many terms are harmless, and the others are finitely many.
+  move: Cut off finitely many terms. The rest is small as a whole, and the few are harmless because they are only finitely
+    many.
+  near:
+  - tech.go-through-a-third-point
+  - tech.compare-with-a-known-one
+  - tech.finitely-many-choices-suffice
+  - tech.reduce-to-finitely-many
+relations:
+- relation: confusable-with
+  target: tech.go-through-a-third-point
+  reason: There a distance is cut into two or three legs, and each leg is short. Here a sum is cut into two groups of
+    terms, and each group is treated by its own argument.
+- relation: confusable-with
+  target: tech.compare-with-a-known-one
+  reason: There one bound serves for all terms. It is often what makes the rest small here, but it says nothing about
+    the few.
+- relation: confusable-with
+  target: tech.finitely-many-choices-suffice
+  reason: There one proves that finitely many are enough to cover everything. Here infinitely many things may remain
+    outside, and they are small.
+- relation: confusable-with
+  target: tech.reduce-to-finitely-many
+  reason: There the claim speaks of finitely many elements, and the others play no part. Here the others do play a part,
+    but a small one.

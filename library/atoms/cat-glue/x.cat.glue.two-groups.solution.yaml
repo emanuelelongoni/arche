@@ -1,0 +1,54 @@
+id: x.cat.glue.two-groups.solution
+kind: solution
+cluster: cat-glue
+status: draft
+title: One element with two orders
+gist: A map out of the glued group is one element whose order divides both numbers.
+body: |-
+  *The argument*
+
+  *Step 1.* The group $\mathbb Z/d$ with the two projections is a pushout. Homomorphisms $\mathbb Z/m\to T$ and $\mathbb Z/n\to T$ that agree on $\mathbb Z$ send the class of $1$ to one element $t$ with $t^m=e$ and $t^n=e$. Since $d$ is a sum of multiples of $m$ and $n$, this says $t^d=e$. Such elements are the values at $1$ of the homomorphisms $\mathbb Z/d\to T$. For $m=2$ and $n=3$ the result is trivial, and nothing is left.
+
+  *Step 2.* The ring $\mathbb Z/d$ is a pushout among commutative rings. Homomorphisms from $\mathbb Z/m$ and $\mathbb Z/n$ to $T$ exist exactly if $m$ and $n$ are $0$ in $T$, and there is at most one of each. This holds exactly if $d$ is $0$ in $T$, and then there is exactly one homomorphism $\mathbb Z/d\to T$.
+
+  *Step 3.* In (c) let $N$ be the smallest normal subgroup of $X$ that contains $f(Z)$. A homomorphism $a:X\to T$ and the trivial homomorphism from the trivial group agree on $Z$ if and only if $a$ is trivial on $f(Z)$. Since kernels are normal, this holds exactly if $N\subseteq\ker a$, so exactly if $a$ factors through $X/N$, and then in one way.
+
+  *Step 4.* For $\{e,(1\,2)\}$ nothing is left, since the conjugates of $(1\,2)$ generate $S_3$, as in [[cat.coequalisers.groups-and-sets]]. For $A_3$, which is normal, the group $S_3/A_3$ with two elements is left. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.glue.two-groups
+requires:
+- atom: cat.pushouts.pushout
+  capability: apply
+  reason: The property of the pushout is checked directly.
+- atom: cat.coequalisers.groups-and-sets
+  capability: apply
+  reason: The normal closure of an exchange in the symmetries of a triangle is known from there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $\mathbb Z/d$ with the two projections is a pushout.
+  title: Two cyclic groups
+- id: s2
+  output: The ring $\mathbb Z/d$ is a pushout among commutative rings.
+  title: Two rings
+- id: s3
+  output: In (c) let $N$ be the smallest normal subgroup of $X$ that contains $f(Z)$.
+  title: The trivial group
+- id: s4
+  output: For $\{e,(1\,2)\}$ nothing is left, since the conjugates of $(1\,2)$ generate $S_3$, as in [[cat.coequalisers.groups-and-sets]].
+  title: Two subgroups
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/TwoGroups.lean
+  declaration: Arche.Lessons.Next.N6Glue.TwoGroups.twoGroups
+  scope: All four parts, by the steps of the prose, with pushouts stated by their universal property among all groups
+    and among commutative rings. The groups of part (a) are written additively and the test groups need not be commutative.
+    In part (d) every pushout is trivial for {e, (1 2)}, and is isomorphic to S₃/A₃ and has two elements for A₃.
+    That the conjugates of (1 2) generate S₃ comes from the certified example cat.coequalisers.groups-and-sets,
+    and that A₃ is normal of index 2 from Mathlib.

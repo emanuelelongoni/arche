@@ -1,0 +1,55 @@
+id: grp.rows.many-factors.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: Numbers multiply
+gist: In each irreducible representation the product of the class sums is a product of numbers, and the coefficient
+  is read off with the regular character.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $z_i=\sum_{x\in C_i}x$. The number that we look for is the coefficient of $h$ in $z=z_1z_2\cdots z_k$. By [[grp.chars.central-character]] $z_i$ acts on a representation with the character $\chi$ as the number $\frac{|C_i|\chi(c_i)}{\chi(e)}$. So $h^{-1}z$ acts as the product of these numbers times $\rho_\chi(h^{-1})$, and its trace is
+  $$\frac{|C_1|\cdots|C_k|\,\chi(c_1)\cdots\chi(c_k)}{\chi(e)^k}\,\overline{\chi(h)} .$$
+  Put this into [[grp.rows.coefficient]].
+
+  *Step 2.* For the cards all $C_i$ are the class of the transpositions, $k=4$ and $h=e$. The summand of $\chi$ is $\frac{\chi(c)^4\chi(e)}{\chi(e)^3}$, by [[grp.extensions.eg-table-of-s4]] these are $1,1,0,\frac3{27},\frac3{27}$, and $54\cdot\frac{20}9=120$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.many-factors
+requires:
+- atom: grp.rows.coefficient
+  capability: apply
+  reason: A coefficient from the traces.
+- atom: grp.chars.central-character
+  capability: apply
+  reason: The number by which a class acts.
+- atom: grp.extensions.eg-table-of-s4
+  capability: apply
+  reason: The values for the example.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $z_i=\sum_{x\in C_i}x$.
+  title: The product of the class sums
+- id: s2
+  output: For the cards all $C_i$ are the class of the transpositions, $k=4$ and $h=e$.
+  title: The cards
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  note: The class sums are elements of the group algebra.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/ManyFactors.lean
+  declaration: Arche.Lessons.Next.N11Rows.ManyFactors.many_factors
+  scope: 'The formula for every k ≥ 1, all classes and every h, for any complete list of irreducible complex representations;
+    the class sums act as numbers by the imported certificate of grp.chars.central-character, and the product goes
+    into grp.rows.coefficient. The four swaps are included: the transpositions are a class with 6 elements, five
+    explicit representations form the complete list for S₄ with the stated degrees and values, there are 6⁴ = 1296
+    ways, the formula gives 120 of them for the identity, every product of four transpositions is even, and there
+    are 12 even permutations, with 1296 = 12·108. The table of S₄, which the prose cites, is proved here from integer
+    matrices by finite computations. The words on chance are not formalised.'

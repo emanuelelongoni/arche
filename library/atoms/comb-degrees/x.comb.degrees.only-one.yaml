@@ -1,0 +1,22 @@
+id: x.comb.degrees.only-one
+kind: problem
+cluster: comb-degrees
+status: draft
+title: Degrees that leave no choice
+gist: Find out when the degrees at the named vertices determine a graph, and give for each n a graph with n - 1
+  different degrees that is determined by them.
+body: |-
+  (a) Let $G$ be a graph. Show that $G$ is the only graph with the same vertices and the same degree at each vertex if and only if for any two different vertices $x$ and $y$ each neighbour of $x$ other than $y$ is a neighbour of $y$, or each neighbour of $y$ other than $x$ is a neighbour of $x$.
+
+  (b) Let $n\ge2$. Find a graph with the vertices $1,\ldots,n$ whose degrees take $n-1$ different values, and show that no other graph with these vertices has the same degree at each vertex.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.degrees.connected
+  capability: apply
+  reason: Graphs with the same degrees are exchanges apart.
+cue: named
+difficulty:
+- idea

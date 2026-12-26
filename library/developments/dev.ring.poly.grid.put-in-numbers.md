@@ -11,7 +11,7 @@ Somebody claims that $F = GH$. All three are polynomials in the letters $X$, $Y$
 
 [^deg]: The total degree of $X^aY^bZ^c$ is $a + b + c$, and a polynomial has the greatest total degree of its terms.
 
-Choose three whole numbers from $1$ to $10000$ at random, independently of each other. Put them into the three formulas and calculate once. If the claim is false, this one calculation shows it with a probability of at least $99$ percent.
+Choose three whole numbers from $1$ to $10000$ at random, all equally likely and independently of each other. Put them into the three formulas and calculate once. If the claim is false, this one calculation shows it with a probability of at least $99$ percent.
 
 :::write guess line
 What could go wrong? When would the test not notice that the claim is false? One line.
@@ -166,7 +166,7 @@ In (b) ask whether two terms of the sum can cancel each other.
 
 (b) If there is no distribution, all terms are $0$ and $D = 0$. If there are some, each gives a product of $n$ letters with the sign $\pm1$. Different permutations give different products, because the product tells which letter was taken in each row. So nothing cancels, and $D \ne 0$.
 
-(c) Put a random number from $1$ to $5000$ for each letter, independently, and calculate the determinant by elimination. If it is not $0$, then $D \ne 0$, and there is a distribution. This is certain. If it is $0$, say "there is none". This is wrong only if $D \ne 0$ and the random point is a zero. $D$ has total degree $50$, so this happens with a probability of at most $\tfrac{50}{5000} = \tfrac1{100}$.
+(c) Put a random number from $1$ to $5000$ for each letter, all equally likely and independently of each other, and calculate the determinant by elimination. If it is not $0$, then $D \ne 0$, and there is a distribution. This is certain. If it is $0$, say "there is none". This is wrong only if $D \ne 0$ and the random point is a zero. $D$ has total degree $50$, so this happens with a probability of at most $\tfrac{50}{5000} = \tfrac1{100}$.
 
 (d) If both people can do both tasks, the matrix with ones has the determinant $1 - 1 = 0$. But there are two distributions. With letters it is $x_{11}x_{22} - x_{12}x_{21}$, not the polynomial $0$.
 :::

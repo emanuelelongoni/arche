@@ -4,32 +4,50 @@
   claim: Let f, not 0, be a polynomial in three letters over Q of total degree at most 100. At most 100 * 10000^2 of the 10000^3 points with coordinates
     from 1 to 10000 are zeros of f.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers1/Grid.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Grid.m1
+    scope: "Grid of rational coordinates 1 through 10000 and the stated upper bound for three letters."
 - id: m2
   place: '"One letter at a time"'
   claim: Let K be a field, S a finite nonempty subset, f in K[X_1, ..., X_n], n at least 1, not 0, of total degree d. Then f has at most d |S|^(n-1) zeros
     in S^n. In particular, if d < |S| and f is 0 on S^n, then f = 0.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers1/Grid.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Grid.m2
+    scope: "Count from the cited Schwartz-Zippel bound and the strict-degree criterion for vanishing on a full grid."
 - id: m3
   place: The figure in "Where can a difference hide?"
   claim: (X - Y)(X + Y - 5) has exactly 12 zeros with coordinates in {0, ..., 5}.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Examples.m3
+    scope: "Exact count by integer evaluation at all 36 ordered pairs."
 - id: m4
   place: '"When all values are zero"'
   claim: XY has infinitely many rational zeros and is not 0. X^p - X is 0 at every element of F_p and is not the polynomial 0.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Examples.m4
+    scope: "Infinitely many rational zeros of XY and vanishing of X^p minus X over ZMod p, with both polynomials nonzero."
 - id: m5
   place: '"From numbers to all rings"'
   claim: If two polynomials with integer coefficients in finitely many letters have the same value for all integers, they have the same value for all elements
     of every commutative ring. So det(AB) = det(A) det(B) for n x n matrices over every commutative ring, given the formula over the integers.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers1/Transfer.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Transfer.m5
+    scope: "Integer polynomial identity transfer and determinant multiplicativity via two universal matrices, given the formula over the integers."
 - id: m6
   place: The problem "Finding out whether everybody can get a task"
   claim: Let A be a set of pairs (i,j) with i, j from 1 to n, and D the determinant of the matrix with the letter x_ij at the places in A and 0 elsewhere.
     D is not 0 if and only if there is a permutation pi with all (i, pi(i)) in A.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPolyGridPutInNumbers1/Matching.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPolyGridPutInNumbers1.Matching.m6
+    scope: "Both directions over every nontrivial commutative ring, isolating a single term by evaluation at a permutation matrix."

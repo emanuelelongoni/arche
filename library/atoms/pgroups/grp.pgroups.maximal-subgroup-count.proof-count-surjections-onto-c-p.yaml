@@ -60,12 +60,19 @@ requires:
   reason: Killing the Frattini subgroup gives a unique form on the quotient.
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
-  reason: The maximal subgroups are exactly the normal subgroups of index p and hence the kernels of the
-    surjections.
+  reason: The maximal subgroups are exactly the normal subgroups of index p and hence the kernels of the surjections.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Two surjections with the same kernel induce isomorphisms from the same quotient to the field's
-    additive group.
+  reason: Two surjections with the same kernel induce isomorphisms from the same quotient to the field's additive
+    group.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: There are p minus one automorphisms of the additive group of the field of p elements.
+lean:
+  path: lean/Arche/Lessons/PGroups/MaximalSubgroupCount.lean
+  declaration: Arche.Lessons.PGroups.MaximalSubgroupCount.count_surjections_onto_c_p
+  scope: 'The same statement by the other route: maximal subgroups are the kernels of the surjections onto C_p and
+    hyperplanes those of the non-zero forms, there are p^d - 1 surjections, and those with a given kernel are the
+    composites with the p - 1 automorphisms of C_p. Two details differ from the prose: the p^d homomorphisms are
+    counted directly by their values on elements of G that lift a basis of G/Phi(G), and Phi(G) lies in the kernel
+    of a surjection because that kernel is a maximal subgroup.'

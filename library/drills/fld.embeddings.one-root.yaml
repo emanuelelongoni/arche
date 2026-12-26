@@ -152,28 +152,30 @@ piles:
   note: '*Say what is already fixed.* Before you choose a root, ask what the map does with the coefficients, and whether
     there is a shorter polynomial than the one you see.'
   items:
-  - id: fld.embeddings.one-root/fourth-root
+  - id: fld.embeddings.one-root/three-plus-root
     marks: {purpose: one-step-after-the-other, capability: apply, about: [fld.embeddings.one-root], needs: [], world: number
-        fields, load: 3, belief: Every map of the smaller field can be extended.}
+        fields, load: 3, belief: The map with √2 ↦ −√2 has no extension with real values.}
     form: numbers
-    question: Let $a = \sqrt[4]2 > 0$, so $a^2 = \sqrt2$. How many homomorphisms from $\mathbb{Q}(a)$ are of the given kind?
+    question: Let $b = \sqrt{3 + \sqrt2} > 0$, so $\sqrt2 = b^2 - 3$ lies in $\mathbb{Q}(b)$. How many homomorphisms from
+      $\mathbb{Q}(b)$ are of the given kind?
     rows:
     - to $\mathbb{R}$, with $\sqrt2 \mapsto \sqrt2$
     - to $\mathbb{R}$, with $\sqrt2 \mapsto -\sqrt2$
     - to $\mathbb{C}$, with $\sqrt2 \mapsto -\sqrt2$
     answer:
     - 2
-    - 0
     - 2
-    explanation: If $\sqrt2 \mapsto \sqrt2$, then $a$ goes to a number with the square $\sqrt2$, and there are two real
-      ones. If $\sqrt2 \mapsto -\sqrt2$, the square has to be $-\sqrt2$. No real number has this square, and two complex
-      numbers have it.
+    - 2
+    explanation: The number $b$ goes to a number whose square is the image of $3 + \sqrt2$, so $3 + \sqrt2$ or $3 - \sqrt2$.
+      Both are positive, so each has two square roots, and all of them are real. Each of these roots occurs, since $3 + \sqrt2$
+      is not a square in $\mathbb{Q}(\sqrt2)$.
     lean:
       status: certified
-      path: lean/Arche/Drills/Items/ChooseARoot.lean
-      declaration: Arche.Drills.Items.ChooseARoot.fourth_root
-      scope: The three numbers are proved for homomorphisms of rings, with a² = √2 and the numbers of real and complex square
-        roots of √2 and −√2 that the explanation uses.
+      path: lean/Arche/Lessons/Astra/PagesFieldsAndRemainders/FourthRoot.lean
+      declaration: Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot.fourth_root
+      scope: The three numbers are proved for homomorphisms of rings, with b² = 3 + √2, √2 in ℚ(b), and the numbers of
+        real and complex square roots of 3 + √2 and 3 − √2 that the explanation uses. That 3 + √2 is not a square in ℚ(√2)
+        is the lemma `nonsquare` in the same file.
   - id: fld.embeddings.one-root/too-long
     marks: {purpose: count-the-roots, capability: explain, about: [fld.embeddings.one-root], needs: [complex-numbers], world: number
         fields, load: 2, belief: Any polynomial that vanishes at the generator will do.}

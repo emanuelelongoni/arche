@@ -17,6 +17,19 @@ source:
   original: true
 references: []
 proves: lin.bilinear.curry
+techniques:
+- atom: tech.write-down-the-way-back
+  citation: From $\sigma$ one gets $\theta(u)(v)=\sigma(u\otimes v)$. Back from $\theta$, the map $(u,v)\mapsto\theta(u)(v)$
+    is bilinear, so it comes from exactly one linear map $\sigma$ on $U\otimes V$.
+  distance: 2
+  span:
+  - s2
+  - s3
+- atom: tech.move-it-to-the-other-side
+  citation: A linear map from $U\otimes V$ to $W$ becomes a map from $U$ to $\operatorname{Hom}(V,W)$. The space
+    $V$ moves from the source of the maps into their target.
+  distance: 2
+  span: whole
 requires:
 - atom: lin.bilinear.exists
   capability: apply

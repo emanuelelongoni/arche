@@ -1,0 +1,68 @@
+id: comb.partitions.coins.proof-by-running-backwards
+kind: proof
+cluster: comb-series
+status: draft
+title: The mirror image of zero
+gist: The number of ways grows by exactly one after a times b steps, also for negative amounts, and there it is
+  known by the mirror.
+body: |-
+  *The idea*
+
+  Continue $N$ to all integers. Then two rules hold everywhere, a step rule and a mirror rule. Moreover $N(n)$ is never negative for $n>-a-b$. Together this leaves no choice.
+
+  *The argument*
+
+  Let $N$ be continued to all integers as in [[comb.series.coins-backwards]] for the coins $a$ and $b$.
+
+  *Step 1.* We have $N(n+ab)=N(n)+1$ for all integers $n$. First let $n\ge0$. The ways to pay $n+ab$ with $x\ge b$ coins of the value $a$ correspond to the ways to pay $n$, since one can take $b$ of these coins away. There is exactly one way with $x<b$. The numbers $0,a,2a,\ldots,(b-1)a$ have different remainders after division by $b$, because $a$ and $b$ are coprime. So $n+ab-ax$ is divisible by $b$ for exactly one $x$ with $0\le x<b$, and it is positive, since $ax\le ab-a<ab$. Now let $n$ be any integer. The sequence $N(n+ab)-N(n)$ satisfies the recurrence that belongs to $Q=(1-X^a)(1-X^b)$. The sequence with all terms $1$ satisfies it too, because $Q(1)=0$. The two sequences agree for all $n\ge0$, and by part (a) of [[comb.series.backwards]] they agree everywhere.
+
+  *Step 2.* If $n+n'=ab-a-b$ for integers $n$ and $n'$, then $N(n)+N(n')=1$. By the first step $N(n)=1+N(n-ab)$. By part (b) of [[comb.series.coins-backwards]] with $k=2$ we have $N(n-ab)=-N(ab-n-a-b)=-N(n')$.
+
+  *Step 3.* Part (a) holds. Its first claim is the first step. For $0\le n<ab$ let $n'=ab-a-b-n$. Then $n'>-a-b$, so $N(n')$ is $0$ or a number of ways, and it is not negative. The same holds for $N(n)$. Their sum is $1$, so $N(n)\in\{0,1\}$.
+
+  *Step 4.* Part (b) holds. If $n$ and $n'$ are not negative, both numbers count ways, and exactly one of them is $1$. They cannot both be negative, since their sum is $(a-1)(b-1)-1\ge-1$. Let $n<0$. Then $n$ does not have the form, and $N(n)\le0$ by the mirror rule of [[comb.series.coins-backwards]]. So $N(n')\ge1$, and $n'$ has the form. In particular every integer greater than $ab-a-b$ has the form, and $ab-a-b$ does not, because $0$ has it. The $(a-1)(b-1)$ integers from $0$ to $ab-a-b$ fall into pairs $n,n'$, and in each pair one number does not have the form. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.partitions.coins
+requires:
+- atom: comb.series.coins-backwards
+  capability: apply
+  reason: For two coins it relates N(-n) to N(n - a - b).
+- atom: comb.series.backwards
+  capability: apply
+  reason: A sequence with a recurrence is determined by its terms from 0 on.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $N(n+ab)=N(n)+1$ for all integers $n$.
+  title: One more after ab steps
+- id: s2
+  output: If $n+n'=ab-a-b$ for integers $n$ and $n'$, then $N(n)+N(n')=1$.
+  title: The mirror
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Between zero and ab
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Exactly one of two
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Backwards.lean
+  declaration: Arche.Lessons.Next.N7Series.Backwards.coins
+  scope: Both parts, by the step rule N(n+ab) = N(n)+1 and the mirror rule for the continuation to all integers,
+    with the polynomial H and H(1) = 1. The divisibility that gives H is derived from the coprimality of 1+...+X^(a-1)
+    and 1+...+X^(b-1), which have no common complex zero; The prose finds the step rule for n >= 0 by exchanging
+    coins and extends it by the uniqueness of the past, while the certificate uses the polynomial H for all n at
+    once. Nothing is taken from the older certificate of the same statement.

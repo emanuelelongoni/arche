@@ -47,6 +47,19 @@ hypotheses:
   used_in:
   - s1
   - s2
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The remainders $r_n$ are integers that agree better and better, so they form a Cauchy sequence. Its
+    limit is the one $p$-adic integer with all these remainders.
+  distance: 1
+  span:
+  - s2
+- atom: tech.more-things-than-places
+  citation: Infinitely many terms have only $p$ remainders modulo $p$, so infinitely many share one. Among these,
+    infinitely many share one modulo $p^2$, and so on. This gives the subsequence that converges.
+  distance: 2
+  span:
+  - s3
 lean:
   path: lean/Arche/Lessons/Padic/InverseLimit.lean
   declaration: Arche.Lessons.Padic.InverseLimit.inverseLimit

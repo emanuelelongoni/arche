@@ -38,5 +38,14 @@ requires:
   reason: The two model products have symplectic families with the stated power data.
 - atom: grp.pgroups.extraspecial-power-form
   capability: apply
-  reason: The power form computes the number of elements killed by p for each model, which distinguishes
-    them.
+  reason: The power form computes the number of elements killed by p for each model, which distinguishes them.
+lean:
+  path: lean/Arche/Lessons/PGroups/ExtraspecialModelsDistinct.lean
+  declaration: Arche.Lessons.PGroups.ExtraspecialModelsDistinct.distinct_by_counting
+  scope: 'For every n at least 1 and any two iterated central products of the two model forms (with any isomorphisms
+    of the centres): for p = 2 the numbers of elements of order 2 are 2^(2n)+2^n-1 and 2^(2n)-2^n-1; for odd p the
+    exponents are p and p^2, and the second group has exactly p^(2n) elements with x^p = 1; so the two groups are
+    not isomorphic. As in the text, everything is computed from the data of a symplectic family. The theorem on
+    the p-th power map that the text cites is proved here in the form needed: for p = 2 the zeros of the map q on
+    G/Z are counted by a sum of signs that splits into a product over the pairs, for odd p the p-th power map is
+    a homomorphism.'

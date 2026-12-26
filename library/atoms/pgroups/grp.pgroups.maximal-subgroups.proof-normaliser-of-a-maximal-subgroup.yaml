@@ -38,15 +38,13 @@ references:
 - grp.pgroups.normalisers-grow
 annotations:
   uses_note:
-  - '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
-    [[grp.cosets.index-multiplicative]].'
+  - '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.pgroups.normalisers-grow
   capability: apply
-  reason: The normaliser of a proper maximal subgroup must be all of G since it is strictly larger than
-    that subgroup.
+  reason: The normaliser of a proper maximal subgroup must be all of G since it is strictly larger than that subgroup.
 - atom: grp.homs.correspondence
   capability: apply
   reason: The quotient by a normal maximal subgroup has no proper nontrivial subgroup.
@@ -56,3 +54,11 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: An index-p subgroup is maximal because no proper intermediate index can divide p.
+lean:
+  path: lean/Arche/Lessons/PGroups/MaximalSubgroupsHaveIndexP.lean
+  declaration: Arche.Lessons.PGroups.MaximalSubgroupsHaveIndexP.normaliser_of_a_maximal_subgroup
+  scope: 'All three parts for every prime p and every non-trivial finite p-group; a maximal subgroup is a proper
+    subgroup with nothing strictly between it and G. The steps are those of the prose: the normaliser of M is larger
+    than M (Mathlib''s theorem for nilpotent groups), so M is normal; G/M has only two subgroups, and a power of
+    a non-trivial element has order p; the converse in part 2 is the multiplicativity of the index. The closing
+    remarks of the statement on groups that are not p-groups are not formalised.'

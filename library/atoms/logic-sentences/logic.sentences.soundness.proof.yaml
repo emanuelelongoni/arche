@@ -24,6 +24,17 @@ source:
   original: true
 references: []
 proves: logic.sentences.soundness
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The steps are the rules of derivation, and each leads from correct lines to a correct line. So $\bot$,
+    which is true in no structure, cannot be derived without assumptions.
+  distance: 1
+  span: whole
+- atom: tech.follow-the-way-it-is-built
+  citation: A derivation is built by a few rules. Each rule leads from correct lines to a correct line, so every
+    line that can be derived is correct.
+  distance: 1
+  span: whole
 requires:
 - atom: logic.sentences.free-variables
   capability: apply

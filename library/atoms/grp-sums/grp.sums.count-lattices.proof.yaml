@@ -1,0 +1,48 @@
+id: grp.sums.count-lattices.proof
+kind: proof
+cluster: grp-sums
+status: draft
+title: The last coordinate and one more vector
+gist: A subgroup of finite index is given by the smallest positive last coordinate d, its part with last coordinate
+  zero, and a coset of this part.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $k\ge1$ and let $H$ have the index $n$ in $\mathbb Z^k$. The last coordinates of the elements of $H$ form a subgroup $d\mathbb Z$ of $\mathbb Z$. As $H$ has finite index, it contains a multiple of the last unit vector that is not zero, so $d\ge1$. Let $H_0$ be the set of the $v\in\mathbb Z^{k-1}$ with $(v,0)\in H$, and choose $v$ with $(v,d)\in H$. Then $H$ consists of the vectors $(h+jv,jd)$ with $h\in H_0$ and $j\in\mathbb Z$. The vector $v$ is determined up to adding an element of $H_0$. Conversely, let $d\ge1$, let $H_0$ be a subgroup of $\mathbb Z^{k-1}$ and $v+H_0$ a coset. Then the vectors $(h+jv,jd)$ form a subgroup $H$, and it has the data $d$, $H_0$, $v+H_0$.
+
+  *Step 2.* Let $H_0$ have the index $e$ in $\mathbb Z^{k-1}$. Each coset of $H$ contains a vector whose last coordinate is one of $0,1,\dots,d-1$, and only one of these numbers occurs in it. Two vectors with the same last coordinate lie in the same coset exactly if their difference $(w,0)$ has $w\in H_0$. So the index of $H$ is $de$. In particular $e$ is finite if $n$ is. For each divisor $e$ of $n$ there are $a_{k-1}(e)$ choices for $H_0$, then $d=\frac ne$ is determined, and there are $e$ cosets $v+H_0$. This is the recursion. For $k=1$ only $e=1$ contributes, so $a_1(n)=1$, and then $a_2(n)=\sum_{e\mid n}e$.
+
+  *Step 3.* Let $A_k(x)=\sum_{m\ge0}a_k(p^m)x^m$. The divisors of $p^m$ are $p^0,\dots,p^m$, so the recursion reads $a_k(p^m)=\sum_{j=0}^mp^ja_{k-1}(p^j)$. This means $A_k(x)=\frac1{1-x}A_{k-1}(px)$. As $A_0(x)=1$, induction gives $A_k(x)=\frac1{1-x}\prod_{i=0}^{k-2}\frac1{1-p^{i+1}x}=\prod_{i=0}^{k-1}\frac1{1-p^ix}$ for $k\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.sums.count-lattices
+requires:
+- atom: grp.cosets.lagrange
+  capability: recognise
+  reason: Cosets are counted in two steps, as in the formula for the index.
+relations:
+- relation: same-idea-as
+  target: grp.abelian.subgroups-of-free-abelian.proof-project-and-split
+  reason: There the same step shows that the subgroups are free.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $k\ge1$ and let $H$ have the index $n$ in $\mathbb Z^k$.
+  title: Three data
+- id: s2
+  output: Let $H_0$ have the index $e$ in $\mathbb Z^{k-1}$.
+  title: The recursion
+- id: s3
+  output: Let $A_k(x)=\sum_{m\ge0}a_k(p^m)x^m$.
+  title: Powers of a prime
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/CountLattices.lean
+  declaration: Arche.Lessons.Next.N2Sums.CountLattices.countLattices
+  scope: 'The whole statement with its values, and that the subgroups of index n are finitely many for n ≥ 1. As
+    in the prose: a subgroup of finite index has the data d, H₀, v + H₀ and is rebuilt from them, its index is d·[ℤ^(k-1)
+    : H₀] by representatives with last coordinate 0, …, d-1, and the series is A_k(x) = A_(k-1)(px)/(1-x). The series
+    are over ℚ.'

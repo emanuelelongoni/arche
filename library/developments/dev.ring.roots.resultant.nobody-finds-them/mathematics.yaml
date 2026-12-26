@@ -4,35 +4,53 @@
   claim: X^3 = X + 1 has exactly one real solution r, and r^5 = r^4 + 1. X^5 - X^4 - 1 = (X^2 - X + 1)(X^3 - X - 1). X^3 - X - 1 is irreducible in Q[X]
     and has two complex roots that are not real.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingRootsResultantNobodyFindsThem1/Cubic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Cubic.certificate
+    scope: "Unique real solution with bounds, fifth-power implication, polynomial identity, rational irreducibility and exactly two distinct nonreal solutions."
 - id: m2
   place: '"Divide instead of solving"'
   claim: If g = qf + r over a commutative ring, the common roots of f and g are the common roots of f and r. The greatest common divisor of X^4 - 1 and
     X^6 - 1 in Q[X] is X^2 - 1, and that of X^2 + 1 and X^3 - X - 1 is 1.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingRootsResultantNobodyFindsThem1/Divide.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Divide.remainders
+    scope: "Common-root equivalence over arbitrary commutative algebras and both normalized rational polynomial gcd computations by division."
 - id: m3
   place: '"All roots or none"'
   claim: Let f be irreducible over a field K and g in K[X]. If f and g have a common root in an extension of K, f divides g, so every root of f in any extension
     is a root of g.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingRootsResultantNobodyFindsThem1/Divide.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Divide.allRoots
+    scope: "Divisibility via a coprime combination, followed by transfer to every root in any extension field."
 - id: m4
   place: '"All primes at once"'
   claim: (-2X^2 + X + 4)(X^2 + 1) + (2X - 1)(X^3 - X - 1) = 5 in Z[X]. The displayed 5 x 5 matrix is the matrix of (u,v) -> uf + vg for f = X^2 + 1 and
     g = X^3 - X - 1 and has the determinant 5. The two polynomials have a common root in some field of characteristic p, p prime, if and only if p = 5.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingRootsResultantNobodyFindsThem1/Five.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Five.m4
+    scope: "Integer combination and entrywise equality to the displayed falling-order matrix, determinant 5, and characteristic criterion with the root 2 modulo five."
 - id: m5
   place: '"The resultant"'
   claim: For f, g over a field of the degrees m, n at least 1, the linear map (u,v) -> uf + vg from pairs with deg u < n, deg v < m to polynomials of degree
     less than m + n has determinant 0 if and only if f and g have a common factor of positive degree.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingRootsResultantNobodyFindsThem1/Matrix.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Matrix.criterion
+    scope: "Determinant of the descending coefficient matrix for the indicated linear map, using Meeting.det_eq and the explicit kernel argument in Resultant.commonFactor."
 - id: m6
   place: The problem "An equation for a sum"
   claim: Let b be a complex root of X^3 - X - 1, a^2 = 2 and c = a + b. The remainder of (c - X)^3 - (c - X) - 1 on division by X^2 - 2 is (c^3 + 5c - 1)
     - (3c^2 + 1) X, and (c^3 + 5c - 1)^2 = 2 (3c^2 + 1)^2. For any number c this equation holds if and only if X^2 - 2 and (c - X)^3 - (c - X) - 1 have
     a common root.
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingRootsResultantNobodyFindsThem1/Sum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem1.Sum.sumOfRoots
+    scope: "Actual polynomial remainder, all complex choices of the summands, converse for every complex c, and monic degree-six integer equation with its resultant interpretation."

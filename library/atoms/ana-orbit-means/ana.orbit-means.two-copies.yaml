@@ -1,0 +1,32 @@
+id: ana.orbit-means.two-copies
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: Two copies side by side
+gist: Let a step keep a measure of total size one. Two independent copies of the motion form a system that cannot
+  be divided exactly if the motion forgets on average, and exactly if every function that is only multiplied by
+  a number of absolute value one is constant.
+body: |-
+  Let $T:X\to X$ preserve $\mu$ with $\mu(X)=1$. On $X\times X$ with the product measure let $(T\times T)(x,y)=(T(x),T(y))$. The following are equivalent.
+
+  (a) The map $T\times T$ is ergodic.
+
+  (b) For all measurable $A,B\subseteq X$
+  $$\frac1n\sum_{i=0}^{n-1}\bigl|\mu(T^{-i}(A)\cap B)-\mu(A)\mu(B)\bigr|\to0 .$$
+
+  (c) If $f:X\to\mathbb C$ is measurable with $\int|f|^2\,d\mu<\infty$, and if $f\circ T=\lambda f$ almost everywhere for a number $\lambda$ with $|\lambda|=1$, then $f$ is constant almost everywhere.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.mixing
+  capability: read
+  reason: Mixing asks for more, that the motion forgets at every late time.
+- atom: ana.ergodic.ergodic
+  capability: read
+  reason: The forms of ergodicity, of which the new ones are a stronger version.
+relations:
+- relation: generalises
+  target: ana.ergodic.mixing
+  reason: It describes a property between mixing and ergodic. In the literature it is called weakly mixing.

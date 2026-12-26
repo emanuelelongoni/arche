@@ -17,6 +17,13 @@ source:
   original: true
 references: []
 proves: ring.localisation.pid
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: A fraction $x/m$ in the ideal $J$ is multiplied by its denominator $m$. The result $x$ lies in $R$,
+    where $J\cap R$ has one generator $g$. Dividing by $m$ again shows that $x/m$ is a multiple of $g$.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: ring.euclid.generator
   capability: apply

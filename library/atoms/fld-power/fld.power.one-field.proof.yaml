@@ -1,0 +1,81 @@
+id: fld.power.one-field.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: The roots themselves are the field
+gist: The solutions of the equation are closed under sums because taking a q-th power respects sums, and there are
+  enough of them because no root is repeated.
+body: |-
+  *The idea*
+
+  One does not look for an equation of one generator. One takes an equation that all elements must satisfy.
+
+  *The argument*
+
+  Let $p$ be the characteristic of $F$. Then $q$ is a power of $p$ by [[ring.multiple.field-size]].
+
+  *Step 1.* The roots of $X^{q^n}-X$ in $L$ form a subfield $R$ of $L$ that contains $F$. Write $N=q^n$. It is a power of $p$, so $(x+y)^N=x^N+y^N$ in $L$ by repeated use of [[ring.characteristic.additive-power]]. So if $x^N=x$ and $y^N=y$, then $(x+y)^N=x+y$ and $(xy)^N=xy$. The element $1$ is a root. Also $-x$ is a sum of $p-1$ terms $x$, so it is a root. If $x\ne0$, then $(x^{-1})^N=(x^N)^{-1}=x^{-1}$. Finally an element $c$ of $F$ satisfies $c^q=c$ by [[fld.finite.quoted-power-identity]]. Repeat this $n$ times to get $c^N=c$.
+
+  *Step 2.* Part (a) holds. The field $L$ is generated over $F$ by the roots, and by the first step these already form a field that contains $F$. So $L=R$. The derivative of $X^N-X$ is $NX^{N-1}-1=-1$, because $N$ is $0$ in $F$. It vanishes nowhere, so by [[ring.multiple.test]] every root is simple. The polynomial has degree $N$ and splits in $L$. So it has $N$ different roots there, and $|L|=N$.
+
+  *Step 3.* Part (b) holds. Let $E$ be a field with $N=p^n$ elements. By [[ring.multiple.field-size]] $N$ is a power of the characteristic of $E$, so the characteristic is $p$. The multiples of $1$ form a subfield $P$ with $p$ elements, and every subfield contains it. By [[fld.finite.quoted-power-identity]] all $N$ elements of $E$ are roots of $X^N-X$. This polynomial has degree $N$, so it is the product of the factors $X-a$ with $a\in E$. So it splits in $E$, and its roots generate $E$ because they are all elements.
+
+  *Step 4.* Part (c) holds. Take $F=\mathbb F_p$ in (a). A splitting field exists for every nonconstant polynomial [[ring.splitting.one]], so there is a field with $p^n$ elements. Let $E$ and $E'$ be two such fields, with the smallest subfields $P$ and $P'$. There is an isomorphism $P\to P'$, since both consist of the multiples of $1$ and calculate modulo $p$. By (b) and [[fld.embeddings.splitting-unique]] it extends to an isomorphism $E\to E'$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.one-field
+requires:
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: The pth power of a sum is the sum of the pth powers.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: In a field with N elements every element satisfies the equation with the exponent N.
+- atom: ring.multiple.test
+  capability: apply
+  reason: A root is simple if the derivative does not vanish there.
+- atom: ring.multiple.field-size
+  capability: apply
+  reason: The number of elements is a power of the characteristic.
+- atom: fld.embeddings.splitting-unique
+  capability: apply
+  reason: Two splitting fields of one polynomial are isomorphic.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Every nonconstant polynomial splits in some extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The roots of $X^{q^n}-X$ in $L$ form a subfield $R$ of $L$ that contains $F$.
+  title: The roots form a field
+- id: s2
+  output: Part (a) holds.
+  title: Their number
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A field of this size
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Existence and uniqueness
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/OneField.lean
+  declaration: Arche.Lessons.Next.N3Finite.OneField.one_field
+  scope: 'All three parts, for every finite field F and every extension L that is a splitting field (the polynomial
+    is a product of factors of degree 1, and its roots generate L as a field); the smallest subfield is the least
+    element among the subfields. The four steps are those of the prose: the roots form a subfield (minus x is a
+    sum of p - 1 terms x), the derivative -1 makes the roots simple, a field with p^n elements consists of roots,
+    and the uniqueness of splitting fields is taken from the certificate of fld.embeddings.splitting-unique. Mathlib''s
+    GaloisField is not used.'

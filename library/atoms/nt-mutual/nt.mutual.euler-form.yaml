@@ -1,0 +1,27 @@
+id: nt.mutual.euler-form
+kind: statement
+cluster: nt-mutual
+status: draft
+title: Only the remainder modulo 4a counts
+gist: Whether a number a is a square modulo an odd prime depends only on the remainder of the prime on division
+  by 4a, and opposite remainders count alike.
+body: |-
+  Let $a\ge1$ be an integer, and let $p$ and $q$ be odd primes that do not divide $a$. If $q\equiv p$ or $q\equiv-p\pmod{4a}$, then
+  $$\Bigl(\frac ap\Bigr)=\Bigl(\frac aq\Bigr).$$
+
+  So for a given $a$ infinitely many questions have finitely many answers. It is enough to know the answer for one prime in each pair of opposite classes modulo $4a$ that contain primes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: The statement compares two Legendre symbols.
+relations:
+- relation: generalises
+  target: nt.reciprocity.two
+  reason: For a equal to two the modulus is eight, and the primes three and seven decide everything.
+- relation: equivalent-to
+  target: nt.reciprocity.reciprocity
+  reason: The law follows from this statement in a few lines, and this statement follows from the law and its additions.

@@ -42,8 +42,16 @@ annotations:
 requires:
 - atom: grp.cosets.normal-closure
   capability: apply
-  reason: Compare generators when changing the ambient subgroup and place the first closure inside the first
-    normal step.
+  reason: Compare generators when changing the ambient subgroup and place the first closure inside the first normal
+    step.
 - atom: grp.series.subnormal-subgroup
   capability: apply
   reason: Remove the ambient group from the normal chain for the induction on its length.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/NormalClosureSeries.lean
+  declaration: Arche.Lessons.GroupSeries.NormalClosureSeries.reaches_by_induction
+  scope: 'The full claim of the proposition that this proof proves: a chain of length d from H up to G forces the
+    d-th term of the normal closure series to be H, for an arbitrary group. It follows the prose: the shift, the
+    monotonicity in the ambient group, and the induction on d inside the second term of the chain, without using
+    the comparison of the other proof. The induction runs over the subgroups of one fixed group that contain H instead
+    of over all groups, which is enough because the ambient groups of the proof are such subgroups.'

@@ -1,0 +1,21 @@
+id: logic.compact.blocks
+kind: statement
+cluster: logic-compact
+status: draft
+title: What the new numbers look like
+gist: Beyond the natural numbers lie copies of the line of integers, with no first copy, no last one, and always
+  another in between.
+body: |-
+  Let $M$ be a structure for the language with $+,\cdot,<,0,1$ in which the same sentences are true as in $\mathbb N$, and suppose that it has new elements. Call $a,b\in M$ *near* if $b=a+n$ or $a=b+n$ for some $n\in\mathbb N$. This is an equivalence relation. Its classes are called *blocks*.
+
+  (a) $\mathbb N$ is a block. Every other block is ordered like $\mathbb Z$. If two blocks are different, one of them lies entirely below the other.
+
+  (b) Among the blocks other than $\mathbb N$ there is no first and no last one, and between any two of them there is a third.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.compact.infinitely-many
+  capability: read
+  reason: The structure M and its new elements.

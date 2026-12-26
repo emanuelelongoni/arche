@@ -22,7 +22,10 @@ piles:
     explanation: Over the rational numbers each irreducible factor occurs in $D$ one time less than in $f$. So $D = (X -
       1)^2(X^2 + 1)$, and the quotient contains each irreducible factor once.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/Remains.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.Remains.what_remains
+      scope: "Computes the monic gcd and the exact rational polynomial quotient, excluding all three distractors."
   - id: dev.ring.multiple.remove.nobody-looked/degree-of-the-divisor
     marks: {purpose: remove-repeated-factors, capability: apply, about: [ring.multiple.remove], needs: [], world: rational
         polynomials, load: 1}
@@ -40,7 +43,10 @@ piles:
       $4X^3$, and $X$ does not divide $X^4 + 1$. In $(X^2 + 1)^2(X - 3)^2$ each of the two irreducible factors occurs once
       in the divisor: $2 + 1 = 3$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/Degrees.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.Degrees.degree_of_the_divisor
+      scope: "Computes all three monic gcds by Bézout identities and proves their degrees are 4, 0 and 3."
   - id: dev.ring.multiple.remove.nobody-looked/touch-or-cross
     marks: {purpose: recognise-a-double-root, capability: recognise, about: [ring.multiple.coprime, ring.multiple.product],
       needs: [], world: real polynomials, load: 1}
@@ -60,7 +66,10 @@ piles:
       X + 1 = (X - 1)^2(X + 1)$, and $X^3 - 1 = (X - 1)(X^2 + X + 1)$, and $X^2 - 2X + 1 = (X - 1)^2$. The last one, $X^2
       + 1$, has the value $2$ at $1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/Touch.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.Touch.touch_or_cross
+      scope: "Verifies the two simultaneous zeros and three exclusions at 1, all four factorizations and the last value. The criterion lemma proves the general square-divisor equivalence at 1."
 - name: finite
   title: Watch the characteristic
   show: 4
@@ -88,7 +97,10 @@ piles:
       $X^6 + 2X^3 + 1$, $X^9 + X^3$ and the constant $2$ are of this kind. The derivative of $X^4 + X$ is $4X^3 + 1 = X^3
       + 1$, and that of $X^3 + X$ is $1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/ZeroDerivative.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.ZeroDerivative.certificate
+      scope: "Proves the exponent criterion for every polynomial over the field of three elements, computes all five derivatives and excludes the two nonzero cases."
   - id: dev.ring.multiple.remove.nobody-looked/what-disappears
     marks: {purpose: remove-repeated-factors, capability: apply, about: [ring.factoring.zero-derivative], needs: [], world: finite
         fields, load: 2, belief: Every irreducible factor remains once.}
@@ -104,7 +116,10 @@ piles:
     explanation: 'The factors with an exponent not divisible by $3$ remain, each once: these are $X$ and $X + 2$. The factor
       $X + 1$ occurs $3$ times in $f$, and also $3$ times in $D$, so it disappears.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/Disappears.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.Disappears.certificate
+      scope: "Identifies the derivative and proves that every gcd gives the stated quotient up to a nonzero constant in the field of three elements, excluding all three alternatives."
   - id: dev.ring.multiple.remove.nobody-looked/cubics-with-a-double-root
     marks: {purpose: recognise-a-double-root, capability: apply, about: [ring.roots.discriminant, ring.multiple.coprime],
       needs: [], world: rational polynomials, load: 2}
@@ -124,7 +139,10 @@ piles:
     explanation: 'The derivative is $3X^2 - 12 = 3(X - 2)(X + 2)$. The value at $2$ is $q - 16$, and at $-2$ it is $q +
       16$. The discriminant gives the same: $4 \cdot 12^3 = 6912 = 27 \cdot 256$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/CubicTest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.CubicTest.cubics_with_a_double_root
+      scope: "Classifies all rational q by complex repeated-root divisibility, with the factored derivative, the values at ±2 and the general depressed cubic discriminant formula."
   - id: dev.ring.multiple.remove.nobody-looked/irreducible-and-multiple
     marks: {purpose: watch-the-field, capability: explain, about: [ring.multiple.double, ring.multiple.coprime, ring.factoring.zero-derivative],
       needs: [], world: any field, load: 2, belief: In characteristic p irreducible polynomials can have multiple roots
@@ -143,4 +161,7 @@ piles:
       have only constants as common divisors. In characteristic $0$ this is impossible. Over a finite field $f$ would be
       a $p$th power, so not irreducible. In the last field $t$ is not a square, and $X^2 - t$ is an example.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingMultipleRemoveNobodyLooked2/Extensions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingMultipleRemoveNobodyLooked2.Extensions.irreducible_and_multiple
+      scope: "Covers the rationals and all finite fields in arbitrary extensions via separability. Shows t is nonsquare over F₂(t), with X²−t irreducible and a root of multiplicity two over the algebraic closure."

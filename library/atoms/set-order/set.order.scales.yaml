@@ -1,0 +1,25 @@
+id: set.order.scales
+kind: statement
+cluster: set-order
+status: draft
+title: Rankings are scales
+gist: An order has dimension at most k exactly if it can be read off from k numbers or other values on scales.
+body: |-
+  Let $(X,\le)$ be a non-empty partially ordered set and $k\ge1$. The following are equivalent.
+
+  (a) There are $k$ rankings that determine the order.
+
+  (b) There are totally ordered sets $C_1,\ldots,C_k$ and maps $f_i:X\to C_i$ such that $x\le y$ holds if and only if $f_i(x)\le f_i(y)$ for all $i=1,\ldots,k$.
+
+  So a finite order has dimension at most $2$ if and only if its elements can be drawn as points in the plane such that $x\le y$ holds exactly when $y$ is at least as far right and at least as high as $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.order.dimension
+  capability: read
+  reason: Rankings that determine an order.
+- atom: set.order.rankings
+  capability: apply
+  reason: A ranking decides between things with equal values.

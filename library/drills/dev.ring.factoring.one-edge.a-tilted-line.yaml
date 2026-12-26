@@ -25,7 +25,10 @@ piles:
     explanation: $24 = 2^3 \cdot 3$, and $\tfrac34 = 2^{-2} \cdot 3$. The numbers $15$ and $7$ are odd, so $\tfrac{15}7$
       has the height $0$. And $\tfrac{10}3 = 2 \cdot \tfrac53$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Heights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Heights.find
+      scope: "All four exact rational valuations at two."
   - id: dev.ring.factoring.one-edge.a-tilted-line/push-the-line
     marks: {purpose: read-heights, capability: apply, about: [ring.factoring.weights], needs: [], world: integer polynomials,
       load: 2}
@@ -45,7 +48,10 @@ piles:
       1$. The product is $X^3 + 8X^2 + 20X + 48$ with the numbers $4$, $2 + 1$, $3 + 2$ and $0 + 3$. The smallest is $3
       = 2 + 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Heights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Heights.push
+      scope: "Both minima, product weight and expansion, and each individual tilted height."
   - id: dev.ring.factoring.one-edge.a-tilted-line/height-of-a-sum
     marks: {purpose: add-heights, capability: recognise, about: [ring.content.exponent], needs: [], world: rational numbers,
       load: 1, belief: The height of a sum is the smallest height.}
@@ -66,7 +72,10 @@ piles:
       so the sum has the height $1$. The same holds for $a + b + c$. But $b + c$ may have a greater height than $2$, as
       $9 + 18 = 27$, or it may be $0$, as $9 - 9$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Heights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Heights.height
+      scope: "Product and two certain sums, with examples of higher valuation and exact cancellation."
 - name: edge
   title: Is there a whole point?
   show: 4
@@ -98,7 +107,10 @@ piles:
       $(1, 1)$ lies below the line, which has the height $\tfrac43$ there. For $X^3 + 4X + 4$ the point $(1, 2)$ lies above
       it. For $X^4 + 6X^2 + 4$ the line passes through $(2, 1)$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Pictures.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Pictures.proved
+      scope: "Single-edge criterion at two for all six monic examples, checking coefficient heights and gcd."
   - id: dev.ring.factoring.one-edge.a-tilted-line/find-a-prime
     marks: {purpose: read-the-line, capability: recognise, about: [ring.factoring.one-edge], needs: [], world: integer polynomials,
       load: 2, belief: Some prime always proves it.}
@@ -120,7 +132,10 @@ piles:
       $3$ or by $2$ over $5$ places. For $X^4 + 36$ it falls by $2$ over $4$ places for both primes. For $X^6 + 72$ it falls
       by $3$ or by $2$ over $6$ places, and both have a common divisor with $6$. For $X^3 + X + 1$ all lines are flat.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Pictures.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Pictures.find
+      scope: "Existence or nonexistence of a single successful prime for each of the five polynomials."
   - id: dev.ring.factoring.one-edge.a-tilted-line/degrees-left
     marks: {purpose: find-allowed-degrees, capability: apply, about: [ring.factoring.one-edge], needs: [], world: integer
         polynomials, load: 1}
@@ -144,7 +159,10 @@ piles:
     explanation: The line falls by $\tfrac46 = \tfrac23$ at each step. So $\tfrac{2k}3$ must be a whole number, and $3$
       divides $k$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Pictures.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Pictures.degrees
+      scope: "The endpoints and all degrees allowed by an integral line height, without assuming the allowed degrees occur."
   - id: dev.ring.factoring.one-edge.a-tilted-line/true-about-pictures
     marks: {purpose: know-the-direction, capability: explain, about: [ring.factoring.one-edge, ring.reduction.prime-sum],
       needs: [], world: polynomials, load: 2, belief: The picture decides whether there is a factor.}
@@ -164,4 +182,7 @@ piles:
       are flat with length $3$, so they meet whole points, but it is irreducible: a rational zero would be $1$ or $-1$.
       If $f(X)$ is a product, so is $f(X + 1)$, and conversely. And $X^n - 2$ is irreducible for every $n \ge 1$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringOneEdgeATiltedLine2/Truth.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringOneEdgeATiltedLine2.Truth.truth
+      scope: "Translation equivalence and irreducibles of every positive degree. The flat cubic refutes both other choices, so the additional sextic illustration is omitted."

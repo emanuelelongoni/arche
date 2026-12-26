@@ -1,0 +1,71 @@
+id: nt.irrational.log-two.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: Divide with remainder, and integrate by parts
+gist: Division by one plus x shows the denominators, and integration by parts shows how small the integral is.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The polynomial $P_n$ has integer coefficients, and $P_n(-1)=a_n$. So $P_n=a_n+(1+x)Q$ with a polynomial $Q$ with integer coefficients whose degree is at most $n-1$. Therefore
+  $$\int_0^1\frac{P_n}{1+x}\,dx=a_n\ln2+\int_0^1Q\,dx.$$
+  The last integral is a combination of $1,\frac12,\ldots,\frac1n$ with integer coefficients. So it becomes an integer after multiplication by $d_n$.
+
+  *Step 2.* We have $\displaystyle\int_0^1\frac{P_n(x)}{1+x}\,dx=\int_0^1\frac{x^n(1-x)^n}{(1+x)^{n+1}}\,dx$. Integrate by parts $n$ times. The derivatives of $x^n(1-x)^n$ of an order less than $n$ are $0$ at $0$ and $1$, and the $n$-th derivative of $\frac1{1+x}$ is $\frac{(-1)^nn!}{(1+x)^{n+1}}$.
+
+  *Step 3.* Part (b) holds. For $0\le x\le1$ we have $\frac{x(1-x)}{1+x}\le3-2\sqrt2$, because
+  $$(3-2\sqrt2)(1+x)-x(1-x)=\bigl(x-(\sqrt2-1)\bigr)^2\ge0.$$
+  So the integral of the second step is positive and at most $(3-2\sqrt2)^n\int_0^1\frac{dx}{1+x}=(3-2\sqrt2)^n\ln2$. Finally $2\sqrt2>2.828$.
+
+  *Step 4.* Part (c) holds. By [[nt.irrational.lcm-upper]] $d_n\le3.1^n$ for all large $n$, and $3.1\cdot0.172<0.54$. So $0<d_n(a_n\ln2-b_n)<0.54^n$ for large $n$. By [[nt.irrational.test]] $\ln2$ is irrational. $\blacksquare$
+
+  *Remarks*
+
+  With $x^n(1-x)^n$ in place of $P_n$ the integral is about $4^{-n}$ or smaller. But this polynomial has the degree $2n$, so the denominators can only be bounded by $d_{2n}$, which grows at least like $4^n$ [[nt.elementary-primes.chebyshev]]. Differentiating $n$ times halves the degree.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.log-two
+requires:
+- atom: nt.irrational.lcm-upper
+  capability: apply
+  reason: It bounds the least common multiple of the first n numbers.
+- atom: nt.irrational.test
+  capability: apply
+  reason: Small combinations that are not zero prove irrationality.
+relations:
+- relation: uses
+  target: nt.elementary-primes.chebyshev
+  reason: A remark uses its lower bound for the least common multiple.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The denominators
+- id: s2
+  output: We have $\displaystyle\int_0^1\frac{P_n(x)}{1+x}\,dx=\int_0^1\frac{x^n(1-x)^n}{(1+x)^{n+1}}\,dx$.
+  title: Another form of the integral
+- id: s3
+  output: Part (b) holds.
+  title: The size
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The denominators are paid
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/LogTwo.lean
+  declaration: Arche.Lessons.Next.N5Irrational.LogTwo.logTwo
+  scope: 'All n ≥ 0: both forms of P_n, part (a) with a rational number b_n and the integer d_n b_n, part (b) with
+    3 - 2√2 < 0.172, part (c) with the integers A_n and B_n, the irrationality of ln 2, and the combinations 3 ln
+    2 - 2 for n = 1 and 13 ln 2 - 9 for n = 2. The proof has the four steps of the prose and uses the certificates
+    of the bound for d_n and of the test for irrationality; the n integrations by parts are shared with the certificate
+    of the integrals for ζ(3). The remark on x^n(1-x)^n in place of P_n is not formalised.'

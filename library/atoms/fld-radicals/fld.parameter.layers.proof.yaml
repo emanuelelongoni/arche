@@ -1,0 +1,75 @@
+id: fld.parameter.layers.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Commutators of loops, one for each layer
+gist: Along a commutator of loops the outermost root signs return, so nested commutators return every formula with
+  that many layers, while they still move roots.
+body: |-
+  *The argument*
+
+  Let $L_0$ be the set of all loops in $B$ at $0$. For $i\ge1$ let $L_i$ be the set of all loops $\alpha\beta\bar\alpha\bar\beta$ with $\alpha,\beta\in L_{i-1}$, where $\bar\alpha$ is $\alpha$ backwards.
+
+  *Step 1.* For $0\le i\le N$ and each point $y\in Y_i$ over $0$, every loop in $L_i$ has a lift to $Y_i$ that begins and ends in $y$. For one root sign in each layer this is the second step of [[fld.parameter.no-formula.proof]], whose argument uses nothing about $B$. If a layer has several root signs, the values of each of them can be followed along the lift to $Y_{i-1}$, and the argument applies to each one separately, with the same lifts $\alpha'$ and $\beta'$.
+
+  *Step 2.* For every root $x_0$ of $f_0$ there is a loop in $L_N$ along which $x_0$ moves to another root, if $n\ge5$ or if $N\le n-2$. By [[fld.parameter.star]] (c) the loops in $L_0$ give all permutations. The permutations that belong to $\alpha\beta\bar\alpha\bar\beta$ are commutators of those of $\alpha$ and $\beta$, and each commutator occurs. If $n\ge5$, each cycle of length three is a commutator of two such cycles. So for each $N$ each cycle of length three belongs to a loop in $L_N$, as in the fourth step of [[fld.parameter.no-formula.proof]]. Now let $n\le4$. It is enough to treat $N=n-2$: a formula with fewer layers becomes one with $n-2$ layers if one adds layers without root signs. For $n=2$ and $N=0$ the exchange belongs to a loop in $L_0$. For $n=3$ and $N=1$ a cycle of length three is the commutator $[(a\,b),(a\,c)]$ of two exchanges. For $n=4$ and $N=2$ the cycles $(1\,2\,3)$ and $(1\,2\,4)$ are commutators of exchanges, and their commutator is $(1\,2)(3\,4)$ [[grp.solvable.eg-derived-series-of-s4]]. The exchange for $n=2$, the cycle for $n=3$ and the double exchange for $n=4$ move every root.
+
+  *Step 3.* Part (a) holds. Suppose that a formula with $N$ layers gives a root, and that $n\ge5$ or $N\le n-2$. Choose a point $y\in Y_N$ over $0$, and let $x_0=h(y)$. Take a loop $\gamma\in L_N$ as in the second step, and its lift $\gamma'$ to $Y_N$ that begins and ends in $y$. The function $h$ along $\gamma'$ is continuous, and its values are roots of $f_t$ for the points $t$ of the loop. So it follows the root $x_0$, and it ends in another root. But it ends in $h(y)=x_0$, a contradiction.
+
+  *Step 4.* Part (b) holds. For $n=2$ take $x=1+\sqrt{1-t}$. Let $n=3$, $\rho^2=t^2-4$ and $g=\frac12(-t+\rho)$. The product of $g$ and $\frac12(-t-\rho)$ is $\frac14(t^2-\rho^2)=1$. So $g\ne0$, and $u\ne0$ if $u^3=g$. So $u+\frac1u$ is a continuous function on $Y_2$. For $x=u+\frac1u$ we have $x^3-3x=u^3+u^{-3}=g+g^{-1}=-t$. $\blacksquare$
+
+  *Remarks*
+
+  The functions $g_{ij}$ and $h$ may contain sines, exponentials, absolute values and complex conjugates. So the theorem excludes more than radicals. On the other hand it speaks only about one formula for all $t\in B$. A formula that divides by something that is $0$ at some points of $B$ is not covered. For $n=4$ part (a) says that at least three layers are needed. Whether three are enough on all of $B$ is not shown here. For $n=5$ and the single value $t=12$ there is a formula with radicals, by [[fld.radical.eg-solvable-neighbour]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.parameter.layers
+requires:
+- atom: fld.parameter.no-formula.proof
+  capability: apply
+  reason: Root signs along a commutator, and nested commutators of cycles of length three.
+- atom: fld.parameter.star
+  capability: apply
+  reason: Loops give every permutation of the roots.
+- atom: grp.solvable.eg-derived-series-of-s4
+  capability: apply
+  reason: Commutators of permutations of four things.
+relations:
+- relation: illuminates
+  target: fld.radical.eg-solvable-neighbour
+  reason: A formula for a single value of the coefficient is not excluded.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $0\le i\le N$ and each point $y\in Y_i$ over $0$, every loop in $L_i$ has a lift to $Y_i$ that begins
+    and ends in $y$.
+  title: What returns
+- id: s2
+  output: For every root $x_0$ of $f_0$ there is a loop in $L_N$ along which $x_0$ moves to another root, if $n\ge5$
+    or if $N\le n-2$.
+  title: What still moves
+- id: s3
+  output: Part (a) holds.
+  title: The bound
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Two formulas
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/Layers.lean
+  declaration: Arche.Lessons.Next.N3Radicals.Layers.main
+  scope: 'Both parts, for layers with any finite number of root signs, zero included, over arbitrary continuous
+    functions. The steps are those of the prose: lifts of iterated commutators of loops for several root signs at
+    once, all permutations from the certified part (c) of fld.parameter.star, cycles of length three for n >= 5
+    and the commutators for n = 2, 3, 4, and added empty layers. The step for one root sign and the identity for
+    cycles of length three are taken from the certificate of fld.parameter.no-formula. For n = 3 the space with
+    two layers is given explicitly, and its points are exactly the triples (t, rho, u). The remarks at the end of
+    the proof are not formalised.'

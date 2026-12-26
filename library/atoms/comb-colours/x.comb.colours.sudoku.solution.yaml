@@ -1,0 +1,50 @@
+id: x.comb.colours.sudoku.solution
+kind: solution
+cluster: comb-colours
+status: draft
+title: Exchange two digits that nobody has seen
+gist: If two digits do not occur among the given ones, they can be exchanged in a solution, and this gives a second
+  one.
+body: |-
+  *The answer*
+
+  (b) At least $q-1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that two digits $x$ and $y$ do not occur among the given ones. Exchange $x$ and $y$ in the whole solution. The given cells do not change, and the conditions still hold. In a full square every digit occurs, since each row contains all nine. So the result is another solution.
+
+  *Step 2.* In (b) at most one colour is not given. Suppose that $x$ and $y$ are not given, and let a completion exist. If $x$ or $y$ occurs in it, exchange the two. This gives another completion. If neither occurs, give one free vertex the colour $x$. This is correct, because $x$ occurs nowhere else. Again there is another completion. $\blacksquare$
+
+  *Remarks*
+
+  The bound in (b) cannot be improved. If all $q$ vertices of a graph are joined to each other and $q-1$ of them have different colours, there is exactly one completion.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.colours.sudoku
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The condition only asks whether two colours are different.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sudoku
+- id: s2
+  output: In (b) at most one colour is not given.
+  title: Every graph
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Puzzle.lean
+  declaration: Arche.Lessons.Next.N7Colours.Puzzle.sudoku
+  scope: Part (a) for the rows, columns and blocks of the square, part (b) for every finite graph with a free vertex
+    and q >= 1 colours, and the remark that complete graphs attain the bound for every q. The proof exchanges two
+    colours that are not given, or gives a free vertex a new colour if neither occurs, as in the prose.

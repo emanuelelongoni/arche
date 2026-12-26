@@ -42,8 +42,7 @@ references:
 - grp.homs.homomorphism
 annotations:
   uses_note:
-  - Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
-    [[grp.homs.homomorphism]].
+  - Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]], [[grp.homs.homomorphism]].
   packaging:
   - Direct.
 requires:
@@ -53,3 +52,8 @@ requires:
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Interprets the surjective reduction map and its kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers1/ResidueGroup.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers1.ResidueGroup.reduce
+  scope: All three numbered parts on explicit integer representatives by reducing integer addition, including inverse
+    formulas, signed multiples, kernel and order for n = 1 too. Excludes the incorrect non-closure aside.

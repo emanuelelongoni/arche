@@ -1,0 +1,31 @@
+id: fld.equation.galois-table
+kind: statement
+cluster: fld-equation
+status: draft
+title: One number that knows all roots, and the table of the group
+gist: An expression with a different value for each permutation of the roots generates the whole field, and the
+  roots of its equation list the group as a table of arrangements.
+body: |-
+  Let $K$ be an infinite field, and let $f\in K[x]$ have the degree $n$, the leading coefficient $1$ and $n$ different roots $\alpha_1,\ldots,\alpha_n$ in its splitting field $L$. The group $G=\operatorname{Aut}(L/K)$ is regarded as a subgroup of $S_n$ by $\sigma(\alpha_i)=\alpha_{\sigma(i)}$.
+
+  (a) There are $c_1,\ldots,c_n\in K$ for which the $n!$ numbers $V_\pi=c_1\alpha_{\pi(1)}+\cdots+c_n\alpha_{\pi(n)}$ with $\pi\in S_n$ are different.
+
+  Choose such numbers, and let $V=c_1\alpha_1+\cdots+c_n\alpha_n$.
+
+  (b) Then $L=K(V)$, and the minimal polynomial of $V$ over $K$ is $\prod_{\sigma\in G}(y-V_\sigma)$. The polynomial $\prod_{\pi\in S_n}(y-V_\pi)$ has coefficients in $K$, and each of its irreducible factors over $K$ has the degree $|G|$.
+
+  (c) Let $\alpha_i=A_i(V)$ with $A_i\in K[y]$. If $V'$ runs through the roots of the minimal polynomial of $V$, then the lists
+  $$A_1(V'),\ A_2(V'),\ \ldots,\ A_n(V')$$
+  are exactly the arrangements $\alpha_{\sigma(1)},\alpha_{\sigma(2)},\ldots,\alpha_{\sigma(n)}$ with $\sigma\in G$, each once.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.resolvent
+  capability: read
+  reason: Expressions, their values and the group.
+relations:
+- relation: illuminates
+  target: fld.galois.group
+  reason: This is how the group was described before there were fields and automorphisms.

@@ -47,9 +47,9 @@ annotations:
 relations:
 - relation: uses
   target: grp.abelian.rank-well-defined
-  reason: The abelianisation of F(X) is free abelian on the images of X, so an isomorphism F(X) -> F(Y)
-    gives an isomorphism of free abelian groups of ranks |X| and |Y|, and the invariance of the rank of
-    free abelian groups finishes the proof.
+  reason: The abelianisation of F(X) is free abelian on the images of X, so an isomorphism F(X) -> F(Y) gives an
+    isomorphism of free abelian groups of ranks |X| and |Y|, and the invariance of the rank of free abelian groups
+    finishes the proof.
 requires:
 - atom: grp.solvable.abelianisation-universal-property
   capability: apply
@@ -59,12 +59,15 @@ requires:
   reason: Use its basis to construct the opposite homomorphism.
 - atom: grp.homs.determined-on-generators
   capability: apply
-  reason: Identify the two composites as identities because they fix the basis elements or their quotient
-    images.
+  reason: Identify the two composites as identities because they fix the basis elements or their quotient images.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Use the isomorphism carrying the commutator subgroup onto the commutator subgroup to identify
-    the quotients.
+  reason: Use the isomorphism carrying the commutator subgroup onto the commutator subgroup to identify the quotients.
 - atom: grp.abelian.rank-well-defined
   capability: apply
   reason: Conclude equal cardinalities of the original symbol sets from the isomorphic free abelian groups.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeRank1/Abel.lean
+  declaration: Arche.Lessons.Astra.FreeRank1.Abel.certificate
+  scope: All sets. The library models free abelian groups by abelianization so the generator correspondence is definitional.
+    Transport the integral basis.

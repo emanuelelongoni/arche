@@ -1,0 +1,26 @@
+id: x.ana.orbit-means.isometry
+kind: problem
+cluster: ana-orbit-means
+status: draft
+title: Motions that keep distances
+gist: If a motion of a compact space keeps all distances and has one dense orbit, can any start be an exception?
+body: |-
+  Let $X$ be a nonempty compact metric space, and let $T:X\to X$ satisfy $d(T(x),T(y))=d(x,y)$ for all $x,y$. Suppose that the orbit $x_0,T(x_0),T^2(x_0),\ldots$ of one point is dense in $X$.
+
+  (a) Let $f:X\to\mathbb R$ be continuous. Show that some subsequence of the averages $A_nf=\frac1n(f+f\circ T+\cdots+f\circ T^{n-1})$ converges uniformly, and that its limit is a constant.
+
+  (b) Conclude that $T$ is uniquely ergodic. So $A_nf$ converges uniformly to a constant for each continuous $f$.
+
+  (c) Doubling on the circle has a dense orbit too. Show that it has infinitely many invariant means. Where does the argument break?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+cue: hinted
+difficulty:
+- idea

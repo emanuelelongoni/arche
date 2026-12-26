@@ -1,0 +1,22 @@
+id: x.comb.disorder.squares
+kind: problem
+cluster: comb-disorder
+status: draft
+title: Pythagoras in finite fields
+gist: Find all finite fields in which the sum of two nonzero squares is never a nonzero square.
+body: In which finite fields does $x^2+y^2=z^2$ have no solution with $x$, $y$ and $z$ all different from $0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.disorder.fields
+  capability: apply
+  reason: It leaves only a few fields.
+relations:
+- relation: specialises
+  target: comb.disorder.fields
+  reason: The exponent is two.
+cue: named
+difficulty:
+- length

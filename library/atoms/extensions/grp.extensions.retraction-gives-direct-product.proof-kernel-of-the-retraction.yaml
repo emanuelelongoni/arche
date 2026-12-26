@@ -26,14 +26,11 @@ source:
   last: 206
 cited_uses:
 - atom: grp.extensions.split-iff-complement
-  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
 - atom: grp.products.normal-trivial-intersection-commute
-  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]],
-    [[grp.products.direct-product]].'
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
 proves: grp.extensions.retraction-gives-direct-product
 scope_review: reconciled
 references:
@@ -44,13 +41,13 @@ annotations:
   uses_note:
   - '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
   packaging:
-  - Direct; (a) and (c) are shown equivalent, with the bijection between retractions and normal complements,
-    then (c) gives (b) and (b) gives (a).
+  - Direct; (a) and (c) are shown equivalent, with the bijection between retractions and normal complements, then
+    (c) gives (b) and (b) gives (a).
 requires:
 - atom: grp.extensions.extension
   capability: interpret
-  reason: Identify the included kernel, the quotient and the two maps with which the retraction or product
-    equivalence must commute.
+  reason: Identify the included kernel, the quotient and the two maps with which the retraction or product equivalence
+    must commute.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Recognise the kernel of the retraction as a normal subgroup of the middle group.
@@ -59,11 +56,15 @@ requires:
   reason: Use the normal complement and trivial intersection to make each factor commute with the other.
 - atom: grp.extensions.split-iff-complement
   capability: apply
-  reason: Pass from a complement to the standard extension and identify the associated conjugation action as
-    trivial.
+  reason: Pass from a complement to the standard extension and identify the associated conjugation action as trivial.
 - atom: grp.products.semidirect-direct-iff-trivial-action
   capability: apply
   reason: Reduce the standard semidirect product to the direct product for the trivial action.
 - atom: grp.products.product-universal-property
   capability: apply
   reason: Use the first-coordinate projection as the retraction when a direct-product equivalence is given.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsSplitExtensions1/Retractions.lean
+  declaration: Arche.Lessons.Astra.ExtensionsSplitExtensions1.Retractions.byKernel
+  scope: All equivalences by kernel factorization, projection and trivial conjugation on a normal complement. Includes
+    the bijection, splitting and the inversion counterexample.

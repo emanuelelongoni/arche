@@ -69,8 +69,15 @@ requires:
   reason: Grouping any primary cyclic decomposition by primes recovers the same primary subgroups.
 - atom: grp.abelian.type-of-p-group-unique
   capability: apply
-  reason: Inside each primary component its killed-subgroup sizes determine the number of cyclic factors
-    of each order.
+  reason: Inside each primary component its killed-subgroup sizes determine the number of cyclic factors of each
+    order.
 - atom: grp.abelian.size-of-killed-subgroup
   capability: apply
   reason: The killed-subgroup count for the whole group ignores factors whose orders are coprime to p.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFiniteStructure1/Primary.lean
+  declaration: Arche.Lessons.Astra.AbelianFiniteStructure1.Primary.certificate
+  scope: Combine primary torsion summands over the integers after decomposing each by the prime-power lemma. Recover
+    nontrivial cyclic subgroups, their product of orders, every logarithmic count and a bijection matching orders.
+    Uses the atom’s mixed-prime ratio argument. The illustrative examples and final exercise on uniqueness as subgroups
+    are separate.

@@ -1,0 +1,32 @@
+id: top.sheets.roots-and-logarithms
+kind: statement
+cluster: top-sheets
+status: draft
+title: When a function has a continuous root or logarithm
+gist: A function without zeros has a continuous n-th root exactly if its number of turns along every loop is divisible
+  by n, and a continuous logarithm exactly if it never turns.
+body: |-
+  Let $Y$ be a path connected and locally path connected space, and let $f:Y\to\mathbb C\setminus\{0\}$ be continuous. For a loop $\alpha$ in $Y$ let $W(f\circ\alpha)$ be the number of turns of $f\circ\alpha$ around $0$, that is, the degree of the loop $\frac{f\circ\alpha}{|f\circ\alpha|}$ in $S^1$.
+
+  (a) Let $n\ge1$. There is a continuous $g:Y\to\mathbb C$ with $g^n=f$ if and only if $W(f\circ\alpha)$ is divisible by $n$ for every loop $\alpha$ in $Y$.
+
+  (b) There is a continuous $g:Y\to\mathbb C$ with $e^g=f$ if and only if $W(f\circ\alpha)=0$ for every loop $\alpha$ in $Y$.
+
+  (c) If $Y$ is simply connected, then $f$ has a continuous logarithm, and for every $n\ge1$ a continuous $n$-th root.
+
+  (d) On the plane without the interval $[-2,2]$ the function $z^2-4$ has a continuous square root. The functions $z-2$ and $z+2$ have none there.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Lifts.
+- atom: top.turns.zero-inside
+  capability: read
+  reason: The number of turns of a loop in the plane around 0.
+relations:
+- relation: illuminates
+  target: top.turns.false-zero-winding
+  reason: For one missing point the number of turns decides everything.

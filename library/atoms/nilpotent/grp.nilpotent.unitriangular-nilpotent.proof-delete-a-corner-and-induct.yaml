@@ -45,12 +45,17 @@ requires:
   reason: The kernel of the two truncation maps is the central corner subgroup.
 - atom: grp.nilpotent.closure-properties
   capability: apply
-  reason: The quotient by that kernel embeds into a product of two smaller nilpotent groups and inherits
-    their class bound.
+  reason: The quotient by that kernel embeds into a product of two smaller nilpotent groups and inherits their class
+    bound.
 - atom: grp.nilpotent.central-quotient-criterion
   capability: apply
   reason: Putting the central corner back increases the class by at most one.
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: The nonidentity left-normed commutator of weight n minus one proves that the upper bound is
-    attained.
+  reason: The nonidentity left-normed commutator of weight n minus one proves that the upper bound is attained.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentPGroupsNilpotent1/Delete.lean
+  declaration: Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Delete.byDeletion
+  scope: Exact class over every nontrivial commutative ring for n ≥ 1. Maps the lower series into the two truncated
+    blocks and uses their central kernel directly, without naming the quotient or proving surjectivity. Elementary
+    commutators give the lower bound.

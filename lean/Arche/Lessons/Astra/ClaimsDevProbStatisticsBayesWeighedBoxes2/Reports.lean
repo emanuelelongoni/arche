@@ -34,8 +34,8 @@ lemma word_pos (l : List Bool) (μ : Measure Bias) [IsProbabilityMeasure μ] :
   have hi : Integrable (word l) μ := by
     refine Integrable.of_bound cont.aestronglyMeasurable 1 (Filter.Eventually.of_forall fun x => ?_)
     rw [Real.norm_of_nonneg (pos x).le]
-    exact mul_le_one₀ (pow_le_one₀ x.property.1.le x.property.2.le)
-      (pow_nonneg (sub_pos.mpr x.property.2).le _)
+    exact (mul_le_of_le_one_left
+      (pow_nonneg (sub_pos.mpr x.property.2).le _) (pow_le_one₀ x.property.1.le x.property.2.le)).trans
       (pow_le_one₀ (sub_pos.mpr x.property.2).le (sub_le_self _ x.property.1.le))
   rw [integral_pos_iff_support_of_nonneg (fun x => (pos x).le) hi]
   have e : Function.support (word l) = univ := Set.eq_univ_of_forall fun x => (pos x).ne'
@@ -49,7 +49,8 @@ lemma witness (L M : Likelihood)
     (h : L a / (L a + L b) ≠ M a / (M a + M b)) : ¬ same L M := by
   have hp : IsProbabilityMeasure prior := by
     constructor
-    simp [prior, ← two_mul, ENNReal.inv_mul_cancel]
+    simp [prior, ← two_mul]
+    exact ENNReal.mul_inv_cancel (by norm_num) (by norm_num)
   have eval (f : Likelihood) : (∫ x, f x ∂prior) = (f a + f b)/2 := by
     rw [prior, integral_smul_measure, integral_add_measure
       (integrable_dirac (by simp)) (integrable_dirac (by simp)), integral_dirac, integral_dirac]
@@ -71,7 +72,7 @@ theorem what_the_posterior_needs :
   have self (l) : same (word l) (word l) :=
     fun μ _ => ⟨word_pos l μ, word_pos l μ, rfl⟩
   refine ⟨self _, ?_, witness _ _ ?_, witness _ _ ?_⟩
-  · rw [secondTail, if_pos (by decide)]
+  · rw [secondTail, ite_eq_left (by decide)]
     exact self _
   · norm_num [count, a, b, Nat.choose]
   · norm_num [a,b]

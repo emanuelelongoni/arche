@@ -211,7 +211,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Approximate a function that is not negative from below only, by functions with finitely many values.
 - If measurable functions that are not negative grow, the integral of the limit is the limit of the integrals. The trick is to give away a factor $c$ with $0 < c < 1$.
 - A claim about integrals: show it for the function that is $1$ on a set, then for finite sums, then let the functions grow.
-- An average of whole numbers is the sum of the chances to be at least $1$, at least $2$, at least $3$, and so on.
+- The average of a count, with values $0, 1, 2, \dots$, is the sum of its chances to be at least $1$, at least $2$, at least $3$, and so on.
 :::
 
 :::write proof proof | From memory

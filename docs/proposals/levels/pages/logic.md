@@ -486,11 +486,6 @@ Demands that never clash in finite number do not clash at all, because a clash w
    - *Leads to* [Which lattices come from Boolean spaces?](algebra.md#lattices): Every Boolean algebra has such a space of points.
    - Joins: [What does compactness let one do?](topology.md#compact)
    - *For the writer:* The wrong turn is "every row that respects 'and' and 'not' is a point, so the theorem on products is the whole proof". The row that denies every sentence that begins with a quantifier refutes the first half. One needs more, for instance names for everything that is said to exist. The proof that teaches most is part (a), because it is a translation and nothing more. The picture shows 1, 2, 3 and so on running into the point "infinite", and below it 2, 3, 5, 7 and so on running into 0. Close with x.logic.compact.which-sizes.
-5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [How does a submodule lie in a free module?](rings.md#pid-modules)
-   - Joins: [What do the laws of a group already force?](groups.md#group-laws) · [Why does everything that is true in every structure have a proof?](#truth)
-6. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
-   - Joins: [What does compactness let one do?](topology.md#compact) · [What is left of distance when only the open sets are kept?](topology.md#opens) · [How much disorder is possible?](combinatorics.md#ramsey) · [When can everyone be matched?](combinatorics.md#matching-c) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
 
 <a id="categorical"></a>
 

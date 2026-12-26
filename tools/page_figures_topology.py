@@ -216,3 +216,36 @@ with Fig("wall", 116) as f:
     ts = [1.9 + (150 - 1.9) * (i / 4000) for i in range(4001)]
     curve(f, [at(1.9 / t, math.sin(t)) for t in ts], "l", ' style="stroke-width:.8"')
     f.path(f"M20 {58 - 44}V{58 + 44}", "x", ' style="stroke-width:3"')
+
+# The powers of x on the numbers from 0 to 1, and a strip along the bottom.
+with Fig("powers-strip", 146) as f:
+    at = lambda x, y: (28 + 200 * x, 128 - 112 * y)
+    f.box(28, at(0, .15)[1], 200, .15 * 112, r=0)
+    f.line(28, 128, 236, 128, "h"); f.line(28, 128, 28, 10, "h")
+    for n in (2, 4, 8, 16, 32, 64):
+        curve(f, [at(i / 300, (i / 300) ** n) for i in range(301)], "l", ' style="stroke-width:1"')
+    f.text(24, 144, "0", size=12); f.text(228, 144, "1", size=12)
+
+# Humps of the same height, narrower and nearer to 0: y = 2nx / (1 + n²x²).
+with Fig("humps", 126) as f:
+    at = lambda x, y: (28 + 200 * x, 108 - 90 * y)
+    f.line(28, 108, 236, 108, "h"); f.line(28, 108, 28, 10, "h")
+    for n in (3, 8, 24, 80):
+        curve(f, [at((i / 500) ** 2, 2 * n * (i / 500) ** 2 / (1 + (n * (i / 500) ** 2) ** 2)) for i in range(501)], "l", ' style="stroke-width:1"')
+        f.dot(*at(1 / n, 1), "a", 2.8)
+    f.text(24, 124, "0", size=12); f.text(228, 124, "1", size=12)
+
+# A smooth curve that stays in a narrow strip above a corner.
+with Fig("corner-strip", 116) as f:
+    e, at = .22, lambda x, y: (128 + 100 * x, 104 - 84 * y)
+    xs = [i / 100 for i in range(-100, 101)]
+    top, low = [at(x, abs(x) + e) for x in xs], [at(x, abs(x)) for x in xs]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in top + low[::-1]) + "Z", "wash")
+    curve(f, low, "h"); curve(f, [at(x, math.hypot(x, e)) for x in xs])
+
+# One wave that runs away to the right: now, and at two later moments.
+with Fig("wave", 104) as f:
+    for k, a in enumerate((40, 118, 196)):
+        y = 26 + 34 * k
+        curve(f, [(16 + 2 * i, y - (18 * math.cos((16 + 2 * i - a) / 24 * math.pi / 2) ** 2 if abs(16 + 2 * i - a) < 24 else 0)) for i in range(113)])
+        f.dot(118, y, "a", 2.8) if k != 1 else f.dot(118, y - 18, "a", 2.8)

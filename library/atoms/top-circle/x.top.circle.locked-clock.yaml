@@ -1,0 +1,32 @@
+id: x.top.circle.locked-clock
+kind: problem
+cluster: top-circle
+status: draft
+title: Two clocks that lock
+gist: A rhythm that is disturbed a little at each beat can settle on exactly two beats for each turn and keep them
+  although the rate changes.
+body: |-
+  For $0\le b\le1$ and real $a$ let $F_{a,b}(x)=x+a+\frac b{2\pi}\sin2\pi x$, and let $f_{a,b}$ be the map of the circle that it gives. One may think of $x$ as the phase of a clock at the beats of another one.
+
+  (a) Show that $0$ and $\frac12$ form a cycle of $f_{1/2,b}$. What is the rotation number of $F_{1/2,b}$?
+
+  (b) For which $b$ does this cycle attract near points?
+
+  (c) Let $0<b\le1$. Show, without using the theorem on tongues, that $\rho(F_{a,b})=\frac12$ for all $a$ in some open interval around $\frac12$. What happens for $b=0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.arnold
+  capability: read
+  reason: Know the family and its rotation numbers.
+- atom: top.fixed.cycle-multiplier
+  capability: apply
+  reason: Decide whether the cycle attracts.
+exercises:
+- atom: top.circle-maps.arnold
+  capability: apply
+cue: named
+difficulty:
+- coordination

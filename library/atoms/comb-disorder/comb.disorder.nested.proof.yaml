@@ -1,0 +1,42 @@
+id: comb.disorder.nested.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Count the outer places
+gist: A group of one kind meets few outer places and has few members in each.
+body: |-
+  *The argument*
+
+  *Step 1.* The general claim holds. Let $P$ and $Q$ be the two sets of points with their colourings, and take the pairs $(x,y)$ with $x\in P$ and $y\in Q$. For $x\ne x'$ let $(x,y)$ and $(x',y')$ have the colour of $x$ and $x'$. Let $(x,y)$ and $(x,y')$ have the colour of $y$ and $y'$. Let $S$ be a set of these points with pairs of one colour only. The first coordinates that occur in $S$ have only pairs of this colour, so there are at most $a$ of them. For each one the second coordinates that occur with it have only pairs of this colour, so there are at most $b$. Hence $|S|\le ab$.
+
+  *Step 2.* By [[comb.disorder.eighteen]] seventeen points can be coloured such that no four have only pairs of one colour. So $17\cdot17=289$ points avoid $3\cdot3+1=10$, and $289\cdot17=4913$ points avoid $9\cdot3+1=28$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.disorder.nested
+requires:
+- atom: comb.disorder.eighteen
+  capability: apply
+  reason: Seventeen people can avoid four friends and four strangers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The general claim holds.
+  title: The product
+- id: s2
+  output: By [[comb.disorder.eighteen]] seventeen points can be coloured such that no four have only pairs of one
+    colour.
+  title: The numbers
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Ramsey/Nested.lean
+  declaration: Arche.Lessons.Next.N7Ramsey.Nested.nested
+  scope: 'The general claim for all m,n,a,b >= 1 and both numbers: 289 points avoid 10 and 4913 points avoid 28
+    of one colour. Points are the numbers below n and a colouring is a symmetric map to two colours. It follows
+    the prose: the colouring of the pairs (x,y) by the outer colour if the first coordinates differ and by the inner
+    one otherwise, at most a first coordinates and at most b second ones for each, then 17*17 and 289*17 from the
+    certified theorem that seventeen points do not suffice for R(4,4).'

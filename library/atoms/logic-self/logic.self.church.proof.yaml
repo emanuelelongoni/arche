@@ -1,0 +1,63 @@
+id: logic.self.church.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: Words are towers of functions
+gist: Each letter becomes a function, each rule becomes an axiom, and in the world of the words no arrow holds that
+  the axioms do not force.
+body: |-
+  *The idea*
+
+  A word can be written as a term. Then "the word $z$ can be reached from $w$" becomes a sentence that follows from finitely many axioms.
+
+  *The argument*
+
+  Let $A$, $\mathcal R$ and $z$ be as in [[logic.diagonal.rewriting]].
+
+  *Step 1.* The language has a constant $c$, a function symbol $f_a$ for each letter $a\in A$, and a relation symbol $E$ with two places. For a word $w=a_1a_2\cdots a_n$ and a term $s$ let $w(s)$ be the term $f_{a_1}(f_{a_2}(\cdots f_{a_n}(s)\cdots))$. Let $\alpha$ be the conjunction of the following finitely many sentences:
+
+  - $\forall x\,E(x,x)$, and $\forall x\,\forall y\,\forall z\,(E(x,y)\land E(y,z)\to E(x,z))$,
+  - $\forall x\,\forall y\,(E(x,y)\to E(f_a(x),f_a(y)))$ for each letter $a$,
+  - $\forall x\,E(u(x),v(x))$ for each rule $u\to v$ in $\mathcal R$.
+
+  *Step 2.* If $w\Rightarrow z$, then $\alpha\to E(w(c),z(c))$ is true in all structures. Let $\alpha$ be true in a structure. For a step from $pur$ to $pvr$ the third kind of axiom gives $E(u(r(c)),v(r(c)))$, and the second kind, used for the letters of $p$ from the last to the first, gives $E(pur(c),pvr(c))$. By the axioms of the first kind the claim follows for finitely many steps, possibly none.
+
+  *Step 3.* If $\alpha\to E(w(c),z(c))$ is true in all structures, then $w\Rightarrow z$. Let $M$ be the set of all words over $A$, also the empty one. Let $c$ be the empty word, let $f_a$ write the letter $a$ in front of a word, and let $E(x,y)$ mean that $y$ can be reached from $x$. Then the value of $w(c)$ is the word $w$. In this structure $\alpha$ is true: a word reaches itself, reaching is transitive, one may write a letter in front of all words on the way, and $ux$ reaches $vx$ for each rule. So $E(w(c),z(c))$ is true in $M$, and this says $w\Rightarrow z$.
+
+  *Step 4.* The theorem holds. The sentence $\alpha\to E(w(c),z(c))$ can be computed from $w$. An algorithm as in the theorem would decide whether $w\Rightarrow z$ for every nonempty word $w$. By [[logic.diagonal.rewriting]] there is none. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.church
+requires:
+- atom: logic.diagonal.rewriting
+  capability: apply
+  reason: Rules for words for which no algorithm decides what can be reached.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The language has a constant $c$, a function symbol $f_a$ for each letter $a\in A$, and a relation symbol
+    $E$ with two places.
+  title: The language
+- id: s2
+  output: If $w\Rightarrow z$, then $\alpha\to E(w(c),z(c))$ is true in all structures.
+  title: What can be reached is true
+- id: s3
+  output: If $\alpha\to E(w(c),z(c))$ is true in all structures, then $w\Rightarrow z$.
+  title: What is true can be reached
+- id: s4
+  output: The theorem holds.
+  title: The end
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/Church.lean
+  declaration: Arche.Lessons.Next.N8Self.Church.church
+  scope: The full statement by Steps 1 to 4, with the sentence α, the structure of all words, and the certified
+    theorem on rewriting. To speak of algorithms, formulas are numbered by words in postfix order, and it is proved
+    that this numbering is decidable and that the sentence is computed from w. Structures have a nonempty set of
+    the lowest universe. The paragraph "What a machine can do" is not part of this theorem; that the true sentences
+    can be listed is proved as `list_valid` in HasAModel.lean.

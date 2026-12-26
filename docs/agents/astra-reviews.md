@@ -79,6 +79,8 @@ Astra merges nothing. A session here (Opus 5.6) takes the certificates that wait
 4. Correct what Astra found false, each finding checked first, and what the reviews on issue 1242 found. A corrected text returns to the queue by itself.
 5. Run the checks in `AGENTS.md`, then merge, close the piece with `answer <name> --close` and close its pull request.
 
+Certificates for an open pull request belong to the session that writes it, since they go on its branch: merge `origin/claude/inquiry-uniform-fibres` (it holds the file for the imports) and `origin/codex/cert-…` there, then do steps 1 to 5. An older branch has older tools, so run those of a checkout of `origin/main` with `--tree <your checkout>`. If `lean/Arche/Lessons/Index/Astra.lean` conflicts, keep every line. Correct what the report says about the text at the same time.
+
 That a proof has a certificate and that a text was reviewed are two things. Say which of them happened.
 
 ## For writers

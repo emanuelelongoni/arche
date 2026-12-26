@@ -441,11 +441,16 @@ const powers = ({ g, narrow }, box, unit) => {
   const size = Math.min(box.h / (rows.length * 1.32), narrow ? 19 : 27);
   rows.forEach((k, i) => {
     const y = box.y + size * (1 + 1.3 * i);
-    const v = unit ** k;
-    const [whole, part] = v.toFixed(v > 1e8 ? 6 : 5).split(".");
+    // The power is a whole number less the same power of the other root, which soon is too small for the usual digits.
+    const other = [1, -1].find((e) => Math.abs(unit + e / unit - Math.round(unit + e / unit)) < 1e-6) / unit;
+    const rest = other ** k;
+    const near = Math.round(unit ** k + rest);
+    const places = Math.max(5, Math.ceil(-Math.log10(Math.abs(rest))) + 1);
+    const whole = String(rest > 0 ? near - 1 : near);
+    const part = (rest > 0 ? 1 - rest : -rest).toFixed(places).slice(2);
     const mid = box.x + box.w * 0.62;
     label(g, `ε${[...String(k)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")}`, box.x + box.w * 0.1, y, size, GOLD, "left");
     label(g, whole, mid, y, size, TEXT, "right");
-    label(g, `.${part}`, mid, y, size, Math.abs(v - Math.round(v)) < 0.02 ? GOLD : TEXT, "left");
+    label(g, `.${part}`, mid, y, size, Math.abs(rest) < 0.02 ? GOLD : TEXT, "left");
   });
 };

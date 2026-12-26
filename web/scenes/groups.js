@@ -94,7 +94,7 @@ const TAU = 2 * Math.PI;
 export default {
   setup() {
     const o = this;
-    Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: null, last: MOVES.three });
+    Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: null, last: MOVES.two.map((_, i) => i) });
     o.old = o.g;
     o.make = (key) => {
       const now = performance.now();
@@ -105,7 +105,7 @@ export default {
       }
       Object.assign(o, { old: o.g, g: times(MOVES[key], o.g), move: MOVES[key], last: MOVES[key], turn: spin(MOVES[key]), t0: now, key });
     };
-    o.turn = spin(o.last);
+    o.turn = spin(MOVES.three);
     o.el.addEventListener("click", (e) => {
       const b = e.target.closest?.("[data-do]");
       if (!b || !MOVES[b.dataset.do]) return;
@@ -503,6 +503,7 @@ const solid = (pen, b, sums) => {
     lines(g, [[mx + k * s * 1.5, my - s * 1.6], [mx + k * s * 1.7, my - s * 1.6], [mx + k * s * 1.7, my + s * 1.6], [mx + k * s * 1.5, my + s * 1.6]]);
     g.stroke();
   });
+  label(g, o.last.every((x, i) => x === i) ? "nothing moved yet" : "the last move", mx, my - s * 1.6 - (small ? 10 : 18), small ? 13 : 17, INK, 400);
   label(g, `sum ${String(trace(M)).replace("-", "−")}`, mx, my + s * 1.6 + (small ? 20 : 34), small ? 15 : 21, RED, 600);
   if (sums < 0.01) return;
   // The square of each sum, as so many small squares: 9 + 6 + 0 + 9.

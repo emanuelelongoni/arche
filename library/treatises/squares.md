@@ -7,7 +7,7 @@ needs: >-
   You need nothing but whole numbers and fractions, except in two places. In "No other way" there are [independent lengths](R:dev.lin.bases.basis.one-name), and in "Thirteen" somebody must find $n$, for which [one uses Wilson's theorem](R:dev.nt.whole.gaussian-table.when-i-is-admitted).
 ---
 
-Take a rectangle. Cut off a square, as large as possible. From what is left cut off a square again, as large as possible, and go on until nothing is left.
+Take a rectangle. Cut off a square at one end, as large as possible. From what is left cut off a square again, as large as possible, and go on until nothing is left.
 
 A sheet of A4 paper is $297$ millimetres by $210$. It gives one large square, then two, two, two, two, and at last two very small ones.
 
@@ -15,7 +15,7 @@ A sheet of A4 paper is $297$ millimetres by $210$. It gives one large square, th
 
 [[sheet|The sheet again]] [[any|Any rectangle]]
 
-Nothing is chosen here, for the largest square is always decided. And yet this one act finds common divisors, protects the prime numbers, gives a name to every ratio, tells why $\frac{355}{113}$ is so close to $\pi$, and writes $97$ as a sum of two squares. This page asks how it can know so much.
+Nothing is chosen here but the end, and that makes no difference to what is left. And yet this one act finds common divisors, protects the prime numbers, gives a name to every ratio, tells why $\frac{355}{113}$ is so close to $\pi$, and writes $97$ as a sum of two squares. This page asks how it can know so much.
 
 ## The last square
 @ What have two numbers in common?
@@ -62,7 +62,7 @@ Forget how long the sides are, and keep only how many squares there were: $2,3,7
 
 Its size is lost, but not its shape. $7$ squares in a row have the ratio $7$. Put $3$ larger squares beside them, and it is $3+\frac17=\frac{22}7$. Put $2$ still larger ones beside that, and it is
 $$2+\cfrac1{3+\cfrac17}=\frac{51}{22}=\frac{1071}{462}.$$
-We call the list $2,3,7$ the *name* of the shape and its members *digits*. A fraction has only one other name. In it the last square is counted separately: $2,3,6,1$. [Why there are no more](R:dev.nt.digits.euclid.what-euclid-writes-down) is quickly seen.
+We call the list $2,3,7$ the *name* of the shape and its members *digits*. A fraction above $1$ has only one other name. In it the last square is counted separately: $2,3,6,1$. [Why there are no more](R:dev.nt.digits.euclid.what-euclid-writes-down) is quickly seen.
 
 [[#endless]]Now take a side of $\sqrt2$ and one of $1$. Cut off one square. What is left has the sides $1$ and $\sqrt2-1$, so its ratio is
 $$\frac1{\sqrt2-1}=\sqrt2+1 .$$
@@ -70,17 +70,17 @@ Cut off two squares. The sides of the rest are $\sqrt2-1$ and $1-2(\sqrt2-1)=(\s
 
 **So $\sqrt2$ is not a fraction.** For a fraction, the cutting ends. The proof needs no prime numbers, and one can watch it.
 
-Its name is $1,2,2,2,\dots$ without end, and the sheet of paper, $1,2,2,2,2,2$, is as near to it as whole millimetres allow. Every ratio that is not a fraction has such an endless name, and only one. And [every endless list of positive whole numbers is a name](R:dev.nt.approx.convergents.name-for-every-number).
+Its name is $1,2,2,2,\dots$ without end, and the sheet of paper, $1,2,2,2,2,2$, begins like it. With a short side of $210$ millimetres, $297$ is the whole number that comes nearest to $210\sqrt2$. Every ratio that is not a fraction has such an endless name, and only one. And [every endless list of positive whole numbers is a name](R:dev.nt.approx.convergents.name-for-every-number).
 
 ## Throwing away the rest
 @ Why is 355/113 so close to π?
 
 A rectangle of $\pi$ by $1$. There are $3$ squares, and a strip remains. It holds $7$ squares, and a narrower strip remains. We go after it.
 
-[[#seven]]This strip would hold $15$ squares, so it is very narrow beside the last ones. Throw it away. What is left is a finite cutting with the name $3,7$, and
+[[#seven]]This strip would hold $15$ squares, so it is very narrow beside the last ones. Forget it, and write no more digits. The name $3,7$ belongs to a rectangle too, a little different from ours, and we can build it as we did with $2,3,7$:
 $$3+\frac17=\frac{22}7 .$$
 
-[[#thousand]]Or go on: $15$ squares, then $1$. And now what remains is so narrow that it holds $292$. In the picture it is the line at the edge of the square. Throw it away, and the name is $3,7,15,1$. This is $\frac{355}{113}$, and it differs from $\pi$ by less than $0.0000003$. {pi}
+[[#thousand]]Or go on: $15$ squares, then $1$. And now what remains is so narrow that it holds $292$. In the picture it is the line at the edge of the square. Forget it, and the name is $3,7,15,1$. This is $\frac{355}{113}$, and it differs from $\pi$ by less than $0.0000003$. {pi}
 
 *The rule is: stop just before a large digit.* How much it helps can be said exactly. To put $a$ squares beside a rectangle with the sides $u,v$ makes $u,v$ into $au+v,\,u$. This is what the table
 $$\begin{pmatrix}a&1\\1&0\end{pmatrix}$$
@@ -92,7 +92,7 @@ Let $x$ be the exact ratio of the strip that remains. With nothing thrown away, 
 $$\left|\alpha-\frac pq\right|=\frac{|p'q-pq'|}{q\,(xq+q')}\le\frac1{x\,q^2}.$$ {error}
 And $x$ is at least the next digit. For $\frac{355}{113}$ it is more than $292$. An arbitrary denominator $q$ promises an error of no more than $\frac1{2q}$, and here it is less than $\frac1{292\,q^2}$.
 
-Why there is a $292$ in the name of $\pi$, nobody knows.
+That the next digit is $292$ one sees by calculating. A rule for the digits in the name of $\pi$ nobody knows.
 
 ## Thirteen
 @ Which primes are sums of two squares?
@@ -108,7 +108,7 @@ $$3^2+2^2=13 .$$
 
 It always works. *Let $p>2$ be a prime that leaves $1$ on division by $4$. Then there is an $n<\frac p2$ such that $p$ divides $n^2+1$. The name of $\frac pn$ is the same backwards, and the rectangle that is left at the middle has sides $x,y$ with $x^2+y^2=p$.* {middle}
 
-*Proof.* That there is an $n$ is an older theorem, linked below. If it is more than half of $p$, take $p-n$.
+*Proof.* That $p$ divides some $n^2+1$ is an older theorem, linked at the top of the page. For $n$ one may take its remainder on division by $p$, and if this is more than half of $p$, take $p-n$. So $0<n<\frac p2$.
 
 A fraction has two names, and their lengths differ by one, for the last digit $a\ge2$ can also be written as $a-1,1$. Take the one with an even number of digits, and multiply its tables. In the first column stand $p$ and $n$, for they have no common divisor. Let $p',n'$ be the second column. There is an even number of factors with the determinant $-1$, so
 $$pn'-p'n=1 .$$
@@ -131,7 +131,7 @@ So could a clever person cut a rectangle of $\sqrt2$ by $1$ into finitely many s
 
 *If a rectangle can be cut into finitely many squares, the ratio of its sides is a fraction.* {dehn}
 
-*Proof.* Suppose that the sides are $1$ and $\alpha$, that $\alpha$ is not a fraction, and that somebody has cut it. Draw every line of the cut right through the rectangle. This gives finitely many lengths.
+*Proof.* Suppose that the sides are $1$ and $\alpha$, that $\alpha$ is not a fraction, and that somebody has cut it. All squares stand straight. For those at the border do, two squares that share a piece of a side stand alike, and in this way one comes from each square to each other one. So draw every line of the cut right through the rectangle. This gives finitely many lengths.
 
 [[#second]]Now we measure lengths in a second way. The second measure $f$ may be as strange as we like, and a length may be negative in it. We ask only that lengths may be added, $f(u+v)=f(u)+f(v)$, and that
 $$f(1)=1,\qquad f(\alpha)=-1 .$$
@@ -152,11 +152,11 @@ The strip of $\sqrt2+1$ came back, smaller. There are other shapes that do. If o
 
 [[golden|One, one, one]] [[silver|Two, two, two]] [[mixed|One, two, one, two]]
 
-Let a shape with the sides $x$ and $1$ come back after some cuts, and let it be $\varepsilon$ times smaller then. For the golden one, $\varepsilon=x$ and $x-1=\frac1x$, so $\varepsilon=\frac{1+\sqrt5}2=1.618\dots$ Take its powers.
+Let a shape with the sides $x$ and $1$, where $x>1$, come back when the squares of one or more digits have been cut off, and let it be $\varepsilon$ times smaller then. For the golden one, $\varepsilon=x$ and $x-1=\frac1x$, so $\varepsilon=\frac{1+\sqrt5}2=1.618\dots$ Take its powers.
 
 $$\varepsilon^{10}=122.991\dots,\qquad\varepsilon^{20}=15126.99993\dots$$
 
-[[#powers]]They come closer and closer to whole numbers. Why? The cuts are a product of our tables, say with the rows $a,b$ and $c,d$. It makes the small sides into the large ones, so
+[[#powers]]They come closer and closer to whole numbers. Why? The digits give a product of our tables, say with the rows $a,b$ and $c,d$. It makes the small sides into the large ones, so
 $$ax+b=\varepsilon x,\qquad cx+d=\varepsilon .$$
 From the first, $(\varepsilon-a)\,x=b$. Multiply the second, $\varepsilon-d=cx$, by $\varepsilon-a$, and $x$ is gone:
 $$\begin{aligned}(\varepsilon-a)(\varepsilon-d)&=bc,\\\varepsilon^2-(a+d)\,\varepsilon\pm1&=0 ,\end{aligned}$$
@@ -167,15 +167,15 @@ So $\varepsilon^k$ is a whole number, up to something that dies out.
 
 A number that satisfies an equation with whole coefficients and with $1$ in front deserves [to be called whole](R:dev.nt.whole.powers.which-numbers-are-whole) itself. Here even more is true. The inverse of $\varepsilon$ is $\varepsilon'$ or $-\varepsilon'$, so it is whole as well. Among the ordinary whole numbers only $1$ and $-1$ have a whole inverse. *A shape that comes back brings a new one.*
 
-And which shapes come back? From $cx+d=\varepsilon$ and $ax+b=\varepsilon x$ we get $cx^2+(d-a)x-b=0$. So $x$ solves an equation of degree two with whole coefficients. {T: Conversely, the name of every irrational number that solves such an equation repeats itself from some place on. Lagrange proved it in 1770.} So $\sqrt[3]2$, which solves no such equation, never comes back. Its name begins $1,3,1,5,1,1,4,1,1,8$, and nobody knows whether its digits stay below some bound.
+And which shapes come back? From $cx+d=\varepsilon$ and $ax+b=\varepsilon x$ we get $cx^2+(d-a)x-b=0$. So $x$ solves an equation of degree two with whole coefficients. {T: Conversely, the name of every irrational number that solves such an equation repeats itself from some place on. Lagrange proved it in 1770.} So from every such shape one comes, sooner or later, to one that comes back. With $\sqrt[3]2$ that never happens. For no fraction solves $X^3=2$. So $X^3-2$ has no factor with fractions as coefficients, and its root solves no equation of a lower degree. Its name begins $1,3,1,5,1,1,4,1,1,8$, and nobody knows whether its digits stay below some bound.
 
 ## What one act knows
 @ Why does cutting squares know so much?
 
-Take any rectangle once more, and look at a single cut. The sides $u,v$ become $v$ and $u-qv$, and one gets them back with $u=q\cdot v+(u-qv)$. Forwards and backwards there are only whole numbers, and nothing has to be divided.
+Take any rectangle once more, and look at a single digit. If $q$ squares are cut off, the sides $u,v$ become $v$ and $u-qv$, and one gets them back with $u=q\cdot v+(u-qv)$. Forwards and backwards there are only whole numbers, and nothing has to be divided.
 
-*That is all.* Because each cut can be undone in whole numbers, a common divisor cannot get lost, and the last square is still a combination of the sides. Because its table has the determinant $-1$, neighbouring fractions are as close as they can be. Because the table is its own mirror image, a symmetrical rectangle has a middle. And because products of such tables are tables of the same kind, a shape that comes back brings a number whose inverse is whole.
+*That is all.* Because each digit can be undone in whole numbers, a common divisor cannot get lost, and the last square is still a combination of the sides. Because its table has the determinant $-1$, neighbouring fractions $\frac pq$ and $\frac{p'}{q'}$ differ by $\frac1{qq'}$, and two different fractions with these denominators cannot be closer. Because the table is its own mirror image, a symmetrical rectangle has a middle. And because products of such tables have whole entries and the determinant $1$ or $-1$, a shape that comes back brings a number whose inverse is whole.
 
-There are other worlds in which one can divide with a smaller remainder, among them [the numbers $a+bi$](R:dev.nt.whole.gaussian-table.when-i-is-admitted). There too each number has one factorisation. And there are worlds in which it fails, and then [what one splits is no longer a number](R:dev.nt.whole.splitting.no-number-to-divide).
+There are other worlds in which one can divide with a smaller remainder, among them [the numbers $a+bi$](R:dev.nt.whole.gaussian-table.when-i-is-admitted). There too each number that is not $0$ has only one factorisation into primes, if one does not count the order and factors $1,-1,i,-i$. And there are worlds in which it fails, and then [what one splits is no longer a number](R:dev.nt.whole.splitting.no-number-to-divide).
 
 ::inquiries

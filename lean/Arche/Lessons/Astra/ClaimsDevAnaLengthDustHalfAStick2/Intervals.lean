@@ -24,7 +24,7 @@ theorem countable_failure :
     exact hx ⟨q,le_antisymm hq.1 hq.2⟩
 
 theorem shrinking :
-    (∀ A : ℕ → Set ℝ, (∀ n, MeasurableSet (A n)) → Antitone A → (⋂ n, A n) = ∅ →
+    (∀ A : ℕ → Set ℝ, (∀ n, NullMeasurableSet (A n) volume) → Antitone A → (⋂ n, A n) = ∅ →
       ((∀ n, A n ⊆ Icc 0 1) ∨ volume (A 99) ≠ ∞ ∨ (∃ n, volume (A n) ≠ ∞)) →
       Tendsto (fun n => volume (A n)) atTop (𝓝 0)) ∧
     ∃ A : ℕ → Set ℝ, (∀ n, IsClosed (A n)) ∧ Antitone A ∧ (⋂ n, A n) = ∅ ∧
@@ -36,8 +36,7 @@ theorem shrinking :
       · exact ⟨0, ne_top_of_le_ne_top (by simp [Real.volume_Icc]) (measure_mono (h 0))⟩
       · exact ⟨99,h⟩
       · exact h
-    simpa [he, Function.comp_def] using tendsto_measure_iInter_atTop
-      (fun i => (hm i).nullMeasurableSet) ha fin
+    simpa [he, Function.comp_def] using tendsto_measure_iInter_atTop hm ha fin
   · refine ⟨fun n => Ici (n:ℝ), fun _ => isClosed_Ici,
       fun i j h => Ici_subset_Ici.mpr (Nat.cast_le.mpr h), ?_, fun _ => Real.volume_Ici, ?_⟩
     · apply eq_empty_of_forall_notMem

@@ -9,7 +9,7 @@ piles:
   items:
   - id: dev.ana.length.dust.half-a-stick/free-sets
     marks: {purpose: find-the-price, capability: apply, about: [ana.lebesgue.existence], needs: [], world: several, load: 2,
-      belief: A set without any interval costs nothing.}
+      belief: A set that contains no interval of positive length costs nothing.}
     form: choice
     many: true
     question: Which of these sets of real numbers have the outer length $0$?
@@ -106,8 +106,7 @@ piles:
     - 3
     explanation: 'What two sets have in common is the complement of the union of their complements. A set of outer length
       $0$ cuts well, and so does its complement. If $A$ and $B$ have common points, these are counted twice on the right
-      side: for $A = B = [0, 1]$ the left side is $1$ and the right side $2$. A union over all points $x$ of the sets that
-      contain only $x$ can be any set at all, and the theorem speaks of sequences only.'
+      side: for $A = B = [0, 1]$ the left side is $1$ and the right side $2$. For the fourth line let $B_n$ be the union of $A_n, A_{n+1}, \dots$ These unions cut well, and so does what all $B_n$ have in common. This is the set of the points that lie in infinitely many $A_i$. The last line fails, for the theorem speaks of sequences only. There are [sets that do not cut well](/atom/set.size.vitali). Such a set is the union of all sets that contain exactly one of its points, and each of these has outer length $0$.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Cuts.lean
@@ -170,4 +169,4 @@ piles:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaLengthDustHalfAStick2/Intervals.lean
       declaration: Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick2.Intervals.shrinking
-      scope: "Both sufficient hypotheses follow from finiteness of any term. The hundredth term has index 99. Closed half-lines refute the other options."
+      scope: "For all sets measurable in the completion, which by ana.lebesgue.existence (c) are the sets that cut well. Both sufficient hypotheses follow from finiteness of any term. The hundredth term has index 99. Closed half-lines refute the other options."

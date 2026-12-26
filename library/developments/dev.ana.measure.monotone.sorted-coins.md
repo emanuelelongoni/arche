@@ -14,7 +14,7 @@ Both find the same amount. For a purse it is a matter of taste. But an integral 
 
 Here is a case. Take [the dust][^dust], and let the function $d$ have the value $1$ at every grain of dust and $0$ at all other points of $[0, 1]$.
 
-[^dust]: From a stick of length $1$ one cuts the middle $\frac14$, then the middle $\frac1{16}$ of each of the two parts, then $\frac1{64}$ of each of the four, and so on. What remains contains no interval and has the length $\frac12$. [What is length for a complicated set?](/read/dev.ana.length.dust.half-a-stick)
+[^dust]: From a stick of length $1$ one cuts the middle $\frac14$, then the middle $\frac1{16}$ of each of the two parts, then $\frac1{64}$ of each of the four, and so on. What remains contains no interval of positive length and has the length $\frac12$. [What is length for a complicated set?](/read/dev.ana.length.dust.half-a-stick)
 
 :::write guess line
 What should the area under the graph of $d$ be? And what becomes of it if one adds up narrow columns from left to right?

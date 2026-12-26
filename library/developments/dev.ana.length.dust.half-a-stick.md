@@ -17,7 +17,7 @@ All pieces cut out have together the length
 
 $$\begin{aligned}&\frac14 + \frac2{16} + \frac4{64} + \cdots \\ &\quad= \frac14 + \frac18 + \frac1{16} + \cdots = \frac12 .\end{aligned}$$
 
-What is left at the very end is a kind of dust. No two grains of it hang together: after $n \ge 1$ steps each stick is shorter than $\frac1{2^n}$, so between any two grains there is a cut at some time. Not the smallest interval has survived. And still, half of the stick was never cut out.
+What is left at the very end is a kind of dust. No two grains of it hang together: after $n \ge 1$ steps each stick is shorter than $\frac1{2^n}$, so between any two grains there is a cut at some time. No interval of positive length has survived, however short. And still, half of the stick was never cut out.
 
 :::write guess line
 So how long is the dust? Is it $\frac12$, because this is what the cuts have left? Or is it $0$, because there is no piece in it that one could measure? Say what you believe, and why.
@@ -34,9 +34,9 @@ One cannot always pay the cheapest price itself, but only come as close to it as
 Let us try it. Call the price with finitely many intervals $c(A)$. The dust lies in the $2^n$ sticks that remain after $n$ steps. They cost less and less, and the price goes down to $\frac12$. That is what we hoped for. And the part that was cut out?
 
 :::pause
-All the cuts together make up a set $U$. It has a cut in every part of the stick, however small. Cover $U$ with finitely many intervals. What do they cost at least?
+All the cuts together make up a set $U$. Every interval of positive length inside the stick, however short, has points in common with $U$. Cover $U$ with finitely many intervals. What do they cost at least?
 +++
-They cost at least $1$. Add to each interval its two ends, which costs nothing. Now look at a point of $[0, 1]$ that is still uncovered. Finitely many closed intervals leave some space around it. But in every such space there is a piece of a cut, and this should be covered. So no point is uncovered. Finitely many intervals that cover $[0, 1]$ cost at least $1$.
+They cost at least $1$. Add to each interval its two ends, which costs nothing. Now look at a point of $[0, 1]$ that is still uncovered. Finitely many closed intervals leave some space around it. But in every such space there are points of $U$, and these should be covered. So no point is uncovered. Finitely many intervals that cover $[0, 1]$ cost at least $1$.
 :::
 
 The cuts have the price $1$, and the dust has at least $\frac12$. (We shall see that no cover of the dust is cheaper.) Together they are the stick, and it costs $1$. So one half and one make one. This price is useless as a length.
@@ -93,7 +93,7 @@ It could be smaller if $A$ and $B$ were so entangled that intervals bought for t
 :::pause
 Let $H$ be a half line, all numbers smaller than $c$. Take any set $T$ at all, however wild. Does $H$ cut $T$ into two parts whose prices add up to the price of $T$?
 +++
-Yes. Take a cover of $T$ that is almost as cheap as possible. [Cut every interval at $c$.][^half] The left pieces cover the part of $T$ in $H$, the right pieces cover the rest. And the two pieces of an interval have together its length. So the two parts of $T$ do not cost more than $T$. By (1) they do not cost less.
+Yes. Take any cover of $T$. [Cut every interval at $c$.][^half] The left pieces cover the part of $T$ in $H$, the right pieces cover the rest. And the two pieces of an interval have together its length. So the two parts of $T$ together do not cost more than this cover. This is true for every cover of $T$, so they do not cost more than $T$. By (1) they do not cost less.
 :::
 
 [^half]: ![half]
@@ -153,7 +153,7 @@ The dust $F$ is what the cuts leave of $[0, 1]$. The cuts are open intervals wit
 $$\lambda(F) = 1 - \frac12 = \frac12 .$$
 
 :::recall guess
-The dust has the length $\frac12$. It contains no interval, and still every sequence of intervals that covers it costs at least $\frac12$. Length does not ask how a set hangs together.
+The dust has the length $\frac12$. It contains no interval of positive length, and still every sequence of intervals that covers it costs at least $\frac12$. Length does not ask how a set hangs together.
 :::
 
 There is another way to see it, and it says more. After $n$ steps there is a set $F_n$ of $2^n$ sticks. These sets become smaller and smaller, and the dust is what they have in common. Is its length the limit of theirs?
@@ -184,10 +184,12 @@ $$\frac1{1 + 2^{-n}}$$
 of the stick.
 :::
 
-For the whole stick this is one half. For the next two it is $\frac23$, then $\frac45$, then $\frac89$. The smaller the stick, the more of it is dust. Go close to a grain, and the gaps nearly disappear! [They are still there][^share], but they take up almost nothing. That this happens in every measurable set, near almost all of its points, is [another story](/atom/ana.lebesgue.differentiation).
+For the whole stick this is one half. For the next two it is $\frac23$, then $\frac45$, then $\frac89$. The smaller the stick, the more of it is dust. Follow the sticks that contain one grain, step after step: the gaps nearly disappear! [They are still there][^share], but the part of the stick that they take up goes to $0$. Something like this is true for every measurable set $A$. For almost every point $x$ of $A$, the part of the interval from $x - r$ to $x + r$ that belongs to $A$ goes to $1$ when $r$ goes to $0$. This is [another story][^near].
 
 [^share]: ![share]
   A stick after $0$, $1$, $2$ and $3$ steps, each drawn equally long. The dark part shows how much of its length is dust.
+
+[^near]: [The theorem](/atom/ana.lebesgue.differentiation) speaks of sets that one gets from intervals step by step. Every measurable set differs from such a set only by a [set of length $0$](/atom/ana.lebesgue.existence).
 
 And if the cuts had been larger? Take out $\frac13$, then twice $\frac19$, then four times $\frac1{27}$. This is $\frac13 + \frac29 + \frac4{27} + \cdots = 1$. Now the dust that remains has length $0$. It is [the Cantor set][^cantor]. It looks like the other dust, and it still contains more points than any list.
 
@@ -232,7 +234,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To cover sequences of sets, share a small budget: $\frac\varepsilon2$, $\frac\varepsilon4$, $\frac\varepsilon8$ and so on.
 - That an interval costs its length is the one fact that needs the line without gaps.
 - Ask of a set that it cuts every other set without loss. Then parts add up, along sequences too.
-- To know the length of what remains, look at what was taken away. And a set can have length without containing any interval.
+- To know the length of what remains, look at what was taken away. And a set can have a positive length without containing any interval of positive length.
 :::
 
 ## Problems
@@ -246,7 +248,7 @@ In step $n$ cut pieces of length $\frac{2(1 - s)}{4^n}$. All cuts together have 
 :::
 
 :::write twosmall proof | Two kinds of small
-1. Let $\varepsilon > 0$. Find an open set $O$ of length at most $\varepsilon$ that has points in every interval, however small.
+1. Let $\varepsilon > 0$. Find an open set $O$ of length at most $\varepsilon$ that has points in every interval of positive length, however short.
 2. Show that the line is a union of two sets, one of length $0$, and the other one a union of countably many closed sets that contain no interval of positive length.
 +++ hint
 Umbrellas. For the second part take one $O$ for each of $\varepsilon = 1, \frac12, \frac13, \dots$ What do all of them have in common?

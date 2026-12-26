@@ -141,4 +141,60 @@ theorem turns (i : ℤ) (x : ZMod n) : cornerMap n (rot n ^ i) x = x + i := by
 def number (x : ZMod n) := x.val + 1
 
 
+theorem labels (hn : 3 ≤ n) :
+    Function.Injective (cornerMap n) ∧
+    (∀ g x, corner n (cornerMap n g x) = (g : ℂ ≃ᵢ ℂ) (corner n x)) ∧
+    (∀ f : Perm (ZMod n), f ∈ (cornerMap n).range ↔
+      ∃ b ε : ZMod n, (ε = 1 ∨ ε = -1) ∧ ∀ x, f x = ε*x + b) ∧
+    Nonempty (Dih n ≃* (cornerMap n).range) ∧ Nat.card (cornerMap n).range = 2*n ∧
+    (∀ i : ℤ, ∀ x, cornerMap n (rot n ^ i) x = x + i ∧
+      cornerMap n (refl n * rot n ^ i) x = -x - i) ∧
+    (∀ x, cornerMap n (rot n) x = x + 1 ∧ cornerMap n (refl n) x = -x ∧
+      number (cornerMap n (rot n) x) = (if number x = n then 1 else number x + 1) ∧
+      number (cornerMap n (refl n) x) = (if number x = 1 then 1 else n+2-number x)) ∧
+    (∀ j : ℕ, 2 ≤ j → j ≤ n →
+      (n+2-j = j ↔ n%2 = 0 ∧ j = n/2+1) ∧
+      (j < n+2-j ↔ j ≤ (n+1)/2) ∧ n+2-(n+2-j) = j) ∧
+    (Finset.Icc 2 ((n+1)/2)).card = (if n%2 = 0 then n/2-1 else (n-1)/2) ∧
+    n+2-2 = n ∧ n+2-((n+1)/2) = (if n%2 = 0 then n/2+2 else (n+3)/2) := by
+  let e := MonoidHom.ofInjective (cornerMap_injective hn)
+  refine ⟨cornerMap_injective hn, cornerMap_spec, ?_, ⟨e⟩,
+    (Nat.card_congr e.toEquiv).symm.trans (count hn).2.2, ?_, ?_, ?_, ?_, by omega, ?_⟩
+  · intro f
+    constructor
+    · rintro ⟨g,rfl⟩
+      refine ⟨_,_,?_,affine hn g⟩
+      rcases adjacent hn g 0 with h|h <;> rw [zero_add] at h
+      · left; linear_combination h
+      · right; linear_combination h
+    · rintro ⟨b,ε,h,hf⟩
+      rcases h with rfl|rfl
+      · exact ⟨realise (true,b), by ext x; simp [action,hf]⟩
+      · exact ⟨realise (false,b), by ext x; simp [action,hf]⟩
+  · intro i x
+    refine ⟨turns i x, ?_⟩
+    rw [map_mul, Perm.mul_apply, turns, cornerMap_refl]
+    ring
+  · intro x
+    have : Fact (1 < n) := ⟨by omega⟩
+    refine ⟨cornerMap_rot x,cornerMap_refl x,?_,?_⟩
+    · rw [cornerMap_rot, number, ZMod.val_add, ZMod.val_one]
+      unfold number
+      have := ZMod.val_lt x
+      split
+      · rename_i h; rw [h, Nat.mod_self]
+      · rw [Nat.mod_eq_of_lt (by omega)]
+    · rw [cornerMap_refl]
+      by_cases h : x = 0
+      · simp [h,number]
+      · have : NeZero x := ⟨h⟩
+        have hx := ZMod.val_lt x
+        have hz : x.val ≠ 0 := by simpa using h
+        unfold number
+        rw [ZMod.val_neg_of_ne_zero]
+        split <;> omega
+  · intros; omega
+  · rw [Nat.card_Icc]; split <;> omega
+  · split <;> omega
+
 end Arche.Lessons.Astra.ZooDihedralGroups1.Vertices

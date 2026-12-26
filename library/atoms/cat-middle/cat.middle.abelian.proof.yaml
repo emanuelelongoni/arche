@@ -1,0 +1,40 @@
+id: cat.middle.abelian.proof
+kind: proof
+cluster: cat-middle
+status: draft
+title: Use the demand for monic arrows only
+gist: For a monic arrow nothing is set equal, so the arrow is the middle arrow followed by a kernel.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $k$ be the kernel and $c$ the cokernel of $f$. Since $fk=0$, there is $g:Q\to Y$ with $f=gq$. Then $cgq=cf=0$, and $q$ is epic, so $cg=0$ and $g=mh$ for some $h$. It is unique, since $q$ is epic and $m$ is monic.
+
+  *Step 2.* Let $\mathcal A$ be abelian. By [[cat.abelian.exactness]] (b) we have $f=me$, where $e$ is a cokernel of the kernel of $f$. So there is an isomorphism $v:Q\to I$ with $vq=e$. Then $mvq=f$, and $h=v$.
+
+  *Step 3.* Conversely let all middle arrows be isomorphisms. Whether $h$ is an isomorphism does not depend on the choice of $q$ and $m$. Let $f$ be a monomorphism. Its kernel is $0\to X$, and the identity of $X$ is a cokernel of this. So we may take $q=1_X$, and $f=mh$. With $m$ also $mh$ is a kernel of the cokernel of $f$. So each monomorphism is a kernel of its cokernel. The hypothesis goes over into itself when all arrows are turned round, with $q$ and $m$ exchanged. So each epimorphism is a cokernel of its kernel. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.middle.abelian
+requires:
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Part (b) gives one direction.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The middle arrow
+- id: s2
+  output: Let $\mathcal A$ be abelian.
+  title: In an abelian category
+  after:
+  - s1
+- id: s3
+  output: Conversely let all middle arrows be isomorphisms.
+  title: Monic and epic morphisms
+  after:
+  - s1

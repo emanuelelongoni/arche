@@ -1,0 +1,41 @@
+id: cat.middle.two-images.proof
+kind: proof
+cluster: cat-middle
+status: draft
+title: Once from the left and once from the right
+gist: The arrow passes first through the quotient, then through the part, and the diagonal and its mirror image
+  compare any other factorisation.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Since $fr=fs$, there is $g:Q\to Y$ with $f=gq$. Then $c_1gq=c_1f=c_2f=c_2gq$. A coequaliser is epic, so $c_1g=c_2g$, and there is $h:Q\to I$ with $g=mh$. If also $f=mh'q$, then $mh=mh'$, since $q$ is epic, and $h=h'$, since an equaliser is monic.
+
+  *Step 2.* If $h$ is an isomorphism, take $e'=hq$ and $m'=m$. With $q$ also $hq$ is a coequaliser of $r$ and $s$.
+
+  *Step 3.* Conversely let $f=m'e'$ with $e':X\to I'$ and $m':I'\to Y$ as in (b). Since $m'$ is monic, $e'$ is a coequaliser of $r$ and $s$, by [[cat.middle.diagonal]] (b). So there is an isomorphism $u:Q\to I'$ with $uq=e'$. In the opposite category $m'$ is a coequaliser, $e'$ is monic, and $c_1,c_2$ is a kernel pair. So $m'$ is an equaliser of $c_1$ and $c_2$, and there is an isomorphism $v:I'\to I$ with $mv=m'$. Now $m(vu)q=m'e'=f$, so $h=vu$ by (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.middle.two-images
+requires:
+- atom: cat.middle.diagonal
+  capability: apply
+  reason: It is used in the category and in its opposite.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The middle arrow
+- id: s2
+  output: If $h$ is an isomorphism, take $e'=hq$ and $m'=m$.
+  title: One direction
+  after:
+  - s1
+- id: s3
+  output: Conversely let $f=m'e'$ with $e':X\to I'$ and $m':I'\to Y$ as in (b).
+  title: The other direction
+  after:
+  - s1

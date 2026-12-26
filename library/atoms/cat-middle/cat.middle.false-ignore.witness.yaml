@@ -1,0 +1,40 @@
+id: cat.middle.false-ignore.witness
+kind: witness
+cluster: cat-middle
+status: draft
+title: Double, and double again
+gist: Doubling the integers leaves a group with two elements, and doing it twice leaves a cyclic group with four.
+body: |-
+  *The argument*
+
+  *Step 1.* In the category of abelian groups let $\mathcal S$ be the class of the groups $G$ with $2x=0$ for all $x\in G$. It contains $0$ and all subgroups and quotients of its members. Let $f=g:\mathbb Z\to\mathbb Z$ be the multiplication by $2$. The kernel is $0$ and the cokernel is $\mathbb Z/2$, so both belong to $\mathcal S$.
+
+  *Step 2.* The composition $gf$ is the multiplication by $4$. Its cokernel is $\mathbb Z/4$, in which $2\cdot1\ne0$. So it does not belong to $\mathcal S$.
+
+  *Step 3.* In the exact sequence $0\to\mathbb Z/2\to\mathbb Z/4\to\mathbb Z/2\to0$ the two ends belong to $\mathcal S$, but not the middle. If a class contains with the two ends of each such sequence also the middle, then the claim holds, by [[cat.abelian.quotients]] (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.middle.false-ignore
+requires:
+- atom: cat.abelian.quotients
+  capability: compare
+  reason: Its part (b) is the correct statement.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the category of abelian groups let $\mathcal S$ be the class of the groups $G$ with $2x=0$ for all
+    $x\in G$.
+  title: The class
+- id: s2
+  output: The composition $gf$ is the multiplication by $4$.
+  title: Twice
+  after:
+  - s1
+- id: s3
+  output: In the exact sequence $0\to\mathbb Z/2\to\mathbb Z/4\to\mathbb Z/2\to0$ the two ends belong to $\mathcal
+    S$, but not the middle.
+  title: What is missing

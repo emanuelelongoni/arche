@@ -1,0 +1,38 @@
+id: x.cat.middle.catch.solution
+kind: solution
+cluster: cat-middle
+status: draft
+title: Fractions, fractions modulo one, and only zero
+gist: One can divide in the quotients of the rational numbers, and an order that is too small stops a map into a
+  longer cyclic group.
+body: |-
+  *The argument*
+
+  *Step 1.* In (a) one may take $\mathbb Q\oplus\mathbb Q/\mathbb Z$ and the homomorphism that sends $(a,\text{class of }b)$ to $(a,\text{class of }\frac b6)$. In $\mathbb Q$ one can divide by each $n\ge1$, and so also in the quotient $\mathbb Q/\mathbb Z$ and in the sum. The class of $\frac b6$ is $0$ only if $6$ divides $b$.
+
+  *Step 2.* For (b) let $x$ be the class of $\frac a{2^k}$, and let $n=2^j u$ with $u$ odd. There is an integer $v$ with $uv\equiv1$ modulo $2^k$. The class $y$ of $\frac{av}{2^{k+j}}$ satisfies $ny=$ class of $\frac{auv}{2^k}=x$, since $a(uv-1)$ is a multiple of $2^k$. So $L$ is divisible. The classes of the fractions with the denominator $2^k$ form a cyclic subgroup with $2^k$ elements. It lies in the next one, and every element of $L$ is in one of them.
+
+  *Step 3.* In (c) only $P=0$ has this property. Let $P\ne0$ have $N$ elements. As a finite abelian group $P$ is a direct sum of cyclic groups, so there is a surjective homomorphism $f:P\to\mathbb Z/m$ with $m>1$. Let $p:\mathbb Z/mN\to\mathbb Z/m$ send the class of $1$ to the class of $1$. Suppose that $pg=f$. Let $f(x)$ be the class of $1$. Since $Nx=0$, we have $Ng(x)=0$ in $\mathbb Z/mN$. So $g(x)$ is the class of a multiple of $m$, and $f(x)=p(g(x))=0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.middle.catch
+requires:
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: compare
+  reason: It says what the divisible groups in the first two parts are good for.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) one may take $\mathbb Q\oplus\mathbb Q/\mathbb Z$ and the homomorphism that sends $(a,\text{class
+    of }b)$ to $(a,\text{class of }\frac b6)$.
+  title: Two fractions
+- id: s2
+  output: For (b) let $x$ be the class of $\frac a{2^k}$, and let $n=2^j u$ with $u$ odd.
+  title: The ladder
+- id: s3
+  output: In (c) only $P=0$ has this property.
+  title: Finite groups

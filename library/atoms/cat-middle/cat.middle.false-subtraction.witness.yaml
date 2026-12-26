@@ -1,0 +1,39 @@
+id: cat.middle.false-subtraction.witness
+kind: witness
+cluster: cat-middle
+status: draft
+title: Two heaps, the total and the second
+gist: For commutative monoids the pair of a total and a second part loses nothing, but not every pair of numbers
+  is such a pair.
+body: |-
+  *The argument*
+
+  *Step 1.* The category of commutative monoids satisfies all hypotheses but (ii). We write the operations as $+$. The monoid $\{0\}$ is a zero object. The set $A\times B$ with addition in each place is a product. It is also a sum, with $a\mapsto(a,0)$ and $b\mapsto(0,b)$: homomorphisms $f:A\to M$ and $g:B\to M$ give the homomorphism $(a,b)\mapsto f(a)+g(b)$ and no other. So $c$ is the identity. The kernel of $f$ is the set of all $a$ with $f(a)=0$. The cokernel of $f:A\to B$ is the quotient of $B$ by the smallest congruence with $f(a)\sim0$ for all $a$.
+
+  *Step 2.* The addition of homomorphisms is $(f+g)(x)=f(x)+g(x)$. For the identity of $\mathbb N$ and any homomorphism $g:\mathbb N\to\mathbb N$ we have $(1+g)(1)=1+g(1)\ne0$. So the identity has no negative.
+
+  *Step 3.* The hypothesis (ii) fails for $s:\mathbb N^2\to\mathbb N^2$, $s(a,b)=(a+b,b)$. Its kernel is $0$. Its cokernel is $0$ too: if $t$ is a homomorphism with $ts=0$, then $t(1,0)=0$ and $t(1,1)=0$, so $t(0,1)=t(1,0)+t(0,1)=t(1,1)=0$. So the arrow $h$ is $s$. It is not surjective, since $(0,1)$ is not a value. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.middle.false-subtraction
+requires:
+- atom: cat.middle.addition-forced
+  capability: compare
+  reason: Its second hypothesis fails at the shear.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The category of commutative monoids satisfies all hypotheses but (ii).
+  title: The hypotheses
+- id: s2
+  output: The addition of homomorphisms is $(f+g)(x)=f(x)+g(x)$.
+  title: No minus
+  after:
+  - s1
+- id: s3
+  output: The hypothesis (ii) fails for $s:\mathbb N^2\to\mathbb N^2$, $s(a,b)=(a+b,b)$.
+  title: Where the second hypothesis fails

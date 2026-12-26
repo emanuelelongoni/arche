@@ -490,7 +490,7 @@ Designs, codes, squares.
 
 1. **When has a game a winner before it begins?** 3 atoms.
 2. **Why is every impartial game a heap?** 3 atoms.
-   - *Needs, traced:* [Do they come near every place?](numbers.md#spread)
+   - *Needs, traced:* [Strike out the squares. Which number is the hundredth that is left?](categories.md#adjoint-order)
 3. **What does an invariant forbid?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles)
 

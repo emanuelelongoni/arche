@@ -1,0 +1,219 @@
+title: The arrow in the middle
+question: When is a map a quotient followed by an inclusion?
+answer: >-
+  A map can be described from its source, by what it sets equal, and from its target, by the equations that its values obey. The first gives a quotient, the second an
+  inclusion, and one arrow always leads from the one to the other. The map is a quotient followed by an inclusion exactly if this middle arrow can be undone. Where it can always
+  be undone, and one has sums, kernels and cokernels, one can do linear algebra without vectors.
+belongs: >-
+  A reading belongs if it asks what a map loses, what it leaves over, or what one can do where only this counts. Limits and colimits themselves are in matching and
+  gluing-cats. How long sequences of arrows are used belongs to sequences and exact.
+readings:
+  - id: what-image-without-elements
+    question: Is an image a part of the target or a quotient of the source?
+    role: spine
+    answer: >-
+      It can be made in both ways, and exactly one arrow that fits leads from the quotient to the part. The map is a quotient followed by an inclusion exactly if this arrow can be undone.
+      For sets and groups it always can. For spaces it need not be so.
+    opening: >-
+      Wind the interval of all $t$ with $0\le t<1$ once round a circle. Each point of the circle is hit exactly once. What is the image? The circle, of course. But look
+      for the least thing inside the circle through which the winding passes, where *inside* means only a continuous injective map. It is the interval itself. Two honest
+      descriptions of the image give two spaces that are not the same.
+    able:
+      - find both images and the arrow between them for sets, groups and spaces
+      - prove that a factorisation is unique by the diagonal
+      - say when a continuous map is a quotient followed by an inclusion
+    needs:
+      gluing-cats/what-cost-force-agreement: Coequalisers, the quotients of a category.
+      gluing-cats/what-glued-along-what: Pushouts, for two copies glued along a map.
+      matching/where-two-maps-agree: Equalisers, the parts that are given by equations.
+      matching/what-pullback: The pairs that a map sets equal form a pullback.
+      forgetting/what-turning-all-arrows-round: The mirror image of a theorem holds in every category.
+      gluing-spaces/how-points-are-glued: Quotients of spaces, and when a glued space is an old one.
+    atoms: [cat.middle.diagonal, cat.middle.two-images, grp.order.canonical-factorisation, cat.pushouts.image]
+    shows:
+      terms: [cat.subobjects.image]
+      proofs: [cat.middle.diagonal.proof, cat.middle.two-images.proof]
+      examples: [cat.middle.false-subspace.witness]
+      refutes: [cat.middle.false-subspace]
+    leaves:
+      cat.factor.sets-unique: For sets the middle is unique, a case of the diagonal.
+      cat.factor.through-image: Each function factors through its values. Known.
+      cat.subobjects.image-of-function: The set of values is an image in the sense of the definition. A case of the diagonal.
+      cat.subobjects.image-unique: Images are unique. It is used in one line.
+      cat.subobjects.order: How parts of one object are compared, for the inquiry on parts and truth values.
+      cat.forks.exact-kernel: The case of sets once more, in the words of coequalisers.
+      cat.forks.image-scheme: For groups the image is a quotient, known from the inquiry on quotients.
+      cat.forks.scheme-coequaliser: Two words for one thing.
+      cat.cancel.mutual-factors: Two monic arrows that pass through each other. A step in the theorem on images.
+    leads:
+      gluing-spaces/how-points-are-glued: From a compact space to a Hausdorff space the middle arrow can always be undone. This is why gluing the two ends of a closed interval gives the circle, and the interval without one end does not.
+      arrows-first/what-elements-miss: Epic and monic arrows that are no isomorphisms were met there. Here such an arrow is its own middle arrow.
+    note: >-
+      The picture for the whole inquiry is a row of four objects, source, quotient, part and target, with the arrow in the middle in red. The page opens with the winding, and the row
+      is drawn when both answers are on the table, as interval, interval, circle, circle. The wrong turn: write the map as an epic arrow followed by a monic one, and take what
+      stands between. For the winding this gives the interval and the circle as one likes. It breaks at the word epic, which says too little. "Coequaliser of some pair" says enough. The
+      proof that teaches most is step 1 of [[cat.middle.diagonal.proof]], four equations without an element. Its mirror image is then free. For sets recall
+      [[grp.order.canonical-factorisation]], where the middle arrow is a bijection, and [[cat.pushouts.image]], two copies of the target glued along the values. For groups one sentence with a link
+      to [[cat.group.epis]], where two homomorphisms agree exactly on the values. That for monoids and rings an epic arrow may miss a part of the target is in a pause. The page ends with x.cat.middle.images.
+
+  - id: what-needed-linear-algebra-without
+    question: What is needed to do linear algebra without vectors?
+    role: spine
+    answer: >-
+      Arrows that can be added, a sum and a product of any two objects, a kernel and a cokernel for each arrow, and one demand more. The middle arrow can always be undone. Then an arrow that kills nothing and
+      leaves nothing over is an isomorphism, as for linear maps.
+    opening: >-
+      Double every integer, but in a world that knows only the abelian groups in which no element except $0$ has finite order. Doubling kills nothing. It leaves nothing over either.
+      A homomorphism in this world that sends all even numbers to $0$ sends $1$ to an element $t$ with $2t=0$, so to $0$. A linear map between spaces that kills nothing and leaves nothing over can be undone. Doubling cannot. Which
+      rule of linear algebra is missing here?
+    able:
+      - find the kernel, the cokernel and the middle arrow in a given category
+      - decide by the middle arrow whether a category is abelian
+      - say why the axioms are their own mirror image
+    needs:
+      factorise/what-image-without-elements: The middle arrow.
+      sequences/arrives-and-dies: Kernels, cokernels and exact sequences of modules.
+      forgetting/which-subjects-have-a-mirror: Axioms that are closed under turning round.
+    atoms: [cat.abelian.exactness, cat.middle.abelian]
+    shows:
+      terms: [cat.biproduct.additive]
+      proofs: [cat.abelian.exactness.proof, cat.middle.abelian.proof]
+      examples: [cat.abelian.false-additive.witness]
+      refutes: [cat.abelian.false-additive]
+    leads:
+      duality-ab/why-double-dual-give-group: The finite abelian groups form an abelian category, and with characters it is its own mirror image. So there a theorem on kernels gives one on cokernels of the same groups.
+      sheaves/where-surjectivity-lost: Where the kernel is found place by place and the cokernel is not.
+    note: >-
+      The row of the first page returns with doubling as the red arrow. The page opens with doubling and not with the row, because the failure is to be felt first. The wrong turn: kernels and cokernels are all that one needs. In the world of
+      the opening they all exist. It breaks at the middle arrow. The quotient and the part are both $\mathbb Z$, and the red arrow between them is doubling. Beside it draw the same map among all abelian groups, where the part is the group of even numbers and the red arrow
+      can be undone. The proof that teaches most is step 3 of [[cat.middle.abelian.proof]]. A demand on all arrows is used for the monic ones only, where it says at once what is wanted. Of
+      [[cat.abelian.exactness]] show parts (a) and (b), and leave (c) for the page on chasing. In a pause go back to groups. The inclusion of $\{e,(1\,2)\}$ in $S_3$ has a trivial kernel and a trivial cokernel. The first page
+      found the right image with two copies of the target, and the cokernel alone does not find it. With subtraction the two tools are one, since $kr=ks$ says that $k(r-s)=0$. The page ends with x.cat.middle.torsion-free.
+
+  - id: where-minus-comes-from
+    question: Must one be told how arrows are added?
+    role: spine
+    answer: >-
+      No. To add $f$ and $g$ copy the element, apply $f$ to one copy and $g$ to the other, and collect. This needs only that sums and products of two objects agree. That one can
+      also subtract follows, if middle arrows can be undone. So to be abelian is a property of a category and not an additional structure.
+    opening: >-
+      Somebody tells you how many stones lie in two heaps together, and how many lie in the second. You find the first by subtracting. So the map $(a,b)\mapsto(a+b,b)$ loses nothing.
+      Among pairs of numbers $0,1,2,\dots$ it still misses the pair $(0,1)$. For that the first heap would need $-1$ stones. Suppose that you live in a world where a map that kills nothing and leaves nothing over can always be
+      undone. Then somebody must have invented the minus sign there. Who?
+    able:
+      - calculate a sum of arrows by copying and collecting
+      - show that a functor that keeps products of two objects keeps sums of arrows
+      - say which hypothesis fails for groups and which for commutative monoids
+    needs:
+      factorise/what-needed-linear-algebra-without: Additive and abelian categories, and the middle arrow.
+      gluing-cats/what-glued-along-what: Sums of two objects.
+      best-solution/category-of-solutions: Products and sums known by their arrows.
+    atoms: [cat.middle.addition-forced, cat.biproduct.comparison]
+    shows:
+      proofs: [cat.middle.addition-forced.proof]
+      examples: [cat.middle.false-subtraction.witness]
+      refutes: [cat.middle.false-subtraction]
+    leads:
+      interchange/what-happens-when-two-compositions: There two operations with a common unit, one in rows and one in columns, turn out to be one, and it is commutative. Here the same argument, for one operation in rows and in columns, shows that sums of arrows may be exchanged.
+      adjoint-order/gaps-of-an-order: Another structure that needs no choice. There an order knew its gaps, and here a category knows its addition.
+    note: >-
+      The page opens with heaps, and the row comes back at the shear. For this map the quotient is the source and the part is the target, so the map is its own red arrow. The picture of the
+      page is a wire that splits, passes $f$ and $g$, and is joined again. With $f=g=1$ on $\mathbb Z$ it is doubling, the map of the last page. The wrong turn: if sum and product agree, arrows form groups. They agree for
+      commutative monoids, and there is no minus. It breaks at the heaps. The proof that teaches most is step 5 and step 6 of [[cat.middle.addition-forced.proof]], where the minus sign is an entry of the inverse of the matrix
+      with rows $1,1$ and $0,1$. Let the reader find this matrix for numbers first. Do steps 1 to 3 with the wires, and step 4 in the text with one sentence. [[cat.biproduct.comparison]] is read in the other direction here. With an addition
+      given, sum and product agree. The page ends with x.cat.middle.add, and its part (c) decides both hypotheses for groups.
+
+  - id: how-chase-without-choosing
+    question: May one choose an element that is not there?
+    role: spine
+    answer: >-
+      One need not choose. Take all possible choices at once. They form an object with an epic arrow to the place where one began. What does not depend on the choice comes down again, as one arrow.
+    opening: >-
+      Write $0\to\mathbb Z\to\mathbb Z\to\mathbb Z/2\to0$ twice, one row below the other, where the first arrow doubles. Let every arrow down be doubling too. On $\mathbb Z/2$ it kills the class of $1$. Choose a number behind this class, say $5$. Doubling
+      gives $10$, and this comes from $5$ in the corner on the left, an odd number. With $-3$ instead of $5$ one gets $-3$, again an odd number. The number was chosen freely, and no homomorphism from $\mathbb Z/2$ to $\mathbb Z$ makes such a choice. How can the answer still be a homomorphism?
+    able:
+      - replace a choice in a proof by a pullback
+      - prove one half of the five lemma without elements and get the other by turning arrows round
+      - say where in a proof a surjective map was used as if it had a way back
+    needs:
+      factorise/what-needed-linear-algebra-without: Abelian categories, kernels and cokernels.
+      sequences/first-chase: The same with elements of modules.
+      arrows-first/calculate-without-elements: Generalised elements.
+      matching/what-pullback: Pullbacks.
+    atoms: [cat.abelian.elements, cat.abelian.five, cat.abelian.snake, cat.abelian.freyd-mitchell]
+    shows:
+      proofs: [cat.abelian.elements.proof, cat.abelian.five.proof, cat.abelian.snake.proof]
+    leaves:
+      cat.abelian.chasing: How one passes from modules to all abelian categories, with the care about sets. For the page on what a chase proves.
+    leads:
+      sheaves/where-surjectivity-lost: Near each point of the plane without $0$ there is a continuous logarithm, but not on the whole. There a map is surjective if each value can be reached after passing to smaller open sets. Here one passes to a new source. The two are alike, and no atom proves yet that they are one.
+      exact/what-chasing-diagram-really-prove: The rest of the snake lemma, and the theorem that lets one argue with elements after all.
+    note: >-
+      The picture is a staircase through the two rows, and above its first step all numbers behind one class, which all end in one class. The page opens with this number game, since the reader has chosen elements in this way before. The wrong turn: then choose by an arrow
+      from the kernel. The only homomorphism there is $0$. It breaks where surjective is read as "has a way back". The repair is the pullback. The proof that teaches most is step 1 of
+      [[cat.abelian.snake.proof]]. In the opening the object of all choices is again $\mathbb Z$. Of [[cat.abelian.elements]] use (a), (b) and (c), and show the proof of (b) in full. Of [[cat.abelian.five]] show (a) and get (b) by turning round. Of the snake lemma only part (a), and name the sequence of six terms. Say
+      that a pulled back epic arrow is epic here by a theorem, and that this is false for monoids. [[cat.abelian.freyd-mitchell]] is quoted in two sentences, with what it does not give. The red arrow of the inquiry rests on this page. It
+      returns on the next. The page ends with x.cat.middle.no-choice.
+
+  - id: what-can-ignored
+    question: What may be counted as nothing?
+    role: spine
+    answer: >-
+      A class of objects that contains the middle of a short exact sequence exactly if it contains both ends. Then arrows that lose and leave over only such objects behave like isomorphisms. If two of $f$, $g$ and $gf$ do, so does the third. What one may
+      not ignore can be a number.
+    opening: >-
+      Let us agree that a group counts as nothing if twice each of its elements is $0$. Then doubling the integers loses nothing and leaves nothing over that counts, for only $\mathbb Z/2$ is left. If doubling once does no harm, doubling twice should do none.
+      But then $\mathbb Z/4$ is left, and it is not on your list. To what have you really agreed?
+    able:
+      - test whether a class of objects may be ignored
+      - decide whether a homomorphism of abelian groups is an isomorphism up to elements of finite order
+      - calculate what a composition loses from what its parts lose
+    needs:
+      factorise/how-chase-without-choosing: Generalised elements and refinements.
+      sequences/two-ends-and-a-middle: Short exact sequences and their two ends.
+    atoms: [cat.abelian.quotients, cat.abelian.jordan-hoelder]
+    shows:
+      proofs: [cat.abelian.quotients.proof]
+      examples: [cat.middle.false-ignore.witness, cat.abelian.eg-torsion]
+      refutes: [cat.middle.false-ignore]
+    leads:
+      compact-operators/what-index-count: Ignore the vector spaces of finite dimension. The operators that lose and leave over only such spaces are the Fredholm operators. The difference of the two dimensions adds up in a composition, by part (b) of x.cat.middle.losses. It stays the same if one adds a compact operator, which is a theorem there.
+      krull-schmidt/why-local-endomorphism-rings-enough: Objects that can be cut into finitely many simple ones have a length, and this number cannot be ignored either.
+    note: >-
+      The picture is the six terms of [[cat.abelian.quotients]] (a) as beads on a string round $f$, $g$ and $gf$. Ignored beads are faded, and a bead between two faded ones fades too. The page opens with doubling, the red arrow of the second page, which is
+      now an isomorphism as far as one cares. The first wrong turn is that of the opening. A list closed under subgroups and quotients is not enough, [[cat.middle.false-ignore]]. After the repair comes a second. If $X$ and $Y$ are now the same,
+      there should be an arrow back. The inclusion of $\mathbb Z$ in $\mathbb Q$ leaves over only elements of finite order, and every homomorphism from $\mathbb Q$ to $\mathbb Z$ is $0$. The proof that teaches most is one place in step 1 of [[cat.abelian.quotients.proof]], the kernel of $\operatorname{coker}f\to\operatorname{coker}gf$. The rule "two of three" is
+      then read off from the beads. That such a class can really be made zero by a functor is a theorem of Gabriel, which is quoted. Of [[cat.abelian.jordan-hoelder]] take only (b), a length that adds up. The page ends with x.cat.middle.losses.
+
+  - id: there-enough-objects-catch-every
+    question: Into which objects can every arrow be continued?
+    role: spine
+    answer: >-
+      Among abelian groups into those in which one can divide by each integer $n\ge1$, and every abelian group lies in one of them. Among finite abelian groups only into $0$. So there are abelian categories without
+      enough objects of this kind.
+    opening: >-
+      Send each even number to its half. Can this homomorphism from the even numbers to $\mathbb Z$ be continued to all integers? The number $1$ would have to go to $\frac12$. So enlarge the target to $\mathbb Q$, and it works. Is the trouble always cured by a larger target, and is there one that cures all
+      troubles at once?
+    able:
+      - decide for an abelian group whether every homomorphism into it can be continued
+      - put a finitely generated abelian group into a divisible one
+      - say what the mirror image of the question is, and answer it for finite abelian groups
+    needs:
+      factorise/what-needed-linear-algebra-without: Abelian categories, and the opposite one.
+      factorise/how-chase-without-choosing: In a pushout an arrow opposite to a monic one is monic.
+      gluing-cats/what-glued-along-what: Pushouts.
+    atoms: [cat.abelian.injectives, grp.abelian.homomorphisms-into-divisible-extend, grp.abelian.embeds-in-divisible, mod.exact.enough-injectives]
+    shows:
+      proofs: [cat.abelian.injectives.proof, grp.abelian.homomorphisms-into-divisible-extend.proof-maximal-partial-extension, grp.abelian.embeds-in-divisible.proof-present-inside-a-rational-vector-space]
+      examples: [cat.abelian.eg-finite-groups]
+    leaves:
+      cat.abelian.injective-hull: The smallest such object. For the integers it is the group of rational numbers. The proof is long and belongs elsewhere.
+      mod.exact.baer: For modules it is enough to continue maps from ideals. It is used in *Which modules lose nothing?*
+    leads:
+      duality-ab/how-many-characters-has-finite: On the circle one can divide by each $n\ge1$. So each character of a subgroup of an abelian group continues to the whole group.
+      exact/which-modules-lose-nothing: The same for modules over any ring, and what one does with such objects.
+    note: >-
+      The page opens with halves and not with the row of the first page, because the question is now about inclusions alone. Doubling is once more the arrow, for the even numbers in $\mathbb Z$ are $\mathbb Z$ in $\mathbb Z$ by doubling. The wrong turn: repair each failure by a larger finite group. $\mathbb Z/2$ in
+      $\mathbb Z/4$ defeats the identity of $\mathbb Z/2$, so take $\mathbb Z/4$ as target. Then $\mathbb Z/2$ in $\mathbb Z/8$ defeats the homomorphism that sends $1$ to $2$. It breaks for all finite targets at once in [[cat.abelian.eg-finite-groups]]. The picture of the page is this ladder, each rung catching
+      what the last one missed, and beside it the group of all rungs together, in which one can always divide. The proof that teaches most is step 2 of [[cat.abelian.injectives.proof]]. One glues the problem to the target, and a single way back solves it. Of [[cat.abelian.injectives]] show that 1 and 3 are equivalent. The theorem for modules is only
+      stated. The page ends with x.cat.middle.catch.

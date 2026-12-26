@@ -1,0 +1,42 @@
+id: x.cat.middle.images.solution
+kind: solution
+cluster: cat-middle
+status: draft
+title: Twice the map itself, and once an isomorphism
+gist: For an arrow that is monic and epic the middle arrow is the arrow itself, and for a compact source the way
+  back is continuous.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f$ is monic and epic, one may take $Q=X$ and $I=Y$, and then the middle arrow is $f$. For a monic arrow $fr=fs$ gives $r=s$, so the identity of $X$ is a coequaliser of $r$ and $s$. For an epic arrow $c_1f=c_2f$ gives $c_1=c_2$, so the identity of $Y$ is an equaliser.
+
+  *Step 2.* In (a) and (b) the middle arrow is the map itself, and it is no isomorphism. The winding is bijective, so it is monic and epic. The interval is not compact and the circle is. In (b) the inclusion is injective, so it is monic. If two homomorphisms from $\mathbb Z$ to a monoid agree on $\mathbb N$, they agree on $-n$ too, because both values are inverse to the common value at $n$, and an element has at most one inverse. So the inclusion is epic. It is not surjective.
+
+  *Step 3.* In (c) it is an isomorphism. The space $Q$ consists of the classes for $f(x)=f(x')$, with the quotient topology. The pushout $C$ consists of two copies of $Y$ in which the two copies of each value of $f$ are the same point. So $I$ is $f(X)$ with the topology of a part of $Y$, and the middle arrow sends the class of $x$ to $f(x)$. The space $f(X)$ is a Hausdorff space. By [[top.built.recognise]], applied to $X\to f(X)$, the middle arrow is a homeomorphism. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.middle.images
+requires:
+- atom: cat.middle.two-images
+  capability: apply
+  reason: The two images are computed from their definitions.
+- atom: top.built.recognise
+  capability: apply
+  reason: A surjective map from a compact space to a Hausdorff space is a quotient map.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is monic and epic, one may take $Q=X$ and $I=Y$, and then the middle arrow is $f$.
+  title: Monic and epic
+- id: s2
+  output: In (a) and (b) the middle arrow is the map itself, and it is no isomorphism.
+  title: The two examples
+  after:
+  - s1
+- id: s3
+  output: In (c) it is an isomorphism.
+  title: From compact to Hausdorff

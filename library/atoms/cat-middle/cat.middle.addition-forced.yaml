@@ -1,0 +1,32 @@
+id: cat.middle.addition-forced
+kind: statement
+cluster: cat-middle
+status: draft
+title: Plus and minus need not be given
+gist: If sums and products of two objects agree and middle arrows can be undone, there is exactly one way to add
+  arrows, and one can subtract.
+body: |-
+  Let $\mathcal C$ be a category with a zero object, in which any two objects have a product and a sum. For any objects $X$, $Y$ let $0:X\to Y$ be the arrow that passes through the zero object. Let each arrow $f$ have a kernel and a cokernel with respect to these arrows. As in [[cat.middle.abelian]] (a) there is exactly one arrow $h$ with $f=mhq$, where $q$ is a cokernel of the kernel and $m$ a kernel of the cokernel. Suppose:
+
+  (i) For any objects $A$ and $B$ the arrow $c:A+B\to A\times B$ is an isomorphism that has the components $1_A$ and $0$ on $A$ and the components $0$ and $1_B$ on $B$.
+
+  (ii) For every arrow $f$ the arrow $h$ is an isomorphism.
+
+  Then there is exactly one way to add the arrows between any two objects that makes $\mathcal C$ an additive category, and with it $\mathcal C$ is abelian. The sum of $f,g:X\to Y$ is
+  $$X\xrightarrow{(f,g)}Y\times Y\xrightarrow{\ c^{-1}\ }Y+Y\xrightarrow{\ \nabla\ }Y,$$
+  where $\nabla$ is the identity on both parts.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.middle.abelian
+  capability: read
+  reason: The middle arrow is formed as there, from zero arrows alone.
+- atom: cat.biproduct.additive
+  capability: read
+  reason: An additive category is defined there.
+relations:
+- relation: illuminates
+  target: cat.biproduct.comparison
+  reason: There an addition is given, and it follows that sum and product agree.

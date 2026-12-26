@@ -1,0 +1,46 @@
+id: cat.middle.diagonal.proof
+kind: proof
+cluster: cat-middle
+status: draft
+title: The monic arrow sees no difference
+gist: Whatever e sets equal is equal in Y, and a monic arrow into Y carries this back to I'.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $e$ be a coequaliser of $a,b:W\to X$. Then
+  $$m'e'a=fa=mea=meb=fb=m'e'b.$$
+  Since $m'$ is monic, $e'a=e'b$. So there is exactly one $u$ with $ue=e'$. From $m'ue=m'e'=f=me$ follows $m'u=m$, since $e$ is epic. So $(I,m)$ is contained in each subobject through which $f$ passes, and it is an image.
+
+  *Step 2.* Part (b) holds. We have $mer=fr=fs=mes$ and $m$ is monic, so $er=es$. Let $k:X\to Z$ satisfy $kr=ks$. From $fa=fb$ follows that there is $t:W\to R$ with $a=rt$ and $b=st$. So $ka=krt=kst=kb$, and there is exactly one $v$ with $ve=k$.
+
+  *Step 3.* Part (c) holds. With the roles exchanged there is $u':I'\to I$ with $u'e'=e$. Then $u'ue=e$ and $uu'e'=e'$. Since $e$ and $e'$ are epic, $u'u$ and $uu'$ are identities. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.middle.diagonal
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Arrows that agree on the pair pass through e in exactly one way.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The diagonal
+- id: s2
+  output: Part (b) holds.
+  title: The kernel pair is enough
+- id: s3
+  output: Part (c) holds.
+  title: Two factorisations of the same kind
+  after:
+  - s1
+hypotheses:
+- hypothesis: $e$ is a coequaliser and not only epic.
+  used_in:
+  - s1
+  note: The winding $f$ of a half-open interval round a circle is epic and monic among spaces. So $1\circ f$ and
+    $f\circ1$ are two factorisations of this weaker kind, with different spaces in the middle.

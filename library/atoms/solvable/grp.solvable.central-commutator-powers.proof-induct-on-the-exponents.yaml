@@ -44,3 +44,11 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Distribute conjugation over products and inverses through the two inductions.
+lean:
+  path: lean/Arche/Lessons/Solvable/CommutatorCalculus.lean
+  declaration: Arche.Lessons.Solvable.CommutatorCalculus.powers_by_induction
+  scope: 'The rule [x^m, y^n] = c^(mn) for all integers m and n in an arbitrary group, with both particular cases
+    and their written-out forms. The three steps are those of the text: conjugation by x sends y to cy, induction
+    on n, induction on m, each with its own argument for negative exponents. The closing remark of the statement,
+    that neither hypothesis can be dropped, is not formalised: it rests on the counterexamples of other atoms and
+    this proof does not treat it.'

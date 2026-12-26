@@ -29,29 +29,29 @@ source:
   last: 338
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.order.modular-lattice
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.series.perspective-factors
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.series.refinement
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 - atom: grp.series.schreier-refinement.proof-butterfly-grid
-  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
-    [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
-    (for the bookkeeping of positions only).'
+  citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
 proves: grp.series.refinement-of-normal-series
 scope_review: reconciled
 references:
@@ -66,15 +66,14 @@ references:
 annotations:
   uses_note:
   - '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.series.perspective-factors]],
-    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping
-    of positions only).'
+    [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]] (for the bookkeeping of positions
+    only).'
   packaging:
   - Direct; a computation in a lattice, then one translation.
 requires:
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
-  reason: Compute the meet and join of normal subgroups by intersection and product inside the same normal
-    lattice.
+  reason: Compute the meet and join of normal subgroups by intersection and product inside the same normal lattice.
 - atom: grp.order.modular-lattice
   capability: apply
   reason: Use the modular identity to identify the common meet of the two opposite sides of each cell.
@@ -86,5 +85,11 @@ requires:
   reason: Turn each perspective pair of quotients into an isomorphic pair.
 - atom: grp.series.refinement
   capability: apply
-  reason: Read off inclusion of the original chains at the specified positions and compare factors via cell
-    transposition.
+  reason: Read off inclusion of the original chains at the specified positions and compare factors via cell transposition.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineNormalSeries.lean
+  declaration: Arche.Lessons.GroupSeries.RefineNormalSeries.by_modular_lattice
+  scope: 'The same full claim as for the grid proof, by the lattice computation of the prose: the two equalities
+    of a cell are proved for two chains in an arbitrary modular lattice, the normal subgroups of G are shown to
+    form a modular lattice by Dedekind''s law, and the two equalities then give perspective quotients. Only the
+    bookkeeping of positions, the end terms and the deletion of repeated terms are lemmas shared with the grid proof.'

@@ -1,0 +1,56 @@
+id: x.nt.mutual.deceiver.solution
+kind: solution
+cluster: nt-mutual
+status: draft
+title: One modulo every small prime and three modulo four
+gist: The number leaves the remainder one for every prime up to the bound, but three on division by four, and no
+  square does that.
+body: |-
+  *The answer*
+
+  (b) $11$ for $a=211$, and $19$ for $a=2311$. (c) No.
+
+  *The argument*
+
+  *Step 1.* The number $a=P+1$ is not a square. The prime $2$ divides $P$ exactly once, so $P\equiv2$ and $a\equiv3\pmod4$. A square is $0$ or $1$ modulo $4$.
+
+  *Step 2.* The number $a$ is a square modulo every prime $p\le N$. Since $p$ divides $P$, we have $a\equiv1=1^2\pmod p$.
+
+  *Step 3.* The smallest prime modulo which $211$ is not a square is $11$, and for $2311$ it is $19$. For $N=7$ we have $a=2\cdot3\cdot5\cdot7+1=211$, and $211=19\cdot11+2$. The nonzero squares modulo $11$ are $1,3,4,5,9$, and $2$ is not among them. For $N=11$ we have $a=2311$. Modulo $13$ it is $10\equiv6^2$, and modulo $17$ it is $16=4^2$. Modulo $19$ it is $12$, and $\bigl(\frac{12}{19}\bigr)=\bigl(\frac3{19}\bigr)=-\bigl(\frac{19}3\bigr)=-1$ by [[nt.reciprocity.reciprocity]].
+
+  Part (c) is [[nt.reciprocity.local-global-square]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.mutual.deceiver
+requires:
+- atom: nt.reciprocity.local-global-square
+  capability: apply
+  reason: An integer that is a square modulo every prime is a square.
+relations:
+- relation: uses
+  target: nt.reciprocity.reciprocity
+  reason: The law helps to calculate the symbols.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $a=P+1$ is not a square.
+  title: It is not a square
+- id: s2
+  output: The number $a$ is a square modulo every prime $p\le N$.
+  title: It passes all small primes
+- id: s3
+  output: The smallest prime modulo which $211$ is not a square is $11$, and for $2311$ it is $19$.
+  title: The numbers 211 and 2311
+lean:
+  path: lean/Arche/Lessons/Next/N5Mutual/Deceiver.lean
+  declaration: Arche.Lessons.Next.N5Mutual.Deceiver.deceiver
+  scope: 'Part (a) for every N ≥ 2, with P defined as the product of all primes up to N. Part (b): 11 is the least
+    prime modulo which 211 is not a square, and 19 the least for 2311, where (12/19) = (3/19) = -(19/3) = -1 is
+    computed from the law. Part (c), that no such integer exists, follows from our certificate of nt.reciprocity.local-global-square,
+    as in the prose. The remainders and squares modulo 11, 13, 17 and 19 of the third step are included.'

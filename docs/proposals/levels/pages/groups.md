@@ -92,7 +92,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Needs* [When do the powers of an element come back?](#order-of-element): The powers of $g$ and when they agree.
    - *Needs* [Why does each element stand once in every row of a group table?](#group-laws): Multiplying by $g$ is a bijection, and one may cancel.
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](#fibres): The circles are the cosets of the powers of $g$. Any subgroup cuts the group in this way.
-   - *Leads to* [What do powers do modulo $n$?](numbers.md#remainders): For the units modulo $n$ this is the theorem of Fermat and Euler.
+   - *Leads to* [For which moduli does the $n$-th power give every number back?](numbers.md#remainders): For the units modulo $n$ this is the theorem of Fermat and Euler.
 3. **What is the order of a product of commuting elements?** **Exists:** `dev.grp.foundations.order-of-commuting-product.two-orders`. 7 atoms.
    - *Answer:* If the orders are finite, $m$ and $n$, it divides $\operatorname{lcm}(m,n)$ and is a multiple of $\operatorname{lcm}(m,n)/\gcd(m,n)$. If $m$ and $n$ have no common factor, it is $mn$. In general it can be smaller than the least common multiple, but some product of a power of one and a power of the other has exactly that order.
    - *Opening:* Among the residues modulo twelve under addition, $4$ has order three and $6$ has order two. What order has their sum? Now take $3$ and $9$, both of order four.
@@ -580,7 +580,7 @@ When a remainder separates none from some. A finite set on which a group acts is
    - *Afterwards the reader can* recognise a congruence modulo $p$ as a count of what does not move
    - *Needs* [What does a prime see of a group action?](#fixed-points): Each congruence is this one, with a set chosen.
    - *Helped by* [How does turning a word round prove Cauchy's theorem?](#fixed-points): Rings are turned there for the first time.
-   - *Leads to* [Which congruences hold better than they should?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
+   - *Leads to* [Why does $p^2$ divide the numerator of $1+\frac12+\cdots+\frac1{p-1}$ for a prime $p\ge5$?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
 
 ## What may be set equal to one
 
@@ -652,7 +652,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Needs* [Which subgroups are kernels?](#homs): The centraliser is the kernel of the action of the normaliser by conjugation.
    - *Helped by* [How is normality tested without testing everything?](#quotient-group): Tests on generators.
    - *Leads to* [How does one recognise a direct product from inside?](#direct): Two normal subgroups that meet trivially and fill the group make it a product.
-   - *Leads to* [Why is nothing lost in either direction?](fields.md#galois): In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.
+   - *Leads to* [Do the subgroups find every field in between?](fields.md#galois): In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.
 
 <a id="homs"></a>
 
@@ -694,7 +694,7 @@ It forgets its kernel and keeps the rest. Every homomorphism is a quotient follo
    - *Afterwards the reader can* say what becomes of a subgroup that does not contain $N$
    - *Needs* [Which subgroups are kernels?](#homs): Subgroups that contain a kernel are unions of its cosets.
    - *Leads to* [What does the diamond of subgroups say?](#homs): A quotient of the quotient by one of these subgroups is a quotient of $G$.
-   - *Leads to* [Why is nothing lost in either direction?](fields.md#galois): In a finite Galois extension the subgroups of its group correspond to the fields in between, again with nothing lost in either direction. But this time the order is turned round. The larger the subgroup, the smaller the field that it fixes.
+   - *Leads to* [Do the subgroups find every field in between?](fields.md#galois): In a finite Galois extension the subgroups of its group correspond to the fields in between, again with nothing lost in either direction. But this time the order is turned round. The larger the subgroup, the smaller the field that it fixes.
 5. **What does the diamond of subgroups say?** **Exists:** `dev.grp.homs.isomorphism-theorems.second-and-third`. 4 atoms.
    - *Answer:* Opposite sides are equal: $HN/N \cong H/(H \cap N)$ for a normal subgroup $N$. It is the first isomorphism theorem for the projection restricted to $H$. For two arbitrary subgroups the cosets of $H \cap K$ in $H$ still match the cosets of $K$ that meet $H$, and if $HK$ is a subgroup, this says $[HK:K] = [H : H \cap K]$. Dividing twice is dividing once.
    - *Opening:* In $\mathbb{Z}$ take $4\mathbb{Z}$ and $6\mathbb{Z}$. From $2\mathbb{Z}$ down to $6\mathbb{Z}$ is a step of three, and so is the step from $4\mathbb{Z}$ down to $12\mathbb{Z}$.
@@ -2479,7 +2479,7 @@ Everything, for it describes one group, the largest one that is generated by ele
 
 1. **Which small exponents are safe?** 2 atoms.
 2. **Why are groups of matrices no counterexamples?** 2 atoms.
-   - *Needs, traced:* [What is a completion?](rings.md#completion) · [Why does one more variable do no harm?](rings.md#noetherian) · [Why are maximal ideals points?](rings.md#nullstellensatz)
+   - *Needs, traced:* [What is a completion?](rings.md#completion) · [Can infinitely many equations say more than finitely many?](rings.md#noetherian) · [Why are maximal ideals points?](rings.md#nullstellensatz)
    - *Missing, proof:* Groups of exponent 3 and of exponent 4 with finitely many generators are finite. grp.free.burnside-small-exponents quotes both; exponent 3 has a short proof.
 3. **How does a short list of relations leave an infinite group?** 4 atoms.
    - *Needs, traced:* [When can $n$ words replace the $n$ letters?](#free) · [What do the maximal subgroups of a $p$-group meet in?](#p-groups) · [What is the largest group that obeys given relations?](#presentations)

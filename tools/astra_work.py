@@ -383,9 +383,8 @@ def save(claim, message):
         sys.exit(f"astra: only files in {folder} belong to this piece; undo {', '.join(other[:9])}")
     if changed:
         run("git", "add", folder)
-        who = [] if subprocess.run(["git", "config", "user.email"], cwd=work(), capture_output=True).stdout.strip() else [
-            "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com"]
-        run("git", *who, "commit", "-qm", f"{claim['name']}: {message} ({astra.NAME})")
+        # never the name and address of the account that runs the session: this repository is public
+        run("git", "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com", "commit", "-qm", f"{claim['name']}: {message} ({astra.NAME})")
     run("git", "push", "-q", "origin", f"HEAD:refs/heads/{branch_of(claim['name'])}")
     claim["at"] = now().isoformat(timespec="seconds")
 

@@ -42,6 +42,16 @@ import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Scales
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Sheets
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Averages
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Numbers
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Elements
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Swaps
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting1.ThirtySix
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Actions
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Elements
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Games
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Orders
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Table
+import Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Threes
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers

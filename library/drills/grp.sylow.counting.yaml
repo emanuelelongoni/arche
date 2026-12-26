@@ -20,10 +20,10 @@ piles:
     explanation: The divisors of $12$ are $1, 2, 3, 4, 6, 12$. Only $1$ is $1$ modulo $7$. So every group with $84$ elements
       has a normal subgroup with $7$ elements.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.order_eighty_four
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Sieve.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve.order_eighty_four
+      scope: "Only one passes both tests. Every group of order 84 has exactly one Sylow 7-subgroup, normal and of order seven."
   - id: grp.sylow.counting/order-seventy-two
     marks: {purpose: which-counts-are-allowed, capability: apply, about: [grp.sylow.counting], needs: [], world: '72', load: 2,
       belief: The count must be $1$ modulo $9$.}
@@ -41,10 +41,10 @@ piles:
     explanation: The divisors of $8$ are $1, 2, 4, 8$. The numbers $2$ and $8$ leave the remainder $2$ modulo $3$. So $1$
       and $4$ are left.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.order_seventy_two
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Sieve.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve.order_seventy_two
+      scope: "Exactly one and four pass both tests at order 72. Every Sylow 3-count there is among them, with no assertion of realization."
   - id: grp.sylow.counting/order-forty-five
     marks: {purpose: which-counts-are-allowed, capability: apply, about: [grp.sylow.counting], needs: [], world: '45', load: 2}
     form: yesno
@@ -53,10 +53,10 @@ piles:
     explanation: For $5$ the divisors of $9$ are $1, 3, 9$, and only $1$ is $1$ modulo $5$. For $3$ the divisors of $5$
       are $1$ and $5$, and $5$ is $2$ modulo $3$. So there is one Sylow subgroup for each of the two primes.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.order_forty_five
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Sieve.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve.order_forty_five
+      scope: "Every prime has exactly one Sylow subgroup in a group of order 45 and that subgroup is normal, including the trivial subgroup for primes outside three and five."
 - name: room
   title: How many elements?
   show: 2
@@ -77,10 +77,10 @@ piles:
     explanation: Each of the six has $5$ elements, and $4$ of them have order $5$. Two different ones have only $e$ in common.
       So there are $6 \cdot 4 = 24$. The even permutations of five things are such a group.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.six_times_four
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Elements.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Elements.six_times_four
+      scope: "At order 60 each of the six Sylow 5-subgroups contributes four elements of order five, with only the identity shared. The total is 24. Includes the size and both counts for A₅."
   - id: grp.sylow.counting/from-elements-to-subgroups
     marks: {purpose: from-subgroups-to-elements, capability: apply, about: [grp.sylow.counting], needs: [], world: '168',
       load: 2, belief: There are as many subgroups as elements of order $3$.}
@@ -96,10 +96,10 @@ piles:
     explanation: The prime $3$ divides $168$ once. So each Sylow $3$-subgroup has two elements of order $3$, and each such
       element lies in just one of them. $56 / 2 = 28$. Indeed $28$ divides $56$ and is $1$ modulo $3$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.from_elements_to_subgroups
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Elements.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Elements.from_elements_to_subgroups
+      scope: "At order 168 each Sylow 3-subgroup has order three and two elements of order three. Each such element belongs to just one of these subgroups, so 56 forces 28. Includes divisibility and congruence checks."
 - name: careful
   title: Is it allowed to conclude this?
   show: 3
@@ -136,10 +136,10 @@ piles:
       PK$. So $P$ is normal in $L$, and it is the only subgroup of $L$ with $4$ elements. Conjugation by any element of
       $G$ sends $L$ to $L$, and so $P$ to $P$. So $P$ is normal in $G$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.thirty_six
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/ThirtySix.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.ThirtySix.certificate
+      scope: "Proves the first two lines and normality of every Sylow 2-subgroup under the stated hypotheses. In A₄ × ℤ/3 the four Sylow 3-subgroups contain all (1,y), intersect pairwise in three elements and together have 26 distinct nonidentity elements, refuting line three. The proof of normality uses generation by the Sylow 3-subgroups and centrality of the kernel, with a different final argument."
   - id: grp.sylow.counting/allowed-but-impossible
     marks: {purpose: what-the-count-does-not-give, capability: explain, about: [grp.sylow.counting], needs: [], world: '66',
       load: 3, belief: What the theorem does not exclude does occur.}
@@ -151,10 +151,10 @@ piles:
       An element of order $3$ lies in $K$, for its value in the quotient with two elements must be $e$. But in $K$ the number
       of Sylow $3$-subgroups divides $11$ and is $1$ modulo $3$. So it is $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.allowed_but_impossible
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Sieve.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Sieve.allowed_but_impossible
+      scope: "Although 22 passes both tests at order 66, the unique Sylow 11-subgroup and any Sylow 3-subgroup generate the same normal subgroup of order 33. It contains every element of order three and has only one Sylow 3-subgroup, as does the full group."
   - id: grp.sylow.counting/order-two-in-s4
     marks: {purpose: what-the-count-does-not-give, capability: recognise, about: [grp.sylow.counting], needs: [permutations],
       world: S4, load: 2, belief: The count is $1$ modulo $p$ for every subgroup of prime power size.}
@@ -164,7 +164,7 @@ piles:
     explanation: It is so if $H$ is a Sylow $2$-subgroup. But take four things, and let $H$ consist of $e$ and the exchange
       of the first two. Its conjugates belong to the exchanges of any two of the four, and there are six of these.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SylowCounting.lean
-      declaration: Arche.Drills.Items.SylowCounting.order_two_in_s4
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting1/Swaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting1.Swaps.order_two_in_s4
+      scope: "A Sylow 2-subgroup in a finite group has an odd number of conjugates. The order-two subgroup generated by (0 1) in S₄ has exactly six, the subgroups generated by the transpositions."

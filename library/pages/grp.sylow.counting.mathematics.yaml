@@ -3,86 +3,86 @@
   place: the claim in the first proof
   claim: Let S and R be Sylow p-subgroups of a finite group with sRs⁻¹ = R for all s in S. Then R = S.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.only_one_stays
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Actions.only_one_stays
+    scope: "The page’s product formula argument via absorb shows that a Sylow subgroup fixing another by conjugation must equal it."
 - id: games
   place: the opening
   claim: For a prime p the subgroups of S_p with p elements are its Sylow p-subgroups, each consists of e and p − 1 cycles
     of length p, and there are (p − 2)! of them. For p = 3, 5, 7, 11 these are 1, 6, 120, 362880. In S_5 a cycle of length
     5 fixes one of the six by conjugation and moves the other five in one orbit.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.games
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Games.games
+    scope: "The subgroup characterization, cycle counts for every prime, all four numerical cases and the singleton and five-element conjugation orbits in S₅."
 - id: table
   place: the second table
   claim: 'The numbers of Sylow p-subgroups are: S_3: n_2 = 3, n_3 = 1; A_4: n_2 = 1, n_3 = 4; S_4: n_2 = 3, n_3 = 4; A_5:
     n_2 = 5, n_3 = 10, n_5 = 6; S_5: n_2 = 15, n_3 = 10, n_5 = 6.'
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.table
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Table.table
+    scope: "All twelve Sylow counts for S₃, A₄, S₄, A₅ and S₅ in page order."
 - id: forty
   place: How one uses it
   claim: In a group with 40 elements n_5 = 1, and n_2 is 1 or 5. The cyclic group with 40 elements has n_2 = 1, and the
     group of symmetries of a regular polygon with 20 corners has n_2 = 5.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.forty
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Orders.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Orders.forty
+    scope: "All order-40 groups have n₅ = 1 and n₂ = 1 or 5. The cyclic group and the regular 20-gon symmetry group realize both counts."
 - id: elements
   place: How one uses it
   claim: If the prime p divides |G| exactly once, G has n_p · (p − 1) elements of order p.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.elements
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Elements.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Elements.elements
+    scope: "The nonidentity elements of the Sylow subgroups correspond bijectively to the elements of order p when p divides the group order exactly once."
 - id: fixed-cosets
   place: second proof and the remark after the table
   claim: Let H be a subgroup with p^j elements of a finite group G. The left cosets gH with hgH = gH for all h in H are
     those with g in N(H), and |N(H)|/|H| ≡ |G|/|H| modulo p. If p divides |G|/|H|, then N(H) is larger than H, and H lies
     in a subgroup with p^(j+1) elements. So H lies in a Sylow p-subgroup.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.fixed_cosets
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Actions.fixed_cosets
+    scope: "All subgroups of prime power order, including the trivial subgroup. Fixed cosets, congruence of both indices and strict containment in the normalizer with an overgroup of order p^(j+1) when p divides the index. Containment in a Sylow subgroup holds unconditionally."
 - id: one-orbit
   place: The other two parts
   claim: n_p = |G|/|N(S)| for each Sylow p-subgroup S, and n_p divides |G|/|S|.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.one_orbit
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Actions.one_orbit
+    scope: "Conjugacy, the count by orbit and normalizer, and divisibility by the Sylow index in every finite group."
 - id: three-threes
   place: the figure onestays
   claim: In S_5 there are ten Sylow 3-subgroups. Conjugation by one of them fixes only itself and moves the other nine in
     three orbits with three elements each.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.three_threes
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Threes.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Threes.three_threes
+    scope: "For any of the ten Sylow 3-subgroups in S₅ only itself is fixed. Each other orbit has size three and the number of such orbits is three."
 - id: wilson
   place: first problem
   claim: For a prime p, p divides (p − 1)! + 1.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.wilson
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Games.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Games.wilson
+    scope: "Wilson’s divisibility for all primes via the count of games and the Sylow congruence."
 - id: fifty-six
   place: second problem
   claim: A group with 56 elements has a normal subgroup with 7 or a normal subgroup with 8 elements.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowCounting.lean
-    declaration: Arche.Drills.Claims.SylowCounting.fifty_six
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowCounting2/Orders.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowCounting2.Orders.fifty_six
+    scope: "A normal subgroup of size 7 or 8, counting 48 elements of order 7 in the second case."

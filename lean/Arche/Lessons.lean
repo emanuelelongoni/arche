@@ -1826,6 +1826,7 @@ import Arche.Lessons.Pde.PoissonBall
 import Arche.Lessons.Surfaces.Clairaut
 import Arche.Lessons.Surfaces.Compact
 import Arche.Lessons.Surfaces.Torus
+import Arche.Lessons.Index.Astra
 import Arche.Lessons.Index.C01
 import Arche.Lessons.Index.C02
 import Arche.Lessons.Index.C03

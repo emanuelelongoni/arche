@@ -191,12 +191,12 @@ lemma contour : circleIntegral poles 0 1 = 2 * π * I := by
     subst z
     exact outside.not_ge (by simpa [Metric.mem_closedBall] using hz)
   have i : CircleIntegrable (fun z : ℂ => (z - (q:ℂ))⁻¹) 0 1 :=
-    circleIntegrable_sub_inv_iff.mpr (.inr (by simp [Metric.mem_sphere, qsmall.ne]))
+    circleIntegrable_sub_inv_iff.mpr (.inr (by simp; linarith [q_bounds.2]))
   have j : CircleIntegrable (fun z : ℂ => (z - (q:ℂ)⁻¹)⁻¹) 0 1 :=
-    circleIntegrable_sub_inv_iff.mpr (.inr (by simp [Metric.mem_sphere, outside.ne']))
+    circleIntegrable_sub_inv_iff.mpr (.inr (by simp; linarith [q_bounds.2]))
   unfold poles
   rw [circleIntegral.integral_sub i j,circleIntegral.integral_sub_inv_of_mem_ball a,
-    b.diffContOnCl.circleIntegral_eq_zero zero_le_one, sub_zero]
+    (b.diffContOnCl_ball subset_rfl).circleIntegral_eq_zero zero_le_one, sub_zero]
 
 lemma partial_fractions (t : ℝ) : w t * poles (w t) = F (w t) := by
   let z := w t
@@ -212,6 +212,10 @@ lemma partial_fractions (t : ℝ) : w t * poles (w t) = F (w t) := by
   have h : z * (z - q)⁻¹ = (1 - q*z⁻¹)⁻¹ := by
     rw [← div_eq_mul_inv, ← inv_div, sub_div, div_self zne, div_eq_mul_inv]
   have g : z * (z - (q:ℂ)⁻¹)⁻¹ = 1 - (1 - q*z)⁻¹ := by
+    apply mul_right_cancel₀ d
+    rw [mul_assoc,inv_mul_cancel₀ d,mul_one,sub_mul, one_mul]
+    apply mul_left_cancel₀ a
+    rw [mul_sub, ← mul_assoc, mul_inv_cancel₀ a,one_mul]
     have := qne
     field_simp
     ring
@@ -233,7 +237,7 @@ theorem integral : (∫ t : ℝ in 0..2*π, 1/(2 + Real.cos t)) = 2*π/Real.sqrt
   rw [ofReal_div,ofReal_mul,ofReal_ofNat]
   apply mul_left_cancel₀ (show I * (Real.sqrt 3 : ℂ) ≠ 0 by
     exact mul_ne_zero I_ne_zero (ofReal_ne_zero.mpr (by positivity)))
-  rw [h, mul_assoc, mul_div_cancel₀ _ (ofReal_ne_zero.mpr (by positivity : Real.sqrt 3 ≠ 0)),mul_comm]
+  rw [h, mul_assoc I, mul_div_cancel₀ _ (ofReal_ne_zero.mpr (by positivity : Real.sqrt 3 ≠ 0)),mul_comm]
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Series

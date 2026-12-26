@@ -8,6 +8,11 @@ open AddSubgroup Function
 abbrev C := AddCircle (1 : ℚ)
 abbrev D := AddCommGroup.primaryComponent C 2
 
+lemma denominator (q : ℚ) : (q : C) ∈ D ↔ ∃ n : ℕ, q.den = 2 ^ n := by
+  have h : addOrderOf (q : C) = q.den := by
+    simpa using (AddCircle.addOrderOf_coe_rat (p := (1 : ℚ)) (q := q))
+  rw [AddCommGroup.mem_primaryComponent_iff_addOrderOf, h]
+
 /-- The clock hand at 1/2^n, viewed in the 2-primary subgroup of ℚ/ℤ. -/
 def hand (n : ℕ) : D :=
   ⟨((1 / (↑(2 ^ n : ℕ)) : ℚ) : C), AddCommGroup.mem_primaryComponent_iff_addOrderOf.mpr
@@ -84,9 +89,10 @@ lemma halve (n : ℕ) : hand (n+1) + hand (n+1) = hand n := by
   simp only [hand, ← AddCircle.coe_add, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_mul, pow_succ]
   congr 1
   field_simp
-  <;> ring
+  ring
 
 theorem m5 :
+    (∀ q : ℚ, (q : C) ∈ D ↔ ∃ n : ℕ, q.den = 2 ^ n) ∧
     (∀ H : AddSubgroup D, H ≠ ⊤ →
       ∃ n : ℕ, H = zmultiples (hand n) ∧ Nat.card H = 2 ^ n ∧ Finite H) ∧
     Infinite D ∧
@@ -98,7 +104,7 @@ theorem m5 :
     apply (pow_right_strictMono₀ (show (1 : ℕ) < 2 by decide)).injective
     simpa only [hand_order] using congrArg addOrderOf h
   have : Infinite D := Infinite.of_injective hand hi
-  refine ⟨proper, inferInstance, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨denominator, proper, inferInstance, ?_, ?_, ?_, ?_, ?_⟩
   · intro f hf
     apply AddMonoidHom.range_eq_top.mp
     by_contra h

@@ -46,3 +46,13 @@ steps:
 - id: s3
   output: The powers in (c) are the orbit of $a^{11}$ under squaring [[fld.power.orbit-polynomial]].
   title: The same minimal polynomial
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Words.lean
+  declaration: Arche.Lessons.Next.N3Finite.Words.main
+  scope: 'All three parts, for every field K with 64 elements, every generator a and every embedded field with 2
+    elements: the words of the subfields with 4 and with 8 elements, which exist, the four degrees, and that a^j
+    has the minimal polynomial of a^11 exactly if j is congruent modulo 63 to one of the six exponents. The steps
+    are those of the prose with the certified fld.power.digits, fld.power.orbit-polynomial and fld.finite.divisors:
+    a word belongs to the subfield if it does not change under the rotation by d places, and the degree is the number
+    of different rotations (separate lemmas mem_subfield and degree). The finite checks on the 64 words are done
+    by calculation.'

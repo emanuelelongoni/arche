@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* Part (b) holds. Let $E$ be a field with $N=p^n$ elements. By [[ring.multiple.field-size]] $N$ is a power of the characteristic of $E$, so the characteristic is $p$. The multiples of $1$ form a subfield $P$ with $p$ elements, and every subfield contains it. By [[fld.finite.quoted-power-identity]] all $N$ elements of $E$ are roots of $X^N-X$. This polynomial has degree $N$, so it is the product of the factors $X-a$ with $a\in E$. So it splits in $E$, and its roots generate $E$ because they are all elements.
 
-  *Step 4.* Part (c) holds. Take $F=\mathbb F_p$ in (a). A splitting field exists for every nonconstant polynomial, so there is a field with $p^n$ elements. Let $E$ and $E'$ be two such fields, with the smallest subfields $P$ and $P'$. There is an isomorphism $P\to P'$, since both consist of the multiples of $1$ and calculate modulo $p$. By (b) and [[fld.embeddings.splitting-unique]] it extends to an isomorphism $E\to E'$. $\blacksquare$
+  *Step 4.* Part (c) holds. Take $F=\mathbb F_p$ in (a). A splitting field exists for every nonconstant polynomial [[ring.splitting.one]], so there is a field with $p^n$ elements. Let $E$ and $E'$ be two such fields, with the smallest subfields $P$ and $P'$. There is an isomorphism $P\to P'$, since both consist of the multiples of $1$ and calculate modulo $p$. By (b) and [[fld.embeddings.splitting-unique]] it extends to an isomorphism $E\to E'$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -42,6 +42,9 @@ requires:
 - atom: fld.embeddings.splitting-unique
   capability: apply
   reason: Two splitting fields of one polynomial are isomorphic.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Every nonconstant polynomial splits in some extension.
 parts:
 - id: idea
   title: The idea

@@ -52,6 +52,7 @@ import Arche.Lessons.Next.N3Finite.Returning
 import Arche.Lessons.Next.N3Finite.SmallDimensions
 import Arche.Lessons.Next.N3Finite.TwentyFive
 import Arche.Lessons.Next.N3Finite.WhichReturn
+import Arche.Lessons.Next.N3Finite.Words
 import Arche.Lessons.Next.N3Layers.Artin
 import Arche.Lessons.Next.N3Layers.Bounded
 import Arche.Lessons.Next.N3Layers.ByPlaces

@@ -116,11 +116,12 @@ theorem examples : Examples := by
       obtain ⟨q,hqu⟩ := Rat.denseRange_cast.exists_mem_open
         (hu.sdiff fin.isClosed) ⟨y,yu,hy⟩
       exact ⟨q,hqu.1,fun h => h.elim (hq q) hqu.2⟩
-    · rw [union_comm, measure_union_null (fin.measure_zero volume), ← ENNReal.ofReal_toReal
-        (measure_mono hs |>.trans_lt measure_Icc_lt_top).ne]
-      change ENNReal.ofReal (volume.real F) = _
-      rw [hv, ENNReal.ofReal_div_of_pos (by norm_num)]
-      norm_num
+    · have eq : volume (F ∪ T) = volume F := le_antisymm
+        ((measure_union_le F T).trans (by rw [fin.measure_zero volume, add_zero]))
+        (measure_mono subset_union_left)
+      rw [eq]
+      apply (ENNReal.toReal_eq_toReal_iff' (measure_mono hs |>.trans_lt measure_Icc_lt_top).ne (by finiteness)).mp
+      simpa [Measure.real] using hv
   · rintro F ⟨hc,hs,hz,ho,hd,hv⟩
     have e : S \ F = Ioo 0 1 \ F := by
       ext x

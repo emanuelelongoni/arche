@@ -13,7 +13,7 @@ theorem minimum (I : Ideal W) (h : I ≠ 0) : ∃ (z : W) (M : ℤ),
   have H : ∃ n : ℕ, ∃ y ∈ I, y ≠ 0 ∧ y.norm.toNat = n := ⟨_,a,ha,ha0,rfl⟩
   obtain ⟨y,hy,hy0,e⟩ := Nat.find_spec H
   have py : 0 < y.norm := lt_of_le_of_ne (norm_nonneg (by norm_num) _)
-    (Ne.symm (mt (norm_eq_zero_iff (by norm_num)).mp hy0))
+    (Ne.symm (mt (norm_eq_zero_iff (by norm_num) y).mp hy0))
   refine ⟨star y,y.norm,by simpa using hy0,py,?_,?_⟩
   · exact Ideal.mem_span_singleton_mul.mpr ⟨y,hy,by
       rw [mul_comm,← norm_eq_mul_conj,intCast_val]⟩
@@ -21,7 +21,7 @@ theorem minimum (I : Ideal W) (h : I ≠ 0) : ∃ (z : W) (M : ℤ),
     obtain ⟨b,hb,rfl⟩ := Ideal.mem_span_singleton_mul.mp hx
     have low := Nat.find_min' H (m := b.norm.toNat) ⟨b,hb,right_ne_zero_of_mul hx0,rfl⟩
     have nb := norm_nonneg (by norm_num : (-14 : ℤ) ≤ 0) b
-    rw [norm_mul,norm_conj,pow_two]
+    rw [Zsqrtd.norm_mul,Zsqrtd.norm_conj,pow_two]
     exact mul_le_mul_of_nonneg_left (by omega) py.le
 
 end Arche.Lessons.Astra.ClaimsDevRingFactorsCarlitzBlackBeads1.Minimum

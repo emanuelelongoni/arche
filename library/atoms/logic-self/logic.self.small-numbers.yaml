@@ -1,0 +1,21 @@
+id: logic.self.small-numbers
+kind: statement
+cluster: logic-self
+status: draft
+title: What arithmetic knows about small numbers
+gist: Arithmetic proves that below n there are only the numbers from 0 to n-1, and that every number is below n,
+  equal to n or above n.
+body: |-
+  In $\mathrm{PA}$ let $x<y$ be written as the equation $Sx\mathbin{\dot-}y=0$, with symbols for the functions $p$ and $\dot-$ given by $p(0)=0$, $p(Sx)=x$, $x\mathbin{\dot-}0=x$ and $x\mathbin{\dot-}Sy=p(x\mathbin{\dot-}y)$. So $x\mathbin{\dot-}y$ is $x-y$, or $0$ if $x<y$. Then for every $n\in\mathbb N$ $\mathrm{PA}$ proves the following sentences.
+
+  (a) $\forall x\,(x<\overline n\to x=\overline0\lor x=\overline1\lor\cdots\lor x=\overline{n-1})$. For $n=0$ this means $\forall x\;\neg\,x<0$.
+
+  (b) $\forall x\,(x<\overline n\lor x=\overline n\lor\overline n<x)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Peano arithmetic, its numerals and its function symbols.

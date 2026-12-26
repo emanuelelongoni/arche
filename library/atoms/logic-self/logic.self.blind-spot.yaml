@@ -1,0 +1,30 @@
+id: logic.self.blind-spot
+kind: statement
+cluster: logic-self
+status: draft
+title: Every honest tester has a blind spot, and it can be computed
+gist: From a program that says "never stops" only when this is true one can compute a program that never stops on
+  its own number and about which it does not say so.
+body: |-
+  A *tester* is a computable partial function $h:\mathbb N\rightharpoonup\mathbb N$. If $h(x)=0$, we read "the program $x$ never stops on the input $x$". The tester is *honest* if $h(x)=0$ holds only for $x$ for which $\varphi_x(x)$ is not defined.
+
+  There is a total computable function $b:\mathbb N\to\mathbb N$ with the following property. Let $\varphi_i=h$ be an honest tester and $v=b(i)$.
+
+  (a) $\varphi_v(v)$ is not defined, and $h(v)$ is not $0$. So $v$ never stops on its own number, and $h$ does not say so.
+
+  (b) Let $h'(v)=0$ and $h'(x)=h(x)$ for all $x\ne v$. Then $h'$ is an honest tester, and its blind spot is another one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: The list of all programs, and inputs built into programs.
+- atom: logic.diagonal.halting
+  capability: compare
+  reason: That no program decides the question.
+relations:
+- relation: generalises
+  target: logic.diagonal.halting
+  reason: Here the tester may be silent.

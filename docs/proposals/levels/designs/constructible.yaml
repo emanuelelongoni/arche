@@ -36,7 +36,7 @@ readings:
     leads:
       constructible/which-lengths-out-reach: Every step of the tower has degree $2$. Which numbers does this exclude?
     note: >-
-      Give the rules before anything else: two points at the start, lines through two marks, circles around a mark through a mark, and finitely many moves. Say how a point becomes two numbers, and what it means if the circle misses the axis.
+      Give the rules before anything else: two points at the start, lines through two marks, circles around a mark through a mark, new marks where two different figures meet, and finitely many moves. Say how a point becomes two numbers, and what it means if the circle misses the axis.
       The wrong turn is to expect more from two circles than from a line and a circle, since two equations of degree $2$ can lead to one of degree $4$. Subtract the two equations, and only a line is left. The parabolas $y=x^2$ and $y^2=2x$ really do more: they meet at $\sqrt[3]2$.
       The proof that teaches most is this subtraction. Show sums and products with parallels, and draw a parallel once with the compass. The long recipe in fld.draw.arithmetic.proof is only for reference. The picture is the circle of the opening, and beside it two circles with the line through their common points. Close with x.fld.reach.three-curves.
 
@@ -82,7 +82,7 @@ readings:
     able:
       - decide with a cubic whether the irrational real roots of a rational polynomial of degree $4$ can be drawn
       - find the square roots from a rational root of this cubic
-      - explain why the field of one number does not decide, and the field of all its conjugates does
+      - explain why the degree of a number does not decide, and the degree of the field of all its conjugates does
     needs:
       constructible/which-lengths-out-reach: The degree of a number that can be drawn is a power of $2$.
       galois/why-nothing-lost-either-direction: The correspondence, with the index as the degree.
@@ -109,7 +109,7 @@ readings:
     question: Which polygons can be drawn?
     role: spine
     answer: >-
-      Those whose number of corners is a power of $2$ times different primes of the form $2^{2^k}+1$, such as $3$, $5$ and $17$. The symmetries that decide are not the rotations of the polygon. They are the maps $\zeta\mapsto\zeta^k$, which keep the corner $1$ and, except for $k=\pm1$, carry neighbours apart. For $17$ corners they form a cyclic group of order $16$, and halving it again and again gives the square roots.
+      Those whose number of corners is a power of $2$ times different primes of the form $2^{2^k}+1$, such as $3$, $5$ and $17$. The symmetries that decide are not the rotations of the polygon. They are the maps $\zeta\mapsto\zeta^k$ with $k$ coprime to the number of corners. They keep the corner at the number $1$, and except for $k=\pm1$ they carry neighbours apart. For $17$ corners they form a cyclic group of order $16$, and halving it again and again gives the square roots.
     opening: >-
       Take a regular polygon with $17$ corners on the unit circle, and number the corners from $0$, which is the point $(1,0)$. Double the first coordinates of the corners $1$, $2$, $4$, $8$ and add them: $1.8649+1.4780+0.1845-1.9659=1.5615\ldots$ This is $\frac{\sqrt{17}-1}2$. With the corners $1,2,3,4$ one gets $4.4189\ldots$, and no single square root gives this number. What do $1,2,4,8$ have in common?
     able:
@@ -133,7 +133,7 @@ readings:
       kummer/which-fields-made-roots-unity: Here only roots of unity are needed whose order is a prime or the square of a prime. What do the others look like?
     note: >-
       The wrong turn is to use the symmetry that one sees, the rotation by one corner. It moves the number $1$, and an automorphism of a field does not. The map $\zeta\mapsto\zeta^3$ runs through the corners $1,3,9,10,13,5,15,11,16,14,8,7,4,12,2,6$. Every second one of these is $\pm1,\pm2,\pm4,\pm8$.
-      The proof that teaches most is the second step for $17$: why the product of the two sums is a whole number. Doubling the index permutes the terms of each sum $A$ and $B$, so the product is $mA+nB$ with whole numbers $m$ and $n$. Multiplying the index by $3$ exchanges $A$ and $B$, so $m=n$. A second wrong turn is that $1,2,4,8$ belong together as powers of $2$. For $13$ corners $1,2,4,8$ do not work. What counts is that doubling leads back, since $16$ is the mirror image of $1$. The general theorem comes afterwards. That $\zeta$ has degree $p-1$ is Eisenstein's criterion. That no further primes of the form $2^{2^k}+1$ are known is a report and not a theorem. The picture is the polygon with $1,2,4,8$ and their mirror images in black and the other eight in white. Close with x.fld.reach.thirteen.
+      The proof that teaches most is the second step for $17$: why the product of the two sums is a whole number. Doubling the index permutes the terms of each sum $A$ and $B$, so the product is $mA+nB$ with whole numbers $m$ and $n$. Multiplying the index by $3$ exchanges $A$ and $B$, so $mA+nB=nA+mB$. As $A\ne B$, $m=n$. A second wrong turn is that $1,2,4,8$ belong together as powers of $2$. What counts is that doubling leads back after these four, since $16$ is the mirror image of $1$. For $13$ corners $16$ is the corner $3$, and doubling runs through all corners except $0$ before it returns. The general theorem comes afterwards. That $\zeta$ has degree $p-1$ is Eisenstein's criterion. That no further primes of the form $2^{2^k}+1$ are known is a report and not a theorem. The picture is the polygon with $1,2,4,8$ and their mirror images in black and the other eight in white. Close with x.fld.reach.thirteen.
 
   - id: what-fold-paper-add
     question: What does one fold of paper add?
@@ -168,7 +168,7 @@ readings:
     question: What can a ruler do alone?
     role: tangent
     answer: >-
-      From two points not even their midpoint. A photograph of a correct drawing with a ruler is again a correct drawing, and photographs do not keep midpoints. But if one circle with its centre lies on the table, the ruler finds every point that ruler and compass find.
+      From two points not even their midpoint. A photograph of a correct drawing with a ruler is again a correct drawing, and photographs do not in general keep midpoints. But if one circle with its centre lies on the table, the ruler finds every point that ruler and compass find.
     opening: >-
       Mark two points on a sheet of paper. Find the point half way between them with a ruler that has no marks. You may choose as many further points as you like. Try it for ten minutes. What could convince you that it is impossible? Now somebody lays a coin on the paper, draws its edge and marks its centre, and suddenly it can be done. What does the coin know?
     able:
@@ -184,7 +184,7 @@ readings:
     leaves:
       geo.inversion.mohr-mascheroni: The compass alone finds every point that both tools find. The proof is about inversion and not about fields.
     leads:
-      constructible/can-stick-replace-compass: A ruler with one circle finds everything. What if one has a stick in the place of the circle?
+      constructible/can-stick-replace-compass: A ruler with one circle and its centre finds everything that ruler and compass find. What if one has a stick in the place of the circle?
       projective/what-pappus-desargues-know-about: Calculating with a ruler turns points into numbers. Which theorems about lines make the rules of calculation true?
     note: >-
       The wrong turn is that a clever choice of one more point may help. It breaks if an opponent makes the choices. A construction must succeed for every choice, so also for points from a set in which the midpoint is missing.
@@ -194,7 +194,7 @@ readings:
     question: Can a stick of length one replace the compass?
     role: tangent
     answer: >-
-      Not entirely. Suppose that all points with rational coordinates are marked. With a ruler and a stick that lays off the length $1$ on a line one reaches square roots of sums of two squares, and so $\sqrt2$ and $\sqrt5$ and even the regular pentagon. But every number that one reaches has only real conjugates. The point where the line $x=\sqrt2-1$ meets the unit circle does not have this property.
+      Not entirely. Suppose that all points with rational coordinates are marked. With a ruler and a stick that lays off the length $1$ on a line one reaches square roots of sums of two squares, and so $\sqrt2$ and $\sqrt5$ and even the regular pentagon. But every number that one reaches has only real conjugates. The line $x=\sqrt2-1$ meets the unit circle at the heights $\pm0.910\ldots$, and these two numbers do not have this property.
     opening: >-
       A stick of length $1$ may be laid on a drawn line with one end at a mark, and then the other end is marked too. Together with a ruler it finds $\sqrt2$. Can it do everything that a compass does? Draw the unit circle and the vertical line at $\sqrt2-1\approx0.414$. They meet at the height $0.910\ldots$ Now draw the same picture once more with $-\sqrt2$ in the place of $\sqrt2$. The line stands at $-2.414$ and misses the circle. No equation with rational coefficients can tell $\sqrt2$ from $-\sqrt2$. If each move with the stick works in both pictures, can the stick ever find the point?
     able:
@@ -204,7 +204,7 @@ readings:
       constructible/what-each-stroke-pencil-solve: What ruler and compass reach.
       constructible/what-can-one-tool-alone: A ruler can calculate with the coordinates of marks if a few points are given.
       constructible/is-power-two-enough: The minimal polynomial of $\sqrt{1+\sqrt2}$. Only the closing problem uses it.
-      places-for-a-field/what-do-we-choose: An embedding of a field extends to a larger field.
+      places-for-a-field/what-do-we-choose: An embedding into the complex numbers extends to every larger field of finite degree.
       places-for-a-field/how-many-places: The images of a number under all embeddings are its conjugates.
     atoms: [fld.reach.totally-real]
     shows:

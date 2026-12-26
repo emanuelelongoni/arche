@@ -1,4 +1,5 @@
 import Arche.Lessons.Astra.ProbFamilies1.Convex
+import Arche.Lessons.Astra.ProbFamilies1.Moments
 
 namespace Arche.Lessons.Astra.ProbFamilies1.Derivatives
 open Shared MeasureTheory Set Filter Topology
@@ -159,3 +160,44 @@ lemma mle (hc : ConvexOn ℝ (H μ T) (A μ T))
   · intro hm
     rw [hm, sub_self, smul_zero] at hd
     exact maximum cc (interior_subset hu) hd
+
+/-- The natural domain, all mixed moments and derivatives, and the criterion
+for an interior point to maximize the observed log likelihood over all of H. -/
+theorem certificate [SigmaFinite μ] (hμ : 0 < μ univ) (hT : Measurable T) :
+    Convex ℝ (H μ T) ∧ ConvexOn ℝ (H μ T) (A μ T) ∧
+    (∀ u ∈ H μ T, IsProbabilityMeasure (P μ T u)) ∧
+    ContDiffOn ℝ ∞ (A μ T) (interior (H μ T)) ∧
+    (∀ u ∈ interior (H μ T),
+      (∀ l : List (Fin d), Integrable (fun x => (l.map (T x)).prod) (P μ T u) ∧
+        HasFDerivAt (M μ T l) (form (fun i => M μ T (i :: l) u)) u) ∧
+      (∀ (i : Fin d) (k : ℕ), Integrable (fun x => (T x i)^k) (P μ T u)) ∧
+      (∀ i, partialD i (A μ T) u = E μ T u i) ∧
+      (∀ i j, partialD j (partialD i (A μ T)) u =
+        (∫ x, T x i * T x j ∂P μ T u) - E μ T u i * E μ T u j)) ∧
+    (∀ {n : ℕ}, 0 < n → ∀ x : Fin n → X, ConcaveOn ℝ (H μ T) (L μ T x) ∧
+      ∀ u ∈ interior (H μ T), IsMaxOn (L μ T x) (H μ T) u ↔ E μ T u = mean T x) := by
+  obtain ⟨dom, cv⟩ := Convex.convexity hμ hT
+  have sm : ContDiffOn ℝ ∞ (Z μ T) (interior (H μ T)) := by
+    rw [← M_nil]
+    exact Moments.smooth hT []
+  have hz (u) (hu : u ∈ interior (H μ T)) :
+      HasFDerivAt (Z μ T) (form (fun i => M μ T [i] u)) u := by
+    rw [← M_nil]
+    exact Moments.derivative hT [] hu
+  have ha (u) (hu : u ∈ interior (H μ T)) :=
+    gradient hμ hT (interior_subset hu) (hz u hu)
+  refine ⟨dom, cv, fun _ hu => law hμ hu,
+    sm.log (fun _ hu => (Z_pos hμ (interior_subset hu)).ne'), ?_,
+    fun hn x => mle cv ha hn x⟩
+  intro u hu
+  have hi (l : List (Fin d)) := (moment hμ hT (interior_subset hu) l).2
+    (Moments.integrable_moment hT l hu)
+  refine ⟨fun l => ⟨hi l, Moments.derivative hT l hu⟩, ?_, ?_,
+    fun i j => hessian hμ hT hu (hz u hu) ha i j (Moments.derivative hT [i] hu)⟩
+  · intro i k
+    simpa using hi (List.replicate k i)
+  · intro i
+    rw [partialD, (ha u hu).fderiv, form_single]
+
+end
+end Arche.Lessons.Astra.ProbFamilies1.Derivatives

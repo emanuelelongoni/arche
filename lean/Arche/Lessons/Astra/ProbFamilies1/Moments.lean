@@ -108,13 +108,12 @@ private lemma int_component (hT : Measurable T) (l : List (Fin d)) (he : η ∈ 
     (i : Fin d) : Integrable (fun x => F T (i :: l) η x • pr i) μ :=
   (show Integrable (F T (i :: l) η) μ from integrable_moment hT (i :: l) he).smul_const (pr i)
 
-private lemma grad_meas (hT : Measurable T) (l : List (Fin d)) (he : η ∈ interior (H μ T)) :
+private lemma grad_meas (hT : Measurable T) (l : List (Fin d)) (η : Fin d → ℝ) :
     AEStronglyMeasurable (grad T l η) μ := by
-  have ig : Integrable (grad T l η) μ := by
+  have ig : Measurable (grad T l η) := by
     unfold grad
-    apply integrable_finsetSum
-    intro i _
-    exact int_component hT l he i
+    exact Finset.measurable_fun_sum _ fun i _ =>
+      (meas hT (i :: l) η).smul measurable_const
   exact ig.aestronglyMeasurable
 
 private lemma grad_int (hT : Measurable T) (l : List (Fin d)) (he : η ∈ interior (H μ T)) :
@@ -144,7 +143,7 @@ lemma derivative (hT : Measurable T) (l : List (Fin d)) {η : Fin d → ℝ}
   exact hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℝ) (μ := μ)
     (F := F T l) (F' := grad T l) (bound := B) hs
     (.of_forall fun u => (meas hT l u).aestronglyMeasurable)
-    (integrable_moment hT l he) (grad_meas hT l he) (.of_forall bound) ib
+    (integrable_moment hT l he) (grad_meas hT l η) (.of_forall bound) ib
     (.of_forall fun x u _ => pointwise l u x)
 
 lemma smooth (hT : Measurable T) (l : List (Fin d)) :

@@ -75,7 +75,7 @@ theorem limit (a b c : ℝ) (ha : a ≠ 0) :
   have he : (if 0 < a then direction u else direction (-u)) = direction (a • u) := by
     split
     · exact (scale a (by assumption) u).symm
-    · simpa using (scale (-a) (by linarith) (-u)).symm
+    · simpa using (scale (-a) (neg_pos.mpr (lt_of_le_of_ne (le_of_not_gt (by assumption)) ha)) (-u)).symm
   rw [he]
   refine ((dir_cont (smul_ne_zero ha hu)).tendsto.comp lim).congr' (Eventually.of_forall ?_)
   intro n

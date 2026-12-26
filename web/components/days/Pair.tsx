@@ -10,14 +10,16 @@ const SIZE = 8;
 const MOST = 1e12;
 export default function Pair({ post }: PostProps) {
   const [text, setText] = useState("");
-  const [told, setTold] = useState<{ code: number; pair: [number, number] } | "unfit" | null>(null);
+  const [told, setTold] = useState<{ code: number; pair: [number, number] } | "unfit" | "large" | null>(null);
   const [how, setHow] = useState(false);
   const answer = (e: FormEvent) => {
     e.preventDefault();
-    const code = /^\s*\d{1,13}\s*$/.test(text) ? Number(text) : NaN;
-    setTold(code <= MOST ? { code, pair: pairOf(code) } : "unfit");
+    const code = /^\s*\d+\s*$/.test(text) ? Number(text) : NaN;
+    if (!(code <= MOST)) return setTold(code > MOST ? "large" : "unfit");
+    setTold({ code, pair: pairOf(code) });
+    setHow(false);
   };
-  const known = told && told !== "unfit" ? told : null;
+  const known = told && typeof told === "object" ? told : null;
   const seen = known && known.pair[0] < SIZE && known.pair[1] < SIZE ? known.code : -1;
   const at = (i: number) => 50 + i * 100;
   return (
@@ -92,7 +94,7 @@ export default function Pair({ post }: PostProps) {
         </button>
       </form>
       <p className="stage__told" role="status">
-        {told === "unfit" ? "The result is a whole number, 0 or more. Please check it." : how ? "To the right the first number, upwards the second. The results count the fields, one diagonal after the other. So every number stands for one pair, and for no other." : ""}
+        {told === "unfit" ? "The result is a whole number, 0 or more. Please check it." : told === "large" ? "This page reads results up to a million million. Please take smaller numbers." : how ? "To the right the first number, upwards the second. The results count the fields, one diagonal after the other. So every number stands for one pair, and for no other." : ""}
       </p>
       <div className="stage__acts">
         {(told || how) && (

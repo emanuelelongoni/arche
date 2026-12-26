@@ -204,7 +204,19 @@ test("the sum of the wager can be steered, and cards round a corner say which so
   await page.getByRole("link", { name: "Read the story" }).click();
   const corner = page.locator(".corner");
   await corner.getByRole("button", { name: "pentagons" }).click();
-  await expect(corner.getByRole("status")).toContainText("20 corners, 12 faces: the dodecahedron");
+  await expect(corner.getByRole("status")).toContainText("20 corners and 12 faces: the dodecahedron");
   await corner.getByRole("button", { name: "hexagons" }).click();
   await expect(corner.getByRole("status")).toContainText("No gap");
+});
+
+test("the conjuror answers from the open table too, and says which results are too large", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-30T12:00:00+01:00"));
+  await page.goto("/");
+  await page.getByRole("button", { name: "How is it done?" }).click();
+  await page.getByLabel("Your result").fill("44");
+  await page.getByRole("button", { name: "Name them" }).click();
+  await expect(page.locator(".bill__pair b")).toHaveText(["8", "0"]);
+  await page.getByLabel("Your result").fill("1000000000001");
+  await page.getByRole("button", { name: "Name them" }).click();
+  await expect(page.getByText("reads results up to a million million")).toBeVisible();
 });

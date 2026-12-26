@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.AnaLengthAnalysis2.Countable
 open MeasureTheory Set
 open scoped ENNReal
 noncomputable section
@@ -86,9 +86,11 @@ def Gap (F : Set ℝ) : Prop :=
 def Dust (F : Set ℝ) : Prop :=
   IsClosed F ∧ F ⊆ S ∧ (0 : ℝ) ∈ F ∧ (1 : ℝ) ∈ F ∧ Dense Fᶜ ∧ volume F = 1/2
 
-theorem finiteCovers :
+def Examples : Prop :=
     Disjoint A B ∧ A ∪ B = S ∧ cost A = 1 ∧ cost B = 1 ∧ cost (A ∪ B) = 1 ∧
-    cost (A ∪ B) ≠ cost A + cost B ∧ (∃ F, Dust F) ∧ (∀ F, Dust F → Gap F) := by
+    cost (A ∪ B) ≠ cost A + cost B ∧ (∃ F, Dust F) ∧ (∀ F, Dust F → Gap F)
+
+theorem examples : Examples := by
   have ab : A ∪ B = S := by unfold A B Irrational; ext x; simp; tauto
   have a : cost A = 1 := denseCost inter_subset_left Rat.denseRange_cast
     (inter_subset_inter_left _ Ioo_subset_Icc_self)
@@ -105,15 +107,16 @@ theorem finiteCovers :
     have fin : T.Finite := by simp [T]
     refine ⟨F ∪ T,hc.union fin.isClosed,union_subset hs ?_,Or.inr (by simp [T]),
       Or.inr (by simp [T]),?_,?_⟩
-    · simp [T,S]
+    · intro x hx; simp [T] at hx; rcases hx with rfl|rfl <;> simp [S]
     · apply dense_iff_inter_open.mpr
       intro U hu hn
-      obtain ⟨x,hx⟩ := hn
-      obtain ⟨y,hy⟩ := (hu.mem_nhds hx).exists_ne_finset fin.toFinset
+      obtain ⟨y,yu,yi⟩ := dense_irrational.inter_open_nonempty U hu hn
+      have hy : y ∉ T := by
+        simp [T]; exact ⟨yi.ne_zero,yi.ne_one⟩
       obtain ⟨q,hqu⟩ := Rat.denseRange_cast.exists_mem_open
-        (hu.sdiff fin.isClosed) ⟨y,hy.1,by simpa using hy.2⟩
+        (hu.sdiff fin.isClosed) ⟨y,yu,hy⟩
       exact ⟨q,hqu.1,fun h => h.elim (hq q) hqu.2⟩
-    · rw [measure_union_null fin.measure_zero, ← ENNReal.ofReal_toReal
+    · rw [union_comm, measure_union_null (fin.measure_zero volume), ← ENNReal.ofReal_toReal
         (measure_mono hs |>.trans_lt measure_Icc_lt_top).ne]
       change ENNReal.ofReal (volume.real F) = _
       rw [hv, ENNReal.ofReal_div_of_pos (by norm_num)]
@@ -125,9 +128,27 @@ theorem finiteCovers :
       grind
     have c := denseCost (sdiff_subset (s := S) (t := F)) hd
       (inter_subset_inter_left _ Ioo_subset_Icc_self)
-    have l : 1/2 ≤ cost F := by rw [← hv, ← hc.closure_eq]; exact lower _
-    refine ⟨e.symm ▸ isOpen_Ioo.sdiff hc,sdiff_disjoint,sdiff_union_of_subset hs,c,l,?_⟩
+    have l : 1/2 ≤ cost F := by simpa [hc.closure_eq,hv] using lower F
+    refine ⟨e.symm ▸ isOpen_Ioo.sdiff hc,disjoint_sdiff_left,sdiff_union_of_subset hs,c,l,?_⟩
     rw [c]
-    exact le_trans (by norm_num : (3:ℝ≥0∞)/2 ≤ 1 + 1/2) (add_le_add_right l _)
+    exact le_trans (by apply (ENNReal.toReal_le_toReal (by finiteness) (by finiteness)).mp; norm_num [ENNReal.toReal_add] : (3:ℝ≥0∞)/2 ≤ 1 + 1/2) (add_le_add_right l _)
+
+theorem finiteCovers :
+    Examples ∧ (∀ s, Countable.cost s = volume s) ∧
+    (∀ s : ℕ → Set ℝ, Pairwise (fun i j => Disjoint (s i) (s j)) →
+      (∀ i, NullMeasurableSet (s i) volume) →
+      Countable.cost (⋃ i, s i) = ∑' i, Countable.cost (s i)) ∧
+    (∀ s : Set ℝ, IsCompact s → cost s = Countable.cost s) := by
+  refine ⟨examples, Countable.cost_eq, fun _ => Countable.cost_iUnion, ?_⟩
+  intro s hs
+  rw [Countable.cost_eq]
+  refine le_antisymm ?_ ((measure_mono subset_closure).trans (lower s))
+  by_contra! h
+  obtain ⟨U,hi,ho,hc,lt⟩ := Countable.cheap h
+  obtain ⟨t,ht⟩ := hs.elim_finite_subcover U ho hc
+  apply lt.not_ge
+  refine iInf_le_of_le t (iInf_le_of_le U (iInf_le_of_le (fun i _ => hi i)
+    (iInf_le_of_le ht ?_)))
+  exact sum_le_tsum t
 
 end Arche.Lessons.Astra.AnaLengthAnalysis2.FiniteCovers

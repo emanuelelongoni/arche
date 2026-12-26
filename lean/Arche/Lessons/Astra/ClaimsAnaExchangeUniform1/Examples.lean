@@ -25,7 +25,7 @@ theorem one_number :
       (by norm_num) (by norm_num),
     threshold (a := 9/10) (by norm_num) (by norm_num) (by norm_num) Subset.rfl 43
       (by norm_num) (by norm_num)⟩
-  simpa using threshold (a := 1/10) (s := {1/10}) (by norm_num) (by norm_num)
+  simpa only [Set.mem_singleton_iff, forall_eq] using threshold (a := 1/10) (s := {1/10}) (by norm_num) (by norm_num)
     (by simp) (by simp) 2 (by norm_num) (by norm_num)
 
 private lemma first_bound (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
@@ -38,6 +38,7 @@ private lemma first_bound (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
       (pow_le_pow_of_le_one hx.1 hx.2 (Nat.le_succ n)) (sub_nonneg.mpr hx.2)
     have h := mul_le_mul_of_nonneg_left le (show 0 ≤ (n : ℝ)+1 by positivity)
     rw [pow_succ x (n+1)]
+    simp only [Nat.succ_eq_add_one] at h
     linarith
 
 private lemma fourth_bound (n : ℕ) (hn : 2 ≤ n) :

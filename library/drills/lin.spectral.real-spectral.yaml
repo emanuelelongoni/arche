@@ -1,0 +1,221 @@
+owner: lin.spectral.real-spectral
+piles:
+- name: use
+  title: Patterns that keep their shape
+  show: 3
+  place: ::drills use
+  note: '*Two perpendicular eigenvectors save half the work.* In the plane one of them already tells you the line of the
+    other. In a longer list, find each part by one product.'
+  items:
+  - id: lin.spectral.real-spectral/part-of-each
+    marks: {purpose: expand-in-eigenvectors, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: vectors,
+      load: 1}
+    form: numbers
+    question: Three rooms have $9$, $0$ and $3$ degrees. The patterns $a = (1, 1, 1)$, $b = (1, 0, -1)$ and $c = (1, -2,
+      1)$ are perpendicular to each other. How much of each is in $(9, 0, 3)$?
+    rows:
+    - of $a$
+    - of $b$
+    - of $c$
+    answer:
+    - 4
+    - 3
+    - 2
+    explanation: 'Take the product with each pattern, and divide by the product of the pattern with itself: $\tfrac{12}3$,
+      $\tfrac62$ and $\tfrac{12}6$. Check: $4a + 3b + 2c = (9, 0, 3)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.part_of_each
+      scope: To be written.
+  - id: lin.spectral.real-spectral/rebuild-the-matrix
+    marks: {purpose: perpendicular-eigenvectors, capability: apply, about: [lin.spectral.real-spectral, lin.spectral.self-adjoint-real],
+      needs: [], world: plane, load: 2, belief: Two eigenvalues and one eigenvector are not enough.}
+    form: numbers
+    question: The real symmetric matrix $\begin{pmatrix} p & q \\ q & r \end{pmatrix}$ has the eigenvector $(1, 2)$ with
+      the eigenvalue $6$. Its other eigenvalue is $1$. Find the matrix.
+    rows:
+    - $p$
+    - $q$
+    - $r$
+    answer:
+    - 2
+    - 2
+    - 5
+    explanation: The other eigenvectors are perpendicular to $(1, 2)$, so $(2, -1)$ is one. From $p + 2q = 6$ and $2p -
+      q = 2$ follow $p = 2$ and $q = 2$. From $q + 2r = 6 \cdot 2$ follows $r = 5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.rebuild_the_matrix
+      scope: To be written.
+  - id: lin.spectral.real-spectral/which-have-one
+    marks: {purpose: recognise-self-adjoint, capability: recognise, about: [lin.spectral.real-spectral], needs: [], world: plane,
+      load: 1, belief: Every matrix with a basis of eigenvectors has a perpendicular one.}
+    form: choice
+    many: true
+    question: Which of these matrices have an orthonormal basis of $\mathbb{R}^2$ of eigenvectors?
+    options:
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 3 \\ 0 & 2 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+    notes:
+    - ''
+    - ''
+    - Find the eigenvectors. Which angle do they form?
+    - What does this map do with a vector?
+    answer:
+    - 0
+    - 1
+    explanation: Exactly the symmetric ones. The third has the eigenvectors $(1, 0)$ and $(3, 1)$ and their multiples, and
+      no two of them are perpendicular. The fourth has no real eigenvector.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.which_have_one
+      scope: To be written.
+- name: moves
+  title: Ask the eigenvalues
+  show: 3
+  place: ::drills moves
+  note: '*From operators to numbers.* In a basis of eigenvectors an equation such as $T^3 = T$ says the same thing about
+    each eigenvalue. Solve it there. Different eigenvalues may give different solutions.'
+  items:
+  - id: lin.spectral.real-spectral/equations
+    marks: {purpose: argue-with-eigenvalues, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: spaces,
+      load: 2, belief: What holds for numbers holds for the operator as a whole.}
+    form: choice
+    many: true
+    question: Let $T$ be a self-adjoint operator on a real space of finite dimension, and let $1$ be the identity. Which
+      of these are always true?
+    options:
+    - If $T^5 = 0$, then $T = 0$.
+    - If $T^3 = 1$, then $T = 1$.
+    - If $T^2 = 1$, then $T = 1$ or $T = -1$.
+    - If $T^2 = T$, then $T$ is the orthogonal projection onto a subspace.
+    notes:
+    - ''
+    - ''
+    - Must all eigenvalues have the same sign?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Look at each eigenvalue $\lambda$. From $\lambda^5 = 0$ follows $\lambda = 0$, and from $\lambda^3 = 1$
+      follows $\lambda = 1$, since $\lambda$ is real. From $\lambda^2 = 1$ follows only $\lambda = \pm 1$, and both signs
+      may occur in one operator: a reflection. From $\lambda^2 = \lambda$ follows $\lambda = 0$ or $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.equations
+      scope: To be written.
+  - id: lin.spectral.real-spectral/extreme-values
+    marks: {purpose: values-on-the-sphere, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: space,
+      load: 2, belief: 'The smallest value of a form is $0$, or the opposite of the largest.'}
+    form: numbers
+    question: What are the largest and the smallest value of $2xy + 2yz + 2xz$ for real $x, y, z$ with $x^2 + y^2 + z^2
+      = 1$?
+    rows:
+    - Largest
+    - Smallest
+    answer:
+    - 2
+    - -1
+    explanation: The matrix has $0$ on the diagonal and $1$ elsewhere. It sends $(1, 1, 1)$ to $2\,(1, 1, 1)$, and each
+      vector with $x + y + z = 0$ to its negative. So the eigenvalues are $2$ and $-1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.extreme_values
+      scope: To be written.
+  - id: lin.spectral.real-spectral/a-high-power
+    marks: {purpose: many-steps, capability: apply, about: [lin.spectral.real-spectral, lin.nearest.projection], needs: [],
+      world: plane, load: 2}
+    form: numbers
+    question: A symmetric operator on $\mathbb{R}^2$ keeps $(3, 4)$ and sends $(4, -3)$ to $\tfrac12\,(4, -3)$. To which
+      vector do the images of $(10, 5)$ tend, when one uses it again and again?
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 6
+    - 8
+    explanation: The part along $(4, -3)$ is halved each time and tends to $0$. The part along $(3, 4)$ stays. It is $\tfrac{30
+      + 20}{25}\,(3, 4) = (6, 8)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.a_high_power
+      scope: To be written.
+- name: proofs
+  title: What each proof uses
+  show: 3
+  place: ::drills proofs
+  note: '*A proof has two kinds of steps.* Some use only the equation $\langle Tv, w \rangle = \langle v, Tw \rangle$. Others
+    use the real numbers. Ask at each step which kind it is.'
+  items:
+  - id: lin.spectral.real-spectral/only-rational
+    marks: {purpose: where-real-numbers-enter, capability: explain, about: [lin.spectral.real-spectral, lin.spectral.self-adjoint-real],
+      needs: [], world: vectors, load: 2, belief: Rational entries lead to rational eigenvectors.}
+    form: choice
+    many: true
+    question: Let $A$ be a symmetric $n \times n$ matrix with rational entries, $n \ge 1$. Use only vectors with rational
+      entries. Which of these are always true?
+    options:
+    - Eigenvectors for different eigenvalues are perpendicular.
+    - If $Au = \lambda u$, then $A$ sends every vector perpendicular to $u$ to a vector perpendicular to $u$.
+    - There is an eigenvector.
+    - There is a basis of perpendicular eigenvectors.
+    notes:
+    - ''
+    - ''
+    - Can an eigenvalue be $\sqrt2$ here?
+    - It would begin with one eigenvector.
+    answer:
+    - 0
+    - 1
+    explanation: The first two follow from the equation alone, by calculating $\langle Av, w \rangle$ in two ways. For the
+      other two one would need an eigenvector, and $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ has only eigenvalues
+      with the square $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.only_rational
+      scope: To be written.
+  - id: lin.spectral.real-spectral/one-turn
+    marks: {purpose: turn-in-a-plane, capability: apply, about: [lin.spectral.real-spectral], needs: [], world: space, load: 2,
+      belief: A turn that makes one entry $0$ leaves the other entries as they are.}
+    form: numbers
+    question: A symmetric $3 \times 3$ matrix has $1, 1, 5$ on the diagonal, and $a_{12} = 3$, $a_{13} = 0$, $a_{23} = 2$.
+      Turn the first two axes in their plane so that the new entry $a_{12}$ is $0$. Now add up squares in the new matrix.
+    rows:
+    - The squares on the diagonal
+    - All other squares
+    answer:
+    - 45
+    - 8
+    explanation: The squares on the diagonal had the sum $1 + 1 + 25 = 27$. It grows by $2 \cdot 3^2 = 18$. The entries
+      $a_{13}, a_{23}$ are turned into each other, so $a_{13}^2 + a_{23}^2 = 4$ stays, and it counts twice. The sum of all
+      squares is $53$ before and after.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.one_turn
+      scope: To be written.
+  - id: lin.spectral.real-spectral/best-without-symmetry
+    marks: {purpose: use-of-symmetry, capability: explain, about: [lin.spectral.real-spectral], needs: [], world: plane,
+      load: 2, belief: At the largest value every map only stretches.}
+    form: yesno
+    question: Let $T$ be a linear map from $\mathbb{R}^2$ to itself, not necessarily self-adjoint. Among the vectors of
+      length $1$ let $u$ be one where $\langle Tu, u \rangle$ is largest. Must $u$ be an eigenvector of $T$?
+    answer: false
+    explanation: For a quarter turn $\langle Tv, v \rangle = 0$ for every $v$. So each $u$ gives the largest value, and
+      none is an eigenvector. In the proof the terms $\langle Tu, w \rangle$ and $\langle Tw, u \rangle$ are put together,
+      and this needs the symmetry.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpectralPage.lean
+      declaration: Arche.Drills.Items.SpectralPage.best_without_symmetry
+      scope: To be written.

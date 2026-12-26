@@ -1,0 +1,51 @@
+# What the page states in its own words and no atom was found to hold. Certificates are left to GPT-6.3 Astra (R16).
+- id: rooms
+  place: the opening
+  claim: 'Let M send (x, y, z) to ¼(3x + y, x + 2y + z, y + 3z) on ℝ³. (1) M(12, 0, 0) = (9, 3, 0) and M(9, 3, 0) = (7.5, 3.75, 0.75).
+    (2) For a = (1, 1, 1), b = (1, 0, −1), c = (1, −2, 1): Ma = a, Mb = ¾b, Mc = ¼c, any two of a, b, c are perpendicular, and
+    Mⁿ(12, 0, 0) = 4a + 6(3/4)ⁿb + 2(1/4)ⁿc for all n ≥ 0, which tends to (4, 4, 4); 12(3/4)¹⁷ < 1/10. (3) The only eigenvectors in ℝ³ of the map
+    (x, y, z) ↦ ¼(3x + z, 3y + x, 3z + y) are the multiples of (1, 1, 1) other than 0.'
+  lean: {status: open}
+- id: both-directions
+  place: the claim
+  claim: A linear operator on a real inner product space of finite dimension has an orthonormal basis of eigenvectors if and only
+    if ⟨Tv, w⟩ = ⟨v, Tw⟩ for all v, w.
+  lean: {status: open}
+- id: range
+  place: the claim
+  claim: 'Let T be a self-adjoint operator on a real inner product space V ≠ 0 of finite dimension, with the largest eigenvalue λ and
+    the smallest μ. Then {⟨Tv, v⟩ : ‖v‖ = 1} = [μ, λ]. Moreover ‖Tv‖ ≤ max(|λ|, |μ|)·‖v‖ for all v.'
+  lean: {status: open}
+- id: rational
+  place: the claim
+  claim: The matrix with the rows (1, 1) and (1, −1) has no eigenvector in ℚ².
+  lean: {status: open}
+- id: both-signs
+  place: what happens if one changes something else
+  claim: 'For the form x₁y₁ − x₂y₂ on ℝ² the map Q(x₁, x₂) = (x₂, −x₁) satisfies B(Qx, y) = B(x, Qy) for all x, y, and Q has no
+    eigenvector in ℝ². The set of x with B(x, x) = 1 is not bounded, and B(Qx, x) has no largest value on it.'
+  lean: {status: open}
+- id: right-product
+  place: the claim
+  claim: 'Let V be a real vector space of finite dimension and T : V → V linear. V has a basis of eigenvectors of T if and only if
+    there is an inner product on V (a positive definite symmetric bilinear form) for which T is self-adjoint.'
+  lean: {status: open}
+- id: weighted
+  place: the pause after the last claim
+  claim: 'For A with the rows (1, 4) and (1, 1) and g > 0, A is self-adjoint for x₁y₁ + g·x₂y₂ if and only if g = 4. A(2, 1) = 3(2, 1), A(2, −1) =
+    −(2, −1), and these two are perpendicular for g = 4.'
+  lean: {status: open}
+- id: big-rooms
+  place: problem
+  claim: 'Let a_i > 0 and k_ij = k_ji ≥ 0 for i ≠ j in {1, …, n}, n ≥ 1, and (Mt)_i = t_i + (1/a_i) Σ_{j≠i} k_ij (t_j − t_i). (1) M is self-adjoint
+    for ⟨x, y⟩ = Σ a_i x_i y_i. (2) If the eigenvectors for the eigenvalue 1 are the multiples of u = (1, …, 1) other than 0, and
+    all other real eigenvalues λ satisfy −1 < λ < 1, then Mⁿt tends to (Σ a_i t_i / Σ a_i)·u for every t.'
+  lean: {status: open}
+- id: mirror
+  place: problem
+  claim: '(1) Let T be self-adjoint on a real inner product space V of finite dimension and R linear with R² = 1, ⟨Rv, Rw⟩ = ⟨v, w⟩ and
+    RT = TR. Then V is the sum of the perpendicular subspaces E = {Rv = v} and O = {Rv = −v}, T maps each into itself, and V has
+    an orthonormal basis of eigenvectors of T each of which lies in E or in O. (2) For M(w, x, y, z) = ¼(3w + x, w + 2x + y, x + 2y + z,
+    y + 3z) the vectors (1, 1, 1, 1), (1, −1, −1, 1), (1, √2 − 1, 1 − √2, −1), (1, −1 − √2, 1 + √2, −1) are eigenvectors with
+    the eigenvalues 1, 1/2, (2 + √2)/4, (2 − √2)/4.'
+  lean: {status: open}

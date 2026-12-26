@@ -1,0 +1,231 @@
+owner: cat.bidual.dual
+piles:
+- name: read
+  title: Numbers for vectors
+  show: 3
+  place: ::drills read
+  note: '*Test it on sums.* A rule that gives a scalar for each vector is a functional only if the scalar of a sum is the
+    sum of the scalars, and a multiple goes to the same multiple.'
+  items:
+  - id: cat.bidual.dual/find-the-slope
+    marks: {purpose: functional-from-values, capability: apply, about: [cat.bidual.dual, lin.maps.functional], needs: [],
+      world: plane, load: 1}
+    form: numbers
+    question: On an evenly tilted hillside the step $(1, 1)$ climbs $5$ metres, and the step $(1, -1)$ climbs $1$ metre.
+      What is the slope as a row $(a, b)$? How much does the step $(2, -3)$ climb?
+    rows:
+    - $a$
+    - $b$
+    - The climb for $(2, -3)$
+    answer:
+    - 3
+    - 2
+    - 0
+    explanation: '$a + b = 5$ and $a - b = 1$ give $a = 3$ and $b = 2$. Then $3 \cdot 2 - 2 \cdot 3 = 0$: this step stays
+      on a line of equal height.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.find_the_slope
+      scope: To be written.
+  - id: cat.bidual.dual/subsets
+    marks: {purpose: test-linearity, capability: recognise, about: [cat.bidual.dual], needs: [], world: subsets, load: 2,
+      belief: 'Every rule with the values $0$ and $1$ is linear over $\mathbb{F}_2$.'}
+    form: choice
+    many: true
+    question: The subsets of $\lbrace 1, 2, 3 \rbrace$ form a vector space over $\mathbb{F}_2$, where $A + B$ holds what
+      is in exactly one of the two. Which rules are linear functionals?
+    options:
+    - $1$ if $1 \in A$, and $0$ if not
+    - $1$ if $A$ has an odd number of elements, and $0$ if not
+    - $1$ if $A$ is not empty, and $0$ if it is
+    - $1$ if $A$ contains both $1$ and $2$, and $0$ if not
+    notes:
+    - ''
+    - ''
+    - Try $\lbrace 1 \rbrace + \lbrace 2 \rbrace$.
+    - Try $\lbrace 1 \rbrace + \lbrace 2 \rbrace$.
+    answer:
+    - 0
+    - 1
+    explanation: 'The first counts the elements that $A$ has in common with $\lbrace 1 \rbrace$, the second those in common
+      with $\lbrace 1, 2, 3 \rbrace$, each modulo $2$. For the third take $\lbrace 1 \rbrace + \lbrace 2 \rbrace = \lbrace
+      1, 2 \rbrace$: it would give $1 + 1 = 0$, but the set is not empty. For the fourth the same sum gives $0 + 0$, and
+      the value should be $1$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.subsets
+      scope: To be written.
+  - id: cat.bidual.dual/count-functionals
+    marks: {purpose: functional-from-values, capability: apply, about: [cat.bidual.dual, cat.bidual.finite], needs: [],
+      world: spaces, load: 2}
+    form: numbers
+    question: Let $V$ have dimension $3$ over $\mathbb{F}_2$, and let $v \in V$ with $v \ne 0$. How many linear functionals
+      are there on $V$? How many of them are $0$ at $v$?
+    rows:
+    - All functionals
+    - Those with $f(v) = 0$
+    answer:
+    - 8
+    - 4
+    explanation: 'A functional may have any values on a basis, so there are $2^3 = 8$. Take a basis that begins with $v$.
+      The value at $v$ has to be $0$, and the two others are free: $2^2 = 4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.count_functionals
+      scope: To be written.
+- name: change
+  title: New units, new axes
+  show: 3
+  place: ::drills change
+  note: '*The number must stay.* The value of a functional at a vector does not depend on how the two are written. If all
+    numbers of the vector are multiplied by $5$, those of the functional are divided by $5$.'
+  items:
+  - id: cat.bidual.dual/new-print
+    marks: {purpose: change-coordinates, capability: apply, about: [cat.bidual.dual], needs: [], world: plane, load: 1,
+      belief: The numbers of a functional change in the same way as those of a vector.}
+    form: numbers
+    question: A map is printed anew, with $x' = 2x$ and $y' = 5y$. The slope that was $6x + 10y$ becomes $a x' + b y'$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 3
+    - 2
+    explanation: $6x + 10y = 6 \cdot \tfrac{x'}2 + 10 \cdot \tfrac{y'}5 = 3x' + 2y'$. The numbers of the vectors are multiplied,
+      and those of the functional are divided.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.new_print
+      scope: To be written.
+  - id: cat.bidual.dual/new-basis
+    marks: {purpose: change-coordinates, capability: apply, about: [cat.bidual.dual], needs: [], world: spaces, load: 2}
+    form: numbers
+    question: A real space has the basis $b_1, b_2$. The functional $f$ has the values $f(b_1) = 2$ and $f(b_2) = 3$, and
+      $v = b_1 + b_2$. Pass to the basis $b_1 + b_2,\ b_2$.
+    rows:
+    - Value of $f$ at the first new vector
+    - Value of $f$ at the second new vector
+    - First new coordinate of $v$
+    - Second new coordinate of $v$
+    answer:
+    - 5
+    - 3
+    - 1
+    - 0
+    explanation: '$f(b_1 + b_2) = 2 + 3 = 5$. And $v$ is the first vector of the new basis, so its coordinates are $1$ and
+      $0$. In both bases $f(v) = 5$: once as $2 \cdot 1 + 3 \cdot 1$, once as $5 \cdot 1 + 3 \cdot 0$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.new_basis
+      scope: To be written.
+  - id: cat.bidual.dual/which-maps-keep-arrows
+    marks: {purpose: arrows-need-right-angles, capability: explain, about: [cat.bidual.dual], needs: [], world: plane, load: 3,
+      belief: It is enough that angles stay as they are.}
+    form: choice
+    many: true
+    question: Someone draws each functional $ax + by$ as the arrow $(a, b)$. Then the plane is described by new coordinates
+      $x', y'$. For which changes does the arrow drawn from the new formula always agree with the old arrow in new coordinates?
+    options:
+    - $x' = -y,\ y' = x$
+    - $x' = x,\ y' = -y$
+    - $x' = 2x,\ y' = 2y$
+    - $x' = x + y,\ y' = y$
+    notes:
+    - ''
+    - ''
+    - What happens to the numbers $a$ and $b$?
+    - Try the functional $x$.
+    answer:
+    - 0
+    - 1
+    explanation: The columns are multiplied by a matrix $M$, the rows by $M^{-1}$ from the right. Both do the same to the
+      numbers only if $M^{\mathsf T} M = I$. For $x' = 2x$, $y' = 2y$ the arrow doubles, but the numbers $a, b$ are halved.
+      For the last one the functional $x$ is $x' - y'$ in the new coordinates, with the arrow $(1, -1)$. But the old arrow
+      $(1, 0)$ becomes $(1, 0)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.which_maps_keep_arrows
+      scope: To be written.
+- name: why
+  title: All of them, and no more
+  show: 3
+  place: ::drills why
+  note: '*In finite dimension count, in infinite dimension look.* A product of two spaces of the same finite dimension misses
+    nothing as soon as it misses nothing on one side. With an infinite basis, ask for the values on it.'
+  items:
+  - id: cat.bidual.dual/which-products
+    marks: {purpose: recognise-a-dual, capability: recognise, about: [cat.bidual.dual], needs: [], world: plane, load: 2,
+      belief: The product of a vector with itself must not be $0$.}
+    form: choice
+    many: true
+    question: Let $v = (v_1, v_2)$ and $w = (w_1, w_2)$ be in $\mathbb{R}^2$. For which products $[w, v]$ is every linear
+      functional $f$ on $\mathbb{R}^2$ of the form $f(v) = [w, v]$ for exactly one $w$?
+    options:
+    - $w_1 v_1 + w_2 v_2$
+    - $w_1 v_1 - w_2 v_2$
+    - $w_1 v_2 - w_2 v_1$
+    - $(w_1 + w_2)(v_1 + v_2)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Try $w = (1, -1)$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: In the first three only $w = 0$ gives $0$ for every $v$, so $w \mapsto [w, \cdot]$ is an isomorphism from
+      $\mathbb{R}^2$ to its dual. In the fourth $w = (1, -1)$ gives the functional $0$, just like $w = 0$. It does not matter
+      that some $v \ne 0$ has $[v, v] = 0$ in the second and the third.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.which_products
+      scope: To be written.
+  - id: cat.bidual.dual/any-values
+    marks: {purpose: infinite-basis, capability: explain, about: [cat.bidual.dual], needs: [], world: sequences, load: 2,
+      belief: 'The values on an infinite basis must tend to $0$, or the sum has no meaning.'}
+    form: yesno
+    question: Let $V$ be the space of the real lists $(x_0, x_1, x_2, \dots)$ with only finitely many entries other than
+      $0$, and let $e_n$ be the list with $1$ at the place $n$ and $0$ elsewhere. Is there a linear functional $f$ on $V$
+      with $f(e_n) = 2^n$ for every $n$?
+    answer: true
+    explanation: The $e_n$ are a basis, so any values may be prescribed. The functional is $x_0 + 2x_1 + 4x_2 + \dots$,
+      and for each list this sum has only finitely many terms that are not $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.any_values
+      scope: To be written.
+  - id: cat.bidual.dual/one-missing-direction
+    marks: {purpose: too-few-questions, capability: apply, about: [cat.bidual.dual, cat.bidual.finite], needs: [], world: spaces,
+      load: 2, belief: 'Fewer questions than dimensions may be enough, if they are chosen well.'}
+    form: choice
+    many: true
+    question: Let $V$ have dimension $n \ge 2$ over a field, and let $f_1, \dots, f_{n-1}$ be linear functionals on $V$.
+      Which statements are always true?
+    options:
+    - Some functional on $V$ is not a combination of them.
+    - If $v \ne 0$, then some $f_i(v)$ is not $0$.
+    - Two different vectors have the same values under all $f_i$.
+    notes:
+    - ''
+    - How many conditions are $f_1(v) = \dots = f_{n-1}(v) = 0$?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: The $f_i$ span at most a space of dimension $n - 1$, so some functional is missing. The map $v \mapsto
+      (f_1(v), \dots, f_{n-1}(v))$ goes from dimension $n$ to dimension $n - 1$, so it sends some $v \ne 0$ to $0$. Two
+      different vectors with the same values are then $0$ and $v$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/DualPage.lean
+      declaration: Arche.Drills.Items.DualPage.one_missing_direction
+      scope: To be written.

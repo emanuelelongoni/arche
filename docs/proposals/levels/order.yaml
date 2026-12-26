@@ -500,7 +500,7 @@ integral/which-primes-lie-over-given:
   integral/what-integral-element: ring.dimension.going-down uses ring.comm.integral-closure
   local/how-far-does-a-point-see: ring.dimension.going-down uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.going-up uses ring.comm.fraction-ideals
-  pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
@@ -580,7 +580,7 @@ dedekind/how-primes-split-larger-ring:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
-  pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
@@ -601,7 +601,7 @@ k0/when-vector-bundle-module:
 k0/what-measures-failure-to-be-free:
   dedekind/which-rings-have-this-property: ring.projective.dedekind uses ring.valuations.dedekind
   k0/which-projective-modules-not-free: ring.projective.dedekind uses mod.exact.projective, and 1 more
-  pid-modules/what-modules-over-principal-ideal: ring.projective.polynomial-rings uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.projective.polynomial-rings uses mod.pid.torsion-free
 groebner/when-set-generators-good-enough:
   groebner/what-division-by-several-polynomials: ring.groebner.algorithm uses ring.groebner.basis, and 2 more
 groebner/how-unknowns-eliminated:
@@ -621,11 +621,6 @@ invariants/what-invariants-solids-matrices:
   larger-specimens/what-icosahedron-show: ring.invariants.klein uses grp.zoo.a5-icosahedron
 real-roots/what-signs-coefficients-show:
   adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
-pid-modules/which-matrices-equivalent-over-integers:
-  infinite-abelian/which-abelian-groups-can-always: mod.pid.solve-integers uses grp.abelian.homomorphisms-into-divisible-extend
-  pid-modules/what-modules-over-principal-ideal: mod.pid.smith uses mod.pid.submodule-free
-pid-modules/one-theorem-two-uses-abelian:
-  pid-modules/which-matrices-equivalent-over-integers: mod.pid.rational-form uses mod.pid.smith, and 1 more
 semisimple/what-schur-s-lemma-say:
   choice/how-many-forms-choice-appear: ring.noncomm.semisimple uses grp.order.zorn
 semisimple/when-group-algebra-fall-apart:
@@ -640,17 +635,6 @@ ore/when-every-element-fraction:
   choice/how-many-forms-choice-appear: ring.ore.goldie uses grp.order.zorn
   complete-reducibility/what-group-algebra: ring.ore.goldie uses ring.noncomm.wedderburn
   semisimple/what-schur-s-lemma-say: ring.ore.goldie uses ring.noncomm.semisimple
-constructible/which-lengths-out-reach:
-  seen-from-below/why-sums-stay-algebraic: fld.draw.block uses fld.tower.obstruction, and 1 more
-constructible/which-polygons-can-drawn:
-  constructible/what-each-stroke-pencil-solve: geo.constructions.seventeen uses geo.constructions.carlyle
-  constructible/which-lengths-out-reach: fld.galois.polygons uses fld.draw.criterion
-  division/what-powers-do: geo.constructions.gauss-wantzel uses grp.foundations.totient-multiplicative
-  galois/why-nothing-lost-either-direction: fld.galois.polygons uses fld.galois.correspondence
-  kummer/which-fields-made-roots-unity: fld.galois.polygons uses fld.galois.cyclotomic
-  p-groups/how-many-subgroups-each-order: fld.galois.polygons uses grp.pgroups.subgroups-of-every-order
-constructible/what-can-one-tool-alone:
-  constructible/what-each-stroke-pencil-solve: geo.constructions.poncelet-steiner uses fld.draw.circles, and 1 more
 group-of-equation/how-can-group-found-without:
   cycles/what-generates-symmetric-group: fld.inverse-galois.resolvent uses grp.permutations.an-generated-by-3-cycles
   fibres/equal-cosets: fld.inverse-galois.resolvent uses grp.permutations.a4-no-subgroup-of-order-6
@@ -743,7 +727,6 @@ transcendence/what-all-algebraically-closed-fields:
   sizes/how-two-injections-turned-into: fld.transcendental.complex-automorphisms uses set.size.schroeder-bernstein, and 1 more
   sizes/what-always-larger: fld.transcendental.steinitz uses set.size.algebraic
   transcendence/what-algebraic-independence: fld.transcendental.steinitz uses fld.transcendental.basis
-  truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 transcendence/every-field-between-k-kt:
   polynomials/what-content-polynomial-carry: fld.transcendental.function-degree uses ring.content.descend, and 1 more
   seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
@@ -787,8 +770,9 @@ exact/which-modules-lose-nothing:
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 extensions-modules/what-pair-extensions-add-up:
   exact/what-chasing-diagram-really-prove: mod.exact.extensions uses mod.exact.five
+  factorise/how-chase-without-choosing: cat.abelian.yoneda-ext uses cat.abelian.elements
   factorise/there-enough-objects-catch-every: cat.abelian.yoneda-ext uses cat.abelian.injectives
-  factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.elements
+  factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.exactness
   local/free-near-every-point: mod.exact.extensions uses mod.exact.projective
 extensions-modules/what-tor-ext-continue:
   exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
@@ -808,8 +792,8 @@ complexes/how-total-complex-read-by:
   quotient-group/cosets-form-a-group: mod.columns.match uses grp.cosets.quotient-group, and 3 more
 complexes/what-remains-when-only-homology-counts:
   extensions-modules/what-tor-ext-continue: mod.homological.acyclic uses mod.exact.long
+  factorise/how-chase-without-choosing: cat.derived.triangles uses cat.abelian.elements, and 1 more
   factorise/there-enough-objects-catch-every: mod.homological.acyclic uses cat.abelian.injectives
-  factorise/what-needed-linear-algebra-without: cat.derived.triangles uses cat.abelian.elements, and 1 more
   local/which-properties-can-checked-at: mod.homological.acyclic uses mod.exact.flat
 spectral-sequences/what-filtered-complex-converge:
   homs/dividing-out-the-kernel: mod.columns.pages uses grp.homs.first-isomorphism, and 1 more
@@ -821,7 +805,8 @@ gabriel/what-cloud-points-look-like:
   gabriel/what-representations-line: ring.quivers.barcode uses ring.quivers.interval, and 1 more
   homology/why-has-boundary-no-boundary: ring.quivers.barcode uses top.simplicial.boundary
 krull-schmidt/why-local-endomorphism-rings-enough:
-  factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
+  factorise/how-chase-without-choosing: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
+  factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.exactness, and 1 more
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
   several/what-commuting-operators-share: grp.lie.polar uses lin.spectral.normal-commuting, and 1 more
@@ -896,40 +881,20 @@ deform-product/first-step:
   higher-cohomology/what-subgroup-know: grp.cohomology.cyclic uses grp.cohomology.shapiro
 loops-of-symmetry/central-term:
   lie-solvable/how-semisimplicity-tested: ring.lie.semisimple uses ring.lie.cartan
-factorise/what-image-without-elements:
-  through-maps/what-can-cancelled: cat.factor.sets-unique uses cat.cancel.injective, and 3 more
-factorise/what-can-ignored:
-  factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
-factorise/there-enough-objects-catch-every:
-  choice/how-many-forms-choice-appear: mod.exact.baer uses grp.order.zorn
-  factorise/what-needed-linear-algebra-without: cat.abelian.injective-hull uses cat.abelian.elements, and 1 more
-  infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
-adjoint-order/what-any-relation-between-two:
-  two-orders/smallest-closed-set: cat.polarity.closures uses grp.order.closure-operator, and 3 more
-adjoint-order/where-has-this-been-met:
-  two-orders/smallest-closed-set: fld.return.triple uses grp.order.closure-operator, and 1 more
-free-forget/what-mean-free-on-something:
-  arrows-first/why-knowing-all-maps-out: cat.adjunction.four-forms uses cat.yoneda.core, and 1 more
-  subgroups/generate: grp.free.free-group-needs-rank-generators uses grp.foundations.generated-by-commuting, and 1 more
-free-forget/what-right-adjoint-preserve:
-  free-forget/what-mean-free-on-something: cat.adjunction.limits uses cat.adjunction.four-forms
-  monads/what-algebra-for-monad: cat.adjunction.kleisli uses cat.adjunction.monad
-free-forget/when-functor-have-adjoint:
-  free-forget/what-mean-free-on-something: cat.adjunction.freyd uses cat.adjunction.four-forms
-  free-forget/what-right-adjoint-preserve: cat.adjunction.freyd uses cat.adjunction.limits
 monads/what-algebra-for-monad:
-  free-forget/what-mean-free-on-something: cat.adjunction.monad uses cat.adjunction.four-forms, and 1 more
+  free-forget/choices-fit: cat.adjunction.monad uses cat.adjunction.four-forms, and 1 more
 monads/how-one-recognise-category-algebras:
   opens/what-replaces-sequences-when-sequences: cat.monads.compact uses top.compact.ultrafilter
 monads/what-algebra-monad-have-with:
+  arrows-first/why-knowing-all-maps-out: cat.adjunction.reflective uses cat.yoneda.restricted
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck, and 1 more
 yoneda-density/what-presheaves-for:
   arrows-first/why-knowing-all-maps-out: cat.adjunction.density uses cat.yoneda.core, and 1 more
   best-solution/one-object-answers: cat.yoneda.restricted uses cat.yoneda.hom
-  free-forget/what-mean-free-on-something: cat.adjunction.cocompletion uses cat.adjunction.four-forms
+  free-forget/choices-fit: cat.adjunction.cocompletion uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.cocompletion uses cat.adjunction.limits
 yoneda-density/what-best-way-extend-functor:
-  free-forget/what-mean-free-on-something: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
+  free-forget/choices-fit: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.kan-adjoint uses cat.adjunction.limits
   induction/what-adjoint-restriction: grp.chars.frobenius uses grp.chars.induced-formula
 functions-objects/what-take-name-function:
@@ -966,11 +931,6 @@ simplicial-cats/when-two-worlds-same-homotopy:
   fibrations/what-homotopy-groups-know: cat.model.quillen-equivalence uses top.cells.whitehead
   same-everywhere/when-categories-same: cat.model.homotopy-category uses cat.adjunction.equivalence
   simplicial-cats/what-simplicial-set: cat.model.quillen-equivalence uses cat.simplicial.realisation
-truth/why-consistent-theory-have-model:
-  categorical/how-one-go-back-forth: logic.models.vaught uses logic.models.dense-orders
-  choice/how-many-forms-choice-appear: logic.models.boolean-ultrafilter uses grp.order.zorn
-  compactness/how-large-can-models: logic.models.vaught uses logic.models.lowenheim-skolem
-  truth/what-rules-proof: logic.models.completeness uses logic.models.deduction
 compactness/what-compactness-what-build:
   compactness/compactness-logic-compactness-spaces: logic.models.compactness uses top.compact.ultrafilter
   compactness/how-ultraproduct-prove-again: logic.models.compactness uses logic.models.los
@@ -985,7 +945,6 @@ compactness/why-injective-polynomial-maps-hit:
   choice/how-many-forms-choice-appear: logic.models.closed-fields uses grp.order.zorn
   compactness/what-compactness-what-build: logic.models.closed-fields uses logic.models.compactness
   sizes/are-two-copies-more-than-one: logic.models.closed-fields uses set.size.square
-  truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 compactness/what-finite-pieces-tell-group:
   compactness/what-compactness-what-build: logic.models.ordered-groups uses logic.models.compactness
   pid-modules/what-modules-over-principal-ideal: logic.models.ordered-groups uses mod.pid.structure
@@ -1003,10 +962,9 @@ categorical/when-one-large-size-decides:
   compactness/how-large-can-models: logic.types.strongly-minimal uses logic.models.lowenheim-skolem
   sizes/what-fits-into-list: logic.types.strongly-minimal uses set.size.countable-union
 definable/which-properties-finite-graphs-have:
-  categorical/how-one-go-back-forth: logic.models.random-graph uses logic.models.dense-orders
   compactness/what-compactness-what-build: logic.models.zero-one uses logic.models.compactness
   limit-integral/how-close-almost-everywhere-everywhere: logic.models.random-graph uses ana.measure.borel-cantelli
-  truth/why-consistent-theory-have-model: logic.models.zero-one uses logic.models.vaught
+  truth/when-axioms-decide-everything: logic.models.random-graph uses logic.models.dense-orders
 definable/what-can-theory-define-without:
   compactness/what-compactness-what-build: logic.proof-theory.beth uses logic.models.compactness
   cut/can-every-detour-removed: logic.proof-theory.interpolation uses logic.proof-theory.calculus
@@ -1083,17 +1041,12 @@ forcing/how-condition-decide-formula:
 forcing/which-universe-is-smallest:
   compactness/how-large-can-models: logic.sets.constructible-gch uses logic.models.lowenheim-skolem
   sizes/are-two-copies-more-than-one: logic.sets.constructible-gch uses set.size.square
-baire/what-exists-because-most-things:
-  function-limits/can-polynomials-imitate-every-function: ana.second-proofs.nowhere uses ana.integral.weierstrass
-  function-limits/why-uniform-convergence-right-notion: ana.second-proofs.nowhere uses ana.contract.sup-norm
-  line-gaps/how-many-ways-can-one: ana.second-proofs.nowhere uses ana.line.bolzano-weierstrass
-  series/which-tests-decide: ana.deriv.nowhere uses ana.series.comparison-test
 recognise/what-cantor-space:
   compact/what-compactness-mean-for-distance: top.characterisations.cantor uses top.compact.countable-product, and 2 more
 recognise/what-interval-line-rationals:
-  categorical/how-one-go-back-forth: top.characterisations.line uses logic.models.dense-orders
   recognise/what-cantor-space: top.characterisations.rationals uses top.characterisations.cantor
   sizes/which-sets-are-as-large-as-line: top.characterisations.rationals uses set.size.continuum
+  truth/when-axioms-decide-everything: top.characterisations.line uses logic.models.dense-orders
 recognise/how-strange-can-continuum:
   connected/what-pieces-space: top.metrisation.hahn-mazurkiewicz uses top.windows.criterion, and 1 more
 dimension-top/why-cube-not-square:
@@ -1265,14 +1218,6 @@ suspend-for-ever/stable-groups:
   homology/why-count-ignores-triangles: top.cells.hurewicz uses top.singular.homotopy
 suspend-for-ever/operations:
   homology/how-holes-computed-from-two: top.cohomology.cup uses top.cohomology.carriers
-incidence/there-line-through-exactly-two:
-  inequalities-ana/how-product-sums-bounded: comb.incidence.lines uses ana.ineq.holder
-incidence/how-often-can-points-lines:
-  independence/why-may-expectations-always-added: comb.probabilistic.crossing uses prob.finite.expectation
-  inequalities-ana/how-product-sums-bounded: comb.incidence.unit-distances uses ana.ineq.holder
-incidence/how-much-area-lattice-polygon:
-  fg-abelian/what-subgroups-free-abelian-group: geo.plane.pick uses grp.abelian.index-is-determinant
-  lattice-points/how-many-lattice-points-there: geo.lattice-polytopes.pick uses geo.lattice-polytopes.ehrhart
 conics/where-rays-light-go:
   conics/why-distances-cones-equations-give: geo.conics.confocal uses geo.conics.focal, and 1 more
   implicit/what-invertible-derivative-give: geo.conics.graves uses ana.contract.implicit-plane
@@ -1450,7 +1395,7 @@ schemes/what-operatornamespecmathbbz-know-about-primes:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
-  pid-modules/what-modules-over-principal-ideal: ring.valuations.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.riemann-hurwitz uses geo.riemann-surfaces.canonical
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product
   surfaces/how-one-tell-two-surfaces: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.classification
@@ -1703,7 +1648,7 @@ banach/what-no-longer-compact:
   compact/why-products-compact-spaces-compact: ana.duality.alaoglu uses top.compact.tychonoff
   line-gaps/how-many-ways-can-one: top.compact.riesz-ball uses ana.line.bolzano-weierstrass
 banach/what-completeness-force-on-family:
-  baire/what-exists-because-most-things: ana.measure.open-mapping uses ana.fourier.baire
+  baire/why-can-small-sets-not: ana.measure.open-mapping uses ana.fourier.baire
 banach/what-convex-compact-sets-look:
   banach/there-enough-continuous-linear-measurements: ana.duality.krein-milman uses ana.duality.separation, and 1 more
   banach/what-no-longer-compact: ana.duality.krein-milman uses ana.duality.alaoglu
@@ -1865,9 +1810,6 @@ gauss-sums/what-gauss-jacobi-sums:
   separable/how-often-repeated: nt.finite-equations.hasse-davenport uses ring.multiple.finite
 gauss-sums/how-many-points-has-curve:
   gauss-sums/what-gauss-jacobi-sums: nt.finite-equations.cubic uses nt.finite-equations.diagonal, and 1 more
-diophantine/which-chains-solutions-grow-from:
-  arithmetic-functions/what-mobius-undo: nt.functions.cubes uses nt.functions.divisor-functions
-  diophantine/how-factors-decide-equation: nt.diophantine.double-cube uses nt.diophantine.cube-form
 sums-squares/why-four-squares-suffice:
   determinant/what-without-division: nt.squares.euler-four uses grp.linear.determinant-laws
   rotations/why-must-full-turn-sometimes: geo.quaternions.composition uses geo.quaternions.algebra
@@ -1976,7 +1918,7 @@ cyclotomic/what-integers-cyclotomic-field:
 cyclotomic/how-did-kummer-attack-fermat:
   cyclotomic/what-integers-cyclotomic-field: nt.units.kummer uses nt.units.cyclotomic-integers
   dedekind/which-rings-have-this-property: nt.units.kummer uses ring.valuations.dedekind
-  diophantine/how-factors-decide-equation: nt.diophantine.three uses nt.diophantine.cube-form
+  diophantine/why-two-cubes-never-cube: nt.diophantine.three uses nt.diophantine.cube-form
 frobenius/what-frobenius-element-prime:
   frobenius/what-galois-group-know-modulo-p: nt.frobenius.cyclotomic uses ring.valuations.galois, and 2 more
   gaussian/which-primes-stay-prime: nt.frobenius.density uses nt.reciprocity.euler-criterion
@@ -2019,9 +1961,9 @@ padic-analysis/what-take-for-series-p:
   approximations/digits-to-the-left: nt.padic-analysis.mahler uses nt.padic.inverse-limit, and 1 more
 padic-analysis/where-zeros:
   approximations/digits-to-the-left: nt.padic-analysis.not-complete uses nt.padic.inverse-limit
-  baire/what-exists-because-most-things: nt.padic-analysis.not-complete uses ana.fourier.baire
+  baire/why-can-small-sets-not: nt.padic-analysis.not-complete uses ana.fourier.baire
   integral/which-primes-lie-over-given: nt.padic-analysis.extension uses ring.valuations.extension
-  pid-modules/what-modules-over-principal-ideal: nt.padic-analysis.extension uses mod.pid.torsion-free
+  pid-modules/which-rings-keep-bases: nt.padic-analysis.extension uses mod.pid.torsion-free
   split-ring/many-ideals: nt.padic-analysis.extension uses ring.crt.family-product
 padic-analysis/what-bernoulli-numbers-know:
   approximations/digits-to-the-left: nt.padic-analysis.gamma uses nt.padic.inverse-limit, and 1 more
@@ -2029,7 +1971,6 @@ padic-analysis/what-bernoulli-numbers-know:
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/wrong-formula: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
-  pid-modules/what-modules-over-principal-ideal: nt.local-fields.extension uses mod.pid.torsion-free, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/how-often-repeated: nt.local-fields.different uses ring.multiple.finite, and 1 more
@@ -2144,7 +2085,7 @@ designs/what-orthogonal-squares:
 designs/which-designs-exceptions:
   designs/when-may-design-exist: comb.designs.golay-steiner uses comb.designs.parameters
 games/why-every-impartial-game-heap:
-  spread/they-come-near-every-place: comb.games.wythoff uses nt.approx.beatty
+  adjoint-order/which-numbers-are-left: comb.games.wythoff uses nt.approx.beatty
 games/what-invariant-forbid:
   cycles/what-sign: comb.games.fifteen uses grp.permutations.sign
 together-c/what-makes-honesty-pay:
@@ -2399,11 +2340,6 @@ fractals/what-self-similarity-give:
   measure/what-length-for-complicated-set: ana.fractals.frostman uses ana.measure.generator
 lattices-flow/what-space-lattices:
   hyperbolic/what-angles-determine: geo.hyperbolic.modular uses geo.hyperbolic.area
-no-procedure/what-universal-machine:
-  proofs-programs/what-term-compute: logic.lambda.numerals uses logic.lambda.fixed-point
-no-procedure/how-one-unsolvable-question-make:
-  degrees/what-oracle-add: logic.degrees.friedberg-muchnik uses logic.degrees.oracle
-  no-procedure/what-universal-machine: logic.diagonal.inseparable uses logic.diagonal.listable, and 1 more
 algorithms/how-one-sort:
   independence/why-may-expectations-always-added: comb.algorithms.quicksort uses prob.finite.expectation
 algorithms/what-shortest-way:

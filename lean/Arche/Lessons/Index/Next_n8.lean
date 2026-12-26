@@ -52,5 +52,23 @@ import Arche.Lessons.Next.N8Sizes.RowGame
 import Arche.Lessons.Next.N8Sizes.Tower
 import Arche.Lessons.Next.N8Sizes.TwoBodies
 import Arche.Lessons.Next.N8Sizes.TwoParts
+import Arche.Lessons.Next.N8Truth.Completeness
+import Arche.Lessons.Next.N8Truth.DenseEnds
+import Arche.Lessons.Next.N8Truth.EvenOrOdd
+import Arche.Lessons.Next.N8Truth.IfAlone
+import Arche.Lessons.Next.N8Truth.Listing
+import Arche.Lessons.Next.N8Truth.ModelExists
+import Arche.Lessons.Next.N8Truth.Nameless
+import Arche.Lessons.Next.N8Truth.NobodyTallest
+import Arche.Lessons.Next.N8Truth.OneCountable
+import Arche.Lessons.Next.N8Truth.OnePlace
+import Arche.Lessons.Next.N8Truth.OnlyEquality
+import Arche.Lessons.Next.N8Truth.RationalReal
+import Arche.Lessons.Next.N8Truth.RootOfTwo
+import Arche.Lessons.Next.N8Truth.RulesOnly
+import Arche.Lessons.Next.N8Truth.Squares
+import Arche.Lessons.Next.N8Truth.ThreeAxioms
+import Arche.Lessons.Next.N8Truth.Witnesses
+import Arche.Lessons.Next.N8Truth.WorldOfNames
 
 -- Certificates of lane n8 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n8` writes the imports.

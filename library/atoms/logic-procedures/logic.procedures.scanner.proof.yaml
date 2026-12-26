@@ -1,0 +1,60 @@
+id: logic.procedures.scanner.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: Harm shows itself, safety does not
+gist: A search over inputs and times finds every harmful program, and a translation from the halting problem shows
+  that safety cannot be confirmed in every case.
+body: |-
+  *The argument*
+
+  *Step 1.* The set of the harmful numbers is listable. With the function $T$ of [[logic.diagonal.universal]] a number $e$ is harmful if and only if there are $x$ and $t$ with $T(e,x,t)=1$. The set of all $(e,(x,t))$ with this property is decidable, and so it is listable by [[logic.diagonal.listable]]. Use part (b) of [[logic.procedures.together]].
+
+  *Step 2.* The set of the safe numbers is not listable. Let $\varphi_{r(x)}(y)$ be $0$ if $\varphi_x(x)$ is defined, and not defined otherwise, with a total computable $r$ from [[logic.diagonal.universal]]. Let $K$ be the set of all $x$ for which $\varphi_x(x)$ is defined. Then $r(x)$ is safe if and only if $x\notin K$. So $\mathbb N\setminus K$ is reducible to the set of the safe numbers. If this set were listable, then so would be $\mathbb N\setminus K$ by [[logic.procedures.reduction]], and it is not by [[logic.diagonal.halting-listable]]. This proves (a).
+
+  *Step 3.* A listable set $L$ of safe numbers misses infinitely many of them. Suppose that it misses only finitely many. The finite set of these is decidable by [[logic.procedures.exceptions]], and so it is listable. By [[logic.procedures.together]] its union with $L$ is listable too. This is the set of all safe numbers, which contradicts Step 2. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.scanner
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: It gives the clock T and builds a number into a program.
+- atom: logic.procedures.reduction
+  capability: apply
+  reason: A set that is reducible to a listable set is listable.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Decidable sets are listable.
+- atom: logic.procedures.exceptions
+  capability: apply
+  reason: Finite sets are decidable.
+- atom: logic.procedures.together
+  capability: apply
+  reason: Projections and unions of listable sets are listable.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: The complement of K is not listable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set of the harmful numbers is listable.
+  title: Harm can be confirmed
+- id: s2
+  output: The set of the safe numbers is not listable.
+  title: Safety cannot be confirmed
+- id: s3
+  output: A listable set $L$ of safe numbers misses infinitely many of them.
+  title: Infinitely many are missed
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/Scanner.lean
+  declaration: Arche.Lessons.Next.N13Procedures.Scanner.scanner
+  scope: 'Parts (a) and (b), by the steps of the prose: the clock and the projection of a decidable set of pairs,
+    the translation from the complement of K, and the union with the finite set of the missed numbers. That a finite
+    set is listable, which the prose uses without a reason, is taken from the certificate of logic.procedures.exceptions.proof.'

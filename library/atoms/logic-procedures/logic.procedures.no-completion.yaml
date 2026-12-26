@@ -1,0 +1,21 @@
+id: logic.procedures.no-completion
+kind: statement
+cluster: logic-procedures
+status: draft
+title: Some gaps cannot be filled
+gist: A program that sometimes gives no answer need not be a part of a program that always gives one.
+body: |-
+  (a) The partial function $\psi$ with $\psi(x)=\varphi_x(x)+1$, defined where $\varphi_x(x)$ is defined, is computable. No total computable function has the same values as $\psi$ wherever $\psi$ is defined.
+
+  (b) There is also such a partial function that has only the values $0$ and $1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know partial and total computable functions.
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Know the list of all computable partial functions.

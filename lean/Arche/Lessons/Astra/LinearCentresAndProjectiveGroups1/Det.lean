@@ -116,5 +116,89 @@ lemma delta_onto (hn : 1 ≤ n) : Function.Surjective (delta F n) := by
   obtain ⟨g,rfl⟩ := GeneralLinearGroup.det_surjective (n := Fin n) a
   exact ⟨piG F n g,rfl⟩
 
+lemma delta_kernel : (delta F n).ker = img F n := by
+  ext x
+  refine QuotientGroup.induction_on x ?_
+  intro g
+  change delta F n (piG F n g) = 1 ↔ piG F n g ∈ img F n
+  rw [delta_pi,QuotientGroup.eq_one_iff,image_criterion]
+  constructor
+  · rintro ⟨a,ha⟩
+    change a^n = GeneralLinearGroup.det g at ha
+    let z := GeneralLinearGroup.scalar (Fin n) a
+    have hz : z ∈ Z F n := by
+      rw [Z,GeneralLinearGroup.center_eq_range_scalar]
+      exact ⟨a,rfl⟩
+    have d : g*z⁻¹ ∈ (toGL : S F n →* G F n).range := by
+      rw [range_toGL_eq_ker_det,MonoidHom.mem_ker,map_mul,map_inv,
+        show GeneralLinearGroup.det z = a^n from scalar_det F n a,ha,mul_inv_cancel]
+    obtain ⟨s,hs⟩ := d
+    exact ⟨s,z,hz,by rw [hs,inv_mul_cancel_right]⟩
+  · rintro ⟨s,z,hz,rfl⟩
+    rw [Z,GeneralLinearGroup.center_eq_range_scalar] at hz
+    obtain ⟨a,rfl⟩ := hz
+    rw [map_mul,coeToGL_det,one_mul,scalar_det]
+    exact ⟨a,rfl⟩
+
+instance normal : (img F n).Normal := by
+  rw [←delta_kernel]
+  infer_instance
+
+def quotientIso (hn : 1 ≤ n) : (PGL F n ⧸ img F n) ≃* (Fˣ ⧸ nth F n) :=
+  (quotientMulEquivOfEq (delta_kernel F n).symm).trans
+    (quotientKerEquivOfSurjective (delta F n) (delta_onto F n hn))
+
+lemma whole (hn : 1 ≤ n) : img F n = ⊤ ↔ ∀ a : Fˣ, ∃ c : Fˣ, c^n = a := by
+  rw [←delta_kernel]
+  constructor
+  · intro eq a
+    obtain ⟨x,hx⟩ := delta_onto F n hn (QuotientGroup.mk a)
+    have mem : x ∈ (delta F n).ker := by rw [eq]; exact mem_top _
+    exact (QuotientGroup.eq_one_iff a).mp (hx.symm.trans (MonoidHom.mem_ker.mp mem))
+  · intro h
+    apply top_unique
+    intro x _
+    refine QuotientGroup.induction_on x ?_
+    intro g
+    change (QuotientGroup.mk (GeneralLinearGroup.det g) : Fˣ ⧸ nth F n) = 1
+    exact (QuotientGroup.eq_one_iff _).mpr (h _)
+
+lemma finiteLiteral [Finite F] :
+    specialCosets F n = imageCosets F n ↔ Nat.card F - 1 ∣ n := by
+  rw [literal,centers_equal,←Nat.gcd_eq_right_iff_dvd,←Nat.card_units,
+    ←(roots (G := Fˣ) n).2]
+  constructor
+  · intro h
+    have eq : (powMonoidHom n : Fˣ →* Fˣ).ker = ⊤ :=
+      top_unique (fun x _ => h x)
+    rw [eq,card_top]
+  · intro h a
+    have eq := Subgroup.eq_top_of_card_eq _ h
+    change a ∈ (powMonoidHom n : Fˣ →* Fˣ).ker
+    rw [eq]
+    exact mem_top _
+
+lemma finiteIndex [Finite F] (hn : 1 ≤ n) :
+    (img F n).index = n.gcd (Nat.card F - 1) := by
+  rw [Subgroup.index_eq_card,Nat.card_congr (quotientIso F n hn).toEquiv,
+    ←Subgroup.index_eq_card,Subgroup.index_range,(roots (G := Fˣ) n).2,Nat.card_units]
+
+theorem certificate (hn : 1 ≤ n) :
+    (res F n).ker = center (S F n) ∧
+    (∃ e : PSL F n ≃* img F n, ∀ s : S F n, (e (QuotientGroup.mk s)).val = piG F n (toGL s)) ∧
+    (∀ g : G F n, piG F n g ∈ img F n ↔ ∃ s : S F n, ∃ z ∈ Z F n, toGL s * z = g) ∧
+    (specialCosets F n = imageCosets F n ↔ SZ F n = Z F n) ∧
+    (SZ F n = Z F n ↔ ∀ a : Fˣ, a^n = 1) ∧
+    (SZ F n ≠ Z F n → Disjoint (specialCosets F n) (Set.range (coset F n (Z F n)))) ∧
+    (img F n).Normal ∧
+    (∃ e : (PGL F n ⧸ img F n) ≃* (Fˣ ⧸ nth F n), ∀ g : G F n,
+      e (QuotientGroup.mk (piG F n g)) = QuotientGroup.mk (GeneralLinearGroup.det g)) ∧
+    (img F n = ⊤ ↔ ∀ a : Fˣ, ∃ c : Fˣ, c^n = a) ∧
+    (Finite F → (specialCosets F n = imageCosets F n ↔ Nat.card F - 1 ∣ n) ∧
+      (img F n).index = n.gcd (Nat.card F - 1)) :=
+  ⟨kernel F n hn,⟨identify F n hn,identify_mk F n hn⟩,image_criterion F n,literal F n,
+    centers_equal F n,disjointCosets F n,normal F n,⟨quotientIso F n hn,fun _ => rfl⟩,
+    whole F n hn,fun _ => ⟨finiteLiteral F n,finiteIndex F n hn⟩⟩
+
 end
 end Arche.Lessons.Astra.LinearCentresAndProjectiveGroups1.Det

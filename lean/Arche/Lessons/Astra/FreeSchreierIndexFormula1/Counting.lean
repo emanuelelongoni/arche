@@ -103,6 +103,7 @@ lemma trans_count [Finite Ω] [Nonempty Ω] [Group.FG G] :
     rw [Nat.card_eq_fintype_card, Fintype.card_equiv (Fintype.equivOfCardEq h.symm)]
     exact congrArg Nat.factorial (h.symm.trans Nat.card_eq_fintype_card.symm)
   simp only [term, sum_const, card_univ, smul_eq_mul, ← Nat.card_eq_fintype_card]
+
 def inside (ρ : Act G Ω) (p : Ω → Prop) (h : ∀ g x, p (ρ g x) ↔ p x) :
     Act G {x // p x} where
   toFun g := (ρ g).subtypePerm (h g)
@@ -178,6 +179,7 @@ lemma card_act (n : ℕ) [Finite Ω] :
     Nat.card_fun, Nat.card_perm, Nat.card_fin]
 
 
+
 lemma decompose (n k : ℕ) :
     k.factorial ^ n * k =
       ∑ S : Finset (Fin k), Nat.card (Trans (F n) S) * ((k-S.card).factorial ^ n) := by
@@ -220,6 +222,65 @@ lemma total (n k : ℕ) :
         _ = k.choose (i+1) * (i+1).factorial * (k-(i+1)).factorial *
             ((k-(i+1)).factorial ^ n * N (n+1) (i+1)) := by ring
         _ = _ := by rw [Nat.choose_mul_factorial_mul_factorial le]
+
+
+def transitive (π : Fin n → Perm Ω) : Prop :=
+  ∀ x y : Ω, ∃ σ ∈ Subgroup.closure (Set.range π), σ x = y
+
+lemma unrestricted (π : Fin n → Perm Ω) (x : Ω) :
+    transitive π ↔ ∀ y, y ∈ orb (G := F n) (FreeGroup.lift π,x) := by
+  unfold transitive
+  rw [← FreeGroup.range_lift_eq_closure]
+  constructor
+  · intro h y
+    obtain ⟨_,⟨g,rfl⟩,hg⟩ := h x y
+    exact ⟨g,hg⟩
+  intro h y z
+  obtain ⟨g,hg⟩ := h y
+  obtain ⟨k,hk⟩ := h z
+  change FreeGroup.lift π g x = y at hg
+  change FreeGroup.lift π k x = z at hk
+  refine ⟨_,⟨k*g⁻¹,rfl⟩,?_⟩
+  rw [map_mul,map_inv,Perm.mul_apply,← hg, Perm.inv_apply_self,hk]
+
+lemma connected (n k : ℕ) :
+    Nat.card {π : Fin n → Perm (Fin (k+1)) // transitive π} = k.factorial * N n (k+1) := by
+  let e : {π : Fin n → Perm (Fin (k+1)) // transitive π} × Fin (k+1) ≃
+      Trans (F n) (Fin (k+1)) := {
+    toFun := fun p => ⟨(FreeGroup.lift p.1.val,p.2),(unrestricted _ _).mp p.1.property⟩
+    invFun := fun p => (⟨FreeGroup.lift.symm p.val.1,(unrestricted _ p.val.2).mpr
+      (by rw [Equiv.apply_symm_apply]; exact p.property)⟩,p.val.2)
+    left_inv := fun p => Prod.ext (Subtype.ext (Equiv.symm_apply_apply _ _)) rfl
+    right_inv := fun p => Subtype.ext (Prod.ext (Equiv.apply_symm_apply _ _) rfl) }
+  have h := Nat.card_congr e
+  rw [Nat.card_prod,Nat.card_fin,trans_count,Nat.card_fin,Nat.factorial_succ] at h
+  apply mul_right_cancel₀ (Nat.succ_ne_zero k)
+  exact h.trans (by unfold N; ring)
+
+lemma recurrence (n k : ℕ) :
+    N (n+1) (k+1) = (k+1) * (k+1).factorial ^ n -
+      ∑ i ∈ range k, (k-i).factorial ^ n * N (n+1) (i+1) := by
+  have t := total n (k+1)
+  rw [sum_range_succ] at t
+  simp only [Nat.succ_sub_succ_eq_sub, Nat.sub_self, Nat.factorial_zero, one_pow, one_mul] at t
+  omega
+
+lemma base (n : ℕ) : N (n+1) 1 = 1 := by simpa using recurrence n 0
+
+lemma two (n : ℕ) : N (n+1) 2 = 2^(n+1) - 1 := by
+  simpa [base, Nat.factorial, pow_succ', mul_comm] using recurrence n 1
+
+theorem certificate :
+    (∀ n k : ℕ, Nat.card {π : Fin n → Perm (Fin (k+1)) // transitive π} =
+      k.factorial * N n (k+1)) ∧
+    (∀ n : ℕ, N (n+1) 1 = 1 ∧ N (n+1) 2 = 2^(n+1) - 1 ∧
+      ∀ k : ℕ, N (n+1) (k+1) = (k+1) * (k+1).factorial ^ n -
+        ∑ i ∈ range k, (k-i).factorial ^ n * N (n+1) (i+1)) ∧
+    [1,2,3,4,5].map (N 2) = [1,3,13,71,461] ∧
+    [1,2,3,4].map (N 3) = [1,7,97,2143] := by
+  refine ⟨connected,fun n => ⟨base n,two n,recurrence n⟩,?_,?_⟩
+  · norm_num [List.map, recurrence, sum_range_succ, Nat.factorial]
+  · norm_num [List.map, recurrence, sum_range_succ, Nat.factorial]
 
 end
 

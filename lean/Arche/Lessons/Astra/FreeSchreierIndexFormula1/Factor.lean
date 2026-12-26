@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.FreeSchreierIndexFormula1.Index
 import Arche.Lessons.Astra.FreeSchreierIndexFormula1.Completion
 import Arche.Lessons.GroupProofs.FreeUniversal2.Hopfian
 
@@ -17,10 +18,10 @@ private lemma missing {I J : Type u} (f : I ↪ J) (i : I) (j : J) (hj : j ∉ S
   intro he
   let l := w.toWord.map fun p => (f p.1,p.2)
   have hl : IsReduced l :=
-    (List.isChain_map _).mpr ((isReduced_toWord (w := w)).imp fun _ _ hab h => hab (f.injective h))
+    (List.isChain_map _).mpr ((isReduced_toWord (x := w)).imp fun _ _ hab h => hab (f.injective h))
   have hr : IsReduced [(j,true),(f i,true),(j,false)] := by
     have hh : f i ≠ j := fun h => hj ⟨i,h⟩
-    simp [IsReduced,hh]
+    simp [FreeGroup.IsReduced,hh]
   have hmk : mk l = mk [(j,true),(f i,true),(j,false)] := by
     unfold l
     rw [← FreeGroup.map.mk, mk_toWord, he, ← mk_eq_inv_of]
@@ -48,7 +49,7 @@ theorem whole [N.Normal] (hne : N ≠ ⊥) (h : Factor N K) : N = K := by
     apply hne
     refine eq_bot_iff.mpr fun x hx => ?_
     have he : a.repr ⟨x,hx⟩ = 1 := by
-      rw [← mk_toWord (a.repr ⟨x,hx⟩)]
+      rw [← mk_toWord (x := a.repr ⟨x,hx⟩)]
       cases (a.repr ⟨x,hx⟩).toWord with
       | nil => rfl
       | cons p _ => exact isEmptyElim p.1
@@ -60,7 +61,7 @@ theorem whole [N.Normal] (hne : N ≠ ⊥) (h : Factor N K) : N = K := by
     let x := b j * b (f i) * (b j)⁻¹
     have hx : (x : FreeGroup X) ∈ N := by
       have ha : (b (f i) : FreeGroup X) ∈ N := (hf i) ▸ (a i).2
-      exact Subgroup.Normal.conj_mem inferInstance _ ha (b j)
+      exact Subgroup.Normal.conj_mem _ ha (b j)
     let y : N := ⟨x,hx⟩
     apply missing f i j hj (a.repr y)
     change ((FreeGroup.map f).comp a.repr.toMonoidHom) y = _
@@ -79,8 +80,25 @@ theorem whole [N.Normal] (hne : N ≠ ⊥) (h : Factor N K) : N = K := by
     rw [MulEquiv.apply_symm_apply, hw]
   exact (show (y : FreeGroup X) = x from congrArg Subtype.val he) ▸ y.2
 
-#check Subgroup.fg_iff
-#check Subgroup.fg_iff_group_fg
-#check FreeGroup.isReduced_toWord
-#check FreeGroupBasis.lift
-#check FreeGroupBasis.lift_apply
+private lemma finite_basis (h : N.FG) {I : Type u} (a : FreeGroupBasis I N) : Finite I := by
+  classical
+  have := (Group.fg_iff_subgroup_fg N).mpr h
+  have := finite_homs (G := N) (Equiv.Perm Bool)
+  have := Finite.of_injective _ (a.lift (H := Equiv.Perm Bool)).injective
+  refine Finite.of_injective (fun i j : I => if i = j then Equiv.swap true false else 1) ?_
+  intro i j e
+  by_contra hn
+  have he := DFunLike.congr_fun (congrFun e j) true
+  simp [hn] at he
+
+theorem certificate [N.Normal] (h : N.FG) (hne : N ≠ ⊥) : N.FiniteIndex ∧ Finite X := by
+  obtain ⟨K,hf,hi,_⟩ := exact_index h
+  have hn : N.FiniteIndex := (whole hne hf).symm ▸ hi
+  refine ⟨hn, ?_⟩
+  obtain ⟨I,⟨a⟩,_,hr⟩ := Index.byWords N
+  have := finite_basis h a
+  rcases finite_or_infinite X with hx | hx
+  · exact hx
+  · exact Finite.of_injective _ (hr hx).some.symm.injective
+
+end Arche.Lessons.Astra.FreeSchreierIndexFormula1.Factor

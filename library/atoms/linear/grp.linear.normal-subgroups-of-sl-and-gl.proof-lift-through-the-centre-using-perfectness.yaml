@@ -71,20 +71,19 @@ references:
 - tech.work-in-a-quotient
 annotations:
   uses_note:
-  - '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
-    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
-    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  - '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]], [[grp.linear.psl-inside-pgl]],
+    [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
-  - Direct. Only one proof of this theorem is given; the parenthesis after statement 1 points to a second
-    route for that statement.
+  - Direct. Only one proof of this theorem is given; the parenthesis after statement 1 points to a second route
+    for that statement.
 requires:
 - atom: grp.linear.psl-simple
   capability: apply
   reason: Use simplicity of the projective special linear group to control the image of each normal subgroup.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Lift and descend normal subgroups through the scalar quotient and interpret the finite counts in
-    the cyclic quotient.
+  reason: Lift and descend normal subgroups through the scalar quotient and interpret the finite counts in the cyclic
+    quotient.
 - atom: grp.linear.sl-perfect
   capability: apply
   reason: Recover the entire special linear group from its derived subgroup after adjoining central elements.
@@ -104,3 +103,8 @@ requires:
 - atom: grp.zoo.cn-subgroup-lattice
   capability: apply
   reason: Count subgroups of each cyclic quotient by its divisors.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearPslSimple1/Normal.lean
+  declaration: Arche.Lessons.Astra.LinearPslSimple1.Normal.classification
+  scope: All five parts for nonexceptional fields and ranks, including the three finite counts and both gcd criteria.
+    Normal.kinds proves part 3 even in the exceptions. Scalar commutators give a homomorphism annihilated by perfectness.

@@ -45,8 +45,8 @@ annotations:
   - '[[grp.products.product-universal-property]], [[grp.products.direct-product]], [[grp.products.normal-trivial-intersection-commute]],
     [[grp.extensions.split-iff-complement]].'
   packaging:
-  - Direct; a cycle of three implications, then the bijection and the splitting by the same argument as
-    in the kernel proof.
+  - Direct; a cycle of three implications, then the bijection and the splitting by the same argument as in the kernel
+    proof.
 requires:
 - atom: grp.extensions.extension
   capability: interpret
@@ -66,3 +66,8 @@ requires:
 - atom: grp.extensions.split-iff-complement
   capability: apply
   reason: Conclude splitting from the existence of the complement.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsSplitExtensions1/Retractions.lean
+  declaration: Arche.Lessons.Astra.ExtensionsSplitExtensions1.Retractions.byComponents
+  scope: All equivalences by the pair of retraction and quotient and the pullback of the second factor. Includes
+    the kernel bijection, splitting and the inversion counterexample.

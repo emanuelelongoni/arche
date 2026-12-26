@@ -1,0 +1,32 @@
+id: x.mod.glue.rules
+kind: problem
+cluster: mod-glue
+status: draft
+title: Which groups stand in the middle?
+gist: Find the middle groups for small cyclic groups, find all rules that give an element of order four, and count
+  classes.
+body: |-
+  (a) Find all extensions of $\mathbb Z/4$ by $\mathbb Z/2$ up to equivalence, and their middle groups. Do the same for $\mathbb Z/2$ by $\mathbb Z/4$.
+
+  (b) Add to $\mathbb Z$ an element $x$ with the rule $12x=a$. For which $a$ does the new group have an element of order $4$?
+
+  (c) How many classes of extensions of $\mathbb Z/4\oplus\mathbb Z/6$ by $\mathbb Z/2$ are there?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.glue.one-rule
+  capability: apply
+  reason: Rules and classes.
+- atom: mod.glue.as-many
+  capability: apply
+  reason: The number of classes.
+exercises:
+- atom: mod.glue.one-rule
+  capability: apply
+- atom: mod.glue.as-many
+  capability: apply
+cue: named
+difficulty:
+- length

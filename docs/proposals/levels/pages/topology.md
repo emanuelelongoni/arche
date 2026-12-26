@@ -407,7 +407,7 @@ Two things, and they are the same thing seen from two sides. What is known near 
    - *Needs* [What does it cost that every product of compact spaces is compact?](#compact): The space of all attempts is a product of finite sets.
    - *Needs* [How few colours keep neighbours apart?](combinatorics.md#graph-means): What it means to colour a graph.
    - *Leads to* [If finitely many demands can always be met, can all of them be met at once?](logic.md#compactness): A set of sentences has a model if every finite part has one. The colouring theorem follows from this too, and the space of all complete theories is compact.
-   - *Leads to* [What happens in infinite sets?](combinatorics.md#ramsey): From infinite sets back to finite ones, by the same kind of argument.
+   - *Leads to* [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey): From infinite sets back to finite ones, by the same kind of argument.
    - *Leads to* [How many ways are there to say how large a fraction is?](numbers.md#hasse): A polynomial with whole coefficients that has a zero modulo every power of a prime $p$ has a zero in the $p$-adic integers, because these form a compact space.
    - *Leads to* [How does one unsolvable question make others?](computation.md#no-procedure): That a finite set of tiles cannot tile the plane is seen on some square. But no procedure decides for every finite set of tiles whether it can.
    - *For the writer:* The wrong turn is to colour point after point, each time with a colour that is still allowed. An early choice can be wrong and show it only much later, and a good colouring of one finite set need not continue to a larger one. The smaller wrong turn is to forget compactness. Any finitely many of the wishes "larger than $n$" can be granted by a natural number, and all together cannot. The opening needs seven points and eleven segments, drawn as two pairs of triangles with a common corner. The proof that every finite set decides is the colouring theorem, and the finiteness of the number of colours is used at one place only, the compactness of the factors. The history has moved since 2018. In autumn 2026 a proof was announced that five colours are not enough either, so that only six and seven would remain, without a finite set that shows it. If this is confirmed, it suits the page better than the $1581$ points, because the theorem of the page says that such a finite set exists. Look up the state before writing and say only what is confirmed. Hall's theorem for finite sets is quoted from comb.order.hall in one sentence, that finitely many people with lists of candidates can all get different ones if any $m$ of them have at least $m$ candidates together. König's lemma, comb.ramsey.konig, is the case of a list and fits in the margin. That no procedure decides about tiles is quoted (Berger 1966). Picture, the seven points with their eleven segments, right beside the opening, and later a box of all colourings from which each edge cuts a piece. The problem x.top.finite.tiles closes the page.
@@ -1204,11 +1204,11 @@ Algebra from pieces.
 
 1. **Why has a boundary no boundary?** 6 atoms.
 2. **How are holes computed from two halves?** 4 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology)
 3. **What follows from the bare fact that a sphere cannot be shrunk to a point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How often does a map cover a sphere?](#degree)
 4. **Why does the count not depend on the triangles?** 4 atoms.
-   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
+   - *Needs, traced:* [Where does what is lost go?](algebra.md#exact) · [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
 
 <a id="euler"></a>
 
@@ -1409,7 +1409,7 @@ Three subjects of a master's course that begin with homology.
 ### Which holes in a cloud of points are real?
 
 1. **What does it mean that a hole lasts?** 2 atoms.
-   - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
+   - *Needs, traced:* [What do a loop in a network, a full turn and a missing logarithm have in common?](algebra.md#exact) · [Why has a boundary no boundary?](#homology) · [How far does elimination get if it may not divide?](rings.md#pid-modules)
    - *Missing, statement:* A filtered finite complex has, over a field, a homology that splits into intervals in one way. The structure theorem over a principal ideal domain, read as a bar code.
    - *Missing, statement:* The bar codes of two functions on a finite complex are no further apart than the functions. Stability makes the picture usable for data with errors.
 

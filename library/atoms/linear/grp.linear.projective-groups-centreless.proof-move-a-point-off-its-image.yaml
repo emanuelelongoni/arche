@@ -20,9 +20,11 @@ source:
   last: 291
 cited_uses:
 - atom: grp.linear.centre-of-gl
-  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of the transvection proof).'
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of the transvection
+    proof).'
 - atom: grp.linear.kernel-on-lines
-  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of the transvection proof).'
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of the transvection
+    proof).'
 proves: grp.linear.projective-groups-centreless
 scope_review: reconciled
 references:
@@ -43,11 +45,15 @@ requires:
   reason: Extend the two vectors from distinct lines to prescribe the linear map used in the contradiction.
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Place the map in the special linear group from its triangular matrix and invariance under change
-    of basis.
+  reason: Place the map in the special linear group from its triangular matrix and invariance under change of basis.
 - atom: grp.linear.centre-of-gl
   capability: apply
   reason: Identify scalar elements with the centres of their general and special linear groups.
 - atom: grp.linear.projective-groups
   capability: interpret
   reason: Use centrality in each quotient to make the commutators with special linear matrices scalar.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearCentresAndProjectiveGroups1/Lines.lean
+  declaration: Arche.Lessons.Astra.LinearCentresAndProjectiveGroups1.Lines.certificate
+  scope: The commutator implication by extending the moved pair and conjugating a shear, both quotient centres,
+    and triviality of both groups in degree one.

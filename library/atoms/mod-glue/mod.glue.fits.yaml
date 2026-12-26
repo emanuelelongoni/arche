@@ -1,0 +1,30 @@
+id: mod.glue.fits
+kind: statement
+cluster: mod-glue
+status: draft
+title: If the two sides fit at all, a shear does it
+gist: If the middle module of an extension is isomorphic to the direct sum in any way, and the maps involved are
+  finite in number or in dimension, then the extension splits.
+body: |-
+  Let $R$ be a ring with $1$ and $0\to A\to E\to C\to0$ an exact sequence of $R$-modules with $E\cong A\oplus C$. Let one of the following hold.
+
+  (a) $\operatorname{Hom}(C,A)$ and $\operatorname{Hom}(C,C)$ have finitely many elements.
+
+  (b) There is a field $k$ such that $R$ is a $k$-algebra, and $\operatorname{Hom}(C,A)$ and $\operatorname{Hom}(C,C)$ have finite dimension over $k$.
+
+  Then the sequence splits. In particular, if square matrices $A$ and $B$ over a field and a matrix $X$ are such that $\begin{pmatrix}A&X\\0&B\end{pmatrix}$ and $\begin{pmatrix}A&0\\0&B\end{pmatrix}$ are similar, then $X=AY-YB$ for some matrix $Y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.split
+  capability: read
+  reason: What it means to split.
+- atom: mod.exact.hom
+  capability: read
+  reason: Which end of a sequence survives.
+relations:
+- relation: contrasts-with
+  target: mod.exact.false-split
+  reason: Without a condition of finiteness the claim is false.

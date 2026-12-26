@@ -547,7 +547,7 @@ Free parameters, orders, valuations.
 
 1. **What is algebraic independence?** 7 atoms.
 2. **What do all algebraically closed fields have in common?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [Are two copies of an infinite set more than one?](logic.md#sizes) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is always larger?](logic.md#sizes) · [What is algebraic independence?](#transcendence) · [Why does a consistent theory have a model?](logic.md#truth)
+   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [Are two copies of an infinite set more than one?](logic.md#sizes) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is always larger?](logic.md#sizes) · [What is algebraic independence?](#transcendence)
 3. **Is every field between $k$ and $k(t)$ again a field of rational functions?** 2 atoms.
    - *Needs, traced:* [Can fractions help to factor an integer polynomial?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
 4. **What do derivations see?** 2 atoms.

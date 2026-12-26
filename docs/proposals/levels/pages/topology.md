@@ -768,7 +768,7 @@ When the families of maps that vary continuously, with any space of parameters, 
 1. **What is the Cantor space?** 5 atoms.
    - *Needs, traced:* [What does compactness mean for a distance?](#compact)
 2. **What are the interval, the line and the rationals?** 4 atoms.
-   - *Needs, traced:* [How does one go back and forth?](logic.md#categorical) · [What is the Cantor space?](#recognise) · [Has a square more points than its side?](logic.md#sizes)
+   - *Needs, traced:* [What is the Cantor space?](#recognise) · [Has a square more points than its side?](logic.md#sizes) · [Can a few axioms answer every question?](logic.md#truth)
 3. **How strange can a continuum be?** *(tangent)* 5 atoms.
    - *Needs, traced:* [Is a space nothing but its pieces side by side?](#connected)
 

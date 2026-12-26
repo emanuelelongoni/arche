@@ -61,7 +61,7 @@ theorem cover (p : Fin n → Plane K) (hp : n ≤ 3 ∨ n = 4 ∧ ¬Different p)
     apply hn
     refine ⟨fun i e => hz (mem_image.mpr ⟨i, mem_univ _, lineZero.mpr e⟩), ?_⟩
     have hc : s.card = (univ : Finset (Fin n)).card := by simp; omega
-    exact Set.injOn_univ.mp (card_image_iff.mp hc)
+    exact fun i j he => (card_image_iff.mp hc) (mem_univ i) (mem_univ j) he
   obtain ⟨u, hsu, hut, hu⟩ := exists_subsuperset_card_eq
     (subset_union_left (s₂ := t)) hb (ht.ge.trans (card_le_card subset_union_right))
   have rep (L : u) : ∃ v : Plane K, v ≠ 0 ∧ line v = L.val := by
@@ -142,13 +142,13 @@ theorem bijection (K : Type*) [Field K] : Function.Bijective (classify K) := by
 theorem countFour (K : Type*) [Field K] [Finite K] :
     Nat.card (Classes K 4) = Nat.card K + 49 := by
   classical
-  letI := Fintype.ofFinite K
+  let := Fintype.ofFinite K
   have hp : Nat.card (Parameter K) = Nat.card K - 2 := by
     have ht : Parameter K = {x : K // x ∉ ({0,1} : Finset K)} := by
       unfold Parameter
       simp
     rw [ht, Nat.card_eq_fintype_card, Fintype.card_subtype_compl, Nat.card_eq_fintype_card]
-    simp
+    rw [Fintype.card_coe, Finset.card_pair zero_ne_one]
   rw [Nat.card_congr (Equiv.ofBijective _ (bijection K)).symm, Nat.card_sum, counts.2, hp]
   have := Finite.one_lt_card (α := K)
   omega

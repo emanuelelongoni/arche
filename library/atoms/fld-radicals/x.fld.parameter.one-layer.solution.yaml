@@ -14,13 +14,13 @@ body: |-
 
   *Step 1.* The roots move as in (a). By [[fld.parameter.star]] $\alpha$ exchanges $0$ and $\sqrt3$ and brings $-\sqrt3$ back, and $\beta$ exchanges $0$ and $-\sqrt3$ and brings $\sqrt3$ back. Backwards they do the same. So on the four pieces of $\gamma$ the root $0$ goes to $\sqrt3$, stays, goes to $0$ and then to $-\sqrt3$. The root $-\sqrt3$ comes back, goes to $0$, to $\sqrt3$, and comes back. The root $\sqrt3$ goes to $0$, to $-\sqrt3$, comes back, and goes to $0$.
 
-  *Step 2.* The value in (b) comes back. As $g$ has no zeros, an $m$th root of $g$ can be followed along a path in exactly one way [[top.coverings.homotopy-lifting]]. Along $\alpha$ the value $\rho_0$ goes to another $m$th root of $g(0)$, say to $\omega_\alpha\rho_0$ with $\omega_\alpha^m=1$. If $\omega^m=1$, then $\omega\rho_0$ goes to $\omega\omega_\alpha\rho_0$, because one may multiply the whole path by $\omega$. In the same way $\beta$ multiplies each value by a number $\omega_\beta$. Backwards the two loops divide by $\omega_\alpha$ and by $\omega_\beta$. So along $\gamma$ the value is multiplied by $\omega_\alpha\omega_\beta\omega_\alpha^{-1}\omega_\beta^{-1}=1$.
+  *Step 2.* The value in (b) comes back. As $g$ has no zeros, an $m$th root of $g$ can be followed along a path in exactly one way [[top.coverings.homotopy-lifting]]. Along $\alpha$ the value $\rho_0$ goes to an $m$th root of $g(0)$, perhaps the same one, say to $\omega_\alpha\rho_0$ with $\omega_\alpha^m=1$. If $\omega^m=1$, then $\omega\rho_0$ goes to $\omega\omega_\alpha\rho_0$, because one may multiply the whole path by $\omega$. In the same way $\beta$ multiplies each value by a number $\omega_\beta$. Backwards the two loops divide by $\omega_\alpha$ and by $\omega_\beta$. So along $\gamma$ the value is multiplied by $\omega_\alpha\omega_\beta\omega_\alpha^{-1}\omega_\beta^{-1}=1$.
 
   *Step 3.* Part (c) holds. The function $t^2-4$ has no zeros in $B$, so by (b) the square root $\rho$ comes back. Let $v=\frac12(-t+\rho)$ along $\gamma$. It is not $0$, since $v\cdot\frac12(-t-\rho)=1$. So $u$ with $u^3=v$ can be followed, and $u\ne0$. The number $x=u+\frac1u$ moves without a jump, and it is a root of $f_t$ at each moment [[fld.parameter.layers]]. So at the end it is another root than at the beginning, by the first step. If $u$ came back, $x$ would come back. So $u$ does not come back. $\blacksquare$
 
   *Remarks*
 
-  So the cube root notices $\gamma$, because the function under it is not a function of $t$ alone. The same argument shows that no formula with one layer of root signs gives a root of $f_t$ for all $t$ in $B$, if the functions under the root signs have no zeros.
+  So the cube root notices $\gamma$. This does not contradict (b), because the function under it is not a function of $t$ alone. Along $\alpha$ the square root changes its sign, and $v$ does not come back but becomes $\frac1v$. The same argument shows that no formula with one layer of root signs gives a root of $f_t$ for all $t$ in $B$, if the functions under the root signs have no zeros.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -56,3 +56,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/OneLayer.lean
+  declaration: Arche.Lessons.Next.N3Radicals.OneLayer.main
+  scope: 'All three parts, for the explicit loops of fld.parameter.star (segment, small circle of radius ε round
+    2 or -2, segment back) and every small ε. (a) says where each root goes and that it goes nowhere else. (b) holds
+    for every g continuous without zeros on B and every m >= 1: the root function along the loop exists, is unique,
+    and every such function comes back. (c) holds for all first values of the square root and of u, with existence
+    and uniqueness of both; u + 1/u is a root of f_t all along. The steps are those of the prose; the four factors
+    in (b) are taken from the lemma lift_comm in the certificate of fld.parameter.no-formula, and the calculation
+    for u + 1/u from that of fld.parameter.layers. The remarks (no formula with one layer) are not formalised here.'

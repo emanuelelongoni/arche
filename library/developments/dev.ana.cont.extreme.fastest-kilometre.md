@@ -81,7 +81,7 @@ The theorem speaks of a continuous function on an interval that is bounded and h
 - *Not bounded:* $f(x) = x$ on the whole line.
 - *Not continuous:* $f(x) = x$ for $0 \le x < 1$, and $f(1) = 0$.
 
-In each case there are better and better points. In the first they converge to a point that is missing. In the second they run away, and no selection of them converges. In the third they converge to $1$, but the values do not converge to $f(1)$.
+In each case choose points whose values come as close as one likes to the least upper bound, or grow beyond every bound if there is none. In the first example they converge to a point that is missing. In the second they run away, and no selection of them converges. In the third they converge to $1$, but the values do not converge to $f(1)$.
 :::
 
 ::drills best
@@ -116,7 +116,7 @@ And on $[a, b]$, with its ends? Here is a first attempt at a proof.
 :::pause
 What is wrong with it?
 +++
-There are infinitely many points, and infinitely many positive numbers need not have a smallest one. As with $\frac1x$, they may come as close to $0$ as they like. Then no positive number is below all of them.
+If $a < b$, there are infinitely many points, and infinitely many positive numbers need not have a smallest one. As with $\frac1x$, they may come as close to $0$ as they like. Then no positive number is below all of them.
 :::
 
 But *finitely many* positive numbers do have a smallest one. So can we do with finitely many points? Around each $x$ there is the open interval from $x - \delta_x$ to $x + \delta_x$. Together they cover $[a, b]$. And we know that [finitely many of them already cover it][^cover]. This is where the closed interval enters.
@@ -154,7 +154,7 @@ For each $y$ in $[a, b]$ let $U_y$ be the set of all $x$ in $[a, b]$ with $f(x) 
 
 ::proofs four-proofs
 
-The selection follows better and better points, and it is the way in which one looks for a best curve or a state of least energy. The covering does not look for a point. From a bound or a tolerance [near each point][^local] it makes one for all points. And it speaks only of open sets, so for the first theorem [not even a distance is needed][^compact].
+The selection follows points whose values converge to the bound, and it is the way in which one looks for a best curve or a state of least energy. The covering does not look for a point. From a bound or a tolerance [near each point][^local] it makes one for all points. And it speaks only of open sets, so for the first theorem [not even a distance is needed][^compact].
 
 [^local]: For the tolerance we had to halve the intervals first. A bound is easier: if a function is bounded near each point of $[a, b]$, it is bounded on $[a, b]$. Finitely many bounds have a largest one.
 
@@ -187,7 +187,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - First ask whether there is a best one. Then look for it.
 - Choose points whose values converge to the least upper bound, or to the greatest lower bound, and select some that converge. The limit is a best one, if it is still allowed and the function is continuous there.
-- When there is no best one, look where the better ones go: to a missing point, away without end, or to a point where the function is not continuous.
+- When there is no best one, look where the points go whose values come close to the bound: to a missing point, away without end, or to a point where the function is not continuous.
 - If finitely many neighbourhoods are enough, bounds near each point give one bound for all: take the largest. For a tolerance, halve the neighbourhoods first, and take the smallest.
 - *For every point there is a $\delta$* is less than *there is a $\delta$ for every point*.
 :::
@@ -206,7 +206,7 @@ $$4 + (x + 1)^2 - x^2 = 5 + 2x$$
 minutes.
 These numbers are larger than $5$ and come as close to $5$ as one likes when $x$ goes to $0$. So the greatest lower bound is $5$, and no kilometre takes $5$ minutes.
 
-Better and better kilometres begin at points $x_n$ that converge to $0$. This is a point of the interval. But the times converge to $5$, and the time at $0$ is $6$. The function is not continuous there.
+Now take kilometres whose times converge to $5$. Then their beginnings $x_n$ converge to $0$, for a time $5 + 2x_n$ is close to $5$ only if $x_n$ is close to $0$. The place $0$ is a point of the interval. But the time there is $6$, and not $5$. The function is not continuous there.
 :::
 
 :::write valley proof | A lowest point of the whole line

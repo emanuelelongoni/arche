@@ -7,19 +7,21 @@ noncomputable section
 variable {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
 def part (f : End ℂ V) (z : ℂ) : End ℂ (f.maxGenEigenspace z) :=
-  (f - z • 1).restrict (mapsTo_genEigenspace_of_comm (Algebra.mul_sub_algebraMap_commutes f z) z ⊤)
+  (f - z • 1).restrict (by exact mapsTo_genEigenspace_of_comm (Algebra.mul_sub_algebraMap_commutes f z) z ⊤)
 
+omit [FiniteDimensional ℂ V] in
 lemma nullity (f : End ℂ V) (z : ℂ) (k : ℕ) :
     finrank ℂ (ker (part f z ^ k)) = finrank ℂ (ker ((f - z • 1) ^ k)) := by
   let S := f.maxGenEigenspace z
   have h : ker ((f - z • 1) ^ k) ≤ S := fun _ hx => mem_genEigenspace_top.mpr ⟨k, hx⟩
   unfold part
-  rw [pow_restrict, ker_restrict]
+  erw [Module.End.pow_restrict, ker_restrict]
   have e := (Submodule.equivMapOfInjective S.subtype S.subtype_injective
     ((ker ((f - z • 1) ^ k)).comap S.subtype)).finrank_eq
-  rw [Submodule.map_comap_eq, Submodule.range_subtype, inf_eq_left.mpr h] at e
+  rw [Submodule.map_comap_eq, Submodule.range_subtype, inf_eq_right.mpr h] at e
   exact e
 
+set_option maxHeartbeats 1000000
 open DirectSum in
 theorem criterion (f g : End ℂ V) :
     (∃ e : V ≃ₗ[ℂ] V, e.conj f = g) ↔
@@ -32,7 +34,9 @@ theorem criterion (f g : End ℂ V) :
     have hc : e.conj (f - z • 1) = e.conj f - z • 1 := by ext; simp
     have he := e.finrank_ker_conj ((f - z • 1) ^ k)
     rw [LinearEquiv.conj_pow, hc] at he
-    exact Nat.add_right_cancel (he ▸ (rn ((f - z • 1) ^ k)).trans (rn ((e.conj f - z • 1) ^ k)).symm)
+    have a := rn ((e.conj f - z • 1) ^ k)
+    rw [he] at a
+    exact Nat.add_right_cancel ((rn ((f - z • 1) ^ k)).trans a.symm)
   intro h
   have localEq (z : ℂ) : ∃ e : f.maxGenEigenspace z ≃ₗ[ℂ] g.maxGenEigenspace z,
       e.conj (part f z) = part g z := by
@@ -67,12 +71,20 @@ theorem criterion (f g : End ℂ V) :
     rw [a] at b
     change e (f x - z • x) = g (u z y) - z • (u z y : V) at b
     rw [map_sub, map_smul, ← agree z y] at b
-    exact mem_ker.mpr (sub_eq_zero.mpr (sub_right_injective _ b))
+    exact mem_ker.mpr (sub_eq_zero.mpr (sub_left_inj.mp b))
   refine ⟨e, ?_⟩
   apply LinearMap.ext
   intro x
-  have a := sub_eq_zero.mp (mem_ker.mp (top (Submodule.mem_top (R := ℂ) (e.symm x))))
+  have a := sub_eq_zero.mp (mem_ker.mp (top (show e.symm x ∈ (⊤ : Submodule ℂ V) from Submodule.mem_top)))
   simpa using a
+
+theorem matrices {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) :
+    (∃ e : (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ), e.conj A.toLin' = B.toLin') ↔
+      ∀ (z : ℂ) (k : ℕ), ((A - z • 1) ^ k).rank = ((B - z • 1) ^ k).rank := by
+  rw [criterion]
+  have r (M : Matrix (Fin n) (Fin n) ℂ) : M.rank = finrank ℂ (range M.toLin') := by
+    rw [M.rank_eq_finrank_range_toLin (Pi.basisFun ℂ _) (Pi.basisFun ℂ _), Matrix.toLin_eq_toLin']
+  simp only [r, Matrix.toLin'_pow, map_sub, map_smul, Matrix.toLin'_one]
 
 end
 end Arche.Lessons.Astra.TreatisesNew.Planes

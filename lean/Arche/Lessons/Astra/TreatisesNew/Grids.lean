@@ -90,7 +90,7 @@ theorem reciprocity (p : ℕ) (hp : p.Prime) (h₂ : p ≠ 2) (h₅ : p ≠ 5) :
   have ho := hp.eq_two_or_odd.resolve_left h₂
   have lt := Nat.mod_lt p (by decide : 0 < 5)
   rw [ho]
-  by_cases e₄ : p % 4 = 1 <;> simp only [e₄, if_true, if_false, Nat.one_ne_zero] <;>
+  by_cases e₄ : p % 4 = 1 <;> simp only [e₄, ite_true, ite_false, Nat.one_ne_zero] <;>
     interval_cases e : p % 5 <;> norm_num <;> omega
 
 section Shortest
@@ -196,7 +196,7 @@ private lemma shape (J : Ideal A) (h k t : ℤ) (hp : 0 < h) (hk : 0 < k)
   · apply (mul_dvd_mul_iff_left hp.ne').mp
     apply hr
     convert J.mul_mem_left (⟨t+b,-1⟩ : A) hz using 1
-    ext <;> simp <;> ring
+    ext <;> simp [pow_two] <;> ring
   · let K : Ideal A := span {(h : A)} * span {(k : A), (⟨t,1⟩ : A)}
     have G : K = span {((h*k : ℤ) : A), (⟨h*t,h⟩ : A)} := by
       unfold K
@@ -204,7 +204,7 @@ private lemma shape (J : Ideal A) (h k t : ℤ) (hp : 0 < h) (hk : 0 < k)
       congr 1
       have e : (h : A) * (⟨t,1⟩ : A) = (⟨h*t,h⟩ : A) := by ext <;> simp
       ext x
-      simp [Set.mem_mul, e, eq_comm, Int.cast_mul]
+      simp [e, Int.cast_mul]
     change J = K
     rw [G]
     apply le_antisymm
@@ -228,13 +228,14 @@ private lemma reduceIdeal (I : Ideal A) (hI : I ≠ ⊥) (hd : 0 < -(4*a+b^2)) :
     ∃ (α : A) (k t : ℤ), α ≠ 0 ∧ 0 < k ∧ -k ≤ 2*t ∧ 2*t < k ∧
       k^2 ≤ t^2+b*t-a ∧ k ∣ t^2+b*t-a ∧
       span {(k : A)} * I = span {α} * span {(k : A), (⟨t,1⟩ : A)} := by
-  letI : NoZeroDivisors A where
-    eq_zero_or_eq_zero_of_mul_eq_zero {x y} he := by
-      by_contra! h
-      have hh := mul_pos (normPos hd x h.1) (normPos hd y h.2)
-      rw [← map_mul, he, QuadraticAlgebra.norm_zero] at hh
-      exact lt_irrefl _ hh
-  letI : IsDomain A := NoZeroDivisors.to_isDomain _
+  let : NoZeroDivisors A := by
+    constructor
+    intro x y he
+    by_contra! h
+    have hh := mul_pos (normPos hd x h.1) (normPos hd y h.2)
+    rw [← map_mul, he, QuadraticAlgebra.norm_zero] at hh
+    exact lt_irrefl _ hh
+  let : IsDomain A := NoZeroDivisors.to_isDomain _
   obtain ⟨α,hα,hp,hmin⟩ := shortest I hI hd
   have hn : α ≠ 0 := by intro e; rw [e,QuadraticAlgebra.norm_zero] at hp; omega
   let J := span {star α} * I
@@ -255,6 +256,9 @@ private lemma reduceIdeal (I : Ideal A) (hI : I ≠ ⊥) (hd : 0 < -(4*a+b^2)) :
   rw [h3]
   ac_rfl
 
+private lemma spanOne (z : A) : span {(1:A), z} = ⊤ :=
+  (Ideal.eq_top_iff_one _).mpr (Ideal.subset_span (by simp))
+
 end Shortest
 
 /-- Clearing the factor 1/2 gives an equality of integral ideals. -/
@@ -262,14 +266,18 @@ theorem twoShapes (I : Ideal R) (hI : I ≠ ⊥) :
     ∃ α : R, α ≠ 0 ∧ (I = span {α} ∨ span {2} * I = span {α} * P) := by
   obtain ⟨α,k,t,hn,hk,hl,hr,hN,hd,he⟩ := reduceIdeal I hI (by decide)
   refine ⟨α,hn,?_⟩
-  have bound : k ≤ 2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hr.le)
-    (show 0 ≤ k+2*t by omega)]
+  have bound : k ≤ 2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hr.le)
+      (show 0 ≤ k+2*t by omega)]
   interval_cases k
   · left
-    simpa using he
+    simpa [spanOne] using he
   · right
     have e : t = -1 := by
-      interval_cases t <;> first | rfl | norm_num at hd
+      have caseT : t = -1 ∨ t = 0 := by omega
+      rcases caseT with e|e
+      · exact e
+      · norm_num [e] at hd
     subst t
     have pair : span {(2:R), (⟨-1,1⟩ : R)} = P := by
       rw [← Ideal.span_pair_add_left, show (⟨-1,1⟩ : R) + 2 = 1+s by decide]
@@ -277,18 +285,22 @@ theorem twoShapes (I : Ideal R) (hI : I ≠ ⊥) :
     norm_num only [Int.cast_ofNat] at he
     rwa [pair] at he
 
+set_option maxHeartbeats 1000000 in
 /-- The order ℤ[ω], ω² = ω − 41, is the grid with ω = (1 + √−163)/2.
 All nonzero ideals are principal, so there is only one ideal class. -/
 theorem oneShape (I : Ideal (QuadraticAlgebra ℤ (-41) 1)) (hI : I ≠ ⊥) :
     ∃ α, α ≠ 0 ∧ I = span {α} := by
   obtain ⟨α,k,t,hn,hk,hl,hr,hN,hd,he⟩ := reduceIdeal I hI (by decide)
-  have bound : k ≤ 7 := by nlinarith [mul_nonneg (sub_nonneg.mpr hr.le)
-    (show 0 ≤ k+2*t by omega)]
+  have bound : k ≤ 7 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hr.le)
+      (show 0 ≤ k+2*t by omega)]
   have ek : k = 1 := by
     by_contra h
     have lo : 2 ≤ k := by omega
+    have high : t ≤ 3 := by omega
+    have low : -3 ≤ t := by omega
     interval_cases k <;> interval_cases t <;> norm_num at hd
   subst k
-  exact ⟨α,hn,by simpa using he⟩
+  exact ⟨α,hn,by simpa [spanOne] using he⟩
 
 end Arche.Lessons.Astra.TreatisesNew.Grids

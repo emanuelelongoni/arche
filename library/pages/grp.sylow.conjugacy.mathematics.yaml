@@ -1,0 +1,121 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: mirrors
+  place: the opening and the first table
+  claim: A regular polygon with n ≥ 3 corners has 2n symmetries, n of them reflections. If n is odd, any two of the reflections
+    are conjugate, even by a turn. If n is even, they form exactly two classes, those whose mirror goes through two corners
+    and those whose mirror goes through no corner.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.mirrors
+    scope: To be written.
+- id: crosses
+  place: the opening and the figure crosses
+  claim: The Sylow 2-subgroups of the group of symmetries of the regular hexagon are three. Each consists of e, the half
+    turn and the reflections in two mirrors at right angles, one through two corners and one through the middles of two
+    sides. The turn by 60° carries each of the three to another one, and any of them to any other by its powers.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.crosses
+    scope: To be written.
+- id: conjugate-reflection
+  place: The mirrors of a polygon
+  claim: If s is a reflection of the plane and g an isometry, gsg⁻¹ is the reflection whose mirror is the image under g
+    of the mirror of s.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.conjugate_reflection
+    scope: To be written.
+- id: two-by-two
+  place: What it means to be conjugate
+  claim: For a prime p the group of invertible 2 × 2 matrices over F_p has a Sylow p-subgroup with p elements. For each
+    line L through 0 the matrices with determinant 1 that fix each vector of L form a Sylow p-subgroup, every Sylow p-subgroup
+    is of this form for exactly one L, and for the line of the first basis vector it consists of the matrices with rows
+    (1, x) and (0, 1).
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.two_by_two
+    scope: To be written.
+- id: p-things
+  place: the second table
+  claim: The Sylow p-subgroups of the group of permutations of p things are the sets of powers of a cycle of length p.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.p_things
+    scope: To be written.
+- id: show-it-for-one
+  place: How one uses it
+  claim: If one Sylow p-subgroup of a finite group is cyclic, commutative or contained in a normal subgroup K, then all
+    are. A Sylow p-subgroup is normal exactly when it is the only one.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.show_it_for_one
+    scope: To be written.
+- id: correct
+  place: How one uses it, Correct it
+  claim: If K is a normal subgroup of a finite group G and S a Sylow p-subgroup of K, each g in G is kh with k in K and
+    hSh⁻¹ = S.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.correct
+    scope: To be written.
+- id: fixed-coset
+  place: the claim in the first proof
+  claim: 'For subgroups S and T of a group G and g in G: tgS = gS for all t in T exactly when T ⊆ gSg⁻¹.'
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.fixed_coset
+    scope: To be written.
+- id: moving-the-conjugates
+  place: the second proof
+  claim: Let S and T be Sylow p-subgroups of a finite group and X the set of conjugates of S. Under conjugation by S only
+    S is fixed in X, so |X| ≡ 1 modulo p, and under conjugation by T some R in X is fixed, and R = T for each such R.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.moving_the_conjugates
+    scope: To be written.
+- id: hexagon-cosets
+  place: the figure fixedcoset
+  claim: In the group of symmetries of the regular hexagon let S and T be two different Sylow 2-subgroups. Then T fixes
+    exactly one of the three left cosets of S, which is not S, and exchanges the other two.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.hexagon_cosets
+    scope: To be written.
+- id: every-p-subgroup
+  place: the comparison table and From memory
+  claim: If S is a Sylow p-subgroup of a finite group G and T a subgroup with p^k elements, then T ⊆ gSg⁻¹ for some g in
+    G.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.every_p_subgroup
+    scope: To be written.
+- id: infinite-row
+  place: Where it stops
+  claim: Let G consist of the maps x ↦ x + c and x ↦ c − x on the integers. Each {e, x ↦ c − x} is a subgroup that lies
+    in no larger subgroup in which the order of every element is a power of 2. The subgroups for c and for c′ are conjugate
+    in G exactly when c − c′ is even. The product of two different reflections has infinite order.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.infinite_row
+    scope: To be written.
+- id: twice-odd
+  place: the problem
+  claim: In a group with 2m elements, m odd, any two elements of order 2 are conjugate, and their number divides m. For
+    the symmetries of a regular polygon with an odd number of corners only e and t commute with a reflection t.
+  lean:
+    status: open
+    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
+    declaration: Arche.Drills.Claims.SylowConjugacy.twice_odd
+    scope: To be written.

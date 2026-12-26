@@ -1,0 +1,25 @@
+id: x.ana.length.simplex
+kind: problem
+cluster: ana-length
+status: draft
+title: The volume of a simplex
+gist: Find the volume of the convex hull of a corner and its neighbours without an integral.
+body: |-
+  (a) Let $D\subseteq\mathbb R^n$, $n\ge1$, be the set of all $x$ with $0\le x_1\le x_2\le\cdots\le x_n\le1$. Find $\lambda(D)$ without calculating an integral.
+
+  (b) Let $v_0,v_1,\ldots,v_n\in\mathbb R^n$. Find the volume of the set of all $t_0v_0+\cdots+t_nv_n$ with $t_i\ge0$ and $t_0+\cdots+t_n=1$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.linear
+  capability: read
+  reason: Know how a matrix changes volumes.
+exercises:
+- atom: ana.lebesgue.linear
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

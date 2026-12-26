@@ -1,0 +1,25 @@
+id: ana.length.extension
+kind: statement
+cluster: ana-length
+status: draft
+title: A measure is known from an algebra of simple sets
+gist: Whoever can measure simple sets without contradiction can measure all sets that arise from them.
+body: |-
+  Let $X$ be a set and $\mathcal A_0$ an *algebra* of subsets of $X$: it contains $X$ and is closed under complements and unions of two sets. Let $\mu_0:\mathcal A_0\to[0,\infty]$ satisfy $\mu_0(\varnothing)=0$ and
+  $$\mu_0(A_1\cup A_2\cup\cdots)=\mu_0(A_1)+\mu_0(A_2)+\cdots$$
+  for all sequences of disjoint sets in $\mathcal A_0$ whose union is also in $\mathcal A_0$. Let $\sigma(\mathcal A_0)$ be the smallest set of subsets that contains $\mathcal A_0$ and is closed under complements and countable unions.
+
+  (a) There is a measure $\mu$ on $\sigma(\mathcal A_0)$ with $\mu(A)=\mu_0(A)$ for all $A\in\mathcal A_0$.
+
+  (b) If $X$ is the union of a sequence of sets $X_n\in\mathcal A_0$ with $\mu_0(X_n)<\infty$, there is only one.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know what a measure is.
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know what an outer measure is.

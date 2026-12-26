@@ -1,0 +1,23 @@
+id: comb.disorder.nested
+kind: statement
+cluster: comb-disorder
+status: draft
+title: A plan inside a plan
+gist: If each person of one plan is replaced by a copy of a second plan, the numbers of people multiply, and a group
+  of one kind is at most as large as the product of the two bounds.
+body: |-
+  Let $m,n,a,b\ge1$. Suppose that the pairs of $m$ points can be coloured red and blue such that no $a+1$ points have only pairs of one colour, and the pairs of $n$ points such that no $b+1$ points have only pairs of one colour. Then the pairs of $mn$ points can be coloured such that no $ab+1$ points have only pairs of one colour.
+
+  In particular $289$ people can avoid ten friends and ten strangers, and $4913$ people can avoid $28$ of each kind.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.graphs
+  capability: compare
+  reason: It gives a number of people for which no plan can avoid such groups.
+relations:
+- relation: contrasts-with
+  target: comb.disorder.false-tables
+  reason: Tables of friends are the simplest nested plan, and with better plans inside more people can come.

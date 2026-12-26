@@ -1,0 +1,36 @@
+id: x.geo.table.rational.solution
+kind: solution
+cluster: geo-table
+status: draft
+title: The second point on a line
+gist: A line with a rational slope through a rational point has a rational second point.
+body: |-
+  *The answer*
+
+  The points are $(-4,0)$ and, for each rational $t$,
+  $$\left(\frac{4(9-16t^2)}{9+16t^2},\ \frac{72t}{9+16t^2}\right).$$
+  The slope $t=\frac14$ gives $\left(\frac{16}5,\frac95\right)$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. A rational point $(x,y)\ne(-4,0)$ of the ellipse has $x\ne-4$, so it lies on the line $y=t(x+4)$ with the rational number $t=\frac y{x+4}$. Conversely insert $y=t(x+4)$ into the equation and use $\frac{x^2}{16}-1=\frac{(x-4)(x+4)}{16}$. After division by $x+4\ne0$ we get $\frac{x-4}{16}+\frac{t^2(x+4)}9=0$. This linear equation has the solution $x=\frac{4(9-16t^2)}{9+16t^2}$, and then $x+4=\frac{72}{9+16t^2}$ and $y=\frac{72t}{9+16t^2}$. For $t=\frac14$ the denominator is $10$, and the point is $\left(\frac{32}{10},\frac{18}{10}\right)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.table.rational
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: The second point
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/Rational.lean
+  declaration: Arche.Lessons.Next.N10Table.Rational.rational
+  scope: 'The whole answer over the rational numbers, along the argument: the points are (-4, 0) and those of the
+    formula, the point for t is the only further point on the line with the slope t, and t = 1/4 is the only slope
+    that gives (16/5, 9/5).'

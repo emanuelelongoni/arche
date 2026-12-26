@@ -1,0 +1,16 @@
+id: ana.length.false-finite-covers
+kind: refuted-claim
+cluster: ana-length
+status: draft
+title: Finitely many intervals are enough to define a length
+gist: One might measure a bounded set by covering it with finitely many intervals as cheaply as possible.
+body: For a bounded set $A\subseteq\mathbb R$ let $c(A)$ be the greatest lower bound of the total lengths of finitely many
+  intervals that cover $A$. Then $c(A\cup B)=c(A)+c(B)$ for all disjoint bounded sets $A$ and $B$.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Compare with covers by sequences of intervals.

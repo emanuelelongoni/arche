@@ -1,0 +1,31 @@
+id: x.mod.grid.count-modulo
+kind: problem
+cluster: mod-grid
+status: draft
+title: Count the solutions modulo N
+gist: Count the solutions of a homogeneous system modulo N with the diagonal form of its matrix.
+body: |-
+  Let $A$ be an $m\times n$ matrix of integers, and let $a_1,\dots,a_r$ be the nonzero entries of its diagonal form, each a divisor of the next.
+
+  (a) Let $N\ge1$. How many $x\in(\mathbb Z/N)^n$ satisfy $Ax=0$?
+
+  (b) How many are there for the matrix $\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}$ and $N=1,\dots,8$?
+
+  (c) Let $b\in\mathbb Z^m$. Let $Ax=b$ have a rational solution, and let $A\ne0$. Show that there is an integer solution if there is one modulo $a_r$. Show also that no proper divisor of $a_r$ will do in place of $a_r$ for all such $b$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.smith
+  capability: apply
+  reason: Change the unknowns and the equations by invertible matrices.
+- atom: mod.grid.certificate
+  capability: compare
+  reason: There one modulus decides whether a system can be solved.
+exercises:
+- atom: mod.pid.smith
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -30,8 +30,14 @@ proves: grp.series.composition-series-exists
 requires:
 - atom: grp.series.maximal-normal-subgroup
   capability: apply
-  reason: Choose a proper maximal normal subgroup so that the first factor is simple and the induction can
-    proceed inside a smaller group.
+  reason: Choose a proper maximal normal subgroup so that the first factor is simple and the induction can proceed
+    inside a smaller group.
 - atom: grp.series.composition-series
   capability: interpret
   reason: Check simplicity of the first factor and those in the inductively obtained tail.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/UnrefinableSeries.lean
+  declaration: Arche.Lessons.GroupSeries.UnrefinableSeries.exists_composition_by_descent
+  scope: 'The full statement for every finite group, by the strong induction on the order of the prose: a maximal
+    normal subgroup M (chosen of largest order), its simple quotient, and a composition series of M with G put on
+    top. That M exists and that G/M is simple, which the prose cites, is proved in the file.'

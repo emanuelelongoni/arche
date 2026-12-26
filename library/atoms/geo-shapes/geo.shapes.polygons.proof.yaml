@@ -1,0 +1,65 @@
+id: geo.shapes.polygons.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Each round deletes one part
+gist: A polygon is a sum of regular ones, the construction multiplies each of them by a number, and for one of them
+  the number is zero.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $T_k(z)_j=\dfrac{z_{j+1}-\zeta^kz_j}{1-\zeta^k}$. The condition for $w_j$ is $z_{j+1}-w_j=\zeta^k(z_j-w_j)$, and $\zeta^k\ne1$. So there is exactly one $w_j$, and it is this number. In particular $T_k$ is linear over the complex numbers.
+
+  *Step 2.* For $l=0,\dots,n-1$ let $e_l$ be the polygon with the corners $\zeta^{lj}$; then $T_k(e_l)=\lambda_{k,l}\,e_l$ with $\lambda_{k,l}=\frac{\zeta^l-\zeta^k}{1-\zeta^k}$. The next corner of $e_l$ is always $\zeta^l$ times the last one. Insert this into the formula. So $\lambda_{k,0}=1$ and $\lambda_{k,k}=0$.
+
+  *Step 3.* Part (a) holds. By [[ana.finfourier.transform]] every polygon is $z=\sum_lc_le_l$ with exactly one list of numbers $c_l$, and $c_0$ is the mean $g$. By the second step both sides of (a) are $\sum_l\lambda_{k,l}\lambda_{k',l}\,c_le_l$.
+
+  *Step 4.* Part (b) holds. The rounds with all $k\ne m$ multiply $c_l$ by $\prod_{k\ne m}\lambda_{k,l}$. For $l\ne0,m$ one factor is $\lambda_{l,l}=0$. For $l=0$ all factors are $1$. So the result is $ge_0+Ce_m$ with $C=c_m\prod_{k\ne m}\lambda_{k,m}$. For $m=1$ and $C\ne0$ the corners $g+C\zeta^j$ are those of a regular polygon in counterclockwise order. For $m=n-1$ they are $g+C\zeta^{-j}$, in clockwise order. For $C=0$ all corners are $g$. $\blacksquare$
+
+  *Remarks*
+
+  *When a point is left.* The product $\prod_{k\ne m}\lambda_{k,m}$ is not $0$. So the result is a single point exactly if $c_m=0$, that is, if the given polygon does not contain the part that is to be left.
+
+  *Three corners.* For $n=3$ and $m=1$ there is one round, with $k=2$. A counterclockwise turn by $240^\circ$ is a clockwise turn by $120^\circ$. For a triangle in counterclockwise order these are the centres of the equilateral triangles erected outside, so this is the theorem of Napoleon.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.polygons
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Every list of numbers is a sum of the lists of powers of the roots of one, in one way only.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $T_k(z)_j=\dfrac{z_{j+1}-\zeta^kz_j}{1-\zeta^k}$.
+  title: A formula for one round
+- id: s2
+  output: For $l=0,\dots,n-1$ let $e_l$ be the polygon with the corners $\zeta^{lj}$; then $T_k(e_l)=\lambda_{k,l}\,e_l$
+    with $\lambda_{k,l}=\frac{\zeta^l-\zeta^k}{1-\zeta^k}$.
+  title: What a round does to a regular part
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The order does not matter
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: One part is left
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Polygons.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Polygons.polygons
+  scope: All parts for n ≥ 3, with a polygon as a map from Z/n to the complex numbers, along the four steps of the
+    prose; the existence of the decomposition into the parts, which the prose cites, is proved as well. Orders of
+    the rounds are lists without repetition. Included are the midpoints for 2k = n, the regular polygons for m =
+    1 and m = n − 1, and the first remark, that a point is left exactly if c_m = 0. The remark on three corners
+    (Napoleon) is not formalised.

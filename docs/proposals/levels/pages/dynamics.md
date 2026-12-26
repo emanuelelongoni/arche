@@ -83,12 +83,12 @@ In a finite set every point walks a tail once and then a cycle for ever. In a co
    - *Afterwards the reader can* prove with Baire's theorem that a dense orbit exists, and say where completeness is used
    - *Afterwards the reader can* decide whether one can get from every region to every other, and find a dense orbit or an obstacle
    - *Needs* [When does a repeated step come back to where it began?](#first-orbits): Doubling on the circle and its periodic points.
-   - *Needs* [Why can small sets not fill a complete space?](topology.md#baire): Countably many dense open sets in a complete space have a dense intersection.
+   - *Needs* [Can countably many thin sets fill the plane?](topology.md#baire): Countably many dense open sets in a complete space have a dense intersection.
    - *Needs* [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness): Complete spaces.
    - *Helped by* [Where does an orbit go if it never repeats?](#first-orbits): In a space without isolated points a dense orbit is one whose limit set is everything.
    - *Leads to* [Can one predict a motion whose rule one knows exactly?](#first-orbits): Under doubling, orbits that go everywhere sit close to orbits that repeat. What does this do to a prediction?
    - *Leads to* [Which digits are typical?](#ergodic): An orbit under doubling is dense if every word occurs among the digits. One can also ask how often each word occurs.
-   - *Leads to* [What exists because most things are like it?](topology.md#baire): The orbit was not built. The points that miss some region are few, and something remains. The same argument finds continuous functions without a derivative anywhere.
+   - *Leads to* [Can one find a thing by showing that most things are like it?](topology.md#baire): The orbit was not built. The points that miss some region are few, and something remains. The same argument finds continuous functions without a derivative anywhere.
    - *For the writer:* The wrong turn is that one dense orbit makes all orbits dense. Under doubling $0$ rests, and near every point there are points that end at $0$ and points in cycles. A second one is in the refuted claim, with two points: an orbit may have seen a region and never come back to it. Begin with the number of the opening and prove that its orbit is dense. A number in base two begins with a word of length $n$ exactly if it lies in a certain interval of the length $2^{-n}$, up to one end point. The interval of the question belongs to the word $101$. Then ask what was used, and find that it was only that one can get from any interval to any other. That is the step to the theorem. In the proof say aloud that each region is one wish, that a wish holds on a dense open set, and that there are countably many wishes. The picture shows an arc that doubles until it covers the circle. Prove here once, in a line, that the points which a continuous map sends into an open set form an open set. The next page uses it too.
 6. **Can one predict a motion whose rule one knows exactly?** 2 atoms.
    - *Answer:* Not always. Under doubling the distance of two near points doubles, so a small error at the start grows until it is at least a quarter of the circle. More generally, if one can get from every region to every other and there are cycles in every region of an infinite space, then near every start there is another one whose orbit is far away at some later time. A dense orbit alone is not enough.
@@ -222,7 +222,7 @@ Take a step that is continuously differentiable near the point. If its derivativ
    - *Needs* [How can one know the end without following the way?](#first-orbits): A quantity that never grows along the orbits finds the limit set.
    - *Needs* [Where does an orbit go if it never repeats?](#first-orbits): The limit set of an orbit in a compact space, and that a finite one is a cycle.
    - *Needs* [What does compactness mean for a distance?](topology.md#compact): In a compact metric space every sequence has a convergent subsequence.
-   - *Needs* [What are the images of an interval?](topology.md#connected): A continuous function on a compact set that is not empty has a least value.
+   - *Needs* [Is a limit of solvable problems solvable?](topology.md#compact): A continuous function on a compact set that is not empty has a least value.
    - *Needs* [When does a law of change fix the future?](analysis.md#contraction): For the case of a differential equation, that solutions exist and are determined by their start.
    - *Leads to* [Why does a symmetry conserve something?](physics.md#conserved): Sometimes a height does not fall at all, but is kept for ever. Where do such quantities come from?
    - *For the writer:* The wrong turn is that a height which never rises must bring the point to rest. The quarter turn with a constant distance breaks it, and so does the closing problem, where whole axes consist of cycles. In the opening the square of the distance is multiplied by $(1-s)^2$ or by $(1+s)^2$. Picture: a bowl, with the water line drawn at a height below the lowest point of its rim. For a map there is one trap that a flow does not have. A single step could jump over the rim, and continuity at the resting point forbids it. For the opening let the reader try the eigenvalues first and find $i$ and $-i$ for both maps. Lyapunov's theorem for differential equations is from 1892. The proof for differential equations is the same, with the derivative of the height along a solution in place of its change in one step, so quote ana.plane-flows.lyapunov. The energy of the pendulum with friction never rises, but it stands still at the turning points, so only part (a) applies to it. Do not give a method for finding heights, because no general one is known. Close with x.top.fixed.two-that-swap.
@@ -291,7 +291,7 @@ Take a step that is continuously differentiable near the point. If its derivativ
 3. **When is there a change of coordinates?** 3 atoms.
    - *Needs, traced:* [What is a rotation number?](#circle) · [Where does an irrational rotation send a point?](#circle)
 4. **What do families of circle maps do?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How much of such a function decides all of it?](analysis.md#holomorphic)
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [Why is uniform convergence the right notion?](analysis.md#function-limits) · [How much of such a function decides all of it?](analysis.md#holomorphic)
 
 <a id="interval"></a>
 
@@ -371,7 +371,7 @@ Symbols, entropy, stretching.
 ### What does iterating a quadratic polynomial draw?
 
 1. **What is the Julia set?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
 2. **What does the critical point decide?** 4 atoms.
    - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [Can new coordinates turn a map exactly into multiplication by one number?](#fixed) · [What does self-similarity give?](#fractals) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic)
 3. **Which starting point finds which root?** *(tangent)* 1 atoms.

@@ -1,0 +1,28 @@
+id: fld.layers.two-layers
+kind: statement
+cluster: fld-layers
+status: draft
+title: A separable layer and a layer without choice
+gist: In a finite extension the separable elements form a field that the embeddings see completely, and above it
+  each embedding goes on in only one way.
+body: |-
+  Let $L/K$ be a finite extension of fields of characteristic $p>0$, and let $S$ be the field of all elements of $L$ that are separable over $K$.
+
+  (a) For every $a\in L$ there is a $k\ge0$ with $a^{p^k}\in S$.
+
+  (b) Let $\Omega$ be an extension of $K$ over which the minimal polynomials over $K$ of some generators of $L$ are products of factors of degree $1$. Then each embedding $S\to\Omega$ over $K$ extends to $L$ in exactly one way. So $L$ has exactly $[S:K]$ embeddings into $\Omega$ over $K$.
+
+  (c) The degree $[L:S]$ is a power of $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.separable-tower
+  capability: read
+  reason: The separable elements of an extension form a field.
+relations:
+- relation: illuminates
+  target: fld.embeddings.count
+  reason: In characteristic p the number of embeddings is found for all finite extensions, not only for separable
+    ones.

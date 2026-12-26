@@ -1,0 +1,109 @@
+id: tech.look-at-the-difference
+kind: technique
+cluster: techniques
+status: draft
+title: Look at the difference
+gist: If two things satisfy the same condition, subtract them. What they share cancels, and the difference satisfies
+  a simpler condition.
+body: |-
+  *What one sees*
+
+  An equation has a right side that makes it hard, such as $6x+10y=8$ or $F'(x)=e^{x^2}$. One wants all solutions, or one wants to know that there is only one. Or two things are given, each of them complicated, and one hopes that they are equal. In each case there are two things that satisfy the same condition, and neither is easy to describe alone.
+
+  *The move*
+
+  (a) Take two things that satisfy the condition.
+
+  (b) Subtract one from the other. If they are maps that can be undone, go back along one and forth along the other. If they are numbers different from $0$ under multiplication, divide.
+
+  (c) Write down the condition that the difference satisfies. What the two things had in common has cancelled. In an equation $T(x)=b$ with a linear map $T$, the difference $h$ satisfies $T(h)=0$.
+
+  (d) Find everything that satisfies this simpler condition. If only $0$ does, the two things are equal. If there is more, then all solutions are one solution plus these. The model is [[lin.spaces.solutions]].
+
+  The hard step is (d). In (c) one must check that the condition really respects subtraction. The move says nothing about whether there is a solution at all. For example $2u+4v=0$ has infinitely many solutions in whole numbers, and $2x+4y=1$ has none.
+
+  *The same move in different places*
+
+  | | Both of them | So the difference | And such a thing is |
+  |---|---|---|---|
+  | [[nt.division.linear-equation.proof|Whole numbers with $ax+by=c$]] | give $c$ | gives $0$ | a multiple of one pair that is known |
+  | [[ana.integral.antiderivative.proof|Functions with a given derivative on $[a,b]$]] | have the derivative $f$ | has the derivative $0$ | a constant |
+  | [[ring.free.roots.proof|Real polynomials of degree less than $n$]] | have the same values at $n$ places | has $n$ roots | the polynomial $0$ |
+  | [[geo.motions.isometry.proof-by-inner-products|Is $g(v+w)=g(v)+g(w)$ if $g$ keeps inner products?]] | have the same inner products with all $g(u)$ | has length $0$ | the vector $0$ |
+  | [[ana.contract.dependence.proof|Two motions under one law $x'=F(t,x)$]] | have speeds given by $F$ | changes at a rate of at most $L$ times its size | small for a while, if small at the start |
+  | [[fld.embeddings.splitting-unique.proof|Two isomorphisms $L\to L'$ that extend $\varphi$]] | extend the same $\varphi$ | is $\tau'^{-1}\tau$ and fixes $K$ | a symmetry of $L$ over $K$ |
+
+  What the two had in common has gone: the number $c$, the function $f$, the $n$ values, the map $\varphi$. What is left no longer asks which problem of this kind one had. So in the first three rows and in the last one the same answer serves for all right sides at once. In the fifth row the condition is not linear. There one assumes $\lvert F(t,x)-F(t,y)\rvert\le L\lvert x-y\rvert$, and an inequality takes the place of the equation.
+
+  *Where it fails*
+
+  *The simpler condition may have more solutions than one thinks.* Let $F$ and $G$ have the same derivative at every real $x\ne0$. Then $F-G$ has the derivative $0$, but it need not be a constant. It can be $0$ for $x<0$ and $1$ for $x>0$. Step (d) needs that one can walk from any point to any other inside the domain. See [[ana.linearise.false-zero.witness]].
+
+  *The difference may be killed without being zero.* Modulo $14$ the equation $2x=8$ has the solutions $4$ and $11$. Their difference is $7$, and $2\cdot7=14$ is $0$ there. So step (d) finds more than $0$, and there is more than one solution. See [[ring.divisibility.false-unique.witness]].
+
+  *The condition may not respect subtraction.* The numbers $1$ and $-1$ both satisfy $x^2=1$. Their difference is $2$, and $2^2$ is $4$ and not $0$. Step (c) fails, and the solutions of $x^2=0$ say nothing about those of $x^2=1$.
+
+  *Not the same*
+
+  Ask what is subtracted. If it is a second solution, one looks at the difference. If it is a known element, chosen so that the rest is easy, see [[tech.correct-it-by-a-known-element]]. If one wants to know not whether two functions are equal but which is larger, see [[tech.let-the-derivative-judge]].
+
+  *Try it*
+
+  - [[lin.systems.line]]: a system of linear equations over the real numbers has no solution, one, or infinitely many. Why can it not have exactly two?
+  - [[nt.squares.thue]]: a congruence has a small solution. Which two pairs should one take, and why is the result still small?
+  - [[ring.cancel.many-inverses]]: if $ab=1$ and $ba\ne1$, then $a$ has infinitely many right inverses. What does $a$ do to the difference of two of them?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.contract.dependence.proof
+- ana.integral.antiderivative.proof
+- ana.linearise.false-zero.witness
+- fld.embeddings.splitting-unique.proof
+- geo.motions.isometry.proof-by-inner-products
+- lin.spaces.solutions
+- lin.systems.line
+- nt.division.linear-equation.proof
+- nt.squares.thue
+- ring.cancel.many-inverses
+- ring.divisibility.false-unique.witness
+- ring.free.roots.proof
+- tech.correct-it-by-a-known-element
+- tech.let-the-derivative-judge
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.look-at-the-difference
+  name: Look at the difference
+  cue: Two things satisfy the same condition, and what they share would cancel if one were taken away from the other.
+  move: If two things satisfy the same condition, subtract them. What they share cancels, and the difference satisfies
+    a simpler condition.
+  near:
+  - tech.correct-it-by-a-known-element
+  - tech.let-the-derivative-judge
+  - tech.polynomial-root-bound
+relations:
+- relation: confusable-with
+  target: tech.correct-it-by-a-known-element
+  reason: There one thing is changed by a known one, so that it falls into a special position. Here neither of the two
+    is special. Both satisfy the same condition, and one studies what lies between them.
+- relation: confusable-with
+  target: tech.let-the-derivative-judge
+  reason: There the two expressions are different from the start, and the sign of a derivative says which is larger.
+    Here both satisfy one condition, and the condition for the difference is what one works with.
+- relation: confusable-with
+  target: tech.polynomial-root-bound
+  reason: There the number of roots of one polynomial is the main point. The difference of two polynomials is often what
+    one counts the roots of.

@@ -20,6 +20,13 @@ source:
   original: true
 references: []
 proves: geo.triangles.euler-distance
+techniques:
+- atom: tech.scale-to-size-one
+  citation: All lengths grow by the same factor when the triangle is enlarged. So one divides by $R$. The vertices
+    then lie on the unit circle, where a formula for the incentre is known.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: geo.triangles.euler-distance
   capability: read

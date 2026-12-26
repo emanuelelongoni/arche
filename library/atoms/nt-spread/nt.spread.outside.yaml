@@ -1,0 +1,28 @@
+id: nt.spread.outside
+kind: statement
+cluster: nt-spread
+status: draft
+title: Primes outside a subgroup of the units
+gist: Euclid's idea finds infinitely many primes outside each proper subgroup of the invertible classes, but in
+  general it does not say in which class.
+body: |-
+  Let $m\ge1$, and let $U$ be the group of the classes modulo $m$ that are coprime to $m$.
+
+  (a) Let $H$ be a subgroup of $U$ with $H\ne U$. Then there are infinitely many primes whose class modulo $m$ lies in $U$ and not in $H$.
+
+  (b) The classes in $U$ that contain infinitely many primes generate the group $U$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The classes coprime to m form a finite group under multiplication.
+relations:
+- relation: generalises
+  target: nt.primes.mod-four
+  reason: Modulo four the only proper subgroup is trivial, and one class lies outside it.
+- relation: contrasts-with
+  target: nt.analytic.dirichlet
+  reason: Dirichlet's theorem finds primes in every class, and analysis is used in its proof.

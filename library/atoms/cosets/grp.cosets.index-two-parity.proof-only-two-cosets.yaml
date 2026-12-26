@@ -43,6 +43,12 @@ annotations:
     [[grp.homs.homomorphism]].'
   packaging:
   - Direct, with a case split in part 2 and induction on the number of factors in part 3.
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: Each element gets the sign $1$ inside $H$ and $-1$ outside. Multiplying by an element outside $H$ swaps
+    the two sides, so the sign of a product is the product of the signs.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.cosets.index-two-normal
   capability: apply
@@ -50,3 +56,11 @@ requires:
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Interprets the multiplicative sign and its kernel.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IndexTwoParityRule.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IndexTwoParityRule.parity_rule
+  scope: 'All five parts in an arbitrary group and the pair of inverse bijections between subgroups of index two
+    and homomorphisms onto the group of signs, which is the group of units of the integers. The proof has the steps
+    of the prose: a case split that uses the complement, induction on the number of factors, the sign form, and
+    the two cosets of a kernel. Part 3 is stated for lists of factors with repetitions counted, and also covers
+    the empty product.'

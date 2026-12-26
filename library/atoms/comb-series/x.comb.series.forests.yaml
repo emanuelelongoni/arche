@@ -1,0 +1,26 @@
+id: x.comb.series.forests
+kind: problem
+cluster: comb-series
+status: draft
+title: Several trees at once
+gist: Count the ways to divide n named points into k trees with one marked point each, and add up over all k.
+body: |-
+  A *forest* on the points $1,\ldots,n$, with $n\ge1$, is a graph without cycles. Its components are trees. In each of them one point is marked.
+
+  (a) How many forests on $1,\ldots,n$ are there that consist of exactly $k$ trees with a marked point each, for $1\le k\le n$?
+
+  (b) How many are there if the number of trees is not prescribed? Find a reason for the simple answer that does not add up the numbers of (a).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.lagrange
+  capability: apply
+  reason: The powers of the solution of f = X e^f have known coefficients.
+- atom: comb.graphs.tree
+  capability: read
+  reason: The pieces are trees.
+cue: named
+difficulty:
+- idea

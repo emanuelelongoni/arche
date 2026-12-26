@@ -116,7 +116,7 @@ Come nearer and nearer, and be sure that something is there at the end.
 Count too much, correct, and correct the correction. What is left after cancellation does not depend on how one counted.
 
 1. [What can be counted without making a list?](combinatorics.md#count-first) (Combinatorics). Inclusion, exclusion and cancelling pairs.
-2. [How can a sum over an order be undone?](combinatorics.md#orders-first) (Combinatorics). Inversion in any order, with one function that holds all the signs.
+2. [What do the chains of an order know?](combinatorics.md#orders-first) (Combinatorics). Inversion in any order, with one function that holds all the signs.
 3. [What is the average of something irregular?](numbers.md#arithmetic-functions) (Numbers). The same inversion for divisors.
 4. [What does an alternating sum know about a space?](topology.md#euler) (Topology). The alternating sum of the faces belongs to the space.
 5. [How can algebra count holes?](topology.md#homology) (Topology). The number becomes a list of groups.
@@ -269,6 +269,7 @@ A turn asks one question of everything. The atlas is then read from another root
 ### By what acts
 
 *What acts on this, and what does it keep?* From [What does a group look like through its action on the cosets of a subgroup?](groups.md#coset-actions) through [How does one count things that a group confuses?](groups.md#orbit-counting), [What is a ring, seen through what it acts on?](rings.md#ring-actions), [What can a ring act on, and what do its actions say about it?](rings.md#modules-first), [Which lines and subspaces does an operator keep?](linear.md#invariant), [How do the fields in between match the subgroups?](fields.md#galois), [Which spaces lie evenly over a given one?](topology.md#coverings), [What can be done to the plane without changing any distance?](geometry.md#plane-motions), [What stays constant while everything moves?](physics.md#conserved), [When does the average over time equal the average over space?](dynamics.md#ergodic), [What does a group look like from the tree it acts on?](groups.md#trees).
+*What acts on this, and what does it keep?* From [What does a group look like through its action on the cosets of a subgroup?](groups.md#coset-actions) through [How does one count things that a group confuses?](groups.md#orbit-counting), [What do the modules of a ring say about it, and how do they pass to another ring?](rings.md#modules-first), [Which lines and subspaces does an operator keep?](linear.md#invariant), [How do the fields in between match the subgroups?](fields.md#galois), [Which spaces lie evenly over a given one?](topology.md#coverings), [What can be done to the plane without changing any distance?](geometry.md#plane-motions), [What stays constant while everything moves?](physics.md#conserved), [When does the average over time equal the average over space?](dynamics.md#ergodic), [What does a group look like from the tree it acts on?](groups.md#trees).
 
 ### By what is reversed
 

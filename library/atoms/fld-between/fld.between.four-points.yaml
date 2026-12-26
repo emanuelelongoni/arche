@@ -1,0 +1,27 @@
+id: fld.between.four-points
+kind: statement
+cluster: fld-between
+status: draft
+title: When can four points be carried to four points?
+gist: Two sets of four points on a projective line are carried into each other by a projective map exactly if one
+  rational function of their cross-ratios has the same value.
+body: |-
+  Let $F$ be a field. For $\lambda\in F$ with $\lambda\ne0,1$ put
+  $$j(\lambda)=\frac{(\lambda^2-\lambda+1)^3}{\lambda^2(\lambda-1)^2} .$$
+
+  (a) For $\lambda,\mu\in F\setminus\{0,1\}$ we have $j(\lambda)=j(\mu)$ if and only if $\mu$ is one of
+  $$\lambda,\quad1-\lambda,\quad\frac1\lambda,\quad\frac1{1-\lambda},\quad\frac{\lambda-1}\lambda,\quad\frac\lambda{\lambda-1} .$$
+
+  (b) Let $A$ and $B$ be two sets of four points on the projective line over $F$. Order the points of each set in some way, and let $\lambda$ and $\mu$ be the cross-ratios. There is a projective map that carries the set $A$ to the set $B$ if and only if $j(\lambda)=j(\mu)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.cross-ratio
+  capability: read
+  reason: The cross-ratio of four ordered points is used.
+relations:
+- relation: illuminates
+  target: x.fld.galois.six-functions
+  reason: The function that generates the fixed field of the six substitutions becomes a complete test in geometry.

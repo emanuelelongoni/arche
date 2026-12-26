@@ -1,0 +1,51 @@
+id: x.cat.match.abelianise.solution
+kind: solution
+cluster: cat-match
+status: draft
+title: A subgroup that vanishes in the larger group
+gist: Commutators of pairs are pairs of commutators, but the rotations of a triangle are commutators in the larger
+  group and not in their own.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $(G\times H)'=G'\times H'$, and this gives (a). A commutator of two pairs is the pair of the commutators, so $(G\times H)'\subseteq G'\times H'$. For $x,y\in G$ the pair $([x,y],e)$ is the commutator of $(x,e)$ and $(y,e)$. The same holds for $H$, so $G'\times H'\subseteq(G\times H)'$. Hence $(x,y)\mapsto(xG',yH')$ gives an isomorphism from $(G\times H)^{ab}$ to $G^{ab}\times H^{ab}$, and it respects the projections.
+
+  *Step 2.* The homomorphism $i^{ab}$ is not injective, so it is not an equaliser. The group $A_3$ is abelian, so $A_3^{ab}=A_3$ has three elements. The commutator of $(1\,2)$ and $(1\,3)$ is a rotation other than $e$, so $A_3\subseteq S_3'$ and $i^{ab}$ is trivial. An equaliser is monic by [[cat.pullback.cancel]]. The inclusion of the kernel of $i^{ab}$, which is the identity of $A_3$, and the trivial homomorphism have the same composite with $i^{ab}$ and are different. So $i^{ab}$ is not monic.
+
+  *Step 3.* The square of $A_3\to S_3\to\{1,-1\}$ and $A_3\to1\to\{1,-1\}$, with the sign, is a pullback square, and its image is not. The pairs that match are the elements of $S_3$ with the sign $1$, so the square is a pullback. All commutators have the sign $1$, so $S_3'=A_3$, and the sign gives an isomorphism from $S_3^{ab}$ to $\{1,-1\}$. So a pullback of $S_3^{ab}\to\{1,-1\}\leftarrow1$ has one element, and $A_3^{ab}$ has three. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.match.abelianise
+requires:
+- atom: cat.match.preserve
+  capability: compare
+  reason: The failure for equalisers forces a failure for pullbacks.
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: An equaliser is monic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(G\times H)'=G'\times H'$, and this gives (a).
+  title: Products
+- id: s2
+  output: The homomorphism $i^{ab}$ is not injective, so it is not an equaliser.
+  title: An equaliser is destroyed
+- id: s3
+  output: The square of $A_3\to S_3\to\{1,-1\}$ and $A_3\to1\to\{1,-1\}$, with the sign, is a pullback square, and
+    its image is not.
+  title: A pullback square
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Match/Abelianise.lean
+  declaration: Arche.Lessons.Next.N6Match.Abelianise.abelianise
+  scope: 'All three parts by the steps of the prose, each both in the category of groups and in the category of
+    abelian groups where G^ab occurs: (G × H)'' = G'' × H'' and the product, i^ab is an equaliser of no pair, and
+    the pullback square of the sign whose image is no pullback square. The image square is taken literally, with
+    {1, -1}^ab and 1^ab in place of {1, -1} and 1, and the isomorphism from S₃^ab to {1, -1} given by the sign is
+    a separate clause. That such a square must exist by cat.match.preserve is not formalised.'

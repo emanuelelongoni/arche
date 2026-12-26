@@ -1,0 +1,58 @@
+id: prob.averages.false-weak-enough.witness
+kind: witness
+cluster: prob-averages
+status: draft
+title: A lamp that raises the stakes
+gist: A lamp flashes ever more rarely and never stops, and each flash moves the average by about one.
+body: |-
+  For $k\ge1$ let the variable with the number $n=2^k$ have the values $n$ and $-n$ with the chance $\frac1{2k}$ each, and the value $0$ otherwise. All other $X_n$ are $0$. By [[prob.averages.many-from-one]] there are independent variables with these laws. They have the expectation $0$, and $\operatorname{Var}(X_{2^k})=\frac{4^k}k$.
+
+  *Errors become unlikely*
+
+  Let $2^K\le n<2^{K+1}$ with $K\ge1$. Then
+  $$\operatorname{Var}\Bigl(\frac{S_n}n\Bigr)=\frac1{n^2}\sum_{k=1}^K\frac{4^k}k\le4^{-K}\sum_{k=1}^K\frac{4^k}k.$$
+  The terms with $k\le\frac K2$ have a sum of at most $\sum_{k\le K/2}4^k\le\frac43\cdot2^K$. In the other terms $\frac1k<\frac2K$, so their sum is at most $\frac2K\cdot\frac43\cdot4^K$. So the variance is at most $\frac43\bigl(2^{-K}+\frac2K\bigr)$, and this tends to $0$ for $n\to\infty$. For every $\varepsilon>0$ the chance of $\bigl|\frac{S_n}n\bigr|\ge\varepsilon$ is at most the variance divided by $\varepsilon^2$, so it tends to $0$.
+
+  *The averages do not converge*
+
+  The chance of $|X_{2^k}|=2^k$ is $\frac1k$, and the sum of these numbers is infinite. The events are independent. By [[ana.measure.borel-cantelli]](b) almost surely $|X_n|=n$ for infinitely many $n$. But for $n\ge2$
+  $$\frac{X_n}n=\frac{S_n}n-\frac{n-1}n\cdot\frac{S_{n-1}}{n-1}.$$
+  If the averages converged to a real number, the right side would tend to $0$. So almost surely they do not converge.
+
+  *What is true*
+
+  If the chances of an error of size $\varepsilon$ have a finite sum over all $n$, for every $\varepsilon>0$, then almost surely the averages converge to $0$, by [[ana.measure.borel-cantelli]](a). And if the variables all have the same law, with a finite expectation, no further hypothesis is needed, by [[prob.martingales.strong-law]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.averages.false-weak-enough
+requires:
+- atom: prob.averages.false-weak-enough
+  capability: read
+  reason: All hypotheses of this claim are checked for the example.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Independent events whose chances have an infinite sum happen infinitely often.
+- atom: prob.averages.many-from-one
+  capability: apply
+  reason: It gives independent variables with the laws of the example.
+- atom: prob.martingales.strong-law
+  capability: recognise
+  reason: For variables with the same law the claim holds.
+parts:
+- id: errors-become-unlikely
+  title: Errors become unlikely
+- id: the-averages-do-not-converge
+  title: The averages do not converge
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/Lamp.lean
+  declaration: Arche.Lessons.Next.N12Averages.Lamp.lamp
+  scope: 'The example exists on the space of endless tosses, by the certificate of prob.averages.many-from-one,
+    and for all variables with these laws every step of the prose is proved: the expectations, the variance 4^k/k,
+    the equation and both bounds for the variance of the average, the limit 0 of the chances, |X_n| = n infinitely
+    often, and no convergence to a real number; so the claim is false. Both statements under "What is true" are
+    included, the second for expectation 0 and from the certificate of prob.martingales.strong-law. An additional
+    variable X_0 takes no part in the sums.'

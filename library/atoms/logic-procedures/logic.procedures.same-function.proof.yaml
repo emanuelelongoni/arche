@@ -1,0 +1,60 @@
+id: logic.procedures.same-function.proof
+kind: proof
+cluster: logic-procedures
+status: draft
+title: Two ways to write a computation into a program
+gist: One program is harmed if a computation stops, the other one is completed by it.
+body: |-
+  *The idea*
+
+  If a computation stops, this can be seen. So one needs two programs. The first computes the constant function $0$ as long as nothing has happened. The second computes nothing until something has happened.
+
+  *The argument*
+
+  Let $K$ be the set of all $x$ for which $\varphi_x(x)$ is defined, and let $T$ be the function of [[logic.diagonal.universal]]. Let $c$ be a number of the constant function $0$.
+
+  *Step 1.* There is a total computable $s$ with $\varphi_{s(x)}=\varphi_c$ if and only if $x\notin K$. Let $\varphi_{s(x)}(y)=0$ if $T(x,x,y)=0$, and let it not be defined otherwise. If $x\notin K$, then $T(x,x,y)=0$ for all $y$, and $\varphi_{s(x)}$ is the constant function $0$. If $x\in K$, then $T(x,x,y)>0$ for all large $y$, so $\varphi_{s(x)}$ is not total.
+
+  *Step 2.* There is a total computable $r$ with $\varphi_{r(x)}\ne\varphi_c$ if and only if $x\notin K$. Let $\varphi_{r(x)}(y)$ be computed as follows. Carry out the computation of $\varphi_x(x)$, and if it stops, give the value $0$. If $x\in K$, this is the constant function $0$. If $x\notin K$, it is defined nowhere.
+
+  *Step 3.* Neither of the two sets is listable. Fix $e'=c$. By Step 1 the function $s$ shows that $\mathbb N\setminus K$ is reducible to the set of all $e$ with $\varphi_e=\varphi_c$, and by Step 2 the function $r$ shows that it is reducible to the set of all $e$ with $\varphi_e\ne\varphi_c$. If one of these sets were listable, then so would be $\mathbb N\setminus K$ by [[logic.procedures.reduction]]. This contradicts [[logic.diagonal.halting-listable]]. If one of the two sets of pairs were listable, then so would be the set of all $e$ for which $(e,c)$ belongs to it. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.procedures.same-function
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: It gives the clock T and builds a number into a program.
+- atom: logic.procedures.reduction
+  capability: apply
+  reason: If one set is reducible to a listable set, it is listable.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: Both translations start from the complement of K, which is not listable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a total computable $s$ with $\varphi_{s(x)}=\varphi_c$ if and only if $x\notin K$.
+  title: A stop that destroys
+- id: s2
+  output: There is a total computable $r$ with $\varphi_{r(x)}\ne\varphi_c$ if and only if $x\notin K$.
+  title: A stop that completes
+- id: s3
+  output: Neither of the two sets is listable.
+  title: Neither set is listable
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/SameFunction.lean
+  declaration: Arche.Lessons.Next.N13Procedures.SameFunction.same_function
+  scope: Both sets of pairs are not listable, by the two translations of the prose; pairs are coded by one number
+    as in logic.diagonal.computable. For every number c of the constant function 0 the statement with fixed second
+    member is proved for the set of the pairs (e,c) and also for the set of the numbers e. The remarks under "The
+    idea" are not formalised.

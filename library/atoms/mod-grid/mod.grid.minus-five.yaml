@@ -1,0 +1,29 @@
+id: mod.grid.minus-five
+kind: statement
+cluster: mod-grid
+status: draft
+title: Integer matrices with the square −5
+gist: Up to an integer change of basis there are exactly two integer matrices of size two whose square is −5, although
+  all of them are similar over the rational numbers.
+body: |-
+  Two integer matrices $M,M'$ of size two are *similar over $\mathbb Z$* if $PMP^{-1}=M'$ for an integer matrix $P$ with $\det P=\pm1$. Let
+  $$A=\begin{pmatrix}0&-5\\1&0\end{pmatrix},\qquad B=\begin{pmatrix}-1&-3\\2&1\end{pmatrix}.$$
+  Every $2\times2$ integer matrix $M$ with $M^2=-5I$ is similar over $\mathbb Z$ to exactly one of $A$ and $B$. All these matrices are similar over $\mathbb Q$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: read
+  reason: Matrices of size two with integer entries and an integer inverse.
+relations:
+- relation: illuminates
+  target: nt.ideals.five
+  reason: The two classes correspond to the two ideal classes of the ring of the numbers a + b√−5.
+- relation: contrasts-with
+  target: mod.grid.similar-minors
+  reason: Over a field one polynomial decides here, and over the integers it does not.
+- relation: generalises
+  target: lin.canonical.false-integers.witness
+  reason: There the two matrices are shown not to be similar over the integers, and here all classes are found.

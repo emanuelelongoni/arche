@@ -1,0 +1,30 @@
+id: cat.middle.two-images
+kind: statement
+cluster: cat-middle
+status: draft
+title: The arrow from the first image to the second
+gist: One arrow leads from the quotient that a map makes of its source to the part that it meets in its target,
+  and the map is a quotient followed by an inclusion exactly if this arrow can be undone.
+body: |-
+  Let $f:X\to Y$ be an arrow of a category. Let $r,s:R\to X$ be a kernel pair of $f$, and let $q:X\to Q$ be a coequaliser of $r$ and $s$. Let $c_1,c_2:Y\to C$ be a *cokernel pair* of $f$, that is, a pushout of $f$ with itself, and let $m:I\to Y$ be an equaliser of $c_1$ and $c_2$.
+
+  (a) There is exactly one arrow $h:Q\to I$ with
+  $$f=m\circ h\circ q.$$
+  We call $h$ the *middle arrow* of $f$.
+
+  (b) The middle arrow is an isomorphism if and only if $f=m'\circ e'$ for a coequaliser $e'$ of some pair of arrows and an equaliser $m'$ of some pair of arrows.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: Coequalisers and, with the arrows turned round, equalisers.
+- atom: cat.middle.diagonal
+  capability: read
+  reason: Kernel pairs are explained there.
+relations:
+- relation: illuminates
+  target: cat.pushouts.image
+  reason: For sets the second image is the set of the values.

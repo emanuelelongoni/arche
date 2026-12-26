@@ -1,0 +1,31 @@
+id: grp.obey.lamps
+kind: statement
+cluster: grp-obey
+status: draft
+title: Lamps in a street, and a list that cannot be cut
+gist: Among the relations a^2 and "a commutes with its conjugate by t^k" none follows from the others, so some groups
+  with two generators have no finite list, and there are uncountably many groups with two generators.
+body: |-
+  For a set $S$ of positive whole numbers let
+  $$G_S=\langle a,t\mid a^2,\ [t^kat^{-k},a]\ (k\in S)\rangle ,$$
+  where $[g,h]=ghg^{-1}h^{-1}$.
+
+  (a) If $m\ge1$ is not in $S$, then $t^mat^{-m}$ and $a$ do not commute in $G_S$. So none of the relations follows from the others.
+
+  (b) If $S$ is infinite, then $G_S$ is not isomorphic to a group with finitely many generators and finitely many relations.
+
+  (c) Among the groups $G_S$ there are uncountably many of which no two are isomorphic.
+
+  If $S$ contains all positive whole numbers, then $G_S$ is the lamplighter group. This is quoted here, see [[grp.wreath.eg-lamplighter]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.wreath.eg-lamplighter
+  capability: read
+  reason: The street with a lamp at each whole number, for which all these relations hold.
+relations:
+- relation: illuminates
+  target: grp.free.false-infinitely-many-relators-means-not-finitely-presented
+  reason: There an infinite list can be replaced by a finite one.

@@ -1,0 +1,25 @@
+id: top.choices.refine
+kind: statement
+cluster: top-choices
+status: draft
+title: A finer cover forgets no obstruction
+gist: The first cohomology group of a cover sits inside that of every finer cover.
+body: |-
+  Let $F$ be a sheaf of abelian groups on $X$. Let $\mathcal U=(U_i)$ and $\mathcal V=(V_a)$ be finite open covers of $X$ such that each $V_a$ lies in some $U_i$. Choose for each $a$ an index $\tau(a)$ with $V_a\subseteq U_{\tau(a)}$.
+
+  (a) The rule $(\tau^*f)_{ab}=f_{\tau(a)\tau(b)}|_{V_a\cap V_b}$ defines a homomorphism $\check H^1(\mathcal U,F)\to\check H^1(\mathcal V,F)$, and it does not depend on the choice of $\tau$.
+
+  (b) This homomorphism is injective.
+
+  (c) If $T$ is an $F$-torsor with $T(U_i)\ne\emptyset$ for all $i$, it sends the class of $T$ for $\mathcal U$ to the class of $T$ for $\mathcal V$.
+source:
+  path: docs/proposals/levels/designs/sheaves.yaml
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: It defines the cohomology of a cover.
+- atom: top.choices.classes
+  capability: read
+  reason: Part (c) speaks of the class of a torsor.

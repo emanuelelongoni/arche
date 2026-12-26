@@ -1,0 +1,17 @@
+id: fld.adjoin.false-full-price
+kind: refuted-claim
+cluster: fld-adjoin
+status: draft
+title: Do all roots of an irreducible polynomial cost n factorial?
+gist: It is claimed that for an irreducible polynomial the prices of the roots are n, n minus one, and so on.
+body: Let $f$ be an irreducible polynomial of degree $n$ over a field $K$. The first root generates a field of degree
+  $n$. Division by its linear factor leaves a polynomial of degree $n-1$, so the next root costs $n-1$, and so on.
+  So the splitting field of $f$ has the degree $n!$ over $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: The degree of a splitting field is in question.

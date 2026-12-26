@@ -1,3 +1,5 @@
+import Arche.Lessons.Astra.LinearBorelAndBruhat1.Weyl
+import Arche.Lessons.Astra.LinearBorelAndBruhat1.Bruhat
 import Arche.Lessons.Astra.LinearBorelAndBruhat1.Shared
 
 
@@ -183,7 +185,7 @@ lemma square (e : j.val = i.val + 1) :
 
 lemma subgroup (e : j.val = i.val + 1) :
     ∃ H : Subgroup G, (H : Set G) = (B F n : Set G) ∪ cell F (swap i j) := by
-  refine ⟨⟨⟨_,?_⟩,?_,?_⟩,rfl⟩
+  refine ⟨{ carrier := (B F n : Set G) ∪ cell F (swap i j), mul_mem' := ?_, one_mem' := ?_, inv_mem' := ?_ },rfl⟩
   · rintro a b (ha|ha) (hb|hb)
     · exact Or.inl ((B F n).mul_mem ha hb)
     · exact Or.inr (by simpa using cushion ha (B F n).one_mem hb)
@@ -195,6 +197,57 @@ lemma subgroup (e : j.val = i.val + 1) :
     · exact Or.inl ((B F n).inv_mem hg)
     exact Or.inr ⟨_,(B F n).inv_mem hb,_,(B F n).inv_mem ha,
       by rw [_root_.mul_inv_rev,_root_.mul_inv_rev,← P_inv,swap_inv,mul_assoc]⟩
+
+
+open Arche.Lessons.CertFour.LinEuclidean.Monomial (N W_le_N)
+
+lemma generates : B F n ⊔ N n F = ⊤ := by
+  apply eq_top_iff.mpr
+  intro g _
+  obtain ⟨v,⟨a,ha,b,hb,rfl⟩,_⟩ := Bruhat.partition g
+  have l : B F n ≤ B F n ⊔ N n F := le_sup_left
+  have r : N n F ≤ B F n ⊔ N n F := le_sup_right
+  exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (l ha) (r (W_le_N ⟨v,rfl⟩))) (l hb)
+
+theorem certificate (F : Type*) [Field F] (w : Perm (Fin n)) (e : j.val = i.val + 1) :
+    let s := Equiv.swap i j
+    (w⁻¹ i < w⁻¹ j ↔ inv (s*w) = inv w + 1) ∧
+    (w⁻¹ j < w⁻¹ i ↔ inv (s*w) + 1 = inv w) ∧
+    (w⁻¹ i < w⁻¹ j →
+      (∀ b ∈ B F n, P F s * b * P F w ∈ cell F (s*w)) ∧
+      cell F s * cell F w = cell F (s*w)) ∧
+    (w⁻¹ j < w⁻¹ i →
+      (∀ b ∈ B F n, P F s * b * P F w ∈ cell F (s*w) ∪ cell F w) ∧
+      P F s * P F w ∈ cell F (s*w) ∧
+      P F s * X (show i ≠ j by omega) 1 * P F w ∈ cell F w ∧
+      cell F s * cell F w = cell F (s*w) ∪ cell F w) ∧
+    cell F s * cell F s = (B F n : Set (GL (Fin n) F)) ∪ cell F s ∧
+    (∃ H : Subgroup (GL (Fin n) F), (H : Set _) = (B F n : Set _) ∪ cell F s) ∧
+    B F n ⊔ N n F = ⊤ ∧ Weyl.Weyl F n ∧
+    (∃ b ∈ B F n, P F s * b * P F s ∉ B F n) := by
+  dsimp only
+  have lt : i < j := by omega
+  have ne := (w⁻¹).injective.ne lt.ne
+  obtain ⟨u,d⟩ := Shared.step w e
+  refine ⟨⟨u,?_⟩,⟨d,?_⟩,fun h => ⟨asc e h,rising e h⟩,
+    fun h => ⟨desc e h,by rw [← P_mul]; exact rep _ _,downX e h one_ne_zero,falling e h⟩,
+    square e,subgroup e,generates,Weyl.weyl F n,_,upper lt 1,?_⟩
+  · intro h
+    rcases ne.lt_or_gt with l|l
+    · exact l
+    have := d l
+    omega
+  · intro h
+    rcases ne.lt_or_gt with l|l
+    · have := u l
+      omega
+    exact l
+  intro bad
+  have k := Shared.conjE (Equiv.swap i j) i j (1:F)
+  rw [swap_inv,swap_apply_left,swap_apply_right] at k
+  have h := bad j i lt
+  have hh : transvection j i (1:F) j i = 0 := by rw [← k]; exact h
+  simp [transvection, lt.ne'] at hh
 
 end
 end Arche.Lessons.Astra.LinearBorelAndBruhat1.BN

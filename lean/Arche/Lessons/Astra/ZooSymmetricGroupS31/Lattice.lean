@@ -185,16 +185,58 @@ lemma by_elements : ListComplete := by
 
 -- In a normal subgroup the class of any transposition brings all three
 -- transpositions along with the identity.
+lemma normal_sizes (H : S) (hn : H.Normal) : Nat.card H = 1 ∨ Nat.card H = 3 ∨ Nat.card H = 6 := by
+  have cl : ∀ i : Fin 3, ∀ g : G, g ∈ swaps ↔ ∃ k : G, k * t i * k⁻¹ = g := by decide +kernel
+  have cl' : ∀ x ∈ cycles, ∀ g : G, g ∈ cycles ↔ ∃ k : G, k*x*k⁻¹ = g := by decide +kernel
+  have U : ∃ T ∈ ({∅,swaps} : Finset (Finset G)), ∀ g ∈ swaps, g ∈ H ↔ g ∈ T := by
+    by_cases h : ∃ i, t i ∈ H
+    · obtain ⟨i,hi⟩ := h
+      refine ⟨swaps,by simp,fun g hg => ⟨fun _ => hg,fun _ => ?_⟩⟩
+      obtain ⟨k,rfl⟩ := (cl i g).mp hg
+      exact hn.conj_mem _ hi k
+    · refine ⟨∅,by simp,fun g hg => ?_⟩
+      obtain ⟨i,rfl⟩ := (by decide : ∀ g ∈ swaps, ∃ i, t i = g) g hg
+      exact iff_of_false (fun hi => h ⟨i,hi⟩) (by simp)
+  have V : ∃ T ∈ ({∅,cycles} : Finset (Finset G)), ∀ g ∈ cycles, g ∈ H ↔ g ∈ T := by
+    by_cases h : ∃ x ∈ cycles, x ∈ H
+    · obtain ⟨x,hx,hi⟩ := h
+      refine ⟨cycles,by simp,fun g hg => ⟨fun _ => hg,fun _ => ?_⟩⟩
+      obtain ⟨k,rfl⟩ := (cl' x hx g).mp hg
+      exact hn.conj_mem _ hi k
+    · exact ⟨∅,by simp,fun g hg => iff_of_false (fun hi => h ⟨g,hg,hi⟩) (by simp)⟩
+  obtain ⟨T,ht,tmem⟩ := U
+  obtain ⟨C,hc,cmem⟩ := V
+  have E : (H : Set G) = ↑(insert 1 (T ∪ C)) := by
+    ext g
+    simp only [SetLike.mem_coe,Finset.mem_coe,Finset.mem_insert,Finset.mem_union]
+    have ts : T ⊆ swaps := by simp at ht; rcases ht with rfl|rfl <;> simp
+    have cs : C ⊆ cycles := by simp at hc; rcases hc with rfl|rfl <;> simp
+    constructor
+    · intro hg
+      rcases (by decide : ∀ g : G, g = 1 ∨ g ∈ swaps ∨ g ∈ cycles) g with h|h|h
+      · exact .inl h
+      · exact .inr (.inl ((tmem g h).mp hg))
+      · exact .inr (.inr ((cmem g h).mp hg))
+    · rintro (rfl|h|h)
+      · exact H.one_mem
+      · exact (tmem g (ts h)).mpr h
+      · exact (cmem g (cs h)).mpr h
+  have e : Nat.card H = (insert 1 (T ∪ C)).card := by
+    change (H : Set G).ncard = _
+    rw [E, Set.ncard_coe_finset]
+  have d := H.card_subgroup_dvd_card
+  rw [six,e] at d
+  rw [e]
+  simp only [Finset.mem_insert, Finset.mem_singleton] at ht hc
+  rcases ht with rfl|rfl <;> rcases hc with rfl|rfl <;> revert d <;> decide +kernel
+
 lemma by_classes (i : Fin 3) : ¬ (M (j i)).Normal := by
   intro hn
-  have cl : ∀ i : Fin 3, ∀ g : G, g ∈ swaps ↔ ∃ k : G, k * t i * k⁻¹ = g := by decide +kernel
-  have sub : insert 1 swaps ⊆ B (j i) := by
-    intro g hg
-    rcases Finset.mem_insert.mp hg with rfl|h
-    · exact (M _).one_mem
-    obtain ⟨k,rfl⟩ := (cl i g).mp h
-    exact hn.conj_mem _ (by rw [mT]; exact mem_zpowers _) k
-  exact (by decide : ∀ i, ¬ (insert 1 swaps).card ≤ (B (j i)).card) i (Finset.card_le_card sub)
+  have h := normal_sizes _ hn
+  rw [sCard] at h
+  clear hn
+  revert i
+  decide +kernel
 
 theorem by_generation : Claim ∧
     (∀ i k : Fin 3, i ≠ k → closure ({t i,t k} : Set G) = ⊤) ∧

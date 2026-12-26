@@ -1,0 +1,33 @@
+id: geo.roads.own-lane
+kind: statement
+cluster: geo-roads
+status: draft
+title: A roller is its own lane
+gist: A convex road has the same width in all directions exactly if the opposite point lies always at the same distance
+  across the road.
+body: |-
+  Let $\varrho>0$ be continuous with the period $2\pi$, let the curve $\gamma$ in [[geo.roads.closing]] be closed, and let $K$ be the convex hull of its points. Let $w(\theta)$ be the width of $K$ in the direction $N(\theta)=(-\sin\theta,\cos\theta)$, that is, the difference between the greatest and the smallest value of $\langle x,N(\theta)\rangle$ for $x\in K$.
+
+  (a) $w(\theta)=\langle\gamma(\theta+\pi)-\gamma(\theta),N(\theta)\rangle$ and $w''(\theta)+w(\theta)=\varrho(\theta)+\varrho(\theta+\pi)$.
+
+  (b) The length of the curve is $\int_0^\pi w(\theta)\,d\theta$.
+
+  (c) For a number $w_0$ the following are equivalent:
+
+  - $w(\theta)=w_0$ for all $\theta$,
+  - $\varrho(\theta)+\varrho(\theta+\pi)=w_0$ for all $\theta$,
+  - $\gamma(\theta+\pi)=\gamma(\theta)+w_0N(\theta)$ for all $\theta$.
+
+  The last condition says that the curve is its own lane at the distance $w_0$, run through backwards. Then its length is $\pi w_0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.closing
+  capability: read
+  reason: It builds the oval from its radii.
+relations:
+- relation: illuminates
+  target: geo.curves.barbier
+  reason: For smooth ovals the length is found by one line on lanes.

@@ -53,4 +53,51 @@ theorem m1 :
 
 end
 
+theorem m7 (h : ℝ) (hp : 0 < h) (hl : h < 1) :
+    cond 1 (1-h) (1-h) 1 = (2-h)/h ∧
+    ((2-h)/h * (1/10^6) ≤ 1/10^2 ↔ 2/10001 ≤ h) := by
+  let r := Real.sqrt (1/2)
+  have hr : r^2 = 1/2 := Real.sq_sqrt (by norm_num)
+  have ha : r^2 + (-r)^2 = 1 := by nlinarith
+  have hb : r^2 + r^2 = 1 := by linarith
+  have low : IsLeast (stretches 1 (1-h) (1-h) 1) h := by
+    constructor
+    · refine ⟨r,-r,ha,?_⟩
+      simpa [unit _ _ ha] using ((bounds h r (-r) hp hl).2.2.1.mpr (by simp)).symm
+    · rintro _ ⟨x,y,hxy,rfl⟩
+      simpa [unit _ _ hxy] using (bounds h x y hp hl).1
+  have high : IsGreatest (stretches 1 (1-h) (1-h) 1) (2-h) := by
+    constructor
+    · refine ⟨r,r,hb,?_⟩
+      simpa [unit _ _ hb] using (bounds h r r hp hl).2.2.2.mpr rfl
+    · rintro _ ⟨x,y,hxy,rfl⟩
+      simpa [unit _ _ hxy] using (bounds h x y hp hl).2.1
+  constructor
+  · rw [cond, high.csSup_eq, low.csInf_eq]
+  · field_simp
+    constructor <;> intro <;> linarith
+
+lemma diag (a : ℝ) (ha : 1 ≤ a) : cond a 0 0 1 = a := by
+  have hs : 1 ≤ a^2 := by nlinarith
+  have low : IsLeast (stretches a 0 0 1) 1 := by
+    constructor
+    · exact ⟨0,1,by norm_num,by simp [len]⟩
+    · rintro _ ⟨x,y,hxy,rfl⟩
+      simp only [zero_mul,add_zero,zero_add,one_mul]
+      apply le_of_sq_le_sq _ (posLen _ _)
+      rw [sqLen, mul_pow]
+      nlinarith [mul_le_mul_of_nonneg_right hs (sq_nonneg x)]
+  have high : IsGreatest (stretches a 0 0 1) a := by
+    constructor
+    · exact ⟨1,0,by norm_num,by simp [len, Real.sqrt_sq (show 0 ≤ a by linarith)]⟩
+    · rintro _ ⟨x,y,hxy,rfl⟩
+      simp only [zero_mul,add_zero,zero_add,one_mul]
+      apply le_of_sq_le_sq _ (show 0 ≤ a by linarith)
+      rw [sqLen, mul_pow]
+      nlinarith [mul_le_mul_of_nonneg_right hs (sq_nonneg y), congrArg (a^2 * ·) hxy]
+  rw [cond, high.csSup_eq, low.csInf_eq, div_one]
+
+theorem m8 : cond 1000 0 0 1 = 1000 ∧ cond 1 0 0 1 = 1 :=
+  ⟨diag _ (by norm_num), diag _ le_rfl⟩
+
 end Arche.Lessons.Astra.ClaimsDevLinNumericConditionWhoseFault1.Plane

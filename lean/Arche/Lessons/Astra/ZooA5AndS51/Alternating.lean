@@ -91,7 +91,8 @@ theorem certificate :
     powers _ (hx.trans ((order_type x).2.2.2.mpr tx).symm),hd,hr,hx,by decide +kernel,
     conj4,not_conj2,not_conj3,by decide +kernel,σ_carries,by decide,odd,orders,count1,count2,count3,count5,?_⟩
   · ext a
-    exact isConj_one_left
+    change IsConj (1 : G) a ↔ a = 1
+    simp
   · refine eq_bot_iff.mpr fun a ha => ?_
     have small {k : G} (h : a ∈ conjugatesOf k) : (conjugatesOf k).ncard = 1 := by
       rw [(show IsConj k a from h).conjugatesOf_eq]

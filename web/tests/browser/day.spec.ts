@@ -231,7 +231,7 @@ test("the days of the calendar page end where they are said to end", async ({ pa
   await expect(page.getByRole("button", { name: "A day later" })).toBeDisabled();
 });
 
-test("on one line the triangle has no seven pieces, and the page says so", async ({ page }) => {
+test("a triangle that is too thin shows no pieces, and the page says so; no corner goes behind the words", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-28T12:00:00+01:00"));
   await page.goto("/");
   await page.getByRole("button", { name: "Cut it up" }).click();
@@ -240,5 +240,11 @@ test("on one line the triangle has no seven pieces, and the page says so", async
     await page.getByRole("button", { name: `Corner ${n}` }).focus();
     for (let i = 0; i < 45; i++) await page.keyboard.press("ArrowDown");
   }
-  await expect(page.getByText("The three corners lie on one line")).toBeVisible();
+  await expect(page.getByText("too thin or too small to show the pieces")).toBeVisible();
+  const [from, words] = [await page.getByRole("button", { name: "Corner 1" }).boundingBox(), await page.locator(".stage__say").boundingBox()];
+  await page.mouse.move(from!.x + from!.width / 2, from!.y + from!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(words!.x + 60, words!.y + 60, { steps: 5 });
+  await page.mouse.up();
+  expect((await page.getByRole("button", { name: "Corner 1" }).boundingBox())!.x).toBeGreaterThanOrEqual(words!.x + words!.width - 1);
 });

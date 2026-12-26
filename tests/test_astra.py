@@ -171,3 +171,13 @@ def test_a_subject_an_arc_and_an_atlas_are_one_page_of_prose(repo):
     assert tree.parts("subject:groups") == ["library/subjects/groups.md"]
     assert {"arc:best", "atlas:lists"} <= set(tree.units())
     assert tree.parts("atlas:lists") == ["library/atlas/lists.md"]
+
+
+def test_a_story_of_the_day_comes_with_what_it_computes(repo):
+    stories = "web/components/days/stories"
+    head = commit(repo, {f"{stories}/Wager.tsx": 'import { Target } from "../Target";\n', "web/lib/days/target.ts": "export {};\n",
+                         "web/components/days/Target.tsx": "import { towards } from '../../lib/days/target';\n",
+                         "web/lib/days/other.ts": "export {};\n"})
+    tree = astra.Tree(head)
+    assert "story:Wager" in tree.units() and tree.parts("story:Wager") == [f"{stories}/Wager.tsx"]
+    assert tree.context("story:Wager") == ["web/components/days/Target.tsx", "web/lib/days/target.ts"]

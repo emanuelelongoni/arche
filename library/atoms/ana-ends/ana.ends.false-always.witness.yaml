@@ -1,0 +1,28 @@
+id: ana.ends.false-always.witness
+kind: witness
+cluster: ana-ends
+status: draft
+title: A load in time with the rope
+gist: For one value of the constant a constant load has no answer, and no load at all has infinitely many.
+body: |-
+  Let $q(x)=-\pi^2$ for all $x$.
+
+  *No solution.* Let $f=1$. Suppose that $-u''-\pi^2u=1$ and $u(0)=u(1)=0$. Multiply by $\sin\pi x$ and integrate. Two integrations by parts give $\int_0^1u''\sin\pi x\,dx=-\pi^2\int_0^1u\sin\pi x\,dx$, since $u$ and $\sin\pi x$ are $0$ at both ends. So the left side gives $0$, and the right side gives $\int_0^1\sin\pi x\,dx=\frac2\pi$. This is a contradiction.
+
+  *Many solutions.* Let $f=0$. Every function $t\sin\pi x$ with a real number $t$ is a solution.
+
+  *What is true*
+
+  There are two linear equations for two unknown constants, and their determinant may be $0$. If it is not $0$, there is exactly one solution for every $f$, by [[ana.ends.green]]. If it is $0$, [[ana.ends.alternative]] tells which $f$ have solutions.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+refutes: ana.ends.false-always
+requires:
+- atom: ana.ends.false-always
+  capability: read
+  reason: Know the claim.
+parts:
+- id: what-is-true
+  title: What is true

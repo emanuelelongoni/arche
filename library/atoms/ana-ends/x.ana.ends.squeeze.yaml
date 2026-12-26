@@ -1,0 +1,32 @@
+id: x.ana.ends.squeeze
+kind: problem
+cluster: ana-ends
+status: draft
+title: The lowest tone between two numbers
+gist: Enclose the lowest tone of an uneven rope without solving its equation.
+body: |-
+  Let $Lu=-(pu')'$ on $[a,b]$ with held ends $u(a)=u(b)=0$, and let $\lambda_1$ be the lowest eigenvalue of $Lu=\lambda wu$, with $w$ as in [[ana.ends.problem]].
+
+  (a) Show that $\displaystyle\lambda_1\int_a^bwu^2\,dx\le\int_a^bpu'^2\,dx$ for every real $u$ with a continuous second derivative and $u(a)=u(b)=0$.
+
+  (b) Let $[a,b]=[0,1]$, $p(x)=\frac17+x$ and $w=1$. Show that $3.08<\lambda_1<6.43$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.basis
+  capability: read
+  reason: Know the expansion in tones.
+- atom: ana.ends.trace
+  capability: read
+  reason: Know the sum of the reciprocal tones.
+exercises:
+- atom: ana.ends.basis
+  capability: apply
+- atom: ana.ends.trace
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

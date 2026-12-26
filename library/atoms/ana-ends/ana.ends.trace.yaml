@@ -1,0 +1,25 @@
+id: ana.ends.trace
+kind: statement
+cluster: ana-ends
+status: draft
+title: The sum over all tones without knowing one
+gist: Add how far each place gives way to a push at that very place. The result is the sum of the reciprocals of all tones.
+body: |-
+  Let $L$, $w$ and a condition at each end be as in [[ana.ends.problem]], and suppose that $0$ is not an eigenvalue. Let $G$ be Green's function, $\lambda_n$ the eigenvalues and $u_n$ the real eigenfunctions with $\int_a^bwu_n^2\,dx=1$.
+
+  (a) $\displaystyle G(x,s)=\sum_n\frac{u_n(x)u_n(s)}{\lambda_n}$ for all $x,s\in[a,b]$, and the series converges absolutely.
+
+  (b) $\displaystyle\sum_n\frac1{\lambda_n}=\int_a^bG(x,x)\,w(x)\,dx$.
+
+  For $-u''=\lambda u$ on $[0,1]$ with held ends $\lambda_n=n^2\pi^2$ and $G(x,x)=x(1-x)$. So (b) says $\sum\frac1{n^2\pi^2}=\frac16$, that is, $\sum\frac1{n^2}=\frac{\pi^2}6$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.green
+  capability: read
+  reason: Know the kernel.
+- atom: ana.ends.basis
+  capability: read
+  reason: Know the basis of tones.

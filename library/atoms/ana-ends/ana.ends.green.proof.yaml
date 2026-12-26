@@ -1,0 +1,73 @@
+id: ana.ends.green.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: Fit from the left, fit from the right
+gist: Left of the push the shape is a multiple of one solution, right of it of another. The kink at the push fixes both
+  multiples.
+body: |-
+  *The idea*
+
+  Push at one point $s$ only. Away from $s$ nothing acts, so there the shape satisfies $Lu=0$. Left of $s$ it also satisfies the condition at $a$, so it is a multiple $\gamma u_1$. Right of $s$ it is a multiple $\delta u_2$. The rope does not break, so $\gamma u_1(s)=\delta u_2(s)$. This holds if $\gamma=k\,u_2(s)$ and $\delta=k\,u_1(s)$. The push must be held by the bend at $s$: the quantity $pu'$ falls there by $1$, that is, $k\,p(s)\bigl(u_1'(s)u_2(s)-u_1(s)u_2'(s)\bigr)=1$. The bracket with $p(s)$ is the constant $c$. So $k=\frac1c$ for every $s$. The same number $k$ stands at every place of the push, and this is why the kernel is symmetric.
+
+  *The argument*
+
+  *Step 1.* The number $c$ is a constant and not $0$. Such functions $u_1$ and $u_2$ exist by [[ana.ends.one-end]]. By [[ana.ends.identity]] (c) $c$ is a constant, and it is $0$ only if $u_1$ and $u_2$ are dependent. In that case $u_1$ would satisfy both conditions, which is excluded.
+
+  *Step 2.* The function $u(x)=\int_a^bG(x,s)f(s)\,ds$ is admissible and $Lu=f$. We have
+  $$c\,u(x)=u_2(x)\int_a^xu_1f\,ds+u_1(x)\int_x^bu_2f\,ds.$$
+  When this is differentiated, the terms $u_2u_1f$ and $-u_1u_2f$ cancel, so
+  $$c\,pu'=pu_2'\int_a^xu_1f\,ds+pu_1'\int_x^bu_2f\,ds.$$
+  Differentiate once more. As $(pu_i')'=qu_i$, the result is $c\,qu+p\,(u_2'u_1-u_1'u_2)f=c\,qu-c f$. So $Lu=f$. At $a$ the first integrals are $0$. So $u(a)$ and $u'(a)$ are the same multiple of $u_1(a)$ and $u_1'(a)$, and the condition holds. At $b$ it is the same with $u_2$.
+
+  *Step 3.* There is no other solution. The difference of two solutions is admissible, and $L$ makes it $0$. So it is $0$.
+
+  *Step 4.* Part (b) holds. The two formulas agree for $x=s$, so $G$ is continuous, and exchanging $x$ and $s$ exchanges them. The choice does not matter, because $u_1$ and $u_2$ are determined up to factors, and these cancel against $c$. $\blacksquare$
+
+  *Remarks*
+
+  The proof used twice that nothing can stand by itself: for $c\ne0$ and for uniqueness. If it fails, [[ana.ends.alternative]] says what remains.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.green
+requires:
+- atom: ana.ends.green
+  capability: read
+  reason: Know the kernel.
+- atom: ana.ends.one-end
+  capability: apply
+  reason: Find the two solutions that fit at one end each.
+- atom: ana.ends.identity
+  capability: apply
+  reason: See that the bracket is a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $c$ is a constant and not $0$.
+  title: The constant
+- id: s2
+  output: The function $u(x)=\int_a^bG(x,s)f(s)\,ds$ is admissible and $Lu=f$.
+  title: The integral solves the problem
+  after:
+  - s1
+- id: s3
+  output: There is no other solution.
+  title: Only one solution
+- id: s4
+  output: Part (b) holds.
+  title: The kernel is symmetric
+  after:
+  - s1
+hypotheses:
+- hypothesis: Only $0$ is admissible with $Lu=0$
+  used_in:
+  - s1
+  - s3

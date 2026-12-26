@@ -1,0 +1,28 @@
+id: ana.ends.false-formal.witness
+kind: witness
+cluster: ana-ends
+status: draft
+title: Factorials
+gist: The coefficients are the factorials, and the series converges nowhere except at zero.
+body: |-
+  Take the equation $x^2u''+(3x-1)u'+u=0$ and $u=\sum_{n\ge0}n!\,x^n$ (Euler).
+
+  For any series $\sum a_nx^n$ the coefficient of $x^n$ on the left side is
+  $$n(n-1)a_n+3na_n-(n+1)a_{n+1}+a_n=(n+1)^2a_n-(n+1)a_{n+1}.$$
+  It is $0$ for all $n$ exactly if $a_{n+1}=(n+1)a_n$, that is, $a_n=n!\,a_0$. For $x\ne0$ the terms $n!\,x^n$ do not tend to $0$. So the series converges only for $x=0$.
+
+  *What is true*
+
+  Written as in [[ana.ends.power-series]], the equation has $b(x)=\frac{3x-1}x$, which is not a power series. At a regular singular point every such series converges as far as the series $b$ and $c$ do. This is the second step of the proof there.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+refutes: ana.ends.false-formal
+requires:
+- atom: ana.ends.false-formal
+  capability: read
+  reason: Know the claim.
+parts:
+- id: what-is-true
+  title: What is true

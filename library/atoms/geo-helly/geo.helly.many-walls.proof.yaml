@@ -2,19 +2,20 @@ id: geo.helly.many-walls.proof
 kind: proof
 cluster: geo-helly
 status: draft
-title: Put the sets into one product
-gist: A common point is a point of the product of the sets on the diagonal, and one wall separates the product from
-  the diagonal.
+title: One wall for all differences
+gist: A common point makes a list of differences zero, and one wall separates zero from all such lists.
 body: |-
   *The idea*
 
-  For two sets one looks at differences. For $k$ sets one looks at lists. The list $(y_1,\dots,y_k)$ with $y_i\in C_i$ shows a common point if all its members are equal.
+  Two sets have a common point if $0$ is one of the differences $y_1-y_2$ with $y_1\in C_1$ and $y_2\in C_2$. For $k$ sets take the lists of the differences from the last point.
 
   *The argument*
 
   *Step 1.* (ii) implies (i). At a common point all $f_i$ would be at least $0$, but their sum is $-1$.
 
-  *Step 2.* Suppose (i); then there are linear functions $l_1,\dots,l_k$ on $\mathbb R^n$ and a number $\gamma<0$ with $l_1+\dots+l_k=0$ and $\sum l_i(y_i)+\gamma>0$ for all $y_i\in C_i$. In $\mathbb R^{nk}$ the product $P=C_1\times\dots\times C_k$ is compact and convex, and the set $D$ of all lists $(x,\dots,x)$ is a closed subspace. They have no common point. By [[geo.between.separation]] (b) there is an affine function on $\mathbb R^{nk}$ that is positive on $P$ and negative on $D$. It has the form $\sum l_i(y_i)+\gamma$ with linear functions $l_i$. On $D$ it is $(\sum l_i)(x)+\gamma$, and this is negative for all $x$. A linear function that is bounded above is $0$. So $\sum l_i=0$ and $\gamma<0$.
+  *Step 2.* Suppose (i); then there are linear functions $l_1,\dots,l_k$ on $\mathbb R^n$ and a number $\gamma<0$ with $l_1+\dots+l_k=0$ and $\sum l_i(y_i)+\gamma>0$ for all $y_i\in C_i$. Let $M$ be the set of all lists
+  $$(y_1-y_k,\ y_2-y_k,\ \dots,\ y_{k-1}-y_k)\qquad(y_i\in C_i)$$
+  in $\mathbb R^{n(k-1)}$. It is the image of the compact convex set $C_1\times\dots\times C_k$ under a linear map, so it is compact and convex. If $0\in M$, then $y_1=\dots=y_k$ for some $y_i\in C_i$, and this would be a common point. So $0\notin M$. By [[geo.between.separation]] (b) there is an affine function that is negative at $0$ and positive on $M$. It has the form $l_1(z_1)+\dots+l_{k-1}(z_{k-1})+\gamma$ with linear functions $l_i$ on $\mathbb R^n$, and $\gamma<0$ is its value at $0$. Put $l_k=-(l_1+\dots+l_{k-1})$. For $z_i=y_i-y_k$ the value is $\sum_{i=1}^kl_i(y_i)+\gamma$.
 
   *Step 3.* (i) implies (ii). Let $m_i$ be the least value of $l_i$ on the compact set $C_i$, and $m=\sum m_i$. By the second step $m+\gamma>0$, so $m>0$. Let $f_i=\frac{l_i-m_i}m$. Then $f_i\ge0$ on $C_i$, and $\sum f_i=\frac{0-m}m=-1$.
 
@@ -31,7 +32,7 @@ proves: geo.helly.many-walls
 requires:
 - atom: geo.between.separation
   capability: apply
-  reason: It separates the product from the diagonal.
+  reason: It separates zero from the set of all lists of differences.
 - atom: geo.convex.caratheodory
   capability: apply
   reason: Part (b) reduces the number of functions.
@@ -49,7 +50,7 @@ steps:
 - id: s2
   output: Suppose (i); then there are linear functions $l_1,\dots,l_k$ on $\mathbb R^n$ and a number $\gamma<0$
     with $l_1+\dots+l_k=0$ and $\sum l_i(y_i)+\gamma>0$ for all $y_i\in C_i$.
-  title: One wall in a large space
+  title: One wall in a larger space
 - id: s3
   output: (i) implies (ii).
   title: One function for each set

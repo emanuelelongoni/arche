@@ -17,6 +17,11 @@ body: |-
   *Step 2.* Part (b) holds. Let $e$ be the greatest of the smallest errors of three of the points. No line has a smaller error for all points, since it would have a smaller one for these three. Let $s_i$ be the vertical segment from $(x_i,y_i-e)$ to $(x_i,y_i+e)$. For any three of the points a line with an error of at most $e$ exists by the first step, and it meets the three segments. By [[x.geo.convex.transversal]] a line meets all $k$ segments. Its error is at most $e$.
 
   *Step 3.* Part (c) holds. The line has $d_1=-\frac34$, $d_2=\frac34$, $d_3=-\frac34$, $d_4=\frac34$. For the first three points $h=2-\frac12(0+1)=\frac32$. So by the first step already these three allow no smaller error than $\frac34$. $\blacksquare$
+
+  *Remarks*
+
+  The first step is a proof by a sum. Let $0\le e<\frac h2$ with $h>0$. An error of at most $e$ would mean that $e+d_1$, $e-d_2$ and $e+d_3$ are at least $0$. But as functions of $a$ and $b$ they satisfy
+  $$\lambda(e+d_1)+(1-\lambda)(e+d_3)+(e-d_2)=2e-h<0 .$$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -31,6 +36,8 @@ parts:
   title: The answer
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: Part (a) holds.

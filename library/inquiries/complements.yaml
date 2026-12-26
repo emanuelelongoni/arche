@@ -13,23 +13,23 @@
   - "It is said for which $f$ and $B$ a statement holds: for one map, for all maps onto one $B$, or for all."
   - "The sentence in part 4 is about maps out of $B$, and it is tested on an example that is not good."
   note: |-
-    A check for part 2: $\mathbb Z$ has the property, and a finite group with more than one element does not have it. For sets the statement that every such map has a section is one form of the axiom of choice. For finite sets one does not need it.
+    To test part 2: is it always enough to choose something over a generator? Compare $\mathbb Z$ with the remainders modulo $m$. To test part 1: how many choices does your proof for sets make at once? If there are infinitely many, read what the *axiom of choice* says, and ask whether finite sets need it.
   why: |-
-    *What can be chosen freely?* One question, asked in many places, soon tells you which things in each place are free. The question is older than the word for them.
+    *What can be chosen freely?* From which things does every map lift, whenever another map reaches everything? In familiar places these are the free things. Is it still so in your sixth place?
 - id: turns-of-a-grid
   title: Which turns fit a grid?
   question: |-
-    A turn about $0$ by the $n$-th part of a full turn, with $n \ge 1$, sends a grid in the plane onto itself. The grid consists of all $kv + lw$ with whole $k$ and $l$, where the vectors $v$ and $w$ do not lie on one line.
+    A turn about $0$ by the $n$-th part of a full turn, with $n \ge 1$, sends a grid in the plane onto itself. The grid consists of all $kv + lw$ with integers $k$ and $l$, which may be negative, where the vectors $v$ and $w$ do not lie on one line.
 
     1. Write the turn as a matrix in the basis $v, w$. Which kind of numbers stand in it? Compute the sum of its two diagonal entries in another way, and find all possible $n$.
     2. For each of these $n$ draw a grid that has the turn. Let the turns act on the group $\mathbb Z^2$ of the grid and form the semidirect product. What does it do with the plane? Where are its other centres of turns?
     3. Take $n = 2$. Find several complements of $\mathbb Z^2$ in the semidirect product. When are two of them conjugate? How many classes are there, and what do they look like in the drawing? Then try $n = 3$ and $n = 4$.
-    4. In a space with more dimensions a matrix with whole entries can have other finite orders. Find one with four rows and the order $5$. For which $n$ can you find one with $k$ rows?
+    4. In a space with more dimensions a matrix with integer entries can have other finite orders. Find one with four rows and the order $5$. For which $n$ can you find one with $k$ rows?
   good:
   - "The proof in part 1 leaves no case out, and it is said where it uses that the turn keeps a grid."
   - "Classes of complements are matched with classes of points of the plane."
   - "Part 4 has at least one matrix whose order is checked, and a statement on which others exist."
   note: |-
-    Checks: in part 1 five values of $n$ remain. For $n = 2$ there are four classes of complements.
+    To test part 1: how many integers lie between $-2$ and $2$, and which turn belongs to each? To test part 3: take $n = 2$ and draw all centres of half turns. Which of them does a step of the grid carry into each other? What do odd and even have to do with it?
   why: |-
-    *A ban on five.* Tiles on a floor may repeat with squares, triangles and hexagons, but never with a turn by a fifth. The reason is that a whole number stands in a small place.
+    *A ban on five.* If the steps that carry a pattern of tiles onto itself form a grid, the pattern cannot have a turn by a fifth. For the turn would carry the grid onto itself. The reason why it cannot is that an integer stands in a small place.

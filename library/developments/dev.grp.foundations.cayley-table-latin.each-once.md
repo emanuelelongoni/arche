@@ -44,7 +44,7 @@ In the row of $a$ the symbols $e$ and $c$ are missing. In the column of $c$ ther
 A single entry has decided everything. Is this always so? And does every table that is completed in this way belong to a group?
 
 :::write guess short | A guess
-The row and the column of $e$ are given. In how many ways can the rest of the table with four symbols be filled in, if no symbol stands twice in a row or a column? Will all the tables belong to groups? And with five symbols?
+The row and the column of $e$ are given. In how many ways can the rest of the table with four symbols be filled in, if no symbol stands twice in a row or a column? Will all these tables belong to groups? And if one does the same with five symbols, will all those tables belong to groups?
 :::
 
 ## Equations
@@ -83,7 +83,7 @@ If $xx = x$ in a group, then $x = e$.
 
 For $xx = xe$, and [$x$ can be cancelled][^elsewhere].
 
-[^elsewhere]: Where one cannot cancel, this breaks. Multiply last digits: $6 \cdot 6 = 36$ ends in $6$ again, and $6$ is not $1$. But among the *even* digits it does what $1$ does. [Every such element is the one of some part](/read/dev.ring.cancel.corner.six-is-one).
+[^elsewhere]: Where one cannot cancel, the argument breaks, and the statement can fail too. Multiply last digits: $6 \cdot 6 = 36$ ends in $6$ again, and $6$ is not $1$. But among the *even* digits it does what $1$ does. [Every such element is the one of some part](/read/dev.ring.cancel.corner.six-is-one).
 
 ## Multiplying moves the elements about
 
@@ -205,11 +205,11 @@ One can see it [in a picture][^five]. If $aa = e$ and $a \neq e$ in a group, the
 :::atom grp.foundations.false-latin-square-is-a-group-table | The square is not enough
 *"If each symbol stands once in every row and column, and there is an identity, the table is that of a group."*
 
-The table with five symbols refutes this. The rule on rows and columns says that equations have exactly one solution. It says nothing about brackets.
+The table with five symbols refutes this. The rule on rows and columns says that for all $a$ and $b$ each of the equations $ax = b$ and $ya = b$ has exactly one solution. The law of brackets does not follow from it.
 :::
 
 :::recall guess
-What did you expect of four symbols, and what of five?
+What did you expect of the tables with four symbols, and what of those with five?
 :::
 
 With four symbols there were so few tables that one could not notice this: the law of brackets asks for something more.

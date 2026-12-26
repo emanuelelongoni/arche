@@ -1,0 +1,82 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Two angles and a place
+  claim: >-
+    Let f(a,b) = (cos a + cos(a+b), sin a + sin(a+b)). Its derivative at (0, pi/2) has the matrix with rows (-1,-1) and (1,0), with inverse (0,1), (-1,-1). For all
+    a and b the determinant of Df(a,b) is sin b, and the length of f(a,b) is 2|cos(b/2)|.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim1.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: Two angles and a place (the table)
+  claim: >-
+    With f as above, target y = (1.2, 1.1), x_0 = (0, pi/2) and x_{n+1} = x_n + A^{-1}(y - f(x_n)), A = Df(x_0), the errors |y - f(x_n)| times 250 for n = 0,...,4
+    are 55.9, 5.3, 0.68, 0.13, 0.02 when rounded to the shown digits.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim2.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: Why the corrections come to rest
+  claim: >-
+    Let U be open in R^n, n >= 1, f : U -> R^n continuously differentiable, a in U and A = Df(a) invertible. There is r > 0 such that the closed ball B of radius
+    r around a lies in U and for every y with |y - f(a)| < r/(2|A^{-1}|) the map S(x) = x + A^{-1}(y - f(x)) takes B into the open ball of radius r around a, satisfies
+    |S(x)-S(x')| <= |x-x'|/2 on B, and has exactly one fixed point in B, which is the only solution of f(x) = y in B; the iterates of S from any point of B converge
+    to it. Moreover |x-x'| <= 2|A^{-1}| |f(x)-f(x')| for x, x' in B.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim3.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: The way back (Must the derivative have an inverse?)
+  claim: >-
+    Let U be open in R^n, f : U -> R^n differentiable at a in U, and let g be defined near f(a), differentiable at f(a), with g(f(x)) = x for all x near a. Then Df(a)
+    is invertible. The cube root is not differentiable at 0.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim4.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: Near the point, and no farther
+  claim: >-
+    For f as in the first claim and a point p of the plane with 0 < |p| < 2 there are exactly two pairs (a,b) in [0,2 pi) x [0,2 pi) with f(a,b) = p. For |p| = 2
+    there is exactly one, for |p| > 2 none, and f(a,b) = 0 holds exactly if b = pi.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim5.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: The stretched arm
+  claim: >-
+    For 0 <= e <= 2 there is exactly one b in [0,pi] with 2 cos(b/2) = 2 - e. Call it b(e). Then e = 4 sin^2(b(e)/4) and b(e)/(2 sqrt e) tends to 1 as e tends to
+    0 from above.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim6.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: One good slope is not enough
+  claim: >-
+    Let f(0) = 0 and f(x) = x + 2 x^2 sin(1/x) for x /= 0. Then f is differentiable everywhere, f'(0) = 1, and f is injective on no open interval containing 0.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim7.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: Square roots of matrices
+  claim: >-
+    Let f(X) = X^2 on real 2 x 2 matrices. Then Df(X)H = XH + HX. There are open sets around the unit matrix such that every Y in the second has exactly one X in
+    the first with X^2 = Y. If c^2 + s^2 = 1 then the matrix with rows (c,s), (s,-c) has square 1, and Df(diag(1,-1)) is not injective.
+  lean:
+    path: lean/Arche/Developments/ArmAndElbow/Claim8.lean
+    declaration: Arche.Developments.ArmAndElbow.Claim8.certificate
+    scope: To be written.
+    status: open

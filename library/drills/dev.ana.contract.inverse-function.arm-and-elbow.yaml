@@ -1,0 +1,161 @@
+owner: dev.ana.contract.inverse-function.arm-and-elbow
+piles:
+- name: correct
+  title: Correct the guess
+  show: 2
+  place: after the table
+  note: '*Old matrix, new error.* In each correction the error is calculated afresh, and the matrix stays the same. If a
+    correction does not change the guess, you have arrived.'
+  items:
+  - id: dev.ana.contract.inverse-function.arm-and-elbow/two-corrections
+    marks: {purpose: correct-with-one-matrix, capability: apply, about: [ana.contract.inverse-function], needs: [], world: maps
+        of the plane, load: 2, belief: The second guess is found with the derivative at the new point.}
+    form: numbers
+    question: Let $f(x, y) = (x + y^2,\ y + x^2)$. At $(0, 0)$ the derivative is the map that changes nothing. We look for
+      a solution of $f(x, y) = (0.1,\ 0.2)$ and begin with the guess $(0, 0)$. The first correction leads to $(0.1,\ 0.2)$.
+      Where does the second lead?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 3/50
+    - 19/100
+    explanation: At $(0.1,\ 0.2)$ the value is $(0.14,\ 0.21)$, so the error is $(-0.04,\ -0.01)$. It is added to the guess.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArmAndElbow.lean
+      declaration: Arche.Drills.Items.ArmAndElbow.two_corrections
+      scope: To be written.
+  - id: dev.ana.contract.inverse-function.arm-and-elbow/rough-factors
+    marks: {purpose: rough-inverse-suffices, capability: recognise, about: [ana.contract.inverse-function], needs: [], world: real
+        line, load: 2, belief: Only the exact inverse of the derivative will do.}
+    form: choice
+    many: true
+    question: To find $\sqrt2$, somebody corrects a guess $x$ to $x + c\,(2 - x^2)$ with a fixed number $c$. For which $c$
+      do the guesses converge to $\sqrt2$ from every start that is close enough to $\sqrt2$?
+    options:
+    - $c = \tfrac13$
+    - $c = \tfrac12$
+    - $c = 1$
+    - $c = -\tfrac13$
+    notes:
+    - ''
+    - ''
+    - What is the slope of the correction at $\sqrt2$?
+    - Does this correct in the right direction?
+    answer:
+    - 0
+    - 1
+    explanation: The slope of the correction at $\sqrt2$ is $1 - 2\sqrt2\,c$. For $c = \tfrac13$ it is about $0.06$, for
+      $c = \tfrac12$ about $-0.41$, for $c = 1$ about $-1.83$, and for $c = -\tfrac13$ about $1.94$. If its size is less
+      than $1$, guesses near $\sqrt2$ come closer by a fixed factor. If it is more than $1$, they are driven away.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArmAndElbow.lean
+      declaration: Arche.Drills.Items.ArmAndElbow.rough_factors
+      scope: To be written.
+- name: invert
+  title: The derivative of the way back
+  show: 2
+  place: after the cube root
+  note: '*Invert the matrix and forget the formula.* You need the derivative at the known point only. The columns of the
+    inverse say what happens if one of the values changes and the others stay.'
+  items:
+  - id: dev.ana.contract.inverse-function.arm-and-elbow/sum-and-product
+    marks: {purpose: derivative-of-the-inverse, capability: apply, about: [ana.contract.inverse-function], needs: [], world: maps
+        of the plane, load: 2, belief: One needs a formula for the inverse.}
+    form: numbers
+    question: Let $f(x, y) = (x + y,\ xy)$. We have $f(1, 3) = (4, 3)$. Near $(4, 3)$ there is a differentiable inverse
+      with the value $(1, 3)$ there. Calculate the determinant of $Df(1, 3)$. The sum stays $4$ and the product grows from
+      $3$ with the speed $1$. With which speeds do $x$ and $y$ set out?
+    rows:
+    - determinant
+    - speed of $x$
+    - speed of $y$
+    answer:
+    - -2
+    - 1/2
+    - -1/2
+    explanation: $Df(1, 3) = \begin{pmatrix}1 & 1\\ 3 & 1\end{pmatrix}$ has the determinant $-2$ and the inverse $\begin{pmatrix}-\frac12
+      & \frac12\\ \frac32 & -\frac12\end{pmatrix}$. The second column answers the question. The two numbers come closer
+      to each other.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArmAndElbow.lean
+      declaration: Arche.Drills.Items.ArmAndElbow.sum_and_product
+      scope: To be written.
+  - id: dev.ana.contract.inverse-function.arm-and-elbow/must-be-invertible
+    marks: {purpose: inverse-without-derivative, capability: recognise, about: [ana.contract.inverse-function], needs: [],
+      world: maps of the plane, load: 2, belief: 'If a map can be undone, so can its derivative.'}
+    form: yesno
+    question: Let $f$ be a continuously differentiable map from the plane to the plane that takes no value twice and takes
+      every value. Must $Df(x)$ have an inverse at every point $x$?
+    answer: false
+    explanation: $f(x, y) = (x^3, y)$ is such a map, and at $(0, 0)$ its derivative takes $(1, 0)$ to $(0, 0)$. The inverse
+      $(\sqrt[3]s, t)$ exists, but it is not differentiable at $(0, 0)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArmAndElbow.lean
+      declaration: Arche.Drills.Items.ArmAndElbow.must_be_invertible
+      scope: To be written.
+- name: limits
+  title: How far does it reach?
+  show: 2
+  place: after the stretched arm
+  note: '*Look for two points with one value.* If they come as close to each other as one likes, the derivative at the place
+    where they meet has no inverse. If they stay apart, nothing is wrong nearby.'
+  items:
+  - id: dev.ana.contract.inverse-function.arm-and-elbow/where-one-to-one
+    marks: {purpose: local-is-not-global, capability: recognise, about: [ana.contract.false-global-inverse], needs: [],
+      world: maps of the plane, load: 2, belief: 'If the derivative has an inverse everywhere on a set, no value is taken
+        twice there.'}
+    form: choice
+    many: true
+    question: Let $f(x, y) = (x^2 - y^2,\ 2xy)$. Two different points have the same value exactly if one is $(x, y)$ and
+      the other $(-x, -y)$. The derivative has an inverse everywhere except at $(0, 0)$. On which of these sets does $f$
+      take no value twice?
+    options:
+    - the points at a distance less than $1$ from $(3, 4)$
+    - the points at a distance less than $5$ from $(3, 4)$
+    - the points at a distance between $1$ and $2$ from $(0, 0)$
+    - the points with $y > 0$
+    notes:
+    - ''
+    - Is $(0, 0)$ in this set?
+    - Look at $(1.5, 0)$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The disc around $(3, 4)$ with the radius $5$, without its rim, does not contain $(0, 0)$. It lies on one
+      side of a line through $(0, 0)$, and so does the half-plane. Thus they do not contain opposite points. The ring contains
+      them, although the derivative has an inverse on the whole ring.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArmAndElbow.lean
+      declaration: Arche.Drills.Items.ArmAndElbow.where_one_to_one
+      scope: To be written.
+  - id: dev.ana.contract.inverse-function.arm-and-elbow/two-arms
+    marks: {purpose: solutions-that-meet, capability: apply, about: [ana.contract.inverse-function], needs: [], world: plane
+        geometry, load: 2, belief: There is one position for each place.}
+    form: numbers
+    question: An arm has an upper part of the length $3$ and a forearm of the length $2$. In how many positions can the
+      hand be at a distance of $4$ from the shoulder, at a given place? In how many at a distance of $5$? How near can it
+      come to the shoulder? (A position is given by two directions, and full turns do not count.)
+    rows:
+    - positions at the distance $4$
+    - positions at the distance $5$
+    - least distance
+    answer:
+    - 2
+    - 1
+    - 1
+    explanation: The elbow lies on a circle of radius $3$ around the shoulder and on one of radius $2$ around the hand.
+      If the places are $4$ apart, the circles have two common points, and if they are $5$ apart, one. The least distance
+      is $3 - 2$, when the arm is folded.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ArmAndElbow.lean
+      declaration: Arche.Drills.Items.ArmAndElbow.two_arms
+      scope: To be written.

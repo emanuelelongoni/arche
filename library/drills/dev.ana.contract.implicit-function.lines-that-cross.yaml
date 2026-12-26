@@ -1,0 +1,154 @@
+owner: dev.ana.contract.implicit-function.lines-that-cross
+piles:
+- name: unknown
+  title: Solved for what?
+  show: 2
+  place: after the rectangle
+  note: '*Go up, not along.* To solve for $y$, look only at what happens if $y$ changes and $x$ does not. For a slope you
+    need both partial derivatives, and the point itself.'
+  items:
+  - id: dev.ana.contract.implicit-function.lines-that-cross/tilted-ellipse
+    marks: {purpose: slope-without-solving, capability: apply, about: [ana.contract.implicit-plane], needs: [], world: curves
+        in the plane, load: 2, belief: To find the slope one must solve for $y$ first.}
+    form: numbers
+    question: The equation $x^2 + xy + y^2 = 3$ describes a closed line through $(1, 1)$ and $(-1, 2)$. Find its slope at
+      these two points, and the largest $x$ on the whole line.
+    rows:
+    - slope at $(1, 1)$
+    - slope at $(-1, 2)$
+    - largest $x$
+    answer:
+    - -1
+    - 0
+    - 2
+    explanation: The slope is $-\frac{2x + y}{x + 2y}$. At $(1, 1)$ this is $-1$ and at $(-1, 2)$ it is $0$. At the point
+      with the largest $x$ one cannot solve for $y$, so $x + 2y = 0$. With $x = -2y$ the equation says $3y^2 = 3$, so the
+      point is $(2, -1)$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LinesThatCross.lean
+      declaration: Arche.Drills.Items.LinesThatCross.tilted_ellipse
+      scope: To be written.
+  - id: dev.ana.contract.implicit-function.lines-that-cross/which-points-allow
+    marks: {purpose: near-which-solution, capability: recognise, about: [ana.contract.implicit-plane], needs: [], world: curves
+        in the plane, load: 2, belief: A smooth equation can be solved for $y$ everywhere.}
+    form: choice
+    many: true
+    question: Let $F(x, y) = y^2 - x^3 - x^2$. All four points satisfy $F(x, y) = 0$. Near which of them does the equation
+      make $y$ a function of $x$ that is defined for all $x$ close to that of the point, with exactly one solution $y$ nearby?
+    options:
+    - $(0, 0)$
+    - $(-1, 0)$
+    - $(3, 6)$
+    - $(3, -6)$
+    notes:
+    - How many solutions are there for a small $x \ne 0$?
+    - What is there to the left?
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: $F_y = 2y$ is not $0$ at $(3, 6)$ and $(3, -6)$. Near $(-1, 0)$ there is no solution for $x < -1$. Near
+      $(0, 0)$ there are two solutions $y = \pm x\sqrt{x + 1}$ for each $x \ne 0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LinesThatCross.lean
+      declaration: Arche.Drills.Items.LinesThatCross.which_points_allow
+      scope: To be written.
+- name: crossing
+  title: Level places
+  show: 2
+  place: after the trap
+  note: '*First the level places, then their heights.* Both partial derivatives must be $0$. A line of another height passes
+    by all these places and is smooth.'
+  items:
+  - id: dev.ana.contract.implicit-function.lines-that-cross/height-of-the-crossing
+    marks: {purpose: lines-cross-at-level-places, capability: apply, about: [ana.contract.implicit-plane], needs: [], world: landscapes,
+      load: 2, belief: Lines of every height can cross.}
+    form: numbers
+    question: A landscape has the height $x^3 - 3x + y^2$ at the place $(x, y)$. For exactly one height the contour line
+      crosses itself. Which height is it? And for which height is one point of the contour line isolated, so that no other
+      point of this line is close to it?
+    rows:
+    - height of the crossing line
+    - height with an isolated point
+    answer:
+    - 2
+    - -2
+    explanation: The ground is level where $3x^2 = 3$ and $y = 0$, at $(1, 0)$ with the height $-2$ and at $(-1, 0)$ with
+      the height $2$. At $(1, 0)$ the ground rises in both variables, so this is a hollow. At $(-1, 0)$ it falls in the
+      direction of $x$ and rises in the direction of $y$. There two branches cross.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LinesThatCross.lean
+      declaration: Arche.Drills.Items.LinesThatCross.height_of_the_crossing
+      scope: To be written.
+  - id: dev.ana.contract.implicit-function.lines-that-cross/no-smooth-solution
+    marks: {purpose: what-failure-excludes, capability: recognise, about: [ana.contract.implicit-plane], needs: [], world: curves
+        in the plane, load: 2, belief: 'If the condition of the theorem fails, nothing at all can be said.'}
+    form: yesno
+    question: Let $F$ be continuously differentiable with $F(a, b) = 0$, $F_y(a, b) = 0$ and $F_x(a, b) \ne 0$. Can there
+      be a function $g$ that is differentiable at $a$, with $g(a) = b$ and $F(x, g(x)) = 0$ for all $x$ near $a$?
+    answer: false
+    explanation: The chain rule would give $F_x(a, b) + F_y(a, b)\,g'(a) = 0$, and so $F_x(a, b) = 0$. A function without
+      a slope at $a$ is possible, as $y^3 = x$ shows.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LinesThatCross.lean
+      declaration: Arche.Drills.Items.LinesThatCross.no_smooth_solution
+      scope: To be written.
+- name: roots
+  title: More unknowns, and roots
+  show: 2
+  place: after the roots that move
+  note: '*Write down who is a parameter.* Differentiate the equation with respect to the unknowns only, and look whether
+    this part has an inverse. The rest enters the speed, but not the condition.'
+  items:
+  - id: dev.ana.contract.implicit-function.lines-that-cross/three-speeds
+    marks: {purpose: speed-of-a-simple-root, capability: apply, about: [ana.contract.implicit-function], needs: [], world: polynomials,
+      load: 2, belief: All roots move with the same speed.}
+    form: numbers
+    question: The roots of $t^3 - 6t^2 + 11t - 6$ are $1$, $2$ and $3$. The coefficient $-6$ of $t^2$ begins to grow with
+      the speed $1$, and the others stay. With which speeds do the three roots set out?
+    rows:
+    - root $1$
+    - root $2$
+    - root $3$
+    answer:
+    - -1/2
+    - 4
+    - -9/2
+    explanation: The speed of a root $r$ is $-\frac{r^2}{P'(r)}$ with $P'(t) = 3t^2 - 12t + 11$. We have $P'(1) = 2$, $P'(2)
+      = -1$ and $P'(3) = 2$. The sum of the roots is minus the coefficient of $t^2$, and in fact the speeds add up to $-1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LinesThatCross.lean
+      declaration: Arche.Drills.Items.LinesThatCross.three_speeds
+      scope: To be written.
+  - id: dev.ana.contract.implicit-function.lines-that-cross/which-two-unknowns
+    marks: {purpose: invert-the-part-of-the-unknowns, capability: recognise, about: [ana.contract.implicit-function], needs: [],
+      world: curves in space, load: 3, belief: Two equations always determine any two of three unknowns.}
+    form: choice
+    many: true
+    question: The point $(1, 1, 4)$ satisfies $x + y + z = 6$ and $xyz = 4$. Near this point, which pairs of unknowns are
+      differentiable functions of the third unknown, defined on a whole interval around its value?
+    options:
+    - $x$ and $y$ as functions of $z$
+    - $x$ and $z$ as functions of $y$
+    - $y$ and $z$ as functions of $x$
+    notes:
+    - Two roots meet here.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    explanation: The rows of partial derivatives are $(1, 1, 1)$ and $(4, 4, 1)$. For $x$ and $y$ the determinant is $1
+      \cdot 4 - 1 \cdot 4 = 0$, for the other two pairs it is $1 - 4 = -3$. For given $z$ the numbers $x$ and $y$ are the
+      roots of $t^2 - (6 - z)t + \frac4z$, and for $z$ a little larger than $4$ these are not real.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/LinesThatCross.lean
+      declaration: Arche.Drills.Items.LinesThatCross.which_two_unknowns
+      scope: To be written.

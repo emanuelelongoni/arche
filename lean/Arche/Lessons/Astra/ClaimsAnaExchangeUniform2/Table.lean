@@ -1,0 +1,20 @@
+import Mathlib
+open Set Filter Topology
+#check isLUB_Ico
+#check le_of_tendsto
+#check le_of_tendsto_of_tendsto
+#check self_mem_nhdsWithin
+#check Ico_mem_nhdsLT
+#check tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_mem
+#check tendsto_nhdsWithin_of_tendsto_nhds
+#check Int.floor_eq_zero_iff
+#check Int.lt_floor_add_one
+#check Int.floor_le
+#check tendsto_pow_atTop_nhds_zero_of_lt_one
+#check Metric.tendstoUniformlyOn_iff
+#check TendstoUniformlyOn.tendsto_at
+#check IsLUB.le_of_subset
+#check isLUB_of_isGreatest
+#check tendsto_const_div_atTop_nhds_zero_nat
+#check one_div_le_one_div_of_le
+#check squeeze_zero'

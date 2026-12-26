@@ -41,7 +41,7 @@ lemma tangent (hd : Differentiable ℝ U) (hc : ConvexOn ℝ Set.univ U) (x w : 
   have h := directional hd x (w-x)
   have e := cv.deriv_le_slope (Set.mem_univ _) (Set.mem_univ _) zero_lt_one h.differentiableAt
   rw [h.deriv, slope_def_field] at e
-  simp only [one_smul,zero_smul,add_zero,add_sub_cancel,add_sub_cancel_left,sub_zero,div_one] at e
+  simp only [one_smul,zero_smul,add_zero,add_sub_cancel,sub_zero,div_one] at e
   linarith
 
 theorem monotone (hd : Differentiable ℝ U) (hc : ConvexOn ℝ Set.univ U) (x w : Space n) :

@@ -135,7 +135,7 @@ private theorem scale (A : SL(n,F)) (i j k : Fin n) (hij : i ≠ j)
     simpa [Matrix.transvection,hij,d] using hc
   · simp only [Matrix.transvection,Matrix.add_apply,Matrix.single_apply_of_ne (h := h),add_zero]
     by_cases e : a = b
-    · simp [e]
+    · simp [e, mul_comm]
     · simp [e]
 
 theorem general (A : SL(n,F)) (h : IsTrans A) (i j : Fin n) (hij : i ≠ j) :
@@ -244,9 +244,58 @@ lemma classSize [Finite F] (h : Odd (Nat.card F)) (c : Fˣ) :
   rw [id] at e
   have he := Nat.eq_of_mul_eq_mul_left Nat.card_pos e
   omega
-#check Matrix.SpecialLinearGroup.conj
-#check Matrix.SpecialLinearGroup.toGL_injective
-#check ConjClasses.carrier
-#check Set.ncard_congr
-#check Subgroup.index_eq_card
-#check Matrix.SpecialLinearGroup.coe_mul
+
+private def conjugate (D : GL (Fin 2) F) (A : SL(2,F)) : SL(2,F) :=
+  ⟨(D * A.toGL * D⁻¹).val,by
+    change (D.val * A.val * (D⁻¹).val).det = 1
+    rw [det_mul, det_mul, A.det_coe, mul_one, ← det_mul]
+    simp⟩
+
+private lemma coe_conj (D : GL (Fin 2) F) (A : SL(2,F)) :
+    (conjugate D A).toGL = D * A.toGL * D⁻¹ := Units.ext rfl
+
+private def conjAut (D : GL (Fin 2) F) : SL(2,F) ≃* SL(2,F) where
+  toFun := conjugate D
+  invFun := conjugate D⁻¹
+  left_inv A := by apply SpecialLinearGroup.toGL_injective; simp [coe_conj,mul_assoc]
+  right_inv A := by apply SpecialLinearGroup.toGL_injective; simp [coe_conj,mul_assoc]
+  map_mul' A B := by apply SpecialLinearGroup.toGL_injective; simp [coe_conj,mul_assoc]
+
+theorem scaling (a c : Fˣ) :
+    ∃ e : SL(2,F) ≃* SL(2,F), e (T c) = T (a*c) := by
+  let D := mat (a:F) 0 0 1 (by simp)
+  refine ⟨conjAut D, SpecialLinearGroup.toGL_injective ?_⟩
+  change (conjugate D (T c)).toGL = _
+  rw [coe_conj,mul_inv_eq_iff_eq_mul]
+  apply Units.ext
+  change !![(a:F),0;0,1] * (T c).val = (T (a*c)).val * !![(a:F),0;0,1]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [T,Matrix.mul_apply,Fin.sum_univ_two]
+
+theorem conjugacy (F : Type*) [Field F] :
+    (∀ {n : ℕ} (i j : Fin n) (hij : i ≠ j) (A B : SL(n,F)), IsTrans A → IsTrans B →
+      IsConj (SpecialLinearGroup.transvection hij (1:F)).toGL A.toGL ∧
+      IsConj A.toGL B.toGL ∧ (3 ≤ n → IsConj A B)) ∧
+    (∀ A : SL(2,F), IsTrans A → ∃ c : Fˣ, IsConj (T c) A) ∧
+    (∃ e : ↥(Classes F) ≃ (Fˣ ⧸ squares F), ∀ c, e (cl c) = ↑c) ∧
+    (∀ a c : Fˣ, ∃ e : SL(2,F) ≃* SL(2,F), e (T c) = T (a*c)) ∧
+    (∀ [Finite F], (Even (Nat.card F) → Nat.card (Classes F) = 1) ∧
+      (Odd (Nat.card F) → Nat.card (Classes F) = 2 ∧
+        ∀ A : SL(2,F), IsTrans A → (conjugatesOf A).ncard = (Nat.card F^2-1)/2)) := by
+  refine ⟨?_,small,classify F,scaling,?_⟩
+  · intro n i j hij A B hA hB
+    obtain ⟨a,sa⟩ := general A hA i j hij
+    obtain ⟨b,sb⟩ := general B hB i j hij
+    exact ⟨a,a.symm.trans b, fun hn => (sa hn).symm.trans (sb hn)⟩
+  · intro hf
+    classical
+    obtain ⟨e,-⟩ := classify F
+    rw [Nat.card_congr e,← Subgroup.index_eq_card]
+    refine ⟨fun h => by rw [squares_even h,Subgroup.index_top],
+      fun h => ⟨squares_odd h, ?_⟩⟩
+    intro A ha
+    obtain ⟨c,hc⟩ := small A ha
+    rw [← hc.conjugatesOf_eq]
+    exact classSize h c
+
+end Arche.Lessons.Astra.LinearTransvections1.Conjugate

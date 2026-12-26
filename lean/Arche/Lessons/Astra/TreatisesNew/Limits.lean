@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Algebra.Order.Round
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -118,4 +120,81 @@ theorem secondRemainder (hd : ∀ᶠ t in 𝓝 a, DifferentiableAt ℝ f t)
   filter_upwards [self_mem_nhdsWithin] with h hh
   rw [sub_div _ (c / 2 * h ^ 2), mul_div_cancel_right₀ _ (pow_ne_zero 2 (show h ≠ 0 from hh))]
 
+
+
+noncomputable def tent (x : ℝ) := |x - round x|
+noncomputable def takagi (x : ℝ) := ∑' n : ℕ, tent (2 ^ n * x) / 2 ^ n
+
+private lemma tentCont : Continuous tent := by
+  apply LipschitzWith.continuous (K := 1)
+  apply LipschitzWith.of_dist_le_mul
+  intro x y
+  simp only [NNReal.coe_one, one_mul, Real.dist_eq, tent, abs_le]
+  constructor
+  · have h := abs_sub_le y x (round x : ℝ)
+    rw [abs_sub_comm y x] at h
+    linarith [round_le y (round x)]
+  · linarith [abs_sub_le x y (round y : ℝ), round_le x (round y)]
+
+private lemma bound (n : ℕ) (x : ℝ) :
+    ‖tent (2 ^ n * x) / 2 ^ n‖ ≤ (1 / 2 : ℝ) ^ n := by
+  rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : 0 < (2 : ℝ) ^ n),
+    div_pow, one_pow, tent, abs_abs]
+  exact div_le_div_of_nonneg_right ((abs_sub_round _).trans (by norm_num)) (by positivity)
+
+private lemma geo : Summable (fun n : ℕ => (1 / 2 : ℝ) ^ n) :=
+  summable_geometric_of_lt_one (by norm_num) (by norm_num)
+
+theorem takagiContinuous : Continuous takagi := by
+  apply continuous_tsum (f := fun (n : ℕ) (x : ℝ) => tent (2 ^ n * x) / 2 ^ n)
+    _ geo bound
+  intro n
+  exact (tentCont.comp (continuous_const.mul continuous_id)).div_const _
+
+private lemma recur (x : ℝ) : takagi x = tent x + takagi (2 * x) / 2 := by
+  have sm : Summable (fun n : ℕ => tent (2 ^ n * x) / 2 ^ n) :=
+    .of_norm_bounded geo (fun n => bound n x)
+  unfold takagi
+  rw [sm.tsum_eq_zero_add, ← tsum_div_const]
+  simp only [pow_zero, one_mul, div_one]
+  congr 1
+  apply tsum_congr
+  intro n
+  rw [pow_succ, mul_assoc, div_div_eq_mul_div]
+  ring
+
+
+private lemma tentCell (k : ℤ) {x : ℝ} (hl : (k : ℝ) ≤ x) (hr : x ≤ k + 1) :
+    tent x = min (x - k) (k + 1 - x) := by
+  rcases hr.eq_or_lt with h | h
+  · rw [h, tent, round_intCast_add]
+    norm_num
+  have hf : ⌊x⌋ = k := Int.floor_eq_iff.mpr ⟨hl, h⟩
+  rw [tent, abs_sub_round_eq_min, Int.fract, hf]
+  congr 1
+  ring
+
+private lemma tentMid {x w : ℝ} (hw : 0 < w) (j : ℤ)
+    (hl : (j : ℝ) ≤ 2 * x) (hr : 2 * (x + w) ≤ (j : ℝ) + 1) :
+    2 * tent (x + w / 2) = tent x + tent (x + w) := by
+  let k := j / 2
+  have hj : j = 2 * k ∨ j = 2 * k + 1 := by unfold k; omega
+  rcases hj with hj | hj <;> rw [hj] at hl hr <;> push_cast at hl hr
+  · have eq (z : ℝ) (hz : x ≤ z) (hz' : z ≤ x + w) : tent z = z - k := by
+      rw [tentCell k (by linarith) (by linarith), min_eq_left (by linarith)]
+    rw [eq _ (by linarith) (by linarith), eq _ (by linarith) (by linarith),
+      eq _ (by linarith) (by linarith)]
+    ring
+  · have eq (z : ℝ) (hz : x ≤ z) (hz' : z ≤ x + w) : tent z = k + 1 - z := by
+      rw [tentCell k (by linarith) (by linarith), min_eq_right (by linarith)]
+    rw [eq _ (by linarith) (by linarith), eq _ (by linarith) (by linarith),
+      eq _ (by linarith) (by linarith)]
+    ring
+
+private lemma integerZero (k : ℤ) : takagi k = 0 := by
+  unfold takagi
+  apply tsum_eq_zero
+  intro n
+  rw [show (2 : ℝ) ^ n * k = ↑((2 : ℤ) ^ n * k) by push_cast; rfl, tent, round_intCast]
+  simp
 

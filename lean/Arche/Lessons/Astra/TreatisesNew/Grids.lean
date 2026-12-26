@@ -89,15 +89,49 @@ theorem reciprocity (p : ℕ) (hp : p.Prime) (h₂ : p ≠ 2) (h₅ : p ≠ 5) :
     legendreSym.mod, ← Int.natCast_emod]
   have ho := hp.eq_two_or_odd.resolve_left h₂
   have lt := Nat.mod_lt p (by decide : 0 < 5)
-  interval_cases p % 5 <;> norm_num <;> split_ifs <;> omega
-#check Int.natCast_emod
-#check Int.ofNat_emod
-#check Ideal.span_singleton_mul_left_inj
-#check Ideal.span_singleton_mul_right_inj
-#check QuadraticAlgebra.algebraMap_norm_eq_mul_star
-#check QuadraticAlgebra.omega
-#check QuadraticAlgebra.norm_intCast
-#check QuadraticAlgebra.norm_star
-#check QuadraticAlgebra.ext
-#check Int.ediv_add_emod
-#check Int.emod_add_mul_ediv
+  interval_cases e : p % 5 <;> norm_num <;> (try split_ifs) <;> omega
+
+section Shortest
+open QuadraticAlgebra
+variable {a b : ℤ}
+local notation "A" => QuadraticAlgebra ℤ a b
+
+private lemma normPos (hd : 0 < -(4*a+b^2)) (x : A) (hx : x ≠ 0) : 0 < x.norm := by
+  have H : 4*x.norm = (2*x.re+b*x.im)^2 + (-(4*a+b^2))*x.im^2 := by
+    rw [norm_def]; ring
+  by_cases h : x.im = 0
+  · have hr : x.re ≠ 0 := fun hz => hx (QuadraticAlgebra.ext hz h)
+    simp [norm_def, h, mul_self_pos.mpr hr]
+  nlinarith [mul_pos hd (sq_pos_of_ne_zero h), sq_nonneg (2*x.re+b*x.im)]
+
+private lemma normCast (x : A) : (x.norm : A) = x * star x := by
+  simpa using algebraMap_norm_eq_mul_star x
+
+private lemma shortest (I : Ideal A) (hI : I ≠ ⊥) (hd : 0 < -(4*a+b^2)) :
+    ∃ α ∈ I, 0 < α.norm ∧ ∀ z ∈ span {star α} * I, z ≠ 0 → α.norm^2 ≤ z.norm := by
+  obtain ⟨x,hx,h0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
+  obtain ⟨m,⟨α,hα,hne,rfl⟩,hmin⟩ := Int.exists_least_of_bdd
+    (P := fun m => ∃ y ∈ I, y ≠ 0 ∧ y.norm = m)
+    ⟨0, by rintro _ ⟨y,_,hy,rfl⟩; exact (normPos hd y hy).le⟩
+    ⟨_,x,hx,h0,rfl⟩
+  have hp := normPos hd α hne
+  refine ⟨α,hα,hp,?_⟩
+  intro z hz hn
+  obtain ⟨y,hy,rfl⟩ := Ideal.mem_span_singleton_mul.mp hz
+  have neq : y ≠ 0 := by intro e; simp [e] at hn
+  rw [map_mul, norm_star, sq]
+  exact mul_le_mul_of_nonneg_left (hmin _ ⟨y,hy,neq,rfl⟩) hp.le
+
+private lemma realMultiple (J : Ideal A) (m : ℤ) (hm : 0 < m) (hmJ : (m : A) ∈ J)
+    (hmin : ∀ z ∈ J, z ≠ 0 → m^2 ≤ z.norm) (x : ℤ) (hx : (x : A) ∈ J) : m ∣ x := by
+  apply Int.dvd_of_emod_eq_zero
+  have h : ((x % m : ℤ) : A) ∈ J := by
+    rw [Int.emod_def, Int.cast_sub, Int.cast_mul]
+    exact J.sub_mem hx (J.mul_mem_right _ hmJ)
+  by_contra hn
+  have hn' : ((x % m : ℤ) : A) ≠ 0 := by
+    intro e
+    exact hn (by simpa using congrArg QuadraticAlgebra.re e)
+  have hi := hmin _ h hn'
+  rw [norm_intCast, Int.cast_id] at hi
+  nlinarith [Int.emod_nonneg x hm.ne', Int.emod_lt_of_pos x hm]

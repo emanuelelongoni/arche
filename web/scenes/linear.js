@@ -40,7 +40,7 @@ const M3 = times(M, M2);
 /** The coordinates of an arrow along the three kept directions. */
 const PARTS = undone(turned(OWN));
 
-/** Axes one can choose instead: each a list of three arrows whose box has the volume 1, so that the table stays whole. */
+/** Axes one can choose instead: each a list of three arrows whose box has the volume 1 or −1, so that the table stays whole. */
 const AXES = [
   [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
   [[1, 0, 0], [1, 1, 0], [0, 1, 1]],
@@ -485,7 +485,7 @@ const boxes = (pen, b, mini) => {
   const row = mini ? 0 : seg(past(o, "boxes"), -20, 200);
   const flat = mini ? 0 : p > 2.6 ? 1 : seg(past(o, "flat"), 0, 240);
   const many = row * (1 - seg(flat, 0, 0.3));
-  const s = mix(3, 0.6, seg(flat, 0.3, 1));
+  const s = Math.round(100 * mix(3, 0.6, seg(flat, 0.3, 1))) / 100;
   const cols = turned([M[0], M[1], [1, 2, s]]);
   const look = looking(add(scale(CORNER, 1 - seg(flat, 0.35, 1)), EDGE, seg(flat, 0.35, 1)), [0, 0, 1]);
   const V = times(swing(o.yaw + (still ? 0 : 0.12 * Math.sin(ms / 2600)), o.pitch), look);
@@ -519,24 +519,22 @@ const boxes = (pen, b, mini) => {
   edges.forEach((e, k) => {
     const q = see(scale(e, 1));
     const l = Math.hypot(q[0] - O[0], q[1] - O[1]) || 1;
-    if (many < 0.3 || !k) label(g, k || !many ? "abc"[k] : push === 1 ? "t" : many >= 0.45 && push < 0.02 ? "x a" : "", clamp(q[0] + ((q[0] - O[0]) / l) * 18, b.x + 12, b.x + b.w - 12), clamp(q[1] + ((q[1] - O[1]) / l) * 18 + 6, b.y + 14, b.y + b.h - foot), narrow ? 17 : 22, k || many < 0.3 ? SORT[k] : RED, 600);
+    if (many < 0.3 || !k) label(g, k || !many ? "abc"[k] : push === 1 ? "t" : many >= 0.45 && push === 0 ? "x a" : "", clamp(q[0] + ((q[0] - O[0]) / l) * 18, b.x + 12, b.x + b.w - 12), clamp(q[1] + ((q[1] - O[1]) / l) * 18 + 6, b.y + 14, b.y + b.h - foot), narrow ? 17 : 22, k || many < 0.3 ? SORT[k] : RED, 600);
   });
   const px = narrow ? 17 : 24;
   const y0 = b.y + b.h - foot + (narrow ? 22 : 32);
   const mx = b.x + b.w / 2;
   const settled = o.v.every((n, i) => n === o.u[i]);
-  const n = (k) => (settled ? say(k) : k.toFixed(2).replace("-", "−"));
-  if (many > 0.02 && many < 1) {
+  if (many > 0 && (many < 1 || !settled)) {
     // Between two pictures only the volume of the box that is drawn can be said.
-    label(g, `volume ${volume(edges).toFixed(2).replace("-", "−")}`, mx, y0 + px * 0.7, px, RED, 600, "center", b.w);
+    label(g, `volume ${volume(edges).toFixed(2).replace("-", "−")}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
   } else if (flat > 0.02) {
-    const shown = Math.round(s * 100) / 100;
-    const d = 5 * shown - 3;
-    label(g, `s = ${shown.toFixed(2)}`, mx, y0, px, INK, 400);
+    const d = 5 * s - 3;
+    label(g, `s = ${s.toFixed(2)}`, mx, y0, px, INK, 400);
     label(g, d < 0.005 ? "volume 0" : `volume 5s − 3 = ${d.toFixed(2)}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
-  } else if (many > 0.02) {
-    label(g, `volume of the box with t for a: ${n(x)} · 12 = ${n(12 * x)}`, mx, y0, px, INK, 400, "center", b.w);
-    label(g, `x = ${n(12 * x)} ∶ 12 = ${n(x)}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
+  } else if (many > 0) {
+    label(g, `volume of the box with t for a: ${say(x)} · 12 = ${say(12 * x)}`, mx, y0, px, INK, 400, "center", b.w);
+    label(g, `x = ${say(12 * x)} ∶ 12 = ${say(x)}`, mx, y0 + px * 1.35, px, RED, 600, "center", b.w);
   } else {
     // The six products, each with its way through the table.
     const u = b.w / 6;

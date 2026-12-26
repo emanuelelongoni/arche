@@ -161,7 +161,9 @@ lemma estimate (hm : 0 < M) {δ : ℝ} (hd : 0 < δ) {g : X → ℂ}
         have e : ‖g x-f x‖ < δ := lt_of_not_ge hx
         linarith [contraction hm (g x) (f x)]
     _ = _ := by
-      rw [integral_add ((i.add j).add k) l,integral_add (i.add j) k,integral_add i j]
+      have ij : Integrable (fun x => excess M g x + excess M f x) μ := i.add j
+      have ijk : Integrable (fun x => excess M g x + excess M f x + δ) μ := ij.add k
+      rw [integral_add ijk l,integral_add ij k,integral_add i j]
       unfold excess tail
       rw [integral_indicator₀ (tail_meas hg M),integral_indicator₀ (tail_meas hf M),
         integral_const,integral_indicator₀ ms,setIntegral_const,smul_eq_mul,smul_eq_mul]
@@ -178,7 +180,7 @@ theorem exactly_when (hF : ∀ n, Integrable (F n) μ) (hf : Measurable f)
   have budget : δ*(3 + μ.real univ) = ε := div_mul_cancel₀ _ den.ne'
   obtain ⟨a,ha⟩ := small δ hd
   have single : Small μ (fun _ => f) :=
-    necessary (fun _ => fi) fi (by simpa using (tendsto_const_nhds (x := (0:ℝ)) (f := atTop (α := ℕ))))
+    necessary (fun _ => fi) fi (by simp)
   obtain ⟨b,hb⟩ := single δ hd
   let M := max 1 (max a b)
   have hm : 0 < M := lt_of_lt_of_le one_pos (le_max_left _ _)

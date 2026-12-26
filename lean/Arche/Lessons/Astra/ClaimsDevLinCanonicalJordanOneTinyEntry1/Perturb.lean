@@ -50,8 +50,8 @@ theorem m3 (J : Matrix ι ι ℂ) (hJ : J.IsUpperTriangular)
       (∀ i j, i ≠ j → A i j = J i j) ∧
       (∀ i, A i i ≠ J i i ∧ ‖A i i - J i i‖ < d) ∧
       Function.Injective (fun i => A i i) ∧
-      (∀ i, A.toLin'.HasEigenvalue (A i i)) ∧
-      ∃ B : Basis ι ℂ (ι → ℂ), ∀ i, A.toLin'.HasEigenvector (A i i) (B i) := by
+      (∀ i, Module.End.HasEigenvalue A.mulVecLin (A i i)) ∧
+      ∃ B : Basis ι ℂ (ι → ℂ), ∀ i, Module.End.HasEigenvector A.mulVecLin (A i i) (B i) := by
   obtain ⟨b, hb, hnear⟩ := fresh (fun i => J i i) hd Finset.univ
   let A : Matrix ι ι ℂ := Matrix.of fun i j => if i = j then b i else J i j
   have hdiag (i : ι) : A i i = b i := by simp [A]
@@ -65,14 +65,14 @@ theorem m3 (J : Matrix ι ι ℂ) (hJ : J.IsUpperTriangular)
     change A i i = A j j at h
     rw [hdiag, hdiag] at h
     exact hb (Finset.mem_univ _) (Finset.mem_univ _) h
-  have hev (i : ι) : A.toLin'.HasEigenvalue (A i i) := by
-    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_toLin',
+  have hev (i : ι) : Module.End.HasEigenvalue A.mulVecLin (A i i) := by
+    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_mulVecLin,
       Matrix.charpoly_of_isUpperTriangular A hA, Polynomial.isRoot_prod]
     exact ⟨i, Finset.mem_univ _, by simp⟩
   refine ⟨A, hA, hoff, fun i => by rw [hdiag]; exact hnear _ (Finset.mem_univ _),
     hinj, hev, ?_⟩
   choose v hv using fun i => (hev i).exists_hasEigenvector
-  have hli := A.toLin'.eigenvectors_linearIndependent' _ hinj v hv
+  have hli := Module.End.eigenvectors_linearIndependent' A.mulVecLin _ hinj v hv
   refine ⟨basisOfLinearIndependentOfCardEqFinrank' v hli (by simp), ?_⟩
   simpa only [coe_basisOfLinearIndependentOfCardEqFinrank'] using hv
 

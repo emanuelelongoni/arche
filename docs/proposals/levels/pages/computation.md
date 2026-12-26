@@ -1064,7 +1064,7 @@ One follows the direction for a short time, asks again, and goes on. This leads 
    - *Afterwards the reader can* give a method that is very exact in one step and useless in many
    - *Needs* [Do many small errors stay small?](#small-steps): The error of one step, and how errors are added up.
    - *Needs* [When is there a basis of eigenvectors?](linear.md#invariant): Powers of a number, and what a double zero adds.
-   - *Leads to* [What is a recursion as a function?](combinatorics.md#generating): The proof that a recursion stays bounded writes the sequence as one function.
+   - *Leads to* [What can one read off a denominator?](combinatorics.md#generating): The proof that a recursion stays bounded writes the sequence as one function.
    - *Leads to* [Can a poor guess repair itself?](#numerics): There too the powers of something decide whether errors die out.
    - *Leads to* [What must be proved besides exactness?](#grid): The same sentence holds for steps in space and time. Exactness and stability together are convergence.
    - *For the writer:* The numbers of the opening come first, without the reason. Then let the reader try the rule on the equation y' = 0 with the starting values 0 and a tiny number. The sequence 1, -4, 21, -104 says it all. Explain why the claim about the smallest error is true: two conditions more than the rule needs. The proof that the condition is enough is the longest of the inquiry. Give its idea, an error made now has only bounded consequences later, and do the sum with one step in place of several. Picture: the zeros in the plane of complex numbers with the unit circle, for the good and the bad rule. Problem: [[x.ana.steps.two-steps]].

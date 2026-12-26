@@ -1063,7 +1063,7 @@ Think of a function that repeats after every full round of a circle. Among such 
 1. **What remains when everything else cancels?** 5 atoms.
    - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 2. **How large are the coefficients of a large power?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
+   - *Needs, traced:* [Why are $e$, $e^2$, $e^3$ and $\pi$ irrational?](numbers.md#irrational) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral)
 3. **Can a Fourier transform be restricted to a sphere?** 3 atoms.
    - *Needs, traced:* [How is a function recovered from its transform?](#fourier-transform) · [How does one operator bound follow from two others?](#multipliers) · [What remains when everything else cancels?](#oscillation)
 

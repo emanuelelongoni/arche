@@ -734,7 +734,7 @@ Lines shrink to segments, and flats become convex sets, of which there are very 
 3. **How many lattice points are there?** 7 atoms.
    - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a set without lattice points be thick?](#lattice-points)
 4. **Can a set without lattice points be thick?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does volume force?](#lattice-points) · [What prevents a matching?](combinatorics.md#matching-c)
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does volume force?](#lattice-points) · [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
    - *Missing, construction:* The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time. Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it.
    - *Missing, statement:* Minkowski's second theorem on successive minima. Part of ticket 1004.
    - *Missing, statement:* Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction. Part of ticket 1004.
@@ -854,7 +854,7 @@ Shapes given by polynomials.
 3. **What replaces Hausdorff and compact?** 2 atoms.
    - *Needs, traced:* [What is an integral element?](rings.md#integral) · [Which primes lie over a given one?](rings.md#integral) · [What may be checked near each point?](rings.md#local) · [What is an affine scheme?](#schemes) · [What is a scheme known by?](#schemes) · [What do many coprime ideals give?](rings.md#split-ring)
 4. **What does $\operatorname{Spec} \mathbb{Z}$ know about primes and curves?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What do modules over such a ring look like?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [Which primes lie over a given one?](rings.md#integral) · [What are the modules over a principal ideal domain?](rings.md#pid-modules) · [What does counting branch points give?](#riemann-surfaces) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one tell two surfaces apart?](topology.md#surfaces) · [How is a surface cut open and sewn up?](topology.md#surfaces) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
+   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What do modules over such a ring look like?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [Which primes lie over a given one?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What does counting branch points give?](#riemann-surfaces) · [What do many coprime ideals give?](rings.md#split-ring) · [How does one tell two surfaces apart?](topology.md#surfaces) · [How is a surface cut open and sewn up?](topology.md#surfaces) · [What does an extension look like from inside itself?](fields.md#symmetric-extension) · [What does a prime split into if there is no number to divide it?](numbers.md#whole-numbers)
    - Joins: [When is every ideal a product of primes?](rings.md#dedekind) · [What happens to the primes when the ring is enlarged?](rings.md#integral) · [How many functions have only the poles one allows?](#riemann-surfaces)
 
 <a id="tropical"></a>

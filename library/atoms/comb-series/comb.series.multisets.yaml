@@ -1,0 +1,22 @@
+id: comb.series.multisets
+kind: statement
+cluster: comb-series
+status: draft
+title: Collections of shapes
+gist: If there are g_m shapes of size m, the collections of shapes, with repetitions and without order, have a product
+  as series, and its logarithm is a sum of the same series at powers of X.
+body: |-
+  For each $m\ge1$ let there be a finite number $g_m$ of things of the size $m$, and let $G=\sum_{m\ge1}g_mX^m$. A *collection* takes each thing a finite number of times, and only finitely many things at least once. Its size is the sum of the sizes. Let $h_n$ be the number of collections of size $n$. Then
+  $$\sum_{n\ge0}h_nX^n=\prod_{m\ge1}\frac1{(1-X^m)^{g_m}}=\exp\Bigl(\sum_{k\ge1}\frac{G(X^k)}k\Bigr).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.exp-log
+  capability: read
+  reason: Exponential and logarithm of a series are defined there.
+relations:
+- relation: illuminates
+  target: comb.species.plethysm
+  reason: This is what the general theorem says for sets of structures without names.

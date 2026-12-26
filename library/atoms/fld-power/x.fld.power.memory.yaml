@@ -1,0 +1,29 @@
+id: x.fld.power.memory
+kind: problem
+cluster: fld-power
+status: draft
+title: Three rules and their periods
+gist: Two rules with four places are compared, and a rule modulo 3 gives four numbers whose differences are all
+  residues modulo 13 except 0, each once.
+body: |-
+  (a) Over $\mathbb F_2$ let $u_{k+4}=u_{k+3}+u_{k+2}+u_{k+1}+u_k$. Show that the polynomial of this rule is irreducible, and that every sequence repeats after $5$ steps.
+
+  (b) Find a rule over $\mathbb F_2$ that looks four places back and has a sequence with the least period $15$.
+
+  (c) Over $\mathbb F_3$ let $u_{k+3}=u_{k+1}+2u_k$, and begin with $0,0,1$. Find the least period. Show that $u_{k+13}=2u_k$ for all $k$.
+
+  (d) At which places $k$ with $0\le k<13$ is $u_k=0$ in (c)? Form all differences of two different places modulo $13$. What do you see?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.longest-sequence
+  capability: apply
+  reason: The period is the order of an element.
+exercises:
+- atom: fld.power.longest-sequence
+  capability: apply
+cue: named
+difficulty:
+- length

@@ -1,0 +1,47 @@
+id: x.ana.recurrence.which-motion.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: Five points on a cycle, and one point at rest
+gist: A periodic sequence gives a cycle with equal weights, and this set of density zero gives a single point that
+  rests.
+body: |-
+  *The answer*
+
+  (a) The measure $\mu$ gives the weight $\frac15$ to each of the five points $s,T(s),T^2(s),T^3(s),T^4(s)$. The overlap is $0$ exactly if $n$ leaves $1$ or $4$ on division by $5$. The number $25$ is not among them. (b) The measure $\mu$ gives the weight $1$ to the sequence $000\ldots$ It does not see that $S$ contains runs of every length.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The sequence $s$ is $10100\,10100\ldots$ and has the period $5$. The word that one sees from $i$ depends only on the remainder of $i$ on division by $5$, and each remainder has the share $\frac15$ in the limit. So the measure of the sequences that begin with $w$ is a fifth of the number of the $j$ with $0\le j<5$ for which $T^j(s)$ begins with $w$. This is the measure in the answer. The five points are different, and $T$ moves them round in a cycle. Those in $A$ are $s$ and $T^2(s)$. The set $A\cap T^{-n}(A)$ has positive measure exactly if some $j\in\{0,2\}$ has $j+n$ congruent to $0$ or $2$ modulo $5$, that is if $n$ leaves $0$, $2$ or $3$. The squares that are no multiples of $5$ leave $1$ or $4$. The square $25$ leaves $0$, and so it brings all points back.
+
+  *Step 2.* Part (b) holds. Let $w$ have the length $m$, and let $N\le10^{k}$ with $k\ge1$ as small as possible. A word seen from $i<N$ that contains a $1$ contains one of the members of $S$ below $N+m$. Below $10^k$ there are at most $1+2+\cdots+(k-1)\le k^2$ members, and in the $m$ further places at most $m$. Each member lies in at most $m$ of the words. So all words of length $m$ except $00\ldots0$ are seen from at most $m(k^2+m)$ of the $i<N$. As $N>10^{k-1}$ if $k\ge2$, their share tends to $0$. So the sequences that begin with $m$ zeros have the measure $1$ for every $m$, and $\mu$ gives the point $000\ldots$ the weight $1$. The upper density of $S$ is $0$, and $\mu(A)=0$. The runs of $S$ are lost, because they are too rare. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.which-motion
+requires:
+- atom: ana.recurrence.times
+  capability: read
+  reason: It shows how a cycle avoids the times that are no multiples of its length.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The periodic set
+- id: s2
+  output: Part (b) holds.
+  title: The set of rare blocks
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/WhichMotion.lean
+  declaration: Arche.Lessons.Next.N14Return.WhichMotion.whichMotion
+  scope: Both parts. For every word w the share c_N(w)/N is shown to converge to the measure of the sequences that
+    begin with w, the measure is invariant under the shift, and no other probability measure has these limits. (a)
+    The five points are different and form a cycle, the overlap is 0 exactly for n that leave 1 or 4 on division
+    by 5, for squares k² exactly if 5 does not divide k, and T^25 fixes all five points. (b) The count m(k²+m) of
+    the text gives the weight 1 at 000…; the set has runs of every length, the upper density 0, and μ(A) = 0. That
+    μ does not see the runs is expressed by these last three statements together.

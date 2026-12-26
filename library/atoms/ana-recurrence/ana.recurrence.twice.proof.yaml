@@ -1,0 +1,56 @@
+id: ana.recurrence.twice.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Use a theorem on numbers for the visits of each point
+gist: The times at which one point visits the region form a set of numbers, and Roth's theorem finds three equally
+  spaced ones among them.
+body: |-
+  *The idea*
+
+  For almost none of the points do we know the times of their visits. But on the average they visit $A$ with the frequency $\mu(A)$, so many of them visit it often, and a theorem on dense sets of numbers holds for each of these points.
+
+  *The argument*
+
+  *Step 1.* Every $S\subseteq\mathbb N$ with positive upper density contains $a,a+n,a+2n$ with some $a\ge0$ and $n\ge1$. Let $\overline d(S)>2\delta>0$. There are arbitrarily large $N$ for which $S$ contains at least $2\delta N$ of the numbers $0,\ldots,N-1$. So for large such $N$ it contains at least $\delta N$ of the numbers $1,\ldots,N$. Use [[nt.additive.roth]].
+
+  *Step 2.* The theorem holds. The first step is the first statement in part (b) of [[ana.ergodic.correspondence]] for $k=2$. The second statement there is the claim. $\blacksquare$
+
+  *Remarks*
+
+  In the same way Szemerédi's theorem gives a return at $n,2n,\ldots,kn$. Furstenberg went the other way: he proved the statement on motions directly, and got a new proof of Szemerédi's theorem. Neither of the two is proved here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.twice
+requires:
+- atom: nt.additive.roth
+  capability: apply
+  reason: A set that contains a fixed part of the first N numbers contains three equally spaced ones.
+- atom: ana.ergodic.correspondence
+  capability: apply
+  reason: For each length the statement on dense sets of numbers and the statement on motions are equivalent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every $S\subseteq\mathbb N$ with positive upper density contains $a,a+n,a+2n$ with some $a\ge0$ and $n\ge1$.
+  title: Dense sets contain three equally spaced numbers
+- id: s2
+  output: The theorem holds.
+  title: The motion follows the numbers
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/Twice.lean
+  declaration: Arche.Lessons.Next.N14Return.Twice.twice
+  scope: The full statement, for spaces in every universe. Step 1 and step 2 follow the prose, with Archē's certificates
+    of nt.additive.roth and of ana.ergodic.correspondence for k = 2. As the latter is stated for spaces in the lowest
+    universe, a general system is first carried to the shift on the sequences of its visits. The remarks on Szemerédi
+    and Furstenberg are not formalised.

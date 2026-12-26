@@ -1,46 +1,44 @@
 # The editor's desk
 
-A private page (a Claude artifact with its own database) where the editor reads what is not online yet, approves it, sends
-it back or comments on it, finds assignments, and sees how the project stands. It is no part of the site. The link is in
-the project's memory, not here.
-
-| File | What it does |
-|---|---|
-| `gather.sh` | puts everything written into one throwaway checkout, builds the site there and serves it |
-| `collect.py` | lists the texts that are not online, the state of each, the corrections to texts that are, and the numbers |
-| `snap.mjs` | takes a still picture of each page, with its answers folded, and packs them |
-| `index.html`, `page.html`, `frame.js` | the desk, and the frame that shows one picture |
-| `approved.py` | compares the editor's verdicts with the texts as they are now: which may go online |
-
-## Refresh it
+A set of tools for the owner of the library, on their own computer: read what is written and not online yet, comment on it, approve it, see the whole project, and find what Claude asks of them. Nothing here is published, and nothing runs on Vercel.
 
 ```sh
-tools/desk/gather.sh ../all                                 # about three minutes, most of it the build
-mkdir -p ../desk && python3 tools/desk/collect.py ../all ../desk
-NODE_PATH=$(npm root -g) node tools/desk/snap.mjs http://localhost:3100 ../desk/texts.json ../desk http://localhost:3101
+node tools/desk/desk.mjs        # or a double click on tools/desk/Desk.command
 ```
 
-Then update the artifact with `index.html`, `page.html`, `frame.js`, `site.css`, `texts.json`, `state.json` and every file
-in `p/` (not `c/`). Without new texts, `texts.json` and `state.json` are enough.
+It opens http://localhost:4600/_desk/. The first start takes about five minutes, later ones a few seconds. It needs git, Node 22 or later, Python 3.10 or later, about 5 GB of disk, and GitHub's command line, signed in (`gh auth login`).
 
-## The database
+## What it does
 
-Only the owner reads and writes it. Private matters belong there and never in this folder: the repository is public.
+- **Gathers.** `prepare.mjs` merges the base branch, main and every open pull request that is not a draft into one throwaway checkout (`.desk/site`) and builds the site there. "Fetched …" at the top does it again. `collect.py` counts: every text that waits, what changed in those that are online, and every unit of the plan on its level, 0 to 6.
+- **Serves the real site**, with all links, drills and scenes, and lays a bar over each page (`ui/bar.js`). Stories of the next nine days come from a second server whose clock is ahead (`later.cjs`).
+- **Keeps** what the editor writes in `.desk/data`, one JSON file for each thing. Git ignores the folder. **The repository is public, so none of it belongs in a commit.**
 
-| Document | Fields | Written by |
-|---|---|---|
-| `tasks/<name>` | `order`, `kind` (read, decide, check, do), `title`, `why`, `minutes`, `due`, `steps`, `links` (`name`, `url`), `texts` (ids), `options` (`label`, `says`), `ask`, `status` (open, done), `asked`, `reply` | Claude |
-| `answers/<task>` | `choice` (an option, `done` or `later`), `words`, `at`, `seen` | the page; Claude sets `seen` |
-| `verdicts/<text>` | `text`, `title`, `say` (approve, changes, reject), `words`, `mark`, `at`, `seen`, `reply` | the page; Claude sets `seen`, `reply` |
-| `notes/<id>` | `text` (or null), `quote`, `under`, `words`, `at`, `seen`, `reply` | the page; Claude sets `seen`, `reply` |
-| `state/board` | `dates`, `costs`, `note`, `scenes`, `thread` | Claude |
+## Rules (`store.mjs`)
 
-To ask an answered question anew, set `asked` to the present time. Write tasks in plain words: what to do, why it matters,
-how long it takes. Keep the list short: close one before adding one.
+- A comment always asks for a change. While one is open, Approve is locked, and the text can be sent back with its comments.
+- A comment is settled by a reply of Claude's that says so. When all are settled, the text comes back to be read.
+- An approval holds for the text as it was read (`mark`). If the text changes, it has to be read again.
+- A text may go online when Astra has settled it and the editor has approved it as it stands.
 
-## The rule
+## For Claude
 
-A verdict carries the `mark` of the text it was given for. When the text changes, the approval no longer counts and the text
-comes back to the desk. A text goes online when it is approved with its present mark and settled by Astra; `approved.py`
-says which these are. An approval is no permission to merge or to move the branch `online` by any other rule than the one in
-"Online" of [web/README.md](../../web/README.md).
+The editor pastes what "Hand to Claude" copies. To give something back, write a JSON file and attach it; the editor drops it onto the desk. With access to the folder, write the same values straight into `.desk/data/<kind>/<name>.json` (`:` in a name becomes `~`).
+
+```json
+{
+  "tasks": { "stories": { "order": 1, "kind": "read", "title": "…", "why": "…", "minutes": 20, "due": "Sunday evening",
+                          "texts": ["story:Pair"], "steps": ["…"], "links": [{ "name": "…", "url": "https://…" }],
+                          "options": [{ "label": "…", "says": "…" }], "ask": "…" } },
+  "replies": { "<name of the comment>": { "words": "…", "settles": true, "at": "2026-12-27T09:00:00Z" } },
+  "board": { "board": { "thread": "https://…", "dates": [{ "day": "…", "what": "…" }], "costs": [{ "what": "…", "much": "…" }], "note": "…" } }
+}
+```
+
+`kind` is `read`, `decide`, `check` or `do`; only `order`, `kind`, `title` and `why` are needed. `null` instead of a value takes the thing away. A reply without `settles` asks back and leaves the comment open.
+
+## Safety
+
+The server listens on this computer only, refuses any other host name, and accepts changes only from its own pages, so that another site open in the same browser can neither read nor write here.
+
+Tests: `node --test tools/desk/store.test.mjs`.

@@ -1,0 +1,202 @@
+title: Heat and waves
+question: How does heat forget, and how does a wave remember?
+answer: >-
+  Begin in two different ways, wait, and ask whether one can still tell from the present which beginning it was. A string between two walls never forgets: it returns to its first shape again and again. A sound in space remembers, but it leaves each place, and what stays there is silence.
+  Heat forgets. After a long time almost only the total amount counts, and if the border of a plate is kept at fixed temperatures, even that is lost: the border decides everything. Yet heat never forgets completely. Two different starts never give exactly the same temperatures, only temperatures that no thermometer can tell apart.
+  A wave that breaks is the opposite. Its equation can be run backwards like that of the string, as long as it is smooth. After a finite time two different beginnings can be exactly the same.
+belongs: >-
+  A reading belongs if a quantity depends on space and time, or has come to rest in space, and if the question is what the start or the border decides. The equation has a formula or a short argument of its own here. What is held at two ends of an interval, without time, belongs to *What if a motion is held at both ends?* How each frequency on a ring fades belongs to *Of which pure waves is a function made?* Solutions that cannot be differentiated in general belong to *What can it mean to solve an equation without differentiating?*, and paths of chance to *What does a random walk look like from far away?*
+readings:
+  - id: how-string-sound
+    question: How does a string sound?
+    role: spine
+    answer: >-
+      As two shapes that run in opposite directions without change, and at the same time as a mixture of tones that swing in place. Two walls turn a shape upside down when it comes back, so after one half of the period the plucked string stands mirrored and upside down, and after the whole period exactly as in the beginning. So nothing is forgotten. The place of the pluck decides the shares of the tones: each tone with a still point there is missing. That the whole comes home is due to the frequencies, which are multiples of one. A square drum has no such luck, and in general it never returns exactly.
+    opening: >-
+      Pluck a guitar string exactly in the middle, and then touch it there lightly with a finger. It falls silent. Pluck it near one end and touch it in the middle in the same way, and it goes on singing, an octave higher. In both cases the finger lies at the same place. What does the finger know about the place where the string was plucked a moment ago?
+    able:
+      - split a motion of a string into two shapes that run
+      - draw a plucked string at any moment, with a ruler and the mirror images of its start
+      - find the shares of the tones from the place of the pluck, and say which are missing
+      - prove with the energy that place and speed at the start decide the motion
+      - explain why a string comes home and a drum in general does not
+    needs:
+      two-ends/what-one-push-does: The shape of a string under one push is a triangle.
+      riemann-integral/what-can-calculated: Integration by parts.
+      best-linear/enough-to-check-axes: Partial derivatives, and when they decide the change of a function.
+    helps:
+      two-ends/what-tones-make: Every shape is a mixture of tones.
+      fourier-series/how-much-of-each-wave: The share of a wave in a function.
+    atoms: [ana.pde.wave, ana.spread.string, ana.pde.eigenvalues, ana.ode.boundary]
+    shows:
+      proofs: [ana.pde.wave.proof, ana.spread.string.proof]
+    leads:
+      heat-wave/why-clap-ends: On a string the start comes back. What remains of a start that may run off into space?
+      heat-wave/how-heat-spread: The same mixture of tones, but each tone fades instead of swinging.
+      two-ends/what-one-push-does: Green's function was the shape under one push. Here it is the shape of the pluck, and its shares are the inverses of the squares of the frequencies.
+      irrational/why-root-integer-or-irrational: A drum returns exactly only if the quotient of two square roots is a fraction.
+      return/why-almost-every-point-return: A drum does not come home, but it comes back as near as one likes. Why must it?
+    note: >-
+      Length 1, speed c, period 2/c. The pluck at a third gives $b_n=\frac{9\sin(n\pi/3)}{n^2\pi^2}$, without the tones 3, 6, 9. At half the period the peak stands at two thirds, below. In between the string is flat on a middle piece and not a smaller triangle: this is the picture to guess first, and nearly everybody guesses that the triangle shrinks. The wrong turn: the string is a mixture of tones, so it becomes softer and rounder with time. In our equation the corners never go away.
+      Order: the finger as a riddle; two running shapes, with the factors $u_t\pm cu_x$; the walls as mirrors; the picture of the plucked string; the tones and their shares; the riddle solved; energy and uniqueness; the square drum with the frequencies $\sqrt2$ and $\sqrt5$. The finger is an experiment for the reader. Say that we have not done it, and that a real string loses its high tones first, which our equation does not contain. A shape with a corner has no second derivative: say in which sense it is a solution, as a limit. Problem that crosses a border: x.ana.spread.pluck part (b), no tone is missing exactly if the place is irrational.
+
+  - id: why-clap-ends
+    question: Why does a clap end?
+    role: tangent
+    answer: >-
+      Because we live in a space with three dimensions. The average of a sound over the spheres around one point, multiplied by the radius, moves like a string whose end is held at this point. So what one hears at the time t comes from a sphere with the radius ct, and from nowhere else. As soon as this sphere has left the place of the clap behind, there is silence. In a plane one would hear the clap for ever, more and more quietly, since a plane wave is a wave in space that comes from a whole line. On a line the push leaves a displacement that never goes away.
+    opening: >-
+      Clap your hands once, outside, with no walls near. A friend at a distance of 340 metres hears nothing for about a second, then one short clap, then nothing again. Throw a stone into a pond, and behind the first ring there come more and more rings, and the water does not become smooth at once. What would a clap sound like for beings who live in a plane?
+    able:
+      - write a sound as a mean over a sphere, and say when it is heard
+      - explain why the radius times the mean satisfies the equation of a string
+      - find what a push leaves behind on a line, in a plane and in space
+      - prove that a start decides the sound
+    needs:
+      heat-wave/how-string-sound: The string on the whole line, and the two quantities that travel.
+      limit-integral/may-one-integrate-either-order: Integrals over space, one after the other.
+    helps:
+      heat-wave/what-boundary-know-about-inside: Means over spheres.
+    atoms: [ana.spread.space, ana.pde.wave]
+    shows:
+      proofs: [ana.spread.space.proof]
+    leads:
+      heat-wave/what-boundary-know-about-inside: What if the mean over each sphere is the value at the centre?
+      heat-wave/how-heat-spread: A sound has a front. Does heat have one?
+      walks/depend-on-dimension: A walk too behaves differently in two and in three dimensions. There the border lies between two and three as well, for another reason.
+    note: >-
+      Water waves do not satisfy this equation: long waves on water are faster than short ones. So the pond is only a picture for a doubt, and the page must say so. The speed of sound is about 340 metres in a second in air at 15 degrees. Take a push only, $f=0$ and $g=1$ in the ball of radius 1. In space at the distance 3 with $c=1$: silence until $t=2$ and after $t=4$, between them $u=\frac{1-(3-t)^2}{12}$, the most $\frac1{12}$ at $t=3$. On the line after $t=4$ the constant 1. In the plane it falls like $\frac1{2t}$. These three curves are the main picture.
+      The wrong turn: the push makes a wave, and it leaves, so each dimension behaves in the same way. Leave out one dimension and look at the formula from above. The reader finds the area over a piece of the disc. The proof is the page's treasure: $rm$ is a string. It works only for three dimensions, since $(rm)''=r(m''+\frac2rm')$, and the 2 is the number of dimensions less one.
+
+  - id: how-heat-spread
+    question: How does heat spread?
+    role: spine
+    answer: >-
+      As a bell that becomes wider like the square root of the time. Each place of the start sends out its own bell, and the temperature is the sum. A place at twice the distance has to wait four times as long until it is warmest. After a long time all starts with the same amount of heat look alike, up to an error that is smaller than the temperature itself by the root of the time. And yet two different bounded starts never give exactly the same temperatures. The information is still there, but no measurement can bring it back.
+    opening: >-
+      A long iron rod is heated for a moment at one point. A centimetre away it is warmest after about two seconds. When is it warmest ten centimetres away? Not after twenty seconds, but only after more than three and a half minutes. And now two rods. The first gets its heat at one point, the second gets half of it a centimetre to the left and half a centimetre to the right. After less than two minutes the temperatures of the two rods differ nowhere by more than about one part in a hundred of the highest one. Where has the difference gone?
+    able:
+      - calculate temperatures from a start, and scale lengths and times against each other
+      - find when a place is warmest, and when two warm places become one
+      - estimate how much of a start is still to be seen after a given time
+      - prove that two bounded starts with the same temperatures at one moment are equal, and explain why this does not help in practice
+      - say which growth of a start breaks the formula
+    needs:
+      limit-integral/what-three-theorems: Limits and derivatives may be taken under an integral.
+      best-linear/enough-to-check-axes: Partial derivatives.
+      holomorphic/how-rigid-such-function: A holomorphic function that is 0 on a piece of a line is 0.
+    helps:
+      heat-wave/how-string-sound: The equation with the second derivative in time.
+      fourier-series/what-can-built-from-waves: The same equation on a ring, wave by wave.
+      limit-integral/may-one-integrate-either-order: The area under the bell.
+    atoms: [ana.pde.heat-kernel, ana.spread.forget, ana.spread.recover, ana.semigroups.heat, ana.fourier.heat]
+    shows:
+      proofs: [ana.spread.forget.proof, ana.spread.recover.proof]
+      refutes: [ana.spread.false-forever]
+      examples: [ana.spread.false-forever.witness]
+    leads:
+      heat-wave/what-boundary-know-about-inside: What remains in the end, if the border is kept warm in one place and cold in another?
+      heat-wave/when-smooth-solution-stop-being: Heat makes everything smooth. Is there an equation that makes corners?
+      bell/how-many-proofs-has-central: The sum of many small random steps has the same bell, and the proof can be made of heat.
+      brownian/why-every-walk-same-limit: The temperature is the mean of the start at the end of a random walk.
+      uncertainty/what-cost-narrow: A narrow bell needs many frequencies, a wide one few.
+    note: >-
+      Units: a centimetre, and as unit of time the one in which $u_t=u_{xx}$. For iron the diffusivity is about 0.23 square centimetres in a second, so the unit is about 4.3 seconds. Check the number at a source. A place at the distance $x$ is warmest at $t=\frac{x^2}2$. The quotient of the two rods at the middle is $e^{-1/(4t)}$, at $t=25$ it is 0.990, and 25 units are 109 seconds.
+      Order: guess the time at ten centimetres; find the bell by scaling, $u=\frac1{\sqrt t}\varphi\bigl(\frac x{\sqrt t}\bigr)$; add bells; two lumps and the moment at which the valley disappears, where $u_t=u_{xx}$ at the middle says it at once; the theorem on forgetting with its three steps; can one go back? The wrong turn: nothing can be recovered, since heat forgets. Then the time as a complex number. Then $\sin10x$, which at the time 1 is smaller by the factor $e^{-100}$.
+      The bell adds times. This is the convolution of bells, and with it two independent errors. The end is the start $e^{x^2/4}$, which explodes at the time 1. The heat on a ring is in *What happens if each wave fades at its own rate?* and is only recalled. Heat is felt everywhere at once: say that this is a fault of the model that nobody notices, the factor at 10 centimetres after a tenth of a second is $e^{-1000}$ or smaller.
+
+  - id: what-boundary-know-about-inside
+    question: What does the boundary know about the inside?
+    role: spine
+    answer: >-
+      Everything, once the heat has come to rest. Then the temperature at each point is the average over every ball around it. So it is largest on the border, two states of rest with the same border are equal, and in the whole space only the constants stay bounded from below. The start is forgotten, and exponentially fast. The border decides, but not each of its points: the temperature of the tip of a needle in the plane is ignored.
+    opening: >-
+      One side of a square plate is kept at 100 degrees, the other three at 0 degrees. After a while the temperatures do not change any more. What is the temperature in the middle? You can find it without solving any equation, if you put four such plates on top of each other.
+    able:
+      - find temperatures from symmetry
+      - derive the mean over balls from the equation, and the maximum principle from the mean
+      - compare two solutions by their values on the border
+      - say how fast the start is forgotten, from the size of the plate
+      - give a border on which a value is not taken, and a region in which the border does not decide
+    needs:
+      best-linear/how-volume-begins-to-change: Integrals and derivatives in several variables.
+      limit-integral/may-one-integrate-either-order: Integrals over balls.
+    helps:
+      heat-wave/how-heat-spread: Where the state of rest comes from.
+      holomorphic/what-circle-know-about-inside: The same for holomorphic functions.
+    atoms: [ana.pde.mean-value, ana.pde.maximum, ana.spread.settle, ana.pde.liouville, ana.pde.poisson-ball, ana.pde.harnack, ana.pde.weyl-lemma]
+    shows:
+      proofs: [ana.pde.mean-value.proof, ana.pde.maximum.proof, ana.spread.settle.proof]
+      refutes: [ana.pde.false-dirichlet]
+      examples: [ana.pde.false-dirichlet.witness]
+    leads:
+      heat-wave/what-charge-want: Which sets are too small to be noticed by such a function?
+      brownian/what-know-about-harmonic-functions: Start a random walk at the point and pay out the temperature of the place where it meets the border. The mean payment is the temperature at the point.
+      distributions/when-weak-solution-exist: Is there always a state of rest, and in what sense?
+      walks/how-often-home: On a grid the value at a point is the mean of its four neighbours, and the same proof shows that the border decides.
+      conformal/why-can-every-simply-connected: Bend the plate without changing angles, and states of rest remain states of rest.
+    note: >-
+      The answer in the middle is 25. In a rectangle, or away from the middle, symmetry is not enough: let the reader try. The proof of the mean value that belongs on the page is one integration with the function $\frac{r^2-|x|^2}2$, as in the atom. Then the maximum principle in two lines, and with it uniqueness.
+      The wrong turn: the border decides, so each value on it is taken. Needle: 1 at the centre of a disc and 0 on the circle. The function $\varepsilon\ln\frac1{|x|}$ pushes the solution down. In the half plane $y>0$, or the strip $0<y<\pi$ with $e^x\sin y$, the border does not decide, because the region is not bounded. The proof of Liouville's theorem with two large balls that nearly agree is short and belongs here.
+      The settling: a disc of the radius $R$ has forgotten all but $\frac1{\cos1}e^{-t/R^2}$. The border is held, and this is why more is lost than on the endless rod. Problems: x.ana.pde.square, x.ana.pde.heat-unique, and one with a grid.
+
+  - id: when-smooth-solution-stop-being
+    question: When does a smooth solution stop being smooth?
+    role: spine
+    answer: >-
+      When fast parts run into slow ones. If each value travels with its own speed, a falling start becomes steeper, and at a time that can be calculated from the start the slope is infinite. After it one can only ask for balance: what flows in must be what is added. A jump that keeps the balance has a definite speed. But balance alone allows too many futures, and also jumps out of which something comes that nobody put in. A little friction, however small, chooses the right ones. The jump that remains swallows what runs into it: two different starts become exactly the same, and energy is lost although there is no friction any more.
+    opening: >-
+      Two films, each of a quantity between 0 and 1 on a line, and in both films each value travels to the right with a speed equal to itself. The first film begins with a jump: 1 on the left, 0 on the right. In the second film the value falls gently from 1 to 0 over the length 1. From the second 1 on, the two films show exactly the same pictures, for ever. Heat forgets almost everything, but never like this. How can a law that moves each value without change destroy a difference completely?
+    able:
+      - calculate from the start when a solution breaks
+      - find the speed of a jump from the balance, and explain why another balance would give another speed
+      - tell allowed jumps from forbidden ones, by the lines that run into them
+      - find two starts with the same end
+      - calculate the energy that a shock loses, with friction and without
+    needs:
+      best-linear/first-this-then-that: Partial derivatives.
+      derivative-first/what-sign-say: A slope with one sign means one direction.
+      limit-integral/what-three-theorems: Limits under an integral.
+    helps:
+      heat-wave/how-heat-spread: The equation of heat, which is what friction adds.
+      implicit/when-equation-solvable: When a point can be traced back to its start.
+    atoms: [ana.pde.burgers, ana.conservation.jump, ana.conservation.entropy-jump, ana.conservation.viscous-profile, ana.conservation.kruzhkov, ana.spread.cole-hopf]
+    shows:
+      terms: [ana.conservation.weak]
+      proofs: [ana.pde.burgers.proof, ana.spread.cole-hopf.proof]
+      refutes: [ana.conservation.false-unique]
+      examples: [ana.conservation.eg-after-breaking, ana.spread.two-starts]
+    leads:
+      distributions/what-weak-derivative-worth: The balance over every small region is the same idea as a derivative that is tested with smooth functions.
+      grid/how-fast-may-grid-hear: How does a computer find the right jump, if it knows only values on a grid?
+      heat-wave/how-heat-spread: With friction the logarithm of a temperature solves this equation. So with friction nothing is forgotten completely.
+    note: >-
+      The values are not cars: in traffic the speed falls with the density. If traffic is used, let $u$ be the speed that is transported, and say what is assumed. Start: 1 up to 0, $1-x$, 0 from 1. The slope at the time $t$ is $-\frac1{1-t}$. The jump has the speed $\frac12$ by the balance of $u$.
+      The wrong turn: multiply the equation by $u$. For smooth solutions it says the same, and for jumps it gives $\frac23$. So one must know which quantity is really kept. The second wrong turn: balance decides. The start 0 on the left and 1 on the right has the balanced jump with the speed $\frac12$ and also a fan. Friction chooses the fan.
+      Friction by Cole and Hopf, and the wave $\frac1{1+e^{y/(2\varepsilon)}}$. The lost energy is $\frac1{12}$ in the unit of time, for each $\varepsilon$ and for the jump. This is the best moment of the page. For the uniqueness theorem the atom is quoted; say that its proof is not on the page. Problem: x.ana.spread.lost-energy.
+
+  - id: what-charge-want
+    question: What does a charge want?
+    role: tangent
+    answer: >-
+      To be as far from itself as it can. On a compact set in the plane there is, if the set is large enough, exactly one way to spread a unit of charge with the least energy, and it makes the potential constant on the set, up to a set too small to notice. On a disc the charge goes to the rim. On a segment it gathers near the ends, as the shadow of a circle. The least energy gives a size for sets, the capacity. Countable sets have the size 0, and a function that comes to rest does not see them.
+    opening: >-
+      Put a number of equal charges on a segment and let them push each other away. They do not spread out evenly. Which rule tells where they gather? Take a circle, spread points evenly on it, and look at it from the side.
+    able:
+      - calculate the energy of simple ways to spread a charge
+      - prove with one inequality that a constant potential means the least energy
+      - find the capacity of a circle, a disc and a segment
+      - explain why single points do not count for bounded harmonic functions
+    needs:
+      heat-wave/what-boundary-know-about-inside: Harmonic functions, and the needle that is ignored.
+      limit-integral/may-one-integrate-either-order: Double integrals.
+    helps:
+      measure/how-is-dimension-seen-from-below: Energies and the size of a set.
+    atoms: [ana.potential.energy, ana.potential.capacity, ana.spread.segment, ana.potential.regular-points, ana.potential.removable, ana.potential.kelvin, ana.potential.conjugate, ana.potential.reflection]
+    shows:
+      proofs: [ana.spread.segment.proof]
+    leads:
+      function-limits/can-polynomials-imitate-every-function: The best places to measure a function on a segment, if a polynomial should go through the values, are spread like this charge.
+      brownian/what-know-about-harmonic-functions: A path of chance in the plane never meets a given point.
+    note: >-
+      The law of force in the plane is $\frac1r$, that of long parallel wires, not the $\frac1{r^2}$ of points in space. On a metal disc in space the charge does not all go to the rim. Say this early. The function $\ln\frac1{|x-y|}$ is the potential. Kelvin's transform, conjugates and reflection are tools and need only a sentence each. The proof that the energy is convex is quoted from the atom, and its idea is shown for two charges with the same total.

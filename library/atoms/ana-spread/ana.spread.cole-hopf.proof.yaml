@@ -1,0 +1,40 @@
+id: ana.spread.cole-hopf.proof
+kind: proof
+cluster: ana-spread
+status: draft
+title: Take a logarithm and differentiate once
+gist: The square of the slope cancels.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\psi=-2\varepsilon\ln\varphi$. Then $\psi_t+\frac12\psi_x^2=\varepsilon\,\psi_{xx}$. We have $\psi_t=-2\varepsilon\frac{\varphi_t}\varphi=-2\varepsilon^2\frac{\varphi_{xx}}\varphi$ and $\frac12\psi_x^2=2\varepsilon^2\frac{\varphi_x^2}{\varphi^2}$. On the other side $\varepsilon\,\psi_{xx}=-2\varepsilon^2\bigl(\frac{\varphi_{xx}}\varphi-\frac{\varphi_x^2}{\varphi^2}\bigr)$.
+
+  *Step 2.* The claim holds. Differentiate the equation of the first step in $x$. With $u=\psi_x$ this is $u_t+u\,u_x=\varepsilon\,u_{xx}$.
+
+  *Step 3.* The example holds. With $y=x-\frac t2$ and $\varphi=e^{-y/(2\varepsilon)}+1$ we have $\varphi_t=\frac1{4\varepsilon}e^{-y/(2\varepsilon)}=\varepsilon\,\varphi_{xx}$ and $-2\varepsilon\frac{\varphi_x}\varphi=\frac{e^{-y/(2\varepsilon)}}{e^{-y/(2\varepsilon)}+1}=\frac1{1+e^{y/(2\varepsilon)}}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+proves: ana.spread.cole-hopf
+requires:
+- atom: ana.spread.cole-hopf
+  capability: read
+  reason: Know the claim.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\psi=-2\varepsilon\ln\varphi$.
+  title: The logarithm
+- id: s2
+  output: The claim holds.
+  title: One more derivative
+  after:
+  - s1
+- id: s3
+  output: The example holds.
+  title: A travelling wave
+  after:
+  - s2

@@ -1,0 +1,60 @@
+id: ana.spread.string.proof
+kind: proof
+cluster: ana-spread
+status: draft
+title: Mirror the string in both walls
+gist: An odd start stays odd, so the walls do not move.
+body: |-
+  *The argument*
+
+  *Step 1.* The function in (a) is a solution. As $f$ and $f''$ are $0$ at both ends, $F$ has a continuous second derivative: at $0$ and at $L$ the one-sided values of $F$ and $F''$ are $0$, and $F'$ is an even function there. In the same way $G$ has a continuous first derivative. So by [[ana.pde.wave]] the formula solves the equation on the whole line with the start $F,G$. As $F$ and $G$ are odd, $u(0,t)=\frac{F(ct)+F(-ct)}2+\frac1{2c}\int_{-ct}^{ct}G=0$. As they are odd with the period $2L$, they satisfy $F(L+s)=-F(L-s)$ and $G(L+s)=-G(L-s)$, so $u(L,t)=0$.
+
+  *Step 2.* There is only one solution. The difference $v$ of two solutions has the start $0$. Let $E(t)=\frac12\int_0^L(v_t^2+c^2v_x^2)\,dx$. Then
+  $$E'=\int_0^L(v_tv_{tt}+c^2v_xv_{xt})\,dx=c^2\int_0^L(v_tv_x)_x\,dx=c^2\bigl[v_tv_x\bigr]_0^L=0,$$
+  because $v_t=0$ at both ends. So $E(t)=E(0)=0$, $v_t=0$, and $v=0$.
+
+  *Step 3.* Part (b) holds. From the period and the oddness $F(x+ct+L)=F(x+ct-L)=-F(L-x-ct)$ and $F(x-ct-L)=-F(L-x+ct)$. This gives the claim for the first term. For the second one put $s=-r$. Then
+  $$\int_{x-ct-L}^{x+ct+L}G(s)\,ds=-\int_{-x-ct-L}^{-x+ct+L}G(r)\,dr=-\int_{L-x-ct}^{L-x+ct}G(r)\,dr.$$
+  Here an interval of the length $2L$ was left out, and the integral of $G$ over a full period is $0$. Two uses of (b) give the period $\frac{2L}c$.
+
+  *Step 4.* The last remark holds. Steps 1 and 3 used only that $F$ is odd with the period $2L$, for the values at the walls and for (b). The sums of $\sin\frac{n\pi x}L$ with finitely many terms come uniformly close to a continuous $f$ with $f(0)=f(L)=0$, by [[ana.fourier.fejer]] for the odd function $F$. For such sums the formula is a solution as in (a), and the formula changes at most by $\max|f-\tilde f|$ if $f$ is replaced by $\tilde f$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+proves: ana.spread.string
+requires:
+- atom: ana.spread.string
+  capability: read
+  reason: Know the claim.
+- atom: ana.pde.wave
+  capability: apply
+  reason: Solve on the whole line.
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Come close to a shape with a corner.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function in (a) is a solution.
+  title: The odd start
+- id: s2
+  output: There is only one solution.
+  title: Energy
+- id: s3
+  output: Part (b) holds.
+  title: Half a period
+  after:
+  - s1
+- id: s4
+  output: The last remark holds.
+  title: Shapes with corners
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $f$, $f''$ and $g$ are $0$ at the ends
+  used_in:
+  - s1

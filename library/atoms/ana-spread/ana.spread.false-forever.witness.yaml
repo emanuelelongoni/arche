@@ -1,0 +1,26 @@
+id: ana.spread.false-forever.witness
+kind: witness
+cluster: ana-spread
+status: draft
+title: A start that explodes at time one
+gist: Two bells with opposite signs in the exponent meet, and at time one they cancel.
+body: |-
+  Let $f(y)=e^{y^2/4}$. For $0<t<1$ complete the square in
+  $$\frac{y^2}4-\frac{(x-y)^2}{4t}=-\frac{1-t}{4t}\Bigl(y-\frac x{1-t}\Bigr)^2+\frac{x^2}{4(1-t)}.$$
+  So the integral is finite, and $u(x,t)=\dfrac1{\sqrt{1-t}}\,e^{x^2/(4(1-t))}$. For $t=1$ and $x=0$ the integrand is $1$, and the integral is infinite. For $t>1$ the integrand tends to $\infty$ for $|y|\to\infty$. So $u(0,t)=\infty$ for all $t\ge1$, and $u(0,t)\to\infty$ for $t\to1$ from below.
+
+  *What is true*
+
+  For bounded $f$ the formula works for all times, by [[ana.pde.heat-kernel]]. More generally the integral is finite for $0<t<T$ if $|f(y)|\le Ce^{y^2/(4T)}$. The temperature at a place depends on the start everywhere, with weights that fall very fast. If the start grows as fast as these weights fall, the far regions win.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+refutes: ana.spread.false-forever
+requires:
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the formula for bounded starts.
+parts:
+- id: what-is-true
+  title: What is true

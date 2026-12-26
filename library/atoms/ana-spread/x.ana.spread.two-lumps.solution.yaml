@@ -1,0 +1,52 @@
+id: x.ana.spread.two-lumps.solution
+kind: solution
+cluster: ana-spread
+status: draft
+title: The valley disappears when it stops getting warmer
+gist: At the middle the change in time is the bend.
+body: |-
+  *The answer*
+
+  (a) At $t=\frac12$. (b) Two for $t<\frac12$, one for $t\ge\frac12$. (c) The equation $u_t=u_{xx}$ at the point $0$. (d) $e^{-1/100}$, about $0.99$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $u(0,t)=2K_t(1)=\frac1{\sqrt{\pi t}}e^{-1/(4t)}$. The derivative of its logarithm is $-\frac1{2t}+\frac1{4t^2}$, which is positive for $t<\frac12$ and negative for $t>\frac12$.
+
+  *Step 2.* Part (b) holds. We have $u(x,t)=\frac1{\sqrt{\pi t}}e^{-(x^2+1)/(4t)}\cosh\frac x{2t}$. The derivative of the logarithm in $x$ is $\frac1{2t}\bigl(\tanh\frac x{2t}-x\bigr)$. The slope of $\tanh\frac x{2t}$ is $\frac1{2t}$ at $0$ and falls strictly for $x>0$. So for $2t\ge1$ we have $\tanh\frac x{2t}<x$ for all $x>0$, and the only warmest place is $0$. For $2t<1$ there is exactly one $x>0$ with $\tanh\frac x{2t}=x$, and $u$ rises before it and falls after it. By symmetry there are two warmest places.
+
+  *Step 3.* Part (c) holds. The point $0$ is always a place with slope $0$. It is a valley as long as $u_{xx}(0,t)>0$. By the equation this is $u_t(0,t)$. So the valley is there exactly as long as the point $0$ gets warmer.
+
+  *Step 4.* Part (d) holds. $\frac{2K_t(1)}{2K_t(0)}=e^{-1/(4t)}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+solves: x.ana.spread.two-lumps
+requires:
+- atom: x.ana.spread.two-lumps
+  capability: read
+  reason: Know the question.
+- atom: ana.pde.heat-kernel
+  capability: apply
+  reason: Use the formula and the equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The middle
+- id: s2
+  output: Part (b) holds.
+  title: Slopes of the sum
+- id: s3
+  output: Part (c) holds.
+  title: Bend and time
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Compare with one lump

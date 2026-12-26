@@ -1,0 +1,59 @@
+id: ana.spread.recover.proof
+kind: proof
+cluster: ana-spread
+status: draft
+title: Let the time become complex
+gist: The temperature at one place is an analytic function of time, so it cannot stop at zero.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $h$ be bounded and continuous and $T_{t_0}h=0$. Then $T_th=0$ for all $t\ge t_0$, because $K_{t_0+s}(x)=\int K_s(x-y)K_{t_0}(y)\,dy$, as in the proof of [[ana.semigroups.heat]], and one may exchange the integrals.
+
+  *Step 2.* For fixed $x$ the function $z\mapsto\int\frac1{\sqrt{4\pi z}}e^{-(x-y)^2/(4z)}h(y)\,dy$ is holomorphic for $\operatorname{Re}z>0$. Let $z$ be in a closed disc in this half plane. There $\operatorname{Re}\frac1z\ge\delta>0$ and $|z|\ge\delta'>0$. So the integrand is at most $C e^{-\delta(x-y)^2/4}\sup|h|$ in absolute value, which is integrable in $y$. The integrals over $|y|\le n$ are holomorphic in $z$ by [[ana.complex.morera]] (a), since they are continuous and the integral over a triangle may be exchanged with the one over $y$. For $n\to\infty$ they converge uniformly on the disc. So the limit is holomorphic by [[ana.complex.morera]] (b).
+
+  *Step 3.* Part (a) holds. Let $h=f-g$. By the first step the function in the second step is $0$ for all real $z\ge t_0$. By [[ana.complex.identity]] it is $0$ in the whole half plane. So $T_th=0$ for all $t>0$, and by [[ana.pde.heat-kernel]] $h(x)=\lim_{t\to0}(T_th)(x)=0$.
+
+  *Step 4.* Part (b) holds. The function $v(x,t)=e^{-k^2t}\sin kx$ is bounded and solves $v_t=v_{xx}$ with $v(x,0)=\sin kx$. So $v-T_tf$ is bounded, solves the equation and is $0$ for $t=0$. By [[x.ana.pde.heat-unique]] it is $0$. Choose $k$ with $e^{-k^2t_0}<\varepsilon$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+proves: ana.spread.recover
+requires:
+- atom: ana.spread.recover
+  capability: read
+  reason: Know the claim.
+- atom: ana.semigroups.heat
+  capability: apply
+  reason: Add times.
+- atom: ana.complex.morera
+  capability: apply
+  reason: See that an integral with a parameter is holomorphic.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Conclude from a half line to the half plane.
+- atom: ana.pde.heat-kernel
+  capability: apply
+  reason: Go back to the start.
+- atom: x.ana.pde.heat-unique
+  capability: apply
+  reason: A bounded solution is determined by its start.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $h$ be bounded and continuous and $T_{t_0}h=0$.
+  title: Later it is zero too
+- id: s2
+  output: For fixed $x$ the function $z\mapsto\int\frac1{\sqrt{4\pi z}}e^{-(x-y)^2/(4z)}h(y)\,dy$ is holomorphic for $\operatorname{Re}z>0$.
+  title: A holomorphic function of time
+- id: s3
+  output: Part (a) holds.
+  title: Back to the start
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Fine patterns

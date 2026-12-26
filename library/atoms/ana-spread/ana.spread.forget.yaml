@@ -1,0 +1,23 @@
+id: ana.spread.forget
+kind: statement
+cluster: ana-spread
+status: draft
+title: How fast heat forgets
+gist: After a long time only the total amount of heat matters, and the error is smaller than the solution itself by a root
+  of the time.
+body: |-
+  Let $K_t(x)=\frac1{\sqrt{4\pi t}}e^{-x^2/(4t)}$ for $x\in\mathbb R$ and $t>0$. Let $f:\mathbb R\to\mathbb R$ be continuous and bounded, and suppose that $\int|f|$ and $\int|y||f(y)|\,dy$ are finite. Let $u(x,t)=\int K_t(x-y)f(y)\,dy$ and $M=\int f$. Then for all $t>0$
+
+  (a) $\displaystyle\int_{\mathbb R}u(x,t)\,dx=M$,
+
+  (b) $\displaystyle\bigl|u(x,t)-M\,K_t(x)\bigr|\le\frac1{t\sqrt{8\pi e}}\int_{\mathbb R}|y|\,|f(y)|\,dy$ for all $x$.
+
+  The largest value of $M\,K_t$ is $\frac M{\sqrt{4\pi t}}$. So for $M\ne0$ the error is smaller than this value by a factor that tends to $0$ like $\frac1{\sqrt t}$.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the solution of the heat equation.

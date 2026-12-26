@@ -1,0 +1,17 @@
+id: ana.spread.settle
+kind: statement
+cluster: ana-spread
+status: draft
+title: Heat settles
+gist: If the border is kept at fixed temperatures, the inside comes to rest, and the start is forgotten exponentially.
+body: |-
+  Let $U\subset\mathbb R^n$ be open and not empty, and let it lie in a ball of the radius $R$. Let $h$ be continuous on $\overline U$ and harmonic in $U$. Let $u$ be continuous on $\overline U\times[0,\infty)$, let $\partial_tu$ and $\partial_i\partial_ju$ be continuous in $U\times(0,\infty)$ with $\partial_tu=\Delta u$, and let $u(y,t)=h(y)$ for all $y\in\partial U$ and $t\ge0$. Then for all $x\in\overline U$ and $t\ge0$
+  $$|u(x,t)-h(x)|\le\frac{e^{-t/R^2}}{\cos1}\,\max_{\overline U}|u(\cdot,0)-h|.$$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.maximum
+  capability: read
+  reason: Know the maximum principle for heat.

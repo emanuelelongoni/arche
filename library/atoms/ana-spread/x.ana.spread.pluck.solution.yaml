@@ -1,0 +1,58 @@
+id: x.ana.spread.pluck.solution
+kind: solution
+cluster: ana-spread
+status: draft
+title: Integrate by parts, and only the kink remains
+gist: The second derivative of the triangle is a push at one point.
+body: |-
+  *The answer*
+
+  (a) $b_n=\dfrac{2\sin n\pi a}{n^2\pi^2\,a(1-a)}$. (b) For $a=\frac12$ the even tones are missing, for $a=\frac13$ the tones $3,6,9,\ldots$ No tone is missing exactly if $a$ is irrational. (c) In the struck string.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The slope of $f$ is $\frac1a$ on $(0,a)$ and $-\frac1{1-a}$ on $(a,1)$. Integrate by parts on both pieces. The terms with $f$ cancel at $a$, and $f=0$ at the ends. So
+  $$b_n=\frac2{n\pi}\int_0^1f'(x)\cos n\pi x\,dx=\frac2{n^2\pi^2}\Bigl(\frac1a+\frac1{1-a}\Bigr)\sin n\pi a,$$
+  because $\int_0^a\cos n\pi x\,dx=\frac{\sin n\pi a}{n\pi}$ and $\int_a^1\cos n\pi x\,dx=-\frac{\sin n\pi a}{n\pi}$.
+
+  *Step 2.* Part (b) holds. We have $b_n=0$ exactly if $na$ is an integer. For irrational $a$ this never happens, and for $a=\frac pq$ in lowest terms it happens for the multiples of $q$.
+
+  *Step 3.* Part (c) holds. The shares of the speed on an interval $(a-\delta,a+\delta)$ are $d_n=\frac{4v}{n\pi}\sin n\pi a\,\sin n\pi\delta$. For $n\delta$ small this is about $4v\delta\sin n\pi a$, and the shares of the shape are about $\frac{4v\delta}{n\pi c}\sin n\pi a$. They fall like $\frac1n$, as long as $n$ is small compared with $\frac1\delta$, and those of the pluck fall like $\frac1{n^2}$. Beyond that both fall like $\frac1{n^2}$. $\blacksquare$
+
+  *Remarks*
+
+  The missing tones are those that have a still point at $a$. The triangle is, up to a factor, the shape of the string under a push at $a$, as in [[ana.ode.boundary]].
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+solves: x.ana.spread.pluck
+requires:
+- atom: x.ana.spread.pluck
+  capability: read
+  reason: Know the question.
+- atom: ana.spread.string
+  capability: read
+  reason: Know the motion.
+- atom: ana.ode.boundary
+  capability: read
+  reason: Recognise the triangle.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Integrate by parts
+- id: s2
+  output: Part (b) holds.
+  title: When is a sine zero?
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Compare with a stroke

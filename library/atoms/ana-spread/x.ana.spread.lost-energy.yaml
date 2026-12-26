@@ -1,0 +1,35 @@
+id: x.ana.spread.lost-energy
+kind: problem
+cluster: ana-spread
+status: draft
+title: The energy that a shock loses
+gist: Friction loses the same energy however small it is.
+body: |-
+  Let $\varepsilon>0$ and $u_\varepsilon(x,t)=\dfrac1{1+e^{(x-t/2)/(2\varepsilon)}}$, a solution of $u_t+u\,u_x=\varepsilon\,u_{xx}$ that falls from $1$ to $0$.
+
+  (a) Show that a bounded solution of this equation with bounded derivatives satisfies
+  $$\frac d{dt}\int_a^b\frac{u^2}2\,dx=\Bigl[\varepsilon\,u\,u_x-\frac{u^3}3\Bigr]_a^b-\varepsilon\int_a^bu_x^2\,dx.$$
+  So $\varepsilon\int u_x^2\,dx$ is the energy that friction takes away in the unit of time.
+
+  (b) Calculate $\varepsilon\int_{\mathbb R}u_x^2\,dx$ for $u=u_\varepsilon$.
+
+  (c) For $\varepsilon\to0$ the wave becomes the jump from $1$ to $0$ that travels with the speed $\frac12$. There is no friction any more. How much energy $\int\frac{u^2}2$ does the jump lose in the unit of time?
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.spread.cole-hopf
+  capability: read
+  reason: Know the travelling wave.
+- atom: ana.conservation.jump
+  capability: read
+  reason: Know the speed of a jump.
+exercises:
+- atom: ana.spread.cole-hopf
+  capability: read
+- atom: ana.conservation.jump
+  capability: apply
+cue: unnamed
+difficulty:
+- length

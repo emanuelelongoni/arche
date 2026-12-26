@@ -1,0 +1,55 @@
+id: x.ana.spread.lost-energy.solution
+kind: solution
+cluster: ana-spread
+status: draft
+title: Integrate over the values instead of the places
+gist: The slope is a function of the value, so the integral over all places is one over the values from 0 to 1.
+body: |-
+  *The answer*
+
+  In (b) and in (c) the number is $\frac1{12}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Multiply the equation by $u$: $\bigl(\frac{u^2}2\bigr)_t+\bigl(\frac{u^3}3\bigr)_x=\varepsilon\,u\,u_{xx}=\varepsilon(u\,u_x)_x-\varepsilon\,u_x^2$. Integrate over $[a,b]$.
+
+  *Step 2.* Part (b) holds. From the formula $u_x=-\frac1{2\varepsilon}u(1-u)$. So
+  $$\varepsilon\int_{\mathbb R}u_x^2\,dx=-\frac12\int_{\mathbb R}u(1-u)\,u_x\,dx=\frac12\int_0^1u(1-u)\,du=\frac1{12}.$$
+
+  *Step 3.* Part (c) holds. Let $a$ be to the left and $b$ to the right of the jump. In the unit of time the region with the value $1$ grows by $\frac12$, so $\int_a^b\frac{u^2}2dx$ grows by $\frac14$. Through $a$ there flows in $\frac{1^3}3=\frac13$, and through $b$ nothing flows out. So $\frac13-\frac14=\frac1{12}$ is lost. $\blacksquare$
+
+  *Remarks*
+
+  If one multiplies $u_t+u\,u_x=0$ by $u$, one gets $\bigl(\frac{u^2}2\bigr)_t+\bigl(\frac{u^3}3\bigr)_x=0$. For smooth solutions the two equations say the same. For jumps they do not: the second one would give the speed $\frac23$.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+solves: x.ana.spread.lost-energy
+requires:
+- atom: x.ana.spread.lost-energy
+  capability: read
+  reason: Know the question.
+- atom: ana.spread.cole-hopf
+  capability: read
+  reason: Know the travelling wave.
+- atom: ana.conservation.jump
+  capability: apply
+  reason: Find the speed of the jump.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiply by u
+- id: s2
+  output: Part (b) holds.
+  title: Integrate over the values
+- id: s3
+  output: Part (c) holds.
+  title: Balance for the jump

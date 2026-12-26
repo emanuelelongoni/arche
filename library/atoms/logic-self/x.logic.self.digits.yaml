@@ -1,0 +1,29 @@
+id: x.logic.self.digits
+kind: problem
+cluster: logic-self
+status: draft
+title: The digit that everybody finds
+gist: For some rules everybody finds the same digit at the crossing, for others nobody finds a table, and one famous
+  proof does not prove too much.
+body: |-
+  Let $a,b\in\{0,1,\ldots,9\}$. Somebody writes a square table of digits in which some row has under each column the last digit of $ax+b$, where $x$ is the digit of the diagonal in that column. You are not shown the table.
+
+  (a) For which $a,b$ can you name the digit at which this row crosses the diagonal?
+
+  (b) For which $a,b$ is there no such table?
+
+  (c) List all rational numbers from $0$ to $1$, each written as an infinite decimal, and go down the diagonal. Write $2$ for the digit $1$, and $1$ for every other digit. The new number is not in the list. Why does this not prove that the rational numbers cannot be listed? What does it prove?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: apply
+  reason: The entry at the crossing does not change.
+exercises:
+- atom: cat.transpose.diagonal-scheme
+  capability: apply
+cue: hinted
+difficulty:
+- idea

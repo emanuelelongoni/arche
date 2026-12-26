@@ -1,0 +1,45 @@
+id: logic.self.neighbours.proof
+kind: proof
+cluster: logic-self
+status: draft
+title: Spoil the solutions that are known
+gist: If there were only finitely many, one could change the rule at these places and still get another one.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that $e_1,\ldots,e_k$ are all such $e$, where $k\ge0$. There are infinitely many constant functions, so there is $c$ such that $\varphi_c$ is different from $\varphi_{e_1},\ldots,\varphi_{e_k}$. Let $f'(e_i)=c$ for $i=1,\ldots,k$, and $f'(e)=f(e)$ for all other $e$. This function is total and computable. By [[logic.diagonal.recursion-theorem]] (a) there is $e$ with $\varphi_{f'(e)}=\varphi_e$. It is none of the $e_i$, because $\varphi_{f'(e_i)}=\varphi_c\ne\varphi_{e_i}$. So $f'(e)=f(e)$, and $\varphi_{f(e)}=\varphi_e$. So $e$ is one of the $e_i$ after all, a contradiction.
+
+  *Step 2.* Part (b) is (a) for $f(e)=e+1$. $\blacksquare$
+
+  *Remarks*
+
+  Friedberg found in 1958 a list of all computable partial functions, written by a program, in which no function occurs twice. This is quoted. In such a list no two neighbours are equal. So it cannot have property (b) of [[logic.diagonal.universal]]: no program can build inputs into the programs of this list.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.self.neighbours
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: apply
+  reason: One program whose function is not changed.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Infinitely many
+- id: s2
+  output: Part (b) is (a) for $f(e)=e+1$.
+  title: Neighbours
+lean:
+  path: lean/Arche/Lessons/Next/N8Self/Neighbours.lean
+  declaration: Arche.Lessons.Next.N8Self.Neighbours.neighbours
+  scope: Both parts by the two steps of the prose, for every list of all computable partial functions with a computable
+    common evaluation and computable building in of inputs; the clock is not needed. The cited recursion theorem
+    is proved here for such lists, since its own certificate treats one list. The end of the remark, that a list
+    without equal neighbours lacks one of these properties, is the separate theorem `no_repetition`; Friedberg's
+    theorem is quoted and not formalised.

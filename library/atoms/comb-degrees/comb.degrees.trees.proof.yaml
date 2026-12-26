@@ -1,0 +1,44 @@
+id: comb.degrees.trees.proof
+kind: proof
+cluster: comb-degrees
+status: draft
+title: The word knows the degrees
+gist: In the word of a tree each vertex stands one time less than its degree, so one counts words with given letters.
+body: |-
+  *The argument*
+
+  *Step 1.* In a tree with $n\ge2$ vertices all degrees are at least $1$, and their sum is $2n-2$. A connected graph with at least two vertices has no vertex of degree $0$. By [[comb.graphs.tree]] there are $n-1$ edges, and each has two ends.
+
+  *Step 2.* If the conditions hold, the number is the one in the statement. By [[comb.graphs.cayley.proof-by-words]] the trees correspond to the words of length $n-2$ with letters from $1,\ldots,n$, and $i$ occurs $d(i)-1$ times in the word of a tree. So we count the words in which each $i$ occurs $d_i-1$ times. These numbers are not negative, and their sum is $n-2$. By [[comb.tally.multinomial]] there are as many words as claimed. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.degrees.trees
+requires:
+- atom: comb.graphs.cayley.proof-by-words
+  capability: apply
+  reason: Trees correspond to words, and the word shows the degrees.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: It counts the words with given letters.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A tree with n vertices has n - 1 edges.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a tree with $n\ge2$ vertices all degrees are at least $1$, and their sum is $2n-2$.
+  title: The conditions
+- id: s2
+  output: If the conditions hold, the number is the one in the statement.
+  title: Count words
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Trees.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Trees.trees
+  scope: 'For n >= 2 and any integers d_1,...,d_n: the exact number of trees on n given vertices with these degrees
+    if the two conditions hold, and 0 otherwise. As in the prose, the conditions are necessary by the n-1 edges
+    of a tree, and the count goes through Prüfer''s words, in which i occurs d(i)-1 times, and the certified multinomial
+    formula. The formula is stated as an equation of rational numbers.'

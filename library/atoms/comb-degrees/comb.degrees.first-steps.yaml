@@ -1,0 +1,26 @@
+id: comb.degrees.first-steps
+kind: statement
+cluster: comb-degrees
+status: draft
+title: Each point chooses a neighbour
+gist: The spanning trees of a graph are the choices of one neighbour for every point but one that run into no circle,
+  so there are at most as many as the product of the degrees of the other points.
+body: |-
+  Let $G$ be a graph with a vertex $r$. A *choice* $f$ gives each vertex $x\ne r$ one of its neighbours $f(x)$. A *circle* of $f$ consists of $m\ge2$ different vertices $x_1,\ldots,x_m$, all different from $r$, with $f(x_1)=x_2$, $f(x_2)=x_3$, and so on up to $f(x_m)=x_1$.
+
+  (a) The choices without a circle correspond to the spanning trees of $G$. The tree of $f$ has the edges $xf(x)$, and $f(x)$ is the first vertex after $x$ on its path from $x$ to $r$.
+
+  (b) $G$ has at most $\prod_{x\ne r}d(x)$ spanning trees.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Spanning trees and degrees are used in the statement.
+relations:
+- relation: illuminates
+  target: comb.graphs.matrix-tree
+  reason: The determinant subtracts from the product of the degrees of the other points the choices that contain
+    a circle.

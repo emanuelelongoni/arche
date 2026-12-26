@@ -6,6 +6,14 @@ import Arche.Lessons.Next.N7Chains.Powers
 import Arche.Lessons.Next.N7Chains.Sorting
 import Arche.Lessons.Next.N7Chains.Sperner
 import Arche.Lessons.Next.N7Chains.Weights
+import Arche.Lessons.Next.N7Degrees.Chvatal
+import Arche.Lessons.Next.N7Degrees.Exchange
+import Arche.Lessons.Next.N7Degrees.Fifty
+import Arche.Lessons.Next.N7Degrees.Friends
+import Arche.Lessons.Next.N7Degrees.Gallai
+import Arche.Lessons.Next.N7Degrees.Rounds
+import Arche.Lessons.Next.N7Degrees.Steps
+import Arche.Lessons.Next.N7Degrees.Trees
 import Arche.Lessons.Next.N7Moves.Differences
 import Arche.Lessons.Next.N7Moves.MinusOne
 import Arche.Lessons.Next.N7Moves.Mirror

@@ -22,7 +22,7 @@ def fourthStep (A B : M n) (h : ℝ) :=
     exp ((h/2) • B) * exp ((h/4) • A)
 
 lemma cancel (A : M n) : exp (-A) * exp A = 1 := by
-  exact (exp_add_of_commute (Commute.refl A).neg_left).symm.trans (by rw [neg_add_cancel,exp_zero]) 
+  exact (exp_add_of_commute (Commute.refl A).neg_left).symm.trans (by rw [neg_add_cancel,exp_zero])
 
 lemma cancelLeft (A C : M n) : exp (-A) * (exp A * C) = C := by
   rw [← mul_assoc,cancel,one_mul]

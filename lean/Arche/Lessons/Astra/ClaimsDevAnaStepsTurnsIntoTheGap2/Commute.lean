@@ -19,7 +19,7 @@ def ExactPair (A B : Mat) : Prop :=
 
 lemma exact_of_commute {A B : Mat} (h : Commute A B) : ExactPair A B := by
   refine ⟨h,fun t _ => ?_⟩
-  rw [smul_add,NormedSpace.exp_add_of_commute ((h.smul_left t).smul_right t)]
+  rw [smul_add,Matrix.exp_add_of_commute _ _ ((h.smul_left t).smul_right t)]
 
 lemma shear_exp {M : Mat} (hm : M ^ 2 = 0) : exp M = 1 + M := by
   have hs : exp M = ∑' k : ℕ, ((k.factorial : ℝ)⁻¹) • M^k := by rw [exp_eq_tsum ℝ]

@@ -595,9 +595,8 @@ When a remainder separates none from some. A finite set on which a group acts is
    - *Afterwards the reader can* recognise a congruence modulo $p$ as a count of what does not move
    - *Needs* [What does a prime see of a group action?](#fixed-points): Each congruence is this one, with a set chosen.
    - *Helped by* [How does turning a word round prove Cauchy's theorem?](#fixed-points): Rings are turned there for the first time.
-   - *Leads to* [Which congruences hold better than they should?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
-   - *Leads to* [When is the power of a sum the sum of the powers?](rings.md#first-rings): The congruence $\binom{pa}{pb} \equiv \binom ab$ has a second proof. Modulo $p$ one has $(1 + X)^{pa} = (1 + X^p)^a$. Compare the coefficients of $X^{pb}$. The factors $1 + X^p$ play the part of the columns.
    - *Leads to* [Why does $p^2$ divide the numerator of $1+\frac12+\cdots+\frac1{p-1}$ for a prime $p\ge5$?](numbers.md#remainders): By turning columns one finds $\binom{2p}{p} \equiv 2$ modulo $p$. For primes $p \ge 5$ this holds even modulo $p^3$. And modulo $p$ every binomial coefficient can be computed from the digits of its two numbers in base $p$.
+   - *Leads to* [When is the power of a sum the sum of the powers?](rings.md#first-rings): The congruence $\binom{pa}{pb} \equiv \binom ab$ has a second proof. Modulo $p$ one has $(1 + X)^{pa} = (1 + X^p)^a$. Compare the coefficients of $X^{pb}$. The factors $1 + X^p$ play the part of the columns.
 
 ## What may be set equal to one
 
@@ -670,9 +669,8 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Needs* [Which subgroups are kernels?](#homs): The centraliser is the kernel of the action of the normaliser by conjugation.
    - *Helped by* [How is normality tested without testing everything?](#quotient-group): Tests on generators.
    - *Leads to* [How does one recognise a direct product from inside?](#direct): Two normal subgroups that meet trivially and fill the group make it a product.
-   - *Leads to* [Why is nothing lost in either direction?](fields.md#galois): In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.
-   - *Leads to* [What happens if one asks for everything that fits, and then asks back?](algebra.md#two-orders): Take the centraliser of $H$, then the centraliser of that, and then once more. The third subgroup is the first one again. This needs nothing about groups. It is true for every table that says which things fit which, here which elements commute.
    - *Leads to* [Do the subgroups find every field in between?](fields.md#galois): In a finite Galois extension the subgroup $H$ belongs to a field. The symmetries of this field over the base are the normaliser of $H$ divided by $H$.
+   - *Leads to* [What happens if one asks for everything that fits, and then asks back?](algebra.md#two-orders): Take the centraliser of $H$, then the centraliser of that, and then once more. The third subgroup is the first one again. This needs nothing about groups. It is true for every table that says which things fit which, here which elements commute.
 
 <a id="homs"></a>
 

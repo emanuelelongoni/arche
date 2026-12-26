@@ -185,7 +185,7 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [Is there always a reason why an operation cannot be built?](algebra.md#two-orders): Operations with several inputs take the place of bijections. On a finite set relations tell again what can be built.
    - *Leads to* [What can a language say about the elements of a structure?](logic.md#sentences): What can be said is kept by all symmetries. But something may be kept by all of them, and no sentence says it.
    - *Leads to* [What does a subspace become among the measurements?](linear.md#dual): Vectors and equations are the two sides, and the closed sets are the subspaces.
-   - *Leads to* [Why is nothing lost in either direction?](fields.md#galois): For a finite Galois extension the two sides are automorphisms and elements of the field, and again every subgroup is closed.
+   - *Leads to* [Do the subgroups find every field in between?](fields.md#galois): For a finite Galois extension the two sides are automorphisms and elements of the field, and again every subgroup is closed.
    - Joins: [What is geometry before anyone has chosen an origin?](#affine) · [What survives when only straight lines are kept?](#projective) · [When do two orders answer each other?](algebra.md#two-orders) · [What is a sentence, and when is it true?](logic.md#sentences)
    - *For the writer:* The statements on kept quantities, on the relation that knows the group, on even permutations and on infinite sets are proved in the page and need certificates. Do not say that the statement on heights is not kept. It is true for every triangle, so it is constant. One only cannot see this in advance.
 

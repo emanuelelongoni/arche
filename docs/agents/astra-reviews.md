@@ -10,7 +10,7 @@ The order: first the pieces that no program can find, which the [plan](astra-bat
 
 It is the same for every session. Paste it into a new Codex session on GPT-6.3 Astra, in this repository:
 
-> Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your worktree to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
+> Run `git fetch origin`, then follow "What the reviewer does" in `docs/agents/astra-reviews.md` as it stands on `origin/main`. Use subagents wherever they help. After each piece of work, bring your checkout to the newest `origin/main` and read that section again. Keep taking work until nothing is left. Do not wait for me.
 
 The owner runs the sessions in Codex Cloud, where each has a machine of its own (on ChatGPT Pro 4 processors, 16 GB of memory, 32 GB of disk). So their number is limited by the weekly allowance, which they share, and not by Lean: four are a good number, and more only spend the allowance sooner. On one computer take three at most.
 

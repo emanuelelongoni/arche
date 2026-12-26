@@ -22,7 +22,7 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
 | Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
-| Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
+| Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in cloud sessions started by the owner | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 
 This table decides which model holds a role. The skills mostly name the role; where one names a model, it follows this table. Older tickets and documents say "Fable" for the writer and "Sol" for the verifier or reviewer: read them as the roles above.
@@ -37,7 +37,7 @@ The writer of a piece of mathematics never reviews it. A reviewer who wants chan
 
 - What is merged into `claude/inquiry-uniform-fibres` or `main` enters the work for Astra by itself: proofs without a certificate, and readings, treatises, pages, inquiries, designs and drills, again whenever their text changes. New atoms are reviewed only if someone asks: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
 - Nothing unverified goes online (the owner, 25 December 2026). Say in the PR what has no certificate and that no independent review has happened yet. A pull request that waits for Astra stays open and is not a draft; Astra then takes it first.
-- The owner starts the batches in Codex. Certificates arrive on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686), reviews on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242). Check each finding on your text before you act on it, and answer there or in the PR that corrects it.
+- The owner starts the batches in Codex. Certificates arrive as pull requests from `codex/cert-…`, reviews as comments on the PR they concern, or on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) if the text is merged already. The board on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686) says whose turn it is. Check each finding on your text before you act on it, and answer with `tools/astra_work.py answer`, so that Astra looks again.
 
 How batches work, how a certificate is accepted, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
 

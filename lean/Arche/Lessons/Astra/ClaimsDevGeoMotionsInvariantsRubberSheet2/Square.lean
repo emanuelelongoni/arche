@@ -64,4 +64,27 @@ theorem pairs_of_corners (α : Type*) :
   · unfold Kept
     decide
 
+/-- Entries of a list are indexed by the original corners in cyclic order. -/
+def lists {G : Type*} (act : G → Corner → Corner) : Set (Corner → Corner) :=
+  Set.range (fun g i => act g i)
+
+theorem size_of_the_relation :
+    Nat.card (lists turn) = 4 ∧ Nat.card (lists symmetry) = 8 ∧
+    Nat.card (lists (fun g : Equiv.Perm Corner => fun i => g i)) = 24 := by
+  have turnInj : Function.Injective turn := by
+    intro g h e
+    simpa [turn] using congrFun e 0
+  have symInj : Function.Injective symmetry := by
+    have test : ∀ g h : Bool × Corner, symmetry g 0 = symmetry h 0 →
+        symmetry g 1 = symmetry h 1 → g = h := by decide
+    exact fun g h e => test g h (congrFun e 0) (congrFun e 1)
+  have permInj : Function.Injective (fun g : Equiv.Perm Corner => fun i => g i) :=
+    fun _ _ e => Equiv.ext (congrFun e)
+  unfold lists
+  rw [Nat.card_range_of_injective turnInj, Nat.card_range_of_injective symInj,
+    Nat.card_range_of_injective permInj]
+  simp only [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_bool,
+    Fintype.card_perm, Corner, ZMod.card]
+  decide
+
 end Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet2.Square

@@ -51,8 +51,8 @@ theorem fields :
   have hr : 4 * (1 / Real.sqrt 2) ^ 4 = 1 := by
     rw [show 4 = 2 * 2 by decide, pow_mul, div_pow, Real.sq_sqrt (by norm_num)]
     norm_num
-  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have hz : (2 : ZMod 5) ^ 2 = -1 := by decide
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   refine ⟨quartic.2.1, (criterion ℝ).mpr (.inr ⟨_, hr⟩), ?_,
     (criterion (ZMod 5)).mpr (.inl ⟨2, hz⟩), coordinates, criterion, hr, hz⟩
   apply (criterion _).mpr

@@ -1,0 +1,18 @@
+id: comb.chains.false-longest-first
+kind: refuted-claim
+cluster: comb-chains
+status: draft
+title: Is it best to remove the longest chain first?
+gist: It is claimed that one covers an order with as few chains as possible by taking away a longest chain again
+  and again.
+body: Let $P$ be a finite partially ordered set. Remove a chain with the largest number of elements, then a chain
+  with the largest number of elements from what is left, and so on until nothing is left. Then $P$ has been covered
+  with the least possible number of chains.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.dilworth
+  capability: read
+  reason: The least number of chains is known from there.

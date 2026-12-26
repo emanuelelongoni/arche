@@ -1,0 +1,73 @@
+id: grp.series.operator-jordan-holder-equivalence.proof-one-place-in-each-row
+kind: proof
+cluster: grp-pieces
+status: draft
+title: Uniqueness of operator pieces by a table
+gist: The table of intersections of two series has exactly one place with a non-trivial quotient in each row and
+  column, and all groups and maps in it respect the operators.
+body: |-
+  *The idea*
+
+  In the proof with a table one marks each place where the word subgroup occurs. Every one of these subgroups is an intersection, a product or an image of terms of the two series. So it is admissible, and nothing else has to be changed.
+
+  *The argument*
+
+  Let $G=G_0>G_1>\dots>G_n=1$ and $G=H_0>H_1>\dots>H_m=1$ be two $W$-composition series. Put $D_{ij}=G_i\cap H_j$. These are $W$-subgroups. For $i<n$ and $j<m$ the groups $D_{i+1,j}$ and $D_{i,j+1}$ are normal in $D_{ij}$, so their product is a normal $W$-subgroup of $D_{ij}$. Put
+  $$Q_{ij}=D_{ij}/D_{i+1,j}D_{i,j+1} .$$
+  This is a $W$-group.
+
+  *Step 1.* Fix $i<n$ and let $B_j$ be the image of $D_{ij}$ in $G_i/G_{i+1}$ for $0\le j\le m$. Then $B_j$ is a $W$-subgroup, $B_{j+1}$ is normal in $B_j$, and $B_j/B_{j+1}\cong Q_{ij}$ as $W$-groups. For the last claim consider the map $D_{ij}\to B_j/B_{j+1}$. It is onto, and it is a restriction of the projection of $G_i$ onto $G_i/G_{i+1}$ followed by a projection. So it respects the operators. An element $x$ lies in its kernel exactly if $x=dg$ with $d\in D_{i,j+1}$ and $g\in G_{i+1}$. Then $g=d^{-1}x\in H_j$, so $g\in D_{i+1,j}$. So the kernel is $D_{i+1,j}D_{i,j+1}$.
+
+  *Step 2.* For each $i<n$ there is exactly one $j$ with $Q_{ij}\ne1$, and there $Q_{ij}\cong G_i/G_{i+1}$ as $W$-groups. We have $B_0=G_i/G_{i+1}\ne1$ and $B_m=1$. Let $j$ be the last index with $B_j=G_i/G_{i+1}$. Then $j<m$. The group $B_{j+1}$ is a normal $W$-subgroup of $G_i/G_{i+1}$ and not all of it. As this group is $W$-simple, $B_{j+1}=1$. So all quotients $B_k/B_{k+1}$ are trivial except the one with $k=j$, and this one is $G_i/G_{i+1}$.
+
+  *Step 3.* For each $j<m$ there is exactly one $i$ with $Q_{ij}\ne1$, and there $Q_{ij}\cong H_j/H_{j+1}$ as $W$-groups. For $D_{ij}$ and $Q_{ij}$ do not change if the two series are exchanged.
+
+  *Step 4.* For $i<n$ let $\sigma(i)$ be the index $j$ of Step 2. By Step 3 the map $\sigma$ is a bijection from $\{0,\dots,n-1\}$ to $\{0,\dots,m-1\}$. So $n=m$, and $G_i/G_{i+1}\cong Q_{i\sigma(i)}\cong H_{\sigma(i)}/H_{\sigma(i)+1}$ as $W$-groups. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.series.operator-jordan-holder-equivalence
+requires:
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: Series of admissible subgroups that cannot be refined.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Intersections, products and images of admissible subgroups are admissible, and the usual isomorphisms
+    respect the operators.
+relations:
+- relation: same-idea-as
+  target: grp.series.jordan-holder.proof-one-place-in-each-row
+  reason: The same table without operators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Fix $i<n$ and let $B_j$ be the image of $D_{ij}$ in $G_i/G_{i+1}$ for $0\le j\le m$.
+  title: A row of the table
+- id: s2
+  output: For each $i<n$ there is exactly one $j$ with $Q_{ij}\ne1$, and there $Q_{ij}\cong G_i/G_{i+1}$ as $W$-groups.
+  title: One place in each row
+- id: s3
+  output: For each $j<m$ there is exactly one $i$ with $Q_{ij}\ne1$, and there $Q_{ij}\cong H_j/H_{j+1}$ as $W$-groups.
+  title: One place in each column
+- id: s4
+  output: For $i<n$ let $\sigma(i)$ be the index $j$ of Step 2.
+  title: The bijection
+hypotheses:
+- hypothesis: Both series are composition series for the operators
+  used_in:
+  - s2
+  - s3
+  note: So that a chain of images can fall only once.
+lean:
+  path: lean/Arche/Lessons/Next/N2Pieces/Operator.lean
+  declaration: Arche.Lessons.Next.N2Pieces.Operator.onePlaceInEachRow
+  scope: 'The whole theorem for any group and any family of endomorphisms indexed by a set W, which may be empty:
+    equal lengths and a bijection of the places with isomorphisms that commute with all operators. The four steps
+    are those of the prose, with the table, the admissible subgroups and the last index j with B_j the whole quotient;
+    the lemmas on single elements of the table are imported from the certificate of the proof without operators.'

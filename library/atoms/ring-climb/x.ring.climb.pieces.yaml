@@ -1,0 +1,28 @@
+id: x.ring.climb.pieces
+kind: problem
+cluster: ring-climb
+status: draft
+title: Find the primes at the bottom
+gist: Find all prime ideals that are minimal over three ideals, and a product of them that lies in the ideal.
+body: |-
+  Find the prime ideals that are minimal over $I$, and a product of them that is contained in $I$.
+
+  (a) $I=(xy,xz)$ in $K[x,y,z]$ with a field $K$.
+
+  (b) $I=(xy,yz,zx)$ in $K[x,y,z]$.
+
+  (c) $I=(12,X^2-1)$ in $\mathbb Z[X]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.climb.primes-below
+  capability: apply
+  reason: Every prime over the ideal contains one of a finite list.
+exercises:
+- atom: ring.climb.primes-below
+  capability: apply
+cue: named
+difficulty:
+- coordination

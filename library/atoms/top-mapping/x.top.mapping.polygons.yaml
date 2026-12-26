@@ -1,0 +1,29 @@
+id: x.top.mapping.polygons
+kind: problem
+cluster: top-mapping
+status: draft
+title: Euler's polygons
+gist: Polygons that follow a continuous law from step to step are attempts, so they converge whenever there is only
+  one solution.
+body: |-
+  Let $J$, $B$, $F$ and $x_0$ be as in [[top.mapping.attempts]], let $r$ be the radius of $B$, and let $|F|\le M$ with $Mh\le r$. For $k\ge1$ divide $J$ into $k$ equal parts by the times $t_i=t_0+\frac{ih}k$. Euler's polygon $x_k:J\to\mathbb R^n$ starts at $x_k(t_0)=x_0$, and between $t_i$ and $t_{i+1}$ it moves with the constant speed $F(t_i,x_k(t_i))$.
+
+  (a) Show that $x_k$ stays in $B$, and that the polygons are attempts: there are numbers $\varepsilon_k\to0$ as in the theorem.
+
+  (b) What follows for the polygons if $F$ is continuous, and what if moreover $|F(t,x)-F(t,y)|\le L|x-y|$ for all $t,x,y$?
+
+  (c) Let $n=1$ and suppose that $F(t,x)\ge F(t,y)$ whenever $x\le y$. Show that there is only one solution, so that all polygons converge to it. Show that the law $F(t,x)=-2\sqrt{\max(x,0)}$ is of this kind, and that no number $L$ as in (b) exists for it if $0$ is an inner point of $B$. Which solution starts at $1$, for $J=[0,2]$ and $r=20$?
+
+  (d) Which solution do the polygons find for the law $x'=2\sqrt{|x|}$ on $[0,1]$ from the start $0$, with $r=4$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.attempts
+  capability: read
+  reason: Attempts and what their limits are.
+exercises:
+- atom: top.mapping.attempts
+  capability: apply
+cue: hinted

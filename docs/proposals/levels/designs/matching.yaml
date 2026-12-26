@@ -1,0 +1,338 @@
+title: What fits together
+question: From which few constructions do all limits come?
+answer: >-
+  From products and equalisers. A diagram is a list of equations between entries, and one equation between two maps can hold all of them. For finite diagrams a
+  terminal object and pullbacks are enough. The construction gives the object of all solutions, and does not promise that there is a solution. In an endless
+  chain of finite sets that are not empty there always is one.
+belongs: >-
+  A reading belongs if it describes a thing by conditions that its entries must satisfy together. Things made by setting entries equal belong to gluing. What a
+  functor with an adjoint keeps belongs to adjoint functors.
+readings:
+  - id: where-two-maps-agree
+    question: Which parts of a thing can be described by an equation?
+    role: spine
+    answer: >-
+      In this inquiry a limit is a best solution of a system of equations, and has nothing to do with sequences. The parts are those on which two maps $f$ and
+      $g$ agree. Such a part, with its inclusion, is an equaliser: every map $k$ with $f\circ k=g\circ k$ passes through it in exactly one way. Every subset of
+      a set and every subgroup of a group can be described like this. Among monoids the natural numbers in the integers cannot, because two homomorphisms that
+      agree there agree everywhere.
+    opening: >-
+      In the group $S_3$ the elements $e$ and $(1\,2)$ form a subgroup that is not normal. So it is not the kernel of a homomorphism, and no equation $f(x)=e$
+      describes it. Is there an equation $f(x)=g(x)$ that does? Let $S_3$ permute the numbers $1,2,3$ and leave $4$ alone. Or let it do the same with $4$ in the
+      place of $3$, and leave $3$ alone. These are two homomorphisms from $S_3$ to $S_4$. Where do they agree?
+    able:
+      - find an equaliser of two given maps of sets, groups, monoids or spaces
+      - describe a subgroup that is not normal by an equation between two homomorphisms
+      - show that an inclusion is no equaliser by showing that it is epic and no isomorphism
+    needs:
+      through-maps/what-can-cancelled: Monic and epic arrows, and an example among monoids that is both and no isomorphism.
+      best-solution/category-of-solutions: A best solution is an end of a category of solutions, so it is unique up to one isomorphism.
+      quotient-group/testing-normality: Normal subgroups, and that kernels are normal.
+    atoms: [cat.forks.equaliser, cat.equalisers.subset, cat.equalisers.epic, cat.equaliser-examples.monoids, cat.equaliser-examples.kernel, cat.match.subgroup, cat.group.nat-int]
+    shows:
+      terms: [cat.forks.fork]
+      proofs: [cat.equalisers.epic.proof, cat.match.subgroup.proof]
+    leaves:
+      cat.equaliser-examples.spaces: The same with the topology that a part inherits, a line in the text.
+      cat.equalisers.unique: The uniqueness of an end of a category, known from *Where is the best solution simply the first one?*
+      cat.equalisers.equal-pair: Preorders are posed in x.cat.equalisers.parallel. That equal arrows have the identity as equaliser is a line in the text.
+      cat.equalisers.group: In a group, read as a category with one object, two different arrows have no equaliser. It is part of x.cat.equalisers.parallel.
+      cat.pushouts.image: The image as the place where two maps agree, for gluing.
+      cat.equaliser-examples.arrows-and-slices: The same construction in two built categories.
+      cat.group.monoids: The definition of a homomorphism of monoids, known from the readings that this page needs.
+    leads:
+      matching/what-pullback: Two maps from different things into one place.
+      quotient-group/blocks-that-multiply: One homomorphism against the trivial one describes exactly the normal subgroups. Two homomorphisms describe all subgroups. Both are in [[cat.match.subgroup]].
+      toposes/what-classifies-parts: For sets one of the two maps can always be the map that says yes everywhere. Which other categories have such a map is a question of its own.
+    note: >-
+      The page does not begin with the board of the next reading, because a subgroup that no kernel describes is the greater surprise. The two maps of the
+      opening agree exactly at $e$ and $(1\,2)$, since every other element moves $3$ in the first action and fixes it in the second. The proof of
+      [[cat.match.subgroup]] is the same idea with cosets in the place of the three numbers. The wrong turn: a part is a monic arrow, so every monic arrow is an
+      equaliser. For sets that is true, by yes and no. For the natural numbers in the integers it breaks at once, since the inclusion is epic, so $f\circ
+      i=g\circ i$ gives $f=g$, and then the equaliser is all of the integers. The proof that teaches most is that of [[cat.equalisers.epic]], and it uses that
+      equalisers are monic, [[cat.pullback.cancel]]. That the natural numbers in the integers are epic is shown here in one line. The value at $-n$ must be
+      inverse to the value at $n$, and an inverse is unique, [[cat.group.nat-int]]. The picture: $1,2,3,4$ in a row, with two curtains, one that hides $4$ and
+      one that hides $3$. The page ends with x.cat.match.equations, whose number line with two ones is a hint worth a drawing.
+
+  - id: what-pullback
+    question: What do an inverse image, an intersection, a fibre and a kernel have in common?
+    role: spine
+    answer: >-
+      Each can be written as the set of the pairs $(x,y)$ with $f(x)=g(y)$ for two maps $f$ and $g$ into one place, where $x$ determines $y$. For an inverse
+      image $g$ is the inclusion of a part, for a fibre the inclusion of a point, and for a kernel the inclusion of the neutral element. For an intersection
+      both maps are inclusions. The set of such pairs with its two projections is the pullback. A map into it is a map to each side, such that the two meet.
+    opening: >-
+      Somebody has divided a number by $4$ and by $6$ and tells you the two remainders. There are $4\cdot6=24$ answers. Without knowing the number you can prove
+      that some are lies. The answer $(1,2)$ is one, because the number would be odd and even. Draw a board with $4$ rows and $6$ columns, one square for each
+      answer, and colour the squares black whose answers can be true.
+    able:
+      - recognise a pullback of sets or groups and write it as pairs
+      - count matching pairs, and say for homomorphisms of finite groups when the number is the product of two sizes divided by the third
+      - say why a pullback depends on the two arrows and not only on the three objects
+    needs:
+      matching/where-two-maps-agree: Equalisers.
+      uniqueness/product-by-its-arrows: Products and their projections.
+      division/what-remainders-keep: Calculating with remainders.
+      maps/forget: Fibres of a map.
+    helps:
+      uniqueness/what-product-look-like-twelve: Products over a fixed object are pullbacks.
+    atoms: [cat.pullback.book, cat.pullback-laws.sets, cat.pullback.group, cat.pullback.kernel, cat.pullback.square, cat.pullback-laws.over-terminal, grp.products.crt-general-gcd]
+    shows:
+      terms: [cat.pullback.corner]
+      proofs: [cat.pullback.square.proof]
+      examples: [cat.pullback-laws.objects-only.witness]
+      refutes: [cat.pullback-laws.objects-only]
+    leaves:
+      cat.pullback.two-forms: A pullback as the limit of a corner. The common value is a third entry that is known from the others, a sentence in *How many constructions are needed for all limits?*
+      cat.pullback-laws.unique: Again the uniqueness of an end of a category.
+      cat.pullback.stages: Matching pairs of a corner without any, a line in the text.
+      cat.classifiers.transport: Belongs with the parts of an object.
+    leads:
+      matching/what-survives-pulling-back: The board, read one row at a time.
+      direct/subgroups: Each subgroup of $G\times H$ that has every element of $G$ and every element of $H$ as an entry consists of the pairs that match over a common quotient. This is the theorem [[grp.products.subdirect-is-fibre-product]].
+      split-ring/which-remainders-occur: The board for two ideals of a ring in the place of $4$ and $6$. Here too a theorem says which pairs occur.
+    note: >-
+      The board is the picture of the whole inquiry. All $24$ squares are the product. The black squares turn out to be those where row and column have the same
+      parity, so the board is an ordinary chessboard. One row of it is a fibre, which is the bridge to the question. The $12$ black squares are an equaliser of
+      two homomorphisms from $\mathbb Z/4\times\mathbb Z/6$ to $\mathbb Z/2$ and a pullback of $\mathbb Z/4\to\mathbb Z/2\leftarrow\mathbb Z/6$. A bishop that
+      starts at $(0,0)$ and goes one row and one column further each time, and comes in at the opposite edge when it leaves the board, is back after $12$ steps
+      and has visited each black square once on the way. That it reaches all of them is part 1 of [[grp.products.crt-general-gcd]]. The wrong turn is to read
+      from the board that the number of pairs is $|X||Y|/|Z|$. With $2$ red and $3$ blue balls against $4$ red and $1$ blue it would be $25/2$, and the truth is
+      $11$. It breaks because in neither bag the colours are equally frequent. The proof that teaches most is that of [[cat.pullback.square]], first on the
+      board and then with arrows only. A word that beginners need is *corner*, two arrows with a common target. The page ends with x.cat.match.colours, which
+      gives the true rule for groups. It uses the number of elements of a product of two subgroups, [[grp.cosets.product-formula]], and part (c) of
+      [[cat.match.fibres]], which is the count on the balls, so do it by hand here.
+
+  - id: what-survives-pulling-back
+    question: What does a map pass on when it is pulled back?
+    role: spine
+    answer: >-
+      Pull a map $g:Y\to Z$ back along $f:X\to Z$. For sets the new map to $X$ has over $x$ a copy of the fibre of $g$ over $f(x)$. So surjective, injective and
+      bijective maps of sets pass on these properties, and so do monic arrows and isomorphisms in every category. Epic arrows in general do not. Pulling back in
+      two steps gives the same as pulling back once along the composite.
+    opening: >-
+      Take the row of the board for the remainder $1$ modulo $4$. It has three black squares, and they stand for $1$, $3$ and $5$, the odd remainders modulo
+      $6$. Every row is a copy of one of the two fibres of the map from remainders modulo $6$ to odd and even. That map is onto, and so no row is empty. For
+      maps of sets, are being onto and being one-to-one always handed on in this way? And in any category, being monic, epic, or an isomorphism? One of these
+      last three is lost in some categories. Which?
+    able:
+      - say what the fibres of a pulled back map are, and which properties pass on for this reason
+      - find the kernel of a projection of matching pairs without computing the group
+      - use the pullback lemma in both directions, and show by an example that the second direction can fail if the right-hand square is no pullback
+    needs:
+      matching/what-pullback: Pullbacks and the board.
+      through-maps/what-can-cancelled: Monic and epic arrows.
+      forgetting/what-turning-all-arrows-round: What a theorem on all categories gives when the arrows are turned round. The page tries this argument for epic arrows, and it fails.
+    atoms: [cat.match.fibres, cat.pullback-laws.monic, cat.pullback-laws.isomorphism, cat.pullback-laws.pasting, cat.pullback-laws.in-two-steps]
+    shows:
+      proofs: [cat.match.fibres.proof, cat.pullback-laws.pasting.proof]
+      examples: [cat.match.false-epic.witness]
+      refutes: [cat.match.false-epic]
+    leaves:
+      cat.pullback-laws.monic-test: An arrow is monic if its pullback along itself is trivial, an exercise.
+    leads:
+      matching/how-all-limits-built-from: More than two maps, and more than one place where they meet.
+      coverings/what-can-lifted: A covering pulled back along a path has over each moment a copy of a fibre. For the points this is [[cat.match.fibres]]. That the result is again a covering needs the topology and is another theorem.
+      gluing-cats/what-glued-along-what: Turned round, the theorem on monic arrows says that epic arrows pass along pushouts.
+    note: >-
+      The wrong turn: monic arrows pass on, in three lines that the page shows, so by turning the arrows round epic arrows do too. The counterexample comes
+      after it. A homomorphism of monoids from the integers is known from its values at $0,1,2,\dots$, so the inclusion of $\mathbb N$ in $\mathbb Z$ is epic.
+      Pull it back along the inclusion of the numbers $0,-1,-2,\dots$, that is, ask which of them are natural numbers. Only $0$ is left, and the value at $0$
+      decides nothing, [[cat.match.false-epic]]. Say that surjective homomorphisms of groups do pass on. The mirror image of the theorem is true, but it is
+      about pushouts, [[cat.pushouts.dual]], and says nothing about pullbacks. A pushout is defined here in one line, as a pullback in the opposite category.
+      The use of the pullback lemma is prepared by the board. Pull the map from remainders modulo $9$ to those modulo $3$ back along the map from the group of
+      the twelve black squares through remainders modulo $6$. Each fibre has three elements, so there are $12\cdot3=36$ lists, and this returns on the next
+      page. For the kernel without calculation take the projection of the black squares to the rows. Its kernel is a copy of the kernel of $\mathbb
+      Z/6\to\mathbb Z/2$ and has three elements. The proof that teaches most is that of the pullback lemma, [[cat.pullback-laws.pasting]]. A test over the outer
+      rectangle is exchanged for a test over the left square. In sets it says that the fibre over $x$ of the twice pulled back map is the fibre over $j(h(x))$.
+      The example in the statement of the lemma shows that for the second direction one cannot simply leave out the hypothesis on the right-hand square. The
+      picture: the fibres of $g$ hang as threads from the points of a line $Z$, and $f$ tells each point of $X$ which thread to hang below itself. A point
+      without a thread is an empty fibre. Keep the board beside it, with its rows as threads. The page ends with x.cat.match.inherit. Its last part, on
+      sections, is a proof with arrows only, and it explains the word *section*.
+
+  - id: how-all-limits-built-from
+    question: How many constructions are needed for all limits?
+    role: spine
+    answer: >-
+      Two. Take all families with one entry for each object of the diagram, and keep those that satisfy the equation of every arrow. All these equations are one
+      equation between two maps into a second product. So products and equalisers give all limits. For finite diagrams a terminal object and pullbacks are
+      enough.
+    opening: >-
+      Put further boards beside the first one. A number has been divided by $4$, $2$, $6$, $3$ and $9$, and the five remainders come on five slips of paper.
+      There are $1296$ possible lists. Four conditions tie them together, along $\mathbb Z/4\to\mathbb Z/2\leftarrow\mathbb Z/6\to\mathbb Z/3\leftarrow\mathbb
+      Z/9$. How many tests does a list need? One is enough. Send the list to four boxes, one for each arrow. Once read in each box what stands at the end of the
+      arrow, and once calculate it from its beginning. Compare.
+    able:
+      - write the limit of a diagram of sets or groups as families with equations
+      - decide from a short list whether a category has all finite limits
+      - say which entries and which boxes of a diagram can be saved
+    needs:
+      matching/where-two-maps-agree: Equalisers.
+      matching/what-pullback: Pullbacks.
+      uniqueness/why-products-unique-what-sense: Products of several factors, and that arrows into a product are compared entry by entry.
+      best-solution/category-of-solutions: A limit is the best cone, the end of a category.
+    atoms: [cat.limits.familiar, cat.complete.equaliser-of-products, cat.complete.finite-limits, cat.complete.small-limits, cat.complete.standard]
+    shows:
+      terms: [cat.limits.diagram, cat.limits.cone, cat.limits.limit, cat.complete.finitely-complete, cat.complete.complete]
+      proofs: [cat.complete.equaliser-of-products.proof]
+      examples: [cat.complete.free-coordinate.witness, cat.match.false-pullbacks-only.witness]
+      refutes: [cat.complete.free-coordinate, cat.match.false-pullbacks-only]
+    leaves:
+      cat.limits.unique: The uniqueness of an end of a category.
+      cat.limits.arrows-into: The definition of a limit said with sets of arrows, a sentence in the text.
+      cat.pullback-laws.equalisers: A step in the proof of the theorem on finite limits. It is shown in *How does one see that a functor keeps all finite limits?*
+      cat.pullback.two-forms: A pullback is the limit of a corner. The third entry is known from the others, a sentence in the text.
+      cat.complete.algebras: The same construction for monoids, abelian groups and rings.
+      cat.complete.corner-of-three: The construction for a corner with three entries, said beside the wrong turn.
+      cat.complete.finite-sets: Finite sets have all finite limits and not all infinite ones, an exercise.
+      cat.complete.poset: In an order a limit is a greatest lower bound and the arrows play no part. It is used in *Which conditions follow from the others?*
+      cat.limits.cone-category: The category of cones, a line in the text.
+      cat.limits.exponentials-apart: Belongs with function objects.
+    leads:
+      matching/when-nothing-fits: The construction gives an object. It does not say that the object has elements.
+      matching/which-functors-keep-limits: What survives when everything is sent into another category.
+      gluing-spaces/how-gluing-matching-work-with: A limit of spaces is a part of a product with the topology that this part inherits, by [[cat.complete.standard]].
+      free-forget/what-right-adjoint-preserve: A functor that has a left adjoint keeps all limits, whatever they are built from.
+      gluing-cats/how-all-colimits-built: With all arrows turned round, sums and coequalisers give all colimits. For sets the sums are disjoint unions.
+    note: >-
+      The bridge from the slips to the question: one test means one equation between two maps into one product, so one equaliser. Say what a diagram is, places
+      joined by arrows, and that two places may carry the same thing. A reader who first throws away the slips for $2$ and $3$, since the others determine them,
+      is right. This saves entries, and there are two conditions left. The page greets this at the end. A terminal object and pullbacks are two constructions as
+      well, but only for finite diagrams. The size of a diagram is a set, and universes stand in a margin note. The wrong turn: to match $f:X\to Z$ and $g:Y\to
+      Z$ take triples from $X\times Y\times Z$ and ask only that $f(x)=g(y)$. The entry in $Z$ is then tied to nothing. It breaks as soon as $Z$ has more than
+      one point and there is a matching pair, since each pair is then counted once for each point of $Z$, [[cat.complete.free-coordinate]]. On the board there
+      are $24$ triples in the place of $12$ pairs. If the entry in $Z$ is kept, each of the two arrows into it needs its own box. The proof that teaches most is
+      step 2 of [[cat.complete.equaliser-of-products]]. Fields show that the terminal object cannot be left out. The surprise in this example is that the
+      matching pairs of two fields form a field, while all pairs together never do. [[cat.complete.standard]] is a table of six categories with one formula. Do
+      the rows for sets and groups and give the others. The theorem on finite limits is proved in words, with links to the steps. The picture: five clocks in a
+      zigzag above, four boxes below, and two lines into each box, one that reads and one that calculates. The page ends with x.cat.match.zigzag. Its number of
+      lists and the two maps are in the opening, so the work is in part (b), and part (c) is the wrong turn once more. Add the question which slips can be
+      thrown away and how many boxes are then needed, and how many can go. Without the slips for $2$ and $3$ two boxes are left. One can go further. The slips
+      for $4$ and $9$ alone are enough, without any box, since the remainder modulo $6$ is known from its parity and its class modulo $3$, and every pair of
+      remainders modulo $4$ and $9$ occurs. The first step works in every diagram of this shape, and the second is the Chinese remainder theorem. The last line:
+      the object has been built, and has it any elements?
+
+  - id: which-functors-keep-limits
+    question: How does one see that a functor keeps all finite limits?
+    role: spine
+    answer: >-
+      By two checks, if it goes out of a category that has a terminal object and all pullbacks. If it sends terminal objects to terminal objects and pullback
+      squares to pullback squares, it sends the limit of every finite diagram to a limit. Nothing is asked of the category to which it goes.
+    opening: >-
+      Make groups abelian, by setting all commutators equal to $e$. This sends the product of two groups to the product of the two results. So it keeps products
+      of two groups. Does it keep the other finite limits too? The rotations of a triangle form the place in $S_3$ where the sign and the trivial homomorphism
+      agree. Make all abelian. The three rotations are still there, and in $S_3$ they have become $e$.
+    able:
+      - show by two checks that a functor keeps all finite limits
+      - find a small diagram whose limit a given functor destroys
+      - get an equaliser as a pullback along a diagonal
+    needs:
+      matching/how-all-limits-built-from: Every finite limit is an equaliser between two products.
+      matching/what-pullback: Pullbacks, and products as pullbacks over a terminal object.
+      same-everywhere/what-functor: Functors, and making a group abelian as an example.
+    atoms: [cat.pullback-laws.equalisers, cat.match.preserve]
+    shows:
+      proofs: [cat.pullback-laws.equalisers.proof, cat.match.preserve.proof]
+    leads:
+      matching/when-nothing-fits: Back to the limits themselves, and to the question whether they have elements.
+      free-forget/what-right-adjoint-preserve: Another way to see it, for functors that have a left adjoint. They keep all limits, also infinite ones.
+    note: >-
+      The word *keep* means that the image of a limit with its legs is a limit. The wrong turn: a functor that keeps products of two objects keeps all finite
+      limits, since everything is built from products. It breaks at the equaliser, by the opening. Part (b) of x.cat.match.abelianise is the opening said with
+      arrows. The proof that teaches most is that of [[cat.match.preserve]]. It follows the construction of the last page, and each step quotes one theorem in
+      the first category and the same theorem in the second. The step from two factors to finitely many uses [[cat.families.one-more-factor]], recalled in a
+      sentence. The hypothesis on the first category is needed. The numbers with $\le$ have all pullbacks and no terminal object. The functor that sends every
+      number to the set $\{0,1\}$ keeps all pullbacks, and it does not send the product of two numbers, the smaller one, to a product. The picture: the zigzag
+      with its four boxes, and beside it the image of everything. The page ends with x.cat.match.abelianise, whose part (c) asks for a pullback square that is
+      destroyed, as there must be one.
+
+  - id: when-nothing-fits
+    question: Can every condition be easy to satisfy, and all of them together impossible?
+    role: spine
+    answer: >-
+      Yes. A limit of sets that are not empty can be empty. Among the reasons are two maps that never meet, a loop, and endless length. In an endless chain of
+      finite sets that are not empty, each with a map to the one before, there is always a family that fits as a whole.
+    opening: >-
+      On the board every row has a black square, so a first remainder that is chosen freely can always be completed. Now four landings of a staircase, from each
+      to the next one step up, and from the fourth one step up to the first. Any three of the flights can be built. Can you build all four? As a diagram these
+      are four copies of the integers in a circle, and each arrow adds $1$. Every arrow is a bijection, so no single condition is hard to satisfy.
+    able:
+      - show that a given system has no solution, and recognise two maps that never meet, a loop, or endless length as the reason in examples
+      - prove from its finite parts that a system whose entries can be listed one after the other has a solution, if each entry has finitely many possible values
+      - say why a limit of groups is never empty
+    needs:
+      matching/how-all-limits-built-from: The limit of sets as the set of matching families.
+    helps:
+      approximations/digits-to-the-left: Numbers that are known by their remainders modulo all powers of $10$ or of $p$.
+      ramsey/what-happens-infinite-sets: König's lemma on trees, and the theorem of this page on endless chains of finite sets, say the same.
+    atoms: [cat.pullback.empty, cat.match.chain, nt.padic.equations-modulo-powers]
+    shows:
+      proofs: [cat.match.chain.proof]
+      examples: [cat.match.false-nonempty.witness]
+      refutes: [cat.match.false-nonempty]
+    leads:
+      matching/which-part-diagram-matters: Some conditions of a system may be left out without any loss.
+      hasse/when-approximate-root-become-root: An equation with integer coefficients that can be solved modulo every power of $p$ has a solution in the $p$-adic integers. The solutions modulo $p^n$ are finite sets in a chain, so [[cat.match.chain]] gives a proof. The proof in [[nt.padic.equations-modulo-powers]] uses convergent sequences instead.
+      compactness/compactness-logic-compactness-spaces: The colouring of a graph from its finite parts is one case of the compactness of logic, which holds for sentences about any number of things.
+    note: >-
+      A height would satisfy $h=h+4$, and this is said only after a pause. The wrong turn has three steps. First: ask that any two maps into one place meet,
+      [[cat.pullback.empty]]. The staircase refutes it. The three reasons are not all. The parts $\{0,1\}$, $\{1,2\}$ and $\{0,2\}$ of one set meet two by two
+      and have no common point. Then: forbid loops. The sets $X_n=\{n,n+1,\dots\}$ with their inclusions have no loop, every finite part of the system has
+      solutions, and a whole solution would be a number that is larger than all numbers. Then: ask for finite sets. With a loop this fails too, since two points
+      that change places have no fixed point. What works is finite sets in a chain. In a circle of remainders modulo $3$ the staircase still has no solution, so
+      the shape matters and not only the size. The proof that teaches most is that of [[cat.match.chain]]. The first partial solution that one finds may have no
+      continuation, so one steps only on elements that are reached from arbitrarily far. It is written without trees. It chooses infinitely often, and a line
+      says so. Show the easy case of surjective maps, part (b), first, since it explains the rows of the board. Readers who know König's lemma can compare. A
+      limit of groups contains the family of neutral elements, so there the question is which partial solutions can be continued. The picture: the staircase,
+      and then the chain as a tree with dead ends, where the good elements are drawn in black. The staircase resembles a loop in a space that cannot be drawn
+      together. No theorem of this page connects the two, so do not claim it. A chain with a dead end to draw: $X_0=\{0,1\}$, and all later sets have one
+      element, which goes to $0$. The page ends with x.cat.match.towers, whose last part colours a graph with the vertices $0,1,2,\dots$
+
+  - id: which-part-diagram-matters
+    question: Which conditions follow from the others?
+    role: tangent
+    answer: >-
+      Always those that belong to identities, and to composites of arrows that stay. Adding them or leaving them out changes no limit. Others can follow for
+      special reasons. If a diagram consists of one object with one arrow to each other object, that object is the limit. In a system of remainders for all
+      moduli it is enough to keep some moduli such that every number divides one of them.
+    opening: >-
+      Imagine a list with a remainder modulo $1$, modulo $2$, modulo $3$ and so on without end. The remainder modulo $m$ must be the one that the remainder
+      modulo $n$ gives whenever $m$ divides $n$. You may erase entries, as long as the whole list can be recovered. Keep only the moduli $1,2,6,24,120,\dots$,
+      the factorials, and nothing is lost. Keep the powers of $2$, which are also endlessly many, and the remainder modulo $3$ is lost. Can one do with entries
+      none of which is divisible by $6$?
+    able:
+      - leave out arrows of a diagram without changing its limit
+      - show that a set of stages of a directed system is enough, because every stage has a later one in the set
+      - distinguish a set of moduli that determines a list from one on which every compatible choice extends
+    needs:
+      matching/how-all-limits-built-from: Limits as families with equations.
+      two-orders/best-bounds: Greatest lower bounds.
+      forgetting/what-turning-all-arrows-round: The theorem on moduli that suffice is written for arrows out of a system and is used here with the arrows turned round. This is the theorem [[cat.cofinal.restriction]].
+    atoms: [cat.diagram-size.same-cones, cat.diagram-size.first-index, cat.cofinal.restriction, cat.cofinal.factorials, cat.complete.poset]
+    shows:
+      terms: [cat.diagram-size.closure]
+      proofs: [cat.diagram-size.same-cones.proof]
+      examples: [cat.diagram-size.subcategory.witness]
+      refutes: [cat.diagram-size.subcategory, ring.residues.noncofinal]
+    leaves:
+      cat.diagram-size.closure-laws: How the closure is made, a line beside the first theorem.
+      cat.cofinal.extension: The step from one cocone to all, inside the theorem on cofinal parts.
+      cat.cofinal.fields: The same for the finite fields, for readers of the next inquiry on fields.
+      cat.diagrams.pasting: How large drawings are checked in small pieces. This concerns drawings that commute and not their limits.
+      cat.diagrams.polygons: The same for many polygons.
+      fld.finite.quoted-divides-power: A fact on primes that is used for the example with powers.
+    leads:
+      infinite-galois/what-all-automorphisms-algebraic-closure: An automorphism of an algebraic closure of a finite field that fixes the finite field is exactly such a list of remainders, one for each degree. This is the theorem [[fld.infinite-galois.absolute-finite]].
+      convergence/how-does-one-converge-without-counting: Stages of which any two have a common later one, for points of a space in the place of remainders.
+    note: >-
+      The wrong turn: a diagram matters only through the objects and arrows in it, so it may be replaced by the subcategory that they generate. Two places that
+      carry the same $X$, with no arrow between them, have the limit $X\times X$. In the subcategory $X$ stands once, and the limit is $X$. One may leave out
+      several arrows at once only if each is a composite of arrows that are kept. Of two equal arrows side by side one can go, not both. Places matter, and not
+      only what stands there, [[cat.diagram-size.subcategory]]. The proof that teaches most is that of [[cat.diagram-size.same-cones]], an induction along a
+      path. The two theorems on cofinal parts are written for cocones in any category. For remainders use them in the opposite category, and show the direct
+      proof for the factorials in one line: $m$ divides $m!$. The lost remainder: the list of zeros and the list that is $0$ modulo each $2^a$ and $1$ modulo
+      each odd number agree at all powers of $2$. The picture: the divisors as a net, and the factorials as a path that comes above every point. The last
+      question of the opening is answered by the powers of primes, in x.cat.match.enough. They determine the list although not every number divides one of them.
+      So the theorem on cofinal parts is enough and not necessary, and for remainders the Chinese remainder theorem does the work. The last part of the problem
+      keeps $6$ and throws its divisor $2$ away. Then a choice can fit on all moduli that are kept and still come from no list. An example of a condition that
+      follows for a special reason: if $m$ is injective and $h=m\circ k$, then the conditions for $h$ and $m$ give the one for $k$.

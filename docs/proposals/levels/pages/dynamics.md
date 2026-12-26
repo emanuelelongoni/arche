@@ -366,6 +366,14 @@ An orientation-preserving homeomorphism of the circle has one average speed, its
    - *Leads to* [Why does chaos survive small changes?](#hyperbolic-dyn): Doubling is not changed by a small push, except for the names. The same is true of hyperbolic maps of a torus.
    - *Leads to* [How often does a map cover a sphere?](topology.md#degree): The number $d$ is the degree of the map. What takes its place in higher dimensions?
    - *For the writer:* The wrong turn is that irregular maps need irregular counting. The limit $\lim\frac{F^n(x)}{d^n}$ should remind the reader of the rotation number, $\lim\frac{F^n(x)}n$. There one divides by the time and gets one number for all points, and here one divides by $d^n$ and gets a name for each. The error is made once and then divided by $d$ in every step. Then ask what the graph of the new names looks like. It is continuous and increasing, and at $0$ it is steeper than every line. Close with x.top.circle.steep-names.
+1. **Where does an irrational rotation send a point?** 4 atoms.
+   - *Needs, traced:* [What does a continued fraction give?](numbers.md#continued) · [May one integrate in either order?](analysis.md#limit-integral)
+2. **What is a rotation number?** 3 atoms.
+   - *Needs, traced:* [Where does an irrational rotation send a point?](#circle)
+3. **When is there a change of coordinates?** 3 atoms.
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Where does an irrational rotation send a point?](#circle)
+4. **What do families of circle maps do?** *(tangent)* 3 atoms.
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [Why is uniform convergence the right notion?](analysis.md#function-limits) · [How much of such a function decides all of it?](analysis.md#holomorphic)
 
 <a id="interval"></a>
 
@@ -520,7 +528,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 ### What does iterating a quadratic polynomial draw?
 
 1. **What is the Julia set?** 4 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [Where can such a function be largest?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
 2. **What does the critical point decide?** 4 atoms.
    - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [Can new coordinates turn a map exactly into multiplication by one number?](#fixed) · [What does self-similarity give?](#fractals) · [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Where can such a function be largest?](analysis.md#holomorphic)
 3. **Which starting point finds which root?** *(tangent)* 1 atoms.

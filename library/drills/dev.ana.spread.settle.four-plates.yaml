@@ -1,0 +1,131 @@
+owner: dev.ana.spread.settle.four-plates
+piles:
+- name: averages
+  title: Averages
+  show: 2
+  place: after the theorem on averages
+  note: '*Two ways to look at it.* To test a function, take the two second derivatives and add them. To find a value in
+    the centre of a disc, forget the inside and average over the circle.'
+  items:
+  - id: dev.ana.spread.settle.four-plates/which-at-rest
+    marks: {purpose: recognise-rest, capability: recognise, about: [ana.pde.mean-value], needs: [], world: formulas, load: 1,
+      belief: A function that looks the same in all directions is harmonic.}
+    form: choice
+    many: true
+    question: Which of these functions are harmonic on the whole plane?
+    options:
+    - $x^3 - 3xy^2$
+    - $x^2 + y^2$
+    - $e^x\cos y$
+    - $5 - xy$
+    notes:
+    - ''
+    - Compare its value at $0$ with those around it.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For $x^3 - 3xy^2$ the second derivatives are $6x$ and $-6x$. For $e^x\cos y$ they are $e^x\cos y$ and $-e^x\cos
+      y$. For $5 - xy$ both are $0$. For $x^2 + y^2$ the sum is $4$. This function is $0$ at the point $0$ and positive
+      around it, so it cannot be an average there.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
+      declaration: Arche.Drills.Items.SpreadFourPlates.which_at_rest
+      scope: To be written.
+  - id: dev.ana.spread.settle.four-plates/centre-of-a-disc
+    marks: {purpose: value-from-the-border, capability: apply, about: [ana.pde.mean-value], needs: [], world: round plate,
+      load: 1, belief: One must solve an equation to find a temperature inside.}
+    form: numbers
+    question: A round plate of radius $1$ with the centre $0$ is in a state of rest. The border has the temperature given
+      below at its point $(x, y)$. What is the temperature in the centre?
+    rows:
+    - $3 + y$
+    - $x^2$
+    - $xy$
+    answer:
+    - '3'
+    - 1/2
+    - '0'
+    explanation: It is the average over the circle. The average of $y$ is $0$. As $x^2 + y^2 = 1$ and both squares have
+      the same average, that of $x^2$ is $\frac12$. For $xy$ the points $(x, y)$ and $(-x, y)$ cancel.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
+      declaration: Arche.Drills.Items.SpreadFourPlates.centre_of_a_disc
+      scope: To be written.
+- name: border
+  title: Turn and add
+  show: 2
+  place: after the middle of the plate is found
+  note: '*Copies, turned or mirrored.* Look for copies of the plate whose sum has a simple border. Then use that the border
+    decides, and that the point you ask for stays in its place.'
+  items:
+  - id: dev.ana.spread.settle.four-plates/other-plates
+    marks: {purpose: symmetry-and-uniqueness, capability: apply, about: [ana.pde.maximum], needs: [], world: plates, load: 2,
+      belief: Without the shape of the solution one cannot know a value inside.}
+    form: numbers
+    question: A plate is in a state of rest. Some sides are kept at the given temperature, all others at $0$. What is the
+      temperature in the centre?
+    rows:
+    - an equilateral triangle, one side at $90$
+    - a regular hexagon, two sides at $60$
+    - a square, two sides at $100$
+    answer:
+    - '30'
+    - '20'
+    - '50'
+    explanation: 'For the triangle add three copies: the sum has $90$ on the whole border, so $3u = 90$. For the hexagon
+      six copies have $2 \cdot 60$ on each side, so $6u = 120$. For the square four copies have $200$ on each side, so $4u
+      = 200$. It does not matter which two sides are warm.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
+      declaration: Arche.Drills.Items.SpreadFourPlates.other_plates
+      scope: To be written.
+  - id: dev.ana.spread.settle.four-plates/small-circle
+    marks: {purpose: symmetry-and-uniqueness, capability: recognise, about: [ana.pde.maximum], needs: [], world: discs,
+      load: 1, belief: Only the outermost border decides.}
+    form: yesno
+    question: Two functions are harmonic in a disc of radius $2$, and they have the same values on the circle of radius
+      $1$ around its centre. Are they the same inside this circle?
+    answer: true
+    explanation: The difference is harmonic in the smaller disc, continuous up to its border and $0$ there. By the maximum
+      principle it is $0$ in the smaller disc. That the functions live in a larger disc does no harm.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
+      declaration: Arche.Drills.Items.SpreadFourPlates.small_circle
+      scope: To be written.
+- name: settle
+  title: How long does it take?
+  show: 1
+  place: after the theorem on settling
+  note: '*Compare sizes.* The time in the bound is measured in units of the square of a length. So ask only by which factor
+    the plate has become larger.'
+  items:
+  - id: dev.ana.spread.settle.four-plates/larger-plate
+    marks: {purpose: scale-lengths-and-times, capability: apply, about: [ana.spread.settle], needs: [], world: plates, load: 1,
+      belief: A plate with twice the sides needs twice the time.}
+    form: numbers
+    question: A plate of some shape needs the time $t$ until the difference to its state of rest has fallen to a tenth of
+      its first size. A second plate of the same material has the same shape but larger sides, and its start and its border
+      values are the enlarged ones. How many times as long does it need?
+    rows:
+    - sides twice as long
+    - sides three times as long
+    - twice the area
+    answer:
+    - '4'
+    - '9'
+    - '2'
+    explanation: If $u(x, t)$ satisfies the equation in the small plate, then $u\left(\frac x\lambda, \frac t{\lambda^2}\right)$
+      does so in the one that is $\lambda$ times as large. So times grow by $\lambda^2$. If the area is twice as large,
+      then $\lambda^2 = 2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadFourPlates.lean
+      declaration: Arche.Drills.Items.SpreadFourPlates.larger_plate
+      scope: To be written.

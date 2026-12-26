@@ -142,3 +142,81 @@ if reading("dev.ana.spread.space.thunder"):
             if i == 2:
                 for t in (2, 4, 6, 8, 10):
                     h.text(t, 0, str(t), 0, 17, size=13)
+
+
+def bell(t, x):
+    return math.exp(-x * x / (4 * t)) / math.sqrt(4 * math.pi * t)
+
+
+if reading("dev.ana.spread.recover.two-rods"):
+    with Fig("bells", 170) as f:
+        g = Graph(f, 128, 148, 20, 230)
+        g.line(-5.8, 0, 5.8, 0)
+        for t, k in ((.25, "l"), (1, "x"), (4, "l")):
+            g.curve(lambda x: bell(t, x), -5.8, 5.8, k, 120)
+    with Fig("rods", 260) as f:
+        for i, (t, w) in enumerate(((.1, 3), (.5, 4), (3, 9))):
+            two = lambda x: (bell(t, x - 1) + bell(t, x + 1)) / 2
+            g = Graph(f, 128, 76 + 80 * i, 108 / w, 62 / bell(t, 0))
+            g.line(-w, 0, w, 0)
+            g.curve(lambda x: bell(t, x), -w, w, "x", 120, DASH)
+            g.curve(two, -w, w, "l", 120)
+            for x in (-1, 1):
+                g.line(x, 0, x, -4 / g.sy)
+            assert (two(.05) > two(0)) == (t < .5)
+
+if reading("dev.ana.spread.settle.four-plates"):
+    def plate(x, y):
+        """The state of rest in the unit square, 1 on the side y = 1 and 0 on the others."""
+        return sum(4 / (k * math.pi) * math.sin(k * math.pi * x) * math.exp(k * math.pi * (y - 1))
+                   * (1 - math.exp(-2 * k * math.pi * y)) / (1 - math.exp(-2 * k * math.pi)) for k in range(1, 400, 2))
+
+    assert abs(plate(.5, .5) - .25) < 1e-9
+
+    def height(x, level):
+        lo, hi = 0, .9999
+        for _ in range(30):
+            y = (lo + hi) / 2
+            lo, hi = (y, hi) if plate(x, y) < level else (lo, y)
+        return lo
+
+    with Fig("plates", 200) as f:
+        a = 38
+        for i in range(4):
+            x, y = 14 + 64 * i, 20
+            f.box(x, y, a, a, 'wash" stroke="none', 0)
+            f.path(f"M{x} {y}h{a}v{a}h-{a}Z", "h", ' fill="none"')
+            side = (f"M{x} {y}h{a}", f"M{x + a} {y}v{a}", f"M{x} {y + a}h{a}", f"M{x} {y}v{a}")[i]
+            f.path(side, "x", ' fill="none" stroke-width="4"')
+            f.dot(x + a / 2, y + a / 2, "a", 2.6)
+            f.text(x + a + 13, y + a / 2 + 5, "+" if i < 3 else "", size=15)
+        f.text(66, 138, "=", size=15)
+        f.box(92, 92, 80, 80, 'wash" stroke="none', 0)
+        f.path("M92 92h80v80h-80Z", "x", ' fill="none" stroke-width="4"')
+        f.dot(132, 132, "a", 3.4); f.text(132, 156, "100")
+    with Fig("levels", 220) as f:
+        g = Graph(f, 34, 200, 184, 184)
+        g.through([(0, 1), (0, 0), (1, 0), (1, 1)], "h")
+        g.line(0, 1, 1, 1, "x", ' stroke-width="4"')
+        for level, x0 in ((.1, .002), (.25, .002), (.5, .002), (.75, .002)):
+            half = [(x, height(x, level)) for x in (x0, .01, .02, .04, .07, .1, .15, .2, .25, .3, .35, .4, .45, .5)]
+            pts = [(0, 1)] + half + [(1 - x, y) for x, y in half[-2::-1]] + [(1, 1)]
+            g.through(pts, "l")
+            g.text(.5, half[-1][1], str(round(100 * level)), 0, -5, size=13)
+        g.dot(.5, .5, "a", 3)
+    with Fig("discs", 200) as f:
+        f.raw('<circle class="wash" cx="118" cy="100" r="72"/>')
+        f.raw('<circle class="l" cx="118" cy="100" r="72" fill="none"/>')
+        f.raw('<circle class="x" cx="136" cy="100" r="90" fill="none"/>')
+        f.dot(118, 100, "a", 3.4); f.dot(136, 100, "c", 3.4)
+        f.text(110, 96, "_x_"); f.text(147, 96, "_y_")
+    with Fig("tents", 170) as f:
+        g = Graph(f, 128, 146, 112, 92)
+        g.line(-1, 0, 1, 0)
+        for e in (.4, .2, .07):
+            tip = math.exp(-1.35 / e)
+            for s in (-1, 1):
+                pts = [(s * tip ** (1 - i / 60), e * math.log(1 / tip ** (1 - i / 60))) for i in range(61)]
+                g.through(pts, "l")
+        g.dot(0, 1, "a"); g.dot(-1, 0, "c", 3); g.dot(1, 0, "c", 3)
+        g.text(0, 1, "1", 12, 5)

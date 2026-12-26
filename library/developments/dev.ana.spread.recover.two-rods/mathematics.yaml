@@ -1,0 +1,66 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Heat flows downhill'', the pause'
+  claim: If u has continuous derivatives u_t, u_xx for x in R, t > 0 and u_t = u_xx, and k > 0, then v(x,t) = u(kx, k^2
+    t) satisfies v_t = v_xx.
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim1.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''The shape that stays the same'', the first pause'
+  claim: 'Let phi: R -> R have a continuous second derivative and phi''(0) = 0, and let u(x,t) = t^(-1/2) phi(x t^(-1/2))
+    for t > 0. Then u_t = u_xx if and only if phi(s) = phi(0) exp(-s^2/4) for all s.'
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim2.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''The shape that stays the same'', the second pause'
+  claim: For x different from 0 the function t -> exp(-x^2/(4t))/sqrt(4 pi t) on (0, infinity) increases strictly on (0,
+    x^2/2] and decreases strictly on [x^2/2, infinity).
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim3.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''Every start is made of points'', the pause'
+  claim: For K_t(x) = exp(-x^2/(4t))/sqrt(4 pi t) and all t > 0, x in R the number |(K_t(x-1)+K_t(x+1))/2 - K_t(x)| is at
+    most K_t(0)/(4t). At x = 0 the quotient of (K_t(-1)+K_t(1))/2 and K_t(0) is exp(-1/(4t)), and for t = 25 it lies between
+    0.990 and 0.9901.
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim4.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Can one go back?'', the first pause'
+  claim: For a complex number t different from 0, Re(1/t) > 0 if and only if Re t > 0, and |exp(-r^2/(4t))| = exp(-(r^2/4)
+    Re(1/t)) for real r. If Re t > 0 and h is bounded and measurable, y -> exp(-(x-y)^2/(4t)) h(y) is integrable over R.
+    If Re t < 0 and h = 1 it is not.
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim5.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''When the far away wins'', the pause'
+  claim: For 0 < t < 1 the integral of exp(y^2/4) exp(-y^2/(4t))/sqrt(4 pi t) over R is (1-t)^(-1/2). For t >= 1 the integral
+    is infinite.
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim6.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: Problem 'A walker who measures the temperature'
+  claim: For real h let (Pf)(x) = (f(x+h)+f(x-h))/2. Then P^n applied to x^2 is x^2 + n h^2, and P^n applied to cos is cos(h)^n
+    cos. For t > 0 the numbers cos(sqrt(2t/n))^n tend to exp(-t) for n to infinity.
+  lean:
+    path: lean/Arche/Developments/SpreadTwoRods/Claim7.lean
+    declaration: Arche.Developments.SpreadTwoRods.Claim7.certificate
+    scope: To be written.
+    status: open

@@ -1,0 +1,161 @@
+owner: dev.ana.spread.recover.two-rods
+piles:
+- name: scale
+  title: Lengths and times
+  show: 2
+  place: after the warmest moment is found
+  note: '*A length is worth the root of a time.* Before you calculate, ask what the lens does: which factor belongs to the
+    lengths, and so which one to the times.'
+  items:
+  - id: dev.ana.spread.recover.two-rods/waiting
+    marks: {purpose: scale-lengths-and-times, capability: apply, about: [ana.pde.heat-kernel], needs: [], world: long rod,
+      load: 1, belief: Three times as far takes three times as long.}
+    form: numbers
+    question: A long rod with $u_t = u_{xx}$ is heated for a moment at the point $0$. It is warmest at the distance $1$
+      after $\frac12$ unit of time.
+    rows:
+    - When is it warmest at the distance $3$?
+    - At which distance is it warmest at the time $2$?
+    - The highest temperature that the distance $4$ ever has, divided by that of the distance $1$?
+    answer:
+    - 9/2
+    - '2'
+    - 1/4
+    explanation: At the distance $x$ it is warmest at $t = \frac{x^2}2$. For $x = 3$ this is $\frac92$, and $t = 2$ belongs
+      to $x = 2$. The highest temperature at $x$ is $K_{x^2/2}(x)$, a constant times $\frac1x$. So at the distance $4$ it
+      is a quarter of that at the distance $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
+      declaration: Arche.Drills.Items.SpreadTwoRods.waiting
+      scope: To be written.
+  - id: dev.ana.spread.recover.two-rods/solutions
+    marks: {purpose: which-temperatures-allowed, capability: apply, about: [ana.pde.heat-kernel], needs: [], world: formulas,
+      load: 1, belief: A wave fades at a rate that is a multiple of its frequency.}
+    form: choice
+    many: true
+    question: Which of these functions satisfy $u_t = u_{xx}$?
+    options:
+    - $x^2 + 2t$
+    - $e^{x + t}$
+    - $e^{-2t}\sin2x$
+    - $x^3 + 6xt$
+    notes:
+    - ''
+    - ''
+    - What do two derivatives in $x$ do to $\sin2x$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: For $x^2 + 2t$ both sides are $2$. For $e^{x + t}$ both sides are $e^{x + t}$. For $e^{-2t}\sin2x$ we have
+      $u_t = -2u$ but $u_{xx} = -4u$. For $x^3 + 6xt$ both sides are $6x$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
+      declaration: Arche.Drills.Items.SpreadTwoRods.solutions
+      scope: To be written.
+- name: forget
+  title: What remains
+  show: 2
+  place: after the theorem on forgetting
+  note: '*First the total.* Find the amount of heat at the start. After a long time the temperature is this number times
+    one bell, whatever else the start looked like.'
+  items:
+  - id: dev.ana.spread.recover.two-rods/long-after
+    marks: {purpose: what-heat-remembers, capability: apply, about: [ana.spread.forget], needs: [], world: long rod, load: 2,
+      belief: 'If the start is not zero, a multiple of the bell remains.'}
+    form: choice
+    many: true
+    question: Four rods start with the temperatures below. For which of them does $\sqrt t\,u(0, t)$ tend to $0$ for $t
+      \to \infty$?
+    options:
+    - $e^{-x^2}$
+    - $x\,e^{-x^2}$
+    - $(1 - x^2)\,e^{-x^2}$
+    - $(1 - 2x^2)\,e^{-x^2}$
+    notes:
+    - How much heat is there?
+    - ''
+    - $\int y^2e^{-y^2}dy$ is half of $\int e^{-y^2}dy$. What is the total?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: 'By the theorem $\sqrt t\,u(0, t)$ tends to $\frac M{\sqrt{4\pi}}$, where $M$ is the total amount. It is
+      $0$ for the second start, which is odd, and for the fourth: $\int(1 - 2y^2)e^{-y^2}dy = \sqrt\pi - \sqrt\pi = 0$.
+      For the first it is $\sqrt\pi$ and for the third $1 - \frac12$ times $\sqrt\pi$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
+      declaration: Arche.Drills.Items.SpreadTwoRods.long_after
+      scope: To be written.
+  - id: dev.ana.spread.recover.two-rods/two-corners
+    marks: {purpose: sum-of-bells, capability: apply, about: [ana.pde.heat-kernel], needs: [], world: long rod, load: 1,
+      belief: 'Heat has a front, as a sound has.'}
+    form: yesno
+    question: A rod starts with the temperature $1$ between $0$ and $1$, and $0$ elsewhere. At a certain time $t > 0$, is
+      there a point at which the temperature is exactly $0$?
+    answer: false
+    explanation: The temperature at $x$ is $\int_0^1K_t(x - y)\,dy$. The bell is positive everywhere, so this is positive
+      for every $x$, however far away. It is only extremely small there.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
+      declaration: Arche.Drills.Items.SpreadTwoRods.two_corners
+      scope: To be written.
+- name: back
+  title: Going back
+  show: 2
+  place: after the theorem that nothing is lost
+  note: '*Exact or nearly?* Ask if the temperatures are the same or only so near that a thermometer sees no difference.
+    The first says everything about a bounded start, the second very little.'
+  items:
+  - id: dev.ana.spread.recover.two-rods/hidden-pattern
+    marks: {purpose: how-fast-patterns-fade, capability: apply, about: [ana.spread.recover], needs: [], world: patterns,
+      load: 2, belief: Patterns that are twice as fine fade twice as fast.}
+    form: numbers
+    question: A thermometer shows temperatures up to an error of $\frac1{1000}$. The start was $\sin kx$ with an integer
+      $k \ge 1$. What is the smallest $k$ for which the pattern can no longer be seen at any point at the time $t$? Use
+      $\ln1000 \approx 6.9$.
+    rows:
+    - $t = 1$
+    - $t = \frac14$
+    - $t = 4$
+    answer:
+    - '3'
+    - '6'
+    - '2'
+    explanation: The height of the pattern is $e^{-k^2t}$. It is less than $\frac1{1000}$ if $k^2t > 6.9$. For $t = 1$ this
+      needs $k^2 > 6.9$, for $t = \frac14$ it needs $k^2 > 27.6$, and for $t = 4$ it needs $k^2 > 1.7$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
+      declaration: Arche.Drills.Items.SpreadTwoRods.hidden_pattern
+      scope: To be written.
+  - id: dev.ana.spread.recover.two-rods/what-is-known
+    marks: {purpose: forgotten-or-lost, capability: recognise, about: [ana.spread.recover], needs: [], world: measurement,
+      load: 2, belief: 'If the results are close, the starts are close.'}
+    form: choice
+    question: Two rods have bounded continuous starts $f$ and $g$. At the time $1$ their temperatures differ by less than
+      $10^{-9}$ at every point. What follows?
+    options:
+    - $f = g$
+    - $f$ and $g$ differ by less than $10^{-9}$ at every point
+    - $f$ and $g$ differ by less than $1$ at every point
+    - Nothing about how far $f$ and $g$ are apart at a point
+    notes:
+    - The temperatures are close, but are they equal?
+    - Add a fine pattern to $f$. What is left of it at the time $1$?
+    - Add $5\sin10x$ to $f$. What is left of it at the time $1$?
+    - ''
+    answer: 3
+    explanation: The starts $f$ and $g = f + \sin10x$ have temperatures at the time $1$ that differ by at most $e^{-100}$.
+      So the starts can be as far apart as one likes, for one may multiply the pattern by a large number and make it finer.
+      If the temperatures were equal, then $f = g$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SpreadTwoRods.lean
+      declaration: Arche.Drills.Items.SpreadTwoRods.what_is_known
+      scope: To be written.

@@ -78,7 +78,7 @@ Now pluck the string at a third of its length. It is pulled out there by $1$, so
 
 [^corner]: A shape with a corner has no second derivative at the corner, so it does not satisfy the equation there. But it is a uniform limit of smooth shapes, and the formula carries over to the limit. We take this as the motion of the plucked string.
 
-:::write guess line
+:::write quarter line
 Before you read on: draw the string after a quarter of its period. Is it a smaller triangle?
 :::
 

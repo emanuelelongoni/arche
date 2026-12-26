@@ -21,7 +21,7 @@ lemma integers (I : Ideal ℤ) (hi : I ≠ ⊥) :
     have hl := Nat.find_min' pos (m := y.toNat) (by rw [Int.toNat_of_nonneg h.le]; exact ⟨hy,h⟩)
     unfold d
     omega
-  refine ⟨d,least,le_antisymm ?_ (Ideal.span_singleton_le_iff_mem.mpr hm)⟩
+  refine ⟨d,least,le_antisymm ?_ (Ideal.span_le.mpr <| Set.singleton_subset_iff.mpr hm)⟩
   intro t ht
   have hrem : t % d ∈ I := by
     rw [Int.emod_def]
@@ -40,7 +40,7 @@ lemma polynomials {K : Type*} [Field K] (I : Ideal K[X]) (hi : I ≠ ⊥) :
   have low (q) (hq : q ∈ I) (hn : q ≠ 0) : p.natDegree ≤ q.natDegree := by
     rw [hd]
     exact Nat.find_min' ex ⟨q,hq,hn,rfl⟩
-  refine ⟨p,hp,hp0,low,le_antisymm ?_ (Ideal.span_singleton_le_iff_mem.mpr hp)⟩
+  refine ⟨p,hp,hp0,low,le_antisymm ?_ (Ideal.span_le.mpr <| Set.singleton_subset_iff.mpr hp)⟩
   intro q hq
   have he := EuclideanDomain.mod_add_div q p
   have hr : q%p ∈ I := by
@@ -54,7 +54,7 @@ lemma polynomials {K : Type*} [Field K] (I : Ideal K[X]) (hi : I ≠ ⊥) :
   rw [hz,zero_add] at he
   exact Ideal.mem_span_singleton.mpr ⟨q/p,he.symm⟩
 
-abbrev reduce (p : ℝ[X]) := Ideal.Quotient.mk (Ideal.span {p})
+noncomputable abbrev reduce (p : ℝ[X]) := Ideal.Quotient.mk (Ideal.span {p})
 
 theorem zero_ideal (K : Type*) [Field K] :
     (∀ I : Ideal ℤ, I ≠ ⊥ → ∃ d : ℤ, IsLeast {x | x ∈ I ∧ 0 < x} d ∧ I = Ideal.span {d}) ∧
@@ -81,7 +81,7 @@ theorem zero_ideal (K : Type*) [Field K] :
     apply Ideal.mem_span_singleton.mpr
     rw [add_comm (C a),← taylor_apply,X_pow_dvd_iff]
     intro n hn
-    interval_cases n <;> simp [coeff_C_mul_X,taylor_coeff_zero,taylor_coeff_one]
+    interval_cases n <;> simp [taylor_coeff_zero,taylor_coeff_one]
   · intro f a
     exact Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr
       (dvd_iff_isRoot.mpr (by simp [IsRoot])))

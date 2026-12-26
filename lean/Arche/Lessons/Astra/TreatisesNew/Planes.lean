@@ -84,7 +84,19 @@ theorem matrices {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) :
   rw [criterion]
   have r (M : Matrix (Fin n) (Fin n) ℂ) : M.rank = finrank ℂ (range M.toLin') := by
     rw [M.rank_eq_finrank_range_toLin (Pi.basisFun ℂ _) (Pi.basisFun ℂ _), Matrix.toLin_eq_toLin']
-  simp only [r, Matrix.toLin'_pow, map_sub, map_smul, Matrix.toLin'_one]
+  have ident (M : Matrix (Fin n) (Fin n) ℂ) (z : ℂ) (k : ℕ) :
+      ((M - z • 1) ^ k).toLin' = (M.toLin' - z • 1) ^ k := by
+    change ((M - z • 1) ^ k).mulVecLin = _
+    rw [Matrix.mulVecLin_pow]
+    congr 1
+    apply LinearMap.ext
+    intro x
+    change (M - z • 1).mulVec x = M.mulVec x - z • x
+    rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
+  have R (M : Matrix (Fin n) (Fin n) ℂ) (z : ℂ) (k : ℕ) :
+      ((M - z • 1) ^ k).rank = finrank ℂ (range ((M.toLin' - z • 1) ^ k)) := by
+    rw [r, ident M z k]
+  exact forall_congr' fun z => forall_congr' fun k => by rw [R A z k, R B z k]
 
 end
 end Arche.Lessons.Astra.TreatisesNew.Planes

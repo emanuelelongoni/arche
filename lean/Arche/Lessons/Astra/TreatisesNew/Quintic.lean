@@ -182,3 +182,31 @@ theorem selmer :
   exact Group.isSolvable_of_surjective (f := e.toMonoidHom) e.surjective
 
 end Arche.Lessons.Astra.TreatisesNew.Quintic
+open Polynomial
+#check Polynomial.natDegree_finsetProd_X_sub_C_eq_card
+#check Polynomial.natDegree_prod_of_monic
+#check Polynomial.natDegree_prod
+#check Polynomial.natDegree_le_of_dvd
+#check Polynomial.monic_prod_X_sub_C
+#check Polynomial.eval_finsetProd
+#check Polynomial.eval_prod
+#check Polynomial.eval_map_algebraMap
+#check Polynomial.map_prod
+#check Polynomial.map_finsetProd
+#check MvPolynomial.renameEquiv
+#check MvPolynomial.renameEquiv_apply
+#check Cardinal.aleph0_lt_mk
+#check Cardinal.mk_le_aleph0
+#check Infinite.natEmbedding
+#check Equiv.Perm.viaEmbedding
+#check Equiv.Perm.viaEmbedding_apply
+#check Polynomial.aeval_algHom_apply
+#check Polynomial.aeval_def
+#check Polynomial.aeval_eq_eval_map
+#check minpoly.dvd
+#check Polynomial.lifts_iff_coeff_lifts
+#check Polynomial.mem_lifts
+#check Polynomial.mapRingHom_apply
+#check Equiv.prod_comp
+#check Fintype.bijective_iff_injective_and_card
+#check IsAlgClosed.isAlgClosure_of_transcendence_basis

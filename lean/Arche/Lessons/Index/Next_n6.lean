@@ -1,4 +1,3 @@
--- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.
 import Arche.Lessons.Next.N6Glue.Congruence
 import Arche.Lessons.Next.N6Glue.FalseOnto
 import Arche.Lessons.Next.N6Glue.FalseSurvive
@@ -87,3 +86,5 @@ import Arche.Lessons.Next.N6Sides.Lists
 import Arche.Lessons.Next.N6Sides.ListsExamples
 import Arche.Lessons.Next.N6Sides.Surely
 import Arche.Lessons.Next.N6Sides.SurelyString
+
+-- Certificates of lane n6 of docs/commissions/next-designs. `tools/lean_accept.py --attach Next_n6` writes the imports.

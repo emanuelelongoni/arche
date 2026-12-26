@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* For (b) let $x$ be the class of $\frac a{2^k}$, and let $n=2^j u$ with $u$ odd. There is an integer $v$ with $uv\equiv1$ modulo $2^k$. The class $y$ of $\frac{av}{2^{k+j}}$ satisfies $ny=$ class of $\frac{auv}{2^k}=x$, since $a(uv-1)$ is a multiple of $2^k$. So $L$ is divisible. The classes of the fractions with the denominator $2^k$ form a cyclic subgroup with $2^k$ elements. It lies in the next one, and every element of $L$ is in one of them.
 
-  *Step 3.* In (c) only $P=0$ has this property. Let $P\ne0$ have $N$ elements. As a finite abelian group $P$ is a direct sum of cyclic groups, so there is a surjective homomorphism $f:P\to\mathbb Z/m$ with $m>1$. Let $p:\mathbb Z/mN\to\mathbb Z/m$ send the class of $1$ to the class of $1$. Suppose that $pg=f$. Let $f(x)$ be the class of $1$. Since $Nx=0$, we have $Ng(x)=0$ in $\mathbb Z/mN$. So $g(x)$ is the class of a multiple of $m$, and $f(x)=p(g(x))=0$, a contradiction. $\blacksquare$
+  *Step 3.* In (c) only $P=0$ has this property. Let $P\ne0$ have $N$ elements. Let $M$ be a largest subgroup of $P$ with $M\neq P$. Then $P/M\ne0$ has no subgroups except $0$ and itself, so it is cyclic of a prime order $m$, and there is a surjective homomorphism $f:P\to\mathbb Z/m$. Let $p:\mathbb Z/mN\to\mathbb Z/m$ send the class of $1$ to the class of $1$. Suppose that $pg=f$. Let $f(x)$ be the class of $1$. Since $Nx=0$, we have $Ng(x)=0$ in $\mathbb Z/mN$. So $g(x)$ is the class of a multiple of $m$, and $f(x)=p(g(x))=0$, a contradiction. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -42,5 +42,6 @@ lean:
   scope: 'Parts (a), (b) and (c), by the three steps of the prose: the homomorphism to ℚ ⊕ ℚ/ℤ with its formula,
     injectivity and divisibility; L as the group of the fractions a/2^k modulo the integers, divisible and the union
     of the rising cyclic subgroups with 2^k elements; and that a finite abelian group is projective among the finite
-    abelian groups exactly if it is zero. The decomposition of a finite abelian group into cyclic groups is taken
-    from Mathlib. The groups P, B and C in (c) are in the lowest universe.'
+    abelian groups exactly if it is zero. The surjection from P onto a cyclic group is found by Mathlib''s decomposition
+    of a finite abelian group into cyclic groups, and not by a largest subgroup as in the prose. The groups P, B
+    and C in (c) are in the lowest universe.'

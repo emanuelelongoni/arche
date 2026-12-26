@@ -50,7 +50,7 @@ readings:
       stands between. For the winding this gives the interval and the circle as one likes. It breaks at the word epic, which says too little. "Coequaliser of some pair" says enough. The
       proof that teaches most is step 1 of [[cat.middle.diagonal.proof]], one chain of equations without an element. Its mirror image is then free. For sets recall
       [[grp.order.canonical-factorisation]], where the middle arrow is a bijection, and [[cat.pushouts.image]], two copies of the target glued along the values. For groups one sentence with a link
-      to [[cat.group.epis]], where two homomorphisms agree exactly on the values. That for monoids and rings an epic arrow may miss a part of the target is in a pause. The page ends with x.cat.middle.images.
+      to [[cat.match.subgroup]], by which two homomorphisms agree exactly on the values. That for monoids and rings an epic arrow may miss a part of the target is in a pause. The page ends with x.cat.middle.images.
 
   - id: what-needed-linear-algebra-without
     question: What is needed to do linear algebra without vectors?
@@ -88,7 +88,7 @@ readings:
     question: Must one be told how arrows are added?
     role: spine
     answer: >-
-      No. To add $f$ and $g$ copy the element, apply $f$ to one copy and $g$ to the other, and collect. This needs a zero object, and that the natural arrow from the sum of two objects to their product can be undone. There is no other addition. That one can also subtract follows, if the middle arrows that are formed from kernels and cokernels can be undone. So to be abelian is a property of a category and not an additional structure.
+      No. To add $f$ and $g$ copy the element, apply $f$ to one copy and $g$ to the other, and collect. This needs a zero object, and that the natural arrow from the sum of two objects to their product can be undone. There is no other addition that composition respects. That one can also subtract follows, if the middle arrows that are formed from kernels and cokernels can be undone. So to be abelian is a property of a category and not an additional structure.
     opening: >-
       Somebody tells you how many stones lie in two heaps together, and how many lie in the second. You find the first by subtracting. So the map $(a,b)\mapsto(a+b,b)$ loses nothing.
       Among pairs of numbers $0,1,2,\dots$ it still misses the pair $(0,1)$. For that the first heap would need $-1$ stones. Yet it leaves nothing over. A map that respects addition and sends all values to $0$ sends $(1,0)$ and $(1,1)$ to $0$, and so also $(0,1)$. Suppose that you live in a world where a map that kills nothing and leaves nothing over can always be
@@ -114,7 +114,7 @@ readings:
     note: >-
       The page opens with heaps, and the row comes back when this map is written with arrows. The quotient is then the source and the part is the target, so the map is its own red arrow. The picture of the
       page is a wire that splits, passes $f$ and $g$, and is joined again. With $f=g=1$ on $\mathbb Z$ it is doubling, the map of the last page. The wrong turn: the composition of arrows knows how they are added. It breaks at [[cat.middle.eg-two-additions]]. Exchange $2$ and $3$ in all factorisations, and the integers have a second addition with the same multiplication, in which $1$ and $1$ give $3$. What is missing there are pairs. Then find the formula before the laws. If an addition is given, the identity of $Y\times Y$ is $j_1p_1+j_2p_2$, so the sum can only be copy, apply and collect. That is step 4, and it stands first. The arrow $c^{-1}$ has its place in the picture between copying and collecting. For groups one can copy, but collecting is in general no homomorphism. The proof that teaches most is step 5 and step 6 of [[cat.middle.addition-forced.proof]], where the minus sign is an entry of the inverse of the matrix
-      with rows $1,1$ and $0,1$. Let the reader find this matrix for numbers first. Do steps 1 to 3 with the wires. Do not say that the second hypothesis is needed for a minus. The world of the last page has one, and the hypothesis fails there. At the end return to the heaps, where sums and products agree and there is no minus. [[cat.biproduct.comparison]] is read in the other direction here. With an addition given, sum and product agree, and parts 2 and 3 of its proof are two short calculations. Of x.cat.middle.add part (a) is a pause, and part (b) is the main problem. The page ends with x.cat.middle.relations, where the sum is a union.
+      with rows $1,1$ and $0,1$. Let the reader find this matrix for numbers first. Do steps 1 to 3 with the wires. Do not say that the second hypothesis is needed for a minus. The world of the last page has one, and the hypothesis fails there. At the end return to the heaps, where sums and products agree and there is no minus. [[cat.biproduct.comparison]] is read in the other direction here. With an addition given, sum and product agree, and parts 2 and 3 of the statement are two short calculations, steps 3 to 5 of its proof. Of x.cat.middle.add part (a) is a pause, and part (b) is the main problem. The page ends with x.cat.middle.relations, where the sum is a union.
 
   - id: how-chase-without-choosing
     question: May one choose an element that is not there?
@@ -142,7 +142,7 @@ readings:
       cat.abelian.chasing: How one passes from modules to all abelian categories, with the care about sets. It is linked.
     leads:
       sheaves/where-surjectivity-lost: Near each point of the plane without $0$ there is a continuous logarithm, but not on the whole. There a map is surjective if each value can be reached after passing to smaller open sets. Here one passes to a new source with an epic arrow to the old one. The two are alike, and no atom proves yet that they are one.
-      exact/what-chasing-diagram-really-prove: The same lemmas for modules, with all their parts.
+      exact/what-chasing-diagram-really-prove: The same lemmas for modules. There the snake lemma is proved with its whole sequence of six terms, and the nine lemma is added.
     note: >-
       The picture is a staircase through the two rows, and above its first step all numbers behind one class, which all end in one class. The page opens with this number game, since the reader has chosen elements in this way before. The wrong turn: then choose by an arrow
       from the kernel. The only homomorphism there is $0$. It breaks where surjective is read as "has a way back". The repair is the pullback. The proof that teaches most is step 1 of
@@ -156,7 +156,7 @@ readings:
       Among abelian groups into those in which one can divide by each integer $n\ge1$, and every abelian group lies in one of them. Among finite abelian groups only into $0$. So there are abelian categories without
       enough objects of this kind.
     opening: >-
-      Send each even number to its half. Can this homomorphism from the even numbers to $\mathbb Z$ be continued to all integers? The number $1$ would have to go to $\frac12$. So enlarge the target to $\mathbb Q$, and it works. Is the trouble always cured by a larger target? And is there for each group a larger one into which every homomorphism from a part of a group can be continued to the whole?
+      Send each even number to its half. Can this homomorphism from the even numbers to $\mathbb Z$ be continued to all integers? The number $1$ would have to go to $\frac12$. So enlarge the target to $\mathbb Q$, and it works. Is the trouble always cured by a larger target? And is there for each abelian group a larger one into which every homomorphism from a part of an abelian group can be continued to the whole?
     able:
       - decide for an abelian group whether every homomorphism into it can be continued
       - put a finitely generated abelian group into a divisible one
@@ -165,6 +165,7 @@ readings:
       factorise/what-needed-linear-algebra-without: Abelian categories, and the opposite one.
       factorise/how-chase-without-choosing: In a pushout an arrow opposite to a monic one is monic.
       gluing-cats/what-glued-along-what: Pushouts.
+      choice/how-many-forms-choice-appear: Zorn's lemma, for the last step of the extension.
     atoms: [cat.abelian.injectives, grp.abelian.homomorphisms-into-divisible-extend, grp.abelian.embeds-in-divisible, mod.exact.enough-injectives]
     shows:
       proofs: [cat.abelian.injectives.proof, grp.abelian.homomorphisms-into-divisible-extend.proof-maximal-partial-extension, grp.abelian.embeds-in-divisible.proof-present-inside-a-rational-vector-space]
@@ -178,14 +179,14 @@ readings:
     note: >-
       The page opens with halves and not with the row of the first page, because the question is now about inclusions alone. Doubling is once more the arrow, for the even numbers in $\mathbb Z$ are $\mathbb Z$ in $\mathbb Z$ by doubling. The wrong turn: repair each failure by a larger finite group. $\mathbb Z/2$ in
       $\mathbb Z/4$ defeats the identity of $\mathbb Z/2$, so take $\mathbb Z/4$ as target. Then $\mathbb Z/2$ in $\mathbb Z/8$ defeats the homomorphism that sends $1$ to $2$. It breaks for all finite targets at once in [[cat.abelian.eg-finite-groups]]. The picture of the page is this ladder, each rung catching
-      what the last one missed, and beside it the group of all rungs together, in which one can always divide. The proof that teaches most is step 2 of [[cat.abelian.injectives.proof]]. One glues the problem to the target, and a single way back solves it. Of [[cat.abelian.injectives]] show that 1 and 3 are equivalent. The theorem for modules is only
+      what the last one missed, and beside it the group of all rungs together, in which one can always divide. The proof that teaches most is step 2 of [[cat.abelian.injectives.proof]]. One glues the problem to the target, and a single way back solves it. Of [[cat.abelian.injectives]] show that 1 and 3 are equivalent. For divisible groups continue by one element first, by solving $nd=g(nx)$ for $d$. For finitely many new generators this is enough. In general Zorn's lemma finishes. The theorem for modules is only
       stated. The page ends with x.cat.middle.catch.
 
   - id: what-can-ignored
     question: What may be counted as nothing?
     role: spine
     answer: >-
-      A class of objects that contains $0$, and that contains the middle of a short exact sequence exactly if it contains both ends. Then arrows that lose and leave over only such objects behave like isomorphisms. If two of $f$, $g$ and $gf$ do, so does the third. Even when all spaces of finite dimension are ignored, a number can remain, the difference of what is lost and what is left over.
+      A class of objects that contains $0$, and that contains the middle of a short exact sequence exactly if it contains both ends. Then arrows that lose and leave over only such objects obey a rule of isomorphisms, though there need not be an arrow back. If two of $f$, $g$ and $gf$ are of this kind, so is the third. Even when all spaces of finite dimension are ignored, a number can remain, the difference of what is lost and what is left over.
     opening: >-
       Let us agree that a group counts as nothing if twice each of its elements is $0$. Then doubling the integers loses nothing and leaves nothing over that counts, for only $\mathbb Z/2$ is left. If doubling once does no harm, doubling twice should do none.
       But then $\mathbb Z/4$ is left, and it is not among the groups on which we agreed. To what have you really agreed?
@@ -196,6 +197,8 @@ readings:
     needs:
       factorise/how-chase-without-choosing: Generalised elements and refinements.
       sequences/two-ends-and-a-middle: Short exact sequences and their two ends.
+      dimension/what-equal-dimension-buy: The dimension of a space is shared between the kernel and the image of a map.
+      dimension/how-two-subspaces-meet: The dimension of a quotient.
     atoms: [cat.abelian.quotients, cat.abelian.jordan-hoelder]
     shows:
       proofs: [cat.abelian.quotients.proof]

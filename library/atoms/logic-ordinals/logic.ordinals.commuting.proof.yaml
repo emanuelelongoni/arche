@@ -21,8 +21,9 @@ requires:
   reason: Cancel on the left, and subtract from the front.
 relations:
 - relation: same-idea-as
-  target: grp.free.commuting-elements
-  reason: Two words that commute are powers of one word, and one takes the shorter one away from the front.
+  target: grp.free.rotations-of-a-word
+  reason: Words that commute are powers of one word. There this is proved with rotations, but taking the shorter
+    word away from the front works too.
 parts:
 - id: argument
   title: The argument
@@ -33,3 +34,10 @@ steps:
 - id: s2
   output: If $\alpha+\beta=\beta+\alpha$, there is such a $\gamma$.
   title: Subtract
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Commuting.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Commuting.commuting
+  scope: 'The equivalence for all positive ordinals, by the two steps of the prose: multiples of one ordinal commute,
+    and conversely an induction on the larger one takes the shorter one away from the front. Both examples of the
+    statement are included: (ω+1)·2 = ω·2+1 commutes with ω+1, and ω+1+ω = ω·2 differs from ω+ω+1. Ordinals are
+    Mathlib''s; Mathlib''s own theorem on commuting ordinals is not used.'

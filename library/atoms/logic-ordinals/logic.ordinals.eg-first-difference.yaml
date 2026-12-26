@@ -16,7 +16,7 @@ body: |-
 
   *What it shows*
 
-  The set $R$ has the size of $\mathbb R$. If the pairs from an infinite set get two colours, there is always an infinite part whose pairs all have one colour. With countably many colours not even three elements need have this property, however large the set seems. By [[logic.sets.erdos-rado]] this changes as soon as the set is larger than $\mathbb R$. Then there is even an uncountable part with one colour. So the size of $\mathbb R$ is the exact limit for this theorem.
+  The set $R$ has the size of $\mathbb R$. If the pairs from an infinite set get two colours, there is always an infinite part whose pairs all have one colour. With countably many colours not even three elements need have this property, although the set is as large as $\mathbb R$. By [[logic.sets.erdos-rado]] this changes as soon as the set is larger than $\mathbb R$. Then there is even an uncountable part with one colour. So the size of $\mathbb R$ is the exact limit for this theorem.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -32,3 +32,11 @@ parts:
   title: No triangle
 - id: what-it-shows
   title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/FirstDifference.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.FirstDifference.first_difference
+  scope: 'The colouring by the first place where two sequences differ, with the natural numbers as colours, and
+    that no three different sequences have one colour on all three pairs, by the argument of the prose. Also that
+    R has the size of ℝ, and the two theorems quoted for comparison: an infinite part for two colours, and an uncountable
+    part for countably many colours on a set larger than ℝ, both taken from their own certificates and stated for
+    sets in Lean''s lowest universe.'

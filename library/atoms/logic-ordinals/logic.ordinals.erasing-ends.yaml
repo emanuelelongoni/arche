@@ -3,18 +3,18 @@ kind: statement
 cluster: logic-ordinals
 status: draft
 title: The work ends after countably many rounds
-gist: From a closed set of numbers only countably many points are ever erased, and after some countable number of
-  rounds nothing changes any more.
+gist: From a set of numbers only countably many points are ever erased, and after some countable number of rounds
+  nothing changes any more.
 body: |-
-  Let $F$ be a closed set of real numbers.
+  Let $F$ be a set of real numbers.
 
-  (a) All $F_\alpha$ are closed.
+  (a) If $F$ is closed, then all $F_\alpha$ are closed.
 
   (b) Only countably many points are ever erased.
 
   (c) There is a finite or countable ordinal $\alpha$ with $F_{\alpha+1}=F_\alpha$. Then $F_\beta=F_\alpha$ for all $\beta\ge\alpha$, and this set has no isolated points.
 
-  So $F$ consists of a closed set without isolated points and of finitely or countably many further points.
+  So $F$ consists of a set without isolated points and of finitely or countably many further points. If $F$ is closed, so is the first one.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -24,6 +24,6 @@ requires:
   capability: read
   reason: Rounds of erasing.
 relations:
-- relation: specialises
+- relation: same-idea-as
   target: logic.games.perfect
-  reason: There the same decomposition is found at one stroke, without rounds.
+  reason: There a closed set is taken apart at one stroke, without rounds.

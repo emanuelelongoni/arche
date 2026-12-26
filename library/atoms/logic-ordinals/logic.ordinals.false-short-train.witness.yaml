@@ -25,7 +25,7 @@ refutes: logic.ordinals.false-short-train
 requires:
 - atom: logic.ordinals.train
   capability: compare
-  reason: With uncountably many stops nobody can stay.
+  reason: With one stop for each countable ordinal nobody can stay.
 parts:
 - id: the-example
   title: The example
@@ -40,3 +40,12 @@ steps:
 - id: s2
   output: In the proof for $\omega_1$ one climbs to a stop $\lambda$ and uses that there is still a stop at $\lambda$.
   title: Where the argument stops
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/ShortTrain.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.ShortTrain.false_short_train
+  scope: 'The claim for all limit ordinals is refuted, and it is false for every countable limit ordinal, by the
+    train of the prose: all get on at the stop 0, at each other stop one friend gets off, and exactly Anna stays.
+    ω and ω² are shown to be countable limit ordinals. Of Step 2 it is proved that the stops at which the friends
+    get off have no upper bound before α; the comparison with the proof for ω₁ is commentary and not formalised.
+    Also proved: the claim holds for ω₁, by the theorem on the train, and for each limit ordinal nobody stays if
+    at each stop everybody gets off.'

@@ -12,7 +12,7 @@ body: |-
 
   *One round makes $S_k$ into $S_{k-1}$*
 
-  Let $k\ge1$. If $s\in S_{k-1}$, then $s+\frac1n$ is in $S_k$ for every $n$, and these points tend to $s$. So $s$ is not isolated in $S_k$. Conversely let $s\in S_k$ not be isolated. Then there is a sequence of different points of $S_k$ that tends to $s$. Pass to a part of the sequence in which each point has the same number $j\le k$ of summands and in which the $i$-th summand is the same everywhere or tends to $0$, for each $i\le j$. As the points are different, at least one summand tends to $0$. So $s$ is the sum of the others, and $s\in S_{k-1}$.
+  Let $k\ge1$. If $s\in S_{k-1}$, then $s+\frac1n$ is in $S_k$ for every $n$, and these points tend to $s$. So $s$ is not isolated in $S_k$. Conversely let $s\in S_k$ not be isolated. Then there is a sequence of different points of $S_k$ that tends to $s$. Pass to a part of the sequence in which each point has the same number $j\le k$ of summands and in which the $i$-th summand is the same everywhere or tends to $0$, for each $i\le j$. As the points are different, at least one summand tends to $0$. So $s$ is the sum of the others, and $s\in S_{k-1}$. The same passage to a part of the sequence shows that the limit of every sequence in $S_k$ lies in $S_k$. So $S_k$ is closed.
 
   So after $k$ rounds only the point $0$ is left of $S_k$, and after $k+1$ rounds nothing.
 
@@ -41,3 +41,12 @@ parts:
   title: All of them at once
 - id: what-it-shows
   title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/Rounds.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.Rounds.eg_rounds
+  scope: 'All claims, by the steps of the prose: S_0 and S_1, sums 1/m + 1/n in S_2, one round makes S_k into S_(k-1),
+    S_k is closed, only 0 is left after k rounds and nothing after k+1, the bounds of S_k and T_k, something of
+    T_k is left after n rounds exactly if n ≤ k, F_ω = {0} and F_(ω+1) = ∅. The sets F_α of logic.ordinals.erasing
+    are defined by recursion on Mathlib''s ordinals. The passage to a part of the sequence is carried out one summand
+    at a time, for a sequence of points that differ from s (not necessarily from each other). The closing remark
+    on "infinity plus one" is not formalised.'

@@ -1,0 +1,63 @@
+id: x.logic.interactive.straighten.solution
+kind: solution
+cluster: logic-interactive
+status: draft
+title: The value in the middle is a mean
+gist: A polynomial of degree one in a variable has at one half the mean of its values at 0 and 1, so the middle
+  of the cube counts the solutions.
+body: |-
+  *The answer*
+
+  At the corners nothing changes, and in the middle $f$ has the value $\frac N{2^n}$, where $N$ is the number of solutions. In the example $f=b-ab+ac$, with the value $\frac12$, and $g$ has the value $\frac9{16}$. If $f$ could be calculated quickly in the middle, then $\mathbf P=\mathbf{NP}$.
+
+  *The argument*
+
+  *Step 1.* We have $f(x)=g(x)$ for $x\in\{0,1\}^n$. For $x_i\in\{0,1\}$ and $k\ge1$ we have $x_i^k=x_i$. So no term changes its value.
+
+  *Step 2.* The value of $f$ at $(\frac12,\ldots,\frac12)$ is the mean of its values at the points of $\{0,1\}^n$. In each variable $f$ has degree at most $1$. For a polynomial $u+vX$ the value at $\frac12$ is $\frac12\bigl(u+(u+v)\bigr)$, the mean of the values at $0$ and $1$. Put $\frac12$ for one variable after the other. In each step the value is replaced by a mean of two values in which one more variable is $0$ or $1$. After $n$ steps it is the mean over all $2^n$ points. By the first step the values of $f$ there are those of $g$.
+
+  *Step 3.* In the example $f=b-ab+ac$, with the value $\frac12$ in the middle, where $g$ has the value $\frac9{16}$. Here
+  $$g=(a+b-ab)(1-a+ac)=a+b-ab-a^2+a^2c-ab+a^2b+abc-a^2bc.$$
+  Replace $a^2$ by $a$. Then $a-a$, $abc-abc$ and one of the two terms $-ab$ against $ab$ cancel, and $b-ab+ac$ is left. Its value is $\frac12-\frac14+\frac14=\frac12$, and four of the eight choices make both clauses true. For $g$ each of the two factors has the value $\frac34$.
+
+  *Step 4.* A fast method for the value of $f$ in the middle would give $\mathbf P=\mathbf{NP}$. For a list of clauses in which no variable occurs twice in one clause, $g$ is $1$ at the choices that make all clauses true and $0$ at the others. So $f(\frac12,\ldots,\frac12)=\frac N{2^n}$, and this is $0$ exactly if there is no solution. Repeated literals and clauses with a variable and its negation can be removed first without changing the set of solutions. So SAT would be in $\mathbf P$, and SAT is NP-complete. $\blacksquare$
+
+  *Remarks*
+
+  The value of $g$ in the middle can be calculated quickly from the clauses, but it says nothing on the number of solutions. The conversation in [[logic.interactive.counting]] works with $g$, and it has to ask about other numbers than $0$ and $1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.interactive.straighten
+requires:
+- atom: logic.interactive.counting
+  capability: apply
+  reason: The polynomial $g$ is $1$ at the choices that make all clauses true and $0$ at the others.
+- atom: logic.complexity.cook-levin
+  capability: apply
+  reason: SAT is NP-complete.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $f(x)=g(x)$ for $x\in\{0,1\}^n$.
+  title: The corners do not notice
+- id: s2
+  output: The value of $f$ at $(\frac12,\ldots,\frac12)$ is the mean of its values at the points of $\{0,1\}^n$.
+  title: One half is a mean
+- id: s3
+  output: In the example $f=b-ab+ac$, with the value $\frac12$ in the middle, where $g$ has the value $\frac9{16}$.
+  title: The example
+  after:
+  - s2
+- id: s4
+  output: A fast method for the value of $f$ in the middle would give $\mathbf P=\mathbf{NP}$.
+  title: What a fast way would give
+  after:
+  - s2

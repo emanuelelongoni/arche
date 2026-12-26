@@ -28,7 +28,7 @@ private lemma closed (ρ : Measure ℝ) [IsProbabilityMeasure ρ] {a b : ℝ} (h
   rw [cdf_eq_real, Uniform.left, ← measureReal_sdiff (Iio_subset_Iic hab) measurableSet_Iio]
   congr 1
   ext
-  simp [and_comm]
+  simp
 
 variable {X : ℕ → Ω → ℝ} {ω : Ω}
 

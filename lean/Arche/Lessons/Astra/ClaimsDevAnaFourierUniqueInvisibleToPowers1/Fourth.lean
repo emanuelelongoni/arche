@@ -69,7 +69,7 @@ lemma odd (n : ℤ) (hn : Odd n) : a roof n = -1 / ((π : ℂ)^2 * n^2) := by
   have hne : n ≠ 0 := by obtain ⟨k,hk⟩ := hn; omega
   rw [formula, hn.neg_one_zpow, Zeta.coefficients n hne]
   simp [hne]
-  <;> ring
+  ring
 
 lemma square : energy roof = 1/12 := by
   rw [energy, μ, AddCircle.integral_haarAddCircle, inv_one, one_smul,
@@ -89,7 +89,8 @@ def term (n : ℕ) := 1/((2:ℝ)*n+1)^4
 
 lemma odd_series : HasSum term (π^4/96) := by
   have summable : Summable term := by
-    simpa [Function.comp_def, Zeta.term, term] using
+    unfold term
+    simpa [Function.comp_def, Zeta.term] using
       (Zeta.series 4 (by decide)).comp_injective
         (show Function.Injective (fun n : ℕ => 2*n) by intro i j e; dsimp at e; omega)
   let b (n : ℤ) := ‖a roof n‖^2
@@ -105,7 +106,7 @@ lemma odd_series : HasSum term (π^4/96) := by
     push_cast
     rw [abs_of_pos Real.pi_pos, abs_of_pos (show (0:ℝ) < 2*n+1 by positivity)]
     unfold term
-    ring
+    field_simp
   have ho (n : ℕ) : b (↑(2*n+1 : ℕ)+1) = 0 := by
     unfold b; rw [even _ ⟨(n:ℤ)+1, by push_cast; ring⟩ (by omega)]
     simp

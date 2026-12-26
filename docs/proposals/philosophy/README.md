@@ -2,6 +2,8 @@
 
 **Status: 26 December 2026. A proposal by Opus 5.6, on a pull request that is not to be merged before the owner has ruled on the form of pages outside mathematics.** The owner has ruled that Archē never decides a scholarly controversy but shows the positions, that pages draw on primary and secondary sources and never on one resource alone, that no position and no reference is invented, and that no certainty is promised that the subject cannot give. This file proposes how a page can keep to that, and names what the sample leaves open.
 
+**Newer, and also waiting for a ruling:** [a form of its own for philosophy and the course of action](plan.md), [a trial page](dispute/index.html), and [the map of a degree](map/README.md).
+
 ## The sample
 
 One inquiry, *What is not there* ([design](../levels/designs/absent.yaml)), asks what a sentence says about something that does not exist. One sentence runs through its four pages: "The present king of France is bald."

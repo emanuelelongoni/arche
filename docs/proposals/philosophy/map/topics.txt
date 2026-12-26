@@ -1,0 +1,173 @@
+# Topics of a first degree and a research master in philosophy. README.md explains the columns; build.py checks and prints them.
+# id | topic | stage | taught in | needs | question | form | encyclopedia entry | modern texts (Surname Year) | open texts (Gutenberg number: place) | atoms here
+= Reasoning: logic and probability
+arguments | Arguments, validity, form | 1 | O-Logic; C-IA5; M-24.141 |  | When does one sentence follow from others? | tool | logic-classical |  |  | logic.sentences.*
+predicate | Quantifiers and identity | 1 | O-Logic; C-IA5 | arguments | What do "every", "some" and "the same" say? | tool | quantification |  | 36884 | logic.sentences.* logic.models.*
+chance | Probability and what it means | 1 | O-TLP; C-IA5; M-24.280 | arguments | What do we say when we say that something is likely? | dispute | probability-interpret | Ramsey 1926; de Finetti 1937; Carnap 1950 |  | prob.chance.* prob.finite.*
+paradox | Paradoxes: the liar, heaps, Russell's class | 2 | O-122; C-IB2; M-24.118 | predicate | What gives way when a sentence says of itself that it is false? | dispute | liar-paradox | Tarski 1935; Kripke 1975 |  | logic.diagonal.* logic.truth.*
+modal-logic | Modal logic | 2 | O-127; M-24.244 | predicate | How does one reason about what must be and what might be? | tool | logic-modal | Kripke 1963; Lewis 1932 |  | logic.modal.*
+other-logics | Logics of knowledge, time and duty | 2 | O-127; M-24.244 | modal-logic | Does knowing something include knowing that one knows it? | tool | logic-epistemic | Hintikka 1962 |  | logic.modal.*
+excluded-middle | Logic without the excluded middle | 2 | O-127; C-II8 | predicate | Is something true if its falsehood has been refuted? | dispute | logic-intuitionistic | Heyting 1930; Dummett 1975 |  | logic.types.*
+many-valued | Logics with gaps and more than two values | 2 | O-127 | predicate | What becomes of logic if some sentences are neither true nor false? | tool | logic-manyvalued |  |  | logic.descriptions.*
+vagueness | Vagueness | 2 | O-127 | predicate | How many grains make a heap? | dispute | vagueness | Williamson 1994; Fine 1975 |  |
+conditionals | Conditionals | 2 | C-IA3; C-II8; O-127 | modal-logic; chance | What does "if" say? | dispute | conditionals | Stalnaker 1968; Lewis 1973; Edgington 1995 |  | logic.descriptions.* prob.finite.*
+consequence | What makes logic logic | 2 | O-108; C-II8; C-IB1 | predicate | What makes an inference a matter of logic, and not of something else? | dispute | logical-consequence | Tarski 1936; Etchemendy 1990; Quine 1986 |  | logic.models.*
+metalogic | What a logic can and cannot pin down | 2 | C-II7; M-24.242; M-24.245 | consequence; infinity | Can a list of sentences describe the numbers and nothing else? | tool | model-theory |  |  | logic.compact.* logic.models.*
+higher-order | Plurals, higher-order logic and metaphysics | 3 | O-class; C-II7; C-II8 | consequence; universals | Can one speak of all properties, or only of all things? | tool | logic-higher-order | Boolos 1984; Quine 1970; Williamson 2013 |  | logic.models.*
+decision | Decision theory | 2 | M-24.222; O-B1 | chance | What should one do when one does not know what will happen? | dispute | decision-theory | Savage 1954; Jeffrey 1965; Joyce 1999 |  | prob.chance.* comb.games.*
+theories-truth | Axioms for truth | 3 | O-class (Tarski's Tower) | paradox; consequence | What may one assume about truth without contradiction? | tool | truth-axiomatic | Tarski 1935; Halbach 2011 |  | logic.truth.* logic.diagonal.*
+= Knowledge
+doubt | Scepticism about the world | 1 | O-General; O-102; C-IB1 | arguments | Do you know that you are not dreaming? | dispute | skepticism | Pryor 2000; Nozick 1981; Dretske 1970 | 70091; 5827 | logic.modal.*
+induction | Induction | 1 | O-General; C-IA1 | arguments; chance | Why should the future be like the past? | dispute | induction-problem | Goodman 1955; Popper 1959; Reichenbach 1938 | 9662: sections 4 and 5 | prob.limits.*
+knowing | What knowledge is | 2 | O-102; C-IB1; M-24.211 | doubt | You are right, and with good reason. Do you know? | dispute | knowledge-analysis | Gettier 1963; Zagzebski 1994; Williamson 2000 | 1726; 1643 |
+justification | Justification: from within or from without | 2 | O-102 | knowing | Can a belief be justified by something of which you know nothing? | dispute | justep-intext | BonJour 1985; Goldman 1979 |  |
+perception | Perception, and what colours are | 1 | O-General; O-104; C-IB1; M-24.212 | doubt | Do you see the thing, or a picture of it? | dispute | perception-problem | Martin 2004; Ayer 1940; Harman 1990 | 4724; 4722 |
+memory | Memory and imagination | 2 | O-102; O-104; C-II2 | perception | What makes a picture in your head a memory? | dispute | memory | Martin 1966; Michaelian 2016 |  |
+apriori | What one can know without looking | 2 | O-102 | knowing; analytic | How can one know anything from an armchair? | dispute | apriori | BonJour 1998; Boghossian 1996 |  |
+testimony | Testimony, trust, whose word counts | 2 | O-102; C-II3 | justification | When may you believe something because somebody said it? | dispute | testimony-episprob | Coady 1992; Fricker 2007 | 9662: section 10 | prob.finite.*
+belief-degrees | Degrees of belief and evidence | 3 | O-124; O-B1; M-24.223 | chance; justification | How sure should you be, and what should change it? | tool | epistemology-bayesian | Ramsey 1926; Jeffrey 1983; van Fraassen 1989 |  | prob.finite.* prob.statistics.*
+disagreement | Disagreement among equals | 3 | O-B1 | belief-degrees; testimony | Somebody as good as you sees it otherwise. What now? | dispute | disagreement | Kelly 2005; Christensen 2007; Elga 2007 |  | prob.finite.*
+knowledge-first | Knowledge as the starting point | 3 | O-B1 | knowing; modal-logic | Can one explain belief by knowledge, and not the other way? | dispute | knowledge-analysis | Williamson 2000 |  | logic.modal.*
+duty-believe | The ethics of belief, and inquiry | 3 | O-class (Epistemology of Inquiry) | justification; right-act | Is it ever wrong to believe something? | dispute | ethics-belief | Clifford 1877; James 1896 | 50189; 26659 |
+armchair | What philosophers do: cases, intuitions, experiments | 3 | own | apriori; names | Are thirty-three people's answers evidence? | dispute | experimental-philosophy | Williamson 2007; Weinberg 2001; Machery 2004 |  |
+= What there is
+identity-time | Things and change: identity over time | 2 | O-102; C-II1 | predicate | Is the ship with new planks the same ship? | dispute | identity-time | Lewis 1986; Sider 2001 |  |
+persons | Personal identity | 1 | O-General; C-IA1; M-24.121 | arguments | What makes you the one who was a child? | dispute | identity-personal | Williams 1970; Parfit 1984; Olson 1997 | 10615: book 2, chapter 27 |
+freewill | Free will | 1 | O-General; C-IA1; O-103 | arguments | If everything had to happen, was anything up to you? | dispute | freewill | Frankfurt 1969; van Inwagen 1983; Strawson 1962 | 9662: section 8 | logic.modal.*
+universals | Properties and universals | 2 | O-102; C-II1; O-111 | predicate | Two things are red. Is there a third thing, red? | dispute | properties | Armstrong 1978; Lewis 1983 | 5827: chapters 9 and 10 |
+exist | What there is, and how to tell | 2 | O-102; O-108 | predicate | What does one admit when one says that something exists? | dispute | ontological-commitment | Quine 1948; Carnap 1950 |  | logic.descriptions.*
+schemes | One world, or as many as there are ways to describe it? | 3 | O-102; C-II1 | exist; truth | Could others see the world in a way that we could never translate? | dispute | relativism | Davidson 1974; Goodman 1978; Putnam 1981 |  |
+absent | What is not there: descriptions and empty names | 1 | O-108; C-IA3; C-IB2 | predicate | What does a sentence say about something that does not exist? | dispute | descriptions | Russell 1905; Strawson 1950; Donnellan 1966; Kripke 1977 |  | logic.descriptions.*
+possible | Possibility, necessity, essence | 2 | O-102; C-IB1 | modal-logic; names | What makes it true that something could have been otherwise? | dispute | possible-worlds | Lewis 1986; Kripke 1980; Plantinga 1974 |  | logic.modal.*
+kinds | Natural kinds | 2 | O-102; C-II6 | names; universals | Did we find the elements, or draw the table? | dispute | natural-kinds | Quine 1969; Putnam 1975; Boyd 1991 |  |
+time | Time | 2 | O-102; C-II1 | identity-time | Does time pass? | dispute | time | McTaggart 1908; Prior 1968; Putnam 1967 | 3296: book 11 | geo.spacetime.* phys.*
+causes | Causation | 1 | O-102; C-IA1; C-II1 | induction | What does a cause do to its effect? | dispute | causation-metaphysics | Lewis 1973; Mackie 1974; Anscombe 1971 | 9662: section 7 | prob.finite.*
+grounding | What depends on what | 3 | O-B1; O-class (Metaphysics); O-102 | exist; possible | What does "because" mean where nothing happens? | dispute | grounding | Fine 2012; Schaffer 2009; Rosen 2010 | 1642 | set.order.*
+social-kinds | Social kinds: money, race, gender | 3 | O-102; O-B2; C-II10 | universals | Can something be real because we treat it as real? | dispute | social-ontology | Searle 1995; Haslanger 2000 |  |
+composition | Parts and wholes | 3 | C-II1 | identity-time | When do several things make one? | dispute | mereology | van Inwagen 1990; Lewis 1991 |  | set.order.*
+= Language
+sense | Sense and reference | 1 | C-IA3; C-IB2; O-108 | predicate | How can it be news that the morning star is the evening star? | reading | frege | Frege 1892 |  | logic.descriptions.*
+names | Names and necessity | 1 | C-IA3; O-108 | sense | How does a name reach what it names? | dispute | names | Kripke 1980; Evans 1973; Searle 1958 |  | logic.modal.*
+belief-reports | Saying what somebody believes | 2 | own | names | Can one believe that Cicero spoke and not that Tully did? | dispute | prop-attitude-reports | Quine 1956; Kripke 1979; Salmon 1986 | |
+convention | Meaning and what people intend | 1 | C-IA3 | arguments | How do noises come to mean something? | dispute | convention | Lewis 1969; Grice 1957 |  | comb.games.*
+said-meant | What is said and what is meant | 1 | O-108; C-IA3 | convention | How do we say more than our words do? | dispute | implicature | Grice 1975; Sperber 1986 |  | logic.descriptions.*
+analytic | Truth by meaning alone | 1 | C-IA3; O-108; C-II8 | sense | Is any sentence true only because of what it means? | dispute | analytic-synthetic | Quine 1951; Grice 1956; Carnap 1956 | 4280: introduction |
+truth | Truth | 2 | O-108; C-IB1 | paradox | What does one add to a sentence by calling it true? | dispute | truth | Tarski 1935; Ramsey 1927; Davidson 1969 | 5827: chapter 12; 5117 | logic.truth.*
+context | "I", "here", "now": context | 2 | O-127; C-II8 | names; modal-logic | How can the same words say different things and still be understood? | tool | indexicals | Kaplan 1989; Perry 1979; Lewis 1979 |  | logic.modal.*
+rules | Following a rule | 2 | O-129; C-II9; O-class | convention | What makes your next step the right one? | reading | rule-following | Wittgenstein 1953; Kripke 1982 |  | logic.automata.*
+speech | Doing things with words | 2 | C-II9; M-24.252 | said-meant | Which sentences do something by being said? | dispute | speech-acts | Austin 1962; Langton 1993; Searle 1969 |  |
+theory-meaning | What a theory of meaning must do | 3 | O-B1; C-II8; O-class (Meaning and Understanding) | truth; analytic | What would you know if you knew what every sentence means? | dispute | meaning | Davidson 1967; Dummett 1975; Quine 1960 |  | logic.models.*
+presupposition | Presupposition and shifting context | 3 | O-B1; M-24.954 | absent; context | How do we take things for granted together? | tool | presupposition | Stalnaker 1974; Heim 1983; Karttunen 1974 |  | logic.descriptions.*
+= Mind
+mind-body | Mind and body | 1 | O-General; O-104; C-IA1 | arguments | If a mind is not a body, how does it move one? | dispute | dualism | Smart 1959; Chalmers 1996; Kripke 1980 | 70091 | logic.modal.*
+functions | Minds as functions, machines that think | 1 | O-104; C-IA1; M-24.09; O-CSP | mind-body | Is thinking something that a machine could do by doing the right steps? | dispute | functionalism | Putnam 1967; Block 1978; Turing 1950; Searle 1980 |  | logic.machines.* logic.procedures.*
+consciousness | Consciousness | 2 | O-104; O-125; C-II2 | mind-body | Is there something that all the facts of physics leave out? | dispute | consciousness | Nagel 1974; Jackson 1982; Block 1995 |  |
+intentionality | How a thought is about something | 2 | O-104; C-II2 | functions; names | What makes your thought of Vienna a thought of Vienna? | dispute | intentionality | Brentano 1874; Fodor 1987; Dretske 1981 |  |
+externalism | Thoughts and the world outside | 2 | O-104; C-II2 | intentionality | Could two people alike in every atom think different thoughts? | dispute | content-externalism | Putnam 1975; Burge 1979 |  |
+self-knowledge | Knowing one's own mind, and other minds | 2 | C-II2; O-104 | consciousness; justification | How do you know what you think? | dispute | self-knowledge | Shoemaker 1996; Evans 1982; Moran 2001 |  | logic.modal.*
+action | Action and intention | 2 | O-104; C-II9; O-B1 | causes | You raised your arm, and your arm went up. What is the difference? | dispute | action | Anscombe 1957; Davidson 1963 |  |
+emotion | Emotions and desire | 2 | O-104; M-24.220 | intentionality | Can a feeling be mistaken? | dispute | emotion | Nussbaum 2001; James 1884 |  |
+cognitive | Philosophy of cognitive science | 2 | O-125; M-24.08 | functions; intentionality | Does the brain compute, and is there a language in which it does? | dispute | computational-mind | Fodor 1975; Marr 1982 |  | logic.machines.* logic.automata.*
+self | The self, with and without one | 3 | O-class (Self-Consciousness); C-II1; O-198 | self-knowledge; persons | Is there somebody who has your thoughts? | dispute | self-consciousness | Zahavi 2005; Shoemaker 1968 | 4705: book 1, part 4, section 6 |
+mental-illness | Mental health and illness | 3 | O-class; C-II6 | action; explanation | What makes a trouble of the mind an illness? | dispute | mental-disorder | Boorse 1977 |  |
+= Mathematics and computation
+foundations | Logicism, Hilbert, intuitionism | 2 | O-122; C-IB2; C-II8; O-MP | predicate; paradox | What is arithmetic about? | reading | philosophy-mathematics | Frege 1884; Hilbert 1925; Brouwer 1912 |  | logic.sets.* logic.proof-theory.*
+numbers-exist | Do numbers exist? | 2 | O-122; M-24.253 | foundations; exist | Is there such a thing as seven? | dispute | platonism-mathematics | Benacerraf 1965; Benacerraf 1973; Field 1980 |  | set.numbers.*
+structuralism | Mathematics as structure | 3 | O-122; O-B1 | numbers-exist | Is a number anything besides its place? | dispute | structuralism-mathematics | Benacerraf 1965; Shapiro 1997; Resnik 1997 |  | cat.iso.* set.numbers.*
+infinity | Infinity and sets | 2 | O-122; M-24.118; O-class (Set Theory) | foundations | Are there as many even numbers as numbers? | tool | settheory-early | Cantor 1895; Zermelo 1908 |  | set.size.* logic.sets.* logic.ordinals.*
+incomplete | What Gödel's theorems show, and do not show | 3 | C-II7; O-122; O-B1 | infinity; computation | Does Gödel's theorem say anything about minds? | dispute | goedel-incompleteness | Lucas 1961; Feferman 1995 |  | logic.diagonal.* logic.self.*
+proof-explain | Proofs, pictures and explanation | 3 | O-122; O-B1 | foundations; explanation | Why do some proofs show why, and others only that? | dispute | mathematics-explanation | Steiner 1978; Mancosu 2008 |  | -
+computation | What computation is | 3 | O-class; O-CSP; O-198 | functions | When does a stone compute? | dispute | computation-physicalsystems | Turing 1936; Putnam 1988; Piccinini 2015 |  | logic.machines.* logic.procedures.*
+ai | Do machines understand? | 3 | O-198; M-24.09 | computation; intentionality | Does a language model mean what it says? | dispute | artificial-intelligence | Searle 1980; Turing 1950 |  | prob.learning.*
+ethics-ai | Ethics of artificial intelligence | 3 | O-198; M-24.131 | right-act; functions; blame | Who answers for what a machine decides? | dispute | ethics-ai | Bostrom 2014 |  | prob.learning.*
+= Science
+method | What makes science science | 2 | O-124; C-IB6 | induction | What separates a science from what only looks like one? | dispute | pseudo-science | Popper 1963; Lakatos 1974; Kuhn 1974 | 37157 |
+confirmation | Evidence and confirmation | 2 | O-124; M-24.215 | induction; chance | Does a white shoe support that all ravens are black? | dispute | confirmation | Hempel 1945; Goodman 1955; Good 1967 |  | prob.finite.*
+statistics-phil | What a statistical test tells you | 3 | M-24.116 | confirmation; belief-degrees | One chance in twenty: of what? | dispute | statistics | Mayo 1996 |  | prob.stat*
+explanation | Explanation and laws | 2 | O-124; C-IB6 | causes | What is still missing when one can predict and not explain? | dispute | scientific-explanation-20th | Hempel 1965; Salmon 1984; Woodward 2003 |  |
+realism | Scientific realism | 2 | O-124; C-IB6 | method; exist | Are electrons there, or do they only help? | dispute | scientific-realism | van Fraassen 1980; Laudan 1981; Putnam 1975 | 37157 |
+reduction | Reduction and emergence | 2 | O-124 | explanation | Is chemistry only physics? | dispute | scientific-reduction | Nagel 1961; Fodor 1974 |  |
+revolutions | How theories change | 2 | O-124 | realism | Do two theories on both sides of a revolution speak of the same world? | reading | thomas-kuhn | Kuhn 1962; Lakatos 1970 |  |
+spacetime-phil | Space and time in physics | 3 | O-120; O-PP; C-II6; M-24.012 | time; realism | Is space a thing, or only an order of things? | dispute | spacetime-theories | Earman 1989; Friedman 1983 |  | geo.spacetime.* phys.*
+quantum-phil | What quantum mechanics says about the world | 3 | O-120; O-121; M-24.111 | realism; chance | What happens when one measures? | dispute | bell-theorem | Bell 1964; Everett 1957 |  | ana.quantum.*
+arrow | The arrow of time and statistical physics | 3 | O-121 | spacetime-phil; chance | If the laws have no direction, why does time? | dispute | time-thermo | Albert 2000; Price 1996 |  | prob.mixing.* prob.chains.*
+biology | Philosophy of biology | 2 | C-II6 | explanation | What is a heart for? | dispute | teleology-biology | Wright 1973; Cummins 1975 |  |
+social-science | Philosophy of social science | 2 | O-140 | explanation; action | Does one explain people as one explains stones? | dispute | methodological-individualism | Weber 1922; Elster 1982 |  |
+economics | Philosophy of economics, social choice | 3 | O-198; O-class (Social Choice) | decision; justice | Can a society want something? | tool | arrows-theorem | Arrow 1951; Sen 1970 |  | comb.choices.*
+= How to live
+right-act | What makes an act right: counting consequences | 1 | O-Moral; C-IA2 | arguments | Is it only the outcome that counts? | dispute | consequentialism | Williams 1973; Smart 1973; Railton 1984 | 11224 |
+duty | Duty and persons as ends | 1 | O-103; O-112; C-IA2; C-II3 | right-act | Is there something one may not do to a person, whatever it brings? | reading | kant-moral | Korsgaard 1996; O'Neill 1975 | 5682 |
+sympathy | Egoism, sympathy, weakness of will | 2 | C-IA2; O-116; M-24.220 | right-act; action | Does anybody ever act for the sake of somebody else? | dispute | altruism | Nagel 1970; Batson 2011 | 53430 |
+promise | Promises | 2 | C-IB3 | duty; convention | You said "I promise". What did that change? | dispute | promises | Rawls 1955; Scanlon 1998 | 4705: book 3, part 2, section 5 |
+virtue | Virtue | 2 | O-103; O-116; C-IB3 | right-act | Ask not what to do, but whom to be? | dispute | ethics-virtue | Anscombe 1958; Foot 1978; Hursthouse 1999 | 8438 |
+harm | Doing and letting happen | 2 | O-103; O-128 | right-act; duty | Is it worse to kill than to let die? | dispute | doing-allowing | Foot 1967; Thomson 1976; Quinn 1989 |  |
+aid | How much we must give, and whether numbers count | 2 | O-128; C-IB3 | right-act | You would ruin your shoes to save a drowning child. Why not send their price? | dispute | consequentialism | Singer 1972; Murphy 1993 |  |
+war | War | 2 | O-128 | harm | May a soldier kill who fights for an unjust cause? | dispute | war | Walzer 1977; McMahan 2009 |  |
+contract-moral | What nobody could reasonably reject | 2 | O-103; C-IB3 | duty | Is wrong what you could not justify to others? | dispute | contractualism | Scanlon 1998; Parfit 2011 |  |
+wellbeing | Well-being and death | 2 | O-103; O-lecture (Well-Being, Death) | right-act | What makes a life go well for the one who lives it? | dispute | well-being | Nozick 1974; Parfit 1984; Griffin 1986 | 11224: chapter 2; 785: book 3 |
+objective | Are there moral facts? | 1 | O-103; C-IA2; M-24.230 | right-act | Is it true that cruelty is wrong, as it is true that snow is white? | dispute | metaethics | Mackie 1977; Moore 1903; Ayer 1936; Blackburn 1993 | 53430; 4705: book 3, part 1 | logic.modal.*
+reasons | Reasons and motives | 3 | O-103; O-B2; C-IB3 | objective; action | Can you have a reason for something you do not care about at all? | dispute | reasons-internal-external | Williams 1979; Korsgaard 1986; Smith 1994 | 4705: book 2, part 3, section 3 |
+blame | Responsibility and blame | 2 | O-103; C-II3 | freewill | When is it fair to blame? | dispute | moral-responsibility | Strawson 1962; Frankfurt 1969; Nagel 1979 |  |
+punish | Punishment | 2 | O-128; C-IB10 | blame; obey | What allows the state to do to a criminal what nobody may do to anybody? | dispute | legal-punishment | Hart 1968; Duff 2001 |  |
+groups | Can a group act, and be guilty? | 3 | O-140; O-128 | action; blame | Can a company do wrong if nobody in it did? | dispute | collective-responsibility | Gilbert 1989; List 2011 |  |
+future | Future people and numbers | 3 | O-128; C-II3 | wellbeing; persons | Can you wrong somebody who would otherwise not exist? | dispute | nonidentity-problem | Parfit 1984; Kavka 1982 |  | set.order.*
+climate | Climate: science and duty | 3 | C-II6; M-24.233; O-128 | future; confirmation | Who has to pay for a warming that nobody alone has caused? | dispute | justice-climate | Gardiner 2011; Shue 1993 |  |
+animals | Animals | 2 | O-128; C-II3 | right-act | Whose pain counts? | dispute | moral-animal | Singer 1975; Regan 1985; Korsgaard 2018 |  |
+applied | Birth and death | 2 | O-128; M-24.06 | harm; wellbeing | Must one give one's body so that another can live? | dispute | abortion | Thomson 1971; Marquis 1989 |  |
+= Living together
+obey | Authority: why obey? | 1 | C-IA2; O-114 | duty | Do you owe the state obedience? | dispute | political-obligation | Simmons 1979; Raz 1986; Hart 1955 | 3207; 7370; 46333 |
+rights | Rights | 2 | O-103; O-114 | duty | Is a right more than a duty seen from the other side? | dispute | rights | Hohfeld 1919; Raz 1986; Thomson 1990 |  |
+justice | Justice and equality | 2 | O-114; O-103; C-IB7 | obey | Who should have what? | dispute | original-position | Rawls 1971; Nozick 1974; Cohen 2008 | 11224: chapter 5 | comb.cooperation.*
+markets | Property and the limits of markets | 2 | C-IB7; O-128 | justice | What should not be for sale? | dispute | markets | Satz 2010; Sandel 2012 | 7370: chapter 5 |
+liberty | Liberty | 1 | O-114; C-IA4; C-IB7 | obey | Is somebody free who is not hindered, but has a master? | dispute | liberty-positive-negative | Berlin 1969; Pettit 1997; MacCallum 1967 |  |
+democracy | Democracy | 2 | O-114; C-IB7 | justice | What, if anything, gives a majority the right to decide? | dispute | democracy | Christiano 1996; Estlund 2008 |  | comb.choices.*
+ideology | Marx, power, ideology | 3 | C-II10; O-114; O-140; M-24.635 | justice; social-science | Can one agree freely to what harms one? | dispute | critical-theory | Cohen 1978; Geuss 1981 | 61 |
+equality-kind | Which equality? Opportunity, resources, standing | 3 | O-114; C-IB7; C-IA2 | justice | If all have enough, is a difference still unjust? | dispute | egalitarianism | Anderson 1999; Frankfurt 1987; Parfit 1997 |  |
+feminism | Feminist philosophy | 2 | O-198; O-B2; C-II10; O-class (Mill) | justice | What does philosophy miss if half of mankind is left out? | reading | feminist-philosophy | Okin 1989; Haslanger 2012 | 27083; 3420 |
+race | Race, injustice and repair | 3 | C-II10; O-102 | social-kinds; justice | What is owed for a wrong that others did to others? | dispute | race | Appiah 1996; Mills 1997 |  |
+law | Philosophy of law | 2 | O-150; C-IB10; M-24.235 | obey | Is an unjust law a law? | dispute | legal-positivism | Hart 1961; Dworkin 1977; Raz 1979 |  |
+global | Justice beyond borders | 3 | C-II10; M-24.234 | justice | Does it matter morally where the border runs? | dispute | justice-global | Beitz 1979; Miller 2007; Pogge 2002 |  |
+speech-free | Toleration and free speech | 2 | C-IA4; M-24.150 | liberty; speech | Which words may be forbidden? | dispute | freedom-speech | Scanlon 1972; Langton 1993; Waldron 2012 |  |
+= Art and religion
+beauty | Taste and beauty | 2 | O-109; C-IB9 | perception | Can one be wrong about what is beautiful? | reading | aesthetic-judgment | Sibley 1959; Walton 1970 | 36120; 48433 |
+art | What art is, and what a work is | 2 | O-109; C-IB9; M-24.013 | universals | What makes something a work of art, and where is a symphony? | dispute | art-definition | Danto 1981; Dickie 1974; Goodman 1968 |  |
+pictures | Pictures, music, fiction | 3 | O-109; O-class (Aesthetics of Pictures) | art; perception | How can one see a face in paint? | dispute | depiction | Goodman 1968; Walton 1990; Hopkins 1998 | 20685 |
+god-exists | Arguments for God | 1 | O-General; O-107; M-24.05 | arguments | Can one prove that there is a God? | dispute | ontological-arguments | Plantinga 1974; Swinburne 2004 | 17611: part 1, question 2; 4583 | logic.modal.*
+evil | The problem of evil | 1 | O-General; O-107 | arguments | If God is good and almighty, why is there suffering? | dispute | evil | Mackie 1955; Plantinga 1974; Rowe 1979 | 4583: parts 10 and 11 |
+god-nature | What God would be like, and life after death | 2 | O-107 | god-exists; freewill | If God knows what you will do, can you do otherwise? | dispute | free-will-foreknowledge | Pike 1965; Zagzebski 1991 | 17611: part 1, question 14 | logic.modal.*
+faith | Miracles, experience, faith and reason | 2 | O-107 | testimony; god-exists | What would be evidence for a miracle? | dispute | miracles | Swinburne 1970; Alston 1991 | 9662: section 10; 621; 26659 | prob.finite.*
+= Ancient, medieval, Indian and Islamic philosophy
+presocratics | Before Socrates | 1 | O-Mods; C-IB4 | arguments | Can anything change? | reading | parmenides |  | 785: book 1, against Heraclitus, Empedocles and Anaxagoras |
+meno | Plato: Euthyphro and Meno | 1 | O-Mods; C-IA4 | arguments | How can one look for what one does not know? | reading | plato-ethics-shorter |  | 1642; 1643 | geo.*
+phaedo | Plato: Phaedo | 2 | C-IB4 | meno; mind-body | Is the soul like the tune of a lyre? | reading | ancient-soul | Bostock 1986 | 1658 |
+republic | Plato: Republic | 2 | O-115; O-130 | meno | Is it better to be just, even if nobody sees it? | reading | plato-ethics-politics | Annas 1981 | 1497 |
+theaetetus | Plato: Theaetetus and Sophist | 3 | O-137; O-class | meno; knowing | How is it possible to say what is not? | reading | plato-theaetetus | Burnyeat 1990 | 1726; 1735 | logic.descriptions.*
+nic-ethics | Aristotle: Nicomachean Ethics | 2 | O-116; O-132; C-IB4 | meno | What is a good life for a human being? | reading | aristotle-ethics | Irwin 1999 | 8438 |
+aristotle-nature | Aristotle on nature, life and mind | 3 | O-138; O-class | meno | What is a living thing, if not only its matter? | reading | aristotle-psychology |  |  |
+hellenistic | Ancient sceptics | 2 | O-139; O-class | doubt | Can one live without believing anything? | reading | skepticism-ancient | Burnyeat 1980; Frede 1987 | 14970 |
+stoics | Stoics and Epicureans on how to live | 2 | O-135; O-139 | nic-ethics | Is everything but virtue indifferent? | reading | stoicism | Long 1987; Inwood 1985 | 45109; 785; 29247 |
+aquinas | Aquinas | 2 | O-110; C-II5 | god-exists | What can reason reach without revelation? | reading | aquinas |  | 17611; 17897 |
+scotus-ockham | Duns Scotus, Ockham and universals | 3 | O-111; O-class; C-II5 | universals | What makes this one this one? | reading | medieval-haecceity |  |  |
+islamic | Philosophy in the Islamic world | 2 | O-lecture; C-II5 | god-exists | Must the world have begun? | reading | arabic-islamic-metaphysics |  | 65708; 58977 |
+jewish | Jewish philosophy in the Middle Ages | 3 | C-II5 | god-exists | Can one say anything true about God? | reading | maimonides |  | 73584 |
+chinese | Chinese philosophy | 2 | own | right-act; virtue | Is goodness grown or carved? | reading | ethics-chinese |  |  |
+indian | Indian philosophy | 2 | O-198; C-II1 | doubt; persons | What are the ways of coming to know, and who may be trusted to know? | reading | epistemology-india | Matilal 1986 | 16295 | logic.sentences.*
+= From Descartes to now
+descartes | Descartes | 1 | O-101; C-IA4 | doubt | What is left when one doubts everything? | reading | descartes-epistemology | Williams 1978 | 70091; 59 |
+spinoza | Spinoza | 2 | O-101 | descartes | Could anything have been otherwise? | reading | spinoza | Bennett 1984; Della Rocca 2008 | 3800 | logic.modal.*
+leibniz | Leibniz | 2 | O-101; C-IB5 | descartes | Must there be a reason for everything? | reading | leibniz | Adams 1994 | 17147 | logic.modal.*
+locke | Locke | 2 | O-101 | descartes | Is there anything in the mind that did not come in through the senses? | reading | locke | Ayers 1991 | 10615; 10616 |
+berkeley | Berkeley | 2 | O-101 | descartes; perception | Can one think of a tree that nobody thinks of? | reading | berkeley | Winkler 1989 | 4723; 4724 |
+hume | Hume | 2 | O-101; C-IB5 | descartes; induction | What is left of cause and self if one only trusts experience? | reading | hume | Garrett 1997 | 4705; 9662 |
+women-early | Early modern women philosophers | 2 | C-IB5 | descartes | Can matter think, and who was asked? | reading | margaret-cavendish |  | 53679 |
+modern-morals | Reason or feeling: ethics from Hobbes to Hume | 2 | C-IB3 | objective | Is it reason or feeling that tells right from wrong? | reading | hume-moral | Darwall 1995 | 4705: book 3; 3207 |
+kant | Kant: Critique of Pure Reason | 2 | O-112; C-II4 | hume; analytic | What must be true for experience to be possible? | reading | kant-transcendental-idealism | Strawson 1966; Allison 2004 | 4280; 52821 |
+hegel | Hegel, and Schopenhauer against him | 2 | O-113 | kant | Can one know something without knowing the whole? | reading | hegel | Pippin 1989 | 55108; 38427 |
+nietzsche | Nietzsche | 2 | O-113; O-class (Nietzsche) | objective | Where do our values come from? | reading | nietzsche | Nehamas 1985 | 4363; 52319 |
+phenomenology | Husserl and Heidegger | 2 | O-113 | kant | What is it like to be in a world, before all theory? | reading | phenomenology | Husserl 1900; Heidegger 1927 |  |
+existence | Sartre, Beauvoir, Merleau-Ponty | 2 | O-113 | phenomenology; freewill | Is there a self before one chooses? | reading | existentialism | Sartre 1943; Beauvoir 1947; Merleau-Ponty 1945 |  |
+early-analytic | Frege, Russell, Ramsey | 2 | C-IB2; O-MP | sense; foundations | What does one do when one analyses? | reading | ramsey | Russell 1905; Ramsey 1925 | 5827; 37090; 50141 | logic.descriptions.*
+tractatus | Wittgenstein: Tractatus | 2 | O-129; C-IB2 | early-analytic | Can one say what a sentence has in common with the world? | reading | wittgenstein | Anscombe 1959 | 5740 | logic.sentences.*
+investigations | Wittgenstein's later philosophy | 2 | O-129; C-II9 | convention; mind-body | Could there be a language that only one person can understand? | reading | private-language | Kripke 1982; Wittgenstein 1953 |  |
+vienna | The Vienna Circle and after | 2 | O-124; C-IA3 | early-analytic; analytic | Is what cannot be tested without meaning? | reading | vienna-circle | Carnap 1932; Ayer 1936; Quine 1951 |  |
+ordinary | Oxford after the war: Ryle, Austin, Anscombe, Strawson | 3 | C-II9; O-B3 | investigations; speech | Does philosophy need more than careful attention to what we say? | reading | austin-jl | Ryle 1949; Austin 1962; Anscombe 1957; Strawson 1950 |  |

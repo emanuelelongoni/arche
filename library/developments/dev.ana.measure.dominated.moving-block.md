@@ -109,7 +109,7 @@ On the left stands the full area under the ceiling. It is finite, and so is the 
 :::pause
 Where was it used that the area under $g$ is finite? And where would the proof break for the block that goes away?
 +++
-Only after the theorem of Fatou: where the integral on the right is split, and where $\int 2g\,d\mu$ is subtracted. With an infinite area one can do neither. For the block that goes away every roof has infinite area. The errors have the area $1$, so the inequality says $\infty \le \infty$, and nothing follows.
+Only after the theorem of Fatou: where the integral on the right is split, and where $\int 2g\,d\mu$ is subtracted. If $\int 2g\,d\mu$ is infinite, one cannot always split, for the error may have an infinite area too. And even if the error has a finite area, one cannot subtract $\infty$. For the block that goes away every roof has infinite area. The errors have the area $1$, so one may split, but the inequality says $\infty \le \infty$, and nothing follows.
 :::
 
 What happens on a set of size $0$ does not matter for an integral. So it is enough if the functions tend to a measurable function $f$ and stay under the roof [at almost every point][^almost], that is, except on a set of size $0$.
@@ -220,7 +220,7 @@ Let $x > 0$. The slope of the function under the integral is $e^{-x}\cos tx$. It
 :::
 
 :::write noroof proof | Without a roof
-Let the measurable functions $f_n \ge 0$ tend to $f$ at every point, and let $\int f_n\,d\mu$ tend to $\int f\,d\mu$, a finite number. Nobody gives you a roof. Show that nevertheless $\int|f_n - f|\,d\mu$ tends to $0$.
+Let the measurable functions $f_n \ge 0$ and the function $f$ have real values, let $f_n$ tend to $f$ at every point, and let $\int f_n\,d\mu$ tend to $\int f\,d\mu$, a finite number. Nobody gives you a roof. Show that nevertheless $\int|f_n - f|\,d\mu$ tends to $0$.
 +++ hint
 Look at $f_n + f - |f_n - f|$. Can it be negative?
 +++

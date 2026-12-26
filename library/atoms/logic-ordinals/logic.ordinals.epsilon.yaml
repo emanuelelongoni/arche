@@ -1,0 +1,24 @@
+id: logic.ordinals.epsilon
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: A number that is its own exponent
+gist: There is a first ordinal for which the notation in powers of omega explains nothing, and it is still countable.
+body: |-
+  Let $a_0=\omega$ and $a_{n+1}=\omega^{a_n}$, and let $\varepsilon_0$ be the least upper bound of $a_0,a_1,a_2,\ldots$
+
+  (a) $\omega^{\varepsilon_0}=\varepsilon_0$, and $\varepsilon_0$ is the least ordinal $\xi$ with $\omega^\xi=\xi$.
+
+  (b) If $\beta$ is finite or countable, so is $\omega^\beta$. The ordinal $\varepsilon_0$ is countable.
+
+  (c) If $0<\alpha<\varepsilon_0$, then all exponents in the normal form of $\alpha$ are smaller than $\alpha$.
+
+  So every ordinal below $\varepsilon_0$ can be written with finitely many signs $0$, $+$ and $\omega$: write its exponents in the same way, then their exponents, and so on. The normal form of $\varepsilon_0$ is $\varepsilon_0=\omega^{\varepsilon_0}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Every ordinal is a sum of powers of omega.

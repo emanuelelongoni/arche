@@ -30,10 +30,10 @@ piles:
       $1$ modulo $3$. The prime $17$ leaves the remainders $1$, $2$ and $3$. And $34 = 5^2 + 3^2 = 3 \cdot 3^2 + 7 \cdot
       1^2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneNewPrime.lean
-      declaration: Arche.Drills.Items.OneNewPrime.next_prime
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2/NextPrime.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.NextPrime.certificate
+      scope: "17 is the smallest qualifying prime. The ordered positive tuple (5,3,3,1) gives both representations of 34 and is unique."
 - name: how-many
   title: Does it fail?
   show: 2
@@ -59,10 +59,10 @@ piles:
       have $x^2 + y^2 + z^2 + w^2$ divisible by $4$. So all four are odd. But then $x^2 + y^2$ leaves the remainder $2$
       modulo $8$, and $3z^2 + 11w^2$ leaves the remainder $6$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneNewPrime.lean
-      declaration: Arche.Drills.Items.OneNewPrime.only_one_candidate
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2/Candidate.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.Candidate.certificate
+      scope: "Of the four listed fields only the 2-adic field has no nonzero solution. Uses primitive reduction modulo eight and direct existence at the other three places."
   - id: dev.nt.quadratic.hasse-minkowski.one-new-prime/which-are-solvable
     marks: {purpose: decide-solvability, capability: apply, about: [nt.quadratic.hasse-minkowski, nt.quadratic.local], needs: [],
       world: equations of degree two, load: 2, belief: With many unknowns there is always a solution.}
@@ -83,7 +83,7 @@ piles:
       = 7$. In the fifth, $3^2 = 3 + 6$. The second has only the solution zero in $\mathbb{Q}_2$, since modulo $8$ it says
       $x^2 + y^2 + z^2 + w^2 = 0$, and this forces all four to be even. In the third all coefficients have the same sign.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/OneNewPrime.lean
-      declaration: Arche.Drills.Items.OneNewPrime.which_are_solvable
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2/Solvable.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.Solvable.certificate
+      scope: "All five integer options. Nonzero witnesses for choices 1, 4 and 5, and impossibility for 2 by the 2-adic obstruction and 3 by positivity."

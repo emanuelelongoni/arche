@@ -145,7 +145,7 @@ From counting. A first element, a next one for each, and no way back: this descr
    - *Needs* [What is a negative number, and what is a fraction?](#numbers): Every ordered field contains the rational numbers.
    - *Helped by* [What are the natural numbers, if all we know is what comes next?](#numbers): There the same was shown for the natural numbers.
    - *Leads to* [What is missing between the fractions?](analysis.md#line-gaps): Two more things follow from the one line about least upper bounds. A rising sequence of real numbers with an upper bound converges, and closed intervals, each of which contains the next, have a common point. So both hold in all three books.
-   - *Leads to* [What is compactness, and what does it build?](#compactness): There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
+   - *Leads to* [If finitely many demands can always be met, can all of them be met at once?](#compactness): There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
    - *For the writer:* Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the picture is a square that is a little too small or a little too large. In the uniqueness proof a real number is known from the fractions below it. Square roots are needed at its end, to see that a map that respects sums and products also respects the order, since the positive numbers are the squares of the others. This is an idea that returns: what looks like an additional structure may be hidden in the calculation. Problem to use: `x.set.numbers.two-decimals`.
 
 <a id="sentences"></a>
@@ -195,7 +195,7 @@ A sentence is built from fixed symbols by fixed rules, and it says nothing until
    - *Needs* [What changes if "every" and "some" change places?](#sentences): The defining formulas use several quantifiers.
    - *Helped by* [When can a map be undone?](#maps): A symmetry is a bijection of the structure with itself.
    - *Leads to* [What does an isomorphism keep?](groups.md#homs): Isomorphic groups satisfy the same sentences. The theorem carries across without change.
-   - *Leads to* [What is compactness, and what does it build?](#compactness): The converse fails. There are structures with the same true sentences as the natural numbers that are not isomorphic to them.
+   - *Leads to* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The converse fails. There are structures with the same true sentences as the natural numbers that are not isomorphic to them.
    - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): A point that a symmetry moves cannot be singled out by a description. Shifts move every integer, so the order alone does not name a zero. Take a group with more than one element and remember only how it moves its own elements. Then no element can be singled out as the origin.
    - *For the writer:* Answer the telephone question with complex conjugation. The complex numbers may be used here as pairs of real numbers with the usual product. If the reader has not met them, take the ordered integers and ask for the number $0$. This is one of the ideas that return everywhere: the symmetries of a structure and what can be said in it determine each other as far as they can. In the false claim the counting argument is the one by which Cantor showed that there are more sets of numbers than numbers. The theorem on four squares is quoted.
 5. **What is a proof?** **Exists:** `dev.logic.sentences.rules.every-number-is-zero`. 1 atoms.
@@ -332,8 +332,8 @@ Because a list of sentences that does not contradict itself has a model, and the
    - *Needs* [Can a world be made out of words?](#truth): A list of sentences without a contradiction has a model.
    - *Needs* [What is a proof?](#sentences): Derivable sentences are true in every structure.
    - *Leads to* [How does one show that an equation does not follow?](algebra.md#laws): For equations one single algebra refutes all equations that do not follow, and the derivations need only replacing equals by equals.
-   - *Leads to* [What can a theory of arithmetic not prove about itself?](#one-argument): One can add more true axioms. As long as a machine can recognise them, some true sentence about numbers still has no derivation. Its denial is then true in some other world.
-   - *Leads to* [Why do injective polynomial maps hit everything?](#compactness): A theorem about the complex numbers is proved there with finite fields. For each number of variables and each degree it is one sentence, and this sentence is true in every algebraically closed field. So by completeness it can be derived from their axioms.
+   - *Leads to* [What can a theory of arithmetic not prove?](#one-argument): One can add more true axioms. As long as a machine can recognise them, some true sentence about numbers still has no derivation. Its denial is then true in some other world.
+   - *Leads to* [How can counting in finite sets prove something about the complex numbers?](#compactness): A theorem about the complex numbers is proved there with finite fields. For each number of variables and each degree it is one sentence, and this sentence is true in every algebraically closed field. So by completeness it can be derived from their axioms.
    - *For the writer:* The wrong turn is "it is true, and everything true has a proof". It stops at the word true. The rules have other models beside the numbers, and what the rules lack is induction. The proof that teaches most has four lines and turns "it has no proof" into "its denial causes no contradiction". The picture has two columns, sentences with a derivation and sentences with a counterexample. Soundness says that no sentence stands in both, and completeness that each stands in one. Close with x.logic.truth.root-of-two.
 4. **Can a few axioms answer every question?** 2 atoms.
    - *Answer:* Sometimes. If the axioms have no finite model and all their countable models are isomorphic, every sentence or its negation can be derived. This is so for dense orders without ends. So the rational and the real numbers agree on every sentence about their order.
@@ -349,7 +349,7 @@ Because a list of sentences that does not contradict itself has a model, and the
    - *Helped by* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): What it means that the line has no gaps.
    - *Leads to* [If every truth has a proof, can a machine find out what is true?](#truth): If each question has an answer, can it be found by searching?
    - *Leads to* [How does one go back and forth?](#categorical): Cantor's theorem is proved there in the way that works for many other structures.
-   - *Leads to* [How large can models be?](#compactness): Infinite models can be made larger, and uncountable ones smaller, without changing what is true in them. So for axioms without finite models one uncountable size with only one model can do the same work.
+   - *Leads to* [Can sentences tell the size of a world?](#compactness): Infinite models can be made larger, and uncountable ones smaller, without changing what is true in them. So for axioms without finite models one uncountable size with only one model can do the same work.
    - *For the writer:* The wrong turn is the sentence "every non-empty set with an upper bound has a least one". It stops at "every set", since the sentences here speak of elements only. The proof that teaches most says that an open question would give two worlds, and they are the same world. The picture shows two roads from the axioms, one to a world with the sentence and one to a world without it, and an isomorphism between their ends. Close with x.logic.truth.dense-ends.
 5. **If every truth has a proof, can a machine find out what is true?** *(bridge)* 1 atoms.
    - *Answer:* If it can recognise the axioms, it finds each proof by listing all of them. If there is none, the search may go on for ever, and a search through all finite structures need not help, since there may be only infinite counterexamples. If such axioms decide everything, a search always ends. It also ends for sentences without the equality sign that speak only of properties of single things.
@@ -362,7 +362,7 @@ Because a list of sentences that does not contradict itself has a model, and the
    - *Needs* [Can a world be made out of words?](#truth): The land in which everybody has somebody taller.
    - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences. The closing problem uses the proof.
    - *Needs* [What can be built from adding and subtracting one?](computation.md#little-machine): What a program can compute.
-   - *Leads to* [What does a program not know about programs?](#one-argument): That these two machines fail does not show that every machine fails. There one meets a question that no program always answers, namely whether a program stops.
+   - *Leads to* [Can a machine find out whether a conclusion follows?](#one-argument): That these two machines fail does not show that every machine fails. There this is proved, by a translation from a question about words that no program answers for all words.
    - *Leads to* [What does a proof checker check?](#proofs-programs): A machine can check a proof line by line. Finding one is another matter.
    - Joins: [How little must a machine be able to do in order to compute everything?](computation.md#little-machine)
    - *For the writer:* Say how a machine goes through all finite structures. For finitely many symbols there are only finitely many structures on the set {1, …, n}, and every structure with n elements is isomorphic to one of them. Say also in one line each what it means that a program lists a set and that it decides one. Programs work on words here, which can be numbered. The wrong turn is "either there is a proof or there is a counterexample, so one of the machines will stop". The first half is the completeness theorem. The second machine sees finite structures only, and the land of the second page has no finite likeness. The proof that teaches most is the double search, which ends though nobody knows when. The picture shows the sentences as a field. Two regions grow from its sides as the machines run, and a strip between them is never reached. Say that this page does not show that no machine can do better. Close with x.logic.truth.one-place.
@@ -371,20 +371,121 @@ Because a list of sentences that does not contradict itself has a model, and the
 
 ### What does the finiteness of proofs force on infinite structures?
 
-1. **What is compactness, and what does it build?** 3 atoms.
-   - *Needs, traced:* [Is the compactness of logic the compactness of spaces?](#compactness) · [How does an ultraproduct prove it again?](#compactness)
-2. **How does an ultraproduct prove it again?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](#choice) · [Is the compactness of logic the compactness of spaces?](#compactness)
-3. **How large can models be?** 1 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
-4. **Why do injective polynomial maps hit everything?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [In how many forms does choice appear?](#choice) · [What is compactness, and what does it build?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
+Demands that never clash in finite number do not clash at all, because a clash would have a proof, and a proof is finite. So there are structures that nobody had asked for, with numbers beyond all numbers. For the same reason there are things that no list of sentences can say. One can let infinitely many structures vote on what is true, and then the complex numbers turn out to be the result of a vote among fields in which one can count.
+
+*What belongs here.* A reading belongs if a structure is found, or excluded, because every finite part of a list of sentences has a model, or because a structure can be replaced by a smaller or larger one with the same true sentences. That a consistent list has a model is proved before, in *truth*. What many elements at once can look like, and which theories have one model of a given size, comes in *categorical*. How one calculates with infinitely small numbers belongs to *nonstandard*.
+
+1. **If finitely many demands can always be met, can all of them be met at once?** 4 atoms.
+   - *Answer:* Yes, if the demands are sentences and one does not insist on a particular structure. A contradiction would be a proof, and a proof uses only finitely many of the demands. So there is a structure in which every true sentence about the natural numbers is still true, and in which some number is larger than 1, 2, 3 and so on.
+   - *Opening:* Is there a number greater than 0 that is divisible by 1, 2, 3 and so on up to 10? Yes, for example 2520. Up to 100 there is one too, and up to every bound. Is there one for all? Not among the numbers we know, since n is not divisible by n + 1. But suppose somebody claims to live in another world of numbers, in which every sentence that is true for ours is true too, and to have one there. By which sentence could you refute them?
+   - *Afterwards the reader can* write demands on an unknown element as sentences with a new constant
+   - *Afterwards the reader can* prove that a finite part of a list has a model, and conclude for the whole list
+   - *Afterwards the reader can* replace "infinitely many numbers" by "one new number", and back
+   - *Needs* [Can a world be made out of words?](#truth): A list of sentences of a countable language without a contradiction has a finite or countable model.
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): What is true in all models of such a list has a derivation from it.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): What a formula can say about the elements of a structure.
+   - *Needs* [Has a square more points than its side?](#sizes): There are as many sets of natural numbers as real numbers. The closing problem uses it.
+   - *Needs* [Are two copies of an infinite set more than one?](#sizes): An infinite set is as large as its square. The closing problem uses it.
+   - *Helped by* [What can a proof by induction use?](#numbers): Every nonempty set of natural numbers has a least element. The wrong turn uses it.
+   - *Leads to* [What can not be said, even with infinitely many sentences?](#compactness): Larger relatives appear although nobody wants them. What can then not be said at all?
+   - *Leads to* [When can a group be ordered so that multiplying respects the order?](#compactness): Here the structure is new. When can one read an answer about the old one out of it?
+   - *Leads to* [How does one calculate with them?](#nonstandard): The same step with the real numbers gives numbers that are larger than 0 and smaller than every fraction 1/n.
+   - *Leads to* [How does one go back and forth?](#categorical): The countable worlds beyond the numbers all look the same if one sees only their order.
+   - *For the writer:* The wrong turn goes down from the new number, c, c - 1, c - 2 and so on, and says that a nonempty set of numbers without a least element is impossible. It is impossible for sets that a formula describes. So no formula describes the old numbers, and this is part (b) of logic.models.nonstandard. The proof that teaches most is the one for "infinitely many", since the reader carries a sentence there and back. The picture is a ray, then a fog, then lines without ends, with an arrow that goes down for ever and never reaches the ray. The proofs of the older atom quote the theorem for languages of any size. Here logic.compact.countable is enough, and it gives the countable model in one step. Say once that "model" and "structure in which the list is true" mean the same. Close with x.logic.compact.which-primes, which the opening prepares.
+2. **What can not be said, even with infinitely many sentences?** 1 atoms.
+   - *Answer:* That a set is finite, that a graph is connected, that a group is simple. In each case larger and larger examples would have a common relative in which the property is lost. If a property and its opposite can both be said by lists, then one sentence says it.
+   - *Opening:* "There are at least 1000 things" is one sentence, though a long one, with 1000 variables. "There are infinitely many things" is a list of such sentences. Now find a list of sentences that is true exactly if there are only finitely many things. The list may be infinite. Take five minutes.
+   - *Afterwards the reader can* prove that no list of sentences describes a given property
+   - *Afterwards the reader can* decide whether one sentence, a list, or a list for the opposite describes a property
+   - *Afterwards the reader can* find the sentence that two lists for a property and its opposite make possible
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The compactness theorem for countable languages, with new constants.
+   - *Needs* [When can one get from every point to every other?](combinatorics.md#graph-means): Paths in graphs, and what it means that a graph is connected.
+   - *Needs* [What can be made of a single permutation if one may rename the points?](groups.md#alternating): The even permutations of at least five things form a simple group. In these groups one sees how "simple" escapes every list.
+   - *Leads to* [Can infinitely many structures vote on what is true?](#compactness): Is there a way to a new structure that does not go through proofs?
+   - *Leads to* [Can sentences tell the size of a world?](#compactness): Finite sizes can be told apart. What about the infinite ones?
+   - *Leads to* [Is the compactness of logic the compactness of a space?](#compactness): Two lists, one for a property and one for its opposite, give one sentence. There one sees this as a picture.
+   - *Leads to* [Which properties of finite graphs have a probability of zero or one?](#definable): What sentences say about large finite graphs.
+   - *For the writer:* The wrong turn is to deny the list for "infinite". The denial is an "or" with infinitely many parts, and that is neither a sentence nor a list. The proof that teaches most is the one for logic.compact.one-sentence. It turns a contradiction into a sentence. For uncountable languages it uses the theorem of the next page. Then show the simple groups, where the number of factors grows and the reader sees what gets lost. The picture is a row of longer and longer paths with marked ends, and below it a graph in two pieces. x.logic.models.connected is the exercise in the middle, and x.logic.compact.four-kinds closes the page. Say there in one line what the characteristic of a field is.
+3. **Can infinitely many structures vote on what is true?** 3 atoms.
+   - *Answer:* Yes, if the winning sets of voters form an ultrafilter. If the rules for "and" and "not" are to hold for every set of voters, they force this. Then the result of the vote is a structure, and a sentence is true in it exactly if a winning set of voters calls it true. The compactness theorem follows, for languages of any size and without a word about derivations.
+   - *Opening:* Three fields vote, the integers modulo 5, 7 and 17. Is -1 a square? Yes, no, yes. Is 2 a square? No, yes, yes. Both motions are carried by two votes to one. Now the motion "both are squares". No, no, yes. It is rejected. A sentence is to win if the set of the voters who call it true is a winning set. What is wrong with majorities, and is there a way of voting for which this never happens?
+   - *Afterwards the reader can* derive the rules for winning sets from the rules for "and" and "not"
+   - *Afterwards the reader can* tell which sentences every vote of the fields with p elements decides in the same way, if no finite set wins
+   - *Afterwards the reader can* choose a vote that decides another sentence as one wishes
+   - *Afterwards the reader can* prove the compactness theorem with the finite parts of a list as voters
+   - *Needs* [What if a filter decides about every set?](topology.md#convergence): Ultrafilters, and that there are some that contain given sets.
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): The compactness theorem for countable languages.
+   - *Needs* [Which remainders are squares?](numbers.md#reciprocity): When -1 is a square modulo a prime.
+   - *Needs* [Do the primes that end in 7 ever stop?](numbers.md#primes-first): Infinitely many primes leave a given remainder, if it has no common divisor with the modulus.
+   - *Leads to* [How can counting in finite sets prove something about the complex numbers?](#compactness): Which well-known field is the result of such a vote?
+   - *Leads to* [How does one calculate with them?](#nonstandard): If the voters are numbered by the natural numbers, all are the field of the real numbers, and no finite set wins, the result contains numbers beyond all real ones.
+   - *Leads to* [Can votes be added up fairly?](combinatorics.md#together-c): Between at least three alternatives let a rule turn the rankings of the voters into one ranking, respect unanimous wishes, and compare two alternatives without looking at the others. Then the groups that get their way satisfy the rules of this page. So with finitely many voters there is a dictator.
+   - *For the writer:* The wrong turn after the majority is to demand that all agree. Then the result is a product of rings, in which (1,0,0) times (0,1,0) is 0, and "not" fails. The proof that teaches most is the step "there is" for logic.models.los. Each voter names a witness of its own, and the family of these is one element. The picture is a table with the primes above, the sentences at the side and one more column with the result. Say in one line what the characteristic of a field is. Let the reader find the dictator before the word ultrafilter falls. That every class modulo p is a sum of two squares, and that the nonzero classes form a cyclic group, are quoted in one line each, and so is Dirichlet's theorem on primes. Close with x.logic.compact.roots-of-unity.
+4. **When can a group be ordered so that multiplying respects the order?** *(bridge)* 3 atoms.
+   - *Answer:* When for any finitely many elements other than 1 one can call one of each pair g and 1/g positive, so that no product of positive ones and their conjugates is 1. So the question is decided by finite pieces. This works because each element has only two possibilities. If an element had infinitely many, all finite pieces could be good and the whole bad.
+   - *Opening:* The integers are ordered, and adding the same number on both sides changes nothing in "less than". Now take two moves of an endless sheet of paper. The move b is one step to the right. The move a exchanges left and right and then goes one step up. Repeat them and combine them as you like. No combined move ever brings everything back, however often it is repeated, unless it does nothing at all. Which moves would you call positive?
+   - *Afterwards the reader can* recognise, by finitely many values and by conditions on finitely many places, that a question reduces to finite pieces
+   - *Afterwards the reader can* show that a group can be ordered by looking at finitely many elements at a time
+   - *Afterwards the reader can* find in a group the reason why it has no order
+   - *Needs* [Can infinitely many structures vote on what is true?](#compactness): The compactness theorem for languages of any size.
+   - *Needs* [If finitely many demands can always be met, can all of them be met at once?](#compactness): How one uses new constants.
+   - *Needs* [What do adding, shuffling and turning have in common?](groups.md#group-laws): What a group is.
+   - *Needs* [Can every order be made from rankings, and how many does it take?](#order-laws): Total orders.
+   - *Helped by* [If any finitely many wishes can be granted, can all?](topology.md#compact): The same theorem on finite choices, there as a theorem on a compact space of attempts.
+   - *Leads to* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c): Infinitely many people find different partners as soon as any finitely many of them do, if each of them has only finitely many candidates.
+   - Joins: [What do the laws of a group already force?](groups.md#group-laws)
+   - *For the writer:* The wrong turn is to order a part first, looking only at products and conjugates inside the part, and then to go on. In commutative groups without elements of finite order this works, and the reader should try it there first. In the triples of logic.compact.false-extend an element outside the part takes a positive element to a negative one. So the test must allow conjugates by all elements of the group, and one asks for all signs at once. Define conjugates and finite order in the margin. The proof that teaches most is the last step for logic.compact.signs, where the wish "no product is 1" turns out to contain all laws of an order. The picture is the sheet, with an arrow b that the move a turns round. Close with x.logic.compact.commuting-powers.
+5. **Can sentences tell the size of a world?** 3 atoms.
+   - *Answer:* For a countable language they can tell each finite size, and none of the infinite ones. Every infinite structure for a countable language has a countable part that agrees with it on all sentences, and larger relatives of every size. So no list describes the real numbers. If a list in a countable language has models but no finite one, and all its models of one uncountable size are isomorphic, then it decides every sentence.
+   - *Opening:* There is a list of real numbers such that the numbers in the list satisfy exactly the same sentences about adding, multiplying and comparing as all real numbers do. But the real numbers fit on no list. Which sentence about numbers says so?
+   - *Afterwards the reader can* build a countable part that agrees with the whole, round after round
+   - *Afterwards the reader can* tell a part that is only isomorphic to the whole from one that agrees with it on its elements
+   - *Afterwards the reader can* prove with one uncountable size that a list of axioms decides every sentence
+   - *Needs* [Can infinitely many structures vote on what is true?](#compactness): The compactness theorem for languages of any size.
+   - *Needs* [Can a few axioms answer every question?](#truth): If all countable models are isomorphic and there is no finite one, every sentence is decided.
+   - *Needs* [What can not be said, even with infinitely many sentences?](#compactness): What a simple group is, and that no list of sentences describes these groups.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences.
+   - *Needs* [What fits into a list?](#sizes): Finite sequences from a list can be listed.
+   - *Needs* [Are two copies of an infinite set more than one?](#sizes): An infinite set is as large as its square.
+   - *Needs* [Why is there always a basis?](linear.md#basis): Every vector space has a basis.
+   - *Helped by* [Which closures come from operations?](algebra.md#two-orders): Closing a set under operations.
+   - *Leads to* [When does one uncountable size decide all the others?](#categorical): If all models of one uncountable size are the same, is this so for the other uncountable sizes?
+   - *Leads to* [How can counting in finite sets prove something about the complex numbers?](#compactness): The complex numbers are known, as a field, by their size and by what sentences say.
+   - *For the writer:* The answer to the opening is that "uncountable" speaks of maps from the numbers to the real numbers, and the sentences here speak of numbers only. The wrong turn is to close the part once. New elements bring new questions, so countably many rounds are needed. The proof that teaches most is part (a) of logic.models.lowenheim-skolem, where "there is" is treated like an operation. The simple groups follow as a surprise, since an earlier page showed that no list says "simple". In the proof of logic.models.vaught leave out the example with graphs. The picture is a thread through the line that gets denser with each round. Close with x.logic.compact.rationals-and-reals.
+6. **How can counting in finite sets prove something about the complex numbers?** *(bridge)* 2 atoms.
+   - *Answer:* The complex numbers are the result of a vote among fields in which every finite set of elements lies in a finite field. A sentence that holds in almost all of these holds for the complex numbers too. A map of a finite set to itself that never takes a value twice takes every value. So the same is true for polynomial maps from complex space to itself.
+   - *Opening:* On the rational numbers x³ never takes a value twice, and it misses 2. On the real numbers it misses nothing. Now take ten polynomials in ten complex unknowns, and let somebody guarantee that different points go to different points. A point is a list of ten complex numbers. Can a point be missed? Guess first. The proof solves no equation. It counts, although there is nothing finite in sight.
+   - *Afterwards the reader can* write a claim about all polynomials of bounded degree as one sentence
+   - *Afterwards the reader can* prove it in a field that is a union of finite fields by counting
+   - *Afterwards the reader can* name a sentence that shows that the rational numbers are not the result of such a vote
+   - *Needs* [Can infinitely many structures vote on what is true?](#compactness): A sentence is true in the result exactly if a winning set of voters calls it true.
+   - *Needs* [What do all algebraically closed fields have in common?](fields.md#transcendence): An algebraically closed field of characteristic 0 with the size of the line is the field of the complex numbers.
+   - *Needs* [Is there a field where nothing is missing?](fields.md#adjoin): Every field has an algebraic closure.
+   - *Needs* [Which finite field lies in which?](fields.md#finite-fields): Finitely many algebraic elements over the field with p elements lie in a finite field.
+   - *Needs* [Has a square more points than its side?](#sizes): There are as many sequences of zeros and ones, and as many sequences of natural numbers, as real numbers.
+   - *Needs* [How are two injections turned into a bijection?](#sizes): Two injective maps, one each way, give a bijection.
+   - *Needs* [What fits into a list?](#sizes): The polynomials over a finite field can be listed.
+   - *Leads to* [Is the compactness of logic the compactness of a space?](#compactness): In which sense do the primes tend to characteristic 0?
+   - *Leads to* [Why are maximal ideals points?](rings.md#nullstellensatz): Equations without a common solution have a certificate for this. Another proof of the theorem of this page reduces such certificates to finite fields.
    - Joins: [How many free parameters does a field have?](fields.md#transcendence)
-5. **Which properties of a group are decided by its finitely generated subgroups, and which cannot be said in sentences?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What are the modules over a principal ideal domain?](rings.md#pid-modules)
-   - Joins: [What do the laws of a group already force?](groups.md#group-laws) · [Why does everything that is true in every structure have a proof?](#truth)
-6. **Is the compactness of logic the compactness of spaces?** *(bridge)* 8 atoms.
-   - Joins: [What does compactness let one do?](topology.md#compact) · [What is left of distance when only the open sets are kept?](topology.md#opens) · [How much disorder is possible?](combinatorics.md#ramsey) · [When can everyone be matched?](combinatorics.md#matching-c) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
+   - *For the writer:* The first wrong turn is to look for a finite set of complex numbers that the map takes to itself. The map z + 1 has none except the empty one. The second is to let the fields with p elements vote. There the claim wins, but "some quadratic polynomial has no root" wins too, so the result is not the field of the complex numbers. This is why each voter is a union of finite fields. Write the claim first for ax + b, then for all n and d. In the last step of logic.models.ax.proof use the vote, part (b) of logic.compact.complex-vote. A map in two unknowns to look at is (x, y + x²). The proof that teaches most has three moves, a finite set, a union, a vote. The picture is a tower of finite fields for each prime, side by side, and the complex plane as the result, without its distances. Say that the isomorphism is found with the axiom of choice and knows nothing of distances. For the rational numbers the method fails, since the claim for one unknown and degree 3 is true in every voter and false for them. Close with x.logic.compact.involution, in which only the counting changes.
+7. **Is the compactness of logic the compactness of a space?** *(bridge)* 1 atoms.
+   - *Answer:* Yes, word for word. A point is what is true in a structure, so structures with the same true sentences are one point. Lists of sentences are the closed sets, single sentences are the sets that are open and closed, and the theorem says that the space is compact. That a product of finite spaces is compact is not enough by itself, since a row of answers may respect "and" and "not" and still belong to no structure.
+   - *Opening:* Take a language with no signs except "equal". What can its sentences tell apart? Only the sizes 1, 2, 3 and so on, and "infinite". Draw a point for each. Where does the last point lie? Every sentence that is true for infinite sets is true for all finite sets that are large enough.
+   - *Afterwards the reader can* translate "follows from", "one sentence" and "a list" into inclusions, open sets and closed sets
+   - *Afterwards the reader can* draw this space for a simple language
+   - *Afterwards the reader can* say which kind of compactness an argument uses
+   - *Needs* [Is there one margin for all points?](topology.md#compact): The definition of a compact space.
+   - *Needs* [What does it cost that every product of compact spaces is compact?](topology.md#compact): Products of compact spaces are compact.
+   - *Needs* [Can infinitely many structures vote on what is true?](#compactness): The compactness theorem for languages of any size.
+   - *Needs* [What can not be said, even with infinitely many sentences?](#compactness): If a list describes a property and another list describes its opposite, one sentence describes it.
+   - *Needs* [Can a few axioms answer every question?](#truth): All infinite sets agree on every sentence that uses only the equality sign.
+   - *Needs* [What do all algebraically closed fields have in common?](fields.md#transcendence): Two algebraically closed fields with the same characteristic have the same true sentences.
+   - *Leads to* [What is a type?](#categorical): With formulas about several elements instead of sentences one gets a space for each number of elements.
+   - *Leads to* [Which primes touch a given set of primes?](rings.md#spectrum): The points 0, 2, 3, 5 and so on are also the prime ideals of the integers, with fewer open sets.
+   - *Leads to* [Which lattices come from Boolean spaces?](algebra.md#lattices): Every Boolean algebra has such a space of points.
+   - Joins: [What does compactness let one do?](topology.md#compact)
+   - *For the writer:* The wrong turn is "every row that respects 'and' and 'not' is a point, so the theorem on products is the whole proof". The row that denies every sentence that begins with a quantifier refutes the first half. One needs more, for instance names for everything that is said to exist. The proof that teaches most is part (a), because it is a translation and nothing more. The picture shows 1, 2, 3 and so on running into the point "infinite", and below it 2, 3, 5, 7 and so on running into 0. Close with x.logic.compact.which-sizes.
 
 <a id="categorical"></a>
 
@@ -392,22 +493,22 @@ Because a list of sentences that does not contradict itself has a model, and the
 
 1. **How does one go back and forth?** 5 atoms.
 2. **What is a type?** 4 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [What is compactness, and what does it build?](#compactness) · [Which lattices come from Boolean spaces?](algebra.md#lattices)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [Which lattices come from Boolean spaces?](algebra.md#lattices)
 3. **Which theories have one countable model?** 2 atoms.
-   - *Needs, traced:* [What is a type?](#categorical) · [How large can models be?](#compactness)
+   - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What happens in infinite sets?](combinatorics.md#ramsey)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [What happens in infinite sets?](combinatorics.md#ramsey)
 5. **When does one uncountable size decide all the others?** 2 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [What fits into a list?](#sizes)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [What fits into a list?](#sizes)
 
 <a id="definable"></a>
 
 ### What can be defined once the language is fixed?
 
 1. **Which properties of finite graphs have a probability of zero or one?** 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Can a few axioms answer every question?](#truth)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Can a few axioms answer every question?](#truth)
 2. **What can a theory define without saying so?** 2 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [Can every detour be removed?](#cut)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [Can every detour be removed?](#cut)
 3. **What can be defined with addition, multiplication and order?** 4 atoms.
    - *Needs, traced:* [What prevents an order?](fields.md#ordered) · [Which statements about real numbers can be decided?](#real-algebra)
 
@@ -437,7 +538,7 @@ Because a list of sentences that does not contradict itself has a model, and the
 ### What would infinitesimals be?
 
 1. **How does one calculate with them?** 3 atoms.
-   - *Needs, traced:* [How does an ultraproduct prove it again?](#compactness)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
 2. **How does counting give measure?** 2 atoms.
    - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
 
@@ -450,7 +551,7 @@ Proofs as objects.
 ### What does a proof contain besides its theorem?
 
 1. **Can every detour be removed?** 3 atoms.
-   - *Needs, traced:* [What is compactness, and what does it build?](#compactness)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
 2. **What does an intuitionistic proof give?** 4 atoms.
 
 <a id="proofs-programs"></a>
@@ -459,7 +560,7 @@ Proofs as objects.
 
 1. **What does a term compute?** 4 atoms.
 2. **When must a computation end?** 4 atoms.
-   - *Needs, traced:* [Can a program use its own number?](#one-argument) · [What does a term compute?](#proofs-programs)
+   - *Needs, traced:* [Can one see from its growth that a function is missing from a list?](#one-argument) · [What does a term compute?](#proofs-programs)
 3. **What does a proof checker check?** 3 atoms.
 
 <a id="strength"></a>
@@ -477,11 +578,117 @@ Programs, and the sets out of their reach.
 
 ### What one argument do Cantor, Russell, Gödel and Turing share?
 
-1. **What does a program not know about programs?** 5 atoms.
-2. **Can a program use its own number?** 4 atoms.
-   - *Needs, traced:* [What does a program not know about programs?](#one-argument)
-3. **What can a theory of arithmetic not prove about itself?** 6 atoms.
-   - *Needs, traced:* [What does a program not know about programs?](#one-argument)
+They let a table meet its own diagonal, after every entry of the diagonal has been changed by a rule. If the changed diagonal is a row, the rule leaves the entry at the crossing as it is. So if the rule leaves nothing as it is, the changed diagonal is missing from the table. And if one can show that it is a row, one gets an entry that the rule does not change. For programs and for sentences this is one that speaks of itself. The line is short. The work is to find out which of the two cases one is in.
+
+*What belongs here.* A reading belongs if its main step is a table that meets its own diagonal, or a program or a sentence that is applied to itself, or if it follows at once from such a step. One bridge is an exception. It carries the diagonal by a translation from words to sentences, because it answers a question that *truth* leaves open. That no program decides whether programs stop, and how this spreads by translation, is told before, in *no-procedure*. Which categories carry the argument belongs to *functions-objects*, and the laws of the word "provable" on their own belong to *modal*.
+
+1. **When is something missing from every table?** 2 atoms.
+   - *Answer:* Go down the diagonal and change every entry by a rule. If the result is a row, then the entry at the crossing is one that the rule leaves as it is. So a rule that changes every entry gives something that is no row. This one line is the core of theorems of Cantor, Russell and Turing. Nothing is used about the length of the table.
+   - *Opening:* Write a square table of digits, five by five. One of the rows must be made from the diagonal. Under each column put the last digit of 2x + 3, where x is the digit of the diagonal in that column. When you have managed it, tell me nothing but that. I name the digit where this row crosses the diagonal. It is 7, for everybody. Now try the same with 9 − x.
+   - *Afterwards the reader can* find the table, the rule and the crossing in a diagonal argument
+   - *Afterwards the reader can* say why a changed diagonal is a row, or why it cannot be one
+   - *Afterwards the reader can* find the place where a false diagonal argument breaks
+   - *Needs* [What is always larger?](#sizes): Cantor's theorem, that no set matches its set of subsets.
+   - *Needs* [Can one know in advance whether a program will stop?](computation.md#no-procedure): The halting problem.
+   - *Leads to* [What does a program not know about programs?](#one-argument): Something is missing here, and nobody says what it is good for. For programs one can compute what is missing.
+   - *Leads to* [Can a program use its own number?](#one-argument): What if the changed diagonal is a row after all?
+   - *Leads to* [Why does one diagonal argument prove so much?](categories.md#functions-objects): The same argument with arrows, and the places in mathematics where it can be used.
+   - *Leads to* [Which collections are too large to be sets?](categories.md#size): Russell's argument shows that some descriptions do not give a set.
+   - *For the writer:* Two wrong turns. The first is that the changed diagonal is always missing. It breaks at the digit 7. The second is that a digit that does not change is enough to find the row. The refuted claim has a table with only zeros and a rule that keeps only the 2. The proof that teaches most is the first step of cat.transpose.diagonal-scheme.proof, where a single entry is used. Put Cantor, Russell and Turing side by side with table, rule and reason, from logic.self.five-names, and keep the last two names of that atom for the later pages. Introduce Russell before his name is used: he asked in 1901 for the set of all sets that are not elements of themselves. Of cat.size.russell only the first two parts are needed. The picture is the square with the diagonal in one colour, a row in another one, and the cell that has both. Close with x.logic.self.digits, whose last part is a famous proof that seems to prove too much. Its first two parts can be done by trying all ten digits, and the calculation with common divisors comes afterwards.
+2. **What does a program not know about programs?** 2 atoms.
+   - *Answer:* From every program that says "this one never stops" and is never wrong one can compute a program that never stops on its own number, and about which it does not say so. One can teach it this one answer, and then one computes the next one. Whether such a tester is honest is itself something that waiting cannot confirm in every case.
+   - *Opening:* You buy a tester. It is a program itself. Give it the number of a program, and it answers "never stops", or it says something else, or nothing. Here "never stops" means that the program does not stop if it is given its own number. The seller guarantees that "never stops" is always true. Without trying it out you send back one number and write that this program never stops, and that the tester does not say so. How can you know something about programs that the tester does not?
+   - *Afterwards the reader can* describe the blind spot of a given tester as a program
+   - *Afterwards the reader can* repair the tester once, and say why repairs do not come to an end
+   - *Afterwards the reader can* say what is assumed when somebody claims to know more than a machine
+   - *Needs* [When is something missing from every table?](#one-argument): The diagonal argument with its table and its rule.
+   - *Needs* [How can one machine do the work of all machines?](computation.md#no-procedure): The list of all programs, and inputs built into programs.
+   - *Needs* [What can one find out by waiting?](computation.md#no-procedure): What a program can list. The complement of the set of programs that stop on their own number cannot be listed.
+   - *Needs* [Can one read off from a program what it does?](computation.md#no-procedure): Rice's theorem, for the closing problem.
+   - *Leads to* [What can a theory of arithmetic not prove?](#one-argument): A theory is a tester too. A proof that a program never stops is its answer.
+   - *Leads to* [Is there a question for which waiting confirms neither answer?](computation.md#no-procedure): Scanners that find every harmful program and call no safe one harmful, and why none of them recognises all safe ones.
+   - *Leads to* [What does an oracle add?](#degrees): What if the tester may ask somebody who knows which programs stop?
+   - *For the writer:* The wrong turn is to add the missing answer and to think that the tester is now complete. The repaired tester is honest again and has a new blind spot. Then comes a more tempting one, that we are cleverer than every machine. We know the answer only because we were told that the tester is honest. The proof that teaches most is the second step of logic.self.blind-spot.proof. It is Gödel's proof before any arithmetic. The next page changes the names and adds one step, because a theory is not known to be honest. If the program did stop, arithmetic would prove that it does, and the theory would contradict itself. Compare with logic.diagonal.halting, where the tester has to answer always. The picture is a field of all programs. The programs that never stop on their own number are shaded, the tester lights up a part of the shaded region, and one marked point outside the light can always be computed. Close with x.logic.self.honest-testers.
+3. **What can a theory of arithmetic not prove?** 4 atoms.
+   - *Answer:* Some true sentence of the form "at every time". The theory proves it for time 0, for time 1 and for each single time, and it does not prove the whole. This holds for every theory without contradiction that contains arithmetic and whose theorems a program can list. So new axioms do not end it. In every such theory some question stays open.
+   - *Opening:* A sentence says of a certain program that it is still running at time 0, at time 1, at time 2 and so on for ever. Arithmetic proves that it is running at time 0. It proves this for time 1, for time 2, and for every single time you name. The sentence is true. And arithmetic does not prove it. The program can be written down. What does it do?
+   - *Afterwards the reader can* describe the program that waits for a proof about itself
+   - *Afterwards the reader can* say for each conclusion which assumptions about the theory it uses
+   - *Afterwards the reader can* explain why the completeness theorem and the incompleteness theorem agree
+   - *Needs* [What does a program not know about programs?](#one-argument): The blind spot of an honest tester.
+   - *Needs* [What can one find out by waiting?](computation.md#no-procedure): What a program can list is the domain of a computable partial function.
+   - *Needs* [Can a program that sometimes gives no answer be completed?](computation.md#no-procedure): The programs with the answer 0 and those with the answer 1 cannot be separated.
+   - *Needs* [If every truth has a proof, can a machine find out what is true?](#truth): A program that can list the axioms can list all that follows from them.
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): What is true in all models of a theory has a proof.
+   - *Needs* [What can a language say about the elements of a structure?](#sentences): Isomorphic structures have the same true sentences, for the closing problem.
+   - *Needs* [Can a world be made out of words?](#truth): A theory without a contradiction has a model.
+   - *Leads to* [Can a theory prove that it makes no mistake?](#one-argument): What does a theory say about its own proofs?
+   - *Leads to* [Which sets of numbers can one equation describe?](#undecidable-math): Instead of a program one can take an equation. For each theory of this kind some polynomial equation has no solution in whole numbers, and the theory does not prove it.
+   - *Leads to* [Which processes end for a reason that arithmetic cannot give?](#strength): There one finds truths that arithmetic does not prove and that nobody has made for this purpose.
+   - *For the writer:* Three wrong turns, all worth a pause. Every case has a proof, so take all these proofs together. But a proof is finite. Then, take the sentence as a new axiom. If all axioms are true, the new theory has a sentence of its own. Then, Gödel had proved that every truth has a proof. That was about truth in all models. The refuted claim shows a world in which the program does stop, at a time that is none of our numbers. The proof that teaches most is that of logic.self.case-by-case. It is the blind spot once more, and logic.diagonal.incompleteness is told in one paragraph as a form for any language, for theories that prove only true sentences. Introduce the theory by its axioms and by three small theorems. True equations between numbers can be proved, below n there are only the numbers from 0 to n-1, and every number is below n, equal to n or above n. Say also that it has a symbol for each function that is built by such recursions, so also for the clock of all programs. From logic.diagonal.fixed-point only part (a) is needed here, that true equations between numbers can be proved, and the page says why. If all theorems are true, the sentence itself stays open. Without this assumption the theorem of Rosser gives another sentence. The page states it, and its proof is a task for the reader with hints. The first hint is the question which answer comes first, and the second is logic.self.small-numbers. The picture is a row of lamps for the times 0, 1, 2 and so on, each with its small proof, and behind the dots a world with more times. Close with x.logic.self.which-assumption.
+4. **Can a program use its own number?** 4 atoms.
+   - *Answer:* Yes. For every change of programs that can be computed there is a program whose function is not changed. So the first line of a program may be "let e be my own number". Such a program can print itself, or do the opposite of what is said about it.
+   - *Opening:* Write down in ordinary words an instruction such that whoever follows it writes down exactly this instruction. "Write down this sentence" does not count, for one has to look at the sheet to see which sentence is meant. If the instruction contains the text that is to be written, it seems to be longer than itself. Is there such an instruction? And is there a program that begins by finding out its own number?
+   - *Afterwards the reader can* write a program that uses its own number
+   - *Afterwards the reader can* prove that no program can decide something, by a program that does the opposite of what is said about it
+   - *Afterwards the reader can* write an instruction in ordinary words that reproduces itself
+   - *Needs* [When is something missing from every table?](#one-argument): What follows if the changed diagonal is a row.
+   - *Needs* [How can one machine do the work of all machines?](computation.md#no-procedure): The list of all programs, and inputs built into programs.
+   - *Needs* [Can one read off from a program what it does?](computation.md#no-procedure): Rice's theorem with a proof by translation.
+   - *Leads to* [Can a theory prove that it makes no mistake?](#one-argument): Sentences can speak about themselves in the same way.
+   - *Leads to* [Can one see from its growth that a function is missing from a list?](#one-argument): A program that looks up a bound for its own value and exceeds it.
+   - *Leads to* [What does a term compute?](#proofs-programs): In a calculus where everything is a function, each function has a value that it does not change, by the same construction.
+   - *For the writer:* The first wrong turn is that a program that contains its own text must be longer than itself. It need not contain the text. It contains a recipe that is used twice, once as an order and once as material. The second one is to read φ with the number f(e) as if f(e) were e. For f(e) = e + 1 this never happens, and only the functions agree. The proof that teaches most is the second step of logic.diagonal.recursion-theorem.proof. Read it as the table of the first page, where two entries now count as the same if they are programs for the same function. This is logic.self.scheme-up-to. The changed diagonal can be computed, so it is a row. The picture is this table with the arrow from the diagonal to the row and with the crossing as a loop. Then the recipe in ordinary words. After the proof comes the surprise of logic.self.neighbours. In every list of all programs, whoever has made it, infinitely many neighbours compute the same function, if one program can run all programs of the list and a program can build inputs into them. Tell that Friedberg found a list without repetitions, and that one cannot build inputs into its programs. Close with x.logic.self.own-number.
+5. **Can a theory prove that it makes no mistake?** 5 atoms.
+   - *Answer:* Only for sentences that it proves anyway. Let a theory contain arithmetic, let a program recognise its axioms, and let "has a proof" be written in the usual way. If the theory proves "if A has a proof, then A", then it proves A. Take a contradiction for A. If the theory proves that it is free of contradiction, then it is not. So a proof of this kind from inside would be a bad sign. And "is true" cannot even be said in the language.
+   - *Opening:* Three sentences about numbers. In them "proof" means a proof from the axioms of arithmetic. The first says "I have no proof". The second says "I have a proof". The third says "I have no proof with fewer than a billion signs". Which of them are true, and which have a proof? Write down your guess for all three before you go on.
+   - *Afterwards the reader can* make a sentence that says something given about its own proofs
+   - *Afterwards the reader can* find out with Löb's theorem whether such a sentence has a proof
+   - *Afterwards the reader can* explain why "provable" can be said in the language of a theory and "true" cannot
+   - *Needs* [What can a theory of arithmetic not prove?](#one-argument): Theories of arithmetic, and that they prove true equations between numbers.
+   - *Needs* [Can a program use its own number?](#one-argument): A program that uses its own number, and the table in which two entries need only be the same for our purpose.
+   - *Leads to* [What does the box say of provability?](#modal): The laws that "provable" obeys, collected in a small logic of their own. There sentences like the first two are solved by calculation.
+   - *Leads to* [Which processes end for a reason that arithmetic cannot give?](#strength): That arithmetic is free of contradiction can be proved, with an induction along a longer line than that of the numbers.
+   - *For the writer:* The wrong turn is to call "if A has a proof, then A" harmless, since what is proved is true. We may say this of arithmetic. Arithmetic may say it only of what it proves anyway. Then read "has a proof" as "is true". If "is true" could be said with its usual laws, the same proof would prove everything, as in the joke "if this sentence is true, the moon is made of cheese". So put the proofs of logic.self.no-truth-predicate and logic.modal.loeb side by side, line by line, with the one step that has to be earned. From logic.modal.loeb use parts (a) and (c). Of logic.diagonal.second-incompleteness show the first two conditions, and tell the third as "arithmetic proves that it can check each of its own computations". Say plainly that the proof of this is long and that the library has it. That truth cannot be said in the language, the theorem of Tarski, follows from logic.self.no-truth-predicate in two lines. The words "in the usual way" in the answer matter. The end of logic.diagonal.second-incompleteness has another formula, true of the same sentences, for which arithmetic does prove that no contradiction has a proof. For the third sentence of the opening the atom counts numbers of proofs in place of signs. For signs the same argument works, if all symbols and variables are written with finitely many signs. Then there are only finitely many texts with fewer than a billion signs. The picture has two columns, "true" and "has a proof". Close with x.logic.self.slander, a theory without contradiction that says it has one. For its part (b) a sketch is enough.
+6. **Can a machine find out whether a conclusion follows?** *(bridge)* 1 atoms.
+   - *Answer:* Not every time. If the conclusion follows from the assumptions, there is a proof, and a machine that writes all proofs finds it. If it does not follow, the machine may search for ever. No machine answers in all cases, not even for sentences about finitely many functions and one relation. For one can hide in such sentences the questions about words that no program answers for all words.
+   - *Opening:* Somebody gives you ten assumptions and a conclusion, all written with "every", "some", "and", "or", "not" and "if". No knowledge about the world is needed. The question is only whether the conclusion follows. In 1928 Hilbert and Ackermann asked for a procedure that answers every question of this kind. What would you do first, and when would you give up?
+   - *Afterwards the reader can* translate a question about rewriting words into a question whether a sentence is true everywhere
+   - *Afterwards the reader can* prove that something does not follow by a structure made of words
+   - *Afterwards the reader can* say which of the four questions "true everywhere, true somewhere, true in a finite structure, false somewhere" waiting can confirm
+   - *Needs* [If something cannot be proved, must it be false somewhere?](#truth): What is true in all structures has a derivation.
+   - *Needs* [If every truth has a proof, can a machine find out what is true?](#truth): A machine that writes all derivations, and what it leaves open.
+   - *Needs* [What can a finite list of words hide?](#undecidable-math): Finitely many rules for words for which no program decides what can be reached.
+   - *Needs* [How does one unsolvable question make others?](computation.md#no-procedure): An unsolvable question makes others by a translation.
+   - *Needs* [What can one find out by waiting?](computation.md#no-procedure): If waiting confirms the yes and the no, the question can be decided.
+   - *Leads to* [What can a theory of arithmetic not prove?](#one-argument): There a single theory leaves a question open. Here each question has an answer, and no program gives all of them.
+   - *Leads to* [What can be defined with addition, multiplication and order?](#definable): For some languages and structures a machine does find out everything.
+   - Joins: [Why does everything that is true in every structure have a proof?](#truth) · [Which ordinary mathematical questions admit no procedure?](#undecidable-math)
+   - *For the writer:* The wrong turn is that every truth has a proof, so a machine finds it. It does, if there is one. Nobody tells it when to stop. A second one is to look for a counterexample at the same time. If counterexamples were always finite, both searches together would settle everything. So the theorem also shows that some sentences are false only in infinite structures. The proof that teaches most is the third step of logic.self.church.proof. The world in which nothing holds that need not hold is made of the words themselves. This page has no new table. The diagonal is hidden in the question about words, which inherits it from the halting problem by a translation, and the page says so. The picture is a word as a tower of functions above one point, and a rule as an arrow between two towers of any height. The names are Church and Turing, both in 1936. Close with x.logic.self.has-a-model.
+7. **Can one see from its growth that a function is missing from a list?** *(tangent)* 2 atoms.
+   - *Answer:* Sometimes. Ackermann's function grows faster than everything that a fixed number of loops with known lengths can produce, and yet a program computes it. Take the largest value that the programs up to the number n reach on the input 0. Whatever bound a program computes, this value is larger for infinitely many n.
+   - *Opening:* 1, 6, 21, 107, 47 176 870. A Turing machine reads and writes signs on a long tape, one cell at a time, and a table tells it what to do next. The numbers say how many steps such a machine with two signs and a table for 1, 2, 3, 4, 5 states can make at most, if it begins with an empty tape and stops at all. The fifth number was proved in 2024. What do you expect of the sixth? And could a program compute the whole sequence?
+   - *Afterwards the reader can* compare a function made with loops with a level of Ackermann's function
+   - *Afterwards the reader can* turn a bound that can be computed into a contradiction
+   - *Afterwards the reader can* tell growth beyond one class of functions from growth beyond all programs
+   - *Needs* [Can a program use its own number?](#one-argument): A program may use its own number.
+   - *Needs* [How can one machine do the work of all machines?](computation.md#no-procedure): The clock of a program.
+   - *Needs* [Can one know in advance whether a program will stop?](computation.md#no-procedure): No program decides which programs stop.
+   - *Needs* [Why must a program be allowed to run for ever?](computation.md#little-machine): If a program can run a list of programs that always stop, then the list misses a function that a program computes and that always has a value.
+   - *Leads to* [Which processes end for a reason that arithmetic cannot give?](#strength): Arithmetic cannot prove of every program that always stops that it does, and one sees this by growth.
+   - *Leads to* [Can one know in advance whether a program will stop?](computation.md#no-procedure): A time after which one may give up would be a bound of this kind.
+   - *For the writer:* The wrong turn is that what grows so fast cannot be computed. A(4, 2) has 19 729 digits, and A is computed by three lines. Ackermann's proof is no diagonal argument until its last step, where the level is set equal to the number. Show composition and one recursion, and leave the first step to the reader. The proof that teaches most is that of the busy beaver. Whoever knows a bound allows a program to look it up. The numbers of the opening count steps and states, and the atom counts values and numbers of programs. Say that only the idea is the same. The value for 5 states is quoted. That the value for 6 states is not known was checked in 2026 and should be checked again. The picture has curves on a scale that has to be changed twice. Close with x.logic.self.bound-decides, a second proof in which no program knows itself.
+8. **Are truths without a proof rare?** *(tangent)* 2 atoms.
+   - *Answer:* No. Nearly every long row of zeros and ones has no short description. But take a theory with true theorems that a program can list. For it there is a number such that it proves of no row that its shortest description is longer than this number. Yet this is true of all rows except finitely many.
+   - *Opening:* Fix a language for programs in which each program is itself a row of zeros and ones. Toss a coin 1010 times and write down what comes. With a chance of more than 99.8 percent there is no program with at most 1000 signs that prints your row. Now prove it for your row. What could such a proof look like?
+   - *Afterwards the reader can* count how many words have a short description
+   - *Afterwards the reader can* turn a search for a proof into a description that is too short
+   - *Afterwards the reader can* explain why something can hold for nearly all cases and be provable for none
+   - *Needs* [What can a theory of arithmetic not prove?](#one-argument): Theories whose theorems are true and can be listed.
+   - *Needs* [How can one machine do the work of all machines?](computation.md#no-procedure): One program that runs all programs.
+   - *Needs* [When are cases equally likely?](probability.md#chance-means): Chance as a part of equally likely cases.
+   - *Leads to* [What makes a single sequence random?](#degrees): There one asks which endless sequences deserve to be called random. The definition there uses tests that a program can list, in place of this length.
+   - *For the writer:* The wrong turn is to prove it by counting. Counting shows that there are many such rows, and it does not say of a single one that it is one of them. The proof that teaches most begins with a sentence of Berry, "the first number that cannot be named with fewer than a hundred signs". This becomes a program that looks for a proof. The bound in the theorem belongs to the theory and to the way of describing, and not to the row. A stronger theory can have a larger one. For your theory 1000 may lie below the bound, and then the page has no objection to a proof for your row. The picture shows all rows of one length as grains, a few light ones with short names, and a sieve that catches none of the others. Close with x.logic.self.coins.
 
 <a id="degrees"></a>
 
@@ -489,18 +696,18 @@ Programs, and the sets out of their reach.
 
 1. **What does an oracle add?** 4 atoms.
 2. **Are there problems that do not help each other?** 3 atoms.
-   - *Needs, traced:* [What does an oracle add?](#degrees) · [What does a program not know about programs?](#one-argument) · [What happens in infinite sets?](combinatorics.md#ramsey)
+   - *Needs, traced:* [What does an oracle add?](#degrees) · [Can a program that sometimes gives no answer be completed?](computation.md#no-procedure) · [What can one find out by waiting?](computation.md#no-procedure) · [What happens in infinite sets?](combinatorics.md#ramsey)
 3. **What makes a single sequence random?** 2 atoms.
-   - *Needs, traced:* [Are there problems that do not help each other?](#degrees) · [What does a program not know about programs?](#one-argument)
+   - *Needs, traced:* [Are there problems that do not help each other?](#degrees) · [How can one machine do the work of all machines?](computation.md#no-procedure)
 
 <a id="undecidable-math"></a>
 
 ### Which ordinary mathematical questions admit no procedure?
 
 1. **Which sets of numbers can one equation describe?** 3 atoms.
-   - *Needs, traced:* [When does it repeat?](numbers.md#continued) · [What can a theory of arithmetic not prove about itself?](#one-argument) · [What does a program not know about programs?](#one-argument) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
+   - *Needs, traced:* [When does it repeat?](numbers.md#continued) · [What can one find out by waiting?](computation.md#no-procedure) · [What does a program not know about programs?](#one-argument) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
 2. **What can a finite list of words hide?** 4 atoms.
-   - *Needs, traced:* [What can a theory of arithmetic not prove about itself?](#one-argument) · [Which sets of numbers can one equation describe?](#undecidable-math)
+   - *Needs, traced:* [What can one find out by waiting?](computation.md#no-procedure) · [Which sets of numbers can one equation describe?](#undecidable-math)
 
 ## Infinite sets
 
@@ -661,7 +868,7 @@ Nothing, if a rule does it. A rule may use everything that is there, but no name
    - *Needs* [What can a proof by induction use?](#numbers): Every non-empty set of natural numbers has a least element, and what a proof can do with this.
    - *Helped by* [What is always larger?](#sizes): That no set matches its set of subsets, by a diagonal.
    - *Leads to* [In how many forms does choice appear?](#choice): Here the rule takes anything that is left. What if it may take only something larger?
-   - *Leads to* [What is an ordinal?](#ordinals): The stages of all climbs have common names.
+   - *Leads to* [What comes after infinitely many steps?](#ordinals): The stages of all climbs have common names.
    - *Leads to* [What is always larger?](#sizes): The same theorem of Cantor by a diagonal. The climb needs more steps and points to two sets.
    - *For the writer:* Play the opening. If $\varnothing$ has the number $2$, ask for $\{2\}$, and so on, always adding the number that was named. After at most four answers a number comes that is there already, and the set before it was added is the smaller of the two. Then ask the same for sets of real numbers. The wrong turn is that one is finished after the steps $0,1,2,\ldots$ In set.choice.eg-past-the-end the rule goes on calmly with the odd numbers. So "the element after" has to be replaced by "the element after a set". The proof that teaches most is the first step of set.choice.climb.proof, which shows that two climbs with one rule agree until one of them ends. Before the union of all climbs ask whether longer and longer well-ordered sets always have a well-ordered union. The witness of the refuted claim says no, since new elements may come in below. Take only the witness, because the claim itself speaks of another proof. Say in one line what a total order is and what the union of many sets is. At the end the rule comes from a choice function, and the whole set gets well-ordered in three lines. The picture shows two climbs as rows of points, equal up to a cut. Close with x.set.choice.small-steps.
 4. **In how many forms does choice appear?** 4 atoms.
@@ -690,10 +897,10 @@ Nothing, if a rule does it. A rule may use everything that is there, but no name
    - *Needs* [If one can choose from every pair, can one choose from every set of three or four?](#choice): Choices from pairs give choices from sets of four, for the closing problem.
    - *Needs* [How few lines hold everything together?](combinatorics.md#graph-means): Spanning trees of finite graphs.
    - *Needs* [How few colours keep neighbours apart?](combinatorics.md#graph-means): Which graphs can be coloured with two colours, for the closing problem.
-   - *Needs* [Why can small sets not fill a complete space?](topology.md#baire): Baire's theorem. It is proved here once more in a few lines.
+   - *Needs* [Can countably many thin sets fill the plane?](topology.md#baire): Baire's theorem. It is proved here once more in a few lines.
    - *Helped by* [What does it cost that every product of compact spaces is compact?](topology.md#compact): The same for compact spaces, told in full.
    - *Leads to* [What does it cost that every product of compact spaces is compact?](topology.md#compact): There one point is added to every set, and compactness carries the choices from finitely many places to all.
-   - *Leads to* [What exists because most things are like it?](topology.md#baire): Baire's theorem proves that things exist. For all complete spaces together its price is dependent choice. Where a countable set is dense, as in the space of continuous functions on an interval, a rule finds the balls and nothing has to be paid.
+   - *Leads to* [Can one find a thing by showing that most things are like it?](topology.md#baire): Baire's theorem proves that things exist. For all complete spaces together its price is dependent choice. Where a countable set is dense, as in the space of continuous functions on an interval, a rule finds the balls and nothing has to be paid.
    - *Leads to* [What do two notions of independence share?](combinatorics.md#matroids): Among finitely many edges the sets without a cycle, and among finitely many vectors the independent sets, obey the same rules. A spanning tree and a basis are sets of this kind that cannot be enlarged.
    - *For the writer:* The wrong turn is to conclude from a proof that uses Zorn's lemma that the theorem needs it. A maximal subgroup of a finitely generated group is usually found with Zorn's lemma, and no choice is needed there (grp.order.finitely-generated-maximal-subgroup-in-zf). One way to see that a theorem needs choice is to prove the axiom, or a weaker one, from it. The other way, a model of set theory in which the theorem fails, is only quoted here. The proof that teaches most is the railway, Step 1 of set.choice.spanning-tree.proof. Then Baire's theorem in the space of all sequences of squares of a town. A sequence that lies in all the dense open sets need not be a walk, but it contains one. The picture is the railway with three towns, before and after. For compact spaces say one sentence and link. Close with x.set.choice.two-colours, which returns to the pairs of the first page.
 6. **What does choice make that nobody can show?** 2 atoms.
@@ -795,19 +1002,121 @@ Often a whole number, and often that something must happen. If everything that i
 
 ### How does one count beyond the finite?
 
-1. **What is an ordinal?** 5 atoms.
-2. **Is there a line that is too long for every list, or for any given set?** 1 atoms.
-3. **What does an uncountable order allow?** 6 atoms.
-   - *Needs, traced:* [What is an ordinal?](#ordinals)
-4. **What do the axioms make of the continuum in the plane?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [How much of such a function decides all of it?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What is an ordinal?](#ordinals)
+One names a step by everything that comes before it. Then there is a first step after all finite ones, and one after that, and one never runs out of names. The numbers made in this way can be added and written with digits, but one may no longer change the order of a sum. Some lines are too long for every list. On the shortest of these, whatever loses something at every stop and gains only what fits into a list must be empty again and again. And much that is true for lists goes wrong.
+
+*What belongs here.* A reading belongs if something is counted, built or shown along a well-ordered line that may go on after infinitely many steps. How one well-orders a set with a choice comes before, in *choice*. The size of a set, without any order, belongs to *sizes*. Processes that end although arithmetic cannot prove it come in *strength*, and sets of real numbers that behave well in *real-sets*.
+
+1. **What comes after infinitely many steps?** 3 atoms.
+   - *Answer:* The step that has all finite steps before it. An ordinal is the set of all ordinals before it, so 0 is the empty set and ω is {0, 1, 2, …}. Every well-ordered line can be numbered in exactly one way by the ordinals before some ordinal. And a rule that looks at everything before determines one function along the whole line.
+   - *Opening:* Take the numbers 0, 1, 1/2, 1/3 and so on. A point is isolated if some interval around it contains no other point of the set. Erase all isolated points at once. Only 0 is left, and in the second round it goes too. If one adds to the set all sums 1/m + 1/n, it takes three rounds. There is a set of which one point is still left after all finite rounds, and it goes in the round after these. How many rounds does this set take?
+   - *Afterwards the reader can* decide whether a set of ordinals is an ordinal, and find the least upper bound of a set of ordinals
+   - *Afterwards the reader can* define something by recursion, with a rule for the next step and a rule for a limit
+   - *Afterwards the reader can* give each position of a game that always ends an ordinal that becomes smaller with every move
+   - *Needs* [How does one go on after infinitely many steps?](#choice): Well-ordered sets, and that two people who go on by the same rule never part.
+   - *Needs* [What can a proof by induction use?](#numbers): A proof by a least counterexample.
+   - *Leads to* [Is one more in front the same as one more at the end?](#ordinals): One more after infinitely many is different from one more in front.
+   - *Leads to* [How many rounds does it take until nothing more is erased?](#ordinals): Which sets need how many rounds, and does it ever take too long for a list?
+   - *Leads to* [Which types can be given by saying how their elements are made?](#proof-objects): Induction and recursion for other things than numbers.
+   - *Leads to* [Which universe holds nothing that it need not hold?](#forcing): The sets of a model are replaced one after another by what lies below them, in the same way as here the members of a line.
+   - *For the writer:* The wrong turn is to say "infinitely many rounds" and to add that infinity plus one is infinity. After ω rounds the point is there, and after ω + 1 rounds it is gone. So the two need different names. The proof that teaches most is the last step of logic.sets.ordinals.proof, where each member of a line is replaced by the set of what has been put in place of the members before it. The picture shows the set of the opening in four states, one below the other. At the side the rounds are strokes that crowd together, with one stroke behind them. Say what the next ordinal and a limit are from logic.sets.arithmetic, and leave sums for the next page. In the closing problem x.logic.ordinals.rank write ω + n for the n-th ordinal after ω and ω·2 for the first one after all of these.
+2. **Is one more in front the same as one more at the end?** 1 atoms.
+   - *Answer:* No. To add means to put one line behind the other. One person in front of an endless queue changes nothing, and one person behind it is a new last one. Two ordinals other than 0 give the same sum in both orders exactly if both are finite multiples of one ordinal.
+   - *Opening:* A queue has a first person, a second one, and so on without end. One more person comes. If they are let in at the front, everybody moves by one place, and the queue looks as before. If they go to the end, there is somebody with infinitely many people in front of them. Now take two queues, each with one more person at the end, and put one behind the other. Is this as long as two endless queues and then two more people at the very end?
+   - *Afterwards the reader can* compute sums and finite multiples of short ordinals
+   - *Afterwards the reader can* find what is left if one ordinal is taken away from the front of another
+   - *Afterwards the reader can* decide whether two ordinals give the same sum in both orders
+   - *Needs* [What comes after infinitely many steps?](#ordinals): Every well-ordered line has an ordinal as its length.
+   - *Leads to* [How does one write a number that is infinite?](#ordinals): Who disappears in a sum depends on the largest power of ω. This gives digits.
+   - *Leads to* [Which equations can two words satisfy?](groups.md#free): Two words commute exactly if both are powers of one word. For words without inverses the proof given here works letter by letter.
+   - *For the writer:* The wrong turn is to calculate as usual, (ω + 1)·2 = ω·2 + 2. It breaks at the seam, and the result is ω·2 + 1. At the seam the last person of the first queue becomes the first of an endless one, since 1 + ω = ω. Give sum and product first as queues and then by the recursion. Give the powers by the recursion only and show ω² as ω queues, since the next page needs them. The proof that teaches most is the one for logic.ordinals.commuting. It takes the shorter one away from the front again and again, as in Euclid's algorithm, and it ends because nobody can go down for ever among ordinals. The picture shows queues as rows of strokes that crowd together, with one more stroke once on the left and once on the right. Close with x.logic.ordinals.swallow.
+3. **How does one write a number that is infinite?** 3 atoms.
+   - *Answer:* With digits, as in base ten, but in base ω. Every ordinal above 0 is in exactly one way a finite sum of powers of ω with falling exponents, each with a positive whole factor. One compares two of them from the front. This goes well until an ordinal comes that is its own exponent, and even that one is countable.
+   - *Opening:* You have one gold coin and pay one coin in each move. For a gold coin the bank gives you as many silver coins as it likes, a million or a billion. For a silver coin it gives you as many copper coins as it likes, and for a copper coin nothing. Can this go on for ever? Can you name a number of moves before you begin that is surely enough? And how do you write down how rich you are?
+   - *Afterwards the reader can* write an ordinal in base ω, and compare two of them
+   - *Afterwards the reader can* find an ordinal that becomes smaller with each move of a game
+   - *Afterwards the reader can* explain why a game can always end although no bound for its length can be given at the start
+   - *Needs* [Is one more in front the same as one more at the end?](#ordinals): Sums, products and powers of ordinals, and that one more in front of an endless queue disappears.
+   - *Needs* [What comes after infinitely many steps?](#ordinals): There is no endless descent among ordinals.
+   - *Needs* [What fits into a list?](#sizes): A union of countably many countable sets is countable. So even the largest ordinal of this page is.
+   - *Leads to* [Which processes end for a reason that arithmetic cannot give?](#strength): There the exponents have exponents of their own, and the processes end for a reason that arithmetic cannot give.
+   - *Leads to* [Is there a line that is too long for every list, or for any given set?](#ordinals): Everything written here is still countable. How does one leave the countable?
+   - *For the writer:* The wrong turn is to conclude from "it always ends" that there is a largest number of moves. As long as a gold or a silver coin is there, the next exchange can be larger than every bound named before. The proof that teaches most is the existence of the normal form. Take the largest power that fits, then the largest factor, and the rest is smaller. The picture is a staircase of purses with silver and copper. Each move goes down by one copper coin, or one step to the left and then up as far as the bank likes. Gold would be one more dimension. The powers here are not sets of all functions. The refuted claim shows 2^ω = ω. State aloud that ω^β is countable for countable β. If the page gets too long, tell part (c) of logic.ordinals.epsilon without proof. Put x.logic.sets.closed-under-sums in the middle and close with x.logic.ordinals.five-sums, for which one has to look at the largest powers.
+4. **Is there a line that is too long for every list, or for any given set?** 5 atoms.
+   - *Answer:* Yes, for every set. Put the lengths of all lines that can be made from its members into one line. If this line fitted into the set, it would be as long as a proper beginning of itself. For lists it is ω₁, the line of all countable ordinals. Exactly the lines before ω₁ can be placed among the real numbers.
+   - *Opening:* Put the natural numbers in a new order. First all odd numbers, then all even ones. Or first the odd numbers, then their doubles, then the doubles of these and so on, and 0 at the very end. The same numbers can be put in a line of length ω·2, of length ω² + 1, and in many longer ones. Is there an infinite well-ordered line that you can reach in no such way?
+   - *Afterwards the reader can* put the natural numbers in an order of a given length
+   - *Afterwards the reader can* tell whether an argument by next steps and limits can leave the countable ordinals
+   - *Afterwards the reader can* find the next larger size after a given one
+   - *Needs* [What comes after infinitely many steps?](#ordinals): Ordinals, their order and recursion.
+   - *Needs* [Can the past tell what happens now, if there is no law at all?](#choice): A well-ordered set of real numbers is countable.
+   - *Needs* [How does one go on after infinitely many steps?](#choice): Every set can be well-ordered. That the new line is larger than the set, and that no size lies between, need this. That it does not fit into the set does not.
+   - *Needs* [What fits into a list?](#sizes): Which sets are countable.
+   - *Helped by* [What is always larger?](#sizes): A larger set by a diagonal. Here one gets a longer line.
+   - *Leads to* [What is different if a line is too long for every list?](#ordinals): What is different on such a line?
+   - *Leads to* [How many rounds does it take until nothing more is erased?](#ordinals): The lines that fit among the real numbers show how long a process on real numbers can take.
+   - *Leads to* [Can the plane be nearly white along every vertical line and nearly black along every horizontal one?](#ordinals): Is ω₁ as large as the set of real numbers?
+   - *Leads to* [What can sequences see?](topology.md#convergence): Put one point behind ω₁. It is close to the countable ordinals, and no sequence of them comes near it.
+   - *For the writer:* The wrong turn is to go on step by step, ω, ω·2, ω², ω^ω, and to hope that the lines get too long at some time. Each step, and each limit of a sequence of steps, leads from countable lengths to a countable one. One has to take all of them at once. Of logic.sets.omega-one use only part (a), whose proof is the first step. The proof that teaches most is the one of Hartogs' theorem. Its three facts on well-ordered sets come from logic.sets.ordinals, logic.ordinals.no-shrink and set.choice.well-order. Say in one line what happens if one takes all ordinals at once. They do not form a set, since that set would be an ordinal and a member of itself. The picture shows several orders of the natural numbers as rows, and each row is one stroke in a last row, which is not among them. Close with x.logic.ordinals.growth, where a line of length ω₁ is found among sequences of numbers.
+5. **How many rounds does it take until nothing more is erased?** *(bridge)* 3 atoms.
+   - *Answer:* For every set of real numbers finitely or countably many. Every erased point gets an interval with rational ends as a receipt, and there are only countably many receipts. And no countable number is too large. For each countable ordinal α some closed bounded set still has a point after α rounds and is empty after the next one. If a set is closed, so is what is left in the end.
+   - *Opening:* Go back to a set of real numbers and erase all isolated points, round after round, and go on after infinitely many rounds with what every round has left. An interval never loses a point. Other sets are gone after two rounds, or after ω + 1. Could a set lose points for so long that no list can hold the rounds? And does every number of rounds that a list can hold occur?
+   - *Afterwards the reader can* find what is left of a given set after a given number of rounds
+   - *Afterwards the reader can* prove with receipts that something can happen only countably often
+   - *Afterwards the reader can* build, for a given countable ordinal, a closed bounded set that is empty exactly one round after it
+   - *Needs* [What comes after infinitely many steps?](#ordinals): The rounds of erasing, also after infinitely many.
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](#ordinals): There are uncountably many countable ordinals, and each countable line can be placed among the real numbers so that limits go to limits.
+   - *Needs* [How does one write a number that is infinite?](#ordinals): The last exponent in base ω, for the second look at the end of the page.
+   - *Needs* [What fits into a list?](#sizes): The pairs of rational numbers fit into a list.
+   - *Needs* [In how many ways can one say that the line has no gaps?](analysis.md#line-gaps): Finitely many of the open sets that cover a closed bounded interval are enough. The closing problem uses it.
+   - *Leads to* [Do they have the size one hopes for?](#real-sets): A closed set without isolated points is empty or as large as the whole line. So no closed set has a size between a list and the line.
+   - Joins: [Which sets of real numbers behave well, and why?](#real-sets)
+   - *For the writer:* The wrong turn is that each round takes infinitely many points and that there are not enough of them. The second round of the set 0, 1, 1/2, 1/3, … erases only one. What counts is that every round before the end erases at least one point, and that no two points have the same receipt. This is the proof that teaches most. For the other half use the copies, which continue the set of the first page. Then look a second time. In a line of ordinals the last exponent says how long somebody stays. That such a line placed among the numbers gives a second proof is told in one sentence (logic.ordinals.every-number.proof). Say what a closed set of real numbers is, and why it contains the limits of its sequences. Say what "the number of rounds" means, namely the first α after which the next round changes nothing. For a limit α put the sets for smaller ordinals side by side, as in part (b) of the closing problem. If nothing is to be left, such a closed set cannot be bounded. That Cantor counted such rounds when he studied trigonometric series, before he had ordinals, may be told in a line and is quoted. The picture shows the ordinals up to ω² as strokes with the last exponent as their height, and 0 with the height 0, and each round takes the lowest storey away. Close with x.logic.ordinals.not-at-a-limit.
+6. **What is different if a line is too long for every list?** 4 atoms.
+   - *Answer:* Nobody can stay for ever. Let a train have one stop for each countable ordinal. If at each stop somebody gets off as long as anybody is there, and at most countably many new people get on, then the train arrives empty again and again, and nobody is on it at the end. For the same reason, if each countable ordinal above 0 names a smaller one, then uncountably many of them name the same.
+   - *Opening:* A train starts empty. At each stop one passenger gets off, if there is anybody, and then a whole list of new people gets on, as many as there are natural numbers. With stops 1, 2, 3 and so on the train can get fuller and fuller, and Anna, who got on at the first stop, may never get off. Nobody gets on a second time. Now let there be a stop for every countable ordinal. At the stop ω everybody is on the train who got on before and has not got off, and so on. Who is on the train after all stops?
+   - *Afterwards the reader can* find a stage at which everything begun earlier has come to its end
+   - *Afterwards the reader can* prove that a function to smaller ordinals has one value uncountably often
+   - *Afterwards the reader can* tell which of these arguments fail for a countable line
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](#ordinals): The line ω₁, and that countably many of its members have an upper bound in it.
+   - *Needs* [What fits into a list?](#sizes): A union of countably many countable sets is countable.
+   - *Leads to* [Must a very large set contain a large part of one colour?](#ordinals): Here uncountably many must name the same. Must there also be an uncountable set of one colour?
+   - *Leads to* [Is there one margin for all points?](topology.md#compact): In the space of all countable ordinals every sequence has a limit point, and yet the open beginnings cover it and no finite number of them does.
+   - *For the writer:* The wrong turn is to follow Anna alone and to say that nobody forces her to get off. One has to look for a stop by which all who ever get off, of those who got on before it, have got off. The proof that teaches most climbs to such a stop, ω times, and takes the limit. The same climb proves the parts (b) and (c) of logic.sets.omega-one. The stops at which the train arrives empty are the first example of a closed unbounded set, and this gives the words a motive. Then comes Fodor's theorem. It contains the train. Let each stop where the train does not arrive empty name the stop where somebody who gets off there got on. If these stops met every closed unbounded set, uncountably many people would have got on at one stop. That the set of stops must be large in this sense, and not only uncountable, is shown by δ + 1, which names δ. The refuted claim comes directly after the train and shows that a countable line has an end one can run to. The picture is a line of stops with arcs from the stop where somebody gets on to the stop where they get off, and one stop under which no arc passes. The theorem of Ulam is stated only. Close with x.logic.sets.eventually-constant.
+7. **Can the plane be nearly white along every vertical line and nearly black along every horizontal one?** *(tangent)* 2 atoms.
+   - *Answer:* If "nearly" means up to finitely many points, no. If it means up to countably many points, exactly if no size lies between those of the natural and the real numbers. The usual axioms, if they are consistent, neither prove nor refute this. So a question about a picture remains without an answer.
+   - *Opening:* Take the points with whole coordinates x and y from 0 on, and colour (x, y) black if y ≤ x, and white otherwise. Each vertical line has only finitely many black points, and each horizontal one only finitely many white ones. Now colour the whole plane so that each vertical line has only countably many black points and each horizontal one only countably many white ones. Is that possible? The answer is neither yes nor no.
+   - *Afterwards the reader can* translate a statement on sizes into one on points and lines
+   - *Afterwards the reader can* prove that the plane has no colouring with finitely many exceptions on each line
+   - *Afterwards the reader can* say where an argument by areas uses that the sets have an area
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](#ordinals): The size of ω₁, and that it is the next one after the size of a list.
+   - *Needs* [How does one go on after infinitely many steps?](#choice): The real numbers can be well-ordered.
+   - *Needs* [What fits into a list?](#sizes): A union of countably many countable sets is countable.
+   - *Needs* [Are two copies of an infinite set more than one?](#sizes): Every infinite set is as large as its square and contains a list. So a union of ω₁ many countable sets is not larger than ω₁.
+   - *Leads to* [How does a condition decide a formula?](#forcing): Why the axioms do not prove that there is no size between.
+   - *Leads to* [Which universe holds nothing that it need not hold?](#forcing): Why they do not refute it.
+   - *Leads to* [May one integrate in either order?](analysis.md#limit-integral): If there is such a colouring, integrating in the two orders gives different results, and the black set has no area.
+   - *For the writer:* The wrong turn is an argument by areas. In a square of side 1 the black part would have the area 0 if one looks along the vertical lines, and the area 1 if one looks along the horizontal ones. This proves only that the part has no area. The proof that teaches most is the second step of logic.sets.sierpinski-plane.proof. Uncountably many vertical lines, as few as possible, already have black points at every height. That the axioms decide nothing is quoted, from Gödel in 1938 and Cohen in 1963. The theorem on entire functions is stated for those who know them, as the same question in another place. The picture is the staircase for whole numbers, and next to it the same staircase with both sides ordered like ω₁. Close with x.logic.ordinals.finite-in-the-plane, which needs no hypothesis.
+8. **Must a very large set contain a large part of one colour?** *(tangent)* 3 atoms.
+   - *Answer:* Not as large as one expects. If the pairs from an infinite set get two colours, some infinite part has all its pairs in one colour. In the set of real numbers there need not be an uncountable part. Only for sets larger than the set of real numbers it is forced, and then even with countably many colours.
+   - *Opening:* Take all endless rows of zeros and ones, and join any two of them by a thread. The number of the first place where the two rows differ is the colour of the thread. No three rows are joined by threads of one colour, because at each place there are only two signs. So the colours fit into a list, there are as many rows as real numbers, and there is not even a triangle of one colour. With how many rows would there have to be one?
+   - *Afterwards the reader can* make a colouring of pairs from two orders of one set
+   - *Afterwards the reader can* prove that a given colouring has no large part of one colour
+   - *Afterwards the reader can* say which size of a set forces an uncountable part of one colour
+   - *Needs* [What happens in infinite sets?](combinatorics.md#ramsey): The theorem for infinite sets and finitely many colours.
+   - *Needs* [Is there a line that is too long for every list, or for any given set?](#ordinals): Well-ordered lines among the real numbers are countable.
+   - *Needs* [What comes after infinitely many steps?](#ordinals): Recursion along ω₁.
+   - *Needs* [How does one go on after infinitely many steps?](#choice): The real numbers can be well-ordered.
+   - *Needs* [Has a square more points than its side?](#sizes): There are only as many sequences of real numbers as real numbers, and so only as many countable parts.
+   - *Needs* [Are two copies of an infinite set more than one?](#sizes): An infinite set is as large as its square.
+   - *Leads to* [How many rounds does it take if some things must wait for others?](#order-laws): If the colour of a pair says whether the two are comparable, sets of one colour are chains and antichains.
+   - *For the writer:* The wrong turn is to continue the proof for lists. Choose a point, keep a large part that has one colour with it, choose the next point there, and so on. After ω steps nothing may be left. The proof that teaches most is Sierpiński's in a few lines, where a pair is red if two orders agree on it. For the theorem of Erdős and Rado somebody outside is watched, and one chooses inside again and again somebody who looks like them. State logic.sets.aronszajn without its proof, as a second example of a statement on lists that fails one size higher. It is a tree with countable levels and no branch through all of them. The picture has the same points in two columns in two orders, with lines between equal points, and pairs whose lines cross are blue.
 
 <a id="real-sets"></a>
 
 ### Which sets of real numbers behave well, and why?
 
 1. **How are Borel sets made?** 4 atoms.
-   - *Needs, traced:* [What is an ordinal?](#ordinals)
+   - *Needs, traced:* [Is there a line that is too long for every list, or for any given set?](#ordinals)
 2. **Do they have the size one hopes for?** 4 atoms.
    - *Needs, traced:* [How are two injections turned into a bijection?](#sizes) · [Has a square more points than its side?](#sizes)
 3. **What do infinite games decide?** 3 atoms.
@@ -824,4 +1133,4 @@ Often a whole number, and often that something must happen. If everything that i
 3. **How does a condition decide a formula?** 6 atoms.
    - *Needs, traced:* [What do dense sets ask of a filter?](#forcing)
 4. **Which universe holds nothing that it need not hold?** 2 atoms.
-   - *Needs, traced:* [How large can models be?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)
+   - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Are two copies of an infinite set more than one?](#sizes)

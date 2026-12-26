@@ -239,3 +239,55 @@ with Fig("leftover", 92) as f:
     for j, s in ((0, "0"), (k % m, "_r_"), (m, "_m_"), (k, "_k_")):
         f.dot(X + S * j, Y, "b" if s == "_r_" else "a", 4.6)
         f.text(X + S * j, Y + 24, s, size=13)
+
+# ---- how many Sylow subgroups ----
+with Fig("ballgames", 190) as f:
+    def turned(c, k):                                # the cycle c, a list of places, moved up k places
+        return [(j + k) % 5 for j in c]
+
+    def group(c):                                    # the patterns g, g^2, g^3, g^4, each as a map
+        return frozenset(tuple(c[(c.index(j) + k) % 5] for j in range(5)) for k in range(1, 5))
+    c = [0, 1, 2, 4, 3]
+    games = [[0, 1, 2, 3, 4]] + [turned(c, k) for k in range(5)]
+    assert len({group(g) for g in games}) == 6
+    for i, g in enumerate(games):
+        cx, cy = 46 + 82 * (i % 3), 46 + 94 * (i // 3)
+
+        def at(j):
+            a = 2 * math.pi * j / 5
+            return cx + 32 * math.sin(a), cy - 32 * math.cos(a)
+        for j in range(5):
+            f.arrow(*at(g[j]), *at(g[(j + 1) % 5]), cut=(6, 6), head=3.2)
+        for j in range(5):
+            f.dot(*at(j), "a" if i == 0 else "c", 4)
+
+with Fig("onestays", 170) as f:
+    import itertools
+
+    def times(a, b):
+        return tuple(a[i] for i in b)
+
+    def three(t):                                    # the subgroup of the 3-cycle on the three things t
+        x = list(range(5))
+        x[t[0]], x[t[1]], x[t[2]] = t[1], t[2], t[0]
+        return tuple(x)
+    sets = [frozenset(t) for t in itertools.combinations(range(5), 3)]  # one subgroup for each triple
+    s, left, orbits = three((0, 1, 2)), set(sets), []
+    while left:
+        t = min(left, key=sorted)
+        orbit = [t]
+        while (n := frozenset(s[i] for i in orbit[-1])) != t:
+            orbit.append(n)
+        orbits.append(orbit)
+        left -= set(orbit)
+    orbits.sort(key=len)
+    assert [len(o) for o in orbits] == [1, 3, 3, 3]
+    f.dot(128, 40, "a", 7)
+    f.loop(128, 33)
+    for i in range(3):
+        cx, cy = 46 + 82 * i, 118
+        pts = [(cx + 27 * math.sin(2 * math.pi * j / 3), cy - 27 * math.cos(2 * math.pi * j / 3)) for j in range(3)]
+        for j in range(3):
+            f.arrow(*pts[j], *pts[(j + 1) % 3], bend=-12, cut=(9, 9))
+        for x, y in pts:
+            f.dot(x, y, "c", 6)

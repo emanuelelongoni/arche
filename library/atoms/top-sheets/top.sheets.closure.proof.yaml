@@ -1,0 +1,82 @@
+id: top.sheets.closure.proof
+kind: proof
+cluster: top-sheets
+status: draft
+title: Take all points of a fibre at once
+gist: A point above is a list of all points over one place, and a loop that fixes one list fixes everything.
+body: |-
+  *The idea*
+
+  If one knows only one point over $x$, a loop may hide what it does to the others. So take as a new point a list of all points of the fibre. Now a loop that brings the new point back has done nothing at all.
+
+  *The argument*
+
+  *Step 1.* Let $L\subseteq E^n$ be the set of all lists $(e_1,\dots,e_n)$ of the $n$ different points of a fibre, and let $q(e_1,\dots,e_n)=p(e_1)$. Then $q:L\to X$ is a covering with $n!$ sheets. Let $U$ be evenly covered with the sheets $V_1,\dots,V_n$. A list over a point of $U$ has one entry in each sheet, so it belongs to exactly one permutation $\pi$ with $e_j\in V_{\pi(j)}$ for all $j$. The lists with the permutation $\pi$ form the set $U_\pi=L\cap(V_{\pi(1)}\times\dots\times V_{\pi(n)})$, which is open in $L$. The map $q:U_\pi\to U$ is a homeomorphism. Its inverse sends $a$ to the list of the points over $a$ in $V_{\pi(1)},\dots,V_{\pi(n)}$.
+
+  *Step 2.* Fix a list $\ell=(f_1,\dots,f_n)$ of the points of $F$, and let $\widehat E$ be the set of all points of $L$ that are joined to $\ell$ by a path in $L$. Then $q:\widehat E\to X$ is a covering, and $r:\widehat E\to E$, $r(e_1,\dots,e_n)=e_1$, is a covering with $p\circ r=q$. Every point of $X$ has an evenly covered path connected open neighbourhood $U$, because $X$ is locally path connected. For such a $U$ each $U_\pi$ is path connected. So it lies in $\widehat E$ or is disjoint from $\widehat E$. Hence $q:\widehat E\to X$ is a covering with some of the $U_\pi$ as sheets. The inverse image under $r$ of the sheet $V_i$ of $E$ is the union of those $U_\pi$ in $\widehat E$ with $\pi(1)=i$, and $r$ maps each of them homeomorphically onto $V_i$. The sheets $V_i$ cover $E$. So $r$ is a covering.
+
+  *Step 3.* Parts (a) and (b) hold. The lift of a loop $\gamma$ from $\ell$ to $L$ consists of the lifts of $\gamma$ from $f_1,\dots,f_n$ to $E$. So $\ell\cdot[\gamma]=(f_1\cdot[\gamma],\dots,f_n\cdot[\gamma])$. The points of $\widehat E$ over $x$ are the ends of the lifts of loops from $\ell$, so there are $|P|$ of them. By [[top.coverings.fibre-action]] the subgroup $K=q_*\pi_1(\widehat E,\ell)$ is the set of all $g\in\pi_1(X,x)$ with $\ell\cdot g=\ell$. This is the set of all $g$ that fix every point of $F$. So $K$ is the kernel of the homomorphism from $\pi_1(X,x)$ onto $P$ that sends $g$ to the permutation $e\mapsto e\cdot g^{-1}$. It is a normal subgroup, and $\pi_1(X,x)/K\cong P$. By [[top.coverings.deck]] the covering $q$ is normal, and its group of deck transformations is isomorphic to $\pi_1(X,x)/K$. The group $P$ is a subgroup of the group of all permutations of $F$, so its order divides $n!$. It has one orbit on the $n$ points of $F$, so its order is a multiple of $n$.
+
+  *Step 4.* Part (c) holds. If $E'$ is empty, there is nothing to show. Otherwise choose $m\in E'$ with $q'(m)=x$. This is possible, because $X$ is path connected and paths in $X$ can be lifted by [[top.coverings.homotopy-lifting]]. Let $f=r'(m)$, a point of $F$, and $K'=q'_*\pi_1(E',m)$. If the lift of a loop $\gamma$ from $m$ is closed, so is its image under $r'$, the lift of $\gamma$ from $f$. So all elements of $K'$ fix $f$. Every point of $F$ is $f\cdot g$ for some $g$, because $E$ is path connected. For $k\in K'$ the element $gkg^{-1}$ is in $K'$, because $K'$ is normal by [[top.coverings.deck]]. So $f\cdot gk=(f\cdot gkg^{-1})\cdot g=f\cdot g$. Hence $K'\subseteq K$. The space $E'$ is locally path connected, because $X$ is. By [[top.coverings.criterion]] $q'$ has a lift $s:E'\to \widehat E$. $\blacksquare$
+
+  *Remarks*
+
+  For fields one does the same. To an extension $K(\alpha)$ one adjoins all roots of the minimal polynomial of $\alpha$, not only one, and gets the splitting field.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.sheets.closure
+requires:
+- atom: top.coverings.covering
+  capability: apply
+  reason: Evenly covered sets.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Paths can be lifted.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: The action of the loops and its stabilisers.
+- atom: top.coverings.deck
+  capability: apply
+  reason: The group of deck transformations is the normaliser modulo the subgroup.
+- atom: top.coverings.criterion
+  capability: apply
+  reason: A map lifts exactly if its group lies in the subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $L\subseteq E^n$ be the set of all lists $(e_1,\dots,e_n)$ of the $n$ different points of a fibre,
+    and let $q(e_1,\dots,e_n)=p(e_1)$.
+  title: The space of all orderings
+- id: s2
+  output: Fix a list $\ell=(f_1,\dots,f_n)$ of the points of $F$, and let $\widehat E$ be the set of all points
+    of $L$ that are joined to $\ell$ by a path in $L$.
+  title: One piece of it
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The subgroup is the kernel
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: It is the smallest
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Closure.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Closure.closure
+  scope: Parts (a), (b) and (c), and that the number of sheets of q is a multiple of n and a divisor of n!. The
+    space of the lists, its sheets U_π, the path component, the covering r, the subgroup as the kernel of the action
+    on the fibre and the map g ↦ (e ↦ e·g⁻¹) onto P are those of the prose; the lists are indexed by the points
+    of the fibre F instead of 1, …, n. In (c) the normality of q′ is used through a deck transformation that takes
+    m to a point over e, instead of through the conjugates gkg⁻¹, and E′ may be empty. That the space of all lists
+    has n! sheets, and the remark on splitting fields, are not formalised.

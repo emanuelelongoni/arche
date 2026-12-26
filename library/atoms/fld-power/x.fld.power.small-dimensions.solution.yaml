@@ -1,0 +1,59 @@
+id: x.fld.power.small-dimensions.solution
+kind: solution
+cluster: fld-power
+status: draft
+title: A common factor each time
+gist: All classes with more than one element have sizes divisible by one number, which is larger than the number
+  of central elements other than 0.
+body: |-
+  *The argument*
+
+  In each case we find a number $c>q-1$ that divides all summands and the left side. Then $c$ divides $q-1\ge1$, which is impossible.
+
+  *Step 1.* The dimension is not $2$ and not $3$. For a prime $n$ the only possible $d_i$ is $1$. So every summand is $c=\frac{q^n-1}{q-1}=q^{n-1}+\cdots+q+1$. It divides $q^n-1$, and $c>q-1$.
+
+  *Step 2.* The dimension is not $4$. The possible $d_i$ are $1$ and $2$. The summands are $\frac{q^4-1}{q-1}=(q+1)(q^2+1)$ and $\frac{q^4-1}{q^2-1}=q^2+1$. So $c=q^2+1$ divides all of them and $q^4-1$.
+
+  *Step 3.* The dimension is not $6$. For $q=2$ the possible summands are $\frac{63}1=63$, $\frac{63}3=21$ and $\frac{63}7=9$. All are divisible by $3$, and so is $63$. So $3$ would divide $q-1=1$. For every $q$ the possible summands are
+  $$\frac{q^6-1}{q-1}=(q+1)(q^4+q^2+1),\quad\frac{q^6-1}{q^2-1}=q^4+q^2+1,\quad\frac{q^6-1}{q^3-1}=q^3+1 .$$
+  Now $q^4+q^2+1=(q^2+q+1)(q^2-q+1)$ and $q^3+1=(q+1)(q^2-q+1)$. So $c=q^2-q+1$ divides all of them, and it divides $q^6-1$. Moreover $c-(q-1)=q^2-2q+2=(q-1)^2+1>0$. $\blacksquare$
+
+  *Remarks*
+
+  The common factors $q+1$, $q^2+q+1$, $q^2+1$ and $q^2-q+1$ are the values at $q$ of the cyclotomic polynomials $\Phi_2,\Phi_3,\Phi_4$ and $\Phi_6$. The general proof of [[ring.witt.wedderburn]] uses $\Phi_n(q)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.power.small-dimensions
+requires:
+- atom: x.ring.witt.classes
+  capability: apply
+  reason: The class equation.
+relations:
+- relation: illuminates
+  target: ring.witt.wedderburn
+  reason: The first cases by hand.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The dimension is not $2$ and not $3$.
+  title: Two and three
+- id: s2
+  output: The dimension is not $4$.
+  title: Four
+- id: s3
+  output: The dimension is not $6$.
+  title: Six
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/SmallDimensions.lean
+  declaration: Arche.Lessons.Next.N3Finite.SmallDimensions.small_dimensions
+  scope: 'For a finite division ring D whose centre has q elements and with |D| = q^n: n is not 2, 3, 4 or 6. The
+    class equation with its exponents is not a hypothesis; it is taken from the certificate of x.ring.witt.classes.solution.
+    The steps are those of the prose with the same common factors, and Wedderburn''s theorem is not used. The case
+    q = 2 of step 3 with the factor 3 (not_six_two) and the remark on cyclotomic values (cyclotomic_values) are
+    separate lemmas in the file.'

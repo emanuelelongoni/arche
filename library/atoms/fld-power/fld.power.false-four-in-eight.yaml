@@ -1,0 +1,24 @@
+id: fld.power.false-four-in-eight
+kind: refuted-claim
+cluster: fld-power
+status: draft
+title: Does the smaller field lie in the larger one?
+gist: Two finite fields of the same characteristic are given, and one may expect that the larger one has room for
+  the smaller one.
+body: |-
+  Let $K$ and $L$ be finite fields of the same characteristic with $|K|\le|L|$. Then $L$ has a subfield that is isomorphic to $K$.
+
+  *Why it is tempting*
+
+  As groups with addition there is no obstacle. If $|K|=p^a$ and $|L|=p^b$ with $a\le b$, then $L$ has subgroups with $p^a$ elements that are isomorphic to $K$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.finite.divisors
+  capability: read
+  reason: Which subfields a finite field has.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

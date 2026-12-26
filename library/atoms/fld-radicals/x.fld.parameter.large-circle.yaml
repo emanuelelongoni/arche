@@ -1,0 +1,28 @@
+id: x.fld.parameter.large-circle
+kind: problem
+cluster: fld-radicals
+status: draft
+title: Once round all points
+gist: If the last coefficient runs round a large circle, all roots move on by one place.
+body: |-
+  Let $n\ge2$ and $f_t=x^n-nx+t$. Let $t=Re^{i\theta}$ with $\theta$ from $0$ to $2\pi$.
+
+  (a) Show that for large $R$ the roots move in one cycle of length $n$.
+
+  (b) For $n=3$ draw the plane of $t$ with the two excluded points, and give a loop that begins and ends in $0$ and moves the three roots in a cycle.
+
+  Hint for (a). Put $x=\sqrt[n]R\,e^{i\theta/n}y$ and look at the equation for $y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.star
+  capability: read
+  reason: The family and the points that are excluded.
+exercises:
+- atom: fld.parameter.star.proof
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

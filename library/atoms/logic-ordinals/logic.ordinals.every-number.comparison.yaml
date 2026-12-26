@@ -1,0 +1,21 @@
+id: logic.ordinals.every-number.comparison
+kind: comparison
+cluster: logic-ordinals
+status: draft
+title: Build it, or find it in a line
+gist: One proof builds each set from the earlier ones, and the other one reads the rounds off the normal form.
+body: |-
+  The proof by copies [[logic.ordinals.every-number.proof-by-copies]] needs nothing about sums and powers of ordinals. It shows directly why the point $0$ stays so long: near it there are always copies that still have a point. But the set is known only as well as all earlier ones.
+
+  The proof with a line of ordinals [[logic.ordinals.every-number.proof]] needs the normal form. In return it tells for each point of the set in which round it goes. The points are the ordinals up to $\omega^\alpha$, and the last exponent is the answer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+compares:
+- logic.ordinals.every-number.proof-by-copies
+- logic.ordinals.every-number.proof
+requires:
+- atom: logic.ordinals.every-number
+  capability: read
+  reason: What is to be built.

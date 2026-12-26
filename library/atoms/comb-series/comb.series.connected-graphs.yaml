@@ -1,0 +1,31 @@
+id: comb.series.connected-graphs
+kind: statement
+cluster: comb-series
+status: draft
+title: How many graphs hang together?
+gist: The connected graphs on named points are found from all graphs by looking at the component of one point, or
+  at once by a logarithm.
+body: |-
+  For $n\ge1$ let $c_n$ be the number of connected graphs with the vertices $1,\ldots,n$. There are $2^{\binom n2}$ graphs with these vertices.
+
+  (a) For $n\ge0$
+  $$2^{\binom{n+1}2}=\sum_{k=0}^n\binom nk\,c_{k+1}\,2^{\binom{n-k}2} .$$
+  This determines all $c_n$, and $c_1,\ldots,c_5$ are $1,1,4,38,728$.
+
+  (b) As power series with rational coefficients
+  $$\sum_{n\ge1}c_n\frac{X^n}{n!}=\log\Bigl(\sum_{n\ge0}2^{\binom n2}\frac{X^n}{n!}\Bigr).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Connected graphs and components are defined there.
+- atom: comb.partitions.exp-log
+  capability: read
+  reason: The logarithm of a series with the constant coefficient one is defined there.
+relations:
+- relation: specialises
+  target: comb.species.connected
+  reason: The case of graphs, without the language of species.

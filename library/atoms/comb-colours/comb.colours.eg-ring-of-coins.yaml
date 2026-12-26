@@ -1,0 +1,39 @@
+id: comb.colours.eg-ring-of-coins
+kind: example
+cluster: comb-colours
+status: draft
+title: Nineteen coins that need four colours
+gist: Six rhombi of coins form a ring that closes with one more contact, and three colours fail on it.
+body: |-
+  *The coins*
+
+  Take seven coins with the centres $p_0,\ldots,p_6$. The first four are
+  $$p_0=\bigl(-\tfrac12,0\bigr),\quad p_1=\bigl(-\tfrac32,\sqrt2\bigr),\quad p_2=\bigl(-\tfrac32,\sqrt2+\sqrt3\bigr),\quad p_3=\bigl(0,\sqrt2+\tfrac32\sqrt3\bigr),$$
+  and $p_4,p_5,p_6$ are the mirror images of $p_2,p_1,p_0$ with the opposite first coordinate. Any two that follow each other have the distance $\sqrt3$, and $p_0$ and $p_6$ have the distance $1$. For $i=1,\ldots,6$ let $a_i$ and $b_i$ be the two points that have the distance $1$ from $p_{i-1}$ and from $p_i$. For $i\le3$ they are
+  $$\bigl(-1\mp\tfrac{\sqrt6}6,\tfrac{\sqrt2}2\mp\tfrac{\sqrt3}6\bigr),\qquad\bigl(-\tfrac32\mp\tfrac12,\sqrt2+\tfrac{\sqrt3}2\bigr),\qquad\bigl(-\tfrac34\mp\tfrac14,\sqrt2+\tfrac54\sqrt3\pm\tfrac{\sqrt3}4\bigr),$$
+  and the others are again mirror images. No two of these $19$ points have a distance less than $1$, so the coins do not overlap.
+
+  *What it shows*
+
+  The coins cannot be painted with three colours such that touching coins have different colours. The coins $p_{i-1}$, $a_i$, $b_i$ touch each other, and so do $a_i$, $b_i$, $p_i$. With three colours $p_{i-1}$ and $p_i$ would both get the colour that $a_i$ and $b_i$ leave free. So $p_0,p_1,\ldots,p_6$ would all have the same colour. But $p_0$ and $p_6$ touch each other.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.colours.coins
+  capability: compare
+  reason: It shows that four colours are always enough, and here three are not.
+parts:
+- id: the-coins
+  title: The coins
+- id: what-it-shows
+  title: What it shows
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Coins.lean
+  declaration: Arche.Lessons.Next.N7Colours.Coins.ringOfCoins
+  scope: 'The nineteen points with the coordinates of the text: all distances are at least 1, points p_(i-1) and
+    p_i have the distance sqrt 3, p_0 and p_6 have the distance 1, a_i and b_i are exactly the points at the distance
+    1 from p_(i-1) and p_i, and a_i and b_i touch. No colouring with three colours exists, by the argument of the
+    text, and four colours are enough by comb.colours.coins. The distances are computed exactly in integer combinations
+    of 1, sqrt 2, sqrt 3, sqrt 6 with rational bounds for the roots, a computation that the Lean kernel checks.'

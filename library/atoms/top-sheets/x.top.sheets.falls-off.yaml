@@ -1,0 +1,33 @@
+id: x.top.sheets.falls-off
+kind: problem
+cluster: top-sheets
+status: draft
+title: Two roots that end in the air
+gist: If the points 1 and -1 are taken out, two of the three roots of z³-3z=w cannot be followed when w runs from
+  0 to 4 along the line, and the third one can.
+body: |-
+  Let $f(z)=z^3-3z$ and $E=\mathbb C\setminus\{1,-1\}$. The map $f:E\to\mathbb C$ is surjective, and every point of $E$ has an open neighbourhood that is mapped homeomorphically onto an open set.
+
+  (a) Show that $f:E\to\mathbb C$ is not a covering.
+
+  (b) Let $w(s)=4s$ for $0\le s\le1$. Over $w(0)=0$ lie the points $0$, $\sqrt3$ and $-\sqrt3$. From which of them does a lift of $w$ to $E$ begin?
+
+  (c) A path from $0$ to $4$ in the plane avoids the points $2$ and $-2$. Show that it has a lift to $E$ from each of the three points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sheets.polynomials
+  capability: read
+  reason: The cubic is a covering over the plane without two points.
+relations:
+- relation: illuminates
+  target: top.coverings.false-local-homeomorphism
+  reason: Another path that cannot be lifted.
+exercises:
+- atom: top.coverings.sheets
+  capability: apply
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+cue: hinted

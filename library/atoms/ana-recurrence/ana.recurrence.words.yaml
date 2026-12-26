@@ -1,0 +1,51 @@
+id: ana.recurrence.words
+kind: definition
+cluster: ana-recurrence
+status: draft
+title: Keeping sizes, visiting, returning
+gist: A step keeps a measure if the points that are about to land in a region have together the size of this region,
+  and the return time counts the steps until a point of the region is in it again.
+body: |-
+  Let $X$ be a set with a measure $\mu$ and $T:X\to X$ a map.
+
+  *Keeping a measure*
+
+  The map $T$ *preserves* $\mu$ if for every measurable $A\subseteq X$ the set $T^{-1}(A)$ is measurable and
+  $$\mu\bigl(T^{-1}(A)\bigr)=\mu(A).$$
+  The set $T^{-1}(A)$ consists of the points that are in $A$ one step later. So the condition says that at each moment as much arrives in $A$ as $A$ can hold. It speaks of preimages and not of images. If $T$ joins points, an image can have another size. The step $D(x)=2x$ on $\mathbb R/\mathbb Z$ preserves length, because the preimage of a short arc consists of two arcs of half its length. The image of a short arc is twice as long.
+
+  *Visiting*
+
+  A point $x$ *visits* $A$ at the time $n\ge0$ if $T^n(x)\in A$. The points that visit $A$ at the time $n$ form the set $T^{-n}(A)$. If $T$ preserves $\mu$, all these sets have the measure $\mu(A)$.
+
+  *Returning*
+
+  For $x\in A$ the *return time* $r_A(x)$ is the least $n\ge1$ with $T^n(x)\in A$, and $r_A(x)=\infty$ if there is none. For each $n$ the set of the $x\in A$ with $r_A(x)>n$ is measurable, because it is $A$ without $T^{-1}(A),\ldots,T^{-n}(A)$.
+
+  *Almost every point*
+
+  *Almost every* point has a property if the points that do not have it lie in a set of measure $0$. If $T$ preserves $\mu$ and almost every point has a property, then for almost every $x$ all the points $x,T(x),T^2(x),\ldots$ have it: the exceptions lie in countably many sets $T^{-n}(Z)$ with $\mu(Z)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.system
+  capability: read
+  reason: A step that is repeated, and the point where a start is at a given time.
+- atom: ana.measure.probability
+  capability: read
+  reason: It recalls what a measure space is.
+relations:
+- relation: illuminates
+  target: ana.measure.recurrence
+  reason: It gives the words of Poincaré's theorem with the reason for looking at preimages.
+parts:
+- id: keeping-a-measure
+  title: Keeping a measure
+- id: visiting
+  title: Visiting
+- id: returning
+  title: Returning
+- id: almost-every-point
+  title: Almost every point

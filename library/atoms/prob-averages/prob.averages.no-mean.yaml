@@ -1,0 +1,21 @@
+id: prob.averages.no-mean
+kind: statement
+cluster: prob-averages
+status: draft
+title: Without a mean the averages do not settle
+gist: If independent repetitions have no finite mean, single results disturb the average again and again.
+body: Let $X_1,X_2,\ldots$ be independent real random variables with the same law and with $E(|X_1|)=\infty$. Let
+  $S_n=X_1+\cdots+X_n$. Then almost surely the numbers $\frac{|S_n|}n$ are unbounded. In particular the averages
+  $\frac{S_n}n$ almost surely do not converge to a real number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Independent random variables with the same law.
+relations:
+- relation: contrasts-with
+  target: prob.martingales.strong-law
+  reason: With a finite expectation of the absolute value the averages converge almost surely.

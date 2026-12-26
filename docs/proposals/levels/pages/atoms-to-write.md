@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-118 atoms that the proposed readings need and the library does not hold: 103 statement, 7 definition, 1 example, 5 proof, 1 construction, 1 comparison.
+115 atoms that the proposed readings need and the library does not hold: 101 statement, 6 definition, 1 example, 5 proof, 1 construction, 1 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -37,7 +37,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-112 atoms.
+109 atoms.
 
 ### Groups
 
@@ -166,7 +166,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | Period doubling in a one-parameter family of interval maps (the bifurcation theorem) | What does period three imply? | The library has the start and the end of the passage. |
 | statement | The kneading sequence decides the order of the quadratic family (statement, first cases) | What does period three imply? | Links intervals to symbols. |
-| statement | Furstenberg's correspondence principle | What does Furstenberg's idea say about numbers? | The bridge between dense sets of integers and measure-preserving systems. |
 | statement | The variational principle: topological entropy is the supremum of the measure entropies | How fast do orbits separate? | Both entropies are held and never compared. |
 | statement | The Mandelbrot set is connected (Douady and Hubbard) | What does the map of all the parameters look like? | The family has the dichotomy and the definition; this is the theorem of the picture. |
 | statement | Mahler's compactness criterion | What is the space of lattices? | The first theorem on the space of lattices. |
@@ -178,12 +177,10 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | The question of the title. |
 | statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
 | statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
-| statement | The group of an elliptic curve in key exchange, and why the generic square-root methods are the best generic ones (Shoup) | How hard is it to undo a power? | The library has the methods and the curve; the bound that gives trust is missing. |
-| definition | An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring | What does an interactive proof add? | No atom on the inquiry. |
-| statement | The sum-check protocol | What does an interactive proof add? | The one algebraic idea behind the strong theorems. |
+| statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says that the square root cannot be improved by a method that knows nothing special about the group. That nothing special helps for the curves that are used is a hope and not a theorem. |
+| statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. For the other direction the best chance of a prover has to be calculated in polynomial space, by a recursion over all conversations. |
 | statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
 | statement | A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval | Do many small errors stay small? | Euler, Runge and Kutta in one theorem. |
 | statement | Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition | Why can a more exact rule give nonsense? | The first place where accuracy and stability part. |

@@ -1,0 +1,22 @@
+id: grp.rows.coefficient
+kind: statement
+cluster: grp-rows
+status: draft
+title: Read off a coefficient
+gist: The coefficient of a group element in an element of the group algebra is found from the traces in all irreducible
+  representations.
+body: |-
+  Let $G$ be a finite group, and let $z=\sum_ga_gg$ be an element of $\mathbb C[G]$. For each irreducible complex character $\chi$ let $\rho_\chi$ be a representation with this character. Then for every $h\in G$
+  $$a_h=\frac1{|G|}\sum_\chi\chi(e)\,\operatorname{tr}\rho_\chi(h^{-1}z) .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.permutation-character
+  capability: read
+  reason: The regular character is the sum of all irreducible characters with their degrees as factors.
+relations:
+- relation: uses
+  target: grp.chars.group-algebra
+  reason: The group algebra as a product of matrix algebras is what the formula inverts.

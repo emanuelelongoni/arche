@@ -1,0 +1,46 @@
+id: comb.series.three-coins.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: One pole of order three and three small ones
+gist: The fraction is a sum of simple ones, the pole at one gives the square and a small constant, and with the
+  three other poles the error is at most a third.
+body: |-
+  *The argument*
+
+  Let $\omega$ be a complex number with $\omega^2+\omega+1=0$.
+
+  *Step 1.* The series of the numbers $N(n)$ is
+  $$\frac1{(1-X)(1-X^2)(1-X^3)}=\frac{1/6}{(1-X)^3}+\frac{1/4}{(1-X)^2}+\frac{17/72}{1-X}+\frac{1/8}{1+X}+\frac19\Bigl(\frac1{1-\omega X}+\frac1{1-\omega^2X}\Bigr).$$
+  On the left the three factors are the series for coins of one kind each. For the right side multiply by the denominator, which is $(1-X)^3(1+X)(1-\omega X)(1-\omega^2X)$. Then both sides are polynomials of degree at most $5$, and the coefficients of $1,X,\ldots,X^5$ agree.
+
+  *Step 2.* The formula holds. The coefficients of $X^n$ on the right are $\frac16\binom{n+2}2$, $\frac14(n+1)$, $\frac{17}{72}$, $\frac18(-1)^n$ and $\frac19(\omega^n+\omega^{2n})$. The first three have the sum $\frac{(n+3)^2}{12}-\frac7{72}$. The number $\omega^n+\omega^{2n}$ is $2$ if $3$ divides $n$, and $-1$ otherwise. So $e(n)=-\frac7{72}+\frac{(-1)^n}8+\frac{\omega^n+\omega^{2n}}9$, and this has the six values in the statement. All of them lie between $-\frac12$ and $\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.three-coins
+requires:
+- atom: comb.partitions.recurrence
+  capability: apply
+  reason: The fraction is split according to the zeros of its denominator.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series of the numbers $N(n)$ is $\frac1{(1-X)(1-X^2)(1-X^3)}=\frac{1/6}{(1-X)^3}+\frac{1/4}{(1-X)^2}+\frac{17/72}{1-X}+\frac{1/8}{1+X}+\frac19\Bigl(\frac1{1-\omega
+    X}+\frac1{1-\omega^2X}\Bigr)$.
+  title: The fraction
+- id: s2
+  output: The formula holds.
+  title: The coefficients
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Coins.lean
+  declaration: Arche.Lessons.Next.N7Series.Coins.threeCoins
+  scope: The full statement for every n >= 0, with the six errors, the distance below 1/2 and the nearest integer,
+    and the partial fractions of the first step as an identity of formal power series over the complex numbers for
+    every root of w^2 + w + 1. As in the prose the identity is checked after multiplication by the denominator,
+    and the formula is read off from the coefficients on the right.

@@ -1,0 +1,34 @@
+id: logic.procedures.eg-stops-somewhere
+kind: example
+cluster: logic-procedures
+status: draft
+title: One translation for three questions
+gist: Whether a program stops on the input 0, somewhere, or everywhere is at least as hard to decide as the halting
+  problem.
+body: |-
+  Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. The program with the number $s(x)$ ignores its input $y$ and carries out the computation of $\varphi_x(x)$:
+  $$\varphi_{s(x)}(y)=\varphi_x(x)\quad\text{for all }y.$$
+  By [[logic.diagonal.universal]] there is a total computable $s$ with this property.
+
+  If $x\in K$, then $\varphi_{s(x)}$ is defined everywhere. If $x\notin K$, it is defined nowhere. So for all $x$
+  $$x\in K\iff\varphi_{s(x)}(0)\text{ is defined}\iff\varphi_{s(x)}\text{ is defined somewhere}\iff\varphi_{s(x)}\text{ is total}.$$
+  So $K$ is reducible to each of the three sets of all $e$ for which $\varphi_e(0)$ is defined, $\varphi_e$ is defined somewhere, and $\varphi_e$ is total. None of the three is decidable.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.procedures.reduction
+  capability: apply
+  reason: A translation carries undecidability.
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: It builds the number x into a program.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: The set K is not decidable.
+lean:
+  path: lean/Arche/Lessons/Next/N13Procedures/WrongWay.lean
+  declaration: Arche.Lessons.Next.N13Procedures.WrongWay.stops_somewhere
+  scope: The function s, the two cases (defined everywhere, defined nowhere), the three equivalences, the reductions
+    of K to the three sets by the same s, and that none of the three sets is decidable.

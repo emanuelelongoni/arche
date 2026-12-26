@@ -1,0 +1,21 @@
+id: x.comb.pairs.fixed-start
+kind: problem
+cluster: comb-pairs
+status: draft
+title: The knight and the prescribed start
+gist: Play the coin game with the moves of a knight, and find out who wins if the coin already lies on a given vertex.
+body: |-
+  (a) The game of [[comb.pairs.coin-game]] is played on a chessboard with $8\times8$ squares, and the coin moves like a knight, two squares in one direction and one square at a right angle to it. Who can always win?
+
+  (b) Now let $G$ be any finite graph, and let the coin already lie on a given vertex $v$. The player who is to move first is called $P$. Show that $P$ can always win if and only if every maximum matching of $G$ covers $v$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.pairs.coin-game
+  capability: apply
+  reason: The game is decided by matchings.
+cue: named
+difficulty:
+- idea

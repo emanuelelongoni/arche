@@ -1,0 +1,63 @@
+id: comb.boolean.tribes.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: One voter, one group, and all the other groups
+gist: A voter decides exactly if the rest of the group is unanimous and no other group is.
+body: |-
+  *Step 1.* We have $P(f(x)=-1)=(1-\frac1m)^m$. The coordinates of a uniformly chosen point are independent, and each is $1$ with probability $\frac12$. So all coordinates of one group are $1$ with probability $2^{-w}=\frac1m$. The groups have no coordinate in common, so the events for the $m$ groups are independent. The value is $-1$ exactly if no group is unanimous for $1$.
+
+  *Step 2.* This number lies between $\frac14$ and $\frac1e$. By $1+t\le e^t$ for $t=-\frac1m$ it is at most $e^{-1}$. As $w\ge1$, the number $m$ is even, and $\frac m2\ge1$ is an integer. By Bernoulli's inequality $(1-\frac1m)^{m/2}\ge1-\frac m2\cdot\frac1m=\frac12$. The square of this gives $(1-\frac1m)^m\ge\frac14$.
+
+  *Step 3.* A change of the coordinate $i$ changes $f(x)$ exactly if the other $w-1$ coordinates of its group are all $1$ and no other group is unanimous for $1$. If another group is unanimous, then the value is $1$ in any case. If none is and some other coordinate in the group of $i$ is $-1$, then the value is $-1$ in any case. In the remaining case the value is $x_i$. The two conditions concern different coordinates, so they are independent, and
+  $$\operatorname{Inf}_i(f)=2^{-(w-1)}\Bigl(1-\frac1m\Bigr)^{m-1}=\frac2m\Bigl(1-\frac1m\Bigr)^{m-1}.$$
+
+  *Step 4.* This is at most $\frac{2\log_2n}n$. The power is at most $1$. And $\frac2m=\frac{2w}n$, where $w=\log_2m\le\log_2n$, because $m\le wm=n$. $\blacksquare$
+
+  *Remarks*
+
+  By (a) the variance is $4q(1-q)$ with $\frac14\le q\le\frac1e$, so it is at least $\frac34$. The theorem [[comb.boolean.kkl]] gives a coordinate with an influence of at least $\frac{\ln n}{12n}$. In this example all influences are equal. So the example and the theorem agree up to a factor less than $35$, and apart from the constant the bound in the theorem cannot be improved.
+
+  For $w=2$ there are eight voters in four groups, and the influence is $\frac12\cdot(\frac34)^3=\frac{27}{128}$. The rule does not say yes as often as no. For large $m$ it says no with a probability of about $\frac1e$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: comb.boolean.tribes
+requires:
+- atom: comb.boolean.influences
+  capability: apply
+  reason: The influence of a coordinate on a yes-no function is the probability that its change changes the value.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $P(f(x)=-1)=(1-\frac1m)^m$.
+  title: The probability of a no
+- id: s2
+  output: This number lies between $\frac14$ and $\frac1e$.
+  title: The bounds for it
+  after:
+  - s1
+- id: s3
+  output: A change of the coordinate $i$ changes $f(x)$ exactly if the other $w-1$ coordinates of its group are
+    all $1$ and no other group is unanimous for $1$.
+  title: The influence of one voter
+- id: s4
+  output: This is at most $\frac{2\log_2n}n$.
+  title: The bound for the influence
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Boolean/Tribes.lean
+  declaration: Arche.Lessons.Next.N13Boolean.Tribes.tribes_theorem
+  scope: 'Parts (a) and (b) of comb.boolean.tribes for w ≥ 1, m = 2^w, n = wm: the exact probability of a no, its
+    bounds 1/4 and 1/e, the exact influence of each coordinate, and the bound 2 log₂(n)/n. The coordinates are indexed
+    by Fin n, and the division is any map g from Fin n to Fin m whose fibres all have w elements (division_exists
+    shows that there is one). As in the prose: independence of disjoint groups, Bernoulli''s inequality for the
+    power m/2 and squaring, the three cases for a change of one coordinate, and w = log₂ m ≤ log₂ n. The remarks
+    are formalised in separate theorems of the file (tribes_remarks, four_pairs, limit): variance 4q(1-q) ≥ 3/4,
+    the lower bound ln(n)/(12n) from the theorem of Kahn, Kalai and Linial, the factor less than 35, 27/128 for
+    w = 2, a no less likely than a yes, and the limit 1/e. Only the sentence that the bound in that theorem cannot
+    be improved apart from the constant is not stated separately.'

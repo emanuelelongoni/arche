@@ -1,0 +1,65 @@
+id: grp.chars.commutators.proof-read-off-a-coefficient
+kind: proof
+cluster: grp-rows
+status: draft
+title: The sum of all commutators is a number on each row
+gist: The sum of all commutators in the group algebra acts on each irreducible representation as the square of the
+  order divided by the degree, and the regular character reads off a coefficient.
+body: |-
+  *The argument*
+
+  Let $u=\sum_{x,y}xyx^{-1}y^{-1}$ in $\mathbb C[G]$. The number that we look for is the coefficient of $g$ in $u$.
+
+  *Step 1.* Let $\rho$ be an irreducible representation with the character $\chi$. For fixed $x$ the map $\sum_y\rho(yx^{-1}y^{-1})$ commutes with all $\rho(h)$. By [[grp.extensions.schur-lemma]] it is a number, and its trace is $|G|\overline{\chi(x)}$, so it is $\frac{|G|}{\chi(e)}\overline{\chi(x)}$. Hence $\rho(u)=\frac{|G|}{\chi(e)}\sum_x\overline{\chi(x)}\rho(x)$. The last sum commutes with all $\rho(h)$ too, because $\chi$ is constant on classes. Its trace is $\sum_x|\chi(x)|^2=|G|$, so it is the number $\frac{|G|}{\chi(e)}$. Therefore $u$ acts as $\bigl(\frac{|G|}{\chi(e)}\bigr)^2$.
+
+  *Step 2.* By [[grp.rows.coefficient]] the coefficient of $g$ in $u$ is
+  $$\frac1{|G|}\sum_\chi\chi(e)\,\Bigl(\frac{|G|}{\chi(e)}\Bigr)^2\chi(g^{-1})=|G|\sum_\chi\frac{\overline{\chi(g)}}{\chi(e)} .$$
+  With $\chi$ also $\overline\chi$ runs through all irreducible characters, and it has the same degree. So this is $|G|\sum_\chi\frac{\chi(g)}{\chi(e)}$.
+
+  *Step 3.* For $g=e$ every summand is $1$, and there are as many irreducible characters as classes by [[grp.chars.group-algebra]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.chars.commutators
+requires:
+- atom: grp.rows.coefficient
+  capability: apply
+  reason: A coefficient from the traces.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: What commutes with the group acts as a number.
+- atom: grp.chars.group-algebra
+  capability: apply
+  reason: There are as many irreducible characters as classes.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\rho$ be an irreducible representation with the character $\chi$.
+  title: The number
+- id: s2
+  output: By [[grp.rows.coefficient]] the coefficient of $g$ in $u$ is $\frac1{|G|}\sum_\chi\chi(e)\,\Bigl(\frac{|G|}{\chi(e)}\Bigr)^2\chi(g^{-1})=|G|\sum_\chi\frac{\overline{\chi(g)}}{\chi(e)}
+    $.
+  title: The coefficient
+- id: s3
+  output: For $g=e$ every summand is $1$, and there are as many irreducible characters as classes by [[grp.chars.group-algebra]].
+  title: The identity
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: The sum over all pairs lies in the group algebra.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/CommutatorCoefficient.lean
+  declaration: Arche.Lessons.Next.N11Rows.CommutatorCoefficient.commutators
+  scope: 'For a finite group G and any complete list of irreducible complex representations (exactly one from each
+    isomorphism class): the formula for the number of pairs with the commutator g, the criterion that g is a commutator
+    exactly if the sum is not 0, and the number |G|·k of commuting pairs, where k is the number of conjugacy classes.
+    The proof follows Steps 1 to 3: the sum u of all commutators in ℂ[G] acts as (|G|/χ(e))², its coefficient at
+    g is read off with the certificate of grp.rows.coefficient, and χ ↦ χ̄ is a permutation of the irreducible characters
+    that keeps the degrees. The two sums of Step 1 that are numbers by Schur''s lemma are lemmas in SurfaceCounts.lean;
+    that there are as many irreducible characters as classes, which the prose uses without a citation, is imported
+    through CharacterTable.lean. The attribution to Frobenius is not covered.'

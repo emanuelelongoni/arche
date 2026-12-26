@@ -31,7 +31,7 @@ theorem certificate (hN : 1 < Nat.card G) :
     push_cast
     have : 0 < n := by omega
     field_simp
-    <;> ring
+    ring
   · refine ⟨Or.inr (Or.inr (Or.inl ⟨he,hc⟩)),Or.inr ⟨2,3,3,he,by decide,by decide,by decide,?_⟩⟩
     norm_num [hc]
   · refine ⟨Or.inr (Or.inr (Or.inr (Or.inl ⟨he,hc⟩))),Or.inr ⟨2,3,4,he,by decide,by decide,by decide,?_⟩⟩

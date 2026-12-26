@@ -73,7 +73,7 @@ private theorem principal {a b c d z : W} (e f g i u v r s : W)
     simp only [Set.insert_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe,
       Ideal.mem_span_singleton]
     exact ⟨⟨e,h₁⟩, ⟨f,h₂⟩, ⟨g,h₃⟩, ⟨i,h₄⟩⟩
-  · exact Ideal.span_singleton_le_iff_mem.mpr (combine u v r s h)
+  · exact Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (combine u v r s h))
 
 theorem product : P * Q = Ideal.span {(3 : W)} := by
   unfold P Q

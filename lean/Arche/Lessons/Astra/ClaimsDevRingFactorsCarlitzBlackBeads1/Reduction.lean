@@ -92,7 +92,7 @@ theorem reduce (J : Ideal W) (M : ℤ) (hm : 0 < M) (h : (⟨M,0⟩ : W) ∈ J)
     omega
   have hv : (⟨d*b,d⟩ : W) ∈ J := by
     have e : (⟨d*b,d⟩ : W) = x - (⟨k,0⟩ : W) * ⟨M,0⟩ := by
-      ext <;> simp [ht, he, ha, b] <;> ring
+      ext <;> simp [ht, he, ha, b]; ring
     rw [e]
     exact J.sub_mem hx (J.mul_mem_left _ h)
   refine ⟨a,b,d,hd,apos,small,?_,?_,?_⟩

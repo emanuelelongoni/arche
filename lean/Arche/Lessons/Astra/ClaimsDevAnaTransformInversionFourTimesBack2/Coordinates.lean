@@ -15,7 +15,7 @@ lemma nontrivial (n : ℕ) : ∃ x, h n x ≠ 0 := by
   have p : (π:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr pi_ne_zero
   have q : (n.factorial:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
   have r : (↑(√2):ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by positivity)
-  simp only [hz,zero_mul,integral_zero,if_true] at eq
+  simp only [hz,zero_mul,integral_zero,ite_true] at eq
   exact (div_ne_zero (mul_ne_zero (pow_ne_zero _ (mul_ne_zero (by norm_num) p)) q) r) eq.symm
 
 lemma integrable (n : ℕ) : Integrable (h n) := by
@@ -41,6 +41,17 @@ lemma scale (a : ℂ) (f : ℝ → ℂ) : 𝓕 (a • f) = a • 𝓕 f := by
   rw [← integral_smul]
   apply integral_congr_ae
   exact ae_of_all _ fun _ => smul_comm _ _ _
+
+lemma parity (n : ℕ) (x : ℝ) : h n (-x) = (-1 : ℂ)^n * h n x := by
+  have en : 𝓕 (h n) = (-Complex.I)^n • h n := funext (eigen n)
+  have ci : Continuous (h n) := by
+    rw [funext (ladder n).2.2.2.1]
+    fun_prop
+  have fi : Integrable (𝓕 (h n)) := en.symm ▸ (integrable n).smul ((-Complex.I)^n)
+  have inv := (integrable n).fourierInv_fourier_eq fi (ci.continuousAt (x := -x))
+  rw [Real.fourierInv_eq_fourier_neg, neg_neg, en, scale, Pi.smul_apply, smul_eq_mul,
+    eigen, ← mul_assoc, ← mul_pow, neg_mul_neg, ← sq, Complex.I_sq] at inv
+  exact inv.symm
 
 def mix (a b c : ℂ) := a • h 0 + b • h 1 + c • h 2
 

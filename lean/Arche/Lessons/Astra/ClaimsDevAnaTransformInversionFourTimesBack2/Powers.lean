@@ -33,7 +33,8 @@ theorem which_commute :
   have hn : g (-1) ≠ 0 := by rw [hg]; exact Complex.exp_ne_zero _
   refine ⟨fun f => ⟨by simp, ?_⟩, ?_, ?_, fun f => by simp [fourth], fun f => by simp⟩
   · ext x
-    simp [Xval,smul_comm]
+    simp [Xval]
+    ring
   · intro h
     have eq := congrArg (fun u : S => u (0:ℝ)) (h g).2
     simp [SchwartzMap.compSubConstCLM_apply,Xval,hn] at eq

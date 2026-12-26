@@ -124,14 +124,17 @@ piles:
       contain the pairs $(e, y)$. The claim itself is true, but it needs another proof. Let $G$ move its four Sylow $3$-subgroups
       by conjugation. They form one orbit, so the number of permutations that arise is a multiple of $4$. It divides $36$
       and $24$, so it is $4$ or $12$. If it were $4$, then $9$ elements would move nothing. They would form a normal Sylow
-      $3$-subgroup, and there would be only one. So it is $12$, the permutations are the even ones of four things, and a
-      normal subgroup $K$ with $3$ elements moves nothing. Conjugation by an element of $G$ either fixes each element of
-      $K$ or exchanges the two that are not $e$. If both happened, those that fix each element would form a subgroup with
-      $18$ elements that contains $K$. It would give $6$ of the $12$ even permutations, and these have no subgroup with
-      $6$ elements. So each element of $K$ commutes with all of $G$. Now take the $12$ elements of $G$ that give $e$ or
-      a double exchange. They form a normal subgroup $L$. A Sylow $2$-subgroup $P$ of $L$ has $4$ elements, and $L = PK$.
-      So $P$ is normal in $L$, and it is the only subgroup of $L$ with $4$ elements. Conjugation by any element of $G$ sends
-      $L$ to $L$, and so $P$ to $P$. So $P$ is normal in $G$.'
+      $3$-subgroup, and there would be only one. So it is $12$, and a normal subgroup $K$ with $3$ elements moves nothing.
+      Now one fact about four things: *the $12$ even permutations have no subgroup with $6$ elements.* It would be half
+      of them, so it would contain the square of each. Each cycle of length three is the square of its inverse, so it would
+      contain all eight of these, and that is too many. If one of our $12$ permutations were odd, just half of them would
+      be even, and these would be such a subgroup. So ours are the $12$ even ones. Conjugation by an element of $G$ either
+      fixes each element of $K$ or exchanges the two that are not $e$. If both happened, those that fix each element would
+      form a subgroup with $18$ elements that contains $K$. It would give a subgroup with $6$ of the $12$ even permutations,
+      and there is none. So each element of $K$ commutes with all of $G$. Now take the $12$ elements of $G$ that give $e$
+      or a double exchange. They form a normal subgroup $L$. A Sylow $2$-subgroup $P$ of $L$ has $4$ elements, and $L =
+      PK$. So $P$ is normal in $L$, and it is the only subgroup of $L$ with $4$ elements. Conjugation by any element of
+      $G$ sends $L$ to $L$, and so $P$ to $P$. So $P$ is normal in $G$.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/SylowCounting.lean

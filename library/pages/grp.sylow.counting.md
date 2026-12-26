@@ -3,11 +3,11 @@ id: grp.sylow.counting
 status: draft
 reading:
   - id: dev.grp.sylow.conjugacy.conjugate-and-counted
-    says: Why any two Sylow subgroups are conjugate, and how one counts them.
+    says: Why any two Sylow $p$-subgroups for the same prime $p$ are conjugate, and how one counts them.
   - id: dev.grp.sylow.simple-orders.what-a-number-forbids
     says: How much one can learn about a group from the number of its elements alone.
   - id: dev.grp.sylow.order-pq.how-many-groups
-    says: The groups whose number of elements is a product of two primes.
+    says: The groups whose number of elements is a product of two different primes.
 says: |-
   Let $G$ be a finite group with $p^n m$ elements, where $p$ is a prime that does not divide $m$. Let $n_p$ be the number of its Sylow $p$-subgroups, and let $S$ be one of them. Then
 

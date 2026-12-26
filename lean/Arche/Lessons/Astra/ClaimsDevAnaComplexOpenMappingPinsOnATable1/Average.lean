@@ -1,0 +1,28 @@
+import Mathlib
+
+namespace Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable1.Average
+
+open Real Set Filter Topology MeasureTheory Metric
+open scoped RealInnerProductSpace
+noncomputable section
+
+#check intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
+#check intervalIntegral.integral_inner
+#check intervalIntegral.integral_inner_const
+#check intervalIntegral.integral_const_inner
+#check integral_inner
+#check innerₗ
+#check innerSL
+#check ContinuousLinearMap.intervalIntegral_comp_comm
+#check real_inner_le_norm_mul_norm
+#check norm_sub_sq_real
+#check real_inner_self_eq_norm_sq
+#check ContinuousOn.intervalIntegrable_of_Icc
+#check DifferentiableOn.diffContOnCl
+#check DifferentiableOn.analyticOnNhd
+#check DiffContOnCl.circleAverage
+#check AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+#check circleMap_mem_sphere
+#check continuous_circleMap
+#check Metric.mem_nhds_iff
+#check closure_ball_subset_closedBall

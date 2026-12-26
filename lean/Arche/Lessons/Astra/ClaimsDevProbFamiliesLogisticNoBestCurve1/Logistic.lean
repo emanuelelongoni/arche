@@ -98,7 +98,7 @@ private lemma weights (z : ι → E) (b : E) (hb : ∀ c, L z c ≤ L z b) :
   have hd (w : E) : ⟪∑ i, c i • z i,w⟫ = 0 := by
     let a (i : ι) (t : ℝ) := Real.log (1 + Real.exp (-(⟪z i,b⟫ + t * ⟪z i,w⟫)))
     have hi (i : ι) : HasDerivAt (a i) (-(c i * ⟪z i,w⟫)) 0 := by
-      have h := (((((hasDerivAt_id' (0:ℝ)).mul_const ⟪z i,w⟫).const_add
+      have h := ((((hasDerivAt_id' (0:ℝ)).mul_const ⟪z i,w⟫).const_add
         ⟪z i,b⟫).neg.exp.const_add 1).log (by norm_num; positivity)
       convert h using 1
       simp [c]

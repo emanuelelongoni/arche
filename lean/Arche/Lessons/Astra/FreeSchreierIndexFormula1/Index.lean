@@ -136,7 +136,8 @@ theorem edges [H.FiniteIndex] (hr : IsSchreier H r) : Count r := by
     let ends (e : inside r) := (e.val.1, coset H (r e.val.1 * of e.val.2))
     apply Finite.of_injective ends
     intro p q eq
-    have e₁ : p.val.1 = q.val.1 := congrArg Prod.fst eq
+    have e₁ := congrArg Prod.fst eq
+    change p.val.1 = q.val.1 at e₁
     have e₂ := congrArg (fun x => r x.2) eq
     unfold ends at e₂
     dsimp only at e₂
@@ -147,11 +148,11 @@ theorem edges [H.FiniteIndex] (hr : IsSchreier H r) : Count r := by
   rw [loops_base] at basis
   obtain ⟨b,hb⟩ := basis
   refine ⟨b, fun p => ?_⟩
-  rw [hb, mk_edgeWord]
+  refine (hb p).trans ?_
+  refine (mk_edgeWord h p.val).trans ?_
   change FreeGroup.mk (treeLabel h p.val.1) * of p.val.2 *
     (FreeGroup.mk (treeLabel h (move H (of p.val.2) p.val.1)))⁻¹ = _
-  rw [he, he]
-  rfl
+  exact congrArg₂ (· * ·) (congrArg (· * of p.val.2) (he p.val.1)) (congrArg Inv.inv (he (move H (of p.val.2) p.val.1)))
 
 def RankFormula {G : Type*} [Group G] (X : Type u) (H : Subgroup G) : Prop :=
   ∃ α : Type u, Nonempty (FreeGroupBasis α H) ∧

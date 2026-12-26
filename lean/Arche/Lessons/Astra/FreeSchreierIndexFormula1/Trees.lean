@@ -337,4 +337,28 @@ lemma ambient {S : Set Δ.E} {Z : Set S}
         exact ⟨(e,q.2)::t,congrArg (· :: t.map f) (Prod.ext hq rfl),List.forall_mem_cons.mpr ⟨he,ht⟩⟩
     rw [h.eq_walk ((read _ _ _).mp hw) ((red _).mp hr) ht]
 
+theorem certificate (hc : Δ.Connected) (v₀ : Δ.V) (H : Subgroup (FreeGroup X)) :
+    (∃ (Y : Set Δ.E) (h : IsSpanningTree Δ v₀ Y),
+      ∀ z s, Δ.IsWalk v₀ s z → (h.walk z).length ≤ s.length) ∧
+    (∀ Y (h : IsSpanningTree Δ v₀ Y),
+      h.walk v₀ = [] ∧
+      (∀ e ∈ Y, Δ.start e ≠ Δ.stop e ∧
+        ((h.walk (Δ.stop e) = h.walk (Δ.start e) ++ [(e,true)]) ↔
+          ¬ (h.walk (Δ.start e) = h.walk (Δ.stop e) ++ [(e,false)]))) ∧
+      (∃ f : {z // z ≠ v₀} ≃ Y, ∀ z, ∃ p : Δ.E × Bool, p.1 = (f z).1 ∧ Δ.to' p = z.1 ∧
+        h.walk z.1 = h.walk (Δ.from' p) ++ [p]) ∧
+      (∀ [Finite Δ.V], Nat.card Y + 1 = Nat.card Δ.V) ∧
+      (Δ.Folded → (∀ z, IsReduced (treeLabel h z)) ∧ Function.Injective (treeLabel h) ∧
+        ∀ z l t, treeLabel h z = l ++ t → l ∈ Set.range (treeLabel h))) ∧
+    (∀ Y (h : IsSpanningTree (cosetGraph H) (coset H 1) Y),
+      IsSchreier H (fun c => mk (treeLabel h c))) ∧
+    (∀ r, IsSchreier H r →
+      ∃! Y : Set (cosetGraph H).E, ∃ h : IsSpanningTree (cosetGraph H) (coset H 1) Y,
+        ∀ c, mk (treeLabel h c) = r c) ∧
+    (∀ (S : Set Δ.E) (Z : Set S), IsSpanningTree (restrictEdges Δ S) v₀ Z →
+      IsSpanningTree Δ v₀ (Subtype.val '' Z)) :=
+  ⟨exists_spanning hc v₀,fun _ h => ⟨h.walk_base,alternatives h,last_bijection h,
+    h.card_add_one,fun hf => folded hf h⟩,fun _ h => tree_rep h,fun _ hr => from_rep hr,
+    fun _ _ h => ambient h⟩
+
 end Arche.Lessons.Astra.FreeSchreierIndexFormula1.Trees

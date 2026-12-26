@@ -19,8 +19,9 @@ theorem m3 (A U P : Matrix n n 𝕜) (hA : A = U * P) (hP : P.PosSemidef)
   have factor : A = Q * U := by
     rw [hA, show Q = U * P * Uᴴ from rfl, Matrix.mul_assoc, hU, Matrix.mul_one]
   have left : Q * Q = A * Aᴴ := by
-    rw [factor, conjTranspose_mul, hQ.isHermitian.eq, ← Matrix.mul_assoc,
-      Matrix.mul_assoc Q U, hU', Matrix.mul_one]
+    symm
+    rw [factor, conjTranspose_mul, hQ.isHermitian.eq, ← Matrix.mul_assoc (Q * U) Uᴴ Q,
+      Matrix.mul_assoc Q U Uᴴ, hU', Matrix.mul_one]
   have right : P * P = Aᴴ * A := by
     rw [hA, conjTranspose_mul, hP.isHermitian.eq, Matrix.mul_assoc,
       ← Matrix.mul_assoc Uᴴ, hU, Matrix.one_mul]

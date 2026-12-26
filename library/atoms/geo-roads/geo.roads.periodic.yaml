@@ -1,0 +1,27 @@
+id: geo.roads.periodic
+kind: statement
+cluster: geo-roads
+status: draft
+title: Which roads with a repeating record come home?
+gist: If the curvature repeats after a length L, the road repeats up to one motion, and this motion decides whether
+  the road closes.
+body: |-
+  Let $\gamma\colon\mathbb R\to\mathbb R^2$ be parametrised by arc length, with a continuous curvature $\kappa$ that has the period $L>0$. Let $\alpha=\int_0^L\kappa(s)\,ds$.
+
+  (a) There is a motion $M$ of the plane that turns directions by the angle $\alpha$, such that $\gamma(s+L)=M(\gamma(s))$ for all $s$.
+
+  (b) Let $\alpha$ be no multiple of $2\pi$. Then $M$ is a turn about a point, and the road is bounded. If $\frac\alpha{2\pi}=\frac mq$ with integers $m$ and $q\ge1$, then $\gamma$ has the period $qL$. If $\frac\alpha{2\pi}$ is irrational and $\kappa$ is not constant, then $\gamma$ has no period.
+
+  (c) Let $\alpha$ be a multiple of $2\pi$. Then $M$ is the shift by $v=\gamma(L)-\gamma(0)$. If $v=0$, then $\gamma$ has the period $L$. If $v\ne0$, the road is unbounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: It defines the curvature and says that it determines the curve.
+relations:
+- relation: contrasts-with
+  target: geo.curves.false-closed
+  reason: The claim there is false, and here one sees what is true.

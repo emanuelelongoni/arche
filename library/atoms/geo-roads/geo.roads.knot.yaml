@@ -1,0 +1,25 @@
+id: geo.roads.knot
+kind: statement
+cluster: geo-roads
+status: draft
+title: A knot needs two full turns
+gist: A closed polygon in space whose outer angles add up to less than four pi can be deformed into a plane square,
+  with the whole space around it.
+body: |-
+  Let $P$ be a closed polygon in $\mathbb R^3$ without crossings: its sides, as segments, meet only in common corners of neighbouring sides, and there are at least three sides. Let $K$ be the sum of its outer angles.
+
+  If $K<4\pi$, there is a continuous map $H\colon\mathbb R^3\times[0,1]\to\mathbb R^3$ such that $H_t=H(\cdot,t)$ is a homeomorphism of $\mathbb R^3$ for each $t$, $H_0$ is the identity, and $H_1(P)$ is the border of a square in a plane.
+
+  One says that such a polygon is not *knotted*. So a knotted polygon has $K\ge4\pi$, twice as much as the least possible sum.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.summits
+  capability: read
+  reason: It defines the sum of the outer angles and the number of summits.
+relations:
+- relation: contrasts-with
+  target: geo.roads.false-costly
+  reason: The converse is false.

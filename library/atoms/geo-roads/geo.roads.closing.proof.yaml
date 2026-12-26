@@ -1,0 +1,39 @@
+id: geo.roads.closing.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Up for half a turn and down for the other half
+gist: The height above a tangent rises while the direction points away from it and falls afterwards.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\gamma'(\theta)=\varrho(\theta)T(\theta)$. So the speed is $\varrho(\theta)$, and the angle of the direction is $\theta$. The curvature is the quotient of the derivative of the angle and the speed.
+
+  *Step 2.* Part (b) holds. As $\gamma'$ has the period $2\pi$, the difference $\gamma(\theta+2\pi)-\gamma(\theta)$ does not depend on $\theta$. For $\theta=0$ it is the vector of the two integrals.
+
+  *Step 3.* Part (c) holds. The function $h(\theta)=\langle\gamma(\theta)-\gamma(\theta_0),N(\theta_0)\rangle$ has the derivative $\varrho(\theta)\sin(\theta-\theta_0)$. So it increases strictly on $[\theta_0,\theta_0+\pi]$ and decreases strictly on $[\theta_0+\pi,\theta_0+2\pi]$. At both ends it is $0$. So it is positive between them.
+
+  *Step 4.* The converse holds. Let $s$ be the arc length. As $\frac{d\theta}{ds}=\kappa>0$, the angle can be taken as the parameter, and $\frac{d\gamma}{d\theta}=\frac1\kappa T$. The angle runs through an interval of the length $2\pi$, and the function $\varrho=\frac1\kappa$ of the angle continues to a function with the period $2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.closing
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Direction and length
+- id: s2
+  output: Part (b) holds.
+  title: Closing
+- id: s3
+  output: Part (c) holds.
+  title: One side
+  after:
+  - s2
+- id: s4
+  output: The converse holds.
+  title: The converse

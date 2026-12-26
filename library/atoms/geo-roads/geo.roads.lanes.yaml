@@ -1,0 +1,27 @@
+id: geo.roads.lanes
+kind: statement
+cluster: geo-roads
+status: draft
+title: How much longer is the outer lane?
+gist: The difference between two lanes of a closed road depends only on their distance and on the number of turns,
+  and not on the shape or the length of the road.
+body: |-
+  Let $\gamma\colon[0,L]\to\mathbb R^2$ be parametrised by arc length with two continuous derivatives, with $\gamma(0)=\gamma(L)$ and $\gamma'(0)=\gamma'(L)$. Let $\theta$ be a continuous angle of $\gamma'$, and let $\theta(L)-\theta(0)=2\pi m$. Let $N$ be the normal vector to the left. For a real number $d$ the *lane* at the distance $d$ is the curve $\gamma_d=\gamma+dN$. So for $d<0$ it lies on the right.
+
+  (a) $\gamma_d'=(1-d\kappa)\gamma'$.
+
+  (b) If $d\kappa(s)\le1$ for all $s$, the length of $\gamma_d$ is $L-2\pi md$.
+
+  In particular, let $\gamma$ have no crossings and be run through with the inside on its left, so that $m=1$. Then the lane at the distance $d>0$ outside is longer by $2\pi d$ as long as no bend to the right has a radius less than $d$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: It defines the direction, the normal vector and the curvature.
+relations:
+- relation: uses
+  target: geo.curves.rotation-index
+  reason: For a road without crossings the number of turns is one or minus one.

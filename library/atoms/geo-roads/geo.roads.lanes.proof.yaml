@@ -1,0 +1,35 @@
+id: geo.roads.lanes.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: The difference is the sum of all bends
+gist: The speed on the lane is one minus d times the curvature, and the curvature adds up to the total turn.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.curves.curvature]] $N'=-\kappa\gamma'$. So $\gamma_d'=\gamma'-d\kappa\gamma'$.
+
+  *Step 2.* Part (b) holds. As $|\gamma'|=1$ and $1-d\kappa\ge0$, the length is
+  $$\int_0^L(1-d\kappa)\,ds=L-d\,(\theta(L)-\theta(0))=L-2\pi md .$$
+  For the last claim take $-d$ in place of $d$. The condition is $-d\kappa\le1$. It holds where $\kappa\ge0$, and for $\kappa<0$ it says that the radius $\frac1{|\kappa|}$ is at least $d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.lanes
+requires:
+- atom: geo.curves.curvature
+  capability: apply
+  reason: It gives the derivative of the normal vector.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The velocity
+- id: s2
+  output: Part (b) holds.
+  title: The length
+  after:
+  - s1

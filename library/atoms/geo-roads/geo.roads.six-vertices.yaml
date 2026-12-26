@@ -1,0 +1,21 @@
+id: geo.roads.six-vertices
+kind: statement
+cluster: geo-roads
+status: draft
+title: Six vertices on a roller
+gist: A smooth road of constant width that is not a circle has at least six vertices.
+body: Let $\varrho>0$ be a continuously differentiable function with the period $2\pi$ that is not constant. Suppose
+  that the curve in [[geo.roads.closing]] is closed and has constant width. Then there are $\theta_1<\dots<\theta_6<\theta_1+2\pi$
+  at which $\varrho'$ is not $0$ and has alternating signs.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.own-lane
+  capability: read
+  reason: It describes constant width by the radii.
+relations:
+- relation: specialises
+  target: geo.roads.oval
+  reason: With constant width four changes become six.

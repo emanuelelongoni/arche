@@ -1,0 +1,39 @@
+id: x.geo.roads.five-rounds.solution
+kind: solution
+cluster: geo-roads
+status: draft
+title: The turn of one period
+gist: The road turns by two pi c in each period.
+body: |-
+  *The answer*
+
+  (a) For all rational $c$. (b) For $c=\frac15,\frac25,\frac35,\frac45$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The curvature has the period $L=2\pi$, is not constant, and $\alpha=2\pi c$ is no multiple of $2\pi$. So [[geo.roads.periodic]] (b) gives the claim.
+
+  *Step 2.* Part (b) holds. Let $c=\frac mq$ in lowest terms, so $q\ge2$. A period $P>0$ of the road is a period of $\cos s+c$, so $P=2\pi b$ with a positive integer $b$. The road turns by $2\pi bc$ on this length, and its direction has the period $P$. So $bc$ is an integer, and $q$ divides $b$. So the smallest period is $2\pi q$, and it is $10\pi$ exactly for $q=5$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.roads.five-rounds
+requires:
+- atom: geo.roads.periodic
+  capability: apply
+  reason: It says which roads close.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Rational numbers
+- id: s2
+  output: Part (b) holds.
+  title: The smallest period
+  after:
+  - s1

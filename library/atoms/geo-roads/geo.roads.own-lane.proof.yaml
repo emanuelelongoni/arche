@@ -1,0 +1,43 @@
+id: geo.roads.own-lane.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Differentiate the way across
+gist: The vector to the opposite point has the width as one coordinate and minus its derivative as the other.
+body: |-
+  *The argument*
+
+  Let $T(\theta)=(\cos\theta,\sin\theta)$ and $D(\theta)=\gamma(\theta+\pi)-\gamma(\theta)$. So $T'=N$ and $N'=-T$.
+
+  *Step 1.* Part (a) holds. By [[geo.roads.closing]] (c) $\langle x,N(\theta)\rangle$ is smallest on the curve at $\gamma(\theta)$. As $N(\theta+\pi)=-N(\theta)$, it is greatest at $\gamma(\theta+\pi)$. On the hull the extreme values are the same. So $w=\langle D,N\rangle$. We have $D'=-(\varrho(\theta)+\varrho(\theta+\pi))\,T$. So $w'=-\langle D,T\rangle$, and
+  $$w''=\varrho(\theta)+\varrho(\theta+\pi)-\langle D,N\rangle .$$
+
+  *Step 2.* Part (b) holds. The length is $\int_0^{2\pi}\varrho=\int_0^\pi(\varrho(\theta)+\varrho(\theta+\pi))\,d\theta=\int_0^\pi(w+w'')\,d\theta$. The width has the period $\pi$, and so has $w'$. So the integral of $w''$ is $0$.
+
+  *Step 3.* Part (c) holds. If $w=w_0$ everywhere, then $w''=0$, and (a) gives the second condition. Also $\langle D,T\rangle=-w'=0$, so $D=\langle D,N\rangle N=w_0N$, which is the third one. The third gives the first by (a). Let the second condition hold. Then $g=w-w_0$ satisfies $g''+g=0$, so $g=p\cos\theta+q\sin\theta$. As $g$ has the period $\pi$ and $\cos$ and $\sin$ change their signs after $\pi$, $g=-g$ and $g=0$. The length follows from (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.own-lane
+requires:
+- atom: geo.roads.closing
+  capability: apply
+  reason: The curve lies on one side of each tangent.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The width and its derivatives
+- id: s2
+  output: Part (b) holds.
+  title: The length
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Constant width
+  after:
+  - s1

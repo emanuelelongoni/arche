@@ -1,0 +1,38 @@
+id: geo.roads.centres.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Three terms, of which two cancel
+gist: Differentiate the sum of the point and the radius times the normal vector.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. As $N'=-\kappa\gamma'$, we have $c'=\gamma'+\varrho'N-\varrho\kappa\gamma'=\varrho'N$.
+
+  *Step 2.* Part (b) holds. By [[geo.roads.lanes]] (a) $\gamma_d'(s)=(1-d\kappa(s))\gamma'(s)$, and this is $0$ exactly for $d=\varrho(s)$. The formula in (a) there needs no closed road.
+
+  *Step 3.* Part (c) holds. The length is $\int|\varrho'|$ between $s$ and $t$. As $\varrho'$ is continuous and has no zero between them, it has one sign there, and the integral is $|\varrho(t)-\varrho(s)|$. The vector $c'(s)$ is a multiple of $N(s)$, and this is the direction from $\gamma(s)$ to $c(s)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.centres
+requires:
+- atom: geo.roads.lanes
+  capability: apply
+  reason: It gives the velocity of a lane.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The derivative
+- id: s2
+  output: Part (b) holds.
+  title: The lanes
+- id: s3
+  output: Part (c) holds.
+  title: The length
+  after:
+  - s1

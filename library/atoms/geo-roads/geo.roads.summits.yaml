@@ -1,0 +1,21 @@
+id: geo.roads.summits
+kind: statement
+cluster: geo-roads
+status: draft
+title: Bending counts summits
+gist: The sum of the outer angles of a closed polygon in space is two pi times the mean number of highest corners
+  over all directions.
+body: |-
+  Let $P$ be a closed polygon in $\mathbb R^3$ with the corners $p_1,\dots,p_n$, $n\ge2$, in this order, with $p_{i+1}\ne p_i$ and $p_{n+1}=p_1$. The *outer angle* at $p_i$ is the angle between the directions $p_i-p_{i-1}$ and $p_{i+1}-p_i$. It lies in $[0,\pi]$. Let $K$ be the sum of the outer angles.
+
+  For a unit vector $e$ that is not perpendicular to any side let $\mu(e)$ be the number of the $i$ such that $p_i$ is higher in the direction $e$ than both neighbours, that is, $\langle p_i,e\rangle>\langle p_{i-1},e\rangle$ and $\langle p_i,e\rangle>\langle p_{i+1},e\rangle$. The mean of $\mu$ over the unit sphere is $\frac K{2\pi}$.
+
+  So $K\ge2\pi$. If $K<4\pi$, there is a set of directions $e$ of positive area with $\mu(e)=1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: geo.curves.fenchel
+  reason: The bound is the same, for polygons, and the proof says what the total bending counts.

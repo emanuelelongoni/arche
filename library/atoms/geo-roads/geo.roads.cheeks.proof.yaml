@@ -1,0 +1,43 @@
+id: geo.roads.cheeks.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Half angles
+gist: The direction of the cycloid has half the angle of the parameter, and the rest is a calculation.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have
+  $$\gamma'(\varphi)=(r(1+\cos\varphi),\,r\sin\varphi)=2r\cos\tfrac\varphi2\,\left(\cos\tfrac\varphi2,\sin\tfrac\varphi2\right).$$
+  So the direction has the angle $\frac\varphi2$ and the speed is $2r\cos\frac\varphi2>0$. So $\kappa=\frac{1/2}{2r\cos(\varphi/2)}$. With $N=\left(-\sin\frac\varphi2,\cos\frac\varphi2\right)$ we get
+  $$c=\gamma+4r\cos\tfrac\varphi2\,N=\left(r(\varphi+\sin\varphi)-2r\sin\varphi,\ r(1-\cos\varphi)+2r(1+\cos\varphi)\right).$$
+
+  *Step 2.* Part (b) holds. We have $\gamma(\varphi-\pi)=(r(\varphi-\pi-\sin\varphi),\,r(1+\cos\varphi))$. Add $(\pi r,2r)$. For the last claim, the first coordinate of $c$ changes its sign with $\varphi$ and the second does not.
+
+  *Step 3.* Part (c) holds. Let $0\le\varphi<\pi$. The function $\varrho$ is decreasing there. By [[geo.roads.centres]] (c) the part of the curve from $c(0)=(0,4r)$ to $c(\varphi)$ has the length $4r-\varrho(\varphi)$. So the free part of the thread has the length $\varrho(\varphi)$. It begins at $c(\varphi)$ in the direction in which the curve goes on. By [[geo.roads.centres]] (a) this is the direction of $\varrho'N$, that is, of $-N$. So the end of the thread is $c-\varrho N=\gamma(\varphi)$. For $\varphi<0$ use the mirror image. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.cheeks
+requires:
+- atom: geo.roads.centres
+  capability: apply
+  reason: It gives the length of the way of the centres.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The centre
+- id: s2
+  output: Part (b) holds.
+  title: The same cycloid
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The thread
+  after:
+  - s1

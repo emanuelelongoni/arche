@@ -1,0 +1,27 @@
+id: geo.roads.spiral
+kind: statement
+cluster: geo-roads
+status: draft
+title: Who steers more and more to one side never returns
+gist: A road whose bend tightens all the time does not cross itself, and if the radius tends to zero it ends in
+  a point.
+body: |-
+  Let $\gamma\colon[a,\infty)\to\mathbb R^2$ be parametrised by arc length with three continuous derivatives, with $\kappa(s)>0$ and $\kappa'(s)>0$ for all $s$.
+
+  (a) $\gamma(s)\ne\gamma(t)$ for $s\ne t$.
+
+  (b) If $\kappa(s)$ tends to infinity, then $\gamma(s)$ tends to a point of the plane.
+
+  In (b) the road is infinitely long. An example is $\kappa(s)=s$ for $s\ge1$, where the wheel is turned at a steady rate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.nested
+  capability: read
+  reason: It explains circles of curvature.
+relations:
+- relation: uses
+  target: geo.curves.nested
+  reason: The circles of curvature lie one inside the other.

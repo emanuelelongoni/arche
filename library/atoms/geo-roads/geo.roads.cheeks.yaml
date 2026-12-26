@@ -1,0 +1,27 @@
+id: geo.roads.cheeks
+kind: statement
+cluster: geo-roads
+status: draft
+title: The cheeks of Huygens' clock
+gist: The centres of curvature of a cycloid form two halves of the same cycloid, so a thread between two such cheeks
+  leads its end along a cycloid.
+body: |-
+  Let $r>0$, and let $\gamma(\varphi)=(r(\varphi+\sin\varphi),\,r(1-\cos\varphi))$ for $-\pi<\varphi<\pi$ be the arch of a cycloid in [[geo.curves.cycloid]].
+
+  (a) The radius of curvature is $\varrho(\varphi)=4r\cos\frac\varphi2$, and the centre is $c(\varphi)=(r(\varphi-\sin\varphi),\,r(3+\cos\varphi))$.
+
+  (b) For $0\le\varphi<\pi$ the points $c(\varphi)$ are the points $\gamma(\varphi-\pi)+(\pi r,2r)$. So they form half an arch of the same cycloid, shifted. For $\varphi\le0$ one gets its mirror image.
+
+  (c) A thread of the length $4r$ hangs from the point $(0,4r)$ and lies along these two curves as far as it touches them. If its free part touches the curve in $c(\varphi)$, its end is $\gamma(\varphi)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.cycloid
+  capability: read
+  reason: It shows that a bead on this curve swings in equal times.
+relations:
+- relation: illuminates
+  target: geo.curves.cycloid
+  reason: It says how a pendulum can be made to follow the curve.

@@ -1,0 +1,45 @@
+id: x.geo.roads.rollers.solution
+kind: solution
+cluster: geo-roads
+status: draft
+title: Odd waves disappear in the width
+gist: Opposite directions add the radii, and there an odd wave cancels.
+body: |-
+  *The answer*
+
+  (a) For all $n\ge2$. (b) For all odd $n\ge3$. The width is $4$ and the length $4\pi$. (c) There are $2n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n\ge2$ the functions $2+\cos n\theta$ and $\cos\theta$, $\sin\theta$ are orthogonal. For $n=1$ the integral of $(2+\cos\theta)\cos\theta$ is $\pi$. So [[geo.roads.closing]] (b) gives the claim.
+
+  *Step 2.* Part (b) holds. We have $\varrho(\theta)+\varrho(\theta+\pi)=4+(1+(-1)^n)\cos n\theta$. This is constant exactly for odd $n$, and then it is $4$. By [[geo.roads.own-lane]] the width is $4$ and the length $4\pi$.
+
+  *Step 3.* Part (c) holds. The function $\varrho'=-n\sin n\theta$ has $2n$ zeros in a period. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.roads.rollers
+requires:
+- atom: geo.roads.own-lane
+  capability: apply
+  reason: It describes constant width by the radii.
+- atom: geo.roads.closing
+  capability: apply
+  reason: It says when the road closes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Closing
+- id: s2
+  output: Part (b) holds.
+  title: Constant width
+- id: s3
+  output: Part (c) holds.
+  title: Vertices

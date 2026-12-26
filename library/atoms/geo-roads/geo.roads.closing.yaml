@@ -1,0 +1,31 @@
+id: geo.roads.closing
+kind: statement
+cluster: geo-roads
+status: draft
+title: An oval from its radii
+gist: A convex road can be built from the radius of curvature in each direction, and it closes exactly if the radii
+  are blind to one pair of waves.
+body: |-
+  Let $\varrho\colon\mathbb R\to(0,\infty)$ be continuous with the period $2\pi$, and let
+  $$\gamma(\theta)=\int_0^\theta\varrho(t)\,(\cos t,\sin t)\,dt .$$
+
+  (a) At the parameter $\theta$ this curve has the direction $T(\theta)=(\cos\theta,\sin\theta)$ and the curvature $\frac1{\varrho(\theta)}$. Its length from $0$ to $2\pi$ is $\int_0^{2\pi}\varrho$.
+
+  (b) The curve has the period $2\pi$ if and only if
+  $$\int_0^{2\pi}\varrho(t)\cos t\,dt=\int_0^{2\pi}\varrho(t)\sin t\,dt=0 .$$
+
+  (c) Suppose that (b) holds, and let $N(\theta)=(-\sin\theta,\cos\theta)$. Then $\langle\gamma(\theta)-\gamma(\theta_0),N(\theta_0)\rangle>0$ for $\theta_0<\theta<\theta_0+2\pi$. So the closed curve has no crossings, and it lies on the left of each of its tangents and touches it only once.
+
+  Conversely, a closed curve with a curvature that is positive everywhere and with the total turn $2\pi$ can be parametrised by the angle of its direction, and then it has this form, up to a shift.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: It defines the curvature by the angle of the direction.
+relations:
+- relation: illuminates
+  target: geo.curves.convex
+  reason: Here the convex road is built and not tested.

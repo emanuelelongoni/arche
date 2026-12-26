@@ -1,0 +1,45 @@
+id: x.geo.roads.four-sides.solution
+kind: solution
+cluster: geo-roads
+status: draft
+title: Neighbours cannot both be summits
+gist: At most half of the corners are higher than both neighbours.
+body: |-
+  *The answer*
+
+  (a) $K=390^\circ$, that is, $\frac{13\pi}6$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The sides have the directions $(1,0,0)$, $(0,1,0)$, $(-1,0,1)$ and $(0,-1,-1)$. The first and the second are perpendicular, and so are the second and the third, and the fourth and the first. The third and the fourth have the inner product $-1$ and both the length $\sqrt2$, so their angle is $120^\circ$.
+
+  *Step 2.* Part (b) holds. If a corner is higher than both neighbours, its neighbours are not. So $\mu(e)\le\frac n2$, and as $\mu(e)$ is an integer, $\mu(e)\le\left\lfloor\frac n2\right\rfloor$. By [[geo.roads.summits]] $K$ is $2\pi$ times the mean of $\mu$.
+
+  *Step 3.* Part (c) holds. As the polygon has no crossings, no side goes straight back on the one before, so each outer angle is less than $\pi$. With at most four corners $K<4\pi$. Use [[geo.roads.knot]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.roads.four-sides
+requires:
+- atom: geo.roads.summits
+  capability: apply
+  reason: It says what the sum of the angles counts.
+- atom: geo.roads.knot
+  capability: apply
+  reason: It says that a cheap polygon is not knotted.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The angles
+- id: s2
+  output: Part (b) holds.
+  title: The bound
+- id: s3
+  output: Part (c) holds.
+  title: Four corners

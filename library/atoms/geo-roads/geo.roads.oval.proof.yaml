@@ -1,0 +1,39 @@
+id: geo.roads.oval.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: The slope of the radius lacks two waves
+gist: The derivative of the radius is orthogonal to the constants by the period and to one pair of waves because
+  the road closes.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $\varrho'$ is orthogonal to $1$, $\cos$ and $\sin$. The integral of $\varrho'$ over a period is $0$. By integration by parts
+  $$\int_0^{2\pi}\varrho'\cos=\int_0^{2\pi}\varrho\sin,\qquad\int_0^{2\pi}\varrho'\sin=-\int_0^{2\pi}\varrho\cos .$$
+  By [[geo.roads.closing]] (b) both are $0$, because the curve is closed.
+
+  *Step 2.* The claims hold. As $\varrho$ is not constant, $\varrho'$ is not $0$ everywhere. Use [[ana.waves.sign-changes]] for $x\mapsto\varrho'(2\pi x)$, which has the period $1$ and lacks the waves with $|n|\le1$. This gives $\theta_1,\dots,\theta_4$. Between two points where $\varrho'$ is first positive and then negative, $\varrho$ has a local maximum, and in the other case a local minimum. There $\varrho'=0$. The curvature is $\frac1\varrho$, so its derivative is $0$ at the same points. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.oval
+requires:
+- atom: geo.roads.closing
+  capability: apply
+  reason: It says when the curve is closed.
+- atom: ana.waves.sign-changes
+  capability: apply
+  reason: It counts the changes of the sign.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\varrho'$ is orthogonal to $1$, $\cos$ and $\sin$.
+  title: Orthogonal to slow waves
+- id: s2
+  output: The claims hold.
+  title: Four changes
+  after:
+  - s1

@@ -1,0 +1,44 @@
+id: geo.roads.eg-three-drivers
+kind: example
+cluster: geo-roads
+status: draft
+title: Three drivers sway in the same rhythm
+gist: The records cos s, cos s plus one third and cos s plus one repeat in the same way, but only the second road
+  closes.
+body: |-
+  Three roads begin at $0$ in the direction $(1,0)$, and their curvatures are $\cos s$, $\cos s+\frac13$ and $\cos s+1$. All have the period $L=2\pi$, and $\alpha$ is $0$, $\frac{2\pi}3$ and $2\pi$.
+
+  *The second road*
+
+  By [[geo.roads.periodic]] (b) it is closed and has the period $6\pi$.
+
+  *The first road*
+
+  Its direction has the angle $\sin s$. So the shift is
+  $$v=\int_0^{2\pi}(\cos(\sin s),\sin(\sin s))\,ds .$$
+  As $|\sin s|\le1$, the first coordinate is positive. So the road runs away for ever. The second coordinate is $0$, because $\sin(\sin s)$ changes its sign if $s$ is replaced by $2\pi-s$. The length of $v$ is about $4.81$.
+
+  *The third road*
+
+  Its direction has the angle $s+\sin s$. The curvature is never negative, and after each period the driver has made one full turn. The first coordinate of the shift is
+  $$\int_0^{2\pi}\cos(s+\sin s)\,ds=\int_0^{2\pi}\cos s\cos(\sin s)\,ds-\int_0^{2\pi}\sin s\sin(\sin s)\,ds .$$
+  The first integral on the right is $0$, since $\sin(\sin s)$ is an antiderivative. In the second one $\sin s\sin(\sin s)$ is positive except at three points. So the shift is not $0$, and this road runs away too. The length of the shift is about $2.76$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.periodic
+  capability: apply
+  reason: It says which roads close.
+relations:
+- relation: illuminates
+  target: geo.roads.periodic
+  reason: All cases with a rational number of turns occur.
+parts:
+- id: the-second-road
+  title: The second road
+- id: the-first-road
+  title: The first road
+- id: the-third-road
+  title: The third road

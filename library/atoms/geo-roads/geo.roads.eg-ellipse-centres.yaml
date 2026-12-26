@@ -1,0 +1,27 @@
+id: geo.roads.eg-ellipse-centres
+kind: example
+cluster: geo-roads
+status: draft
+title: The centres of an ellipse
+gist: The ellipse with half axes two and one has a star with four tips as the way of its centres, and this way is
+  fourteen long.
+body: |-
+  Let $\gamma(t)=(2\cos t,\sin t)$. This is an ellipse that is not parametrised by arc length. Its speed is $v(t)=\sqrt{4\sin^2t+\cos^2t}$, and $\frac{d\theta}{dt}=\frac{\det(\gamma',\gamma'')}{v^2}=\frac2{v^2}$. So
+  $$\varrho=\frac{v^3}2,\qquad N=\frac1v(-\cos t,-2\sin t),\qquad c(t)=\gamma+\frac{v^2}2(-\cos t,-2\sin t)=\left(\tfrac32\cos^3t,\,-3\sin^3t\right).$$
+  For the last equation use $4\sin^2t+\cos^2t=4-3\cos^2t=1+3\sin^2t$.
+
+  The radius is $\frac12$ at the ends of the long axis and $4$ at the ends of the short axis, and between them it rises or falls. By [[geo.roads.centres]] (c) the way of the centres has the length $4\left(4-\frac12\right)=14$. It is a star with the four tips $\left(\pm\frac32,0\right)$ and $(0,\pm3)$.
+
+  The lanes inside at a distance of less than $\frac12$ have a velocity other than $0$ everywhere. A lane at a distance between $\frac12$ and $4$ has four places with the velocity $0$, all on this star.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.centres
+  capability: apply
+  reason: It gives the length of the way from the radii.
+relations:
+- relation: illuminates
+  target: geo.roads.centres
+  reason: One sees where the lanes get corners.

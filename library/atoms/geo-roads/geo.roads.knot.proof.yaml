@@ -1,0 +1,44 @@
+id: geo.roads.knot.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Shift, turn and stretch each level
+gist: In a direction with one summit the polygon has two points at each height, and one can put these pairs in order
+  height by height.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a unit vector $e$ such that the polygon has exactly two points at each height between its lowest and its highest point, and one point at these two heights. By [[geo.roads.summits]] there is a direction $e$, not perpendicular to any side, with only one corner that is higher than both neighbours. So there is also only one corner that is lower than both. The polygon consists of two arms from the lowest corner to the highest, and on both the height increases strictly.
+
+  *Step 2.* Use coordinates $(x,h)$ with $x\in\mathbb R^2$ and the height $h$ in the direction $e$. Let $h_0$ and $h_1$ be the smallest and the greatest height, and let $a(h)$ and $b(h)$ be the points of the two arms at the height $h$; then $a-b=2w(h)\,(\cos\varphi(h),\sin\varphi(h))$ for $h_0<h<h_1$ with continuous functions $w>0$ and $\varphi$, where $\varphi$ is constant and $w$ is a multiple of $h-h_0$ near $h_0$, and $\varphi$ is constant and $w$ is a multiple of $h_1-h$ near $h_1$. As $P$ has no crossings, $a(h)\ne b(h)$. So there is a continuous angle of $a-b$ on the open interval. Near the lowest corner both arms are segments that begin in it, so $a(h)-b(h)$ is $h-h_0$ times a fixed vector, which is not $0$. Near the highest corner the same holds with $h_1-h$.
+
+  *Step 3.* The map $H$ exists. Let $m=\frac{a+b}2$ on $[h_0,h_1]$, and let $\lambda(h)=\frac{\min(h-h_0,\,h_1-h)}{w(h)}$ on the open interval. By the second step $\varphi$ and $\lambda$ are constant near the ends. Continue $m$, $\varphi$ and $\lambda$ by constants to all real $h$. All three are continuous, and $\lambda>0$. Let $R_\beta$ be the turn of $\mathbb R^2$ by the angle $\beta$, and let
+  $$H_t(x,h)=\left(\lambda(h)^t\,R_{-t\varphi(h)}(x-t\,m(h)),\ h\right).$$
+  This is continuous in $(x,h,t)$. Each $H_t$ maps every level to itself, by a map that has an inverse, and the inverse is continuous in $(x,h)$. And $H_0$ is the identity. The points $a(h)$ and $b(h)$ are $m\pm w(\cos\varphi,\sin\varphi)$. So $H_1$ carries them to $(\pm\min(h-h_0,h_1-h),\,0)$ at the height $h$. These points form the border of the square with the corners $(0,0,h_0)$, $(0,0,h_1)$ and $\left(\pm\frac{h_1-h_0}2,\,0,\,\frac{h_0+h_1}2\right)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.knot
+requires:
+- atom: geo.roads.summits
+  capability: apply
+  reason: It gives a direction with only one summit.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a unit vector $e$ such that the polygon has exactly two points at each height between its lowest
+    and its highest point, and one point at these two heights.
+  title: Two rising arms
+- id: s2
+  output: Use coordinates $(x,h)$ with $x\in\mathbb R^2$ and the height $h$ in the direction $e$.
+  title: Near the two ends
+  after:
+  - s1
+- id: s3
+  output: The map $H$ exists.
+  title: Shift, turn and stretch
+  after:
+  - s2

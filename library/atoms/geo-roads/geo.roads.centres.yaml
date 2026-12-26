@@ -1,0 +1,29 @@
+id: geo.roads.centres
+kind: statement
+cluster: geo-roads
+status: draft
+title: Where lanes break
+gist: The centres of the circles of curvature move in the direction of the normal, and the way they go is the change
+  of the radius.
+body: |-
+  Let $\gamma\colon[a,b]\to\mathbb R^2$ be parametrised by arc length with three continuous derivatives and $\kappa(s)>0$ for all $s$. Let $\varrho=\frac1\kappa$ and $c=\gamma+\varrho N$.
+
+  (a) $c'=\varrho'N$.
+
+  (b) For $s\in[a,b]$ the lane $\gamma_d$ with $d=\varrho(s)$ has the velocity $0$ at $s$, and it is then at the point $c(s)$. No lane with $d<\varrho(s)$ has the velocity $0$ at $s$.
+
+  (c) If $\varrho'$ is not $0$ between $s$ and $t$, the way of the centres from $c(s)$ to $c(t)$ has the length $|\varrho(t)-\varrho(s)|$, and the line through $\gamma(s)$ and $c(s)$ is its tangent in $c(s)$ if $\varrho'(s)\ne0$.
+
+  So one can think of a string that lies along the way of the centres and is unwound. Its free part is the segment from $c(s)$ to $\gamma(s)$, and its end draws the road $\gamma$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.nested
+  capability: read
+  reason: It defines the circle of curvature.
+relations:
+- relation: illuminates
+  target: geo.curves.nested
+  reason: The first step of the proof there has a meaning of its own.

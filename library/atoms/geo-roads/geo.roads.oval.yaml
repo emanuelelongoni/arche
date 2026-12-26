@@ -1,0 +1,23 @@
+id: geo.roads.oval
+kind: statement
+cluster: geo-roads
+status: draft
+title: An oval has four corners
+gist: Along a closed convex road the radius of curvature rises and falls at least twice.
+body: Let $\varrho>0$ be a continuously differentiable function with the period $2\pi$ that is not constant, and
+  let the curve in [[geo.roads.closing]] be closed. Then there are $\theta_1<\theta_2<\theta_3<\theta_4<\theta_1+2\pi$
+  at which $\varrho'$ is not $0$ and has alternating signs. So in each period the radius of curvature has at least
+  two local maxima and two local minima, and the derivative of the curvature is $0$ in at least four points of the
+  curve.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.closing
+  capability: read
+  reason: It says how an oval comes from its radii and when it closes.
+relations:
+- relation: illuminates
+  target: geo.curves.four-vertex
+  reason: It is the same theorem, with another proof that shows what closing has to do with it.

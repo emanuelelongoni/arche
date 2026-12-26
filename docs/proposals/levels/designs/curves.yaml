@@ -1,0 +1,154 @@
+title: What the steering wheel knows
+question: What does bending say about a curve?
+answer: >-
+  Almost everything. The record of the steering wheel gives back the whole road, up to the place where it starts and the first direction. The road is closed only if the directions add up to zero, and this one condition forces four vertices on every convex road. On a closed plane road without crossings all bends together make exactly one full turn, so the outer lane is longer by the same amount for every shape. In space one full turn is only the least amount, and a knot needs at least two.
+belongs: >-
+  A reading belongs if the bending of a curve in the plane or in space decides something about the whole curve. That a circle encloses the largest area belongs to the inquiries on Fourier series and on isoperimetric problems. Curves on surfaces, and surfaces themselves, have their own inquiries, and so do curves with an equation.
+readings:
+  - id: curvature-determine-curve
+    question: Does the steering wheel know the road?
+    role: spine
+    answer: >-
+      Yes, up to the place where the road starts and the first direction. Add up the record to get the direction, and add up the directions to get the road. So if the record repeats, the road repeats up to one motion of the plane. This motion is a turn about a point or a shift, and it decides whether the road comes home. In space one needs a second record.
+    opening: >-
+      Three drivers sway with their steering wheels in the same rhythm, at a constant speed. The first steers as much to the left as to the right. The second holds the wheel a little to the left of that all the time, and the third still more, so that this one never steers to the right at all. Only the second driver comes home. The other two run away for ever.
+    able:
+      - draw a road from the record of its curvature
+      - decide whether a road with a repeating record is closed
+      - use the uniqueness of the road to find its symmetries
+    needs:
+      riemann-integral/why-area-slope-inverse-each: A function is known from its derivative and one value.
+      plane-motions/which-figures-have-which-groups: A motion of the plane that keeps left and right is a turn about a point or a shift.
+    atoms: [geo.curves.curvature, geo.roads.periodic, geo.curves.frenet]
+    shows:
+      proofs: [geo.curves.curvature.proof, geo.roads.periodic.proof]
+      refutes: [geo.curves.false-closed]
+      examples: [geo.curves.false-closed.witness, geo.roads.eg-three-drivers]
+    leads:
+      curves/what-must-every-closed-curve: What do all closed roads have in common?
+      contraction/when-law-change-fix-future: In space adding up is no longer enough, since turns about different axes do not commute. One needs a law of change for the whole frame.
+    note: >-
+      The wrong turn is that a record that repeats gives a road that repeats. It gives the same piece again, but laid on where the last one ended. The second try is worse, that the turn in each period must then be a full one. This is the case of the third driver, where the motion is a shift. The records are $\cos s$, $\cos s+\frac13$ and $\cos s+1$, and the second road is closed after three periods. The proof that teaches most is Step 1 of geo.roads.periodic.proof. Two roads with the same record, start and direction are one road, so a repetition of the record is a motion. In geo.curves.curvature.proof the angle can be had without lifting a path. Put $\kappa=\det(\gamma',\gamma'')$ and let $\theta$ be an antiderivative that begins with the first direction. Then $\gamma'$ and $(\cos\theta,\sin\theta)$ satisfy the same equation. The picture is the three roads, each with one period in red. Of geo.curves.frenet show only the statement and one pair, a circle of radius 2 and the screw line $(\cos t,\sin t,t)$. Both have the curvature $\frac12$, and only the second leaves the plane. Close with x.geo.roads.five-rounds.
+
+  - id: what-must-every-closed-curve
+    question: How much longer is the outer lane?
+    role: spine
+    answer: >-
+      On a closed road without crossings by $2\pi$ times the distance of the lanes, for every shape and every length, as long as no bend is too sharp for the lanes. For on such a road the direction makes exactly one full turn. If crossings are allowed, any whole number of turns can occur, and two closed roads can be deformed into each other without a kink exactly if they have the same number.
+    opening: >-
+      The lanes of a running track are 1.22 m apart. So one round in the next lane outside is 7.67 m longer. Now take a road with two lanes, also 1.22 m apart, that winds once around a whole country, with many bends to both sides. How much longer is the outer lane? Again 7.67 m. And on a road in the shape of a figure eight? There both lanes are equally long.
+    able:
+      - count the turns of a closed road
+      - compute the lengths of its lanes
+      - say where a proof uses that the road does not cross itself
+    needs:
+      curves/curvature-determine-curve: The curvature is the derivative of the angle of the direction.
+      loops-first/how-one-measure-angle-along: A continuous angle along a path, and on a triangle of pairs.
+    atoms: [geo.roads.lanes, geo.curves.rotation-index, top.intersections.whitney-graustein]
+    shows:
+      proofs: [geo.roads.lanes.proof, geo.curves.rotation-index.proof, top.intersections.whitney-graustein.proof]
+      examples: [top.intersections.eg-limacon]
+    leaves:
+      top.intersections.self-intersection: One can also count the turns from the crossings with their signs. It needs the index of a zero.
+    leads:
+      curves/where-centres-run: How far inside can a lane be?
+      curves/four-corners-of-oval: One full turn is not enough for a road to close.
+      curves/what-does-knot-cost: What is left of this in space?
+    note: >-
+      The wrong turn is that more bends give more difference. Each bend to the right takes back what a bend to the left gave, so only the sum counts, and it is a multiple of a full turn since the direction comes back. That the multiple is 1 looks obvious, but the figure eight has 0 and the limaçon 2. So the proof must use that there are no crossings, and the tangents alone do not see crossings. The proof that teaches most is that of geo.curves.rotation-index. For two different points of the road there is a direction from one to the other, because there is no crossing. One walks along the edges of the triangle of all pairs and begins at a lowest point. The picture is this triangle, with its diagonal deformed into the other two sides, and beside it the chords on the road. Of top.intersections.whitney-graustein show the case with at least one turn, and fold the other. For the outer lane the only bends that can be too sharp are those to the outside. The inside lane has the condition for the bends to the inside.
+
+  - id: where-centres-run
+    question: How far inside can a lane be?
+    role: tangent
+    answer: >-
+      Until its distance is the smallest radius of curvature. The points where the lanes break are the centres of the circles of curvature. These centres run in the direction of the normal, and as far as the radius changes. So the road is drawn by the end of a string that is unwound from the way of its centres.
+    opening: >-
+      A pendulum that swings out to $90^\circ$ on each side needs 18 percent more time than one with small swings. A clock with such a pendulum would lose time whenever its swing becomes wider. Huygens hung the thread between two curved cheeks, and all swings took the same time. What shape must the cheeks have? The same as the way of the bob.
+    able:
+      - find the centres of curvature of a curve
+      - say which lanes of a road have corners, and where
+      - explain why a road that bends more and more to one side never returns
+    needs:
+      curves/what-must-every-closed-curve: The velocity on a lane.
+    helps:
+      exponential/how-linear-law-change-solved: On the cycloid the law of motion is linear in the arc length, and this is why the time does not depend on the swing.
+    atoms: [geo.roads.centres, geo.curves.nested, geo.roads.spiral, geo.curves.cycloid, geo.roads.cheeks]
+    shows:
+      proofs: [geo.roads.centres.proof, geo.curves.nested.proof, geo.roads.spiral.proof, geo.curves.cycloid.proof, geo.roads.cheeks.proof]
+      examples: [geo.roads.eg-ellipse-centres]
+    leads:
+      curves/four-corners-of-oval: The way of the centres of an ellipse has four tips. Can an oval have fewer?
+    note: >-
+      The wrong turn is that neighbouring circles of curvature, which are so close to each other, should cut each other near the road. Where the bend tightens all the time, no two of them meet. So the road touches infinitely many circles that lie one inside the other, and crosses each. The proof that teaches most is that of geo.curves.nested. The centres are nearer to each other than the difference of the radii, only because the normal turns. The picture has the lanes of an ellipse at the distances $\frac14$, $\frac12$, 1 and 2 with their corners on the way of the centres, and beside it the circles of a spiral without the spiral, which one sees all the same. That the thread itself changes nothing in the law of motion, because it pulls at a right angle to the way, is physics, and one sentence says so. The page does not claim that no other curve has equal times.
+
+  - id: four-corners-of-oval
+    question: Can an oval have only one sharpest and one flattest place?
+    role: spine
+    answer: >-
+      Yes for the shape alone, no for one that rises and falls only once between them. Along every closed convex road the radius of curvature rises at least twice and falls at least twice. The road closes only if the radii are blind to one pair of waves, and a function without slow waves must change its sign often.
+    opening: >-
+      Order an oval by its radii. Where the road leads east the radius of the bend is 3, from there it falls steadily to 1 where the road leads west, and then it rises steadily again. Such a road never closes. The rule may be changed as one likes. As long as the radius falls once and rises once, the car does not come home after a full turn.
+    able:
+      - build an oval from its radii
+      - prove that a given rule for the radii cannot close
+      - find the vertices of a curve
+    needs:
+      curves/what-must-every-closed-curve: A closed road without crossings makes one full turn.
+      fourier-series/why-coefficients-determine-function: A function that lacks the slow waves changes its sign often.
+    atoms: [geo.roads.closing, geo.roads.oval, geo.curves.four-vertex]
+    shows:
+      proofs: [geo.roads.closing.proof, geo.roads.oval.proof]
+      examples: [geo.roads.eg-two-vertices]
+    leads:
+      curves/which-curves-roll-swing-keep: What if the radii in opposite directions always have the same sum?
+    note: >-
+      The wrong turn is to close the road by a small correction. For the radii $2+\cos\theta$ the end is $\pi$ away from the start after a full turn, on a road of length $4\pi$. Every correction that keeps one rise and one fall fails. The reason is a weight. Take a combination of $1$, $\cos\theta$ and $\sin\theta$ that changes its sign where the slope of the radius does. Then all products have the same sign, and their sum should be 0. A second trap is that every closed road should have four vertices. The limaçon has two, and it turns twice. The proof that teaches most is Step 1 of geo.roads.oval.proof, where closing becomes the lack of a wave. Compare it with geo.curves.four-vertex.proof. The line there through two vertices is the same weight, seen on the road and not on the circle of directions. The picture is the radius over the circle of directions, with the line that cuts the circle where the slope changes its sign. With $2+\cos2\theta$ the road closes, and there are four such places. That the theorem holds for closed roads without crossings that also bend outwards is Kneser's theorem of 1912. It is not proved here, and the page needs a source for it.
+
+  - id: which-curves-roll-swing-keep
+    question: Must a roller be round?
+    role: tangent
+    answer: >-
+      No. It must only have the same width in all directions, and there are many such shapes. For smooth ones this says that radii in opposite directions have a constant sum. Then the road is its own lane at the distance of the width, run through backwards, so all shapes of the same width have the same length.
+    opening: >-
+      Draw a triangle with three sides of length 1, and around each corner the arc of radius 1 through the other two corners. A board on three such rollers moves without rising or falling. The border of the shape has the length $\pi$, just like a circle of the same width. But its area is only 0.705, and that of the circle is 0.785.
+    able:
+      - make smooth rollers from odd waves
+      - find the length of a shape from its widths
+      - say what a test with a calliper shows and what it does not show
+    needs:
+      curves/four-corners-of-oval: An oval from its radii, and when it closes.
+      fourier-series/why-coefficients-determine-function: A function that lacks the slow waves changes its sign often.
+    helps:
+      fourier-series/why-is-the-circle-best: All shapes of the same width have the same length, so among them the circle has the largest area.
+    atoms: [geo.roads.own-lane, geo.roads.six-vertices, geo.curves.barbier]
+    shows:
+      proofs: [geo.roads.own-lane.proof, geo.roads.six-vertices.proof]
+    leads:
+      isoperimetric/what-needles-know-about-length: Barbier's theorem for shapes with corners is proved by counting lines.
+    note: >-
+      The wrong turn is that a shape with the same width in every direction must be round. Take the radii $2+\cos3\theta$. In opposite directions the wave cancels, and the width is 4 in every direction. It breaks because the width adds two radii, and no width sees an odd wave. A second trap is the axle. The board runs level, but the middle of the roller goes up and down. The proof that teaches most is Step 1 of geo.roads.own-lane.proof, where the width and its slope are the two coordinates of one vector. The length can then be seen without an integral. If the road is its own lane at the distance $w$, run through backwards, then the formula for lanes, with its sign, gives $L-2\pi w=-L$. The triangle of arcs has corners, so it is a case of geo.curves.barbier and not of the smooth theorem. The picture is this triangle in a square in four positions, and the board on its rollers. Close with x.geo.roads.rollers.
+
+  - id: what-does-knot-cost
+    question: How much must a rope bend to form a knot?
+    role: spine
+    answer: >-
+      Every closed road in space bends by at least one full turn in all, and a knotted one by at least two. For the bending counts summits. The sum of the outer angles of a closed polygon is $2\pi$ times the mean number of its highest corners, over all ways to hold it. If there is a way with only one summit, the polygon can be straightened height by height.
+    opening: >-
+      Walk around a square. At its four corners you turn by $360^\circ$ in all. Now lift one corner, so that the four sides no longer lie in a plane. The angles then add up to more, $390^\circ$ for one such road. Perhaps a cleverer road in space needs less than $360^\circ$? None does. And if the closed road is knotted, it needs at least $720^\circ$.
+    able:
+      - find the total bending of a polygon in space, and count its summits in a direction
+      - replace a sum over corners by a mean over directions
+      - straighten a closed polygon that has only one summit in some direction
+    needs:
+      curves/what-must-every-closed-curve: The total turn of a plane curve.
+    helps:
+      isoperimetric/what-needles-know-about-length: There a length is a mean number of common points with lines, by the same exchange.
+    atoms: [geo.roads.summits, geo.roads.knot, geo.curves.fenchel]
+    shows:
+      proofs: [geo.roads.summits.proof, geo.roads.knot.proof]
+      refutes: [geo.roads.false-costly]
+      examples: [geo.roads.false-costly.witness]
+    leads:
+      knots/what-colouring-diagram-prove: The trefoil is a knot that cannot be undone. Without this the bound would say nothing about any knot.
+    note: >-
+      The wrong turn is to repeat the count of turns in the plane. In space the direction is a point of a sphere, and bends to the left and to the right have no meaning. What remains is the sum of the sizes. The second try is a shadow in a plane. One shadow can bend less or more than the road, and only the mean over all directions is right. The proof that teaches most is Step 1 of geo.roads.summits.proof, one corner and its two lunes. In geo.roads.knot.proof each height has two points of the road. One shifts, turns and stretches each level until all pairs lie in one plane. The picture is a corner with its two lunes, and a tangled polygon with one summit, cut by three levels. The page is on polygons. For smooth roads geo.curves.fenchel gives the first bound, and that smooth knots need $4\pi$ too is stated without a proof. The theorems are due to Fenchel, Fáry and Milnor. That a map of the whole space as in the theorem agrees with the moves of diagrams in the inquiry on knots is Reidemeister's theorem. Close with x.geo.roads.four-sides. The road in the opening has the corners $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, $(0,1,1)$.

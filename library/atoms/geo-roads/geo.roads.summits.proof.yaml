@@ -1,0 +1,40 @@
+id: geo.roads.summits.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: One corner and two lunes
+gist: A corner is a summit or a hollow exactly for the directions in two opposite lunes, and their area is given
+  by its angle.
+body: |-
+  *The argument*
+
+  The directions that are perpendicular to a given side form a great circle, and its area is $0$. So $\mu$ is defined except on a set of area $0$.
+
+  *Step 1.* Let $\alpha_i$ be the outer angle at $p_i$; then the set of the $e$ for which $p_i$ is higher than both neighbours or lower than both has the share $\frac{\alpha_i}\pi$ of the area of the sphere. Let $u$ and $v$ be the directions of the sides before and after $p_i$. The set consists of the $e$ for which $\langle u,e\rangle$ and $\langle v,e\rangle$ have different signs. For $\alpha_i=0$ it is empty, and for $\alpha_i=\pi$ it is the sphere without a great circle. Otherwise the planes perpendicular to $u$ and $v$ divide the sphere into four lunes with the angles $\alpha_i$, $\pi-\alpha_i$, $\alpha_i$, $\pi-\alpha_i$. The set consists of the two with the angle $\alpha_i$. This holds because it becomes empty as $v$ turns towards $u$. The area of a lune is proportional to its angle, and all four together are the sphere.
+
+  *Step 2.* The mean of $\mu$ is $\frac K{2\pi}$. Let $e$ not be perpendicular to any side. If one goes round the polygon, the height rises and falls in turn. So there are as many corners higher than both neighbours as corners lower than both, and there are $2\mu(e)$ of them together. By the first step the mean of $2\mu$ is $\sum\frac{\alpha_i}\pi$.
+
+  *Step 3.* The other claims hold. A highest corner exists, and its neighbours are lower if $e$ is not perpendicular to a side. So $\mu\ge1$ and $K\ge2\pi$. If $\mu\ge2$ held for all $e$ except on a set of area $0$, the mean would be at least $2$ and $K\ge4\pi$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.summits
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\alpha_i$ be the outer angle at $p_i$; then the set of the $e$ for which $p_i$ is higher than both
+    neighbours or lower than both has the share $\frac{\alpha_i}\pi$ of the area of the sphere.
+  title: One corner
+- id: s2
+  output: The mean of $\mu$ is $\frac K{2\pi}$.
+  title: The mean
+  after:
+  - s1
+- id: s3
+  output: The other claims hold.
+  title: The bounds
+  after:
+  - s2

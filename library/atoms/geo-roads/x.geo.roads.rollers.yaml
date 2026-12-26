@@ -1,0 +1,31 @@
+id: x.geo.roads.rollers
+kind: problem
+cluster: geo-roads
+status: draft
+title: Smooth rollers
+gist: Which waves can be added to the radius of a circle so that it still rolls evenly?
+body: |-
+  Let $n\ge1$ be an integer and $\varrho(\theta)=2+\cos n\theta$.
+
+  (a) For which $n$ does the road in [[geo.roads.closing]] close?
+
+  (b) For which of these $n$ has it constant width? How long is it then?
+
+  (c) How many vertices has it, that is, how many points in a period with $\varrho'=0$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.own-lane
+  capability: apply
+  reason: It describes constant width by the radii.
+- atom: geo.roads.closing
+  capability: apply
+  reason: It says when the road closes.
+exercises:
+- atom: geo.roads.own-lane
+  capability: apply
+cue: named
+difficulty:
+- notation

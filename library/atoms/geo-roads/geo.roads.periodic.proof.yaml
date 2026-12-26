@@ -1,0 +1,40 @@
+id: geo.roads.periodic.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Two roads with the same record are one road
+gist: The piece after one period has the same curvature as the piece before, so a motion carries one to the other.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\theta$ be the angle of the direction of $\gamma$. Let $M$ be the motion that turns directions by $\alpha=\theta(L)-\theta(0)$ and carries $\gamma(0)$ to $\gamma(L)$. The curves $s\mapsto M(\gamma(s))$ and $s\mapsto\gamma(s+L)$ are both parametrised by arc length. They have the same curvature $\kappa(s)=\kappa(s+L)$, the same point and the same direction at $s=0$. By [[geo.curves.curvature]] they are equal on every interval that contains $0$. For an interval that begins before $0$ use this also for the curves that are run through backwards.
+
+  *Step 2.* Part (b) holds. A motion that turns directions by an angle that is no multiple of $2\pi$ has a fixed point $z$, so $M$ is the turn about $z$ by $\alpha$. As $|\gamma(s+L)-z|=|\gamma(s)-z|$, the road is bounded. If $\frac\alpha{2\pi}=\frac mq$, then $M^q$ is the turn by $2\pi m$, so $\gamma(s+qL)=\gamma(s)$. Now let $\kappa$ be not constant, and suppose that $\gamma$ has a period $P>0$. Then $\gamma'$ and $\kappa$ have the period $P$ too. The periods of the continuous function $\kappa$ form a closed subgroup of $\mathbb R$, which is not $\mathbb R$. So they are the multiples of one number, and there are positive integers $a$, $b$ with $aP=bL$. So $M^b(\gamma(s))=\gamma(s+bL)=\gamma(s)$ for all $s$. The turn $M^b$ about $z$ by $b\alpha$ fixes more than one point, so $b\alpha$ is a multiple of $2\pi$, and $\frac\alpha{2\pi}$ is rational.
+
+  *Step 3.* Part (c) holds. A motion that does not turn directions is a shift, and $M$ carries $\gamma(0)$ to $\gamma(L)$. So $\gamma(kL)=\gamma(0)+kv$ for every integer $k$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.periodic
+requires:
+- atom: geo.curves.curvature
+  capability: apply
+  reason: A road is determined by its curvature, its start and its first direction.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The motion
+- id: s2
+  output: Part (b) holds.
+  title: A turn
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: A shift
+  after:
+  - s1

@@ -1,0 +1,29 @@
+id: x.geo.roads.four-sides
+kind: problem
+cluster: geo-roads
+status: draft
+title: How many sides does a knot need?
+gist: The number of summits of a polygon bounds the sum of its angles from above.
+body: |-
+  (a) Compute the sum $K$ of the outer angles for the closed polygon with the corners $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, $(0,1,1)$.
+
+  (b) Show that a closed polygon with $n$ corners has $K\le2\pi\left\lfloor\frac n2\right\rfloor$.
+
+  (c) Show that a closed polygon without crossings and with at most four corners is not knotted.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.roads.summits
+  capability: apply
+  reason: It says what the sum of the angles counts.
+- atom: geo.roads.knot
+  capability: apply
+  reason: It says that a cheap polygon is not knotted.
+exercises:
+- atom: geo.roads.summits
+  capability: apply
+cue: named
+difficulty:
+- idea

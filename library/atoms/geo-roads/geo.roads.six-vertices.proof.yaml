@@ -1,0 +1,39 @@
+id: geo.roads.six-vertices.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: No even waves
+gist: The slope of the radius changes its sign after half a turn, so it lacks all even waves.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $\varrho'$ is orthogonal to $\cos k\theta$ and $\sin k\theta$ for $k=0,1,2$. For $k=0$ and $k=1$ this is the first step of [[geo.roads.oval.proof]]. By [[geo.roads.own-lane]] (c) $\varrho'(\theta+\pi)=-\varrho'(\theta)$. But $\cos2\theta$ and $\sin2\theta$ have the period $\pi$. So in the integrals for $k=2$ the parts from $0$ to $\pi$ and from $\pi$ to $2\pi$ cancel.
+
+  *Step 2.* The claim holds. Use [[ana.waves.sign-changes]] for $x\mapsto\varrho'(2\pi x)$, which lacks the waves with $|n|\le2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.six-vertices
+requires:
+- atom: geo.roads.own-lane
+  capability: apply
+  reason: Radii in opposite directions have a constant sum.
+- atom: geo.roads.oval.proof
+  capability: apply
+  reason: The slope of the radius is orthogonal to the first pair of waves.
+- atom: ana.waves.sign-changes
+  capability: apply
+  reason: It counts the changes of the sign.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\varrho'$ is orthogonal to $\cos k\theta$ and $\sin k\theta$ for $k=0,1,2$.
+  title: Three slow waves are missing
+- id: s2
+  output: The claim holds.
+  title: Six changes
+  after:
+  - s1

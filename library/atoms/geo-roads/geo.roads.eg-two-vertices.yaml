@@ -1,0 +1,25 @@
+id: geo.roads.eg-two-vertices
+kind: example
+cluster: geo-roads
+status: draft
+title: A closed road with two vertices
+gist: A limaçon bends always to the left and has only one sharpest and one flattest place, but it turns twice and
+  crosses itself.
+body: |-
+  Let $\gamma(t)=(1+2\cos t)(\cos t,\sin t)$. By [[top.intersections.eg-limacon]] this closed curve has the total turn $4\pi$ and one crossing. For a curve $r(t)(\cos t,\sin t)$ the curvature is $\frac{r^2+2r'^2-rr''}{(r^2+r'^2)^{3/2}}$. Here $r^2+r'^2=5+4\cos t$, and
+  $$\kappa(t)=\frac{9+6\cos t}{(5+4\cos t)^{3/2}}>0 .$$
+  As a function of $u=\cos t$ it has the derivative $-\frac{24+12u}{(5+4u)^{5/2}}<0$. So $\kappa$ rises from $\frac59$ at $t=0$ to $3$ at $t=\pi$ and falls again. There are only two points of the curve at which its derivative is $0$.
+
+  Where does the proof of the theorem fail? If one takes the angle of the direction as the parameter, one period is $4\pi$ long. The function with half the speed, $\cos\frac\theta2$, is then a wave too, and nothing says that the radius lacks it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.eg-limacon
+  capability: read
+  reason: It shows that the curve turns twice and has one crossing.
+relations:
+- relation: contrasts-with
+  target: geo.roads.oval
+  reason: The theorem fails for closed roads that turn twice.

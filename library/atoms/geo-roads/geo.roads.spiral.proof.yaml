@@ -1,0 +1,33 @@
+id: geo.roads.spiral.proof
+kind: proof
+cluster: geo-roads
+status: draft
+title: Locked in smaller and smaller circles
+gist: The later part of the road lies inside the circle of curvature at each point.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $s<t$. The point $\gamma(t)$ lies on the circle of curvature at $t$. By [[geo.curves.nested]] this circle lies in the open disc that is bounded by the circle at $s$. But $\gamma(s)$ lies on the circle at $s$. So the points are different.
+
+  *Step 2.* Part (b) holds. By the first step all $\gamma(t)$ with $t\ge s$ lie in a closed disc with the radius $\frac1{\kappa(s)}$. This tends to $0$. So $\gamma(s)$ satisfies Cauchy's condition for $s\to\infty$ and has a limit. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.roads.spiral
+requires:
+- atom: geo.curves.nested
+  capability: apply
+  reason: The circle at a later point lies in the open disc of the earlier one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No crossing
+- id: s2
+  output: Part (b) holds.
+  title: The end
+  after:
+  - s1

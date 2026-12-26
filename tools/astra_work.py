@@ -365,6 +365,9 @@ def prepare(claim):
     old = subprocess.run(["git", "rev-parse", "--verify", "--quiet", mine], cwd=work(), capture_output=True)
     begun = not old.returncode  # left behind, or put back
     run("git", "checkout", "-q", "--detach", mine if begun else f"origin/{claim['start']}")
+    if begun and claim.get("round", 1) > 1:  # the text may have changed since; what Astra wrote stands
+        run("git", "-c", f"user.name={astra.NAME}", "-c", "user.email=noreply@openai.com",
+            "merge", "-q", "--no-edit", "-X", "ours", f"origin/{claim['start']}")
     return packages(), begun
 
 
@@ -504,7 +507,7 @@ def answer(name, path, close, sha):
     if not claim or claim.get("turn", OPUS) != OPUS:
         sys.exit(f"astra: {name} does not wait for an answer")
     text = report(path, f"## {OPUS} answer")
-    if sha:  # the text that Astra is to read now, and that counts as read once Astra has
+    if sha and claim["kind"] == "review":  # the text that Astra is to read now, and that counts as read once Astra has
         tree = astra.Tree(sha)
         claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
         claim["units"] = list(claim["shas"])

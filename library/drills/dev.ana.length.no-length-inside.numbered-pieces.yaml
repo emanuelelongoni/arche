@@ -1,0 +1,196 @@
+owner: dev.ana.length.no-length-inside.numbered-pieces
+piles:
+- name: classes
+  title: In one class?
+  show: 2
+  place: after the cut of the circle is made
+  note: '*Subtract.* Two numbers belong together if their difference is a fraction, positive or negative. That two numbers
+    look alike does not matter.'
+  items:
+  - id: dev.ana.length.no-length-inside.numbered-pieces/same-class
+    marks: {purpose: one-from-each-class, capability: apply, about: [set.size.vitali], needs: [], world: real numbers, load: 1,
+      belief: Numbers belong together if they look alike.}
+    form: choice
+    many: true
+    question: Two real numbers belong to one class if their difference is a fraction, that is, a quotient of whole numbers.
+      Which numbers are in the class of $\sqrt2$?
+    options:
+    - $\sqrt2 + \frac13$
+    - $2\sqrt2$
+    - $3 - \sqrt2$
+    - $\sqrt2 - 7$
+    notes:
+    - ''
+    - What is the difference?
+    - What is the difference?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: $\sqrt2 + \frac13$ and $\sqrt2 - 7$ differ from $\sqrt2$ by a fraction. But $2\sqrt2 - \sqrt2 = \sqrt2$
+      is none. And if $(3 - \sqrt2) - \sqrt2 = 3 - 2\sqrt2$ were a fraction, $\sqrt2$ would be one too.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.same_class
+      scope: To be written.
+  - id: dev.ana.length.no-length-inside.numbered-pieces/zero-or-infinite
+    marks: {purpose: equal-pieces, capability: recognise, about: [set.size.vitali], needs: [], world: the circle, load: 1,
+      belief: No set can be cut into equal pieces.}
+    form: yesno
+    question: Can one cut a circle into $1000$ pieces without common points, such that each piece is the first one turned,
+      and such that each piece has a length?
+    answer: true
+    explanation: 'Take arcs of the same length, each with its first end and without its second. The trouble in the text
+      comes from a sequence of infinitely many equal pieces: there the sum is $0$ or infinite. With finitely many pieces
+      each has the thousandth part.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.zero_or_infinite
+      scope: To be written.
+- name: without
+  title: Give up one wish
+  show: 2
+  place: after the outer length of the piece
+  note: '*Know which wish fails.* The outer length is defined for every set, and a translation does not change it. So look
+    closely wherever something is added.'
+  items:
+  - id: dev.ana.length.no-length-inside.numbered-pieces/point-at-zero
+    marks: {purpose: which-wish-fails, capability: apply, about: [set.size.vitali], needs: [], world: the line, load: 1,
+      belief: What is defined for all sets cannot add up along sequences.}
+    form: choice
+    many: true
+    question: For every set $A$ of real numbers let $\lambda(A) = 1$ if $A$ contains the number $0$, and $\lambda(A) = 0$
+      if not. Which statements are true?
+    options:
+    - $\lambda([0, 1)) = 1$
+    - $\lambda(A + t) = \lambda(A)$ for all $A$ and all real $t$
+    - $\lambda(A \cup B) = \lambda(A) + \lambda(B)$ for all $A$ and $B$ without a common point
+    - The values add up for every sequence of sets, no two of which have a common point.
+    notes:
+    - ''
+    - Translate $[0, 1)$ by $1$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The interval contains $0$, so it has the value $1$. Of sets without common points at most one contains
+      $0$, and then the union contains it. So sums are right, for two sets and for sequences. But $[0, 1)$ has the value
+      $1$ and its translate $[1, 2)$ the value $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.point_at_zero
+      scope: To be written.
+  - id: dev.ana.length.no-length-inside.numbered-pieces/hidden-sum
+    marks: {purpose: which-wish-fails, capability: apply, about: [set.size.vitali, ana.lebesgue.existence], needs: [], world: the
+        circle, load: 2, belief: Outer lengths of sets without common points add up.}
+    form: fault
+    question: Let $V$ contain exactly one point of each class of the circle of circumference $1$, where a class consists
+      of all points that differ by fractions. Somebody claims that $V$ has the outer length $0$. Which is the first line
+      that does not follow?
+    lines:
+    - The turned copies $V + q$, one for each fraction $q$ with $0 \le q < 1$, have no common points.
+    - All of them have the same outer length as $V$.
+    - So the sum of their outer lengths is the outer length of their union, which is $1$.
+    - A sum of infinitely many equal positive numbers is infinite.
+    - So $\lambda^*(V) = 0$.
+    answer: 2
+    explanation: The outer length of a union is at most the sum of the outer lengths. It can be smaller, if the sets are
+      not measurable. Then the sum may be infinite while the union has the outer length $1$. This is what happens here,
+      for if $\lambda^*(V)$ were $0$, the circle would have the outer length $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.hidden_sum
+      scope: To be written.
+- name: distances
+  title: Which distances occur?
+  show: 2
+  place: after the theorem on distances
+  note: '*Large in which sense?* A set may be everywhere, or may have more points than any sequence, and still have the
+    length $0$. Ask first what is known about the length.'
+  items:
+  - id: dev.ana.length.no-length-inside.numbered-pieces/must-contain-small
+    marks: {purpose: small-distances, capability: apply, about: [ana.measure.steinhaus], needs: [], world: the line, load: 2,
+      belief: A set with points everywhere has all small distances.}
+    form: choice
+    many: true
+    question: Which condition on a Borel set $A$ of real numbers makes sure that for some whole number $n \ge 1$ two points
+      of $A$ have the distance $\frac1n$?
+    options:
+    - $A$ lies in $[0, 1]$ and has the length $\frac1{1000}$
+    - $A$ has infinitely many points in $[0, 2]$
+    - $A$ has points in every interval of positive length in $[0, 1]$
+    - the complement of $A$ has the length $0$
+    notes:
+    - ''
+    - Can one choose the points so that all differences are irrational?
+    - Must such a set have more points than a sequence?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'In the first case the length is positive, and all small distances occur. In the last case the length is
+      infinite. In the second case take the points $\sqrt2, \frac{\sqrt2}2, \frac{\sqrt2}3, \dots$: a difference of two
+      of them is a fraction times $\sqrt2$, not $0$, and so it is no fraction. In the third case take the numbers $m\sqrt2
+      - k$ in $[0, 1)$, with one whole number $k$ for each whole number $m$. They come close to every point, and two different
+      ones differ by $(m - m'')\sqrt2$ less a whole number, which is no fraction.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.must_contain_small
+      scope: To be written.
+  - id: dev.ana.length.no-length-inside.numbered-pieces/converse
+    marks: {purpose: small-distances, capability: apply, about: [x.ana.length.two-dusts, ana.measure.cantor-set], needs: [],
+      world: Cantor set, load: 2, belief: All small distances prove a positive length.}
+    form: yesno
+    question: 'A closed set in $[0, 1]$ has the following property: each number from $0$ to $1$ is the distance of two of
+      its points. Must it have a positive length?'
+    answer: false
+    explanation: 'The Cantor set has the length $0$ and this property. In base three its numbers have only the digits $0$
+      and $2$. Each number from $0$ to $2$ is the sum of two of them: halve it, write the half with digits $0, 1, 2$, and
+      share out each digit. And with $c$ also $1 - c$ belongs to the set, so sums less $1$ are differences.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.converse
+      scope: To be written.
+- name: borel
+  title: Kept or lost?
+  show: 1
+  place: after the set that is no Borel set
+  note: '*What does a continuous map keep?* Length is not kept by stretching. To be made step by step from open sets is
+    kept when one goes back through a continuous map.'
+  items:
+  - id: dev.ana.length.no-length-inside.numbered-pieces/kept-by-maps
+    marks: {purpose: kept-by-continuous-maps, capability: recognise, about: [ana.length.not-borel], needs: [], world: Cantor
+        set, load: 2, belief: A set of length zero stays so under a continuous map that is one-to-one.}
+    form: choice
+    many: true
+    question: Let $C$ be the Cantor set. Which statements are true?
+    options:
+    - Every part of $C$ is measurable.
+    - Every part of $C$ is a Borel set.
+    - If $f$ is a continuous function on the line and $B$ a Borel set, the points $x$ with $f(x)$ in $B$ form a Borel set.
+    - If $g$ is continuous and strictly increasing on $[0, 1]$, the image of $C$ under $g$ has the length $0$.
+    notes:
+    - ''
+    - Which map makes $C$ larger?
+    - ''
+    - What happens to the gaps, if one adds a staircase to $x$?
+    answer:
+    - 0
+    - 2
+    explanation: A part of $C$ has the outer length $0$, and such sets are measurable. The points that a continuous function
+      sends into an open set form an open set, and going back respects complements and unions, so it is right for all Borel
+      sets. The map $x + f(x)$ with the devil's staircase $f$ sends $C$ to a set of length $1$. And with this map one finds
+      a part of $C$ that is no Borel set.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/NumberedPieces.lean
+      declaration: Arche.Drills.Items.NumberedPieces.kept_by_maps
+      scope: To be written.

@@ -1,0 +1,187 @@
+owner: dev.ana.lebesgue.linear.slanted-cat
+piles:
+- name: factor
+  title: One set tells everything
+  show: 2
+  place: after the recall of the guess
+  note: '*Choose the set yourself.* A linear map with an inverse has one factor for all sets. So a set that is easy to follow
+    tells you what happens to a set that nobody can follow.'
+  items:
+  - id: dev.ana.lebesgue.linear.slanted-cat/from-one-set
+    marks: {purpose: one-factor, capability: apply, about: [ana.lebesgue.linear], needs: [], world: the plane, load: 1,
+      belief: One must know the shape of a set to find the area of its image.}
+    form: numbers
+    question: An invertible linear map $A$ of the plane sends a certain Borel set of area $3$ to a set of area $12$. Find
+      the areas.
+    rows:
+    - the image under $A$ of a dust of area $5$
+    - the image of the unit square, if $A$ is applied twice
+    - the set whose image under $A$ is a disc of area $4$
+    answer:
+    - 20
+    - 16
+    - 1
+    explanation: The factor is $\frac{12}3 = 4$, for every Borel set. If $A$ is applied twice, the factor is $4 \cdot 4
+      = 16$. The inverse map has the factor $\frac14$, so $4$ becomes $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.from_one_set
+      scope: To be written.
+  - id: dev.ana.lebesgue.linear.slanted-cat/which-keep-areas
+    marks: {purpose: one-factor, capability: apply, about: [ana.lebesgue.linear], needs: [], world: the plane, load: 2,
+      belief: Only maps that keep lengths keep areas.}
+    form: choice
+    many: true
+    question: Which linear maps of the plane keep the area of every Borel set?
+    options:
+    - $(x, y) \mapsto (x + 100y,\ y)$
+    - $(x, y) \mapsto \left(2x,\ \frac y2\right)$
+    - $(x, y) \mapsto (y, x)$
+    - $(x, y) \mapsto (x + y,\ x - y)$
+    - $(x, y) \mapsto (x + y,\ x + y)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What happens to the unit square?
+    - What is the image of the whole plane?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: The first map is a push. The second doubles one side of a square and halves the other. The third exchanges
+      the coordinates. The fourth sends the unit square to a square with diagonal $2$, whose area is $2$. The last one sends
+      the whole plane to a line, and its area is $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.which_keep_areas
+      scope: To be written.
+- name: ball
+  title: Ask the ball
+  show: 3
+  place: after the area of the ellipse
+  note: '*Which set stays?* If a map sends some Borel set of finite positive volume to itself, you know its factor. Look
+    for such a set before you calculate a determinant.'
+  items:
+  - id: dev.ana.lebesgue.linear.slanted-cat/disc-to-itself
+    marks: {purpose: one-factor, capability: apply, about: [ana.lebesgue.linear], needs: [], world: the plane, load: 2,
+      belief: Every set that stays shows that areas stay.}
+    form: choice
+    many: true
+    question: For which sets $E$ in the plane does the following hold? If an invertible linear map sends $E$ exactly onto
+      itself, then it keeps the area of every Borel set.
+    options:
+    - $E$ is the unit disc.
+    - $E$ is a square with its middle at the origin.
+    - $E$ is the whole plane.
+    - $E$ is the line $y = 0$.
+    notes:
+    - ''
+    - ''
+    - Double all coordinates.
+    - Double all coordinates.
+    answer:
+    - 0
+    - 1
+    explanation: The factor $c$ satisfies $c\,\lambda(E) = \lambda(E)$. If the area of $E$ is finite and positive, $c =
+      1$. For the whole plane the equation says $\infty = \infty$, and for the line it says $0 = 0$. The map that doubles
+      both coordinates sends both of them onto themselves, and it multiplies areas by $4$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.disc_to_itself
+      scope: To be written.
+  - id: dev.ana.lebesgue.linear.slanted-cat/ellipses
+    marks: {purpose: volume-of-an-image, capability: apply, about: [ana.lebesgue.linear], needs: [determinants], world: ellipsoids,
+      load: 2, belief: One needs the axes to find the area of an ellipse.}
+    form: numbers
+    question: The unit disc has the area $\pi$, and the unit ball in space has the volume $\frac43\pi$. Fill in the factors.
+    rows:
+    - The points with $\frac{x^2}4 + \frac{y^2}9 \le 1$ have the area $\pi$ times
+    - The image of the unit ball under $(x, y, z) \mapsto (2x + y + z,\ 2y + z,\ 2z)$ has the volume $\frac43\pi$ times
+    - The points with $\left(\frac x3\right)^2 + (x + y)^2 \le 1$ have the area $\pi$ times
+    answer:
+    - 6
+    - 8
+    - 3
+    explanation: The first set is the image of the disc under $(x, y) \mapsto (2x, 3y)$, with the factor $6$. The second
+      map has the determinant $2 \cdot 2 \cdot 2 = 8$, for it is triangular. The map $(x, y) \mapsto \left(\frac x3, x +
+      y\right)$ sends the third set onto the unit disc, and its factor is $\frac13$. So the set itself has three times the
+      area of the disc.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.ellipses
+      scope: To be written.
+  - id: dev.ana.lebesgue.linear.slanted-cat/stretched-disc
+    marks: {purpose: volume-of-an-image, capability: apply, about: [ana.lebesgue.linear], needs: [], world: ellipses, load: 1,
+      belief: One needs an integral to find the area of an ellipse.}
+    form: numbers
+    question: The unit disc has the area $\pi$. What are the areas of these ellipses, divided by $\pi$?
+    rows:
+    - half axes $2$ and $5$
+    - half axes $4$ and $\frac14$
+    - half axes $8$ and $\frac12$, turned by $30$ degrees
+    answer:
+    - 10
+    - 1
+    - 4
+    explanation: An ellipse with the half axes $a$ and $b$ is the disc after a stretch by $a$ in one direction and by $b$
+      in the other. Its area is $\pi ab$. A rotation does not change it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.stretched_disc
+      scope: To be written.
+- name: tiles
+  title: Count with a volume
+  show: 2
+  place: after the count of the cosets
+  note: '*A count is an area.* Look for a tile of unit squares, one for each thing to be counted. A second tile for the
+    same pattern has the same area, and perhaps it is easier to measure.'
+  items:
+  - id: dev.ana.lebesgue.linear.slanted-cat/index-by-area
+    marks: {purpose: count-by-volume, capability: apply, about: [x.ana.length.count-by-volume], needs: [], world: whole
+        points of the plane, load: 1, belief: To count cosets one has to list them.}
+    form: numbers
+    question: In the group of all points $(m, k)$ with whole coordinates, look at the subgroup that consists of all sums
+      of whole multiples of the two points named. How many cosets has it?
+    rows:
+    - $(2, 0)$ and $(0, 2)$
+    - $(4, 6)$ and $(2, 5)$
+    - $(2, 4)$ and $(4, 2)$
+    answer:
+    - 4
+    - 8
+    - 12
+    explanation: The slanted tile with the two points as sides has the areas $2 \cdot 2 = 4$, $|4 \cdot 5 - 6 \cdot 2| =
+      8$ and $|2 \cdot 2 - 4 \cdot 4| = 12$. A tile of unit squares, one for each coset, has the same area.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.index_by_area
+      scope: To be written.
+  - id: dev.ana.lebesgue.linear.slanted-cat/corners
+    marks: {purpose: volume-of-an-image, capability: apply, about: [x.ana.length.simplex], needs: [determinants], world: triangles,
+      load: 2, belief: Each triangle needs a height.}
+    form: numbers
+    question: Find the areas of the two triangles and the volume of the pyramid with the corners named.
+    rows:
+    - $(0, 0)$, $(4, 0)$, $(1, 3)$
+    - $(1, 1)$, $(5, 3)$, $(2, 6)$
+    - $(0, 0, 0)$, $(1, 0, 0)$, $(1, 2, 0)$, $(1, 2, 3)$
+    answer:
+    - 6
+    - 9
+    - 1
+    explanation: A triangle is half of the slanted figure with two of its sides from one corner. The first is $\frac12|4
+      \cdot 3 - 0 \cdot 1| = 6$. For the second the sides from $(1, 1)$ are $(4, 2)$ and $(1, 5)$, so $\frac12 \cdot 18
+      = 9$. The pyramid is a sixth of the slanted box with the sides $(1, 0, 0)$, $(1, 2, 0)$, $(1, 2, 3)$, whose volume
+      is $1 \cdot 2 \cdot 3 = 6$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SlantedCat.lean
+      declaration: Arche.Drills.Items.SlantedCat.corners
+      scope: To be written.

@@ -1,0 +1,206 @@
+owner: dev.ana.measure.generator.four-boxes
+piles:
+- name: boxes
+  title: More weighings
+  show: 2
+  place: after the comparison with homomorphisms
+  note: '*Look for a second filling.* If the weighings do not decide everything, there are two fillings that agree with
+    all of them. If they do decide, one can calculate each box.'
+  items:
+  - id: dev.ana.measure.generator.four-boxes/one-more-weighing
+    marks: {purpose: agree-on-simple-sets, capability: apply, about: [ana.measure.generator], needs: [], world: finite sets,
+      load: 1, belief: Two overlapping sets and the whole decide everything.}
+    form: numbers
+    question: Four boxes hold $10$ kilograms of sand together. The first two hold $6$, the second and the third hold $5$,
+      and the second alone holds $2$. How many kilograms are in each box?
+    rows:
+    - the first box
+    - the second box
+    - the third box
+    - the fourth box
+    answer:
+    - 4
+    - 2
+    - 3
+    - 1
+    explanation: The first box holds $6 - 2 = 4$ and the third $5 - 2 = 3$. So the first three hold $9$, and the fourth
+      holds $1$. Once the box that the two sets have in common is weighed, differences give everything else.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.one_more_weighing
+      scope: To be written.
+  - id: dev.ana.measure.generator.four-boxes/which-weighings-decide
+    marks: {purpose: agree-on-simple-sets, capability: apply, about: [ana.measure.generator], needs: [], world: finite sets,
+      load: 2, belief: A system that decides a measure must contain what two of its sets have in common.}
+    form: choice
+    many: true
+    question: Four boxes with the numbers $1$ to $4$ hold sand. You know the weight of all together, and the weights of
+      the sets named. In which cases can you find the weight of each box, whatever the weights are?
+    options:
+    - $\{1\}$, $\{1, 2\}$, $\{1, 2, 3\}$
+    - $\{1, 2\}$, $\{1, 3\}$, $\{1, 4\}$
+    - $\{1, 2\}$, $\{3, 4\}$
+    - $\{1\}$, $\{1, 2\}$, $\{1, 3\}$
+    notes:
+    - ''
+    - Add up the three weights. How often is each box counted?
+    - Can one move sand without changing the known weights?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the first case take differences, one after the other. In the second case the three sets add up to all
+      four boxes with the first one counted three times, that is, to the whole and twice the first box. So the first box
+      is known, and then the others. In the third case one can move sand from $1$ to $2$ and see nothing. In the last case
+      the first two boxes are known, then the third, and the fourth is the rest. Only in the first and the last case does
+      the system contain what two of its sets have in common. So this condition is enough, but it is not needed.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.which_weighings_decide
+      scope: To be written.
+- name: proof
+  title: Where the argument breaks
+  show: 2
+  place: after the proof on two measures
+  note: '*Test each step on the boxes.* A step that is right for all measures must be right for the two fillings of the
+    four boxes. This finds a gap faster than thinking about the line.'
+  items:
+  - id: dev.ana.measure.generator.four-boxes/too-short-a-proof
+    marks: {purpose: agree-on-simple-sets, capability: apply, about: [ana.measure.generator, ana.length.false-agreement],
+      needs: [], world: any, load: 2, belief: The sets on which two measures agree are closed under every step.}
+    form: fault
+    question: Two finite measures agree on $X$ and on some sets that generate all measurable sets by complements and unions
+      of sequences. Somebody claims that they are equal, without any further condition. Which is the first line that does
+      not follow?
+    lines:
+    - Let $\mathcal D$ be all measurable sets on which the measures agree.
+    - With $A$ also the complement of $A$ is in $\mathcal D$, since the measures agree on $X$ and are finite.
+    - With $A$ and $B$ also the union of $A$ and $B$ is in $\mathcal D$.
+    - With a growing sequence also its union is in $\mathcal D$.
+    - So $\mathcal D$ is closed under complements and unions of sequences, and it contains all measurable sets.
+    answer: 2
+    explanation: For two sets without common points the values add up. In general the value of the union is the sum less
+      the value of what the two sets have in common, and nobody knows this value. For the four boxes, with the weights $\frac14$
+      each or $0, \frac12, 0, \frac12$, the two measures agree on $\{1, 2\}$ and on $\{2, 3\}$, but give the union the values
+      $\frac34$ and $\frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.too_short_a_proof
+      scope: To be written.
+  - id: dev.ana.measure.generator.four-boxes/infinite-values
+    marks: {purpose: infinite-whole, capability: apply, about: [ana.length.extension, ana.length.false-one-extension], needs: [],
+      world: the line, load: 2, belief: Finiteness is only a convenience in the proof.}
+    form: yesno
+    question: Two measures on the Borel sets of the line give the same value to every interval $[a, b)$ with $a < b$. Some
+      of these values may be $\infty$. Must the measures be equal?
+    answer: false
+    explanation: Count the fractions in a set, once and twice. Every interval $[a, b)$ with $a < b$ contains infinitely
+      many, so both measures give it $\infty$. But a single fraction has the values $1$ and $2$. If all bounded intervals
+      have finite values, the answer is yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.infinite_values
+      scope: To be written.
+- name: volume
+  title: Only one volume
+  show: 2
+  place: after the theorem on the only volume
+  note: '*Do not integrate.* A measure that no translation changes and that is finite on a cube is known from one value.
+    Find the factor first, and then use what you know about areas.'
+  items:
+  - id: dev.ana.measure.generator.four-boxes/find-the-factor
+    marks: {purpose: one-volume, capability: apply, about: [ana.lebesgue.unique], needs: [], world: the plane, load: 1,
+      belief: One value is not enough to know a measure that translations do not change.}
+    form: numbers
+    question: A measure $\mu$ on the Borel sets of the plane does not change under translations. The rectangle of all $(x,
+      y)$ with $0 \le x < 2$ and $0 \le y < 3$ has the value $12$. Find the values.
+    rows:
+    - $\mu$ of the unit square $0 \le x < 1$, $0 \le y < 1$
+    - $\mu$ of the triangle $0 \le y \le x \le 1$
+    - $\mu$ of the line $y = x$
+    - $9$ times $\mu$ of the square $0 \le x < \frac13$, $0 \le y < \frac13$
+    answer:
+    - 2
+    - 1
+    - 0
+    - 2
+    explanation: The rectangle consists of six translates of the unit square, so the unit square has the value $2$, and
+      $\mu$ is twice the area. The triangle has the area $\frac12$. A line has the area $0$. A square of side $\frac13$
+      has the area $\frac19$, so nine times its value is $2$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.find_the_factor
+      scope: To be written.
+  - id: dev.ana.measure.generator.four-boxes/which-must-be-length
+    marks: {purpose: one-volume, capability: apply, about: [ana.lebesgue.unique], needs: [], world: the line, load: 3, belief: Every
+        measure that some translations keep is a multiple of the length.}
+    form: choice
+    many: true
+    question: Let $\mu$ be a measure on the Borel sets of the line. Which conditions force $\mu$ to be $5$ times the length?
+    options:
+    - $\mu(E + x) = \mu(E)$ for all real $x$ and all $E$, and $\mu([0, 1)) = 5$
+    - $\mu(E + x) = \mu(E)$ for all whole numbers $x$ and all $E$, and $\mu([0, 1)) = 5$
+    - $\mu(E + x) = \mu(E)$ for all fractions $x$ and all $E$, and $\mu([0, 1)) = 5$
+    - $\mu(E + x) = \mu(E)$ for all real $x$ and all $E$
+    notes:
+    - ''
+    - Put weights on the whole numbers.
+    - Which translations does the proof need?
+    - No value is named. Which measures are left?
+    answer:
+    - 0
+    - 2
+    explanation: 'The first condition is the theorem. In the third case use only translations by fractions: the intervals
+      of length $\frac1{2^k}$ that begin at a multiple of $\frac1{2^k}$ are such translates of each other, so $\mu$ and
+      $5$ times the length agree on them, and the rest of the proof does not change. In the second case let $\mu(E)$ be
+      $5$ times the number of whole numbers in $E$. The last condition is satisfied if each point has the value $1$ and
+      $\mu$ counts points: then every set with infinitely many points has the value $\infty$, and this is no multiple of
+      the length.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.which_must_be_length
+      scope: To be written.
+- name: prices
+  title: Is it a measure?
+  show: 1
+  place: after the example of the fractions
+  note: '*Test the sequences.* Prices that add up for two sets add up for finitely many. The danger is a sequence of small
+    pieces whose union is simple again. Try to find such a sequence for each rule.'
+  items:
+  - id: dev.ana.measure.generator.four-boxes/price-lists
+    marks: {purpose: which-prices-extend, capability: apply, about: [ana.length.extension], needs: [], world: intervals,
+      load: 3, belief: 'If prices add up for finitely many sets, they come from a measure.'}
+    form: choice
+    many: true
+    question: The simple sets are the finite unions of intervals $[a, b)$ in $[0, 1)$, and the empty set. Which rules give
+      the values of a measure on the Borel sets of $[0, 1)$?
+    options:
+    - the total length of $A$
+    - $1$ if $A$ contains an interval $[c, 1)$ with $c < 1$, and $0$ if not
+    - $1$ if $A$ contains the number $0$, and $0$ if not
+    - the sum of $b^2 - a^2$ over the pieces $[a, b)$ of $A$, taken without common points
+    notes:
+    - ''
+    - Cut $[0, 1)$ into a sequence of pieces that come closer and closer to $1$.
+    - ''
+    - Is there an area with these values?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first is the length, and the third is the measure of all weight at the point $0$. In the fourth case
+      the prices come from the area under $2x$, which is $b^2 - a^2$ over $[a, b)$. In the second case $[0, 1)$ has the
+      price $1$, but it is the union of the intervals $\left[1 - \frac1n, 1 - \frac1{n+1}\right)$ for $n = 1, 2, 3, \dots$,
+      and each of these has the price $0$. The weight sits at the end that does not belong to the set.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/FourBoxes.lean
+      declaration: Arche.Drills.Items.FourBoxes.price_lists
+      scope: To be written.

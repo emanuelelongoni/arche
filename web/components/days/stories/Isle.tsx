@@ -14,7 +14,7 @@ export default function IsleStory() {
       }
       trust="Banach’s theorem is proved in the reading on repeating a step. Taken on trust here are Brouwer’s theorem, the conditions under which the step for the planet works, the speed with which the key “cos” closes in, the reconstruction of Escher’s print, and the 52 rounds that Brin and Page reported."
     >
-      <p>Unfold a map of a town on a bench in that town. Let the map be true to scale, let it lie flat, and let the whole sheet lie inside the area that it shows. Then one point of the paper lies exactly on the place that it stands for. It is so however you turn the map, and there is never a second point like it.</p>
+      <p>Unfold a map of a town on a bench in that town. Let the map be a true copy at a smaller scale, let it lie flat, and let the whole sheet lie inside the area that it shows. Then one point of the paper lies exactly on the place that it stands for. It is so however you turn the map, and there is never a second point like it.</p>
       <p>To see why, look at the picture above. A small map lies on a large one that shows the same island, and it doesn’t stick out. Everything on the large map is on the small one too, so draw there a still smaller map in the same position, and on that one another, and so on. Each lies inside the one before and is smaller by the same factor. They leave room for one point in the end, and this point is in the same place on all of them.</p>
 
       <h3>A key pressed again and again</h3>
@@ -44,7 +44,7 @@ export default function IsleStory() {
 
       <h3>Without directions</h3>
       <p>Crumple the small map, without tearing it, and drop it on the large one, so that it doesn’t stick out. Nothing changes: folds in the paper only bring its points closer together, so there is still one point that lies above its own place, and one still finds it by repeating the step.</p>
-      <p>Now print the small map on rubber. Bend it and stretch it as you like, without a tear, and only see to it that it doesn’t stick out. Still some point of it lies exactly above the same point of the large map. That follows from a theorem that the Dutchman L. E. J. Brouwer proved some years before Banach. But now there may be many such points: stretch the rubber until it covers the large map exactly, and all of them stay. And repeating a step need not lead to any. Turn this full-size sheet halfway round. Only the centre stays, and every other point jumps to the opposite side and back again, for ever. The theorem says that there is a point, and doesn’t say where.</p>
+      <p>Now print the small map on rubber. Bend it and stretch it as you like, without a tear, and only see to it that it doesn’t stick out. Still some point of it lies exactly above the same point of the large map. That follows from a theorem that the Dutchman L. E. J. Brouwer proved some years before Banach. But now there may be many such points: stretch the rubber evenly until it is as large as the large map, lay every feature on its counterpart, and all points stay. And repeating a step need not lead to any. Turn this full-size sheet halfway round. Only the centre stays, and every other point jumps to the opposite side and back again, for ever. The theorem says that there is a point, and doesn’t say where.</p>
       <p>That is the difference between the two, and one meets it all over mathematics: to know that something exists, and to have a way there. The small flat copy on the large map has both. Move it wherever you like.</p>
     </Story>
   );

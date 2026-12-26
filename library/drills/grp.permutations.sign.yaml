@@ -21,10 +21,10 @@ piles:
     explanation: The pairs are $B$ and $A$, $D$ and $A$, $D$ and $C$, $E$ and $C$. There are four, so the permutation is
       even.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.row_of_five
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Count.row_of_five
+      scope: "Both exact inversion sets, by positions and by labels starting with A at zero, count four and positive sign."
   - id: grp.permutations.sign/odd-by-cycles
     marks: {purpose: find-the-sign, capability: apply, about: [grp.permutations.sign, grp.permutations.sign-formulas], needs: [
         permutations], world: permutations, load: 2, belief: A cycle of even length is an even permutation.}
@@ -43,10 +43,10 @@ piles:
     explanation: A cycle of length $l$ is a product of $l - 1$ exchanges. This gives $3$ for the first and $2 + 1 = 3$ for
       the second, so they are odd. It gives $1 + 1 = 2$ for the third and $4$ for the fourth, so they are even.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.odd_by_cycles
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Count.odd_by_cycles
+      scope: "Checks each decomposition and sign, retaining the printed labels with zero fixed. The companion lemma cycle_length proves the general swap count."
   - id: grp.permutations.sign/seven-books-back
     marks: {purpose: find-the-sign, capability: apply, about: [grp.permutations.sign, grp.permutations.sign-formulas], needs: [],
       world: a row of books, load: 2}
@@ -57,10 +57,10 @@ piles:
       In another way: the first and the last book are exchanged, the second and the sixth, the third and the fifth. These
       are three exchanges.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.seven_books_back
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Count.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Count.seven_books_back
+      scope: "All pairs reversed, 21 inversions, three stated swaps and negative sign."
 - name: impossible
   title: Can it be reached?
   show: 3
@@ -76,10 +76,10 @@ piles:
     answer: false
     explanation: A cycle of length five is a product of four exchanges, so each move is even. One exchange is odd.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.five_in_a_circle
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Moves.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Moves.five_in_a_circle
+      scope: "Every five-cycle on seven letters factors into four swaps. Every sequence of these moves is even and cannot exchange just two cards."
   - id: grp.permutations.sign/four-in-a-circle
     marks: {purpose: what-cannot-be-reached, capability: apply, about: [grp.permutations.sign], needs: [], world: chairs,
       load: 3, belief: 'If a move is not an exchange, one can never reach a single exchange.'}
@@ -92,10 +92,10 @@ piles:
       exchange $1$ with $3$ and $2$ with $4$. So $1$ goes to $4$ and then to $2$, and $2$ goes to $3$ and then to $1$. And
       $3$ goes to $1$ and back to $3$, and $4$ goes to $2$ and back to $4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.four_in_a_circle
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Moves.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Moves.four_in_a_circle
+      scope: "All four-cycles on four letters are odd. Verifies both moves, the double swap and the three-move exchange of the first two chairs with zero-based labels."
   - id: grp.permutations.sign/number-of-three-cycles
     marks: {purpose: what-cannot-be-reached, capability: recognise, about: [grp.permutations.sign], needs: [permutations],
       world: permutations, load: 2, belief: The same holds for any kind of building block.}
@@ -106,10 +106,10 @@ piles:
     explanation: $(1\,2\,3) = (1\,3\,2)(1\,3\,2)$, so one can have $m = 1$ and $m^\prime = 2$. The theorem speaks only of
       exchanges. All cycles of length three are even, so the sign says nothing about their number.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.number_of_three_cycles
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Moves.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Moves.number_of_three_cycles
+      scope: "Three-cycles are even. The stated cycles give equal products of lengths one and two with odd integer difference."
 - name: multiply
   title: What do signs of products tell?
   show: 3
@@ -126,10 +126,10 @@ piles:
     explanation: $\operatorname{sgn}(\sigma)^n = \operatorname{sgn}(\sigma^n) = 1$. If $\operatorname{sgn}(\sigma)$ were
       $-1$, its odd power would be $-1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.odd_power_is_e
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Products.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Products.odd_power_is_e
+      scope: "For any finite type, mapping the specified odd power through sign forces sign one."
   - id: grp.permutations.sign/half-of-them
     marks: {purpose: signs-multiply, capability: apply, about: [grp.permutations.sign], needs: [], world: S6, load: 2, belief: 'If
         one is odd, all except $e$ can be odd.'}
@@ -144,10 +144,10 @@ piles:
     explanation: Let $h$ be the odd one. Multiplication by $h$ sends the even elements of $H$ to odd ones and the odd ones
       to even ones, and different elements to different ones. So there are equally many of both kinds.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.half_of_them
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Products.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Products.half_of_them
+      scope: "For each such subgroup of S6, multiplication by an odd member gives an equivalence with the complementary sign class. Each has 12 elements."
   - id: grp.permutations.sign/even-number-of-cycles
     marks: {purpose: signs-multiply, capability: recognise, about: [grp.permutations.sign], needs: [], world: any, load: 2,
       belief: The sign counts the cycles.}
@@ -158,7 +158,7 @@ piles:
     explanation: The permutation $e$ of three things is even and has three cycles. What is even is $n$ minus the number
       of cycles, and this is $3 - 3 = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/Sign.lean
-      declaration: Arche.Drills.Items.Sign.even_number_of_cycles
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign1/Products.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign1.Products.even_number_of_cycles
+      scope: "Three singleton cycles for the even identity on three letters. In general the size minus the cycle count including fixed points is even for an even permutation."

@@ -6,104 +6,104 @@
     is at least r and is even just when r is. Every number r + 2k with k ≥ 0 occurs as the number of factors in a product
     of exchanges of neighbours that is equal to σ, for n ≥ 2.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.strings
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Length.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Length.strings
+    scope: "Pairwise crossing parity implies total bound and parity, all padded adjacent-swap lengths for n ≥ 2"
 - id: two-strings
   place: the opening
   claim: Let u and v be continuous real functions on [0, 1] that are different at 0 and at 1 and equal at finitely many
     points, at each of which u − v changes its sign. Then the number of these points is odd if u(0) − v(0) and u(1) − v(1)
     have different signs, and even if they have the same sign.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.two_strings
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Continuity.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Continuity.certificate
+    scope: "Both parity equivalences for finite sign-changing meetings by continuity and opposite signs arbitrarily close on the two sides"
 - id: figure-strings
   place: the figure strings
   claim: The two pictures show the same permutation of five points, with three crossings and with seven, and three pairs
     are reversed.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.figure_strings
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Picture.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Picture.picture
+    scope: "Normalized SVG cubic layers have one crossing each at the midpoint, common permutation of five, inversion count three and totals three and seven"
 - id: matrix
   place: the table
   claim: The determinant of the matrix that sends e_i to e_σ(i) is sgn(σ).
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.matrix
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Sign.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Sign.matrix
+    scope: "For any commutative ring the determinant of the matrix moving basis vectors by the permutation equals its sign"
 - id: row
   place: How to find the sign
   claim: In the row 3, 1, 5, 2, 4 exactly four pairs stand in the wrong order, and this permutation is even.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.row
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Picture.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Picture.row
+    scope: "Named row shifted to zero-based indices, four inversions and positive sign"
 - id: pairs
   place: the claim in the first proof
   claim: Let r(σ) be the number of pairs i < j with σ(i) > σ(j). Then r(στ) = r(σ) + r(τ) − 2d, where d is the number of
     pairs {i, j} that τ reverses and whose images σ reverses.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.pairs
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Pairs.pairs
+    scope: "Exact inversion formula subtracting twice the count reversed in both stages"
 - id: exchange-reverses
   place: the first proof
   claim: The exchange of a and b, for a < b, reverses exactly 2(b − a) − 1 pairs.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.exchange_reverses
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Pairs.exchange_reverses
+    scope: "The exact inversion count of a transposition"
 - id: one-more-or-less
   place: the claim in the second proof
   claim: Let t be the exchange of two different things a and b, and let c count the cycles, fixed things included. Then
     c(σt) = c(σ) + 1 if a and b lie in the same cycle of σ, and c(σt) = c(σ) − 1 if they do not.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.one_more_or_less
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Length.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Length.one_more_or_less
+    scope: "Right multiplication by a swap splits or merges cycle classes, counting fixed points"
 - id: difference-product
   place: the third proof
   claim: Replacing each x_i by x_σ(i) turns the product Δ of the x_j − x_i over i < j into (−1)^r(σ) Δ.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.difference_product
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Pairs.difference_product
+    scope: "Vandermonde product under permuting the entries in any commutative ring"
 - id: fewest
   place: the comparison table
   claim: The smallest number of exchanges of neighbours whose product is σ is r(σ), and the smallest number of exchanges
     is n − c(σ).
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.fewest
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Length.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Length.fewest
+    scope: "Both minimum word lengths via inversions and cycle classes"
 - id: only-sign
   place: Is there another sign?
   claim: For n ≥ 2 the homomorphisms from the permutations of n things to {1, −1} are exactly the constant one and the sign,
     and these two are different.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.only_sign
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Sign.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Sign.onlySign
+    scope: "Every homomorphism to the units of the integers is trivial or sign, distinct for at least two points"
 - id: reversals
   place: the problem
   claim: Reversing a block of k neighbours reverses k(k − 1)/2 pairs, so it is even just when k or k − 1 is divisible by
     4. For k = 4 no product of such moves is a single exchange. For k = 3 each move is odd, and no product of such moves
     is an exchange of two neighbours.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/Sign.lean
-    declaration: Arche.Drills.Claims.Sign.reversals
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpPermutationsSign2/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Pairs.reversals
+    scope: "All block inversion and parity formulas, length four and length three product obstructions"

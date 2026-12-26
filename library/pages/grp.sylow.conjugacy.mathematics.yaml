@@ -5,29 +5,29 @@
     are conjugate, even by a turn. If n is even, they form exactly two classes, those whose mirror goes through two corners
     and those whose mirror goes through no corner.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.mirrors
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Polygon.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Polygon.mirrors
+    scope: "Identifies the dihedral group with the regular polygon symmetries, counts symmetries and mirror axes, and classifies reflections by conjugacy and fixed vertices."
 - id: crosses
   place: the opening and the figure crosses
   claim: The Sylow 2-subgroups of the group of symmetries of the regular hexagon are three. Each consists of e, the half
     turn and the reflections in two mirrors at right angles, one through two corners and one through the middles of two
     sides. The turn by 60° carries each of the three to another one, and any of them to any other by its powers.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.crosses
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Polygon.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Polygon.crosses
+    scope: "All three Sylow subgroups of the hexagon, their four elements, perpendicular axes through vertices and edge midpoints, and the transitive action of the 60 degree turn."
 - id: conjugate-reflection
   place: The mirrors of a polygon
   claim: If s is a reflection of the plane and g an isometry, gsg⁻¹ is the reflection whose mirror is the image under g
     of the mirror of s.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.conjugate_reflection
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Reflections.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Reflections.conjugateReflection
+    scope: "Pointwise conjugation formula for every plane isometry equivalence and every nonempty affine subspace, including all mirror lines."
 - id: two-by-two
   place: What it means to be conjugate
   claim: For a prime p the group of invertible 2 × 2 matrices over F_p has a Sylow p-subgroup with p elements. For each
@@ -35,87 +35,87 @@
     is of this form for exactly one L, and for the line of the first basis vector it consists of the matrices with rows
     (1, x) and (0, 1).
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.two_by_two
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Lines.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Lines.two_by_two
+    scope: "For every prime the standard Sylow has order p and the specified rows. Proves the determinant-one pointwise stabilizer criterion and unique line for every Sylow. The first_axis lemma identifies the standard line."
 - id: p-things
   place: the second table
   claim: The Sylow p-subgroups of the group of permutations of p things are the sets of powers of a cycle of length p.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.p_things
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Actions.p_things
+    scope: "Both directions on p letters, via the single factor of p in the factorial and order p forcing a full cycle."
 - id: show-it-for-one
   place: How one uses it
   claim: If one Sylow p-subgroup of a finite group is cyclic, commutative or contained in a normal subgroup K, then all
     are. A Sylow p-subgroup is normal exactly when it is the only one.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.show_it_for_one
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Actions.show_it_for_one
+    scope: "Transfers cyclicity and commutativity by conjugation isomorphism, containment by normality, and proves equivalence of normality and uniqueness."
 - id: correct
   place: How one uses it, Correct it
   claim: If K is a normal subgroup of a finite group G and S a Sylow p-subgroup of K, each g in G is kh with k in K and
     hSh⁻¹ = S.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.correct
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Actions.correct
+    scope: "The finite-normal-subgroup Frattini argument gives each factorization with the conjugated image equal to the original subgroup."
 - id: fixed-coset
   place: the claim in the first proof
   claim: 'For subgroups S and T of a group G and g in G: tgS = gS for all t in T exactly when T ⊆ gSg⁻¹.'
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.fixed_coset
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Actions.fixed_coset
+    scope: "Left coset equality for every element of T iff inclusion in the indicated conjugate, without finiteness."
 - id: moving-the-conjugates
   place: the second proof
   claim: Let S and T be Sylow p-subgroups of a finite group and X the set of conjugates of S. Under conjugation by S only
     S is fixed in X, so |X| ≡ 1 modulo p, and under conjugation by T some R in X is fixed, and R = T for each such R.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.moving_the_conjugates
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Actions.moving_the_conjugates
+    scope: "On the orbit of S proves its unique S-fixed point, the cardinal congruence, existence of a T-fixed point and equality of each such point with T."
 - id: hexagon-cosets
   place: the figure fixedcoset
   claim: In the group of symmetries of the regular hexagon let S and T be two different Sylow 2-subgroups. Then T fixes
     exactly one of the three left cosets of S, which is not S, and exchanges the other two.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.hexagon_cosets
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Polygon.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Polygon.hexagon_cosets
+    scope: "Enumerates all three left cosets. Exactly one other than S is fixed by T, some element exchanges the remaining pair and every element preserves that pair."
 - id: every-p-subgroup
   place: the comparison table and From memory
   claim: If S is a Sylow p-subgroup of a finite group G and T a subgroup with p^k elements, then T ⊆ gSg⁻¹ for some g in
     G.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.every_p_subgroup
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Actions.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Actions.every_p_subgroup
+    scope: "Uses the action on cosets to put any subgroup of order p to a natural power inside a conjugate of the specified Sylow subgroup."
 - id: infinite-row
   place: Where it stops
   claim: Let G consist of the maps x ↦ x + c and x ↦ c − x on the integers. Each {e, x ↦ c − x} is a subgroup that lies
     in no larger subgroup in which the order of every element is a power of 2. The subgroups for c and for c′ are conjugate
     in G exactly when c − c′ is even. The product of two different reflections has infinite order.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.infinite_row
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Reflections.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Reflections.infiniteRow
+    scope: "Faithful action of the infinite dihedral group on ZMod 0, the integers, with precisely the shifts and reflections, maximality, conjugacy by parity and infinite order of distinct reflection products."
 - id: twice-odd
   place: the problem
   claim: In a group with 2m elements, m odd, any two elements of order 2 are conjugate, and their number divides m. For
     the symmetries of a regular polygon with an odd number of corners only e and t commute with a reflection t.
   lean:
-    status: open
-    path: lean/Arche/Drills/Claims/SylowConjugacy.lean
-    declaration: Arche.Drills.Claims.SylowConjugacy.twice_odd
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy2/Reflections.lean
+    declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy2.Reflections.twiceOdd
+    scope: "Involution conjugacy and count dividing the odd part, plus the exact centralizer of a reflection of each odd polygon. Counts via the Sylow index."

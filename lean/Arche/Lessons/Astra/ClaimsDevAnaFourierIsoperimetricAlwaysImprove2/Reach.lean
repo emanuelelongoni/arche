@@ -18,7 +18,7 @@ lemma criterion {f g : F} {l : ℝ} (hd : D f g) (hs : ∀ t, ‖g t‖ = l) :
       have h := parts hd n
       have hw : w ≠ 0 := by simp [w,Real.pi_ne_zero,Complex.I_ne_zero]
       have h' : (n : ℂ) ≠ 0 := by exact_mod_cast hn
-      have hz : a g n = 0 := by simp [hg,a]
+      have hz : a g n = 0 := by simp [hg,a,AddCircle.fourierCoeff]
       exact (mul_eq_zero.mp (h.symm.trans hz)).resolve_left (mul_ne_zero hw h')
     exact iff_of_true (by simp [Equal,area,hg]) ((modes f 0 1 (by decide)).mp hm)
   · have hp : 0 < l := lt_of_le_of_ne ((hs 0) ▸ norm_nonneg (g 0)) (Ne.symm hl)
@@ -35,7 +35,8 @@ lemma wrong {f g : F} {l : ℝ} (hd : D f g) (hs : ∀ t, ‖g t‖ = l)
   rw [AddCircle.fourierCoeff_add (f := fun x => c * e 0 x) (g := fun x => r * e n x)
     (Continuous.integrable_of_hasCompactSupport (by fun_prop) (HasCompactSupport.of_compactSpace _))
     (Continuous.integrable_of_hasCompactSupport (by fun_prop) (HasCompactSupport.of_compactSpace _))] at z
-  simp [AddCircle.fourierCoeff_const_mul,e,AddCircle.fourierCoeff_fourier,Pi.single_apply,hn,hr] at z
+  simp only [Pi.add_apply,AddCircle.fourierCoeff_const_mul,e,AddCircle.fourierCoeff_fourier,Pi.single_apply] at z
+  simp [hn,hr] at z
 
 /-- The four endpoints of two unequal semiaxes. No condition on the
 parameter times, the position or the orientation of the axes is needed. -/
@@ -66,7 +67,7 @@ theorem certificate (f g : F) (l : ℝ) (hd : D f g) (hs : ∀ t, ‖g t‖ = l)
     (axes f → ¬Equal f g l) := by
   refine ⟨fun r _ h => (criterion hd hs).mpr ⟨_,r,h⟩,
     wrong hd hs (-1) (by decide) (by decide), wrong hd hs 2 (by decide) (by decide),
-    fun c h => (criterion hd hs).mpr ⟨c,0,by simp [h]⟩,ellipse hd hs⟩
+    fun c h => (criterion hd hs).mpr ⟨c,(0 : ℂ),by rw [h]; ext1 x; simp⟩,ellipse hd hs⟩
 end
 end Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Reach
 

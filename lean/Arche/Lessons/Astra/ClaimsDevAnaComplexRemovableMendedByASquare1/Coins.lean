@@ -23,22 +23,22 @@ private def split (n : ℕ) : Pay (n + 3) ≃ Fin ((n + 3) / 2 + 1) ⊕ Pay n wh
     (fun p => ⟨(p.val.1,p.val.2.1,p.val.2.2+1), by have := p.property; dsimp; omega⟩)
   left_inv := by
     rintro ⟨⟨x,y,z⟩,e⟩
-    cases z <;> simp at e ⊢ <;> omega
+    cases z <;> simp at e ⊢; omega
   right_inv := by
     rintro (y|⟨⟨x,y,z⟩,e⟩) <;> simp
 
 private theorem finite (n : ℕ) : Finite (Pay n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : n < 3
     · exact Finite.of_equiv _ (small n h).symm
     obtain ⟨k,rfl⟩ : ∃ k, n = k+3 := ⟨n-3, by omega⟩
-    haveI := ih k (by omega)
+    have := ih k (by omega)
     exact Finite.of_equiv _ (split k).symm
 
 private lemma step (n : ℕ) : Nat.card (Pay (n + 3)) =
     (n + 3) / 2 + 1 + Nat.card (Pay n) := by
-  haveI := finite n
+  have := finite n
   rw [Nat.card_congr (split n), Nat.card_sum, Nat.card_fin]
 
 private lemma increment (n : ℕ) :
@@ -57,7 +57,7 @@ private lemma formula (n : ℕ) :
     (Nat.card (Pay n) : ℝ) = ((n:ℝ)+3)^2/12 - 7/72 + (-1:ℝ)^n/8 +
        2/9 * cos (2 * π * n / 3) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : n < 3
     · rw [Nat.card_congr (small n h), Nat.card_fin]
       have a : cos (2 * π / 3) = -(1/2) := by

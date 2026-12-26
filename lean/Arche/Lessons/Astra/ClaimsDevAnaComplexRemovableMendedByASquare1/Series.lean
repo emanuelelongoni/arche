@@ -52,7 +52,9 @@ lemma formula (t : ℝ) :
   have b := den (show ‖(w t)⁻¹‖ = 1 by simp [hz])
   apply (eq_div_iff nz).mpr
   apply mul_left_cancel₀ (show -2*(q:ℂ) ≠ 0 by exact mul_ne_zero (by norm_num) qne)
-  rw [mul_left_comm, ← mul_assoc, ← prod, ← poly']
+  rw [mul_left_comm, ← prod, ← poly']
+  generalize he : w t = z at *
+  generalize hz2 : z⁻¹ = y at *
   field_simp
   linear_combination - (q:ℂ)^2 * one
 
@@ -62,14 +64,78 @@ lemma fourier (t : ℝ) :
   have a : HasSum (fun n : ℕ => term t n) (1-q*w t)⁻¹ := by
     convert hasSum_geometric_of_norm_lt_one (inside (w_norm t)) using 1
     ext1 n
-    simp [term,w,mul_pow,← Complex.exp_nat_mul,mul_assoc]
+    simp [term,w,mul_pow,← Complex.exp_natCast_mul,mul_assoc]
   have b : HasSum (fun n : ℕ => term t (-n)) (1-q*(w t)⁻¹)⁻¹ := by
     convert hasSum_geometric_of_norm_lt_one (inside (show ‖(w t)⁻¹‖ = 1 by simp [w_norm])) using 1
     ext1 n
-    simp [term,w,mul_pow,← Complex.exp_nat_mul,mul_assoc,Complex.exp_neg]
+    simp [term,w,mul_pow,← Complex.exp_natCast_mul,mul_assoc,Complex.exp_neg]
   rw [← formula]
   simpa [term,F] using HasSum.of_nat_of_neg (f := term t) a b
 
-#check circleIntegrable_sub_inv_iff
-#check IsPrimitiveRoot.ne_zero
-#check Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable
+lemma qpow {n : ℕ} (hn : 0 < n) : |q|^n < 1 :=
+  pow_lt_one₀ (abs_nonneg q) (by linarith [q_bounds.2]) hn.ne'
+lemma qden {n : ℕ} (hn : 0 < n) : 0 < 1 - q^n := by
+  have h := qpow hn
+  rw [← abs_pow] at h
+  linarith [le_abs_self (q^n)]
+lemma complex_den {n : ℕ} (hn : 0 < n) : 1 - (q:ℂ)^n ≠ 0 := by
+  exact_mod_cast (qden hn).ne'
+
+lemma partial {n : ℕ} (hn : 0 < n) {z : ℂ} (h : IsPrimitiveRoot z n) :
+    (∑ j ∈ range n, (1 - (q:ℂ)*z^j)⁻¹) = n / (1-(q:ℂ)^n) := by
+  apply (eq_div_iff (complex_den hn)).mpr
+  rw [Finset.sum_mul]
+  have step (j : ℕ) : (1 - (q:ℂ)*z^j)⁻¹ * (1-(q:ℂ)^n) =
+      ∑ k ∈ range n, ((q:ℂ)*z^j)^k := by
+    have eq : (1-(q:ℂ)^n) = (1-(q:ℂ)*z^j) * ∑ k ∈ range n, ((q:ℂ)*z^j)^k := by
+      rw [mul_comm,← neg_sub ((q:ℂ)*z^j),mul_neg,geom_sum_mul,mul_pow,
+        ← pow_mul,pow_mul_comm,h.pow_eq_one,one_pow,mul_one,neg_sub]
+    have ne : 1-(q:ℂ)*z^j ≠ 0 := by
+      intro e
+      have b := congrArg (· ^ n) (sub_eq_zero.mp e)
+      rw [one_pow,mul_pow,← pow_mul,pow_mul_comm,h.pow_eq_one,one_pow,mul_one] at b
+      exact complex_den hn (sub_eq_zero.mpr b)
+    rw [eq,inv_mul_cancel_left₀ ne]
+  simp_rw [step]
+  rw [Finset.sum_comm, Finset.sum_eq_single_of_mem 0 (mem_range.mpr hn)]
+  · simp
+  intro k hk ne
+  have e (j : ℕ) : ((q:ℂ)*z^j)^k = (q:ℂ)^k * (z^k)^j := by rw [mul_pow,← pow_mul,mul_comm j,pow_mul]
+  simp_rw [e, ← Finset.mul_sum]
+  have hk1 : z^k ≠ 1 := fun eq => (Nat.le_of_dvd (Nat.pos_of_ne_zero ne)
+    ((h.pow_eq_one_iff_dvd k).mp eq)).not_gt (mem_range.mp hk)
+  have hs : ∑ j ∈ range n, (z^k)^j = 0 := by
+    apply mul_right_cancel₀ (sub_ne_zero.mpr hk1)
+    rw [geom_sum_mul,← pow_mul,pow_mul_comm,h.pow_eq_one,one_pow,sub_self,zero_mul]
+  rw [hs,mul_zero]
+
+def avg (n : ℕ) : ℝ := (∑ j ∈ range n, 1 / (2 + Real.cos (2*π*j/n))) / n
+
+lemma average (n : ℕ) (hn : 0 < n) :
+    avg n = (1+q^n)/(Real.sqrt 3*(1-q^n)) := by
+  let z := Complex.exp (2 * π * I / n)
+  have hz := Complex.isPrimitiveRoot_exp n hn.ne'
+  have point (j : ℕ) : (Real.sqrt 3 : ℂ) * ↑(1 / (2 + Real.cos (2*π*j/n)) : ℝ) =
+      (1 - (q:ℂ)*z^j)⁻¹ + (1 - q*(z⁻¹)^j)⁻¹ - 1 := by
+    have e : w (2*π*j/n) = z^j := by
+      unfold w z
+      rw [← Complex.exp_natCast_mul]
+      push_cast
+      congr 1
+      ring
+    rw [inv_pow, ← e, ← show F (w (2*π*j/n)) = _ from rfl,formula]
+    push_cast
+    ring
+  apply Complex.ofReal_injective
+  unfold avg
+  rw [ofReal_div,ofReal_sum]
+  have hsum := Finset.sum_congr (s₁ := range n) rfl (fun j _ => point j)
+  rw [← Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,partial hn hz,partial hn hz.inv] at hsum
+  simp only [sum_const, card_range, nsmul_eq_mul,mul_one] at hsum
+  push_cast
+  have sn : (Real.sqrt 3 : ℂ) ≠ 0 := by exact_mod_cast (show Real.sqrt 3 ≠ 0 by positivity)
+  have nn : (n:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
+  have dd := complex_den hn
+  field_simp
+  field_simp at hsum
+  linear_combination hsum

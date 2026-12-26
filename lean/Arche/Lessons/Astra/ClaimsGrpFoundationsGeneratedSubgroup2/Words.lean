@@ -60,7 +60,7 @@ lemma lengthBound (S : Set G) (k : ℕ) (x : G) : x ∈ stage S k ↔
 lemma total (S : Set G) : (⋃ k, stage S k) = (Subgroup.closure S : Set G) := by
   rw [← words]
   ext x
-  simp only [Set.mem_iUnion,lengthBound,products,Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion,lengthBound,products,Set.mem_ofPred_eq]
   constructor
   · rintro ⟨k,l,_,h,e⟩
     exact ⟨l,h,e⟩
@@ -89,7 +89,8 @@ theorem steps (S : Set G) :
     by_contra! h
     have strict : StrictMono (stage S) := strictMono_nat_of_lt_succ fun k =>
       lt_of_le_of_ne (mono S k.le_succ) (Ne.symm (h k))
-    exact (not_finite ℕ) (Finite.of_injective _ strict.injective)
+    have finN : Finite ℕ := Finite.of_injective _ strict.injective
+    exact (not_finite ℕ)
 
 theorem agree (S : Set G) (gen : Subgroup.closure S = ⊤)
     (f h : G →* K) (same : ∀ s ∈ S, f s = h s) : f = h := by
@@ -106,7 +107,7 @@ theorem no_inverses (S : Set G) (fin : ∀ x ∈ S, IsOfFinOrder x) :
     ext z
     constructor
     · rintro ⟨l,ok,rfl⟩
-      exact List.sum_nonneg fun x h => by rw [ok x h]; decide
+      change 0 ≤ l.sum; exact List.sum_nonneg fun x h => by rw [ok x h]; decide
     · intro hz
       change 0 ≤ z at hz
       exact ⟨List.replicate z.toNat 1,fun x h => (List.mem_replicate.mp h).2,

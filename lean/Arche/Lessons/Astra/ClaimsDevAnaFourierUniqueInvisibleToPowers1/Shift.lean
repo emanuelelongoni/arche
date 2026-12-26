@@ -40,13 +40,14 @@ lemma criterion (f : F) (b : ℝ) (c : ℂ) :
 lemma same (b : ℝ) (n m : ℤ) : e n b = e m b ↔ ∃ k : ℤ, ((n-m:ℤ):ℝ) * b = k := by
   have hn : e m b ≠ 0 := norm_ne_zero_iff.mp (by rw [waveNorm]; norm_num)
   have iff : e n b = e m b ↔ e (n-m) b = 1 := by
-    rw [← mul_left_inj' hn,one_mul,show e (n-m) b * e m b = e n b by
+    conv_rhs => rw [← mul_left_inj' hn,one_mul]
+    rw [show e (n-m) b * e m b = e n b by
       simp only [e,← AddCircle.fourier_add,sub_add_cancel]]
   rw [iff,e,AddCircle.fourier_coe_apply,Complex.exp_eq_one_iff]
   apply exists_congr
   intro k
   have h : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by simp [Real.pi_ne_zero]
-  rw [← Complex.ofReal_inj,← mul_right_inj' h]
+  conv_rhs => rw [← Complex.ofReal_inj,← mul_right_inj' h]
   push_cast
   constructor <;> intro eq <;> linear_combination eq
 

@@ -66,7 +66,7 @@ lemma even (n : ℤ) (hn : Even n) (hne : n ≠ 0) : a roof n = 0 := by
   simp [formula, hn.neg_one_zpow, hne]
 
 lemma odd (n : ℤ) (hn : Odd n) : a roof n = -1 / ((π : ℂ)^2 * n^2) := by
-  have hne := hn.ne_zero
+  have hne : n ≠ 0 := by obtain ⟨k,hk⟩ := hn; omega
   rw [formula, hn.neg_one_zpow, Zeta.coefficients n hne]
   simp [hne]
   <;> ring
@@ -91,15 +91,15 @@ lemma odd_series : HasSum term (π^4/96) := by
   have summable : Summable term := by
     simpa [Function.comp_def, Zeta.term, term] using
       (Zeta.series 4 (by decide)).comp_injective
-        (show Function.Injective (fun n : ℕ => 2*n) by intro i j e; omega)
+        (show Function.Injective (fun n : ℕ => 2*n) by intro i j e; dsimp at e; omega)
   let b (n : ℤ) := ‖a roof n‖^2
   have sym (n : ℕ) : b (-(n+1)) = b (n+1) := by
     have ne : (n : ℤ)+1 ≠ 0 := by omega
     rcases Int.even_or_odd ((n:ℤ)+1) with h|h
-    · rw [b,b,even _ h.neg (neg_ne_zero.mpr ne), even _ h ne]
-    · rw [b,b,odd _ h.neg, odd _ h, Int.cast_neg, neg_sq]
+    · unfold b; rw [even _ h.neg (neg_ne_zero.mpr ne), even _ h ne]
+    · unfold b; rw [odd _ h.neg, odd _ h, Int.cast_neg, neg_sq]
   have he (n : ℕ) : b (↑(2*n : ℕ)+1) = 1/π^4 * term n := by
-    rw [b, odd _ (by exact ⟨n, by push_cast; ring⟩)]
+    unfold b; rw [odd _ (by exact ⟨n, by push_cast; ring⟩)]
     simp only [norm_div, norm_neg, norm_one, norm_mul, norm_pow, Complex.norm_real,
       Real.norm_eq_abs, Complex.norm_intCast]
     push_cast
@@ -107,7 +107,7 @@ lemma odd_series : HasSum term (π^4/96) := by
     unfold term
     ring
   have ho (n : ℕ) : b (↑(2*n+1 : ℕ)+1) = 0 := by
-    rw [b, even _ ⟨(n:ℤ)+1, by push_cast; ring⟩ (by omega)]
+    unfold b; rw [even _ ⟨(n:ℤ)+1, by push_cast; ring⟩ (by omega)]
     simp
   have hp : HasSum (fun n : ℕ => b (n+1)) (1/π^4 * ∑' n, term n) := by
     rw [← add_zero (1/π^4 * ∑' n, term n)]

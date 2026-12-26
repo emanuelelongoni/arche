@@ -81,4 +81,97 @@ theorem equal_blocks : IsSubshift (avoid forbidden) ∧ ¬ IsFactorOfFiniteType 
     exact hx _ ⟨m,k,ne,rfl⟩ occ
   exact (Set.infinite_range_of_injective inj) (fin.subset incl)
 
+abbrev Binary := Arche.Lessons.Symbolic.Subshift.Seq (Fin 2)
+def onceUp : Set Binary := avoid {[1, 0]}
+def jump (t : ℤ) : Binary := fun i => if i < t then 0 else 1
+
+private lemma mono_iff (x : Binary) : x ∈ onceUp ↔ Monotone x := by
+  constructor
+  · intro hx
+    apply monotone_int_of_le_succ
+    intro i
+    by_contra ht
+    apply hx [1,0] (by simp)
+    refine ⟨i, ?_⟩
+    change word x i (1+1) = _
+    rw [word_succ, word_succ, word_zero, show x i = 1 by omega, show x (i+1) = 0 by omega]
+  · rintro hx _ (rfl : _ = [1,0]) ⟨i, h⟩
+    change word x i (1+1) = _ at h
+    rw [word_succ, word_succ, word_zero] at h
+    simp only [List.cons.injEq] at h
+    have := hx (show i ≤ i+1 by omega)
+    omega
+
+private lemma cases_up (x : Binary) :
+    x ∈ onceUp ↔ (∃ a : Fin 2, x = fun _ => a) ∨ ∃ t, x = jump t := by
+  rw [mono_iff]
+  constructor
+  · intro h
+    by_cases hz : ∃ i, x i = 0
+    · by_cases ho : ∃ i, x i = 1
+      · obtain ⟨z, hz⟩ := hz
+        obtain ⟨t, ht, least⟩ := Int.exists_least_of_bdd (P := fun i => x i = 1)
+          ⟨z, fun i hi => by by_contra! hlt; have := h hlt.le; omega⟩ ho
+        right
+        refine ⟨t, ?_⟩
+        funext i
+        dsimp [jump]
+        split
+        · have := least i
+          omega
+        · have := h (show t ≤ i by omega)
+          omega
+      · push Not at ho
+        exact .inl ⟨0, by funext i; specialize ho i; omega⟩
+    · push Not at hz
+      exact .inl ⟨1, by funext i; specialize hz i; omega⟩
+  · rintro (⟨a,rfl⟩ | ⟨t,rfl⟩)
+    · exact monotone_const
+    · intro i j hij
+      dsimp [jump]
+      split_ifs <;> omega
+
+def zerosOnes (n : ℕ) (k : Fin (n+1)) : List (Fin 2) :=
+  List.replicate k.val 0 ++ List.replicate (n-k.val) 1
+
+private lemma words_up (n : ℕ) : Ln onceUp n = range (zerosOnes n) := by
+  have splitAt (x : Binary) (i : ℤ) (k : Fin (n+1))
+      (h0 : ∀ j : ℕ, j < k.val → x (i+j) = 0)
+      (h1 : ∀ j : ℕ, j < n-k.val → x (i+k.val+j) = 1) :
+      word x i n = zerosOnes n k := by
+    have e := word_add x i k.val (n-k.val)
+    rw [Nat.add_sub_of_le (by omega), flat _ _ _ _ h0, flat _ _ _ _ h1] at e
+    exact e
+  ext w
+  rw [mem_Ln]
+  constructor
+  · rintro ⟨x, hx, i, rfl⟩
+    rcases (cases_up x).mp hx with ⟨a,rfl⟩ | ⟨t,rfl⟩
+    · fin_cases a
+      · exact ⟨⟨n, by omega⟩, (splitAt _ _ _ (by intros; rfl) (by simp)).symm⟩
+      · exact ⟨⟨0, by omega⟩, (splitAt _ _ _ (by simp) (by intros; rfl)).symm⟩
+    · let k : Fin (n+1) := ⟨min n (t-i).toNat, by omega⟩
+      refine ⟨k, (splitAt (jump t) i k ?_ ?_).symm⟩
+      · intro j hj
+        dsimp [k] at hj
+        exact if_pos (by omega)
+      · intro j hj
+        dsimp [k] at hj
+        dsimp [jump, k]
+        rw [if_neg (by omega)]
+  · rintro ⟨k, rfl⟩
+    refine ⟨jump k.val, (cases_up _).mpr (.inr ⟨_,rfl⟩), 0, splitAt _ _ k ?_ ?_⟩
+    · intro j hj
+      exact if_pos (by omega)
+    · intro j hj
+      exact if_neg (by omega)
+
+private lemma count_up (n : ℕ) : (Ln onceUp n).ncard = n+1 := by
+  have inj : Function.Injective (zerosOnes n) := by
+    intro k j h
+    have e := congrArg (List.count (0 : Fin 2)) h
+    norm_num [zerosOnes, List.count_replicate] at e
+    exact Fin.ext e
+  rw [words_up, ncard_range_of_injective inj, Nat.card_fin]
+
 end Arche.Lessons.Astra.TopSymbols2.Blocks

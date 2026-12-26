@@ -18,7 +18,7 @@ def tower (H : Subgroup G) : ℕ → Subgroup G
 
 def U (H : Subgroup G) (i : ℕ) := H ⊔ upperCentralSeries G i
 
-def L (H : Subgroup G) (i : ℕ) :=
+noncomputable def L (H : Subgroup G) (i : ℕ) :=
   H ⊔ (⊤ : Subgroup G).lowerCentralSeries (nilpotencyClass G - i)
 
 lemma central {K N : Subgroup G} (h : ⁅K,⊤⁆ ≤ N) : K ≤ normalizer N :=
@@ -69,7 +69,7 @@ theorem sharp (k : ℕ) (hk : 1 ≤ k) :
       ∃ H : Subgroup (DihedralGroup (2^k)), Defect H k := by
   obtain ⟨nil,cls⟩ := Arche.Lessons.Nilpotent.DihedralLowerSeries.class_dihedral hk
   let H := invol (sr (0 : ZMod (2^k))) (sr_mul_self _)
-  refine ⟨nil,cls,H,⟨U H,cls ▸ up H⟩,?_⟩
+  refine ⟨nil,cls,H,⟨U H,by have h := up H; rw [cls] at h; exact h⟩,?_⟩
   rintro n ⟨K,mono,norm,start,last⟩
   have sq (j : ℕ) (i : ZMod (2^k)) (mem : r i ∈ K (j+1)) : r (i+i) ∈ K j := by
     have hs : sr 0 ∈ K j := mono (Nat.zero_le j) (by rw [start]; exact Or.inr rfl)
@@ -93,3 +93,96 @@ theorem sharp (k : ℕ) (hk : 1 ≤ k) :
     · contradiction
   have dvd : 2^k ∣ 2^n := (ZMod.natCast_eq_zero_iff _ _).mp (by push_cast; exact zero)
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp (Nat.le_of_dvd (by positivity) dvd)
+
+lemma tower_mono (H : Subgroup G) : Monotone (tower H) :=
+  monotone_nat_of_le_succ (fun _ => le_normalizer)
+
+lemma gap_of_not_normal (H K : Subgroup G) (le : H ≤ K) (hn : (H.subgroupOf K).Normal)
+    (kn : K.Normal) (bad : ¬ (normalizer H).Normal) :
+    Defect H 2 ∧ ∀ n, tower H n = ⊤ → 2 < n := by
+  have far : tower H 2 ≠ ⊤ := fun e => bad (normalizer_eq_top_iff.mp e)
+  have late (n : ℕ) (e : tower H n = ⊤) : 2 < n := by
+    by_contra! h
+    exact far (top_le_iff.mp (e ▸ tower_mono H h))
+  refine ⟨⟨?_,?_⟩,late⟩
+  · let f : ℕ → Subgroup G := fun n => if n = 0 then H else if n = 1 then K else ⊤
+    refine ⟨f, monotone_nat_of_le_succ ?_, ?_,rfl,rfl⟩
+    · rintro (_|_|_) <;> simp [f,le]
+    · rintro (_|_|_) <;> simp [f,hn,kn]
+  · rintro n ⟨J,mono,nrm,start,last⟩
+    by_contra! hlt
+    have top : J 1 = ⊤ := top_le_iff.mp (last ▸ mono (show n ≤ 1 by omega))
+    have step := (normal_subgroupOf_iff_le_normalizer (mono (Nat.zero_le 1))).mp (nrm 0)
+    rw [top,start] at step
+    exact (by decide : ¬ 2 < 1) (late 1 (top_le_iff.mp step))
+
+-- A binary function on D₄ supported on the two elements of a reflection
+-- subgroup. Its stabilizer in the left regular action is not normal.
+namespace Binary
+open SemidirectProduct
+abbrev D := DihedralGroup 4
+abbrev V := D → Multiplicative (ZMod 2)
+def act : D →* MulAut V where
+  toFun g :=
+    { toFun := fun v x => v (g⁻¹*x)
+      invFun := fun v x => v (g*x)
+      left_inv := by intro v; ext x; simp
+      right_inv := by intro v; ext x; simp
+      map_mul' := by intros; rfl }
+  map_one' := by ext v x; simp
+  map_mul' g h := by ext v x; simp [mul_assoc]
+abbrev W := V ⋊[act] D
+def v : V := fun x => if x = 1 ∨ x = sr 0 then Multiplicative.ofAdd 1 else 1
+def a : W := inl v
+lemma sq : a * a = 1 := by
+  have e : v * v = 1 := by funext x; simp [v]; split <;> decide
+  rw [a,← map_mul,e,map_one]
+def H : Subgroup W := invol a sq
+
+lemma mem (g : D) (e : act g v = v) : (inr g : W) ∈ normalizer H := by
+  have fixed : (inr g : W) * a * (inr g)⁻¹ = a := by
+    rw [a,← map_inv,← inl_aut,e]
+  apply mem_normalizer_iff.mpr
+  intro x
+  change (x = 1 ∨ x = a) ↔ _ = 1 ∨ _ = a
+  exact or_congr (by simp [mul_inv_eq_one]) (by
+    conv_rhs => rhs; rw [← fixed]
+    simp)
+
+lemma bad : ¬ (normalizer H).Normal := by
+  intro h
+  have ok : act (sr 0) v = v := by
+    funext x
+    cases x with
+    | r i => fin_cases i <;> decide
+    | sr i => fin_cases i <;> decide
+  have moved := h.conj_mem _ (mem _ ok) (inr (r 1) : W)
+  have miss := (mem_normalizer_iff.mp moved a).mp (show a ∈ H from Or.inr rfl)
+  rcases miss with e|e
+  · have := congrArg (fun w : W => w.left (r 2)) e
+    exact absurd this (by decide)
+  · have := congrArg (fun w : W => w.left (r 2)) e
+    exact absurd this (by decide)
+
+theorem gap : IsNilpotent W ∧ Defect H 2 ∧ ∀ n, tower H n = ⊤ → 2 < n := by
+  have c : Nat.card W = 2^11 := by
+    rw [SemidirectProduct.card, Nat.card_fun, Nat.card_congr Multiplicative.toAdd,
+      Nat.card_zmod,DihedralGroup.nat_card]
+  have : Finite W := Nat.finite_of_card_ne_zero (by rw [c]; decide)
+  refine ⟨(IsPGroup.of_card c).isNilpotent,?_⟩
+  let K := (inl : V →* W).range
+  have le : H ≤ K := by
+    rintro x (rfl|rfl)
+    · exact K.one_mem
+    · exact ⟨v,rfl⟩
+  apply gap_of_not_normal H K le _ _ bad
+  · rw [normal_subgroupOf_iff le]
+    intro x g hx hg
+    obtain ⟨y,rfl⟩ := le hx
+    obtain ⟨z,rfl⟩ := hg
+    rw [← map_inv,← map_mul,← map_mul,mul_comm z,mul_inv_cancel_right]
+    exact hx
+  · unfold K
+    rw [range_inl_eq_ker_rightHom]
+    infer_instance
+end Binary

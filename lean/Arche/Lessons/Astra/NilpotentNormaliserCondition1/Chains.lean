@@ -98,7 +98,7 @@ lemma tower_mono (H : Subgroup G) : Monotone (tower H) :=
   monotone_nat_of_le_succ (fun _ => le_normalizer)
 
 lemma gap_of_not_normal (H K : Subgroup G) (le : H ≤ K) (hn : (H.subgroupOf K).Normal)
-    (kn : K.Normal) (bad : ¬ (normalizer H).Normal) :
+    (kn : K.Normal) (bad : ¬ (normalizer (H : Set G)).Normal) :
     Defect H 2 ∧ ∀ n, tower H n = ⊤ → 2 < n := by
   have far : tower H 2 ≠ ⊤ := fun e => bad (normalizer_eq_top_iff.mp e)
   have late (n : ℕ) (e : tower H n = ⊤) : 2 < n := by
@@ -107,8 +107,8 @@ lemma gap_of_not_normal (H K : Subgroup G) (le : H ≤ K) (hn : (H.subgroupOf K)
   refine ⟨⟨?_,?_⟩,late⟩
   · let f : ℕ → Subgroup G := fun n => if n = 0 then H else if n = 1 then K else ⊤
     refine ⟨f, monotone_nat_of_le_succ ?_, ?_,rfl,rfl⟩
-    · rintro (_|_|_) <;> simp [f,le]
-    · rintro (_|_|_) <;> simp [f,hn,kn]
+    · rintro (_|(_|_)) <;> simp [f,le]
+    · rintro (_|(_|_)) <;> simp [f,hn] <;> first | infer_instance | exact ⟨fun _ _ _ => trivial⟩
   · rintro n ⟨J,mono,nrm,start,last⟩
     by_contra! hlt
     have top : J 1 = ⊤ := top_le_iff.mp (last ▸ mono (show n ≤ 1 by omega))
@@ -149,7 +149,7 @@ lemma mem (g : D) (e : act g v = v) : (inr g : W) ∈ normalizer H := by
     conv_rhs => rhs; rw [← fixed]
     simp)
 
-lemma bad : ¬ (normalizer H).Normal := by
+lemma bad : ¬ (normalizer (H : Set W)).Normal := by
   intro h
   have ok : act (sr 0) v = v := by
     funext x
@@ -168,6 +168,7 @@ theorem gap : IsNilpotent W ∧ Defect H 2 ∧ ∀ n, tower H n = ⊤ → 2 < n 
   have c : Nat.card W = 2^11 := by
     rw [SemidirectProduct.card, Nat.card_fun, Nat.card_congr Multiplicative.toAdd,
       Nat.card_zmod,DihedralGroup.nat_card]
+    decide
   have : Finite W := Nat.finite_of_card_ne_zero (by rw [c]; decide)
   refine ⟨(IsPGroup.of_card c).isNilpotent,?_⟩
   let K := (inl : V →* W).range
@@ -186,3 +187,18 @@ theorem gap : IsNilpotent W ∧ Defect H 2 ∧ ∀ n, tower H n = ⊤ → 2 < n 
     rw [range_inl_eq_ker_rightHom]
     infer_instance
 end Binary
+
+theorem upper [IsNilpotent G] (H : Subgroup G) :
+    Chain H (nilpotencyClass G) (U H) ∧
+    (∀ i, (U H i : Set G) = H * (upperCentralSeries G i : Set G)) ∧ H.IsSubnormal ∧
+    (∀ k, U H k ≤ tower H k) ∧ tower H (nilpotencyClass G) = ⊤ ∧
+    (∀ k : ℕ, 1 ≤ k → IsNilpotent (DihedralGroup (2^k)) ∧
+      nilpotencyClass (DihedralGroup (2^k)) = k ∧
+      ∃ J : Subgroup (DihedralGroup (2^k)), Defect J k) ∧
+    (IsNilpotent Binary.W ∧ Defect Binary.H 2 ∧ ∀ n, tower Binary.H n = ⊤ → 2 < n) := by
+  have hc := up H
+  refine ⟨hc,fun _ => mul_normal _ _,IsSubnormal.isSubnormal_iff.mpr ⟨_,_,hc⟩,
+    climb H,?_,sharp,Binary.gap⟩
+  exact top_le_iff.mp (hc.2.2.2.ge.trans (climb H _))
+
+end Arche.Lessons.Astra.NilpotentNormaliserCondition1.Chains

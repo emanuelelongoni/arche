@@ -89,11 +89,11 @@ lemma filterSum {n : ℕ} (hn : 0 < n) {z : ℂ} (h : IsPrimitiveRoot z n) :
       ∑ k ∈ range n, ((q:ℂ)*z^j)^k := by
     have eq : (1-(q:ℂ)^n) = (1-(q:ℂ)*z^j) * ∑ k ∈ range n, ((q:ℂ)*z^j)^k := by
       rw [mul_comm,← neg_sub ((q:ℂ)*z^j),mul_neg,geom_sum_mul,mul_pow,
-        ← pow_mul,pow_mul_comm,h.pow_eq_one,one_pow,mul_one,neg_sub]
+        ← pow_mul,mul_comm j n,pow_mul,h.pow_eq_one,one_pow,mul_one,neg_sub]
     have ne : 1-(q:ℂ)*z^j ≠ 0 := by
       intro e
       have b := congrArg (· ^ n) (sub_eq_zero.mp e)
-      rw [one_pow,mul_pow,← pow_mul,pow_mul_comm,h.pow_eq_one,one_pow,mul_one] at b
+      rw [one_pow,mul_pow,← pow_mul,mul_comm j n,pow_mul,h.pow_eq_one,one_pow,mul_one] at b
       exact complex_den hn (sub_eq_zero.mpr b)
     rw [eq,inv_mul_cancel_left₀ ne]
   simp_rw [step]
@@ -106,7 +106,7 @@ lemma filterSum {n : ℕ} (hn : 0 < n) {z : ℂ} (h : IsPrimitiveRoot z n) :
     ((h.pow_eq_one_iff_dvd k).mp eq)).not_gt (mem_range.mp hk)
   have hs : ∑ j ∈ range n, (z^k)^j = 0 := by
     apply mul_right_cancel₀ (sub_ne_zero.mpr hk1)
-    rw [geom_sum_mul,← pow_mul,pow_mul_comm,h.pow_eq_one,one_pow,sub_self,zero_mul]
+    rw [geom_sum_mul,← pow_mul,mul_comm k n,pow_mul,h.pow_eq_one,one_pow,sub_self,zero_mul]
   rw [hs,mul_zero]
 
 def avg (n : ℕ) : ℝ := (∑ j ∈ range n, 1 / (2 + Real.cos (2*π*j/n))) / n
@@ -134,7 +134,7 @@ lemma average (n : ℕ) (hn : 0 < n) :
   have hsum := Finset.sum_congr (s₁ := range n) rfl (fun j _ => point j)
   rw [← Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,filterSum hn hz,filterSum hn hz.inv] at hsum
   simp only [sum_const, card_range, nsmul_eq_mul,mul_one] at hsum
-  push_cast
+  push_cast at hsum ⊢
   have sn : (Real.sqrt 3 : ℂ) ≠ 0 := by exact_mod_cast (show Real.sqrt 3 ≠ 0 by positivity)
   have nn : (n:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
   have dd := complex_den hn
@@ -168,3 +168,72 @@ lemma accuracy :
   · rw [error 10 (by decide), lt_div_iff₀ (mul_pos sd (qden (by decide)))]
     have d := mul_le_mul root_bounds.2.le h2 (qden (by decide)).le (by norm_num)
     linarith
+
+theorem certificate :
+    (∀ t : ℝ, HasSum (term t) ((Real.sqrt 3 : ℂ) / (2 + (Real.cos t : ℂ)))) ∧
+    (∀ n : ℕ, 0 < n → avg n = (1+q^n)/(Real.sqrt 3*(1-q^n))) ∧
+    |avg 11 - 1/Real.sqrt 3| < 1/10^6 ∧ 1/10^6 < |avg 10 - 1/Real.sqrt 3| :=
+  ⟨fourier,average,accuracy⟩
+
+lemma outside : 1 < ‖(q:ℂ)⁻¹‖ := by
+  rw [norm_inv]
+  exact one_lt_inv₀ (norm_pos_iff.mpr qne) |>.mpr qsmall
+
+def poles (z : ℂ) := (z - q)⁻¹ - (z - (q:ℂ)⁻¹)⁻¹
+
+lemma contour : circleIntegral poles 0 1 = 2 * π * I := by
+  have a : (q:ℂ) ∈ Metric.ball (0:ℂ) 1 := by simpa [Metric.mem_ball] using qsmall
+  have b : DifferentiableOn ℂ (fun z : ℂ => (z - (q:ℂ)⁻¹)⁻¹) (Metric.closedBall 0 1) := by
+    refine (differentiableOn_id.sub (differentiableOn_const _)).inv ?_
+    intro z hz
+    apply sub_ne_zero.mpr
+    intro e
+    subst z
+    exact outside.not_ge (by simpa [Metric.mem_closedBall] using hz)
+  have i : CircleIntegrable (fun z : ℂ => (z - (q:ℂ))⁻¹) 0 1 :=
+    circleIntegrable_sub_inv_iff.mpr (.inr (by simp [Metric.mem_sphere, qsmall.ne]))
+  have j : CircleIntegrable (fun z : ℂ => (z - (q:ℂ)⁻¹)⁻¹) 0 1 :=
+    circleIntegrable_sub_inv_iff.mpr (.inr (by simp [Metric.mem_sphere, outside.ne']))
+  unfold poles
+  rw [circleIntegral.integral_sub i j,circleIntegral.integral_sub_inv_of_mem_ball a,
+    b.diffContOnCl.circleIntegral_eq_zero zero_le_one, sub_zero]
+
+lemma partial_fractions (t : ℝ) : w t * poles (w t) = F (w t) := by
+  let z := w t
+  have wz : ‖z‖ = 1 := w_norm _
+  have a := den wz
+  have b := den (show ‖z⁻¹‖ = 1 by simp [wz])
+  have c : z - q ≠ 0 := sub_ne_zero.mpr fun e => qsmall.ne ((congrArg norm e.symm).trans wz)
+  have d : z - (q:ℂ)⁻¹ ≠ 0 := sub_ne_zero.mpr fun e =>
+    outside.ne' ((congrArg norm e.symm).trans wz)
+  have zne : z ≠ 0 := Complex.exp_ne_zero _
+  change z * poles z = F z
+  unfold poles F
+  have h : z * (z - q)⁻¹ = (1 - q*z⁻¹)⁻¹ := by
+    rw [← div_eq_mul_inv, ← inv_div, sub_div, div_self zne, div_eq_mul_inv]
+  have g : z * (z - (q:ℂ)⁻¹)⁻¹ = 1 - (1 - q*z)⁻¹ := by
+    have := qne
+    field_simp
+    ring
+  rw [mul_sub,h,g]
+  ring
+
+theorem integral : (∫ t : ℝ in 0..2*π, 1/(2 + Real.cos t)) = 2*π/Real.sqrt 3 := by
+  have e (t : ℝ) : deriv (circleMap 0 1) t • poles (circleMap 0 1 t) =
+      (I * (Real.sqrt 3 : ℂ)) * ↑(1 / (2 + Real.cos t) : ℝ) := by
+    rw [deriv_circleMap, show circleMap 0 1 t = w t by simp [circleMap,w],smul_eq_mul,
+      mul_comm (w t), mul_assoc,partial_fractions,formula]
+    push_cast
+    ring
+  have h := contour
+  unfold circleIntegral at h
+  simp_rw [e] at h
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_ofReal] at h
+  apply Complex.ofReal_injective
+  rw [ofReal_div,ofReal_mul,ofReal_ofNat]
+  apply mul_left_cancel₀ (show I * (Real.sqrt 3 : ℂ) ≠ 0 by
+    exact mul_ne_zero I_ne_zero (ofReal_ne_zero.mpr (by positivity)))
+  rw [h, mul_assoc, mul_div_cancel₀ _ (ofReal_ne_zero.mpr (by positivity : Real.sqrt 3 ≠ 0)),mul_comm]
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Series

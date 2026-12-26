@@ -82,8 +82,8 @@ requires:
   reason: Use the flag-lowering interpretation of levels to control the commutator with translations.
 - atom: grp.nilpotent.three-subgroups-lemma
   capability: apply
-  reason: Trade the commutators of two matrix subgroups against translated vectors for iterated commutators
-    that lower the flag.
+  reason: Trade the commutators of two matrix subgroups against translated vectors for iterated commutators that
+    lower the flag.
 - atom: grp.nilpotent.lower-central-series
   capability: apply
   reason: Iterate the commutator containment and place the terminal elementary transvection in the lower central
@@ -94,3 +94,8 @@ requires:
 - atom: grp.linear.elementary-matrix-relations
   capability: apply
   reason: Identify a nonzero iterated elementary commutator that proves the sharp class bound.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearUnitriangularAndHeisenberg1/Flag.lean
+  declaration: Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Flag.certificate
+  scope: Proves all three filtration bounds and exact class. Models the block group by its semidirect product, uses
+    translation commutators and three subgroups, and gives the sharp nested elementary commutator.

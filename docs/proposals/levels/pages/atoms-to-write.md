@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-117 atoms that the proposed readings need and the library does not hold: 102 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
+116 atoms that the proposed readings need and the library does not hold: 101 statement, 6 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -36,7 +36,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-112 atoms.
+111 atoms.
 
 ### Groups
 
@@ -83,7 +83,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
 | statement | The deformations of the first order of an associative algebra, up to equivalence, are the second Hochschild cohomology group | What must the first step of a deformation satisfy? | The same pattern as extensions of groups, one subject further. |
 | statement | The loop algebra of a simple complex Lie algebra has, up to equivalence and scale, one nontrivial central extension by a line | Why does a term appear that commutes with everything? | The beginning of affine Lie algebras. |
 

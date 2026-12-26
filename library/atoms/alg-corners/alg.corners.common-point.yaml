@@ -1,0 +1,23 @@
+id: alg.corners.common-point
+kind: statement
+cluster: alg-corners
+status: draft
+title: The middle one belongs to all
+gist: If a rule picks from three points one that lies in each of the given sets that contains two of them, then
+  finitely many of these sets have a common point as soon as each two have one.
+body: |-
+  Let $X$ be a set and $m:X\times X\times X\to X$ any map. Let $C_1,\dots,C_n$ with $n\ge2$ be subsets of $X$ such that $m(a,b,c)\in C_i$ whenever at least two of $a,b,c$ belong to $C_i$. If each two of the sets have a common point, then all of them have a common point.
+
+  This applies to intervals in $\mathbb R$, where $m(a,b,c)$ is the one of the three numbers that lies in the middle. It also applies to classes of congruences on an algebra with a majority term.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: alg.corners.pairs
+  reason: The same vote, for sets instead of places.
+- relation: same-idea-as
+  target: geo.convex.helly
+  reason: For intervals it is the case of dimension 1. In higher dimensions one needs larger groups and another
+    proof.

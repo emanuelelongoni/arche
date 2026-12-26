@@ -29,8 +29,11 @@ proves: grp.zoo.a5-missing-subgroup-orders
 requires:
 - atom: grp.actions.coset-action
   capability: apply
-  reason: Act on cosets to obtain the permutation representation of degree at most
-    four.
+  reason: Act on cosets to obtain the permutation representation of degree at most four.
 - atom: grp.zoo.a5-normal-subgroups
   capability: apply
   reason: Use simplicity to exclude a proper nontrivial kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooA5AndS51/Missing.lean
+  declaration: Arche.Lessons.Astra.ZooA5AndS51.Missing.cosets
+  scope: All three divisors excluded by the small coset action, simplicity and kernel inclusion.

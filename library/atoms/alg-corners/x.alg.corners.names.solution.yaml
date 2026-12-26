@@ -1,0 +1,55 @@
+id: x.alg.corners.names.solution
+kind: solution
+cluster: alg-corners
+status: draft
+title: Odd groups, one name for each n, all but five
+gist: They are the groups of odd order, one names the division by each n, and only five need not occur.
+body: |-
+  *The answer*
+
+  (a) In those with an odd number of elements. (c) $4$, $6$ and $12$ must occur, and $5$ need not.
+
+  *The argument*
+
+  *Step 1.* Let $G$ have $2k-1$ elements with $k\ge1$. By [[grp.cosets.lagrange]] $x^{2k-1}=e$ for all $x$. So $(x^k)^2=x$, and $x^k$ is a square root. If $yy=x$, then $x^k=y^{2k}=y$. So it is the only one. Now let $G$ have an even number of elements. Pair each $x$ with $x^{-1}$. The elements with $x=x^{-1}$ that remain are even in number, and $e$ is one of them. So there is another one, and $e$ has two square roots.
+
+  *Step 2.* The group $\mathbb Q$ belongs to the class, and its subgroup $\mathbb Z$ does not. Add for each $n\ge1$ a symbol $d_n$ with one place and the identities $n\,d_n(x)\approx x$ and $d_n(nx)\approx x$. The first says that $d_n(x)$ is a solution of $ny=x$. If $ny=nz$, then $y=d_n(ny)=d_n(nz)=z$ by the second. Conversely both hold in the groups of the class if $d_n(x)$ is the solution.
+
+  *Step 3.* By [[alg.corners.sizes]] the numbers $2\cdot2$, $2\cdot3$ and $2\cdot2\cdot3$ occur. The commutative groups with $6x\approx0$ form a variety with members of $2$ and of $3$ elements. If one of them had $5$ elements, then $5x=0$ and $6x=0$ would give $x=0$ for all $x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.alg.corners.names
+requires:
+- atom: alg.corners.sizes
+  capability: apply
+  reason: Products of members.
+- atom: alg.corners.eg-square-roots
+  capability: apply
+  reason: The two identities.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of an element divides the order of the group.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $G$ have $2k-1$ elements with $k\ge1$.
+  title: Finite groups
+- id: s2
+  output: The group $\mathbb Q$ belongs to the class, and its subgroup $\mathbb Z$ does not.
+  title: Division by n
+- id: s3
+  output: By [[alg.corners.sizes]] the numbers $2\cdot2$, $2\cdot3$ and $2\cdot2\cdot3$ occur.
+  title: Sizes
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/Names.lean
+  declaration: Arche.Lessons.Next.N9Corners.Names.names
+  scope: Parts (a), (b), (c) by the steps of the prose. In (b) the commutative groups are written with powers, so
+    ny = x reads y^n = x; the symbols d_n are indexed by the positive integers. For (c), 4, 6 and 12 occur in every
+    variety with members of 2 and 3 elements, and the commutative groups with 6x = 0 have no member with 5. The
+    groups in (a) and the algebras in (b) and (c) lie in the lowest universe.

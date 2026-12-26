@@ -85,9 +85,12 @@ private theorem conjugator (P : Sylow 5 (A 5)) :
       simpa only [← pow_mul, show 2 * 2 = 4 by decide] using h2.pow 2
   obtain ⟨z, hz, hz'⟩ := gen
   have ox : orderOf Classes.x = 5 := (order_type _).2.2.2.mpr (by decide +kernel)
-  have he := zpowers_of_mem hc hz (hz'.orderOf_eq.symm.trans ox)
   obtain ⟨g, hg⟩ := isConj_iff.mp hz'
-  exact ⟨g, by rw [hg, he]⟩
+  refine ⟨g, ?_⟩
+  rw [hg]
+  apply zpowers_of_mem hc hz
+  rw [← hg]
+  exact ((MulAut.conj g).orderOf_eq Classes.x).trans ox
 
 theorem normalizer_five (P : Sylow 5 (A 5)) :
     Nat.card (normalizer (P : Set (A 5))) = 10 := by
@@ -121,12 +124,15 @@ private theorem twenty (H : Subgroup (A 5)) (h : Nat.card H = 20) : False := by
     (Nat.card_congr ((P : Subgroup H).equivMapOfInjective H.subtype
       H.subtype_injective).toEquiv.symm).trans
         (order_index (m := 4) (k := 1) h (by decide) P).1
-  let Q : Sylow 5 (A 5) := Sylow.ofCard K (by rw [hc, card_A5]; decide)
+  obtain ⟨S⟩ : Nonempty (Sylow 5 (A 5)) := inferInstance
+  let Q : Sylow 5 (A 5) := Sylow.ofCard K (by
+    rw [hc, ← S.card_eq_multiplicity]
+    exact (order_index (m := 12) (k := 1) card_A5 (by decide) S).1.symm)
   have le : H ≤ normalizer (K : Set (A 5)) := by
     have := (P : Subgroup H).le_normalizer_map H.subtype
-    rw [normalizer_eq_top_iff.mpr hn, map_top, H.range_subtype] at this
+    rw [normalizer_eq_top_iff.mpr hn, Subgroup.map_top, H.range_subtype] at this
     exact this
-  have size := Subgroup.card_le_card_of_le le
+  have size := Nat.le_of_dvd Nat.card_pos (Subgroup.card_dvd_of_le le)
   have ten : Nat.card (normalizer (K : Set (A 5))) = 10 := normalizer_five Q
   omega
 

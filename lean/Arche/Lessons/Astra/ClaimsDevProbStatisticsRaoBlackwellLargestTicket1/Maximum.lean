@@ -117,7 +117,7 @@ lemma ways {n N i : ℕ} (hn : 1 ≤ n) (hi : i < N) :
     rw [mem_filter,mem_powersetCard,card_insert_of_notMem (h s hs),hc,Nat.sub_add_cancel hn]
     refine ⟨⟨insert_subset (mem_range.mpr hi) (hl.trans (range_mono hi.le)),rfl⟩,?_⟩
     rw [sup_insert,id_eq,max_eq_left_iff]
-    exact sup_le fun j hj => (mem_range.mp (hl hj)).le
+    exact Finset.sup_le_iff.mpr fun j hj => (mem_range.mp (hl hj)).le
   · intro s hs
     obtain ⟨hS,hm⟩ := mem_filter.mp hs
     exact insert_erase (hm ▸ largest_mem hn hS)
@@ -136,4 +136,15 @@ theorem uniform {N n : ℕ} (hn : 1 ≤ n) (f : ℝ → ℝ) :
   rw [sum_const,ways hn (mem_range.mp hi),nsmul_eq_mul]
 
 end
+theorem certificate :
+    (∀ N n : ℕ, 1 ≤ n → n ≤ N →
+    avg N n (fun _ => 1) = 1 ∧
+    avg N n (fun x => (n+1 : ℝ)*x/n - 1) = N ∧
+    avg N n (fun x => ((n+1 : ℝ)*x/n - 1 - N)^2) =
+      ((N:ℝ)+1)*(N-n)/(n*(n+2))) ∧
+    (∀ N : ℕ, 4 ≤ N →
+    avg N 4 (fun _ => 1) = 1 ∧ avg N 4 (fun x => 5*x/4-1) = N ∧
+    avg N 4 (fun x => (5*x/4-1-N)^2) = ((N:ℝ)+1)*(N-4)/24) :=
+  ⟨fun _ _ => general, fun _ => four⟩
+
 end Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Maximum

@@ -55,4 +55,13 @@ theorem forty :
   rw [eq,var]
   norm_num
 
+theorem certificate :
+    (∀ N : ℕ, 4 ≤ N →
+    (avg N 4 (fun x => (6*x/5-1-N)^2) < avg N 4 (fun x => (5*x/4-1-N)^2) ↔ 9 ≤ N) ∧
+    (avg N 4 (fun x => (5*x/4-1-N)^2) < avg N 4 (fun x => (6*x/5-1-N)^2) ↔ N ≤ 8)) ∧
+    (
+    avg 40 4 (fun x => (6*x/5-1-40)^2) = 59.368 ∧
+    avg 40 4 (fun x => (5*x/4-1-40)^2) = 61.5) :=
+  ⟨fun _ => threshold, forty⟩
+
 end Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Bias

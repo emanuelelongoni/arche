@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Moments
 namespace Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Count
 open Finset
 
@@ -6,7 +6,7 @@ open Finset
 Each gap is nonnegative and less than 40. The last ticket is d.
 An impossible prefix contributes the empty interval. -/
 def low (a b c : ℕ) :=
-  (Icc (c+1) 40).filter fun d => 2*((a+b+c+d : ℚ)/4)-1 < d
+  (Icc (c+1) 40).filter fun (d : ℕ) => 2*((a+b+c+d : ℚ)/4)-1 < d
 
 def failures := ∑ i ∈ range 40, ∑ j ∈ range 40, ∑ k ∈ range 40,
     (low (1+i) (2+i+j) (3+i+j+k)).card
@@ -49,20 +49,34 @@ lemma eval (f : ℕ → ℕ) (n : ℕ) : ∑ i ∈ range n, f i = total f n := b
 
 set_option maxHeartbeats 1500000 in
 theorem count : failures = 15981 := by
-  suffices 2 * failures = 31962 by omega
+  have cancel (x : ℕ) (h : 2*x = 31962) : x = 15981 := by omega
+  apply cancel
   unfold failures
   simp_rw [last]
   rw [mul_sum]
-  simp_rw [mul_sum,tri 40 _ (by omega)]
+  have t (i j : ℕ) := tri 40 (36-3*i-2*j) (by omega)
+  simp_rw [show ∀ i, 2 * (∑ j ∈ range 40, ∑ k ∈ range 40, (36-3*i-2*j-k)) = ∑ j ∈ range 40, (36-3*i-2*j)*(36-3*i-2*j+1) from fun i => by rw [mul_sum]; simp_rw [t]]
   simp_rw [eval]
-  decide +kernel
+  trace_state
+  decide
 
 theorem fraction :
     (failures : ℚ) / (Nat.choose 40 4 : ℚ) = 15981/91390 ∧
     0.17486 < (failures : ℚ) / (Nat.choose 40 4 : ℚ) ∧
     (failures : ℚ) / (Nat.choose 40 4 : ℚ) < 0.17487 := by
-  rw [count, show Nat.choose 40 4 = 91390 by decide +kernel]
+  rw [count, show Nat.choose 40 4 = 91390 by rw [Nat.choose_eq_descFactorial_div_factorial]; decide]
   norm_num
+
+open Moments
+theorem certificate :
+    (∀ N : ℕ, 4 ≤ N →
+    (∑ s ∈ draws N, estimate s) / (draws N).card = N ∧
+    (∑ s ∈ draws N, (estimate s - N)^2) / (draws N).card =
+      ((N : ℝ)+1)*(N-4)/12) ∧
+    (failures : ℚ) / (Nat.choose 40 4 : ℚ) = 15981/91390 ∧
+    0.17486 < (failures : ℚ) / (Nat.choose 40 4 : ℚ) ∧
+    (failures : ℚ) / (Nat.choose 40 4 : ℚ) < 0.17487 :=
+  ⟨moments, fraction⟩
 
 end Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Count
 

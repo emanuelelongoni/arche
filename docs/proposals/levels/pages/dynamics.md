@@ -284,14 +284,6 @@ Take a step that is continuously differentiable near the point. If its derivativ
 
 ### When is a map of the circle a rotation in disguise?
 
-1. **Where does an irrational rotation send a point?** 4 atoms.
-   - *Needs, traced:* [What does a continued fraction give?](numbers.md#continued) · [What fills the gaps between functions?](analysis.md#limit-integral)
-2. **What is a rotation number?** 3 atoms.
-   - *Needs, traced:* [Where does an irrational rotation send a point?](#circle)
-3. **When is there a change of coordinates?** 3 atoms.
-   - *Needs, traced:* [What is a rotation number?](#circle) · [Where does an irrational rotation send a point?](#circle)
-4. **What do families of circle maps do?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [Why is uniform convergence the right notion?](analysis.md#function-limits) · [How much of such a function decides all of it?](analysis.md#holomorphic)
 An orientation-preserving homeomorphism of the circle has one average speed, up to whole turns, its rotation number. If this number is irrational, the points of every orbit lie on the circle in the same order as those of the rotation by this number, and a continuous map that may join points turns the one into the other. It joins none if the map has two continuous derivatives with the first one positive, or if one orbit is dense. A single continuous derivative is not enough. If the number is rational, some points close up, and the map is a rotation in disguise only if all points do.
 
 *What belongs here.* A reading belongs if it compares a continuous map of the circle with a rotation, or with multiplication by a whole number. How evenly the multiples of a number are spread belongs to number theory, averages along orbits belong to ergodic theory, and the disturbance of rotations in more dimensions belongs to small divisors.

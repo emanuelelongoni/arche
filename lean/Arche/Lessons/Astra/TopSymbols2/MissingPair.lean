@@ -63,7 +63,7 @@ lemma gap_iff (ha : 0 < a) (hb : a < 1) (hd : 0 < d) :
       rw [rise, Int.floor_eq_iff]
       push_cast
       exact ⟨u,by linarith⟩
-    refine ⟨hd, f.trans (r 1 le_rfl hd), ?_, fun i hi hi' => ?_⟩
+    refine ⟨hd, f.trans (r 1 Nat.one_pos hd), ?_, fun i hi hi' => ?_⟩
     · rw [diff,rl,r d hd le_rfl]; norm_num
     · rw [diff,r _ (by omega) (by omega),r i hi hi'.le, sub_self]
 
@@ -107,3 +107,85 @@ lemma gaps (ha : 0 < a) (hb : a < 1) (irr : Irrational a) (b : ℝ) :
     refine ⟨k,hk,(gap_iff ha hb (Nat.succ_pos q)).mpr ?_⟩
     push_cast
     exact ⟨by linarith [h.1], by linarith [h.2], by linarith [h.1]⟩
+
+lemma pairs (ha : 0 < a) (hb : a < 1) (irr : Irrational a) (b : ℝ) :
+    ((∃ n, rot a b n = 0 ∧ rot a b (n+1) = 0) ↔ a < 1/2) ∧
+    ((∃ n, rot a b n = 1 ∧ rot a b (n+1) = 1) ↔ 1/2 < a) := by
+  have two (n : ℕ) : rot a b n + rot a b (n+1) = rise a b n 2 := by
+    have e : rot a b n = rise a b n 1 := by simpa [zero_rise] using (diff (a:=a) (b:=b) (n:=n) 0)
+    rw [e,diff (n:=n) 1]; omega
+  have ne : a ≠ 1/2 := fun h => (irr.natCast_mul (m:=2) (by decide)).ne_int 1
+    (by push_cast; linarith)
+  constructor
+  · constructor
+    · rintro ⟨k,x,y⟩
+      have u := two k
+      rw [x,y,zero_add,eq_comm,rise,Int.floor_eq_iff] at u
+      push_cast at u
+      linarith [u.2, Int.fract_nonneg (k*a+b)]
+    · intro h
+      obtain ⟨k,_,v⟩ := far (b:=b) irr (s:=0) (t:=1-2*a) le_rfl (by linarith) (by linarith) 0
+      have u : rise a b k 2 = 0 := by
+        rw [rise,Int.floor_eq_iff]; push_cast; constructor <;> linarith [v.1,v.2]
+      have := two k
+      have := rot_mem (β:=b) ha hb k
+      have := rot_mem (β:=b) ha hb (k+1)
+      exact ⟨k,by omega⟩
+  · constructor
+    · rintro ⟨k,x,y⟩
+      have u := two k
+      rw [x,y,eq_comm,rise,Int.floor_eq_iff] at u
+      push_cast at u
+      linarith [u.1, Int.fract_lt_one (k*a+b)]
+    · intro h
+      obtain ⟨k,_,v⟩ := far (b:=b) irr (s:=2-2*a) (t:=1) (by linarith) (by linarith) le_rfl 0
+      have u : rise a b k 2 = 2 := by
+        rw [rise,Int.floor_eq_iff]; push_cast; constructor <;> linarith [v.1,v.2]
+      have := two k
+      have := rot_mem (β:=b) ha hb k
+      have := rot_mem (β:=b) ha hb (k+1)
+      exact ⟨k,by omega⟩
+
+def step (i : ℤ) : ℤ := if i < 0 then 0 else 1
+
+lemma step_count {j n : ℕ} (hj : j ≤ n) :
+    (word step (-((n-j:ℕ):ℤ)) n).count 1 = j := by
+  have before (m : ℕ) : word step (-(m:ℤ)) m = List.replicate m 0 := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [word_succ',List.replicate_succ,show -((m+1:ℕ):ℤ)+1 = -(m:ℤ) by omega,ih]
+      simp [step]
+  have after (m : ℕ) : word step 0 m = List.replicate m 1 := by
+    unfold word
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [List.range_succ,List.map_append,ih,List.replicate_succ']
+      simp [step]
+  have e := word_add step (-((n-j:ℕ):ℤ)) (n-j) j
+  rw [Nat.sub_add_cancel hj,before,neg_add_cancel,after] at e
+  simp [e]
+
+/-- The two equal-letter pairs, the only possible successive gaps and their
+unbounded occurrences, and failure of balance for the two-sided step. -/
+theorem missing_pair (ha : 0 < a) (hb : a < 1) (irr : Irrational a) (b : ℝ) :
+    let q := ⌊1/a⌋₊
+    (a < 1/2 ∨ 1/2 < a) ∧
+    ((∃ n, rot a b n = 0 ∧ rot a b (n+1) = 0) ↔ a < 1/2) ∧
+    ((∃ n, rot a b n = 1 ∧ rot a b (n+1) = 1) ↔ 1/2 < a) ∧
+    (∀ n d, Gap (rot a b) n d → d = q ∨ d = q + 1) ∧
+    (∀ N, ∃ n ≥ N, Gap (rot a b) n q) ∧ (∀ N, ∃ n ≥ N, Gap (rot a b) n (q+1)) ∧
+    (∀ n j : ℕ, j ≤ n → ∃ k, (word step k n).count 1 = j) ∧
+    (∀ n : ℕ, 2 ≤ n → ∃ k l, 1 < |((word step k n).count 1 : ℤ) - (word step l n).count 1|) := by
+  have ne : a ≠ 1/2 := fun h => (irr.natCast_mul (m:=2) (by decide)).ne_int 1
+    (by push_cast; linarith)
+  obtain ⟨p,r⟩ := pairs ha hb irr b
+  obtain ⟨s,t,u⟩ := gaps ha hb irr b
+  refine ⟨ne.lt_or_gt,p,r,s,t,u,fun n j hj => ⟨_, step_count hj⟩,fun n hn => ?_⟩
+  refine ⟨-((n-n:ℕ):ℤ),-((n-0:ℕ):ℤ),?_⟩
+  rw [step_count le_rfl,step_count (Nat.zero_le n)]
+  omega
+
+end
+end Arche.Lessons.Astra.TopSymbols2.MissingPair

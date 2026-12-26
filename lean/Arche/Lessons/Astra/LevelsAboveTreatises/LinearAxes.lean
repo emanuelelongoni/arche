@@ -11,7 +11,7 @@ def minors (A : Table) :=
 
 lemma cubic (A : Table) (t : ℝ) :
     (A-t • (1:Table)).det = -t^3 + A.trace*t^2 - minors A*t + A.det := by
-  simp [minors, trace, Fin.sum_univ_succ, det_fin_three, one_apply]
+  simp [minors, trace, Fin.sum_univ_succ, det_fin_three]
   ring
 
 theorem invariants (A P : Table) (hp : P.det ≠ 0) (h : P*A = M*P) :
@@ -48,8 +48,8 @@ theorem line (x y t : ℝ) : shear *ᵥ ![x,y] = t • ![x,y] ↔ y = 0 ∧ (x =
     have e : y = 0 := by
       by_contra hn
       have ht : t = 1 := mul_right_cancel₀ hn (by linarith : t*y = 1*y)
-      rw [ht] at a
-      linarith
+      rw [ht, one_mul] at a
+      exact hn (by linarith)
     refine ⟨e, or_iff_not_imp_left.mpr fun hn => mul_right_cancel₀ hn ?_⟩
     linarith
   · rintro ⟨rfl,rfl|rfl⟩ <;> simp

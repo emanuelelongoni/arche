@@ -72,6 +72,142 @@ lemma evalPiece (h : InternalSum H) (l : List I) (nd : l.Nodup) :
   rw [he,prodOver]
   conv_rhs => rw [← List.ofFn_get l,List.map_ofFn]
   rfl
+
+lemma finiteCommute (h : InternalSum H) : ImagesCommute (φ H) := by
+  intro i j ne x y
+  have nd : [i,j].Nodup := by simp [ne]
+  obtain ⟨e,he⟩ := evalPiece H h _ nd
+  let a := incl (G := fun i => ↥(H i)) i x
+  let b := incl (G := fun i => ↥(H i)) j y
+  have ax : (e fun k => a ([i,j].get k)).val = x.val := by
+    rw [he]
+    simp [prodOver,a,φ,Pi.mulSingle_eq_of_ne ne.symm]
+  have by' : (e fun k => b ([i,j].get k)).val = y.val := by
+    rw [he]
+    simp [prodOver,b,φ,Pi.mulSingle_eq_of_ne ne]
+  have hc : a * b = b * a := congrArg Subtype.val
+    (incl_commute (G := fun i => ↥(H i)) ne x y)
+  have hi := congrArg (fun f : ∀ k, H k => e fun t => f ([i,j].get t)) hc
+  change e ((fun k => a ([i,j].get k)) * (fun k => b ([i,j].get k))) =
+    e ((fun k => b ([i,j].get k)) * (fun k => a ([i,j].get k))) at hi
+  rw [map_mul,map_mul] at hi
+  change x.val * y.val = y.val * x.val
+  rw [← ax,← by']
+  exact congrArg Subtype.val hi
+
+variable {H}
+abbrev μ (c : ImagesCommute (φ H)) := sumMap (φ H) c
+
+lemma raised (c : ImagesCommute (φ H)) (f : S H) (l : List I)
+    (nd : l.Nodup) (hs : ∀ i ∈ supp f.val, i ∈ l) :
+    μ c f = prodOver (φ H) l f.val :=
+  (prodOver_superset c (exists_lists f).choose_spec nd hs).symm
+
+lemma finiteInjective (h : InternalSum H) (c : ImagesCommute (φ H)) :
+    Function.Injective (μ c) := by
+  intro f g eq
+  obtain ⟨l,hl⟩ := exists_lists f
+  obtain ⟨k,hk⟩ := exists_lists g
+  let t := l ∪ k
+  have nd : t.Nodup := hk.1.union _
+  have cover1 : ∀ i ∈ supp f.val, i ∈ t := fun i m => List.mem_union_iff.mpr (.inl ((hl.2 i).mpr m))
+  have cover2 : ∀ i ∈ supp g.val, i ∈ t := fun i m => List.mem_union_iff.mpr (.inr ((hk.2 i).mpr m))
+  obtain ⟨e,he⟩ := evalPiece H h t nd
+  rw [raised c f t nd cover1,raised c g t nd cover2,← he,← he] at eq
+  have same := e.injective (Subtype.ext eq)
+  apply Subtype.ext
+  funext i
+  by_cases hi : i ∈ t
+  · obtain ⟨j,rfl⟩ := List.mem_iff_get.mp hi
+    exact congrFun same j
+  · have a : f.val i = 1 := by_contra fun hn => hi (cover1 i hn)
+    have b : g.val i = 1 := by_contra fun hn => hi (cover2 i hn)
+    exact a.trans b.symm
+
+lemma inclEval (c : ImagesCommute (φ H)) (i : I) (x : H i) :
+    μ c (sumIncl i x) = x.val :=
+  DFunLike.congr_fun (sumMap_incl (φ H) c i) x
+
+lemma matchReduced (c : ImagesCommute (φ H)) (x : G) (f : S H) :
+    Reduced H x f ↔ μ c f = x := by
+  constructor
+  · rintro ⟨l,hl,rfl⟩
+    exact sumMap_eq _ c f l hl
+  · intro e
+    obtain ⟨l,hl⟩ := exists_lists f
+    exact ⟨l,hl,(sumMap_eq _ c f l hl).symm.trans e⟩
+
+
+lemma inPiece {x : G} (hx : x ∈ ⨆ i, H i) :
+    ∃ F : Finset I, x ∈ ⨆ i ∈ F, H i := by
+  refine Subgroup.iSup_induction H (C := fun g => ∃ F : Finset I, g ∈ ⨆ i ∈ F, H i)
+    hx ?_ ⟨∅,one_mem _⟩ ?_
+  · intro i g h
+    exact ⟨{i},(le_iSup₂_of_le i (Finset.mem_singleton_self i) le_rfl :
+      H i ≤ ⨆ j ∈ ({i} : Finset I), H j) h⟩
+  · rintro u v ⟨F,hF⟩ ⟨D,hD⟩
+    have inc (R : Finset I) (hr : R ⊆ F ∪ D) :
+        (⨆ i ∈ R, H i) ≤ ⨆ i ∈ F ∪ D, H i :=
+      iSup₂_le fun i hi => le_iSup₂_of_le i (hr hi) le_rfl
+    exact ⟨F ∪ D,Subgroup.mul_mem _ (inc F Finset.subset_union_left hF)
+      (inc D Finset.subset_union_right hD)⟩
+
+lemma finiteSurjective (h : InternalSum H) (c : ImagesCommute (φ H)) :
+    Function.Surjective (μ c) := by
+  intro x
+  obtain ⟨F,hF⟩ := inPiece (H := H) (x := x) (by rw [h.2.1]; exact mem_top _)
+  let l := F.toList
+  have mem : x ∈ piece H l := by
+    refine (show (⨆ i ∈ F, H i) ≤ piece H l from ?_) hF
+    refine iSup₂_le fun i hi => ?_
+    obtain ⟨j,rfl⟩ := List.mem_iff_get.mp (show i ∈ l from Finset.mem_toList.mpr hi)
+    exact le_iSup (fun j => H (l.get j)) j
+  obtain ⟨e,he⟩ := finiteIso H h l F.nodup_toList
+  obtain ⟨t,ht⟩ := e.surjective ⟨x,mem⟩
+  refine ⟨(List.ofFn fun j => sumIncl (G := fun i => ↥(H i)) (l.get j) (t j)).prod,?_⟩
+  rw [map_list_prod,List.map_ofFn]
+  have eq : (μ c) ∘ (fun j => sumIncl (G := fun i => ↥(H i)) (l.get j) (t j)) =
+      (fun j => (t j).val) := funext fun j => inclEval c _ _
+  rw [eq,← he,ht]
+
+lemma result (c : ImagesCommute (φ H)) (onto : Function.Surjective (μ c))
+    (inj : Function.Injective (μ c)) : Result H := by
+  refine ⟨c,fun f _ _ nd p => prodOver_perm c f nd p,fun g => ?_,
+    MulEquiv.ofBijective _ ⟨inj,onto⟩,fun f l hl => sumMap_eq _ c f l hl,inclEval c⟩
+  obtain ⟨f,hf⟩ := onto g
+  exact ⟨f,(matchReduced c _ _).mpr hf,fun g' hg' => inj (((matchReduced c _ _).mp hg').trans hf.symm)⟩
+
+lemma collect (c : ImagesCommute (φ H)) {x : G} (hx : x ∈ ⨆ i, H i) :
+    ∃ f, μ c f = x := by
+  refine Subgroup.iSup_induction H (C := fun y => ∃ f, μ c f = y) hx ?_ ⟨1,map_one _⟩ ?_
+  · exact fun i g hg => ⟨sumIncl i ⟨g,hg⟩,inclEval c i _⟩
+  · rintro a b ⟨f,rfl⟩ ⟨g,rfl⟩
+    exact ⟨f*g,map_mul _ _ _⟩
+
+lemma collectedInjective (h : InternalSum H) (c : ImagesCommute (φ H)) :
+    Function.Injective (μ c) := by
+  intro f g he
+  let d := f*g⁻¹
+  have hd : μ c d = 1 := by unfold d; rw [map_mul,map_inv,he,mul_inv_cancel]
+  obtain ⟨l,hl⟩ := exists_lists d
+  rw [show μ c d = _ from sumMap_eq _ c d l hl] at hd
+  have empty : l = [] := by
+    by_contra ne
+    apply prod_ne_one h.2.2 (fun i => (d.val i).property) l hl.1 ne _ hd
+    intro i hi e
+    exact ((hl.2 i).mp hi) (Subtype.ext e)
+  apply mul_inv_eq_one.mp
+  change d = 1
+  apply Subtype.ext
+  funext i
+  by_contra hi
+  exact List.not_mem_nil (((hl.2 i).mpr hi) |> fun h => empty ▸ h)
+
+theorem collectByIndex (h : InternalSum H) : Result H := by
+  have c : ImagesCommute (φ H) := fun _ _ ne x y =>
+    (commute_of_independent h.1 h.2.2 ne x.property y.property).eq
+  exact result c (fun x => collect c (by rw [h.2.1]; exact mem_top x)) (collectedInjective h c)
+
 end
 
 end Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums2.Internal

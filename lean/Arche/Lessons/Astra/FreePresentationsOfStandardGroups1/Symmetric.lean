@@ -81,16 +81,16 @@ lemma rules (n : ℕ) : Rules (PresentedGroup.of : Fin n → W n) :=
   (test (PresentedGroup.mk (rels n false)) false).mp (fun _ h => PresentedGroup.one_of_mem h)
 
 lemma invol {j : ℕ} (hj : j < n) : s n j * s n j = 1 := by
-  rw [← sq,s,dif_pos hj]
+  rw [← sq,s,dite_eq_left hj]
   exact (rules n).sq _
 
 lemma far {i j : ℕ} (h : i+2 ≤ j) (hj : j < n) : s n i * s n j = s n j * s n i := by
-  simp only [s,dif_pos (show i < n by omega),dif_pos hj]
+  simp only [s,dite_eq_left (show i < n by omega),dite_eq_left hj]
   exact (rules n).far _ _ h
 
 lemma braid {i : ℕ} (h : i+1 < n) :
     s n i * s n (i+1) * s n i = s n (i+1) * s n i * s n (i+1) := by
-  simp only [s,dif_pos (show i < n by omega),dif_pos h]
+  simp only [s,dite_eq_left (show i < n by omega),dite_eq_left h]
   exact (rules n).braid _ _ rfl
 
 /-- Descending suffix of the new row, with the empty suffix at k = m. -/
@@ -99,14 +99,14 @@ def run (n m k : ℕ) : W n :=
 termination_by m-k
 
 lemma peel {m k : ℕ} (h : k < m) : run n m k = run n m (k+1) * s n k := by
-  rw [run, dif_pos h]
+  rw [run, dite_eq_left h]
 
 lemma low {m k j : ℕ} (hm : m ≤ n) (h : j+2 ≤ k) :
     run n m k * s n j = s n j * run n m k := by
   by_cases hk : k < m
   · rw [peel hk,mul_assoc,← far h (by omega : k < n),← mul_assoc,
       low hm (by omega : j+2 ≤ k+1),mul_assoc]
-  · rw [run,dif_neg hk,one_mul,mul_one]
+  · rw [run,dite_eq_right hk,one_mul,mul_one]
 termination_by m-k
 
 lemma high {m k j : ℕ} (hm : m ≤ n) (hj : j+1 < m) (hk : k ≤ j) :
@@ -123,4 +123,100 @@ lemma high {m k j : ℕ} (hm : m ≤ n) (hj : j+1 < m) (hk : k ≤ j) :
       ← mul_assoc,high hm hj (by omega : k+1 ≤ j),mul_assoc]
 termination_by m-k
 
+/-- Four transitions of the right coset table. The first two change the
+suffix, and the other two absorb a generator into the previous group. -/
+lemma transition (k : Fin (n+2)) (j : Fin (n+1)) :
+    ∃ l : Fin (n+2), run (n+1) (n+1) k * s (n+1) j = run (n+1) (n+1) l ∨
+      ∃ i : Fin n, run (n+1) (n+1) k * s (n+1) j = s (n+1) i * run (n+1) (n+1) l := by
+  by_cases a : j.val+1 = k.val
+  · exact ⟨j.castSucc,.inl (by rw [← a]; exact (peel j.isLt).symm)⟩
+  by_cases b : j.val = k.val
+  · refine ⟨j.succ,.inl ?_⟩
+    rw [← b,peel j.isLt,mul_assoc,invol j.isLt,mul_one]
+    rfl
+  by_cases c : j.val < k.val
+  · exact ⟨k,.inr ⟨⟨j,by omega⟩,low le_rfl (by omega)⟩⟩
+  obtain ⟨i,hi⟩ : ∃ i : ℕ, j.val = i+1 := ⟨j.val-1,by omega⟩
+  exact ⟨k,.inr ⟨⟨i,by omega⟩,by rw [hi]; exact high le_rfl (by omega) (by omega)⟩⟩
+
+/-- The previous presentation maps onto the subgroup of the old letters. -/
+def previous (n : ℕ) : W n →* W (n+1) :=
+  PresentedGroup.toGroup (f := fun i : Fin n => PresentedGroup.of i.castSucc) (by
+    apply (test _ _).mpr
+    simp only [FreeGroup.lift_apply_of]
+    exact ⟨fun i => (rules (n+1)).sq i.castSucc,
+      fun i j h => (rules (n+1)).braid i.castSucc j.castSucc h,
+      fun i j h => (rules (n+1)).far i.castSucc j.castSucc h⟩)
+
+lemma previous_of (i : Fin n) : previous n (PresentedGroup.of i) = s (n+1) i := by
+  rw [s,dite_eq_left (show i.val < n+1 by omega)]
+  exact PresentedGroup.toGroup.of _
+
+def Code : ℕ → Type
+  | 0 => Unit
+  | n+1 => Code n × Fin (n+2)
+
+def word : (n : ℕ) → Code n → W n
+  | 0, _ => 1
+  | n+1, z => previous n (word n z.1) * run (n+1) (n+1) z.2
+
+lemma count (n : ℕ) : Finite (Code n) ∧ Nat.card (Code n) = (n+1).factorial := by
+  induction n with
+  | zero => simp [Code]
+  | succ n ih =>
+    rw [Code]
+    have := ih.1
+    exact ⟨inferInstance, by rw [Nat.card_prod,ih.2,Nat.card_fin,Nat.factorial_succ (n+1),mul_comm]⟩
+
+lemma cover (n : ℕ) : Function.Surjective (word n) := by
+  induction n with
+  | zero =>
+    intro x
+    have e : x ∈ (⊥ : Subgroup (W 0)) := PresentedGroup.generated_by _ _ (fun j => j.elim0) x
+    exact ⟨(),(mem_bot.mp e).symm⟩
+  | succ n ih =>
+    let f := word (n+1)
+    have step (p : Code (n+1)) (j : Fin (n+1)) :
+        ∃ q, f p * s (n+1) j = f q := by
+      change Code n × Fin (n+2) at p
+      obtain ⟨u,k⟩ := p
+      obtain ⟨l,h|⟨i,h⟩⟩ := transition k j
+      · exact ⟨(u,l),by simp only [f,word,mul_assoc,h]⟩
+      · obtain ⟨v,hv⟩ := ih (word n u * PresentedGroup.of i)
+        refine ⟨(v,l),?_⟩
+        simp only [f,word,hv,map_mul,previous_of,mul_assoc,h]
+    let S : Subgroup (W (n+1)) :=
+      { carrier := {g | ∀ p, (∃ q, f p * g = f q) ∧ ∃ q, f p * g⁻¹ = f q}
+        one_mem' := fun p => ⟨⟨p,mul_one _⟩,⟨p,by simp⟩⟩
+        inv_mem' := fun h p => ⟨(h p).2,by rw [inv_inv]; exact (h p).1⟩
+        mul_mem' := by
+          intro g h hg hh p
+          obtain ⟨q,e⟩ := (hg p).1
+          obtain ⟨r,d⟩ := (hh p).2
+          rw [← mul_assoc,e,mul_inv_rev,← mul_assoc,d]
+          exact ⟨(hh q).1,(hg r).2⟩ }
+    have gen (i : Fin (n+1)) : PresentedGroup.of i ∈ S := by
+      intro p
+      have e : s (n+1) i = PresentedGroup.of i := by simp [s]
+      have inv : (PresentedGroup.of (rels := rels (n+1) false) i)⁻¹ = PresentedGroup.of i :=
+        inv_eq_iff_mul_eq_one.mpr (by rw [← sq]; exact (rules _).sq i)
+      rw [inv,← e]
+      exact ⟨step p i,step p i⟩
+    obtain ⟨u,hu⟩ := ih 1
+    let o : Code (n+1) := (u,Fin.last (n+1))
+    have fo : f o = 1 := by
+      simp only [f,o,word,hu,map_one,one_mul,Fin.val_last]
+      rw [run,dite_eq_right (by omega)]
+    intro g
+    obtain ⟨p,e⟩ := (PresentedGroup.generated_by _ S gen g o).1
+    rw [fo,one_mul] at e
+    exact ⟨p,e.symm⟩
+
+#check Equiv.Perm.disjoint_swap_swap
+#check Equiv.Perm.Disjoint.commute
+#check Equiv.Perm.mul_swap_eq_swap_mul
+#check Equiv.Perm.swap_mul_self
+#check Equiv.Perm.swap_mul_swap_mul_swap
+#check Equiv.Perm.swap_mul_swap_mul_swap'
+#check Equiv.swap_mul_self
 end Arche.Lessons.Astra.FreePresentationsOfStandardGroups1.Symmetric

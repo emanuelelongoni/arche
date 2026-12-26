@@ -18,7 +18,7 @@ piles:
     - nine times the mass, with the same width
     - half the width, with the same mass
     - the same ball in air that is four times as dense
-    - a ball of the same material that is four times as wide
+    - a geometrically similar ball of the same material, four times as wide
     answer:
     - 36
     - 24
@@ -26,19 +26,19 @@ piles:
     - 24
     explanation: The weight $mg$ equals $C\varrho d^2W^2$, so $W$ is in proportion to $\frac1d\sqrt{\frac m\varrho}$. Nine
       times the mass gives $3 \cdot 12$. Half the width gives $2 \cdot 12$. Four times the density of the air gives $\frac12
-      \cdot 12$. A ball of the same material that is four times as wide has $64$ times the mass, so the factor is $\frac{\sqrt{64}}4
+      \cdot 12$. A similar ball of the same material that is four times as wide has $64$ times the mass, so the factor is $\frac{\sqrt{64}}4
       = 2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourAgainstOne.lean
-      declaration: Arche.Drills.Items.FourAgainstOne.other_final_speeds
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceDragFourAgainstOne2/Balance.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne2.Balance.certificate
+      scope: "Characterizes the unique nonnegative force balance speed in each of the four rows starting from 12, taking the last ball to be geometrically similar at constant material density."
 - name: early-late
   title: Early and late
   show: 2
   place: after the race has been calculated
   note: '*Compare with the one length.* Mass divided by the constant of the push is a length. A way that is much shorter
-    is a free fall. A way that is much longer is a steady one.'
+    is nearly a free fall. A way that is much longer is nearly a steady one.'
   items:
   - id: dev.phys.force.drag.four-against-one/which-are-true
     marks: {purpose: early-and-late, capability: recognise, about: [phys.force.drag], needs: [], world: air, load: 2, belief: After
@@ -62,10 +62,10 @@ piles:
       the final speed. The way after the time $t$ is always less than $\frac12gt^2$, because the speed is less than $gt$.
       And it is always less than $Wt$. In fact it falls behind by nearly $\frac{W^2}g\log2$ in the end.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourAgainstOne.lean
-      declaration: Arche.Drills.Items.FourAgainstOne.which_are_true
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceDragFourAgainstOne2/Early.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne2.Early.certificate
+      scope: "All five choices using the explicit fall from rest, including the acceleration limit, strict increase to W without reaching it, attainment of half speed with rate 3g/4, both strict distance bounds and limiting lag."
   - id: dev.phys.force.drag.four-against-one/one-length
     marks: {purpose: one-length-decides, capability: apply, about: [phys.force.drag], needs: [], world: air, load: 2, belief: A
         body that is thrown down is always faster than one that is let go.}
@@ -84,7 +84,7 @@ piles:
       body has fallen as if it had moved with the speed $W$ all the time, but had begun later by $\frac Wg\log2$. After
       any way it is slower than its final speed, but thrown downwards with $20$ it already has it and keeps it.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FourAgainstOne.lean
-      declaration: Arche.Drills.Items.FourAgainstOne.one_length
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceDragFourAgainstOne2/Length.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceDragFourAgainstOne2.Length.certificate
+      scope: "For downward speed with quadratic drag gives 2 s and 40 m, proves unique constant terminal launch including 20 m/s at 3 s, and checks the from-rest speed bound and asymptotic delay."

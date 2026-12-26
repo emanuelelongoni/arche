@@ -19,7 +19,7 @@ body: |-
 
   *Step 4.* Let $a$ be the first zero after $0$ and $b$ the next one. At a zero $x'\ne0$, because the energy is not $0$. So $x$ changes its sign there. Between $a$ and $b$ there is a time $s$ with $x'(s)=0$. By Step 2 the motion is symmetric about $0$ and about $s$. So $x(t+2s)=x(-t)=x(t)$, and $T=2s$ is a period. Moreover $-a$ is a zero, no zero lies between $-a$ and $a$, and $b=2s-a$. So $T=a+b=2a+(b-a)$ is the sum of two distances of neighbouring zeros, and Step 3 gives the bounds.
 
-  *Step 5.* The zeros in an interval $[-a,-a+T)$ are $-a$ and $a$, and there $x'$ has different signs. A smaller positive period $T'$ would have the form $\frac Tk$ with a whole number $k\ge2$, since the function is not constant. It would move $-a$ to zeros with the same sign of $x'$, and there is none other in the interval. So $T$ is the smallest period. $\blacksquare$
+  *Step 5.* Suppose that $T'$ is a period with $0<T'<T$. Then $-a+T'$ is a zero, and it lies strictly between $-a$ and $-a+T=b$. The only zero there is $a$, so $-a+T'=a$, and $x'(a)=x'(-a)$. But $x$ is symmetric about $0$, so $x'(a)=-x'(-a)$, and $x'(-a)\ne0$. This is a contradiction. So $T$ is the smallest period. $\blacksquare$
 source:
   path: docs/proposals/physics/README.md
   original: true
@@ -63,3 +63,9 @@ steps:
   title: The smallest
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaRates1/Small.lean
+  declaration: Arche.Lessons.Astra.AnaRates1.Small.corrected
+  scope: The full corrected claim. C² only on the open interval, existence and uniqueness of the motion on the whole
+    line, least positive period and both strict bounds. Uses a globally Lipschitz extension of the force, Sturm
+    comparison and two reflections. Registered by Opus 5.6 after Step 5 of the text was corrected.

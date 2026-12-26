@@ -27,10 +27,10 @@ piles:
       length $\pi$ just after the beginning there are two crossings, in $\frac{3\pi}2$ there are three. After half a turn
       the shadow is at the opposite place, $-6$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheShadowOfAWheel.lean
-      declaration: Arche.Drills.Items.TheShadowOfAWheel.from_the_beginning
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesSwingTheShadowOfAWheel2/Arrow.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel2.Arrow.from_the_beginning
+      scope: "Every solution with prescribed position and velocity. Proves the scaled initial arrow, attained distance and speed maxima for nonnegative times, speed at crossings, exact zero counts on both open intervals, spacing and final position."
 - name: valley
   title: What is at the bottom?
   show: 2
@@ -42,7 +42,7 @@ piles:
     marks: {purpose: second-derivative-at-the-bottom, capability: apply, about: [ana.rates.small-swings], needs: [], world: swing,
       load: 2, belief: 'The second derivative is taken at 0, wherever the lowest point is.'}
     form: numbers
-    question: A body follows $x^{\prime\prime} = -V^{\prime}(x)$. For small swings about a lowest point of $V$ the number
+    question: A body follows $x^{\prime\prime} = -V^{\prime}(x)$. For small swings about a local minimum of $V$ the number
       $\omega$ is the limit of $2\pi$ divided by the period, as the swings get smaller and smaller. Find $\omega$.
     rows:
     - $V(x) = 2x^2 + x^3$, about $x = 0$
@@ -52,15 +52,15 @@ piles:
     - 2
     - 4
     - 3
-    explanation: $V^{\prime\prime}$ at the lowest point is $\omega^2$. In the first case $V^{\prime\prime}(0) = 4$, and
+    explanation: $V^{\prime\prime}$ at the local minimum is $\omega^2$. In the first case $V^{\prime\prime}(0) = 4$, and
       $x^3$ adds nothing at $0$. In the second $V^{\prime}(x) = 8x^3 - 8x$ is $0$ at $1$, and $V^{\prime\prime}(1) = 24
       - 8 = 16$. In the third $V^{\prime}(x) = 9\,(1 - \frac1x)$ is $0$ at $1$, and $V^{\prime\prime}(x) = \frac9{x^2}$
       is $9$ there.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheShadowOfAWheel.lean
-      declaration: Arche.Drills.Items.TheShadowOfAWheel.small_periods
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesSwingTheShadowOfAWheel2/Clock.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel2.Clock.small_periods
+      scope: "Strict local minima, derivatives, least periods and convergence of both period and angular frequency for each given global motion released from rest near the stated minimum. Frequencies 2, 4 and 3 by Sturm comparison on velocity. Does not construct the global motions."
   - id: dev.ana.rates.swing.the-shadow-of-a-wheel/which-keep-time
     marks: {purpose: parabola-at-the-bottom, capability: recognise, about: [ana.rates.small-swings], needs: [], world: swing,
       load: 2, belief: Every smooth lowest point gives small swings that take the same time.}
@@ -83,7 +83,7 @@ piles:
       so the periods grow beyond every bound. For $x^6$ it is $0$ as well: if $x(t)$ is a motion, so is $\frac12x(\frac
       t4)$, and it takes four times as long.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TheShadowOfAWheel.lean
-      declaration: Arche.Drills.Items.TheShadowOfAWheel.which_keep_time
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesSwingTheShadowOfAWheel2/Clock.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesSwingTheShadowOfAWheel2.Clock.which_keep_time
+      scope: "Checks all five minima and curvatures. For the given motions proves positive limiting periods for choices one, three and four, and divergence and exact doubling or quadrupling for periodic motions in choices two and five. Does not construct the trajectories."

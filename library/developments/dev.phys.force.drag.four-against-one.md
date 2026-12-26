@@ -103,18 +103,18 @@ His ball rolled down a groove, slowly, so the air mattered even less. But for a 
 
 So the question "may I neglect the air?" has a clear answer. Compare the height with $\ell$.
 
-Now back to the race. Let the single case have the length $\ell$, the final speed $W$ and the time $\tau$. The four have $4\ell$, $2W$ and $2\tau$. After the first moments the ways are $Wt - \ell\log2$ and $2Wt - 4\ell\log2$.
+Now back to the race. Let the single case have the length $\ell$, the final speed $W$ and the time $\tau$. The four have $4\ell$, $2W$ and $2\tau$. After the first moments the ways are nearly $Wt - \ell\log2$ and $2Wt - 4\ell\log2$.
 
 :::pause
-The single case falls from the height $h$, the four from $2h$. Who arrives first, and by how much?
+The single case falls from the height $h$, the four from $2h$, and $h$ is large compared with $\ell$. Who arrives first, and by about how much?
 +++
-The single one arrives when $Wt = h + \ell\log2$. The four arrive when $2Wt = 2h + 4\ell\log2$, so $Wt = h + 2\ell\log2$. The four are later by $\frac{\ell\log2}W = \tau\log2$. The height has dropped out.
+The single one arrives when $Wt$ is nearly $h + \ell\log2$. The four arrive when $2Wt$ is nearly $2h + 4\ell\log2$, so $Wt$ is nearly $h + 2\ell\log2$. The four are later by nearly $\frac{\ell\log2}W = \tau\log2$. In this limit the height drops out. The larger $h$ is, the closer the delay comes to $\tau\log2$.
 :::
 
-With $\ell = 20$ centimetres $\tau$ is a seventh of a second, and the four come in *a tenth of a second late*. This is the head start that the single case gets because it needs less time to reach its final speed. If you want both to arrive together, lower the four by $2\ell\log2$, here by $28$ centimetres.
+With $\ell = 20$ centimetres $\tau$ is a seventh of a second, and from a height of $1$ metre or more the four come in *a tenth of a second late*. From $20$ centimetres it would be $0.07$ seconds. This is the head start that the single case gets because it needs less time to reach its final speed. If you want both to arrive nearly together, lower the four by $2\ell\log2$, here by $28$ centimetres.
 
 :::note
-*An honest test.* The delay should be the same from all heights, if they are not too low. So make the race from $1$ and $2$ metres, and again in a stairwell from $3$ and $6$. By the square the four come in a tenth of a second late both times. If the push were in proportion to $v$, and the single case sank as fast as ours in the end, the four would come in first, by less than a tenth of a second in the low race and by about two thirds of a second in the high one. So the high race decides much better than the low one.
+*An honest test.* The delay should be nearly the same from all heights that are large compared with $\ell$. So make the race from $1$ and $2$ metres, and again in a stairwell from $3$ and $6$. By the square the four come in a tenth of a second late both times. If the push were in proportion to $v$, and the single case sank as fast as ours in the end, the four would come in first, by less than a tenth of a second in the low race and by about two thirds of a second in the high one. So the high race decides much better than the low one.
 :::
 
 :::recall guess
@@ -149,7 +149,7 @@ Why is the speed positive for $t > 0$? At the beginning $v' = g > 0$. If $v$ wer
 | | |
 |---|---|
 | **Assumed** | The air stands still. Its push depends on the speed alone and goes with the square. The case does not tilt or wobble, and four in one another have the shape of one. |
-| **Follows** | There is a final speed $\sqrt{g\ell}$, which is approached and not reached. Four cases sink in the end twice as fast as one, and lose the race from twice the height by $\tau\log2$. |
+| **Follows** | There is a final speed $\sqrt{g\ell}$, which is approached and not reached. Four cases sink in the end twice as fast as one, and lose the race from twice the height by nearly $\tau\log2$, if the heights are large compared with $\ell$. |
 | **To be measured** | Who wins, and by how much. Our numbers for the cases are estimates, and we have not made the race. |
 | **Ends where** | a body is so small or so slow that the stickiness of the air counts, or so fast that the air is squeezed together. |
 
@@ -194,5 +194,5 @@ Look at the difference of $v$ and the final speed.
 +++
 The final speed is $W = \frac{mg}b$. The difference $w = v - W$ satisfies $w' = -\frac bm\,w$, so $w = -W\,e^{-bt/m}$ and $v = W\left(1 - e^{-bt/m}\right)$.
 
-The way is $W\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$ with $\tau = \frac mb = \frac Wg$, so nearly $W(t - \tau)$ after some time. The four have $4W$ and $4\tau$. The single one arrives at about $\frac hW + \tau$, the four at about $\frac{2h}{4W} + 4\tau$. The four are earlier by $\frac h{2W} - 3\tau$. For large $h$ they win, and their lead grows in proportion to $h$. By the law with the square there is a fixed delay instead. So one race from low heights decides little, and two races from different heights decide.
+The way is $W\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$ with $\tau = \frac mb = \frac Wg$, so nearly $W(t - \tau)$ after some time. The four have $4W$ and $4\tau$. The single one arrives at about $\frac hW + \tau$, the four at about $\frac{2h}{4W} + 4\tau$. So for large $h$ the four are earlier by about $\frac h{2W} - 3\tau$. They win, and their lead grows beyond every bound, by about $\frac1{2W}$ for each unit of $h$. By the law with the square the delay approaches the fixed value $\tau\log2$ instead. So one race from low heights decides little, and two races from different heights decide.
 :::

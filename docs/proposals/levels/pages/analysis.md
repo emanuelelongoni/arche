@@ -1512,8 +1512,7 @@ The sum of what is created inside is what crosses the edge. This holds on a line
 
 1. **What is a distribution?** 5 atoms.
 2. **What does one point source solve?** 3 atoms.
-   - *Needs, traced:* [What is a distribution?](#distributions) · [Why does the Earth pull as if it were a point?](#flux) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral) · [What does a determinant do to volume?](#measure)
-   - *Needs, traced:* [How does a bent map move volume?](#averages) · [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral)
+   - *Needs, traced:* [How does a bent map move volume?](#averages) · [What is a distribution?](#distributions) · [Why does the Earth pull as if it were a point?](#flux) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral)
 3. **What is a weak derivative worth?** 4 atoms.
    - *Needs, traced:* [What is a distribution?](#distributions) · [How is a product of sums bounded?](#inequalities-ana) · [Why the ball?](geometry.md#isoperimetric)
 4. **When does a weak solution exist?** 3 atoms.

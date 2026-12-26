@@ -135,3 +135,145 @@ lemma boundary {q : ℂ[X]} {m : ℕ} (ih : Estimate m q) (hq : q.natDegree ≤ 
   have hb := h (x-z) hxz _ (by positivity) hi' k
   rw [← sub_add_cancel (x k) (z k), add_mul, mul_assoc]
   exact (norm_add_le _ _).trans (add_le_add hb (hz k))
+
+lemma derivative_root (q : ℂ[X]) (w : ℂ) :
+    (derivative ((X - C w)*q)).eval w = q.eval w := by
+  simp [derivative_mul]
+
+lemma estimate (m : ℕ) {p : ℂ[X]} (hp : p ≠ 0) (hd : p.natDegree ≤ m)
+    (hr : Root p) : Estimate m p := by
+  induction m generalizing p with
+  | zero =>
+    have he := eq_C_of_natDegree_le_zero hd
+    have hc : p.coeff 0 ≠ 0 := by
+      intro h
+      rw [h, map_zero] at he
+      exact hp he
+    refine ⟨1, le_rfl, ?_⟩
+    intro x hx B hB hi k
+    rw [he, aeval_C, Module.algebraMap_end_apply, smul_eq_zero] at hx
+    simpa [hx.resolve_left hc] using hB
+  | succ m ih =>
+    by_cases h : p.natDegree = 0
+    · obtain ⟨K,hK,H⟩ := ih hp (by omega) hr
+      exact ⟨K,hK,fun x hx B hB hi => H x hx B hB fun j hj => hi j (by omega)⟩
+    obtain ⟨w,hw⟩ := IsAlgClosed.exists_root p (by
+      intro hz
+      exact h (natDegree_eq_zero_of_degree_le_zero hz.le))
+    obtain ⟨q,hq⟩ := dvd_iff_isRoot.mpr hw
+    obtain ⟨hw1,hw2⟩ := hr w hw
+    subst p
+    have hq0 : q ≠ 0 := right_ne_zero_of_mul hp
+    rw [natDegree_mul (X_sub_C_ne_zero _) hq0, natDegree_X_sub_C] at hd
+    have hdq : q.natDegree ≤ m := by omega
+    have hrq : Root q := by
+      intro z hz
+      obtain ⟨hz1,hz2⟩ := hr z (by simp [hz])
+      refine ⟨hz1,fun e f => hz2 e ?_⟩
+      simp [derivative_mul,hz,f]
+    rcases hw1.eq_or_lt with e|e
+    · apply boundary (ih hq0 hdq hrq) hdq e
+      simpa only [derivative_root] using hw2 e
+    · exact interior (ih hq0 hdq hrq) e
+
+def BoundedSolutions (p : ℂ[X]) : Prop :=
+  ∀ x : ℕ → ℂ, aeval shift p x = 0 → ∃ B : ℝ, ∀ k, ‖x k‖ ≤ B
+
+lemma necessary {p : ℂ[X]} (h : BoundedSolutions p) : Root p := by
+  intro w hw
+  let x : ℕ → ℂ := fun k => w ^ k
+  have hx : shift x = w • x := by
+    funext k
+    exact pow_succ' w k
+  have hw1 : ‖w‖ ≤ 1 := by
+    obtain ⟨B,hB⟩ := h x (by
+      rw [Module.End.aeval_apply_of_mem_apply_eq_smul hx, hw, zero_smul])
+    by_contra! hlt
+    obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt B hlt
+    exact (not_le_of_gt hn) (by simpa [x] using hB n)
+  refine ⟨hw1,?_⟩
+  intro he hd
+  obtain ⟨q,hq⟩ := dvd_iff_isRoot.mpr (show p.IsRoot w from hw)
+  subst p
+  rw [derivative_root] at hd
+  let y : ℕ → ℂ := fun k => (k : ℂ) * w^k
+  have hy : shift y - w • y = w • x := by
+    funext k
+    change ((k+1 : ℕ) : ℂ)*w^(k+1) - w*((k:ℂ)*w^k) = w*w^k
+    rw [pow_succ, Nat.cast_add, Nat.cast_one]
+    ring
+  obtain ⟨B,hB⟩ := h y (by
+    rw [mul_comm, map_mul, Module.End.mul_apply, map_sub, aeval_X, aeval_C,
+      LinearMap.sub_apply, Module.algebraMap_end_apply, hy, map_smul,
+      Module.End.aeval_apply_of_mem_apply_eq_smul hx, hd, zero_smul, smul_zero])
+  obtain ⟨n,hn⟩ := exists_nat_gt B
+  exact (not_le_of_gt hn) (by simpa [y, norm_mul, he] using hB n)
+
+theorem bound {m : ℕ} (a : ℕ → ℂ) (ha : a m = 1) (hr : Root (rho m a)) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ x : ℕ → ℂ,
+      (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
+      ∀ B : ℝ, 0 ≤ B → (∀ j < m, ‖x j‖ ≤ B) → ∀ k, ‖x k‖ ≤ K * B := by
+  obtain ⟨K,hK,h⟩ := estimate m (degreeRho ha).1 (degreeRho ha).2 hr
+  refine ⟨K,hK,?_⟩
+  intro x hx
+  apply h x
+  funext k
+  rw [applyRho, hx]
+  rfl
+
+theorem complex_iff {m : ℕ} (a : ℕ → ℂ) (ha : a m = 1) :
+    (∀ x : ℕ → ℂ, (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
+      ∃ B : ℝ, ∀ k, ‖x k‖ ≤ B) ↔ Root (rho m a) := by
+  constructor
+  · intro h
+    apply necessary
+    intro x hx
+    apply h x
+    intro k
+    rw [← applyRho, hx]
+    rfl
+  · intro hr x hx
+    obtain ⟨K,_,H⟩ := bound a ha hr
+    let B := ∑ j ∈ range m, ‖x j‖
+    refine ⟨K*B,H x hx B (Finset.sum_nonneg fun _ _ => norm_nonneg _) ?_⟩
+    intro j hj
+    exact single_le_sum (f := fun i => ‖x i‖) (fun _ _ => norm_nonneg _) (mem_range.mpr hj)
+
+lemma cast_rec {m : ℕ} {a x : ℕ → ℝ}
+    (h : ∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) :
+    ∀ k, ∑ j ∈ range (m+1), (a j : ℂ) * (x (k+j) : ℂ) = 0 := by
+  intro k
+  exact_mod_cast h k
+
+theorem real_iff {m : ℕ} (hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1) :
+    (∀ x : ℕ → ℝ, (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
+      ∃ B : ℝ, ∀ k, ‖x k‖ ≤ B) ↔ Root (rho m (fun i => (a i : ℂ))) := by
+  rw [← complex_iff (fun i => (a i : ℂ)) (by simp [ha])]
+  constructor
+  · intro h x hx
+    obtain ⟨B,hB⟩ := h (fun i => (x i).re) (by
+      intro k
+      simpa [Complex.re_sum] using congrArg Complex.re (hx k))
+    obtain ⟨D,hD⟩ := h (fun i => (x i).im) (by
+      intro k
+      simpa [Complex.im_sum] using congrArg Complex.im (hx k))
+    refine ⟨B+D,fun k => (Complex.norm_le_abs_re_add_abs_im _).trans ?_⟩
+    simpa only [Real.norm_eq_abs] using add_le_add (hB k) (hD k)
+  · intro h x hx
+    obtain ⟨B,hB⟩ := h (fun i => (x i : ℂ)) (cast_rec hx)
+    exact ⟨B,fun k => by simpa using hB k⟩
+
+theorem real_bound {m : ℕ} (hm : 0 < m) (a : ℕ → ℝ) (ha : a m = 1)
+    (hr : Root (rho m (fun i => (a i : ℂ)))) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ x : ℕ → ℝ,
+      (∀ k, ∑ j ∈ range (m+1), a j * x (k+j) = 0) →
+      ∀ B : ℝ, 0 ≤ B → (∀ j < m, ‖x j‖ ≤ B) → ∀ k, ‖x k‖ ≤ K * B := by
+  obtain ⟨K,hK,H⟩ := bound (m := m) (fun i => (a i : ℂ)) (by simp [ha]) hr
+  refine ⟨K,hK,?_⟩
+  intro x hx B hB hi k
+  have H' := H (fun i => (x i : ℂ)) (cast_rec hx) B hB
+    (by intro j hj; simpa using hi j hj) k
+  simpa using H'
+
+end
+end Arche.Lessons.Astra.AnaStepsComputation1.Recursion

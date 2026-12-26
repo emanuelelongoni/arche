@@ -30,7 +30,9 @@ theorem one_orbit (S : Sylow p G) :
 theorem fixed_cosets {j : ℕ} (H : Subgroup G) (h : Nat.card H = p ^ j) :
     (∀ g : G, (g : G ⧸ H) ∈ fixedPoints H (G ⧸ H) ↔ g ∈ normalizer (H : Set G)) ∧
     Nat.card (normalizer (H : Set G)) / Nat.card H ≡ Nat.card G / Nat.card H [MOD p] ∧
-    (p ∣ Nat.card G / Nat.card H → H < normalizer (H : Set G)) := by
+    (p ∣ Nat.card G / Nat.card H → H < normalizer (H : Set G) ∧
+      ∃ K : Subgroup G, Nat.card K = p ^ (j+1) ∧ H ≤ K) ∧
+    (∃ S : Sylow p G, H ≤ S.toSubgroup) := by
   have count : Nat.card (normalizer (H : Set G)) / Nat.card H = H.relIndex (normalizer (H : Set G)) := by
     have e := H.relIndex_mul_card (normalizer (H : Set G))
     rw [inf_eq_left.mpr le_normalizer] at e
@@ -39,8 +41,12 @@ theorem fixed_cosets {j : ℕ} (H : Subgroup G) (h : Nat.card H = p ^ j) :
   rw [Nat.card_congr (Sylow.fixedPointsMulLeftCosetsEquivQuotient H)] at congr
   rw [count, ← H.index_eq_card_div]
   have hc : H.relIndex (normalizer (H : Set G)) ≡ H.index [MOD p] := congr.symm
-  refine ⟨fun _ => Sylow.mem_fixedPoints_mul_left_cosets_iff_mem_normalizer, hc, ?_⟩
+  refine ⟨fun _ => Sylow.mem_fixedPoints_mul_left_cosets_iff_mem_normalizer, hc, ?_, (IsPGroup.of_card h).exists_le_sylow⟩
   intro hd
+  have hdvd : p ^ (j+1) ∣ Nat.card G := by
+    rw [pow_succ', ← h, ← H.index_mul_card]
+    exact mul_dvd_mul_right hd _
+  refine ⟨?_, Sylow.exists_subgroup_card_pow_succ hdvd h⟩
   refine lt_of_le_not_ge le_normalizer fun hn => hp.out.not_dvd_one ?_
   rw [relIndex_eq_one.mpr hn] at hc
   exact Nat.modEq_zero_iff_dvd.mp (hc.trans (Nat.modEq_zero_iff_dvd.mpr hd))

@@ -8,6 +8,7 @@ set_option autoImplicit false
 namespace Arche.Lessons.Astra.AnaIntegrateAnalysis2.Mean
 
 open MeasureTheory Set Filter Topology
+open scoped Classical
 noncomputable section
 
 def cell (k i : ℕ) : Set ℝ :=
@@ -136,8 +137,45 @@ lemma first {x : ℝ} (hx : 0 < x) :
   filter_upwards [shrinking.eventually (gt_mem_nhds hx)] with k hk
   have e := round_eq k 0 (by positivity)
   rw [Nat.add_zero] at e
-  have out : x ∉ cell k 0 := by simp [cell, not_le.mpr hk]
+  have out : x ∉ cell k 0 := by exact fun h => hk.not_ge (by simpa using h.2)
   rw [e,indicator_of_notMem out]
+
+lemma conditions (n : ℕ) :
+    Measurable (f n) ∧ (∀ x, 0 ≤ f n x) ∧ IntegrableOn (f n) (Icc 0 1) := by
+  unfold f cell
+  refine ⟨measurable_const.indicator measurableSet_Icc,
+    fun x => indicator_nonneg (fun _ _ => zero_le_one) x, ?_⟩
+  exact (integrable_const (1:ℝ)).indicator measurableSet_Icc
+
+/-- ana.integrate.false-mean.witness. No point of the unit interval has
+a limit along the full sequence. Along the first block of each round
+there is convergence at every positive point, hence almost everywhere. -/
+theorem witness :
+    (∀ n, Measurable (f n) ∧ (∀ x, 0 ≤ f n x) ∧ IntegrableOn (f n) (Icc 0 1)) ∧
+    (∀ k i : ℕ, i < 2^k → (∫ x in Icc (0:ℝ) 1, f (2^k+i) x) = 1 / 2^k) ∧
+    Tendsto (fun n => ∫ x in Icc (0:ℝ) 1, f n x) atTop (𝓝 0) ∧
+    (∀ x ∈ Icc (0:ℝ) 1, (∃ᶠ n in atTop, f n x = 1) ∧ (∃ᶠ n in atTop, f n x = 0) ∧
+      ∀ a : ℝ, ¬ Tendsto (fun n => f n x) atTop (𝓝 a)) ∧
+    (¬ ∀ᵐ x ∂volume.restrict (Icc (0:ℝ) 1), Tendsto (fun n => f n x) atTop (𝓝 0)) ∧
+    StrictMono (fun k : ℕ => (2 : ℕ)^k) ∧
+    (∀ x : ℝ, 0 < x → Tendsto (fun k : ℕ => f (2^k) x) atTop (𝓝 0)) ∧
+    ∀ᵐ x ∂volume.restrict (Icc (0:ℝ) 1), Tendsto (fun k : ℕ => f (2^k) x) atTop (𝓝 0) := by
+  refine ⟨conditions,?_,small,fun x hx =>
+    ⟨repeated (fun k _ => hit hx k),repeated (miss x),divergent hx⟩,?_,power_strict,
+    fun _ hx => first hx,?_⟩
+  · intro k i hi
+    have lg : Nat.log 2 (2^k+i) = k :=
+      Nat.log_eq_of_pow_le_of_lt_pow (by omega) (by rw [pow_succ]; omega)
+    rw [area,lg]
+  · intro h
+    have empty : ∀ᵐ _ ∂volume.restrict (Icc (0:ℝ) 1), False := by
+      filter_upwards [h,ae_restrict_mem measurableSet_Icc] with x lim hx
+      exact divergent hx 0 lim
+    rw [ae_iff] at empty
+    simpa [Real.volume_Icc] using empty
+  · filter_upwards [ae_restrict_mem measurableSet_Icc,
+      ae_restrict_of_ae (Measure.ae_ne volume (0:ℝ))] with x hx hne
+    exact first (lt_of_le_of_ne hx.1 (Ne.symm hne))
 
 end
 end Arche.Lessons.Astra.AnaIntegrateAnalysis2.Mean

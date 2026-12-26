@@ -45,7 +45,7 @@ private lemma values (t : ℝ) (ht : t ≠ 0) :
   · rw [hd, integral_Ici_eq_integral_Ioi, integral_sub (h₀'.const_mul _) (h₁'.const_mul _),
       integral_const_mul, integral_const_mul, h₀, h₁]
     field_simp
-    <;> ring
+    ring
 
 private lemma onCurve (x : ℝ) (hx : 0 < x) :
     d (√x)⁻¹ x = 1 / (exp 1 * x) := by
@@ -95,11 +95,13 @@ theorem witness :
   · intro t
     refine ⟨?_, congrFun he t, he.symm ▸ hasDerivAt_id t⟩
     by_cases ht : t = 0
-    · rw [ht, show f 0 = 0 by ext x; simp [f]]; simp
+    · rw [ht, show f 0 = 0 by ext x; simp [f]]
+      exact integrableOn_zero
     exact Integrable.of_integral_ne_zero ((values t ht).1.trans_ne ht)
   · intro t
     by_cases ht : t = 0
-    · rw [ht, show d 0 = 0 by ext x; simp [d]]; simp
+    · rw [ht, show d 0 = 0 by ext x; simp [d]]
+      exact ⟨integrableOn_zero, by simp⟩
     have hi := (values t ht).2
     exact ⟨Integrable.of_integral_ne_zero (hi.trans_ne one_ne_zero), by simpa [ht] using hi⟩
   · simp [he, d]

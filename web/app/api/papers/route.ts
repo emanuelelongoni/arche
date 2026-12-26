@@ -14,7 +14,7 @@ function questionOf(body: Buffer): Question | null {
   try {
     const q = JSON.parse(gunzipSync(body, { maxOutputLength: 48_000_000 }).toString()) as Question;
     const whole = (n: unknown) => Number.isSafeInteger(n) && (n as number) >= 0;
-    if (typeof q.reader !== "string" || !whole(q.form) || !whole(q.since) || !Array.isArray(q.send) || q.send.length > 200) return null;
+    if (typeof q.reader !== "string" || !whole(q.form) || !whole(q.since) || !whole(q.life ?? 0) || !Array.isArray(q.send) || q.send.length > 200) return null;
     if (new Set(q.send.map((s) => s.id)).size !== q.send.length) return null;
     return q.send.every((s) => typeof s.id === "string" && s.id.length <= 500 && whole(s.version)) ? q : null;
   } catch {
@@ -42,6 +42,10 @@ export async function POST(request: Request) {
 
   await ready();
   const db = sql();
+  // Before anything is kept: this browser counts from a time that the account no longer knows.
+  const life = ((await db`select life::float8 as life from study_readers where reader = ${who.id}`)[0]?.life as number | undefined) ?? 0;
+  if (life !== (q.life ?? 0)) return Response.json({ why: "life", life }, { status: 409, headers: { "cache-control": "no-store" } });
+
   const adding = send.reduce((n, s) => n + (s.body?.length ?? 0), 0);
   if (adding) {
     const [{ size }] = await db`select coalesce(sum(size), 0)::float8 as size from study_papers where reader = ${who.id} and id <> all(${send.map((s) => s.id)})`;

@@ -50,3 +50,11 @@ export async function deleteAll() {
   if (!r?.ok) throw new Refused(r?.status === 401 || r?.status === 409 ? "Sign in again first." : "It could not be deleted now. Nothing has changed. Try again when there is a connection.");
   await empty();
 }
+
+/** Deletes the account with all that is in it, and what this browser holds of it. */
+export async function deleteAccount() {
+  const r = await fetch(`/api/account?reader=${encodeURIComponent(reader!.id)}`, { method: "DELETE" }).catch(() => null);
+  if (!r?.ok) throw new Refused(r?.status === 401 || r?.status === 409 ? "Sign in again first." : "The account could not be deleted completely. Try again when there is a connection.");
+  await call("sign-out", {}).catch(() => {});
+  await become(null, true);
+}

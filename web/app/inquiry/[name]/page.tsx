@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
+import { KeepAll } from "../../../components/offline/KeepAll";
 import { BuiltFrom, Joined, MemberLink } from "../../../components/Members";
 import { Answer } from "../../../components/study/Answer";
 import { assignments } from "../../../lib/assignments";
@@ -101,6 +102,7 @@ export default async function InquiryPage({ params }: Props) {
             ))}
           </section>
         )}
+        <KeepAll paths={order.flatMap((m) => (m.dev ? [`/read/${m.dev}`] : []))} />
         {q.missing.length > 0 && (
           <section className="links">
             <h2>What the library still lacks for it</h2>

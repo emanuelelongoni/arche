@@ -21,7 +21,7 @@ $$(1 - \theta) \cdot \theta - 2 \cdot 2 = \theta - \theta^2 - 4 = 1 .$$
 [Division with remainder][^div] is the usual reason why every ideal has one generator. In $R$ this division fails. Does every ideal of $R$ still have one generator? One line.
 :::
 
-[^div]: An ideal is a set of elements that contains $0$, all sums of its elements and all their multiples. It has *one generator* $a$ if it consists of the multiples of $a$. Then [factorisation is unique](/read/dev.ring.factors.pid-unique.two-halves).
+[^div]: An ideal is a set of elements that contains $0$, all sums of its elements and all their multiples. It has *one generator* $a$ if it consists of the multiples of $a$. If every ideal of an integral domain has one generator, then [factorisation is unique](/read/dev.ring.factors.pid-unique.two-halves), up to order and units.
 
 ## What division is good for
 
@@ -92,7 +92,7 @@ In an integral domain every ideal has one generator if and only if there is a si
 :::
 
 :::pause
-Prove the other direction. Let every ideal have one generator. Then every element other than $0$ is a product of irreducible elements and a unit, in only one way. Which size could one take? *Hint:* the ideal of all $ax + by$ has a generator $c$. Compare $c$ and $a$.
+Prove the other direction. Let every ideal have one generator. Then every element other than $0$ is a product of irreducible elements and a unit. The irreducible factors are determined up to order and units, so their number is determined. Which size could one take? *Hint:* the ideal of all $ax + by$ has a generator $c$. Compare $c$ and $a$.
 +++
 Take as the size of $a \ne 0$ the number of its irreducible factors, each counted as often as it occurs. Units have the size $0$, and a multiple is never smaller than the element itself.
 
@@ -173,8 +173,8 @@ For $b = \theta$ it says that $z$ divides $\theta$, $\theta - 1$ or $\theta + 1$
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- With division an element of smallest size, other than $0$, generates the ideal.
-- To show that no size works, look at a smallest element that is neither $0$ nor a unit. Its remainders are $0$ and units.
+- With division, in an ideal other than $\{0\}$, an element $a \ne 0$ of smallest size generates the ideal.
+- To show that no size works in a ring that is not a field, look at a smallest element that is neither $0$ nor a unit. Its remainders are $0$ and units.
 - In an integral domain every ideal has one generator exactly if, for some size, one can always get below $a$ with a combination $ax + by$, whenever $a \ne 0$ does not divide $b$.
 - The ring made from $\tfrac12(1 + \sqrt{-19})$ has one generator for every ideal, and no division.
 :::

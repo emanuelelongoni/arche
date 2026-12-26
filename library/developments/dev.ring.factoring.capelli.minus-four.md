@@ -148,11 +148,11 @@ Compare with your guess. Was the second reason among yours?
 
 ## Why for all fields at once
 
-Now the theorem follows [step by step][^induction]. If $n > 1$, take out one prime number $q$ of $n$, an odd one if there is one. Adjoin $\beta$ with $\beta^q = a$. Then ask the same question for $X^{n/q} - \beta$ over the larger field. We have seen that $\beta$ inherits the conditions. At the end the exponent is a prime number.
+Now the theorem follows [step by step][^induction]. For $n = 1$ there is nothing to prove, and for a prime number $n$ we are done. For all other $n$ take out one prime number $q$ of $n$, an odd one if there is one. Adjoin $\beta$ with $\beta^q = a$. Then ask the same question for $X^{n/q} - \beta$ over the larger field. We have seen that $\beta$ inherits the conditions. The exponent becomes smaller with every step, until it is a prime number.
 
-[^induction]: One proves it by induction on $n$. For an odd $q$ one also has to exclude $\beta = -4\gamma^4$. Taking determinants, this gives $a = (-4)^qN(\gamma)^4 = -4\bigl(2^{q - 1}\bigr)^2N(\gamma)^4$, and $2^{q - 1}$ is a square, since $q - 1$ is even.
+[^induction]: One proves it by induction on $n = qm$. Let $X^m - \beta$ be irreducible over the field $K(\beta)$ that $\beta$ generates over $K$, and let $\alpha^m = \beta$. Then the products $\beta^j\alpha^r$ with $0 \le j < q$ and $0 \le r < m$ are linearly independent over $K$, and they are the powers $1, \alpha, \dots, \alpha^{n - 1}$. So $X^n - a$ is irreducible, as for $X^9 - 2$. For an odd $q$ one also has to exclude $\beta = -4\gamma^4$. Taking determinants, this gives $a = (-4)^qN(\gamma)^4 = -4\bigl(2^{q - 1}\bigr)^2N(\gamma)^4$, and $2^{q - 1}$ is a square, since $q - 1$ is even.
 
-With each step the field changes. So even if one wants to know the answer only for the rational numbers, one has to prove the theorem for other fields as well. *The more general statement is the easier one to prove.*
+With each step the field changes. So even if one wants to know the answer only for the rational numbers, this proof uses the theorem, for smaller exponents, over larger fields. *Here the more general statement is the easier one to prove.*
 
 ::drills roots
 
@@ -174,15 +174,15 @@ If $\beta = \gamma^q$ with $\gamma$ in $L$, then $a = N(\gamma)^q$ would be a $q
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - $X^n - a$ factors if $a$ is a $q$th power for a prime number $q$ that divides $n$, or if $4$ divides $n$ and $a = -4b^4$. It factors for no other reason, over every field.
-- Take a root in steps, one prime number at a time. Then ask whether each new root becomes a power in the field that it generates.
-- For square roots this can happen, and only for $a = -4x^4$. For an odd prime number $q$ the determinant shows that it cannot, if $a$ is no $q$th power.
-- To prove the theorem for one field one needs it for larger ones.
+- Take a root in steps, one prime number at a time. Then ask whether the new root $\beta$ with $\beta^q = a$ is a power in the field that it generates.
+- If $a$ is no square, its square root $\beta$ can be a square in the field that it generates, but only for $a = -4x^4$. If $q$ is an odd prime number and $a$ is no $q$th power, $\beta$ is no $q$th power in the field that it generates. The determinant shows this.
+- The proof by steps uses the theorem for smaller exponents over larger fields.
 :::
 
 ## Problems
 
-:::write piano proof | The piano has no pure intervals
-On a piano each key has a frequency that is $s$ times the frequency of the key before it, where $s^{12} = 2$ and $s > 0$. After twelve keys the frequency has doubled.
+:::write piano proof | No pure interval inside the octave
+Let a piano be tuned in twelve exactly equal steps. Each key has a frequency that is $s$ times the frequency of the key before it, where $s^{12} = 2$ and $s > 0$. After twelve keys the frequency has doubled.
 
 (a) Show that $X^{12} - 2$ is irreducible over the rational numbers.
 
@@ -190,7 +190,7 @@ On a piano each key has a frequency that is $s$ times the frequency of the key b
 
 (c) Take the twelve tones from one key up to the eleventh key after it, with the frequencies $f, fs, \dots, fs^{11}$. Show that no equation $c_0f + c_1fs + \cdots + c_{11}fs^{11} = 0$ holds with rational numbers $c_k$, except if all $c_k$ are $0$.
 
-(d) Someone divides the octave into $m$ equal steps instead of twelve, $m \ge 1$. Can one get a rational interval inside the octave in this way?
+(d) Someone divides the octave into $m$ equal steps instead of twelve, $m \ge 1$. Can one get a rational interval strictly inside the octave in this way?
 +++ hint
 In (a) use the theorem, or a prime number that divides the constant term only once.
 +++

@@ -4,8 +4,7 @@ piles:
   title: Put it equal to zero
   show: 3
   place: before "The sphere without its highest point"
-  note: '*Which ring is left?* Put the element equal to zero in the equation of the ring. If a product of two elements other
-    than zero becomes zero, the element is not prime.'
+  note: '*Which ring is left?* Put the element equal to zero in the equation of the ring. If two elements do not become zero, but their product does, the element is not prime.'
   items:
   - id: dev.ring.circle.sphere.one-minus-height/prime-by-quotient
     marks: {purpose: test-prime, capability: recognise, about: [ring.circle.sphere], needs: [], world: the sphere, load: 2}
@@ -24,8 +23,7 @@ piles:
     - 1
     - 4
     explanation: For $1 - z = 0$ and for $1 + z = 0$ there remains $x^2 + y^2 = 0$, and $x^2 + y^2$ is irreducible over
-      the real numbers. For $x = 0$ there remains $y^2 + z^2 = 1$, and $y^2 + z^2 - 1$ is irreducible. $x^2$ is a product.
-      And $1 - z^2 = (1 - z)(1 + z)$ is one, too.
+      the real numbers. For $x = 0$ there remains $y^2 + z^2 = 1$, and $y^2 + z^2 - 1$ is irreducible. $x^2 = x \cdot x$ and $1 - z^2 = (1 - z)(1 + z)$ are products of two nonunits, since $x$ and $1 \pm z$ have degree $1$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/SpherePrimes.lean
@@ -42,8 +40,7 @@ piles:
     - The polynomials in $y$ with $y^2 = 1$ remain, and $x$ is not prime.
     - The polynomials in $y$ with $y^2 = 0$ remain, and $x$ is not prime.
     answer: 2
-    explanation: 'There remains $y^2 = 1$, so $(y - 1)(y + 1) = 0$, and neither factor is $0$. So $x$ is not prime. It is
-      a product of two nonunits, up to a unit: they belong to the points $(0, 1)$ and $(0, -1)$.'
+    explanation: 'There remains $y^2 = 1$, so $(y - 1)(y + 1) = 0$, and neither factor is $0$. So $x$ is not prime. Back in the ring of the circle put $s = x + iy$. This is a unit, and $2sx = (s - i)(s + i)$. So $x$ is a product of two nonunits, up to a unit. They are $0$ at $(0, 1)$ and at $(0, -1)$.'
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevRingCircleSphereOneMinusHeight2/Quotient.lean
@@ -64,8 +61,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'If $f$ is prime, the theorem applies. If $f$ is a product of primes, one admits them one after another,
-      or applies the theorem to each. So if $R$ is not such a ring, $f$ is no product of primes. An irreducible $f$ is not
+    explanation: 'If $f$ is prime, the theorem applies. If $f$ is a product of primes, the same proof works: one cancels the prime factors of a power of $f$ one after another. So if $R$ is not such a ring, $f$ is no product of primes. An irreducible $f$ is not
       enough: on the real circle $1 - \sin t$ is irreducible and repairs the ring.'
     lean:
       status: certified
@@ -82,7 +78,7 @@ piles:
   - id: dev.ring.circle.sphere.one-minus-height/project-the-sphere
     marks: {purpose: project, capability: apply, about: [ring.circle.sphere], needs: [], world: the sphere, load: 1}
     form: choice
-    question: Project a point $(x, y, z)$ of the unit sphere from $(0, 0, 1)$ to the plane $z = 0$. It goes to $\bigl(\tfrac
+    question: Project a point $(x, y, z)$ of the real unit sphere, other than $(0, 0, 1)$, from $(0, 0, 1)$ to the plane $z = 0$. It goes to $\bigl(\tfrac
       x{1 - z}, \tfrac y{1 - z}\bigr)$. Which point goes to $(1, 1)$?
     options:
     - $\bigl(\tfrac13, \tfrac13, \tfrac13\bigr)$

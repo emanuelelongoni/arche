@@ -7,7 +7,7 @@ mathematics: dev.ring.circle.gcd.odd-number/mathematics.yaml
 assumes: []
 ---
 
-To find the greatest common divisor of two things, one collects common factors until none is left. Let us do this in the ring $T$ of [all functions that can be written with real numbers, $\cos t$ and $\sin t$][^T], for
+To find the greatest common divisor of two things, one collects common factors until none is left. Let us do this in the ring $T$ of [all polynomials in $\cos t$ and $\sin t$ with real coefficients][^T], for
 
 $$\begin{aligned} f &= \sin t \cos t , \\ g &= \sin t\,(\cos t + \sin t - 1) . \end{aligned}$$
 
@@ -129,7 +129,7 @@ Let $f, g \ne 0$ be in $T$, and let $m$ be the number of their common zeros on t
 :::pause
 Prove the third statement. *Hint:* a greatest common divisor would belong to a list that contains the lists of all common divisors. Which point is missing in it?
 +++
-Common divisors belong to the parts of the common list that contain with each $a$ outside the circle also $1/\bar a$, and that have an even number of points on the circle. Suppose that one such part $E$ contains all the others. Since $m$ is odd, one point $p$ of the circle occurs in $E$ less often than in the common list. There is a common zero $q \ne p$ on the circle. Take the common list without one copy of $q$. This has an even number of points on the circle, and it contains $p$ as often as the common list. So it is not contained in $E$, a contradiction.
+Common divisors belong to the parts of the common list that contain with each $a$ off the circle also $1/\bar a$, and that have an even number of points on the circle. Suppose that one such part $E$ contains all the others. Since $m$ is odd, one point $p$ of the circle occurs in $E$ less often than in the common list. There is a common zero $q \ne p$ on the circle. Take the common list without one copy of $q$. This has an even number of points on the circle, and it contains $p$ as often as the common list. So it is not contained in $E$, a contradiction.
 :::
 
 In the first case one can take the whole common list. In the second one leaves out one copy of the only point there is. Every other allowed part is contained in what remains.
@@ -175,7 +175,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A greatest common divisor is a common divisor that all common divisors divide. In an integral domain two elements may have none.
 - If factorisation is unique, take the smaller exponents.
-- A function in $T$ other than $0$ is known up to a constant by its complex zeros, each counted as often as it occurs. Those outside the circle come in pairs $a, 1/\bar a$, and the number of those on the circle is even.
+- A function in $T$ other than $0$ is known up to a constant by its complex zeros, each counted as often as it occurs. Those off the circle come in pairs $a, 1/\bar a$, and the number of those on the circle is even.
 - Two functions in $T$ other than $0$ have no greatest common divisor exactly if the number of their common zeros on the circle, each counted with the smaller multiplicity, is odd and these are not all at one point.
 - A greatest common divisor of $f$ and $g$ need not be a combination $xf + yg$.
 :::

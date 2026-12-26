@@ -13,7 +13,7 @@ $$X^5 + X^2 + 1 , \qquad X^5 + X + 1 .$$
 
 Neither has a root: at $0$ and at $1$ both have the value $1$. One of them is irreducible, and the other is a product. Which is which?
 
-One could try all possible factors of degree $2$. Here there are few. But for degree $50$ there would be many millions of candidates. There is a better way. *Five linear equations with five unknowns say how many factors there are, before one knows any of them.* For degree $50$ one needs only fifty equations.
+One could try all possible factors of degree $2$. Here there are few. But for degree $50$ one would have to try all degrees up to $25$, and of degree $25$ alone there are $2^{25}$ candidates, more than thirty millions. There is a better way. *Five linear equations with five unknowns say how many factors there are, before one knows any of them.* For degree $50$ one needs only fifty equations.
 
 :::write guess line
 How could the solutions of linear equations know something about factors? One line, or a wild idea.
@@ -180,7 +180,7 @@ Divide a pack of $52$ cards into two halves and let them fall into each other, e
 
 (a) Show that $256 - 1$ is divisible by $51$. After how many such shuffles are all cards back at their places?
 
-(b) Find the cycles of $i \mapsto 2i$ modulo $51$. *A way to begin:* the numbers that are divisible by $17$, those that are divisible by $3$, and the others.
+(b) How many cycles of each length has $i \mapsto 2i$ modulo $51$? *A way to begin:* the numbers that are divisible by $17$, those that are divisible by $3$, and the others.
 
 (c) Into how many irreducible factors does $X^{51} - 1$ split modulo $2$, and of which degrees?
 
@@ -190,7 +190,7 @@ In (b) multiply $i$ by $2, 4, 8, \dots$ and ask when $i$ comes back the first ti
 +++
 (a) $255 = 5 \cdot 51$. So $2^8 = 1$ modulo $51$, and after eight shuffles every card is back. For the card at the place $1$ less than eight are not enough: $2, 4, 8, 16, 32, 64 = 13, 26$ are not $1$. So it is eight.
 
-(b) The place $0$ stays. The multiples of $17$ are $17$ and $34$, and doubling exchanges them. For another number $i$, the number $51$ divides $(2^k - 1)i$ only if $17$ divides $2^k - 1$, because $17$ does not divide $i$. The smallest such $k$ is $8$, since $2^4 = 16 = -1$ modulo $17$. So all other cycles have $8$ numbers. There are $51 - 3 = 48$ such numbers, so there are $6$ cycles.
+(b) The place $0$ stays. The other multiples of $17$ are $17$ and $34$, and doubling exchanges them. For another number $i$, the number $51$ divides $(2^k - 1)i$ only if $17$ divides $2^k - 1$, because $17$ does not divide $i$. The smallest such $k$ is $8$, since $2^4 = 16 = -1$ modulo $17$. So all other cycles have $8$ numbers. There are $51 - 3 = 48$ such numbers, so there are $6$ cycles. They begin at $1$, $3$, $5$, $9$, $11$ and $19$.
 
 (c) $8$ factors: one of degree $1$, one of degree $2$ and six of degree $8$. Together $1 + 2 + 48 = 51$.
 

@@ -7,7 +7,7 @@ mathematics: dev.ring.circle.ideals.three-points/mathematics.yaml
 assumes: []
 ---
 
-Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$ and $\sin t$. A function in $T$ other than $0$ [has an even number of zeros on the circle][^even], if one counts each as often as it occurs. So no function in $T$ has exactly the zeros $0$, $\tfrac\pi2$ and $\pi$, each once.
+Let $T$ be the ring of all polynomials in $\cos t$ and $\sin t$ with real coefficients. A function in $T$ other than $0$ [has an even number of zeros on the circle][^even], if one counts each as often as it occurs. So no function in $T$ has exactly the zeros $0$, $\tfrac\pi2$ and $\pi$, each once.
 
 [^even]: [When does a greatest common divisor exist?](/read/dev.ring.circle.gcd.odd-number) There such a function is missing as a greatest common divisor of $\sin t\cos t$ and $\sin t\,(\cos t + \sin t - 1)$.
 
@@ -37,7 +37,7 @@ This was easy, but it is no proof. We want to know all functions of the form $xf
 
 If there is a single function $d$ with $(f, g) = (d)$, then $d$ is a greatest common divisor of $f$ and $g$. Here there is none. But the ideal is there all the same. *So it can stand in the place of the missing divisor.* We only have to learn to read it.
 
-On the other side there are the zeros. Let $D$ be a finite list of complex numbers $a \ne 0$, in which numbers may be repeated. A function in $T$ has zeros in the whole complex plane, [if one writes it with $u = e^{it}$][^u]. Let $I_D$ be the set of all functions in $T$ that are $0$, or have each $a$ as a zero at least as often as it occurs in $D$.
+On the other side there are the zeros. Let $D$ be a finite list of complex numbers $a \ne 0$. Numbers may be repeated, and the order does not matter. [Write a function in $T$ with $u = e^{it}$][^u]. Then it can also be $0$ at complex numbers $u \ne 0$ that do not lie on the circle, and we count these zeros too. Let $I_D$ be the set of all functions in $T$ that are $0$, or have each $a$ as a zero at least as often as it occurs in $D$.
 
 [^u]: Then $\cos t = \tfrac12(u + u^{-1})$, and the points of the circle are the $u$ with $\lvert u \rvert = 1$. With $a$ also $1/\bar a$ is a zero of a function in $T$, equally often. On the circle $1/\bar a = a$.
 
@@ -45,7 +45,7 @@ So $I_D$ is an ideal as well. We shall see that every ideal other than $\{0\}$ h
 
 ## Up to the complex functions
 
-Let $A$ be the ring of the functions $x + iy$ with $x$ and $y$ in $T$. In $A$ life is easier: [every ideal has one generator][^pid], and up to units a function is the list of its zeros. So an ideal of $A$ other than $\{0\}$ consists of all functions in $A$ that have at least the zeros of a certain finite list, and $0$.
+Let $A$ be the ring of the functions $x + iy$ with $x$ and $y$ in $T$. In $A$ life is easier: [every ideal has one generator][^pid], and up to units a function other than $0$ is the list of its zeros. So an ideal of $A$ other than $\{0\}$ consists of all functions in $A$ that have at least the zeros of a certain finite list, and $0$.
 
 [^pid]: [Why does one generator for every ideal make factorisation unique?](/read/dev.ring.factors.pid-unique.two-halves) The units of $A$ are the powers of $u$ times complex numbers other than $0$.
 
@@ -61,7 +61,9 @@ If $x + iy$ lies in $T$, it has real values for real $t$, so $y = 0$. So one fin
 
 So an ideal $I$ of $T$ is determined by $I + iI$, and this is a list of points, with $\{0\}$ as the only exception. We come back down by looking at which functions of the list lie in $T$. In this way we get $I = I_D$.
 
-Which lists occur? The conjugate of $x + iy$ is $x - iy$, and with $x + iy$ it lies in $I + iI$ too. Conjugation [exchanges the zeros $a$ and $1/\bar a$][^u]. So in the list $D$ both occur equally often. We call such a list *symmetric*.
+Which lists occur? The conjugate of $x + iy$ is $x - iy$, and with $x + iy$ it lies in $I + iI$ too. Conjugation [exchanges the zeros $a$ and $1/\bar a$][^conj]. So if $h$ generates $I + iI$, its conjugate generates it as well, and both have the same zeros. So in the list $D$ of $h$ the numbers $a$ and $1/\bar a$ occur equally often. We call such a list *symmetric*.
+
+[^conj]: On the circle $\bar u = u^{-1}$. So the conjugate of $u - a$ is $u^{-1} - \bar a = -\bar a\,u^{-1}(u - 1/\bar a)$, and $-\bar a\,u^{-1}$ is a unit of $A$.
 
 :::atom ring.circle.ideals | Ideals are lists of points
 For finite symmetric lists $D$ the sets $I_D$ are exactly the ideals of $T$ other than $\{0\}$, and different lists give different ideals.
@@ -76,7 +78,7 @@ If $f \ne 0$ is in $T$ and $D$ is the list of all zeros of $f$, then $(f) = I_D$
 :::pause
 Now answer the question from the beginning. Which list belongs to $(f, g)$?
 +++
-The zeros of $f = \sin t\cos t$ are $0, \tfrac\pi2, \pi, \tfrac{3\pi}2$. Those of $g$ are $0, 0, \tfrac\pi2, \pi$. All are on the circle. In both lists there are $0$, $\tfrac\pi2$ and $\pi$, each once. So $(f, g)$ consists of *all* functions in $T$ that are $0$ at these three points.
+The zeros of $f = \sin t\cos t$ are $0, \tfrac\pi2, \pi, \tfrac{3\pi}2$. Those of $g$ are $0, 0, \tfrac\pi2, \pi$. All are on the circle. How often does each point occur in both lists? $0$, $\tfrac\pi2$ and $\pi$ occur once, and all other points not at all. So $(f, g)$ consists of *all* functions in $T$ that are $0$ at these three points.
 :::
 
 :::recall guess
@@ -108,7 +110,7 @@ The function has four zeros. One can put four points into pairs in three ways.
 [^pairs]: ![pairs]
   The four zeros of $\sin t\cos t$ on the circle, put into pairs in three ways. Each line is one of the factors.
 
-So the functions were too coarse. The true pieces are the four single points, and only two at a time can be seen as a function. As ideals they can be seen one at a time.
+So the functions were too coarse. The true pieces are the four single points, and each irreducible factor of $\sin t\cos t$ takes two of them. As ideals they can be seen one at a time.
 
 :::pause
 Let $P_a$ be the ideal of all functions in $T$ that are $0$ at a point $a$ of the circle. Why is it a prime ideal? And why does every ideal $I_D$ whose list lies on the circle factor into such ideals in only one way?
@@ -118,7 +120,7 @@ If $xy$ is $0$ at $a$, then the real number $x(a)y(a)$ is $0$, so $x$ or $y$ is 
 Products of ideals put lists together. So $I_D$ is the product of the $P_a$ for all $a$ in the list, each as often as it occurs. Another product of such ideals has another list, so it is another ideal.
 :::
 
-If the list has points outside the circle, they come in pairs $a, 1/\bar a$. Such a pair is one piece. Its ideal is prime as well, because a function in $T$ that is $0$ at $a$ is also $0$ at $1/\bar a$.
+If the list has points off the circle, they come in pairs $a, 1/\bar a$. Such a pair is one piece. Its ideal is prime as well, because a function in $T$ that is $0$ at $a$ is also $0$ at $1/\bar a$.
 
 :::atom ring.circle.ideals | Unique factorisation of ideals
 The prime ideals of $T$ other than $\{0\}$ belong to the lists that consist of one point of the circle, or of one pair $a \ne 1/\bar a$. Every ideal other than $\{0\}$ is a product of prime ideals, in only one way up to order.
@@ -126,7 +128,7 @@ The prime ideals of $T$ other than $\{0\}$ belong to the lists that consist of o
 An ideal $I_D$ has a single generator if and only if the number of points in $D$ that lie on the circle is even. So if two ideals have no single generator, their product has one.
 :::
 
-*Where the elements do not factor in only one way, the ideals do.*
+*In $T$ the elements do not always factor in only one way, but the ideals other than $\{0\}$ do.*
 
 :::pause
 Prove the second part of the box. You may use that every symmetric list with an even number of points on the circle is the list of zeros of a function in $T$.
@@ -136,11 +138,11 @@ If $I_D = (f)$, then $D$ is the list of zeros of $f$, and it has an even number 
 If neither $I_D$ nor $I_E$ has a single generator, both numbers are odd. The list $D + E$ belongs to $I_DI_E$, and odd plus odd is even.
 :::
 
-So the ideals fall into two classes, the even and the odd ones. This is all that is wrong with factorisation in $T$: one bit.
+So the ideals other than $\{0\}$ fall into two classes, the even and the odd ones. This is all that is wrong with factorisation in $T$: one bit.
 
 ## The same for numbers
 
-This way out is older than the functions on the circle. Among the numbers $a + b\sqrt{-5}$ with integers $a$ and $b$ we have $21 = 3 \cdot 7 = (1 + 2\sqrt{-5})(1 - 2\sqrt{-5})$, and none of the four factors can be split. [There, too, ideals help][^numbers]. One cannot draw them as points of a circle. But they multiply in the same way, and $21$ becomes a product of four prime ideals that can be put into pairs.
+The same way out helps in arithmetic. Among the numbers $a + b\sqrt{-5}$ with integers $a$ and $b$ we have $21 = 3 \cdot 7 = (1 + 2\sqrt{-5})(1 - 2\sqrt{-5})$, and none of the four factors can be split. [There, too, ideals help][^numbers]. One cannot draw them as points of a circle. But they multiply in the same way, and the ideal $(21)$ becomes a product of four prime ideals that can be put into pairs.
 
 [^numbers]: [What does a prime split into if there is no number to divide it?](/read/dev.nt.whole.splitting.no-number-to-divide) There an ideal is a grid inside a grid.
 
@@ -164,7 +166,7 @@ A function in $T$ that lies in $I$ lies in $J$. Conversely let $z$ be in $T$ and
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If two functions have no greatest common divisor, the ideal of their combinations takes its place.
-- An ideal of $T$ other than $\{0\}$ is a finite list of points, the complex ones included. Multiplying ideals puts the lists together.
+- An ideal of $T$ other than $\{0\}$ is a finite symmetric list of points, the complex ones included. Multiplying ideals puts the lists together.
 - In $T$ every ideal other than $\{0\}$ is a product of prime ideals in only one way, although functions can have several factorisations.
 - An ideal of $T$ other than $\{0\}$ has a single generator exactly if its list has an even number of points on the circle.
 :::
@@ -188,7 +190,7 @@ For (b) calculate $\sin^2t + (1 - \cos t)^2$.
 $$\begin{aligned} &\sin^2t + (1 - \cos t)^2 \\ &\quad = 2 - 2\cos t = 2(1 - \cos t) . \end{aligned}$$
 So $1 - \cos t$ is in $P^2$.
 
-(c) By the product rule a product of two functions in $P$ has the value $0$ and the derivative $0$ at $t = 0$. So the same holds for all functions in $P^2$. Conversely let $z$ be in $T$ with $z(0) = 0$ and $z'(0) = 0$. By (a) $z = x \sin t + y\,(1 - \cos t)$ with $x, y$ in $T$. The derivative at $0$ is $x(0)$. So $x(0) = 0$, and $x$ is in $P$. Hence $x \sin t$ is in $P^2$, and $y\,(1 - \cos t)$ is in $P^2$ by (b). So $P^2$ consists of the functions whose graph touches the axis at $t = 0$, and one function, $1 - \cos t$, divides them all.
+(c) By the product rule a product of two functions in $P$ has the value $0$ and the derivative $0$ at $t = 0$. So the same holds for all functions in $P^2$. Conversely let $z$ be in $T$ with $z(0) = 0$ and $z'(0) = 0$. By (a) $z = x \sin t + y\,(1 - \cos t)$ with $x, y$ in $T$. The derivative at $0$ is $x(0)$. So $x(0) = 0$, and $x$ is in $P$. Hence $x \sin t$ is in $P^2$, and $y\,(1 - \cos t)$ is in $P^2$ by (b). So $P^2$ consists of the functions whose graph meets the axis at $t = 0$ and has a horizontal tangent there, and one function, $1 - \cos t$, divides them all.
 :::
 
 ::problem x.ring.circle.two-generators

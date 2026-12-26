@@ -37,7 +37,7 @@ The norms say something about the number of factors, since they are multiplied. 
 
 ## Beads on a string
 
-We begin where one can see everything: with the functions that are written with real numbers, $\cos t$ and $\sin t$. [Every function of degree $n \ge 1$ has $2n$ zeros][^zeros], some of them on the circle, and the others in pairs beside it. An irreducible function has degree $1$. It belongs to one pair of zeros: either to a pair beside the circle, which always stays together, or to *any* two points of the circle.
+We begin where one can see everything: with the polynomials in $\cos t$ and $\sin t$ with real coefficients, as functions of $t$. [Every function of degree $n \ge 1$ has $2n$ zeros][^zeros], some of them on the circle, and the others in pairs beside it. An irreducible function has degree $1$. It belongs to one pair of zeros: either to a pair beside the circle, which always stays together, or to *any* two points of the circle.
 
 [^zeros]: Each zero is counted as often as it occurs. [What is a prime, and what is only irreducible?](/read/dev.ring.circle.degree.three-ways)
 
@@ -52,7 +52,7 @@ The first bead has $2n - 1$ possible partners. The next bead that is left has $2
 :::
 
 :::atom ring.circle.lengths | The number of factors is the degree
-Let $f$ be a function of degree $n \ge 1$ that is written with real numbers, $\cos t$ and $\sin t$.
+Let $f$ be a polynomial in $\cos t$ and $\sin t$ with real coefficients, of degree $n \ge 1$ as a function of $t$.
 
 - Every factorisation of $f$ into irreducible factors has exactly $n$ factors.
 - Up to order and units, the factorisations belong to the ways to join the zeros on the circle in pairs. A multiple zero counts as several points that cannot be told apart.

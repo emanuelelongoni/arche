@@ -11,7 +11,7 @@ Let $w = \sqrt{-5}$, and take the numbers $a + bw$ with integers $a$ and $b$. In
 
 $$21 = 3 \cdot 7 = (1 + 2w)(1 - 2w) ,$$
 
-and [none of the four factors can be split][^split]. So the number $21$ has two different factorisations.
+and [none of the four factors can be split][^split]. So the number $21$ has at least two different factorisations.
 
 [^split]: [What does a prime split into if there is no number to divide it?](/read/dev.nt.whole.splitting.no-number-to-divide)
 
@@ -45,7 +45,7 @@ If $I$ contains a power of $f$, the fractions $\tfrac a{f^k}$ with $a$ in $I$ co
 
 ## Remove one point of the circle
 
-First we look at a ring where one can see the ideals. Let $T$ be the ring of all functions that can be written with real numbers, $\cos t$ and $\sin t$. There [an ideal other than $\{0\}$ is a list of points][^ideals], and multiplying ideals puts the lists together. An ideal has a single generator exactly if the number of its points on the circle is even.
+First we look at a ring where one can see the ideals. Let $T$ be the ring of all polynomials in $\cos t$ and $\sin t$ with real coefficients. There [an ideal other than $\{0\}$ is a list of points][^ideals], and multiplying ideals puts the lists together. Such an ideal has a single generator exactly if the number of its points on the circle is even, where a point counts as often as it is in the list.
 
 [^ideals]: [What stands in the place of a missing divisor?](/read/dev.ring.circle.ideals.three-points)
 
@@ -121,7 +121,7 @@ Now $2\beta$ is in $I$ as well, and $\tfrac{2\beta}\alpha = 2z$ lies near a poin
 Let $w = \sqrt{-5}$ and let $R$ be the ring of all $a + bw$ with integers $a$ and $b$. Every ideal of $R[\tfrac12]$ has one generator, so factorisation in $R[\tfrac12]$ is unique. The numbers $1 + w$, $1 - w$, $3 + w$ and $3 - w$ are prime in $R[\tfrac12]$.
 :::
 
-Is there also a point that has been removed? Let $Q$ be the ideal of all combinations of $2$ and $1 + w$ in $R$. It has no single generator.
+Is there also a point that has been removed? Let $Q$ be the ideal of all combinations of $2$ and $1 + w$ in $R$. It has no single generator, as we shall see in a moment.
 
 :::pause
 The ideal $Q^2$ consists of all combinations of the products $2 \cdot 2$, $2(1 + w)$ and $(1 + w)^2$. Show that $Q^2 = (2)$. What becomes of $Q$ in $R[\tfrac12]$?
@@ -131,7 +131,11 @@ The three products are $4$, $2 + 2w$ and $-4 + 2w$. All are multiples of $2$. An
 $Q$ contains $2$, which is a unit in $R[\tfrac12]$. So $Q$ becomes the whole ring.
 :::
 
-So $Q$ plays the role of the point $q$: two copies of it have one generator, one copy has none, and with the denominator $2$ it disappears. The ideal $(1 + w)$ is the product of $Q$ and a prime ideal that contains $3$, like a chord from $q$ to another point. When $Q$ disappears, only the other end is left. *This is why $2$ helps.*
+A single generator $g$ of $Q$ would give $(g^2) = Q^2 = (2)$. So $g^2 = \pm 2$, and the norm of $g$ would be $2$. But $a^2 + 5b^2$ is never $2$.
+
+So $Q$ plays the role of the point $q$: two copies of it have one generator, one copy has none, and with the denominator $2$ it disappears. The ideal $(1 + w)$ is the product of $Q$ and [a prime ideal that contains $3$][^other-end], like a chord from $q$ to another point. When $Q$ disappears, only the other end is left. *This is why $2$ helps.*
+
+[^other-end]: Let $B$ be the ideal of all combinations of $3$ and $1 + w$. Modulo $B$ one has $3 = 0$ and $w = -1$, and the field with three elements remains, so $B$ is prime. $QB$ consists of the combinations of $6$, $2(1 + w)$, $3(1 + w)$ and $(1 + w)^2$. All are multiples of $1 + w$, as $6 = (1 + w)(1 - w)$, and $3(1 + w) - 2(1 + w) = 1 + w$. So $QB = (1 + w)$.
 
 One must not expect too much. In both rings there was only one kind of trouble, odd and even. In other rings one denominator need not be enough. And not every denominator helps. In $T$ the function $2 - \cos t$ has no zero on the circle, and it repairs nothing.
 
@@ -169,7 +173,7 @@ A point $(x, y)$ of the circle $x^2 + y^2 = 1$ is *rational* if $x$ and $y$ are 
 
 (b) Let $s = \tfrac mn$ with integers $m > n > 0$. Write down the point. Conclude that $2mn$, $m^2 - n^2$ and $m^2 + n^2$ are the sides of a triangle with a right angle.
 
-(c) Which triangles does one get for $\tfrac mn = 2$, $\tfrac32$ and $3$? Which $s$ belongs to the triangle with the sides $8, 15, 17$, with $x = \tfrac8{17}$?
+(c) Take $\tfrac mn$ in lowest terms. Which triangles does one get for $\tfrac mn = 2$, $\tfrac32$ and $3$? Which $s$ belongs to the triangle with the sides $8, 15, 17$, with $x = \tfrac8{17}$ and $y > 0$?
 +++ hint
 Use the formulas for $\cos t$ and $\sin t$ in terms of $s$.
 +++

@@ -120,7 +120,7 @@ piles:
     many: true
     question: Let $f$ be a polynomial modulo $2$ with leading coefficient $1$, without repeated factors, and with exactly
       three irreducible factors. Let $h$ be a polynomial, not constant and of smaller degree than $f$, such that $f$ divides
-      $h^2 - h$. Which statements are true?
+      $h^2 - h$. Which statements are certain?
     options:
     - $f = \gcd(f, h) \cdot \gcd(f, h + 1)$
     - Exactly one of the two greatest common divisors is irreducible.
@@ -131,7 +131,7 @@ piles:
     - 1
     explanation: In each of the three boxes $h$ is $0$ or $1$, and not the same in all three, since $h$ is not a constant
       modulo $f$. So $f = \gcd(f, h) \cdot \gcd(f, h + 1)$ with two factors of positive degree. One of them is irreducible
-      and the other is a product of two irreducible polynomials. So one element $h$ does not separate all three.
+      and the other is a product of two irreducible polynomials. So one element $h$ does not separate all three. $h$ can divide $f$, but it need not. For $f = X^4 - X$ and $h = X^3$ we have $h^2 - h = X^2f$, and $h$ does not divide $f$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations2/Split.lean

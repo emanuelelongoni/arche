@@ -21,16 +21,20 @@ What happens if one takes complex numbers as coefficients? Will unique factorisa
 
 ## Two rings, or four
 
-Let $K$ be the field of the real or of the complex numbers. We calculate with polynomials in $x$ and $y$ with coefficients in $K$, and put $x^2 + y^2 = 1$: two polynomials count as equal if their difference is a multiple of $x^2 + y^2 - 1$. This ring is the *circle over $K$*. For the *sphere over $K$* we take $x$, $y$, $z$ and $x^2 + y^2 + z^2 = 1$.
+Let $K$ be the field of the real or of the complex numbers. We calculate with polynomials in $x$ and $y$ with coefficients in $K$, and put $x^2 + y^2 = 1$: two polynomials count as equal if their difference is a multiple of $x^2 + y^2 - 1$. For real polynomials this means [that they have the same values on the circle][^values]. This ring is the *circle over $K$*. For the *sphere over $K$* we take $x$, $y$, $z$ and $x^2 + y^2 + z^2 = 1$.
+
+[^values]: On the sphere, too. Divide the difference of two polynomials with the same values by $z^2 + x^2 + y^2 - 1$, as polynomials in $z$. The remainder is $A + zB$ with polynomials $A$ and $B$ in $x$ and $y$. For $x^2 + y^2 < 1$ it is $0$ at two different values of $z$, so $A$ and $B$ are $0$ at all these $(x, y)$, and they are [the polynomial $0$](/read/dev.ring.poly.grid.put-in-numbers). On the circle one does the same with $y$.
 
 So there are four rings, and we want to fill [this table][^table].
 
 [^table]: ![table]
   In which of the four rings is factorisation unique? So far we know one entry.
 
-Splitting stops in all four. For the circle over the real numbers [the degree shows this](/read/dev.ring.circle.degree.three-ways). On the sphere the degree of an element is the smallest degree of a polynomial that represents it.
+Splitting stops in all four. For the circle over the real numbers [the degree shows this](/read/dev.ring.circle.degree.three-ways). On the sphere the degree of an element other than $0$ is the smallest degree of a polynomial that represents it.
 
-*Degrees add on the sphere.* We only say where this comes from. If the degree of a product were too small, the product of the highest parts of the factors would be a multiple of $x^2 + y^2 + z^2$. But this polynomial is irreducible, also with complex coefficients. So it would divide one of the two highest parts, and then this factor could be represented with a smaller degree.
+*On the sphere a product of two elements other than $0$ is not $0$, and the degrees add.* We only say where this comes from. If the product were $0$ or had a smaller degree, the product of the highest parts of the factors would be a multiple of $x^2 + y^2 + z^2$. But this polynomial [is irreducible, also with complex coefficients][^rank]. So it would divide one of the two highest parts, and then this factor could be represented with a smaller degree.
+
+[^rank]: Suppose that it were a product of two linear forms $\ell$ and $m$. Then $\ell = m = 0$ would have a solution $(a, b, c) \ne (0, 0, 0)$. There all three partial derivatives of the product $\ell m$ would be $0$. But those of $x^2 + y^2 + z^2$ are $2x$, $2y$, $2z$.
 
 So on the sphere, over both fields, the units are the constants other than $0$, and elements of degree $1$ are irreducible.
 
@@ -83,14 +87,16 @@ Show that $a$ is still irreducible in $R[\tfrac1p]$. *Hint:* write a factorisati
 +++
 $a$ is not a unit in $R[\tfrac1p]$, since otherwise it would divide $1$ there, and so in $R$.
 
-Let $a = \tfrac b{p^m} \cdot \tfrac c{p^n}$. Then $p^{m + n}a = bc$. The prime element $p$ divides $b$ or $c$, and we cancel it. After $m + n$ steps $a = b'c'$ in $R$, where $b$ is $b'$ times a power of $p$ and $c$ is $c'$ times a power of $p$. As $a$ is irreducible, $b'$ or $c'$ is a unit in $R$. Powers of $p$ are units in $R[\tfrac1p]$. So $\tfrac b{p^m}$ or $\tfrac c{p^n}$ is a unit there.
+Let $a = \tfrac b{p^m} \cdot \tfrac c{p^n}$. Then $p^{m + n}a = bc$. If $m + n \ge 1$, the prime element $p$ divides $b$ or $c$, and we cancel it on both sides. After $m + n$ steps $a = b'c'$ in $R$, where $b$ is $b'$ times a power of $p$ and $c$ is $c'$ times a power of $p$. As $a$ is irreducible, $b'$ or $c'$ is a unit in $R$. Powers of $p$ are units in $R[\tfrac1p]$. So $\tfrac b{p^m}$ or $\tfrac c{p^n}$ is a unit there.
 :::
 
 Now we go up and come down again. Let $a$ divide $bc$ in $R$. In $R[\tfrac1p]$ factorisation is unique, so the irreducible element $a$ is prime there, and it divides $b$ or $c$ there. By the first step it divides $b$ or $c$ in $R$. So $a$ is prime in $R$.
 
 *The first step brings divisibility back from the fractions. This is where one needs that $p$ is prime.*
 
-This also explains something about the circle. Over the real numbers the denominator $1 - y$ does repair the ring. So $1 - y$ cannot be a product of prime elements.
+This also explains something about the circle. Over the real numbers the denominator $1 - y$ does repair the ring. So $1 - y$ cannot be [a product of prime elements][^product].
+
+[^product]: The theorem also holds for a product $f$ of prime elements in the place of $p$. The proof is the same: in $f^mb = ac$ one cancels the prime factors of $f^m$ one after another. If one of them divides $a$, then $a$ is a unit times this prime element, so $a$ is prime anyway.
 
 ::drills prime
 
@@ -140,8 +146,10 @@ On the circle over the complex numbers put $s = x + iy$. Show that $s$ is a unit
 +++
 $(x + iy)(x - iy) = x^2 + y^2 = 1$, so $\tfrac1s = x - iy$. Hence $x = \tfrac12\bigl(s + \tfrac1s\bigr)$ and $y = \tfrac1{2i}\bigl(s - \tfrac1s\bigr)$.
 
-So it consists of the polynomials in $s$ with powers of $s$ as denominators. The polynomials in one letter over a field factor in only one way, and so do these fractions.
+So every element is a polynomial in $s$, divided by a power of $s$. And $s$ is like a free letter: [different fractions of this kind are different elements][^laurent]. The polynomials in one letter over a field factor in only one way, and so do these fractions.
 :::
+
+[^laurent]: Take a free letter $S$ and put $X = \tfrac12\bigl(S + \tfrac1S\bigr)$ and $Y = \tfrac1{2i}\bigl(S - \tfrac1S\bigr)$. Then $X^2 + Y^2 = 1$ and $X + iY = S$. So $x \mapsto X$, $y \mapsto Y$ is a map from the ring of the circle to the fractions in $S$, and it takes $s$ to $S$.
 
 What has become of the two factorisations of $x^2$? One finds
 
@@ -153,14 +161,14 @@ So both sides fall apart into the same pieces. $\tfrac1{2s}$ and $\pm\tfrac i{2s
 And the sphere over the complex numbers? Find an element with two different factorisations.
 +++
 $$\begin{aligned} x^2 + y^2 &= (x + iy)(x - iy) , \\ x^2 + y^2 &= (1 - z)(1 + z) . \end{aligned}$$
-All four factors have degree $1$, so they are irreducible. The units are the constants, and no two of the four factors are proportional. So these are two different factorisations.
+All four factors have degree $1$, so they are irreducible. The units are the constants other than $0$, and no two of the four factors are proportional. So these are two different factorisations.
 :::
 
 :::atom ring.circle.sphere | Circle and sphere behave in opposite ways
 Over the real numbers factorisation is unique on the sphere and not on the circle. Over the complex numbers it is unique on the circle and not on the sphere.
 :::
 
-So more numbers as coefficients can help, and they can also do harm. On the circle they split the factors so far that the different factorisations become equal. On the sphere they split $x^2 + y^2$, which was in one piece before, and this gives a second factorisation.
+So more numbers as coefficients can help, and they can also do harm. On the circle they split the factors so far that the different factorisations become equal. On the real sphere $(1 - z)(1 + z)$ is the only factorisation of $x^2 + y^2$. Complex numbers add a second one, $(x + iy)(x - iy)$.
 
 ::drills table
 

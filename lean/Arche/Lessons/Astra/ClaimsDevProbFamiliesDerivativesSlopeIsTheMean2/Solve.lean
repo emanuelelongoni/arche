@@ -7,15 +7,15 @@ open Real
 def StrictPeak (D : Set ℝ) (f : ℝ → ℝ) (a : ℝ) :=
   a ∈ D ∧ ∀ t ∈ D, t ≠ a → f t < f a
 
-def poisson (t : ℝ) (n : ℕ) := exp (-t) * t ^ n / n.factorial
-def gaussian (m x : ℝ) := exp (-((x-m)^2)/2) / sqrt (2 * π)
-def lamp (t x : ℝ) := t * exp (-t * x)
+noncomputable def poisson (t : ℝ) (n : ℕ) := exp (-t) * t ^ n / n.factorial
+noncomputable def gaussian (m x : ℝ) := exp (-((x-m)^2)/2) / sqrt (2 * π)
+noncomputable def lamp (t x : ℝ) := t * exp (-t * x)
 def coin (t : ℝ) := t^3 * (1-t)^9
 
 private lemma tangent {t a : ℝ} (ha : 0 < a) (ht : t ≠ a) :
     t < a * exp (t/a - 1) := by
   rw [mul_comm, ← div_lt_iff₀ ha]
-  have h := add_one_lt_exp (sub_ne_zero.mpr ((div_ne_one ha.ne').mpr ht))
+  have h := add_one_lt_exp (sub_ne_zero.mpr (show t/a ≠ 1 from fun e => ht (by field_simp at e; exact e)))
   simpa using h
 
 private lemma peak {t a : ℝ} (ha : 0 < a) (ht : t ≠ a) :
@@ -26,7 +26,7 @@ private lemma peak {t a : ℝ} (ha : 0 < a) (ht : t ≠ a) :
     _ = _ := by
       rw [mul_assoc, ← exp_add, show t/a - 1 + -t/a = -a/a by
         field_simp
-        <;> ring]
+        ring]
 
 private lemma calls (t : ℝ) :
     poisson t 2 * poisson t 0 * poisson t 4 * poisson t 6 =
@@ -35,7 +35,7 @@ private lemma calls (t : ℝ) :
     show (↑(12:ℕ):ℝ) * (-t/3) = (↑(4:ℕ):ℝ) * (-t) by push_cast; ring,
     exp_natCast_mul]
   norm_num [poisson, Nat.factorial]
-  <;> ring
+  ring
 
 private lemma normal (m : ℝ) :
     gaussian m 1 * gaussian m 2 * gaussian m 6 =
@@ -81,17 +81,17 @@ theorem solve_the_equation :
     ⟨by norm_num, fun _ => tosses⟩, by norm_num⟩
   · intro t ht hne
     change 0 ≤ t at ht
-    rw [calls, calls]
+    simp only [calls]
     exact div_lt_div_of_pos_right (pow_lt_pow_left₀ (peak (by norm_num) hne)
       (by positivity) (by decide)) (by norm_num)
   · intro m _ hne
-    rw [normal, normal]
+    simp only [normal]
     apply div_lt_div_of_pos_right _ (by positivity)
     apply exp_lt_exp.mpr
     nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hne)]
   · intro t ht hne
     change 0 < t at ht
-    rw [times, times]
+    simp only [times]
     exact pow_lt_pow_left₀ (peak (by norm_num) hne) (by positivity) (by decide)
 
 end Arche.Lessons.Astra.ClaimsDevProbFamiliesDerivativesSlopeIsTheMean2.Solve

@@ -164,3 +164,104 @@ theorem expected {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabil
   · simp_rw [w,integral_div,formula μ e v hint cov,map_sub,hp.trace,r,LinearMap.trace_id,
       Module.finrank_pi,cardI]
     field_simp
+
+def fisher (y : V n) :=
+  (ss n (P n y - P₀ n y) / ((finrank ℝ (LinearMap.range (X n)) : ℝ) -
+    finrank ℝ (LinearMap.range (C n)))) /
+  (ss n (y - P n y) / ((Fintype.card (I n) : ℝ) - finrank ℝ (LinearMap.range (X n))))
+
+theorem anova (hn : ∀ g, 0 < n g) (h : q < N n) (hq : 2 ≤ q) (y : V n) :
+    LinearMap.range (C n) < LinearMap.range (X n) ∧
+    finrank ℝ (LinearMap.range (C n)) = 1 ∧ finrank ℝ (LinearMap.range (X n)) = q ∧
+    (∀ w ∈ LinearMap.range (X n), (y - P n y) ⬝ᵥ w = 0) ∧
+    (∀ w ∈ LinearMap.range (C n), (y - P₀ n y) ⬝ᵥ w = 0) ∧
+    ss n (y - P₀ n y) = withinSS n y + between n y ∧
+    ss n (P n y - P₀ n y) = between n y ∧ ss n (y - P n y) = withinSS n y ∧
+    (withinSS n y ≠ 0 → fisher n y =
+      (between n y / ((q : ℝ)-1)) / (withinSS n y / ((N n : ℝ)-q))) := by
+  obtain ⟨r,_,o⟩ := projection n hn
+  obtain ⟨r₀,_,o₀⟩ := nullProjection n h
+  refine ⟨lt_of_le_of_ne (nest n) ?_,r₀,r,o y,o₀ y,splitSS n hn y,(formulas n y).1,
+    (formulas n y).2,fun _ => ?_⟩
+  · intro he
+    rw [he,r] at r₀
+    omega
+  · rw [fisher,r,r₀,Nat.cast_one,cardI,(formulas n y).1,(formulas n y).2]
+
+abbrev sizes : Fin 2 → ℕ := fun _ => 3
+def Y : V sizes := fun i => ![![3,5,7],![8,10,12]] i.1 i.2
+def weights : V sizes := X sizes ![-1/3,1/3]
+def s2 (y : V sizes) := withinSS sizes y / 4
+def se (y : V sizes) := √(s2 y) * √(ss sizes weights)
+def width (c : ℝ) (y : V sizes) := c * se y
+def interval (c : ℝ) (y : V sizes) :=
+  Set.Icc (weights ⬝ᵥ y - width c y) (weights ⬝ᵥ y + width c y)
+
+lemma contrast :
+    weights ∈ LinearMap.range (X sizes) ∧
+    ss sizes weights = 2/3 ∧
+    (∀ m, weights ⬝ᵥ X sizes m = m 1 - m 0) ∧
+    (∀ y, weights ⬝ᵥ y = avg sizes y 1 - avg sizes y 0) ∧
+    X sizes ![1,0] ⬝ᵥ X sizes ![0,1] = 0 := by
+  refine ⟨⟨_,rfl⟩,?_,?_,?_,?_⟩ <;>
+    norm_num [ss,dotProduct,Fintype.sum_sigma,sizes,Fin.sum_univ_succ,weights,X,avg] <;>
+    intros <;> ring
+
+lemma data :
+    N sizes = 6 ∧ avg sizes Y = ![5,10] ∧
+    P sizes Y = X sizes ![5,10] ∧
+    Y - P sizes Y = (fun i => ![-2,0,2] i.2) ∧
+    withinSS sizes Y = 16 ∧ s2 Y = 4 ∧
+    grand sizes Y = 7.5 ∧ between sizes Y = 37.5 ∧ weights ⬝ᵥ Y = 5 := by
+  have av : avg sizes Y = ![5,10] := by
+    funext g
+    fin_cases g <;> norm_num [avg,sizes,Y,Fin.sum_univ_succ]
+  have p : P sizes Y = X sizes ![5,10] := congrArg (X sizes) av
+  have g : grand sizes Y = 7.5 := by
+    norm_num [grand,N,Y,Fintype.sum_sigma,sizes,Fin.sum_univ_succ]
+  refine ⟨by simp [N,sizes],av,p,?_,?_⟩
+  · rw [p]
+    funext i
+    obtain ⟨a,b⟩ := i
+    change Fin 3 at b
+    fin_cases a <;> fin_cases b <;> norm_num [Y,X]
+  · rw [contrast.2.2.2.1 Y]
+    norm_num [s2,withinSS,between,av,g,sizes,Fin.sum_univ_succ,Y]
+
+lemma observed :
+    fisher sizes Y = 9.375 ∧ fisher sizes Y > 7.71 ∧
+    se Y = 2 * √(2/3) ∧ (weights ⬝ᵥ Y / se Y)^2 = fisher sizes Y ∧
+    4.5325 < width 2.776 Y ∧ width 2.776 Y < 4.5335 ∧
+    0.465 < weights ⬝ᵥ Y - width 2.776 Y ∧ weights ⬝ᵥ Y - width 2.776 Y < 0.475 ∧
+    9.525 < weights ⬝ᵥ Y + width 2.776 Y ∧ weights ⬝ᵥ Y + width 2.776 Y < 9.535 ∧
+    0 ∉ interval 2.776 Y ∧ 7.705 < (2.776:ℝ)^2 ∧ (2.776:ℝ)^2 < 7.715 ∧
+    (∀ c : ℝ, 0 ≤ c → (0 ∉ interval c Y ↔ c^2 < fisher sizes Y)) := by
+  obtain ⟨hn,_,_,_,hw,hs,_,hb,hc⟩ := data
+  have f : fisher sizes Y = 9.375 := by
+    rw [(anova sizes (by intro i; decide) (by rw [hn]; decide) (by decide) Y).2.2.2.2.2.2.2.2
+      (by rw [hw]; norm_num),hw,hb,hn]
+    norm_num
+  have s : se Y = 2 * √(2/3) := by rw [se,hs,contrast.2.1]; norm_num
+  have ps : 0 < se Y := by rw [s]; positivity
+  have t : (weights ⬝ᵥ Y / se Y)^2 = fisher sizes Y := by
+    rw [hc,s,f,div_pow,mul_pow,sq_sqrt (by norm_num)]
+    norm_num
+  have sw : (width 2.776 Y)^2 = (2.776:ℝ)^2 * (4*(2/3)) := by
+    rw [width,s,mul_pow,mul_pow,sq_sqrt (by norm_num)]
+    norm_num
+  have pw : 0 < width 2.776 Y := mul_pos (by norm_num) ps
+  have lo : 4.5325 < width 2.776 Y := by nlinarith
+  have hi : width 2.776 Y < 4.5335 := by nlinarith
+  refine ⟨f,by rw [f]; norm_num,s,t,lo,hi,by linarith,by linarith,by linarith,
+    by linarith,?_,by norm_num,by norm_num,?_⟩
+  · exact fun h => by linarith [show weights ⬝ᵥ Y - width 2.776 Y ≤ 0 from h.1]
+  · intro c hp
+    rw [← t,hc,sq_lt_sq₀ hp (div_nonneg (by norm_num) ps.le),lt_div_iff₀ ps]
+    simp only [interval,hc,width,Set.mem_Icc]
+    have := mul_nonneg hp ps.le
+    constructor
+    · intro h
+      by_contra! hh
+      exact h ⟨by linarith,by linarith⟩
+    · intro h hh
+      linarith [hh.1]

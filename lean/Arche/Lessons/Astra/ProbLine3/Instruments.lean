@@ -182,3 +182,56 @@ lemma mean [Nonempty ι] (v : ι → ℝ) (hv : ∀ i, 0 < v i) :
     simp only [div_eq_mul_inv] at hn ⊢
     linarith
 
+theorem certificate (v : ι → ℝ) (hv : ∀ i, 0 < v i) (μ : Measure Ω) [IsProbabilityMeasure μ] :
+    (let d : Fin 2 → ℝ := ![1,4]
+     risk d ![1,0] = 1 ∧ risk d ![1/2,1/2] = 5/4 ∧
+     weights d = ![4/5,1/5] ∧ risk d (weights d) = 4/5 ∧ (4/5:ℝ) < 1 ∧ (1:ℝ) < 5/4) ∧
+    (∀ Y : ι → Ω → ℝ, (∀ i, MemLp (Y i) 2 μ) → (∀ i, Var[Y i; μ] = v i) →
+      (∀ i j, i ≠ j → cov[Y i,Y j; μ] = 0) → ∀ a,
+      μ[estimate Y a] = a ⬝ᵥ (fun i => μ[Y i]) ∧ Var[estimate Y a; μ] = risk v a) ∧
+    (Nonempty ι →
+      (∑ i, weights v i) = 1 ∧ risk v (weights v) = 1/total v ∧
+      (∀ c : ι → ℝ, ∑ i, c i = 1 → risk v (weights v) ≤ risk v c) ∧
+      ∀ y : ι → ℝ, weights v ⬝ᵥ y = (∑ i, y i / v i) / total v ∧
+        ∀ b : ℝ, cost v (fun i => y i - weights v ⬝ᵥ y) ≤ cost v (fun i => y i - b)) ∧
+    ∀ X : Matrix ι κ ℝ, LinearIndependent ℝ X.col → ∀ l : κ → ℝ,
+      ∃ a : ι → ℝ, (∀ β, a ⬝ᵥ (X *ᵥ β) = l ⬝ᵥ β) ∧
+        (∀ c : ι → ℝ, (∀ β, c ⬝ᵥ (X *ᵥ β) = l ⬝ᵥ β) →
+          risk v a ≤ risk v c ∧ (risk v a = risk v c → c = a)) ∧
+        ∀ y : ι → ℝ, ∃ b : κ → ℝ, l ⬝ᵥ b = a ⬝ᵥ y ∧
+          ∀ t, cost v (y-X *ᵥ b) ≤ cost v (y-X *ᵥ t) ∧
+            (cost v (y-X *ᵥ b) = cost v (y-X *ᵥ t) → t = b) := by
+  refine ⟨?_, moments v hv, fun _ => mean v hv, ?_⟩
+  · norm_num [weights,total,risk,Fin.sum_univ_two, funext_iff, Fin.forall_fin_two]
+  intro X hx l
+  obtain ⟨a,ha,hc,hy⟩ := blue v hv X hx l
+  refine ⟨a,ha,?_,?_⟩
+  · intro c h
+    have p (i : ι) (_ : i ∈ univ) := mul_nonneg (sq_nonneg ((c-a) i)) (hv i).le
+    rw [hc c h]
+    refine ⟨le_add_of_nonneg_right (sum_nonneg p), fun he => ?_⟩
+    have z : risk v (c-a) = 0 := by linarith
+    apply sub_eq_zero.mp
+    funext i
+    exact sq_eq_zero_iff.mp ((mul_eq_zero.mp
+      ((sum_eq_zero_iff_of_nonneg p).mp z i (mem_univ i))).resolve_right (hv i).ne')
+  · intro y
+    obtain ⟨b,hb,h⟩ := hy y
+    refine ⟨b,hb,fun t => ?_⟩
+    have p (i : ι) (_ : i ∈ univ) :=
+      mul_nonneg (one_div_pos.mpr (hv i)).le (sq_nonneg ((X *ᵥ (b-t)) i))
+    rw [h t]
+    refine ⟨le_add_of_nonneg_right (sum_nonneg p), fun he => ?_⟩
+    have z : cost v (X *ᵥ (b-t)) = 0 := by linarith
+    symm
+    apply sub_eq_zero.mp
+    apply mulVec_injective_iff.mpr hx
+    rw [mulVec_zero]
+    funext i
+    exact sq_eq_zero_iff.mp ((mul_eq_zero.mp
+      ((sum_eq_zero_iff_of_nonneg p).mp z i (mem_univ i))).resolve_left
+      (one_div_pos.mpr (hv i)).ne')
+
+end
+end Arche.Lessons.Astra.ProbLine3.Instruments
+

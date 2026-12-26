@@ -27,10 +27,10 @@ piles:
       -1\right)$ and $(1, 1, -1)$. Add the squares: $4 \cdot \frac{1}{16}$, then $1 + 1$, then $3 \cdot \frac19 + 1$, then
       $1 + 1 + 1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.variances_of_sums
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Lengths.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Lengths.variances_of_sums
+      scope: "Computes all four variances on an arbitrary probability space using the actual weighted sums of observations with common positive variance and zero pairwise covariances. Arbitrary means are allowed."
   - id: dev.prob.line.gauss-markov.two-stones/which-are-uncorrelated
     marks: {purpose: uncorrelated-as-right-angle, capability: recognise, about: [prob.line.model], needs: [], world: results,
       load: 2, belief: Two sums made from the same results must be correlated.}
@@ -57,10 +57,10 @@ piles:
       to every list with the sum $0$, and $\left(\frac23, -\frac13, -\frac13\right)$ is one. Last, $1 \cdot 1 - 1 \cdot
       1 + 0 \cdot (-2) = 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.which_are_uncorrelated
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Lengths.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Lengths.which_are_uncorrelated
+      scope: "Verifies all four covariances as zero or nonzero on arbitrary probability spaces with equal positive variances and zero pairwise covariances. The input lists give the stated combinations in coordinates."
 - name: shortest
   title: Drop the perpendicular
   show: 3
@@ -75,7 +75,7 @@ piles:
     question: Two unknown numbers $\beta_1$ and $\beta_2$ are measured. The results are $Y_1 = \beta_1 + \varepsilon_1$,
       $Y_2 = \beta_1 + \beta_2 + \varepsilon_2$ and $Y_3 = \beta_2 + \varepsilon_3$. The errors have the mean $0$ and the
       same variance $\sigma^2 > 0$, and any two are uncorrelated. Which weights $a_1, a_2, a_3$ make $a_1Y_1 + a_2Y_2 +
-      a_3Y_3$ the estimate of $\beta_1$ with the least variance, among all that have the mean $\beta_1$ whatever $\beta_1$
+      a_3Y_3$ the estimate of $\beta_1$ with the least variance, among all such sums with fixed weights that have the mean $\beta_1$ whatever $\beta_1$
       and $\beta_2$ are?
     rows:
     - $a_1$
@@ -89,10 +89,10 @@ piles:
       - 2s + 3s^2$ is least for $s = \frac13$. The list $\frac13(2, 1, -1)$ is $\frac13$ times $2 \cdot (1, 1, 0) - (0,
       1, 1)$, so it lies in the space of the columns. The variance is $\frac23\sigma^2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.find_the_shortest_list
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Shortest.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Shortest.find_the_shortest_list
+      scope: "Among fixed linear weights unbiased for all parameter pairs proves the two constraints, exact variance polynomial, variance at the proposed weights and strict increase elsewhere."
   - id: dev.prob.line.gauss-markov.two-stones/shorter-than-the-shadow
     marks: {purpose: find-shortest-weights, capability: explain, about: [prob.line.gauss-markov], needs: [], world: any
         matrix, load: 2, belief: There may be several shortest lists.}
@@ -103,10 +103,10 @@ piles:
     explanation: The difference $h = a' - a$ satisfies $X^{\mathsf T}h = 0$, so it is perpendicular to all columns, and
       so to $a$. By Pythagoras $\|a'\|^2 = \|a\|^2 + \|h\|^2$, and $h \ne 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.shorter_than_the_shadow
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Plans.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Plans.shorter_than_the_shadow
+      scope: "Proves the transpose-kernel, orthogonality and Pythagorean statements and strict increase of squared Euclidean length for every distinct competitor of any finite real matrix."
   - id: dev.prob.line.gauss-markov.two-stones/one-more-result
     marks: {purpose: compare-plans, capability: explain, about: [prob.line.gauss-markov], needs: [], world: any plan, load: 2,
       belief: More data always make every estimate better.}
@@ -128,10 +128,10 @@ piles:
       $\beta_2$ again. The mean of the estimate must be $\beta_1$ for all $\beta_2$, and the new column for $\beta_2$ brings
       nothing about $\beta_1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.one_more_result
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Plans.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Plans.one_more_result
+      scope: "Uses the stated model formula v times squared length and the transpose criterion for unbiasedness. Establishes attainment and nonincrease for arbitrary estimable targets, with equality when repeating only the second measurement of an identity design."
 - name: places
   title: Before anything is measured
   show: 2
@@ -159,10 +159,10 @@ piles:
     explanation: It is $\frac1S$, where $S$ is the sum of the squared distances of the places from their average. The sums
       are $1 + 0 + 1$, again $1 + 0 + 1$, then $4 \cdot 1$, and for the average $1$ in the last row $1 + 1 + 1 + 9 = 12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.variance_of_a_slope
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Places.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Places.variance_of_a_slope
+      scope: "Exhibits actual least-squares weights for all four designs and proves all four slope variances with covariance σ²I on any probability space, even without centering errors."
   - id: dev.prob.line.gauss-markov.two-stones/variance-above-a-place
     marks: {purpose: variance-of-height, capability: apply, about: [prob.line.eg-line], needs: [], world: lines, load: 2,
       belief: A fitted line is equally sure everywhere.}
@@ -183,10 +183,10 @@ piles:
     explanation: The average of the places is $0$ and $S = 4 + 1 + 0 + 1 + 4 = 10$. Above $x$ the variance is $\left(\frac15
       + \frac{x^2}{10}\right)\sigma^2$. At $4$, outside the places, the height of the line is less sure than a single measurement.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.variance_above_a_place
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Places.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Places.variance_above_a_place
+      scope: "Checks the least-squares line and proves the fitted height variance at every real place and in particular at all four requested positions, even without centering errors."
 - name: best
   title: Best among which?
   show: 2
@@ -220,10 +220,10 @@ piles:
       and has the variance $0$. For three errors spread evenly over an interval, the middle between the smallest and the
       largest result has a smaller variance than the average.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.what_follows
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Best.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Best.what_follows
+      scope: "Proves both linear unbiased comparisons, identifies the weights for every least squares fit, and exhibits the zero-weight competitor. For a better nonlinear unbiased estimator uses the midrange of three independent fair signs shifted by the mean in place of continuous uniform errors. The companion unbiased proves the transpose criterion."
   - id: dev.prob.line.gauss-markov.two-stones/a-little-wrong
     marks: {purpose: price-of-unbiased, capability: apply, about: [prob.statistics.model], needs: [], world: one result,
       load: 2, belief: A biased estimate is worse.}
@@ -245,7 +245,7 @@ piles:
       For $Y$ it is $1$. So the first is smaller exactly for $m^2 < 19$. This does not contradict the theorem of Gauss and
       Markov, since $\frac{9}{10}Y$ is biased if $m \ne 0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/TwoStones.lean
-      declaration: Arche.Drills.Items.TwoStones.a_little_wrong
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineGaussMarkovTwoStones2/Bias.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineGaussMarkovTwoStones2.Bias.a_little_wrong
+      scope: "For arbitrary observations with the given mean and unit variance proves both mean square errors, the strict comparison exactly for m² below 19 and bias away from zero."

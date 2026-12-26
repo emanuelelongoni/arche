@@ -1,0 +1,59 @@
+id: top.circle.finite-order.proof
+kind: proof
+cluster: top-circle
+status: draft
+title: Take the average of all names
+gist: One step only moves the terms of the average round by one place, and the shifts add up to the angle.
+body: |-
+  *The argument*
+
+  *Step 1.* There is an integer $p$ with $F^q(x)=x+p$ for all $x$. As $f^q$ is the identity, $F^q(x)-x$ is an integer for every $x$. It depends continuously on $x$, so it is constant.
+
+  *Step 2.* The function
+  $$h(x)=\frac1q\sum_{k=0}^{q-1}\Bigl(F^k(x)-\frac{kp}q\Bigr)$$
+  is a homeomorphism of $\mathbb R$ with $h(x+1)=h(x)+1$. Each $F^k$ is continuous and strictly increasing with $F^k(x+1)=F^k(x)+1$. These properties pass to the average. By the last one $h$ takes arbitrarily large and arbitrarily small values, so it takes all values. So $h$ gives a homeomorphism $\varphi$ of the circle.
+
+  *Step 3.* We have $h(F(x))=h(x)+\frac pq$. In $h(F(x))$ the terms are $F^{k+1}(x)-\frac{kp}q=\bigl(F^{k+1}(x)-\frac{(k+1)p}q\bigr)+\frac pq$ with $0\le k<q$. The brackets are the terms of $h(x)$ with the numbers $1,\ldots,q$. The one with the number $q$ is $F^q(x)-p=x$ by Step 1, and this is the term with the number $0$. So the sum of the brackets is $q\,h(x)$. $\blacksquare$
+
+  *Remarks*
+
+  The same average is used for a finite group that acts linearly, to find an inner product that all its elements respect.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.circle.finite-order
+requires:
+- atom: top.dynamics.rotation-number
+  capability: read
+  reason: The words for lifts.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is an integer $p$ with $F^q(x)=x+p$ for all $x$.
+  title: One integer for all points
+- id: s2
+  output: The function $h(x)=\frac1q\sum_{k=0}^{q-1}\Bigl(F^k(x)-\frac{kp}q\Bigr)$.
+  title: The average is a new name
+  after:
+  - s1
+- id: s3
+  output: We have $h(F(x))=h(x)+\frac pq$.
+  title: One step adds the angle
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f^q$ is the identity
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/TopCircle1/FiniteOrder.lean
+  declaration: Arche.Lessons.Astra.TopCircle1.FiniteOrder.finite_order
+  scope: For a continuous strictly increasing degree-one lift and any positive q with f^q the identity, the q-th
+    iterate translates by an integer p and the specified shifted average induces a conjugacy to rotation by p/q.
+    Uses a telescoping sum.

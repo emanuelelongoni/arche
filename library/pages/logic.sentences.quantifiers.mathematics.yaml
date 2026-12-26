@@ -57,8 +57,20 @@
     path: lean/Arche/Drills/Claims/EveryAndSome.lean
     declaration: Arche.Drills.Claims.EveryAndSome.changes
     scope: 'For all sets X and Y and every relation: quantifiers of the same kind can be exchanged and speak of all pairs,
-      or of some pair; the case of empty Y; the case of X and Y both empty. The last row of the table, on a key that may
-      depend on only a part of what was named, is not covered.'
+      or of some pair; the case of empty Y; the case of X and Y both empty. The last row of the table is
+      the claim `two-keys`.'
+- id: two-keys
+  place: the table of changes, last row
+  claim: There are sets and a relation W(y, z, x, w) such that ∀y ∃x ∀z ∃w W and ∀z ∃w ∀y ∃x W are both true, but no maps
+    g and h satisfy W(y, z, g(y), h(z)) for all y and z.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/PagesFieldsAndRemainders/Quantifiers.lean
+    declaration: Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers.separateChoices
+    scope: For y and z from three elements and x and w from two, with W saying that x = w exactly when y = z. The theorem
+      covers the two orders in which each key comes directly after its door. The other orders are not part of it. Where a
+      key comes before its own door the sentence can be false although g and h exist, and where both doors come first it
+      follows from one of the two.
 - id: deny
   place: How to say no
   claim: The laws of denial for ∀ and ∃, for ∀y ∃x, and for and and or. A real sequence is not bounded exactly when for

@@ -6,6 +6,16 @@ import Arche.Lessons.Next.N7Chains.Powers
 import Arche.Lessons.Next.N7Chains.Sorting
 import Arche.Lessons.Next.N7Chains.Sperner
 import Arche.Lessons.Next.N7Chains.Weights
+import Arche.Lessons.Next.N7Colours.Coins
+import Arche.Lessons.Next.N7Colours.Crowding
+import Arche.Lessons.Next.N7Colours.Dice
+import Arche.Lessons.Next.N7Colours.Free
+import Arche.Lessons.Next.N7Colours.Order
+import Arche.Lessons.Next.N7Colours.Puzzle
+import Arche.Lessons.Next.N7Colours.Regions
+import Arche.Lessons.Next.N7Colours.Rounds
+import Arche.Lessons.Next.N7Colours.Streets
+import Arche.Lessons.Next.N7Colours.Tickets
 import Arche.Lessons.Next.N7Degrees.Chvatal
 import Arche.Lessons.Next.N7Degrees.Exchange
 import Arche.Lessons.Next.N7Degrees.Fifty

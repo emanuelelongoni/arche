@@ -29,10 +29,10 @@ piles:
       they have the size $7$ and the power $37$ per cent. The set of $1$ and $2$ has the power $15$, and $3$ alone has $25$.
       The result $4$ costs $40$, which is too much.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenInAThousand.lean
-      declaration: Arche.Drills.Items.SevenInAThousand.best_region
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand2/Tests.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand2.Tests.best_region
+      scope: "All ratios and options, with the unique optimum among randomized tests."
   - id: dev.prob.evidence.p-value.seven-in-a-thousand/size-and-power
     marks: {purpose: size-and-power, capability: apply, about: [prob.statistics.neyman-pearson], needs: [], world: three
         tosses, load: 2, belief: A test with a small size has a small power as well.}
@@ -52,10 +52,10 @@ piles:
       all results. So by the theorem no other test with a size of at most $\frac18$ has more power, and the last answer
       is the same as the second.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenInAThousand.lean
-      declaration: Arche.Drills.Items.SevenInAThousand.size_and_power
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand2/Tests.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand2.Tests.size_and_power
+      scope: "Product coin probabilities, largest likelihood ratio and maximal power for randomized tests."
 - name: promises
   title: What was promised?
   show: 4
@@ -68,7 +68,7 @@ piles:
       world: one p-value, load: 2, belief: The p-value is the chance that the hypothesis is true.}
     form: choice
     many: true
-    question: A test was planned in advance, and it has the p-value $0.03$. Which sentences follow?
+    question: A test was planned in advance, and its hypothesis fixes the law completely. The exact p-value is $0.03$. Which sentences follow?
     options:
     - The hypothesis is true with the chance $0.03$.
     - If the hypothesis is true, a result at least as extreme as this one has the chance $0.03$.
@@ -88,16 +88,15 @@ piles:
       need the share of the true hypotheses and the power. A repetition gives a new random result, and nothing here says
       how likely it is to be similar. With many data a very small effect can have the p-value $0.03$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenInAThousand.lean
-      declaration: Arche.Drills.Items.SevenInAThousand.sentences_about_a_p_value
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand2/Evidence.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand2.Evidence.sentences
+      scope: "For the exact tail definition in the reading. Binary examples check posterior, repetition, zero effect, and failure of the key under the broader super-uniform definition."
   - id: dev.prob.evidence.p-value.seven-in-a-thousand/same-tosses-two-plans
     marks: {purpose: p-value-depends-on-plan, capability: apply, about: [prob.evidence.p-value, x.prob.evidence.two-plans],
       needs: [], world: 'nine heads, three tails', load: 3, belief: The p-value depends only on the data.}
     form: numbers
-    question: Somebody reports nine heads and three tails, and the last toss was tails. The hypothesis is that the coin
-      is fair, and many heads count against it. Calculate the p-value for each plan.
+    question: Somebody reports nine heads and three tails, and the last toss was tails. The hypothesis is that the coin is fair and the tosses are independent, and many heads count against it. Calculate the p-value for each plan.
     rows:
     - The plan was to toss twelve times.
     - The plan was to toss until the third tail.
@@ -109,10 +108,10 @@ piles:
       tails: $\frac{1 + 11 + 55}{2048}$. The first number is about $0.073$ and the second about $0.033$. The tosses were
       the same. What might have happened was different.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenInAThousand.lean
-      declaration: Arche.Drills.Items.SevenInAThousand.same_tosses_two_plans
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand2/Plans.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand2.Plans.same_tosses_two_plans
+      scope: "Uniform independent toss prefixes, equivalence for stopping at the third tail and both exact probabilities."
   - id: dev.prob.evidence.p-value.seven-in-a-thousand/share-of-true-ones
     marks: {purpose: false-alarms, capability: apply, about: [prob.evidence.false-p-value], needs: [], world: a thousand
         questions, load: 2, belief: Of the rejected hypotheses only the share given by the size is true.}
@@ -129,16 +128,16 @@ piles:
       chosen at random and rejected, it is true with the chance $\frac{900 \cdot \frac{1}{10}}{900 \cdot \frac{1}{10} +
       100 \cdot \frac{9}{10}} = \frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenInAThousand.lean
-      declaration: Arche.Drills.Items.SevenInAThousand.share_of_true_ones
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand2/Evidence.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand2.Evidence.share
+      scope: "Linearity on a finite joint rejection space, expected counts and conditional probability for a uniform draw."
   - id: dev.prob.evidence.p-value.seven-in-a-thousand/watch-the-fortune
     marks: {purpose: use-a-fair-bet, capability: apply, about: [prob.evidence.looking], needs: [], world: a bet on a coin,
       load: 3, belief: Looking after every observation always spoils the evidence.}
     form: choice
     many: true
-    question: 'By the hypothesis $p_0$ a coin is fair. You bet with the rival $p_1$, for which heads has the chance $\frac34$:
+    question: 'The tosses of a coin are independent, and by the hypothesis $p_0$ the coin is fair. You bet with the rival $p_1$, for which heads has the chance $\frac34$:
       the fortune $R_n$ starts with $1$ and is multiplied by $\frac{p_1}{p_0}$ after each toss. You may stop when you like.
       Which statements are true?'
     options:
@@ -159,7 +158,7 @@ piles:
       for a fair coin, and this bound does not ask when one looks. It holds for every rival, also for a wrong one. And a
       small fortune can mean that the rival was badly chosen.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/SevenInAThousand.lean
-      declaration: Arche.Drills.Items.SevenInAThousand.watch_the_fortune
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbEvidencePValueSevenInAThousand2/Fortune.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbEvidencePValueSevenInAThousand2.Fortune.watch_the_fortune
+      scope: "Independent Bernoulli products for every rival, infinite horizon bound, both run values and positive chance of prolonged losses for an unfair coin."

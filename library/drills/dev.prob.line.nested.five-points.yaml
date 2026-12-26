@@ -5,7 +5,7 @@ piles:
   show: 2
   place: before "Old data and new data"
   note: '*Four numbers.* A comparison of two models needs both sums of squares and both dimensions. Do not forget to divide:
-    a larger model gains something in any case.'
+    a larger model never does worse on the old data, even if it is useless.'
   items:
   - id: dev.prob.line.nested.five-points/quotient-of-models
     marks: {purpose: compare-models, capability: apply, about: [prob.line.nested], needs: [], world: sums of squares, load: 2,
@@ -25,10 +25,10 @@ piles:
       - 4 = 6$ dimensions: $6 : 2 = 3$. In the third case the averages are $1$ and $3$, and the average of all is $2$. The
       gain is $6 \cdot 1^2 = 6$ for one dimension, and the rest is $2 + 2 = 4$ for $6 - 2 = 4$ dimensions: $6 : 1 = 6$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FivePoints.lean
-      declaration: Arche.Drills.Items.FivePoints.quotient_of_models
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints2/Models.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints2.Models.quotients
+      scope: "Computes all three F ratios from the residual sums and dimensions. Also calculates the three averages and completes both residual squares for the six observations in exact rational arithmetic."
   - id: dev.prob.line.nested.five-points/what-a-gain-shows
     marks: {purpose: read-a-gain, capability: explain, about: [prob.line.nested], needs: [], world: one more column, load: 2,
       belief: A smaller sum of squares shows that the new term belongs to the model.}
@@ -55,10 +55,10 @@ piles:
       The larger model leaves $20 - 6 = 14$ dimensions, so it estimates $\sigma^2$ by $\frac{48}{14} \approx 3.4$, and a
       gain of $2$ is less than what a useless column gains on average, by this estimate.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FivePoints.lean
-      declaration: Arche.Drills.Items.FivePoints.what_a_gain_shows
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints2/Gain.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints2.Gain.what_a_gain_shows
+      scope: "All four choices, including a 40-outcome centered noise law with covariance (5/2)I and an outcome giving 50 to 48 with zero signal. Also proves its mean gain, and Extra.expected gives the general second moment along a fixed added unit direction perpendicular to the truth."
 - name: predict
   title: Which model predicts better?
   show: 3
@@ -86,10 +86,10 @@ piles:
       case the model goes through all the old results, and each new one differs from the old one by two errors, with the
       variance $4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FivePoints.lean
-      declaration: Arche.Drills.Items.FivePoints.cost_of_terms
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints2/Cost.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints2.Cost.certificate
+      scope: "Computes the expected summed squared prediction errors for arbitrary orthogonal projections of ranks 2, 4 and 10 containing the truth. Proves exact interpolation and variance four of each new residual at rank ten. Mutual uncorrelatedness within the new sample is unnecessary."
   - id: dev.prob.line.nested.five-points/leave-out-a-true-term
     marks: {purpose: drop-a-small-term, capability: apply, about: [prob.line.new-data, prob.line.false-more-terms], needs: [],
       world: horizontal or sloping, load: 2, belief: A term that is really there always improves the predictions.}
@@ -113,10 +113,10 @@ piles:
     explanation: 'The horizontal line misses the truth by $d^2S$ and has one dimension: $d^2S + (n + 1)\sigma^2$. The sloping
       one has the mean $(n + 2)\sigma^2$. The first is smaller exactly if $d^2S < \sigma^2$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FivePoints.lean
-      declaration: Arche.Drills.Items.FivePoints.leave_out_a_true_term
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints2/Leave.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints2.Leave.leave_out_a_true_term
+      scope: "For every nonconstant design and nonzero slope, proves both fits minimize the residual sums, computes their actual prediction risks and proves the strict comparison in both directions. The options lemma separates the other tests. No mutual uncorrelatedness among fresh errors is needed."
   - id: dev.prob.line.nested.five-points/repair-the-sum
     marks: {purpose: repair-old-error, capability: apply, about: [prob.line.new-data], needs: [], world: three models, load: 1,
       belief: The model with the smallest sum of squares is the best one.}
@@ -136,7 +136,7 @@ piles:
     answer: 1
     explanation: The repaired sums are $30 + 6 = 36$, $25 + 9 = 34$ and $21 + 18 = 39$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/FivePoints.lean
-      declaration: Arche.Drills.Items.FivePoints.repair_the_sum
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevProbLineNestedFivePoints2/Models.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevProbLineNestedFivePoints2.Models.repair
+      scope: "Evaluates the three repaired sums at the known variance and proves both strict inequalities selecting dimension three."

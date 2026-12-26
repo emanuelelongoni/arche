@@ -144,7 +144,7 @@ private lemma split (a : ℝ) :
     simpa [term] using h
   convert HasSum.of_nat_of_neg (f := term a) h h' using 1
   simp [term]
-  <;> ring
+  ring
 
 -- The quadratic coefficient of u coth u, using sinh u / u → 1.
 private lemma expansion :

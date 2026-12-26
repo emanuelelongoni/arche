@@ -58,9 +58,9 @@ A *dilatation* of an affine plane is a bijection of its points that sends every 
 
 In the usual plane the dilatations are the shifts and [the homotheties](/read/dev.geo.affine.thales.without-a-ruler) with a ratio $\neq 0$. In any affine plane a dilatation is rigid: *if one knows it at two different points, one knows it everywhere*. For if $P$ and $Q$ go to $P'$ and $Q'$, then a third point $R$ goes to the parallel to $PR$ through $P'$, and to the parallel to $QR$ through $Q'$. If $R$ is not on the line $PQ$, these two have one common point. And from there one reaches the points of $PQ$, too.
 
-For a shift even one point is enough. All points [move along parallel lines][^traces], and the class of these lines is the *direction* of the shift. So a shift and the way back have the same direction. If we know where $P$ goes, the parallelogram gives the image of every point outside the line on which $P$ moves. For a point on this line we begin elsewhere, as we did for $B$.
+For a shift even one point is enough. If one point stays where it is, the shift is the identity. Otherwise every point moves, and all of them [move along parallel lines][^traces]. The class of these lines is the *direction* of the shift. So a shift and the way back have the same direction. If we know where $P$ goes, the parallelogram gives the image of every point outside the line on which $P$ moves. For a point on this line we begin elsewhere, as we did for $B$.
 
-[^traces]: Join a point $P$ to its image $P'$. This line goes to the parallel through $P'$, and that is the line itself. If two of these lines met in one point, this point would not move.
+[^traces]: Join a point $P$ to its image $P' \neq P$. This line goes to the parallel through $P'$, and that is the line itself. If two of these lines met in one point, this point would not move.
 
 Now do two shifts one after the other, $\tau$ in one direction and $\rho$ in another. From $P$, one first comes to $\tau(P)$ and then goes on along the direction of $\rho$. But $\rho$ also sends the line through $P$ and $\tau(P)$ to the parallel through $\rho(P)$. So one arrives at the corner opposite to $P$ in the parallelogram with the sides from $P$ to $\tau(P)$ and to $\rho(P)$. In the other order one arrives at the same corner. *Shifts in different directions [may be exchanged][^elsewhere].* If there are shifts in more than one direction, then [all may][^same]. From now on we write $\tau + \rho$ for doing one after the other, and $0$ for the identity.
 
@@ -102,7 +102,7 @@ Let the theorem of Desargues hold in an affine plane, and let $T$ be its group o
 
 $$(\alpha + \beta)(\tau) = \alpha(\tau) + \beta(\tau) , \qquad (\alpha\beta)(\tau) = \alpha(\beta(\tau)) .$$
 
-They form a division ring $K$. If $\tau \neq 0$ and $\rho$ have the same direction, or $\rho = 0$, there is exactly one number $\alpha$ with $\alpha(\tau) = \rho$.
+They form a division ring $K$. Let $\tau \neq 0$. If $\rho$ is $0$ or has the same direction as $\tau$, there is exactly one number $\alpha$ with $\alpha(\tau) = \rho$.
 :::
 
 A [division ring][^ring] obeys all the usual rules, with division, except perhaps $\alpha\beta = \beta\alpha$. The number $1$ is the map that leaves every shift as it is. And $1 + 1$ sends $\tau$ to $\tau + \tau$.

@@ -129,7 +129,7 @@ lemma larger (x y : Q) (hx : orderOf x = 4) (hy : y ∉ zpowers x) : closure {x,
   apply H.eq_top_of_card_eq
   rw [size]
   rw [h] at gt ⊢
-  interval_cases k <;> norm_num at gt ⊢
+  interval_cases k <;> norm_num at gt <;> norm_num
 
 lemma presentation :
     OrderAndForms 2 ∧ ∃ e : Pres (dic 2) ≃* Q, e (gen (dic 2) 0) = iA ∧ e (gen (dic 2) 1) = iB := by

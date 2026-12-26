@@ -127,7 +127,8 @@ lemma count : Nat.card (Subgroup Q) = 6 := by
   have cz := zcard
   rw [Nat.card_eq_fintype_card,← Finset.card_univ,univ]
   repeat rw [Finset.card_insert_of_notMem]
-  all_goals simp only [Finset.card_singleton,Finset.mem_insert,Finset.mem_singleton] <;> grind
+  all_goals simp only [Finset.card_singleton,Finset.mem_insert,Finset.mem_singleton]
+  all_goals grind
 
 lemma four_le (H : Subgroup Q) (h : Nat.card H = 4) : Z < H ∧ H < ⊤ := by
   have ne : H ≠ ⊥ := fun e => by rw [e,card_bot] at h; contradiction
@@ -168,9 +169,82 @@ theorem list_by_order :
     (∀ H K : Subgroup Q, Nat.card H = 4 → Nat.card K = 4 → H ≠ K →
       ¬ H ≤ K ∧ ¬ K ≤ H ∧ H ⊓ K = Z ∧ H ⊔ K = ⊤) := by
   refine ⟨count,classify,only_two,zset,zmem,?_,?_,four_le,meet_join⟩
-  · exact bot_lt_iff_ne_bot.mpr (one_lt_card_iff_ne_bot.mp (by rw [zcard];decide))
+  · exact bot_lt_iff_ne_bot.mpr ((one_lt_card_iff_ne_bot Z).mp (by rw [zcard];decide))
   · intro x hx
     have ho : orderOf x = 4 := by rcases hx with rfl | rfl | rfl; exact oa; exact ob; exact oc
     exact ⟨(Nat.card_zpowers x).trans ho,fourset ho⟩
+
+def Hamiltonian : Prop := (∀ H : Subgroup Q, H.Normal) ∧ ¬ IsMulCommutative Q ∧
+  (∀ g x : Q, g*x*g⁻¹ = x ∨ g*x*g⁻¹ = x⁻¹)
+
+lemma nonabelian : ¬ IsMulCommutative Q := by
+  intro h
+  exact (by decide : A * B ≠ B * A) (isMulCommutative_iff.mp h A B)
+
+lemma zcentral : z ∈ center Q := by
+  apply Subgroup.mem_center_iff.mpr
+  rintro (i | i) <;> change Fin 4 at i <;> fin_cases i <;> decide
+
+lemma normal_by_size (H : Subgroup Q) : H.Normal := by
+  have h4 (K : Subgroup Q) (h : Nat.card K = 4) : K.Normal := by
+    apply normal_of_index_eq_two
+    have e := K.index_mul_card
+    rw [size,h] at e
+    omega
+  rcases classify H with rfl | rfl | rfl | rfl | rfl | rfl
+  · infer_instance
+  · exact normal_of_le_center (zpowers_le.mpr zcentral)
+  · exact h4 _ ((Nat.card_zpowers A).trans oa)
+  · exact h4 _ ((Nat.card_zpowers B).trans ob)
+  · exact h4 _ ((Nat.card_zpowers C).trans oc)
+  · infer_instance
+
+theorem index_two_or_central : Hamiltonian := by
+  refine ⟨normal_by_size,nonabelian,?_⟩
+  intro g x
+  have mem := (normal_by_size (zpowers x)).conj_mem x (mem_zpowers x) g
+  have ho : orderOf x = orderOf (g*x*g⁻¹) :=
+    SemiconjBy.orderOf_eq g (show g*x = g*x*g⁻¹*g by group)
+  by_cases hx : x = 1
+  · simp [hx]
+  by_cases hz : x = z
+  · subst x
+    exact Or.inl ((only_two _).mp (ho.symm.trans oz))
+  have ox := (four hx hz).1
+  rw [ox] at ho
+  rcases (fourset ox _).mp mem with e | e | e | e
+  · rw [e,orderOf_one] at ho
+    contradiction
+  · rw [e,oz] at ho
+    contradiction
+  · exact Or.inl e
+  · exact Or.inr e
+
+/-- Only the multiplication table and the square of a noncentral element are needed. -/
+lemma commute_or_anti (g x : Q) : g*x = x*g ∨ g*x = z*x*g := by
+  rcases g with i | i <;> rcases x with j | j <;> change Fin 4 at i j <;>
+    fin_cases i <;> fin_cases j <;> decide
+
+lemma conjugates (g x : Q) : g*x*g⁻¹ = x ∨ g*x*g⁻¹ = x⁻¹ := by
+  by_cases hx : x = 1
+  · simp [hx]
+  by_cases hz : x = z
+  · subst x
+    rw [Subgroup.mem_center_iff.mp zcentral g,mul_inv_cancel_right]
+    exact Or.inl rfl
+  rcases commute_or_anti g x with h | h
+  · exact Or.inl (by rw [h,mul_inv_cancel_right])
+  · right
+    rw [h,mul_inv_cancel_right,eq_inv_iff_mul_eq_one,mul_assoc,← pow_two,(four hx hz).2]
+    decide
+
+theorem element_or_inverse : Hamiltonian := by
+  refine ⟨?_,nonabelian,conjugates⟩
+  intro H
+  constructor
+  intro x hx g
+  rcases conjugates g x with h | h
+  · rw [h]; exact hx
+  · rw [h]; exact H.inv_mem hx
 
 end Arche.Lessons.Astra.ZooQuaternionGroup1.Lattice

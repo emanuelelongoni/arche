@@ -4,11 +4,11 @@ import Arche.Lessons.Next.N1Circle.FiveHalf
 namespace Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Double
 
 open Arche.Minus19
-open Arche.Lessons.Next.N1Circle (FiveHalf)
+open Arche.Lessons.Next.N1Circle
 open Complex
 noncomputable section
 
-def theta : ℂ := (1 + I * (Real.sqrt 19 : ℝ))/2
+def theta : ℂ := (1 + (Real.sqrt 19 : ℂ) * I)/2
 
 /-- Use the row spacing √19/2 as the vertical unit. -/
 def row (z : ℂ) : ℝ := z.im * 2 / Real.sqrt 19
@@ -74,7 +74,7 @@ theorem m5 :
     IsPrincipalIdealRing R ∧ (2 : FiveHalf.R) ∣ FiveHalf.el 1 1 ^ 2 := by
   refine ⟨fun a b ha nd => ?_, near, principal, contrast⟩
   obtain ⟨x,y,hpos,hlt⟩ := descend ha nd
-  exact ⟨x,y,fun h => hpos.ne' (nz.mpr h),hlt⟩
+  exact ⟨x,y,fun h => hpos.ne' ((nz _).mpr h),hlt⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevRingEuclidNineteenPrincipalDoubleTheQuotient1.Double

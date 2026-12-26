@@ -68,7 +68,7 @@ How to read the columns is explained in [README.md](README.md).
 | Commutative algebra: localisation, Noetherian rings, integral extensions | MSc | O-B2.2; P3 Commutative Algebra | 75 | local, noetherian, spectrum | integral, nullstellensatz | 7 of 26 | in part |  |
 | Dimension, completion, depth, regular rings | MSc | P3 Commutative Algebra; M-18.705 | 30 | – | dimension-ring, completion, depth | 0 of 12 | outline |  |
 | Noncommutative rings, semisimple algebras | MSc | O-C2.5; P3 Topics in Non-commutative Algebra | 31 | – | semisimple, radical, weyl, ore, brauer | 0 of 11 | outline |  |
-| Exact sequences, resolutions, Ext and Tor | MSc | O-C2.2 | 35 | sequences, exact | extensions-modules, resolutions | 5 of 16 | in part |  |
+| Exact sequences, resolutions, Ext and Tor | MSc | O-C2.2 | 35 | sequences, exact, extensions-modules | resolutions | 5 of 20 | in part |  |
 | Derived categories, spectral sequences | MSc | O-C2.2; M-18.906 | 6 | – | complexes, spectral-sequences | 0 of 4 | outline |  |
 | Hochschild homology and cohomology | MSc | P3 Topics in Non-commutative Algebra | 0 | – | deform-product | 0 of 1 | outline without atoms | everything |
 | Lie algebras, root systems, highest weights | MSc | O-B2.3; P3 Lie Algebras | 35 | – | bracket, lie-solvable, sl2, lie-classification, weights | 0 of 11 | outline |  |
@@ -217,7 +217,7 @@ How to read the columns is explained in [README.md](README.md).
 | Schemes, coherent sheaves, their cohomology | MSc | O-C2.6; P3 Algebraic Geometry; M-18.725, 18.726 | 23 | sheaves | schemes, coherent | 5 of 12 | in part | projective schemes, coherent sheaves, separated and proper maps, cohomology of projective space |
 | Algebraic surfaces, intersection theory, toric varieties | MSc | P3 Algebraic Geometry II; P3 Intersection Theory | 4 | – | curves-on-surface | 0 of 2 | outline | intersection on surfaces, Chow groups, toric varieties |
 | Étale cohomology, arithmetic geometry | MSc | M-18.782, 18.787 | 11 | – | points-and-holes | 0 of 1 | outline | everything after the local theory of étale maps |
-| Convex geometry and polytopes | MSc | M-18.218 | 29 | helly | polytopes, lattice-points, high-dim, isoperimetric | 0 of 19 | in part |  |
+| Convex geometry and polytopes | MSc | M-18.218 | 29 | helly, polytopes | lattice-points, high-dim, isoperimetric | 0 of 22 | in part |  |
 
 ## Combinatorics and graphs
 

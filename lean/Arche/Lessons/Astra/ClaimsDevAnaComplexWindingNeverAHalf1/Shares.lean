@@ -51,7 +51,8 @@ lemma lifting : ∃ n : ℤ, turns f = w*n ∧
     rw [proj]
     congr 1
     unfold w g
-    apply Complex.ext <;> simp [r,Complex.div_im,Complex.div_re] <;> field_simp <;> ring
+    apply Complex.ext <;> simp [r,Complex.div_im,Complex.div_re]
+    field_simp
   intro t
   have e : G (t+1) = G t + turns f := by
     have a := pu.intervalIntegral_add_eq t 0
@@ -75,6 +76,7 @@ lemma series {n : ℤ} (wind : turns f = w*n) :
     simpa using iteratedDeriv_periodic hp 1 x
   let F₁ := circle (deriv f) hc pd
   have d : D F₀ F₁ := fun x => (h.differentiable one_ne_zero x).hasDerivAt
+  have eqc : a F₀ = coeff f := funext (a_circle h.continuous hp)
   constructor
   · have e := Wirtinger.parseval F₀
     have h1 : ∀ t, ‖F₀ t‖ = 1 := by
@@ -83,7 +85,8 @@ lemma series {n : ℤ} (wind : turns f = w*n) :
       exact hu x
     unfold Wirtinger.energy at e
     simp only [h1,one_pow] at e
-    simpa [μ,F₀,a_circle] using e
+    rw [eqc] at e
+    simpa [μ] using e
   have e := Isoperimetric.cross F₀ F₁
   have integ : (∫ t, F₁ t * conj (F₀ t) ∂μ) = w*n := by
     rw [← wind, turns]
@@ -97,17 +100,17 @@ lemma series {n : ℤ} (wind : turns f = w*n) :
     convert e using 1
     ext1 k
     rw [parts d, mul_assoc (w*k), Complex.mul_conj',Complex.ofReal_pow,mul_assoc]
-    simp only [F₀,a_circle]
+    rw [eqc]
   have u := e'.mul_left w⁻¹
   simp only [inv_mul_cancel_left₀ wn] at u
-  simpa using Complex.hasSum_re u
+  simpa [← Complex.ofReal_pow] using Complex.hasSum_re u
 
 def model (t : ℝ) := Complex.exp (w * (Real.sin (2*π*t) : ℂ))
 
 lemma smooth_model : ContDiff ℝ 1 model ∧ Function.Periodic model 1 ∧ ∀ x, ‖model x‖ = 1 := by
-  refine ⟨by unfold model; fun_prop, fun x => ?_,fun x => ?_⟩
+  refine ⟨by unfold model; change ContDiff ℝ 1 (fun t : ℝ => Complex.exp (w * Complex.ofRealCLM (Real.sin (2*π*t)))); fun_prop, fun x => ?_,fun x => ?_⟩
   · simp [model,mul_add,Real.sin_add_two_pi]
-  simp [model,Complex.norm_exp,w]
+  simp [model,Complex.norm_exp,w,-Complex.ofReal_sin]
 
 lemma growth (M C : ℝ) : ∃ t : ℝ, 0 ≤ t ∧ C * Real.exp (M*t) <
     Real.exp (π * (Real.exp t - Real.exp (-t))) := by
@@ -125,9 +128,59 @@ lemma growth (M C : ℝ) : ∃ t : ℝ, 0 ≤ t ∧ C * Real.exp (M*t) <
   nlinarith [mul_le_mul_of_nonneg_right Real.pi_gt_three.le u,
     mul_le_mul_of_nonneg_right ht2 ht, le_abs_self C, abs_nonneg C]
 
-#check HasSum.tsum_eq
-#check tsum_eq_sum
-#check Complex.sin
-#check Finset.sum_le_sum
-#check Real.exp_le_one_iff
-#check Complex.exp_ofReal_mul_I
+open Complex
+
+lemma infinitely_many : (Function.support (coeff model)).Infinite := by
+  intro hfin
+  let S := hfin.toFinset
+  obtain ⟨h,hp,_⟩ := smooth_model
+  let F₀ := circle model h.continuous hp
+  have eqc : a F₀ = coeff model := funext (a_circle h.continuous hp)
+  have fs : Summable (fun i => ‖a F₀ i‖) := by
+    rw [eqc]
+    exact summable_of_ne_finset_zero (s := S) fun i hi => by
+      have : coeff model i = 0 := by simpa [S,Function.mem_support] using hi
+      rw [this,norm_zero]
+  let g := fun z : ℂ => ∑ k ∈ S, coeff model k * Complex.exp (w * k * z)
+  let v := fun z : ℂ => Complex.exp (w * Complex.sin (2 * π * z))
+  have onR (x : ℝ) : g x = v x := by
+    have e := (hasSum_apply (Smooth.uniform F₀ fs) (x : T)).tsum_eq
+    rw [eqc, tsum_eq_sum (s := S) (fun i hi => by
+      have hz : coeff model i = 0 := by simpa [S,Function.mem_support] using hi
+      simp [hz])] at e
+    simpa only [g, v, F₀, smul_apply, smul_eq_mul, circle_coe, e_coe, model,
+      Arche.Lessons.Next.CxWaves.Shift.wave, w, ofReal_sin, ofReal_mul, ofReal_ofNat] using e
+  have everywhere : g = v := by
+    have ht : Tendsto ofReal (𝓝[≠] (0:ℝ)) (𝓝[≠] (0:ℂ)) := by
+      simpa using (continuous_ofReal.continuousWithinAt (x := (0:ℝ)) (s := {0}ᶜ)).tendsto_nhdsWithin
+        (t := {(0:ℂ)}ᶜ) (fun x hx => by simpa using hx)
+    have dg : Differentiable ℂ g := by unfold g; fun_prop
+    have dv : Differentiable ℂ v := by unfold v; fun_prop
+    apply (dg.differentiableOn.analyticOnNhd isOpen_univ).eq_of_frequently_eq
+      (dv.differentiableOn.analyticOnNhd isOpen_univ) (z₀ := 0)
+    intro hn
+    obtain ⟨t,ht⟩ := (ht.eventually hn).exists
+    exact ht (onR t)
+  let M := ∑ k ∈ S, |(k:ℝ)|
+  let C := ∑ k ∈ S, ‖coeff model k‖
+  obtain ⟨t,ht,hgt⟩ := growth M C
+  let z : ℂ := t/w
+  have wz : w*z = t := mul_div_cancel₀ _ wn
+  have small : ‖g z‖ ≤ C * Real.exp (M*t) := by
+    unfold C g
+    rw [Finset.sum_mul]
+    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)
+    have le : (i:ℝ) ≤ M := (le_abs_self _).trans
+      (Finset.single_le_sum (f := fun k : ℤ => |(k:ℝ)|) (fun _ _ => abs_nonneg _) hi)
+    rw [norm_mul,norm_exp,mul_right_comm,wz,Complex.mul_re]
+    simp only [ofReal_re,ofReal_im,intCast_re,intCast_im,zero_mul,sub_zero]
+    rw [mul_comm t]
+    gcongr
+  have big : ‖v z‖ = Real.exp (π * (Real.exp t - Real.exp (-t))) := by
+    have e : 2 * (π:ℂ) * z * I = t := by rw [mul_right_comm];exact wz
+    unfold v
+    rw [norm_exp,Complex.sin, neg_mul, e]
+    simp [w,Complex.div_re,Complex.div_im,← Complex.ofReal_exp]
+    ring_nf
+  rw [everywhere,big] at small
+  exact hgt.not_ge small

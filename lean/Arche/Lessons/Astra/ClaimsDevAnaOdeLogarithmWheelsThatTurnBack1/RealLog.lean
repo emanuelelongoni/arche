@@ -79,10 +79,37 @@ lemma splitLog (a b : ℝ) (J : M) (h : J*J = 1) (p : 0 < a+b) (q : 0 < a-b) :
     fun_prop
   refine ⟨splitMap J h z,?_⟩
   erw [← NormedSpace.map_exp _ con]
-  change ((exp z).1 + (exp z).2)/2 • (1:M) + ((exp z).1-(exp z).2)/2 • J = _
+  change (((exp z).1 + (exp z).2)/2) • (1:M) + (((exp z).1-(exp z).2)/2) • J = _
   rw [Prod.fst_exp,Prod.snd_exp,← Real.exp_eq_exp_ℝ]
   dsimp [z]
   rw [Real.exp_log p,Real.exp_log q]
   module
+
+lemma jordan (a : ℝ) (N : M) (h : N*N = 0) (ha : 0 < a) :
+    ∃ B : M, exp B = a • (1:M) + N := by
+  let L := a⁻¹ • N
+  have sqL : L^2 = 0 := by simp [L,sq,smul_mul_assoc,mul_smul_comm,h]
+  have eL : exp L = 1+L := by
+    rw [exp_eq_tsum ℝ]
+    rw [tsum_eq_sum (s := Finset.range 2)]
+    · simp [Finset.sum_range_succ]
+    · intro i hi
+      have ge : 2 ≤ i := by simpa using hi
+      rw [pow_eq_zero_of_le ge sqL,smul_zero]
+  let S := algebraMap ℝ M (Real.log a)
+  have eS : exp S = a • (1:M) := by
+    unfold S
+    erw [← algebraMap_exp_comm,← Real.exp_eq_exp_ℝ,Real.exp_log ha,Algebra.algebraMap_eq_smul_one]
+  refine ⟨S+L,?_⟩
+  rw [Matrix.exp_add_of_commute _ _ (Algebra.commutes _ _),eL,eS,mul_add,mul_one,
+    smul_mul_assoc,one_mul,smul_inv_smul₀ ha.ne']
+
+lemma delta (A : M) (a : ℝ) (ha : a = (A 0 0 + A 1 1)/2) :
+    (A-a • (1:M))*(A-a • (1:M)) = (a^2-A.det) • (1:M) := by
+  subst a
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,det_fin_two] <;> ring
+
+def noNeg (A : M) := ∀ r : ℝ, 0 < r → (A + r • (1:M)).det ≠ 0
 
 end Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1.RealLog

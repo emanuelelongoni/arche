@@ -68,7 +68,7 @@ readings:
     question: Which sequences can be written by walking through a finite graph?
     role: spine
     answer: >-
-      For each word $w$ that occurs take the set of all words that can follow it. The sequences come from a finite graph exactly if there are only finitely many different sets of this kind. These subshifts are exactly the images of the shifts of finite type under codes, and some of them are not of finite type themselves.
+      Take a subshift of doubly infinite sequences, and for each word $w$ that occurs in it the set of all words that can follow $w$. The subshift comes from a finite graph exactly if there are only finitely many different sets of this kind. These subshifts are exactly the images of the shifts of finite type under codes, and some of them are not of finite type themselves.
     opening: >-
       In a doubly infinite sequence of zeros and ones the number of zeros between any two successive ones shall be even. One inspector sees a window of a thousand letters, moves it along the sequence and remembers nothing. Another one begins at a one, reads letter after letter to the right and may remember a single bit. Which of them finds every violation of the rule to the right of this one?
     able:
@@ -120,10 +120,10 @@ readings:
     answer: >-
       Yes. Replace each letter by a fixed word, again and again. If the letters mix, each letter has a frequency and each word comes back after a bounded time, although the sequence need not be periodic. Filling the empty places of a sequence step by step along arithmetic progressions gives sequences in which every word comes back too.
     opening: >-
-      Begin with $0$. Write after it the same word with $0$ and $1$ exchanged, and do this again with what you have: $0$, $01$, $0110$, $01101001$, and so on. In the endless sequence that arises, look for a word that stands three times in a row. How far do you have to go?
+      Begin with $0$. Write after it the same word with $0$ and $1$ exchanged, and do this again with what you have: $0$, $01$, $0110$, $01101001$, and so on. In the endless sequence that arises, look for a nonempty word that stands three times in a row. How far do you have to go?
     able:
       - find a sequence that a power of a substitution fixes, and the frequencies of its letters if the letters mix
-      - prove that the sequence of the opening contains no word three times in a row
+      - prove that the sequence of the opening contains no nonempty word three times in a row
       - show that a sequence is not periodic because a frequency is irrational
       - construct a sequence by filling gaps and compute a frequency in it
     needs:
@@ -134,9 +134,9 @@ readings:
       proofs: [top.symbolic.substitution.proof, top.symbolic.thue-morse.proof]
     leads:
       first-orbits/one-orbit-everywhere: Every orbit in the closed set that belongs to such a sequence is dense in it. For doubling some orbits are dense and others are cycles.
-      ergodic/which-averages-along-orbit-converge: For the substitutions of this page whose letters mix the frequencies exist for every orbit and uniformly, and for regular Toeplitz sequences too. Other Toeplitz sequences have no frequencies. In general one has to leave out some orbits.
+      ergodic/which-averages-along-orbit-converge: For the substitutions of this page whose letters mix the frequencies exist for every orbit and uniformly, and for regular Toeplitz sequences too. Some Toeplitz sequences have no frequencies. In general one has to leave out some orbits.
     note: >-
-      The wrong turn is that a sequence without a period must be irregular. Do the sequence of Thue and Morse first, in both descriptions, by exchange and by the number of ones in the binary representation. Then show the substitution behind it, $0\mapsto01$, $1\mapsto10$. The matrix that counts letters turns a question on an endless sequence into one on the powers of a small matrix. A substitution need not fix a sequence itself: $0\mapsto10$, $1\mapsto01$ exchanges the first letters, and only its square fixes one. The substitution of Thue and Morse fixes two, one for each first letter. Of Toeplitz sequences show the one with
+      The wrong turn is that a sequence without a period must be irregular. Do the sequence of Thue and Morse first, in both descriptions, by exchange and by the number of ones in the binary representation. Then show the substitution behind it, $0\mapsto01$, $1\mapsto10$. The matrix that counts letters turns a question on an endless sequence into one on the powers of a small matrix. A substitution need not fix a sequence itself: $0\mapsto10$, $1\mapsto01$ exchanges the first letters, and its square is the first power that fixes one. The substitution of Thue and Morse fixes two, one for each first letter. Of Toeplitz sequences show the one with
       $0\mapsto01$, $1\mapsto00$ and its construction by gaps, and quote the general statement. The theorem on substitutions does not promise that there is no period, and part (c) of x.top.symbols.rabbits warns of this. Close with this problem.
 
   - id: when-two-shifts-same
@@ -148,7 +148,7 @@ readings:
       The first graph has a single point and two loops. The second one has two points, and from each point one arrow goes to each of the two, itself included. A walk in the first graph is a sequence of two letters. What is a walk in the second one? Can you translate the walks of one graph into those of the other, so that nothing is lost and each step can be translated by looking at a few neighbouring steps?
     able:
       - count periodic sequences with the trace of a power of a matrix
-      - compute the entropy of an edge shift from an eigenvector
+      - compute the entropy of an edge shift from an eigenvector with positive entries
       - build a conjugacy from a factorisation of a matrix
       - show that two shifts are different by counting periodic sequences
     needs:
@@ -162,4 +162,4 @@ readings:
     leads:
       hyperbolic-dyn/why-chaos-survive-small-changes: For some smooth maps a well chosen division into parts turns the motion into walks in a graph.
     note: >-
-      The wrong turn is that two shifts are the same if they have the same entropy. The third matrix of x.top.symbolic.three-matrices has the entropy of the other two and one fixed sequence fewer. The heart of the construction is one walk that is read in two ways, as $\ldots(r_0s_0)(r_1s_1)\ldots$ and as $\ldots(s_0r_1)(s_1r_2)\ldots$ For the graphs of the opening take $R=\begin{pmatrix}1&1\end{pmatrix}$ and $S=\begin{pmatrix}1\\1\end{pmatrix}$. These two graphs have $2^n$ and $2^{n+1}$ walks of length $n$, and only the rate is the same. Show that the rate is kept: a code with a window of $r$ letters to each side gives $|L_n(Y)|\le|L_{n+2r}(X)|$. For counting words by walks each point needs an arrow that comes in and one that goes out. The empty shift has no entropy, so leave it aside. Traces and entropy only separate. They do not prove equality, and this must be said. An example are the matrices $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$: all traces are $2$ and the entropy is $0$, but the first shift has two members and the second one has infinitely many. The answer says that no general method is known. This was so in December 2026, so check again before you write, and quote Williams and the example of Kim and Roush as the atom does. Close with x.top.symbolic.three-matrices.
+      The wrong turn is that two shifts are the same if they have the same entropy. The third matrix of x.top.symbolic.three-matrices has the entropy of the other two and one fixed sequence fewer. The heart of the construction is one walk that is read in two ways, as $\ldots(r_0s_0)(r_1s_1)\ldots$ and as $\ldots(s_0r_1)(s_1r_2)\ldots$ For the graphs of the opening take $R=\begin{pmatrix}1&1\end{pmatrix}$ and $S=\begin{pmatrix}1\\1\end{pmatrix}$. These two graphs have $2^n$ and $2^{n+1}$ walks of length $n$, and only the rate is the same. Show that the rate is kept. If a code from $X$ with a window of $r$ letters to each side reaches all of $Y$, every word of $Y$ comes from a window in $X$, so $|L_n(Y)|\le|L_{n+2r}(X)|$. Take the rates, and for a conjugacy use the inverse too. The words are exactly the walks if each point has an arrow that comes in and one that goes out. The empty shift has no entropy, so leave it aside. Traces and entropy only separate. They do not prove equality, and this must be said. An example are the matrices $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$: all traces are $2$ and the entropy is $0$, but the first shift has two members and the second one has infinitely many. The answer says that no general method is known. This was so in December 2026, so check again before you write, and quote Williams and the example of Kim and Roush as the atom does. Close with x.top.symbolic.three-matrices.

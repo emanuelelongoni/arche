@@ -53,7 +53,7 @@ theorem fields :
     norm_num
   have hz : (2 : ZMod 5) ^ 2 = -1 := by decide
   have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
-  refine ⟨quartic.2.1, (criterion ℝ).mpr (.inr ⟨_, hr⟩), ?_,
+  refine ⟨quartic.{0}.2.1, (criterion ℝ).mpr (.inr ⟨_, hr⟩), ?_,
     (criterion (ZMod 5)).mpr (.inl ⟨2, hz⟩), coordinates, criterion, hr, hz⟩
   apply (criterion _).mpr
   exact .inl ⟨AdjoinSimple.gen ℚ Complex.I, Subtype.ext Complex.I_sq⟩

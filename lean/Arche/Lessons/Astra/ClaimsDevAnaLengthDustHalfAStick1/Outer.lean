@@ -1,0 +1,19 @@
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+namespace Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer
+
+open MeasureTheory Set
+open scoped ENNReal
+
+/-- Volume on arbitrary sets of reals is Lebesgue outer length. -/
+theorem countable_and_union (S : Set ℝ) (hS : S.Countable) (A : ℕ → Set ℝ) :
+    volume S = 0 ∧ volume (⋃ n, A n) ≤ ∑' n, volume (A n) := by
+  refine ⟨?_,measure_iUnion_le A⟩
+  let := hS.to_subtype
+  have eq : S = ⋃ x : S, ({x.val} : Set ℝ) := by ext; simp
+  exact nonpos_iff_eq_zero.mp (calc
+    volume S = volume (⋃ x : S, ({x.val} : Set ℝ)) := congrArg volume eq
+    _ ≤ ∑' x : S, volume ({x.val} : Set ℝ) := measure_iUnion_le _
+    _ = 0 := by simp)
+
+end Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer

@@ -1,0 +1,33 @@
+id: fld.power.longest-sequence
+kind: statement
+cluster: fld-power
+status: draft
+title: The longest sequence with a short rule
+gist: A linear rule over q elements that looks n places back can run through all q to the n minus 1 possible windows,
+  and its sequences are the powers of one element seen through a linear function.
+body: |-
+  Let $F$ be a field with $q$ elements, $n\ge1$, and $c_0,\ldots,c_{n-1}\in F$ with $c_0\ne0$. Consider the sequences $u_0,u_1,u_2,\ldots$ in $F$ with
+  $$u_{k+n}=c_{n-1}u_{k+n-1}+\cdots+c_1u_{k+1}+c_0u_k\qquad(k\ge0).$$
+
+  (a) Each of these sequences repeats from its beginning: there is an $r$ with $1\le r\le q^n-1$ such that $u_{k+r}=u_k$ for all $k\ge0$.
+
+  Suppose now that $f=X^n-c_{n-1}X^{n-1}-\cdots-c_1X-c_0$ is irreducible. Let $K=F[X]/(f)$, and let $a$ be the class of $X$.
+
+  (b) These sequences are exactly those of the form $u_k=\lambda(a^k)$ with a linear map $\lambda:K\to F$, and $\lambda$ is determined by the sequence.
+
+  (c) If the sequence is not zero everywhere, its least period is the order of $a$ in the group $K^\times$.
+
+  (d) If $a$ generates $K^\times$ and the sequence is not zero everywhere, then among the windows $(u_k,u_{k+1},\ldots,u_{k+n-1})$ with $0\le k<q^n-1$ each $n$-tuple from $F$ other than $(0,\ldots,0)$ occurs exactly once.
+
+  For every $q$ and $n$ there is a rule as in (d). The minimal polynomial over $F$ of a generator of the group of a field with $q^n$ elements that contains $F$ gives one.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.quotient
+  capability: read
+  reason: The field of remainders.
+- atom: comb.genfun.recurrence
+  capability: read
+  reason: Linear recurrences.

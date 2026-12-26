@@ -1,0 +1,26 @@
+id: nt.irrational.log-two
+kind: statement
+cluster: nt-irrational
+status: draft
+title: Good fractions for the logarithm of two
+gist: The integral of a polynomial divided by one plus x is a small combination of one and the logarithm of two
+  whose denominator is known.
+body: |-
+  For $n\ge0$ let $d_n$ be the least common multiple of $1,2,\ldots,n$, with $d_0=1$, let
+  $$P_n(x)=\frac1{n!}\frac{d^n}{dx^n}\bigl(x^n(1-x)^n\bigr)=\sum_{k=0}^n(-1)^k\binom nk\binom{n+k}kx^k\quad\text{and}\quad a_n=\sum_{k=0}^n\binom nk\binom{n+k}k.$$
+
+  (a) There is a rational number $b_n$ with $\displaystyle\int_0^1\frac{P_n(x)}{1+x}\,dx=a_n\ln2-b_n$, and $d_nb_n$ is an integer.
+
+  (b) $0<a_n\ln2-b_n<(3-2\sqrt2)^n$, and $3-2\sqrt2<0.172$.
+
+  (c) The integers $A_n=d_na_n$ and $B_n=d_nb_n$ satisfy $A_n\ln2-B_n>0$ and $A_n\ln2-B_n\to0$. This proves again that $\ln2$ is irrational.
+
+  For $n=1$ and $n=2$ the combinations are $3\ln2-2$ and $13\ln2-9$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: nt.approx.zeta-three-integrals
+  reason: There the same polynomials give small combinations of one and the sum of the reciprocal cubes.

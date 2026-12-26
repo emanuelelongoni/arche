@@ -1,0 +1,24 @@
+id: fld.power.false-products-enough
+kind: refuted-claim
+cluster: fld-power
+status: draft
+title: Do the solutions of one power equation always form a field?
+gist: The solutions of x to the m equal to x are closed under products and inverses, and one may expect that they
+  are closed under sums.
+body: |-
+  Let $K$ be a field and $m\ge2$. The elements $x\in K$ with $x^m=x$ form a subfield of $K$.
+
+  *Why it is tempting*
+
+  If $x^m=x$ and $y^m=y$, then $(xy)^m=xy$. The elements $0$ and $1$ are solutions, and with $x\ne0$ also $x^{-1}$. For $K$ of characteristic $p$ and $m=p^n$ the claim is true, as in the proof of [[fld.power.one-field]].
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.one-field
+  capability: read
+  reason: For a power of the characteristic the solutions form a field.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

@@ -693,21 +693,10 @@ inverse-galois/which-groups-come-easily:
   riemann-surfaces/what-counting-branch-points-give: fld.parameter.complex-groups uses geo.riemann-surfaces.monodromy, and 1 more
   separable/when-one-element-enough-generate: fld.inverse-galois.symmetric uses fld.finite.quoted-primitive, and 2 more
   symmetric-extension/when-many-enough: fld.inverse-galois.noether uses fld.galois.equivalent, and 1 more
-finite-fields/why-there-one-field-for:
-  adjoin/how-degrees-multiply: fld.finite.prime-base uses fld.tower.count
-  first-rings/what-characteristic: ring.multiple.field-size uses ring.characteristic.divisibility
-  first-rings/what-finite-ring-know-by: ring.multiple.field-size uses ring.residues.prime-field
-  order-of-element/divides: fld.finite.quoted-power-identity uses grp.foundations.order-divides-group-order
-finite-fields/which-contains-which:
-  finite-fields/why-there-one-field-for: fld.finite.fixed-field uses fld.finite.quoted-cardinality, and 1 more
-finite-fields/what-orbits-frobenius-count:
-  arithmetic-functions/what-mobius-undo: nt.functions.irreducible-count uses nt.functions.mobius
-  polynomials/why-unique-factorisation-pass-polynomials: nt.functions.irreducible-count uses ring.content.inheritance
-  symmetric-extension/when-many-enough: fld.frobenius.finite uses fld.galois.equivalent
 infinite-galois/why-topology-needed:
   infinite-galois/what-all-automorphisms-algebraic-closure: fld.frobenius.cube uses fld.frobenius.towers, and 2 more
 infinite-galois/what-all-automorphisms-algebraic-closure:
-  finite-fields/which-contains-which: fld.finite.capture uses fld.finite.inclusion, and 6 more
+  finite-fields/which-contains-which: fld.finite.capture uses fld.finite.inclusion, and 8 more
 infinite-galois/what-profinite-group:
   compact/why-products-compact-spaces-compact: fld.infinite-galois.profinite-groups uses top.compact.tychonoff
   duality-ab/how-many-characters-has-finite: fld.infinite-galois.duality uses grp.abelian.character-extension
@@ -1046,20 +1035,17 @@ dimension-top/where-space-dimension-n-fit:
   compact/what-compactness-mean-for-distance: top.dimension.embedding uses top.compact.countable-product
   functions-enough/how-local-functions-added-up: geo.manifolds.whitney uses geo.manifolds.partition
   manifolds/what-true-almost-every-value: geo.manifolds.whitney uses geo.manifolds.sard
-loops-first/how-one-measure-angle-along:
-  compact/how-local-facts-become-finite: top.loops.lifting uses top.compact.heine-cantor
-loops-first/what-can-turning-number-prove:
-  loops-first/how-one-measure-angle-along: top.loops.borsuk-ulam uses top.loops.degree-homotopy, and 2 more
 van-kampen/what-group-union:
   homs/isomorphism: top.loops.free uses grp.homs.hom-preserves-structure, and 1 more
-  loops-first/how-one-measure-angle-along: top.loops.drum.maps uses top.loops.winding, and 2 more
+  loops-first/how-one-measure-angle-along: top.loops.drum.maps uses top.loops.winding, and 1 more
+  loops-first/why-loops-form-group: top.surfaces.van-kampen uses top.gear.winding
 van-kampen/what-if-overlap-two-pieces:
   homs/isomorphism: top.loops.prediction uses grp.homs.hom-preserves-structure
   loops-first/how-one-measure-angle-along: top.loops.turn uses top.loops.winding
   van-kampen/what-group-union: top.loops.prediction uses top.loops.chart, and 1 more
 coverings/how-coverings-match-subgroups:
   coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 4 more
-  loops-first/how-one-measure-angle-along: top.gear.motion uses top.gear.winding, and 1 more
+  loops-first/why-loops-form-group: top.gear.motion uses top.gear.winding, and 1 more
 coverings/where-coverings-come-from:
   coverings/how-coverings-match-subgroups: top.surfaces.coverings uses top.coverings.classification
   coverings/what-can-lifted: top.coverings.free-quotient uses top.coverings.homotopy-lifting
@@ -1615,6 +1601,7 @@ oscillation/what-remains-when-everything-else:
   limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated, and 1 more
   riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian, and 3 more
 oscillation/how-large-coefficients-large-power:
+  irrational/what-about-e-pi: comb.partitions.growth uses ana.series.basel
   limit-integral/what-three-theorems: ana.asymptotics.involutions uses ana.measure.dominated, and 1 more
   riemann-integral/what-can-calculated: ana.asymptotics.involutions uses ana.integral.gaussian
 oscillation/can-transform-be-restricted:
@@ -1818,15 +1805,6 @@ continued/when-repeat:
   division/why-one-factorisation: nt.approx.pell uses nt.approx.root-n, and 1 more
 continued/what-continued-fraction-e:
   continued/what-continued-fraction-give: nt.continued-fractions.e uses nt.continued-fractions.every-sequence
-irrational/why-root-integer-or-irrational:
-  division/why-one-factorisation: nt.approx.rational-root uses nt.primes.prime-divisor
-irrational/what-did-lindemann-weierstrass-prove:
-  galois/why-nothing-lost-either-direction: nt.transc.lindemann-weierstrass uses fld.galois.correspondence
-  integral/what-integral-element: nt.transc.lindemann-weierstrass uses ring.comm.integral-closure
-irrational/why-zeta3-irrational:
-  limit-integral/may-one-integrate-either-order: nt.approx.zeta-three-integrals uses ana.measure.fubini
-  limit-integral/what-three-theorems: nt.approx.zeta-three-integrals uses ana.measure.monotone
-  pnt/how-analysis-return-counting: nt.approx.zeta-three uses nt.analytic.prime-number-theorem
 spread/how-evenness-tested:
   continuity/what-closed-interval-give: ana.fourier.weyl uses ana.cont.uniform
   fourier-series/why-coefficients-determine-function: ana.fourier.weyl uses ana.fourier.fejer
@@ -1990,9 +1968,8 @@ modular-forms/which-forms-multiplicative:
   pnt/what-zeta-function-know: nt.modforms.eigenforms uses nt.analytic.zeta
   several/what-commuting-operators-share: nt.modforms.eigenforms uses lin.spectral.commuting
 partitions-q/how-fast-partitions-grow-which:
+  irrational/what-about-e-pi: comb.partitions.growth uses ana.series.basel, and 1 more
   partitions-q/how-product-turned-into-sum: nt.q-series.congruences uses comb.partitions.pentagonal
-generating/how-series-inverted:
-  graphs-first/how-many-skeletons: comb.graphs.cayley uses comb.graphs.matrix-tree
 partitions/what-q-add-binomial-coefficient:
   gl/how-many-invertible-matrices-there: grp.linear.counting-subspaces uses grp.linear.count-independent-tuples
 tableaux/what-schur-polynomial:
@@ -2009,11 +1986,6 @@ closed-forms/how-machine-prove-identity:
   series/which-tests-decide: comb.hypergeometric.wz uses ana.series.telescoping
 closed-forms/which-classical-sums:
   counting-means/what-counting-twice-gives: comb.hypergeometric.franel uses comb.count.vandermonde, and 1 more
-matching-c/how-matching-found-by-algebra:
-  algebra-counts/when-polynomial-have-nonzero-value: comb.matchings.tutte-matrix uses comb.algebraic.few-zeros
-matching-c/when-nobody-tempted-leave:
-  inequalities/what-best-value-linear-function: comb.cooperation.assignment uses geo.convex.duality
-  positive-matrices/when-chain-settle: comb.cooperation.assignment uses geo.convex.birkhoff
 network/how-many-smallest-cuts-there:
   graph-means/what-holds-together: comb.flows.gomory-hu uses comb.graphs.tree
 network/when-flow-cheapest:
@@ -2066,15 +2038,6 @@ games/what-invariant-forbid:
 together-c/what-makes-honesty-pay:
   averages-settle/what-variance-promise: comb.cooperation.jury uses prob.finite.markov-chebyshev
   limit-integral/may-one-integrate-either-order: comb.cooperation.revenue uses ana.measure.fubini
-averages-settle/what-variance-promise:
-  independence/why-may-expectations-always-added: prob.finite.markov-chebyshev uses prob.finite.expectation
-  inequalities-ana/how-product-sums-bounded: prob.finite.second-moment uses ana.ineq.cauchy-schwarz
-  measure/what-length-for-complicated-set: ana.measure.borel-cantelli uses ana.measure.continuity
-averages-settle/why-average-coins-converge:
-  averages-settle/what-variance-promise: prob.martingales.strong-law uses ana.measure.borel-cantelli
-  limit-integral/what-three-theorems: ana.measure.strong-law uses ana.measure.monotone
-averages-settle/which-events-far-future-certain:
-  measure/what-length-for-complicated-set: prob.limits.zero-one uses ana.measure.generator
 bell/what-convergence-laws-mean:
   limit-integral/what-three-theorems: prob.limits.levy uses ana.measure.dominated
 bell/how-many-proofs-has-central:
@@ -2130,7 +2093,7 @@ brownian/what-integral-along:
   limit-integral/may-one-integrate-either-order: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated, and 1 more
 jumps/what-independent-increments:
-  averages-settle/why-average-coins-converge: prob.processes.renewal uses prob.martingales.strong-law
+  averages-settle/when-averages-never-settle: prob.processes.renewal uses prob.martingales.strong-law
   exponential/how-linear-law-change-solved: prob.processes.markov uses ana.ode.exponential
   limit-integral/what-three-theorems: prob.processes.renewal uses ana.measure.fatou
 jumps/how-long-queue:
@@ -2260,21 +2223,6 @@ interval/what-period-three-imply:
   continuity/why-no-value-skipped: top.dynamics.period-three uses ana.cont.intermediate
 plane-flow/where-bounded-solution-end-up:
   cohomology/what-can-integrals-differential-forms: ana.plane-flows.inside uses ana.forms.winding, and 1 more
-return/why-almost-every-point-return:
-  chains/what-look-like-backwards: prob.chains.kac uses prob.chains.harmonic
-  limit-integral/how-close-almost-everywhere-everywhere: ana.measure.recurrence uses ana.measure.borel-cantelli
-  positive-matrices/when-chain-settle: prob.chains.kac uses lin.positive.stationary
-return/when-must-patterns-repeat:
-  compact/how-local-facts-become-finite: top.dynamics.multiple-recurrence uses top.compact.lebesgue-number
-  ergodic/which-averages-along-orbit-converge: ana.ergodic.squares uses ana.measure.mean-ergodic
-  ramsey/which-patterns-survive-every-colouring: comb.ramsey.van-der-waerden uses comb.ramsey.hales-jewett
-  return/why-almost-every-point-return: top.dynamics.multiple-recurrence uses top.dynamics.minimal
-return/what-furstenberg-s-idea-say:
-  compact/how-local-facts-become-finite: top.dynamics.multiple-recurrence uses top.compact.lebesgue-number
-  ergodic/which-averages-along-orbit-converge: ana.ergodic.squares uses ana.measure.mean-ergodic
-  return/when-must-patterns-repeat: ana.ergodic.squares uses ana.ergodic.van-der-corput
-  return/why-almost-every-point-return: top.dynamics.multiple-recurrence uses top.dynamics.minimal
-  turan/what-every-large-graph-look: nt.additive.roth uses comb.extremal.corners
 ergodic/which-digits-typical:
   approximations/name-for-every-number: ana.ergodic.gauss-map uses nt.approx.convergents
   averages-settle/why-average-coins-converge: prob.limits.normal-numbers uses ana.measure.strong-law
@@ -2315,44 +2263,12 @@ fractals/what-self-similarity-give:
   measure/what-length-for-complicated-set: ana.fractals.frostman uses ana.measure.generator
 lattices-flow/what-space-lattices:
   hyperbolic/what-angles-determine: geo.hyperbolic.modular uses geo.hyperbolic.area
-algorithms/how-one-sort:
-  independence/why-may-expectations-always-added: comb.algorithms.quicksort uses prob.finite.expectation
-algorithms/what-shortest-way:
-  network/why-largest-flow-smallest-cut: comb.flows.edmonds-karp uses comb.flows.max-flow
-hard/why-question-p-np-difficult:
-  hard/what-more-time-space-buy: logic.complexity.oracles uses logic.complexity.savitch
-hard/what-program-prove:
-  proofs-programs/what-term-compute: logic.lambda.normalisation uses logic.lambda.church-rosser
 lower/why-can-few-layers-not:
   dimension/how-two-subspaces-meet: logic.lower-bounds.cube uses lin.dimension.grassmann
 lower/what-almost-all-functions-need:
   lower/why-can-few-layers-not: logic.lower-bounds.sensitivity uses logic.lower-bounds.cube
-coins-help/how-can-one-test-with:
-  cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
-  division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler
-  first-rings/wrong-formula: nt.computation.aks-exponents uses ring.characteristic.additive-power
-  order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
-  polynomial-choices/when-do-values-decide: nt.computation.aks-counting uses ring.poly.root-bound
-coins-help/what-function-with-yes-no:
-  entropy/how-entropy-count: comb.boolean.influence uses prob.entropy.cube
-  independence/why-may-expectations-always-added: comb.boolean.noise uses prob.finite.expectation
-coins-help/which-coordinates-matter:
-  coins-help/what-function-with-yes-no: comb.boolean.bonami uses comb.boolean.expansion, and 3 more
-  inequalities-ana/how-product-sums-bounded: comb.boolean.bonami uses ana.ineq.cauchy-schwarz
-  inequalities-ana/what-convexity-give-for-nothing: comb.boolean.kkl uses ana.ineq.jensen
-  series/what-e: comb.boolean.junta uses ana.ineq.exponential-tangent, and 1 more
 nearly-best/when-simple-rule-come-close:
   independence/why-may-expectations-always-added: comb.probabilistic.alteration uses prob.finite.expectation, and 1 more
-share-secret/why-decryption-give-message-back:
-  direct/cyclic: nt.computation.rsa uses grp.products.crt
-  division/what-powers-do: nt.computation.rsa uses grp.cosets.fermat-euler
-  elimination/how-many-solutions: nt.computation.secret uses lin.systems.count
-  group-laws/brackets: grp.foundations.diffie-hellman-keys-agree uses grp.foundations.laws-of-exponents
-  polynomial-choices/when-do-values-decide: nt.computation.secret uses ring.interpolation.lagrange
-share-secret/how-large-prime-found-certified:
-  cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
-  division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
-  first-rings/wrong-formula: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
 convince/what-interactive-proof-add:
   polynomial-choices/when-do-values-decide: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/how-large-can-gap: logic.lower-bounds.equality uses nt.primes.bertrand

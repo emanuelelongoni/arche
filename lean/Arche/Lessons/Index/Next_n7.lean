@@ -3,6 +3,7 @@ import Arche.Lessons.Next.N7Chains.Dilworth
 import Arche.Lessons.Next.N7Chains.Generate
 import Arche.Lessons.Next.N7Chains.Joins
 import Arche.Lessons.Next.N7Chains.Powers
+import Arche.Lessons.Next.N7Chains.Sorting
 import Arche.Lessons.Next.N7Chains.Sperner
 import Arche.Lessons.Next.N7Chains.Weights
 import Arche.Lessons.Next.N7Moves.Differences

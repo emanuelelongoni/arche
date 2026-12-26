@@ -8,7 +8,7 @@ gist: Subtract the totals of the coatoms, add those of their meets two by two, a
 body: |-
   *The idea*
 
-  Everything that is not at the top lies below some coatom. So take the totals of the coatoms away, and repair what was taken away too often.
+  Everything that is not at the top is a coatom or lies below one. So take the totals of the coatoms away, and repair what was taken away too often.
 
   *The argument*
 
@@ -50,3 +50,10 @@ steps:
   title: From the bottom
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Sorting.lean
+  declaration: Arche.Lessons.Next.N7Chains.Sorting.sorting
+  scope: Both parts for every finite lattice, with the formula for g(1) of the first step as a separate part of
+    the statement. As in the prose, (b) comes from this formula, Möbius inversion and the function that is 1 at
+    x and 0 elsewhere, and (a) is (b) for the reversed order. That reversing the order preserves the numbers of
+    chains and the weights is imported from the file of the first proof, whose theorem is not used.

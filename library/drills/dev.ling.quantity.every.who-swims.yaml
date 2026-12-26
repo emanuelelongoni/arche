@@ -1,0 +1,173 @@
+owner: dev.ling.quantity.every.who-swims
+piles:
+- name: places
+  title: Where to look?
+  show: 2
+  place: after the pause on the region of other swimmers
+  note: '*Try to change the verdict.* To find out whether a region matters, leave everything else as it is, and put something
+    into this region or take something out of it. If you can ever change the answer in this way, it matters.'
+  items:
+  - id: dev.ling.quantity.every.who-swims/only-region
+    marks:
+      purpose: where-to-look
+      capability: apply
+      about:
+      - logic.quantifiers.between
+      needs: []
+      world: four regions
+      load: 2
+      belief: Every region that is mentioned matters.
+    form: choice
+    many: true
+    question: You want to know whether "no fish swims" is true. For which kinds of things does it matter how many there
+      are? Choose all.
+    options:
+    - fish that do not swim
+    - fish that swim
+    - swimmers that are not fish
+    - things that are neither
+    notes:
+    - If there are more of them, can the answer change?
+    - ''
+    - They swim, but are they an objection to the sentence?
+    - ''
+    answer:
+    - 1
+    explanation: The sentence is true exactly if there is no fish that swims. The other three kinds of things can be there
+      in any number, and the answer stays the same.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoSwims.lean
+      declaration: Arche.Drills.Items.WhoSwims.only_region
+      scope: To be written.
+  - id: dev.ling.quantity.every.who-swims/two-ponds
+    marks:
+      purpose: where-to-look
+      capability: apply
+      about:
+      - logic.quantifiers.between
+      needs: []
+      world: two ponds
+      load: 2
+      belief: A sentence about most fish depends on how many swimmers there are.
+    form: numbers
+    question: 'At a pond there are $7$ fish, and $4$ of them swim. Besides, $20$ ducks swim. Read "most fish swim" as: more
+      fish swim than do not swim, and "most swimmers are fish" in the same way.'
+    rows:
+    - How many ducks have to go away so that "most swimmers are fish" becomes true? Give the smallest number.
+    - How many of the swimming fish have to stop swimming, while they stay fish, so that "most fish swim" becomes false?
+      Give the smallest number.
+    answer:
+    - 17
+    - 1
+    explanation: 'Four swimmers are fish. For more than half of the swimmers to be fish there may be at most three others,
+      so $17$ of the $20$ ducks have to go. For "most fish swim" the ducks do not matter: now it is $4$ against $3$, and
+      with one fish less it is $3$ against $4$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoSwims.lean
+      declaration: Arche.Drills.Items.WhoSwims.two_ponds
+      scope: To be written.
+- name: test
+  title: Does it pass?
+  show: 3
+  place: after the theorem that two regions decide
+  note: '*Look for one situation.* To show that a word fails the test, a single situation is enough in which the two sentences
+    differ. To show that it passes, you need a reason that holds in all situations.'
+  items:
+  - id: dev.ling.quantity.every.who-swims/which-pass
+    marks:
+      purpose: is-it-conservative
+      capability: apply
+      about:
+      - logic.quantifiers.conservative
+      - logic.quantifiers.regions
+      needs: []
+      world: any finite set
+      load: 2
+      belief: Whatever compares numbers looks at both sets.
+    form: choice
+    many: true
+    question: A relation $Q$ between two subsets of a set $E$ is *conservative* if $Q(A,B)$ always has the same value as
+      $Q(A,A\cap B)$. Let $E$ be a finite set with at least two elements. Which of these relations are conservative? Choose
+      all.
+    options:
+    - Exactly two elements of $A$ lie in $B$.
+    - $A$ and $B$ have the same number of elements.
+    - At least half of the elements of $A$ lie in $B$.
+    - Everything in $E$ that does not lie in $A$ lies in $B$.
+    notes:
+    - ''
+    - What if $B$ has elements outside $A$?
+    - ''
+    - Take $A=\varnothing$ and $B=E$.
+    answer:
+    - 0
+    - 2
+    explanation: 'The first speaks about $A\cap B$ alone, and the third compares $A\cap B$ with $A$. Neither changes if
+      $B$ is replaced by $A\cap B$. For the second take two disjoint sets with one element each: they have the same number,
+      but $A$ and $A\cap B=\varnothing$ do not. The fourth is true for $A=\varnothing$ and $B=E$, and with $A\cap B=\varnothing$
+      in the place of $B$ it is false.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoSwims.lean
+      declaration: Arche.Drills.Items.WhoSwims.which_pass
+      scope: To be written.
+  - id: dev.ling.quantity.every.who-swims/same-verdict
+    marks:
+      purpose: inside-decides
+      capability: apply
+      about:
+      - logic.quantifiers.regions
+      needs: []
+      world: numbers from 1 to 6
+      load: 2
+      belief: Without knowing the relation one can say nothing.
+    form: choice
+    many: true
+    question: A relation $Q$ between two subsets of a set $E$ is *conservative* if $Q(A,B)$ always has the same value as
+      $Q(A,A\cap B)$. Of such a relation on $E=\{1,2,3,4,5,6\}$ you know only that it is conservative and that $Q(\{1,2,3\},\{2,3,4\})$
+      is true. Which of these must be true as well?
+    options:
+    - $Q(\{1,2,3\},\{2,3\})$
+    - $Q(\{1,2,3\},\{2,3,5,6\})$
+    - $Q(\{1,2,3,4\},\{2,3,4\})$
+    - $Q(\{2,3,4\},\{1,2,3\})$
+    notes:
+    - ''
+    - ''
+    - The first set is another one now.
+    - Here the two sets have been exchanged.
+    answer:
+    - 0
+    - 1
+    explanation: What the second set has in common with $\{1,2,3\}$ is $\{2,3\}$ in the given case and in the first two
+      options. So these have the same value. In the third option the first set has changed, and then nothing is known. In
+      the fourth the sets are exchanged. If $Q$ says no more than that $A$ is $\{1,2,3\}$, which is conservative, the third
+      and the fourth are false.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoSwims.lean
+      declaration: Arche.Drills.Items.WhoSwims.same_verdict
+      scope: To be written.
+  - id: dev.ling.quantity.every.who-swims/one-agreement
+    marks:
+      purpose: one-case-is-not-enough
+      capability: apply
+      about:
+      - logic.quantifiers.conservative
+      needs: []
+      world: only
+      load: 1
+      belief: If the two sentences agree somewhere, the test is passed.
+    form: yesno
+    question: In a certain situation "only fish swim" and "only fish are fish that swim" are both true. Does it follow that
+      nothing swims that is not a fish?
+    answer: true
+    explanation: 'Yes, but from the first sentence alone: it says just this. The second is true in every situation and tells
+      us nothing. That the two agree here does not mean that they always agree.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/WhoSwims.lean
+      declaration: Arche.Drills.Items.WhoSwims.one_agreement
+      scope: To be written.

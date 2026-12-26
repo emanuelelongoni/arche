@@ -1,0 +1,142 @@
+owner: dev.ling.quantity.learned.gleeb
+piles:
+- name: looking
+  title: What would tell them apart?
+  show: 2
+  place: after the picture with the results
+  note: '*Choose the picture that decides.* A learner who sees only pictures in which two meanings agree cannot know which
+    of them is meant. So look for a picture in which one is true and the other false.'
+  items:
+  - id: dev.ling.quantity.learned.gleeb/which-picture
+    marks:
+      purpose: tell-meanings-apart
+      capability: apply
+      about:
+      - logic.quantifiers.between
+      needs: []
+      world: circles and squares
+      load: 2
+      belief: More pictures are always better evidence.
+    form: choice
+    question: A new word "gleeb" means either *not all* or *not only*. So "gleeb of the circles are red" says either that
+      some circle is not red, or that something red is not a circle. You are told that the sentence is true of a picture.
+      Which picture shows you what the word means?
+    options:
+    - a red circle, a blue circle and a red square
+    - two red circles and a red square
+    - two red circles and a blue square
+    - a blue circle and a red square
+    notes:
+    - With both meanings it is true here.
+    - ''
+    - With neither meaning is it true here.
+    - With both meanings it is true here.
+    answer: 1
+    explanation: In the second picture all circles are red, so *not all* would be false, and there is a red square, so *not
+      only* is true. In the first and the last both are true, and in the third both are false, so it could not be a true
+      example.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Gleeb.lean
+      declaration: Arche.Drills.Items.Gleeb.which_picture
+      scope: To be written.
+  - id: dev.ling.quantity.learned.gleeb/another-rule
+    marks:
+      purpose: other-rules-fit
+      capability: apply
+      about:
+      - logic.quantifiers.between
+      needs: []
+      world: circles and squares
+      load: 2
+      belief: Who always answers correctly has learned the word.
+    form: choice
+    question: 'In a test all pictures show circles and squares, each red or blue. The word "gleeb" means *not only*: "gleeb
+      of the circles are red" is true if something red is not a circle. Somebody never looks at the sentence and uses a
+      simple rule about the picture. With which rule are all answers right?'
+    options:
+    - Say yes if there is a red circle.
+    - Say yes if there is a red square.
+    - Say yes if there is a blue square.
+    - Say yes if there is a blue circle.
+    notes:
+    - What if this is all there is?
+    - ''
+    - A blue thing is no reason here.
+    - This would be the rule for *not all*.
+    answer: 1
+    explanation: What is red and not a circle is here a red square. So the rule "yes if there is a red square" gives the
+      right answer every time, and the test cannot tell whether somebody learned a word or this rule. Another sentence,
+      such as "gleeb of the squares are blue", would show the difference.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Gleeb.lean
+      declaration: Arche.Drills.Items.Gleeb.another_rule
+      scope: To be written.
+- name: chance
+  title: How lucky is that?
+  show: 2
+  place: after the trap on the other side
+  note: '*First let everybody guess.* Before a result is taken as a sign of knowledge, imagine that nobody knows anything,
+    and count what would happen then. Only what goes far beyond this needs another explanation.'
+  items:
+  - id: dev.ling.quantity.learned.gleeb/four-of-five
+    marks:
+      purpose: what-guessing-gives
+      capability: apply
+      about:
+      - logic.quantifiers.between
+      needs: []
+      world: yes or no
+      load: 2
+      belief: Four of five right shows that one has learned something.
+    form: numbers
+    question: Five questions are answered with yes or no by somebody who only guesses. All $32$ ways in which the five answers
+      can be right or wrong are equally likely.
+    rows:
+    - In how many of the 32 ways are all five right?
+    - In how many are exactly four right?
+    - In how many are at least four right?
+    answer:
+    - 1
+    - 5
+    - 6
+    explanation: There is one way to have all five right. If exactly four are right, the wrong one can be any of the five.
+      Together this makes $6$ of $32$, nearly one in five. So a guesser gets at least four right quite often.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Gleeb.lean
+      declaration: Arche.Drills.Items.Gleeb.four_of_five
+      scope: To be written.
+  - id: dev.ling.quantity.learned.gleeb/no-difference
+    marks:
+      purpose: no-evidence-of-difference
+      capability: explain
+      about:
+      - logic.quantifiers.between
+      needs: []
+      world: two groups
+      load: 1
+      belief: If no difference was found, there is none.
+    form: choice
+    question: Two groups of ten people learn two different words. In the test the averages differ a little, and such a difference
+      occurs often by chance alone. Which conclusion is justified?
+    options:
+    - The two words are equally hard to learn.
+    - One word is harder to learn, but only a little.
+    - This result does not show whether one of the words is harder to learn.
+    - Neither word can be learned.
+    notes:
+    - Could a real difference have been missed with ten people?
+    - A difference that chance would explain does not show this.
+    - ''
+    - Nothing was said about how well they did.
+    answer: 2
+    explanation: Chance alone would often give such a difference, so it does not show that one word is harder. But a real
+      difference of moderate size could easily look like this with so few people. More people, or more questions for each,
+      would be needed.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/Gleeb.lean
+      declaration: Arche.Drills.Items.Gleeb.no_difference
+      scope: To be written.

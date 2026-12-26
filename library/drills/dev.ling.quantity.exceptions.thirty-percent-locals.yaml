@@ -1,0 +1,133 @@
+owner: dev.ling.quantity.exceptions.thirty-percent-locals
+piles:
+- name: both
+  title: One side, or both?
+  show: 2
+  place: after the sentence that a conservative word and its reverse are never both conservative
+  note: '*Exchange the two nouns.* If the sentence says the same afterwards, the word sees only the middle. If it does not,
+    the word keeps to one side at most, and then the order of the two nouns is part of what it says.'
+  items:
+  - id: dev.ling.quantity.exceptions.thirty-percent-locals/symmetric
+    marks:
+      purpose: keeps-to-both
+      capability: apply
+      about:
+      - logic.quantifiers.both-ways
+      needs: []
+      world: fish and swimmers
+      load: 2
+      belief: Conservative words are symmetric.
+    form: choice
+    many: true
+    question: Which of these words keep to their first set *and* to their second, so that "… $A$ are $B$" depends only on
+      what $A$ and $B$ have in common? Choose all.
+    options:
+    - at least three
+    - 'no'
+    - all but three
+    - most
+    notes:
+    - ''
+    - ''
+    - This counts the elements of $A$ outside $B$.
+    - This compares with the elements of $A$ outside $B$.
+    answer:
+    - 0
+    - 1
+    explanation: '"At least three $A$ are $B$" and "no $A$ is $B$" speak only about the elements of $A\cap B$, and they
+      say the same if $A$ and $B$ are exchanged. For "all but three" and "most" one has to know how many elements of $A$
+      lie outside $B$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
+      declaration: Arche.Drills.Items.ThirtyPercentLocals.symmetric
+      scope: To be written.
+  - id: dev.ling.quantity.exceptions.thirty-percent-locals/reverse-fails
+    marks:
+      purpose: keeps-to-both
+      capability: apply
+      about:
+      - logic.quantifiers.both-ways
+      needs: []
+      world: any relation
+      load: 2
+      belief: The reverse of a conservative relation is conservative.
+    form: yesno
+    question: A relation $Q$ is conservative if $Q(A,B)$ always has the same value as $Q(A,A\cap B)$. Its reverse holds
+      for $(A,B)$ if $Q(B,A)$ holds. A conservative relation $Q$ holds for $(A,B)$ and does not hold for $(B,A)$, for certain
+      sets $A$ and $B$. Can its reverse be conservative?
+    answer: false
+    explanation: No. If both $Q$ and its reverse were conservative, the value of $Q(A,B)$ would depend only on $A\cap B$.
+      This is the same set as $B\cap A$, so $Q(A,B)$ and $Q(B,A)$ would have the same value.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
+      declaration: Arche.Drills.Items.ThirtyPercentLocals.reverse_fails
+      scope: To be written.
+- name: moves
+  title: What does it show?
+  show: 2
+  place: after the three ways to answer an exception
+  note: '*Of what is it a part?* Many quarrels about numbers, and about claims, end when somebody asks this. First find
+    the whole with which something is compared, and then judge the sentence.'
+  items:
+  - id: dev.ling.quantity.exceptions.thirty-percent-locals/of-what
+    marks:
+      purpose: percent-of-what
+      capability: apply
+      about:
+      - logic.quantifiers.conservative
+      needs: []
+      world: a choir
+      load: 2
+      belief: A percentage belongs to the thing that is named next to it.
+    form: numbers
+    question: A town has $200$ students. A choir has $50$ members, and $20$ of them are students from the town.
+    rows:
+    - What percentage of the students of the town are in the choir?
+    - What percentage of the choir are students from the town?
+    - Then $30$ more people join the choir, and none of them is a student. What percentage of the choir are students from
+      the town now?
+    answer:
+    - 10
+    - 40
+    - 25
+    explanation: $20$ of $200$ is $10$ percent, and $20$ of $50$ is $40$ percent. With $30$ new members the choir has $80$,
+      and $20$ of $80$ is $25$ percent. The first number has not changed, because who else sings does not matter for it.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
+      declaration: Arche.Drills.Items.ThirtyPercentLocals.of_what
+      scope: To be written.
+  - id: dev.ling.quantity.exceptions.thirty-percent-locals/saving-the-claim
+    marks:
+      purpose: defend-without-circle
+      capability: apply
+      about:
+      - logic.quantifiers.conservative
+      needs: []
+      world: arguments about a word
+      load: 1
+      belief: Every reason that saves a claim is a good one.
+    form: choice
+    question: Somebody claims that all determiners are conservative. Against this a word is brought forward that is not
+      conservative. Which answer supports the claim least, because it takes for granted what is in question?
+    options:
+    - The word also goes with names and verbs, and other determiners do not.
+    - The word cannot be a determiner, since determiners are conservative.
+    - In this sentence the word does not form a phrase with the noun, as one sees when the order of the words is changed.
+    - The word can stand before another determiner, and determiners cannot do this.
+    notes:
+    - This is an observation about where the word can stand.
+    - ''
+    - This is an observation about how the sentence is built.
+    - This can be checked without knowing what the word means.
+    answer: 1
+    explanation: The second answer uses the claim to exclude the counterexample. In this way no word could ever refute it.
+      The other three give reasons that one can check without knowing whether the word is conservative. They may be wrong,
+      but then one can find that out.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/ThirtyPercentLocals.lean
+      declaration: Arche.Drills.Items.ThirtyPercentLocals.saving_the_claim
+      scope: To be written.

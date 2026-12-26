@@ -2332,3 +2332,144 @@ ul.finder {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Dots in two sets, and what five sentences say of them. */
+.regions {
+  font-size: 15px;
+}
+.regions__two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+.regions .fig {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+}
+.page .regions ul,
+.regions ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page .regions__set li,
+.regions__set li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 3px 0;
+}
+.regions__set b {
+  min-width: 1.1em;
+  font-weight: 400;
+  text-align: center;
+}
+.regions__set span {
+  color: var(--ink-3);
+}
+.regions__set button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--air-3);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.regions__set button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.page .regions ul.regions__say,
+.regions ul.regions__say {
+  margin-top: 14px;
+}
+.page .regions__say li,
+.regions__say li {
+  display: flex;
+  justify-content: space-between;
+  max-width: 24em;
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: 8px;
+  color: var(--ink-3);
+}
+.regions__say b {
+  font-weight: 400;
+}
+.regions__say li[data-on] b {
+  color: var(--canopy);
+}
+.regions__say li[data-changed] {
+  background: var(--moss-soft);
+}
+@media (max-width: 560px) {
+  .regions__two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* An invented word, learned from pictures. */
+.gleeb {
+  font-size: 16px;
+}
+.page .gleeb p,
+.gleeb p {
+  margin: 0 0 10px;
+}
+.page .gleeb__count,
+.gleeb__count {
+  color: var(--ink-4);
+  font-size: 14px;
+}
+.gleeb__scene {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  background: var(--air-2);
+}
+.gleeb__scene > * {
+  fill: #2f62a8;
+}
+.gleeb__scene > [data-red] {
+  fill: #c0392b;
+}
+.page .gleeb__sentence,
+.gleeb__sentence {
+  font-style: italic;
+  font-size: 18px;
+}
+.gleeb__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.page .gleeb__row p,
+.gleeb__row p {
+  margin: 0;
+}
+.gleeb button {
+  min-height: 40px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--air-3);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.gleeb .gleeb__go {
+  background: var(--canopy);
+  color: var(--air);
+}

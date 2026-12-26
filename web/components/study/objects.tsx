@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { TRANSLATES, Translates, type TranslatesState } from "./Translates";
 import { COUNTS, Counts, type CountsState } from "./Counts";
 import { PAIRS, Pairs, type PairsState } from "./Pairs";
+import { REGIONS, Regions, type RegionsState } from "./Regions";
+import { GLEEB, Gleeb, type GleebState } from "./Gleeb";
 import { SWINGS, Swings, type SwingsState } from "./motion/Swings";
 import { CLICKS, Clicks, type ClicksState } from "./motion/Clicks";
 import { DECKS, Decks, type DecksState } from "./motion/Decks";
@@ -31,6 +33,20 @@ export const OBJECTS: Record<string, { title: string; about: string; width: numb
     width: 460,
     first: COUNTS,
     show: (s, set) => <Counts state={s as CountsState} onChange={set} />,
+  },
+  regions: {
+    title: "Fish and swimmers",
+    about: "Move things between two sets, and see which sentences with every, some, no, most and only change",
+    width: 560,
+    first: REGIONS,
+    show: (s, set) => <Regions state={s as RegionsState} onChange={set} />,
+  },
+  gleeb: {
+    title: "Learn a new word",
+    about: "Learn an invented word from examples, as in the experiments, and test yourself",
+    width: 420,
+    first: GLEEB,
+    show: (s, set) => <Gleeb state={s as GleebState} onChange={set} />,
   },
   swings: {
     title: "Swings on a thread",

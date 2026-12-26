@@ -1,0 +1,209 @@
+owner: dev.ling.quantity.counted.sixty-five-thousand
+piles:
+- name: count
+  title: Count the cases first
+  show: 2
+  place: after the table with the numbers
+  note: '*The number of cases is the exponent.* First ask how many situations have to be decided, and only then how many
+    ways there are to decide them. Mixing up the two steps gives numbers that are far too small.'
+  items:
+  - id: dev.ling.quantity.counted.sixty-five-thousand/ignore-the-first
+    marks:
+      purpose: count-relations
+      capability: apply
+      about:
+      - logic.quantifiers.counted
+      needs: []
+      world: two things
+      load: 2
+      belief: A word that sees less has only a few cases fewer.
+    form: numbers
+    question: A world has two things. A relation gives each pair $(A,B)$ of sets of things one of the values yes and no.
+    rows:
+    - How many pairs $(A,B)$ are there?
+    - How many relations are there whose value depends only on $B$, and not on $A$?
+    - How many relations are there whose value depends only on $A\cap B$?
+    answer:
+    - 16
+    - 16
+    - 16
+    explanation: There are four subsets, so $4\cdot 4=16$ pairs. If only $B$ counts, there are four cases to decide, and
+      $2^4=16$ relations. The common part $A\cap B$ can also be each of the four subsets, and this gives $16$ again.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
+      declaration: Arche.Drills.Items.SixtyFiveThousand.ignore_the_first
+      scope: To be written.
+  - id: dev.ling.quantity.counted.sixty-five-thousand/one-more-thing
+    marks:
+      purpose: count-relations
+      capability: apply
+      about:
+      - logic.quantifiers.counted
+      needs: []
+      world: growing worlds
+      load: 2
+      belief: One thing more doubles the number of relations.
+    form: choice
+    question: There are $2^{3^n}$ conservative relations between two sets of things in a world with $n$ things. What happens
+      to this number if one thing is added?
+    options:
+    - It is multiplied by $3$.
+    - It is multiplied by $8$.
+    - It is raised to the third power.
+    - It is squared.
+    notes:
+    - The number of cases is multiplied by $3$.
+    - This would be so if there were three more cases.
+    - ''
+    - How many times as many cases are there?
+    answer: 2
+    explanation: There are three times as many cases to decide, $3^{n+1}=3\cdot 3^n$. And $2^{3\cdot 3^n}=(2^{3^n})^3$.
+      For instance $8^3=512$ and $512^3=134{,}217{,}728$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
+      declaration: Arche.Drills.Items.SixtyFiveThousand.one_more_thing
+      scope: To be written.
+- name: claim
+  title: What would refute it?
+  show: 2
+  place: before the machine that makes them all
+  note: '*Ask what is claimed, and of what.* Say the claim to yourself as "for every one of these it is so". Then write
+    down its denial, word for word, before you look at what somebody has found.'
+  items:
+  - id: dev.ling.quantity.counted.sixty-five-thousand/which-refutes
+    marks:
+      purpose: refute-a-general-claim
+      capability: apply
+      about:
+      - logic.quantifiers.conservative
+      needs: []
+      world: invented languages
+      load: 1
+      belief: Any strange word refutes the claim.
+    form: choice
+    question: 'Somebody claims: "Every determiner in every language is conservative." Which discovery would refute this?'
+    options:
+    - a language without determiners
+    - a language with a verb that is not conservative
+    - a language with a determiner that is not conservative
+    - a language in which most determiners are rarely used
+    notes:
+    - Then there is no determiner that could be a counterexample.
+    - The claim speaks only about determiners.
+    - ''
+    - Being rare is not the opposite of being conservative.
+    answer: 2
+    explanation: The denial of "every determiner in every language is conservative" is "in some language some determiner
+      is not conservative". Only the third discovery says this.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
+      declaration: Arche.Drills.Items.SixtyFiveThousand.which_refutes
+      scope: To be written.
+  - id: dev.ling.quantity.counted.sixty-five-thousand/share-and-chance
+    marks:
+      purpose: share-and-chance
+      capability: explain
+      about:
+      - logic.quantifiers.counted
+      needs: []
+      world: two things
+      load: 1
+      belief: The share of the possible words is the probability of finding one.
+    form: choice
+    question: Among the 65,536 relations between two sets in a world with two things, 512 are conservative, which is one
+      in 128. What follows for the words of a language?
+    options:
+    - One word in 128 is conservative.
+    - If a word is conservative, this has a probability of one in 128.
+    - A language must have 128 words before one of them is conservative.
+    - By itself, nothing about how often such words occur.
+    notes:
+    - How would the words have been chosen for this?
+    - What would have to be drawn, and how?
+    - Nobody has to go through the relations one after another.
+    - ''
+    answer: 3
+    explanation: The number counts what is possible. To get a probability one would have to say how words come about, and
+      in particular that all relations have the same chance. Nobody believes this.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
+      declaration: Arche.Drills.Items.SixtyFiveThousand.share_and_chance
+      scope: To be written.
+- name: machine
+  title: Say it twice
+  show: 2
+  place: after the two sentences on the machine
+  note: '*Calculate, and do not trust your ear.* Put the set $A\cap B$ in the place of $B$ and simplify. What comes out
+    is often a word that you know, and sometimes it is no use at all.'
+  items:
+  - id: dev.ling.quantity.counted.sixty-five-thousand/more-than
+    marks:
+      purpose: copy-and-simplify
+      capability: apply
+      about:
+      - logic.quantifiers.copied
+      needs: []
+      world: finite sets
+      load: 2
+      belief: The copied relation is like the old one.
+    form: choice
+    question: For a relation $Q$ between finite sets let $Q^c(A,B)$ be true if and only if $Q(A,A\cap B)$ is. Let $Q(A,B)$
+      say that $A$ has fewer elements than $B$. What does $Q^c$ say?
+    options:
+    - It is always true.
+    - It is never true.
+    - Every element of $A$ lies in $B$.
+    - Some element of $A$ lies in $B$.
+    notes:
+    - Can a part have more elements than the whole?
+    - ''
+    - Then $A$ and $A\cap B$ have the same number of elements.
+    - ''
+    answer: 1
+    explanation: $Q^c(A,B)$ says that $A$ has fewer elements than $A\cap B$. But $A\cap B$ is a part of $A$ and cannot have
+      more elements than $A$. So $Q^c$ is never true.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
+      declaration: Arche.Drills.Items.SixtyFiveThousand.more_than
+      scope: To be written.
+  - id: dev.ling.quantity.counted.sixty-five-thousand/what-comes-out
+    marks:
+      purpose: copy-and-simplify
+      capability: apply
+      about:
+      - logic.quantifiers.copied
+      - logic.quantifiers.conservative
+      needs: []
+      world: any relation
+      load: 2
+      belief: Different relations remain different.
+    form: choice
+    many: true
+    question: For a relation $Q$ between two sets let $Q^c(A,B)$ be true if and only if $Q(A,A\cap B)$ is. Which of these
+      hold for all relations $Q$? Choose all.
+    options:
+    - $(Q^c)^c=Q^c$
+    - $Q^c=Q$
+    - If $Q^c=Q$, then $Q$ is conservative.
+    - If $Q^c=R^c$, then $Q=R$.
+    notes:
+    - ''
+    - Try "only".
+    - ''
+    - '"Every" and "equal" become the same.'
+    answer:
+    - 0
+    - 2
+    explanation: 'Since $A\cap(A\cap B)=A\cap B$, doing it a second time changes nothing. And $Q^c=Q$ is just the definition
+      of a conservative relation. The second statement fails for "only", since "only $A$ are $A$ that are $B$" is always
+      true. The fourth fails too: from "every" and from "the two sets are equal" one gets the same relation, "every".'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/SixtyFiveThousand.lean
+      declaration: Arche.Drills.Items.SixtyFiveThousand.what_comes_out
+      scope: To be written.

@@ -1,0 +1,34 @@
+id: mod.grid.sequences-functions
+kind: statement
+cluster: mod-grid
+status: draft
+title: Sequences and smooth functions qualify
+gist: For the shift of sequences over any field, and for the derivative of smooth complex functions, every equation
+  py = f with a polynomial p other than 0 can be solved and leaves as many constants free as p has degree.
+body: |-
+  (a) Let $K$ be a field and $F$ the space of all sequences $(x_0,x_1,x_2,\dots)$ in $K$, on which $t$ acts as the shift $(Sx)_j=x_{j+1}$.
+
+  (b) Let $K=\mathbb C$ and $F$ the space of all functions $\mathbb R\to\mathbb C$ that can be differentiated as often as one likes, on which $t$ acts as the derivative $D$.
+
+  In both cases $F$ is a divisible $K[t]$-module, and for every $p\ne0$ in $K[t]$ the solutions of $py=0$ in $F$ form a space of dimension $\deg p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.divisible
+  capability: read
+  reason: What a divisible module is.
+- atom: mod.grid.constants
+  capability: read
+  reason: The condition on the dimensions of the solutions of py = 0.
+- atom: lin.annihilate.eg-recurrence
+  capability: compare
+  reason: A recurrence as an equation for the shift.
+relations:
+- relation: illuminates
+  target: mod.grid.constants
+  reason: The two modules to which one wants to apply it.
+- relation: same-idea-as
+  target: ana.ode.constant-coefficients
+  reason: There the solutions for the right side 0 are written down.

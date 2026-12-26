@@ -1,0 +1,36 @@
+id: top.most.baire
+kind: statement
+cluster: top-most
+status: draft
+title: Baire's theorem, inside every open set
+gist: In a complete metric space countably many dense open sets have a common point in every nonempty open set,
+  so countably many closed sets cover a nonempty open set only if one of them contains an open part of it.
+body: |-
+  Let $X$ be a complete metric space and let $U$ be a nonempty open subset of $X$.
+
+  (a) Let $G_1,G_2,\dots$ be open dense subsets of $X$. Then some point of $U$ lies in all $G_n$.
+
+  (b) Let $F_1,F_2,\dots$ be closed subsets of $X$ whose union contains $U$. Then some $F_n$ contains a nonempty open subset of $U$.
+
+  (c) If $X$ has no isolated point, the set of all points of $U$ that lie in all $G_n$ of part (a) is not countable.
+
+  A point $x$ is isolated if the set $\{x\}$ is open. By (b) the set $U$ is not meagre.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.baire.complete
+  capability: read
+  reason: Complete metric spaces.
+- atom: top.most.meagre
+  capability: read
+  reason: The word meagre in the last sentence.
+relations:
+- relation: generalises
+  target: ana.fourier.baire
+  reason: The part with closed sets speaks about any nonempty open set, and the points form an uncountable set if
+    no point is isolated.
+- relation: illuminates
+  target: top.baire.nested
+  reason: The same theorem in full sentences and in the form in which it is used.

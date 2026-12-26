@@ -1,0 +1,22 @@
+id: nt.counting-squares.pi-from-counting
+kind: statement
+cluster: nt-counting-squares
+status: draft
+title: Odd numbers and the area of a disc
+gist: The mean number of ways to write a number as a sum of two squares is an area and also an alternating sum over
+  the odd numbers.
+body: |-
+  (Leibniz's series) Let $r(n)$ be the number of the pairs $(x,y)$ of integers with $x^2+y^2=n$, and let $L=1-\frac13+\frac15-\frac17+\cdots$
+
+  (a) For every integer $N\ge1$
+  $$\Bigl|\sum_{n=1}^N\frac{r(n)}4-N\,L\Bigr|\le3\sqrt N.$$
+
+  (b) $L=\dfrac\pi4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+relations:
+- relation: uses
+  target: nt.q-series.two-squares
+  reason: It counts the ways by divisors.

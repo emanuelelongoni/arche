@@ -1,0 +1,61 @@
+id: nt.counting-squares.pi-from-counting.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: Count the points of a disc twice
+gist: Few divisors are small, and for the large ones the signs alternate, so that dropping the fractions costs little.
+body: |-
+  *The argument*
+
+  Let $\chi(d)$ be $1$, $-1$ or $0$, if $d$ is $1$ modulo $4$, $3$ modulo $4$ or even. So $L=\sum_{d\ge1}\frac{\chi(d)}d$.
+
+  *Step 1.* We have $\sum_{n\le N}\frac{r(n)}4=\sum_{d\le N}\chi(d)\bigl\lfloor\frac Nd\bigr\rfloor$. By [[nt.q-series.two-squares]] $\frac{r(n)}4=\sum_{d\mid n}\chi(d)$. Up to $N$ there are $\lfloor\frac Nd\rfloor$ multiples of $d$.
+
+  *Step 2.* The sums $\sum\chi(d)\lfloor\frac Nd\rfloor$ and $\sum\chi(d)\frac Nd$ over $d\le\sqrt N$ differ by at most $\sqrt N$. There are at most $\sqrt N$ terms, and each differs by less than $1$.
+
+  *Step 3.* The two sums over $d>\sqrt N$ have an absolute value of at most $\sqrt N$ each. In both sums the terms that are not $0$ belong to odd $d$, their signs alternate, and their sizes do not increase and tend to $0$. The absolute value of such a sum is at most the size of its first term. This is at most $\frac Nd$ with $d>\sqrt N$, so it is less than $\sqrt N$.
+
+  *Step 4.* Part (a) holds. Add the three bounds.
+
+  *Step 5.* Part (b) holds. Let $R\ge1$ be an integer and $N=R^2$. The disc with the radius $R$ around $0$ contains $1+\sum_{n\le N}r(n)$ integer points. By [[geo.lattice.gauss-circle]] this number divided by $R^2$ tends to $\pi$ for $R\to\infty$. By (a) it tends to $4L$, because $\frac{4\cdot3R}{R^2}\to0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.pi-from-counting
+requires:
+- atom: nt.q-series.two-squares
+  capability: apply
+  reason: It counts the pairs by the divisors with signs.
+- atom: geo.lattice.gauss-circle
+  capability: apply
+  reason: It compares the number of points in a disc with the area.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{n\le N}\frac{r(n)}4=\sum_{d\le N}\chi(d)\bigl\lfloor\frac Nd\bigr\rfloor$.
+  title: Multiples instead of divisors
+- id: s2
+  output: The sums $\sum\chi(d)\lfloor\frac Nd\rfloor$ and $\sum\chi(d)\frac Nd$ over $d\le\sqrt N$ differ by at
+    most $\sqrt N$.
+  title: Small divisors
+  after:
+  - s1
+- id: s3
+  output: The two sums over $d>\sqrt N$ have an absolute value of at most $\sqrt N$ each.
+  title: Large divisors
+  after:
+  - s1
+- id: s4
+  output: Part (a) holds.
+  title: The bound
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The area
+  after:
+  - s4

@@ -1,0 +1,63 @@
+id: nt.modforms.four-squares.proof-by-pairing
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: From four odd squares to all
+gist: Sums and differences of the four numbers connect the counts for a number, its double and its fourfold, and
+  the count for four odd squares does the rest.
+body: |-
+  *The argument*
+
+  *Step 1.* The number $r_4(n)$ is the number of quadruples $(a,b,c,d)$ of integers with $a^2+b^2+c^2+d^2=2n$ for which $a+b$ and $c+d$ are even. The map $(a,b,c,d)\mapsto(a+b,a-b,c+d,c-d)$ doubles the sum of the squares. It is injective, and its image consists of the quadruples in which the first two numbers have the same parity and the last two as well.
+
+  *Step 2.* For $m\ge1$ we have $r_4(4m)=r_4(2m)$. In a sum of four squares that is divisible by $4$ the number of odd terms is $0$ or $4$. So for $n=2m$ the condition in the first step always holds.
+
+  *Step 3.* For odd $u$ we have $r_4(2u)=3r_4(u)$. In a sum of four squares with the value $2u$ exactly two terms are odd. There are three ways to divide the four places into two pairs. For each quadruple exactly one of them puts equal parities together. By the first step each of the three ways has $r_4(u)$ quadruples.
+
+  *Step 4.* For odd $u$ we have $r_4(u)=8\sigma(u)$. In a sum with the value $4u$ all four numbers are odd or all are even. By [[nt.counting-squares.four-odd]] there are $16\sigma(u)$ quadruples of the first kind, with signs. Dividing by $2$ shows that there are $r_4(u)$ of the second kind. So $r_4(4u)=16\sigma(u)+r_4(u)$. By the second and third step $r_4(4u)=3r_4(u)$.
+
+  *Step 5.* For $n=2^ku$ with $k\ge1$ and odd $u$ we have $r_4(n)=24\sigma(u)$, and the theorem holds. Use the second step $k-1$ times and then the third and fourth. The divisors of $n$ that are not divisible by $4$ are the numbers $d$ and $2d$ with $d\mid u$. Their sum is $3\sigma(u)$. For $k=0$ all divisors are odd, and their sum is $\sigma(u)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.modforms.four-squares
+requires:
+- atom: nt.counting-squares.four-odd
+  capability: apply
+  reason: It counts the ways with four odd squares.
+relations:
+- relation: contrasts-with
+  target: nt.modforms.four-squares.proof
+  reason: That proof compares two functions in a small space.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $r_4(n)$ is the number of quadruples $(a,b,c,d)$ of integers with $a^2+b^2+c^2+d^2=2n$ for
+    which $a+b$ and $c+d$ are even.
+  title: Sums and differences
+- id: s2
+  output: For $m\ge1$ we have $r_4(4m)=r_4(2m)$.
+  title: Fourfold and double
+  after:
+  - s1
+- id: s3
+  output: For odd $u$ we have $r_4(2u)=3r_4(u)$.
+  title: The double of an odd number
+  after:
+  - s1
+- id: s4
+  output: For odd $u$ we have $r_4(u)=8\sigma(u)$.
+  title: Odd numbers
+  after:
+  - s2
+  - s3
+- id: s5
+  output: For $n=2^ku$ with $k\ge1$ and odd $u$ we have $r_4(n)=24\sigma(u)$, and the theorem holds.
+  title: Even numbers
+  after:
+  - s2
+  - s3
+  - s4

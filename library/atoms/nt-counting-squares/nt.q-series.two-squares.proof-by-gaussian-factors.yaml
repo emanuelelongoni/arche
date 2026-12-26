@@ -1,0 +1,51 @@
+id: nt.q-series.two-squares.proof-by-gaussian-factors
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: Both sides fall into the same factors
+gist: Unique factorisation of the Gaussian integers counts the ways, and the signed count of the divisors is a product
+  over the same primes.
+body: |-
+  *The idea*
+
+  The pairs $(x,y)$ are the Gaussian integers $x+yi$ with the norm $n$. To find one means to distribute the prime factors of $n$.
+
+  *The argument*
+
+  Let $n=2^k\prod_pp^{a_p}\prod_qq^{b_q}$, where $p$ runs through primes that are $1$ and $q$ through primes that are $3$ modulo $4$.
+
+  *Step 1.* If all $b_q$ are even, then $r(n)=4\prod_p(a_p+1)$, and otherwise $r(n)=0$. By [[nt.whole.gaussian-table]] the Gaussian primes are, up to units, $1+i$ with the norm $2$, the primes $q$ with the norm $q^2$, and for each $p$ two numbers $\pi_p$ and $\bar\pi_p$ with the norm $p$. By [[ring.quadratic.gaussian-unique]] every Gaussian integer other than $0$ is a unit times a product of these, in one way. Its norm is $n$ exactly if $1+i$ occurs $k$ times, each $q$ occurs $\frac{b_q}2$ times, and $\pi_p$ and $\bar\pi_p$ together occur $a_p$ times. For each $p$ the number of factors $\pi_p$ can be $0,1,\ldots,a_p$. There are four units.
+
+  *Step 2.* The number $d_1(n)-d_3(n)$ is $\prod_p(a_p+1)$ if all $b_q$ are even, and $0$ otherwise. For $d\ge1$ let $\chi(d)$ be $1$, $-1$ or $0$, if $d$ is $1$ modulo $4$, $3$ modulo $4$ or even. Then $\chi(dd')=\chi(d)\chi(d')$, and $d_1(n)-d_3(n)=\sum_{d\mid n}\chi(d)$. A divisor of $n$ is a product of one divisor of each prime power. So the sum is the product of the sums for the prime powers. For $2^k$ the sum is $1$. For $p^{a_p}$ it is $a_p+1$. For $q^{b_q}$ it is $1-1+1-\cdots$ with $b_q+1$ terms, which is $1$ for even and $0$ for odd $b_q$.
+
+  *Step 3.* So $r(n)=4\bigl(d_1(n)-d_3(n)\bigr)$. Compare the first two steps. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.q-series.two-squares
+requires:
+- atom: nt.whole.gaussian-table
+  capability: apply
+  reason: It lists the Gaussian primes.
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Every Gaussian integer has one factorisation up to units.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all $b_q$ are even, then $r(n)=4\prod_p(a_p+1)$, and otherwise $r(n)=0$.
+  title: The Gaussian integers with a given norm
+- id: s2
+  output: The number $d_1(n)-d_3(n)$ is $\prod_p(a_p+1)$ if all $b_q$ are even, and $0$ otherwise.
+  title: The divisors with signs
+- id: s3
+  output: So $r(n)=4\bigl(d_1(n)-d_3(n)\bigr)$.
+  title: The two numbers agree
+  after:
+  - s1
+  - s2

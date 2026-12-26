@@ -1,0 +1,58 @@
+id: nt.counting-squares.fractions-to-integers.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: A line through the nearest integer point
+gist: The line from a rational point of the sphere to the nearest integer point meets the sphere again in a point
+  with a smaller denominator.
+body: |-
+  *The idea*
+
+  A line that meets the sphere $x\cdot x=n$ in a rational point and passes through an integer point meets it again in a rational point. If the integer point is nearer than $1$, the denominator becomes smaller.
+
+  *The argument*
+
+  Let $t\ge1$ be the least integer for which there is $x\in\mathbb Z^k$ with $x\cdot x=t^2n$.
+
+  *Step 1.* There is $y\in\mathbb Z^k$ for which $z=\frac xt-y$ satisfies $z\cdot z\le\frac k4<1$. Choose for each coordinate of $\frac xt$ a nearest integer. If $z=0$, then $n=y\cdot y$, and we are done. So let $z\ne0$.
+
+  *Step 2.* With $a=y\cdot y-n$, $b=2(nt-x\cdot y)$, $t'=at+b$ and $x'=ax+by$ we have $x'\cdot x'=t'^2n$. All these numbers are integers. We calculate
+  $$x'\cdot x'=a^2t^2n+2ab\,x\cdot y+b^2\,y\cdot y=a^2t^2n+ab\,(2nt-b)+b^2(n+a)=n\,(at+b)^2.$$
+
+  *Step 3.* We have $0<t'<t$, which contradicts the choice of $t$. In fact
+  $$tt'=at^2+bt=t^2\,y\cdot y-2t\,x\cdot y+x\cdot x=(ty-x)\cdot(ty-x)=t^2\,z\cdot z,$$
+  and $0<z\cdot z<1$. So $z=0$ must hold in the first step. $\blacksquare$
+
+  *Remarks*
+
+  For $3=\bigl(\frac53\bigr)^2+\bigl(\frac13\bigr)^2+\bigl(\frac13\bigr)^2$ the nearest integer point is $(2,0,0)$. The line meets the sphere again in $(1,1,1)$. For four squares the proof stops at $7=\bigl(\frac52\bigr)^2+3\bigl(\frac12\bigr)^2$, because the nearest integer points have the distance $1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.fractions-to-integers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is $y\in\mathbb Z^k$ for which $z=\frac xt-y$ satisfies $z\cdot z\le\frac k4<1$.
+  title: The nearest integer point
+- id: s2
+  output: With $a=y\cdot y-n$, $b=2(nt-x\cdot y)$, $t'=at+b$ and $x'=ax+by$ we have $x'\cdot x'=t'^2n$.
+  title: The second point on the line
+  after:
+  - s1
+- id: s3
+  output: We have $0<t'<t$, which contradicts the choice of $t$.
+  title: A smaller denominator
+  after:
+  - s2
+hypotheses:
+- hypothesis: there are at most three squares
+  used_in:
+  - s1

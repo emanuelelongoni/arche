@@ -1,0 +1,40 @@
+id: x.nt.counting-squares.two-doubled.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: Two of four numbers have the same parity
+gist: Two numbers of the same parity are a sum and a difference, and then the sum of their squares is twice a sum
+  of two squares.
+body: |-
+  *The answer*
+
+  One writes $n$ as a sum of four squares and combines two of them.
+
+  *The argument*
+
+  *Step 1.* There are integers with $n=a^2+b^2+x^2+y^2$ and $x\equiv y\pmod2$. By [[nt.squares.four-squares]] $n$ is a sum of four squares. Among three integers two have the same parity. Call them $x$ and $y$.
+
+  *Step 2.* With $c=\frac{x+y}2$ and $d=\frac{x-y}2$ we have $n=a^2+b^2+2c^2+2d^2$. These numbers are integers by the first step, and $x=c+d$, $y=c-d$ give $x^2+y^2=2c^2+2d^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.two-doubled
+requires:
+- atom: nt.squares.four-squares
+  capability: apply
+  reason: It gives four squares to begin with.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers with $n=a^2+b^2+x^2+y^2$ and $x\equiv y\pmod2$.
+  title: Four squares
+- id: s2
+  output: With $c=\frac{x+y}2$ and $d=\frac{x-y}2$ we have $n=a^2+b^2+2c^2+2d^2$.
+  title: A sum and a difference
+  after:
+  - s1

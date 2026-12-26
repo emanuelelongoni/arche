@@ -1,0 +1,83 @@
+id: nt.squares.four-squares.proof-descent-without-even-case
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: The descent cannot stall
+gist: In the descent with four squares the multiple could stay the same only if four odd squares did not have the
+  sum four modulo eight.
+body: |-
+  *The idea*
+
+  One takes the smallest remainders of the four numbers modulo the multiple $m$. A rough estimate allows the new multiple to be as large as the old one. One looks at this case and sees that it does not occur.
+
+  *The argument*
+
+  *Step 1.* If every odd prime is a sum of four squares, then so is every integer $n\ge0$. For $0$, $1$ and $2=1^2+1^2+0^2+0^2$ it is clear. Every other number is a product of primes, and [[nt.squares.euler-four]] applies.
+
+  Let $p$ be an odd prime, and let $m\ge1$ be the least integer for which $mp$ is a sum of four squares.
+
+  *Step 2.* We have $m<p$. By [[nt.counting-squares.minus-one]] some $a^2+b^2+1^2+0^2$ is a multiple $m_0p$ with $1\le m_0<p$.
+
+  Suppose that $m>1$, and let $mp=x_1^2+x_2^2+x_3^2+x_4^2$.
+
+  *Step 3.* There are integers $y_j\equiv x_j\pmod m$ with $|y_j|\le\frac m2$ and $\sum y_j^2=mm'$, where $1\le m'\le m$. The sum is divisible by $m$, because $\sum x_j^2$ is. It is at most $4\cdot\frac{m^2}4$. If it were $0$, then $m$ would divide all $x_j$. So $m^2$ would divide $mp$, and $m$ would divide $p$. But $1<m<p$.
+
+  *Step 4.* We have $m'\ne m$. If $m'=m$, then $|y_j|=\frac m2$ for all $j$. So $m$ is even, and $x_j=\frac m2w_j$ with odd $w_j$. An odd square is $1$ modulo $8$. So $\sum w_j^2$ is divisible by $4$, and $mp=\frac{m^2}4\sum w_j^2$ is divisible by $m^2$. Again $m$ would divide $p$.
+
+  *Step 5.* The number $m'p$ is a sum of four squares, so $m$ was not the least, and therefore $m=1$. Apply [[nt.squares.euler-four]] to $(x_1,x_2,x_3,x_4)$ and $(y_1,-y_2,-y_3,-y_4)$. It gives $(mp)(mm')=\sum z_j^2$ with
+  $$\begin{aligned}z_1&=x_1y_1+x_2y_2+x_3y_3+x_4y_4,\\z_2&=-x_1y_2+x_2y_1-x_3y_4+x_4y_3,\\z_3&=-x_1y_3+x_2y_4+x_3y_1-x_4y_2,\\z_4&=-x_1y_4-x_2y_3+x_3y_2+x_4y_1.\end{aligned}$$
+  Modulo $m$ each $y_j$ can be replaced by $x_j$. Then $z_1\equiv mp\equiv0$, and in the other three the terms cancel. So all $z_j$ are divisible by $m$, and $m'p=\sum\bigl(\frac{z_j}m\bigr)^2$. $\blacksquare$
+
+  *Remarks*
+
+  For $p=31$ one has $4^2+13^2+1^2+0^2=6\cdot31$. The remainders modulo $6$ are $-2,1,1,0$, with the sum of squares $6=6\cdot1$. So $m'=1$, and $31=1^2+5^2+2^2+1^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.squares.four-squares
+requires:
+- atom: nt.counting-squares.minus-one
+  capability: apply
+  reason: It gives a multiple of the prime from which one can start.
+- atom: nt.squares.euler-four
+  capability: apply
+  reason: It gives the theorem for products and makes the multiple smaller.
+relations:
+- relation: contrasts-with
+  target: nt.squares.four-squares.proof-descent-on-the-multiple
+  reason: That proof treats even multiples by a step of their own.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If every odd prime is a sum of four squares, then so is every integer $n\ge0$.
+  title: Primes are enough
+- id: s2
+  output: We have $m<p$.
+  title: A first multiple
+- id: s3
+  output: There are integers $y_j\equiv x_j\pmod m$ with $|y_j|\le\frac m2$ and $\sum y_j^2=mm'$, where $1\le m'\le
+    m$.
+  title: Small remainders
+  after:
+  - s2
+- id: s4
+  output: We have $m'\ne m$.
+  title: The multiple does not stay the same
+  after:
+  - s3
+- id: s5
+  output: The number $m'p$ is a sum of four squares, so $m$ was not the least, and therefore $m=1$.
+  title: A smaller multiple
+  after:
+  - s4
+hypotheses:
+- hypothesis: the multiple is smaller than the prime
+  used_in:
+  - s4

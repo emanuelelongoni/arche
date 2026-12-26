@@ -1,0 +1,63 @@
+id: nt.counting-squares.four-odd.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: Pairs with opposite signs
+gist: The formula for two squares turns the count into a signed count of the solutions of a linear equation, and
+  most of them cancel in pairs.
+body: |-
+  *The argument*
+
+  For odd $d$ let $\chi(d)=1$ if $d\equiv1$ and $\chi(d)=-1$ if $d\equiv3\pmod4$. In this proof all solutions are quadruples of positive odd integers.
+
+  *Step 1.* The number we look for is $\sum\chi(d)\chi(e)$, where the sum is over all solutions $(x,d,y,e)$ of $xd+ye=2u$. If $a$ and $b$ are odd, then $a^2+b^2=2m$ with an odd $m$. Conversely let $m$ be odd. If $a^2+b^2=2m$, then $a$ and $b$ are odd. So by [[nt.q-series.two-squares]] the number of such pairs with $a,b\ge1$ is $\frac14r(2m)=\sum_{d\mid m}\chi(d)$, since even divisors do not count. Write $a^2+b^2=2m$ and $c^2+d^2=2n$ with $m+n=2u$. So the number is
+  $$\sum_{m+n=2u}\ \sum_{d\mid m}\chi(d)\sum_{e\mid n}\chi(e),$$
+  with odd $m,n\ge1$. Put $m=xd$ and $n=ye$.
+
+  *Step 2.* The solutions with $d=e$ contribute $\sigma(u)$. The equation says $(x+y)d=2u$. So $d$ divides $u$, and $x$ is one of the $\frac ud$ odd numbers between $0$ and $\frac{2u}d$. The sign is $\chi(d)^2=1$. The sum over all $d\mid u$ of $\frac ud$ is $\sigma(u)$.
+
+  *Step 3.* The solutions with $d>e$ contribute $0$. Put $d-e=2k$ and $x+y=2l$. The equation says $kx+le=u$. So these solutions correspond to the quadruples $(k,l,x,e)$ of positive integers with
+  $$kx+le=u,\qquad x,e\text{ odd},\qquad x<2l.$$
+  Since $u$ is odd, one of $k$ and $l$ is even and the other one is odd. The sign is $\chi(d)\chi(e)=(-1)^{(d-e)/2}=(-1)^k$. As $e$ is odd, there are integers $t\ge0$ and $x'$ with $e=2kt+x'$ and $0<x'<2k$, and $x'$ is odd. Send
+  $$(k,l,x,e)\longmapsto(l,\,k,\,x',\,x+2lt).$$
+  We have $lx'+k(x+2lt)=kx+l(x'+2kt)=u$, so the image is of the same kind. Applying the map again gives $(k,l,x,x'+2kt)=(k,l,x,e)$, because $x+2lt$ has the quotient $t$ and the remainder $x$ on division by $2l$. The signs of a quadruple and its image are $(-1)^k$ and $(-1)^l$, and they are opposite. So the contributions cancel in pairs.
+
+  *Step 4.* The number is $\sigma(u)$. The solutions with $d<e$ contribute $0$ too, since one can exchange $(x,d)$ and $(y,e)$. $\blacksquare$
+
+  *Remarks*
+
+  For $u=3$ the four quadruples are $(3,1,1,1)$ and its orders, and $\sigma(3)=4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.four-odd
+requires:
+- atom: nt.q-series.two-squares
+  capability: apply
+  reason: It counts the ways to write a number as a sum of two squares.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number we look for is $\sum\chi(d)\chi(e)$, where the sum is over all solutions $(x,d,y,e)$ of $xd+ye=2u$.
+  title: A linear equation with signs
+- id: s2
+  output: The solutions with $d=e$ contribute $\sigma(u)$.
+  title: Equal divisors
+  after:
+  - s1
+- id: s3
+  output: The solutions with $d>e$ contribute $0$.
+  title: A symmetry that changes the sign
+  after:
+  - s1
+- id: s4
+  output: The number is $\sigma(u)$.
+  title: The sum
+  after:
+  - s2
+  - s3

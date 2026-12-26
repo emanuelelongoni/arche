@@ -1,0 +1,43 @@
+id: nt.counting-squares.gaps.proof
+kind: proof
+cluster: nt-counting-squares
+status: draft
+title: A bad prime for each number
+gist: By the Chinese remainder theorem each of the numbers can be made divisible by a prime of its own exactly once.
+body: |-
+  *The argument*
+
+  *Step 1.* There are different primes $q_1,\ldots,q_k$ that are $3$ modulo $4$, and infinitely many $n\ge1$ with $n+i\equiv q_i\pmod{q_i^2}$ for $i=1,\ldots,k$. The primes exist by [[nt.primes.mod-four]]. The moduli $q_i^2$ are coprime in pairs, so the Chinese remainder theorem gives a solution, and one can add multiples of the product of the moduli.
+
+  *Step 2.* None of the numbers $n+i$ is a sum of two squares. The prime $q_i$ divides $n+i$, and $q_i^2$ does not. So its exponent in $n+i$ is $1$, which is odd. Use [[nt.squares.which]]. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough that $q_i$ divides $n+i$. The number $9$ is divisible by $3$ and is a sum of two squares.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.counting-squares.gaps
+requires:
+- atom: nt.primes.mod-four
+  capability: apply
+  reason: There are enough primes that are three modulo four.
+- atom: nt.squares.which
+  capability: apply
+  reason: Such a prime must not divide a sum of two squares to an odd power.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are different primes $q_1,\ldots,q_k$ that are $3$ modulo $4$, and infinitely many $n\ge1$ with
+    $n+i\equiv q_i\pmod{q_i^2}$ for $i=1,\ldots,k$.
+  title: The congruences
+- id: s2
+  output: None of the numbers $n+i$ is a sum of two squares.
+  title: The numbers fail
+  after:
+  - s1

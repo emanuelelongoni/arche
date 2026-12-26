@@ -1,0 +1,39 @@
+id: x.nt.counting-squares.odd-numbers.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: Three squares for the double
+gist: The double of an odd number is always a sum of three squares, and two of them are odd.
+body: |-
+  *The answer*
+
+  One writes $2n$ as a sum of three squares.
+
+  *The argument*
+
+  *Step 1.* There are integers with $2n=x^2+y^2+z^2$, where $x$ and $y$ are odd and $z$ is even. The number $2n$ is $2$ modulo $4$. A number $4^a(8b+7)$ is odd or divisible by $4$. So by [[nt.quadratic.three-squares]] $2n$ is a sum of three squares. Squares are $0$ or $1$ modulo $4$, so exactly two of them are odd.
+
+  *Step 2.* With $a=\frac{x+y}2$, $b=\frac{x-y}2$ and $c=\frac z2$ we have $n=a^2+b^2+2c^2$. These are integers, and $a^2+b^2=\frac{x^2+y^2}2$, $2c^2=\frac{z^2}2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.odd-numbers
+requires:
+- atom: nt.quadratic.three-squares
+  capability: apply
+  reason: It says which numbers are sums of three squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers with $2n=x^2+y^2+z^2$, where $x$ and $y$ are odd and $z$ is even.
+  title: The double
+- id: s2
+  output: With $a=\frac{x+y}2$, $b=\frac{x-y}2$ and $c=\frac z2$ we have $n=a^2+b^2+2c^2$.
+  title: Half of it
+  after:
+  - s1

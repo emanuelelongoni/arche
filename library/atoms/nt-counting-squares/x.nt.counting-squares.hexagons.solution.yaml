@@ -1,0 +1,47 @@
+id: x.nt.counting-squares.hexagons.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: The area of an ellipse
+gist: The sum is a sixth of the area of an ellipse.
+body: |-
+  *The answer*
+
+  The value is $\dfrac\pi{3\sqrt3}$.
+
+  *The argument*
+
+  Let $\psi(d)$ be $1$, $-1$ or $0$, if $d$ is $1$, $2$ or $0$ modulo $3$. The sum is $M=\sum_{d\ge1}\frac{\psi(d)}d$.
+
+  *Step 1.* The numbers $\frac1N\sum_{n\le N}\frac{s(n)}6$ tend to $M$. We have $\frac{s(n)}6=\sum_{d\mid n}\psi(d)$, so $\sum_{n\le N}\frac{s(n)}6=\sum_{d\le N}\psi(d)\lfloor\frac Nd\rfloor$. As in [[nt.counting-squares.pi-from-counting.proof]] replacing $\lfloor\frac Nd\rfloor$ by $\frac Nd$ costs at most $\sqrt N$ for $d\le\sqrt N$. For $d>\sqrt N$ the terms that are not $0$ have alternating signs and sizes that do not increase, so both sums are at most $\sqrt N$ in absolute value. The difference from $NM$ is at most $3\sqrt N$.
+
+  *Step 2.* The region $x^2+xy+y^2\le1$ has the area $\frac{2\pi}{\sqrt3}$. We have $x^2+xy+y^2=\bigl(x+\frac y2\bigr)^2+\bigl(\frac{\sqrt3}2y\bigr)^2$. The linear map $(x,y)\mapsto\bigl(x+\frac y2,\frac{\sqrt3}2y\bigr)$ carries the region to the disc with the radius $1$, and its determinant is $\frac{\sqrt3}2$.
+
+  *Step 3.* We have $6M=\frac{2\pi}{\sqrt3}$. The number of the pairs with $x^2+xy+y^2\le R^2$ is $1+\sum_{n\le R^2}s(n)$. Divided by $R^2$ it tends to $6M$ by the first step and to the area by the second fact. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.hexagons
+requires:
+- atom: nt.counting-squares.pi-from-counting.proof
+  capability: adapt
+  reason: The same comparison is made with remainders modulo three.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $\frac1N\sum_{n\le N}\frac{s(n)}6$ tend to $M$.
+  title: The mean is the sum
+- id: s2
+  output: The region $x^2+xy+y^2\le1$ has the area $\frac{2\pi}{\sqrt3}$.
+  title: The area
+- id: s3
+  output: We have $6M=\frac{2\pi}{\sqrt3}$.
+  title: The value
+  after:
+  - s1
+  - s2

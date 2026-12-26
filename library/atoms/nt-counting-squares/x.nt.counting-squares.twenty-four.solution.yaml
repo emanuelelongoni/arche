@@ -1,0 +1,39 @@
+id: x.nt.counting-squares.twenty-four.solution
+kind: solution
+cluster: nt-counting-squares
+status: draft
+title: The powers of two
+gist: The odd part of the number must have one divisor only.
+body: |-
+  *The answer*
+
+  Exactly for $n=2^k$ with $k\ge1$. For $2^{100}$ one number is $\pm2^{50}$ and the others are $0$, or all four are $\pm2^{49}$. For $2^{101}$ two numbers are $\pm2^{50}$ and two are $0$.
+
+  *The argument*
+
+  *Step 1.* There are $24$ quadruples exactly if $n=2^k$ with $k\ge1$. By [[nt.modforms.four-squares]] the divisors of $n$ that are not divisible by $4$ must have the sum $3$. If $n$ is even, $1$ and $2$ are among them, so there is no other one. Then $n$ has no odd divisor except $1$. If $n$ is odd, $n=1$ gives the sum $1$, and $n\ge3$ gives at least $1+n\ge4$.
+
+  *Step 2.* The quadruples are those in the answer. For $2^{100}=(2^{50})^2=4\cdot(2^{49})^2$ they number $4\cdot2+2^4=24$. For $2^{101}=2\cdot(2^{50})^2$ there are $6$ choices of the two places and $4$ choices of signs. By the first step there are no others. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.counting-squares.twenty-four
+requires:
+- atom: nt.modforms.four-squares
+  capability: apply
+  reason: It counts the quadruples by divisors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $24$ quadruples exactly if $n=2^k$ with $k\ge1$.
+  title: The numbers
+- id: s2
+  output: The quadruples are those in the answer.
+  title: The quadruples
+  after:
+  - s1

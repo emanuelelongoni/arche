@@ -13,7 +13,7 @@ theorem certificate (y : ℝ → ℝ) (t h M : ℝ)
   · have : h = 0 := by linarith
     simp [this]
   obtain ⟨s, hs, he⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 1) hh
-    (f := y) (by simpa using hy)
+    (f := y) (by norm_num; exact hy)
   rw [taylorWithinEval_succ y 0] at he
   norm_num [iteratedDerivWithin_one, Nat.factorial] at he
   rw [sub_sub, he, abs_div, abs_mul, abs_pow, sq_abs, abs_of_pos (by norm_num : (0:ℝ) < 2)]

@@ -64,7 +64,7 @@ private lemma reverse (hf : ContDiff ℝ 1 f) (hs : Solves f φ) (x : E) :
     exact ⟨(abs_lt.mpr ht).trans (by linarith),hr⟩
   have h₂ (t : ℝ) (ht : t ∈ I) :
       HasDerivAt (fun t => φ (t-k) (φ k x)) (f (φ (t-k) (φ k x))) t := by
-    apply HasDerivAt.comp_sub_const t k
+    apply HasDerivAt.comp_sub_const (f := fun a => φ a (φ k x)) t k
     apply h (t-k,φ k x)
     simp only [mem_ball,Prod.dist_eq,max_lt_iff]
     rw [Real.dist_eq, sub_zero]
@@ -73,3 +73,83 @@ private lemma reverse (hf : ContDiff ℝ 1 f) (hs : Solves f φ) (x : E) :
   have e := unique hf isOpen_Ioo isPreconnected_Ioo h₁ h₂ hi (by simp [hs.1]) h0
   simpa [hs.1] using e.symm
 
+
+/-- To leading order a small perturbation of the state passes unchanged
+through the backward step. Strict differentiability controls two moving inputs. -/
+private lemma perturb {F : ℝ × E → E} {x : E} (hF : ContDiffAt ℝ 1 F (0,x))
+    (h0 : ∀ y, F (0,y) = y) {u v : ℝ → E}
+    (hu : Tendsto u (𝓝 0) (𝓝 x)) (hv : Tendsto v (𝓝 0) (𝓝 x))
+    {n : ℕ} (h : (fun t => u t - v t) =O[𝓝 (0 : ℝ)] (fun t => t^n)) :
+    (fun t => F (-t,u t) - F (-t,v t) - (u t - v t)) =o[𝓝 (0 : ℝ)] (fun t => t^n) := by
+  have hd := hF.hasStrictFDerivAt_fderiv one_ne_zero
+  have hid : (fderiv ℝ F (0,x)).comp (ContinuousLinearMap.inr ℝ ℝ E) =
+      ContinuousLinearMap.id ℝ E := by
+    have hc := hd.hasFDerivAt.comp x (hasFDerivAt_prodMk_right (𝕜 := ℝ) (0 : ℝ) x)
+    have he : F ∘ (fun y : E => ((0 : ℝ),y)) = id := funext h0
+    rw [he] at hc
+    exact hc.unique (hasFDerivAt_id x)
+  have he (y : E) : fderiv ℝ F (0,x) (0,y) = y :=
+    DFunLike.congr_fun hid y
+  have hn : Tendsto (fun t : ℝ => -t) (𝓝 0) (𝓝 0) := by simpa using
+    (tendsto_id : Tendsto (fun t : ℝ => t) (𝓝 0) (𝓝 0)).neg
+  have hp := (hasStrictFDerivAt_iff_isLittleO.mp hd).comp_tendsto
+    ((hn.prodMk_nhds hu).prodMk_nhds (hn.prodMk_nhds hv))
+  have hb : (fun t : ℝ => (-t,u t) - (-t,v t)) =O[𝓝 0] (fun t => t^n) := by
+    apply IsBigO.of_norm_left
+    simpa [Prod.norm_def] using h.norm_left
+  apply (hp.trans_isBigO hb).congr_left
+  intro t
+  change F (-t,u t) - F (-t,v t) - fderiv ℝ F (0,x) (-t - -t, u t - v t) = _
+  rw [sub_self, he]
+
+/-- Symmetric one-step methods have even order. The big-O on the joint
+neighbourhood of (0,x) makes the estimate uniform in the initial point. -/
+theorem certificate (f : E → E) (hf : ContDiff ℝ 1 f) (φ : ℝ → E → E)
+    (hs : Solves f φ) (F : ℝ × E → E) (hF : ∀ x, ContDiffAt ℝ 1 F (0,x))
+    (h0 : ∀ x, F (0,x) = x)
+    (hsym : ∀ x, ∀ᶠ h : ℝ in 𝓝 0, F (-h,F (h,x)) = x)
+    (p : ℕ) (c : E → E) (hc : Continuous c)
+    (err : ∀ x : E, (fun z : ℝ × E =>
+      φ z.1 z.2 - F z - z.1^(p+1) • c z.2) =O[𝓝 (0,x)] (fun z => z.1^(p+2)))
+    (hne : ∃ x, c x ≠ 0) : Even p := by
+  obtain ⟨x,hx⟩ := hne
+  by_contra hp
+  have he := (Nat.not_even_iff_odd.mp hp).add_one
+  have small : (fun t : ℝ => t^(p+2)) =o[𝓝 0] (fun t => t^(p+1)) :=
+    isLittleO_pow_pow (by omega)
+  have tid : Tendsto (fun h : ℝ => h) (𝓝 0) (𝓝 0) := tendsto_id
+  have a : Tendsto (fun h : ℝ => (h,x)) (𝓝 0) (𝓝 (0,x)) :=
+    tid.prodMk_nhds tendsto_const_nhds
+  have hw := hs.at_zero x
+  have hv : Tendsto (fun h : ℝ => F (h,x)) (𝓝 0) (𝓝 x) := by
+    simpa [h0,Function.comp_def] using (hF x).continuousAt.tendsto.comp a
+  have e₁ : (fun h => φ h x - F (h,x) - h^(p+1) • c x) =o[𝓝 (0 : ℝ)]
+      (fun h => h^(p+1)) := ((err x).comp_tendsto a).trans_isLittleO small
+  have large : (fun h : ℝ => h^(p+1) • c x) =O[𝓝 0] (fun h => h^(p+1)) := by
+    apply IsBigO.of_bound ‖c x‖
+    exact Eventually.of_forall fun h => by rw [norm_smul, mul_comm]
+  have bound : (fun h => φ h x - F (h,x)) =O[𝓝 (0 : ℝ)] (fun h => h^(p+1)) := by
+    simpa only [sub_add_cancel] using e₁.isBigO.add large
+  have first := (perturb (hF x) h0 hw hv bound).add e₁
+  have hn : Tendsto (fun t : ℝ => -t) (𝓝 0) (𝓝 0) := by simpa using tid.neg
+  have e₂ : (fun h => φ (-h) (φ h x) - F (-h,φ h x) - (-h)^(p+1) • c (φ h x))
+      =o[𝓝 (0 : ℝ)] (fun h => h^(p+1)) := by
+    have b := (err x).comp_tendsto (hn.prodMk_nhds hw)
+    exact b.trans_isLittleO ((small.comp_tendsto hn).congr_right (fun h => he.neg_pow h))
+  have cancel : (fun h => h^(p+1) • (c x + c (φ h x))) =o[𝓝 (0 : ℝ)]
+      (fun h => h^(p+1)) := by
+    refine (first.add e₂).neg_left.congr' ?_ EventuallyEq.rfl
+    filter_upwards [reverse hf hs x,hsym x] with h hr hb
+    rw [hr,hb,he.neg_pow,smul_add]
+    abel
+  have lim : Tendsto (fun h => c x + c (φ h x)) (𝓝[≠] (0 : ℝ)) (𝓝 0) := by
+    refine (cancel.tendsto_inv_smul_nhds_zero.mono_left nhdsWithin_le_nhds).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with h hn'
+    exact inv_smul_smul₀ (pow_ne_zero _ hn') _
+  have l : Tendsto (fun h => c x + c (φ h x)) (𝓝[≠] (0 : ℝ)) (𝓝 (c x + c x)) :=
+    (tendsto_const_nhds.add ((hc.tendsto x).comp hw)).mono_left nhdsWithin_le_nhds
+  have h := tendsto_nhds_unique l lim
+  rw [← two_smul ℝ, smul_eq_zero] at h
+  exact hx (h.resolve_left two_ne_zero)
+
+end Arche.Lessons.Astra.AnaStepsComputation2.Symmetric

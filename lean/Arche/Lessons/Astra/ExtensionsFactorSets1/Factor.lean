@@ -44,7 +44,7 @@ theorem sections [Acts S] (s : S.Section) (hs : s 1 = 1) :
 theorem transport [Acts S] (e : S.Equiv T) :
     ∃ _ : Acts T, cls S = cls T := by
   obtain ⟨s,_⟩ := normalised S
-  obtain ⟨t,_⟩ := normalised T
+  let t : T.Section := ⟨fun x => e (s x), fun x => by simp⟩
   have ht : Acts T := by
     constructor
     intro g a
@@ -88,7 +88,7 @@ theorem bijection (Q : Type u) (A : Type v) [Group Q] [AddCommGroup A] [DistribM
         exact Quotient.sound ((classify (S := X.seq) (T := Y.seq)).mpr h)
   · intro c
     obtain ⟨M,mg,U,hu,h⟩ := realised c
-    exact ⟨Quotient.mk _ (⟨M,mg,U,hu⟩ : Extension Q A),h⟩
+    exact ⟨Quotient.mk _ ({ mid := M, grp := mg, seq := U, action := hu } : Extension Q A),h⟩
 
 theorem certificate :
     (type_of% (@sections)) ∧ (type_of% (@sameAction)) ∧ (type_of% (@transport)) ∧

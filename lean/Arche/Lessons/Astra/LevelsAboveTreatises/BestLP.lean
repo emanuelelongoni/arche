@@ -16,7 +16,7 @@ theorem certificate (A : Matrix I J ℝ) (b : I → ℝ) (c : J → ℝ)
   let diff := fun z : J ⊕ J → ℝ => fun j => z (.inl j) - z (.inr j)
   have pair (r : J → ℝ) (z : J ⊕ J → ℝ) :
       Sum.elim r (-r) ⬝ᵥ z = r ⬝ᵥ diff z := by
-    simp [dotProduct,Fintype.sum_sum_type,diff,mul_sub,Finset.sum_sub_distrib,sub_eq_add_neg]
+    simp [dotProduct,Fintype.sum_sum_type,diff,mul_add,Finset.sum_add_distrib,sub_eq_add_neg]
   have eq (z : J ⊕ J → ℝ) : B *ᵥ z = A *ᵥ diff z := by
     ext i
     exact pair (A i) z

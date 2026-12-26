@@ -154,6 +154,7 @@ theorem existence (conn : Connected G) (ne : s ≠ t) :
     · simp [system,vt,b,ne.symm]
     simp [system,vs,vt,c v vs vt]
 
+omit [Fintype V] [DecidableEq V] in
 lemma positive (conn : Connected G) (p : V → ℝ) (hs : p s = 1) (ht : p t = 0) :
     0 < P G p := by
   have some : ∃ i, drop G p i ≠ 0 := by
@@ -165,6 +166,7 @@ lemma positive (conn : Connected G) (p : V → ℝ) (hs : p s = 1) (ht : p t = 0
   exact sum_pos' (fun j _ => mul_nonneg (G.pos j).le (sq_nonneg _))
     ⟨i,mem_univ _,mul_pos (G.pos i) (sq_pos_of_ne_zero hi)⟩
 
+omit [Fintype V] in
 lemma scale (f : E → ℝ) (C : ℝ) (v : V) :
     flux G (fun i => f i/C) v = flux G f v / C := by
   simp only [flux,sum_div,sub_div,ite_div,zero_div]

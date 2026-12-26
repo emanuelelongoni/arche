@@ -172,5 +172,104 @@ theorem roots (n : ℕ) (hn : 0 < n) :
     fun p hp a => ⟨size (pow_pos hp.pos _),cyclic_mu (pow_pos hp.pos _),
       fun b hab => (part (pow_pos hp.pos a) (pow_pos hp.pos b)).mpr (pow_dvd_pow p hab)⟩⟩
 
+
+lemma torsion (t : ℝ) : IsOfFinAddOrder (t : T) ↔ ∃ q : ℚ, (q : ℝ) = t := by
+  constructor
+  · intro h
+    let n := addOrderOf (t : T)
+    have hn : 0 < n := h.addOrderOf_pos
+    have ht : n • (t : T) = 0 := addOrderOf_nsmul_eq_zero _
+    rw [← AddCircle.coe_nsmul,AddCircle.coe_eq_zero_iff] at ht
+    obtain ⟨k,hk⟩ := ht
+    rw [zsmul_eq_mul,mul_one,nsmul_eq_mul,mul_comm] at hk
+    exact ⟨(k : ℚ)/n,by push_cast; exact (div_eq_iff (by positivity : (n:ℝ) ≠ 0)).mpr hk⟩
+  · rintro ⟨q,rfl⟩
+    have he := AddCircle.addOrderOf_coe_rat (p := (1:ℝ)) (q := q)
+    rw [mul_one] at he
+    rw [← addOrderOf_pos_iff,he]
+    exact q.pos
+
+def rational : ℚ →+ T where
+  toFun q := ((q : ℝ) : T)
+  map_zero' := by simp
+  map_add' := by simp
+
+lemma rational_ker : rational.ker = AddSubgroup.zmultiples (1:ℚ) := by
+  ext q
+  rw [AddMonoidHom.mem_ker,AddSubgroup.mem_zmultiples_iff]
+  change ((q:ℝ) : T) = 0 ↔ _
+  rw [AddCircle.coe_eq_zero_iff]
+  refine exists_congr fun k => ?_
+  rw [zsmul_eq_mul,mul_one,zsmul_eq_mul,mul_one]
+  norm_cast
+
+def ratIso : (ℚ ⧸ AddSubgroup.zmultiples (1:ℚ)) ≃+ rational.range :=
+  (QuotientAddGroup.quotientAddEquivOfEq rational_ker.symm).trans
+    (QuotientAddGroup.quotientKerEquivRange rational)
+
+lemma range_rat (x : T) : x ∈ rational.range ↔ IsOfFinAddOrder x := by
+  obtain ⟨t,rfl⟩ := QuotientAddGroup.mk_surjective x
+  constructor
+  · rintro ⟨q,hq⟩
+    rw [← hq]
+    exact (torsion (q:ℝ)).mpr ⟨q,rfl⟩
+  · intro h
+    obtain ⟨q,rfl⟩ := (torsion t).mp h
+    exact ⟨q,rfl⟩
+
+lemma unique_add (hn : 0 < n) (H : AddSubgroup T) : Nat.card H = n ↔ H = den n := by
+  constructor
+  · intro hc
+    have : Finite (den n) := Nat.finite_of_card_ne_zero ((card_den hn).trans_ne hn.ne')
+    apply AddSubgroup.eq_of_le_of_card_ge _ (by rw [hc,card_den hn])
+    intro x hx
+    rw [← killed hn,← addOrderOf_dvd_iff_nsmul_eq_zero,← hc]
+    exact H.addOrderOf_dvd_natCard hx
+  · rintro rfl; exact card_den hn
+
+lemma unique_mul (hn : 0 < n) (H : Subgroup Circle) : Nat.card H = n ↔ H = mu n := by
+  constructor
+  · intro hc
+    let K := H.toAddSubgroup.map e.symm.toAddMonoidHom
+    have he : K = den n := by
+      apply (unique_add hn K).mp
+      exact (Nat.card_congr (H.toAddSubgroup.equivMapOfInjective _ e.symm.injective).toEquiv).symm.trans hc
+    ext z
+    change z ∈ H ↔ z ∈ (mu n : Set Circle)
+    rw [image hn,← he]
+    constructor
+    · intro hz
+      exact ⟨_,⟨Additive.ofMul z,hz,rfl⟩,by simp⟩
+    · rintro ⟨x,⟨w,hw,rfl⟩,rfl⟩
+      simpa using (show w.toMul ∈ H from hw)
+  · rintro rfl; exact size hn
+
+
+lemma finite_iff (z : Circle) : IsOfFinOrder z ↔ ∃ n : ℕ, 0 < n ∧ z ∈ mu n := by
+  constructor
+  · intro h
+    exact ⟨orderOf z,h.orderOf_pos,pow_orderOf_eq_one _⟩
+  · rintro ⟨n,hn,hz⟩
+    exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n,hn,hz⟩
+
+theorem finite_subgroups :
+    (∀ t : ℝ, IsOfFinAddOrder (t : T) ↔ ∃ q : ℚ, (q : ℝ) = t) ∧
+    (∀ x : T, x ∈ rational.range ↔ IsOfFinAddOrder x) ∧
+    (∃ f : (ℚ ⧸ AddSubgroup.zmultiples (1:ℚ)) ≃+ rational.range, ∀ q : ℚ,
+      (f q).val = ((q : ℝ) : T)) ∧
+    (∀ z : Circle, IsOfFinOrder z ↔ ∃ n : ℕ, 0 < n ∧ z ∈ mu n) ∧
+    (∀ n : ℕ, 0 < n →
+      (∀ x : T, n • x = 0 ↔ x ∈ den n) ∧
+      (mu n : Set Circle) = (fun x => (e x).toMul) '' (den n : Set T) ∧
+      IsAddCyclic (den n) ∧ IsCyclic (mu n) ∧
+      (∀ H : AddSubgroup T, Nat.card H = n ↔ H = den n) ∧
+      (∀ H : Subgroup Circle, Nat.card H = n ↔ H = mu n) ∧
+      (∃! H : AddSubgroup T, Nat.card H = n) ∧ (∃! H : Subgroup Circle, Nat.card H = n)) :=
+  ⟨torsion,range_rat,⟨ratIso,fun _ => rfl⟩,finite_iff,
+    fun n hn => ⟨killed hn,image hn,by unfold den; infer_instance,cyclic_mu hn,
+    unique_add hn,unique_mul hn,⟨den n,card_den hn,fun H => (unique_add hn H).mp⟩,
+    ⟨mu n,size hn,fun H => (unique_mul hn H).mp⟩⟩⟩
+
 end
 end Arche.Lessons.Astra.ZooRationalsAndPrueferGroups1.CircleGroup
+

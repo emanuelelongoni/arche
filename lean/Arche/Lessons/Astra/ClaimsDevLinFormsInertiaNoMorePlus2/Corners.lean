@@ -21,7 +21,8 @@ lemma pivots (A : M) (s : A.IsSymm) (h : d₁ A ≠ 0) (k : d₂ A ≠ 0) :
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_succ, transpose_apply, diagonal_apply] <;> simp <;>
     try field_simp
-  all_goals simp [d₁,d₂,det_fin_three,u,v,w] <;> ring
+  all_goals simp [d₁,d₂,det_fin_three,u,v,w]
+  all_goals ring
 
 lemma positive (A : M) (s : A.IsSymm) (h : 0 < d₁ A) (k : 0 < d₂ A)
     (l : 0 < A.det) : A.PosDef := by
@@ -46,7 +47,7 @@ theorem what_follows :
   refine ⟨fun A s h k l _ => (positive A s h k l).diag_pos, ?_, ?_, ?_⟩
   · refine ⟨diagonal ![-1,1,-1], by simp [IsSymm], rfl, ?_, ?_, ?_⟩
     · norm_num [d₂,diagonal_apply]
-    · norm_num [det_fin_three,diagonal_apply]
+    · norm_num [Fin.prod_univ_succ]
     · intro h
       have bad : 0 < (diagonal ![-1,1,-1] : M) 0 0 := h.diag_pos
       norm_num at bad
@@ -57,7 +58,7 @@ theorem what_follows :
     exact e
   · refine ⟨diagonal ![0,-1,0], by simp [IsSymm], rfl, ?_, ?_, ![0,1,0], ?_⟩
     · norm_num [d₂,diagonal_apply]
-    · norm_num [det_fin_three,diagonal_apply]
+    · norm_num [Fin.prod_univ_succ]
     · norm_num [dotProduct,mulVec,Fin.sum_univ_succ,diagonal_apply]
 
 end

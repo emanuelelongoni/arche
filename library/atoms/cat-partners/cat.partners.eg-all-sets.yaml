@@ -1,0 +1,43 @@
+id: cat.partners.eg-all-sets
+kind: example
+cluster: cat-partners
+status: draft
+title: All limits kept, and still no partner
+gist: All sets, ordered by containing one another, have all small limits, but no set contains every set.
+body: |-
+  *The category*
+
+  Let $\mathcal D$ be the category of all sets with exactly one arrow $S\to T$ if $S\supseteq T$, and none otherwise. It has all small limits. The limit of a family of sets $S_i$ is their union $L$. For $L\supseteq S_i$ for all $i$, and if $V\supseteq S_i$ for all $i$, then $V\supseteq L$. The equations between arrows in a diagram hold by themselves, since there is at most one arrow from one object to another.
+
+  *The functor*
+
+  Let $G$ be the functor from $\mathcal D$ to the category with one object and one arrow. It keeps all limits, because in that category every cone is a limit.
+
+  *No left adjoint*
+
+  A left adjoint would send the one object to a set $X$ with exactly one arrow $X\to T$ for every set $T$. So every set would be a subset of $X$. Let $r=\{x\in X:x\notin x\}$. If $r\in X$, then $r\in r$ if and only if $r\notin r$, which is impossible. So $r\notin X$, and the set $\{r\}$ is not a subset of $X$.
+
+  *The missing condition*
+
+  There is also no set of candidates. If $(B_i)$ were a family of sets such that each set lies in some $B_i$, then the union of the $B_i$ would contain every set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.freyd
+  capability: compare
+  reason: The first condition of the theorem holds here and the second fails.
+relations:
+- relation: illuminates
+  target: cat.adjunction.false-freyd
+  reason: Another example for the same false claim, without ordinal numbers.
+parts:
+- id: the-category
+  title: The category
+- id: the-functor
+  title: The functor
+- id: no-left-adjoint
+  title: No left adjoint
+- id: the-missing-condition
+  title: The missing condition

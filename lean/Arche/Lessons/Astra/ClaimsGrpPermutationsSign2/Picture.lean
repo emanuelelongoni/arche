@@ -93,6 +93,9 @@ theorem picture : (type_of% discrete) ∧ (∀ l ∈ [left,right], valid l) ∧ 
   refine ⟨discrete,?_,geometry⟩
   intro l hl
   simp only [List.mem_cons,List.not_mem_nil,or_false] at hl
-  rcases hl with rfl|rfl <;> unfold valid <;> decide +kernel
+  rcases hl with rfl|rfl <;>
+    simp only [valid,left,right,List.tail_cons,List.zip_cons_cons,List.zip_nil_right,
+      List.forall_mem_cons] <;> repeat' apply And.intro
+  all_goals first | exact fun _ h => False.elim (List.not_mem_nil h) | decide
 
 end Arche.Lessons.Astra.ClaimsGrpPermutationsSign2.Picture

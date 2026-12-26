@@ -87,7 +87,7 @@ readings:
       - find the fixed points of an affine map, or show that there are none
     needs:
       affine/averages-need-no-origin: Affine maps respect averages.
-      affine/flats: The points of the plane at which one of the three weights is 0 form a line. The fixed points of an affine map from a space to itself form a flat, if there are any.
+      affine/flats: For each corner of the triangle, the points whose weight at this corner is 0 form the line through the other two. The fixed points of an affine map from a space to itself form a flat, if there are any.
     atoms: [geo.affine.coordinates, geo.affine.determined, geo.affine.group, geo.affine.fixed]
     shows:
       terms: [geo.affine.independent, geo.affine.map, grp.actions.torsor]
@@ -141,7 +141,7 @@ readings:
     role: spine
     exists: dev.geo.affine.ceva.masses-and-water
     answer: >-
-      Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. Take one point on each side line, but no corner. The three ratios come from one choice of masses, none of them 0, exactly when their product is 1. Then the lines from the corners to these points meet, if the masses do not add up to 0. If they do, there is no balance point, and the lines are parallel.
+      Put masses in the corners of a triangle. If two of them do not add up to 0, they balance on the line of their side. If all three do not add up to 0 either, the whole balances on the line from there to the third corner. Take one point on each side line, but no corner. The three ratios come from one choice of masses, none of them 0, exactly when their product is 1. Then the lines from the corners to these points meet, if the masses do not add up to 0. If they do, there is no balance point, and the lines are parallel.
     opening: >-
       Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
     able:
@@ -222,7 +222,7 @@ readings:
     role: bridge
     joins: [complements, plane-motions, nearest]
     answer: >-
-      That a question with a symmetry has a symmetric answer, if averages of answers are answers. Let a finite group with $N$ elements act on a non-empty flat by affine maps, and let it be possible to divide by $N$. Then the average of the points to which the group carries one point is left alone by the whole group. The points may be places, answers of an equation, projections or cosets. So one proof gives the centre of a figure, invariant complements of subspaces, and the theorem that in a finite group all complements of a commutative normal subgroup are conjugate, if its order and its index have no common divisor except 1. One flat, the ways to share a loaf among the elements of the group, decides for all others.
+      That a question with a symmetry has a symmetric answer, if averages of answers are answers. Let a finite group with $N$ elements act on a non-empty flat by affine maps, and let it be possible to divide by $N$. Then the average of the points to which the group carries one point is left alone by the whole group. The points may be places, answers of an equation, projections or cosets. So one proof gives a point that every symmetry of a figure leaves alone, invariant complements of subspaces, and the theorem that in a finite group all complements of a commutative normal subgroup are conjugate, if its order and its index have no common divisor except 1. One flat, the ways to share a loaf among the elements of the group, decides for all others.
     opening: >-
       Three people share a loaf, $x+y+z=1$. The question treats them alike, and one of its answers does so too. If they have found a coin that cannot be cut, there are many answers and no such answer.
     able:
@@ -233,7 +233,7 @@ readings:
     needs:
       affine/averages-need-no-origin: Averages of points, and the maps that respect them.
     helps:
-      plane-motions/which-figures-have-which-groups: The centre of a figure with finitely many symmetries is found by the same average.
+      plane-motions/which-figures-have-which-groups: Take any point, and all its images under the finitely many symmetries of a figure. By the same argument their average is left alone by every symmetry.
       complements/how-many: Complements of a normal subgroup, and an example where they are not conjugate.
       homs/isomorphism: Homomorphisms of groups.
       basis/why-there-always-basis: A basis of a subspace can be completed to a basis of the space.

@@ -7,7 +7,7 @@ gist: The polygon uses the law at the last grid point, which is close in time an
 body: |-
   *The answer*
 
-  For continuous $F$ a subsequence of the polygons converges uniformly to a solution. With the bound for the differences all polygons converge to the only solution. In (c) every polygon is constant $0$, so they find the solution $0$ and no other.
+  For continuous $F$ a subsequence of the polygons converges uniformly to a solution. With the bound for the differences all polygons converge to the only solution. In (c) the solution from the start $1$ is $(1-t)^2$ for $t\le1$ and $0$ after that. In (d) every polygon is constant $0$, so they find the solution $0$ and no other.
 
   *The argument*
 
@@ -17,7 +17,9 @@ body: |-
 
   *Step 2.* Now [[top.mapping.attempts]] applies. By (a) and (b) a subsequence converges uniformly to a solution. In particular there is one. With the bound for the differences there is only one solution, [[ana.contract.picard]]. By (c) all polygons converge to it.
 
-  *Step 3.* The polygons for the special law are constant. The speed at the place $0$ is $0$, so the polygon stays at $0$ in each step. The solution $t^3$ is not found. $\blacksquare$
+  *Step 3.* Part (c) holds. Let $x$ and $y$ be solutions, and let $u=(x-y)^2$. Then $u'(t)=2(x-y)\bigl(F(t,x)-F(t,y)\bigr)\le0$, because the two factors have opposite signs or one of them is $0$. So $u$ does not increase. Since $u(t_0)=0$ and $u\ge0$, we get $u=0$ and $x=y$. Now use Step 1 and [[top.mapping.attempts]]. The function $-2\sqrt{\max(x,0)}$ does not increase with $x$. For $x>0$ its values at $x$ and $0$ differ by $2\sqrt x$, and this is more than $Lx$ if $x$ is small. For the start $1$, $J=[0,2]$ and $r=20$ we have $|F|\le2\sqrt{21}<10$ on $B=[-19,21]$, so $M=10$ and $Mh=20\le r$. The function that is $(1-t)^2$ for $t\le1$ and $0$ for $t\ge1$ is differentiable, also at $1$, and it satisfies the law.
+
+  *Step 4.* The polygons for the law $2\sqrt{|x|}$ are constant. For $r=4$ we have $M=4$ and $h=1$, so $Mh\le r$. The speed at the place $0$ is $0$, so the polygon stays at $0$ in each step. The solution $t^2$ is not found. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
@@ -48,5 +50,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: The polygons for the special law are constant.
+  output: Part (c) holds.
+  title: Laws that brake
+- id: s4
+  output: The polygons for the law $2\sqrt{|x|}$ are constant.
   title: The special law

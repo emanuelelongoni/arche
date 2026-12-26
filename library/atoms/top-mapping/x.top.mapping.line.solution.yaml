@@ -16,9 +16,9 @@ body: |-
 
   *Step 2.* The function $\rho$ is a distance and gives the compact-open topology. For each $n$ the function $\min(1,\max_{|x|\le n}|f-g|)$ is symmetric and satisfies the triangle inequality, so the sum does. If $\rho(f,g)=0$, then $f=g$ on every interval $[-n,n]$. Let $0<\varepsilon<1$ and let $K\subseteq[-n,n]$ be compact. If $\rho(f,g)<2^{-n}\varepsilon$, then $|f-g|<\varepsilon$ on $[-n,n]$, so $g\in N(f,K,\varepsilon)$. Conversely let $\varepsilon>0$, and choose $n$ with $2^{-n}<\frac\varepsilon2$. If $|f-g|<\frac\varepsilon2$ on $[-n,n]$, the first $n$ terms of the sum are together less than $\frac\varepsilon2$, and the others are at most $2^{-n}<\frac\varepsilon2$. So $\rho(f,g)<\varepsilon$. By [[top.mapping.uniform-on-compacts]] (a) the two topologies have the same neighbourhoods.
 
-  *Step 3.* Composition is continuous. By [[top.mapping.wishes]] (c) and [[top.mapping.one-topology]] (a) the evaluations $X\times C(X,Y)\to Y$ and $Y\times C(Y,Z)\to Z$ are continuous. So the map
-  $$X\times\bigl(C(X,Y)\times C(Y,Z)\bigr)\to Z,\qquad(x,f,g)\mapsto g(f(x))$$
-  is continuous, as a composite of the two. It is a film with the parameters $(f,g)$, and its picture at $(f,g)$ is $g\circ f$. The compact-open topology on $C(X,Z)$ lets every film pass. This is the claim. $\blacksquare$
+  *Step 3.* Composition is continuous. By [[top.mapping.wishes]] (c) and [[top.mapping.one-topology]] (a) the evaluations $X\times C(X,Y)\to Y$ and $Y\times C(Y,W)\to W$ are continuous. So the map
+  $$X\times\bigl(C(X,Y)\times C(Y,W)\bigr)\to W,\qquad(x,f,g)\mapsto g(f(x))$$
+  is continuous, as a composite of the two. It is a film with the parameters $(f,g)$, and its picture at $(f,g)$ is $g\circ f$. The compact-open topology on $C(X,W)$ lets every film pass. This is the claim. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true

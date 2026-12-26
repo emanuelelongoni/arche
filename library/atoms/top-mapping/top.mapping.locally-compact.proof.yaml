@@ -8,7 +8,7 @@ gist: Fix the neighbourhood first, and then put narrow tents inside it over poin
 body: |-
   *The idea*
 
-  If evaluation is continuous, somebody has to choose a neighbourhood $U$ of the point before the functions come. If $U$ is not compact, there is a sequence in it that converges nowhere. Tents over these points disappear from the view of every inhabitant of $X$, but they stay high inside $U$.
+  If evaluation is continuous, somebody has to choose a neighbourhood $U$ of the point before the functions come. If $x_0$ has no compact neighbourhood, there is a sequence in $U$ of which no subsequence converges. Tents over these points disappear from the view of every inhabitant of $X$, but they stay high inside $U$.
 
   *The argument*
 
@@ -32,6 +32,9 @@ requires:
 - atom: top.mapping.wishes
   capability: apply
   reason: On locally compact Hausdorff spaces the compact-open topology is right.
+- atom: top.mapping.one-topology
+  capability: apply
+  reason: If only films pass, evaluation is continuous.
 - atom: top.compact.three-forms
   capability: apply
   reason: A metric space that is not compact has a sequence without a convergent subsequence.

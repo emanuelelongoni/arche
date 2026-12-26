@@ -12,14 +12,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $D$ is a distance on $C(K,Y)$. The function $x\mapsto d(f(x),g(x))$ is continuous on the nonempty compact space $K$. So it has a greatest value [[top.finite.least-most]]. It is $0$ only if $f=g$, and it is symmetric in $f$ and $g$. For each $x$ we have $d(f(x),h(x))\le d(f(x),g(x))+d(g(x),h(x))\le D(f,g)+D(g,h)$, and this gives the triangle inequality.
+  *Step 1.* $D$ is a distance on $C(K,Y)$. The function $x\mapsto d(f(x),g(x))$ is continuous on the nonempty compact space $K$. So it has a greatest value. Otherwise let $s$ be the least upper bound of the values, or $\infty$. The open sets where the function is less than $c$, for the numbers $c<s$, cover $K$. Finitely many of them cover $K$, so one of them is $K$, and $s$ is not the least upper bound. The greatest value $D(f,g)$ is $0$ only if $f=g$, and it is symmetric in $f$ and $g$. For each $x$ we have $d(f(x),h(x))\le d(f(x),g(x))+d(g(x),h(x))\le D(f,g)+D(g,h)$, and this gives the triangle inequality.
 
   *Step 2.* If $(x,z)\mapsto a(z)(x)$ is continuous, then $a$ is continuous. Let $z_0\in Z$ and $\varepsilon>0$. The set
   $$O=\{(x,z)\in K\times Z:d(a(z)(x),a(z_0)(x))<\varepsilon\}$$
   is open, because both arguments of $d$ are continuous in $(x,z)$. It contains $K\times\{z_0\}$. By [[top.family.tube]] there is an open $W$ around $z_0$ with $K\times W\subseteq O$. For $z\in W$ all differences are less than $\varepsilon$. So the greatest one is, and $D(a(z),a(z_0))<\varepsilon$.
 
   *Step 3.* If $a$ is continuous, then $(x,z)\mapsto a(z)(x)$ is continuous. Let $x_0\in K$, $z_0\in Z$ and $\varepsilon>0$. There is an open $W$ around $z_0$ with $D(a(z),a(z_0))<\frac\varepsilon2$ for $z\in W$. The map $a(z_0)$ is continuous. So there is an open $V$ around $x_0$ with $d(a(z_0)(x),a(z_0)(x_0))<\frac\varepsilon2$ for $x\in V$. For $(x,z)\in V\times W$
-  $$d(a(z)(x),a(z_0)(x_0))\le D(a(z),a(z_0))+d(a(z_0)(x),a(z_0)(x_0))<\varepsilon.\ \blacksquare$$
+  $$d(a(z)(x),a(z_0)(x_0))\le D(a(z),a(z_0))+d(a(z_0)(x),a(z_0)(x_0))<\varepsilon.$$
+  This is continuity at $(x_0,z_0)$. $\blacksquare$
 
   *Remarks*
 
@@ -33,9 +34,6 @@ requires:
 - atom: top.family.tube
   capability: apply
   reason: An open set around $K\times\{z_0\}$ contains a tube.
-- atom: top.finite.least-most
-  capability: apply
-  reason: A continuous real function on a nonempty compact space has a greatest value.
 parts:
 - id: idea
   title: The idea

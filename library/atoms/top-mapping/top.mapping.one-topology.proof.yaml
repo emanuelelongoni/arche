@@ -20,11 +20,17 @@ body: |-
   *Remarks*
 
   The product topology is singled out in the same way, [[top.built.product-map]] (c).
+
+  It is not enough to allow only the interval $[0,1]$ as space of parameters. Let $X$ be a point and $Y=\mathbb Q$. Then $C(X,Y)$ is the set $\mathbb Q$. All films with the parameter space $[0,1]$ are constant. For the usual topology on $\mathbb Q$ and for the discrete one the continuous maps $[0,1]\to\mathbb Q$ are the constant ones. So both topologies would be right.
 source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
 proves: top.mapping.one-topology
+requires:
+- atom: top.built.product-map
+  capability: apply
+  reason: A map into a product is continuous if its coordinates are.
 parts:
 - id: idea
   title: The idea

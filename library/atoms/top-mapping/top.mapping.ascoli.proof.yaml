@@ -2,7 +2,7 @@ id: top.mapping.ascoli.proof
 kind: proof
 cluster: top-mapping
 status: draft
-title: The tube lemma once more, with the functions as places
+title: The tube lemma once more, with the roles exchanged
 gist: One direction applies the tube lemma to the compact set of functions, the other one finds the closure inside
   a compact product.
 body: |-
@@ -34,6 +34,9 @@ requires:
 - atom: top.family.tube
   capability: apply
   reason: An open set around a compact slice contains a tube.
+- atom: top.mapping.compact-films
+  capability: apply
+  reason: The value is continuous in the map and the place together.
 - atom: top.compact.tychonoff
   capability: apply
   reason: A product of compact spaces is compact.

@@ -3,8 +3,8 @@ kind: proof
 cluster: permutations
 status: draft
 title: Two members decide what the others can be
-gist: >-
-  A third member contains the intersection of two members or lies in their union. The two kinds of third members do not go together.
+gist: A third member contains the intersection of two members or lies in their union. The two kinds of third members
+  do not go together.
 body: |-
   *The idea*
 
@@ -32,25 +32,26 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: >-
-    A member $C$ that does not contain $K$ is $Q\setminus\{x\}$ for some $x\in K$.
+  output: A member $C$ that does not contain $K$ is $Q\setminus\{x\}$ for some $x\in K$.
   title: Inside the union
 - id: s2
-  output: >-
-    A member $D$ that is not contained in $Q$ is $K\cup\{z\}$ for some $z\notin Q$.
+  output: A member $D$ that is not contained in $Q$ is $K\cup\{z\}$ for some $z\notin Q$.
   title: Outside the union
   after:
   - s1
 - id: s3
-  output: >-
-    Members as in Step 1 and as in Step 2 do not both occur, so (a) or (b) holds.
+  output: Members as in Step 1 and as in Step 2 do not both occur, so (a) or (b) holds.
   title: Not both
   after:
   - s1
   - s2
 hypotheses:
-- hypothesis: >-
-    Two different members have $k-1$ common elements
+- hypothesis: Two different members have $k-1$ common elements
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsSecondLaneTwo1/Family.lean
+  declaration: Arche.Lessons.Astra.PermutationsSecondLaneTwo1.Family.sets_that_meet_in_all_but_one
+  scope: Arbitrary families of finite k-sets, including infinite families, by the three steps with the intersection
+    and union of two members. The edges corollary spells out the star or triangle case.

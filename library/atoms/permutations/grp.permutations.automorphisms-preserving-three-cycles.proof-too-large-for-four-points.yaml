@@ -3,8 +3,8 @@ kind: proof
 cluster: permutations
 status: draft
 title: The images do not fit on four points
-gist: >-
-  The sets moved by the images meet in pairs. Such sets have a common pair or lie in four points, and four points have too few permutations.
+gist: The sets moved by the images meet in pairs. Such sets have a common pair or lie in four points, and four points
+  have too few permutations.
 body: |-
   *The idea*
 
@@ -50,44 +50,46 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: >-
-    If $u$ and $v$ are $3$-cycles and $uv$ has order $2$, they move exactly two common points $a,b$, and $u(a)=b$ implies $v(a)=b$.
+  output: If $u$ and $v$ are $3$-cycles and $uv$ has order $2$, they move exactly two common points $a,b$, and $u(a)=b$
+    implies $v(a)=b$.
   title: Order two
 - id: s2
-  output: >-
-    There are points $a,b$ and different points $e_3,\ldots,e_n$, none of them $a$ or $b$, with $y_i=(a\,b\,e_i)$ for all $i$.
+  output: There are points $a,b$ and different points $e_3,\ldots,e_n$, none of them $a$ or $b$, with $y_i=(a\,b\,e_i)$
+    for all $i$.
   title: A common pair
   after:
   - s1
 - id: s3
-  output: >-
-    The permutation $\sigma$ with $\sigma(1)=a$, $\sigma(2)=b$ and $\sigma(i)=e_i$ for $i\ge3$ satisfies $\varphi(g)=\sigma g\sigma^{-1}$ for all $g\in A_n$.
+  output: The permutation $\sigma$ with $\sigma(1)=a$, $\sigma(2)=b$ and $\sigma(i)=e_i$ for $i\ge3$ satisfies $\varphi(g)=\sigma
+    g\sigma^{-1}$ for all $g\in A_n$.
   title: The permutation
   after:
   - s2
 - id: s4
-  output: >-
-    If $G=S_n$ with $n\ge4$, the same holds for all $g\in S_n$.
+  output: If $G=S_n$ with $n\ge4$, the same holds for all $g\in S_n$.
   title: All permutations
   after:
   - s3
 - id: s5
-  output: >-
-    For $n\ge4$ the permutation $\sigma$ is unique.
+  output: For $n\ge4$ the permutation $\sigma$ is unique.
   title: Uniqueness
 hypotheses:
-- hypothesis: >-
-    The images of $3$-cycles are $3$-cycles
+- hypothesis: The images of $3$-cycles are $3$-cycles
   used_in:
   - s2
-- hypothesis: >-
-    $\varphi$ is an automorphism
+- hypothesis: $\varphi$ is an automorphism
   used_in:
   - s2
   - s3
   - s4
-- hypothesis: >-
-    $n\ge4$ for $G=S_n$ and for uniqueness
+- hypothesis: $n\ge4$ for $G=S_n$ and for uniqueness
   used_in:
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsSecondLaneTwo2/Three.lean
+  declaration: Arche.Lessons.Astra.PermutationsSecondLaneTwo2.Three.tooLargeForFourPoints
+  scope: Conjugation for A_n from degree three and S_n from degree four, unique from degree four. Order two forces
+    oriented overlap. The set dichotomy and generation rule out the four-point case from degree five by 60 > 12.
+    Trivial centralizer gives extension and uniqueness. Companion oddNotInner covers the odd conjugator example
+    from degree four. The separate S_3 remark is outside this proof.

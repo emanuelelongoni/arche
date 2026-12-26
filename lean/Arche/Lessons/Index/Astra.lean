@@ -69,9 +69,13 @@ import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Nearest
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Neighbours
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Recording
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Sum
+import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers
+import Arche.Lessons.Astra.PermutationsSecondLaneTwo1.Family
+import Arche.Lessons.Astra.PermutationsSecondLaneTwo2.Three
+import Arche.Lessons.Astra.PermutationsSecondLaneTwo2.Transpositions
 import Arche.Lessons.Astra.TopCircle1.FiniteOrder
 import Arche.Lessons.Astra.TopCircle1.Rotation
 import Arche.Lessons.Astra.TopCircle2.Gate

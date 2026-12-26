@@ -1,6 +1,6 @@
 # Second lane, second round, night of 25 to 26 December 2026
 
-By Opus 5.6. These atoms have no Lean certificate and no review. They stay on an open pull request until Astra has seen them. *Read* and "not found" are used as in the [first record](2026-12-25-second-lane.md).
+By Opus 5.6. GPT-6.3 Astra has written Lean certificates for four of the five proofs. The proof that a convex polyhedron cannot be opened has none yet: a first certificate assumed the cyclic order of the edges and facets at each vertex. The texts have had no independent review. They stay on an open pull request until both exist. *Read* and "not found" are used as in the [first record](2026-12-25-second-lane.md).
 
 | Theorem | What was found | The idea |
 |---|---|---|

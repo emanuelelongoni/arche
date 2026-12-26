@@ -39,8 +39,8 @@ annotations:
 requires:
 - atom: grp.nilpotent.upper-central-series-properties
   capability: apply
-  reason: Each step is central modulo the preceding term, so adjoining it gives a normal extension of
-    the previous product with H.
+  reason: Each step is central modulo the preceding term, so adjoining it gives a normal extension of the previous
+    product with H.
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: At the class index the upper term is all of G.
@@ -50,3 +50,8 @@ requires:
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
   reason: The normaliser criterion also bounds the terms of the iterated normaliser tower.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentNormaliserCondition1/Chains.lean
+  declaration: Arche.Lessons.Astra.NilpotentNormaliserCondition1.Chains.upper
+  scope: Upper product chain, subnormality, full normalizer tower bound, sharpness in every positive class and defect
+    two with longer tower in a binary semidirect product.

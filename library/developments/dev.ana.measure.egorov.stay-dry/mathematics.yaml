@@ -1,0 +1,75 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening
+  claim: Let f be 1 at the rational numbers and 0 elsewhere. If one leaves out open intervals around all rational numbers
+    with a total length of at most eps, the rest F is closed, f is 0 on F, and f, as a function on the line, is continuous
+    at no point of F.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim1.lean
+    declaration: Arche.Developments.StayDry.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''The slow points'', the first pause'
+  claim: On [0, 1-eps] with 0 < eps < 1 the functions x^n tend to 0 uniformly. If N is a set of length 0, they do not tend
+    to their limit uniformly on [0,1] without N.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim2.lean
+    declaration: Arche.Developments.StayDry.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Continuous on a set'', the pause on the dust'
+  claim: Let F be the dust of length 1/2 in [0,1] and eps > 0. There is a finite union K of closed intervals in the complement
+    of F such that the union of F and K misses less than eps of [0,1], and the function that is 1 on F and 0 on K is continuous
+    on the union.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim3.lean
+    declaration: Arche.Developments.StayDry.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''Continuous on a set'''
+  claim: A real function on [0,1] that has finitely many values, each on a Borel set, is continuous on some closed set that
+    misses less than eps of [0,1], for every eps > 0. With the theorem of Egorov this holds for every real function g for
+    which all sets {g > t} are Borel sets.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim4.lean
+    declaration: Arche.Developments.StayDry.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''Late for ever?'', the margin note'
+  claim: If the sum of the sizes of measurable sets A_n is finite, the number of the sets A_n that contain x is finite for
+    almost every x, since its integral is the sum of the sizes.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim5.lean
+    declaration: Arche.Developments.StayDry.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''Late for ever?'', the pause on the coin'
+  claim: For independent tosses of a fair coin let A_n, n >= 2, be the event that the tosses n+1, ..., n+k are all heads,
+    where k is the least whole number that is at least 2 log_2 n. With probability 1 only finitely many A_n happen.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim6.lean
+    declaration: Arche.Developments.StayDry.Claim6.certificate
+    scope: To be written.
+    status: open
+- id: m7
+  place: '''How close do fractions come?'''
+  claim: Almost every real number x has only finitely many fractions p/q with |x - p/q| < 1/q^3.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim7.lean
+    declaration: Arche.Developments.StayDry.Claim7.certificate
+    scope: To be written.
+    status: open
+- id: m8
+  place: '''Every sequence can be tamed'''
+  claim: For all real measurable functions f_1, f_2, ... on [0,1] there are c_n > 0 such that c_n f_n(x) tends to 0 for
+    almost every x.
+  lean:
+    path: lean/Arche/Developments/StayDry/Claim8.lean
+    declaration: Arche.Developments.StayDry.Claim8.certificate
+    scope: To be written.
+    status: open

@@ -1,0 +1,99 @@
+owner: dev.ana.measure.fubini.two-ways-to-slice
+piles:
+- name: orders
+  title: May one?
+  show: 2
+  place: after the recall of the guess
+  note: '*First the absolute value.* If the function is nowhere negative, there is nothing to test. If it changes its sign,
+    find the double integral of the absolute value in the order you like better.'
+  items:
+  - id: dev.ana.measure.fubini.two-ways-to-slice/which-are-safe
+    marks: {purpose: when-to-exchange, capability: apply, about: [ana.measure.fubini], needs: [], world: the plane, load: 2,
+      belief: A bounded function may always be integrated in either order.}
+    form: choice
+    many: true
+    question: In which cases do the two orders of integration, with length on both axes, always give the same result?
+    options:
+    - for every measurable $f \ge 0$ on the plane
+    - for every measurable function on the unit square with $|f| \le 100$
+    - for every measurable function on the whole plane with $|f| \le 1$ for which both double integrals exist
+    - for $(x - y)\,e^{-x-y}$ with $x > 0$ and $y > 0$
+    notes:
+    - ''
+    - ''
+    - Think of an endless table with $1$ on the diagonal and $-1$ beside it.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'In the first case nothing is negative. In the second case the absolute value has an integral that is at
+      most the bound times the area $1$. In the last case $|x - y|e^{-x-y} \le (x + y)e^{-x-y}$, and this has a finite integral.
+      A bound alone is not enough on the whole plane, for its area is infinite: put $1$ and $-1$ on unit squares as in an
+      endless table of coins and debts.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
+      declaration: Arche.Drills.Items.TwoWaysToSlice.which_are_safe
+      scope: To be written.
+  - id: dev.ana.measure.fubini.two-ways-to-slice/agree-by-accident
+    marks: {purpose: when-to-exchange, capability: apply, about: [ana.measure.fubini], needs: [], world: a square, load: 2,
+      belief: 'If the two orders agree, the integral exists.'}
+    form: yesno
+    question: Both double integrals of a measurable real function over a square exist and are equal. Must the double integral
+      of its absolute value be finite?
+    answer: false
+    explanation: Take $\frac{xy}{(x^2 + y^2)^2}$ for $|x| \le 1$ and $|y| \le 1$, and $0$ at the origin. For fixed $y$ it
+      changes its sign with $x$, so each inner integral is $0$, in both orders. But near the origin the absolute value has
+      an infinite double integral. That two orders agree does not prove that the function is harmless.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
+      declaration: Arche.Drills.Items.TwoWaysToSlice.agree_by_accident
+      scope: To be written.
+- name: use
+  title: Slice it the other way
+  show: 2
+  place: after the layers
+  note: '*Choose the easier slices.* A set can be cut in many directions. Draw it, and look for the direction in which every
+    slice is something you know, such as a square or a disc.'
+  items:
+  - id: dev.ana.measure.fubini.two-ways-to-slice/volumes-by-slices
+    marks: {purpose: volume-by-slices, capability: apply, about: [ana.measure.fubini], needs: [], world: solids, load: 2,
+      belief: A solid with round sides has a volume with the number pi.}
+    form: numbers
+    question: Find the volumes from the areas of the slices.
+    rows:
+    - The slice at the height $t$, for $0 \le t \le 3$, is a square with the side $3 - t$.
+    - A ball of radius $3$. How many times $\pi$ is its volume?
+    - All $(x, y, z)$ with $x^2 + z^2 \le 9$ and $y^2 + z^2 \le 9$.
+    answer:
+    - 9
+    - 36
+    - 144
+    explanation: The first solid has the volume $\int_0^3(3 - t)^2dt = 9$. The slice of the ball at the height $t$ is a
+      disc with the area $\pi(9 - t^2)$, and the integral from $-3$ to $3$ is $\pi(54 - 18) = 36\pi$. The third solid has
+      at the height $t$ a square with the side $2\sqrt{9 - t^2}$ as its slice. So its volume is $\int_{-3}^34(9 - t^2)\,dt
+      = 144$. There is no $\pi$ in it, although it is made of two cylinders.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
+      declaration: Arche.Drills.Items.TwoWaysToSlice.volumes_by_slices
+      scope: To be written.
+  - id: dev.ana.measure.fubini.two-ways-to-slice/turn-the-triangle
+    marks: {purpose: exchange-to-calculate, capability: apply, about: [ana.measure.fubini], needs: [], world: a triangle,
+      load: 2, belief: 'If the inner integral cannot be done, the double integral cannot be done.'}
+    form: numbers
+    question: Calculate $\displaystyle\int_0^2\Bigl(\int_x^29y\sqrt{1 + y^3}\,dy\Bigr)dx$. Exchange the order first.
+    rows:
+    - the value
+    answer:
+    - 52
+    explanation: The function is not negative, and the pairs are those with $0 \le x \le y \le 2$. So for fixed $y$ the
+      variable $x$ runs from $0$ to $y$, and the inner integral is $9y^2\sqrt{1 + y^3}$. This is the slope of $2(1 + y^3)^{3/2}$.
+      So the result is $2(27 - 1) = 52$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/TwoWaysToSlice.lean
+      declaration: Arche.Drills.Items.TwoWaysToSlice.turn_the_triangle
+      scope: To be written.

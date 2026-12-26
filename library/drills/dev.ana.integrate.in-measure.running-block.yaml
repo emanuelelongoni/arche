@@ -1,0 +1,158 @@
+owner: dev.ana.integrate.in-measure.running-block
+piles:
+- name: senses
+  title: In which sense?
+  show: 2
+  place: after the three meanings are compared
+  note: '*Three separate questions.* Fix a point and look at the values there. Then find the area. Then ask on how large
+    a set the function is still wrong by more than a small number.'
+  items:
+  - id: dev.ana.integrate.in-measure.running-block/root-of-n
+    marks: {purpose: three-senses, capability: apply, about: [ana.integrate.in-measure], needs: [], world: the unit interval,
+      load: 2, belief: 'If the functions tend to zero in the mean, so do their squares.'}
+    form: choice
+    many: true
+    question: On $[0, 1]$ let $f_n(x) = \sqrt n$ for $0 < x < \frac1n$ and $f_n(x) = 0$ elsewhere. Which statements are
+      true?
+    options:
+    - $f_n(x)$ tends to $0$ at every point $x$.
+    - $f_n$ tends to $0$ in measure.
+    - $\int_0^1|f_n|\,dx$ tends to $0$.
+    - $\int_0^1|f_n|^2\,dx$ tends to $0$.
+    notes:
+    - ''
+    - ''
+    - ''
+    - Multiply the square of the height by the length.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: At each point the values are $0$ from some $n$ on. The set on which $f_n$ is not $0$ has the length $\frac1n$.
+      The area is $\sqrt n \cdot \frac1n = \frac1{\sqrt n}$ and tends to $0$. But the square is $n$ on this set, and its
+      integral is always $1$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningBlock.lean
+      declaration: Arche.Drills.Items.RunningBlock.root_of_n
+      scope: To be written.
+  - id: dev.ana.integrate.in-measure.running-block/block-that-goes-away
+    marks: {purpose: three-senses, capability: apply, about: [ana.integrate.in-measure], needs: [], world: the line, load: 1,
+      belief: What tends to zero at every point does so in measure.}
+    form: choice
+    many: true
+    question: On the whole line let $f_n$ be $1$ on $[n, n + 1]$ and $0$ elsewhere. Which statements are true?
+    options:
+    - $f_n(x)$ tends to $0$ at every point $x$.
+    - $f_n$ tends to $0$ in measure.
+    - $\int|f_n|\,dx$ tends to $0$.
+    notes:
+    - ''
+    - How long is the set on which $f_n > \frac12$?
+    - What is the area?
+    answer:
+    - 0
+    explanation: 'At each point the block has passed after some time. But the set on which $f_n$ is wrong by more than $\frac12$
+      always has the length $1$, and so has the area. On a space of finite size this could not happen: there convergence
+      at almost every point gives convergence in measure.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningBlock.lean
+      declaration: Arche.Drills.Items.RunningBlock.block_that_goes_away
+      scope: To be written.
+- name: spaces
+  title: In the space without gaps
+  show: 2
+  place: after the recall of the guess
+  note: '*Forget the single points.* Two functions that differ on a set of size zero are one element. So ask only questions
+    that have the same answer for both.'
+  items:
+  - id: dev.ana.integrate.in-measure.running-block/norms
+    marks: {purpose: the-norm, capability: apply, about: [ana.measure.lp], needs: [], world: the unit interval, load: 2,
+      belief: All these norms measure the area.}
+    form: numbers
+    question: A function on $[0, 1]$ has the value $64$ on a set of length $\frac1{64}$ and the value $0$ elsewhere. Find
+      $\lVert f\rVert_p = \left(\int_0^1|f|^p\,dx\right)^{1/p}$.
+    rows:
+    - $p = 1$
+    - $p = 2$
+    - $p = 3$
+    - $p = 6$
+    answer:
+    - 1
+    - 8
+    - 16
+    - 32
+    explanation: In general $\int|f|^p = \frac{64^p}{64} = 64^{p - 1}$, and the root of order $p$ is $64^{1 - 1/p}$. This
+      is $1$, $8$, $16$ and $32$. The larger $p$ is, the more the height counts and the less the size of the set.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningBlock.lean
+      declaration: Arche.Drills.Items.RunningBlock.norms
+      scope: To be written.
+  - id: dev.ana.integrate.in-measure.running-block/two-limits
+    marks: {purpose: part-of-a-sequence, capability: apply, about: [ana.integrate.in-measure], needs: [], world: the unit
+        interval, load: 2, belief: Limits in different senses may be different functions.}
+    form: yesno
+    question: The functions $f_n$ on $[0, 1]$ tend to $f$ in the mean, and they tend to $g$ at almost every point. Here
+      $f$ is integrable and $g$ measurable with real values. Must $f = g$ at almost every point?
+    answer: true
+    explanation: A part of the sequence tends to $f$ at almost every point, because the whole sequence tends to $f$ in the
+      mean. The same part tends to $g$ at almost every point. A sequence of numbers has at most one limit, so $f = g$ outside
+      a set of length $0$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningBlock.lean
+      declaration: Arche.Drills.Items.RunningBlock.two_limits
+      scope: To be written.
+- name: caps
+  title: Above every height
+  show: 2
+  place: after the theorem on what is missing
+  note: '*One height for all.* Each single integrable function has little area above a large height. The condition asks
+    for one height that serves the whole sequence.'
+  items:
+  - id: dev.ana.integrate.in-measure.running-block/which-carry-little
+    marks: {purpose: large-values-carry-little, capability: apply, about: [ana.integrate.exactly-when], needs: [], world: the
+        unit interval, load: 2, belief: 'If each area is finite, the condition holds.'}
+    form: choice
+    many: true
+    question: For which sequences on $[0, 1]$ is the following true? For each $\varepsilon > 0$ there is a height $M$ such
+      that for every $n \ge 1$ the integral of $|f_n|$ over the points with $|f_n| > M$ is less than $\varepsilon$.
+    options:
+    - $n$ on $\left(0, \frac1n\right)$, and $0$ elsewhere
+    - $\sqrt n$ on $\left(0, \frac1n\right)$, and $0$ elsewhere
+    - $n$ on $\left(0, \frac1{n^2}\right)$, and $0$ elsewhere
+    - $5\sin(n^2x)$
+    notes:
+    - How much area stands above the height $M$, if $n > M$?
+    - ''
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: The first functions have the area $1$ above each height $M < n$. The second ones have above $M$ either
+      nothing or the area $\frac1{\sqrt n}$ with $\sqrt n > M$, so less than $\frac1M$. In the third case the area is $\frac1n$
+      with $n > M$. In the last case nothing is above $5$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningBlock.lean
+      declaration: Arche.Drills.Items.RunningBlock.which_carry_little
+      scope: To be written.
+  - id: dev.ana.integrate.in-measure.running-block/squares-with-a-bound
+    marks: {purpose: large-values-carry-little, capability: apply, about: [ana.integrate.exactly-when], needs: [], world: the
+        unit interval, load: 3, belief: Without an integrable common bound nothing can be said.}
+    form: yesno
+    question: On $[0, 1]$ the functions $f_n$ satisfy $\int_0^1|f_n|^2\,dx \le 1$ for all $n$, and $f_n(x)$ tends to $0$
+      at almost every $x$. Must $\int_0^1|f_n|\,dx$ tend to $0$?
+    answer: true
+    explanation: 'Where $|f_n| > M$, we have $|f_n| \le \frac{|f_n|^2}M$. So the integral over these points is at most $\frac1M$,
+      for all $n$ at once. On $[0, 1]$ the functions tend to $0$ in measure too, and so the theorem gives the claim. For
+      the integrals of the squares it need not be true: take $\sqrt n$ on $\left(0, \frac1n\right)$.'
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/RunningBlock.lean
+      declaration: Arche.Drills.Items.RunningBlock.squares_with_a_bound
+      scope: To be written.

@@ -1,0 +1,164 @@
+owner: dev.ana.measure.egorov.stay-dry
+piles:
+- name: slow
+  title: Who is late?
+  show: 2
+  place: after the example of the block that goes away
+  note: '*Ask for one time for all.* At each single point the powers arrive. The question is whether there is one number
+    of steps that is enough for all points of the set together.'
+  items:
+  - id: dev.ana.measure.egorov.stay-dry/steps-for-powers
+    marks: {purpose: late-points, capability: apply, about: [ana.measure.egorov], needs: [], world: powers, load: 1, belief: 'If
+        each point arrives, there is one time for all.'}
+    form: numbers
+    question: What is the smallest whole number $n \ge 1$ with $x^n \le \frac1{100}$ for all $x$ in the interval?
+    rows:
+    - $0 \le x \le \frac1{10}$
+    - $0 \le x \le \frac12$
+    - $0 \le x \le \frac9{10}$ (a calculator is allowed)
+    answer:
+    - 2
+    - 7
+    - 44
+    explanation: The largest value of $x^n$ stands at the right end. $\left(\frac1{10}\right)^2 = \frac1{100}$. $2^6 = 64$
+      and $2^7 = 128$. And $0.9^{43}$ is a little larger than $0.01$, $0.9^{44}$ a little smaller. The closer the end is
+      to $1$, the more steps are needed, and for $[0, 1)$ no number is enough.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StayDry.lean
+      declaration: Arche.Drills.Items.StayDry.steps_for_powers
+      scope: To be written.
+  - id: dev.ana.measure.egorov.stay-dry/uniform-on-which
+    marks: {purpose: late-points, capability: apply, about: [ana.measure.egorov], needs: [], world: powers, load: 2, belief: 'If
+        the set does not contain the point 1, the convergence is uniform.'}
+    form: choice
+    many: true
+    question: On which sets do the functions $x^n$, for $n = 1, 2, 3, \dots$, tend to their limit uniformly?
+    options:
+    - $0 \le x \le \frac9{10}$
+    - $0 \le x < 1$
+    - the three numbers $0$, $\frac12$, $1$
+    - $0 \le x \le \frac12$ together with the number $1$
+    - the numbers $1 - \frac1k$ for $k = 1, 2, 3, \dots$
+    notes:
+    - ''
+    - Are there points that need a million steps?
+    - ''
+    - ''
+    - Are there points that need a million steps?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: On $[0, \frac9{10}]$ all values are at most $\left(\frac9{10}\right)^n$. On a finite set the slowest point
+      decides. At $1$ the functions are equal to their limit $1$, so this point does no harm if there are no points close
+      to it on the left. In the two other sets there are points $x < 1$ as close to $1$ as one likes, and for each $n$ some
+      of them satisfy $x^n > \frac12$.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StayDry.lean
+      declaration: Arche.Drills.Items.StayDry.uniform_on_which
+      scope: To be written.
+- name: continuous
+  title: Compare only with neighbours in the set
+  show: 2
+  place: after the recall of the guess
+  note: '*Which neighbours count?* A function on a set is continuous if it does not jump for somebody who walks only through
+    points of the set. What it does at other points is not asked.'
+  items:
+  - id: dev.ana.measure.egorov.stay-dry/restrict-the-worst
+    marks: {purpose: continuous-on-a-set, capability: apply, about: [ana.measure.lusin], needs: [], world: the line, load: 2,
+      belief: A function that is nowhere continuous cannot be continuous on a large set.}
+    form: choice
+    many: true
+    question: Let $f$ be $1$ at every fraction and $0$ at every other number. On which sets is $f$ continuous, if one compares
+      only points of the set?
+    options:
+    - the set of all fractions
+    - the set of all numbers that are no fractions
+    - the numbers $1, \frac12, \frac13, \dots$ and $0$
+    - the numbers $\sqrt2, \frac{\sqrt2}2, \frac{\sqrt2}3, \dots$ and $0$
+    - the interval $[0, 1]$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What is the value at $0$, and what are the values next to it?
+    - What are the values near each point?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: On the first three sets $f$ is constant. In the fourth set the points $\frac{\sqrt2}n$ have the value $0$
+      and tend to the point $0$, where the value is $1$. On an interval both values occur near every point.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StayDry.lean
+      declaration: Arche.Drills.Items.StayDry.restrict_the_worst
+      scope: To be written.
+  - id: dev.ana.measure.egorov.stay-dry/inside-an-interval
+    marks: {purpose: continuous-on-a-set, capability: apply, about: [ana.measure.lusin], needs: [], world: the line, load: 2,
+      belief: Continuity on a set never says anything about continuity on the line.}
+    form: yesno
+    question: A real function $g$ on the line is continuous on a closed set $F$, if one compares only points of $F$. The
+      point $x$ lies in an open interval, and this whole interval lies in $F$. Must $g$, as a function on the line, be continuous
+      at $x$?
+    answer: true
+    explanation: Near $x$ there are no points outside $F$. So to compare with neighbours in $F$ is to compare with all neighbours.
+      The trouble is only with points of $F$ that have points outside $F$ as close to them as one likes. For the dry points
+      under the umbrellas every point is like this.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StayDry.lean
+      declaration: Arche.Drills.Items.StayDry.inside_an_interval
+      scope: To be written.
+- name: often
+  title: Finitely often or not?
+  show: 2
+  place: after the pause on rows of heads
+  note: '*Add up the sizes.* If the sum is finite, almost every point is hit only finitely often. If it is infinite, you
+    need to know more about how the sets lie.'
+  items:
+  - id: dev.ana.measure.egorov.stay-dry/finite-sum
+    marks: {purpose: only-finitely-often, capability: apply, about: [ana.measure.borel-cantelli], needs: [], world: the
+        unit interval, load: 2, belief: 'If the sizes tend to zero, almost every point is hit only finitely often.'}
+    form: choice
+    many: true
+    question: The measurable sets $A_1, A_2, A_3, \dots$ lie in $[0, 1]$, and $A_n$ has the length named. In which cases
+      can one be sure that almost every point lies in only finitely many of them?
+    options:
+    - $\frac1n$
+    - $\frac1{n^2}$
+    - $\frac1{2^n}$
+    - $\frac1{\sqrt n}$
+    notes:
+    - Do the lengths have a finite sum?
+    - ''
+    - ''
+    - Do the lengths have a finite sum?
+    answer:
+    - 1
+    - 2
+    explanation: The numbers $\frac1{n^2}$ and $\frac1{2^n}$ have finite sums. The numbers $\frac1n$ and $\frac1{\sqrt n}$
+      have not. Then one can lay intervals of these lengths one after the other round and round over $[0, 1]$, and each
+      point is covered again and again.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StayDry.lean
+      declaration: Arche.Drills.Items.StayDry.finite_sum
+      scope: To be written.
+  - id: dev.ana.measure.egorov.stay-dry/infinite-sum
+    marks: {purpose: only-finitely-often, capability: apply, about: [ana.measure.false-borel-cantelli], needs: [], world: the
+        unit interval, load: 2, belief: The converse of the lemma holds for all sets.}
+    form: yesno
+    question: Intervals $A_1, A_2, A_3, \dots$ in $[0, 1]$ have lengths with an infinite sum. Must there be a set of positive
+      length whose points lie in infinitely many of them?
+    answer: false
+    explanation: Take $A_n = \left[0, \frac1n\right]$. The sum $1 + \frac12 + \frac13 + \cdots$ is infinite. A point $x
+      > 0$ lies only in those with $n \le \frac1x$. So only the point $0$ lies in infinitely many. For independent events
+      the answer would be yes.
+    lean:
+      status: open
+      path: lean/Arche/Drills/Items/StayDry.lean
+      declaration: Arche.Drills.Items.StayDry.infinite_sum
+      scope: To be written.

@@ -1,0 +1,56 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Opening
+  claim: In round k = 0, 1, 2, ... let the functions be 1 on the intervals [j/2^k, (j+1)/2^k], j = 0, ..., 2^k - 1, one
+    after the other, and 0 elsewhere on [0,1]. The integrals tend to 0, and at no point of [0,1] do the values have a limit.
+    The first functions of all rounds tend to 0 at every x > 0.
+  lean:
+    path: lean/Arche/Developments/RunningBlock/Claim1.lean
+    declaration: Arche.Developments.RunningBlock.Claim1.certificate
+    scope: To be written.
+    status: open
+- id: m2
+  place: '''Three ways to become small'''
+  claim: On [0,1] the functions n on (0,1/n), 0 elsewhere, tend to 0 at every point and in measure and have the integral
+    1. On the line the functions 1 on [n,n+1], 0 elsewhere, tend to 0 at every point, not in the mean and not in measure.
+  lean:
+    path: lean/Arche/Developments/RunningBlock/Claim2.lean
+    declaration: Arche.Developments.RunningBlock.Claim2.certificate
+    scope: To be written.
+    status: open
+- id: m3
+  place: '''Gaps'', the pause on ramps'
+  claim: Let r_n be 0 on [0,1/2], rise linearly to 1 on an interval of length 1/(2n) and be 1 from there to 1. For m >=
+    n the integral of |r_n - r_m| over [0,1] is at most 1/(2n), and there is no continuous g on [0,1] for which the integral
+    of |r_n - g| tends to 0.
+  lean:
+    path: lean/Arche/Developments/RunningBlock/Claim3.lean
+    declaration: Arche.Developments.RunningBlock.Claim3.certificate
+    scope: To be written.
+    status: open
+- id: m4
+  place: '''Have we taken too much?'', the margin note on the line'
+  claim: For 1 <= p < infinity and f in L^p of the line and eps > 0 there is a continuous function that is 0 outside a bounded
+    interval and whose distance from f in L^p is less than eps.
+  lean:
+    path: lean/Arche/Developments/RunningBlock/Claim4.lean
+    declaration: Arche.Developments.RunningBlock.Claim4.certificate
+    scope: To be written.
+    status: open
+- id: m5
+  place: '''From squares to areas'''
+  claim: 'If mu(X) is finite and the integral of |f_n - f|^2 tends to 0, so does the integral of |f_n - f|. On the line
+    this is false: take f = 0 and f_n = 1/n on [0,n], 0 elsewhere.'
+  lean:
+    path: lean/Arche/Developments/RunningBlock/Claim5.lean
+    declaration: Arche.Developments.RunningBlock.Claim5.certificate
+    scope: To be written.
+    status: open
+- id: m6
+  place: '''A small shift changes little'''
+  claim: If f is integrable on the line, the integral of |f(x+t) - f(x)| over the line tends to 0 when t tends to 0.
+  lean:
+    path: lean/Arche/Developments/RunningBlock/Claim6.lean
+    declaration: Arche.Developments.RunningBlock.Claim6.certificate
+    scope: To be written.
+    status: open

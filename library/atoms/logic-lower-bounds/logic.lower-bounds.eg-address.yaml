@@ -1,0 +1,43 @@
+id: logic.lower-bounds.eg-address
+kind: example
+cluster: logic-lower-bounds
+status: draft
+title: Look up the number of the switch first
+gist: Of k + 2ᵏ bits only k + 1 have to be read, although every bit matters for some input.
+body: |-
+  *The function*
+
+  Let $k\ge1$. The first $k$ bits of the input are the binary digits of a number $a$ with $0\le a<2^k$. Then follow $2^k$ bits $y_0,\ldots,y_{2^k-1}$. The value of $f$ is $y_a$.
+
+  *Few questions are enough*
+
+  Read the first $k$ bits and then the bit $y_a$. So $D(f)\le k+1$.
+
+  *Fewer are not enough*
+
+  Every one of the $k+2^k$ bits matters. The bit $y_a$ changes the value if the first $k$ bits give $a$. A digit of $a$ changes the value if it leads from a place with $y_a=0$ to one with $y_{a'}=1$. So the number of every bit occurs at some node of a tree for $f$. A tree of the depth $d$ has at most $2^d-1$ inner nodes. For $d\le k$ this is at most $2^k-1<k+2^k$. So $D(f)=k+1$.
+
+  *What it shows*
+
+  For $k=6$ there are $70$ bits, and $7$ questions are always enough. The argument with the number of nodes gives a general bound: if $f$ depends on all of its $n$ variables, then $D(f)\ge\log_2(n+1)$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: Decision trees and the number $D(f)$.
+relations:
+- relation: contrasts-with
+  target: logic.lower-bounds.eg-rows
+  reason: There no question can be saved, and here nearly all of them.
+parts:
+- id: the-function
+  title: The function
+- id: few-questions-are-enough
+  title: Few questions are enough
+- id: fewer-are-not-enough
+  title: Fewer are not enough
+- id: what-it-shows
+  title: What it shows

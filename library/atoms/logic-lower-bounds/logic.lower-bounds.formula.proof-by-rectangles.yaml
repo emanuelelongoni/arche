@@ -1,0 +1,71 @@
+id: logic.lower-bounds.formula.proof-by-rectangles
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Every literal receives a rectangle
+gist: Walk down the formula with a pair of inputs. The pairs that arrive at one literal form a rectangle, and its
+  neighbours differ in one fixed place.
+body: |-
+  *The idea*
+
+  A formula tells $a$ from $b$ at some literal. A literal looks at one place only, so it cannot tell many neighbours apart.
+
+  *The argument*
+
+  *Step 1.* Every pair $(a,b)\in A\times B$ walks from the whole formula to one of its literals, which has the value $1$ at $a$ and the value $0$ at $b$. At each part of the formula that is reached, the value at $a$ is $1$ and at $b$ it is $0$. This holds for the whole formula. If $(\varphi_1\vee\varphi_2)$ has been reached, go to $\varphi_1$ if $\varphi_1(a)=1$, and to $\varphi_2$ otherwise. Both parts have the value $0$ at $b$. If $(\varphi_1\wedge\varphi_2)$ has been reached, go to $\varphi_1$ if $\varphi_1(b)=0$, and to $\varphi_2$ otherwise. Both parts have the value $1$ at $a$.
+
+  *Step 2.* The pairs that arrive at the $j$-th literal form a set $A_j\times B_j$ with $A_j\subseteq A$ and $B_j\subseteq B$. This holds for each part of the formula instead of a literal. At the beginning the set is $A\times B$. At an "or" the choice depends only on $a$, so the first factor is divided into two sets and the second stays the same. At an "and" the choice depends only on $b$, and the second factor is divided.
+
+  *Step 3.* At most $\sqrt{|A_j|\,|B_j|}$ of the pairs in $H$ arrive at the $j$-th literal. Let $x_i$ or $\neg x_i$ be this literal. By the first step $a_i\ne b_i$ for all pairs that arrive. So if such a pair belongs to $H$, then $a$ and $b$ differ in the place $i$ and nowhere else. Hence $a$ determines $b$ and $b$ determines $a$. So the number of these pairs is at most $|A_j|$ and at most $|B_j|$.
+
+  *Step 4.* If the formula has $\ell$ literals, then $|H|^2\le\ell\,|A|\,|B|$. Each pair arrives at exactly one literal, so $\sum_j|A_j|\,|B_j|=|A|\,|B|$. By [[ana.ineq.cauchy-schwarz]]
+  $$|H|\le\sum_{j=1}^\ell1\cdot\sqrt{|A_j|\,|B_j|}\le\sqrt{\ell}\,\sqrt{\sum_j|A_j|\,|B_j|}=\sqrt{\ell\,|A|\,|B|}.$$
+
+  *Step 5.* A formula for the parity of $n$ bits has at least $n^2$ literals, and for $n=2^m$ there is one with $n^2$. For the bound let $A$ be the set of the inputs with an odd number of ones and $B$ the set of the others. Then $|A|=|B|=2^{n-1}$ and $|H|=n2^{n-1}$. For $n=1$ the formula is $x_1$. If $\varphi$ and $\psi$ are formulas with $n^2$ literals for the parities of two halves, then $(\varphi\wedge\neg\psi)\vee(\neg\varphi\wedge\psi)$, with the negations moved to the variables, has $4n^2=(2n)^2$ literals. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.lower-bounds.formula
+requires:
+- atom: logic.lower-bounds.de-morgan
+  capability: apply
+  reason: A formula is built from literals by "and" and "or".
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: It bounds the sum over the literals.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.monotone
+  reason: 'The walk down the formula is the conversation there: Alice chooses at an "or" and Bob at an "and".'
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every pair $(a,b)\in A\times B$ walks from the whole formula to one of its literals, which has the value
+    $1$ at $a$ and the value $0$ at $b$.
+  title: The walk
+- id: s2
+  output: The pairs that arrive at the $j$-th literal form a set $A_j\times B_j$ with $A_j\subseteq A$ and $B_j\subseteq
+    B$.
+  title: Each literal has a rectangle
+  after:
+  - s1
+- id: s3
+  output: At most $\sqrt{|A_j|\,|B_j|}$ of the pairs in $H$ arrive at the $j$-th literal.
+  title: Neighbours at one literal
+  after:
+  - s2
+- id: s4
+  output: If the formula has $\ell$ literals, then $|H|^2\le\ell\,|A|\,|B|$.
+  title: The sum over all literals
+  after:
+  - s3
+- id: s5
+  output: A formula for the parity of $n$ bits has at least $n^2$ literals, and for $n=2^m$ there is one with $n^2$.
+  title: The parity
+  after:
+  - s4

@@ -1,0 +1,22 @@
+id: logic.lower-bounds.staircase
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Every height is reached
+gist: Between the functions that need one gate and those that need enormously many there is no gap larger than n.
+body: |-
+  Let $n\ge5$, and let $s$ be an integer with $1\le s\le\frac{2^n}{4n}$. There is a function $f:\{0,1\}^n\to\{0,1\}$ that is computed by a circuit with at most $s+n$ gates, but by no circuit with at most $s$ gates.
+
+  In other words, if the number of gates is allowed to grow by $n$, new functions become possible, until one has reached $\frac{2^n}{4n}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.circuit
+  capability: apply
+  reason: Circuits with gates that have two inputs, and their number of gates.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.shannon
+  reason: Counting gives functions that need very many gates, and this gives functions for each number below.

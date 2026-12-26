@@ -1,0 +1,32 @@
+id: logic.lower-bounds.inner-product
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: A question for which coins hardly help
+gist: To know whether two sets have an odd number of common elements, two people must exchange nearly everything,
+  even if they may be wrong in one case out of three.
+body: |-
+  Let $n\ge1$. For $x,y\in\{0,1\}^n$ let $f(x,y)$ be the remainder of $x_1y_1+\cdots+x_ny_n$ modulo $2$.
+
+  (a) For all sets $A,B\subseteq\{0,1\}^n$
+  $$\Bigl|\sum_{x\in A}\sum_{y\in B}(-1)^{f(x,y)}\Bigr|\le\sqrt{2^n\,|A|\,|B|}.$$
+
+  (b) Every protocol with public coins that computes $f$ with an error of at most $\frac13$ has a cost of at least $n-3$. The same holds for private coins.
+
+  For comparison, the cost $n+1$ is always enough, without coins and without an error: Alice sends $x$, and Bob answers with the value.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.randomised
+  capability: apply
+  reason: Protocols with public and with private coins, and their error at an input.
+relations:
+- relation: contrasts-with
+  target: logic.lower-bounds.equality
+  reason: For the question whether two words are equal, coins replace $n+1$ bits by a number that depends only on
+    the error.
+- relation: illuminates
+  target: comb.designs.hadamard
+  reason: The table of the signs $(-1)^{f(x,y)}$ is a Hadamard matrix of order $2^n$, and the proof uses only this.

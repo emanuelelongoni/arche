@@ -1,0 +1,46 @@
+id: logic.lower-bounds.first-hard.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Try all circuits of the length
+gist: For each length there are only finitely many circuits to test, and 2ⁿ/(4n) outgrows every polynomial.
+body: |-
+  *Step 1.* For each $n\ge5$ there is a function $\{0,1\}^n\to\{0,1\}$ that is not computed by a circuit with at most $\frac{2^n}{4n}$ gates. This is part (a) of [[logic.lower-bounds.shannon]], since $2^{2^{n-1}}<2^{2^n}$. So there is a first one, and $f_n$ is defined.
+
+  *Step 2.* Part (a) holds. Let a word $w$ of the length $n\ge5$ be given. There are only finitely many circuits for $n$ variables with at most $\frac{2^n}{4n}$ gates. Write down the table of each of them. Then go through the $2^{2^n}$ tables in their order until one is found that is not on this list. This is the table of $f_n$. Look up the value at $w$. Words with fewer than five letters do not belong to $L$.
+
+  *Step 3.* Part (b) holds. Suppose that there are $C$ and $k$ such that for each $n$ a circuit with at most $C(n+1)^k$ gates decides which words of the length $n$ belong to $L$. For large $n$ we have $C(n+1)^k\le\frac{2^n}{4n}$. Then $f_n$ would be computed by a circuit with at most $\frac{2^n}{4n}$ gates, a contradiction. By [[logic.complexity.p-circuits]] $L$ is not in $\mathbf P$. $\blacksquare$
+
+  *Remarks*
+
+  The procedure is useless in practice. Already for $n=5$ there are $2^{32}$ tables. It is not known whether a problem in $\mathbf{NP}$ can be hard in this sense. If one is, then $\mathbf P\ne\mathbf{NP}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.lower-bounds.first-hard
+requires:
+- atom: logic.lower-bounds.shannon
+  capability: apply
+  reason: For each $n\ge5$ some function needs more than $\frac{2^n}{4n}$ gates, so $f_n$ exists.
+- atom: logic.complexity.p-circuits
+  capability: apply
+  reason: Each language in $\mathbf P$ has polynomial circuits.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $n\ge5$ there is a function $\{0,1\}^n\to\{0,1\}$ that is not computed by a circuit with at most
+    $\frac{2^n}{4n}$ gates.
+  title: The function exists
+- id: s2
+  output: Part (a) holds.
+  title: The procedure
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: No polynomial is enough
+  after:
+  - s1

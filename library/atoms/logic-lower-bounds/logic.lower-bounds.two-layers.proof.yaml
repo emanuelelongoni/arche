@@ -1,0 +1,57 @@
+id: logic.lower-bounds.two-layers.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Each part of the last gate can hold one input only
+gist: In a circuit with two layers the last gate is an "or" of conditions, and a condition that leaves one switch
+  open is wrong for the parity.
+body: |-
+  *The idea*
+
+  Whoever knows all switches but one does not know the parity.
+
+  *The argument*
+
+  *Step 1.* Let a wide circuit with a depth of at most $2$ compute the parity of $n\ge2$ bits. Then the parity or its negation is a disjunction $v_1\vee\cdots\vee v_r$, where each $v_j$ is the function of an entry of a depth of at most $1$ or the negation of such a function. The last entry is not a variable, a constant or a negation of one, because the parity depends on at least two variables. So up to negations it is a gate $\bigvee U$ or $\bigwedge U$, where the entries in $U$ have a depth of at most $1$. In the second case use $\neg\bigwedge U=\bigvee\{\neg u:u\in U\}$. Let $h$ be this disjunction. It has the value $1$ for exactly $2^{n-1}$ inputs, and it changes its value if any one variable is changed.
+
+  *Step 2.* Each $v_j$ is the constant $0$ or has the value $1$ at exactly one input. An entry of a depth of at most $1$ is up to negations a constant, a variable, or a conjunction or a disjunction of variables, negations of variables and constants. So $v_j$ is a constant, a conjunction of literals or a disjunction of literals. If $v_j(x)=1$, then $h(x)=1$. The constant $1$ is not possible. If $v_j$ is a disjunction of literals that is not constant, one of the literals makes it $1$. As $n\ge2$, another variable is still free, and changing it would not change $h$, a contradiction. This also excludes a single literal. Let $v_j$ be a conjunction of literals that is not the constant $0$. If some variable did not occur in it, one could change this variable at an input with $v_j=1$, and $h$ would have the value $1$ both times. So all $n$ variables occur, and $v_j$ is $1$ at one input only.
+
+  *Step 3.* The circuit has at least $2^{n-1}+1$ gates. For each of the $2^{n-1}$ inputs with $h=1$ there is a $v_j$ that is $1$ only there. As $n\ge2$, this $v_j$ is not a literal or a constant, so up to negations it is a gate of the depth $1$. Different functions $v_j$ of this kind come from different gates: if $v_i$ and $v_j$ came from the same gate, one would be the negation of the other, and $v_i\vee v_j$ would be constant. The last gate has the depth $2$, so it is one more.
+
+  *Step 4.* There is a wide circuit with a depth of at most $2$ and $2^{n-1}+1$ gates. For each input $a$ with an odd number of ones take the conjunction of $n$ literals that is $1$ only at $a$, and then the disjunction of these $2^{n-1}$ gates.
+
+  *Step 5.* Part (b) holds. Divide the $k^2$ variables into $k$ blocks of $k$ variables. The parity is $1$ exactly if there are $p_1,\ldots,p_k\in\{0,1\}$ with an odd sum such that the parity of the $i$-th block is $p_i$ for all $i$. There are $2^{k-1}$ such lists. The condition "the $i$-th block has the parity $p$" is a conjunction of $2^{k-1}$ clauses, one for each word $b$ of $k$ bits with the other parity. The clause says that the block is not equal to $b$, and it is a disjunction of $k$ literals. For all $i$ and both values of $p$ there are $k2^k$ clauses, and they form the first layer. In the second layer there is a gate for each list $(p_1,\ldots,p_k)$, the conjunction of all clauses that belong to $(i,p_i)$ for some $i$. The third layer is the disjunction of these $2^{k-1}$ gates. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.lower-bounds.two-layers
+requires:
+- atom: logic.lower-bounds.wide-circuit
+  capability: apply
+  reason: Gates combine a set of earlier entries, and negations are not counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let a wide circuit with a depth of at most $2$ compute the parity of $n\ge2$ bits.
+  title: The last gate may be an or
+- id: s2
+  output: Each $v_j$ is the constant $0$ or has the value $1$ at exactly one input.
+  title: Each part names all variables
+  after:
+  - s1
+- id: s3
+  output: The circuit has at least $2^{n-1}+1$ gates.
+  title: The count
+  after:
+  - s2
+- id: s4
+  output: There is a wide circuit with a depth of at most $2$ and $2^{n-1}+1$ gates.
+  title: The count is reached
+- id: s5
+  output: Part (b) holds.
+  title: Three layers

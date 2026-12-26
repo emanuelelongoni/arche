@@ -1,0 +1,22 @@
+id: logic.lower-bounds.formula.comparison
+kind: comparison
+cluster: logic-lower-bounds
+status: draft
+title: Climb up the formula or walk down
+gist: One proof adds up a bound from the literals to the whole formula, and the other one sends each pair down to
+  a literal.
+body: |-
+  The proof [[logic.lower-bounds.formula.proof]] is an induction. It needs the right statement for all sets $A$ and $B$, also for empty ones, and then each step is one line. It does not say what a single literal does for the given sets.
+
+  The proof [[logic.lower-bounds.formula.proof-by-rectangles]] divides $A\times B$ into one rectangle for each literal and uses the inequality of Cauchy and Schwarz only once, for all of them. One sees when the bound is attained: all rectangles must be squares of the same size, and in each of them every element must have a neighbour. The formula for the parity with $n^2$ literals is of this kind. The same sum over rectangles bounds the length of a conversation with coins in [[logic.lower-bounds.inner-product]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+compares:
+- logic.lower-bounds.formula.proof
+- logic.lower-bounds.formula.proof-by-rectangles
+requires:
+- atom: logic.lower-bounds.formula
+  capability: read
+  reason: What both proofs show.

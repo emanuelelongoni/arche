@@ -1,0 +1,39 @@
+id: logic.lower-bounds.staircase.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Change one row of the table at a time
+gist: Go from the constant 0 to a hard function by single changes, each of which costs at most n gates.
+body: |-
+  *Step 1.* There are functions $f_0,f_1,\ldots,f_r$ on $\{0,1\}^n$ such that $f_0$ is the constant $0$, the function $f_r$ is not computed by a circuit with at most $s$ gates, and $f_j$ differs from $f_{j-1}$ at exactly one input for $1\le j\le r$. By [[logic.lower-bounds.shannon]] at most $2^{2^{n-1}}$ of the $2^{2^n}$ functions are computed with at most $\frac{2^n}{4n}$ gates. So there is a function $g$ that is not computed with at most $s$ gates. Let $a_1,\ldots,a_r$ be the inputs with $g(a_j)=1$, and let $f_j$ have the value $1$ exactly at $a_1,\ldots,a_j$.
+
+  *Step 2.* If $f_{j-1}$ is computed with at most $s$ gates, then $f_j$ is computed with at most $s+n$ gates. The function that is $1$ only at $a=a_j$ needs $n-1$ gates. The first of them has the value $1$ exactly if $x_1$ and $x_2$ have the right values, and each further gate adds the condition for the next variable. A last gate adds this function to $f_{j-1}$ modulo $2$.
+
+  *Step 3.* Let $j$ be the smallest number such that $f_j$ is not computed with at most $s$ gates. Then $f=f_j$ has the required property. There is such a $j$ by the first step. As $f_0$ is computed by one gate and $s\ge1$, we have $j\ge1$. So $f_{j-1}$ is computed with at most $s$ gates, and the second step applies. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.lower-bounds.staircase
+requires:
+- atom: logic.lower-bounds.shannon
+  capability: apply
+  reason: Some function is not computed by any circuit with at most $\frac{2^n}{4n}$ gates.
+- atom: logic.lower-bounds.circuit
+  capability: apply
+  reason: A gate can have any function of two bits.
+steps:
+- id: s1
+  output: There are functions $f_0,f_1,\ldots,f_r$ on $\{0,1\}^n$ such that $f_0$ is the constant $0$, the function
+    $f_r$ is not computed by a circuit with at most $s$ gates, and $f_j$ differs from $f_{j-1}$ at exactly one input
+    for $1\le j\le r$.
+  title: The way
+- id: s2
+  output: If $f_{j-1}$ is computed with at most $s$ gates, then $f_j$ is computed with at most $s+n$ gates.
+  title: One change costs n gates
+- id: s3
+  output: Let $j$ be the smallest number such that $f_j$ is not computed with at most $s$ gates.
+  title: The first function that needs more
+  after:
+  - s1
+  - s2

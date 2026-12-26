@@ -1,0 +1,50 @@
+id: logic.lower-bounds.eg-rows
+kind: example
+cluster: logic-lower-bounds
+status: draft
+title: Is some row completely on?
+gist: For k rows of k switches a friend can prove the answer with k switches, but alone one has to look at all k²
+  of them.
+body: |-
+  *The function*
+
+  Let $k\ge1$. An input consists of $k^2$ bits in $k$ rows of $k$ bits. Let $f$ have the value $1$ if some row consists of ones only, and $0$ otherwise.
+
+  *Proving the answer*
+
+  We have $C(f)\le k$. If the value is $1$, the $k$ places of a full row form a certificate. If it is $0$, each row contains a zero, and one such place in each row together form a certificate.
+
+  *Finding the answer*
+
+  We have $D(f)=k^2$. The value is $0$ exactly if none of the $k$ rows is full, and this happens for $(2^k-1)^k$ inputs. This number is odd. The number of all inputs is $2^{k^2}$, which is even. So the number of inputs with the value $1$ is odd, and [[logic.lower-bounds.balance]] applies.
+
+  *What it shows*
+
+  By [[logic.lower-bounds.decision]] $D(f)\le C(f)^2$. So $C(f)=k$ and $D(f)=C(f)^2$, and this for every $k$. For ten rows of ten the value $1$ occurs for $2^{100}-1023^{10}$ inputs. A friend who knows all the bits convinces you with ten of them. Without the friend you need all hundred in the worst case.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: The numbers $D(f)$ and $C(f)$.
+- atom: logic.lower-bounds.balance
+  capability: apply
+  reason: An odd number of inputs with the value $1$ makes every question necessary.
+- atom: logic.lower-bounds.decision
+  capability: apply
+  reason: $D(f)\le C(f)^2$ shows that the certificates cannot be shorter.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.eg-two-pairs
+  reason: There $k=2$.
+parts:
+- id: the-function
+  title: The function
+- id: proving-the-answer
+  title: Proving the answer
+- id: finding-the-answer
+  title: Finding the answer
+- id: what-it-shows
+  title: What it shows

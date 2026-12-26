@@ -1,0 +1,48 @@
+id: x.logic.lower-bounds.connected.solution
+kind: solution
+cluster: logic-lower-bounds
+status: draft
+title: Say no as long as it is possible
+gist: An opponent who refuses every road that is not necessary keeps the question open until the last pair.
+body: |-
+  *The idea*
+
+  Let somebody answer who has not decided on a map and only wants to keep the question open.
+
+  *The argument*
+
+  *Step 1.* The opponent answers "no" to a question unless the towns could then no longer be joined, even if all pairs that have not been asked for were roads. In this case the answer is "yes". So at each moment the roads with the answer "yes" together with all pairs not yet asked for join all towns. At the beginning this holds because all pairs are open. A "yes" does not change this set of pairs, and a "no" is given only if the property is kept.
+
+  *Step 2.* As long as some pair $\{a,b\}$ has not been asked for, the roads with the answer "yes" alone do not join all towns. Suppose that they do. Then a way of such roads leads from $a$ to $b$. Take any road $\{c,d\}$ on it, and look at the moment when it was asked for. Each other road of the way had the answer "yes" already or was still open, and $\{a,b\}$ was open. So one could go from $c$ to $d$ without the road $\{c,d\}$, along the rest of the way and the pair $\{a,b\}$. A "no" to $\{c,d\}$ would not have separated any towns, and the opponent would have answered "no". This is a contradiction.
+
+  *Step 3.* A method that stops before all pairs have been asked for is wrong for some map. If all open pairs are roads, all towns are joined by the first step. If none of them is a road, they are not joined by the second step. Both maps agree with all answers that were given. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.lower-bounds.connected
+requires:
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: A method is a decision tree, and it is followed by the answers of an opponent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The opponent answers "no" to a question unless the towns could then no longer be joined, even if all pairs
+    that have not been asked for were roads.
+  title: The opponent
+- id: s2
+  output: As long as some pair $\{a,b\}$ has not been asked for, the roads with the answer "yes" alone do not join
+    all towns.
+  title: No early certainty
+  after:
+  - s1
+- id: s3
+  output: A method that stops before all pairs have been asked for is wrong for some map.
+  title: The conclusion
+  after:
+  - s2

@@ -1,0 +1,70 @@
+id: logic.lower-bounds.inner-product.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: On every rectangle the answers nearly cancel
+gist: The columns of the table of signs are orthogonal, so a large rectangle contains about as many even as odd
+  pairs, and a short conversation has only a few rectangles.
+body: |-
+  *The idea*
+
+  If a leaf says "odd", it is right for the odd pairs in its rectangle and wrong for the even ones. On a large rectangle there are about as many of both kinds. So only a protocol with very many small rectangles can be right more often than chance.
+
+  *The argument*
+
+  *Step 1.* For $y,y'\in\{0,1\}^n$ the sum of $(-1)^{f(x,y)+f(x,y')}$ over all $x\in\{0,1\}^n$ is $2^n$ if $y=y'$, and $0$ otherwise. If $y_i\ne y'_i$, changing $x_i$ changes the sign of the term. So the terms cancel in pairs.
+
+  *Step 2.* Part (a) holds. By [[ana.ineq.cauchy-schwarz]] the square of the sum is at most
+  $$|A|\sum_{x\in A}\Bigl(\sum_{y\in B}(-1)^{f(x,y)}\Bigr)^2\le|A|\sum_{x\in\{0,1\}^n}\Bigl(\sum_{y\in B}(-1)^{f(x,y)}\Bigr)^2.$$
+  Multiply out. By the first step only the terms with $y=y'$ remain, and the right side is $|A|\cdot2^n|B|$.
+
+  *Step 3.* Let a protocol with public coins have an error of at most $\frac13$ at every input. For some outcome $\omega$ of the coins the protocol $\Pi_\omega$ is right for at least $\frac23$ of all $4^n$ pairs. For each pair the probability of a right answer is at least $\frac23$. So the expected number of the pairs with a right answer is at least $\frac23\cdot4^n$, and some outcome reaches the mean. We may assume that the labels of $\Pi_\omega$ are $0$ and $1$, since another label is never right.
+
+  *Step 4.* The cost $c$ is at least $n-3$. Let $A_j\times B_j$ for $j=1,\ldots,m$ be the rectangles of the leaves of $\Pi_\omega$. They are disjoint and fill the whole table, and $m\le2^c$. On $A_j\times B_j$ the answer is constant. So the number of the right pairs in it minus the number of the wrong ones is up to its sign the sum in part (a). Add over $j$. On the left is at least $\frac23\cdot4^n-\frac13\cdot4^n$, and so
+  $$\frac{4^n}3\le\sum_{j=1}^m\sqrt{2^n|A_j|\,|B_j|}\le\sqrt{2^n}\,\sqrt m\,\sqrt{\sum_j|A_j|\,|B_j|}=\sqrt{2^n}\,\sqrt m\cdot2^n.$$
+  Hence $m\ge\frac{2^n}9$, and $2^c\ge\frac{2^n}9>2^{n-4}$. As $c$ is an integer, $c\ge n-3$. A protocol with private coins gives one with public coins of the same cost and the same error, if both parts of the coins are drawn together. $\blacksquare$
+
+  *Remarks*
+
+  Only the first step speaks about this special function. So the proof holds for every table of signs with $2^n$ rows and $2^n$ columns in which different columns are orthogonal.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.lower-bounds.inner-product
+requires:
+- atom: logic.lower-bounds.fooling
+  capability: apply
+  reason: The inputs that reach a leaf form a rectangle, and a protocol with the cost $c$ has at most $2^c$ leaves.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: It is used once inside a rectangle and once for all rectangles.
+- atom: logic.lower-bounds.randomised
+  capability: apply
+  reason: With private coins one gets public ones by drawing both parts at once.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $y,y'\in\{0,1\}^n$ the sum of $(-1)^{f(x,y)+f(x,y')}$ over all $x\in\{0,1\}^n$ is $2^n$ if $y=y'$,
+    and $0$ otherwise.
+  title: Different columns are orthogonal
+- id: s2
+  output: Part (a) holds.
+  title: One rectangle
+  after:
+  - s1
+- id: s3
+  output: Let a protocol with public coins have an error of at most $\frac13$ at every input.
+  title: One choice of the coins
+- id: s4
+  output: The cost $c$ is at least $n-3$.
+  title: All rectangles together
+  after:
+  - s2
+  - s3

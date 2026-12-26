@@ -20,4 +20,28 @@ theorem sharp (z : ℕ → ℝ) (d : ℝ) (h0 : z 0 = 0) (h1 : z 1 = d)
   ring_nf
   trivial
 
+
+def exactStep (y : ℝ → ℝ) :=
+  ∀ t h : ℝ, y (t+2*h) = 2*y (t+h) - y t + h * (deriv y (t+h) - deriv y t)
+
+theorem almost :
+    (∀ N : ℕ, 0 < N → ∀ z : ℕ → ℝ, z 0 = 0 → z 1 = 1 / (N:ℝ) →
+      (∀ k : ℕ, z (k+2) = 2*z (k+1) - z k) → z N = 1) ∧
+    exactStep (fun _ => 1) ∧ exactStep id := by
+  refine ⟨?_,fun t h => ?_,fun t h => ?_⟩
+  · intro N hN z h0 h1 step
+    have e (k : ℕ) : z k = (k:ℝ) / N := by
+      induction k using Nat.twoStepInduction with
+      | zero => simp [h0]
+      | one => simpa using h1
+      | more k ih jh =>
+        rw [step,ih,jh]
+        push_cast
+        ring
+    exact (e N).trans (div_self (by positivity))
+  · simp
+    ring
+  · simp
+    ring
+
 end Arche.Lessons.Astra.ClaimsDevAnaStepsMemoryMinusFive1.Recurrences

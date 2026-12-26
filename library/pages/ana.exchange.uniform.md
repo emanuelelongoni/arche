@@ -30,7 +30,7 @@ neighbours:
     items:
       - atom: ana.exchange.bounded-functions
         name: Convergence for one distance
-        says: 'Let $S$ be not empty, and let the distance of two maps be the least upper bound of their distances at all places, or $\infty$ if there is none. Uniform convergence means that the distance from $f_n$ to $f$ tends to $0$. So each map is a single point in a space of maps.'
+        says: 'Let $S$ be not empty, and let the distance of two maps be the least upper bound of their distances at all places. Uniform convergence means that the distance from $f_n$ to $f$ tends to $0$. For arbitrary maps this distance can be $\infty$ (for the first few $n$ this does no harm). For bounded maps it is always a number, and then each map is a single point in a space of maps.'
       - atom: ana.exchange.along-sequences
         name: Pointwise, also for those who walk
         says: 'For every sequence of places $s_1, s_2, \dots$ the error of $f_n$ at $s_n$ tends to $0$.'
@@ -39,7 +39,7 @@ neighbours:
       - name: Uniform convergence near each point
         says: 'Around each point there is a small ball on which the convergence is uniform. For functions on the line this is so exactly if it is uniform on each bounded interval. It is enough for the limit of continuous functions to be continuous. The wave above converges in this way. What is lost: one number for all places at once.'
       - name: Pointwise convergence
-        says: 'Each place for itself. What is lost: the limit of continuous functions can jump. If $S$ is finite, it is the same as uniform convergence: of finitely many numbers $N$ take the largest.'
+        says: 'Each place for itself. What is lost: the limit of continuous functions can jump. If $S$ is finite, it is the same as uniform convergence: of finitely many numbers $N$ take the largest. (If $S$ is empty, every $N$ serves.)'
   weaker:
     items:
       - atom: ana.exchange.majorant
@@ -63,10 +63,10 @@ neighbours:
     items:
       - atom: ana.exchange.limits
         name: Exchanging two limits
-        says: 'If $f_n \to f$ uniformly and each $f_n$ has a limit for $x \to a$, then one may take the two limits in either order.'
+        says: 'Let real functions $f_n \to f$ converge uniformly on a set $D$ of numbers, let $a$ have points of $D$ as near to it as one likes, and let each $f_n$ have a limit for $x \to a$. Then one may take the two limits in either order. For other targets one asks that the space be complete.'
       - atom: ana.exchange.derivative
         name: Differentiating a limit
-        says: 'On a bounded interval, if the *derivatives* converge uniformly, and the functions converge at one point, then the limit has a derivative, and it is the limit of the derivatives.'
+        says: 'Let the $f_n$ be real functions with a derivative everywhere on a bounded interval that has more than one point. If the *derivatives* converge uniformly, and the functions converge at one point, then the functions converge, the limit has a derivative, and it is the limit of the derivatives.'
       - atom: ana.contract.arzela-ascoli
         name: The theorem of Arzelà and Ascoli
         says: 'When does a sequence of functions have a subsequence that converges uniformly?'
@@ -85,7 +85,7 @@ So the sea becomes calm at each place. Is there a moment from which on the *sea*
 
 Both answers are right, and they differ only in the order of the words. *For each place there is a moment* from which on it is calm. But *there is no moment* that serves *for all places*. If you walk on, you may even walk with the wave, and for you the sea never becomes calm.
 
-Let $f_n(s)$ be the height of the water at the place $s$ at the moment $n$. Then $f_n \to 0$ pointwise, and not uniformly. In the table “$0$ to $1$” means $0 \le x \le 1$, and $d_n$ is the least number that no error of $f_n$ exceeds, or $\infty$ if there is none. The convergence is uniform exactly if $d_n \to 0$.
+Let $f_n(s)$ be the height of the water at the place $s$ at the moment $n$, for instance $1 - (s - n)^2$ where this is positive, and $0$ elsewhere. These functions are continuous. Then $f_n \to 0$ pointwise, and not uniformly. In the table “$0$ to $1$” means $0 \le x \le 1$, and $d_n$ is the least number that no error of $f_n$ exceeds, or $\infty$ if there is none. The convergence is uniform exactly if $d_n \to 0$.
 
 | $f_n(x)$ | for | the limit | $d_n$ | uniform? |
 | --- | --- | --- | --- | --- |
@@ -128,7 +128,7 @@ This is the move: **put one late $f_n$ in the place of $f$, at all places at onc
 
 Read backwards, the result saves a calculation. The limit of $x^n$ on the interval from $0$ to $1$ jumps. So the convergence is not uniform.
 
-The same move works for areas. If the functions are continuous on an interval of length $\ell$ and no error of $f_n$ exceeds $d$, then the areas under $f_n$ and $f$ differ by at most $d \cdot \ell$. For slopes it fails.
+The same move works for areas. If the functions are continuous on the interval from $a$ to $b$, ends included, with the length $\ell = b - a$, and no error of $f_n$ exceeds $d$, then the areas under $f_n$ and $f$ differ by at most $d \cdot \ell$. For slopes it fails.
 
 :::note
 ![corner-strip]
@@ -183,9 +183,9 @@ Now change the words.
 | --- | --- |
 | “for each $\varepsilon$ and each place there is an $N$” | too little: pointwise convergence, and the wave is allowed |
 | “there is one $N$ that serves for all places and all $\varepsilon$” | too much: from $N$ on, $f_n$ is equal to $f$ |
-| “for each $\varepsilon$ there are infinitely many $n$ such that all errors of $f_n$ are less than $\varepsilon$” | too little: only a subsequence converges uniformly. Let $f_n$ be $0$ for even $n$ and $1$ for odd $n$, and $f = 0$. |
+| “for each $\varepsilon$ there are infinitely many $n$ such that all errors of $f_n$ are less than $\varepsilon$” | too little: some subsequence converges uniformly, but the whole sequence need not. Let $f_n$ be $0$ everywhere for even $n$ and $1$ everywhere for odd $n$, and $f = 0$ (with at least one place). |
 | “for each $\varepsilon$ there is an $N$ such that $f_n$ and $f_m$ differ by less than $\varepsilon$ at all places, for all $n, m \ge N$” | for real functions the same, and one need not know the limit: there is exactly one $f$ with $f_n \to f$ uniformly |
-| “uniformly on each bounded interval”, for functions on the line | less: $\tfrac xn$ is allowed, and so is the wave. It is still enough for a continuous limit. |
+| “uniformly on each bounded interval”, for functions on the line | less: $\tfrac xn$ is allowed, and so is the wave. If the $f_n$ are continuous, it is still enough for the limit to be continuous. |
 
 ::drills words
 

@@ -3,8 +3,8 @@ piles:
 - name: worst
   title: Where is the worst place?
   show: 2
-  note: '*First $n$, then the place.* Hold $n$ fixed and look for the place where the error is largest. Only then let $n$
-    grow. If the worst error does not tend to zero, the convergence is not uniform.'
+  note: '*First $n$, then the place.* Hold $n$ fixed, bound the errors, and look for places where they reach the bound or
+    come near it. Only then let $n$ grow. The convergence is uniform if the least bound tends to zero, and only then.'
   items:
   - id: ana.exchange.uniform/one-number
     marks: {purpose: find-the-worst-place, capability: apply, about: [ana.exchange.uniform], needs: [], world: R, load: 2}
@@ -39,7 +39,7 @@ piles:
     - $nx\,(1 - x)^n$
     notes:
     - ''
-    - Where $x^n = \frac12$, the value is $\frac14$, for every $n$.
+    - Where $x^n = \frac12$, the value is $\frac14$, for every $n \ge 1$.
     - ''
     - At $x = \frac1n$ the value is $(1 - \frac1n)^n$. For $n \ge 2$ it is at least $\frac14$.
     answer:
@@ -98,8 +98,10 @@ piles:
     - As $f_n$ is continuous at $a$, there is $\delta > 0$ with $|f_n(x) - f_n(a)| < \frac\varepsilon3$ for $|x - a| < \delta$.
     - So $|f(x) - f(a)| < \varepsilon$ for $|x - a| < \delta$.
     answer: 1
-    explanation: 'For each single $x$ there is such an $n$, but it depends on $x$. The line claims one $n$ for all $x$,
-      and this is uniform convergence. The other lines follow from the ones before. The result is false: the limit can jump.'
+    explanation: 'For each single $x$ there is such an $n$, but it depends on $x$. Pointwise convergence need not give even
+      one $n$ that serves for all $x$: a hump of height $1$ around the place $n$, for each $n$, always has an error of $1$
+      somewhere. Uniform convergence would give every $n$ that is large enough. The other lines follow from the ones before.
+      The result is false: the limit can jump.'
     lean:
       status: open
       path: lean/Arche/Drills/Items/UniformConvergence.lean
@@ -115,18 +117,19 @@ piles:
     marks: {purpose: order-the-words, capability: recognise, about: [ana.exchange.uniform], needs: [], world: R, load: 2,
       belief: Convergence that is not uniform must fail at some fixed point.}
     form: choice
-    question: 'Which sentence says that the functions $f_n : S \to \mathbb R$ do *not* converge uniformly to $f$?'
+    question: 'Which sentence is true exactly if the functions $f_n : S \to \mathbb R$ do *not* converge uniformly to $f$?'
     options:
     - There are $s \in S$ and $\varepsilon > 0$ with $|f_n(s) - f(s)| \ge \varepsilon$ for infinitely many $n$.
     - There is $\varepsilon > 0$ such that for each $N$ there are $n \ge N$ and $s \in S$ with $|f_n(s) - f(s)| \ge \varepsilon$.
     - For each $\varepsilon > 0$ and each $N$ there are $n \ge N$ and $s \in S$ with $|f_n(s) - f(s)| \ge \varepsilon$.
     - There is $\varepsilon > 0$ such that for each $n$ and each $s \in S$ we have $|f_n(s) - f(s)| \ge \varepsilon$.
     notes:
-    - This says that not even pointwise convergence holds.
+    - 'This says that not even pointwise convergence holds. It is enough, but it is not necessary: think of the wave.'
     - ''
     - This asks for errors as large as one likes. For the wave no error exceeds its height, and still the convergence is
       not uniform.
-    - This asks for a large error everywhere. One place for infinitely many $n$ is enough.
+    - This asks for a large error everywhere and always. It is enough that for infinitely many $n$ there is some place with
+      an error of at least $\varepsilon$, and this place may change with $n$.
     answer: 1
     explanation: 'Turn each part round. “For each $\varepsilon$ there is $N$ such that for all $n \ge N$ and all $s$ the
       error is less than $\varepsilon$” becomes: there is an $\varepsilon$ such that for each $N$ there are $n \ge N$ and

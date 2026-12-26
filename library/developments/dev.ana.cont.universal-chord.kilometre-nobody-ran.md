@@ -142,7 +142,7 @@ Let $f$ be continuous on $[0, 1]$ with $f(0) = f(1)$. For every whole number $n 
 
 We have assumed that she never stops. What if she does? Let her run three kilometres steadily, each in $4$ minutes and $40$ seconds, and rest for one minute at a lamp post in the middle, after one and a half. Again she needs fifteen minutes in all. A window without the lamp post shows $4{:}40$, and one with the lamp post inside shows $5{:}40$. So no kilometre takes five minutes, although the race is three kilometres long. The account is right, and this time the slide fails: $T$ jumps by a minute at the lamp post, and the window [jumps over the five][^rest].
 
-[^rest]: Take $T(x)$ as the time when she arrives at $x$. And yet there are five minutes in which she gets exactly one kilometre further. One of the problems below is about this.
+[^rest]: Take $T(x)$ as the time when she arrives at $x$. And yet there are five minutes in which she gets exactly one kilometre further. One of the problems below is about this, and [a page of its own](/read/dev.ana.cont.injective-monotone.first-arrivals) tells the run by the clock.
 
 ## Choose the function
 

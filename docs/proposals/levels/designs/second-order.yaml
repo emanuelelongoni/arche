@@ -1,0 +1,118 @@
+title: Where the ground is level
+question: What does a function of several variables do where its derivative vanishes?
+answer: >-
+  Its second derivative decides, if it does not vanish in some direction. It is a quadratic form, and near the point the function looks like this form: a pit if the form is positive in every direction, a peak if it is negative in every direction, a pass if both signs occur. If the form is zero in some direction and has not both signs, it does not decide.
+  This is knowledge about a neighbourhood. For convex functions it becomes knowledge about the whole space: every lowest point nearby is the lowest of all. And on a closed surface the pits, passes and peaks cannot be chosen freely, for the number of pits minus the number of passes plus the number of peaks depends on the shape of the surface only.
+belongs: >-
+  A reading belongs if it asks about a real function of finitely many variables at or near its critical points. The critical points of functions of one variable belong to *What does the derivative know about the function?*, and what critical points say about the shape of a space in all dimensions belongs to *What do the critical points of a function say about its domain?* How one walks down to a lowest point is asked under optimisation.
+readings:
+  - id: what-second-derivative-decide
+    question: What does the second derivative decide?
+    role: spine
+    answer: >-
+      At a critical point $a$ the function is $f(a)+\frac12D^2f(a)(h,h)$ with an error that is small even in comparison with $|h|^2$. If the form $D^2f(a)(h,h)$ is positive for all $h\ne0$, then it is at least $m|h|^2$ for some $m>0$, since the unit sphere is closed and bounded. This beats the error, and $a$ is a strict lowest point nearby. If the form is negative everywhere one gets a highest point, and if it takes both signs, neither. If it is only at least zero, everything is possible. It is not enough to look along the lines through the point one by one.
+    opening: >-
+      Somebody stands in a landscape at a level place and looks along a straight line. The ground rises on both sides. They turn a little and look along another line, and again it rises on both sides. They try every direction. So they are at the bottom of a hollow. Are they?
+    able:
+      - derive the formula of second order from a bound for the derivative
+      - find the critical points of a function of two variables, and tell pits, peaks and passes apart by completing squares
+      - say why a positive form is bounded below on the unit sphere, and where this uses that the dimension is finite
+      - give a function that rises along every line from a point which is not a lowest point
+    needs:
+      best-linear/first-this-then-that: The second derivative as a symmetric form.
+      best-linear/what-same-derivative-means: A bound for the derivative bounds the change.
+      nearest/what-form-say-without-lengths: Quadratic forms and their matrices.
+    helps:
+      derivative-first/how-well-polynomial-follow-function: The formula in one variable.
+      spectral/why-has-symmetric-matrix-orthonormal: In a basis of eigenvectors the form is a sum of squares with factors.
+      compact/how-local-facts-become-finite: A continuous function on a closed bounded set of $n$-space has a least value.
+    atoms: [ana.linearise.symmetric, lin.forms.definite-minors, top.morse.lemma]
+    missing:
+      - kind: statement
+        what: Let $U$ be an open set of a normed space, $f:U\to\mathbb R$ differentiable, and let $Df$ be differentiable at $a$. Then $f(a+h)=f(a)+Df(a)h+\frac12D^2f(a)(h,h)+r(h)$ with $\frac{r(h)}{|h|^2}\to0$ as $h\to0$
+        why: The library has the formula in one variable and the symmetry of the second derivative, but not this step between them.
+      - kind: statement
+        what: Let $f$ be a differentiable function on an open set of $n$-space with $Df(a)=0$, and let $Df$ be differentiable at $a$. If $D^2f(a)(h,h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$. If it is negative for all $h\ne0$, a strict local maximum, and if it takes both signs, neither
+        why: The test by the matrix of second derivatives is in every first course on several variables.
+      - kind: refuted-claim
+        what: If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point
+        why: The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions.
+    shows:
+      proofs: [ana.linearise.symmetric.proof]
+    leads:
+      second-order/when-local-minimum-global: A pit is a statement about a neighbourhood. When is it one about the whole space?
+      morse/what-pass-look-like: If the form is zero in no direction except $h=0$, one can bend the coordinates so that the function is exactly a sum of squares with signs.
+      optimise/what-slope-promise: Near a pit the ratio of the largest to the least eigenvalue decides how long the walk down takes.
+      best-function/what-equation-must-best-function: For curves in the place of points the same question arises, and there the unit sphere is no longer compact.
+    note: >-
+      Begin with $f(x,y)=(y-x^2)(y-2x^2)$ and do not give it away. Along $y=mx$ with $m\ne0$ it is $x^2(m-x)(m-2x)$, along $y=0$ it is $2x^4$, along $x=0$ it is $y^2$. Each line has its own hollow, of its own width, and the widths shrink to nothing as the line turns towards the axis. Between the two parabolas the function is negative. This is the thought of the whole page: a common margin for all directions. The form of second order at $0$ is $y^2$ after halving, and it is zero in the direction of the axis. For a form that is zero in no direction the least value on the unit circle gives the common margin. The formula:
+      let $r(h)$ be the error. Its derivative at $h$ is $Df(a+h)-Df(a)-D^2f(a)(h,\cdot)$, by the symmetry, and this is small in comparison with $|h|$ because $Df$ is differentiable at $a$; the bound for maps with a small derivative does the rest. Nothing more is assumed about the second derivative, not that it exists elsewhere. Then examples with completed squares: $x^2+4xy+y^2=(x+2y)^2-3y^2$ is a pass although both pure second derivatives are positive. That is the second wrong turn. The test by minors is quoted, and used for two variables only, where it is one completed square. The third wrong turn, *semidefinite is enough for a pit*: $x^2+y^3$, $x^2+y^4$ and
+      $x^2-y^4$ have the same second derivative at $0$. In endless dimension positivity in each direction is not enough: on the sequences with $\sum x_n^2<\infty$ take $f(x)=\sum\bigl(\frac{x_n^2}n-x_n^3\bigr)$. Its form is positive for every $h\ne0$, and at $\frac2n$ times the $n$th unit vector the value is $-\frac4{n^3}$. Put this in a margin note or a problem. [[top.morse.lemma]] is told without proof. Pictures: the two parabolas with the signs between them and a line through the origin; contour lines of a pit, a pass and a level valley.
+
+  - id: when-local-minimum-global
+    question: When is a lowest point nearby the lowest of all?
+    role: spine
+    answer: >-
+      Always, if the function is convex, that is, if its value between two points is never above the line between their values. If there were a lower point somewhere, the function would have to go down at once in its direction. Whether a function is convex can be seen from its second derivative: the form must be nowhere negative, at every point. Sums and largest values of convex functions are convex, and distances are, so many problems of planning are of this kind.
+      Without convexity little is certain. A function of two variables can have only one critical point, a strict lowest point nearby, and still go down without end elsewhere.
+    opening: >-
+      Walk along a road that is level at one place only, and there it has a hollow. Then you are at the lowest place of the road. Now leave the road for a landscape. It has only one level place, and there it has a hollow. Are you at the lowest place of the land?
+    able:
+      - prove that a local minimum of a convex function is a global one, and that the lowest points form a convex set
+      - decide from the second derivative whether a function on an open convex set is convex
+      - build convex functions from simpler ones, and use this to show that a problem has no false solutions
+      - give a function of two variables whose only critical point is a local but not a global minimum, and say why this is impossible in one variable
+    needs:
+      second-order/what-second-derivative-decide: The form of second order.
+      derivative-first/what-sign-say: Slopes that go up, for functions of one variable.
+      positive-weights/what-lies-between: Convex sets and points between points.
+    helps:
+      positive-weights/when-does-wall-fit: The points above the graph of a convex function form a convex set, and at each point a wall touches it from below.
+      inequalities-ana/what-convexity-give-for-nothing: What one inequality between two points gives for many.
+    atoms: [ana.optimisation.bounds]
+    missing:
+      - kind: statement
+        what: Let $f$ be a real function on an open convex set $U$ of $n$-space, twice differentiable at every point. Then $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h$
+        why: The test in one variable is here; the test in several is used by the pages on descent.
+      - kind: refuted-claim
+        what: If a differentiable function on the plane has exactly one critical point, and this is a strict local minimum, then it is the least value on the plane
+        why: The function $x^2+y^2(1-x)^3$ refutes it. In one variable the claim is true.
+    shows:
+      terms: [ana.optimisation.convex]
+      proofs: [ana.optimisation.bounds.proof]
+    leads:
+      optimise/what-slope-promise: How many steps does it take to come down?
+      implicit/what-best-point-on-surface: With convex conditions the test with prices finds the best point, and not only candidates.
+      nearest/which-solution-best-when-none: The sum of the squares of the errors is convex, so the equation for the best line has no false solutions.
+      best-function/there-best-one-at-all: Convexity says that a lowest point nearby is the lowest. It does not say that there is one.
+    note: >-
+      The road and the land carry the opening. On the road the slope is zero at one place only. It cannot change its sign elsewhere, since a slope skips no value, even if it is not continuous; quote this from the page on slopes. In the land take $f(x,y)=x^2+y^2(1-x)^3$. Its derivative in $y$ is $2y(1-x)^3$ and in $x$ it is $2x-3y^2(1-x)^2$. So $x=1$ is impossible, $y=0$, and $x=0$. At the origin the form is $x^2+y^2$ after halving. And $f(5,1)=25-64=-39$. Ask the reader where one can escape from the hollow without passing a level place: the way out runs to infinity, and this is the point at which the intuition of a pass fails. Then the
+      repair. Convexity on each segment reduces everything to one variable: $f$ is convex exactly if $t\mapsto f(x+th)$ is for every $x$ and $h$, and its second derivative is $D^2f(x+th)(h,h)$. Carry an example that has no formula for its solution: three villages and one well, with the sum of the distances as small as possible. Each distance is convex by the triangle inequality, so the sum is. Hence a point where three equal pulls balance is a best point, with angles of 120 degrees, if there is one inside; if an angle of the triangle is at least 120 degrees, the best point is that village. A convex function need not have a lowest point, as
+      $e^x$ shows, and it may have many. The distance to a village is not differentiable there, and the definition of convexity does not need slopes. [[ana.optimisation.convex]] assumes continuous partial derivatives, so state the inequality for all functions first. Wrong turn: *convex in $x$ and convex in $y$ means convex*. The function $xy$ is a straight line in each and a pass in both. Pictures: the graph below its chord; the contour lines of $x^2+y^2(1-x)^3$ with the way out; the three strings that balance.
+
+  - id: what-peaks-count
+    question: What do peaks, passes and pits count together?
+    role: bridge
+    joins: [morse, euler]
+    answer: >-
+      On a closed surface the number of pits minus the number of passes plus the number of peaks is the same for every landscape, if one counts a pass at which three valleys meet twice, and so on. It is the Euler characteristic of the surface: 2 for a sphere, 0 for a ring. One lets the water rise. At each point that it reaches, the count of the flooded part changes by a number that can be read off nearby: a pit adds one, a peak adds one, a pass with two valleys takes one away, and all other points change nothing.
+    opening: >-
+      On an island there are seven summits and no lake or hollow. How many passes are there? One should think that it depends on the island. It is always six.
+    able:
+      - count passes from peaks and pits on an island, a sphere and a ring
+      - prove the count by letting the water rise over a surface made of triangles
+      - explain what a pass does to the water below it and to the land above it
+    needs:
+      second-order/what-second-derivative-decide: Pits, peaks and passes.
+      euler/why-count-not-depend-on: The Euler characteristic of a surface made of triangles.
+    atoms: [top.morse.heights]
+    shows:
+      proofs: [top.morse.heights.proof]
+    leads:
+      morse/how-many-critical-points-must: In every dimension the shape of a space forces critical points on each function.
+      morse/what-happens-when-height-passed: What the rising water does to the shape, and not only to the count.
+      surfaces/how-one-tell-two-surfaces: The count that peaks and passes give is the number that tells closed surfaces apart, together with one more question.
+    note: >-
+      The island is a sphere on which the sea is one pit: collapse the sea to one point. Then $1-\#\text{passes}+7=2$, so there are six passes, if no valley meets a third one at a pass; with such points one counts them twice. Begin with small numbers. Two summits: walk from the one to the other so that the lowest point of the walk is as high as possible, and there is the pass. This is the wrong turn as well: *each new summit brings one new pass, so it is clear*. Ask for the proof that there is no more than one, and for lakes: each lake or hollow brings one more pass. The proof on triangles: heights at the corners, all different. Add the corners in the order of their height, each with
+      the edges and triangles that go down from it. The change is one minus the Euler characteristic of the lower neighbours. No lower neighbours, plus one. A closed ring of them, plus one. One connected piece, zero. Pieces to the number $r$, $1-r$. All of it is local, and the sum is a number that does not know the heights. This is why the count is the same for each landscape. For smooth landscapes the statement is told without proof, and only for functions whose second derivative at each critical point is zero in no direction. Without this a landscape may be level at whole curves. On a ring that stands upright there are one pit, two passes and one peak. Pictures: the
+      rising water at a pit, a pass and a peak; the lower neighbours marked on the ring around a corner; the upright ring with its four points.

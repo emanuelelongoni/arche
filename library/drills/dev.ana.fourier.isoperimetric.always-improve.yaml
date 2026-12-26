@@ -19,25 +19,26 @@ piles:
     - There are only finitely many candidates.
     - All values are at most $1$.
     - All values are at most $1000$, and each candidate other than $P$ can be improved by at least $1$.
-    - $P$ itself cannot be improved by any small change.
+    - The candidates are the real numbers, and no candidate close enough to $P$ has a larger value than $P$.
     notes:
     - ''
     - Try the values $1 - \frac1n$.
     - ''
-    - A small change is not every change.
+    - What about the candidates farther away?
     answer:
     - 0
     - 2
     explanation: In a finite set there is always a largest value, and by the assumption it can only be that of $P$. In the
       third case start with any candidate other than $P$, and improve by at least $1$ again and again. Since the values
-      stay below a bound, this must end, and it can only end at $P$, which has then a larger value than the start. In the
-      other cases take $P$ with the value $0$, and further candidates with the values $1 - \frac1n$ for $n \ge 2$. Each
-      of these can be improved, all values are at most $1$, and $P$ has the least value.
+      stay below a bound, this must end, and it can only end at $P$, which has then a larger value than the start. For the
+      other two cases take the real numbers as candidates, and $P = 0$. Let $x$ have the value $-x^2$ if $x \le 1$, and
+      the value $1 - \frac1x$ if $x > 1$. Every $x \ne 0$ can be improved, all values are at most $1$, and near $0$ all
+      values are at most that of $0$. But each $x > 1$ has a larger value.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlwaysImprove.lean
-      declaration: Arche.Drills.Items.AlwaysImprove.best_exists
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierIsoperimetricAlwaysImprove2/Best.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Best.certificate
+      scope: "Both sufficient hypotheses for arbitrary candidate types. A bounded real-line example has a strict local maximum at zero without a global maximum there."
 - name: slowest
   title: The least ratio
   show: 2
@@ -63,10 +64,10 @@ piles:
       three cases $m = 1$, $m = 3$ and $m = 2$. In the last one $f(x + \frac12) = f(x)$ leaves only even frequencies, and
       $0$ is excluded.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlwaysImprove.lean
-      declaration: Arche.Drills.Items.AlwaysImprove.least_ratio
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierIsoperimetricAlwaysImprove2/Ratio.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Ratio.least_ratio
+      scope: "Greatest integer constants for all three classes of complex C1 periodic functions, with sharpness via the first permitted Fourier modes."
   - id: dev.ana.fourier.isoperimetric.always-improve/equality-in-wirtinger
     marks: {purpose: recognise-equality, capability: recognise, about: [ana.fourier.wirtinger], needs: [], world: a circle,
       load: 2, belief: Equality holds for every single wave.}
@@ -92,10 +93,10 @@ piles:
     explanation: Each of the functions has the average $0$. Equality holds exactly if only the frequencies $1$ and $-1$
       occur. The second function has the frequencies $2$ and $-2$, the fourth has $1$ and $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlwaysImprove.lean
-      declaration: Arche.Drills.Items.AlwaysImprove.equality_in_wirtinger
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierIsoperimetricAlwaysImprove2/Motions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Motions.equality_in_wirtinger
+      scope: "All five functions with actual squared norm integrals, identifying real values with their complex embeddings."
 - name: motions
   title: Add up the circles
   show: 2
@@ -117,17 +118,18 @@ piles:
     explanation: $A = \pi\sum n|c_n|^2 = \pi(9 - 1) = 8\pi$. (It is an ellipse with the half axes $4$ and $2$.) And $\int|z'|^2
       = 4\pi^2\sum n^2|c_n|^2 = 4\pi^2(9 + 1) = 40\pi^2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlwaysImprove.lean
-      declaration: Arche.Drills.Items.AlwaysImprove.ellipse_by_motions
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierIsoperimetricAlwaysImprove2/Motions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Motions.ellipse_by_motions
+      scope: "Signed area by the defining line integral and squared-speed integral for the given two-frequency ellipse."
   - id: dev.ana.fourier.isoperimetric.always-improve/which-reach-equality
     marks: {purpose: recognise-equality, capability: recognise, about: [ana.fourier.isoperimetric], needs: [], world: the
         plane, load: 2, belief: Every way of running round a circle gives equality.}
     form: choice
     many: true
-    question: A point runs with constant speed once through a closed path $z$ of length $L$, with a continuous derivative.
-      Let $A = \frac12\int_0^1\operatorname{Im}(\bar zz')\,dx$. For which paths is $L^2 = 4\pi A$?
+    question: During $0 \le x \le 1$ a point $z(x)$ goes along a closed path with constant speed and a continuous derivative,
+      and $L$ is the length of its way. Let $A = \frac12\int_0^1\operatorname{Im}(\bar zz')\,dx$. For which paths is $L^2
+      = 4\pi A$?
     options:
     - a circle around $5 + i$, once counterclockwise
     - a circle, once clockwise
@@ -147,7 +149,7 @@ piles:
       with any centre. For $c_1 = 0$ the point stands still, and both sides are $0$. Clockwise the area counts negatively.
       Twice around has the frequency $2$, and $2^2 > 2$. For an ellipse that is not a circle more than one motion is needed.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/AlwaysImprove.lean
-      declaration: Arche.Drills.Items.AlwaysImprove.which_reach_equality
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierIsoperimetricAlwaysImprove2/Reach.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierIsoperimetricAlwaysImprove2.Reach.certificate
+      scope: "All five cases for C1 constant-speed curves on the unit period. Standard circular parametrizations allow any phase. Unequal opposite semiaxis pairs exclude equality independently of parametrization."

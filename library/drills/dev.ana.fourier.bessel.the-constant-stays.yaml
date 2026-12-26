@@ -22,10 +22,10 @@ piles:
     - 1
     explanation: $\cos^2(2\pi x) = \frac12 + \frac12\cos4\pi x$. So $f = 5 + 2\cos4\pi x = 5 + e_2 + e_{-2}$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.shares_of_a_square
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Shares.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Shares.shares_of_a_square
+      scope: "The finite wave expansion and the exact coefficients 5, 0 and 1 at frequencies 0, 1 and 2."
   - id: dev.ana.fourier.bessel.the-constant-stays/half-turn-changes-sign
     marks: {purpose: use-a-symmetry, capability: recognise, about: [ana.fourier.coefficients], needs: [], world: a circle,
       load: 2, belief: A change of sign after half a round kills only the average.}
@@ -53,10 +53,10 @@ piles:
       $-f$, so $(-1)^n\hat f(n) = -\hat f(n)$. For even $n$ this gives $\hat f(n) = 0$. The function $e_1 + e_3$ has the
       property, and its shares at $1$ and $3$ are not $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.half_turn_changes_sign
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Shares.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Shares.half_turn_changes_sign
+      scope: "Exactly the even frequencies must vanish, with the three required zeros and the sum of waves 1 and 3 witnessing both remaining choices."
 - name: best
   title: How near can one come?
   show: 2
@@ -81,10 +81,10 @@ piles:
     explanation: 'One takes away the squares of the sizes of the shares that may be used: $10 - 1$, then $10 - |2i|^2 =
       10 - 4$, and $10 - 1 - 4 - 4$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.distance_from_f
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Distances.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Distances.distance_from_f
+      scope: "The three minima of the squared L² error on the unit circle are attained and equal 9, 6 and 1 for the stated data."
   - id: dev.ana.fourier.bessel.the-constant-stays/one-more-wave
     marks: {purpose: tell-the-mean-from-the-points, capability: explain, about: [ana.fourier.bessel], needs: [], world: the
         mean square, load: 2, belief: A better approximation in the mean is better at every point.}
@@ -109,10 +109,10 @@ piles:
       in the mean may be worse at some point: for $f(x) = \cos4\pi x + \cos6\pi x$ and $x = \frac12$ the sum $S_1f = 0$
       is exact, and $S_2f$ is not.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.one_more_wave
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Distances.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Distances.one_more_wave
+      scope: "Both partial sums retain the original coefficient at frequency 1 and the norm error cannot increase. Zero witnesses equality and the sum of cosines of frequencies 2 and 3 witnesses pointwise worsening."
 - name: shifts
   title: What does a shift do?
   show: 2
@@ -146,10 +146,10 @@ piles:
       + e_{-1})$, and a shift by a quarter of a round makes it $-\sin2\pi x$. For $e_1 + e_2$ the numbers $e_1(a)$ and $e_2(a)$
       differ if $a$ is not a whole number.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.every_shift_multiplies
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Translations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Translations.every_shift_multiplies
+      scope: "All five translation decisions, using a quarter turn for the cosine and a half turn for the two-frequency sum as obstructions."
   - id: dev.ana.fourier.bessel.the-constant-stays/which-shift-multiplies
     marks: {purpose: compare-the-factors, capability: apply, about: [ana.waves.shift], needs: [], world: a circle, load: 2,
       belief: Only a single wave is multiplied by a shift.}
@@ -174,10 +174,10 @@ piles:
       first function they are $1$ and $3$, in the second $2$ and $-4$. The cosine has the frequencies $3$ and $-3$. In the
       third function they are $1$ and $2$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.which_shift_multiplies
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Translations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Translations.which_shift_multiplies
+      scope: "All four half-shift choices including the mixed-frequency obstruction and the cosine sign change."
 - name: enough
   title: Only half of the waves
   show: 1
@@ -196,7 +196,7 @@ piles:
       is $\|3\cos2\pi x - u\|^2 + \|4\sin2\pi x\|^2$. The first part can be made $0$. The second one is $16 \cdot \frac12
       = 8$, since the average of $\sin^2$ is $\frac12$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/ConstantStays.lean
-      declaration: Arche.Drills.Items.ConstantStays.only_cosines
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierBesselTheConstantStays2/Cosines.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays2.Cosines.only_cosines
+      scope: "The minimum squared error is 8 over all finite cosine sums with complex coefficients. The exact error splits into a cosine error and 8, attained by three times the fundamental cosine."

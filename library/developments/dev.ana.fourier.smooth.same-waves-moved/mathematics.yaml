@@ -5,30 +5,30 @@
     For all N >= 1 and all real x the sum of sin(2 pi k x)/k for 1 <= k <= N is less than the integral of sin(t)/t from 0 to pi, which lies between 1.851 and 1.852.
     The sums of cos(2 pi k x)/k at x = 0 are not bounded.
   lean:
-    path: lean/Arche/Developments/SameWavesMoved/Claim1.lean
-    declaration: Arche.Developments.SameWavesMoved.Claim1.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved1/Sine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved1.Sine.certificate
+    scope: "Strict bound for all positive cutoffs and all real x, the two decimal inequalities, sharpness along a sequence, and divergence to infinity of the cosine sums at zero."
 - id: m2
   place: Exercise "Three functions"
   claim: >-
     For n other than 0 the integrals of x e_(-n)(x), x(1 - x) e_(-n)(x) and |x - 1/2| e_(-n)(x) over [0, 1] are -1/(2 pi i n), -1/(2 pi^2 n^2), and 1/(pi^2 n^2) for
     odd n and 0 for even n.
   lean:
-    path: lean/Arche/Developments/SameWavesMoved/Claim2.lean
-    declaration: Arche.Developments.SameWavesMoved.Claim2.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved1/Three.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved1.Three.three
+    scope: "All three integrals for every nonzero integer frequency, including the even and odd cases."
 - id: m3
   place: '"A jump of f leaves shares of the size 1/n"'
   claim: >-
     Let f have period 1 and be twice continuously differentiable on each closed piece between neighbouring points of a finite set. If f has a jump, n f^(n) is bounded
     and does not tend to 0. If f is continuous and its slope has a jump, n^2 f^(n) is bounded and does not tend to 0.
   lean:
-    path: lean/Arche/Developments/SameWavesMoved/Claim3.lean
-    declaration: Arche.Developments.SameWavesMoved.Claim3.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved1/Jumps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved1.Jumps.Cuts.certificate
+    scope: "Any finite subdivision of a period with continuous extensions of the function and its first two derivatives on each piece. A nonzero difference of one-sided values gives bounded n times the coefficient over all integers with no convergence to zero at positive infinity. For continuous functions a slope jump gives the analogous statement with n squared."
 - id: m4
   place: Problem "The sliding average"
   claim: >-
@@ -36,17 +36,17 @@
     f for n other than 0, and both have the same coefficient at 0; g is continuously differentiable. For irrational h the map f -> g is injective. For rational h
     it is not.
   lean:
-    path: lean/Arche/Developments/SameWavesMoved/Claim4.lean
-    declaration: Arche.Developments.SameWavesMoved.Claim4.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved1/Sliding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved1.Sliding.sliding
+    scope: "The sliding average on continuous period-one functions is C¹ and periodic, with the displayed derivative and both Fourier formulas. It is injective exactly for irrational widths."
 - id: m5
   place: Problem "Too fast to be flat"
   claim: >-
     Let f be continuous with period 1 and |f^(n)| <= C q^|n| for all n with 0 < q < 1. If f = 0 on a nonempty open interval, f = 0. The function with period 1 that
     is 2^(-1/x) 2^(-1/(1/2 - x)) for 0 < x < 1/2 and 0 for 1/2 <= x <= 1 has derivatives of all orders.
   lean:
-    path: lean/Arche/Developments/SameWavesMoved/Claim5.lean
-    declaration: Arche.Developments.SameWavesMoved.Claim5.certificate
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierSmoothSameWavesMoved1/Flat.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierSmoothSameWavesMoved1.Flat.certificate
+    scope: "Continuous complex functions on the period-one circle with the given decay satisfy the interval uniqueness claim. The stated bump is periodic and smooth everywhere, including both seams."

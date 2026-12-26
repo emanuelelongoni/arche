@@ -26,10 +26,10 @@ piles:
       z$ cut the square into two triangles: the result is $2i$ times the area, which is $4$. The real part is $\frac12(z
       + \bar z)$, and $z$ gives $0$. So it gives half of $8i$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.round_a_square
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Ways.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Ways.around
+      scope: "Sum over four directed segments in the specified order. All three complex values."
   - id: dev.ana.complex.goursat.round-trip/only-the-ends
     marks: {purpose: use-an-antiderivative, capability: apply, about: [ana.complex.holomorphic], needs: [], world: the plane,
       load: 1, belief: One needs to know the path to compute the integral.}
@@ -44,10 +44,10 @@ piles:
     - 2
     explanation: $z^3$ is an antiderivative. So the integral is $(1 + i)^3 - 0^3 = (1 + i) \cdot 2i = -2 + 2i$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.only_the_ends
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Ways.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Ways.ends
+      scope: "Real and imaginary parts for every piecewise C1 path from zero to 1+i."
   - id: dev.ana.complex.goursat.round-trip/does-the-way-matter
     marks: {purpose: recognise-independence-of-the-way, capability: recognise, about: [ana.complex.holomorphic], needs: [],
       world: the plane, load: 2, belief: For a continuous function only the ends of the path count.}
@@ -75,10 +75,10 @@ piles:
       the real part of $z$, half of $z + \bar z$, one also gets two different values. And $|z|^2$ gives $\frac23(1 + i)$
       on the straight way and $\frac13 + i(1 + \frac13) = \frac13 + \frac43i$ over $1$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.does_the_way_matter
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Ways.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Ways.choices
+      scope: "All five choices on piecewise C1 paths. Uses primitives for two and compares the straight path against the path via 1 for the other three."
 - name: triangles
   title: Four parts and one of them
   show: 2
@@ -103,10 +103,10 @@ piles:
     explanation: 'With each step the circumference is halved: $8, 4, 2, 1$. Of four numbers with the sum $s$ one has at
       least the absolute value $\frac{|s|}4$. So the integrals are at least $16$, then $4$, then $1$.'
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.three_times_the_worst
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Triangles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Triangles.three_times_the_worst
+      scope: "For any three maximizing midpoint choices, proves perimeter 1 and norm at least 1 for the last integral."
   - id: dev.ana.complex.goursat.round-trip/one-bad-corner
     marks: {purpose: spare-one-point, capability: apply, about: [ana.complex.goursat], needs: [], world: triangles, load: 2,
       belief: At one bad point the integral can keep a fixed amount.}
@@ -126,10 +126,10 @@ piles:
       2^{-n}$. So the integral round the large triangle is at most $5 \cdot 16 \cdot 2^{-n}$. This is $20$ for $n = 2$ and
       $5$ for $n = 4$. As $n$ grows, it tends to $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.one_bad_corner
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Triangles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Triangles.one_bad_corner
+      scope: "Nondegenerate triangle with exceptional vertex listed first. Actual midpoint bounds and their values for n=2 and n=4."
 - name: holes
   title: Round the hole
   show: 2
@@ -157,10 +157,10 @@ piles:
       changes, and going round twice doubles the result. The circle around $3$ lies in a disc with the radius $2$ and the
       same centre, and this disc does not contain $0$. There $\frac1z$ has an antiderivative, so the closed path gives $0$.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.round_zero
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Holes.round_zero
+      scope: "All four integrals of 1/z with actual circle parametrizations, including reversed and double traversals."
   - id: dev.ana.complex.goursat.round-trip/which-have-one
     marks: {purpose: recognise-an-antiderivative, capability: recognise, about: [ana.complex.primitive], needs: [], world: the
         plane without $0$, load: 2, belief: Every holomorphic function has an antiderivative on the set where it is defined.}
@@ -186,7 +186,7 @@ piles:
       there and is continuous, then every closed path gives $0$. But $\frac1z$ gives $2\pi i$ round $|z| = 1$. So does $\frac{z
       + 1}{z^2} = \frac1z + \frac1{z^2}$, and so does $\bar z$, since $\bar z = \frac1z$ on this circle.
     lean:
-      status: open
-      path: lean/Arche/Drills/Items/RoundTrip.lean
-      declaration: Arche.Drills.Items.RoundTrip.which_have_one
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip2.Holes.which_have_one
+      scope: "Existence or nonexistence of a complex primitive throughout the punctured plane for all five options."

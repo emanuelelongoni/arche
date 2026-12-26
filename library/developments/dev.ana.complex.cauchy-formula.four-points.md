@@ -225,7 +225,7 @@ $F_k \le 2^k$ is enough to begin with. Which root of $1 - z - z^2$ is nearest to
 +++
 1. By $F_k \le 2^k$ the series converges for $|z| < \frac12$. Multiply it by $1 - z - z^2$. The coefficient of $z^{k + 2}$ is $F_{k + 2} - F_{k + 1} - F_k = 0$, that of $z$ is $F_1 - F_0 = 0$, and that of $1$ is $1$.
 2. The roots of $1 - z - z^2$ are $\frac{-1 \pm \sqrt5}2$. The one nearest to $0$ is $\rho = \frac{\sqrt5 - 1}2 = 0.618\dots$ For $|z| < \rho$ the function is holomorphic, so its series converges there. For every $r$ with $0 < r < \rho$ there is an $M$ with $F_k \le \frac M{r^k}$. Here $\frac1\rho = 1.618\dots$ So for each $q > 1.618\dots$ the numbers $F_k$ are at most a multiple of $q^k$.
-3. Suppose that $F_k \le Cq^k$ for all $k$, with a $q < \frac1\rho$. Then the series would converge for $|z| < \frac1q$, and its sum would be continuous there. But $\frac1q > \rho$, and near $\rho$ the function $\frac1{1 - z - z^2}$ is not bounded.
+3. Suppose that $F_k \le Cq^k$ for all $k$, with a $q < \frac1\rho$. For $k = 0$ and $k = 1$ this says $C \ge 1$ and $Cq \ge 1$, so $q > 0$. Then the series would converge for $|z| < \frac1q$, and its sum would be continuous there. But $\frac1q > \rho$, and near $\rho$ the function $\frac1{1 - z - z^2}$ is not bounded.
 :::
 
 :::write few-points proof | Why so few points are enough
@@ -239,5 +239,5 @@ What is the average of $z^k$ over the $n$ points, if $k$ is a multiple of $n$? A
 +++
 1. At the $n$ points the series converges, so we may average term by term. The average of $z^k$ is $1$ if $k$ is a multiple of $n$, for then every term is $1$. Otherwise it is $0$, because $\zeta^k \ne 1$. The multiple $0$ gives $a_0 = f(0)$.
 2. $|a_{jn}| \le M r^{-jn}$. The sum of the geometric series $\frac M{r^n} + \frac M{r^{2n}} + \cdots$ is $\frac M{r^n - 1}$.
-3. $2^n - 1 > 10^6$ holds from $n = 20$ on. So twenty points are enough. Each further point halves the bound for the error.
+3. $2^n - 1 > 10^6$ holds from $n = 20$ on. So twenty points are enough. Each further point makes the bound for the error less than half as large.
 :::

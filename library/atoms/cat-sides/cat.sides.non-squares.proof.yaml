@@ -1,0 +1,48 @@
+id: cat.sides.non-squares.proof
+kind: proof
+cluster: cat-sides
+status: draft
+title: Read the staircase from the side of the squares
+gist: The second list is known, so the second map is known, and the first map is its other side.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $g$ that belongs to the two lists is $g(y)=y^2+y$. Let $A$ be the set of the positive integers that are not squares and $B$ the set of the squares $1,4,9,\dots$ Both are infinite. By [[cat.sides.two-lists]] (b) there is a map $f$ such that $m+f(m)$ is the $m$-th element of $A$, and the $n$-th square is $n+g(n-1)$. So $g(n-1)=n^2-n=(n-1)^2+(n-1)$.
+
+  *Step 2.* For $m\ge1$ the number $f(m)$ is the integer $k\ge1$ with $k^2-k<m\le k^2+k$. Since $f(m)\le y$ if and only if $m\le g(y)$, $f(m)$ is the least $y\ge0$ with $m\le y^2+y$. It is not $0$, because $m\ge1$. That $k$ is the least means that $m\le k^2+k$ and $m>(k-1)^2+(k-1)=k^2-k$.
+
+  *Step 3.* This $k$ is the only integer nearest to $\sqrt m$. We have
+  $$(k-\tfrac12)^2=k^2-k+\tfrac14<k^2-k+1\le m\le k^2+k<(k+\tfrac12)^2,$$
+  so $k-\frac12<\sqrt m<k+\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.sides.non-squares
+requires:
+- atom: cat.sides.two-lists
+  capability: apply
+  reason: Part (b) for the numbers that are no squares.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $g$ that belongs to the two lists is $g(y)=y^2+y$.
+  title: The map on the side of the squares
+- id: s2
+  output: For $m\ge1$ the number $f(m)$ is the integer $k\ge1$ with $k^2-k<m\le k^2+k$.
+  title: The other map
+  after:
+  - s1
+- id: s3
+  output: This $k$ is the only integer nearest to $\sqrt m$.
+  title: The nearest integer
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/ListsExamples.lean
+  declaration: Arche.Lessons.Next.N6Sides.ListsExamples.non_squares
+  scope: 'The whole statement by the three steps of the prose, from part (b) of cat.sides.two-lists: for m ≥ 1 there
+    is exactly one integer nearest to √m, it is the only integer k ≥ 1 with k² - k < m ≤ k² + k, and the m-th positive
+    integer that is not a square is m + k. The values 110 and 1032 are included.'
